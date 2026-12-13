@@ -70,10 +70,10 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
 - Pass line: every wrong-country word is found; the panel agrees with 12 of 12
   verdicts. Reference: the Gulf dialect atlas work cited in the pack, technique
   only.
-- Taught in: frameworks/dialect-markers-by-country.md (markers by country),
+- Taught in: frameworks/emirati-markers.md (Emirati markers),
   playbooks/read-a-piece.md (the dialect pass)
 - State: partly built
-- Backed by: skills/gulf-reader/frameworks/dialect-markers-by-country.md,
+- Backed by: skills/gulf-reader/frameworks/emirati-markers.md,
   packages/engine/src/marketing/lexicon-match.ts,
   packages/engine/tests/marketing/lexicon.test.ts,
   packages/reader-panel/src/prompts.ts
@@ -218,13 +218,13 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
 - Measured by: lexicon test (lexicon.test.ts).
 - Pass line: every planted word is named; no word the seed marks attested in
   the UAE is flagged.
-- Taught in: frameworks/dialect-markers-by-country.md,
+- Taught in: frameworks/emirati-markers.md,
   playbooks/read-a-piece.md,
   frameworks/words-that-shift-meaning.md, uae.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/lexicon-check.ts,
   packages/engine/tests/marketing/lexicon.test.ts,
-  skills/gulf-reader/frameworks/dialect-markers-by-country.md
+  skills/gulf-reader/frameworks/emirati-markers.md
 - Gap: the seed list is small; rules beyond words are pack knowledge with
   no check. M.
 

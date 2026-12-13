@@ -9,7 +9,8 @@ file is the analyst's procedure and stop rules.
 Answer each with yes, no or "not known". Any "yes" to 1 to 4 is a
 stop; any "yes" to 5 to 7 is a stop until a named person clears it.
 A "not known" is a stop until the reader panel for that
-language clears it; never count it as "no".
+language clears it ([the reader panel](#the-reader-panel)); never
+count it as "no".
 
 1. Does it touch faith: God, prayer, scripture, holy places, the
    other heavenly religions, or Ramadan and Eid as a joke?
@@ -30,6 +31,25 @@ language clears it; never count it as "no".
    in each language the audience uses.
 7. Does the audience in the Emirates read it differently from where
    it began (a Western holiday joke, a political meme)?
+
+## The reader panel
+
+Read when asked "is it safe to use", to "test the phrase", to "move to
+amber" or to "poll Gulf readers". The reader panel is automated: a run
+of model readers set to Gulf, Levantine and Egyptian readers, plus a
+word-list script, plus a dated read of public first-use text for the
+phrase. No panel of people is recruited, and nothing waits for one.
+
+- Its limit: it can miss nuance. A doubtful phrase is avoided or
+  geo-limited, never cleared on the panel's silence.
+- Five readers from one office are one reader; a run of model readers
+  set the same way is one reading, not five.
+- **Red to amber**: the rule is written in advance and is made of
+  automated checks plus a take-down plan (who holds, which post, the
+  hour). Three posts with no incident is a base rate of three, not
+  proof. Log every red and its outcome with the date.
+- A phrase the panel splits on stays red: avoid it or limit it to the
+  places where the read is clear.
 
 ## Pause after a stop that is not a tragedy
 

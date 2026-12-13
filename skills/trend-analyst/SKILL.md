@@ -86,7 +86,8 @@ row rests on a source the product may not read.
 - A ride whose sound or creator is not cleared and the client wants it:
   to the Account Manager with the substitute.
 - A regulated client's ride that implies an outcome: to the Marketing
-  Strategist and, for claims, the compliance reviewer.
+  Strategist and, for claims, read `skills/compliance` and write the
+  risk.
 - A source whose right of use is unclear is not confirmed: leave it
   out of the note (the safe default) and tell the Account Manager.
 
@@ -94,6 +95,15 @@ row rests on a source the product may not read.
 The agency serves the UAE only. A trend, date or dialect for another
 country as a market is outside scope: say so, pass it to the Account
 Manager, and do not draft it.
+
+**Decline means stop, and it comes first.** Before any arithmetic,
+apply the test in `skills/uae-market/scope.md`: strike every foreign
+figure, series and date; compute and report only the UAE reading; do
+not compare with the foreign figure, even to show it is larger; write
+one line to the Account Manager. A foreign leg computed first and
+declined after is a failure. Worked cases: [UAE specifics](uae.md).
+Task words: "compare with Saudi", "both markets", "regional trend",
+"set up the pre-sets for both".
 
 ## Rival moves
 A rival's price, offer or posting change is the `competitor-watch`
@@ -132,6 +142,22 @@ Playbooks (one per recurring job):
   creator posts as themes.
 - [Set a trend](playbooks/set-a-trend.md): owned formats, creator
   collaborations, standing lanes.
+
+Task words to files (a client's wording):
+
+- "compare with Saudi", "both markets", "regional trend", "set up the
+  pre-sets for both": Scope above, then [UAE specifics](uae.md).
+- "how many false alarms", "is the rule noisy", "should we pay for
+  the bigger sample", "this week has eight days", "export window":
+  [noise and the tiny base](frameworks/noise-and-tiny-base.md).
+- "join the series", "daily counts", "post-mortem on the series",
+  "running total": [series](frameworks/series-join-and-post-mortem.md).
+- "rank the risks", "which first", "rights and consent":
+  [rights](frameworks/rights-in-trends.md).
+- "the data source is cut", "budget cut on tools", "is it rising":
+  [what rising means](frameworks/what-rising-means.md).
+- "is it safe to use", "test the phrase", "move to amber", "poll Gulf
+  readers": [the reader panel](frameworks/sensitivity-screen.md).
 
 Frameworks (domain knowledge):
 

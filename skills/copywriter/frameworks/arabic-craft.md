@@ -49,9 +49,9 @@ Arabic text in this pack is written for natural Gulf reading; items marked
    out. It sits between standard Arabic and a local dialect. The
    definition and the per-channel table are in the gulf reader's
    `register-by-audience-and-channel.md`
-   (`../../gulf-reader/frameworks/`); the Emirati markers are the
-   Emirati part of `dialect-markers-by-country.md` there; read no other
-   part. For a mixed audience, write
+   (`../../gulf-reader/frameworks/`); the Emirati markers are in
+   `emirati-markers.md` there; any other dialect is out of
+   scope. For a mixed audience, write
    the white register and mark each dialect word [judgment].
 2. **"Dialect beats MSA" is claimed, not shown.** Agency and blog pages
    say it with no method. So never write "dialect performs better" in

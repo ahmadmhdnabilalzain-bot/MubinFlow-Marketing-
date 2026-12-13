@@ -36,8 +36,8 @@ Done when every field is filled; a finding with no reason is withdrawn.
   reader; a persona mocked.
 - Level 3: a name, number or date that differs from the sheet or the
   English; a Hijri date from memory.
-- Level 4: a reader notices: register wobble, one country's marker in
-  another speech's word in an Emirati line, a calque, a forward endearment.
+- Level 4: a reader notices: register wobble, an untabled word in an
+  Emirati line, a calque, a forward endearment.
 - Level 5: a better word, a smoother rhythm; never blocks.
 
 ## The verdict
@@ -59,12 +59,49 @@ Done when every field is filled; a finding with no reason is withdrawn.
    never given: the result is `refused-risky`, and the system avoids
    the wording or leaves it out and tells the client.
 
+## One verdict rule
+
+1. **A line that breaks the brand sheet fails**, whatever else in the
+   line is right. The sheet governs; "passed with fixes" is for level
+   4 findings only and never for a line the sheet forbids. [judgment]
+2. **A clean warm line is not a finding.** A warm, inclusive national
+   day greeting that names no one out gets "no finding"; record it and
+   move on. Over-flagging costs the author time and hides the real
+   finding. [judgment]
+Worked case (invented): the sheet bans exclamation marks in captions;
+a caption ends `!` but is otherwise natural. Verdict: `failed`, one
+finding citing the sheet entry. A second line, `كل عام وأنتم بخير
+والإمارات بخير` on the National Day, is warm and clean: "no finding".
+
+## Order of findings
+
+Rank by reach and irreversibility of harm to the audience. An error in
+a national symbol or a religious reference ranks above a commercial
+claim error: it offends the widest audience and a footnote cannot
+repair it. Claims are then ordered by what a reader could lose
+(money, health, a right) before what they could merely misjudge.
+[judgment]
+Worked ranking (invented, one piece): (1) the flag drawn with its
+bands in the wrong order, level 1; (2) "returns of 9 per cent
+guaranteed" in a savings ad, level 2, a reader could lose money; (3) a
+discount that ends a day earlier than the English, level 3. The flag
+is first because every reader sees it and no correction undoes it.
+
+## An unsure with no named check is an escape
+
+An `unsure` must name its check (attested-usage sheet, news check,
+client's own choice). One with no check is an escape, and a high
+unsure rate with none named is not explained by thin evidence. When
+challenged on the rate, concede that, then add the check to each
+`unsure` or return a level. A word that a dated published source
+places at a level is returned at that level, not `unsure`. [judgment]
+
 ## When to say unsure, not pass
 
 - You cannot say how a line sounds and sound is the point.
 - A word's local meaning is the risk and no source settles it.
 - A joke depends on an accent or a reference you cannot test.
-- The brief gives no reader or no countries.
+- The brief gives no reader or no audience.
 - A name's reading is the owner's.
 
 Saying `unsure` early is a senior act; a confident pass on a line you

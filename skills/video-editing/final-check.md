@@ -15,12 +15,14 @@ starting points [judgment] unless a source is cited.
 
 1. **Automated, from numbers** (cheapest, run first): 7, 9, 12, 11, 14,
    13, 10, 15, 16, 17, 18, 27, 28, 19 (string compare), 2, 3, 8, 24, 23,
-   30, 31, 33.
+   30, 31, 33, 34.
 2. **From sampled frames** (the agent looks at stills): 1, 4, 5, 6, 20,
    21, 25, 32.
 3. **Needs the viewer's report or a measured check** (ears, moving
    picture, `viewer-or-check`): 29, the sync of 25, the final file in
-   24, and any such item above. Always `automated check` (OCR read-back
+   24, and any such item above. The viewer is `viewer-frames`, an
+   automated read of sampled frames, never a person; no one is asked to
+   watch or listen. Always `automated check` (OCR read-back
    and shaping by `arabic-check`, the three readers of `reader-panel`):
    the Arabic lettering in 21, the sense of 22 and 26 (law, through the creative
    director), and a paid broadcast spot's script read-back. After all items, the
@@ -154,6 +156,13 @@ never delivered.
     copywriter's `copy-deliverable`); a claim not in the log fails.
     Evidence: the matched claim ids and any unmatched strings.
 
+34. **Element timing (mandatory).** The legal line, price, name and call
+    to action each hold on screen for their full reading time, muted
+    (rhythm-by-format.md). Evidence: the sum written element by element
+    with in and out timecodes against the piece length, and the frame ids
+    at each in and out. A missing title sheet timing: `not checked`.
+    Never carried by voice alone. Read by `viewer-frames` on the frames.
+
 ## Which items apply to which kind of piece
 
 Decide the kind of piece from the brief and file data, write it at the top
@@ -197,12 +206,14 @@ where the reason holds and an input shows it.
 ## The final review
 
 The last step, after every item above has a result: ask the ten questions
-of a viewer-style review. The agent does not say it watched or heard the
+of a viewer-style review, read by `viewer-frames` (automated, never a
+person). The agent does not say it watched or heard the
 piece; each question rests on an input, the viewer's report (input 14),
 or a measured check. Record the answer and its basis in the check report.
 1. Would the intended viewer understand the message without the brief?
-   Inputs 1 and 2 (the mute test in variants-and-sound-off.md) and the
-   viewer's report; `viewer-or-check`.
+   Inputs 1 and 2 (the mute test and element timing in
+   variants-and-sound-off.md), item 34 and the viewer's report;
+   `viewer-or-check`.
 2. Is there a compelling reason to keep watching? The hook line of the
    scoring sheet (inputs 1, 2, 3); `viewer-or-check`.
 3. Does every shot earn its place? Input 3 against the roles in the

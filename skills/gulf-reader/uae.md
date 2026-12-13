@@ -9,11 +9,10 @@ file holds only the consequences for reading Arabic as a Gulf reader.
 
 ## Language facts
 
-- `مب` is the Emirati negator; area variants (`مش`, `ما`) are
-  unattested. [S2]
+- `مب` is the Emirati negator Gulf readers know best. [S2]
 - Emirati is one variety in a Gulf continuum; the reader judges the
   Emirati voice only, and a word that is not Emirati is a finding of
-  its own ([dialect markers](frameworks/dialect-markers-by-country.md)).
+  its own ([Emirati markers](frameworks/emirati-markers.md)).
   [S1]
 - The UAE has about 200 nationalities among its residents, so an
   Emirati line is read by many who are not Emirati. [S2]

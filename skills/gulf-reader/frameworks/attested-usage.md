@@ -31,7 +31,7 @@ Modern Standard line win where nothing settles it.
    only where it is attested in the UAE.
 5. **Voice.** For audio, Gemini transcribes the generated audio; the
    transcript must match the script word for word. Gemini then rates
-   the accent for the named country and flags every mispronounced name
+   the accent for an Emirati voice and flags every mispronounced name
    and number. Any mismatch is regenerated or rewritten, not argued.
 6. **Record.** One sheet per piece:
    [the sheet](../templates/review-attested-usage-sheet.md).
@@ -55,8 +55,8 @@ Modern Standard line win where nothing settles it.
 ## Reading the result
 
 - **Attested and both reads natural**: keep.
-- **Attested, reads disagree on country**: keep only if the buy names
-  the country the source shows; otherwise use the plain line.
+- **Attested, reads disagree on place**: keep only if the source is
+  Emirati; otherwise use the plain line.
 - **Not attested, both reads natural**: replace with an attested
   phrase, or the plain line. Natural to a model is not use.
 - **Reads agree against the pack's own rule**: the rule is on trial;

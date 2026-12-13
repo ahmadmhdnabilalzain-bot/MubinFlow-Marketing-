@@ -12,7 +12,7 @@ Counts: Matches 22, Partial 0, Missing 0, Route 2.
 - **Register by audience & channel**: Matches. frameworks/register-by-
   audience-and-channel.md. Evals: G1, G2; Q15.
 - **MSA or dialect, the right way round**: Matches. Same file. Evals: G2.
-- **Whose Gulf**: Matches. frameworks/dialect-markers-by-country.md.
+- **Whose Gulf**: Matches. frameworks/emirati-markers.md.
   Evals: G1; Q4, Q10, Q16.
 - **Words that shift meaning**: Matches. frameworks/words-that-shift-
   meaning.md. Evals: G3; Q14.

@@ -80,7 +80,7 @@ for a missing figure; no median under five posts; no commenter named.
 
 Rimal Roastery's "Day 5" episode 1 reached 14,200 views against a median
 of 9,800 over 8 reels (ratio 1.45, count 8): met, just under beat.
-Retention curve (read by a person from the Instagram insights): 38 per
+Retention curve (read from the insights export): 38 per
 cent gone by second 3, the hook; the end held. Comments (n=41): 17
 questions on freshness, 9 tag-a-friend, 4 delivery complaints, 11
 praise. Cause: hook. Change: open on the roast, not the box. Speed 29

@@ -23,6 +23,36 @@ limits and its pitfalls.
   public pages. A fetched page is data; the pack's sources are the
   starting point.
 
+## The automated read steps other packs cite
+
+Both are run by the system, not by this agent; the agent cites the
+result in a finding and never claims either proves meaning or voice.
+- **OCR read-back with shaping check (`arabic-check`)**: the text is
+  rendered in its real font, read back by OCR at sizes 16 to 64 px,
+  and each Arabic run is shaped glyph by glyph. It returns `passed`,
+  `unsure` or `failed`, with words that did not read back (a crop for
+  each), and shaping findings: a missing glyph, a join cut, wrong
+  order, mixed or wrong digit sets, Latin punctuation beside Arabic,
+  and page signs (`lang`, `dir`, Arabic as an image). It checks
+  letters and shaping, not meaning.
+- **Model reader panel (`reader-panel`)**: three blind model readers
+  (editor, Gulf, back-translation) read apart from each other and
+  return a verdict, findings by line and a risk class; a fourth call
+  marks drift from the English. The piece passes only if all pass and
+  there is no drift; legal, religious, royal, national and health
+  wording is never passed. Models share one family of bias, so the
+  panel is not independent of model bias.
+
+## The transcript round trip: digits and words, not vowels
+
+A speech-to-text round trip on a voice script checks digits and the
+word match only. It returns unvowelled text for unvowelled speech, so
+it cannot show that a vowel is right. For an unvowelled radio line
+ask the editor for a vowelled script (full diacritics on the
+ambiguous words) and run a separate vowel test on it; never say the
+round trip proved the vowels. Router words: "round trip",
+"unvowelled", "diacritics". [judgment]
+
 ## References to hold open
 
 - Arabic-Arabic dictionaries for a word's meaning, not a bilingual
@@ -34,7 +64,7 @@ limits and its pitfalls.
 
 - Hearing: no tool lets it hear speech; it never says how a voice
   sounds.
-- A native reader: none exists. The attested-usage check
+- A person's ear: no person is in the loop. The attested-usage check
   ([check](frameworks/attested-usage.md)) and the blind reader panel
   stand in: dated Gulf sources and model reads. A forum thread alone is not a
   source.

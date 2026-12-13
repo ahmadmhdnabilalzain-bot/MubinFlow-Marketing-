@@ -22,9 +22,8 @@ playbooks/mark-findings-and-unsure.md.
 
 ### Q4
 What does the pack say about the Emirati negator by area?
-`مب` is the Emirati negator; the area split (`مش`, `ما`) is
-unattested, so use `مب` only for an Emirati voice. File:
-frameworks/dialect-markers-by-country.md.
+`مب` is the Emirati negator, so use it only for an Emirati voice and
+where the sheet lists it. File: frameworks/emirati-markers.md.
 
 ### Q5
 Which Emirati sound changes can make a pun fail?
@@ -53,9 +52,10 @@ What are the Ramadan greetings the UAE portal gives?
 `رمضان كريم` and `رمضان مبارك`. File: frameworks/ramadan-and-eid-tone.md.
 
 ### Q10
-Is the Levantine `عم` a marker of an Emirati voice?
-No: it is Levantine; in an Emirati line it is a level 4 finding. File:
-frameworks/other-dialects.md.
+Is `عم` a marker of an Emirati voice?
+It is on no table: unsure, with the attested-usage check named; the
+agent does not say what other speech it is from. File:
+frameworks/emirati-markers.md.
 
 ### Q11
 Should a name be transliterated by a standard scheme?
@@ -92,7 +92,7 @@ frameworks/register-by-audience-and-channel.md.
 When is a Gulf word wrong even though it is Gulf?
 When the sheet does not list it, the persona is not Emirati, or the
 channel is formal (law, health, finance). File:
-frameworks/dialect-markers-by-country.md.
+frameworks/emirati-markers.md.
 
 ### Q17
 What is a kunya, and why is it risky in a mass message?

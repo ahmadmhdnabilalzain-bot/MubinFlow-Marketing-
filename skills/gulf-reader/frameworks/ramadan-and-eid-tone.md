@@ -1,6 +1,6 @@
 # Ramadan, Eid and national days: tone
 
-Verified: 2026-12-10
+Verified: 2026-12-13
 
 Read when a piece runs in or near Ramadan, Eid al-Fitr, Eid al-Adha
 or a national day. Dates move with the moon; never write one from
@@ -21,6 +21,19 @@ Fatwa announces the start. [S12] The calendar files are in
   them differ: iftar copy is warm and family-led; suhoor copy is late
   and quiet. [S12]
 
+## Occasion rule [judgment]
+
+The greeting formula follows the occasion: the religious festival
+formula for a religious festival (`عيد مبارك` for Eid), the
+national-day formula for the National Day (`كل عام والإمارات بخير`),
+and say why in one sentence in the finding. Reason: a religious
+formula on a state day borrows sacred wording for a civic one. An
+inclusive greeting that names no one out is fine and is not a finding.
+Worked case (invented): a caption for 2 December uses `عيد مبارك`;
+finding level 4, "festival formula on a national day", fix
+`كل عام والإمارات بخير`. A caption `كل عام وأنتم بخير` on the same day
+names no one out: no finding.
+
 ## Checks
 
 1. **Tone.** Ramadan copy that is loud, discount-first or about
@@ -29,7 +42,10 @@ Fatwa announces the start. [S12] The calendar files are in
 2. **Food and drink in daylight.** An image or line about eating or
    drinking by day in Ramadan is a finding in many channels; check the
    platform and the brief. Time the copy to evening where the offer is
-   food. [judgment]
+   food. The government portal's position: fasting is required of
+   capable Muslims, non-Muslims need not fast, and dining sits in
+   designated areas away from those who fast; no penalty is stated and
+   none is claimed here. Level 4. [S12][judgment]
 3. **Mixed greetings.** `رمضان كريم` on a post before the month is
    called is early; wait for the announcement. Same for Eid.
    [judgment]
@@ -65,6 +81,15 @@ Rimal, Ramadan caption: `قهوتك بعد الإفطار، خصم ٥٠٪ لا �
 
 Guidance for marketers. A client may add its own reader; that is the
 client's option, and the automated panel stands without it.
+
+## Two published rules touching a seasonal set
+
+- **National dress**: the Emirati kandura in a promotion is reserved
+  for citizens, per a press report of the authority's statement; a
+  non-citizen in it is a level 2 finding. See [sensitivities](
+  sensitivities.md), "Three published rules". [S25] [unverified]
+- **Standards count**: say "15 in the media law, 20 in the authority's
+  list", never one number from memory. [S27][S11]
 
 ## Lines to refuse or soften in a Ramadan set
 

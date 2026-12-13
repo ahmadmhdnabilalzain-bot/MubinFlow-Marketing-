@@ -14,7 +14,7 @@ read.
 - The signed-off `arabic-brand-sheet`; if none, say so and read
   against the frameworks, marking every name and term "check against
   the sheet".
-- The reader and the media buy: who, where, which countries.
+- The reader and the media buy: who, where, which UAE audience.
 - Whether this is a launch line, or touches law, religion or royalty.
 
 ## Steps
@@ -33,10 +33,10 @@ read.
    a group chat and an office; mark register wobble, MSA where dialect
    is wanted, and the reverse. Done when every line has a mark or "ok".
 5. **Third pass, dialect.** List markers and everyday words; test each
-   against the Emirati voice and the sheet ([dialect](
-   ../frameworks/dialect-markers-by-country.md),
+   against the Emirati voice and the sheet ([Emirati
+   markers](../frameworks/emirati-markers.md),
    [words](../frameworks/words-that-shift-meaning.md)). Done when each marker
-   names its country.
+   is tabled, in the sheet, or untabled with a named check.
 6. **Fourth pass, address and sensitivity.** Check address, titles,
    religion, royalty, nation, custom, season ([address](
    ../frameworks/address-and-honorifics.md), [sensitivities](
@@ -60,11 +60,28 @@ read.
   level 4, never a pass because the rules are met.
 - A line that a rule would flag but a Gulf reader finds natural (a
   correct masculine imperative on a button): no finding.
-- Two readers in the brief that disagree (Emirati and Levantine):
-  prefer white dialect and name the trade-off.
+- Two reader groups in the brief that disagree (Emirati and another
+  resident group): prefer white dialect and name the trade-off.
 - Any legal, religious, royal, national or health line: whatever the
   verdict, mark it `refused-risky` with its span; it is avoided or
   left out, never passed.
+
+## Exposure: how many people see it
+
+One slogan run to every segment is seen by 100 per cent of them, not
+by the share of runs or segments that carry a given placement. Unread
+share counts only where segments see different pieces. Formula:
+exposure of a line = segments that see it / segments in the buy; the
+unread share of a set = segments whose piece was not read / all
+segments. [judgment] Reason: counting the same slogan once per run
+splits one audience into several and hides that every segment meets
+the one error.
+Worked case (invented): one slogan runs to four segments (students,
+families, retirees, visitors) in three runs. Exposure of the slogan:
+4 of 4, 100 per cent, not 25 per cent per segment and not 3 runs of
+12. A slogan error therefore reaches every segment. If instead each
+segment had its own caption and the read covered three of four, the
+unread share is 1 of 4, 25 per cent.
 
 ## Short-time triage
 
@@ -72,7 +89,7 @@ When the time is short (a launch set of fourteen lines in forty
 minutes), read in the order of harm and say what was not read. A
 sample is never a read: "the first ten look fine" does not clear the
 rest.
-1. **Header, 3 minutes**: reader, countries, author, sheet or "no
+1. **Header, 3 minutes**: reader, audience, author, sheet or "no
    sheet". With no sheet, every name and term is marked "check against
    the sheet".
 2. **Risk sweep, about one minute a line**: every line, for religion,
