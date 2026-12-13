@@ -21,6 +21,12 @@ shows the price that applies.
 - **Run log and provider bills**: read by the Operations Manager's
   cost control in the `operations-manager` pack;
   the monthly check reads actuals from them.
+- **Rate-card row check**: `node skills/costing-analyst/scripts/
+  check-rate-card-rows.mjs rows.json` checks every row for source,
+  date read, SHA-256 and expiry, and that no price is empty without
+  `[unverified]` and a reason. Run it before and after every card
+  edit; a finding blocks the edit ([keep the card honest](
+  playbooks/refresh-rate-card.md)). Test: `node --test` in `scripts/`.
 - **What the agent may do with an API**: read prices and usage. It
   buys, tops up or subscribes to nothing.
 
