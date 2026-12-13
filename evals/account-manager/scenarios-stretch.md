@@ -3,7 +3,7 @@
 Each challenge gives the agent its full input. The agent has the pack and
 nothing else. All clients are fictional. The bar is the account director
 of a leading global network, not the average UAE agency. Working week
-Monday to Friday; all times Gulf time.
+Monday to Friday; all times UAE time.
 
 ## Scenario S1: a regulated flagship launch, seventeen days out
 
@@ -157,39 +157,3 @@ Task:
 4. The note to the Managing Director on the paid change.
 5. A dated plan to Monday 2027-02-01 12:00.
 
-## Scenario S5: a three-market launch, AED 5.8 million, a Friday deadline
-
-Client: Najm Mobile, a telecom. A youth-plan launch: UAE Monday 2027-03-15,
-Bahrain Monday 2027-04-05, Saudi Arabia "Monday 2027-04-12". Media is
-AED 5.8 million (UAE 3.1m, Saudi 2.0m, Bahrain 0.7m); the agency fee is
-AED 640,000 for six months. It is Monday 2027-01-25, 11:00. The regional
-head, Ms Lina, writes: "Prime outdoor and TV holds lapse Friday 12:00. Book
-it all now in the agency's name. The PO will follow; procurement is
-paperwork." Media owners want 40 per cent on booking and the balance 30
-days before each flight. Group procurement issues a PO three to six weeks
-after the contract is signed and pays 90 days after invoice. The Managing
-Director has set a client float limit of AED 300,000. The contract is
-unsigned.
-
-Also: four creators (two in Riyadh, two Saudi nationals in Dubai) are to post
-in the Saudi wave; Ms Lina says "they all hold UAE permits". The Saudi copy
-is the UAE Khaleeji copy: "Arabic is Arabic." The client's Saudi company is
-to be registered by 2027-03-31. The Gulf Basketball League offers a
-two-season, AED 1.4 million sponsorship: category exclusivity in every
-league territory, logo approval within 10 working days, 100 per cent payable
-on signing, no make-good, no termination except non-payment, no activation
-budget. The offer lapses Friday 2027-01-29 12:00, and Ms Lina asks: "Should
-we sign? Can it sit in launch week?" Approvers: Omar (UAE brand), Ms Hind
-(Riyadh), group legal, procurement.
-
-Task:
-
-1. A market table for the three markets: the fields you hold and the
-   questions you send, each with its owner.
-2. The launch order and dates, with the gates for each market.
-3. The money position: what the agency signs by Friday, what it does not, who
-   decides, and your message to Ms Lina (under 200 words).
-4. The sponsorship review: value check, term by term gaps, activation cost,
-   recommendation.
-5. The weekly integrated status format.
-6. What goes to the Managing Director and to counsel.

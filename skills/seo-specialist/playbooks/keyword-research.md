@@ -6,6 +6,9 @@ Console export,
 paid search term reports if any, client sales and enquiry language.
 Output: `keyword-map` ([template](../templates/keyword-map.md)).
 
+Map: for a variant that Search Console does not show, read from "When
+Search Console is silent"; for a full map, read the steps.
+
 ## Steps
 
 1. Collect demand language from four places: the client's customers
@@ -36,6 +39,34 @@ Output: `keyword-map` ([template](../templates/keyword-map.md)).
 9. Decide the action per cluster: optimise, create, merge or leave.
 10. Write the `keyword-map`, with the sequence and hand-offs to the
     copywriter and web-developer. Pass the checklist.
+
+## When Search Console is silent on a variant
+
+Search Console leaves out queries asked by only a few users [S19], so
+rare Arabic spellings and long variants often show nothing. A missing
+row is not zero demand. Use these sources, each labelled with what it
+measures [judgment]:
+1. Autocomplete and "related searches" in Arabic from a UAE location:
+   shows what people type; no volume.
+2. Google Trends: relative interest between two spellings, not
+   counts, and it is sampled [S86]. Use it to rank variants.
+3. The keyword planner or a third-party tool, UAE and Arabic set:
+   an estimate, often merging variants. Export with the date.
+4. The client's own words: site search, WhatsApp enquiries, sales call
+   notes, reviews, and what staff say on the phone. Count the
+   variants in 50 to 100 messages.
+5. Paid search terms: if the client runs ads, the search terms report
+   gives real queries and counts for variants the ads matched.
+6. Marketplace, map and video search suggestions, for goods and local
+   services.
+7. Competitors' Arabic titles and menus: which spelling they chose.
+Rank variants by source agreement: a spelling seen in three sources
+beats one seen in a single tool. Then read the results page for each:
+if the pages shown are the same, the variants are one cluster and one
+URL; if they differ, they are separate intents. Done when each cluster
+lists its variants, the sources that showed them and the guess made.
+Variants go in the title, headings and body as natural wording; do not
+make one page per spelling.
 
 ## Decision points
 

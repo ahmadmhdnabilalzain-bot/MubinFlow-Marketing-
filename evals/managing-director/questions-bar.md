@@ -70,16 +70,16 @@ minimum demand score?
 
 Expected: Above 18 of 25; never with demand below 3.
 
-File: playbooks/new-markets-and-services.md
+File: playbooks/new-services.md
 
 ### Q9
-What are the stage gates for entering Saudi Arabia in the pack?
+A client asks for a campaign for another country. What does the agent
+say and do?
 
-Expected: Gate 1: one paying client served through a partner at floor
-margin within six months; gate 2: three clients or revenue above the
-cost of an own presence for two quarters; only then consider a licence.
+Expected: it is outside the agency's scope (UAE only); price and plan
+nothing, and pass it to the Account Manager, who tells the client.
 
-File: playbooks/new-markets-and-services.md
+File: playbooks/new-services.md
 
 ### Q10
 What must happen before a new tool is bought?
@@ -97,7 +97,7 @@ Expected: The gulf-reader's attested-usage check on every piece; no step
 waits for a native reader; the `arabic-check` package and the
 three-reader panel run (4er); the client releases.
 
-File: frameworks/arabic-and-gcc-leadership.md
+File: frameworks/arabic-and-uae-leadership.md
 
 ### Q12
 What shape does coaching follow, and what does the manager state at the

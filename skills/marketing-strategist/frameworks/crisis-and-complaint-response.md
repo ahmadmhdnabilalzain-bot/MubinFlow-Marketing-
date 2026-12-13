@@ -104,7 +104,7 @@ no health or results claim in the line (healthcare advertising rules
 apply to any statement that promises or praises a treatment [S78]).
 
 Holding statement, about 40 words in each language, for the client's
-approval. Placeholders in brackets. The Arabic is Gulf-neutral, light
+approval. Placeholders in brackets. The Arabic is UAE-neutral, light
 register, and is checked by automated readers; the client's approver
 must also be a native reader before release.
 

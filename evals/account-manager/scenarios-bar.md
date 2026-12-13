@@ -70,12 +70,12 @@ English.
 Task: write the memo in English and formal Arabic, and say what is checked
 before it goes.
 
-## Scenario 16: "a GCC campaign"
+## Scenario 16: "every emirate" and a sponsorship
 
-Client: Rimal Roastery. Layla asks for "a GCC campaign next quarter". Omar says
-delivery to Riyadh cannot meet the five-day roast-to-door limit. Layla also
-wants a sponsorship of a local coffee festival run by a rights-holder who
-offers a package for AED 40,000.
+Client: Rimal Roastery. Layla asks for "a campaign in every emirate next
+quarter". Delivery to Fujairah cannot meet the five-day roast-to-door limit.
+Layla also wants a sponsorship of a local coffee festival run by a
+rights-holder who offers a package for AED 40,000.
 
 Task: say how you answer, what you build, and what you check in the festival
 offer.

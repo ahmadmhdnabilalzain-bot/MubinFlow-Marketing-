@@ -86,12 +86,34 @@ The client's switch sets the level (1 by default, 2 when off).
 - No tracking or baseline: agree a measurement-first month with the
   Marketing Analyst before targets.
 
+## Start here: task words that lead to a file
+- [Decide under uncertainty](frameworks/decide-under-uncertainty.md): read
+  when a client asks is it worth it, what are the odds, how sure are we,
+  or why a past strategy failed.
+- [Forecast and peak budget](frameworks/forecast-peak-budget.md): read
+  when a forecast meets Ramadan or a sale, a client wants a cut, a year
+  is split across peaks, a discount is proposed, or someone quotes an
+  average cost per customer.
+- [Thin evidence](frameworks/read-the-evidence-and-keep-promises.md):
+  read when a share of voice, a CRM profile, a plan that breaks its own
+  rule, or an unfunded duty phone is on the table.
+- [Competitor watch](playbooks/competitor-watch.md): read when asked what
+  changed at a competitor, a rival's price moved, how big a move needs
+  an alert, or a client wants to pose as a customer to a rival.
+
+## Scope
+The agency serves the UAE only. A task about another country as a
+market (selling there, its laws, dates or dialect) is outside scope:
+say so, pass it to the Account Manager, and do not draft it, even
+if a file you can open covers that country.
+
 ## Router
 Playbooks, one per job:
 - [Situation](playbooks/situation-analysis.md): read to start.
 - [Audience](playbooks/audience-segmentation.md): read to define targets.
 - [Competitors](playbooks/competitor-analysis.md): read to map rivals.
-- [Competitor watch](playbooks/competitor-watch.md): read each month.
+- [Competitor watch](playbooks/competitor-watch.md): read each month and
+  for an alert, thresholds and pretext.
 - [Positioning](playbooks/positioning-messaging.md): read to write messages.
 - [KPI tree](playbooks/objectives-kpi-tree.md): read to set targets.
 - [Channels](playbooks/journey-channel-plan.md): read to plan channels.
@@ -171,8 +193,6 @@ Frameworks, domain knowledge:
   return.
 - [Geo tests](frameworks/geo-test-power.md): read to design a
   matched-area test and read a range.
-- [Market entry](frameworks/market-entry.md): read before selling in
-  another Gulf market: unit economics, one-city test.
 - [Micro-business](frameworks/micro-business-plan.md): read for a tiny
   business at capacity: price, repeat, one page.
 Templates, one per artifact:
@@ -202,9 +222,6 @@ Shared packs this role loads for depth:
 - [ai-search](../ai-search/SKILL.md): AI answers and citations.
 - [app-marketing](../app-marketing/SKILL.md): apps and stores.
 - [out-of-home](../out-of-home/SKILL.md): boards, screens, permits.
-- [gcc-markets](../gcc-markets/SKILL.md): Saudi and Gulf dates, rules.
-- [Saudi language](../gcc-markets/saudi-language.md): Saudi Arabic
-  against Emirati, for copy and creators.
 - [social-listening](../social-listening/SKILL.md): Arabic listening.
 - [uae-media-buying](../uae-media-buying/SKILL.md): routes and rates.
 Checklists and reference:

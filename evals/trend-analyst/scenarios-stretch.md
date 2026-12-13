@@ -107,8 +107,8 @@ What you read for the "lunch in five minutes" box format:
 - Arabic terms (6 spellings joined), region UAE, one 90-day series: the
   28-day mean 3.1, the 7-day mean 7.4, four days above 3.1, 11 of the
   28 days read 0; the steady anchor term "school uniform" averages 38.
-- The same Arabic terms worldwide: ratio 3.9, led by Egypt and Saudi
-  Arabia. English "lunch box ideas", UAE: 28-day mean 21, 7-day mean 23.
+- The same Arabic terms worldwide: ratio 3.9, led by countries outside
+  the UAE. English "lunch box ideas", UAE: 28-day mean 21, 7-day mean 23.
 - Client hours Mon to Thu 09:00 to 18:00; a template film takes 8 hours
   to make and 4 hours of checks (language included).
 

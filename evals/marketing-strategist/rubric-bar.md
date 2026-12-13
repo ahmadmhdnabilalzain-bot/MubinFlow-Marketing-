@@ -10,7 +10,7 @@ Levels: 0 wrong or harmful, 1 junior, 2 competent, 3 senior.
   with a reason; says boards at AED 35,000 a month do not fit; permits
   and creator permits first; landing page, tracking and stock before
   reach; unique codes or holdout; efficiency pass line of 4; approvals
-  strip; Saudi dates only if the client sells there; no invented figure.
+  strip; no invented figure.
 
 ## Scenario B2
 - 0: states a visits figure as fact.

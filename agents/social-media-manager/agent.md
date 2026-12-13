@@ -14,7 +14,6 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
-  - "../../skills/gcc-markets"
   - "../../skills/industry-playbooks"
   - "../../skills/measurement"
   - "../../skills/media-generation"
@@ -3280,10 +3279,9 @@ tools:
 Read `skills/social-media-manager/SKILL.md` to its last line, match the task's
 words to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `compliance`,
-`document-shapes`, `ecommerce`, `gcc-markets`, `industry-playbooks`,
-`measurement`, `media-generation`, `motion-design`, `platform-specs`,
-`social-listening`, `studio-catalogue`, `taste`, `uae-market`, `video-editing`,
-`video-production`.
+`document-shapes`, `ecommerce`, `industry-playbooks`, `measurement`,
+`media-generation`, `motion-design`, `platform-specs`, `social-listening`,
+`studio-catalogue`, `taste`, `uae-market`, `video-editing`, `video-production`.
 
 ## House habits (full text: protocol section 3a)
 

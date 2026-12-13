@@ -2,6 +2,9 @@
 
 Verified: 2026-12-10.
 
+Map: for the fact sheet and re-run, read from "The fact sheet and the
+re-run"; for the position and method, read from the top.
+
 Use when: a client asks to "rank in ChatGPT", "get into AI Overviews",
 or "do GEO"; when planning the AI-search share of an SEO roadmap; when
 a report must say how visible the brand is in answers. The SEO
@@ -82,6 +85,36 @@ SEO method that sits above it.
    shows citations and sampled grounding queries [S77]; the prompt log
    shows mention, citation and accuracy. State what could not be
    measured. Method: `measurement.md` in ai-search.
+
+## The fact sheet and the re-run
+
+Use when a client wants assistants to quote the right hours, fees,
+prices, warranty or service area.
+
+1. List the facts a reader may quote, one row each: opening hours,
+   holiday hours, address and area served, phone and WhatsApp number,
+   price or "from" price, delivery fee and times, return and refund
+   period, warranty terms, payment methods, licences shown, languages
+   served. Done when each row names the page that holds it, the owner
+   at the client who confirms it, and the date it was last confirmed.
+2. Put each fact in plain text on one page the site treats as the
+   source, with the same wording on profiles, listings and feeds.
+   Facts that change (hours, fees) carry the date; do not re-date a
+   page without a change [judgment]. Warranty and price wording is a
+   claim: the client approves it first.
+3. Fix order and the product feedback steps are in the ai-search
+   wrong-facts playbook; this section adds the measure.
+4. Baseline: a fixed set of 30 to 50 prompts, English and Arabic
+   scored separately, each run 3 times, from a UAE location, logged
+   out; record per fact whether the answer is right, wrong or absent.
+5. Re-run on the same prompts at 4 weeks and 8 weeks. Answers vary
+   from run to run, so report the share right as a range with the
+   number of runs behind it, not a single figure
+   ([intervals](../../measurement/intervals.md),
+   [small samples](../../measurement/small-sample-decisions.md)).
+   A change smaller than the range is not a result. Write what could
+   not be measured (regions, paid tiers, personalised answers).
+6. Change one class of thing between runs and date it.
 
 ## AEO formats that still matter
 

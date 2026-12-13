@@ -63,8 +63,7 @@ Follower bands differ by source; these are working bands. [judgment]
     a unique link and code, a stated measure such as new customers or
     bookings against the same weeks) with a pass line set in advance;
     book the full fee only on a pass. Before any fee: the permit check
-    ([compliance](../../compliance/SKILL.md) permits file; for Saudi
-    reach the Saudi licence, see [market entry](market-entry.md)), a
+    ([compliance](../../compliance/SKILL.md) permits file), a
     category and exclusivity clause, a takedown clause, and the
     contract list below. A celebrity also means a lead time of weeks
     and a large amplification budget; price both.

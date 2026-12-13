@@ -18,6 +18,20 @@ creep, sign parity) was known but not carried to the next case. One chart file
 was not led to.
 
 
+
+## UAE only (owner, 13 December, `LEDGER.md` 4fq)
+
+- In your file set, remove other-country content: Saudi, Oman, Qatar,
+  Kuwait, Bahrain or GCC-wide laws, calendars, holidays, regulators,
+  prices, print or broadcast rules and dialect notes. Add none.
+- Where a file says "Gulf" or "GCC" markets, scope it to the UAE. UAE
+  residents of other nationalities stay as audiences.
+- Remove any link to `skills/gcc-markets`: a separate unit retires it.
+- Where a task names another country, the agent says it is outside the
+  agency's scope and passes it to the account manager.
+- Evals in your set that ask about another country: rewrite them for
+  the UAE or drop them. Say in your report what you removed.
+
 ## Files you own
 
 - skills/graphic-designer/

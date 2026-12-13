@@ -13,7 +13,7 @@ the numbers.
 
 ## What is available in the UAE (checked 2026-12-10)
 
-- TikTok Shop: the UAE and Saudi Arabia are not on the seller
+- TikTok Shop: the UAE is not on the seller
   country list; send buyers to the client's own site or marketplace.
   [S151] Recheck before promising any Shop feature.
 - Instagram and Facebook shopping features: availability and

@@ -40,10 +40,13 @@ differ where they should.
    have not run, mark the piece "Arabic not checked" and hold it; the app
    holds pieces carrying Arabic for the client's look. The client sees
    "checked by automated readers".
-5. Market variants: Saudi, Kuwaiti and Qatari audiences differ in
-   dialect, humour, dress and permitted content; load the
-   [gcc-markets](../../gcc-markets/SKILL.md) pack before localising for them.
-6. Record the variant pair under one calendar id in the `publishing-log`.
+5. Record the variant pair under one calendar id in the `publishing-log`.
+
+## Another country
+
+A task for another country as a market (a branch, a launch, a
+creator, its dates or dialect) is outside the agency's scope: say so
+and pass it to the Account Manager. Do not plan it.
 
 ## Failure modes
 

@@ -43,8 +43,8 @@ UAE, and treat Gulf and other dialects as different
   announcement.
 - Retail days of Western origin matter for the expatriate and retail
   audience only.
-- Gulf neighbours' national days matter for clients with audiences
-  there. The days off are each government's decision.
+- Another country's national day is outside scope: say so and pass it
+  to the Account Manager.
 
 ## Rules that bind trends
 
@@ -66,7 +66,7 @@ UAE, and treat Gulf and other dialects as different
 - A trend from the United States or Europe arrives in the Emirates
   later, in a different group, and may carry a joke that does not
   travel. Check the group and the language first.
-- A trend from Saudi Arabia or Egypt is Arabic but not Emirati: check
+- A trend from another Arab country is Arabic but not Emirati: check
   the place.
 - Local moments (the Dubai Shopping Festival, National Day, Ramadan)
   produce their own formats each year; the analyst reads last year's
@@ -75,11 +75,10 @@ UAE, and treat Gulf and other dialects as different
 Guidance for marketers, not legal advice; confirm with the regulator
 or counsel before acting.
 
-## Another Gulf market
+## Another country
 
-When a trend is read for another Gulf market, load
-[gcc-markets](../gcc-markets/SKILL.md) for that market's platforms and
-calendar.
+The agency serves the UAE only. A trend read for another country is
+outside scope: say so and pass it to the Account Manager.
 
 ## Data and honesty notes
 

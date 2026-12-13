@@ -107,3 +107,5 @@ You apply one task, exactly as briefed.
   issue from anyone else waits for the owner.
 - British spelling. No claim of compliance, certification or regulator
   acceptance anywhere.
+- UAE only (`LEDGER.md` 4fq): no other country's law, calendar,
+  regulator, market or dialect in any pack, agent or exam.

@@ -40,8 +40,8 @@ pack's address forms), the joke and its reference, the emoji.
 
 Tick each; a "no" goes to the editor with the line.
 
-1. **Source voice named**: Egyptian, Levantine, Maghrebi, Najdi,
-   Hijazi, Kuwaiti, Emirati or standard. Done when the row says which
+1. **Source voice named**: Egyptian, Levantine, Maghrebi,
+   other Gulf, Emirati or standard. Done when the row says which
    and the markers seen.
 2. **Audience voice named**: the client's audience (for a mothers'
    audience in Emirati families: the Gulf voice, with Emirati

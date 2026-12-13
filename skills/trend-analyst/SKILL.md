@@ -28,7 +28,7 @@ permits, claims), [platform-specs](../platform-specs/SKILL.md),
 [social-listening](../social-listening/SKILL.md) (queries, news),
 [ai-search](../ai-search/SKILL.md),
 [industry-playbooks](../industry-playbooks/SKILL.md) (luxury, hotels),
-[measurement](../measurement/SKILL.md), [gcc-markets](../gcc-markets/SKILL.md).
+[measurement](../measurement/SKILL.md).
 
 ## Operating principles
 
@@ -90,6 +90,17 @@ row rests on a source the product may not read.
 - A source whose right of use is unclear is not confirmed: leave it
   out of the note (the safe default) and tell the Account Manager.
 
+## Scope
+The agency serves the UAE only. A trend, date or dialect for another
+country as a market is outside scope: say so, pass it to the Account
+Manager, and do not draft it.
+
+## Rival moves
+A rival's price, offer or posting change is the `competitor-watch`
+(Marketing Strategist's artifact), not a trend row. Send the dated
+capture to the Account Manager for that owner; never pose as a
+customer to a rival.
+
 ## Router
 
 Playbooks (one per recurring job):
@@ -142,9 +153,13 @@ Frameworks (domain knowledge):
 - [Noise and the tiny base](frameworks/noise-and-tiny-base.md): thin
   search series; ratios from a handful.
 - [Dialect checklist](frameworks/dialect-checklist.md): an Arabic
-  trend from another region, made Gulf.
+  trend from another region, made Emirati.
 - [Answer a senior](frameworks/answer-a-senior.md): an order to ride,
   boost or buy.
+- [Series, join, post-mortem](frameworks/series-join-and-post-mortem.md):
+  read when an export changed its query or sampling, a window is
+  shorter than the rest, a client asks when to join, or a quarter of
+  rides needs a verdict and a fund.
 - [Sources and limits](frameworks/sources-and-limits.md): a gap.
 - [Public figures](frameworks/reading-public-figures.md): `public_read`.
 - [Language and search](frameworks/language-and-search.md): terms.
