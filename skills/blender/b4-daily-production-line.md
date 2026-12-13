@@ -13,6 +13,22 @@ rendering, budgets. Genres are in `b4-product-films.md`,
 `b4-generated-hybrid.md`; creator-style cutting in
 `playbook-creator.md`.
 
+## Choosing (brief to method)
+
+No method here is a default. Read the brief, pick, then write why it
+fits and why the near alternatives do not (4gx).
+
+- **Luxury launch**: fits: One-off careful build, not the daily line. Does not
+  fit: Templates: look repetitive.
+- **Playful social post**: fits: Template and variant, EEVEE, one axis a day.
+  Does not fit: One-off build: too slow.
+- **Explainer**: fits: Template for the frame, new content per film. Does not
+  fit: Loops: no explanation.
+- **Food or drink**: fits: Pour or macro template with new subject. Does not
+  fit: Abstract template: unrelated.
+- **Tech**: fits: Product or grid template with palette change. Does not fit:
+  Liquid template: off-topic.
+
 ## 1. Why the fast creators are fast
 
 They do not build a scene a day. They keep a small set of formats, each
@@ -144,7 +160,7 @@ analyst's numbers, not a feeling (`../marketing-analyst/SKILL.md`).
 
 ## 9. Choosing: what fits, what does not (4gx)
 
-The line is a design, not a default. For each film state why the
+The line is a design, not a default choice. For each film state why the
 format and settings fit this brief and why the near alternatives do not.
 - **Template and variant**: fits repeatable series. Not for a one-off
   film with a new idea; build it fresh.

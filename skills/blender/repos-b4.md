@@ -37,7 +37,7 @@ Blender 5.3 profile and run the add-on's own test on a cube.
   Gives: large-time-step FLIP liquid with optional CUDA, from a 2026
   paper. Very new, one named author; Blender 4.2 and later. Verdict: use
   only after a test bake matches Blender's built-in liquid on a pour;
-  the built-in solver stays the default.
+  the built-in solver is the starting point.
 - **EL4CTEO/blender-skills** [S831]. MIT. Last push 2026-12-12. Gives:
   32 agent skills and 45 headless tools for 5.2 and 5.3, evidence
   renders. Verdict: use as a cross-check of headless methods; the
@@ -103,9 +103,9 @@ add-on that is shipped.
 ## Free libraries (assets, not code)
 
 - **Poly Haven**: HDRIs, textures and models, all CC0, commercial use
-  allowed [S814][S815]. Default for studio and sky HDRIs and for
+  allowed [S814][S815]. Starting point for studio and sky HDRIs and for
   surface textures. Record each asset's name and URL in the job note.
-- **ambientCG**: PBR textures, HDRIs and models, CC0 [S816]. Default
+- **ambientCG**: PBR textures, HDRIs and models, CC0 [S816]. Starting point
   for tileable materials (fabric, concrete, metal, wood).
 - Rule: take CC0 only; check the licence line on the asset page on the
   day, because libraries add mixed-licence items. [judgment]

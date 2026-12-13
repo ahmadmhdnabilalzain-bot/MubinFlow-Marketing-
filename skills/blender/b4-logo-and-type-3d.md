@@ -8,14 +8,30 @@ file to an alpha clip. Arabic letters: `three-d-arabic-text.md` first
 (shaping rules); flat kinetic type outside Blender:
 `../motion-design/kinetic-type.md` and `logo-reveals.md`.
 
-Each method: rule, default, depart, trap.
+Each method: rule, starting point, depart, trap.
+
+## Choosing (brief to method)
+
+No method here is a default. Read the brief, pick, then write why it
+fits and why the near alternatives do not (4gx).
+
+- **Luxury launch**: fits: Restrained 3D sting, matte or metal, hold on
+  master. Does not fit: Glitch or pop: cheapens it.
+- **Playful social post**: fits: Pop or bounce with bright colour. Does not
+  fit: Chrome sting: too heavy.
+- **Explainer**: fits: Flat type and logo (motion-design pack). Does not fit:
+  3D sting: slows the message.
+- **Food or drink**: fits: Warm matte logo, soft wipe. Does not fit: Cold
+  chrome: wrong mood.
+- **Tech**: fits: Assembly or glitch, glow edge. Does not fit: Soft wipe
+  alone: bland.
 
 ## 1. Choose 3D or flat
 
 - **Rule**: use 3D only when depth, light, reflection or a camera
   move is the point. A flat reveal is faster, sharper and cheaper in
   the motion-design pack [judgment].
-- **Default**: 3D for a hero sting of 3 to 5 s on a product or event
+- **Starting point**: 3D for a hero sting of 3 to 5 s on a product or event
   film; flat for captions, lower thirds and any Arabic line the
   Arabic editor must check letter by letter.
 
@@ -27,7 +43,7 @@ Each method: rule, default, depart, trap.
   SVG and extrudes it; its check is shape fidelity against the vector
   raster, with intersection over union at or above 99% on an
   orthographic render [S823].
-- **Default**: extrude depth 1.2 times the stroke width (the repository
+- **Starting point**: extrude depth 1.2 times the stroke width (the repository
   default [S823]); for solid shapes, 8 to 12% of the logo's height
   [judgment]; a bevel under 5% of the depth.
 - **Trap**: the SVG importer reads curves; gradients, strokes and
@@ -46,7 +62,7 @@ and wipe for the symbol, with matching wordmark treatments; three
 parameter profiles (clean, restrained, elastic) [S824].
 - **Rule**: one device for the symbol, one for the wordmark, never
   more; the identity must read in the last second [judgment].
-- **Default**: assemble the symbol (3 to 5 pieces) in 1.2 s, move it
+- **Starting point**: assemble the symbol (3 to 5 pieces) in 1.2 s, move it
   to its lock-up position, wipe the wordmark in over 0.6 s, hold
   1.5 s. Ease out on arrivals, with at most one small overshoot.
 - **Hold on the master**: the final hold uses the unsplit master
@@ -62,7 +78,7 @@ parameter profiles (clean, restrained, elastic) [S824].
 
 ## 4. Light and material for a logo
 
-- **Default look**: matte or satin colour, a soft key from the upper
+- **Starting look**: matte or satin colour, a soft key from the upper
   left, a faint reflection on a glossy floor, a contact shadow; the
   repository's v2 stack adds shade 0.5, depth of field f/5.6 and a
   contact shadow of 0.3 [S823].
@@ -134,7 +150,7 @@ Prices and the formula: `render-engines-and-cost.md`.
 
 ## 9. Choosing: what fits, what does not (4gx)
 
-Defaults above are starting values. Say why the choice fits and why the
+Starting points above are not choices. Say why the choice fits and why the
 near alternatives do not.
 - **3D sting**: fits a hero intro, an event or product film. Not for
   captions, lower thirds or a fast reel, where flat is sharper.

@@ -20,7 +20,8 @@ const ALL = [...METHODS, ...PLAYBOOKS, 'repos-b4.md', 'b4-index.md'];
 test('1 method files state rules, cost and the FFmpeg finish', () => {
   for (const f of METHODS.slice(0, 4)) {
     const t = bl(f);
-    for (const w of ['Rule', 'Default', 'Trap', 'render-engines-and-cost.md',
+    for (const w of ['Rule', 'Starting point', 'Trap',
+      'render-engines-and-cost.md',
       'tool-ffmpeg-assembly.md']) {
       assert.ok(t.includes(w), `${f} lacks "${w}"`);
     }

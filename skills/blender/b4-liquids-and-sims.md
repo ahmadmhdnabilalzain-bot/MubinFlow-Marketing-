@@ -9,21 +9,38 @@ caches and their cost. Cloth and the first particle timings are in
 `b4-product-films.md`; rented machine in
 `render-engines-and-cost.md`.
 
-Each method: rule, default, depart, trap.
+Each method: rule, starting point, depart, trap.
+
+## Choosing (brief to method)
+
+No method here is a default. Read the brief, pick, then write why it
+fits and why the near alternatives do not (4gx).
+
+- **Luxury launch**: fits: Calm APIC pour, slow time scale. Does not fit: FLIP
+  splash: chaotic, cheapens it.
+- **Playful social post**: fits: FLIP splash or fizz with foam. Does not fit:
+  Soft pour: too quiet.
+- **Explainer**: fits: Simple pour or particles that show a flow. Does not
+  fit: Heavy fluid bake: cost without gain.
+- **Food or drink**: fits: Pour, steam, drip; viscosity matched to the food.
+  Does not fit: Soft body: wrong material.
+- **Tech**: fits: Particles, sparks or fluid-like shader. Does not fit:
+  Realistic liquid: no story.
 
 ## 1. Liquid: choose the solver
 
-- **Rule**: the built-in Mantaflow liquid is the default. It gives a
+- **Rule**: the built-in Mantaflow liquid is the usual start; the brief
+  decides. It gives a
   FLIP or APIC particle simulation and a mesh from the particles
   [S800][S802]. Third-party solvers earn a place only after a test
   bake shows a visible gain (`repos-b4.md`).
 - **FLIP** gives a splashy result with many particles in the air;
   **APIC** is more energetic yet stabler and keeps vortices better
-  [S800]. Default: APIC for a pour into a vessel; FLIP for a big
+  [S800]. Starting point: APIC for a pour into a vessel; FLIP for a big
   splash.
 - **FLIP ratio** (FLIP only): 1.0 is chaotic and right for large
   volumes; lower gives subtler splashes for small scale [S800].
-  Default for a cup-sized pour: about 0.97 [judgment]; the manual
+  Starting point for a cup-sized pour: about 0.97 [judgment]; the manual
   states the direction, not a number.
 
 ## 2. Domain and resolution: what the voxel size means
@@ -36,7 +53,7 @@ Each method: rule, default, depart, trap.
   128 divisions is 2.3 mm a voxel. [derived from S800]
 - Doubling the divisions multiplies cells by 8; with the smaller time
   steps it also needs, cost grows by about 16 [judgment].
-- **Default**: 96 for look tests, 128 to 192 for a hero cup pour,
+- **Starting point**: 96 for look tests, 128 to 192 for a hero cup pour,
   with upres factor 2 on the mesh [S802]. Depart upwards only if the
   frame shows stepping on the surface at 100%.
 - **Trap**: a domain filled with empty room wastes cells; fit it to
@@ -65,7 +82,7 @@ Each method: rule, default, depart, trap.
   geometry (the mesh becomes fluid) [S805].
 - Fluid-from-geometry needs normals pointing out [S805].
 - A fast-moving source leaves gaps; raise Sampling Substeps [S805].
-- **Default pour**: a liquid inflow from a pipe or spout mesh with
+- **Starting pour**: a liquid inflow from a pipe or spout mesh with
   keyed velocity; a geometry flow for a drop or a block of fluid.
 - Obstacles: the glass is an Effector, with Fractional Obstacles on
   so a sloped wall does not step [S800]. Obstacle distance and
@@ -85,7 +102,7 @@ Each method: rule, default, depart, trap.
 - **Speed vectors** on, for motion blur; Cycles needs deformation
   motion blur on [S802].
 - Spray, foam and bubbles are separate particle systems, not part of
-  the mesh; each needs geometry assigned to be seen [S803]. Default:
+  the mesh; each needs geometry assigned to be seen [S803]. Starting point:
   foam and bubbles for a fizzy drink; spray for a big splash;
   nothing for a clean pour.
 - Particle potentials (wave crest, trapped air, kinetic energy) set
@@ -105,7 +122,7 @@ Each method: rule, default, depart, trap.
   Dissolve; Fire has Reaction Speed, Flame Smoke, Temperature
   range [S800].
 - Higher vorticity gives many small swirls; lower gives smooth
-  shapes [S800]. **Default for steam over a cup**: low vorticity
+  shapes [S800]. **Starting point for steam over a cup**: low vorticity
   (about 0.05), dissolve on with a time of about 40 frames, small
   domain, 64 to 96 divisions [judgment].
 - Fire and explosions belong to the vehicles-and-action unit.
@@ -131,7 +148,7 @@ Each method: rule, default, depart, trap.
 - **Solver**: Error Limit is the quality knob; start at half the
   average edge length and lower it if jitter shows [S807]. Raise
   Step Size Min if the body misses a fast collider [S807].
-- **Default**: pull 0.6 to 0.8, damp 10, goal 0.5 on a keyed pose
+- **Starting point**: pull 0.6 to 0.8, damp 10, goal 0.5 on a keyed pose
   for a bounce [judgment].
 - **Trap**: a soft body hitting a collider at speed with default
   steps goes through it; raise the minimum steps first.
@@ -151,7 +168,7 @@ Each method: rule, default, depart, trap.
 ## 9. Caches and cost
 
 - Fluid cache types: Replay (live), Modular (bake each step: data,
-  mesh, particles) and All (one bake) [S801]. Default for scripts:
+  mesh, particles) and All (one bake) [S801]. Starting point for scripts:
   All; Modular when the mesh must be redone without re-solving.
 - OpenVDB stores every grid in one `.vdb` a frame; Uni stores one
   file per object [S801]. Precision Half is 16-bit, Full 32, Mini 8
@@ -182,7 +199,7 @@ Each method: rule, default, depart, trap.
 
 ## 11. Choosing: what fits, what does not (4gx)
 
-Defaults above are starting values. Say why the choice fits the brief
+Starting points above are not choices. Say why the choice fits the brief
 and why the near alternatives do not.
 - **Mantaflow liquid (APIC)**: fits a pour or a vessel fill. Not for a
   huge splash (use FLIP) or a thin film or ripples on a flat surface

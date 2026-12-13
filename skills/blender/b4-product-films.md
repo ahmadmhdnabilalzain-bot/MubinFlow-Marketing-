@@ -11,14 +11,30 @@ steps are in `b4-playbook-product.md`; liquid pours in
 `../motion-design/tool-ffmpeg-assembly.md`. Cost anchors come from
 `render-engines-and-cost.md`.
 
-Each method is: rule, default, when to depart, trap.
+Each method is: rule, starting point, when to depart, trap.
+
+## Choosing (brief to method)
+
+No method here is a default. Read the brief, pick, then write why it
+fits and why the near alternatives do not (4gx).
+
+- **Luxury launch**: fits: Slow turn of a glossy product, Cycles, gradient
+  panels. Does not fit: Exploded view and fast cuts: they cheapen it.
+- **Playful social post**: fits: Short camera orbit, bright flat light, EEVEE.
+  Does not fit: Moody macro: too slow for a feed.
+- **Explainer**: fits: Exploded view, layer by layer. Does not fit: Plain
+  turntable: hides how it works.
+- **Food or drink**: fits: Macro on texture, warm key, pour (liquids file).
+  Does not fit: Chrome-style panels: wrong mood.
+- **Tech**: fits: Exploded view plus hard rim light. Does not fit: Soft
+  catalogue light: loses edge.
 
 ## 1. The seamless turntable
 
 - **Rule**: key the turn at frame 1 and frame N+1, linear, and render
   frames 1 to N only. Frame N+1 would repeat frame 1, so the loop
   hitches by one frame [judgment].
-- **Default**: 360 degrees, 240 frames at 24 fps (10 s), 1080 x 1080
+- **Starting point**: 360 degrees, 240 frames at 24 fps (10 s), 1080 x 1080
   or 1080 x 1920. One full turn in 10 s reads as "slow and premium";
   under 6 s reads as a toy [judgment].
 - **Depart**: a half turn (180 degrees) with an ease at both ends when
@@ -37,7 +53,7 @@ Each method is: rule, default, when to depart, trap.
   lights, so highlights slide across it as on a physical turntable.
   Matte product or a hero "camera move": orbit the camera; shadows
   and highlights stay fixed [judgment].
-- **Default**: product turns. The lights, backdrop and camera stay.
+- **Starting point**: product turns. The lights, backdrop and camera stay.
 - **Trap**: a turned product with an HDRI that is also parented to
   nothing is fine; an HDRI rotated with the product freezes the
   reflections and the metal looks painted on.
@@ -48,11 +64,11 @@ The size of the source decides the softness: big and close is soft,
 small and far is hard [S817].
 
 - **Key**: a large area light about 45 degrees to the side and a
-  little above. Default size: at least the product's height.
+  little above. Starting size: at least the product's height.
   Hard shadows (tech, sport): make it smaller or move it back
   [S817].
 - **Fill**: weaker area light opposite, one stop under the key as a
-  default (1:2). A catalogue look keeps modelling in the shadow side
+  starting ratio (1:2). A catalogue look keeps modelling in the shadow side
   [S817]; a dramatic look drops the fill to nothing [judgment].
 - **Rim**: a strip from behind to separate from the backdrop; it
   reads stronger on dark [S817].
@@ -68,7 +84,7 @@ small and far is hard [S817].
   rendering a reflection test frame. [judgment]
 - **Sweep or shadow catcher**: a curved plane that meets the floor
   with no seam, or a gradient world plus a shadow-catcher floor;
-  both work in Cycles and EEVEE [S817]. Default: the sweep, when the
+  both work in Cycles and EEVEE [S817]. Starting point: the sweep, when the
   brand colour must match, because the colour is then in the scene.
 - **Trap**: a white backdrop lit hard goes grey. Light the backdrop
   separately and expose to the brand white, then check it in the
@@ -79,7 +95,7 @@ small and far is hard [S817].
 - **Rule**: transmission bounces 12 or more for a bottle with liquid;
   lower for a plain jar. Total bounces at least the transmission
   count [S809].
-- **Caustics**: path tracing finds them badly [S811]. Default: turn
+- **Caustics**: path tracing finds them badly [S811]. Starting point: turn
   reflective and refractive caustics off; the studio panels give the
   highlights instead [S809][S818]. Depart: a hero frame where a
   caustic on the backdrop sells the glass; then render that shot at
@@ -102,7 +118,7 @@ small and far is hard [S817].
   parts travel together; the part that should stay is the anchor
   [S820]. An explode that pushes every part straight out from the
   centre sends inner parts through outer ones [S820].
-- **Default**: a layer step of 0.15 to 0.25 of the product's longest
+- **Starting point**: a layer step of 0.15 to 0.25 of the product's longest
   side between layers, ease out on the way apart, hold 1 s, ease back.
   Stagger layers by 4 to 6 frames. [judgment]
 - **Use**: `BuruCebe/auto-explode` (MIT) or the script method below;
@@ -123,7 +139,7 @@ small and far is hard [S817].
   metres (a 4 cm capsule is 0.04); turn depth of field on with the
   f-stop at 2.8 to 5.6 for a shallow macro [judgment]; set the focus
   distance by an empty on the focus feature, not by number.
-- **Default**: f/4, a 50 to 100 mm lens, focus on the first sharp
+- **Starting point**: f/4, a 50 to 100 mm lens, focus on the first sharp
   edge. At a shallow stop only the focus plane is sharp; two or
   three hero macros of 1.5 to 2 s each, as in the product playbook.
 - **Depart**: for a long, sharp surface, focus-stack two renders in
@@ -157,7 +173,7 @@ small and far is hard [S817].
 
 ## 8. Choosing: what fits, what does not (4gx)
 
-Defaults above are starting values, not choices. State why the chosen
+Starting points above are not choices. State why the chosen
 one fits this brief and why the near alternatives do not.
 - **Turn the product**: fits glossy or metal products and "premium
   and slow". Not for matte products or a brand that wants a camera

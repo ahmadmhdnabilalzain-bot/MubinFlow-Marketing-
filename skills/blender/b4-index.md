@@ -4,7 +4,7 @@ Verified: 2026-12-13.
 
 Read for: the way in to everything added by unit B4 (4gs, 4gt, 4gu).
 Mastery bar: no human does it better; so each method has a rule, a
-default, when to depart and the trap, and each states render cost and
+starting point, when to depart and the trap, and each states render cost and
 the FFmpeg finish (`../motion-design/tool-ffmpeg-assembly.md`).
 
 ## Methods

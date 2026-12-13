@@ -9,6 +9,22 @@ models, prompts and routing are in `../generation-specialist/SKILL.md`
 and its `playbooks/composite-or-generate.md`; generated pictures as
 the product are in `playbook-generated.md`.
 
+## Choosing (brief to method)
+
+No method here is a default. Read the brief, pick, then write why it
+fits and why the near alternatives do not (4gx).
+
+- **Luxury launch**: fits: Built product over a generated mood plate. Does not
+  fit: Generated product: fidelity risk.
+- **Playful social post**: fits: Generated plate or 2.5D parallax of a still.
+  Does not fit: Long CG sim: slow for the gain.
+- **Explainer**: fits: Structure passes from Blender to keep geometry exact.
+  Does not fit: Free-form generation: wrong details.
+- **Food or drink**: fits: Real photo composited into a generated scene. Does
+  not fit: Generated food as the product: fidelity.
+- **Tech**: fits: Footage on a screen plane inside the 3D set. Does not fit:
+  Generated screen text: wrong letters.
+
 ## 1. Rule of the ladder: real first
 
 - **Rule**: the product, its label, its colour and its logo are never
@@ -29,7 +45,7 @@ the product are in `playbook-generated.md`.
   it; connect colour through Image Texture to Principled Base Colour,
   set the colour space Non-Color for roughness, normal and height
   (`three-d-materials.md`, `colour-ocio-aces.md`).
-- **Default**: generated image as Base Colour only, hand-set roughness
+- **Starting point**: generated image as Base Colour only, hand-set roughness
   and a bump from luminance; judge at the render size.
 - **Trap**: baked-in light and shadow in a generated "albedo": the
   shadow will not move with your lights. Reject textures with a visible

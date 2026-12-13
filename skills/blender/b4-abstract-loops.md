@@ -10,7 +10,23 @@ scenes. Node-building from a script is in `three-d-geometry-nodes.md`;
 type and logos in `b4-logo-and-type-3d.md`; the daily line in
 `b4-daily-production-line.md`.
 
-Each method: rule, default, depart, trap.
+Each method: rule, starting point, depart, trap.
+
+## Choosing (brief to method)
+
+No method here is a default. Read the brief, pick, then write why it
+fits and why the near alternatives do not (4gx).
+
+- **Luxury launch**: fits: Slow looping noise or a swing, dark palette. Does
+  not fit: Fast kinetic grid: busy.
+- **Playful social post**: fits: Kinetic grid, audio-reactive, bold colour.
+  Does not fit: Slow noise drift: dull.
+- **Explainer**: fits: Simple periodic motion that shows a cycle. Does not
+  fit: Audio-reactive: distracts.
+- **Food or drink**: fits: Soft-body squish or a looping pour. Does not fit:
+  Hard geometric grid: cold.
+- **Tech**: fits: Kinetic grid, metaballs, glow. Does not fit: Organic noise
+  alone: off-brand.
 
 ## 1. What makes a loop seamless
 
@@ -18,7 +34,7 @@ Each method: rule, default, depart, trap.
   with a period that divides the loop length. Frame N+1 would equal
   frame 1, so the loop is N frames and N+1 is never rendered
   [judgment]. A piece that is not periodic gets a seam.
-- **Default**: sines with an integer number of cycles, linear turns
+- **Starting point**: sines with an integer number of cycles, linear turns
   that end at a whole turn (360 degrees, or a multiple), and sawtooth
   phases from `frame / N`.
 - **Gate**: render frame N+1 as a check only and compare it with
@@ -42,7 +58,7 @@ Each method: rule, default, depart, trap.
   F-curve Noise modifier repeat over a range with no jump in
   position or speed, and keeps keyframes untouched [S822]; it is
   GPL-3.0, so run it as a tool (`repos-b4.md`).
-- **Default**: radius 0.5 to 1.5 noise units. A small radius gives a
+- **Starting point**: radius 0.5 to 1.5 noise units. A small radius gives a
   slow, gentle drift; a large one boils.
 - **Trap**: scale the noise by a cheap number such as 2.0 on the
   position, not on the circle, or the loop covers several periods.
@@ -66,7 +82,7 @@ Each method: rule, default, depart, trap.
   frame, `ShaderNodeMath` for sine and smoothstep, `GeometryNodeSetPosition`,
   `GeometryNodeRealizeInstances` only at the end (ids read in
   `three-d-geometry-nodes.md`).
-- **Default**: 40 by 40 instances of a rounded box, a ripple speed of
+- **Starting point**: 40 by 40 instances of a rounded box, a ripple speed of
   two cells a second, period 120 frames; phase delay = distance * 0.1.
 - **Depart**: for a spiral, delay by the angle instead of distance;
   for a checker, delay by parity of index.
@@ -88,7 +104,7 @@ Each method: rule, default, depart, trap.
 
 - Metaball families (lava lamp), a subdivided sphere displaced by a
   looping noise, or a metal ring displaced by a sine: all cheap and
-  satisfying. **Default**: a displaced icosphere with a glossy metal
+  satisfying. **Starting point**: a displaced icosphere with a glossy metal
   material in an HDRI, EEVEE, 240 frames.
 - **Trap**: a high-frequency displacement turns to shimmer in the
   encode. Keep the detail size above 6 px at output size.
@@ -99,7 +115,7 @@ Each method: rule, default, depart, trap.
   value per frame. `audiomorph` reads a song with librosa and
   keyframes geometry displacement, ring scales, atmosphere, camera
   and post effects from the features [S826] (MIT).
-- **Default**: three bands (low, mid, high) and an onset flag, each
+- **Starting point**: three bands (low, mid, high) and an onset flag, each
   smoothed over 3 frames and normalised 0 to 1; key them to node
   inputs through an object's custom properties and drivers.
 - **Beat grid**: frames per beat = fps * 60 / BPM. At 120 BPM and
@@ -150,7 +166,7 @@ Each method: rule, default, depart, trap.
 
 ## 11. Choosing: what fits, what does not (4gx)
 
-Defaults above are starting values. Say why the choice fits and why the
+Starting points above are not choices. Say why the choice fits and why the
 near alternatives do not.
 - **Sine and linear periodic motion**: fits geometric loops that must
   be exact. Not for organic motion; use noise on a circle.
