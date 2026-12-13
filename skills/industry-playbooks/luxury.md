@@ -11,7 +11,7 @@ copywriter and graphic-designer files named `frameworks/sector-luxury.md`.
 - Scale: the Bain-Altagamma study put global luxury spending at about
   EUR 1.44 trillion in 2025, broadly flat, with the Middle East the
   brightest region at 4 to 6 per cent expected growth, helped by Dubai
-  and Abu Dhabi tourism and Saudi demand [S189]. The BCG-Altagamma
+  and Abu Dhabi tourism [S189]. The BCG-Altagamma
   consumer study says Middle East shoppers show the strongest appetite
   to spend among established markets, 6 points above the global average,
   led by watches, jewellery and handbags [S190].
@@ -145,7 +145,7 @@ A two-boutique Dubai jeweller. All figures are assumptions [judgment].
   CRM, one capsule.
 - Medium, AED 60,000 to 150,000: add YouTube, premium out-of-home, a
   creator set, events support.
-- Large: multi-boutique, Gulf-wide, film, a lift study.
+- Large: multi-boutique, several emirates, film, a lift study.
 
 ## The first 90 days
 

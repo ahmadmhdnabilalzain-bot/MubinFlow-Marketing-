@@ -60,14 +60,14 @@ measurement pack, test-statistics.md. A test that
 needs more traffic than the page gets in eight weeks is not a test:
 say so and choose a bigger lever or a proxy.
 
-## UAE and Gulf specifics
+## UAE specifics
 - Gulf Standard Time and AED on every input; VAT 5 per cent stated
   ([UAE](../uae.md)).
 - Demand moves with the calendar: size Ramadan, Eid, summer and sale
   periods separately ([baselines](baselines-seasonality.md)).
 - Arabic and English searches are separate demand pools; size each
-  before merging. Use the gcc-markets pack when a target
-  extends beyond the UAE.
+  before merging. A target beyond the UAE is outside scope: pass it
+  to the account manager.
 - Offline response (radio, outdoor, press) is sized with
   the uae-media-buying pack (measurement.md); AI-search referral
   demand with the ai-search pack (measurement.md).

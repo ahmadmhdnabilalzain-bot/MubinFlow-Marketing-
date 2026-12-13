@@ -44,7 +44,7 @@ Names from general knowledge; check them against the client's signage
 - Sharjah: Sharjah city (الشارقة), Khor Fakkan (خورفكان), Kalba
   (كلباء). Official lists place Dibba in Fujairah; sources disagree,
   so use the client's own address.
-- Ajman: Ajman city (عجمان), Masfout (مصفوت), Manama (المنامة).
+- Ajman: Ajman city (عجمان), Masfout (مصفوت).
 - Ras Al Khaimah: Ras Al Khaimah city (رأس الخيمة), Al Marjan Island
   (جزيرة المرجان).
 - Fujairah: Fujairah city (الفجيرة); Dibba (دبا الفجيرة).

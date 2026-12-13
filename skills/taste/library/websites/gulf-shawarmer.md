@@ -32,7 +32,7 @@
 - Motion: the video shows the hero as a flat grey panel for a moment before
   the film appears, then a plain scroll.
 - Arabic: mirrored, with the same two squares in the same place. The copy
-  is Saudi speech, not formal Arabic: the order button says "order now" as
+  is street speech, not formal Arabic: the order button says "order now" as
   it is said in the street, the heading asks "craving shawarma?" in
   dialect, and customers are addressed by a nickname made from the brand's
   name. One heading plays a visual joke, a word struck through so that

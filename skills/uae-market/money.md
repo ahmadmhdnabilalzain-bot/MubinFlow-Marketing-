@@ -17,8 +17,6 @@ Read when showing prices, VAT or currency.
 - Show prices as "AED 120" in English and "120 درهم" in Arabic
   [judgment]. Use one digit system per asset; Western digits are the
   safer default on most UAE commercial material [unverified].
-- For Gulf-wide price lists, show each country's currency and VAT
-  separately: [neighbouring markets](neighbouring-markets.md).
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.

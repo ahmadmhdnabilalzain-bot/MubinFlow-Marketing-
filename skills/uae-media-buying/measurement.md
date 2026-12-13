@@ -18,9 +18,7 @@ only, and the report says so [judgment].
 - Budget needed, measured across 10 days, summed over all active
   campaigns for the brand: one question, USD 5,000 in a "Country A"
   market; two questions USD 10,000; three questions USD 20,000.
-  Google lists the UAE, Saudi Arabia, Kuwait, Oman and Bahrain in
-  Country A. Qatar is in Country C (USD 15,000 for one question)
-  [S12].
+  Google lists the UAE in Country A [S12].
 - Enhanced lift needs three times the standard budget [S12].
 - Responses needed: lift can be seen near 2,000 responses per metric
   for a high performer, about 4,100 at the minimum budget, and may not

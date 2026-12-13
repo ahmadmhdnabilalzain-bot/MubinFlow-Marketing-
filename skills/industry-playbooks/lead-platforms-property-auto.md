@@ -131,8 +131,8 @@ cent of qualified leads reach a viewing: 0.12 viewings per lead.
 A feed-fed dealer list sits beside hundreds of rivals, so the listing
 is the ad [S115]. Check weekly [judgment]:
 
-1. Every car has price, mileage, year, trim, specification (GCC or
-   imported), colour, and service history stated.
+1. Every car has price, mileage, year, trim, specification (local or
+   imported spec), colour, and service history stated.
 2. At least 15 photos including interior, odometer, tyres and any
    damage; no stock images of a different car.
 3. Sold cars are off the portal within one working day.

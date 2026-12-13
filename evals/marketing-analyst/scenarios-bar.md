@@ -56,10 +56,10 @@ value.
 
 ## Scenario B9: the report that skips the brief's KPIs (Northline)
 
-Client: Northline Foods. The brief lists six KPIs across the UAE and
-Saudi. The draft first-month report gives platform views, clicks and
-one blended return, with a split by platform only. Task: rebuild its
-table and say what is added or marked not known.
+Client: Northline Foods. The brief lists six KPIs across the UAE
+channels and emirates. The draft first-month report gives platform
+views, clicks and one blended return, with a split by platform only.
+Task: rebuild its table and say what is added or marked not known.
 
 ## Scenario B10: "slightly ahead" (Harbour Roast)
 

@@ -21,7 +21,8 @@ Payment set-up, fees, delivery and returns sit in the
 
 - 68% of consumers pay mostly by card or mobile; cash for everyday
   purchases fell to 16% from 25%; mobile payments 21% of transactions
-  (GCC online survey of 1,200 people, 2025, UAE sub-sample not stated)
+  (regional online survey of 1,200 people, 2025, UAE sub-sample not
+  stated)
   [S27].
 - Cash on delivery: reported to be falling but no verified share was
   found [unverified]. Still offer it where the product is high-value or

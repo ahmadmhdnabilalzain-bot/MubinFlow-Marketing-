@@ -256,13 +256,13 @@ Built: 2 rows. Partly built: 11. Not built: 0. Rows: 13.
   tests pass, 1 skipped); no payment was taken on a live account; no
   tool writes the chase wording; the day-15 link to AM07 is by hand.
 
-### AM12. The Gulf campaign calendar with the client
+### AM12. The UAE campaign calendar with the client
 
 - Mastery: plans the year around Ramadan, Eid, National Day, White
   Friday and the shopping festivals, and tells the client what to
   move and why.
 - Proof task: check a three-month plan across Ramadan and Eid for the
-  UAE and Saudi Arabia and write the note of what moves.
+  UAE and write the note of what moves.
 - Measured by: engine gulf-calendar tests (check, dates, ramadan,
   work).
 - Pass line: all named tests pass, and: a post on a wrong day or in a

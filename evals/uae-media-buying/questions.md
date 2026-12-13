@@ -235,10 +235,10 @@ three USD 20,000.
 File: measurement.md
 
 ### Q33
-Which country group is Qatar in for Brand Lift budgets, and what is its one-
-question minimum?
+Which country group is the UAE in for Brand Lift budgets, and what is its
+one-question minimum?
 
-Expected: Country C: USD 15,000.
+Expected: Country A: USD 5,000.
 File: measurement.md
 
 ### Q34

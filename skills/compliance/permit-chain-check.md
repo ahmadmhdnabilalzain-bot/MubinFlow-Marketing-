@@ -36,8 +36,8 @@ the sheet with the licence record (see
      personal account, or under-18 educational, sport, cultural or
      awareness activity [S4]. Employees and brand accounts: stop and
      ask the client in writing.
-   - Reaching Saudi, Kuwaiti or Omani audiences: the licence for that
-     market, from [gulf-markets.md](gulf-markets.md).
+   - Audience outside the UAE: outside scope; stop and pass it to the
+     account manager.
    - Where it is recorded: the creator contract schedule.
 4. Site owner (outdoor and screens)
    - Permit holder, permit number, expiry and issuing body, from

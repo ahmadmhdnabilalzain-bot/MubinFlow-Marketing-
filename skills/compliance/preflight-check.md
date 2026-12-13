@@ -26,8 +26,9 @@ not become a note for later.
   finance, real estate, education, food, gaming, tobacco)? Done when
   the authority and the licence evidence are on file, or the answer
   is "none, general trade".
-- Who is the audience: UAE residents, GCC, or global? Done when the
-  target countries are listed, since other laws may attach.
+- Who is the audience: UAE residents or someone outside the UAE? Done
+  when the audience is stated; an audience outside the UAE is outside
+  scope and goes to the account manager.
 
 ## Gate 2: category
 

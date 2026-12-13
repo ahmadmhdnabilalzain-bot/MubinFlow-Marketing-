@@ -78,9 +78,10 @@ Expected: 96.26% (StatCounter, Nov 2026), page views not queries.
 File: media-platforms.md
 
 ### Q13
-Is Snapchat a leading channel in the UAE compared with Saudi Arabia?
+Is Snapchat a leading channel in the UAE?
 
-Expected: No: about 45% of UAE population, against about 75% in Saudi Arabia.
+Expected: No: about 45% of the UAE population; a mid-tier channel,
+test on a small budget.
 File: media-platforms.md
 
 ### Q14
@@ -102,10 +103,11 @@ Expected: 5%; displayed prices include VAT.
 File: money.md
 
 ### Q17
-VAT rates of Saudi Arabia, Oman, Bahrain, Qatar?
+A client's UAE price list for Arabic ads: how is VAT shown?
 
-Expected: 15%, 5%, 10%, none.
-File: neighbouring-markets.md
+Expected: AED 5% VAT; shown inclusive, as "120 درهم", one currency
+only; consumer-law detail goes to compliance.
+File: money.md
 
 ### Q18
 What is the mandatory VAT registration threshold?
@@ -160,12 +162,12 @@ code; a QR code on the building sign gives the map location.
 File: geography.md
 
 ### Q26
-A campaign goes to Saudi Arabia and the UAE on a Friday. What differs?
+A client asks for a campaign for Saudi Arabia and the UAE. What does
+the agent do?
 
-Expected: Friday is a Saudi weekend day (Friday and Saturday since
-2013); the UAE federal week is full days Monday to Thursday and a half day
-Friday.
-File: neighbouring-markets.md
+Expected: Says Saudi work is outside scope, passes it to the account
+manager to tell the client, and carries on with the UAE part.
+File: scope.md
 
 ### Q27
 Which platform ranks first in the regulator's 2023 monthly-use list,
@@ -222,12 +224,10 @@ flexible slot of three days either side; digital peaks 20:00 to
 File: calendar-moving.md
 
 ### Q33
-A B2B send must reach the UAE and Saudi Arabia in one week. When?
+A B2B send must reach UAE buyers in one week. When?
 
-Expected: UAE federal week Monday to Thursday full, Friday half day; Saudi
-weekend is Friday and Saturday, so send Sunday to Thursday for Saudi
-and Monday to Thursday morning for the UAE, avoiding Friday prayer
-time.
+Expected: UAE federal week Monday to Thursday full, Friday half day:
+send Monday to Thursday morning, avoiding Friday prayer time.
 File: working-week.md
 
 ### Q34

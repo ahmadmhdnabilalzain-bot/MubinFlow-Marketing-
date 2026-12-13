@@ -70,8 +70,7 @@ provider that scrapes it. Say so in every deliverable.
 1. Resolve the advertiser id first (company search or domain), by
    page id, never by name alone; confirm the page's category and
    Instagram handle with the user or the client's list.
-2. Pull active ads with `country` AE (or the GCC country the client
-   sells to), not ALL; ALL mixes markets.
+2. Pull active ads with `country` AE, not ALL; ALL mixes markets.
 3. Record per ad: library id, first shown, status, placements,
    format, headline or body, call to action, landing domain.
 4. Run length is the only public performance signal: an ad running

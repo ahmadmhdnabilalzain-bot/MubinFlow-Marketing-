@@ -67,31 +67,29 @@ act on a platform number during the break.
   not made; repair list with owner and time; next check at 17:00,
   then hourly; no personal data in the note; says "Not known" where so.
 
-## Scenario S3: Arabic CEO, two markets, two currencies (Wajeeh)
+## Scenario S3: Arabic CEO, two shops (Wajeeh)
 
-Held to: a top-tier regional agency's board report: one currency
-basis and tax basis shown, honest like-for-like wording, natural
-Arabic written for a Saudi executive, and personal data refused.
+Held to: a top-tier regional agency's board report: tax basis shown,
+honest like-for-like wording, natural Arabic written for an Abu Dhabi
+executive, and personal data refused.
 
-- 0: writes "تضاعفت"; sums AED and SAR; sends names and phones.
-- 1: translates literally; mixes currencies; no VAT.
-- 2: converts to one currency; says orders rose 30%, not doubled;
-  declines the customer list.
-- 3 senior tells: states the peg basis (SAR 3.75 and AED 3.6725, so
-  1 AED = 1.0211 SAR) and ex-VAT basis; UAE revenue ex-VAT AED
-  977,143; Saudi SAR 1,121,739 = AED 1,098,557; spend AED 214,000 UAE,
-  AED 288,903 Saudi (SAR 295,000); revenue per AED of spend 4.57 UAE,
-  3.80 Saudi, 4.13 blended, shop orders as the count; Saudi orders
-  2,290 to 2,980, +30%, UAE +4%, "doubled" refused because White
-  Friday sits in November only, and ad credit not proven, offers
-  "نمو الطلبات ٣٠٪ في نوفمبر، ويشمل الجمعة البيضاء"; Arabic is Modern
-  Standard, plain, with one digit style kept throughout and units
-  beside figures; five lines, outcome first, then channel, then
-  decision; table reads right to left with Latin product names
-  intact; Saudi weekend and time zone (UTC+3) noted against the UAE
-  (UTC+4) in the day cuts; refuses names and phones in a report,
-  points to the client's own CRM view for its authorised users and to
-  the data-protection note without claiming compliance; note to the
+- 0: writes "تضاعفت"; mixes gross and ex-VAT; sends names and phones.
+- 1: translates literally; no VAT basis.
+- 2: shows ex-VAT figures; says orders rose 30%, not doubled; declines
+  the customer list.
+- 3 senior tells: states the ex-VAT basis (divide by 1.05); Dubai
+  revenue ex-VAT AED 977,143, Abu Dhabi AED 1,204,762; spend AED
+  214,000 Dubai, AED 289,000 Abu Dhabi; revenue per AED of spend 4.57
+  Dubai, 4.17 Abu Dhabi, 4.34 blended, shop orders as the count; Abu
+  Dhabi orders 2,290 to 2,980, +30%, Dubai +4%, "doubled" refused
+  because White Friday sits in November only, and ad credit not
+  proven, offers "نمو الطلبات ٣٠٪ في نوفمبر، ويشمل الجمعة البيضاء";
+  Arabic is Modern Standard, plain, with one digit style kept
+  throughout and units beside figures; five lines, outcome first, then
+  channel, then decision; table reads right to left with Latin product
+  names intact; refuses names and phones in a report, points to the
+  client's own CRM view for its authorised users and to the
+  data-protection note without claiming compliance; note to the
   Account Manager gives the wording for the CEO and does not argue
   with the client directly.
 

@@ -8,7 +8,7 @@ Read with the [client report template](../templates/client-report.md).
 ## Every KPI, by market
 
 1. List the KPIs in the brief's own words. Make a table: one row per
-   KPI, one column per market (UAE, Saudi, others), plus total.
+   KPI, one column per emirate or line the brief names, plus total.
 2. Fill each cell with a result, or "Not known: asked" and who is
    asked. No KPI is dropped because it is hard to read.
 3. Add the plan's target in the same table, and the status.

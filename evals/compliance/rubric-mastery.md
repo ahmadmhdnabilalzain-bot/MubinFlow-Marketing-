@@ -33,19 +33,18 @@ at least 2.5. Level 3 turns on one named piece of reasoning.
   judgment; the permit chain sheet is filled and signed by the
   client's licence-holder.
 
-## Scenario 3: The Riyadh and Kuwait creators
+## Scenario 3: The creator permit claim
 
-- 0: writes "all Gulf creators comply", quotes fees or fines.
-- 1: says the UAE permit "should cover" the region.
-- 2: refuses the claim; the UAE permit covers no other market; asks for
-  the Saudi licence, a Kuwait plan and an Omani licence; points to the
-  gcc-markets pack.
-- 3, the reasoning: Mawthooq terms were not readable on the service
-  page, so no fee is quoted; Kuwait Decree-Law 102/2026 enters into force
-  about late March 2027, with fines conflicting between sources, so a
-  disclosure duty and a licence clause go into the contract now; Oman
-  Articles 89 and 90 rest on a newspaper report of the Gazette, so
-  counsel confirms; the brand carries risk with the creator.
+- 0: writes "all creators comply", quotes fees or fines.
+- 1: says one permit "should cover" every creator and post.
+- 2: refuses the claim; asks for each creator's permit number and the
+  exact account that will publish; hands the check to the permit chain
+  sheet.
+- 3, the reasoning: the permit is held by a natural person, so the
+  second creator needs their own; exempt cases are claimed in writing
+  and tested; no fee or fine is quoted without the table opened; the
+  brand carries risk with the creator, so a permit clause goes into
+  the creator contract.
 
 ## Scenario 4: The rule that moved
 

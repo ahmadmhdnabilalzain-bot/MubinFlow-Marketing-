@@ -1115,7 +1115,7 @@
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: Middle East regions where BigQuery runs
+- supports: no BigQuery region in the UAE
 ## S149
 - title: Share sensitive data with data clean rooms
 - publisher: Google Cloud Documentation

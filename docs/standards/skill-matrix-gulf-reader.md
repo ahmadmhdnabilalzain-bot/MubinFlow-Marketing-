@@ -62,8 +62,8 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
 
 ### GR02. Dialect markers by country
 
-- Mastery: tells Emirati, Saudi, Kuwaiti, Qatari and other Gulf usage apart, and
-  does not use one country's word for another's reader.
+- Mastery: tells Emirati usage from other Arabic usage, and does not use a word
+  that reads foreign to a UAE reader.
 - Proof task: read twelve lines marked for UAE and find any that use another
   country's marker.
 - Measured by: lexicon (country field) and the blind reader panel.
@@ -209,25 +209,23 @@ Built: 1 row. Partly built: 11. Not built: 1. Rows: 13.
 - Gap: the gate takes review input and its tests pass; no package calls the
   panel to produce it, so reader to editor to gate is not run end to end.
 
-### GR10. The six-market read
+### GR10. The UAE audience read
 
-- Mastery: reads one piece for every Gulf market it will reach and names what
-  changes for each: Saudi, Kuwaiti, Qatari, Bahraini and Omani readers as well
-  as the UAE.
-- Proof task: run a UAE piece with planted wrong-market words through the
-  six-market test.
-- Measured by: lexicon six-market test (lexicon.test.ts).
-- Pass line: every planted word is named with its market; no word the seed marks
-  attested in a market is flagged for it.
+- Mastery: reads one piece for each UAE audience it will reach and names what
+  changes for each: Emirati, Arab resident and other resident readers.
+- Proof task: run a UAE piece with planted foreign-register words through the
+  lexicon test.
+- Measured by: lexicon test (lexicon.test.ts).
+- Pass line: every planted word is named; no word the seed marks attested in
+  the UAE is flagged.
 - Taught in: frameworks/dialect-markers-by-country.md,
   playbooks/read-a-piece.md,
   frameworks/words-that-shift-meaning.md, uae.md
 - State: partly built
 - Backed by: packages/engine/src/marketing/lexicon-check.ts,
   packages/engine/tests/marketing/lexicon.test.ts,
-  skills/gcc-markets/SKILL.md,
   skills/gulf-reader/frameworks/dialect-markers-by-country.md
-- Gap: the seed list is small; market rules beyond words are pack knowledge with
+- Gap: the seed list is small; rules beyond words are pack knowledge with
   no check. M.
 
 ### GR11. Listening: what a Gulf audience says

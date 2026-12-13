@@ -39,7 +39,7 @@ Pattern: `<client>_<market>_<objective>_<channel>_<theme>_<yyyymm>`
 
 - `client`: three to six letters from the client list: `sah`, `dal`,
   `rim`, `thw`.
-- `market`: `uae`, `dxb`, `auh`, `aln`, `shj`, `gcc`, `ksa`.
+- `market`: `uae`, `dxb`, `auh`, `aln`, `shj`.
 - `objective`: `awr` awareness, `trf` traffic, `eng` engagement, `lgn`
   lead generation, `sal` sales, `app` app, `ret` retention.
 - `channel`: `meta`, `goog`, `tt`, `li`, `yt`, `snap`, `x`, `wa`,
