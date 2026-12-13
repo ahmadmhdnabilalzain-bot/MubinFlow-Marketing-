@@ -29,8 +29,9 @@ of a public pull-down in the Gulf [judgment].
   Emirati citizens [S30]. Confirm the current rule on the official
   page before relying on a press summary.
 
-Guidance for marketers, not legal advice; confirm with the regulator
-or counsel before acting.
+Guidance for marketers, not legal advice; the client confirms with
+the regulator or its own counsel before acting. The agency does not
+wait on a person of its own.
 
 ## National symbols
 
@@ -38,7 +39,7 @@ or counsel before acting.
   purposes without permission from the state president [S27].
 - The flag's form and the conditions for printing and using it are set
   by Cabinet resolution [S28]. We did not locate that resolution; ask
-  the client or counsel for it before any flag use.
+  the client, or the client's counsel, for it before any flag use.
 - A trade mark cannot be registered if it contains state symbols,
   flags, badges or imitations of them, or a religious symbol [unverified].
 - Rules: no flag or emblem on product packs, no flag as a texture or
@@ -46,8 +47,8 @@ or counsel before acting.
   no distorted or recoloured flags [judgment]. Use the year's official
   National Day logo only under its issued guidelines; check each year.
 - Images of rulers and leaders: never used without written permission.
-  A request goes to the managing director and the client's counsel
-  before any concept work; until permission is on file, no concept,
+  A request goes to the managing director and, by the client, to its
+  counsel before any concept work; until permission is on file, no concept,
   mock-up or AI image shows a ruler. No official page on commercial
   use was found, so this is the pack's own hard rule [judgment].
 

@@ -12,9 +12,10 @@ rate from this pack; the figures below are invented to show the sum.
 
 ## Map
 
-- Contingency: what it applies to, lines 19-57.
-- A saving that depends on scope, lines 58-84.
-- What to take to the client, lines 85-94.
+- Contingency: what it applies to.
+- A saving that depends on scope.
+- A fixed budget carries its reserve first.
+- What to take to the client.
 
 ## Contingency: apply it to the cost that can still move
 
@@ -30,24 +31,26 @@ base is the lines still open to change, not the whole total
    fee, paid licence, fixed-price item, deposit already taken) and
    **open** (crew days, equipment hire, location, travel, post
    rounds, anything priced by the day or the hour).
-2. Contingency base = the open lines only. Contingency = the
-   percentage x the base. The house percentage is 10 per cent
-   [judgment]; a fixed-price post house with a capped revision count
-   needs less on its lines, a first-time location needs more.
+2. Contingency is a line on the cost sheet, priced from the open lines
+   only: the cost of the likely second attempts (a second post round,
+   a weather day), at most two attempts per component (4k). It is not
+   a percentage [judgment]; the price stays cost sheet x 5, so no
+   percentage padding is added on top.
 3. Never put contingency on itself, on media, or on a line that is
-   itself a reserve. Never let a supplier's line read "10 per cent of
-   total" without the base shown beside it.
-4. Ask for the base in writing: "10 per cent of which lines, in
-   dirhams?" Done when the quote shows base and amount.
+   itself a reserve. Never let a supplier's line read "a percentage of
+   total" without the open lines and the attempts shown beside it.
+4. Ask for the basis in writing: "which open lines, how many
+   attempts, in dirhams?" Done when the quote shows lines and amount.
 5. Hold the contingency as a visible line in your budget. It is
    released on the producer's written note, not spent by default.
 
 Worked case (Bahar Studios, fictional): quote AED 160,000 before
 contingency. Committed: talent buy-out signed 24,000, music licence
-paid 12,000: 36,000. Open: 124,000. Contingency at 10 per cent of the
-open lines = AED 12,400. A supplier who writes 10 per cent of the
-whole total asks for 16,000: AED 3,600 more for risk that has
-already been priced. The total with the correct base: 172,400.
+paid 12,000: 36,000. Open: 124,000. Likely second attempts, from the
+open lines only: one extra post round 4,800 and one weather day
+7,600 = AED 12,400, a cost-sheet line. A supplier who writes 10 per
+cent of the whole total asks for 16,000: AED 3,600 more for risk
+already priced. The total with the right base: 172,400.
 
 When the standard move is wrong: if the talent fee was signed but the
 usage term is still open (a longer run asked for later), that extension is an
@@ -82,19 +85,52 @@ mistake. If the supplier
 confirms in writing that A keeps part of the saving, record the
 sentence.
 
+## A fixed budget carries its reserve first
+
+When the client states a budget it cannot pass, plan from the reserve
+down, not the lines up [judgment].
+
+1. State one VAT basis (all figures with or without VAT) and keep it
+   in every option.
+2. Contingency is a line on the cost sheet: the cost of the likely
+   second attempts, within the 4k limit of two attempts per
+   component. It sits inside cost sheet x 5. No percentage padding on
+   the price.
+3. Commitments plus lines plus contingency must equal the stated
+   basis. Show the sum.
+4. If the headroom after the reserve is negative, the option is cut,
+   not shown as fine. The recommended option shows its reserve and
+   the reason for its size.
+
+Worked case (invented, three options, basis AED 300,000 without VAT):
+A, two films, commitments 70,000, lines 190,000, contingency 40,000
+(two likely second attempts on the grade and one on the music edit):
+300,000, headroom 0, recommended. B, three films, 70,000 + 250,000 +
+40,000 = 360,000: headroom minus 60,000, cut. C, one film,
+70,000 + 110,000 + 20,000 = 200,000: headroom 100,000, shown as
+the safe floor. A keeps a reserve that pays for what is likely to go
+wrong; B is not shown as "close".
+
 ## What to take to the client
 
 1. The re-quoted total, its date and the supplier's reference.
-2. The contingency line with its base shown.
+2. The contingency line with its basis shown.
 3. Two scopes and what each loses
    ([production budgets](production-budgets.md)), with any saving
-   marked "conditional on scope".
+   marked "conditional on scope". When the budget falls, rank the
+   cuts: [cutting a budget](production-budgets.md).
 4. The open items: usage rights, buy-outs, the supplier's cancel
-   terms ([rights](../playbooks/rights-clearance.md)).
+   terms ([rights](../playbooks/rights-clearance.md)). Rights are
+   priced for UAE use only; other territories are "not priced, passed
+   to the account manager"
+   ([scope](scope-and-automated-review.md)).
 
 ## Failure modes
 
 - Contingency on committed lines. Detect: base equals the total.
+- Contingency as a percentage of the price. Detect: a "10 per cent"
+  with no open lines or attempts beside it.
+- A fixed-budget option with no reserve. Detect: lines equal the basis.
 - A discount carried over when the condition has gone. Detect: the
   revised total is below the supplier's own single-film price.
 - Contingency spent as a rounding. Detect: no producer's note.

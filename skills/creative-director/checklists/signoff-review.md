@@ -50,6 +50,11 @@ pass" is a decline.
   before the calendar is signed; the social media manager reviews each
   design for the platform.
 
+- [ ] Where maker and signer must differ and no second person exists,
+  the review-decision logs an automated check (tool, date, result) as
+  the second signature
+  ([scope](../frameworks/scope-and-automated-review.md), section 2).
+
 ## Should pass
 
 - [ ] Hierarchy holds at thumbnail size.

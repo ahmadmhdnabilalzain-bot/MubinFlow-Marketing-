@@ -17,8 +17,11 @@ make.
 
 1. **Read the strategy for the one thing.** Find the objective, the
    audience and the pillar this brief serves, and the client's business
-   owner and the person who approves. Done when you can write them in
-   three lines without quoting, with both names and roles.
+   owner and the person who approves. Audience insights and mandatories
+   are UAE audiences; a foreign one is declined and passed on
+   ([scope](../frameworks/scope-and-automated-review.md)). Done when
+   you can write them in three lines without quoting, with both names
+   and roles.
 2. **Check the calendar and constraints.** Dates, Ramadan or National
    Day overlap, regulated claims, approvals, budget. Done when each
    constraint is listed with its source.
@@ -66,16 +69,25 @@ make.
    [compliance](../../compliance/SKILL.md)). Done when the copywriter's
    claims log can start from this table, not from nothing.
 12. **Set the mandatories and the no-gos.** Logo, legal lines,
-   disclaimers, banned words, banned imagery. Done when every line
-   traces to a rule or a client instruction.
+   disclaimers, banned words, banned imagery. Audience insights and
+   mandatories are UAE audiences; a foreign one is declined and passed
+   on. Done when every line traces to a rule or a client instruction.
 13. **Define success.** The metric and target from the strategy. Done
    when the metric belongs to the objective, not to the asset
    (clicks do not equal consultation bookings).
 14. **Add references.** Three on-brief, two anti-references, analysed
    by [reference analysis](../frameworks/reference-analysis.md). Done
    when each has a one-line reason and the principle taken.
-15. **Run the pre-handoff list** and send to the makers
-   ([pre-handoff](../checklists/pre-handoff.md)).
+15. **Count the words.** Count every word from the title to the end
+   of the English part (title, author line, headers, lists of held
+   items); write the count and the limit in the last line; trim until
+   the count is under the limit. A limit is a property of the page the
+   reader gets, not of the body you chose to count. Worked case
+   (invented): limit 400 words; body 372, title and author line 14,
+   held-items list 31: 417, so trim 18 and write "389 of 400".
+16. **Run the pre-handoff list** ([pre-handoff](
+   ../checklists/pre-handoff.md)), then run the machine Arabic check
+   on every line of Arabic you wrote, and send to the makers.
 
 ## Decision points
 
@@ -107,6 +119,9 @@ the audience and the next action after reading the brief once.
 - Makers return generic work. Detect: references missing or vague.
 - A message with no proof. Detect: the proof column says "client".
 - Duration left open. Detect: the editor asks "how long?" in round 1.
+- A word count that leaves out the title, the author line or a list.
+  Detect: the count and the limit are not in the last line.
+- A foreign audience briefed. Detect: a non-UAE country in an insight.
 
 ## Effort
 

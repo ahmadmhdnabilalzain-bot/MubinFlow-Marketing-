@@ -29,11 +29,11 @@ request craft; a tool the app gives the agent is listed in `tools.md`).
 - **Google (Gemini family):** picture and video generation and
   editing, and models that watch and listen to a finished film. Use
   the watching model to check a cut for Arabic text errors and sound
-  faults when a person cannot view it.
+  faults when the film is long.
 - **ElevenLabs:** voice, music and sound effects, with Arabic and Gulf
   delivery and pronunciation controls. Brief the voice by dialect and
-  give a pronunciation list; the Arabic editor listens before you
-  sign.
+  give a pronunciation list; the voice is transcribed and judged by
+  the Gemini reader against the script (4cx); no one listens.
 - The one-line rule: label, licence and record each (tool, version,
   date, prompt, edits, signer) before the client sees it.
 
@@ -139,6 +139,39 @@ Rules that follow:
 - Keep content credentials on and log tool, version, date, prompt,
   seed, edits, signer.
 
+## A rework policy
+
+A cap on attempts is a decision only when money stands behind it
+[judgment]. Before the first generation, write:
+
+1. **Reserve share for rework,** as a cost-sheet line
+   ([quotes](production-quotes.md)); never a percentage on the price.
+2. **Attempt cap:** at most two attempts per component (4k). If the
+   team's own success rate implies more than two expected attempts,
+   the job is not ready: do not start it.
+3. **What changes after the cap:** the method, not the same prompt:
+   a composite, a real plate, a hand-set element.
+4. **Classes of hard shots,** from the team's data (below).
+5. **Who approves each gate,** by role, and the best tool at each
+   attempt (tool named, with the reason).
+
+### Class a shot from the team's own data
+
+Class a shot from the team's own data, never from how hard it looks.
+A shot without data is "unclassified": it takes the default class and
+a question to the team ("how many attempts did the last shot of this
+kind take?"). Check the total against the budget before you report
+the plan. If it does not fit, say what to cut and why, not which shot
+to quietly drop ([cutting a budget](production-budgets.md)).
+
+Worked case (invented): ten shots, the team's log covers seven.
+Seven are classed: five easy at 1.2 attempts, two hard at 2. Three
+have no log: unclassified, default class "hard", one question sent.
+Cost per attempt AED 900; attempts 5 x 1.2 + 2 x 2 + 3 x 2 = 16 ->
+AED 14,400 against a reserve of AED 12,000: it does not fit. Report
+the 2,400 gap, name the cut (the three unclassified shots to one
+real plate, cheaper and lower risk), and do not drop any shot unsaid.
+
 ## Directing AI video
 
 - Storyboard first; generate shot by shot, 3 to 8 seconds each.
@@ -160,3 +193,5 @@ Rules that follow:
 - Uniform "AI sheen". Detect: all images share plastic skin and
   perfect symmetry; add real photography.
 - Log missing at the claim. Detect: no prompt record on file.
+- Hard and easy by impression. Detect: a class with no log behind it.
+- A cap with no reserve. Detect: attempts planned, no AED line.
