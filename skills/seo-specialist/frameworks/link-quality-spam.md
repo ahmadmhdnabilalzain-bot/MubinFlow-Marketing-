@@ -1,6 +1,9 @@
 # Framework: link quality and the spam policies
 
-Verified: 2026-12-06.
+Verified: 2026-12-13.
+
+Map: for a paid listing or sponsored post, read from "Paid listings and
+sponsored posts"; for the policy list, read from the top.
 
 Use when: judging a link, an outreach tactic, a vendor offer, or a
 backlink profile. This is also the filter for every tactic in the
@@ -34,6 +37,38 @@ Never recommend a tactic on this list. Link-related and adjacent items:
   links; `nofollow` otherwise; values can be combined. [S27]
 - Mark every link that came from a free product, a sponsored post or an
   affiliate arrangement.
+
+## Paid listings and sponsored posts: what each side risks
+
+Use when a directory, blogger or publisher offers a paid listing or
+post with a link, or when the client sells such placements itself.
+
+- The attribute: `rel="sponsored"` for advertisements and paid
+  placements; `nofollow` is still acceptable; `ugc` for user content
+  [S27]. Tagged links are generally not followed, though the linked
+  page can still be found other ways [S27].
+- The buyer: buying a link for ranking is link spam, whether paid in
+  money, goods or free products [S26]. A paid link that passes ranking
+  signals is the violation; a tagged one bought for visitors is not.
+  Judge the listing on referrals and brand value, not rank.
+- The seller (a directory, blog or news site that sells listings or
+  posts): Google asks sites that take part in affiliate programmes to
+  qualify those links, and when it finds sites failing to do so, it may
+  issue manual actions, and algorithmic actions may follow [S4102].
+  The same post warns about low-quality sponsored and guest posts made
+  mainly to gain links [S4102]. So the seller risks its own search
+  visibility, not the buyer's alone. A client that sells listings must
+  tag every paid link `sponsored` by default, in the template, not by
+  hand.
+- A deal sheet for a client who buys: the listing carries `sponsored`;
+  anchor text is the brand name; the page is useful to readers; the
+  price is for the audience, not the link. If the seller will not tag,
+  decline.
+- A deal sheet for a client who sells: a labelled "sponsored" page,
+  the attribute set in the template, no promise of ranking in the
+  contract, a record of what was tagged.
+- Nothing here guarantees an outcome: Google decides actions case by
+  case.
 
 ## Judging a link you want
 
