@@ -1,0 +1,108 @@
+# Playbook: destruction and explosion film, brief to FFmpeg
+
+Verified: 2026-12-13 (Blender 5.3.1; bakes run in the official binary).
+
+Read for: walls, glass, towers and props breaking; fire, smoke and
+blasts; demolition explainers, fire-safety films, game trailers and
+action teasers made from invented props.
+
+## Trigger and inputs
+
+Trigger: a brief where something breaks, burns or explodes. Inputs:
+the brief; the object and its material (concrete, glass, wood);
+platform and length; budget in AED; compliance and safety notes
+([compliance](../../../compliance/SKILL.md)).
+
+## Steps
+
+1. Beat sheet in seconds: build, trigger, break, aftermath. A break
+   lasts 1 to 3 s; the aftermath 2 to 4 s. Done when the beat frames
+   are fixed.
+2. Previz with proxies: boxes and a plane in the rigid body world,
+   EEVEE, 10 frames of smoke. Done when timing reads.
+3. Fracture the hero model ([destruction.md](destruction.md)): piece count
+   30 to 80; apply scale; mass from density; glue as breakable
+   constraints. Done when frame 1 is still and stable.
+4. Gas: a 10-frame bake test in the full Blender binary
+   ([fire-smoke-explosions.md](fire-smoke-explosions.md)). Done when
+   the test cache has files and `has_cache_baked_data` is true.
+5. Time and price ([sim-caches-and-cost.md](sim-caches-and-cost.md)); get
+   the budget approved. Done when bake and render cost fit.
+6. Bake rigid bodies and gas; add the secondary layers (dust, sparks,
+   flash light, shake delayed by distance). Done when each layer plays
+   without pop at the cuts.
+7. Render the layers: Cycles, EXR, separate view layers for fire
+   and dust if the grade needs them. Done when frame counts match.
+8. Composite glow, dust and grade; FFmpeg finish (below).
+9. Gate and hand over.
+
+## Decision points
+
+- Pre-fracture and glue (art-directed) versus free collapse: default
+  art-directed [S619].
+- Resolution: size the cell, 2 to 5 cm for hero fire, 10 to 20 cm for
+  distant plumes; bake noise only on approved motion.
+- Scale: slow big events (Froude rule) [S627].
+- Engine: Cycles for the volumes in hero shots; EEVEE for debris and
+  distant smoke.
+- Sound: a blast reaches the viewer after the picture (delay
+  about 7 frames per 100 m at 24 fps).
+
+## FFmpeg finish
+
+```
+ffmpeg -framerate 25 -i frames/%04d.exr -vf "format=yuv420p" \
+  -c:v libx264 -crf 17 -preset slow -movflags +faststart out.mp4
+```
+EXR input needs the right colour step first: render the view transform
+in Blender (AgX or ACES, colour-ocio-aces.md) so the file is already
+display-referred, or the highlights clip. Speed ramp for the break:
+[speed-cues-and-camera.md](speed-cues-and-camera.md). Glow:
+`gblur` plus a screen blend, or the compositor.
+
+## Quality gate
+
+- Frame 1 stable; no jitter or tunnelling; cache saved.
+- The break lands on the beat frame.
+- Dust covers the break's first frames.
+- Fire core is not clipped flat; the shadows hold colour.
+- No real building, brand, person or live-event footage; safety:
+  the film must not teach how to make a real device. Guidance for
+  marketers, not legal advice; confirm with the compliance pack.
+- Cost note: bake time, render time, disk.
+
+## Output
+
+MP4, EXR sequence, .blend, cache folder, scripts, job note.
+
+## Failure modes
+
+Pieces explode at frame 1 (overlap); toy-like speed (no scale slowing);
+bake from the pip module fails
+([fire-smoke-explosions.md](fire-smoke-explosions.md));
+cache not saved; fire flat orange (no highlight roll-off).
+
+## Effort
+
+A 12 s film: 2 to 3 days of agent work; bake and render 4 to 10 hours
+of machine time. [judgment]
+
+## Worked example (invented client)
+
+Khalij Demolition and Recycling, a fictional Ras Al Khaimah contractor.
+Brief: a 12 s vertical film, 1080 x 1920, 25 fps, for LinkedIn and
+Instagram: a mechanical demolition of an invented concrete block with
+a controlled dust cloud, then a tidy site and the logo.
+- Beats: 0 to 3 s build (slow dolly), 3 to 5 s the arm strikes, 5 to 8 s
+  wall breaks and dust, 8 to 12 s settled site, logo.
+- Fracture: 60 pieces, concrete mass from 2,400 kg per cubic metre,
+  friction 0.8, glue threshold raised until 40 per cent of links break
+  on the strike; a gas dust domain 20 m wide at 10 cm cells, 5 s.
+- Cost (example numbers): rigid body bake 3 s; dust bake 6.7 s a frame
+  at 128 divisions, 125 frames = 14 min; Cycles 18 s a frame, 300
+  frames = 1.5 h; total about 1.8 h, USD 2.0, plus 20% = USD 2.4, about
+  AED 9. [judgment]
+- Arabic line: "نهدم بأمان. نبني من جديد." (We demolish safely. We build
+  anew.) set in the edit, not in Blender.
+- Gate: no real site, plate or worker; "dramatised" note; sound with
+  a delayed thud.

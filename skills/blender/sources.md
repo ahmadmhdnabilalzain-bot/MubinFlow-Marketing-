@@ -531,6 +531,610 @@
 - tier: P
 - supports: Python bindings used to list EXR parts
 
+## S401
+- title: Sky Texture Node
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/sky.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: sky models (Multiple Scattering most accurate, others legacy);
+  sun, air, aerosols, ozone, altitude inputs; very bright by default, lower
+  exposure
+
+## S402
+- title: Cycles Sampling
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: adaptive sampling and noise threshold; denoiser choices and
+  passes; light tree and what it does not account for
+
+## S403
+- title: Cycles Performance
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/performance.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: tile size, texture cache and maketx, spatial splits, compact BVH,
+  BVH time steps, persistent data
+
+## S404
+- title: Cycles Light Paths
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: bounce limits; transparency; clamping direct and indirect light
+  against fireflies
+
+## S405
+- title: Cycles Volumes
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/volumes.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: null-scattering default, biased ray marching, step rate and max
+  steps
+
+## S406
+- title: Instances (geometry nodes)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: instances share geometry; nested instancing to eight levels;
+  realize cost; per-unique-geometry processing; id and motion blur
+
+## S408
+- title: Cycles Object Settings
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/object_settings/object_data.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ray visibility inherited by instances and cheaper than shader
+  tricks; light linking and shadow blockers
+
+## S409
+- title: Cycles GPU Rendering
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: out of memory on the GPU; smaller textures as the first remedy
+
+## S411
+- title: Distribute Points on Faces Node
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/point/distribute_points_on_faces.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: random and Poisson Disk modes; density per square metre; stable
+  id; Distance Min cap
+
+## S412
+- title: Cameras
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cameras.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: focal length and field of view; lens shift; depth of field and
+  f-stop; clip start and end
+
+## S413
+- title: OpenStreetMap copyright and licence
+- publisher: OpenStreetMap Foundation
+- url: https://www.openstreetmap.org/copyright
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Open Database Licence; credit and licence statement; share-alike
+  for derived databases
+
+## S414
+- title: Simple 3D Buildings
+- publisher: OpenStreetMap Wiki
+- url: https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: building and building:part tagging; height, min_height,
+  building:levels and roof:shape values
+
+## S416
+- title: Overpass API
+- publisher: OpenStreetMap Wiki
+- url: https://wiki.openstreetmap.org/wiki/Overpass_API
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: public instances for small projects can overload; regional dumps
+  and own server
+
+## S417
+- title: Poly Haven licence
+- publisher: Poly Haven
+- url: https://polyhaven.com/license
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: all assets CC0, commercial use allowed
+
+## S418
+- title: BlenderGIS README and LICENSE
+- publisher: domlysz on GitHub
+- url: https://raw.githubusercontent.com/domlysz/BlenderGIS/HEAD/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GPL-3.0 licence file; shapefile, GeoTIFF, OSM XML import; web OSM
+  and SRTM; OpenTopography key
+
+## S419
+- title: Blosm README
+- publisher: vvoovv on GitHub
+- url: https://raw.githubusercontent.com/vvoovv/blosm/HEAD/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: free base and paid Pro versions; GPL source for buyers; Google 3D
+  cities import; no LICENSE file in the repository
+
+## S420
+- title: OpenScatter README and LICENSE
+- publisher: GitMay3D on GitHub
+- url: https://raw.githubusercontent.com/GitMay3D/OpenScatter/HEAD/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GPL-3.0 licence file; no longer in development
+
+## S421
+- title: Procedural Building Grammar README and LICENSE
+- publisher: p-schulz on GitHub
+- url: https://raw.githubusercontent.com/p-schulz/osm_building_grammar/HEAD/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Apache-2.0 licence file; rule-based buildings from footprints and
+  OSM tags; Python presets
+
+## S422
+- title: Building Tools README and LICENSE
+- publisher: ranjian0 on GitHub
+- url: https://raw.githubusercontent.com/ranjian0/building_tools/HEAD/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence file; interactive building add-on; version 1.0.13,
+  Blender 4.0 compatible
+
+## S423
+- title: Procedural Building Shell Generator README and LICENSE
+- publisher: outerreaches on GitHub
+- url: https://raw.githubusercontent.com/outerreaches/blender-building-generator/HEAD/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GPL-3.0 licence file; district styles and street network; Blender
+  4.5 or later, tested on 5.1; pure Python core
+
+## S424
+- title: Blender Procedural Buildings README and LICENSE
+- publisher: wsparcie on GitHub
+- url: https://raw.githubusercontent.com/wsparcie/procedural_buildings/HEAD/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence file; geometry nodes building presets; alpha; Blender
+  3.6
+
+## S425
+- title: ambientCG
+- publisher: ambientCG
+- url: https://ambientcg.com/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: all assets CC0, free for commercial use without attribution
+
+## S426
+- title: Raycast Node
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/sample/raycast.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: casts rays at target geometry and returns hit position and
+  distance
+
+## S427
+- title: GitHub repository search listings
+- publisher: GitHub
+- url: https://docs.github.com/en/rest/search/search#search-repositories
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: last-push dates and star counts of the repositories named in
+  repos-and-add-ons.md, read 2026-12-13 through the search API; empty results
+  for sky and atmosphere add-on queries
+
+## S428
+- title: Principled BSDF
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: transmission, thin wall for window sheets, coat layer, sheen for
+  dust, emission strength
+
+## S429
+- title: Object Info and Attribute nodes
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/input/object_info.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: per-instance Random value for material shading only; Attribute
+  node instancer type reads geometry nodes instance attributes
+
+## S430
+- title: Licence files of further repositories
+- publisher: GitHub raw files
+- url: https://raw.githubusercontent.com/nortikin/sverchok/HEAD/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: LICENSE read: Sverchok GPL-3.0, Advanced-Procedural-Building-
+  Generator MIT, blender-skill MIT, blender-headless-render-pipelines MIT; no
+  LICENSE file (HTTP 404) for BuildingNodes and cyber-city-generator
+
+## S431
+- title: Procedural fantasy city creation using Geometry Nodes
+- publisher: Blender Conference 2022 (talk page)
+- url: https://conference.blender.org/2022/presentations/1385/
+- published: 2022-10-29
+- retrieved: 2026-12-13
+- tier: P
+- supports: a practitioner's order of work for a procedural city: layout and
+  terrain first, buildings grown from the ground up, props, procedural
+  shading
+
+## S600
+- title: Fluid domain: settings, gas, fire and liquid
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/settings.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: resolution divisions, time scale, CFL, adaptive steps, buoyancy
+
+## S601
+- title: Fluid domain: cache
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/cache.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: cache types, OpenVDB and Uni, compression, precision, resumable
+
+## S602
+- title: Fluid flow objects
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/flow.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: flow types and behaviour, fuel, density, temperature
+
+## S603
+- title: Fluid domain: noise
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/gas/noise.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: wavelet noise, upres factor, strength, scale, time
+
+## S604
+- title: Fluid domain: adaptive domain
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/fluid/type/domain/gas/adaptive_domain.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: adaptive domain margin, threshold, add resolution
+
+## S605
+- title: Rigid body: introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/rigid_body/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: active and passive bodies, animated option, transform overriding
+
+## S606
+- title: Rigid body: tips
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/rigid_body/tips.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: animated flag, stability, steps, iterations, small objects
+
+## S607
+- title: Rigid body world
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/rigid_body/world.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: speed, split impulse, substeps, solver iterations, cache and bake
+
+## S608
+- title: Rigid body constraints: introduction
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/physics/rigid_body/constraints/introduction.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: constraint anchors, connect, breakable threshold, disable collisions
+
+## S609
+- title: Motion blur (Render properties)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/motion_blur.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: position, shutter in frames, rolling shutter, shutter curve
+
+## S610
+- title: Principled BSDF
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: coat, thin film, anisotropy, sheen, thin wall, transmission
+
+## S611
+- title: Principled Volume
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/volume_principled.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: density, colour and temperature attributes, blackbody intensity
+
+## S612
+- title: Follow Path constraint
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/animation/constraints/relationship/follow_path.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: offset factor, evaluation time, follow curve, position offsetting
+
+## S613
+- title: Cameras
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cameras.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: depth of field, focus object, f-stop, sensor and lens
+
+## S614
+- title: Blender Extensions: extension list (API v1)
+- publisher: Blender Foundation
+- url: https://extensions.blender.org/api/v1/extensions/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: extension licences, versions and minimum or maximum Blender versions
+
+## S615
+- title: Poly Haven licence
+- publisher: Poly Haven
+- url: https://polyhaven.com/license
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: CC0 for HDRIs, textures and models; commercial use allowed
+
+## S616
+- title: ambientCG licence
+- publisher: ambientCG
+- url: https://ambientcg.com/license
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: CC0 1.0 for assets; commercial use allowed
+
+## S617
+- title: FFmpeg filters documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: setpts, minterpolate modes, tmix, atempo range, framerate, trim
+
+## S618
+- title: Automotive rendering in Blender: car paint, lighting, Cycles
+- publisher: Urna guides
+- url: https://geturna.com/en/guides/automotive-rendering-blender
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: wheel drivers, motion blur and moving lights, vector pass
+
+## S619
+- title: Destruction overview: fracturing objects for simulation
+- publisher: SideFX Houdini documentation
+- url: https://www.sidefx.com/docs/houdini/destruction/overview.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: pre-fracture and glue-constraint workflow, glue strength tuning
+
+## S620
+- title: bpy 5.3.1 wheel: properties read, rigid body timing, bake failure
+- publisher: PyPI, Blender Foundation
+- url: https://pypi.org/project/bpy/5.3.1/
+- published: 2026
+- retrieved: 2026-12-13
+- tier: P
+- supports: defaults, operator and property names, Mantaflow bake failure
+
+## S621
+- title: Blender 5.3.1 official Linux build: Mantaflow bakes timed
+- publisher: Blender Foundation
+- url: https://download.blender.org/release/Blender5.3/
+- published: 2026
+- retrieved: 2026-12-13
+- tier: P
+- supports: bake times and cache sizes, fire and smoke, 64 and 128 divisions
+
+## S622
+- title: Rigacar repository (README and LICENSE)
+- publisher: digicreatures
+- url: https://github.com/digicreatures/rigacar
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: car rig add-on, GPL-3.0, last push 2024-04-18
+
+## S623
+- title: Camera Shakify repository (README)
+- publisher: EatTheFuture
+- url: https://github.com/EatTheFuture/camera_shakify
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: code GPL-3.0, data CC0, Blender 4.4 or later
+
+## S624
+- title: H-Style RBD Nodes repository (README and LICENSE)
+- publisher: excifroge
+- url: https://github.com/excifroge/H-Style-RBD-Nodes
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: geometry-nodes destruction, GPL-3.0-or-later, Blender 5.2
+
+## S625
+- title: Structura repository (README and LICENSE)
+- publisher: bmpq
+- url: https://github.com/bmpq/structura
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: rigid body connection add-on, GPL-3.0
+
+## S626
+- title: sketch3d FX explosions repository (README and LICENSE)
+- publisher: alexderbin
+- url: https://github.com/alexderbin/sketch3d-blender-explosions
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: procedural explosions, MIT, headless Mantaflow OpenVDB
+
+## S627
+- title: BlastFX repository (README and LICENSE)
+- publisher: OpenSimFX
+- url: https://github.com/opensimfx/blastfx
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: explosion stack, Froude scaling, delayed shake, paid add-on
+
+## S628
+- title: Blender FLIP Fluids repository (README)
+- publisher: rlguy
+- url: https://github.com/rlguy/Blender-FLIP-Fluids
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: licences: GPL add-on, MIT engine
+
+## S629
+- title: Jet Fluids add-on repository (LICENSE)
+- publisher: PavelBlend
+- url: https://github.com/PavelBlend/blender-jet-fluids-addon
+- published: 2023
+- retrieved: 2026-12-13
+- tier: X
+- supports: BSD 2-clause, last push December 2023
+
+## S630
+- title: Smashing repository (README)
+- publisher: hanoixan
+- url: https://github.com/hanoixan/Smashing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: rigid body destruction add-on, Blender 2.91, no licence file
+
+## S631
+- title: create-tracked-cameras repository (README and LICENSE)
+- publisher: philipischneider
+- url: https://github.com/philipischneider/create-tracked-cameras
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: camera rig presets, GPL-3.0, Blender 5.0 or later
+
+## S632
+- title: Ragdoll Kitten repository (README and LICENSE)
+- publisher: jelkotron
+- url: https://github.com/jelkotron/ragdoll_kitten
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: armature ragdoll add-on, GPL-3.0
+
+## S633
+- title: VDBLab
+- publisher: BeFX Studios
+- url: https://befxstudios.com/vdblab/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: paid explosion add-on; Blender 4.2 to 5.2; OpenVDB cache
+
+## S634
+- title: Light paths (Render properties)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: bounce limits, clamping, filter glossy, volume bounces
+
+## S635
+- title: Volumes (Render properties)
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/volumes.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: null scattering default, biased ray marching, step rate, max steps
+
 ## S800
 - title: Fluid Domain Settings (liquid, gas, fire)
 - publisher: Blender Manual 5.3
@@ -897,283 +1501,3 @@
 - tier: P
 - supports: HDR images written with 203 nits diffuse white; HDR videos with
   100 nits diffuse white to match most video players and browsers
-
-## S401
-- title: Sky Texture Node
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/sky.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: sky models (Multiple Scattering most accurate, others legacy);
-  sun, air, aerosols, ozone, altitude inputs; very bright by default, lower
-  exposure
-
-## S402
-- title: Cycles Sampling
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: adaptive sampling and noise threshold; denoiser choices and
-  passes; light tree and what it does not account for
-
-## S403
-- title: Cycles Performance
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/performance.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: tile size, texture cache and maketx, spatial splits, compact BVH,
-  BVH time steps, persistent data
-
-## S404
-- title: Cycles Light Paths
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/light_paths.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: bounce limits; transparency; clamping direct and indirect light
-  against fireflies
-
-## S405
-- title: Cycles Volumes
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/volumes.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: null-scattering default, biased ray marching, step rate and max
-  steps
-
-## S406
-- title: Instances (geometry nodes)
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/instances.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: instances share geometry; nested instancing to eight levels;
-  realize cost; per-unique-geometry processing; id and motion blur
-
-## S408
-- title: Cycles Object Settings
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/render/cycles/object_settings/object_data.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: ray visibility inherited by instances and cheaper than shader
-  tricks; light linking and shadow blockers
-
-## S409
-- title: Cycles GPU Rendering
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/render/cycles/gpu_rendering.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: out of memory on the GPU; smaller textures as the first remedy
-
-## S411
-- title: Distribute Points on Faces Node
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/point/distribute_points_on_faces.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: random and Poisson Disk modes; density per square metre; stable
-  id; Distance Min cap
-
-## S412
-- title: Cameras
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/render/cameras.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: focal length and field of view; lens shift; depth of field and
-  f-stop; clip start and end
-
-## S413
-- title: OpenStreetMap copyright and licence
-- publisher: OpenStreetMap Foundation
-- url: https://www.openstreetmap.org/copyright
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: Open Database Licence; credit and licence statement; share-alike
-  for derived databases
-
-## S414
-- title: Simple 3D Buildings
-- publisher: OpenStreetMap Wiki
-- url: https://wiki.openstreetmap.org/wiki/Simple_3D_Buildings
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: building and building:part tagging; height, min_height,
-  building:levels and roof:shape values
-
-## S416
-- title: Overpass API
-- publisher: OpenStreetMap Wiki
-- url: https://wiki.openstreetmap.org/wiki/Overpass_API
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: public instances for small projects can overload; regional dumps
-  and own server
-
-## S417
-- title: Poly Haven licence
-- publisher: Poly Haven
-- url: https://polyhaven.com/license
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: all assets CC0, commercial use allowed
-
-## S418
-- title: BlenderGIS README and LICENSE
-- publisher: domlysz on GitHub
-- url: https://raw.githubusercontent.com/domlysz/BlenderGIS/HEAD/README.md
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: GPL-3.0 licence file; shapefile, GeoTIFF, OSM XML import; web OSM
-  and SRTM; OpenTopography key
-
-## S419
-- title: Blosm README
-- publisher: vvoovv on GitHub
-- url: https://raw.githubusercontent.com/vvoovv/blosm/HEAD/README.md
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: free base and paid Pro versions; GPL source for buyers; Google 3D
-  cities import; no LICENSE file in the repository
-
-## S420
-- title: OpenScatter README and LICENSE
-- publisher: GitMay3D on GitHub
-- url: https://raw.githubusercontent.com/GitMay3D/OpenScatter/HEAD/README.md
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: GPL-3.0 licence file; no longer in development
-
-## S421
-- title: Procedural Building Grammar README and LICENSE
-- publisher: p-schulz on GitHub
-- url: https://raw.githubusercontent.com/p-schulz/osm_building_grammar/HEAD/README.md
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: Apache-2.0 licence file; rule-based buildings from footprints and
-  OSM tags; Python presets
-
-## S422
-- title: Building Tools README and LICENSE
-- publisher: ranjian0 on GitHub
-- url: https://raw.githubusercontent.com/ranjian0/building_tools/HEAD/README.md
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: MIT licence file; interactive building add-on; version 1.0.13,
-  Blender 4.0 compatible
-
-## S423
-- title: Procedural Building Shell Generator README and LICENSE
-- publisher: outerreaches on GitHub
-- url: https://raw.githubusercontent.com/outerreaches/blender-building-generator/HEAD/README.md
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: GPL-3.0 licence file; district styles and street network; Blender
-  4.5 or later, tested on 5.1; pure Python core
-
-## S424
-- title: Blender Procedural Buildings README and LICENSE
-- publisher: wsparcie on GitHub
-- url: https://raw.githubusercontent.com/wsparcie/procedural_buildings/HEAD/README.md
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: MIT licence file; geometry nodes building presets; alpha; Blender
-  3.6
-
-## S425
-- title: ambientCG
-- publisher: ambientCG
-- url: https://ambientcg.com/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: all assets CC0, free for commercial use without attribution
-
-## S426
-- title: Raycast Node
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/geometry/sample/raycast.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: casts rays at target geometry and returns hit position and
-  distance
-
-## S427
-- title: GitHub repository search listings
-- publisher: GitHub
-- url: https://docs.github.com/en/rest/search/search#search-repositories
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: S
-- supports: last-push dates and star counts of the repositories named in
-  repos-and-add-ons.md, read 2026-12-13 through the search API; empty results
-  for sky and atmosphere add-on queries
-
-## S428
-- title: Principled BSDF
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: transmission, thin wall for window sheets, coat layer, sheen for
-  dust, emission strength
-
-## S429
-- title: Object Info and Attribute nodes
-- publisher: Blender Manual 5.3
-- url: https://docs.blender.org/manual/en/latest/render/shader_nodes/input/object_info.html
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: per-instance Random value for material shading only; Attribute
-  node instancer type reads geometry nodes instance attributes
-
-## S430
-- title: Licence files of further repositories
-- publisher: GitHub raw files
-- url: https://raw.githubusercontent.com/nortikin/sverchok/HEAD/LICENSE
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: LICENSE read: Sverchok GPL-3.0, Advanced-Procedural-Building-
-  Generator MIT, blender-skill MIT, blender-headless-render-pipelines MIT; no
-  LICENSE file (HTTP 404) for BuildingNodes and cyber-city-generator
-
-## S431
-- title: Procedural fantasy city creation using Geometry Nodes
-- publisher: Blender Conference 2022 (talk page)
-- url: https://conference.blender.org/2022/presentations/1385/
-- published: 2022-10-29
-- retrieved: 2026-12-13
-- tier: P
-- supports: a practitioner's order of work for a procedural city: layout and
-  terrain first, buildings grown from the ground up, props, procedural
-  shading
