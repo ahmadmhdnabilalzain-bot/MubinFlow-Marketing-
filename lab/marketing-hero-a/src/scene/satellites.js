@@ -6,8 +6,8 @@ import * as F from './faces2.js';
 
 // x is mirrored by dir; lean 0 lies flat, 1.2 stands up leaning back.
 const SPEC = [
-  [{ f: 'slide1', w: 2.5, h: 3.0, x: 2.4, z: -1.1, ry: 0.3, lean: 0 },
-    { f: 'slide2', w: 2.5, h: 3.0, x: 3.6, z: -0.3, ry: 0.5, lean: 0 }],
+  [{ f: 'slide1', w: 2.5, h: 3.0, x: 1.6, z: -1.9, ry: 0.3, lean: 0 },
+    { f: 'slide2', w: 2.5, h: 3.0, x: 2.6, z: -1.4, ry: 0.5, lean: 0 }],
   [{ f: 'chat', w: 1.4, h: 2.8, x: -3.1, z: 0.2, ry: 0.3, lean: 1.15,
     glass: true }],
   [{ f: 'answer', w: 2.8, h: 1.9, x: -0.4, z: -2.1, ry: 0.1, lean: 1.2,

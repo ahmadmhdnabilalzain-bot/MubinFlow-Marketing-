@@ -14,9 +14,9 @@ import { makeComposer } from './post.js';
 const DPR = { high: 2, mid: 1.5, low: 1.5 };
 // Camera scene offset as a fraction of the viewport, by layout state.
 // Positive moves the scene right (desktop) or down (phone).
-const SHIFT_DESK = [0.2, 0.08, 0.17];
+const SHIFT_DESK = [0.24, 0.08, 0.17];
 const DROP_DESK = [0, 0, 0.02];
-const SHIFT_PHONE = [0.4, -0.17, 0.3];
+const SHIFT_PHONE = [0.34, 0.05, 0.3];
 const pick = (arr, v) => {
   const i = Math.min(1, Math.floor(v)); const f = Math.min(1, v - i);
   return arr[i] + (arr[i + 1] - arr[i]) * f;
@@ -72,7 +72,9 @@ export async function start(o) {
     if (phone) {
       camera.setViewOffset(w, h, 0, -pick(SHIFT_PHONE, v) * h, w, h);
     } else {
-      camera.setViewOffset(w, h, -pick(SHIFT_DESK, v) * w * dir,
+      const nar = Math.max(0, Math.min(1, (1300 - w) / 500)) * 0.12;
+      camera.setViewOffset(w, h,
+        -(pick(SHIFT_DESK, v) + nar * (v < 1 ? 1 : 0.3)) * w * dir,
         -pick(DROP_DESK, v) * h, w, h);
     }
   };
@@ -134,8 +136,8 @@ export async function start(o) {
     poseAt(S.cam.u, dir, w / h, camera);
     look.copy(camera.userData.look);
     const sh = S.shake.v * S.shake.v;
-    camera.position.x += pointer.x * 0.7 + (Math.random() - 0.5) * 0.12 * sh;
-    camera.position.y += -pointer.y * 0.4 + (Math.random() - 0.5) * 0.12 * sh;
+    camera.position.x += pointer.x * 1.2 + (Math.random() - 0.5) * 0.12 * sh;
+    camera.position.y += -pointer.y * 0.7 + (Math.random() - 0.5) * 0.12 * sh;
     camera.lookAt(look);
     const L = world.lights;
     L.key.position.x = look.x + dir * -3; L.key.target.position.copy(look);

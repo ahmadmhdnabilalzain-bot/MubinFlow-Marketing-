@@ -58,3 +58,17 @@ export function grad(c, x0, y0, x1, y1, stops) {
   stops.forEach(([o, col]) => gr.addColorStop(o, col));
   return gr;
 }
+
+// Several lines from one string split on a bar.
+export function lines(c, rtl, str, x, y, step, o) {
+  str.split('|').forEach((s, i) => text(c, rtl, s, x, y + i * step, o));
+}
+
+// The small "Example" tag every made-up piece carries.
+export function exTag(c, rtl, label, x, y, dark) {
+  const w = 40 + label.length * 20;
+  rrect(c, mx(c, rtl, x, w), y, w, 44, 22, null,
+    dark ? C.virD : C.vir, 3);
+  text(c, rtl, label, x + 20, y + 31,
+    { size: 26, color: dark ? C.virD : C.vir });
+}

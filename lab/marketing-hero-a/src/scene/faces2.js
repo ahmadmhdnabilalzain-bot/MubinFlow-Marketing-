@@ -1,5 +1,6 @@
 // Faces of the work samples that sit beside each main piece.
-import { C, makeCtx, text, rrect, bar, circle, grad, mx } from './draw.js';
+import { C, makeCtx, text, rrect, bar, circle, grad, mx, lines, exTag }
+  from './draw.js';
 
 export function slideFace(t, rtl, n) {
   const c = makeCtx(768, 920);
@@ -9,9 +10,9 @@ export function slideFace(t, rtl, n) {
   circle(c, mx(c, rtl, 520), 300, 190, n === 2 ? C.vir : C.virD);
   circle(c, mx(c, rtl, 520), 300, 120, null, fg, 4);
   text(c, rtl, `${n} / 3`, 56, 90, { size: 44, color: C.g500 });
-  text(c, rtl, t.post, 56, 690, { size: 76, color: fg });
-  bar(c, rtl, 56, 740, 520, 16, C.g500);
-  bar(c, rtl, 56, 780, 340, 16, C.g500);
+  lines(c, rtl, n === 2 ? t.postSub : t.brand, 56, 690, 84,
+    { size: 72, color: fg });
+  exTag(c, rtl, t.ex, 56, 800, n === 2);
   return c.cv;
 }
 
@@ -21,8 +22,8 @@ export function chatFace(t, rtl) {
   g.fillStyle = '#0d1218'; g.fillRect(0, 0, c.w, c.h);
   rrect(c, 0, 0, c.w, 130, 0, C.ink2);
   circle(c, mx(c, rtl, 70), 66, 30, C.virD);
-  bar(c, rtl, 120, 50, 220, 16, C.g300);
-  bar(c, rtl, 120, 80, 140, 12, C.g700);
+  text(c, rtl, t.brand, 120, 78, { size: 34, color: C.g100 });
+  exTag(c, rtl, t.ex, 40, 1180, true);
   const row = (y, str, mine) => {
     const w = 440;
     const x = mine ? 640 - 40 - w : 40;
@@ -43,10 +44,13 @@ export function letterFace(t, rtl) {
   circle(c, mx(c, rtl, 90), 100, 40, C.ink);
   circle(c, mx(c, rtl, 104), 100, 30, C.virD);
   text(c, rtl, t.card, 150, 112, { size: 40, color: C.ink });
+  text(c, rtl, t.cardUrl, 50, 230, { size: 30, weight: 400, color: C.vir });
   g.fillStyle = C.virD; g.fillRect(50, 190, c.w - 100, 5);
-  for (let i = 0; i < 9; i++) bar(c, rtl, 50, 260 + i * 44, 540 - (i % 3) * 90,
-    14, C.g300);
-  bar(c, rtl, 50, 760, 200, 14, C.g500);
+  text(c, rtl, t.aiT1, 50, 300, { size: 32, weight: 400, color: C.ink });
+  text(c, rtl, t.aiT2, 50, 346, { size: 32, weight: 400, color: C.ink });
+  for (let i = 0; i < 6; i++) bar(c, rtl, 50, 420 + i * 44,
+    540 - (i % 3) * 90, 14, C.g300);
+  exTag(c, rtl, t.ex, 50, 800);
   return c.cv;
 }
 
@@ -57,11 +61,12 @@ export function answerFace(t, rtl) {
   g.fillRect(0, 0, c.w, c.h);
   circle(c, mx(c, rtl, 90), 90, 26, C.virD);
   text(c, rtl, t.ai, 140, 102, { size: 40, color: C.virD });
-  [380, 330, 280].forEach((w, i) => bar(c, rtl, 60, 170 + i * 46,
-    w * 2 - i * 40, 18, C.g500));
+  text(c, rtl, t.aiT1, 60, 220, { size: 44, weight: 400, color: C.g100 });
+  text(c, rtl, t.aiT2, 60, 276, { size: 44, weight: 400, color: C.g100 });
   rrect(c, mx(c, rtl, 60, 520), 420, 520, 110, 28, 'rgba(79,191,163,.2)',
     C.virD, 3);
-  text(c, rtl, t.r1, 100, 490, { size: 46, color: C.paper });
+  text(c, rtl, t.brand, 100, 490, { size: 50, color: C.paper });
+  exTag(c, rtl, t.ex, 780, 40, true);
   return c.cv;
 }
 
@@ -70,11 +75,14 @@ export function mobileWebFace(t, rtl) {
   const { g } = c;
   g.fillStyle = grad(c, 0, 0, 0, c.h, [[0, '#13202a'], [1, '#0d4a3d']]);
   g.fillRect(0, 0, c.w, c.h);
-  text(c, rtl, t.web, 50, 150, { size: 30, weight: 400, color: C.virD });
-  text(c, rtl, t.webH, 50, 250, { size: 70, color: C.paper });
+  text(c, rtl, t.brand, 50, 150, { size: 34, weight: 400, color: C.virD });
+  lines(c, rtl, t.webH, 50, 250, 80, { size: 66, color: C.paper });
+  text(c, rtl, t.webCta, mx(c, rtl, 50, 260) + 130, 372,
+    { size: 30, color: C.ink, align: 'center' });
+  exTag(c, rtl, t.ex, 40, 1190, true);
   rrect(c, mx(c, rtl, 50, 260), 320, 260, 76, 38, C.virD);
   [0, 1].forEach((i) => {
-    rrect(c, 50, 480 + i * 340, 540, 300, 24, C.ink3);
+    rrect(c, 50, 480 + i * 330, 540, 290, 24, C.ink3);
     circle(c, mx(c, rtl, 110), 550 + i * 340, 24, C.vir);
     bar(c, rtl, 80, 620 + i * 340, 380, 16, C.g500);
   });

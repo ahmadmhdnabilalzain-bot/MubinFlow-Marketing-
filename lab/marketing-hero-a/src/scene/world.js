@@ -46,8 +46,8 @@ function addDesk(scene, dir) {
 }
 
 function addLights(scene, tier, dir) {
-  scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x0a0d12, 0.12));
-  const key = new THREE.SpotLight(0xfff6ea, 700, 40, 0.34, 0.85, 1.7);
+  scene.add(new THREE.HemisphereLight(0xdfe8f0, 0x0a0d12, 0.3));
+  const key = new THREE.SpotLight(0xfff6ea, 900, 48, 0.62, 1, 1.6);
   key.position.set(dir * -3, 11, 6);
   key.castShadow = true;
   const sm = tier === 'high' ? 2048 : tier === 'mid' ? 1024 : 768;
@@ -78,10 +78,10 @@ function addProps(scene, dir) {
   book.position.set(-0.8, 0.11, -3.6); book.rotation.y = 0.2;
   const pad = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.1, 1.3),
     mat(0x0a0e13, 0.9, 0));
-  pad.position.set(-3.4, 0.05, -2.6);
+  pad.position.set(1.9, 0.05, -3.3);
   const ink = new THREE.Mesh(new THREE.CylinderGeometry(0.46, 0.46, 0.04, 28),
     mat(0x0b6b57, 0.8, 0));
-  ink.position.set(-3.4, 0.12, -2.6);
+  ink.position.set(1.9, 0.12, -3.3);
   [mug, book, pad, ink].forEach((m) => {
     m.castShadow = true; m.receiveShadow = true; g.add(m);
   });

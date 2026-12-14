@@ -33,7 +33,7 @@ function stopAt(i, dir, k, outC, outL) {
 
 // u runs 0..5: 0 is the first piece, 5 the wide shot.
 export function poseAt(u, dir, aspect, camera) {
-  const k0 = aspect < 0.8 ? 1.55 : aspect < 1.1 ? 1.25 : 1;
+  const k0 = aspect < 0.8 ? 1.3 : aspect < 1.1 ? 1.25 : 1;
   const k = u < 1 && aspect < 0.8 ? k0 + 0.2 * (1 - u) : k0;
   const a = Math.min(Math.floor(u), 4);
   const f = ss(Math.min(1, Math.max(0, u - a)));

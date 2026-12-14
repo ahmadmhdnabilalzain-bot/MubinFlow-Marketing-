@@ -16,6 +16,7 @@
   "devDependencies": {
     "@fontsource/ibm-plex-sans": "^5.3.1",
     "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "@fontsource/ibm-plex-serif": "^5.3.1",
     "vite": "^7.3.8"
   }
 }

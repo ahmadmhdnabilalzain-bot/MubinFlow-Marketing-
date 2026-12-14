@@ -21,8 +21,8 @@ function poster(c) {
   const t = c.tex;
   return `<div class="poster" aria-hidden="true">
   <div class="p-card p-search"><i></i><b>${esc(t.q)}</b><u></u><u></u></div>
-  <div class="p-card p-ad"><b>${esc(t.ad)}</b><span>${esc(t.adCta)}</span></div>
-  <div class="p-card p-post"><i></i><b>${esc(t.post)}</b></div>
+  <div class="p-card p-ad"><b>${esc(t.ad.replace('|', ' '))}</b><span>${esc(t.adCta)}</span></div>
+  <div class="p-card p-post"><i></i><b>${esc(t.post.replace('|', ' '))}</b></div>
   <div class="p-stamp"><span>${esc(c.stamp)}</span></div>
 </div>`;
 }

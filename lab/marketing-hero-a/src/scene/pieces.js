@@ -131,6 +131,7 @@ export function buildPieces(world, cfg, tier, dir, rtl, aniso) {
   });
   extras(world, pieces[3], dir, aniso, shared);
   pieces.forEach((p) => addSatellites(p, dir, t, rtl, aniso));
+  pieces.forEach((p) => addLabel(p, t, rtl, dir, aniso));
   return pieces;
 }
 
@@ -149,4 +150,22 @@ function extras(world, p, dir, aniso) {
   imp.position.set(dir * -2.4, -p.s.th / 2 + 0.01, 1.2);
   p.grp.add(imp);
   p.imprint = imp;
+}
+
+// A paper note in front of each piece: what it is and what it costs.
+function addLabel(p, t, rtl, dir, aniso) {
+  const w = 2.5; const h = 1.06;
+  const g = new THREE.Group();
+  const slab = new THREE.Mesh(new RoundedBoxGeometry(w, 0.03, h, 2, 0.012),
+    new THREE.MeshStandardMaterial({ color: 0xf4f6f8, roughness: 0.85 }));
+  slab.castShadow = true; slab.receiveShadow = true;
+  const face = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.02, h - 0.02),
+    new THREE.MeshBasicMaterial({ map: tex(F.labelFace(t.tags[p.i], t.ex,
+      rtl), aniso), toneMapped: false }));
+  face.rotation.x = -Math.PI / 2; face.position.y = 0.018;
+  g.add(slab, face);
+  g.position.set(-dir * p.s.w * 0.12, -p.rest.y + 0.018,
+    p.s.h / 2 + 0.95);
+  g.rotation.y = dir * 0.06;
+  p.grp.add(g);
 }
