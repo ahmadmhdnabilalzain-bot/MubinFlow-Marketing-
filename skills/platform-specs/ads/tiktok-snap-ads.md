@@ -7,11 +7,14 @@ Snapchat's ad format page was re-read: Sponsored Snaps, single image or
 video ads and Story ads at 9:16, 720 x 1280, brand 25 characters,
 headline 34 maximum; Sponsored Snaps add a chat message up to 500
 characters and a branded chat background at 1080 x 1920. TikTok's
-ads help page for video specifications returned no text today, so the
-TikTok figures below are as read on 2026-12-06 and need a fresh read
-before a buy [unverified today].
+ads help page (last updated June 2026 on the page) rendered today and
+was read in full [S16606]: every TikTok figure below matches it. The
+Snapchat page [S16607] matches for Sponsored Snaps, Commercials (3 to 180
+seconds, first 6 seconds not skippable) and the 945 x 2048 AR
+composition; it states no safe-zone pixels, so the 150 px line stays
+[unverified].
 
-## TikTok in-feed (auction) ads [S35]
+## TikTok in-feed (auction) ads [S35][S16606]
 Spark Ads (boost an organic post):
 - Caption comes from the organic post; at most 4 lines show.
 - Video MP4 or MOV; no duration restriction.
@@ -67,14 +70,17 @@ Safe zone:
 
 ## Advanced methods
 1. **Spark Ads pipeline.** Post organically first, wait for the post to
-   show real engagement, then boost the best 20 percent as Spark Ads;
-   keep the caption inside four lines because only four show [S35].
+   show real engagement, then boost the best 20 percent as Spark Ads
+   [judgment]; keep the caption inside four lines because only four
+   show, and Spark takes the caption from the organic post, so edit it
+   there [S16606].
 2. **Hook by second.** Cut three first-3-second openings per concept;
    judge by hold rate to 6 seconds before spending on the rest
    [judgment].
 3. **Snap length rule.** Keep Story and single-video ads near 6 to 10
-   seconds for reach and 15 to 30 for consideration; the platform
-   accepts 3 to 180 seconds [S37][judgment].
+   seconds for reach and 15 to 30 for consideration [judgment]; the
+   platform accepts 3 to 180 seconds and Sponsored Snaps advise under
+   10 seconds [S37][S16607].
 4. **Sponsored Snap flow.** Plan the reply: a chat message, an
    auto-response and a person to answer within the hour.
 

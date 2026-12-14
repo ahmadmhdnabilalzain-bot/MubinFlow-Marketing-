@@ -12,19 +12,18 @@ duplicated through the Marketing API from v25 (19 May 2026); see
 ppc-specialist frameworks/meta-automation-controls.md.
 
 ## Re-read 2026-12-14 [S14470]
-The Ads Guide pages for Instagram Feed video (9:16, 1080 x 1920, 1 second
-to 60 minutes, 4 GB, primary text 125), Instagram Reels (9:16, 1440 x
-2560, up to 15 minutes, 4 GB, primary text 44, minimum width 250 px
-under 30 seconds and 500 px from 30 seconds) and Facebook Feed image
-(4:5, 1440 x 1800, 30 MB, headline 27, minimum height 750 px at 4:5,
-tolerance 3%) match the table below. Conflict found: the Instagram Feed
-video Ads Guide page lists "Maximum Number of Hashtags: 30" while
-Instagram's Help Center says 5 tags per post [S126]; use 5, which is
-what the app accepts. The safe-zone help page, read today, says to keep
-all four edges free on 9:16 and the bottom 40 percent free where a
-disclaimer sits; the pixel figures (250 and 340) are no longer on the
-page text and stay as the earlier line. Ads labelled "Sponsored" now
-show an "Ad" label.
+The Ads Guide pages for Instagram Feed video (9:16, 1080 x 1920, 1 second to 60
+minutes, 4 GB, primary text 125), Instagram Reels (9:16, 1440 x 2560, up to 15
+minutes, 4 GB, primary text 44, minimum width 250 px under 30 seconds and 500
+px from 30 seconds) and Facebook Feed image (4:5, 1440 x 1800, 30 MB, headline
+27, minimum height 750 px at 4:5, tolerance 3%) match the table below. Conflict
+found: the Instagram Feed video Ads Guide page lists "Maximum Number of
+Hashtags: 30" while Instagram's Help Center says 5 tags per post [S126]; use 5,
+which is what the app accepts. The safe-zone help page, read today, says to
+keep all four edges free on 9:16 and the bottom 40 percent free where a
+disclaimer sits; the Reels Ads Guide page states the percentages (14, 35 and
+6), and the old pixel figures are withdrawn. Ads labelled "Sponsored" now show
+an "Ad" label.
 
 ## Aspect ratio choices
 
@@ -114,10 +113,12 @@ show an "Ad" label.
 - For 9:16 across Stories, Reels, Feed and in-stream reels, keep all
   four edges clear; the Ads Manager safe zone guardrail shows the
   yellow-bordered area [S15].
-- Meta's advice for 9:16 on a 1,080 x 1,920 canvas: keep the top
-  250 px and the bottom 340 px of the 1,920 free of text and logos
-  [S15]; re-read before quoting (read as a search summary, dated
-  2026-12-11). The percentages above are the earlier line [S12].
+- Read 2026-12-14 on the Ads Guide page for Stories and Reels [S16609]: "at
+  least 14% of the top, 35% of the bottom, and 6% on each side"; the
+  help page [S16610] adds the guardrail toggle and the 40% rule. The
+  pixel version (250 px top, 340 px bottom) is not on either page and
+  is withdrawn; on a 1,080 x 1,920 canvas the percentages work out to
+  269 px top, 672 px bottom and 65 px each side.
 - Instagram Feed 1:1 and 4:5: keep the bottom and sides clear [S15].
 - Reels ads with disclaimers: keep the bottom 40% clear [S15].
 - Taller screens may zoom the creative or add black bars, so stay

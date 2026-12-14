@@ -1605,3 +1605,151 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: Meta, Google, LinkedIn and Snapchat ad limits unchanged
+
+## S16600
+- title: Media upload endpoints on the X API v2
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/media/introduction.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Post video 20 min and 512 MB default, 6 h and 16 GB Premium; DM
+  video 140 s; 20 photos per Post; 403 on over-length
+
+## S16601
+- title: Media upload best practices
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/media/quickstart/best-practices.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video codec, bitrate, frame rate, ratio, GIF limits, chunk sizes
+
+## S16602
+- title: Use hashtags on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/351460621611097
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 5 tags on a post; more than 5 and the comment will not post
+
+## S16603
+- title: Instagram feed image ad specs
+- publisher: Meta Ads Guide
+- url: https://www.facebook.com/business/ads-guide/image/instagram-feed
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Maximum Number of Hashtags: 30 (ad caption)
+
+## S16604
+- title: IG User media reference
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: caption 2200 chars, 30 hashtags, 20 @ tags; carousel up to 20; 400
+  containers a day; alt_text 1000
+
+## S16605
+- title: Instagram content publishing guide
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/content-publishing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 100 API posts per 24 h, carousel counts as one; carousel section
+  says 50; carousel up to 20
+
+## S16606
+- title: TikTok Auction In-Feed Ads specifications (last updated June 2026)
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/help/article/video-ads-specifications
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Spark and Non-Spark specs, safe zone files LTR and RTL, profile
+  photo 98 x 98
+
+## S16607
+- title: Snapchat ad formats and specifications
+- publisher: Snap Inc.
+- url: https://forbusiness.snapchat.com/en-US/resources/advertising-guides/ad-specs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sponsored Snaps, commercials 3 to 180 s with first 6 s
+  non-skippable, AR 945 x 2048
+
+## S16608
+- title: Content Posting API: direct post reference
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-reference-direct-post
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: title max 2200 UTF-16 runes; duet, stitch and comment switches
+  follow the creator's privacy settings
+
+## S16609
+- title: About text overlays and safe zones for ads in Stories and Reels (Ads
+  Guide)
+- publisher: Meta
+- url: https://www.facebook.com/business/ads-guide/update/video/instagram-reels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: at least 14% top, 35% bottom, 6% each side free of text and logos
+
+## S16610
+- title: About text overlays and the safe zone for ads on Facebook and
+  Instagram
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/980593475366490
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ads Manager safe zone guardrail; bottom 40% free for Reels
+  disclaimers; taller than 9:16 zooms or letterboxes
+
+## S16611
+- title: ChatGPT Ads overview for advertisers (Updated: 3 days ago)
+- publisher: OpenAI Help Center
+- url: https://help.openai.com/en/articles/20001207-ads-in-chatgpt-the-basics
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Who sees ads, ad format, 50 and 100 character limits, 1200 x 1200
+  and 1200 x 675 images, billing
+
+## S16612
+- title: Creating ads in Ads Manager (Updated: 3 days ago)
+- publisher: OpenAI Help Center
+- url: https://help.openai.com/en/articles/20001212-create-ads-for-chatgpt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: single and multi-image formats, Learn more CTA only, one URL, UTM
+  allowed
+
+## S16613
+- title: ResponsiveSearchAd data object (Campaign Management API)
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/advertising/campaign-management-service/responsivesearchad?view=bingads-13
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: headline 30, description 90, Path1 and Path2 15 characters, domain
+  plus paths 67
+
+## S16614
+- title: Apple Ads available countries and regions
+- publisher: Apple
+- url: https://ads.apple.com/app-store/countries-and-regions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: list of App Store countries and regions; United Arab Emirates
+  listed
