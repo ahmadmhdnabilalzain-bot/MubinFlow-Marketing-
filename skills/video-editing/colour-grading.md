@@ -68,3 +68,16 @@ ITU-R BT.1886 and BT.2035; an office laptop is not one. [S15][S18]
 - A look applied before matching: the differences between shots grow.
 - Banding in gradients after a strong grade and compression: lower the
   contrast curve or add grain of 1 to 2 per cent. [judgment]
+
+## Choosing
+
+- A brand with a documented palette: build the look from the palette's
+  hue and saturation limits; do not import a "film look" LUT.
+- A series: one look defined once, applied as a node or LUT, then only
+  exposure and white balance per shot.
+- A single hero film: a bespoke grade after the cut is locked; grading
+  before picture lock wastes passes.
+- A social cut with many sources: correct and match first; a strong look
+  hides mismatches only until the first cut between them.
+- When in doubt, grade less: the viewer notices a cast sooner than a
+  subtle look, and platform recompression flattens fine work.

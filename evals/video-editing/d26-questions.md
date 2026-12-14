@@ -92,3 +92,111 @@ skills/video-editing/sources.md), read 2026-12-14.
 - file: skills/video-editing/music-editing.md
 - level: expert
 - kind: selection
+
+### Q15. eq brightness=0.1 on a shot with good blacks. Result?
+- answer: Blacks lift (16 to 41 in the run): brightness is a lift, not
+  exposure; use gamma for mids.
+- file: skills/video-editing/colour-correction.md
+- level: expert
+
+### Q16. Tint only the shadows warm without lifting blacks. Setting?
+- answer: colorbalance on shadows with pl=1; without it rs=0.3 lifted the
+  darkest value 16 to 30.
+- file: skills/video-editing/colour-correction.md
+- level: expert
+- kind: selection
+
+### Q17. Whole shot has a green cast. Tool?
+- answer: White balance (temperature and tint), not a range balance move.
+- file: skills/video-editing/colour-correction.md
+- level: basic
+- kind: selection
+
+### Q18. HDR phone clip into an SDR social edit, people on screen. Algorithm?
+- answer: mobius: it keeps colour for in-range material; hable darkens,
+  reinhard flattens.
+- file: skills/video-editing/colour-scopes-and-transforms.md
+- level: expert
+- kind: selection
+
+### Q19. The tonemap chain in the vendor's example?
+- answer: zscale to linear, tonemap, zscale to bt709, format yuv420p; tonemap
+  needs linear light.
+- file: skills/video-editing/colour-scopes-and-transforms.md
+- level: expert
+
+### Q20. What does tonemap desat default 2.0 do?
+- answer: Turns super-highlights toward white; 0 disables; needs a colour tag.
+- file: skills/video-editing/colour-scopes-and-transforms.md
+- level: expert
+
+### Q21. Deliverable must stay HDR. Tone map?
+- answer: No; follow the platform's HDR rules and keep the metadata.
+- file: skills/video-editing/colour-scopes-and-transforms.md
+- level: basic
+- kind: selection
+
+### Q22. A series of films for one brand. Method?
+- answer: Define one look once as a node or LUT; per shot only exposure and
+  white balance.
+- file: skills/video-editing/colour-grading.md
+- level: basic
+- kind: selection
+
+### Q23. Grade before or after picture lock for a hero film?
+- answer: After lock; grading earlier wastes passes.
+- file: skills/video-editing/colour-grading.md
+- level: expert
+
+### Q24. Many mixed sources in a social cut: grade or correct first?
+- answer: Correct and match first; a strong look only hides mismatches until
+  the next cut.
+- file: skills/video-editing/colour-grading.md
+- level: expert
+- kind: selection
+
+### Q25. A colour-meaning claim from one source. Use?
+- answer: A tendency, not a rule; test on the viewer.
+- file: skills/video-editing/colour-theory.md
+- level: expert
+
+### Q26. Premium calm brief: palette approach?
+- answer: Low saturation, one accent, controlled warm highlights.
+- file: skills/video-editing/colour-theory.md
+- level: basic
+- kind: selection
+
+### Q27. How exact is cross-correlation against a clap, and the trap?
+- answer: Sample-exact in the synthetic run (0.137000 s); real speech needs a
+  clear peak ratio.
+- file: skills/video-editing/sync-and-multicam.md
+- level: expert
+
+### Q28. 100 ppm clock drift over an hour at 25 fps?
+- answer: 0.36 s, 9 frames: measure start and end of long takes and stretch,
+  not slide.
+- file: skills/video-editing/sync-and-multicam.md
+- level: expert
+
+### Q29. Many angles of one event: sync angle to angle?
+- answer: No; sync each to the one recorder so errors do not add.
+- file: skills/video-editing/sync-and-multicam.md
+- level: expert
+- kind: selection
+
+### Q30. 24 delivery asked, file is 23.976. Action?
+- answer: Treat as a mismatch to resolve: 0.1 per cent is 3.6 s an hour.
+- file: skills/video-editing/conform-and-interchange.md
+- level: expert
+- kind: selection
+
+### Q31. How to tell a variable-rate phone clip?
+- answer: r_frame_rate differs from avg_frame_rate in ffprobe; convert first.
+- file: skills/video-editing/conform-and-interchange.md
+- level: basic
+
+### Q32. Mixed 24, 25, 30 and 60 sources: how to conform?
+- answer: Pick the delivery rate; convert others once; blend only slow motion.
+- file: skills/video-editing/conform-and-interchange.md
+- level: expert
+- kind: selection

@@ -125,3 +125,39 @@ scopes confirm; no screen is claimed calibrated.
   export-and-delivery.md.
 - A product that looks better than it is: for food, health and
   products keep the real colour; a misleading colour is a claim.
+
+## Filter settings read from the vendor, and runs (2026-12-14)
+
+FFmpeg's reference [S14510]; runs on the SMPTE colour bars at 640 x 360,
+measured with `signalstats` (FFmpeg 6.1.1). Bars show direction, not
+the look of a real shot.
+
+- `eq`: `brightness` -1 to 1 (0), `contrast` -1000 to 1000 (1), `saturation`
+  0 to 3 (1), `gamma` 0.1 to 10 (1), `gamma_weight` 0 to 1. Trap:
+  `brightness=0.1` is a lift, not an exposure change: the darkest value
+  moved from 16 to 41 on the 8-bit scale (+0.1 of full range), so blacks go
+  grey. Use gamma for mid exposure and keep blacks where the scope says.
+  `contrast=1.2` left the extremes clipped at 16 and 235 and moved mean luma
+  only 0.9; on limited-range video, stretch with a levels
+  control, not contrast [judgment].
+  `saturation=1.3` raised the mean saturation 56.8 to 65.2 (+15 per cent),
+  so a 30 per cent setting is not a 30 per cent change.
+- `colorbalance`: shadows (`rs gs bs`), mids (`rm gm bm`), highlights
+  (`rh gh bh`), each -1 to 1, `pl` to preserve lightness (off). Run here:
+  `rs=0.3` raised the darkest value from 16 to 30 as well as tinting; set
+  `pl=1` when the tint should not lift the blacks. `rh=0.3` moved V (red
+  chroma) average 127.4 to 141.6; highlights respond most. Start at 0.03
+  to 0.08; 0.3 is a stage effect.
+- Order: fix exposure and white balance first, tint second, check scopes
+  after every move (the order above).
+
+## Choosing
+
+- A cast across the whole shot: white balance (temperature and tint), not
+  a balance move on one range.
+- A cast only in shadows (a warm room, cool shade): `colorbalance` on that
+  range with `pl=1`.
+- Flat log footage: transform to the display space first, then correct;
+  correcting log by eye invites clipped highlights.
+- A phone clip next to a camera clip: match both to a reference frame on
+  skin and neutral, not to each other's average.

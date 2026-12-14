@@ -15,11 +15,11 @@ the worker before and after deepening.
 | artifacts-sound-and-delivery.md | 1 | 1 | no Choosing, no dated source |
 | broll-and-archive.md | 2 | 2 | no dated source |
 | choosing-takes.md | 1 | 1 | no Choosing, no dated source |
-| colour-correction.md | 1 | 1 | no Choosing, no dated source |
-| colour-grading.md | 1 | 1 | no Choosing, no dated source |
-| colour-scopes-and-transforms.md | 1 | 1 | no Choosing, no dated source |
-| colour-theory.md | 1 | 1 | no Choosing, no dated source |
-| conform-and-interchange.md | 1 | 1 | no Choosing, no dated source |
+| colour-correction.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
+| colour-grading.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
+| colour-scopes-and-transforms.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
+| colour-theory.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
+| conform-and-interchange.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
 | cut-stages.md | 1 | 1 | no Choosing, no dated source |
 | cutting-craft.md | 2 | 2 | no dated source |
 | daw-control-names.md | 2 | 2 | no Choosing |
@@ -51,7 +51,7 @@ the worker before and after deepening.
 | sound-finishing.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
 | storytelling.md | 1 | 1 | no Choosing, no dated source |
 | structure.md | 1 | 1 | no Choosing, no dated source |
-| sync-and-multicam.md | 1 | 1 | no Choosing, no dated source |
+| sync-and-multicam.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
 | tool-map.md | 1 | 1 | no Choosing, no trap or rule |
 | variants-and-sound-off.md | 2 | 2 | no Choosing |
 | worked-decisions-2.md | 1 | 1 | no Choosing, no dated source |

@@ -86,3 +86,40 @@ angle 14 degrees off the line, rotate 8 degrees.
 - A correction applied before the transform: the result is wrong.
 - Reading scopes of a compressed frame grab: use the source frame or a
   lossless still.
+
+## Tone mapping and range, read from the vendor (2026-12-14)
+
+FFmpeg's `tonemap` filter [S14510] works only on linear light in single
+precision, so the documented chain is `zscale=transfer=linear,tonemap=...,
+zscale=transfer=bt709,format=yuv420p`. `zscale` and `tonemap` are present
+in FFmpeg 6.1.1 here; this section was not run on HDR footage (no HDR
+source on hand), so the algorithm advice is the vendor's wording.
+
+- `none`: only desaturates overbright pixels (default).
+- `clip`: hard-clips; exact colour for in-range values, distorted above.
+- `linear`: stretches the whole gamut by a linear factor.
+- `gamma`: fits a logarithmic transfer between the tone curves.
+- `reinhard`: keeps overall brightness; flattens detail and degrades colour.
+- `hable`: keeps shadow and highlight detail; darkens everything a little.
+- `mobius`: smooth roll-off, keeps colour for in-range material.
+Decision rule from the vendor's own comparison: `mobius` when colour
+accuracy matters (skin, brand colour), `hable` when detail matters more
+than brightness accuracy (a bright window behind a face), `reinhard` only
+when overall brightness must hold, `clip` only when almost nothing is
+out of range. Parameters: `param` is the algorithm's own knob (`mobius`
+transition point default 0.3, higher keeps colour more exact but loses
+bright detail; `reinhard` 0.5; `gamma` exponent 1.8; `hable` ignores it);
+`desat` default 2.0 turns super-highlights to white and works only if
+the frame has a colour tag (0 disables); `peak` is the source's peak
+brightness: read it from the file's metadata, never guess.
+
+## Choosing
+
+- HDR phone clip into an SDR social edit: tone map once, at the start,
+  with `mobius` for people and products; then grade in SDR.
+- Mixed SDR and HDR in one timeline: convert the HDR to SDR before the
+  cut; never grade across a range change.
+- A colour-critical brand colour in the shot: `mobius`, then check the
+  brand patch on the vectorscope; `hable` would darken it.
+- A deliverable that must stay HDR: no tone mapping; follow the
+  platform's HDR upload rules and keep the metadata.
