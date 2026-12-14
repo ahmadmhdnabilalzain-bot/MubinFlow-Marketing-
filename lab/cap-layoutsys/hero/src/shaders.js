@@ -23,7 +23,7 @@ float noise(vec2 p) {
 }
 float fbm(vec2 p) {
   float v = 0.0, a = 0.5;
-  for (int i = 0; i < 5; i++) { v += a * noise(p); p *= 2.02; a *= 0.5; }
+  for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.02; a *= 0.5; }
   return v;
 }
 
@@ -35,16 +35,16 @@ void main() {
 
   // Haze drifts slowly; density is thicker near the light.
   vec2 q = p * 1.6 + vec2(uTime * 0.02, -uTime * 0.015);
-  float haze = fbm(q + fbm(q * 1.3 + uTime * 0.03));
+  float haze = fbm(q + noise(q * 1.3 + uTime * 0.03) * 0.8);
   float dm = length(p - m);
 
   // Warm key: a core, a wide bloom, and shafts that fan from it.
   float core = exp(-dm * dm * 14.0);
-  float wide = exp(-dm * 2.2);
+  float wide = exp(-dm * 3.0);
   float ang = atan(p.y - m.y, p.x - m.x);
   float shafts = pow(noise(vec2(ang * 3.0, uTime * 0.05)) , 2.0);
   float key = core * 0.55 + wide * (0.16 + 0.34 * haze) + shafts * wide * 0.2;
-  col += vec3(0.95, 0.36, 0.14) * key * 0.4;
+  col += vec3(0.95, 0.36, 0.14) * key * 0.34;
 
   // Cool rim: grazes the top-right edge, deepens into the haze.
   float rim = smoothstep(0.1, 1.0, dot(normalize(vec2(0.7, 0.8)), p) + 0.35);

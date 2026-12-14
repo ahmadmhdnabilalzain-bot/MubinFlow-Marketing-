@@ -14,7 +14,7 @@ const HDR = `${import.meta.env.BASE_URL}hdr/studio_small_09_1k.hdr`;
 
 // Camera flies through Z with the scroll; the light follows the cursor.
 function Rig() {
-  const { camera, viewport } = useThree();
+  const { camera, viewport, scene } = useThree();
   const key = useRef();
   useFrame(({ clock }, dtRaw) => {
     const dt = Math.min(dtRaw, 0.05);
@@ -26,7 +26,9 @@ function Rig() {
     const l = key.current;
     l.position.set((pointer.sx - 0.5) * viewport.width * 1.3,
       -(pointer.sy - 0.5) * viewport.height * 1.3 + 0.4, 3.6);
-    l.intensity = 520 * ease.out(introTime() / 1.2);
+    const bloom = ease.out(introTime() / 1.2);
+    l.intensity = 520 * bloom;
+    scene.environmentIntensity = 1.3 * bloom;
   });
   return (
     <>
@@ -35,10 +37,16 @@ function Rig() {
       <pointLight position={[-6, 3.5, 2]} color="#6aa6ff" intensity={90}
         decay={2} />
       <spotLight position={[7, 6, 5]} color="#ffffff" intensity={340}
-        angle={0.22} penumbra={0.5} decay={2} />
+        angle={0.22} penumbra={0.5} decay={2} distance={16} />
       <spotLight position={[-5, -5, 5]} color="#dfeaff" intensity={200}
-        angle={0.2} penumbra={0.6} decay={2} />
+        angle={0.2} penumbra={0.6} decay={2} distance={16} />
       <pointLight position={[6, -3, 3]} color="#ff8a5a" intensity={50}
+        decay={2} />
+      <pointLight position={[2, 1, -12]} color="#ffb48a" intensity={70} distance={16}
+        decay={2} />
+      <pointLight position={[-3, -1, -24]} color="#7fb2ff" intensity={110} distance={16}
+        decay={2} />
+      <pointLight position={[2, 2, -36]} color="#ffb48a" intensity={150} distance={16}
         decay={2} />
     </>
   );

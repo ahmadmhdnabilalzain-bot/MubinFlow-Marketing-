@@ -20,7 +20,7 @@ export function makeNoonGeometry() {
   const shapes = outline().toShapes(false);
   const geo = new ExtrudeGeometry(shapes, {
     depth: 70, bevelEnabled: true, bevelThickness: 34, bevelSize: 26,
-    bevelSegments: 10, curveSegments: 28,
+    bevelSegments: 2, curveSegments: 9,
   });
   geo.computeBoundingBox();
   const bb = geo.boundingBox;

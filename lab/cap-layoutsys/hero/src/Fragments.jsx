@@ -1,9 +1,11 @@
-import { useLayoutEffect, useMemo, useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { ConvexGeometry } from 'three/examples/jsm/geometries/ConvexGeometry.js';
 import { Matrix4, Quaternion, Vector3, Euler, MeshPhysicalMaterial,
   ShaderMaterial, AdditiveBlending, DoubleSide } from 'three';
 import { shaftVert, shaftFrag } from './shaders.js';
+import { introTime, ease } from './clock.js';
+import { scroll } from './scroll.js';
 
 // Deterministic pseudo-random so every load is the same picture.
 function rng(seed) {
@@ -20,7 +22,7 @@ function shard(rand) {
   return new ConvexGeometry(pts).toNonIndexed();
 }
 
-const N = 46;
+const N = 80;
 
 // The second depth layer: small crystal fragments receding in Z.
 export function Fragments() {
@@ -31,28 +33,30 @@ export function Fragments() {
     geos.forEach((g) => g.computeVertexNormals());
     const items = Array.from({ length: N }, (_, i) => {
       const a = rand() * Math.PI * 2;
-      const r = 1.8 + rand() * 6.5;
+      const r = 0.9 + rand() ** 1.4 * 6.2;
       return {
         g: i % 3, pos: new Vector3(Math.cos(a) * r, Math.sin(a) * r * 0.7,
-          -6 - rand() * 42),
+          -5 - rand() * 40),
         spin: new Vector3(rand() - 0.5, rand() - 0.5, rand() - 0.5),
-        s: 0.35 + rand() * 0.9, phase: rand() * 6,
+        s: 0.5 + rand() * 1.1, phase: rand() * 6,
       };
     });
     return { geos, items };
   }, []);
   const mat = useMemo(() => new MeshPhysicalMaterial({
-    color: '#d6ecf5', roughness: 0.06, metalness: 0, clearcoat: 1,
-    transparent: true, opacity: 0.5, flatShading: true,
-    envMapIntensity: 2.2, side: DoubleSide, depthWrite: false,
+    color: '#8fb0c4', roughness: 0.12, metalness: 0, clearcoat: 1,
+    transparent: true, opacity: 0.62, flatShading: true,
+    envMapIntensity: 0.9, side: DoubleSide, depthWrite: false,
   }), []);
   const meshes = useRef([]);
-  useLayoutEffect(() => { meshes.current = []; }, []);
   const tmp = useMemo(() => ({ m: new Matrix4(), q: new Quaternion(),
     e: new Euler(), sc: new Vector3() }), []);
 
   useFrame(({ clock }) => {
     const t = clock.elapsedTime;
+    // The second layer arrives with the scroll; the hero stays clean.
+    mat.opacity = 0.62 * ease.io((scroll.value - 0.03) / 0.2);
+    mesh.current.visible = mat.opacity > 0.004;
     data.items.forEach((it, i) => {
       const m = meshes.current[i];
       if (!m) return;
@@ -89,8 +93,9 @@ export function Shafts() {
     uniforms: { uColor: { value: s.c }, uAlpha: { value: s.al },
       uTime: { value: 0 }, uSeed: { value: i / SHAFTS.length } },
   })), []);
-  useFrame(({ clock }) => mats.forEach((m) => {
+  useFrame(({ clock }) => mats.forEach((m, i) => {
     m.uniforms.uTime.value = clock.elapsedTime;
+    m.uniforms.uAlpha.value = SHAFTS[i].al * ease.io((introTime() - 0.3) / 1.2);
   }));
   return (
     <group>

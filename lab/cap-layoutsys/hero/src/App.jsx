@@ -40,6 +40,8 @@ export default function App() {
           <Scene />
         </Canvas>
       </div>
+      <div className="veil" style={{ animationDelay: `${-(freeze ?? 0)}s`,
+        animationPlayState: freeze !== null ? 'paused' : 'running' }} />
       <Headline />
       <p className="sub appear" style={{
         animationDelay: `${1.3 - (freeze ?? 0)}s`,

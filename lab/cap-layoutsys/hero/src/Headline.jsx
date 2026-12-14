@@ -6,7 +6,7 @@ import { scroll } from './scroll.js';
 import { magnet } from './magnet.js';
 
 const AR = lang === 'ar';
-const PAD = 0.03;          // side margin as a share of the width
+const PAD = 0.022;          // side margin as a share of the width
 
 // Each line is a mask (clips the rise) holding words; each word holds
 // letters (Latin) or is one unit (Arabic: letters must stay joined).
@@ -28,20 +28,31 @@ function Line({ words, index }) {
   );
 }
 
-const REST = AR ? "'wght' 430" : "'wght' 430, 'wdth' 88";
+const REST = AR ? "'wght' 430" : "'wght' 400, 'wdth' 100";
 
 function fit(root, lines) {
   root.querySelectorAll('.u').forEach((u) => {
     u.style.fontVariationSettings = REST;
   });
-  lines.forEach((line) => {
-    const inner = line.firstChild;
+  const target = innerWidth * (1 - PAD * 2);
+  const sizes = lines.map((line) => {
     line.style.fontSize = '100px';
-    inner.style.fontVariationSettings = '';
-    const w = inner.getBoundingClientRect().width;
-    const target = innerWidth * (1 - PAD * 2) / 1.03;
-    line.style.fontSize = `${(target / w) * 100}px`;
+    return (target / line.firstChild.getBoundingClientRect().width) * 100;
   });
+  // Arabic lines share one size (words differ little in length);
+  // Latin lines each fill the width.
+  const shared = Math.min(...sizes);
+  lines.forEach((line, i) => {
+    line.style.fontSize = `${AR ? shared : sizes[i]}px`;
+  });
+  // Never let the block outgrow the screen: scale it back if it would.
+  const room = innerHeight * 0.74;
+  const h = root.getBoundingClientRect().height;
+  if (h > room) {
+    lines.forEach((line) => {
+      line.style.fontSize = `${parseFloat(line.style.fontSize) * room / h}px`;
+    });
+  }
 }
 
 export default function Headline() {
@@ -61,7 +72,7 @@ export default function Headline() {
       el.querySelectorAll('.u').forEach((u) => {
         const r = u.getBoundingClientRect();
         letters.push({ el: u, cx: r.left + r.width / 2,
-          cy: r.top + r.height / 2, w: AR ? 560 : 430, d: AR ? 100 : 88 });
+          cy: r.top + r.height / 2, w: AR ? 430 : 400, d: 100 });
       });
     };
     const stops = [];
@@ -75,8 +86,9 @@ export default function Headline() {
         const dy = (L.cy - pointer.py) / reach;
         const f = pointer.active || freeze !== null || coarse
           ? Math.exp(-(dx * dx + dy * dy)) : 0;
-        const tw = (AR ? 430 : 400) + f * (AR ? 400 : 420);
-        const td = 80 + f * 20;
+        // Near the cursor letters thicken and tighten: the width cancels.
+        const tw = (AR ? 430 : 400) + f * (AR ? 400 : 400);
+        const td = 100 - f * 16;
         if (Math.abs(tw - L.w) > 0.6 || Math.abs(td - L.d) > 0.2) {
           L.w += (tw - L.w) * 0.16;
           L.d += (td - L.d) * 0.16;
