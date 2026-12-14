@@ -153,9 +153,9 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | Discount-led acquisition | Payback | Cost above AED 71.80 |
 
 ## Brand and activation balance
-- Split: about 69% reach (prospecting, TikTok and creator boosts, AED
-  24,000) and 31% conversion (search and retargeting, AED 11,000). The
-  60:40 finding is UK award data and does not decide this case.
+- Split: about 69% reach (prospecting, TikTok and creator boosts, AED 24,000)
+  and 31% conversion (search and retargeting, AED 11,000). The 60:40 finding is
+  award data from outside the UAE and does not decide this case.
 - Evidence grade: assumed.
 
 ## Budget and forecast

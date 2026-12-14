@@ -892,3 +892,151 @@
 - retrieved: 2026-12-14
 - tier: S
 - supports: L = lambda W for a stationary system
+## S10360
+- title: restic LICENSE
+- publisher: restic (GitHub)
+- url: https://raw.githubusercontent.com/restic/restic/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BSD 2-Clause
+## S10361
+- title: restic README
+- publisher: restic (GitHub)
+- url: https://raw.githubusercontent.com/restic/restic/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: supported backends; password required
+## S10362
+- title: BorgBackup LICENSE
+- publisher: Borg Collective (GitHub)
+- url: https://raw.githubusercontent.com/borgbackup/borg/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BSD 3-Clause (three conditions)
+## S10363
+- title: BorgBackup README
+- publisher: Borg Collective (GitHub)
+- url: https://raw.githubusercontent.com/borgbackup/borg/master/README.rst
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: deduplication, compression, encryption, hashing, remote repositories
+## S10364
+- title: Uptime Kuma LICENSE
+- publisher: Louis Lam (GitHub)
+- url: https://raw.githubusercontent.com/louislam/uptime-kuma/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MIT
+## S10365
+- title: Uptime Kuma README
+- publisher: Louis Lam (GitHub)
+- url: https://raw.githubusercontent.com/louislam/uptime-kuma/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: monitor types; notifications; status pages; Docker install; NFS
+  not supported
+## S10366
+- title: Uptime Kuma i18n code
+- publisher: Louis Lam (GitHub)
+- url: https://raw.githubusercontent.com/louislam/uptime-kuma/master/src/i18n.js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: right-to-left language list includes ar-SY; locale direction
+## S10367
+- title: Gatus LICENSE
+- publisher: TwiN (GitHub)
+- url: https://raw.githubusercontent.com/TwiN/gatus/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apache License 2.0
+## S10368
+- title: Gatus README
+- publisher: TwiN (GitHub)
+- url: https://raw.githubusercontent.com/TwiN/gatus/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: conditions; alert thresholds and providers; storage; maintenance;
+  metrics
+## S10369
+- title: Activepieces LICENSE
+- publisher: Activepieces (GitHub)
+- url: https://raw.githubusercontent.com/activepieces/activepieces/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MIT except ee directories
+## S10370
+- title: Activepieces enterprise licence
+- publisher: Activepieces (GitHub)
+- url: https://raw.githubusercontent.com/activepieces/activepieces/main/packages/ee/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: enterprise parts need subscription terms and seats
+## S10371
+- title: Activepieces README
+- publisher: Activepieces (GitHub)
+- url: https://raw.githubusercontent.com/activepieces/activepieces/main/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: community edition MIT; pieces; MCP; enterprise features commercial
+## S10372
+- title: n8n LICENSE.md (Sustainable Use License)
+- publisher: n8n (GitHub)
+- url: https://raw.githubusercontent.com/n8n-io/n8n/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: internal business use only; .ee. files need enterprise licence
+## S10373
+- title: n8n README
+- publisher: n8n (GitHub)
+- url: https://raw.githubusercontent.com/n8n-io/n8n/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fair-code; Sustainable Use License and Enterprise License; Docker
+  run
+## S10374
+- title: Uptime Kuma Arabic translation
+- publisher: Louis Lam (GitHub)
+- url: https://raw.githubusercontent.com/louislam/uptime-kuma/master/src/lang/ar-SY.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic translation file exists
+## S10375
+- title: Activepieces self-host guide (Docker)
+- publisher: Activepieces (GitHub)
+- url: https://raw.githubusercontent.com/activepieces/activepieces/main/docs/install/options/docker-compose.mdx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Compose with PostgreSQL and Redis; secrets; first admin;
+  requirements
+## S10376
+- title: Activepieces example environment file
+- publisher: Activepieces (GitHub)
+- url: https://raw.githubusercontent.com/activepieces/activepieces/main/.env.example
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AP_ variables; unsandboxed default; telemetry default
+## S10377
+- title: Activepieces Arabic translation
+- publisher: Activepieces (GitHub)
+- url: https://raw.githubusercontent.com/activepieces/activepieces/main/packages/web/public/locales/ar/translation.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic translation file exists

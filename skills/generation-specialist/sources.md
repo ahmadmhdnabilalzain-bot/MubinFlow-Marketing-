@@ -869,3 +869,141 @@ automated reading and are not sources.
 - tier: P
 - supports: BSD 3-Clause for the code; weights' training-data terms not read
   [unverified]
+
+## S10830
+- title: FLUX.1 [dev] Non-Commercial License v1.1.1
+- publisher: Black Forest Labs (GitHub)
+- url: https://github.com/black-forest-labs/flux/blob/main/model_licenses/LICENSE-FLUX1-dev
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: weights non-commercial; outputs usable for any purpose except as
+  prohibited; content-filter and AI-disclosure duties; no training a competing
+  model on outputs
+
+## S10831
+- title: black-forest-labs/flux README
+- publisher: Black Forest Labs (GitHub)
+- url: https://github.com/black-forest-labs/flux
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model table: schnell Apache 2.0, dev, Fill, Canny, Depth, Redux,
+  Kontext and Krea under the dev licence; commercial licence by monthly usage
+
+## S10832
+- title: Stability AI licence page
+- publisher: Stability AI
+- url: https://stability.ai/license
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: community licence for under USD 1M annual revenue; enterprise
+  licence above
+
+## S10833
+- title: Diffusers: Flux pipelines
+- publisher: Hugging Face
+- url: https://huggingface.co/docs/diffusers/main/en/api/pipelines/flux
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: schnell: guidance 0, 4 steps, max_sequence_length 256; dev:
+  guidance 3.5, about 50 steps; Fill, Canny, Depth settings
+
+## S10834
+- title: Diffusers: inpainting
+- publisher: Hugging Face
+- url: https://huggingface.co/docs/diffusers/main/en/using-diffusers/inpaint
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: white mask pixels are filled, black kept; mask blur; SD, SDXL and
+  Kandinsky inpaint checkpoints
+
+## S10835
+- title: ComfyUI examples: Flux
+- publisher: ComfyUI_examples
+- url: https://comfyanonymous.github.io/ComfyUI_examples/flux/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Flux dev and schnell files and folders, fp8 option, CFG 1.0 with
+  the checkpoint, Fill, Kontext, Redux, Canny and Depth
+
+## S10836
+- title: SDXL base 1.0 model card
+- publisher: Stability AI (Hugging Face)
+- url: https://huggingface.co/stabilityai/stable-diffusion-xl-base-1.0
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CreativeML Open RAIL++-M licence; base plus refiner two-stage use
+
+## S10837
+- title: Gemini API release notes
+- publisher: Google
+- url: https://ai.google.dev/gemini-api/docs/changelog
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dated model releases, deprecations and automatic routing to
+  2026-12-11
+
+## S10838
+- title: Higgsfield blog
+- publisher: Higgsfield
+- url: https://higgsfield.ai/blog
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: dated posts to 2026-12-12 (Nano Banana 3, HappyWan, guides)
+
+## S10839
+- title: ElevenLabs changelog
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/changelog
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: music_v1 removal on 2027-01-31; eleven_text_to_sound_v2 removal on
+  2027-03-01
+
+## S10840
+- title: Luma plans and pricing
+- publisher: Luma
+- url: https://lumalabs.ai/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Plus USD 30 a month with 10,000 credits and commercial use; Pro
+  USD 90; credits per second of video by model and resolution
+
+## S10841
+- title: Topaz Labs products
+- publisher: Topaz Labs
+- url: https://www.topazlabs.com/topaz-video-ai
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: web plans, local or cloud rendering, enterprise tier for
+  commercial use
+
+## S10842
+- title: Runway terms of use
+- publisher: Runway
+- url: https://runwayml.com/terms-of-use
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: section 4.2 says Runway does not claim ownership of Your Content;
+  output terms beyond that not read in full [unverified]
+
+## S10843
+- title: ComfyUI licence
+- publisher: comfyanonymous (GitHub)
+- url: https://github.com/comfyanonymous/ComfyUI/blob/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GNU General Public License version 3

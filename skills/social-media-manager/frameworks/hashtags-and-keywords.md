@@ -55,6 +55,56 @@ more. Following a hashtag is not a growth lever: the feature the old
 workbooks rely on is not on the current Help Center page. [S156]
 [judgment]
 
+## Arabic spelling variants: a method that was run (2026-12-14)
+
+Search engines that handle Arabic normalise text before matching:
+Lucene's Arabic normaliser turns hamza-seated alef into bare alef, teh
+marbuta into heh, dotless yeh into yeh, and strips harakat and
+tatweel. [S12019] The same collapse is the right way to decide which
+spelling to tag, because people type the short form.
+
+Run here with a ten-line normaliser on ten invented spellings (three
+of "announcement", three of "restaurant", two of "clinic", two of
+"school"): ten spellings collapsed to four distinct keys. Use:
+
+1. List the variants people type for each keyword (autocomplete,
+   comments, DMs).
+2. Normalise each; the variants that share a key are one keyword for
+   search, so write one of them (the plainest) in the caption and keep
+   the rest out of the tag line.
+3. Two variants that stay apart after normalising (a real spelling
+   split such as a dialect word) get one tag each.
+4. Do not strip meaning: teh marbuta to heh merges forms, but for a
+   name or a brand keep the client's spelling exactly.
+
+Trap: assuming the platform normalises. Instagram, TikTok and YouTube
+do not publish their Arabic matching, so test: post the variant, search
+the other spelling, and note whether it appears. [judgment]
+
+## Where the keyword goes, by platform
+
+- YouTube: title, description first lines, and chapter titles; chapters
+  need three timestamps from 00:00. [S12002]
+- Google Business Profile: never in the business name or the
+  categories; the description holds services in plain words. [S12011]
+- Instagram: first sentence of the caption, alt text, bio. [S62]
+- LinkedIn: the first two lines and the headline of the executive; tags
+  add little [judgment].
+
+## Choosing
+
+- A search-led service (clinic, property): keyword in the first
+  sentence and on-screen text, 3 tags. Not tag blocks: five tags is the
+  cap and the sentence does the work. [S156]
+- A campaign with a tag the client owns: one fixed series tag plus two
+  topic tags. Not a new tag every post: nothing accumulates.
+- An Arabic-first audience: normalise variants and tag the plain form.
+  Not every spelling: it wastes the cap.
+- A sensitive topic: check the top posts of a tag, drop if mixed. Not
+  the biggest tag by count.
+- Retire a tag after three uses with no lift. Not on one weak post: the
+  sample is too small to blame the tag.
+
 ## Mixed script
 
 A caption with Arabic, then English, then tags: put each script on its

@@ -6,7 +6,7 @@ many columns a card grid uses.
 Map: column grids from "Columns"; widths from "Widths"; card grids from
 "Card grids"; ratios from "Ratios"; RTL from the last section.
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Columns
 
@@ -77,3 +77,34 @@ Write `grid-column`, `margin-inline` and `inset-inline` so the grid
 flips with `dir="rtl"` without a second stylesheet [S21]. Do not flip
 images of products, maps or logos; flip direction-bearing icons (see
 [mirroring](rtl-mirroring.md)).
+
+## Choosing
+
+Pick the layout system by the brief. [judgment]
+
+- 12-column grid (the default above): fits a marketing site or app
+  with mixed blocks (text, cards, media) that must align across
+  sections. Does not fit a single long article or a one-product
+  landing page, where one centred column does the job with less code.
+- Auto-fill card grid (`minmax(min(100%, 16rem), 1fr)`): fits a
+  catalogue, a blog index or a team page, where the card count
+  changes. Does not fit a page where a card must line up with text
+  above it: use the 12 columns there.
+- One column at 65ch with a wide figure break-out: fits editorial and
+  long service pages and reads best on a phone. Does not fit a
+  comparison table or a dashboard.
+- Container width: 1200 px for brand sites; 1440 px only when the
+  brief is photographic or creative and full-bleed media leads; a
+  1020 px column (GOV.UK's default maximum [S53]) when the page is
+  forms and text. Beyond 1440 px stop growing: lines and eyes both
+  lose the page.
+- Gutter by columns, not by taste: the gutter is the card gap, so one
+  token serves both.
+
+Traps: a 12-column grid on a 4-column phone with spans copied from
+desktop (a `span 6` on 4 columns breaks the row); `auto-fit` with two
+cards (each stretches to half a desktop); a reading column set in
+`vw`, which grows with the screen instead of the line length.
+
+Decision rule for width: set the measure first (45 to 90 characters),
+then let the container follow it, not the reverse.

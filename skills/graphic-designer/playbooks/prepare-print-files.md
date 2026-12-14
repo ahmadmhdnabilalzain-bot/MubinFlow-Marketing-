@@ -19,7 +19,7 @@ printer's spec sheet.
 
 1. Get the printer's own spec sheet before you build the file. Done
    when you hold answers to the ten questions below, in writing.
-   A UAE flyer printer and a UK printer both published 3 mm bleed and
+   A UAE flyer printer published 3 mm bleed and
    a 5 mm safe margin [S17][S18]; large-format printers ask for more
    [judgment], so never assume.
 2. Set up the document at trim plus bleed, with the dieline layer if

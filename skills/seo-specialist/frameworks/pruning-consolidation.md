@@ -54,6 +54,20 @@ last update, intent. Done when every URL has an action and a reason.
    more than 15 per cent of impressions with no explanation
    [judgment].
 
+## Choosing the action
+
+- Brief: many thin pages, mixed traffic. Run the decision tree; merge
+  overlaps first, they gain the most.
+- Brief: a dated news or event archive. Keep, add an "archived" note
+  and lower its links; do not delete what earns links.
+- Brief: programmatic pages with near-identical text. Consolidate or
+  differentiate with real local data; see
+  [programmatic guardrails](programmatic-seo-guardrails.md).
+- Brief: client wants "delete anything under 10 clicks". Decline; the
+  rule is not a ranking tactic [S28].
+- Brief: expired listings. 410 or the parent, per
+  [site-move](../playbooks/site-move-redirects.md) rules.
+
 ## Failure modes
 
 - Redirecting everything to the home page. Detect: soft 404 status in

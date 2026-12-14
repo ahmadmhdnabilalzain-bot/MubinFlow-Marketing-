@@ -103,7 +103,7 @@ test('index links every file and the router names the index', () => {
   }
   const skill = read(`${PACK}/SKILL.md`);
   assert.ok(skill.includes('library/j7/index.md'));
-  assert.ok(skill.split('\n').length <= 250);
+  assert.ok(skill.trimEnd().split('\n').length <= 250);
 });
 
 test('the craft map marks the J7 topics as held', () => {

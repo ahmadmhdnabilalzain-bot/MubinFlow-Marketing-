@@ -156,3 +156,16 @@ date read before acting.
   Mode; it is for ads above or below AI Overviews [S8901].
 - Letting an agency's billing entity sit outside a listed country [S43].
 - Property or clinic ads rejected at review after creative spend [S47].
+
+
+## Choosing
+
+- Brief: client asks to "buy a place in the answer". Say what each
+  product sells today from its own page, in the sections above; test
+  with a small, logged budget, apart from organic reports.
+- Brief: UAE availability not shown. Do not plan around it; re-check
+  the product page on the day.
+- Brief: organic share already strong. Do not pay to appear where
+  the brand is already cited; spend where the prompt set shows gaps.
+- Why not blend paid and organic in one report: the audience
+  cannot tell whether the lift is earned.

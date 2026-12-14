@@ -39,3 +39,16 @@ evidence behind each yes or no.
 
 Report the verdict with the prompt log attached. Never give a
 number of citations as a forecast.
+
+
+## Choosing the next step
+
+- Verdict "Invest" and a small team: audit playbook, then first 90
+  days; skip paid trackers until the prompt set shows movement.
+- Verdict "Fix basics only": do robots, indexing and facts; these
+  serve classic search too, so no extra spend is wasted.
+- Verdict "Watch": no AI spend; keep the pilot prompt set running
+  quarterly. Why not "a little GEO anyway": nothing measurable
+  to learn from.
+- Client insists on a guarantee: decline; point to the evidence
+  table and Google's own statement that GEO is SEO [S12201].

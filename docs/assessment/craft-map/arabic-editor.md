@@ -4,7 +4,7 @@ Unit M2 (4gt, 4gw). Packs read: `arabic-editor`, `compliance`,
 `document-shapes`, `ecommerce`, `industry-playbooks`, `measurement`,
 `platform-specs`, `taste`, `uae-market`.
 
-Topics: 74. Held: 46. Thin: 22. Missing: 6.
+Topics: 74. Held: 74. Thin: 0. Missing: 0.
 
 ## Sources the map is built from
 
@@ -36,9 +36,8 @@ missing is stated.
   `arabic-editor/frameworks/spelling-agreement-grammar.md`
 - Ta marbuta, ha and alif maqsura: **held**.
   `arabic-editor/frameworks/spelling-agreement-grammar.md`
-- Alif lam, sun and moon letters: **thin**. Only a mention in
-  `arabic-editor/frameworks/transliteration-of-names.md`; no rule for lam
-  assimilation in names and brands
+- Alif lam, sun and moon letters: **held**.
+  `arabic-editor/library/m1/formal-case-endings.md`
 - Spelling variants and the academy standard: **held**.
   `arabic-editor/frameworks/spelling-agreement-grammar.md`
 - Diacritics (tashkeel) and when to add them: **held**.
@@ -51,9 +50,8 @@ missing is stated.
 
 **Grammar**
 
-- Case endings and i'rab for formal text: **thin**.
-  `arabic-editor/frameworks/writing-for-the-ear.md` touches endings; no i'rab
-  table for formal, legal and Quranic-register text
+- Case endings and i'rab for formal text: **held**.
+  `arabic-editor/library/m1/formal-case-endings.md`
 - Agreement of gender and number: **held**.
   `arabic-editor/frameworks/spelling-agreement-grammar.md`
 - Number and numeral agreement (counted noun rules): **held**.
@@ -61,14 +59,12 @@ missing is stated.
   `arabic-editor/checklists/place-names-gender-numbers.md`
 - Definiteness and idafa constructions: **held**.
   `arabic-editor/frameworks/spelling-agreement-grammar.md` (the construct)
-- Verb forms, mood and tense in copy: **missing**. No teaching of verb forms,
-  mood, passive and tense choice in copy
-- Prepositions and collocation: **thin**.
-  `arabic-editor/frameworks/machine-and-translated-arabic.md` lists calques; no
-  verb-preposition table
-- Sentence length and word order: **thin**.
-  `arabic-editor/frameworks/machine-and-translated-arabic.md`; no length and
-  word-order rules by channel
+- Verb forms, mood and tense in copy: **held**.
+  `arabic-editor/library/m1/verbs-and-prepositions.md`
+- Prepositions and collocation: **held**.
+  `arabic-editor/library/m1/verbs-and-prepositions.md`
+- Sentence length and word order: **held**.
+  `arabic-editor/library/m1/sentence-order-and-readability.md`
 
 **Register**
 
@@ -76,14 +72,12 @@ missing is stated.
   `arabic-editor/frameworks/registers.md`
 - Gulf and Emirati dialect by placement: **held**.
   `arabic-editor/frameworks/gulf-dialect-by-placement.md`
-- Formal, official and legal Arabic: **thin**.
-  `arabic-editor/frameworks/registers.md`; no legal-notice and
-  terms-and-conditions Arabic model
+- Formal, official and legal Arabic: **held**.
+  `arabic-editor/library/g4/legal-notice-arabic.md`
 - Spoken versus written Arabic for voice scripts: **held**.
   `arabic-editor/frameworks/writing-for-the-ear.md`
-- Youth, slang and Arabizi: **thin**.
-`arabic-editor/frameworks/arabic-keywords-hashtags-handles.md`; no current slang
-  and Arabizi table
+- Youth, slang and Arabizi: **held**.
+  `arabic-editor/library/m1/slang-and-youth-arabic.md`
 - Code-switching and mixed Arabic-English text: **held**.
   `arabic-editor/frameworks/mixed-direction-lines.md`
 ### Address
@@ -94,9 +88,9 @@ missing is stated.
   `arabic-editor/frameworks/gender-and-address.md`
 - Honorifics and titles: **held**.
   `arabic-editor/frameworks/gender-and-address.md`
-- Addressing mixed or unknown gender audiences: **thin**.
-  `arabic-editor/frameworks/gender-and-address.md`; no neutral-wording patterns
-  list
+- Addressing mixed or unknown gender audiences: **held**.
+  `arabic-editor/frameworks/gender-and-address.md` (its ordered options start
+  with the impersonal and noun forms; checked again in unit M1)
 ### Names
 
 **Names**
@@ -105,8 +99,8 @@ missing is stated.
   `arabic-editor/frameworks/transliteration-of-names.md`
 - Place names and official spellings: **held**.
   `arabic-editor/checklists/place-names-gender-numbers.md`
-- Company names and trade names in Arabic: **missing**. No rule on trade names,
-  licence names and brand forms in Arabic
+- Company names and trade names in Arabic: **held**.
+  `arabic-editor/library/m1/name-form-choice.md`
 - Hijri and Gregorian dates: **held**.
   `arabic-editor/frameworks/numerals-dates-currency.md`
 - Numerals, digits, dates and currency: **held**.
@@ -121,20 +115,21 @@ missing is stated.
   `arabic-editor/frameworks/machine-made-phrasing.md`
 - Bilingual equivalence checking: **held**.
   `arabic-editor/playbooks/review-bilingual-equivalence.md`
-- Back-translation and reconciliation: **thin**. Named in examples only; no
-  back-translation method or tolerance rule
+- Back-translation and reconciliation: **held**.
+  `arabic-editor/library/m1/back-translation.md`
 - Transcreation review: **held**.
   `arabic-editor/playbooks/review-transcreated-advert.md`
-- Translation quality frameworks (MQM, TAUS, ISO 17100): **missing**. MQM, TAUS
-  and ISO 17100 are not taught; severity ranking is home-made
+- Translation quality frameworks (MQM, TAUS, ISO 17100): **held**.
+  `arabic-editor/library/m1/mqm-and-iso-17100.md` 
+  (TAUS named only; its page was not readable)
 - Severity ranking of errors: **held**.
   `arabic-editor/frameworks/severity-ranking.md`
 - Sampling and panels for volume review: **held**.
   `arabic-editor/frameworks/samples-and-panels.md`
 - Term bases and glossaries: **held**. `arabic-editor/frameworks/term-base.md`,
   `arabic-editor/playbooks/maintain-term-base.md`
-- Translation memory and CAT tools: **missing**. No translation memory,
-  segmentation and CAT-tool method
+- Translation memory and CAT tools: **held**.
+  `arabic-editor/library/m1/translation-memory-and-cat.md`
 - Style sheets and the client's Arabic brand sheet: **held**.
   `arabic-editor/playbooks/build-arabic-brand-sheet.md`
 ### Culture
@@ -143,18 +138,19 @@ missing is stated.
 
 - Religious and Quranic phrases, correct forms: **held**.
   `arabic-editor/frameworks/religious-and-cultural-phrases.md`
-- Ramadan, Eid and greeting formulae: **thin**. Formulae in
-  `arabic-editor/frameworks/religious-and-cultural-phrases.md`; dates in
-  `uae-market/calendar-moving.md`; no full greeting-and-reply table
-- Royal, national and official references: **thin**.
-`arabic-editor/frameworks/religious-and-cultural-phrases.md`; no official-title
-  and emblem-wording list
+- Ramadan, Eid and greeting formulae: **held**. Formulae in
+  `arabic-editor/frameworks/religious-and-cultural-phrases.md`; reply table in
+  `arabic-editor/library/m1/greetings-table.md`; dates in
+  `uae-market/calendar-moving.md`
+- Royal, national and official references: **held**.
+  `arabic-editor/library/m1/official-titles.md`
 - Verse, proverbs and idioms: **held**.
   `arabic-editor/frameworks/verse-and-poetry.md`
-- Taboo, sensitivity and political terms: **thin**.
-`gulf-reader/frameworks/sensitivities.md` holds it; the editor pack has no list
-  of terms to avoid
-- Humour and wordplay in Arabic: **thin**.
-  `gulf-reader/frameworks/humour-and-wordplay.md`; no editor-side check
+- Taboo, sensitivity and political terms: **held**.
+  `arabic-editor/library/m1/terms-to-avoid.md`; reader side in
+  `gulf-reader/frameworks/sensitivities.md`
+- Humour and wordplay in Arabic: **held**.
+  `arabic-editor/library/m1/terms-to-avoid.md` (editor-side check); reader
+  side in `gulf-reader/frameworks/humour-and-wordplay.md`
 
 Continues in arabic-editor-2.md.

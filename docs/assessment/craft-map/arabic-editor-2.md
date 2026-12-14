@@ -35,22 +35,18 @@ Continues arabic-editor.md.
 - Voice scripts and generated speech review: **held**.
   `arabic-editor/playbooks/review-voice-script.md`,
   `arabic-editor/playbooks/review-generated-speech.md`
-- Pronunciation, vowelling for speech and TTS: **thin**.
-  `arabic-editor/frameworks/diacritics.md`; no vowelling and phoneme-hint guide
-  for speech engines
+- Pronunciation, vowelling for speech and TTS: **held**.
+  `arabic-editor/library/m1/speech-phoneme-hints.md`
 - Social, replies and community Arabic: **held**.
   `arabic-editor/playbooks/review-replies-and-community.md`
 - Hashtags, handles and Arabic keywords: **held**.
   `arabic-editor/frameworks/arabic-keywords-hashtags-handles.md`
-- Website and app Arabic (RTL, UI strings): **thin**.
-`arabic-editor/playbooks/site-audit-fix-list.md`; no UI-string, plural-forms and
-  RTL mirroring review
-- Search and SEO Arabic (normalisation, variants): **thin**.
-  `arabic-editor/frameworks/arabic-keywords-hashtags-handles.md`; no
-  normalisation, stemming and spelling-variant search rules
-- PDF, print and press-ready Arabic: **thin**.
-  `arabic-editor/frameworks/mixed-direction-lines.md` mentions print; no
-  print-proof method (shaping, hyphenation, justification)
+- Website and app Arabic (RTL, UI strings): **held**.
+  `arabic-editor/library/m1/ui-strings-and-print-proof.md`
+- Search and SEO Arabic (normalisation, variants): **held**.
+  `arabic-editor/library/m1/arabic-search-rules.md`
+- PDF, print and press-ready Arabic: **held**.
+  `arabic-editor/library/m1/ui-strings-and-print-proof.md`
 ### Process
 
 **Process**
@@ -68,9 +64,8 @@ Continues arabic-editor.md.
   `arabic-editor/playbooks/review-crisis-statement.md`
 - Editing machine drafts and AI output: **held**.
   `arabic-editor/frameworks/machine-made-phrasing.md`
-- Arabic readability and plain language: **thin**.
-  `arabic-editor/frameworks/writing-for-the-ear.md`; no readability measure or
-  plain-Arabic guide
+- Arabic readability and plain language: **held**.
+  `arabic-editor/library/m1/sentence-order-and-readability.md`
 - Gulf reader hand-off: **held**.
   `gulf-reader/playbooks/work-with-the-editor.md`
 ### Choosing the approach
@@ -81,11 +76,10 @@ Continues arabic-editor.md.
   `arabic-editor/frameworks/registers.md`, `gulf-dialect-by-placement.md`
 - Choosing review depth (sample, full, panel): **held**.
   `arabic-editor/frameworks/samples-and-panels.md`
-- Choosing transliteration or translation of a name: **thin**.
-  `arabic-editor/frameworks/transliteration-of-names.md`; no decision rule with
-  why-not
-- Recording why a form was chosen over others: **thin**. Brand sheet records
-  choices; no why-not field
+- Choosing transliteration or translation of a name: **held**.
+  `arabic-editor/library/m1/name-form-choice.md`
+- Recording why a form was chosen over others: **held**.
+  `arabic-editor/library/m1/name-form-choice.md` (the why-not record)
 
 ## Tools of a top practitioner
 
@@ -95,13 +89,15 @@ Each: can the agency use it, and is it taught to vendor depth.
   `arabic-editor/frameworks/mixed-direction-lines.md`,
   `arabic-editor/scripts/bidi-class.mjs`
 - Arabic spell and grammar tools (Hunspell Arabic, Farasa, CAMeL Tools). Use:
-  open-source. Depth: no. CAMeL Tools, Farasa and Hunspell are not taught
+  open-source. Depth: CAMeL Tools yes, Farasa and Hunspell named only (pages
+  not readable). `arabic-editor/library/m1/nlp-tools-and-corpora.md`
 - Arabic corpora (arabiCorpus, Sketch Engine, OSCAR). Use: arabiCorpus free;
-  Sketch Engine paid, needs the owner. Depth: no. Not taught
+  Sketch Engine paid, needs the owner. Depth: yes.
+  `arabic-editor/library/m1/nlp-tools-and-corpora.md`
 - Academy dictionaries and Almaany, Al-Maany and Lisan. Use: free web. Depth:
   partly. `arabic-editor/tools.md`
 - CAT tools (OmegaT, Trados). Use: OmegaT open-source; Trados needs the owner.
-  Depth: no. Not taught
+  Depth: yes. `arabic-editor/library/m1/translation-memory-and-cat.md`
 - Arabic fonts (Noto, IBM Plex Arabic, Cairo). Use: open-source licences. Depth:
   partly. `uae-market/arabic-web-typography.md`
 - Platform Arabic rendering checks. Use: in the repository. Depth: partly.

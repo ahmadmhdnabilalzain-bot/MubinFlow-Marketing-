@@ -247,3 +247,4 @@ Shared: [taste](../taste/SKILL.md) (library, defaults, UAE clichés),
 [platform-specs](../platform-specs/SKILL.md) (avatar, cover sizes),
 [design-foundations](../design-foundations/SKILL.md) (type, fonts, space).
 - [Concept, strategy, families](library/j6/index.md): signs, types, fees.
+- [Words, pictures, history, masters](library/m15/index.md): voice, imagery.

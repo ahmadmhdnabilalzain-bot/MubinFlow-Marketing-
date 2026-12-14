@@ -42,8 +42,9 @@ to 1.2 at 1.2 rates.
   up to 3. Their audio is ignored. New clips only.
 - Not supported: audio inputs, voice editing, negative-prompt field
   (write "do not ..." in the prompt), YouTube sources.
-- Editing or extending an uploaded video is not available in the EEA,
-  Switzerland and the UK. Every clip carries SynthID.
+- Editing or extending an uploaded video is limited by region on the
+  maker's page; the UAE is not named there [unverified for the UAE].
+  Every clip carries SynthID.
 - English fully evaluated; other languages "not evaluated".
 - Price: 12.00 USD per million output tokens. Per second about 0.023
   at 360p, 0.07 at 720p, 0.104 at 1080p, 0.209 at 4K. A 10 s 720p

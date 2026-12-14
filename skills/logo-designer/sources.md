@@ -790,3 +790,177 @@ thin the sentence also carries `[unverified]`.
 - tier: X
 - supports: Glyphs Mini and Glyphs tutorials incl. an Arabic font
   introduction; the app is paid, no price read
+## S11400
+- title: Voice and Tone, Mailchimp Content Style Guide
+- publisher: Mailchimp
+- url: https://styleguide.mailchimp.com/voice-and-tone/
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: voice stays the same and tone changes with the reader's state of
+  mind; the guide is licensed non-commercial (CC BY-NC 4.0), so form
+  is taken, words are not
+## S11401
+- title: The Four Dimensions of Tone of Voice
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/tone-of-voice-dimensions/
+- published: 2016-07-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: four spectrums: formal-casual, serious-funny, respectful-
+  irreverent, matter- of-fact-enthusiastic
+## S11402
+- title: Writing for Translation, Mailchimp Content Style Guide
+- publisher: Mailchimp
+- url: https://styleguide.mailchimp.com/writing-for-translation/
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: active voice, repeat verbs, formal or informal register differs by
+  language, cultural references do not travel
+## S11403
+- title: Photos as Web Content
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/photos-as-web-content/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: eye-tracking: decorative pictures are ignored, photos of products
+  and real people are read closely
+## S11404
+- title: Can I use images of landmarks and notable buildings?
+- publisher: Unsplash Help Center
+- url: https://help.unsplash.com/en/articles/2612326-unsplash-license
+- published: 2025-08-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: the user, not the platform, must ensure an image does not infringe
+  trade marks or copyright such as a building's design
+## S11405
+- title: How Users Read on the Web
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-users-read-on-the-web/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 79 per cent always scanned; users detested promotional
+  'marketese'; one idea per paragraph
+## S11406
+- title: Emblem of the United Arab Emirates
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Emblem_of_the_United_Arab_Emirates
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: adopted 9 December 1973, modified 22 March 2008; falcon, seven
+  stars, Kufic scroll; each emirate has its own coat of arms or
+  wordmark. Encyclopaedia summary; confirm in the entity's own
+  guideline
+## S11407
+- title: Expo 2020
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Expo_2020
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: UAE pavilion shaped like a falcon in flight; oculus mirrors the
+  form of the Expo 2020 logo; site became Expo City Dubai, earlier
+  branded District 2020
+## S11408
+- title: United Arab Emirates dirham
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/United_Arab_Emirates_dirham
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: March 2025 announcement of a dirham symbol; encoded as U+20C3 in
+  Unicode 18, September 2026; abbreviations in use. Primary source
+  (Central Bank page) was refused
+## S11409
+- title: Corporate identity
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Corporate_identity
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: identity as title, logo and supporting devices gathered in
+  guidelines that fix palettes, typefaces and layouts
+## S11410
+- title: Paul Rand
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Paul_Rand
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: IBM logo 1956; striped version 1972 in eight and thirteen stripes
+## S11411
+- title: Saul Bass
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Saul_Bass
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Bell System logo 1969; AT&T first globe 1983
+## S11412
+- title: Chermayeff & Geismar & Haviv
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Chermayeff_%26_Geismar_%26_Haviv
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: founded 1957 as Brownjohn, Chermayeff & Geismar; marks for Mobil,
+  Chase, PBS
+## S11413
+- title: Wolff Olins
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Wolff_Olins
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: brand consultancy founded in London in 1965 that specialises in
+  corporate identity
+## S11414
+- title: potrace manual page
+- publisher: Debian manpages (Potrace 1.16)
+- url: https://manpages.debian.org/bookworm/potrace/potrace.1.en.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: options -t turdsize, -a alphamax (default 1), -O opttolerance
+  (default 0.2), --blacklevel
+## S11415
+- title: VTracer README
+- publisher: Vision Cortex (GitHub)
+- url: https://raw.githubusercontent.com/visioncortex/vtracer/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open-source raster to SVG; presets bw, poster, photo; --simplify;
+  --palette
+## S11416
+- title: inkscape man page
+- publisher: Inkscape project
+- url: https://inkscape.org/doc/inkscape-man.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: --export-text-to-path, --export-plain-svg, --export-area-drawing,
+  -d dpi, --export-type
+## S11417
+- title: Export static designs from Figma
+- publisher: Figma Learn
+- url: https://help.figma.com/hc/en-us/articles/360040028114-Export-from-Figma
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: export layers, frames, slices; Copy as SVG; all plans, if the
+  owner allows copying
+## S11418
+- title: Understanding Success Criterion 1.1.1 Non-text Content
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: pure decoration is implemented so assistive technology can ignore
+  it; content images need a text alternative

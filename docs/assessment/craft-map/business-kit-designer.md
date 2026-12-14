@@ -15,9 +15,9 @@ collateral designer job descriptions.
 ## Counts
 
 - Topics: 67
-- Held: 35
-- Thin: 21
-- Missing: 11
+- Held: 67
+- Thin: 0
+- Missing: 0
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
 exists but not to the 4gt bar (every setting, advanced methods, traps, a
@@ -35,11 +35,10 @@ searches, not from every line.
   (playbooks/make-the-stationery.md)
 - Invoice and quotation templates: held
   (playbooks/make-invoice-and-quotation.md)
-- VAT and e-invoice layout rules: thin
-  (playbooks/make-invoice-and-quotation.md). TRN fields held; e-invoicing field
-  model not loaded here
-- Email signature: thin (playbooks/make-the-email-signature.md). Two mentions;
-  no client-by-client rendering rules
+- VAT and e-invoice layout rules: held (library/m7/einvoice-layout.md,
+  playbooks/make-invoice-and-quotation.md); the field list is the Ministry's
+- Email signature: held (playbooks/make-the-email-signature.md,
+  library/m7/email-signature-clients.md)
 - vCard and QR codes: held (playbooks/make-the-vcard-and-qr.md)
 - Company stamp and seal artwork: held (playbooks/make-the-stamp-artwork.md)
 - Folders, notebooks, diaries and calendars: held
@@ -111,9 +110,8 @@ searches, not from every line.
 - Printed-Arabic checks: held (frameworks/printed-arabic-bars-check.md)
 - Bilingual editions and options: held (frameworks/bilingual-options.md,
   playbooks/set-the-bilingual-editions.md)
-- Arabic in office tools (Word, Google Slides): thin
-  (frameworks/arabic-setting-and-kashida.md). Shaping held; office-tool bidi
-  traps not listed
+- Arabic in office tools (Word, Google Slides): held
+  (library/m7/arabic-in-office-tools.md); Google Docs help not read
 
 ### Direction
 **Direction**
@@ -125,8 +123,8 @@ searches, not from every line.
 - Taking changes after sign-off: held (playbooks/take-changes-after-signoff.md)
 - Editable sources and IDML templates: held
   (playbooks/deliver-editable-sources.md, tools.md)
-- Brand-guideline application to a kit: thin (templates/business-kit.md). No
-  guideline-to-kit mapping method
+- Brand-guideline application to a kit: held
+  (library/m7/guideline-to-kit.md, templates/business-kit.md)
 - Photography and image use in documents: held (library/j3/image-rules.md)
 - Typography for documents: held (library/j3/document-typography.md)
 
@@ -153,18 +151,17 @@ searches, not from every line.
 - Brand kit and business kit packages: held (tools.md)
 - Arabic read-back package: held (tools.md)
 - Word and slide writers: held (tools.md)
-- InDesign alternatives: Scribus: missing. Not taught
-- Ghostscript and PDF preflight: thin (tools.md). Listed; no preflight profile
-  teaching
+- InDesign alternatives: Scribus: held (library/m7/dtp-tools-and-dielines.md);
+  Arabic untested
+- Ghostscript and PDF preflight: held (library/m7/preflight-profiles.md)
 
 ### Choosing
 **Choosing the approach**
 - Choosing items and formats for a budget and sector: held
   (playbooks/find-the-direction.md, triage-a-small-budget.md,
   frameworks/kit-spec-table.md)
-- Choosing print process and finish for an item: thin
-  (frameworks/card-library-*.md). Seen in libraries; no decision rule with
-  misfits
+- Choosing print process and finish for an item: held
+  (library/m7/choosing-process-and-finish-by-item.md)
 - Choosing bilingual layout option: held (frameworks/bilingual-options.md)
 ## Tools a top practitioner uses
 
@@ -172,16 +169,21 @@ Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,
 needs the owner. Depth: whether the pack teaches it to vendor-documentation
 depth.
 
-- Scribus (open-source DTP). Usable: yes. Depth: missing. Open source
-- Adobe InDesign. Usable: owner. Depth: thin. Paid; IDML templates exist
-- Affinity Publisher. Usable: owner. Depth: missing. Paid
-- LibreOffice, Word, Google Docs. Usable: yes. Depth: thin. Free or owned
-- Canva. Usable: yes. Depth: thin. Free tier
-- Ghostscript, qpdf. Usable: yes. Depth: thin. Open source
+- Scribus (open-source DTP). Usable: yes. Depth: held, run here
+  (library/m7/dtp-tools-and-dielines.md)
+- Adobe InDesign. Usable: owner. Depth: held, not run (paid)
+  (library/m7/dtp-tools-and-dielines.md)
+- Affinity by Canva (free since Oct 2025). Usable: yes. Depth: held, not run
+  (library/m7/dtp-tools-and-dielines.md)
+- LibreOffice, Word, Google Docs. Usable: yes. Depth: held
+  (library/m7/arabic-in-office-tools.md)
+- Canva. Usable: yes. Depth: held (graphic-designer pack Canva file)
+- Ghostscript, qpdf. Usable: yes. Depth: held, run here
+  (library/m7/preflight-profiles.md)
 - Agency business-kit and arabic-check packages. Usable: yes. Depth: held. Own
   tools
-- Printer templates and dielines (UAE vendors). Usable: yes. Depth: missing.
-  Vendor supplied
+- Printer templates and dielines (UAE vendors). Usable: yes. Depth: held
+  (library/m7/dtp-tools-and-dielines.md); the templates come from the vendor
 ## Ranked units (thin and missing, by UAE client need)
 
 1. Print production depth: paper stocks, processes, finishes, colour and proofs,
