@@ -133,3 +133,7 @@ Format: path, score, what is missing.
 - 2>3 library/j8/cuped-worked.md - none
 - 2>3 library/j8/sample-ratio-diagnosis.md - none
 - 2>3 library/j8/bayesian-reading.md - none
+- 2>3 playbooks/wireframe-and-component-rules.md - none
+- 2>3 frameworks/survey-design.md - wording rules are judgment
+- 2>3 frameworks/message-match-and-first-screen.md - none
+- 2>3 library/m14/consent-and-test-branches.md - wait_for_update unverified

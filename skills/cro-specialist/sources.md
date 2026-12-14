@@ -2623,3 +2623,84 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: set-up needs; objectives; regional exclusions
+
+## S18124
+- title: Understanding SC 1.4.3: Contrast (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4.5:1 for text; ratios not rounded
+
+## S18125
+- title: Understanding SC 2.5.8: Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 by 24 CSS pixels and the spacing exception
+
+## S18126
+- title: Understanding SC 2.5.5: Target Size (Enhanced)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 44 by 44 CSS pixels
+
+## S18127
+- title: Buttons
+- publisher: Apple Human Interface Guidelines
+- url: https://developer.apple.com/design/human-interface-guidelines/buttons
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: hit region at least 44 by 44 pt
+
+## S18128
+- title: Designing: structure
+- publisher: Material Design 3
+- url: https://m3.material.io/foundations/designing/structure
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: touch targets at least 48 by 48 dp, about 9 mm
+
+## S18129
+- title: How many participants for a qualitative interview study
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/interview-sample-size/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no consensus; 12 for saturation; 20 to 30 for needs; six for UX
+
+## S18130
+- title: Why you only need to test with 5 users
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 31% per user; 85% with five; rounds over one big study
+
+## S18131
+- title: 5 test users for qualitative, 40 for quantitative
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/5-test-users-qual-quant/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: quantitative studies need more than 30, often 40 or more
+
+## S18132
+- title: On-site surveys guide
+- publisher: Contentsquare
+- url: https://contentsquare.com/guides/surveys/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: three-question post-purchase set; exit-intent on conversion pages

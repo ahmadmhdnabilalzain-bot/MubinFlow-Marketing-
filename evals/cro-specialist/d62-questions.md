@@ -174,3 +174,65 @@ Expected answer: `loading="lazy"`, `preload="none"` and a `poster`;
 autoplay leaves no control to the visitor and loads early. Browsers
 without support ignore `loading`, so the poster loads at once.
 File: `library/f5/video-on-page.md`
+
+### D62-Q21 (core)
+Which tap-target sizes do W3C, Apple and Material name, and which size does
+the pack hold for a phone primary button?
+
+Expected answer: W3C 24 by 24 CSS px minimum and 44 by 44 enhanced; Apple
+44 by 44 pt; Material 48 by 48 dp. The pack holds 48 px, which meets all.
+File: `playbooks/wireframe-and-component-rules.md`
+
+### D62-Q22 (expert)
+A dense footer has 28 px links 4 px apart. Which standard level do they
+meet, and what is the fix if the client wants the enhanced level?
+
+Expected answer: They meet the 24 px W3C minimum, not the 44 px enhanced
+level or the Apple and Material sizes; add padding to reach 44 and
+spacing before shrinking anything.
+File: `playbooks/wireframe-and-component-rules.md`
+
+### D62-Q23 (selection)
+A client asks how many interviews to run for a customer-needs list. What
+do you say and what does NN/g say?
+
+Expected answer: Six first, add while new themes appear; NN/g notes no
+consensus, five is often not enough, 12 reached saturation in one study and
+20 to 30 reached 90 to 95% of needs in another. Sizing a theme needs a
+survey.
+File: `frameworks/survey-design.md`
+
+### D62-Q24 (expert)
+Why is "five users find 85% of problems" not a licence for one five-user
+study of a redesign?
+
+Expected answer: The model rests on an average 31% chance per user from
+early 1990s studies, covers finding problems in one user group, and NN/g
+advises several small rounds with fixes between them.
+File: `frameworks/survey-design.md`
+
+### D62-Q25 (core)
+Does a poor landing page hurt Quality Score as an auction input?
+
+Expected answer: No. Quality Score is a 1 to 10 keyword diagnostic and not
+an auction input; landing page experience is one of its three components
+and is rated above average, average or below average.
+File: `frameworks/message-match-and-first-screen.md`
+
+### D62-Q26 (expert)
+A slide claims "57% of attention is above the fold" and "visitors leave in
+10 to 20 seconds". What caveats does the pack attach?
+
+Expected answer: 57% is NN/g's recent figure, down from 80% in 2010; the 10
+to 20 second window comes from 2010 dwell-time data.
+File: `frameworks/message-match-and-first-screen.md`
+
+### D62-Q27 (expert)
+A consent plan relies on `wait_for_update` and a region-wide default. What
+did the re-read of Google's guide confirm and not confirm?
+
+Expected answer: Confirmed: four consent types, defaults to denied, updates
+where the choice is made, cookieless pings for modelling, scope defaults to
+banner regions. `wait_for_update` was not on the re-read page and stays
+[unverified].
+File: `library/m14/consent-and-test-branches.md`

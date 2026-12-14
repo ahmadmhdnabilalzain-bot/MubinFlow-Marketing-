@@ -1,7 +1,10 @@
 # Message match and the first screen
 
-Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+Verified: 2026-12-14. NN/g's four pages and Google's Quality Score pages
+re-read that day; numbers below match them, with two notes: the 57% of
+viewing time above the fold is down from 80% in 2010 [S13], and the
+10 to 20 second leaving window is from 2010 dwell-time data [S14]. The
+Choosing and traps sections are the agency's own judgment.
 
 Use for any page that receives paid, email or social traffic, and for
 every audit. Do not use it to argue that one headline is always best.
@@ -13,8 +16,12 @@ the ad or link promised, in the words they used. People judge whether
 to continue from the cues on the page, and a page that does not
 confirm the cue quickly loses them [S65]. Google also rates landing
 page experience (how relevant and useful the page is to the people who
-click) as a Quality Score component, so poor match costs media money
-as well as conversions [S66].
+click) as one of three Quality Score components, with expected click-
+through rate and ad relevance; the score is a keyword-level diagnostic,
+not an auction input, so poor match shows as a below-average status
+and costs conversions, and Google does not state the media cost
+[S66][S18121]. NN/g also reports that right-to-left readers scan in a
+mirrored F-pattern [S12].
 
 Procedure:
 1. Copy each live ad headline, offer, price, language and image. The

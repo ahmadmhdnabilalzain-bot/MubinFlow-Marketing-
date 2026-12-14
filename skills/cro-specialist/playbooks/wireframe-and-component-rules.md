@@ -80,6 +80,8 @@ Entries are samples; copy the real ones from the client's system.
 
 ## Rules a senior holds
 
+Verified: 2026-12-14 (sizes and contrast; see below).
+
 - One primary action per view; secondary actions are visibly
   weaker.
 - First screen on 360 by 640 holds the promise, proof snapshot and
@@ -107,7 +109,33 @@ Entries are samples; copy the real ones from the client's system.
 - Design-system documentation: read from the client or the designer;
   never invent token values.
 
+## Sizes and contrast: what each body says (read 2026-12-14)
+
+- Text contrast: at least 4.5:1 for ordinary text; the ratio is not
+  rounded, so 4.499:1 fails [S18124].
+- Target size, W3C: 24 by 24 CSS pixels is the minimum level (an
+  undersized target passes if a 24 px circle on it touches no other
+  target) [S18125]; 44 by 44 CSS pixels is the enhanced level [S18126].
+- Apple: a button needs a hit region of at least 44 by 44 pt [S18127].
+- Material: make touch targets at least 48 by 48 dp, about 9 mm; the
+  icon may look smaller if the padding fills the target [S18128].
+- So the rule above, 48 px on phone, meets all four; 44 px is the floor
+  for a tap target on iOS and the W3C enhanced level; 24 px passes the
+  W3C minimum only [judgment on which to adopt].
+
+## Choosing
+
+- Primary button and form fields on phone: 48 px or more; they carry the
+  conversion.
+- Footer links, inline links and dense toolbars: not below 24 px, with
+  spacing; say which standard level is met.
+- Client in a regulated sector or with a public-sector buyer: name the
+  level in the spec; the compliance pack holds any legal position, and
+  no claim of compliance is made here.
+- Tight layouts tempt a smaller target: add spacing before shrinking.
+
 ## Failure modes
+
 
 - A spec that is a design brief; keep it to requirements.
 - Components duplicated under new names. Catch: compare with the
