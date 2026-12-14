@@ -198,6 +198,18 @@ date and `[unverified]`, and your report lists the page.
 - D82 (S20100+): copywriter files D56 left at 2 or below; crm
   salesforce-reference and flow-timing (HubSpot, Mailchimp and Zoho
   delay settings; Salesforce object pages).
+- D83 (S20200+): blender files D71 only scanned: read each in full
+  (city buildings, materials, scatter; b4 generated-hybrid,
+  product-films, liquids-and-sims, daily-production-line and the
+  liquid, logo and loop playbooks; vehicles-action; characters,
+  repos-b3). Do not run downloaded third-party code; read its source.
+- D84 (S20300+): social-media-manager files D75 left at 2 (it lists
+  them); help.x.com reads through `fetch_content`.
+- D85 (S20400+): cro-specialist files D62 listed as still below 3.
+- D86 (S20500+): creative-director Wikipedia-only sources D72 did not
+  reach (S15240, S15241, S15242, S15243, S15245) and the logo-designer
+  [judgment] items D72 lists; ppc library/l2 Google account settings
+  against the Display Expansion changes D69 read (S18800+).
 
 ## One fact, one place
 
