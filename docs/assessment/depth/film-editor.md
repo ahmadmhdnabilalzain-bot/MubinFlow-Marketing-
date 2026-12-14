@@ -77,7 +77,7 @@ playbooks/ai-assisted-post.md 1 no Choosing, no dated settings
 playbooks/auto-captions.md 1->2 settings, traps, Choosing added
 playbooks/batch-from-a-template.md 1 no Choosing, no dated settings
 playbooks/build-the-rough-cut.md 1 no Choosing, no dated settings
-playbooks/captions-by-shape.md 1 no Choosing, no dated settings
+playbooks/captions-by-shape.md 1->2 settings, traps, Choosing added
 playbooks/change-after-lock.md 1 no Choosing, no dated settings
 playbooks/choose-takes.md 1 no Choosing, no dated settings
 playbooks/clean-frames-and-shot-request.md 1 no Choosing, no dated settings
@@ -105,7 +105,7 @@ playbooks/take-in-from-generation.md 1 no Choosing, no dated settings
 playbooks/take-in-the-assets.md 1 no Choosing, no dated settings
 playbooks/take-in-the-passes.md 1 no Choosing, no dated settings
 playbooks/versions-and-cover.md 1 no Choosing, no dated settings
-playbooks/words-and-captions.md 1 no Choosing, no dated settings
+playbooks/words-and-captions.md 1->2 settings, traps, Choosing added
 playbooks/write-a-film-brief.md 1 no Choosing, no dated settings
 templates/rough-cut.md 1 no Choosing, no dated settings
 templates/video-deliverable.md 1 no Choosing, no dated settings
