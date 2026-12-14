@@ -4,9 +4,10 @@ Source of every key: Dubai OOH Advertising Manual, Edition No. 2, 2024,
 S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 
 ### Q1. A brief wants a three-frame story on a Dubai roadside face. Answer?
-- answer: Not as a story. The manual bars story-boarding: consecutive
-  frames may not build a story or anticipation. Buy frames that each stand
-  alone, or confirm in writing with the owner that the rule does not apply.
+- answer: Not as a story. The manual bars story-boarding: consecutive frames
+  may not build a story or anticipation. Buy frames that each stand
+  alone, or confirm in writing with the owner that the rule does not
+  apply.
 - file: skills/out-of-home/loops-and-motion.md
 - level: expert
 - kind: selection
@@ -18,8 +19,8 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - level: expert
 
 ### Q3. Where may animated creative run in Dubai under the manual?
-- answer: Pedestrian areas only; static or rotating-still digital signs
-  can sit wherever the zone rules allow.
+- answer: Pedestrian areas only; static or rotating-still digital signs can
+  sit wherever the zone rules allow.
 - file: skills/out-of-home/loops-and-motion.md
 - level: basic
 
@@ -30,17 +31,16 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - level: basic
 
 ### Q5. Ten weather bands on a Dubai roadside electronic sign. What breaks?
-- answer: The cap of 8 different messages a day for roadside static
-  electronic signs. Fold bands to 8 or fewer; prefer 2 or 3 scheduled
-  versions.
+- answer: The cap of 8 different messages a day for roadside static electronic
+  signs. Fold bands to 8 or fewer; prefer 2 or 3 scheduled versions.
 - file: skills/out-of-home/daypart-and-weather.md
 - level: expert
 - kind: selection
 
 ### Q6. Weather-trigger method for a mall screen and for a Dubai roadside face?
 - answer: Mall: triggered versions with a default creative. Roadside:
-  scheduled versions, because the 8-message cap and per-file approval fit
-  it. A live feed is not worth the risk on the roadside.
+  scheduled versions, because the 8-message cap and per-file approval
+  fit it. A live feed is not worth the risk on the roadside.
 - file: skills/out-of-home/daypart-and-weather.md
 - level: expert
 - kind: selection
@@ -51,14 +51,14 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - level: basic
 
 ### Q8. A 4 m2 face, medium ambient: day and night luminance limits?
-- answer: 2.0 to 5.0 m2 and medium ambient: 1,200 cd/m2 by day; night is
-  at most one quarter, 300 cd/m2.
+- answer: 2.0 to 5.0 m2 and medium ambient: 1,200 cd/m2 by day; night is at
+  most one quarter, 300 cd/m2.
 - file: skills/out-of-home/type-and-contrast.md
 - level: expert
 
 ### Q9. Owner says a 12 m2 low-ambient face runs 1,500 cd/m2 by day. Right?
-- answer: No. Over 10 m2 in low ambient the limit is 400 cd/m2. Raise it
-  with the owner before building the file.
+- answer: No. Over 10 m2 in low ambient the limit is 400 cd/m2. Raise it with
+  the owner before building the file.
 - file: skills/out-of-home/type-and-contrast.md
 - level: expert
 
@@ -68,8 +68,8 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - level: basic
 
 ### Q11. Pastel brand palette versus a bright mall precinct: choose the ground.
-- answer: A mid ground with white type; a pale ground fights the sun and
-  the luminance limit.
+- answer: A mid ground with white type; a pale ground fights the sun and the
+  luminance limit.
 - file: skills/out-of-home/type-and-contrast.md
 - level: expert
 - kind: selection
@@ -88,7 +88,8 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 
 ### Q14. A shopfront sign and a Dubai roadside board: which gets the 6-bit rule?
 - answer: The roadside (road corridor) board. Shopfront signs follow the
-  shopfront framework (Arabic above English, horizontal), not the bit rule.
+  shopfront framework (Arabic above English, horizontal), not the bit
+  rule.
 - file: skills/out-of-home/bilingual-lockups.md
 - level: expert
 - kind: selection
@@ -106,16 +107,17 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - level: basic
 
 ### Q17. A brand wants a gaming-themed Dubai roadside board. First step?
-- answer: Stop and check the category: the manual lists excessive gambling
-  and online gaming among content to avoid; ask the client, then the owner.
+- answer: Stop and check the category: the manual lists excessive gambling and
+  online gaming among content to avoid; ask the client, then the
+  owner.
 - file: skills/out-of-home/restricted-content-flags.md
 - level: expert
 - kind: selection
 
 ### Q18. May a Dubai road advert use "Give Way" or a red-dominated lit frame?
 - answer: No. Adverts must not instruct drivers or imitate traffic control;
-  large red areas on a lit sign are to be avoided; colours dominated by
-  red, yellow or green are not allowed.
+  large red areas on a lit sign are to be avoided; colours dominated
+  by red, yellow or green are not allowed.
 - file: skills/out-of-home/restricted-content-flags.md
 - level: basic
 

@@ -68,3 +68,14 @@ and sends the side-by-side request with the frame positions.
 - A reference sheet written from memory.
 - Judging craft against the previous sample instead of the references.
 - A side-by-side of the whole piece rather than matching frames.
+
+## Choosing
+
+- A field with strong public work and a scout who has viewed it: build the
+  sheet from the scout's observations and compare after the render.
+- No viewed references: hold the piece; an empty sheet is a hold, not a
+  reason to guess.
+- A small brief (one social still): three references and a frame
+  comparison are enough; a full five and a panel are for hero pieces.
+- References suit craft, not content: take how a pour is lit, never the
+  frame; a close look-alike is a defect, not a success.

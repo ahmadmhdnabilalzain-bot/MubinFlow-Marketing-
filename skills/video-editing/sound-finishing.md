@@ -79,7 +79,7 @@ returns within the release time.
 
 ## Filter settings read from the vendor, and runs (2026-12-14)
 
-FFmpeg's reference [S14500], FFmpeg 6.1.1 here, synthetic tones: show the
+FFmpeg's reference [S14510], FFmpeg 6.1.1 here, synthetic tones: show the
 direction, not a verdict on a real mix.
 
 - `deesser`: `i` 0 to 1 (default 0, inactive until raised), `m` 0 to 1

@@ -170,3 +170,37 @@ Check, input used, what it showed, verdict.
 - Retrying a defect editing would fix.
 - Judging brand colour from a generated frame.
 - Spending an attempt on a transcript mismatch no one has heard.
+
+## Measures a script can run on a generated clip (run here, 2026-12-14)
+
+FFmpeg 6.1.1 filters named in its filter reference [S14520], tried on
+synthetic 320 x 568 clips at 24 fps. These are the numbers behind the
+"checks the samples can show" step; the thresholds are [judgment] until
+the host's own analysis gives its own.
+
+- Frozen frames: `freezedetect=n=-60dB:d=0.5` printed `freeze_start`
+  1.958 s and `freeze_duration` 1.042 s on a clip where a 1 s hold was
+  inserted at 2.0 s. A generated shot that "settles" for over 0.5 s
+  mid-action is a stall, not a pause: flag it.
+- Flicker: the mean absolute change of average luma between frames
+  (`signalstats`, key `YAVG`) was 0.07 on a steady clip and 6.98 on a clip
+  with a 4 per cent brightness flip every frame. Flag a clip above 1.0 as
+  flicker and ask for a second attempt; do not grade it.
+- Unplanned cuts: `scdet=t=10` gave a score of 20.8 at a hard cut. Count
+  the hits against the planned number of shots in a single-shot request;
+  one extra hit is a cut inside a clip the brief called one take.
+- A measure cannot judge a face, a label or a hand; those need the
+  described read of the picture and, for the final, the viewer panel.
+
+## Choosing
+
+- A clean first attempt that measures well: accept on the evidence, then
+  the viewer panel; do not retry because a second one "might be better".
+- A clip that fails one measure (a stall, flicker) and nothing else:
+  change one thing and retry once (second-attempt.md).
+- A clip that fails the craft list on a route that cannot reach it: stop
+  and take another route (route-decision.md); more attempts will not fix a
+  ceiling.
+- Many near-equal candidates: choose by the hard gates first, then the
+  measures, then the reference comparison; never by the one you saw
+  last.

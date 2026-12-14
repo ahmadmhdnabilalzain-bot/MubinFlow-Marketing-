@@ -9,22 +9,22 @@ the worker before and after deepening.
 
 | File | Before | After | Missing now |
 |---|---|---|---|
-| attempt-budget.md | 1 | 1 | no Choosing, no dated source |
+| attempt-budget.md | 1 | 3 | re-read; Choosing added, dated |
 | choosing-models.md | 2 | 2 | no Choosing |
-| fallbacks.md | 1 | 1 | no Choosing, no dated source |
-| judging.md | 1 | 1 | no Choosing, no dated source |
+| fallbacks.md | 1 | 3 | re-read; Choosing added, dated |
+| judging.md | 1 | 3 | re-read; Choosing added, dated |
 | model-parameters.md | 2 | 2 | no Choosing |
-| never-in-a-request.md | 1 | 1 | no Choosing, no dated source |
+| never-in-a-request.md | 1 | 3 | re-read; Choosing added, dated |
 | preflight.md | 2 | 2 | no Choosing |
 | product-fidelity.md | 2 | 2 | no Choosing |
-| reference-method.md | 1 | 1 | no Choosing, no dated source |
+| reference-method.md | 1 | 3 | re-read; Choosing added, dated |
 | references-consistency.md | 2 | 2 | no Choosing |
 | request-sheet.md | 2 | 2 | no Choosing |
-| route-decision.md | 1 | 1 | no Choosing, no dated source |
-| scoring-sheet.md | 1 | 1 | no Choosing, no dated source |
-| second-attempt.md | 1 | 1 | no Choosing, no dated source |
-| shot-library-places.md | 1 | 1 | no Choosing, no dated source |
-| shot-library-products.md | 1 | 1 | no Choosing, no dated source |
+| route-decision.md | 1 | 3 | re-read; Choosing added, dated |
+| scoring-sheet.md | 1 | 3 | re-read; Choosing added, dated |
+| second-attempt.md | 1 | 3 | re-read; Choosing added, dated |
+| shot-library-places.md | 1 | 3 | re-read; Choosing added, dated |
+| shot-library-products.md | 1 | 3 | re-read; Choosing added, dated |
 | sound-and-music.md | 2 | 2 | no Choosing |
 | sound-finish.md | 2 | 2 | no Choosing |
 | still-requests.md | 3 | 3 | none by marks |
@@ -33,4 +33,4 @@ the worker before and after deepening.
 | video-from-text.md | 2 | 2 | no Choosing |
 | voice-arabic.md | 3 | 3 | none by marks |
 | voice.md | 3 | 3 | none by marks |
-| worked-decisions.md | 1 | 1 | no Choosing, no dated source |
+| worked-decisions.md | 1 | 3 | re-read; Choosing added, dated |

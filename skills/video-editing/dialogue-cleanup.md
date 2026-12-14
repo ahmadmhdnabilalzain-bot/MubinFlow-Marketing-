@@ -142,7 +142,7 @@ without written consent (video-production ai-video.md).
 
 ## Filter settings read from the vendor (2026-12-14)
 
-FFmpeg's filter reference, read today [S14500]; these are the defaults and
+FFmpeg's filter reference, read today [S14510]; these are the defaults and
 ranges, then what was measured here with FFmpeg 6.1.1 (the test tone and
 noise are synthetic, so they show direction, not a verdict on real speech).
 

@@ -137,7 +137,7 @@ Compression turns down the loud parts so quiet parts can be heard.
 
 ## Filter settings read from the vendor, and what they did here
 
-Read today from FFmpeg's filter reference (2026-12-14) [S14500]; runs
+Read today from FFmpeg's filter reference (2026-12-14) [S14510]; runs
 with FFmpeg 6.1.1 on synthetic stems (a voice stand-in of two tones
 gated on and off, pink noise as music), so the figures show how the
 controls behave, not a finished mix.
@@ -164,7 +164,7 @@ controls behave, not a finished mix.
   otherwise it falls back to dynamic. Run here: a -17.8 LUFS mix aimed at
   -14 landed at -14.7 (single pass) and -13.7 (two-pass linear), against
   an independent `ebur128` read. The filter's own meter differed from
-  `ebur128` by 0.3 LU, so verify with a second meter [S14501].
+  `ebur128` by 0.3 LU, so verify with a second meter [S14511].
 - `alimiter`: `limit` is linear (default 1), `attack` 5 ms, `release` 50
   ms, `level` auto-normalises to 0 dB unless set to 0 or disabled;
   upsample 2x or 4x first. Run here: `limit=0.89` (-1 dBFS) gave a true

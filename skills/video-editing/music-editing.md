@@ -67,7 +67,7 @@ sounds seamless is `viewer-or-check`. Numbers are starting points. [judgment]
 
 ## Filter settings read from the vendor, and runs (2026-12-14)
 
-FFmpeg's `acrossfade` and `afade` [S14500], FFmpeg 6.1.1 here.
+FFmpeg's `acrossfade` and `afade` [S14510], FFmpeg 6.1.1 here.
 
 - `acrossfade`: `d` duration (default set by `ns`, 44100 samples), `c1` and
   `c2` curves, `o` overlap (on). Trap: the default is a number of

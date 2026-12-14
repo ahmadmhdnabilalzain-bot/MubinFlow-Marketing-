@@ -477,7 +477,7 @@
 - supports: BS.1770-5 (11/2023) is in force; BS.1770-4 (10/2015) is the previous
   version that pyloudnorm implements
 
-## S14500
+## S14510
 - title: FFmpeg Filters Documentation (audio filters)
 - publisher: FFmpeg project
 - url: https://ffmpeg.org/ffmpeg-filters.html
@@ -488,7 +488,7 @@
   alimiter, highpass, afftdn, adeclick, deesser, anlmdn, arnndn,
   silenceremove, speechnorm, dynaudnorm; runs with FFmpeg 6.1.1 here
 
-## S14501
+## S14511
 - title: Loudness meters differ: FFmpeg loudnorm against ebur128 on the
   same file (run here)
 - publisher: this pack (a run, not a publication)

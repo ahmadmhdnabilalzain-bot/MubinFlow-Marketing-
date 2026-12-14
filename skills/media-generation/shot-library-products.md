@@ -89,3 +89,15 @@ three to five seconds.
    composited, or a slow zoom from the renderer.
 
 ## Sound for all three: sound-finish.md.
+
+## Choosing
+
+- A printed pack or label: plate and composite; the shot library's macro
+  and pour shots apply to the scene around it only.
+- Food with steam, pour or splash: generate the movement, composite the
+  real product; the steam is the part a model does well.
+- Beauty with a texture claim: the client's own photograph of the texture;
+  a generated texture is a claim the product may not meet.
+- Fashion on a body: a likeness and a fit claim; stock with a release or
+  the client's own shoot, not a generated model.
+- When two shots tell the same idea: the one with fewer moving parts.

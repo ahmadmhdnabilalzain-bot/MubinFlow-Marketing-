@@ -1,23 +1,24 @@
 # Depth questions, video-editing (unit D26)
 
-Keys come from FFmpeg 6.1.1 runs and the filter reference (S14500 in
+Keys come from FFmpeg 6.1.1 runs and the filter reference (S14510 in
 skills/video-editing/sources.md), read 2026-12-14.
 
 ### Q1. A script calls `highpass` with no frequency on a voice. Result?
-- answer: The default is 3000 Hz, 2 poles, so the voice is stripped; a
-  1 kHz tone fell 19.4 dB. Always write f= (80 to 110 Hz for voice).
+- answer: The default is 3000 Hz, 2 poles, so the voice is stripped; a 1 kHz
+  tone fell 19.4 dB. Always write f= (80 to 110 Hz for voice).
 - file: skills/video-editing/dialogue-cleanup.md
 - level: expert
 
 ### Q2. Does raising `afftdn` noise reduction from 12 to 40 dB help?
-- answer: Little: on the test noise 12 dB gave -49.6, 40 dB -50.7, under
-  1 dB more, with more artefacts. Stay at 12 dB or less.
+- answer: Little: on the test noise 12 dB gave -49.6, 40 dB -50.7, under 1 dB
+  more, with more artefacts. Stay at 12 dB or less.
 - file: skills/video-editing/dialogue-cleanup.md
 - level: expert
 
 ### Q3. Hiss plus a 50 Hz hum 30 dB under it. Which fix first?
 - answer: The hiss with `afftdn` at 12 dB and a measured floor; a notch on a
-  hum that far under the noise took under 1 dB off. Fix the loudest first.
+  hum that far under the noise took under 1 dB off. Fix the loudest
+  first.
 - file: skills/video-editing/dialogue-cleanup.md
 - level: expert
 - kind: selection
@@ -40,8 +41,8 @@ skills/video-editing/sources.md), read 2026-12-14.
 - level: expert
 
 ### Q7. A -17.8 LUFS mix goes through single-pass loudnorm to -14. Next?
-- answer: Measure with a second meter: it landed at -14.7 and the filter's
-  own meter read 0.3 LU away from ebur128; then correct and re-measure.
+- answer: Measure with a second meter: it landed at -14.7 and the filter's own
+  meter read 0.3 LU away from ebur128; then correct and re-measure.
 - file: skills/video-editing/mixing-and-loudness.md
 - level: expert
 
@@ -52,16 +53,17 @@ skills/video-editing/sources.md), read 2026-12-14.
 - level: expert
 
 ### Q9. Side-chain or transcript keyframes for a talking head with music?
-- answer: Side-chain with a measured threshold when the tool has it;
-  keyframes follow the words and win when the voice level varies or there
-  is no side-chain.
+- answer: Side-chain with a measured threshold when the tool has it; keyframes
+  follow the words and win when the voice level varies or there is no
+  side-chain.
 - file: skills/video-editing/mixing-and-loudness.md
 - level: expert
 - kind: selection
 
 ### Q10. Two microphones on one speaker give a hollow sound. First check?
 - answer: Polarity: a mono-sum test (an inverted pair read -70 LUFS against
-  -31.9 in phase); flip one, then delay by 2.9 ms per metre, then tone.
+  -31.9 in phase); flip one, then delay by 2.9 ms per metre, then
+  tone.
 - file: skills/video-editing/sound-finishing.md
 - level: expert
 - kind: selection
