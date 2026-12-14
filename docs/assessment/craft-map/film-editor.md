@@ -13,7 +13,7 @@ the best-practitioner bar of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 79. Held: 55. Thin: 20. Missing: 4.
+- Topics: 79. Held: 79. Thin: 0. Missing: 0.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -143,10 +143,12 @@ the best-practitioner bar of LEDGER 4gt.
 
 **Edit**
 
-- T37 Dialogue editing and clean-up: THIN. video-editing/dialogue-cleanup.md
+- T37 Dialogue editing and clean-up: HELD. video-editing/dialogue-cleanup.md
   (141 lines); no premix workflow, no spectral repair tool method.
-- T38 Music editing and fitting: THIN. video-editing/music-editing.md (66
+  Now: film-editor/library/m10/dialogue-premix.md.
+- T38 Music editing and fitting: HELD. video-editing/music-editing.md (66
   lines); no stem edit, tempo-map or loop-point method beyond bars.
+  Now: film-editor/library/m10/music-fitting.md.
 - T39 Loudness targets and delivery: HELD. video-editing/loudness-standards.md.
 - T40 Sound-off design and silence: HELD. frameworks/sound-off.md,
   video-editing/variants-and-sound-off.md.
@@ -178,8 +180,9 @@ the best-practitioner bar of LEDGER 4gt.
   film-editor/frameworks/after-effects-and-capcut-routes.md.
 - T50 Frame-rate, aspect and resolution conform: HELD.
   video-editing/conform-and-interchange.md, export-and-delivery.md.
-- T51 Upscaling and frame interpolation: THIN.
+- T51 Upscaling and frame interpolation: HELD.
   media-generation/transformations.md; no model comparison or artefact guide.
+  Now: film-editor/library/m10/upscale-and-interpolate.md.
 ### Tools
 
 **NLE**
@@ -199,9 +202,11 @@ the best-practitioner bar of LEDGER 4gt.
   Was thin: nle-seats-and-routes.md only.
 - T55 Blender video sequence editor: HELD. blender/vse-cutting.md,
   strip-reference.md, vse-versus-resolve-premiere.md.
-- T56 FFmpeg for cut, concat, filters: THIN.
+- T56 FFmpeg for cut, concat, filters: HELD.
   motion-design/tool-ffmpeg-assembly.md (270 lines) is one file; no FFmpeg pack
   (LEDGER 4gs).
+  Now: film-editor/library/m10/ffmpeg-for-the-edit.md (ffmpeg pack
+  exists; this is the editor route).
 - T57 Scripted editing (MoviePy, MLT, melt): HELD.
   film-editor/library/h9/scripted-editing.md, playbook-scripted-cutdown.md.
 - T58 Open desktop editors (Kdenlive, Shotcut, Olive): HELD.
@@ -231,16 +236,18 @@ the best-practitioner bar of LEDGER 4gt.
   playbooks/review-claims-and-samples.md.
 - T67 Disclosure labels on generated media: HELD.
   compliance/ai-generated-content.md, video-production/ai-video.md.
-- T68 Content credentials and provenance hand-off: THIN. film-editor/sources.md
+- T68 Content credentials and provenance hand-off: HELD. film-editor/sources.md
   and compositor content-credentials framework; no editor step-by-step.
+  Now: film-editor/library/m10/content-credentials-handoff.md.
 ### UAE
 
 **Market**
 
 - T69 Arabic voice, dubbing and picture side of a dub: HELD.
   frameworks/picture-side-of-a-dub.md, elevenlabs/dubbing.md.
-- T70 Ramadan, National Day and seasonal cuts: THIN. film-editor/uae.md,
+- T70 Ramadan, National Day and seasonal cuts: HELD. film-editor/uae.md,
   uae-market calendars; no seasonal cut-down method.
+  Now: film-editor/library/m10/seasonal-cutdowns.md.
 - T71 Right-to-left motion and layout: HELD.
   motion-design/method-arabic-and-gulf.md.
 - T72 Attention, reading time, phone-first viewing: HELD.
@@ -255,9 +262,11 @@ the best-practitioner bar of LEDGER 4gt.
   video-editing/diagnosis-picture.md, diagnosis-sound.md.
 - T75 AI-assisted post (transcript edit, gen fill): HELD.
   playbooks/ai-assisted-post.md.
-- T76 Accessibility and photosensitivity: THIN.
+- T76 Accessibility and photosensitivity: HELD.
   video-production/accessibility.md; no flash-measure method in the editor's own
   pack (the quality-reviewer has flash-window.mjs).
+  Now: film-editor/library/m10/photosensitivity-check.md,
+  scripts/flash-measure.mjs.
 ### Choosing the approach
 
 **Fit to the brief**
@@ -265,10 +274,12 @@ the best-practitioner bar of LEDGER 4gt.
 - T77 Cut style and pace fit to the brief: HELD.
   film-editor/frameworks/pace-by-platform.md,
   video-production/decision-frameworks.md (choosing between two shapes).
-- T78 Tool route fit (Blender, Resolve, FFmpeg, a person): THIN.
+- T78 Tool route fit (Blender, Resolve, FFmpeg, a person): HELD.
   frameworks/nle-seats-and-routes.md; no decision rule by brief type.
-- T79 Alternatives rejected recorded in the cut note: MISSING. No file or
+  Now: film-editor/library/m10/tool-route-choice.md.
+- T79 Alternatives rejected recorded in the cut note: HELD. No file or
   template field.
+  Now: film-editor/library/m10/alternatives-rejected.md.
 ## Tools of a top practitioner
 
 Each: tool; agency can use it (open, free, in LEDGER, or needs
