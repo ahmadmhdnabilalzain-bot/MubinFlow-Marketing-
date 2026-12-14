@@ -131,11 +131,11 @@ project: the dates above are a snapshot.
 
 ## Choosing
 
-- **Core or R3F**: three.js core for a single scene on a plain page; R3F
+- Core or R3F: three.js core for a single scene on a plain page; R3F
   and drei when the page around it is React.
-- **Compression**: Meshopt or Draco with KTX2 textures from glTF
+- Compression: Meshopt or Draco with KTX2 textures from glTF
   Transform, self-hosted decoders; a model of 1.5 MB or less.
-- **Shaders**: hold back stale add-ons and any package with no licence
+- Shaders: hold back stale add-ons and any package with no licence
   text.
-- **Trap**: trusting the dates; they are a snapshot. Re-read the list
+- Trap: trusting the dates; they are a snapshot. Re-read the list
   before each project.
