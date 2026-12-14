@@ -38,8 +38,10 @@ describe("a moderation is covered only by a listed class", () => {
     expect(code({ item: "faq" })).toBe("record-wrong-item");
   });
   it("refuses a record that lists no moderation class", () => {
-    const record = rec();
-    delete record.states["moderation classes"];
+    const base = rec();
+    const states = Object.fromEntries(Object.entries(base.states)
+      .filter(([k]) => k !== "moderation classes"));
+    const record = { ...base, states };
     expect(code({ record })).toBe("invalid-request");
   });
   it("refuses an action that carries no class", () => {
