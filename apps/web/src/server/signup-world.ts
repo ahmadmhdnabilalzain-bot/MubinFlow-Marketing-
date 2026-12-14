@@ -6,7 +6,7 @@
 // host-file.ts, so the bundler never reads the workspace packages.
 import path from "node:path";
 import {
-  buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
+  AGENCY_VAT_BP, buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
   invoiceRows, loadTexts, maySpend, mayStudy, scriptedPay, scriptedProof,
   showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
   tierLinesFrom, type Supplier, type Tiers,
@@ -83,7 +83,7 @@ async function open(k: HostKit) {
     "packages", "signup", "texts"));
   const now = () => new Date();
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
-    supplier: SUPPLIER, texts, now, vatBp: 500,
+    supplier: SUPPLIER, texts, now, vatBp: AGENCY_VAT_BP,
     tiers: tiersOf(k, now), studyFee });
   const month = () => now().toISOString().slice(0, 7);
   return { flow, book, proof, texts, now, showAed, fromFils,

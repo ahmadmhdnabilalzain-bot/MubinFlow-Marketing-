@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
-  buildOrder, perMonth, scriptedProof, taxOn, toFils, fromFils,
+  AGENCY_VAT_BP, buildOrder, perMonth, scriptedProof, taxOn, toFils,
+  fromFils,
 } from "../src";
 import {
   BOOSTING_FILS, giveRecommendation, signedUp, standard, world,
@@ -10,7 +11,13 @@ describe("the order", () => {
   it("a month is a week times 30/7, floored", () => {
     expect([1, 2, 3, 7].map(perMonth)).toEqual([4, 8, 12, 30]);
   });
-  it("lines, boosting, services and 5% VAT agree", () => {
+  it("charges no VAT by default: the total is the price", () => {
+    const o = buildOrder(standard, AGENCY_VAT_BP)!;
+    expect(AGENCY_VAT_BP).toBe(0);
+    expect(o.vat).toEqual({ rateBp: 0, amountFils: 0 });
+    expect(o.grossFils).toBe(o.netFils);
+  });
+  it("lines, boosting, services and VAT agree when a rate is set", () => {
     const o = buildOrder(standard, 500)!;
     expect(o.lines.map((l) => l.kind))
       .toEqual(["content", "content", "boosting", "service"]);
@@ -84,7 +91,8 @@ describe("the tiers of a client", () => {
       expect(svc.unitFils).toBe(13_772);
       const boost = order.lines.find((l) => l.kind === "boosting")!;
       const base = order.netFils - boost.netFils;
-      expect(order.vat.amountFils).toBe(taxOn(base, 500));
+      expect(order.vat.amountFils).toBe(taxOn(base, AGENCY_VAT_BP));
+      expect(order.grossFils).toBe(order.netFils);
     });
   it("none for a client with no recommendation", async () => {
     const w = world();

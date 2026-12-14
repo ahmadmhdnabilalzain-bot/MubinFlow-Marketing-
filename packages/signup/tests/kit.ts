@@ -5,7 +5,7 @@ import {
   marketingFixture, marketingMemoryHost,
 } from "@payroll/marketing/marketing";
 import {
-  createFlow, loadTexts, scriptedPay, scriptedProof, storeBook,
+  AGENCY_VAT_BP, createFlow, loadTexts, scriptedPay, scriptedProof, storeBook,
   storeStudyFee, storeTiers, tierLinesFrom, type Supplier,
 } from "../src";
 
@@ -35,7 +35,7 @@ export function world(opts: { fee?: string } = {}) {
   const book = storeBook(host.ports.store, host.capabilities.billing);
   const texts = loadTexts(path.join(here, "..", "texts"));
   const flow = createFlow({ book, proof: proof.port, pay: pay.port,
-    supplier, texts, now, vatBp: 500,
+    supplier, texts, now, vatBp: AGENCY_VAT_BP,
     tiers: storeTiers(host.ports.store, now),
     studyFee: storeStudyFee(host.ports.store, supplier.issuer) });
   /** Sets the study fee the operator's record holds (none: unset). */

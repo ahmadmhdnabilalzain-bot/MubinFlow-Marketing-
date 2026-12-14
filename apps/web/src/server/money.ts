@@ -1,14 +1,15 @@
 // What a client is shown of money: the priced lines of a tier, and its
 // own orders and invoices. Loaded by file address (it reads the
-// sign-up package), and given plain data back. Prices are net; VAT is
-// a line of its own; a boosting line is passed on at cost and carries
+// sign-up package), and given plain data back. The agency charges no
+// VAT (one setting, AGENCY_VAT_BP, 0); if it is ever set, VAT is a
+// line of its own; a boosting line is passed on at cost and carries
 // a note that its tax treatment is for the accountant. Nothing here
 // says that anything is compliant with a tax rule.
-import { buildOrder, storeBook, tierLinesFrom }
+import { AGENCY_VAT_BP, buildOrder, storeBook, tierLinesFrom }
   from "@payroll/marketing-signup";
 import type { HostKit } from "./kit";
 
-export const VAT_BP = 500;
+export const VAT_BP = AGENCY_VAT_BP;
 
 export type PricedLine = { kind: string; description: string;
   quantity: number; unitFils: number; netFils: number;

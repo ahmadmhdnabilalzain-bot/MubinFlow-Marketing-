@@ -11,7 +11,8 @@ describe("the invoice PDF", () => {
     const inv = (await ensureInvoice({ book: w.book, supplier,
       order: paid, at: "2026-12-07T09:00:00Z" }))!;
     const rows = invoiceRows(inv);
-    expect(rows.some((r) => r.ar.includes("ضريبة"))).toBe(true);
+    expect(rows.some((r) => r.en.startsWith("VAT"))).toBe(false);
+    expect(rows.some((r) => r.ar.length > 0)).toBe(true);
     expect(rows.some((r) => r.en.startsWith("Boosting"))).toBe(true);
     expect(rows.some((r) => r.en.includes("accountant"))).toBe(false);
     const bytes = buildPdf(rows);

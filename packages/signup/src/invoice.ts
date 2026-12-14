@@ -1,8 +1,8 @@
 // An invoice: a record with a number in sequence and the fields the
 // compliance pack lists for an invoice (supplier name, address and
 // contact, date, description, quantity and price in dirhams, the
-// registration and tax numbers if any), with VAT as a line of its
-// own. It is a record the product keeps, not a claim that it meets
+// registration and tax numbers if any). The agency charges no VAT,
+// so none shows; with a rate set, VAT is a line of its own. It is a record the product keeps, not a claim that it meets
 // any rule.
 import type { Book, Invoice, Order } from "./book";
 import { fromFils } from "./money";
@@ -43,7 +43,8 @@ export async function ensureInvoice(i: {
     grossFils: o.grossFils, creditFils: o.creditFils,
     ...(o.creditFrom ? { creditFrom: o.creditFrom } : {}),
     currency: "AED",
-    title: s.taxNumber ? "Tax invoice" : "Invoice" };
+    title: s.taxNumber && o.vat.rateBp > 0
+      ? "Tax invoice" : "Invoice" };
   await i.book.saveInvoice(inv);
   return inv;
 }
@@ -77,12 +78,14 @@ export function invoiceRows(v: Invoice): Row[] {
       value: `${l.quantity} x ${fromFils(l.unitFils)} = `
         + fromFils(l.netFils) });
   }
-  rows.push({ en: "Net (AED)", ar: "الصافي بالدرهم",
-    value: fromFils(v.netFils) },
-  { en: `VAT ${v.vat.rateBp / 100}% (AED)`,
-    ar: "ضريبة القيمة المضافة بالدرهم",
-    value: fromFils(v.vat.amountFils) },
-  { en: "Total (AED)", ar: "الإجمالي بالدرهم",
+  if (v.vat.rateBp > 0) {
+    rows.push({ en: "Net (AED)", ar: "الصافي بالدرهم",
+      value: fromFils(v.netFils) },
+    { en: `VAT ${v.vat.rateBp / 100}% (AED)`,
+      ar: "ضريبة القيمة المضافة بالدرهم",
+      value: fromFils(v.vat.amountFils) });
+  }
+  rows.push({ en: "Total (AED)", ar: "الإجمالي بالدرهم",
     value: fromFils(v.grossFils) });
   if (v.creditFils > 0) {
     rows.push({ en: "Credit for the study fee paid (AED)",

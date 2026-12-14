@@ -7,7 +7,7 @@
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
-  buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
+  AGENCY_VAT_BP, buildPdf, createFlow, ensureInvoice, fromFils, handleCallback,
   invoiceRows, loadTexts, maySpend, mayStudy, scriptedPay, scriptedProof,
   showAed, storeBook, storeStudyFee, storeTiers, studyProgress,
   type Supplier,
@@ -39,7 +39,7 @@ export async function signupOf(h: ProdHost, o: SignupOptions = {}) {
   const texts = loadTexts(o.textsDir ?? path.join(ROOT, "packages",
     "signup", "texts"));
   const flow = createFlow({ book, proof: proof.port, pay: chosen.port,
-    supplier, texts, now, vatBp: 500, studyFee,
+    supplier, texts, now, vatBp: AGENCY_VAT_BP, studyFee,
     tiers: storeTiers(h.ports.store, now) });
   const month = () => now().toISOString().slice(0, 7);
   const callback = (body: string, sig: string) => handleCallback({
