@@ -5021,3 +5021,17 @@ The owner's words are in
   either until the owner brings them back (supersedes the next
   steps in 4hz and 4ia). Competitor research runs on public pages
   only meanwhile.
+
+### 4id. The designer's three jobs (owner, 14 Dec)
+
+- **Owner**: the web-developer agent is a website designer, not an
+  app or backend developer; the lead builds the backend later. What
+  matters now is the visuals: how the website looks and how the app
+  looks. The agent also upgrades the owner's own website
+  (mubinflow.ae), not the HR app.
+- **Decided**: three design units, each run as the agent with
+  requirements only: the marketing website (`site/`), the app's
+  screens (after the website's route sets the tokens), and the
+  mubinflow.ae upgrade (`site-mubinflow-ae/`, from the live site,
+  with a place for the marketing product). Visual output only;
+  nothing deployed without the owner's yes.
