@@ -16,8 +16,8 @@ change only the content and brand tokens:
 - Tokens: the colour and font variables at the top of `src/css/base.css`
   (`--ink`, `--cream`, `--tomato`, `--blue`, `--pink`, `--lime`, fonts).
   Give each band its own ground; do not leave one flat colour.
-- Images: the two slots in `index.html` read `assets/generated/work-lead`
-  and `work-two`. Fill them with `media_make` from the prompts in
+- Images: create `public/assets/generated/` if missing. The two slots
+  in `index.html` read `assets/generated/work-lead` and `work-two`. Fill them with `media_make` from the prompts in
   `jobs.json` (rewrite each `REPLACE:` prompt for the client, same
   `{id, prompt, width, height, seed}` shape). Output goes in
   `public/assets/generated/` and stays out of git. Never draw shapes as
@@ -33,7 +33,7 @@ change only the content and brand tokens:
 - `src/wall.js`: the two-layer type wall and its lens.
 - `src/css/`: `base` (tokens, bar, grain), `wall`, `sections`, `fonts`.
 - `public/fonts/`: Fraunces and Roboto Flex variable fonts (OFL, see
-  `LICENCES.md`).
+  `LICENCE.md`).
 
 Versions are pinned exactly (lenis 1.3.30, motion 15.0.2, vite 8.4.3).
 No GSAP. `innerHTML` is used only on the fixed phrase list in
