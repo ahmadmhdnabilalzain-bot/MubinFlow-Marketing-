@@ -27,3 +27,23 @@ export function panelWeights(n, p, overlap = 0.5) {
   }
   return w;
 }
+
+// Scroll progress of the pinned section, 0..1, without any library.
+export const scrollProgress = () => {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  return max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+};
+
+// Critically damped spring: pointer-driven rotation that settles softly.
+export class Spring {
+  constructor(value = 0, stiffness = 90, damping = 14) {
+    this.x = value; this.v = 0; this.target = value;
+    this.k = stiffness; this.d = damping;
+  }
+  step(dt) {
+    const a = (this.target - this.x) * this.k - this.v * this.d;
+    this.v += a * dt;
+    this.x += this.v * dt;
+    return this.x;
+  }
+}

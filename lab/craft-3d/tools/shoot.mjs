@@ -28,10 +28,12 @@ for (const name of pages) {
     page.on('pageerror', (e) => console.log(name, 'ERR', e.message));
     page.on('console', (m) => m.type() === 'error'
       && console.log(name, 'console', m.text().slice(0, 200)));
-    const q = (process.env.NOTIER ? '' : `tier=${s.tier}&`) + 'still=1';
+    const q = (process.env.NOTIER && name.startsWith('09') ? ''
+      : `tier=${s.tier}&`) + 'still=1&p=0.5';
     await page.goto(`${BASE}/${name}.html?${q}`);
     await page.waitForFunction('window.__ready === true',
-      null, { timeout: +(process.env.WAIT || 60000) }).catch(() => console.log(name, 'not ready'));
+      null, { timeout: +(process.env.WAIT || 60000) })
+      .catch(() => console.log(name, 'not ready'));
     await page.waitForTimeout(800);
     const file = `shots/${name}-${s.w}.jpg`;
     await page.screenshot({ path: file, type: 'jpeg', quality: 84 });

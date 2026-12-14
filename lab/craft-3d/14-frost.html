@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Frost</title>
+<link rel="stylesheet" href="/src/style.css">
+<style>
+  body { background: #0b0d14; color: #fff; --ink: #fff; --mute: #c4c9d8; }
+  .stack { position: fixed; z-index: 2; right: 6vw; top: 50%;
+    width: min(420px, 88vw); height: 360px; perspective: 1200px;
+    transform: translateY(-50%); }
+  .glass { position: absolute; inset: 0; border-radius: 28px;
+    border: 1px solid rgba(255,255,255,.28);
+    background: rgba(255,255,255,.10);
+    -webkit-backdrop-filter: blur(22px) saturate(1.5);
+    backdrop-filter: blur(22px) saturate(1.5);
+    box-shadow: 0 30px 60px rgba(0,0,0,.35), inset 0 1px rgba(255,255,255,.4);
+    padding: 26px; font-weight: 600; }
+  .glass small { display: block; color: #c4c9d8; font-weight: 500; }
+  .g1 { transform: translate3d(0,0,0) rotateY(-14deg); }
+  .g2 { transform: translate3d(-34px,-30px,-60px) rotateY(-14deg);
+    opacity: .8; }
+  .g3 { transform: translate3d(-68px,-60px,-120px) rotateY(-14deg);
+    opacity: .6; }
+  @media (max-width: 699px) { .stack { top: auto; bottom: 7vh; right: 6vw;
+    height: 250px; transform: none; } }
+</style>
+</head>
+<body>
+<canvas class="stage" id="c"></canvas>
+<div class="copy">
+  <div class="tag">14 / Frosted panels</div>
+  <h1>Glass over light.</h1>
+  <p>Stacked backdrop-blur panels over a living light field.</p>
+</div>
+<div class="stack"><div class="glass g3"></div><div class="glass g2"></div>
+<div class="glass g1">Storage<small>2.4 TB free of 4 TB</small></div></div>
+<div class="hud" data-note></div>
+<script type="module" src="/src/demos/14-frost.js"></script>
+</body>
+</html>

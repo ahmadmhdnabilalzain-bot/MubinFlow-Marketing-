@@ -31,7 +31,8 @@ let n = 0;
 
 function frame(now) {
   lenis.raf(now);
-  const p = Math.min(1, Math.max(0, lenis.limit ? lenis.scroll / lenis.limit : 0));
+  const raw = lenis.limit ? lenis.scroll / lenis.limit : 0;
+  const p = Math.min(1, Math.max(0, raw));
   camera.position.copy(sample(pos, p, at));
   camera.lookAt(sample(aim, p, look));
   hero.rotation.y = p * 1.6;

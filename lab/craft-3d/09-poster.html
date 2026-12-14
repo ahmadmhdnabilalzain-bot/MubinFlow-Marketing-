@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poster fallback</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="preload" as="image" fetchpriority="high"
+  href="/posters/hero-phone.jpg" media="(max-width: 699px)">
+<link rel="preload" as="image" fetchpriority="high"
+  href="/posters/hero-desktop.jpg" media="(min-width: 700px)">
+<style>
+  .poster, canvas.stage { position: fixed; inset: 0; width: 100%;
+    height: 100%; }
+  .poster img { width: 100%; height: 100%; object-fit: cover;
+    object-position: 70% 60%; display: block; }
+  canvas.stage { opacity: 0; transition: opacity .6s; }
+  canvas.stage.on { opacity: 1; }
+</style>
+</head>
+<body>
+<picture class="poster">
+  <source media="(max-width: 699px)" srcset="/posters/hero-phone.jpg">
+  <img src="/posters/hero-desktop.jpg" width="1600" height="1000"
+    alt="Still life: satin puck, glass pill, paper card and a blue plate">
+</picture>
+<canvas class="stage" id="c"></canvas>
+<div class="copy">
+  <div class="tag">09 / Poster fallback</div>
+  <h1>Always a first frame.</h1>
+  <p>A build-time still for reduced motion, no WebGL, software GL.</p>
+</div>
+<div class="hud" data-note></div>
+<script type="module" src="/src/demos/09-poster.js"></script>
+</body>
+</html>

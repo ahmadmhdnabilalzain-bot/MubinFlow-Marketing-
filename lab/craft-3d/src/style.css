@@ -3,7 +3,9 @@
   --gutter: 16px;
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --bg: #101218; --ink: #eef1f7; --mute: #9aa1b2; }
+  :root:not([data-theme="light"]) {
+    --bg: #101218; --ink: #eef1f7; --mute: #9aa1b2;
+  }
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }

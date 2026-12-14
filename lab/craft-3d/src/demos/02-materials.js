@@ -12,7 +12,8 @@ if (tier.name === 'low') renderer.transmissionResolutionScale = 0.5;
 
 const names = ['glass', 'satin', 'paper', 'ink', 'blue'];
 names.forEach((k, i) => {
-  const geo = k === 'paper' ? slab(0.9, 1.4, 0.06, 0.03) : puck(0.62, 0.9, 0.16);
+  const geo = k === 'paper' ? slab(0.9, 1.4, 0.06, 0.03)
+    : puck(0.62, 0.9, 0.16);
   const o = new Mesh(geo, m[k]);
   o.position.set((i - 2) * 1.55, 0, k === 'glass' ? 0.4 : 0);
   if (k === 'paper') o.rotation.set(-0.12, 0.3, 0);

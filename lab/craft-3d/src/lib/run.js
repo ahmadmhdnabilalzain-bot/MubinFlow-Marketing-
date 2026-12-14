@@ -13,6 +13,7 @@ export function run(renderer, frame) {
 }
 
 export function note(text) {
+  if (!document.querySelector('[data-note]')) return;
   const el = document.querySelector('[data-note]');
   if (el) el.textContent = text;
 }

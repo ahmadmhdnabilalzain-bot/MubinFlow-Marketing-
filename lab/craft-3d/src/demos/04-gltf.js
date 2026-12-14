@@ -5,7 +5,8 @@ import { run, note } from '../lib/run.js';
 
 const s = await studio();
 const { renderer, scene, camera, shadows, tier } = s;
-const gltf = await new GLTFLoader().loadAsync('/models/camera/Camera_01_1k.gltf');
+const url = '/models/camera/Camera_01_1k.gltf';
+const gltf = await new GLTFLoader().loadAsync(url);
 const model = gltf.scene;
 // Normalise: height 2.2 units, centred, resting on the floor.
 const box = new Box3().setFromObject(model);

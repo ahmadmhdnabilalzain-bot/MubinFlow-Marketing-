@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clay stills</title>
+<style>
+  :root { --bg: #0a0a0a; }
+  body { background: #0a0a0a; color: #efeee9; font: 12px/1.4
+    ui-monospace, Menlo, monospace; margin: 0; padding: 16px;
+    letter-spacing: .04em; }
+  header { display: flex; justify-content: space-between; padding: 8px 0 20px;
+    text-transform: lowercase; }
+  .grid { display: grid; gap: 10px;
+    grid-template-columns: repeat(3, 1fr); }
+  figure { margin: 0; background: #151515; border-radius: 6px;
+    overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto;
+    aspect-ratio: 1; }
+  figcaption { padding: 8px 10px; color: #9a9a95; }
+  @media (max-width: 699px) { .grid { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<header><span>15 / clay stills</span><span>offline render, 6 objects</span>
+</header>
+<div class="grid">
+  <figure><img src="/stills/clay-0.jpg" alt="Clay puck" width="640"
+    height="640"><figcaption>puck</figcaption></figure>
+  <figure><img src="/stills/clay-1.jpg" alt="Clay pill" width="640"
+    height="640"><figcaption>pill</figcaption></figure>
+  <figure><img src="/stills/clay-2.jpg" alt="Clay block" width="640"
+    height="640"><figcaption>block</figcaption></figure>
+  <figure><img src="/stills/clay-3.jpg" alt="Clay sphere" width="640"
+    height="640"><figcaption>sphere</figcaption></figure>
+  <figure><img src="/stills/clay-4.jpg" alt="Clay ring" width="640"
+    height="640"><figcaption>ring</figcaption></figure>
+  <figure><img src="/stills/clay-5.jpg" alt="Clay plate" width="640"
+    height="640"><figcaption>plate</figcaption></figure>
+</div>
+<div class="hud" data-note style="display:none"></div>
+<script>window.__ready = true;</script>
+</body>
+</html>

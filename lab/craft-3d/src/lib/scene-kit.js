@@ -6,7 +6,7 @@ import { detectTier } from './tier.js';
 
 export async function studio(opts = {}) {
   const tier = detectTier();
-  const canvas = document.getElementById('c');
+  const canvas = opts.canvas || document.getElementById('c');
   const stage = makeStage(canvas, tier, opts);
   const { renderer, scene } = stage;
   await loadEnvironment(renderer, scene);

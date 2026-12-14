@@ -39,7 +39,8 @@ export function fitObject(camera, object, target, dir, opts = {}) {
     for (let i = 0; i < 24; i++) {
       const mid = (lo + hi) / 2;
       place(mid);
-      fits(ndcRect(camera, object), margin, band, xband) ? (hi = mid) : (lo = mid);
+      const ok = fits(ndcRect(camera, object), margin, band, xband);
+      if (ok) hi = mid; else lo = mid;
     }
     place(hi);
     // Pan so the object centre lands in the middle of the free band.

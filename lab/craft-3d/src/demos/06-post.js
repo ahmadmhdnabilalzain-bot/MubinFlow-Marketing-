@@ -3,7 +3,9 @@ import {
   RenderPass, ToneMappingEffect, ToneMappingMode, VignetteEffect,
   BlendFunction,
 } from 'postprocessing';
-import { HalfFloatType, Mesh, MeshStandardMaterial, SphereGeometry } from 'three';
+import {
+  HalfFloatType, Mesh, MeshStandardMaterial, SphereGeometry,
+} from 'three';
 import { studio } from '../lib/scene-kit.js';
 import { materialSet } from '../lib/materials.js';
 import { buildStillLife } from '../lib/hero.js';
