@@ -311,6 +311,7 @@ test('the real files carry the tools and no shell', () => {
       'meeting_contribute', 'meeting_read', 'message_send', 'platform_read',
       'public_read', 'release_request', 'reply_send', 'review_record',
       'signoff_decide', 'site_look', 'site_speed', 'site_survey',
+      'site_workspace',
       'social_report', 'spend_watch', 'targets_project',
       'task_update', 'web_capture', 'web_read']);
     assert.ok(!/name: bash|name: write|name: edit/.test(text));
@@ -745,11 +746,14 @@ test('flow style: input schemas are wrapped and indented under the key', () => {
   assert.ok(text.split('\n').every((l) => l.length <= 80));
 });
 
-test('an agent file is at most 1200 lines', () => {
+// Every agent carries every platform tool's schema in its front matter,
+// so each new tool adds its block to all files; the cap keeps that
+// growth visible rather than fixed.
+test('an agent file is at most 1300 lines', () => {
   for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
     const n = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
       'utf8').split('\n').length;
-    assert.ok(n <= 1200, `${id} has ${n} lines`);
+    assert.ok(n <= 1300, `${id} has ${n} lines`);
   }
 });
 

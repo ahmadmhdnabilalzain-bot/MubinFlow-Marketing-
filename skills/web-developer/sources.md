@@ -6177,7 +6177,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
   Appwrite and Pebble Life
 ## S39210
 - title: Craft layout lab (our Vite project, demos and audit scripts)
-- publisher: This repository, lab/craft-layout
+- publisher: This repository, craft layout demos
 - url: https://github.com/ahmadmhdnabilalzain-bot/MubinFlow-Marketing-
 - published: 2026-12
 - retrieved: 2026-12-14
@@ -7075,3 +7075,332 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: optimize flags read from the installed CLI help:
   --compress meshopt or draco, --texture-compress ktx2, webp, avif,
   --texture-size; ktx2 needs the toktx binary
+## S39460
+- title: Observed live: lusion.co hero, scroll and ground colour
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Document height equals the viewport (900 and 812), so scroll
+  is virtual; three canvases; a counter preloader before any scene; hero
+  is a live 3D scene inside a rounded inset window; the ground flips
+  from light to black between chapters; reel mp4 4.98 MB, matcap.exr
+  603 KB, one 305 KB script
+## S39461
+- title: Observed live: apple.com/iphone-17-pro structure
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/iphone-17-pro/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases and zero video elements at load; 13 sticky
+  elements; page height 16,563 px at 1440 wide; no CSS scroll timelines;
+  motion is pre-rendered media pinned by sticky sections
+## S39462
+- title: Theatre.js core 0.7.2: project state and sequence types
+- publisher: Theatre.js (read from the installed package types)
+- url: https://www.npmjs.com/package/@theatre/core
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Project state shape (sheetsById, PositionalSequence,
+  tracksByObject, BasicKeyframedTrack, handles); getProject with a
+  state, sheet.object, sequence.position set directly, project.ready
+## S39463
+- title: postprocessing 6.39.6: DepthOfFieldEffect
+- publisher: pmndrs (read from the installed package)
+- url: https://www.npmjs.com/package/postprocessing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: circleOfConfusionMaterial.worldFocusDistance and
+  worldFocusRange in world units; bokehScale; resolutionScale
+## S39464
+- title: Poly Haven models: ceramic_vase_02, brass_vase_03,
+  brass_diya_lantern, marble_bust_01
+- publisher: Poly Haven (authors James Ray Cock, Rico Cilliers,
+  Bhargav Kubal, Rico Cilliers)
+- url: https://polyhaven.com/models
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CC0 1.0 glTF 1k models with diff, nor_gl and arm or rough
+  textures, fetched through the public API; licences in the lab
+  LICENCE.txt
+## S39600
+- title: Observed live: lusion.co/projects canvas and DOM
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/projects
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Two-column project grid with rounded thumbnails and tag
+  line plus title captions under each; one fixed full-viewport
+  canvas (1440x900, position fixed) and zero img or video elements in
+  the DOM, so thumbnails are drawn only in the canvas
+## S39601
+- title: Observed live: lusion.co home hero
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Rounded full-width hero panel holding a real-time 3D scene
+  that scrolls away with the page; three canvases at 1440x900; the
+  phone capture timed out under software GL (not measured)
+## S39400
+- title: Studied page: DIKO type and marquee rows
+- publisher: the site owner (observed, not copied)
+- url: https://www.diko.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 504px wordmark filling the first screen edge to edge;
+  full-bleed marquee strip with wide serif caps; later band of rows that
+  alternate solid and outlined caps with small icons between words;
+  a new background colour per band (capture, 1440x900 and 375x812)
+## S39401
+- title: Studied page: Joyco type furniture
+- publisher: the site owner (observed, not copied)
+- url: https://joyco.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 156px black wordmark beside a three-line right-aligned
+  statement; a thin blue band of mono labels (phone number, bracketed
+  line, coordinates, year) used as page furniture (capture)
+## S39402
+- title: Using the View Transition API (MDN)
+- publisher: Mozilla (MDN)
+- url: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cross-document transitions need same origin and an
+  `@view-transition` rule with `navigation: auto` in both pages; the
+  pseudo-element tree exists in the destination document; pageswap and
+  pagereveal events expose the transition for per-link naming
+## S39403
+- title: Window pageswap event (MDN)
+- publisher: Mozilla (MDN)
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/pageswap_event
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PageSwapEvent exposes `viewTransition` and `activation`
+  (current and destination history entries), the hook used to name only
+  the clicked card
+## S39404
+- title: Fontsource packages: Roboto Flex, Fraunces, Noto Sans Arabic
+- publisher: Fontsource (packages for the upstream open fonts)
+- url: https://fontsource.org/fonts/roboto-flex
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Each package ships the SIL Open Font License 1.1 text; the
+  "full" Latin file of Roboto Flex and Fraunces carries every axis; Noto
+  Sans Arabic ships wght and wdth (read from the installed packages)
+## S39300
+- title: Observed live: lusion.co hero in software GL
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Hero is a glossy 3D cluster in a rounded frame with a
+  prismatic refractive streak near the pointer; loader counter before
+  it; phone gets a 375x812 full-viewport canvas
+## S39301
+- title: Observed live: unicorn.studio hero scenes
+- publisher: Unicorn Studio (observed, not copied)
+- url: https://www.unicorn.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Hero shows five framed shader scenes: iridescent pink,
+  blue and orange gradient films with heavy grain on a near-black
+  ground; on phone four small canvases about 145 px wide
+## S39302
+- title: webgl-noise: simplex noise 3D (Ashima Arts, Stefan Gustavson)
+- publisher: Ashima Arts
+- url: https://github.com/ashima/webgl-noise
+- published: 2011
+- retrieved: 2026-12-14
+- tier: P
+- supports: Textureless GLSL simplex noise; MIT licence text read in
+  the repository
+## S39540
+- title: Stripe home page: computed hover transitions and nav states
+- publisher: Stripe
+- url: https://stripe.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Of 400 links and buttons probed, 137 animate colour only
+  at 0.3s cubic-bezier(0.25, 1, 0.5, 1); 39 animate background, colour
+  and outline at 0.3s; a few use 0.24s and 0.4s; nav links change
+  slate to ink on hover with no movement; buttons 40px tall, radius
+  4px; no registered properties and no reduced-motion rules in the
+  linked sheets
+## S39541
+- title: Apple home page: computed link transitions
+- publisher: Apple
+- url: https://www.apple.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 227 links animate colour at 0.32s cubic-bezier(0.4, 0, 0.6,
+  1); a width bar uses 0.25s linear; a layout morph uses 1s ease-in-out;
+  hover is colour first, movement rare
+## S39480
+- title: Poly Haven licence (CC0)
+- publisher: Poly Haven
+- url: https://polyhaven.com/license
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: All Poly Haven assets are CC0; free for any use, no credit
+## S39481
+- title: sharp: high performance Node.js image processing
+- publisher: sharp (Lovell Fuller and contributors)
+- url: https://sharp.pixelplumbing.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: resize, composite blend modes, blur, AVIF and WebP output
+## S39482
+- title: Studied captures: Stripe Press and Teenage Engineering (imagery)
+- publisher: the site owners
+- url: https://press.stripe.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Stripe Press: public-domain painting grounds colour-shifted
+  with grain behind a lit book, mono bracket labels, condensed italic
+  serif ticker; Teenage Engineering: one white matte material, embossed
+  relief tiles, soft shadows, numbers in mono; phone keeps the object
+  large and crops the ground
+## S39602
+- title: npm registry: @react-three/drei 10.7.9
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/@react-three/drei
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; PerformanceMonitor, Environment, MeshTransmissionMaterial
+## S39603
+- title: npm registry: @react-three/postprocessing 3.2.2
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/@react-three/postprocessing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; EffectComposer, Bloom, Noise, Vignette; peer ranges
+## S39604
+- title: npm registry: lenis 1.3.30
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/lenis
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; autoRaf, scroll event, limit and velocity used by the store
+## S39605
+- title: npm registry: motion 12.23.24
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/motion
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; motion/react entry, useSpring and useMotionValue
+## S39606
+- title: npm registry: opentype.js 1.3.4 and @types/opentype.js
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/opentype.js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; parse of woff and ttf, getPath command shapes
+## S39607
+- title: npm registry: @fontsource/playfair-display 5.3.1
+- publisher: Fontsource
+- url: https://www.npmjs.com/package/@fontsource/playfair-display
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Display font files (woff, woff2) and the OFL 1.1 licence text
+## S39608
+- title: npm registry: @fontsource-variable/noto-kufi-arabic 5.3.1
+- publisher: Fontsource
+- url: https://www.npmjs.com/package/@fontsource-variable/noto-kufi-arabic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic variable font slot file (woff2) and OFL 1.1 licence text
+## S39609
+- title: Poly Haven: studio_small_09 HDRI
+- publisher: Poly Haven
+- url: https://polyhaven.com/a/studio_small_09
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CC0 1k HDR reused from lab/craft-3d; licence in public/LICENCE.txt
+## S39610
+- title: Simplex noise 3D (Ashima Arts, Gustavson), MIT
+- publisher: Ashima Arts
+- url: https://github.com/ashima/webgl-noise
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Source of the GLSL snoise() in the vertex-displacement helper
+## S39611
+- title: npm registry: three 0.187.0 and @types/three
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/three
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Exact pin, peer ranges and typings checked by compiling the starter
+## S39612
+- title: npm registry: @react-three/fiber 9.8.2
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/@react-three/fiber
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; Canvas props dpr, frameloop and gl; React 19 peer range
+## S39524
+- title: Observed live: lusion.co first viewport
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Framed live 3D scene of dense, hard-lit solid objects in
+  three colours; light page ground; nav with small control pills
+## S39525
+- title: Observed live: unicorn.studio first viewport
+- publisher: Unicorn Studio (observed, not copied)
+- url: https://www.unicorn.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Near-black ground, centred headline, five framed shader
+  scenes around it; one white primary action
+## S39526
+- title: Noto Kufi Arabic (OFL) via Fontsource
+- publisher: Fontsource, Noto Project
+- url: https://fontsource.org/fonts/noto-kufi-arabic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Variable weight Arabic face; static weight 800 file used
+  once to extract the noon outline
+## S39527
+- title: Bricolage Grotesque (OFL) via Fontsource
+- publisher: Fontsource, Mathieu Triay
+- url: https://fontsource.org/fonts/bricolage-grotesque
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Variable face with weight, width and optical-size axes

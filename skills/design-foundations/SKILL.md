@@ -52,10 +52,11 @@ clean console. UAE only: Arabic and English, right-to-left, the dirham.
 
 ## Checker
 
-`node skills/design-foundations/scripts/check-scale.mjs page.css` flags
+The rules in `scripts/check-scale.mjs` flag
 font sizes, spacing and tap-target values off the scale, Arabic
 tracking, input fonts under 16 px, removed focus rings and physical
-properties. Errors exit 1.
+properties. Read the script for the exact limits and apply them to
+the page's CSS, which the agent reads with grep, or through `site_check`.
 
 ## Router
 
@@ -130,7 +131,7 @@ properties. Errors exit 1.
 - [Phone sizes, Arabic](fonts/phone-sizes-arabic.md): body size and
   leading per Arabic family on a phone.
 - [Phone sizes, Latin](fonts/phone-sizes-latin.md): the same for Latin.
-- [Checker script](scripts/check-scale.mjs): run on a CSS file.
+- [Checker script](scripts/check-scale.mjs): read for the rules.
 - [Sources](sources.md): read when tracing any tag [S..].
 
 ## Choosing, by kind of brief

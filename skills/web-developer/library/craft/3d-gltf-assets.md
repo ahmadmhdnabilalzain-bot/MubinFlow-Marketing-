@@ -38,8 +38,7 @@ model.traverse((o) => {
   about 2.4 MB in total, CC0 [S39211][S39221]. HDRI studio_small_09
   1k, CC0.
 - Record: source URL, author, licence, retrieval date, in a
-  `LICENCE.txt` beside the model
-  (`lab/craft-3d/public/models/camera/LICENCE.txt`).
+  `LICENCE.txt` beside the model, in the workspace.
 - Textures: base colour is sRGB (the loader sets it); normal and ARM
   stay linear.
 - Ship Draco or Meshopt and KTX2 for production: the pack's

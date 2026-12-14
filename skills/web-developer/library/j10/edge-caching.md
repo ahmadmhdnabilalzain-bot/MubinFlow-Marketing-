@@ -43,7 +43,7 @@ Map: headers from "Headers that decide"; what the edge caches from
 - If `max-age` and `Expires` both exist, `max-age` is used. [S8607]
 - Trap: a `Set-Cookie` on every response (a session cookie set by a
   plugin on the home page) turns the cache off for that page. Find it
-  with `curl -sI` and remove or move it. [S8607]
+  in the response headers and remove or move it. [S8607]
 - Cloudflare caches by file extension, not by MIME type. HTML and JSON
   are not cached by default; `robots.txt` is. The default list covers
   images (AVIF, WEBP, PNG, JPG, SVG), fonts (WOFF, WOFF2, TTF, OTF),
@@ -115,8 +115,9 @@ Map: headers from "Headers that decide"; what the edge caches from
 ## Ran here
 
 - A local server sent `Cache-Control: public, max-age=31536000,
-  immutable` for `/app.9f3a.js` and `no-cache` for `/`; `curl -sI`
-  showed both as sent. Not run: Cloudflare itself (needs the client's
+  immutable` for `/app.9f3a.js` and `no-cache` for `/`; the
+  response headers showed both as sent. Not run: Cloudflare itself (needs the
+  client's
   account); the rules above are from its documentation.
 
 ## Choosing

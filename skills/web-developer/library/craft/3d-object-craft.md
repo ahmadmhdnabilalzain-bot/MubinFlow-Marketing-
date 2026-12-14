@@ -8,9 +8,8 @@ When you need X, read from the line of Y: pick the object type under
 ## Technique
 
 Build props from rounded, bevelled geometry so edges catch light. Three
-hero objects in `lab/craft-3d/src/lib/objects.js`: a bevelled book, a
-device with a lit screen, and a stamp with a wax seal. Demo:
-`03-objects`.
+hero objects to build: a bevelled book, a device with a lit screen,
+and a stamp with a wax seal.
 
 ## Who uses it
 

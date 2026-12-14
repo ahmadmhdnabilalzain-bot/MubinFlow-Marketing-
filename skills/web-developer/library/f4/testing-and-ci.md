@@ -44,8 +44,9 @@ the pipeline from "GitHub Actions"; the choice from "Choosing".
   project, and a test for the Arabic route with `dir="rtl"`.
 - Do not test third-party sites. Stub the payment and the CRM with
   network routing and check your side of the call. [S5422]
-- CI: install browsers with `npx playwright install --with-deps`,
-  prefer the Docker image on Linux agents, and set `workers` to 1 in
+- CI: the workflow installs the test browsers with the Playwright
+  install step (see the reference block below), prefer the Docker
+  image on Linux agents, and set `workers` to 1 in
   CI for stability unless the suite is slow and the runner is large.
   [S5424]
 - CI settings read 2026-12-14: the Playwright CI page recommends
@@ -91,8 +92,8 @@ the pipeline from "GitHub Actions"; the choice from "Choosing".
 - Pin third-party actions to a full commit SHA, not a moving tag, and
   keep secrets in repository or environment secrets, never in the
   workflow file. [S5426][judgment]
-- Starting point (job order): install with `npm ci`, lint, `tsc
-  --noEmit`, unit tests, build, then end-to-end tests against the
+- Starting point (job order): clean install from the lock file, lint,
+  type check, unit tests, build, then end-to-end tests against the
   built output; upload the Playwright report and trace on failure.
 - Add `concurrency` so a new push cancels the older run, and a
   `timeout-minutes` on every job, kept comfortably above the
@@ -102,7 +103,18 @@ the pipeline from "GitHub Actions"; the choice from "Choosing".
   only from the main branch, behind an environment with a required reviewer (see
   [staging and rollback](../../frameworks/staging-and-rollback.md)).
 - Trap: caching `node_modules` instead of the npm cache hides lock
-  drift. Cache `~/.npm` and still run `npm ci`.
+  drift. Cache `~/.npm` and still do the clean install.
+
+## Workflow commands (reference)
+
+Written into the workflow file with `site_workspace`; the client's CI
+runs them, the agent does not.
+
+```sh reference
+npm ci
+npx playwright install --with-deps
+npx tsc --noEmit
+```
 
 ## Choosing
 

@@ -16,7 +16,7 @@ a covered button. [judgment]
 - Phone display sizes: Pitch 48, Netlify 48.5, Appwrite 48, Pebble
   64. Section headlines 32 to 40.
 - Phone section padding 64 to 80 px; buttons 39 to 56 px tall.
-- Lab audit (`node scripts/audit-phone.mjs`), nine beats at 375: no
+- Phone audit (`site_check` at 375), nine beats: no
   horizontal overflow; document width 375; tallest vertical gap between
   content blocks 82 px (limit 270, a third of 812); smallest button 48.
 
@@ -60,5 +60,5 @@ Mirror the rail and the sticky side with logical properties.
 
 ## Sources
 
-[S39115], [S39210] `6-phone.html`, `scripts/audit-phone.mjs`. Never put
+[S39115], [S39210] the phone demo page and its audit. Never put
 URL or user input into HTML strings; use DOM APIs or `textContent`.

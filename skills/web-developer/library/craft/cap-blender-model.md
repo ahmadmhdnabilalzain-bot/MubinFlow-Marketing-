@@ -14,7 +14,9 @@ a bevel and one subdivision level, apply the modifiers, and attach a
 Principled PBR material. Textures (label, app screen, fabric weave)
 are drawn by script, so there is no asset to license. One script per
 product, one `build.py` to run it, one .blend and one GLB out.
-Lab: `lab/cap-blender/` (`blender/*.py`).
+Scripts: `templates/blender-products-starter/blender/` (stored as `.py.txt`;
+copy with
+`site_workspace` act `seed`, run through `media_render`).
 
 ## Who uses it
 
@@ -22,7 +24,7 @@ Apple's Siri page has no canvas: its hero phone is pre-rendered
 layers, a 10 KB hardware png, a screen jpg and card jpgs of 20 to
 39 KB each [S39340]. Stripe Press loads one lit book as a Draco glTF
 with KTX2 textures on a single canvas [S39341]. Both show real,
-lit, photographic objects, not primitives. The lab copies the intent,
+lit, photographic objects, not primitives. This recipe copies the intent,
 not the code or the art.
 
 ## Setup

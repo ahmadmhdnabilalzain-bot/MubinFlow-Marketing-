@@ -14,6 +14,9 @@ import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
+import {
+  marketingPreviewOf, type PreviewAddress,
+} from "./toolhost-preview";
 import { signedRivals } from "./toolhost-site-rivals";
 import {
   marketingToolNo, type MarketingToolAnswer, type MarketingToolEnv,
@@ -148,6 +151,8 @@ async function whoseIs(env: MarketingToolEnv, url: string,
  * a named rival's own website. */
 export async function marketingToolSite(env: MarketingToolEnv,
   i: MarketingSiteLookInput): Promise<MarketingToolAnswer> {
+  const pv = await marketingPreviewOf(env, i.address);
+  if (pv.kind !== "none") return lookAtPreview(env, i, pv);
   const a = marketingSiteAddressCheck(i.address);
   if (!a.ok) return marketingToolNo("site-refused", a.why);
   const who = await whoseIs(env, a.url, await given(env));
@@ -160,6 +165,19 @@ export async function marketingToolSite(env: MarketingToolEnv,
   const got = await reserve(env, i, now.instant, who.whose);
   if (!got.ok) return got;
   return look(env, i, a.url, who, got);
+}
+
+/** A look at the task's own preview: counted as the client's own. */
+async function lookAtPreview(env: MarketingToolEnv,
+  i: MarketingSiteLookInput,
+  pv: PreviewAddress): Promise<MarketingToolAnswer> {
+  if (pv.kind === "none") return marketingToolNo("internal", "no preview");
+  if (pv.kind === "refused") return marketingToolNo("site-refused", pv.why);
+  const now = await env.ports.clock.now();
+  if (!now.ok) return marketingToolNo("facts-unreadable", "no clock");
+  const who = { whose: "client", allowed: [pv.host] };
+  const got = await reserve(env, i, now.instant, who.whose);
+  return got.ok ? look(env, i, pv.url, who, got) : got;
 }
 
 /** A fact of the page that does not fit its shape (a long page, odd

@@ -29,8 +29,7 @@ structure every section. [judgment]
 
 ## The beats
 
-Each beat is in `lab/craft-layout/2-beats.html`; styles in
-`src/beats-a.css` and `src/beats-b.css`.
+Each beat is described below with its markup and styles.
 
 1. Hero with a full-width screen and callouts. Headline 8 columns,
    lead and buttons 4, screen wider than the text column.

@@ -46,9 +46,12 @@ tools: [detect-stack](../../scripts/detect-stack.mjs). [S718][S719][S724]
 The code below is the whole probe. It ran on a studio site (LCP 492 ms,
 10 screens, `gsap, lenis, lottie, nuxt, scrolltrigger` found), on a
 dark-type studio site (1.0 MB) and on a local WebGL page (`webgl2`
-context seen). Save it next to `detect-stack.mjs`.
+context seen). It is reference: read it, then write it into the
+workspace next to `detect-stack.mjs` with `site_workspace`
+(`act` = write). The agent does not run it; for a live page it takes
+the same facts with `site_look`, `web_capture` and `web_read`.
 
-```js
+```js reference
 import { createRequire } from 'node:module';
 import { detectStack } from './detect-stack.mjs';
 const require = createRequire(import.meta.url);
@@ -110,7 +113,7 @@ export async function probe(url, device = {}) {
   return { ...m, scroll, stack: detectStack({ urls, texts, globals })
     .map((s) => s.id) };
 }
-// node probe.mjs <url>  prints one JSON line
+// probe.mjs <url>  prints one JSON line
 if (process.argv[2]) {
   console.log(JSON.stringify(await probe(process.argv[2])));
 }

@@ -3,6 +3,8 @@
 Run for a brand or agency site that sells a premium service, from
 concept to review. Each item passes or fails on evidence written
 beside it. Why: [premium brand sites](../frameworks/premium-brand-sites.md).
+The [never list](anti-patterns.md) and [part 2](anti-patterns-2.md) are
+read first and bind every item below; this file holds no never items.
 
 ## Concept
 - [ ] The level is chosen by you, from the brief's signals, and the
@@ -22,7 +24,7 @@ beside it. Why: [premium brand sites](../frameworks/premium-brand-sites.md).
 
 ## Scroll choreography
 - [ ] Scroll drives camera, type and section changes on a written
-      path (Theatre.js, ScrollTrigger or the open equal).
+      path (Theatre.js, Motion, CSS scroll-driven; never GSAP, T1).
 - [ ] Smooth scroll on the 3D page only; keyboard, find-in-page and
       anchors still work.
 - [ ] Reduced motion: no smoothing, no scrub, each section a still.
@@ -38,8 +40,7 @@ beside it. Why: [premium brand sites](../frameworks/premium-brand-sites.md).
 ## Composition, section by section
 - [ ] Each section has one job and its own composition: scale shift,
       pinned stage, full bleed, a close crop. Not a row of cards.
-- [ ] No stacked template boxes: no three icon cards, no repeated
-      rounded panels of equal weight ([defaults](../../taste/defaults.md)).
+- [ ] No template boxes: L1, L3, L5 and L6 of the never list pass.
 - [ ] Proof sits beside the promise; the action keeps one seat.
 - [ ] One accent colour with one job; materials from the client.
 
@@ -53,7 +54,7 @@ beside it. Why: [premium brand sites](../frameworks/premium-brand-sites.md).
 ## Video capture for review
 - [ ] A screen capture of the scroll on phone and desktop, both
       languages, with motion on and with reduced motion
-      (`tools/capture.mjs --video`).
+      (`web_capture` with `video`).
 - [ ] The quality reviewer judges the capture in a fresh context.
 
 ## Performance gates

@@ -28,7 +28,8 @@ face.position.z = T / 2 + 0.002;
 ```
 
 Make the shots from a real responsive page, not a mock-up
-(`tools/make-screens.mjs`: 1440x900 at 2x, 390x844 at 3x, jpeg 82).
+(`site_look` or `web_capture` with `widths`: 1440x900 at 2x,
+390x844 at 3x, jpeg 82).
 Measure readability:
 
 ```js

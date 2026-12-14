@@ -8,13 +8,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
   MARKETING_WEB_CAPTURE_CALLERS, MARKETING_WEB_LIMITS,
-  marketingSiteAddressCheck,
   type MarketingWebCaptureInput, type MarketingWebReadInput,
 } from "@payroll/contract";
 import {
   marketingOk, marketingRefuse, type MarketingStoreOps,
 } from "../ports";
 import { marketingAuditMove } from "./toolhost-moves";
+import { marketingAddressOrPreview } from "./toolhost-preview";
 import {
   marketingWebOwnSite, marketingWebWhy, MARKETING_WEB_HOW,
 } from "./toolhost-web-allow";
@@ -96,7 +96,7 @@ async function settle(env: MarketingToolEnv, n: number, started: number,
  * count. A refusal is returned as an answer to act on. */
 async function begin(env: MarketingToolEnv, tool: Tool, address: string,
   extra: { glance?: true } = {}) {
-  const a = marketingSiteAddressCheck(address);
+  const a = await marketingAddressOrPreview(env, address);
   if (!a.ok) return { no: said("refused", a.why) };
   const now = await env.ports.clock.now();
   if (!now.ok) return { no: marketingToolNo("facts-unreadable", "no clock") };
@@ -235,7 +235,7 @@ export async function marketingToolWebCapture(env: MarketingToolEnv,
       + "creative director, graphic designer, marketing strategist, SEO "
       + "and CRO specialists and the quality reviewer capture a page");
   }
-  const a = marketingSiteAddressCheck(i.address);
+  const a = await marketingAddressOrPreview(env, i.address);
   if (!a.ok) return said("refused", a.why);
   if (i.glance) return glanced(env, a.url, i.address);
   const why = await marketingWebWhy(env, a.url);

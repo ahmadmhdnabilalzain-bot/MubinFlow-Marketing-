@@ -6,6 +6,7 @@
 import {
   marketingSiteAddressCheck, marketingSiteIsSocial, marketingSiteOwn,
 } from "@payroll/contract";
+import { marketingIsOwnPreview } from "./toolhost-preview";
 import { signedRivals } from "./toolhost-site-rivals";
 import type { MarketingToolEnv } from "./toolhost-types";
 
@@ -66,6 +67,9 @@ async function clientGiven(env: MarketingToolEnv):
 /** Why the address may be captured, or null if it may not. */
 export async function marketingWebWhy(env: MarketingToolEnv,
   url: string): Promise<string | null> {
+  if (await marketingIsOwnPreview(env, url)) {
+    return "the agent's own preview";
+  }
   const g = await clientGiven(env);
   if (marketingSiteOwn(url, g.website, g.links)) return "the client's own";
   if (marketingSiteIsSocial(url)) return null;

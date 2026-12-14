@@ -85,8 +85,8 @@ into the `qa-report`.
 
 ## 8. Run the audit and the traces
 
-Run `node skills/web-developer/scripts/motion-audit.mjs` over the
-page's CSS and JS (see [the script](../../scripts/motion-audit.mjs)). Fix
+Read [the motion audit](../../scripts/motion-audit.mjs) for what it
+flags, and check the page's CSS and JS against those rules. Fix
 every finding or write why it stays. Then record a trace on a mid
 phone, or a 4x CPU slowdown labelled as such, while scrolling the
 whole story. Done when no scroll frame has a task over 50 ms. [S1][S2]

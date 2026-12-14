@@ -17,8 +17,8 @@ Read this page first, then open the two or three pieces nearest the brief.
 - **P: RockDesign** (rockdesign.com), a printer's own public gallery with
   the print specification beside each card.
 
-All three allow reading in their robots files and were captured with
-`tools/capture.mjs`, one page at a time.
+All three allow reading in their robots files and were captured
+with `web_capture`, one page at a time.
 
 ## The pieces
 

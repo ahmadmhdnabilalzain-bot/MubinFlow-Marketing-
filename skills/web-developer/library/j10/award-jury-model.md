@@ -39,7 +39,7 @@ Map: how juries score from "How a jury scores"; what to prepare from
 2. A one-paragraph idea, the stack, the team and credits as the gallery
    asks.
 3. A 15 to 30 second recording of the best path [judgment];
-   `tools/capture.mjs` captures a page.
+   `web_capture` with `video` captures a page.
 4. Evidence: Core Web Vitals field data if the site has traffic,
    a Lighthouse run, an accessibility pass (see [screen-reader
    tests](screen-reader-tests.md)).
