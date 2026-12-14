@@ -1480,3 +1480,34 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: campaign-level brand exclusions block branded queries including
   misspellings and other scripts better than negative keywords; Performance
   Max serves on Search too
+
+## S18226
+- title: About Quality Score for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167118
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Quality Score is a diagnostic tool and not an input in the ad
+  auction
+
+## S18227
+- title: About keyword matching options
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7478529
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: broader match types capture narrower ones; use Smart Bidding with
+  all match types, works best with broad match; identical phrase or broad
+  keyword shares priority with an identical Performance Max term
+
+## S18228
+- title: Lift Study (Marketing API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/guides/lift-studies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: randomised test and control groups of accounts; Conversion Lift
+  Measurement currently limited, contact the Meta representative for access

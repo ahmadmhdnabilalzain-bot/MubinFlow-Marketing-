@@ -1,6 +1,8 @@
 # Playbook: brief the person who meets platforms and vendors
 
-Verified: 2026-12-10. **Trigger.** A platform representative, an
+Verified: 2026-12-14 (TikTok pages read with the TinyFish tool [S18211],
+[S18212]; Google invalid traffic [S18216]; Meta lift study [S18228]).
+**Trigger.** A platform representative, an
 ad-tech or tracking vendor, a marketplace manager or a media owner
 asks for a meeting or a renewal; or you need something only a person
 can obtain by contacting people (credits, a policy appeal, beta
@@ -31,11 +33,13 @@ meeting a written note you check against the brief.
      ([platform rep advice](../frameworks/platform-rep-advice.md));
    - beta or early access, only at test size;
    - measurement help: a lift study, a conversion lift or a brand
-     lift, with the design written by you, not the platform;
+     lift, with the design written by you, not the platform (Meta's API
+     Conversion
+     Lift is limited to those who ask their representative [S18228]);
    - controls kept under automation: placements, exclusions,
      creative edits;
    - support: a named contact, a response time, an appeal route for
-     disapprovals, a route to an invalid traffic credit [S10];
+     disapprovals, a route to an invalid traffic credit [S18216];
    - billing: invoice currency, payment terms, credit limit, how
      VAT is shown;
    - for vendors: price at the client's volume, term, data export
@@ -51,7 +55,7 @@ meeting a written note you check against the brief.
 6. **Prepare the questions** that expose the rep's incentive: what
    changes under this setting, what the sample and control of the
    claimed lift were, what happens to unspent credits, who can
-   cancel the offer [S29].
+   cancel the offer [S18212].
 7. **Script the room.** Opening (thanks, the one objective), three
    asks, the gives, the close ("please confirm in writing by [date]").
    Arabic and English: the person chooses the language of the room;
@@ -65,15 +69,27 @@ meeting a written note you check against the brief.
    against the brief and log it in the learning log. Nothing agreed
    verbally changes a budget until it is in writing.
 
+## Choosing
+
+- A credit offer: take it only as test money inside the test share, and
+  price the credit as in the rep-advice file.
+- A beta or early access: a small test; the written ask is which
+  controls remain.
+- A lift study: the platform's tool for that platform's number, your own
+  geo design for the cross-channel number
+  ([geo-test power](../frameworks/geo-test-power.md)).
+- An appeal or a disapproval: ask for a named route and a reply time.
+- No written answer after the meeting: nothing changed.
+
 ## Thresholds and rules
 
 - A credit or beta takes no more than the test share of the channel
   (10 to 15 per cent) and never a critical campaign [judgment].
 - An offer that depends on a minimum spend is valued net of the
   extra media (the TikTok trial rebate formula uses the shortfall and
-  the lower of actual cost and minimum spend) [S29].
+  the lower of actual cost and minimum spend) [S18212].
 - New-advertiser incentives are not guaranteed and vary by region
-  [S28]; ask, do not assume.
+  [S18211]; ask, do not assume.
 - No term is accepted that breaks a release limit: the client decides
   spend above the envelope and any use of its name.
 
@@ -84,7 +100,7 @@ creation test, and a lift study design. Position: TikTok is 4,000 of
 35,000 (11 per cent) and unproven; break-even is 2.58 on first
 orders, so the test must show a path above it.
 Asks: (1) credit for the test under
-the new-advertiser incentive, in writing, with the end date [S28];
+the new-advertiser incentive, in writing, with the end date [S18211];
 (2) cost cap with the CPA from allowable AED 59.84; (3) a named
 contact and a 1-working-day reply on disapprovals. Gives: a four-week
 test and honest feedback; no case study until the client agrees.
