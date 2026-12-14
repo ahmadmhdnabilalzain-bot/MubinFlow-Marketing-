@@ -70,7 +70,7 @@ other real-world service, no supplier quote, no permit.
 ## One price on the sheet
 The sheet is internal and the price is the agency's cost x 5. The
 proposal shows the agency price, then the apart lines at cost, then
-the net total and VAT once. One "all-in" figure on the sheet would
+the total, with no VAT. One "all-in" figure on the sheet would
 put third-party money into a x 5 total or hide it; it is declined,
 and the proposal shows the two parts.
 

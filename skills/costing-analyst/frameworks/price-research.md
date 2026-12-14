@@ -76,7 +76,7 @@ where the fewest people reject the price from either side [S5828].
 
 1. Write the four questions in the respondent's language, one sentence of
    package description above them, and the price unit stated (a month, in
-   AED, excluding VAT).
+   AED, no VAT charged).
 2. Collect at least 100 respondents `[judgment]`; below 50 the curves
    are noise.
 3. Drop illogical rows (too cheap above cheap, or expensive below cheap):

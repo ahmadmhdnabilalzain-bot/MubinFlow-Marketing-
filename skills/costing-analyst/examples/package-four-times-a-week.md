@@ -1,7 +1,7 @@
 # Cost sheet: Package B, four times a week, 17 posts a month
 
 Client: Daleel Home Care (fictional). Rate card read 2026-12-10.
-USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. Excluding VAT.
+USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. No VAT is charged.
 
 ## Assumed mix (change here only)
 - 17 posts a month: 5 pictures, 4 carousels (5 slides),
@@ -29,7 +29,7 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. Excluding VAT.
 
 Total: USD 229.22. In AED: 841.81.
 Times five: AED 4,209.05. Selling price, rounded up to AED 10:
-**AED 4,210** a month, excluding VAT.
+**AED 4,210** a month, no VAT charged.
 
 ## How the price moves
 - All pictures and carousels (9 and 8): AED 1,600.

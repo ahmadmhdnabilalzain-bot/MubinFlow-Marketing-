@@ -7,6 +7,7 @@ import {
 import { Progress, Questions, StudyFee } from
   "../../../components/signup/study";
 import { askLabel } from "../../../lib/ask-label";
+import { SeoGeoNote } from "../../../components/client/seo-geo-note";
 import { lineNamer } from "../../../lib/line-text";
 import { waitingFor } from "../../../server/data/waiting";
 import { signupWorld } from "../../../server/signup";
@@ -63,17 +64,21 @@ export default async function Checkout({ params, searchParams }: {
       <table className="mt-3 w-full text-sm"><tbody>
         {order.lines.map((l, i) => <tr key={i}
           className="border-t border-line">
-          <td className="py-1.5">{name(l.description)}</td>
+          <td className="py-1.5">{name(l.description)}
+            <SeoGeoNote description={l.description} /></td>
           <td className="text-end" dir="ltr">{l.quantity} × {aed(l.unitFils)}
           </td>
           <td className="text-end" dir="ltr">{aed(l.netFils)}</td></tr>)}
-        <tr className="border-t border-line"><td colSpan={2}>{t("net")}
-        </td><td className="text-end" dir="ltr">{aed(order.netFils)}</td>
-        </tr>
-        <tr><td colSpan={2}>{t("vat", { rate: order.vat.rateBp / 100 })}
-        </td><td className="text-end" dir="ltr" data-testid="vat">
-          {aed(order.vat.amountFils)}</td></tr>
-        <tr className="font-semibold"><td colSpan={2}>{t("total")}</td>
+        {order.vat.rateBp > 0 ? <>
+          <tr className="border-t border-line"><td colSpan={2}>
+            {t("net")}</td><td className="text-end" dir="ltr">
+            {aed(order.netFils)}</td></tr>
+          <tr><td colSpan={2}>
+            {t("vat", { rate: order.vat.rateBp / 100 })}</td>
+          <td className="text-end" dir="ltr" data-testid="vat">
+            {aed(order.vat.amountFils)}</td></tr></> : null}
+        <tr className="border-t border-line font-semibold">
+          <td colSpan={2}>{t("total")}</td>
           <td className="text-end" dir="ltr" data-testid="gross">
             {aed(order.grossFils)}</td></tr></tbody></table>
       {order.state === "paid" ? <p className="mt-3" role="status">

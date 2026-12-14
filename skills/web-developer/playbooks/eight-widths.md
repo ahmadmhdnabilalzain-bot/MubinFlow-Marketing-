@@ -135,7 +135,11 @@ the `qa-report`, never passed.
 - Trusting the scan. A page can have zero overflow and still be a
   different, worse design at 1024.
 - Checking English at eight widths and Arabic at one.
-- Pictures committed to the repository. They stay out of git.
+- Pictures committed to the repository without being asked. They stay
+  out of git, with one exception: when the brief asks, review pictures
+  may be committed under `docs/<project>/screens/`, kept small: cropped
+  to the first screen, PNG, under about 150 KB each. Anything else
+  stays out.
 
 ## Effort
 

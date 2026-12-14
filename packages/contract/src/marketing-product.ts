@@ -116,7 +116,7 @@ export const MARKETING_SERVICES = [
   },
   {
     id: "search-optimisation",
-    name: "Search optimisation",
+    name: "SEO and GEO",
     available: false,
     artifacts: [
       "assessment-search",

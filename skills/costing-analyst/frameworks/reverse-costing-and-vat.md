@@ -1,47 +1,40 @@
-# Reverse costing and VAT back-out
+# Reverse costing (no VAT to back out)
 
 Use when the client gives a budget, not a package: "AED 4,800 all
 in, VAT included, and no extras". The price is still cost x 5; the
 budget fixes how much cost the package may carry. You find the
 package that fits; you never bend the multiplier.
 
-## Back the VAT out
-VAT is 5% of the net [S13]; the proposal adds it once on the net,
-rounded half up to the fil (`packages/signup/src/money.ts`).
+## The budget is the ceiling
+The agency charges no VAT (LEDGER 4io), so there is nothing to back
+out: the figure the client gives, with or without VAT in it, is the
+most the agency price may be.
 1. Read the figure as the client wrote it. Arabic-Indic digits are
    read as in [the Arabic line](arabic-client-line.md).
-2. Is it gross (VAT included) or net? A client budget "including
-   VAT" or "all in" is gross. Words that say nothing are asked about
-   by the Account Manager; until then price both and say so.
-3. Net = gross / 1.05, floored to the fil. Check: net + 5% of net,
-   half up, is gross or one fil under. Not every gross has an exact
-   net: 5,500.00 gives net 5,238.09 and VAT 261.90 (5,499.99);
-   5,238.10 would make 5,500.01.
-4. Ceiling price = the largest multiple of AED 10 not above the net.
-   The price is rounded up to AED 10, so a sheet must land on or
-   under that multiple, never above the net.
-5. Ceiling cost (AED) = ceiling price / 5. Ceiling cost (USD) =
+2. Ceiling price = the largest multiple of AED 10 not above the
+   figure. The price is rounded up to AED 10, so a sheet must land on
+   or under that multiple, never above the figure.
+3. Ceiling cost (AED) = ceiling price / 5. Ceiling cost (USD) =
    that / 3.6725. Rounding to the dirham 10 first is what makes the
-   ceiling real: the unrounded net / 5 / 3.6725 is always a little
+   ceiling real: the unrounded figure / 5 / 3.6725 is always a little
    higher and fits nothing.
+4. Say plainly, once, that no VAT is charged, so the figure the client
+   states is the figure that is paid.
 
-Worked: AED 4,800 including VAT.
-- Net 4,800 / 1.05 = 4,571.43; VAT 228.57; sum 4,800.00.
-- Ceiling price 4,570. Ceiling cost AED 914.00 = USD 248.87.
-  (The unrounded figure, 4,571.43 / 5 / 3.6725, is USD 248.95.)
-Method: net, round the price down to AED 10, divide by 5, then by
-the rate.
+Worked: AED 4,800 (VAT included or not). Ceiling price 4,800.
+Ceiling cost AED 960.00 = USD 261.40.
+Method: round the price down to AED 10, divide by 5, then by the
+rate.
 
-Worked: AED 5,500 including VAT. Net 5,238.09; ceiling price 5,230;
-ceiling cost AED 1,046.00 = USD 284.82.
+Worked: AED 5,500. Ceiling price 5,500; ceiling cost AED 1,100.00
+= USD 299.52.
 
-Worked: AED 6,000 before VAT ("غير شاملة"). The figure is the net:
-no division by 1.05. Ceiling price 6,000; ceiling cost AED 1,200.00
-= USD 326.75. Dividing by 1.05 anyway would give up AED 290.
+Worked: AED 6,000 before VAT ("غير شاملة"). The same: ceiling price
+6,000; ceiling cost AED 1,200.00 = USD 326.75.
 
 ## Fit the package to the ceiling
-1. Cost the brief as written first: the full sheet, price, then VAT
-   and gross. Say plainly whether it fits.
+1. Cost the brief as written first: the full sheet and its price.
+   Say plainly whether it fits.
 2. If over, change the package in this order, each step stated:
    a. Shorter films (a 25-second film cut to 20 seconds loses a
       shot: 5 seconds x its class ratio / 0.9 x 0.6518).
@@ -52,7 +45,7 @@ no division by 1.05. Ceiling price 6,000; ceiling cost AED 1,200.00
       package change, not a discount.
    d. Fewer posts.
 3. A single swap often is not enough: show the price after each swap
-   until two options fit, with price, VAT and gross to the fil.
+   until two options fit, with the price to the fil.
 4. Recommend one with a reason the client can follow (keeps all the
    films; keeps all the posts).
 5. Never fit by: a discount, a lower multiplier, a pass rate under
@@ -81,7 +74,7 @@ supplier's quote, the date it lapses. A client price lapses with the
 rate card: re-read at 30 days.
 
 ## Failure modes
-- Treating a gross budget as net and finding the proposal 5% over.
+- Backing 5% out of the budget: the agency charges no VAT.
 - Dividing the net by five and the rate without rounding the price
   down to AED 10 first.
 - Fitting by trimming the multiplier or the pass rate.
@@ -91,7 +84,7 @@ rate card: re-read at 30 days.
 Guidance for the agency's pricing, not legal or tax advice.
 
 ## Choosing
-- Gross figure: back out VAT first, then the ceiling. Net figure:
-  straight to the ceiling. Unclear: ask.
+- Any figure, gross or net: straight to the ceiling, no VAT to back
+  out. Unclear what the budget covers: ask.
 - Near alternative, scaling the whole package by the ratio of
   budget to price: breaks the price rule; reduce counts instead.

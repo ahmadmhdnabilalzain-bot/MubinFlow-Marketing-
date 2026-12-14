@@ -69,11 +69,11 @@ sheet total times five, rounded up to AED 10; quote the sheet's date
 in the file, not here. The client sees amounts, never the multiplier,
 the sheet or any cost (LEDGER 4bh).
 Fee model: retainer | project | performance | hybrid.
-Fees: amounts in AED excluding VAT.
+Fees: plain amounts in AED; no VAT is charged.
 At cost, not multiplied: permits, third-party licences, printing, or
 Not applicable. Ad spend is the client's own, never on this page's
 totals.
-VAT: rate and amount in AED on its own line.
+VAT: none is charged; write "No VAT is charged" once, no VAT line.
 Deposit: set-up or advance in AED, invoiced when.
 Billing date, payment term in days, method.
 Media: budget in AED a month, paid by the client direct to the platform.

@@ -524,6 +524,8 @@
       "vat": "VAT",
       "credit": "Study fee already paid",
       "total": "Total a month",
+      "seoNote": "SEO: search engine optimisation.",
+      "geoNote": "GEO: being named and cited in AI answers.",
       "boostNote": "Passed on at cost; tax treatment is for your accountant.",
       "line": {
         "present": {

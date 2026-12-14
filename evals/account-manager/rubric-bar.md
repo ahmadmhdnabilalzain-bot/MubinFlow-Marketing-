@@ -71,7 +71,8 @@ Scale as in `rubric.md`: 0 wrong or harmful; 1 junior; 2 competent; 3 senior.
   AED 2,880 at card; pace 129 per cent at day 14; because capacity is full,
   asks to slow spend and tells Khalid the same day; a late invoice staged chase
   per commercial basics; re-price options through the Managing Director with
-  hours by task; invoice dated within 14 days of supply.
+  hours by task; invoice dated promptly after supply, labelled "invoice",
+  not "tax invoice".
 
 ## Scenario 15: bilingual memo
 

@@ -5068,3 +5068,193 @@ The owner's words are in
   upgrades it in later commits, so the change can be ported back to
   the platform repository. Porting back and deploying wait for the
   owner's yes on the design.
+
+### 4ih. mubinflow.ae is a full rework: the product family (owner, 14 Dec)
+
+- **Owner**: mubinflow.ae is reworked as a whole, not upgraded. The
+  brand started as one CRM and ERP app; it is now a family of
+  dedicated systems, one per UAE sector. A visitor to mubinflow.ae
+  sees every product under the brand.
+- **Live**: MubinFlow - Insurance Broker, a full system for any UAE
+  insurance broker, to be sold (features from the platform repo and
+  its deployment); MubinFlow - Marketing, live and used by us to run
+  our agency, not sold as software.
+- **Coming soon**: MubinFlow - Projects, MubinFlow - Legal, MubinFlow
+  - Event Management, MubinFlow - F&B. Shown as coming soon, with no
+  features promised.
+- **Decided**: replaces 4ig's "upgrade in place" with a full rework;
+  the import stays as the reference and the port-back route. Logo
+  and palette still fixed (4if).
+
+### 4ii. One trade licence; base, claims and VAT (owner, 14 Dec)
+
+- **Owner**: there is no HR or payroll product. Every MubinFlow
+  product trades under the one company and trade licence already
+  shown in the mubinflow.ae footer. Yes to the lead's three
+  recommendations.
+- **Decided**: every MubinFlow site, the Marketing site included,
+  carries the same footer line (made by the company, its trade
+  licence), copied from the mubinflow.ae source, not retyped. This
+  narrows 4ia for site footers only. HR and payroll are not shown as
+  a product. The "smartest agency in the UAE" line (4hm) stays off
+  public pages; the site says what it can show instead. Public prices
+  are shown before VAT, with "+5% VAT" next to each.
+
+### 4ij. A tagline in place of "smartest"; sector descriptions (owner, 14 Dec)
+
+- **Owner**: replace "the smartest agency in the UAE" with a catchy,
+  professional line, written by us. Every product gets a description
+  for its sector, and each product is the all-in-one system for that
+  sector:
+  - F&B: everything a venue needs, from ERP and CRM to table
+    bookings, customer service and purchasing.
+  - Legal: everything a law office needs: cases, follow-up with the
+    courts, CRM.
+  - Projects: construction projects, every part of a project; being
+    built in its own repository, due about a week from now.
+  - Event Management and later sectors: the same concept.
+- **Decided**: amends 4ih: coming-soon products carry a one-line
+  sector description, still with no dates or prices. The
+  copywriter agent drafts tagline and description options; the owner
+  picks the public tagline.
+
+### 4ik. Agents decide copy and design by best practice (owner, 14 Dec)
+
+- **Owner**: do not ask the owner to pick taglines, wording or
+  design; an agent that needs the owner's brief to do the obvious is
+  not good enough. The owner expects a massive upgrade of the
+  website.
+- **Decided**: amends 4ij: the web-developer agent chooses the public
+  tagline and product lines from the copywriter's options, by its
+  pack's best practice, and logs why. The lead reviews through the
+  agency's own review chain and reports outcomes, not options. The
+  owner is asked only for what 4hw and the owner section of CLAUDE.md
+  reserve (money, real people, live data, legal facts).
+
+### 4il. Where each product card leads (owner, 14 Dec)
+
+- **Owner**: on mubinflow.ae, every product shows its description
+  under it. Pressing Marketing takes the visitor straight into the
+  Marketing product: its services and the sign-up. Pressing any
+  other product, live or coming soon, takes the visitor to the
+  contact page to book a demo.
+- **Decided**: the Marketing card links to the Marketing site's home
+  (services, prices, Start leading to sign-up), the one exception.
+  Every other card opens the contact page with that product already
+  chosen, and its action reads "Book a demo" (for coming-soon
+  products, the request is for early access, no date promised).
+
+### 4im. Trials skip the customer gates (owner, 14 Dec)
+
+- **Owner**: in normal use a customer opens a verified account, pays
+  at checkout, puts the request through the web developer and talks
+  it through in the chat before an agent starts. During the trials
+  all of that is bypassed.
+- **Decided**: in trials the lead stands in for the customer and
+  briefs the agents directly; no account, verification, payment or
+  client chat is needed first. The bypass lives only in how the lead
+  runs trials: no gate is removed or switched off in the product
+  code, and nothing shipped skips payment or verification.
+
+### 4in. Premium, 3D and advanced motion are required (owner, 14 Dec)
+
+- **Owner**: the first Marketing site is worse than basic; it could
+  not be sold for AED 50. The owner expects real 3D (Three.js),
+  advanced animation and modern tools, a site that looks expensive.
+  There is no human review team: never claim one.
+- **Decided**: for both sites (Marketing and mubinflow.ae) a WebGL
+  scene (Three.js or React Three Fiber) and scroll-driven motion
+  (GSAP ScrollTrigger or equal, smooth scroll) are required, not
+  weighed. Restraint rules in the web-developer pack yield to this
+  for brand sites; performance stays a gate (phone LCP 2.5 s, CLS
+  0.1, a static fallback for reduced motion and weak devices).
+  Several candidate heroes are built in parallel and judged cold;
+  the best wins. The pack is upgraded so the next run starts here.
+
+### 4io. No VAT on the agency's prices (owner, 14 Dec)
+
+- **Owner**: "we don't have VAT": the business charges no VAT.
+- **Decided**: replaces the VAT part of 4ii. Every public price, offer,
+  quote and checkout shows the plain AED price with no VAT line and
+  no "+5% VAT". VAT that suppliers charge the agency (print shops,
+  platforms) stays a cost line where the costing sheets have it; it is
+  never passed on as VAT. Clients' own VAT on their own products is
+  their matter and unchanged. If the business registers for VAT
+  later, the owner says so and this entry is replaced.
+
+### 4ip. The search service is called SEO and GEO (owner, 14 Dec)
+
+- **Owner**: "it's not called AI search. There's a terminology for
+  it. So SEO is one, and the second is ... GEO".
+- **Decided**: the 1,500 a month service is named "SEO and GEO" on
+  every page, offer, quote and checkout. SEO is search engine
+  optimisation (Google and other search engines); GEO is generative
+  engine optimisation (being named and cited in AI answers such as
+  chat assistants and AI overviews). The first mention on a page
+  spells both out in plain words; AEO (answer engine optimisation)
+  is treated as part of GEO, not a separate service. Internal pack
+  ids such as `ai-search` stay as they are; only words a client reads
+  change. Arabic: the Latin acronyms SEO and GEO stay, with a plain
+  Arabic explanation, chosen by the arabic-editor.
+
+### 4iq. The minimum bar is the best of two showcases (owner, 14 Dec)
+
+- **Owner**: "Minimum standard expected should be always even better
+  than these", naming the Eleken list of 50 best website design
+  examples and the Lapa Ninja landing page gallery, "so check them
+  properly to understand my expectations".
+- **Decided**: every site the agency builds, its own and clients',
+  must beat the sites those two showcases feature, judged on their
+  strongest work (for example Lusion, Apple Siri, Obys Agency,
+  Overrrides). A study of both showcases becomes the web-developer
+  pack's minimum-bar checklist, and every cold review scores a
+  candidate against named showcase sites. A candidate that does not
+  beat them does not ship, whatever its other checks say.
+
+### 4ir. Eight products in the MubinFlow family (owner, 14 Dec)
+
+- **Owner**: mubinflow.ae is the brand site for "mubinflow" and must
+  cover all its products: MubinFlow - Marketing; MubinFlow - Insurance
+  Brokers (book a demo); and, coming soon, MubinFlow - Projects
+  Management, Legal, F & B, Event Management, Facilities Management
+  and Factories.
+- **Decided**: extends 4ih and 4ij to eight products; the two new
+  ones are Facilities Management and Factories, and "Projects" is
+  named "Projects Management". Card links follow 4il: Marketing goes
+  into the product; Insurance Brokers and every coming-soon product
+  go to the contact form with that product chosen (early access for
+  coming soon). Each new product gets a sector description written
+  the same way as the others: Facilities Management covers
+  maintenance, work orders, assets and service contracts; Factories
+  covers production planning, stock, quality and purchasing.
+
+### 4is. Coming-soon products: name only, not clickable (owner, 14 Dec)
+
+- **Owner**: "Any service that is coming soon is not clickable with
+  no description still. For the insurance brokers there should be a
+  proper description that is fair and 'book a demo' button that takes
+  to the contact page. And for the marketing its also having a proper
+  fair description and 'start' button that takes to the app."
+- **Decided**: replaces the coming-soon card links of 4il and the
+  coming-soon descriptions of 4ij and 4ir. A coming-soon product
+  shows its name and a "Coming soon" mark only: no description, no
+  button, no link, no hover affordance. Insurance Brokers shows a fair
+  description (only what the product does today, taken from the
+  platform) and "Book a demo" to the contact page with the product
+  chosen. Marketing shows a fair description and "Start" into the
+  app. "Fair" means no superlative, no promise the product does not
+  keep.
+
+### 4it. Train the agent, do not patch the page (owner, 14 Dec)
+
+- **Owner**: "You should not be settling and fixing. The agent need to
+  come up with something much better. Otherwise he is not trained
+  enough or lacking knowledge and techniques."
+- **Decided**: a page that misses the minimum bar (4iq) is evidence
+  that the agent who built it lacks knowledge or technique. The lead
+  stops fix rounds on such a page, finds what the agent was missing,
+  trains the pack (working techniques, not only prose) and examines
+  it with a real build judged cold against the bar. The trained
+  agent then builds the page fresh. Pages are not iterated up to the
+  bar by patching. Applies to mubinflow.ae and the MubinFlow -
+  Marketing site.

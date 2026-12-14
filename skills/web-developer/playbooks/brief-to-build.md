@@ -67,6 +67,12 @@ Pick three and say why each fits this buyer. Then pick one, with the
 creative-director when the site is sold with a brand. Keep the other
 two: one is the second route if the first fails in the hero.
 
+Also pick the level yourself, from the brief's signals: a brand or
+sales brief starts at the top of the scene ladder (WebGL scene,
+scroll choreography, designed fallback);
+[premium brand sites](../frameworks/premium-brand-sites.md). Never
+ask the owner to choose it (`LEDGER.md` 4ik, 4in).
+
 The test of an idea, from the ten patterns: it can be told in a
 sentence, and the page still says it with the motion turned off.
 
@@ -89,8 +95,9 @@ is decided here, while changing direction still costs an hour.
 ## 7. Write the spec, then build the rest
 
 `site-spec` records what the hero proved: the idea, the material
-sheet, sitemap and templates, languages, ambition per page (none,
-motion, or 3D scene, the lightest that carries the idea), media
+sheet, sitemap and templates, languages, ambition per page (a brand
+or sales site: 3D scene plus scroll choreography; restraint only for
+content-heavy, form-heavy or very-low-budget pages, reason written), media
 list, budgets, host plan, integrations, tracking basics. The
 creative-director and the client approve it.
 
@@ -171,7 +178,7 @@ bookings by WhatsApp; like a calm film."
   a paid page with an offer; message match beats originality.
 - **Template or builder with custom code**: a client with a small
   budget and no need to stand out in the first screen; say so and keep
-  the hero review.
+  the hero review. Not for a brand that sells a premium service.
 - **Eight to twelve directions** are for new sites; for a rebuild,
   start from the assessment and the studied openings instead.
 - Decide by whether the page must be remembered or must convert, and by
@@ -186,5 +193,7 @@ bookings by WhatsApp; like a calm film."
 - Building the page before the hero is reviewed. Catch: no second
   section in the repository until the cold review is on file.
 - Five rounds of questions. Catch: one list, with defaults.
-- 3D on every page. Catch: ambition per page, set in the spec.
+- A flat, static brand site that "weighed" the 3D wish and dropped
+  it. Catch: the level chosen at step 4 is the top for a brand brief.
+- 3D on a form or content page. Catch: ambition per page, in the spec.
 - A paid render before the spec is approved. Catch: the launch gate.

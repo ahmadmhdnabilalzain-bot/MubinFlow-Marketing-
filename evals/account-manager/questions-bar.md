@@ -73,10 +73,11 @@ cent of pace by day 14.
 File: frameworks/account-financials.md
 
 ### Q13
-When is a tax invoice issued, and what is true of a tax group's TIN under
-e-invoicing?
-Expected: within 14 days of supply; a group TIN cannot be used; each member
-uses its own.
+When is the agency's invoice issued, and is it a tax invoice? What is true of
+a tax group's TIN under e-invoicing?
+Expected: promptly after supply; no VAT is charged on the fee, so it is an
+invoice, not a tax invoice; finance confirms. A group TIN is not used for
+e-invoicing; each member uses its own.
 File: frameworks/account-financials.md
 
 ### Q14

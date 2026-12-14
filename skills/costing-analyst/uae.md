@@ -3,8 +3,8 @@
 - **Currency**: providers bill in US dollars; the dirham is held at
   AED 3.6725 per dollar, so a USD rate moves AED costs one for one
   ([currency](frameworks/currency-and-rounding.md)).
-- **VAT**: the price excludes VAT; the proposal adds it. The sheet
-  never carries VAT; the rate is 5% [S13]
+- **VAT**: the agency charges none (LEDGER 4io): the price is a plain
+  AED amount and the sheet never carries VAT as a client line
   ([client price](frameworks/client-price-and-vat.md)).
 - **Arabic and English**: both languages double the copy, edit and
   read runs and the voice tracks; Arabic text takes more tokens

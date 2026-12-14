@@ -24,6 +24,7 @@ describe("plan line names", () => {
     expect(lineName("Boosting of published pieces").kind).toBe("boosting");
     expect(lineName("Study of your business and its recommendation").kind)
       .toBe("study");
+    expect(lineName("SEO and GEO").kind).toBe("seo-geo");
     expect(lineName("Monthly site care").kind).toBe("plain");
   });
   it("has every present and platform worded in both languages", () => {

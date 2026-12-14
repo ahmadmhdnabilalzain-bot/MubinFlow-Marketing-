@@ -58,8 +58,8 @@ signature on a proposal is the owner's decision and stays theirs.
    seconds generated: hero shots 3:1, people 4:1, plates 2:1,
    divided by the first-pass rate; a 30-second film is not six
    clips. Rivals' films watched once are a line of their own.
-10. **Fit a budget by the package**: back VAT out of a gross
-   budget, set the ceiling, change the package; never the
+10. **Fit a budget by the package**: take the budget as the
+   ceiling (no VAT is charged), change the package; never the
    multiplier, tier, pass rate or a Claude step.
 11. **Re-estimate on change**: a new package, a new rate or a new mix
    makes a new sheet; flag a client whose monthly spend runs more than
@@ -147,7 +147,7 @@ Playbooks:
 - [Cost a multi-month package](playbooks/cost-a-multi-month-package.md):
   read when a plan runs over months with a changing mix.
 - [Fit a package to a budget](playbooks/fit-a-package-to-a-budget.md):
-  read when the client names a budget, with or without VAT.
+  read when the client names a budget (no VAT to back out).
 - [Cost a hybrid shoot](playbooks/cost-a-hybrid-shoot.md): read when
   live footage and generated film sit in one package.
 - [Cost the field work](playbooks/cost-field-work.md): read when a
@@ -166,7 +166,7 @@ Frameworks:
 - [Deliverable to services](frameworks/deliverable-to-service-map.md):
   a post type to agents and calls.
 - [Scheduling month, worked](examples/scheduling-four-times-a-week.md):
-  read for a scheduling sheet, x 5, VAT and the owner's range check.
+  read for a scheduling sheet, x 5, no VAT and the range check.
 - [Service route lines](frameworks/service-route-lines.md): read for
   the lines of a logo, website, profile or scheduling order.
 - [Token counts](frameworks/token-budgets.md): Claude and Gemini tokens
@@ -182,7 +182,7 @@ Frameworks:
 - [Price rule, no discount](frameworks/price-rule.md):
   read for cost x 5, the refusal of every discount, and margin.
 - [Client price and VAT](frameworks/client-price-and-vat.md): read for
-  tiers, the month, 5% VAT and a client's ask for one figure.
+  tiers, the month, no VAT and a client's ask for one figure.
 - [Media rates](frameworks/media-rates.md): reach from a rate;
   [UAE benchmarks](frameworks/uae-benchmarks.md): agency ranges.
 - [Coverage and film seconds](frameworks/coverage-and-film-seconds.md):
@@ -193,7 +193,7 @@ Frameworks:
   rendered shot: frames, seconds a frame, boot.
 - [Variance split](frameworks/variance-split.md): read to split a
   month's gap into volume, yield, rate, usage and one-offs.
-- [Reverse costing and VAT](frameworks/reverse-costing-and-vat.md):
+- [Reverse costing, no VAT](frameworks/reverse-costing-and-vat.md):
   read to turn a budget into a ceiling and fit a package.
 - [Client line in Arabic](frameworks/arabic-client-line.md): read to
   read an Arabic brief and write the line the client sees.

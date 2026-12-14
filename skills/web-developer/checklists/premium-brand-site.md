@@ -1,0 +1,63 @@
+# Premium brand site checklist
+
+Run for a brand or agency site that sells a premium service, from
+concept to review. Each item passes or fails on evidence written
+beside it. Why: [premium brand sites](../frameworks/premium-brand-sites.md).
+
+## Concept
+- [ ] The level is chosen by you, from the brief's signals, and the
+      reason is logged. The owner was not asked to choose it.
+- [ ] One idea in one sentence; it holds with the scene removed.
+- [ ] Several candidate heroes built; a cold review picked one.
+- [ ] Three to five reference sites named, with what is taken.
+
+## The 3D scene
+- [ ] A real WebGL scene (three.js or R3F) with a job: it selects,
+      explains or builds. Not a decoration.
+- [ ] Model, textures and effects inside the scene budget
+      ([3D asset rules](../frameworks/3d-asset-rules.md)).
+- [ ] Loaded by dynamic import after the poster and first paint.
+- [ ] The designed poster, loop and no-WebGL states each shown
+      ([fallbacks](../frameworks/scene-fallbacks-and-rtl.md)).
+
+## Scroll choreography
+- [ ] Scroll drives camera, type and section changes on a written
+      path (Theatre.js, ScrollTrigger or the open equal).
+- [ ] Smooth scroll on the 3D page only; keyboard, find-in-page and
+      anchors still work.
+- [ ] Reduced motion: no smoothing, no scrub, each section a still.
+- [ ] No scroll jank on the throttled phone trace
+      ([scroll and frames](../frameworks/scroll-and-frame-budgets.md)).
+
+## The type system
+- [ ] One display face and one text face, Arabic chosen in the same
+      pass; scale and weights written as tokens.
+- [ ] Type carries the first screen; words are real HTML text.
+- [ ] Fonts subset, preloaded, no flash; both scripts match in size.
+
+## Composition, section by section
+- [ ] Each section has one job and its own composition: scale shift,
+      pinned stage, full bleed, a close crop. Not a row of cards.
+- [ ] No stacked template boxes: no three icon cards, no repeated
+      rounded panels of equal weight ([defaults](../../taste/defaults.md)).
+- [ ] Proof sits beside the promise; the action keeps one seat.
+- [ ] One accent colour with one job; materials from the client.
+
+## Arabic hero, designed in RTL
+- [ ] The Arabic hero is composed right to left from the start: the
+      scene, the type and the action move to suit, not mirrored.
+- [ ] Arabic type chosen for the hero, never a fallback; no letter
+      spacing; shaping checked ([RTL](../playbooks/bilingual-rtl-pages.md)).
+- [ ] Scene text and numerals right; phone numbers stay readable.
+
+## Video capture for review
+- [ ] A screen capture of the scroll on phone and desktop, both
+      languages, with motion on and with reduced motion
+      (`tools/capture.mjs --video`).
+- [ ] The quality reviewer judges the capture in a fresh context.
+
+## Performance gates
+- [ ] Text-first LCP, phone 2.5 s or less; CLS 0.1 or less.
+- [ ] Canvas lazy; shell script within the page budget.
+- [ ] Reduced motion, Save-Data and weak GPU get the poster.
+- [ ] A failed gate has a measured fix; the scene is not dropped.

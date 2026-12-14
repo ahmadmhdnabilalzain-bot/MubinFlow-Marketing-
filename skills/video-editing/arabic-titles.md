@@ -5,7 +5,11 @@ one screen. Caption wording and subtitle files are in video-production
 captions.md. Output: rows of the title sheet
 ([artifacts-look-and-titles.md](artifacts-look-and-titles.md)). An agent
 can look at a frame to see that text is present and where, but cannot
-judge whether Arabic is shaped correctly: the machine Arabic check and the
+judge whether Arabic is shaped correctly: the machine Arabic check
+(run `skills/arabic-editor/scripts/text-hygiene.mjs`
+and `dialect-markers.mjs`; steps in
+`skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
+and the
 reader panel confirm every Arabic row (`automated check`).
 
 ## What the text standards say

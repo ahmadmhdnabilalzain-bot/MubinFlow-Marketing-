@@ -3,12 +3,12 @@
 Context: the managing director asks whether the clinic content package
 for Rawdah Dental (fictional), a monthly programme of 12 posts and 2
 films, sits inside a fair range. Sheet (dated 13 December 2026): AED
-2,800; price sheet x 5 = AED 14,000 a month, excluding VAT. The package
+2,800; price sheet x 5 = AED 14,000 a month, no VAT charged. The package
 has been quoted 14 times, won 5.
 
 ## Step 1 and 2: the question and the method
 
-Question: "Is AED 14,000 a month, excluding VAT, inside the fair-price
+Question: "Is AED 14,000 a month, no VAT charged, inside the fair-price
 range for 12 posts and 2 films, and which variant would sit inside it?"
 Method: Van Westendorp on the 12 clinic managers who answered the
 agency's own enquiry form, plus the win and loss log. Why not
@@ -20,7 +20,7 @@ the programme.
 
 Win and loss log: 14 quotes. Won at AED 10,000 to 14,000: 5 of 8; won
 at AED 15,000 to 22,000: 0 of 6. Survey file: 12 rows, no illogical
-rows dropped, units AED thousand a month excluding VAT (the form said
+rows dropped, units AED thousand a month, no VAT (the form said
 so). The sample is far below 100: exploratory.
 
 ## Step 5: the script

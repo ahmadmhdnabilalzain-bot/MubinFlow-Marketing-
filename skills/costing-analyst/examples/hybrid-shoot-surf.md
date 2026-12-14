@@ -55,7 +55,7 @@ and nothing is added (4ch). No figure for a fee is worked out.
 
 ## One price?
 Declined on the sheet. The proposal shows AED 8,860 for what the
-agency makes, the five lines apart, then VAT once on the net.
+agency makes, then the five lines apart, with no VAT.
 
 ## The note
 The package is not API-led: the agency's own work is about 14% of the

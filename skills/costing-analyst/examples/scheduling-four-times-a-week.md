@@ -2,7 +2,7 @@
 
 Client: Lulwa Bakery (fictional). Rate card read 2026-12-13.
 USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7].
-Excluding VAT. One month: four weeks, 16 pieces.
+No VAT charged. One month: four weeks, 16 pieces.
 
 ## Assumed mix (change here only)
 - 16 pieces a month, posted to five accounts (Instagram, TikTok,
@@ -23,9 +23,8 @@ Excluding VAT. One month: four weeks, 16 pieces.
 
 Total: USD 38.71. In AED: 142.16.
 Times five: AED 710.81. Selling price, rounded up to AED 10:
-**AED 720** a month, excluding VAT. VAT 5% on the price, once, on
-the proposal, not on the sheet: AED 36.00; gross AED 756.00
-([VAT](../frameworks/client-price-and-vat.md)).
+**AED 720** a month, plain AED, no VAT charged
+([price](../frameworks/client-price-and-vat.md)).
 
 ## Check against the owner's range (LEDGER 4gq)
 The owner expects about AED 300 to 400, under 500. This sheet is

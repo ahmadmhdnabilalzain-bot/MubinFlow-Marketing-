@@ -54,7 +54,7 @@ onboarding, and the licence record for assets
    no item is "in progress" without a decision.
 4. **Settle the month.** Take the month position: fees invoiced, paid,
    part-paid, media spend, hours used against the pool. State the
-   amount due or owed in AED with VAT as the contract sets it, and
+   amount due or owed in AED (no VAT is charged), and
    the due date. Done when the figures match the ledger and the
    owner has the proposal for any write-off.
 5. **Hand back access, in this order.** List every platform from the

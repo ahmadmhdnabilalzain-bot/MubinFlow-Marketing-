@@ -17,7 +17,7 @@ Since March the retainer produced 41 qualified enquiries a month against
 a target of 30: 11 above, 36.7% over. The agency's team cost rose, so the
 rate moves from AED 18,000 to AED 19,800: an increase of AED 1,800, which
 is 10%. Annual effect: AED 21,600 on AED 216,000, a yearly total of
-AED 237,600. VAT is added on top at the rate applying at the invoice.
+AED 237,600. No VAT is charged.
 
 ## Options offered
 

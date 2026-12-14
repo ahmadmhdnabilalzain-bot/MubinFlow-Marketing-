@@ -1,10 +1,12 @@
 // The priced lines of a tier or an order: what each line is, how many
-// a month, the price of each, its net; then VAT as a line of its own
-// and the total. Money is shown in the reader's form; a line's words
-// are the agency's own (data), shown as written.
+// a month, the price of each, its net; then the total. The agency
+// charges no VAT, so no VAT line shows unless a VAT amount is set.
+// Money is shown in the reader's form; a line's words are the
+// agency's own (data), shown as written.
 import { getLocale, getTranslations } from "next-intl/server";
 import { aed } from "../../lib/format";
 import { lineNamer } from "../../lib/line-text";
+import { SeoGeoNote } from "./seo-geo-note";
 import { isLocale } from "../../i18n/config";
 import type { PricedLine } from "../../server/data/mine-money";
 
@@ -29,15 +31,17 @@ export async function PricedLines({ s }: { s: Sums }) {
         </div>
         {l.kind === "content" ? <p className="text-xs text-ink-3">
           {t("each", { n: l.quantity, price: m(l.unitFils) })}</p> : null}
+        <SeoGeoNote description={l.description} />
         {l.taxNote ? <p className="text-xs text-ink-3"
           data-testid="tax-note">{t("boostNote")}</p> : null}
       </li>)}
     </ul>
     <dl className="mt-2 grid grid-cols-[1fr_auto] gap-x-3 gap-y-1 text-sm">
-      <dt className="text-ink-2">{t("net")}</dt>
-      <dd dir="ltr">{m(s.netFils)}</dd>
-      <dt className="text-ink-2">{t("vat")}</dt>
-      <dd dir="ltr" data-testid="vat">{m(s.vatFils)}</dd>
+      {s.vatFils > 0 ? <>
+        <dt className="text-ink-2">{t("net")}</dt>
+        <dd dir="ltr">{m(s.netFils)}</dd>
+        <dt className="text-ink-2">{t("vat")}</dt>
+        <dd dir="ltr" data-testid="vat">{m(s.vatFils)}</dd></> : null}
       {credit > 0 ? <><dt className="text-ink-2">{t("credit")}</dt>
         <dd dir="ltr">−{m(credit)}</dd></> : null}
       <dt className="font-semibold">{t("total")}</dt>

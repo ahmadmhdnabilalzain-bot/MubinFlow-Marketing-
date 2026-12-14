@@ -11,7 +11,7 @@ export async function lineNamer(): Promise<(d: string) => string> {
     const n = lineName(d);
     if (n.kind === "boosting") return t("boosting");
     if (n.kind === "study") return t("study");
-    if (n.kind === "plain") return d;
+    if (n.kind === "plain" || n.kind === "seo-geo") return d;
     const args = { present: t(`present.${n.present}` as never),
       platform: p(n.platform as never), n: n.seconds ?? 0 };
     return n.seconds === null ? t("piece", args) : t("pieceSeconds", args);

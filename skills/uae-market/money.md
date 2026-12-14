@@ -60,7 +60,8 @@ never tear, burn or deface notes in a shoot; use props marked as such.
   where text must survive any device; "درهم" after the number in
   Arabic copy. One style per asset.
 - Inclusive or exclusive price: consumer-facing offers inclusive;
-  trade and B2B quotes show net and VAT lines. Not a legal rule;
+  a client's trade and B2B quotes show net and VAT lines (the agency
+  charges none). Not a legal rule;
   the consumer-protection file says what the law asks.
 - Quote in AED always; show a dollar figure only as a second line
   for an international buyer, using the 3.6725 peg.

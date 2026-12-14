@@ -47,7 +47,7 @@ AED 130. Delivery moves by the film run. Paid first, then run.
 ## Terms
 
 - Payment before work for changes and for pass-throughs apart.
-- Currency, and VAT added by the proposal, not the sheet
+- Currency, and no VAT charged (the proposal adds none)
   ([client price](../../frameworks/client-price-and-vat.md)).
 - Lapse and re-quote text in the client's language
   ([Arabic line](../../frameworks/arabic-client-line.md)).

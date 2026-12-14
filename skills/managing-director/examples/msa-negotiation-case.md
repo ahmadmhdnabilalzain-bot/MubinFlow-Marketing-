@@ -5,7 +5,7 @@ Sharjah) sends its standard supplier agreement for a 12-month social,
 content and lead-form retainer. Agreed scope from the `proposal`: 20
 posts and 4 films a month, lead forms into the clinics' CRM, a monthly
 report. Costing sheet AED 6,420 a month, price AED 32,100 a month,
-excluding VAT. Signed on 14 December 2026, after 1 June 2026, so the new
+no VAT charged. Signed on 14 December 2026, after 1 June 2026, so the new
 civil law applies [S5800][S5801].
 
 ## The clause table (step 1)

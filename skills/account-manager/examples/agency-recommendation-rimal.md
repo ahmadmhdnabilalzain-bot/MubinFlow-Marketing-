@@ -121,11 +121,12 @@
   with its reason; TikTok: 3 reels a week. Holds: the whole
   programme. Leaves out: nothing in the programme; it leaves out
   influencers and a challenge, which we advise against for now.
-- Search optimisation is its own line in the standard and ambitious
-  tiers, at AED 1,500 a month (LEDGER 4ho); it is not inside the content
-  sum.
-- Services and fixed prices (LEDGER 4ho to 4hv), AED before VAT:
-  search and AI-answer visibility 1,500 a month; scheduling 800 a
+- SEO and GEO is its own line in the standard and ambitious tiers, at
+  AED 1,500 a month (LEDGER 4ho); it is not inside the content sum.
+  SEO is search engine optimisation; GEO is generative engine
+  optimisation, being named and cited in AI answers.
+- Services and fixed prices (LEDGER 4ho to 4hv), plain AED, no VAT
+  charged: SEO and GEO 1,500 a month; scheduling 800 a
   month; paid ads management 3,000 a month, with daily replies to
   comments and direct messages once you say yes (ad spend apart);
   logo package 1,500 once: the logo, three business card drafts (you
@@ -172,7 +173,11 @@
 - What does a refused parcel cost you in goods you can resell? It
   decides how hard we steer toward paying in advance.
 - Who should see the Arabic pages before they go live? They go through
-  the automated Arabic checks (OCR read-back, shaping, three-reader panel) and
+  the automated Arabic checks
+  (run `skills/arabic-editor/scripts/text-hygiene.mjs`
+  and `dialect-markers.mjs`; steps in
+  `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
+  (OCR read-back, shaping, three-reader panel) and
   the attested-usage check before they go live.
 - Is the gift box ready for December? The gift-box posts wait for it.
 

@@ -65,6 +65,7 @@ the items are in
   [pre-handoff checklist](pre-handoff.md) on a build.
 - **Idea first, then the Never-ship list**: if the idea fails, do not
   polish the rest.
-- **Cold reviewer, or self-review**: a fresh agent shown only the
-  pictures for the idea test; self-review is not a cold read.
+- **Cold reviewer, or self-review**: a fresh agent (the lead or
+  orchestrator starts it) shown only the pictures for the idea test;
+  self-review is not a cold read.
 - **Does not fit**: exploring directions. Use it only on what exists.

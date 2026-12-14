@@ -77,9 +77,11 @@ break is a reason to change the route, never to say no. Tools:
 
 1. **Still first.** The hero is a real image or poster that is the LCP
    element and tells the story alone. Motion and 3D arrive after it.
-2. **Lightest route first**: CSS and View Transitions, then a video
-   loop, then Motion, then a three.js scene. Move down only when the
-   job needs it. [judgment]
+2. **Route by brief.** A brand or sales site starts at the top: a
+   lazy three.js scene, scroll choreography, a designed fallback
+   ([premium brand sites](premium-brand-sites.md)). Content-heavy,
+   form-heavy or very-low-budget work: CSS and View Transitions,
+   then a video loop, then Motion, then a scene. [judgment]
 3. **Weight budgets** (starting numbers, measured in the build):
    hero under 1 MB (poster plus first paint assets); whole page under
    3 MB on first load; 3D code, models and textures deferred until

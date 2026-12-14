@@ -101,7 +101,11 @@ panel confirm ([animated-data.md](animated-data.md)). [judgment]
   Eastern Arabic-Indic digits in one piece looks inconsistent; pick the
   client's family once (`arabic-titles.md`, rule 9).
 - A price, a percentage and a currency mark are tested in both orders
-  on a frame; the machine Arabic check and the panel confirm which is right
+  on a frame; the machine Arabic check
+  (run `skills/arabic-editor/scripts/text-hygiene.mjs`
+  and `dialect-markers.mjs`; steps in
+  `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
+  and the panel confirm which is right
   (`arabic-titles.md`, rule 10).
 
 ## Why an agent must never ask a model for the words

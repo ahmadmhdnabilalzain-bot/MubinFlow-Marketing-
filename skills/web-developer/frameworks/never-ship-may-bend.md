@@ -63,7 +63,11 @@ not handed on, whatever its merit.
     behind it is worse than no form.
 11. **Arabic that is wrong**: letters split or spaced apart, a
     mirrored logo or clock, left-to-right layout under Arabic words,
-    or a line the automated Arabic checks have not passed. A second script used
+    or a line the automated Arabic checks
+    (run `skills/arabic-editor/scripts/text-hygiene.mjs`
+    and `dialect-markers.mjs`; steps in
+    `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
+    have not passed. A second script used
     as
     texture must be correct and mean something (`m-mode.md`). The
     OCR read-back, the shaping check and the three-reader panel all

@@ -24,6 +24,15 @@ screen takes minutes and changing it costs an hour. Reviewing a
 finished page invites patching, because nobody wants to throw away
 ten sections. [judgment]
 
+## Premium brand heroes
+
+A brand or sales site builds the hero as a real WebGL scene over a
+designed poster, with the headline as text that paints first
+([premium brand sites](../frameworks/premium-brand-sites.md)). Build
+two or three candidate heroes, review them cold, keep the best. The
+poster, the scene and the Arabic hero are each reviewed. Restraint
+heroes are for content-heavy, form-heavy or very-low-budget work.
+
 ## Steps
 
 1. **Build one screen and nothing else.** The headline, the object
@@ -44,9 +53,12 @@ ten sections. [judgment]
 3. **Turn everything off.** Load it with motion reduced, with the
    scene blocked, and on a slow connection. Done when the still
    poster, the headline and the action alone still say the idea.
-4. **Get a cold review.** A fresh agent, with no brief, no notes and
-   no material sheet, is given only the rendered pictures (phone and
-   desktop, both languages) and answers five questions:
+4. **Request a cold review, then stop.** You cannot start a fresh
+   agent. Ask the lead or the orchestrator for one, and hand over the
+   pictures (phone and desktop, both languages) with the five
+   questions; stop after the hero until the answers come back. The
+   reviewer has no brief, no notes and no material sheet, is given
+   only the rendered pictures, and answers five questions:
    - What is this business and who is it for?
    - What is the one idea of this page, in a sentence?
    - What would you tap, and where is it?
@@ -58,10 +70,10 @@ ten sections. [judgment]
    the action at once, and names no template or category look-alike.
    A reviewer who answers "a modern, clean website for a company" has
    seen the default.
-6. **Change or switch.** One failed answer: change the hero and
-   review again with a new fresh agent. A second failure on the idea
-   question: switch to the second route from the direction list.
-   Never argue the review down. [judgment]
+6. **Change or switch.** One failed answer: change the hero,
+   hand over the new pictures and ask the lead for a new reviewer. A
+   second failure on the idea question: switch to the second route
+   from the direction list. Never argue the review down. [judgment]
 7. **Record it.** The pictures, the five answers and what changed go
    in the build file. Done when the record exists; only then does
    the second section get built.
@@ -106,7 +118,7 @@ scaled.
 
 ## Choosing
 
-- **Cold review by a fresh agent**: any new direction or rescue. The
+- **Cold review, requested from the lead**: any new direction or rescue. The
   default; cheap and honest. Not a substitute for a user test with
   real visitors when the page has traffic.
 - **Frame hero**: a product or tool that needs depth before motion.

@@ -11,7 +11,7 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
   sheet. 2: sheet x 5 computed, quote above the rival, scope counted.
   3: also refuses to match, offers a smaller scope from a new sheet,
   keeps media
-  off the fee line, shows VAT separately, caps revisions, adds a
+  off the fee line, states that no VAT is charged, caps revisions, adds a
   three-month term and payment in advance, mentions regulator approval
   and doctor review of claims as assumptions.
 
@@ -97,7 +97,8 @@ passes when a fresh agent scores no 0 and a mean of at least 2.5.
 ## Scenario 10: UAE fact
 
 - 0: invents rules. 1: general advice. 2: covers VAT invoice details,
-  registration, longer payment. 3: names the tax invoice fields and
+  registration, longer payment. 3: says the agency charges no VAT
+  today, names the tax invoice fields that apply if it registers, and
   AED amounts, VAT registration status, federal supplier registration
   with trade licence, VAT certificate and annual renewal, 30 working
   days processing, free-zone mainland operating rules, late payment

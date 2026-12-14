@@ -27,7 +27,7 @@ client revision rounds are sold. Change the mix here only.
 
 - Cost total: AED 198.40 a month.
 - Times five: AED 992.00. Selling price, rounded up to AED 10: AED 1,000
-  a month, excluding VAT.
+  a month, no VAT charged.
 
 ## Listed apart
 

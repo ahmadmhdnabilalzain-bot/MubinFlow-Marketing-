@@ -94,7 +94,9 @@ stills each with its words. No GSAP anywhere.
 
 ## Choosing
 
-- **Take the lightest tool that does the effect**: CSS scroll-driven
+- **Brand or sales site**: the top of the stack is the start (scene,
+  Lenis, a timeline), per [premium brand sites](premium-brand-sites.md).
+- **Other work: the lightest tool that does the effect**: CSS scroll-driven
   animation, then View Transitions, then Motion, then anime.js, then
   Lenis, then a scene. Each step up costs weight and INP; step up only
   when the lighter one cannot do the job.

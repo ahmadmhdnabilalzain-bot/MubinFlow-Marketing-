@@ -41,7 +41,7 @@ Run the tests: `node --test skills/costing-analyst/scripts/*.test.mjs`.
   in USD and AED, assumptions, `[unverified]` list
   ([template](../../templates/review-cost-sheet.md)).
 - Client price page: external. The client's lines in the client's
-  language, the price excluding VAT, validity and lapse date, what
+  language, the price with no VAT, validity and lapse date, what
   is not included. No cost, no multiple, no rate
   ([Arabic line](../../frameworks/arabic-client-line.md)).
 - Cost model: the signed document the proposal takes its price from
