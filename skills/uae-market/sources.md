@@ -841,3 +841,14 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - supports: draft Arabic language law approved for drafting in 2026;
   feasibility study; ten areas; Arabic-speaking staff; penalties and
   incentives not yet specified; Article 7 of the Constitution
+
+## S14208
+- title: CBUAE framework for short-term lending (Circular 3 of 2023)
+- publisher: Hadef and Partners
+- url: https://hadefpartners.com/news-insights/insights/the-central-bank-of-the-uae-issues-its-regulatory-framework-for-short-term-lending/
+- published: 2024-01-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: CBUAE Circular 3 of 2023, effective 27 December 2023: short-term
+  credit including BNPL needs a Restricted Licence or a licensed
+  partner; interest-free instalments over under 12 months
