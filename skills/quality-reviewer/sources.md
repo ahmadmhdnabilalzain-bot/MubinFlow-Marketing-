@@ -1158,3 +1158,14 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: three to five evaluators judge independently; each misses issues;
   practice round; one observation per row
+
+## S13816
+- title: Auditor independence
+- publisher: Wikipedia, citing the IESBA Code of Ethics
+- url: https://en.wikipedia.org/wiki/Auditor_independence
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: five threat classes (self-interest, self-review, advocacy,
+  familiarity, intimidation); programming, investigative and reporting
+  independence; real against perceived independence
