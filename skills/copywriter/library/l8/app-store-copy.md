@@ -30,6 +30,20 @@ health app needs its adviser's lines), and the languages shipped.
 - Arabic characters count as bytes for Apple keywords: an Arabic word
   spends more of the 100 bytes than a Latin one.
 
+## Who submits
+The copywriter writes and hands over the listing fields; the client's
+authorised user submits them. Apple: submitting for review needs the
+Account Holder, Admin or App Manager role; the Marketing role manages
+artwork and materials, not the submission [S35442]. Google Play:
+publishing to production needs the Release to production permission;
+editing listing text and graphics is a separate permission, Manage
+store presence, and Admin holds all [S35443]. The agency holds no
+seat and never logs in as the client. Hand over: fields in the store's
+own order, with each limit counted after NFC ([text hygiene](
+../../checklists/arabic-text-hygiene.md)); the client's user pastes,
+previews and presses submit. Done when the hand-over says who submits
+and on what date.
+
 ## Steps
 
 1. Pick the one job and the one reader. Done when the listing's first
