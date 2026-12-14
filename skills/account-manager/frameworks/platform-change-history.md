@@ -89,6 +89,42 @@ account manager needs to speak to a client.
    basis, and tell the client the like-for-like change, not the raw
    one.
 
+## Reporting calendar: when a month's attribution window ends
+
+A click on the last day of a month can still earn a conversion in the
+next month. Until its window has run out, the month's figure is
+interim [S36406].
+
+Verbatim, Google Ads Help: "Your conversion window is set to 30 days.
+Conversions between now and March 30 will be counted for this
+interaction." (interaction on March 1) [S40306]. The same page says,
+for 10 and 20 day windows, "Conversions before March 10" and
+"before March 20" [S40306]: the page is not exact on the last day, so
+the rule below adds one day.
+
+1. Take the window length N in days from the conversion action
+   (Google default 30, range 1 to 90; Meta 1d, 7d or 28d click)
+   [S36406][S36401].
+2. Last counted day of the last click = month-end date + N - 1
+   (day 1 is the click day, as on the page's March example) [S40306].
+3. The figure is final from the next day: month-end date + N.
+4. Add the import delay: imported conversions can take up to three
+   hours to appear (rule 6) [S36407], so a figure read before 03:00
+   on that day is still interim [judgment].
+5. Counting runs in calendar days of the account's time zone; do not
+   skip weekends or Eid holidays [judgment].
+6. A conversion adjustment (retraction or restatement) has its own
+   limit. Do not state one from this file: open [Google conversion
+   upload](../../measurement/google-ads-conversion-upload.md),
+   "Adjusting, retracting and restating"; where it gives none, say
+   none was read.
+Worked case: July 2026, 30-day click window. Month end 31 July; last
+counted day 31 July + 29 = 29 August; final from 30 August 2026. The
+monthly report goes out within five working days of month end, so it
+carries "July, to date, restated on 30 August" for every window above
+a few days. A 7-day window ends 6 August: final from 7 August.
+February 2026, 30-day window: 28 February + 30 = 30 March.
+
 Invoices that carry platform spend: VAT treatment is in the
 compliance pack (`../compliance/SKILL.md`, F4, UAE tax and invoices).
-Sources: [sources.md](../sources.md), S36400 to S36409.
+Sources: [sources.md](../sources.md), S36400 to S36409, S40306.

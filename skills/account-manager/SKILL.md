@@ -53,9 +53,9 @@ Open the file the client's words point to, and read it to its end:
 - "you decide", "I don't know", "do the photos again", "reshoot",
   "why is the shoot extra": [present the plan and field work](
   playbooks/present-the-plan-and-field-work.md)
-- "why did the numbers change", "the platform dropped a window",
-  "offline upload failed", "conversion dated wrongly": [platform
-  change history](frameworks/platform-change-history.md)
+- "numbers changed", "platform dropped a window", "when is the month
+  final", "upload failed", "dated wrongly": [platform change history](
+  frameworks/platform-change-history.md)
 - "approvals are very quick", "all green": [account health](
   frameworks/account-health-metrics.md), "A signal that looks good"
 
@@ -120,7 +120,7 @@ Playbooks:
 - [Deliverable sign-off](playbooks/deliverable-signoff.md): read before work
   goes to the client or a specialist asks for sign-off.
 - [Preview clock](playbooks/preview-clock.md): read when a preview is out,
-  a client says "no", is silent or asks a reshoot; refunds.
+  a client says "no", is silent, answers late or asks a reshoot; refunds.
 - [Weekly update](playbooks/weekly-meeting.md): read for the weekly update.
 - [Present strategy](playbooks/present-strategy.md): read to win client
   approval.
