@@ -795,8 +795,8 @@ For every task:
   - reviewed by: none
   - signed off by: none
   - client approval: none
-  - needs first: `client-brief` (signed-off); `proposal` (draft); `roadmap-90d`
-    (signed-off)
+  - needs first: `client-brief` (signed-off); `proposal` (draft);
+    `marketing-strategy` (signed-off)
   - hands off to: `project-manager`, `creative-director`, `performance-lead`
     (one Hand-off row for each, and no other; the signer and reviewers are
     reached by the sign-off route, not a Hand-off row)

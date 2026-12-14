@@ -122,7 +122,7 @@ Needs: none.
 Service: always. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.
-Needs: client-brief, proposal, roadmap-90d.
+Needs: client-brief, proposal, marketing-strategy.
 
 #### `change-order`
 Service: always. Cadence: on-event.

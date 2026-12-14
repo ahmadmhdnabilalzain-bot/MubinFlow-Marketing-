@@ -746,7 +746,7 @@ export const MARKETING_LIFECYCLE = {
     needs: [
       { artifact: "client-brief", status: "signed-off" },
       { artifact: "proposal", status: "draft" },
-      { artifact: "roadmap-90d", status: "signed-off" },
+      { artifact: "marketing-strategy", status: "signed-off" },
     ],
     cadence: "on-event",
     clientApproval: "none",

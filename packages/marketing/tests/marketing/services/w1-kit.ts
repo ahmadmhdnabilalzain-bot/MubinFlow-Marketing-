@@ -73,7 +73,8 @@ export async function put(r: M2aRig, artifact: string, status: string,
 }
 
 /** What a client that has approved its plan holds before the pieces:
- * strategy, pillars, research, brand rules, the Arabic sheet, a request,
+ * strategy, pillars, research, brand rules, the Arabic sheet, the
+ * client-approved recommendation, a request,
  * a creative direction and the released calendar. */
 export async function planned(r: M2aRig, body: Row = calendarBody(),
   without: readonly string[] = []) {
@@ -85,6 +86,11 @@ export async function planned(r: M2aRig, body: Row = calendarBody(),
     "brand-guidelines", "arabic-brand-sheet"];
   const has = (a: string) => !without.includes(a);
   for (const a of all.filter(has)) await put(r, a, "signed-off");
+  if (has("agency-recommendation")) {
+    await put(r, "agency-recommendation", "signed-off", { envelope: {
+      clientApproval: { name: "Faisal", role: "Owner", date: DATE,
+        proof: "Tier chosen: standard." } } });
+  }
   if (has("work-request")) await put(r, "work-request", "draft", {}, "r1");
   if (has("creative-direction")) {
     await put(r, "creative-direction", "signed-off");

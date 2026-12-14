@@ -192,9 +192,9 @@ describe("nothing starts on a skipped prerequisite, signer or reviewer",
           ["copy-deliverable", "creative-brief", "video-brief"]);
       }, 60_000);
 
-    it("starts no video deliverable until the plan is reviewed and signed",
-      async () => {
-        for (const kind of ["review", "sign-off"]) {
+    it("starts no video deliverable until the plan is signed (it has no"
+      + " reviewer)", async () => {
+        for (const kind of ["sign-off"]) {
           const r = await w1Rig();
           await planned(r);
           await walkPieces(r, (s) => s.artifact === "production-plan"
