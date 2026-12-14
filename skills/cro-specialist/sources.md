@@ -3045,3 +3045,17 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: routing to the design-system form rules; values are held
   at S37404 to S37406 with their verbatim excerpts
+
+## S40803
+- title: Experiment Results, Experiment Health
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/app/experiment-results
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: health check defaults; verbatim: "We only show this
+  warning if the p-value is less than 0.001"; "with a significance
+  threshold of 0.001. We calculate the p-values for the pre-exposure
+  mean imbalance using a two-sample t-test on the absolute difference
+  in means"; "we would correct for a total of (2 goal x 2 arms + 2
+  guardrail x 2 arms) = 8 total tests"
