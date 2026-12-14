@@ -67,6 +67,20 @@ meanings: [generation-plan](../templates/generation-plan.md).
    Write each asset's `confirmed` setting and its `size` or `seconds`
    ([confirm before paid](confirm-before-paid.md)); the host refuses a
    paid call without them. Done when every asset has both.
+9a. Pre-flight each reference video against its model's length row
+   ([reference limits](../frameworks/runway-failures.md)) and write the
+   clip's length in the asset's `references`; a clip over its row is cut
+   by us before the request. Read the tool's minimums and defaults too
+   ([read the tool first](read-the-tool-first.md)). Done when no
+   reference is outside its row.
+9b. Provenance and disclosure, one line per asset in the plan: does the
+   file carry the generator's credential (C2PA Content Credentials, IPTC
+   `trainedAlgorithmicMedia`) and does it survive each later step
+   (composite, encode, resize)? Which platform label or paid-partnership
+   toggle applies, and who sets it? The rules are in the compliance pack
+   ([AI-generated content, C2PA](../../compliance/ai-generated-content.md));
+   this plan only names the asset, the credential check and the owner.
+   Never strip a mark. Done when every asset has the line.
 9. Run the [plan review check](../checklists/plan-review.md). Done when it
    passes on evidence.
 10. Send to the `quality-reviewer` and then the `creative-director`. Answer
