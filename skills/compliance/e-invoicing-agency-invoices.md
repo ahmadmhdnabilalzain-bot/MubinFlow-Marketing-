@@ -144,20 +144,58 @@ and the Ministry's own news page; the dates have moved once already.
   for the provider deadline only [S153]. Watch the Ministry page; see
   [change watch](change-watch.md).
 
-## Penalties (read 2026-12-14 from the Ministry's news page)
+## Penalties after go-live (read 2026-12-14)
 
-- A new Cabinet Decision replaces Cabinet Decision 106 of 2025
-  [S14204]. For an issuer or recipient that has not implemented the
-  system: AED 5,000 for the first violation, then AED 5,000 for each
-  month or part of a month it continues, with a ceiling of AED 50,000
-  in any twelve consecutive months [S14204].
-- The penalty for failing to tell the Authority of a system failure
-  was removed; where one person is issuer, recipient or both for the
-  same violation, only one penalty is imposed [S14204].
-- The decision number and text were not opened; the news page is the
-  source. A press summary names it Decision 173 of 2026
-  [unverified]. Quote the figures with their date and say the
-  accountant confirms them.
+Cabinet Decision No. 173 of 2026 repeals Cabinet Decision No. 106 of
+2025 [S14204][S37100]. The Ministry announced it on 30 October 2026;
+it takes effect the day after Official Gazette publication [S37101].
+The decision's own date and text were not opened: the figures come
+from the Ministry's news page and two adviser notes that agree
+[S14204][S37100][S37101]. The accountant confirms them against the
+annexed table.
+
+1. Not implementing the system, including no ASP (issuer or
+   recipient): AED 5,000, then AED 5,000 per month or part of a
+   month. Cap AED 50,000 in any 12 consecutive months.
+2. Not issuing and transmitting an e-invoice: AED 100 per
+   e-invoice. Cap AED 5,000 per calendar month.
+3. Not issuing and transmitting an e-credit note: AED 100 per
+   e-credit note. Cap AED 5,000 per calendar month.
+4. Not telling the ASP of changed registered data: AED 250 per day
+   or part of a day. Cap AED 5,000 per calendar month.
+
+- Per day applies only to the data-change notice. Invoices and credit
+  notes are per document; implementation is per month [S37100].
+- Under Decision 106 the data-change notice cost AED 1,000 a day and
+  each system-failure notice (issuer, recipient) AED 1,000 a day. The
+  system-failure items are not in Decision 173's table [S37100].
+- A recipient that has implemented but stops meeting its recipient
+  duties is under the implementation line [S37100].
+- One person acting as issuer, recipient or both for the same
+  violation takes one penalty [S14204].
+- Storing: the table read has no separate storage penalty. Art 11 of
+  Decision 243 (as amended) requires retention for the Tax Procedures
+  Law period and production on request, and no longer says "within
+  the State" [S37102]. Retention failures fall under the general rules.
+
+### On a system outage
+
+1. The duty to notify the Authority of a system failure within 2
+   business days (Art 12, Decision 243) was repealed by Decision 197
+   of 2026, in force 1 October 2026 [S37102]. Do not file one.
+2. The 14 business day issue-and-transmit limit still runs [S37102].
+   Log the outage start, end and the ASP ticket; send at restoration,
+   inside the limit. [judgment]
+3. Each invoice sent late is still an invoice not issued in time:
+   AED 100 each, capped at AED 5,000 a month [S37100]. Keep the
+   evidence for the accountant.
+4. Do not issue a PDF as a substitute. [judgment]
+5. Ask the ASP for its outage and recovery terms in the contract.
+
+Worked case: an ASP outage stops 60 invoices for a week of a 14
+business day limit. Sent on day 9, none is late: no penalty. Sent
+after day 14: 60 x AED 100 = AED 6,000, capped at AED 5,000 that
+month.
 
 ## Choosing
 
