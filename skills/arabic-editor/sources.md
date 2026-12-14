@@ -952,3 +952,44 @@ Every volatile fact in this pack cites one of these.
 - supports: Arabic forms of the honorific and name of the President and of
   the two earlier Presidents; the invocation set off by dashes after a
   deceased ruler's name; short reference with سموه; the state's full name
+
+## S13709
+- title: Frequently Asked Questions (shipping address format)
+- publisher: Emirates Post Group
+- url: https://www.emiratespost.ae/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: shipping format to the UAE is recipient, PO Box, physical
+  address, emirate, phone, no postcode line (read via a search summary;
+  the page itself gave a bot challenge)
+
+## S13710
+- title: Geospatial data in transportation and route planning (Makani)
+- publisher: The Official Platform of the UAE Government (u.ae)
+- url: https://u.ae/en/information-and-services/transportation/Technology-in-transportation/geospatial-data-in-transportation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Makani is a smart addressing system; each building gets a
+  unique 10-digit number usable to search on Google and Here maps
+
+## S13711
+- title: Open Data for Makani
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/open-data/open-data-for-makani/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Dubai Municipality is the official source of Makani data;
+  free to use as geo-tagging; selling the data is not allowed
+
+## S13712
+- title: Makani App
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/makani-app/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Makani adopted in Ajman, Umm Al Quwain, Fujairah and Ras Al
+  Khaimah (read via a search summary; page body was an image)
