@@ -34,6 +34,14 @@ no tag is reasoning; a tagged one was read on a page named in
 `sources.md`. Where a page is silent the file says so and names what
 to measure. Re-read the page before a figure that decides money.
 
+## Start here: the words a client uses, and the file to open
+
+- "Clicks from AI Overviews or AI Mode", "since when can we see AI
+  traffic", "branded against non-branded, from which date":
+  [search-console-api.md](search-console-api.md), the bullet "Start
+  dates of every AI-feature report and filter" (18 May 2026 for the
+  `generativeAi` scope; 31 August 2026 for the interface report).
+
 ## Operating principles
 
 1. Name the question before the call; each file lists which call
