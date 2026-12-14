@@ -29,11 +29,13 @@ If a proof is unsigned or a slot says `to confirm`, stop and read
    are a starting point, never exact. A printer that converts RGB itself
    shifts colour; supply CMYK. Done when converted values sit next to the
    brand values. Check the data set against the job: coated, uncoated,
-   laminated (FOGRA49 matt, FOGRA50 gloss film) or unknown stock; with
+   laminated (FOGRA49 matt, FOGRA50 gloss film on FOGRA39; FOGRA56 matt,
+   FOGRA57 gloss on PSO Coated v3) or unknown stock; with
    an unknown stock convert nothing yet and write "conversion pending
    stock" [S34403][S34404]. Worked case: a matt-laminated folder on
-   coated board, printer's sheet "PSO Coated v3, matt film": use the
-   lamination profile, not the bare-sheet one; name the laminated set
+   coated board, printer's sheet "PSO Coated v3, matt film": use
+   FOGRA56 (`PSO_Coated_v3_Matte_laminate.icc`) [S40603], not the
+   bare-sheet profile; name the laminated set
    apart from the base set [S40002]; see [print condition
    data sets](../library/f2/print-condition-data-sets.md).
 4. PDF/X flavour: ask for X-1a, X-3 or X-4. X-1a is CMYK only; X-3 and X-4

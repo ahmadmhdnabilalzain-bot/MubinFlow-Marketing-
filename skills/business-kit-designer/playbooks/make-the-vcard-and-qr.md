@@ -91,8 +91,8 @@ Worked case (invented): Fulan Al-Example, in English and Arabic.
 
     FN;ALTID=1;LANGUAGE=en:Fulan Al-Example
     FN;ALTID=1;LANGUAGE=ar:فلان المثال
-    N;ALTID=1;LANGUAGE=en:Al-Example;Fulan;;;
-    N;ALTID=1;LANGUAGE=ar:المثال;فلان;;;
+    N;ALTID=1;LANGUAGE=en:Al-Example;Fulan;;;;;
+    N;ALTID=1;LANGUAGE=ar:المثال;فلان;;;;;
     TITLE;ALTID=2;LANGUAGE=en:Director
     TITLE;ALTID=2;LANGUAGE=ar:مدير
 
@@ -111,16 +111,18 @@ lands under A with every other "Al". The vCard 4.0 `SORT-AS` parameter
 exists for this: it carries the string used for sorting, and without
 it a sorting algorithm can file the card in the wrong place
 [S2, RFC 6350 section 5.9, read].
-1. Put the structured name in `N` (family; given; additional; prefix;
-   suffix: five components, four semicolons; RFC 9554 adds two more,
-   see [the registry](../library/m7/vcard-property-registry.md)) and
-   add `SORT-AS` to it; the standard allows the parameter
-   on `N` and on `ORG` (sections 6.2.2 and 6.6.4), and the section on
+1. Put the structured name in `N` with seven components, six
+   semicolons (family; given; additional; prefix; suffix; secondary
+   surname; generation: RFC 9554 section 2.2 [S40600]; empty ones
+   still separated; see [the registry](
+   ../library/m7/vcard-property-registry.md)) and add `SORT-AS` to it;
+   the standard allows the parameter on `N` and on `ORG` (sections
+   6.2.2 and 6.6.4), and the section on
    `FN` does not list it, so the sort key goes on `N` [S2, read].
    Its value is a comma-separated list with as many or fewer elements
    as the property has components, and it is case-sensitive [S2].
 2. The key is the name without the article, family first. Invented
-   case: `N;SORT-AS="Example,Fulan":Al-Example;Fulan;;;` with
+   case: `N;SORT-AS="Example,Fulan":Al-Example;Fulan;;;;;` with
    `FN:Fulan Al-Example`. The contact files under E, after Example,
    not under A. A company named with the article takes the same
    parameter on `ORG`: `ORG;SORT-AS="Example Trading":Al Example

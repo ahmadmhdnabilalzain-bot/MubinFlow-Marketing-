@@ -25,6 +25,9 @@ signature file.
 - [ghostscript-pdfx-switches](ghostscript-pdfx-switches.md): read to
   build a PDF/X file, convert to CMYK, flatten transparency or set
   TrimBox and BleedBox with Ghostscript.
+- [email-client-feature-data-css](email-client-feature-data-css.md): read
+  for flex, grid, @media, @font-face, border-radius, position or gap in
+  mail clients.
 - [vcard-property-registry](vcard-property-registry.md): read to pick a
   vCard property, parameter or value, a second language or an address.
 - [email-client-support-tables](email-client-support-tables.md): read

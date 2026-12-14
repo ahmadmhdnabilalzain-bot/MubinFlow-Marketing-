@@ -69,7 +69,10 @@ Top and bottom margins, if given, come off H before step 3.
    on two phones. Under the floor, shorten the payload before you
    enlarge the code.
 
-Worked (fictional): vCard of about 340 bytes at level M. 340 > 287
+Worked (fictional): vCard of about 340 bytes at level M, counted with
+seven-component `N` lines (each 2 bytes longer than the old five-
+component form, 4 for an English and an Arabic `N`; the version is
+unchanged here). 340 > 287
 and <= 362, so version 14, 73 modules. At 22 mm, module = 22 / 73 =
 0.30 mm, under the floor. Options: a short link of 40 bytes is
 version 3, 29 modules, 0.76 mm; or name, mobile and email only,
