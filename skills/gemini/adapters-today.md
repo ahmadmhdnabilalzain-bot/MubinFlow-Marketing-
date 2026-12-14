@@ -1,7 +1,8 @@
 # The product's adapters
 
-Read from the repository on 2026-12-10 and again 2026-12-14: `packages/viewer-av` (the viewer
-that watches and hears) and `packages/media-gen` (`google-film.ts`,
+Read from the repository on 2026-12-10 and 2026-12-14:
+`packages/viewer-av` (the viewer that watches and hears) and
+`packages/media-gen` (`google-film.ts`,
 `google-image.ts`, `google-common.ts`, `prices-google.ts`). Facts about
 Google are in the other files; this file is what the code does.
 
