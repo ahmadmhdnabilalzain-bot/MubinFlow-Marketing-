@@ -6019,3 +6019,139 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Both listed as Complete, Ratified
+## S39100
+- title: KHR_meshopt_compression specification
+- publisher: Khronos Group
+- url: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_meshopt_compression/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Status Release Candidate; bitstream header 0xa1 version 1 and
+  0xa0 version 0; five filters (NONE, OCTAHEDRAL, QUATERNION, EXPONENTIAL,
+  COLOR) and stride rules; v0 identical to EXT; exclusion with EXT on one
+  bufferView or buffer
+## S39101
+- title: EXT_meshopt_compression specification
+- publisher: Khronos Group
+- url: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Status: Complete, Ratified by the Khronos Group
+## S39102
+- title: three.js GLTFLoader at tags r121, r122, r182, r183
+- publisher: three.js
+- url: https://raw.githubusercontent.com/mrdoob/three.js/r183/examples/jsm/loaders/GLTFLoader.js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: EXT_meshopt_compression first present at r122 (absent r121);
+  KHR_meshopt_compression first present at r183 (absent r182)
+## S39103
+- title: three.js meshopt_decoder.module.js at r182, r183, r187
+- publisher: three.js
+- url: https://raw.githubusercontent.com/mrdoob/three.js/r183/examples/jsm/libs/meshopt_decoder.module.js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Decoder built from meshoptimizer 0.22 at r182 and 1.0 at r183
+  (colour filter present from r183); 1.1 at r187
+## S39104
+- title: three.js KTX2Loader at r187
+- publisher: three.js
+- url: https://raw.githubusercontent.com/mrdoob/three.js/r187/examples/jsm/loaders/KTX2Loader.js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: FORMAT_OPTIONS priorities per Basis mode, transcoder targets,
+  RGBA32 uncompressed fallback; no non-colour test in the format choice
+## S39105
+- title: KHR_texture_basisu specification
+- publisher: Khronos Group
+- url: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Colour data ETC1S, non-colour UASTC; engines should transcode
+  non-colour UASTC to uncompressed RGBA when ASTC or BC7 is unavailable;
+  sRGB and linear DFD rules
+## S39106
+- title: Shopify REST Admin API rate limits
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/admin-rest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 40 requests per app per store per minute, 2 a second refill,
+  times 10 on Plus; 429 past the limit
+## S39107
+- title: Shopify GraphQL pagination and Order object
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/pagination-graphql
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: A connection returns at most 250 nodes; deep pagination stops at
+  25,000 objects, use bulk query; Order object holds only the last 60 days
+  unless read_all_orders is granted (Order object page, same site)
+## S39108
+- title: Webflow pricing page
+- publisher: Webflow
+- url: https://webflow.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Site plans Starter, Basic ($15 yearly), Premium ($25 yearly, 40
+  collections, 20,000 items, bandwidth ladder); Localize Essential and
+  Advanced per-locale prices and caps; seat prices; locales exclude the
+  primary locale
+## S39109
+- title: Webflow Data API: localization, Get Site, list items, rate limits
+- publisher: Webflow
+- url: https://developers.webflow.com/data/docs/working-with-localization
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Primary and secondary locale objects with id, cmsLocaleId,
+  enabled, subdirectory, tag; secondary count limited by plan; items limit
+  max 100; rate limit 60 and 120 a minute, Retry-After; plan names there are
+  the old ones
+## S39110
+- title: Framer pricing page
+- publisher: Framer
+- url: https://www.framer.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Basic $10, Pro $30 a month; bandwidth overage $6 per 10 GB and
+  add-on $50 per 100 GB (2 TB max); extra editors $20; locales $20 each up
+  to 20; seats 10; caps and add-on ceilings
+## S39111
+- title: WCAG 2.2 success criterion 2.2.2 Pause, Stop, Hide
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Level A: moving, blinking or scrolling information that starts
+  automatically, lasts over five seconds and sits beside other content needs
+  a pause, stop or hide mechanism; auto-updating information needs one or a
+  frequency control; essential activity excepted
+## S39112
+- title: gltfpack README (meshoptimizer)
+- publisher: meshoptimizer
+- url: https://github.com/zeux/meshoptimizer/blob/master/gltf/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: -c and -cc write EXT_meshopt_compression; -ce khr and -cz
+  write KHR_meshopt_compression
+## S39113
+- title: WooCommerce REST API documentation, pagination
+- publisher: WooCommerce
+- url: https://woocommerce.github.io/woocommerce-rest-api-docs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Default 10 items a page; per_page, page, offset parameters;
+  X-WP-Total and X-WP-TotalPages headers; no maximum stated

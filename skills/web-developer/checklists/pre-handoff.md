@@ -28,12 +28,18 @@ passes or fails on evidence; link the evidence in the `qa-report`.
       accepted in writing.
 - [ ] Lab LCP 2.5 s or less, INP 200 ms or less (or blocking time
       within norm), CLS 0.1 or less, on throttled mobile.
+- [ ] Long tasks read longest first; none over 50 ms on the main
+      path, or each logged ([order of the run](
+      ../playbooks/pre-launch-qa.md)).
 
 ## Accessibility
 - [ ] Automated scan clean for the six common failure types.
 - [ ] Whole page usable by keyboard; focus visible and not hidden.
 - [ ] Contrast 4.5:1 text, 3:1 large text and controls.
 - [ ] Targets at least 24 by 24 CSS px; form labels visible.
+- [ ] Every item that moves by itself over five seconds beside other
+      content has a keyboard-reachable pause, stop or hide control
+      (WCAG 2.2.2; [pre-launch QA](../playbooks/pre-launch-qa.md) step 7).
 
 ## Form and leads
 - [ ] Test lead reached the CRM with owner, source and all hidden
