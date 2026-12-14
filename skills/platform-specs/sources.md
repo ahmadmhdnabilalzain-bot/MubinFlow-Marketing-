@@ -1565,3 +1565,43 @@
   including Meta Business Agent from 2026-07-01; service messages
   charged from 2026-10-01 after 1,000 free per number a month; free
   entry point window; rate updates 2027-01-01
+
+## S14487
+- title: YouTube recommended upload encoding settings; Instagram and
+  Facebook video API pages (re-read)
+- publisher: YouTube Help; Meta for Developers
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MP4, H.264, AAC-LC, Opus or Eclipsa Audio headings (tables
+  folded); Instagram 25 Mbps and closed GOP; Facebook GOP 2 to 5 s
+
+## S14488
+- title: Use hashtags on Instagram
+- publisher: Instagram Help
+- url: https://help.instagram.com/351460621611097
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 5 tags per post; comment with more does not post;
+  numbers allowed; spaces and special characters not
+
+## S14489
+- title: Organic accepted-limit pages re-read
+- publisher: Platform help centres
+- url: https://help.instagram.com/1038071743007909
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Instagram, Facebook, TikTok, LinkedIn, Pinterest, Threads,
+  Google Business Profile, WhatsApp limits unchanged since 2026-12-06
+
+## S14490
+- title: Paid accepted-limit pages re-read
+- publisher: Meta; Google; LinkedIn; Snap
+- url: https://www.facebook.com/business/ads-guide/update/video/instagram-reels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Meta, Google, LinkedIn and Snapchat ad limits unchanged

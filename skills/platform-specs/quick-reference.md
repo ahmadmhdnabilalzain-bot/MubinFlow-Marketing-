@@ -1,9 +1,14 @@
 # Quick reference: the sizes that cover most work
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Master files first, then the platform detail file. Every line points to
 the file that holds the source.
+
+## Re-read 2026-12-14
+Checked against the platform files updated today; no figure on this page
+changed. The Instagram Feed video Ads Guide page lists 30 hashtags, the
+app accepts 5; use 5.
 
 ## Master exports
 - Vertical video: 1080 x 1920, 9:16, H.264 MP4, AAC stereo 48 kHz.
@@ -61,3 +66,9 @@ the file that holds the source.
 ## Decision rules
 - When two figures conflict, the lower one is the safe master.
 - When a figure is tagged unverified, test in the live tool first.
+
+## Traps
+- Using this sheet instead of the platform file when a buy exceeds the
+  spend trigger; open the paid file first.
+- Quoting a figure here without its date; the date is on the platform
+  file.
