@@ -141,9 +141,15 @@ Each line is the owner of the number, read from its own page today.
   lifted only as far as headroom allows, keeping 1 dB spare. Listener
   settings Loud -11, Normal -14, Quiet -19. The web player and third-
   party devices apply no normalisation. [S12802]
-- YouTube: its own help page did not load today; the earlier reading
-  [S16] stands and says playback is balanced and a viewer may turn it
-  off. Not re-read.
+- YouTube: the help page the pack cited is gone (rendered 2026-12-14:
+  "this page can't be found"). The earlier reading [S16] stands and
+  says playback is balanced and a viewer may turn it off. Not
+  re-read; find the current page before quoting a figure.
+- Netflix branded content (near-field mix): -27 LKFS plus or minus 2
+  LU, dialogue-gated, true peak -2 dBTP, measured over the full
+  programme by BS.1770-1; 48 kHz 24-bit LPCM, no lossy audio. [S12805]
+  It shows that a gate changes the number: -27 dialogue-gated is not
+  -27 integrated. Never carry it to a UAE channel.
 - TikTok, Instagram, Snapchat: no loudness figure was read; take the
   number from the platform's own specification or call it "not
   confirmed". Never quote a figure from memory.
