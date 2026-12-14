@@ -3,6 +3,9 @@
 Verified: 2026-12-14. Read against the standards and provider pages
 listed in [sources](../sources.md) (S31200 to S31211) on that date.
 
+Staged durations, report formats and the report override rule are in
+[rollout and reports](dmarc-rollout-and-reports.md).
+
 Use with [deliverability](../playbooks/deliverability.md) (the job) and
 [DMARC reports](dmarc-reports.md) (reading the data).
 

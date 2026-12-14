@@ -170,6 +170,8 @@ performance lead has the sign-off request with checks attached.
   DMARC as now specified (no `pct`; `t=y`), strict or relaxed alignment,
   the DNS query limit, BIMI, Gmail, Yahoo and Outlook rules, rejection
   codes, the DNS order
+- [DMARC rollout and reports](frameworks/dmarc-rollout-and-reports.md): read
+  for staged durations, SPF scope, report formats, the report override
 - [CRM bulk loads and flows](frameworks/crm-bulk-and-flows.md): read for
   batch upsert keys, bulk caps, list-triggered flows and imports, wait
   steps, blocked weekday windows, Gmail dots, pending double opt-in

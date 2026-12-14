@@ -99,3 +99,21 @@ Expected: `pending`; not recipients until the confirmation click turns
   them to subscribed.
 
 File: frameworks/crm-bulk-and-flows.md
+
+### F7-Q11 (expert)
+A report vendor says no DMARC reports arrive at its address on another
+domain. What is missing, and who can change the destination?
+
+Expected: The permission TXT record `client.ae._report._dmarc.<vendor
+  domain>` with `v=DMARC1`. If it carries its own `rua` it replaces the
+  client's address, on the same destination host only.
+
+File: frameworks/dmarc-rollout-and-reports.md
+
+### F7-Q12 (basic)
+Which identity does DMARC use for SPF, and what does `t=y` change?
+
+Expected: SMTP MAIL FROM only, not HELO. `t=y` asks receivers to apply
+  one level lower than the policy; it does not change reporting.
+
+File: frameworks/dmarc-rollout-and-reports.md
