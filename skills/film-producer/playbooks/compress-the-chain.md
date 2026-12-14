@@ -1,6 +1,6 @@
 # Playbook: compress a chain, with permits on a short deadline
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -139,3 +139,22 @@ permit date is back-planned from the rule, with its source named.
 ## Effort
 
 Forty minutes with the schedule open.
+
+## Traps
+
+- Starting the shoot the same week as the permit, with no fallback.
+- Compressing by cutting the review gate: a gate is never the saving.
+- Assuming a permit's time from a foreign city or a past job: only the
+  issuing body's written time counts (see [UAE rates and
+  drones](../library/m10/uae-rates-and-drones-today.md)).
+- Moving a trigger date after the fallback has started.
+
+## Choosing
+
+- **Run steps in parallel** fits independent steps (a permit and a
+  casting); **run in series** fits steps that share an output.
+- **A fallback shot** fits a late permit; **a moved date** fits a hero
+  aerial where the shot is the film.
+- **A licensed house applies** fits every public-place or drone permit;
+  the agency does not apply in its own name.
+- **Cut scope, not review** fits a deadline that cannot move.

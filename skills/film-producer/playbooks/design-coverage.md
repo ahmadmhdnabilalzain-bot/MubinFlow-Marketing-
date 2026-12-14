@@ -1,6 +1,6 @@
 # Playbook: design coverage
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -150,3 +150,22 @@ in 22 seconds is 16 per minute, inside the short-form range.
 
 20 to 40 minutes for a scene of 5 shots; an hour with a client in the
 room.
+
+## Traps
+
+- Coverage that gives each shot one use: no cutaways for the edit.
+- A wide, a medium and a close of the same angle, which the editor cannot
+  join without a jump.
+- Counting shots, not usable seconds, against the budget.
+- Coverage for a platform that is cut to a different length.
+
+## Choosing
+
+- **A master and coverage** fits dialogue; **designed single shots** fit
+  a product or action film where the edit is planned; the first costs
+  more shoot time, the second more planning.
+- **One extra cutaway per scene** fits any film with a possible cut-down;
+  none fits a one-take film.
+- **Cover for every version** (16:9, 9:16, 1:1) fits a shoot that serves
+  several platforms; **shoot 9:16 only** fits a social-only film.
+- **Match the pattern to the brief**, not to habit: see the patterns above.

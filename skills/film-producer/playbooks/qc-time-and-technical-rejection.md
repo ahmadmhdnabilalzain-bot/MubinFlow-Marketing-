@@ -1,6 +1,6 @@
 # Playbook: QC time for mixed files, and a technical-check rejection
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -150,3 +150,22 @@ slack written.
 ## Effort
 
 Part A twenty minutes; Part B ten minutes plus the fix.
+
+## Traps
+
+- Fixing one file and letting the same reject return on its siblings.
+- Assuming the broadcaster's turnaround: ask the traffic desk in
+  writing.
+- Counting the 48-hour approval window with a weekend inside it
+  without saying so.
+
+## Choosing
+
+- **Ask for a pre-check** fits a broadcaster that offers one; **a second
+  delivery** fits one that does not and a slot with slack of more than
+  one turnaround.
+- **Hold the old file** fits a spec that allows it; **move the slot**
+  fits one that does not.
+- **48 hours, silence is approval (4ft)** fits a re-approval inside the
+  slack; a shorter slack means the client is told the same day.
+- **Check the siblings first**: files from the same mix chain.

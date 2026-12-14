@@ -157,3 +157,24 @@ you write. Write:
   the Film Language, and the ASC manual.
 - [S-p1-11] The rule of thirds is a convention [judgment]; no
   source is claimed for it.
+
+## Choosing
+
+- **Close-up** fits an emotion or a product detail; **wide** fits place
+  and scale; **medium** fits a person doing something. Pick by what the
+  viewer should feel, not by habit.
+- **Low angle** fits power or size; **high angle** fits smallness or
+  overview; **eye level** fits trust. A tilt fits unease and is rarely
+  right for a brand.
+- **Keep the 180-degree line** fits any conversation or action; **cross
+  it** only with a cut-away, a move across the line on screen, or a
+  deliberate break.
+- **Plain words for a video model** fit every shot request; poetic
+  adjectives are the near alternative and are rejected because a model
+  obeys named shot size, angle and move (see "Words a video model obeys").
+
+## Traps
+
+- A tilt used for energy that reads as a mistake.
+- Reversing the line between two shots of one dialogue.
+- A rule of thirds applied to a face the platform's buttons cover.

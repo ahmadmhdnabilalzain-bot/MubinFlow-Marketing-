@@ -8,12 +8,12 @@ checklists/plan-check.md 1 no Choosing, no dated settings
 examples/daleel-production-plan.md 1 no Choosing, no dated settings
 examples/rimal-production-plan.md 1 no Choosing, no dated settings
 examples/tharwa-production-plan.md 1 no Choosing, no dated settings
-frameworks/angle-and-meaning.md 1 no Choosing, no dated settings
+1>2 frameworks/angle-and-meaning.md - Choosing, traps added; no dated vendor set
 frameworks/camera-and-lens-language.md 1->2 settings, traps, Choosing added
 frameworks/durations-and-versions.md 1->2 settings, traps, Choosing added
 frameworks/format-and-look.md 1->2 settings, traps, Choosing added
 frameworks/light-design.md 1->2 settings, traps, Choosing added
-frameworks/studio-standards.md 1 no Choosing, no dated settings
+1>2 frameworks/studio-standards.md - Choosing, traps added; no dated vendor sett
 frameworks/takes-and-attempt-budget.md 1->2 settings, traps, Choosing added
 library/m10/animation-planning.md 2 settings not reread
 library/m10/chain-of-title.md 2 settings not reread
@@ -45,19 +45,19 @@ library/money-development/talent-and-buyout-terms.md 2 settings not reread
 library/money-development/treatment.md 2 settings not reread
 library/money-development/uae-rate-table.md 2 settings not reread
 library/money-development/uae-shoot-windows.md 2 settings not reread
-playbooks/clear-a-track.md 1 no Choosing, no dated settings
-playbooks/compress-the-chain.md 1 no Choosing, no dated settings
-playbooks/design-coverage.md 1 no Choosing, no dated settings
-playbooks/dialogue-and-action-coverage.md 1 no Choosing, no dated settings
-playbooks/plan-a-cinema-trailer.md 1 no Choosing, no dated settings
-playbooks/plan-a-hero-film.md 1 no Choosing, no dated settings
-playbooks/plan-a-multi-shot-action-film.md 1 no Choosing, no dated settings
-playbooks/plan-the-deliverables.md 1 no Choosing, no dated settings
-playbooks/previs-and-storyboard.md 1 no Choosing, no dated settings
-playbooks/qc-time-and-technical-rejection.md 1 no Choosing, no dated settings
+1>2 playbooks/clear-a-track.md - Choosing, traps added; no dated vendor settings
+1>2 playbooks/compress-the-chain.md - Choosing, traps added; no dated vendor set
+1>2 playbooks/design-coverage.md - Choosing, traps added; no dated vendor settin
+1>2 playbooks/dialogue-and-action-coverage.md - Choosing, traps added; no dated
+1>2 playbooks/plan-a-cinema-trailer.md - Choosing, traps added; no dated vendor
+1>2 playbooks/plan-a-hero-film.md - Choosing, traps added; no dated vendor setti
+1>2 playbooks/plan-a-multi-shot-action-film.md - Choosing, traps added; no dated
+1>2 playbooks/plan-the-deliverables.md - Choosing, traps added; no dated vendor
+1>2 playbooks/previs-and-storyboard.md - Choosing, traps added; no dated vendor
+1>2 playbooks/qc-time-and-technical-rejection.md - Choosing, traps added; no dat
 playbooks/review-gates.md 2 settings not reread
-playbooks/scope-a-brief-to-the-estimate.md 1 no Choosing, no dated settings
-playbooks/write-the-production-plan.md 1 no Choosing, no dated settings
+1>2 playbooks/scope-a-brief-to-the-estimate.md - Choosing, traps added; no dated
+1>2 playbooks/write-the-production-plan.md - Choosing, traps added; no dated ven
 templates/production-plan.md 1 no Choosing, no dated settings
 tools.md 1 no Choosing, no dated settings
 uae.md 1 no Choosing, no dated settings

@@ -1,6 +1,6 @@
 # Playbook: plan the deliverables
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -111,3 +111,23 @@ The Destinations, Right size and Piece sections of a `production-plan`
 
 Thirty minutes for one piece in two languages and three lengths; two
 hours for a campaign of six pieces.
+
+## Traps
+
+- A fifth duration added because a placement exists.
+- A crop planned for two shapes whose action zones disagree.
+- A language added by editing: a new language is a new plan.
+- A deliverable missing from the file list at the first paid call.
+
+## Choosing
+
+- **Six, fifteen and thirty seconds** fits most campaigns; five lengths
+  is five pieces.
+- **Two compositions** fit two shapes with different action zones; **one
+  composition with a safe crop** fits shapes that share one.
+- **`[judgment]` limits with one live test** fit a destination with no
+  published limit; the client releases the test.
+- **`en` and `ar` only** fits the contract; a third language is a new
+  estimate.
+- **Return to the `account-manager`** fits an estimate that cannot carry
+  the new shots; trimming attempts is rejected.
