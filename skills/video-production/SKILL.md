@@ -156,3 +156,4 @@ public, paid or sent to people waits for the client's release.
 - [Rights, screens](performance-rights-and-screens.md): read for Spark, TV.
 - [Worked decisions](worked-decisions.md): read when a plan hits a fork.
 - [Light numbers](light-numbers.md): read for sun height, ND, distance.
+- [Flash screen](scripts/flash-screen.mjs): run on a fast-cut film.

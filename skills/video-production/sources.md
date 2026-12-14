@@ -594,3 +594,12 @@
 - retrieved: 2026-12-14
 - tier: S
 - supports: 20 log10 of 2 is 6.02 dB per doubling of amplitude
+
+## S13930
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2024-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: contrast 4.5:1 and 3:1; three flashes and flash thresholds
