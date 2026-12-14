@@ -4,8 +4,8 @@ Verified: 2026-12-14
 
 Read this when a client asks who owns a generated piece, whether it
 may run in a paid ad, whether Higgsfield trains on it, or whether the
-file carries a mark. Source terms: last updated 2026-10-23 [S25]; still that date on
-2026-12-14.
+file carries a mark. Source terms: last updated 2026-10-23 [S25];
+still that date on 2026-12-14.
 
 ## Ownership and commercial use
 
