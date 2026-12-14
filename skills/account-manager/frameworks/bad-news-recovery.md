@@ -116,3 +116,23 @@ hours before the Social Media Manager caught it.
 - Blame in writing. Detect: a colleague's name in the email.
 - Overcompensating from panic. Detect: any credit, voucher or free work offered.
 - No prevention step. Detect: the same error in 60 days.
+
+## Choosing
+
+- Agency error, client not yet aware: tell first, with the fix, same
+  day. Not after the fix is ready: the delay is the second error.
+- Platform failure outside our control: facts, impact, workaround and
+  the vendor's own status page; not blame.
+- Missed target from market change: the number, the cause and the plan
+  to recover; not a re-forecast to hide the miss.
+- Error costing the client money: offer a remedy in scope, time or
+  re-delivery; price is not reduced, and the managing-director agent
+  settles any remedy beyond that.
+- Public mistake: use the crisis desk and holding line
+  ([crisis desk](../library/m11/client-crisis-desk.md)).
+
+## Traps
+
+- Adjectives instead of facts.
+- A fix with no date.
+- Promising prevention that the team cannot staff.

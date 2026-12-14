@@ -101,3 +101,10 @@ client only when the client releases them (release level, LEDGER 4a).
 ## Effort
 
 Preparation 3 to 6 hours across a week; meeting 45 to 60 minutes.
+
+## Choosing
+
+- One decision-maker: a short live walk-through, one recommendation.
+- Committee: pre-read, then a meeting for decisions only.
+- Arabic-first group: Arabic deck or memo first.
+- Remote client: two short sessions beats one long one.

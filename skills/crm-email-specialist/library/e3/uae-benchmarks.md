@@ -91,3 +91,21 @@ measured. The sheet replaces the benchmark table in every proposal.
 Pass when: the one-line explanation is in the proposal; each metric has a
 definition; the sheet is filled for the first four sends; no outside
 figure appears without page, definition, sample, date and country.
+
+## Choosing
+
+- Client asks "what is a good open rate?": give the definition problem
+  and the baseline plan, not a figure.
+- Proposal needs a target: set it as a range from the client's own
+  first four sends, labelled [judgment]. Not a vendor average.
+- Vendor deck quotes a UAE figure: ask for definition, sample and
+  date; if any is missing, do not repeat it.
+- New client with no history: run four weeks of baseline before
+  promising any lift.
+
+## Traps
+
+- Using an open rate after mail-privacy fetches, or a WhatsApp read
+  receipt, as if they were the same event.
+- Averaging Arabic and English lists together.
+- Quoting a benchmark and forgetting it was a global one.

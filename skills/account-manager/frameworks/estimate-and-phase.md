@@ -83,3 +83,21 @@ gate; Phase 2 only if Phase 1 lifts booked jobs from 380.
 - A fixed price on a vague scope. Detect: no counts in the quote.
 - No hours for waiting on the client. Detect: dates with no approval time.
 - Phase 1 that is not shippable alone. Detect: it needs Phase 2 to work.
+
+## Choosing
+
+- Known work with a past estimate: scale it; not a new bottom-up.
+- Unknown work: phase it, estimate phase one firmly and the rest as a
+  range.
+- Team full: apply the triage; drop or defer scope, never compress
+  review.
+- Client wants a fixed price on unknown scope: offer a discovery phase
+  first at the cost sheet price.
+- Rush: priced by the cost sheet's own rule for faster delivery; not
+  absorbed.
+
+## Traps
+
+- Estimating execution hours and forgetting rounds and approvals.
+- Quoting a date before the resource calendar is checked.
+- A phase with no exit test.

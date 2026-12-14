@@ -59,3 +59,11 @@ guessed line to avoid a wait; no date for the shoot.
 
 ## Effort
 About 20 minutes; 30 with a change order.
+
+## Choosing
+
+- Non-marketer client: plain words, three options at most.
+- Shoot or field work in the quote: show what is shot, who, where, and
+  the redo rule before approval.
+- Redo of shot work asked: separate agency fault from taste; the first
+  is ours, the second is a change order.

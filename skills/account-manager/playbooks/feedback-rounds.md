@@ -142,3 +142,12 @@ person; the approval or next-round note goes on the artifact's header.
 ## Effort
 
 Consolidate and interpret 20 to 40 minutes per round; response same day.
+
+## Choosing
+
+- Within the rounds in the contract: apply and log.
+- Beyond the rounds: change order at the cost sheet price.
+- Contradictory feedback: [translate](../frameworks/feedback-translation.md)
+  and return one reconciled list.
+- Client silent past the approval level: one reminder, then the
+  deemed-approval clause where the contract holds one.

@@ -136,3 +136,23 @@ the review decides after.
 - Anchoring on price when the client's interest is risk.
 - Gifting hours silently. Detect: hours burning above plan with no record.
 - Using the contract as a weapon in a relationship culture.
+
+## Choosing
+
+- Client wants more for the same fee: trade scope, timing or format;
+  the rate does not move, and a longer term earns no lower fee (4ch).
+- Client wants a discount: decline with the reason in one sentence and
+  offer the nearest option: fewer deliverables at the same rate, or a
+  later start. The managing-director agent settles any exception.
+- Faster delivery: a rush price from the cost sheet, or reduced scope
+  at the same date.
+- Longer payment terms: the contract's terms stand; offer a dated
+  instalment plan inside them if the managing-director agent allows.
+- A performance-linked fee: only the design in the performance-fee
+  section, never an uncapped one.
+
+## Traps
+
+- Conceding first and trading after.
+- Treating a "final offer" as a price drop request.
+- Negotiating a fact (a missed date) instead of correcting it.

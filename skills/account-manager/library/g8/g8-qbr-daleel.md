@@ -44,8 +44,8 @@ Not legal advice.
 
 - This shape fits a client with a clear numeric goal and a single
   decision-maker. For a client with no target, set one first
-  ([goal and ceiling](../../../client-onboarding/frameworks/goal-and-ceiling.md)
-  is the onboarding method); a QBR without a goal is a report.
+  (the onboarding agent's goal-and-ceiling method); a QBR without a
+  goal is a report.
 - Fewer than 10 survey answers: show the comments and drop the score
   as a headline. A score of 40 from five people moves with one answer.
 - The upsell belongs in the QBR only when the result proves it; if the

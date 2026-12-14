@@ -75,3 +75,11 @@ owner. See [stakeholder mapping](../frameworks/stakeholder-mapping.md).
 - Price before value. Detect: no evidence page in the pack.
 - Going over the new owner. Detect: a message to her sponsor's office.
 - Cost sheet shown to the client. Detect: the sheet in a client file.
+
+## Choosing
+
+- New sponsor, no review announced: a ten-day listening plan.
+- Review or pitch announced: assemble the evidence and the sums; the
+  managing-director agent sets the price per the formula.
+- Sponsor wants a lower price: offer scope, timing or format options at
+  the same rate.

@@ -103,3 +103,13 @@ Creative Director's `review-decision` is the only one that exists.
 
 Short deliverable: 20 minutes. Strategy or report: 45 to 90 minutes. Decline
 note: 15 minutes.
+
+## Choosing
+
+- Routine item matching the brief: check the gate list and release.
+- Item with a claim or legal risk: hold; send to compliance and the
+  client's permit holder.
+- Specialist's work late: ship what is ready with a date for the rest;
+  never a rushed sign-off.
+- Disagreement with the specialist on quality: the Creative Director
+  decides on craft; the managing-director agent settles scope.

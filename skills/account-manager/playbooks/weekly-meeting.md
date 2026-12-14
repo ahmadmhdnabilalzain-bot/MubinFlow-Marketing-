@@ -79,3 +79,11 @@ update leads with the headline and contains no number without its meaning.
 ## Effort
 
 Preparation 30 minutes, meeting 30, update 20.
+
+## Choosing
+
+- Steady week: the update, no meeting.
+- Decision pending: lead with the ask and date.
+- Bad week: use [bad news](../frameworks/bad-news-recovery.md) first,
+  the update second.
+- Client prefers a call: offer fifteen minutes and a written recap.

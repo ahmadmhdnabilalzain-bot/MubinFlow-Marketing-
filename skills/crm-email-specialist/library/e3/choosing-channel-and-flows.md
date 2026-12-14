@@ -101,3 +101,11 @@ rejected. Fields:
 Pass when: each message type has one primary channel with consent; the
 flow set is written with trigger, goal, exit and length; the why-not
 log has a row per rejected option with evidence and a revisit.
+
+## Traps
+
+- Choosing the channel the team likes, not the one holding consent.
+- A WhatsApp promotion to a number that only gave an email opt-in.
+- Duplicate sends on two channels for one message inside one hour.
+- SMS used for long content: it truncates and costs by segment.
+- Recording the choice but not why-not: the next quarter re-argues it.

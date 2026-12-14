@@ -87,3 +87,11 @@ returned), with the cover note prepared for release.
 ## Effort
 
 Review 45 to 75 minutes; walk-through 20 minutes.
+
+## Choosing
+
+- Results positive: lead with the result and the decision list.
+- Results negative: lead with the miss, the cause and the plan.
+- Client reads on a phone: summary in the first screen, detail below.
+- Data late: send on time with what is verified and a dated promise for
+  the rest.

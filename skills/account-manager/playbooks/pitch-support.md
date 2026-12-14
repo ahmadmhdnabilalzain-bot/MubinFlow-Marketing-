@@ -127,3 +127,11 @@ target with a stated baseline of 8. Submitted Wednesday 11:00.
 - A promised result. Detect: a verb like "deliver" before a client-owned
   metric.
 - Arabic copied from English. Detect: figures or dates differ.
+
+## Choosing
+
+- Existing client, new programme: a short proposal, not a tender.
+- Tender with a fixed template: follow it exactly; no creative extras.
+- Prospect asks for free spec work: decline and offer the paid
+  discovery scope instead.
+- Price is the cost sheet times five; no discount to win.

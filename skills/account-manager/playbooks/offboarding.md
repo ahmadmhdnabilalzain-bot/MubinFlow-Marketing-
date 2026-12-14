@@ -4,8 +4,9 @@
 
 A client says they are leaving, pauses the retainer, or the paid term
 ends (there is no notice period and no auto-renewal). Also when the health score
-shows a leave signal and the owner
-decides to prepare a close ([account health](account-health.md)).
+shows a leave signal and the
+managing-director agent decides to prepare a close ([account
+health](account-health.md)).
 Output: a close pack (the table below) and a final report.
 
 ## Why it works this way
@@ -129,3 +130,13 @@ onboarding, and the licence record for assets
 The close pack, the final report and the handover list, shown to the
 client in the app's inbox. Offers, credits and deletions of live data
 wait for the owner.
+
+## Choosing
+
+- Pause of one to three months: freeze scope, keep access, agree a
+  restart date.
+- Term ends and client leaves: full close pack and the final report.
+- Client leaving with an unpaid invoice: close pack proceeds; the debt
+  follows the [chase](../library/g8/chase-payment.md) path.
+- Client wants a data deletion: the client confirms what is theirs;
+  the managing-director agent approves the deletion of live data.

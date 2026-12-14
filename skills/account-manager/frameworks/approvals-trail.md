@@ -70,3 +70,22 @@ Dr Reem replies "yes". You attach both messages to the ticket.
 - Approval from a junior contact on a regulated claim.
 - "Approved" on v1 while v3 goes out. Detect: file names without versions.
 - No record when the client disputes a cost. Detect: no ticket link.
+
+## Choosing
+
+- Single approver, small client: approval by reply in the thread,
+  recorded in the decision log the same day.
+- Committee or family group: name one approver per decision type and
+  a deputy; unanimity is not the default.
+- Regulated claims: the client's permit holder approves in writing;
+  our silence-deemed rule does not apply to claims.
+- Deemed approval clause in the contract: use it only after a reminder
+  and only for non-claim items.
+- Approval given by voice: write it back within an hour and ask for
+  a "yes" in writing.
+
+## Traps
+
+- Approval from someone who is not the named approver.
+- A decision recorded without the version approved.
+- A "looks good" on a file other than the final one.

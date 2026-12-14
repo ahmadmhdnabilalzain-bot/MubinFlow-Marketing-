@@ -60,3 +60,12 @@ revision; quoting cost or multiplier; closing a job as undeliverable
 
 ## Effort
 Ten minutes to check a round; thirty to take an inquiry.
+
+## Choosing
+
+- Client wants one service: take that service alone; do not push a
+  package.
+- Client wants several: offer each on its own and a package option;
+  each priced by its own formula.
+- Revision on a standalone order: within the stated rounds, else a
+  change order.

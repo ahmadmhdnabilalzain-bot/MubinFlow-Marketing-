@@ -246,3 +246,22 @@ the reply shows each result.
 - Machine-literal Arabic that sounds foreign. Detect: reader-panel note.
 - A deadline stated without a weekday; the weekend differs by entity
   (see [working week](../../uae-market/SKILL.md)).
+
+## Choosing
+
+- Client reads English fluently, Arabic is the family's preference:
+  the memo in both, Arabic first for the decision-maker.
+- Client reads only Arabic: Arabic memo with an English file copy
+  for our record.
+- A phone-read ask: use the first-line form; the memo is the
+  attachment.
+- Figures in dispute: put the number and its source in one line and
+  have the Arabic editor check the rendered file.
+- Short update, no decision: no memo; use the weekly update.
+
+## Traps
+
+- Machine-translating a decision line.
+- Mixed numeral systems in one memo.
+- A deadline stated as "Sunday" without the date.
+- Honorifics wrong for the recipient.
