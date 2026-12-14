@@ -144,8 +144,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,traps,dated src,rules
 - 0 playbooks/brand-voice-and-messaging.md
   lacks Choosing,traps,dated src,rules
-- 0 playbooks/creator-scripts.md
-  lacks Choosing,traps,dated src,rules
+- 2 playbooks/creator-scripts.md
+  left: TikTok disclosure page did not open; Arabic delivery rules
 - 2 playbooks/crisis-and-recall-copy.md
   lacks Choosing,rules
 - 1 playbooks/edit-proof-self-check.md
@@ -158,8 +158,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,dated src,rules
 - 0 playbooks/landing-page-copy.md
   lacks Choosing,traps,dated src,rules
-- 0 playbooks/long-form-and-podcast-scripts.md
-  lacks Choosing,traps,dated src,rules
+- 2 playbooks/long-form-and-podcast-scripts.md
+  left: podcast platform specs unread
 - 1 playbooks/mentoring-and-editing-writers.md
   lacks Choosing,dated src,rules
 - 1 playbooks/micro-budget-business.md
@@ -180,8 +180,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,traps,rules
 - 0 playbooks/social-captions.md
   lacks Choosing,traps,dated src,rules
-- 0 playbooks/video-and-reel-scripts.md
-  lacks Choosing,traps,dated src,rules
+- 2 playbooks/video-and-reel-scripts.md
+  left: Arabic reading speed, TikTok and Meta caption limits unread
 - 1 tools.md
   lacks Choosing,traps,rules
 - 2 uae.md
@@ -212,3 +212,9 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: Arabic editing rules, speech-rate source
 - frameworks/british-house-style.md: 0 to 2
   left: Arabic-script style, UAE client guides unread
+- playbooks/video-and-reel-scripts.md: 0 to 2
+  left: Arabic reading speed, TikTok and Meta caption limits unread
+- playbooks/creator-scripts.md: 0 to 2
+  left: TikTok disclosure page did not open; Arabic delivery rules
+- playbooks/long-form-and-podcast-scripts.md: 0 to 2
+  left: podcast platform specs unread

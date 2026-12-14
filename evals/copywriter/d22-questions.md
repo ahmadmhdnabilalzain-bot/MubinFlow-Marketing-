@@ -86,3 +86,86 @@ comparison table, (b) a long speech script?
 Expected: (a) numerals; (b) spelt-out small numbers read smoother.
 
 File: frameworks/british-house-style.md Choosing
+
+### Q10
+What is the minimum and maximum duration of a Netflix subtitle event,
+and how many lines?
+
+Expected: at least 5/6 of a second (20 frames at 24 fps), at most 7
+  seconds; two lines maximum [S14105].
+
+File: playbooks/video-and-reel-scripts.md Subtitle craft
+
+### Q11 (expert)
+Your 9:16 reel has a 37-character English subtitle line. Is it safe?
+
+Expected: no; the BBC says 37 characters in a 75 per cent 16:9 region
+  is about 25 in a 90 per cent 9:16 region, fewer with wide letters;
+  and Arabic needs its own phone proof [S14106].
+
+File: playbooks/video-and-reel-scripts.md Subtitle craft
+
+### Q12 (selection)
+Burned-in captions or caption files for a paid vertical ad and for a
+20-minute talk?
+
+Expected: burned-in for the paid vertical ad where captions are not
+  guaranteed; caption files for the talk and for accessibility.
+
+File: playbooks/video-and-reel-scripts.md Choosing
+
+### Q13
+What does Meta count as branded content, and what label shows?
+
+Expected: organic content posted for a creator who was compensated,
+  gifted products included; the creator tags the partner and people
+  see "Paid partnership with"; affiliate links need the label but not
+  a tagged partner [S14107].
+
+File: library/d22/creator-scripts-choosing.md Platform pages
+
+### Q14 (expert)
+The YouTube page cited for a 10-second paid-promotion message no longer
+shows it. What do you do with the line in the script notes?
+
+Expected: mark it unverified until the platform's disclosure page is
+  re-read; do not drop the disclosure itself [S14108].
+
+File: library/d22/creator-scripts-choosing.md Platform pages
+
+### Q15 (selection)
+A doctor-endorsed skin product and a coffee bag: which script level
+each, and why not the same?
+
+Expected: doctor product level C verbatim (signed wording); coffee
+  level A beats only; level A on a regulated claim is the trap.
+
+File: library/d22/creator-scripts-choosing.md Choosing
+
+### Q16
+What do the first timestamp and the count of timestamps have to be
+for YouTube chapters?
+
+Expected: first 00:00, at least three in ascending order, each chapter
+  at least 10 seconds [S14109].
+
+File: playbooks/long-form-and-podcast-scripts.md Platform settings
+
+### Q17 (expert)
+Retention top moments all fall in minute 9 of a 12-minute video. What
+changes in the next script?
+
+Expected: move one such moment into the cold open; audience sizes
+  fall with length [S114]; keep the title promise equal to the open.
+
+File: playbooks/long-form-and-podcast-scripts.md Methods 2
+
+### Q18 (selection)
+A scripted solo explainer and a two-guest interview: cold open and
+middle for each?
+
+Expected: explainer: cold open with the answer, scripted middle;
+  interview: cold open from the strongest moment, questions as
+  chapters, middle unscripted.
+
+File: playbooks/long-form-and-podcast-scripts.md Choosing

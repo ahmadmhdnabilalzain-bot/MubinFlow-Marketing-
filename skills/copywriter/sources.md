@@ -1387,3 +1387,52 @@
 - tier: P
 - supports: dates without ordinals, times with to, numerals for 2 and over,
   per cent with %, bullet rules, active voice, plain English word list
+## S14105
+- title: Timed Text Style Guide: General Requirements
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: subtitle duration 5/6 second to 7 seconds, two lines maximum,
+  line-break rules, centre-justified top or bottom, currency not converted,
+  brand name treatment
+## S14106
+- title: BBC Subtitle Guidelines
+- publisher: BBC
+- url: https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: single sentences per subtitle, two lines for landscape and three
+  for vertical video, 37 characters equals about 25 in a 90 per cent 9:16
+  region, live word rate 160 to 180 wpm
+## S14107
+- title: About branded content on Facebook, Instagram and Threads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/788160621327601
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: branded content tag and Paid partnership with label, gifted
+  products count, affiliate links need the label, payment off platform,
+  restricted categories need pre-authorisation and age restrictions
+## S14108
+- title: Set age or location restrictions for branded content
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/154235
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid promotion setting in YouTube Studio, custom age and country
+  restrictions for branded content, page no longer shows the earlier 10-second
+  message wording
+## S14109
+- title: Add chapters to your videos using timestamps
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9884579
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first timestamp 00:00, at least three timestamps in ascending
+  order, 10 second minimum chapter, manual chapters override automatic ones

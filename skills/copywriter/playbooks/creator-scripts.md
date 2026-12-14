@@ -243,3 +243,7 @@ a three-creator set with edit notes: half a day.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+Platform pages read today, the decision rules, traps and the
+Choosing section are in [creator scripts: platforms and choosing](
+../library/d22/creator-scripts-choosing.md).

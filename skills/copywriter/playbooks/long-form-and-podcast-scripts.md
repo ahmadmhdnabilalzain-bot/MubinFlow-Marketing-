@@ -107,3 +107,71 @@ sponsor read, close, clip hooks and chapter titles, in each language.
 ## Effort
 
 One episode brief with clip hooks: two hours.
+
+## Platform settings re-read 2026-12-14
+- **Chapters (YouTube).** Written in the description: the first
+  timestamp is 00:00, at least three timestamps in ascending order,
+  each chapter at least 10 seconds; manual chapters override automatic
+  ones, and a channel with active strikes or sensitive content may not
+  get automatic chapters [S14109]. So write the chapter list with the
+  script: three to five chapters fit the rule with room.
+- **Retention report.** Four kinds of moment are highlighted: intros
+  (share watching after 30 seconds, read as a match of title and
+  thumbnail to the first 30 seconds), top moments (almost no drop-off),
+  spikes (rewatched or shared, or unclear and replayed) and dips
+  (skipped or abandoned). The report needs a video of at least 60
+  seconds and 100 views, and suggests that if the top moment comes
+  late, the compelling content should come earlier [S114]. Segments
+  split new and returning viewers, subscribers and non-subscribers,
+  and organic and paid traffic [S114].
+- **Paid promotion.** The YouTube page that once carried the
+  10-second viewer message now shows the paid promotion setting and
+  age and country restrictions for branded content [S14108]. Treat
+  the 10-second wording as `[unverified]` until re-read.
+
+## Methods
+1. **Chapter list written first.** Write chapter titles as the
+   viewer's questions before the script; a chapter that cannot be
+   phrased as a question has no pull. Depart for an interview, where
+   the guest sets the order: write the questions as chapters and
+   re-title after the cut.
+2. **Retention-led edit of the script.** From the last ten videos,
+   mark where the top moments fall; if they fall late, move one such
+   moment into the cold open [S114].
+3. **Clip hooks by spike.** Spikes are candidates for clips; read the
+   spike as clear only if the comments do not ask what was meant.
+4. **Segment read.** Compare new and returning viewers before
+   changing a cold open; new viewers carry the recommendation.
+
+## Decision rules
+1. **Title and thumbnail promise equals the cold open.** If the cold
+   open cannot say the title's answer, change the title, not the open.
+2. **Sponsor read after the first chapter.** Labelled, in the speaker's
+   voice, with the disclosure setting on.
+3. **Measure against the channel's own last ten videos.** Under about
+   1,000 impressions, "too few to read".
+4. **Fix the first 30 seconds before anything else.**
+
+## Traps
+- Reading a spike as success when the audience is rewatching to
+  understand.
+- A chapter list with a title that spoils the answer, so viewers skip.
+- Measuring a podcast by downloads when the host reports completion
+  by chapter.
+- Comparing an Arabic episode with an English one on the same
+  benchmark.
+
+## Choosing
+- Cold open with the answer: fits an explainer or a how-to; does not
+  fit a story episode that earns its payoff late, where a question
+  open fits.
+- Scripted middle: fits a solo explainer; a question list fits an
+  interview or an unscripted talk.
+- Chapters in the description: fit anything over about five minutes;
+  a short talk does not need them.
+- Clip set: fits an episode with several self-contained answers; not
+  one long argument that needs its set-up.
+Choose by whether the speaker is scripted, how late the payoff
+lands and how the audience searches.
+
+Sources: [S114], [S14108], [S14109].

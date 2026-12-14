@@ -145,3 +145,66 @@ early. Do not guess the cause from the shape alone.
 ## Effort
 
 Three 30-second scripts in two languages: half a day.
+
+## Subtitle craft, read 2026-12-14
+Two published subtitle standards give numbers a script can budget
+against. They are broadcast and streaming rules, not platform rules,
+so treat them as defaults and check the platform's own caption tool.
+
+- **Duration.** Each subtitle event lasts at least 5/6 of a second
+  (20 frames at 24 fps) and at most 7 seconds [S14105].
+- **Lines.** At most two lines, one line where it fits; break after
+  punctuation and before conjunctions and prepositions, and never
+  between a noun and its article, a first name and surname, or a verb
+  and its subject pronoun [S14105]. For vertical 9:16 video the BBC
+  allows three lines, and says 37 characters in a 75 per cent wide
+  16:9 region is about 25 characters in a 90 per cent wide 9:16
+  region, fewer with wide letters [S14106].
+- **One sentence per subtitle** where the speed of speech allows
+  [S14106]. Live subtitle word rates run 160 to 180 words a minute
+  (about 2.7 to 3 words a second) [S14106]; the script's 2.5 words a
+  second voice-over pace sits below that, so subtitles can match it.
+- **Position and currency.** Centre-justified at top or bottom, away
+  from on-screen text; currency is never converted in a subtitle
+  [S14105]. Keep AED as spoken.
+- Neither source gives an Arabic reading-speed figure on the pages
+  read today: set the Arabic line length from a phone proof and a
+  native reader, not from the English count `[unverified]`.
+
+## Methods
+1. **Subtitle pass after the picture lock.** Write the on-screen
+   words, then split the voice-over into subtitle events by sentence
+   and breath, then check each event against the duration and line
+   rules. Trap: splitting by character count and cutting a phrase in
+   half.
+2. **Table check.** Add a "chars per line" column to the script table
+   and mark any line over the 9:16 budget; cut or split it.
+3. **Hook-first budget** `[judgment]`. Spend the first two seconds on
+   picture plus one line of 25 characters or fewer; the sound-off test then has
+   something to read.
+4. **Brand names** in subtitles follow the same three options: keep
+   the widely known name, use the local name, or use a generic term;
+   never swap one trademark for another [S14105].
+
+## Traps
+- Subtitles that repeat the on-screen card word for word.
+- A subtitle longer than 7 seconds because the speaker pauses.
+- A line break that splits an Arabic phrase from its particle; read it
+  aloud at the line break.
+- Digits mixed in direction; test the Arabic frame ([digits and bidi](
+  ../../uae-market/digits-and-bidi.md)).
+
+## Choosing
+- Talking head with subtitles: fits trust jobs (doctor, roaster);
+  needs a 25-character line budget on 9:16.
+- Voice-over with cards: fits demonstration; the cards need their own
+  words, not the voice-over's.
+- Burned-in captions: fit a paid vertical ad where the platform's own
+  captions are not guaranteed; separate caption files fit long form
+  and accessibility needs ([writing for screen](
+  ../frameworks/writing-for-screen.md)).
+- Three-line vertical captions: fit a talk-heavy reel with a clear
+  lower third; two lines fit anything with action near the bottom.
+Choose by job, placement and where the picture needs the frame.
+
+Sources: [S111], [S14105], [S14106].
