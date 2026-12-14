@@ -47,6 +47,9 @@ Ask the printer for theirs; if none, use this one [judgment]:
   valid one [S10655]; treat the result as unproven until the printer's
   tool accepts it.
 
+PDF/X switches, colour strategies, transparency and the box
+parameters: see [Ghostscript PDF/X switches](ghostscript-pdfx-switches.md).
+
 ## Traps
 
 - A conversion without `-dPDFSETTINGS=/prepress` left the base font

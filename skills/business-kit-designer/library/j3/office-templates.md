@@ -32,7 +32,9 @@ email signature is in
    [Arabic setting](../../frameworks/arabic-setting-and-kashida.md)).
 7. Fonts: if the client's machines lack the brand font, name a
    fallback; a font that is not embedded will change on another
-   machine [S7917].
+   machine [S7917]. Which fonts Microsoft serves, from which builds,
+   and how to embed: see [Office cloud fonts](
+   ../m7/office-cloud-fonts.md).
 8. Test: ask someone not in the project to write one page, one table
    and one slide; fix what they break.
 

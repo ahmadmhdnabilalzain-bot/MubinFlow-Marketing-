@@ -24,13 +24,21 @@ client or its lawyer, the mail apps the client uses.
    Done when the signature reads fully with images off.
 3. Arabic block in its own table with `dir="rtl"` and the Arabic font
    stack; the Latin block keeps `ltr`. Done when each block renders in
-   its direction in all three apps below.
+   its direction in all three apps below. Use the wrapper and the
+   client table in [support tables](
+   ../library/m7/email-client-support-tables.md): `dir` on the table,
+   its cells and each Latin run; `dir="ltr"` on the English block;
+   `right`, never `end`. Worked case: Gmail on a phone flipped the
+   English block of a bilingual signature because the mail held
+   Arabic [S34408]; `dir="ltr"` on that table stopped it.
 4. Size: Gmail allows up to 10,000 characters in a signature [S1]; stay
    far under, near 10 KB of HTML [judgment]. Done when the file size is
    recorded.
 5. Colours: a dark-mode check. Light text on a transparent logo can
-   vanish; supply a version that holds on both grounds. Done when both
-   modes are screenshot-checked.
+   vanish; supply a version that holds on both grounds. Gmail, Outlook
+   Windows and Yahoo ignore the dark-mode media query, so a swapped
+   logo never shows there [S34408]. Done when both modes are
+   screenshot-checked.
 6. Disclaimers and legal footers: the client or its lawyer supplies the
    text; place it, never write it. Done when the footer is `confirmed by
    client`.
