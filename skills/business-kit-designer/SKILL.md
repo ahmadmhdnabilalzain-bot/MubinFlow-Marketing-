@@ -246,5 +246,5 @@ sector rules), [platform-specs](../platform-specs/SKILL.md) (social
 sizes), [media-generation](../media-generation/SKILL.md) (generated
 pictures, only where the client has none),
 [design-foundations](../design-foundations/SKILL.md) (type, fonts, space).
-- [Documents and sectors](library/j3/index.md): report, tender, menu, sector.
-- [Print and kit items](library/f2/index.md): paper, colour, IDs, bags.
+- [Documents and sectors](library/j3/index.md): report, tender, menu.
+- [Print](library/f2/index.md): paper, colour. [M7](library/m7/index.md): maps.

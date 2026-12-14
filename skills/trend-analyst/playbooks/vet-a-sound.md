@@ -44,3 +44,27 @@ account type; paid or organic.
 ## Effort
 
 15 minutes a sound.
+
+## Free libraries, read 2026-12-14 [S12902]
+
+- YouTube's Audio Library holds royalty-free music and effects that
+  may be used in videos and, per YouTube, monetised [S12902]. Filters:
+  genre, mood, vocals, BPM, length and attribution.
+- Tracks under a Creative Commons licence need the artist credited in
+  the video description; tracks marked "attribution not required" do
+  not [S12902].
+- YouTube says it is not responsible for problems with "royalty-free"
+  music taken from other channels or libraries [S12902]. A cleared
+  track on YouTube is not cleared on TikTok or Instagram: vet per
+  platform.
+
+## Choosing
+
+- A trend that is the sound itself: pass unless the sound is on the
+  platform's business list.
+- A trend that is only a beat or mood: swap for a cleared track with
+  the same BPM; this keeps the ride.
+- A paid boost planned: vet for paid first; organic-only sounds end
+  the ride at the boost.
+- A long-lived series (4 weeks or more): choose a library track on
+  purpose and keep the licence page and date with the row.

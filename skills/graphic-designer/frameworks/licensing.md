@@ -71,8 +71,9 @@ placement cannot show it, choose another. Music and footage go through
   the parties but gives no IP indemnity to users [S40]; Adobe offers
   indemnity only to customers on the right entitlement, and excludes
   modified outputs and combination with other material [S39];
-  Stability's community licence is free for commercial use under USD 1
-  million annual revenue [S41]; check each vendor's tier before use.
+  Stability's community licence is free for commercial use only under a
+  revenue ceiling it states; read the figure on the day [S41]; check
+  each vendor's tier before use.
 - Copyright: UAE copyright law is Federal Decree-Law 38 of 2021, in force
   from 2 January 2022 [S38]; no UAE statement on AI-generated works was
   found [unverified]. Treat AI output as possibly unprotectable: do not

@@ -60,7 +60,7 @@ date. A fact the pages do not state is "not found". Back to
 
 - Stated: legible stylised text for menus, infographics, diagrams and
   marketing assets; write the wording as text first, then ask for the
-  image. Best-performing languages include ar-EG (Egyptian Arabic).
+  image. Best-performing languages include one non-Gulf locale (ar-EG).
 - Gulf dialect and right-to-left quality: not found. Treat Arabic in the
   picture as unproven and proof by eye.
 

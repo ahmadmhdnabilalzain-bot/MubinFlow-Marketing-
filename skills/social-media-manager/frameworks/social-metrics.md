@@ -155,3 +155,21 @@ that did not convert; keep B's hook, change its payoff.
 
 - Reporting follower count as success.
 - Averages hiding one outlier: report the median.
+
+## Choosing
+
+- A report for a client who asks for "growth": the job metric from the
+  list above, with follower change as context. Not follower count as
+  the headline: it is not a job.
+- Comparing two posts: median of the same format over four weeks plus
+  the sample floor. Not two raw numbers: posts are not a random split.
+- Comparing this month with last after a label change: restate on one
+  definition or say "not comparable". Not a percentage across labels.
+- Comparing with a rival or a study: context only, named with its
+  definition. Not a target: definitions of engagement differ.
+- A client with under 10 posts a window: describe, do not rank. Not a
+  winner.
+- Slot or hook tests: read them with the sample table in
+  [best time to post](best-time-to-post.md): a 20% edge was found in
+  fewer than half of simulated runs even with 40 posts a side.
+  [S12014]

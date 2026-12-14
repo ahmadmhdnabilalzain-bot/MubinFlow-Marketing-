@@ -175,11 +175,9 @@ Frameworks:
   [long and short](frameworks/long-and-short.md) for brand vs sales.
 - [Hero film](frameworks/hero-film-craft.md): read to time a 60 s film
   frame by frame (24 fps table, holds, 10:10, end card).
-- [Production budgets](frameworks/production-budgets.md): read to scope a
-  shoot and to cut a budget.
-- [Production quotes](frameworks/production-quotes.md): read when a quote
-  has a contingency line or a saving tied to scope, or a fixed budget
-  needs its reserve.
+- [Production budgets](frameworks/production-budgets.md) and
+  [quotes](frameworks/production-quotes.md): read to scope a shoot, cut a
+  budget, or check a quote's contingency line, saving or reserve.
 - [Sign-off dates and fixed slots](frameworks/signoff-dates-and-fixed-slots.md):
   read when a cut must reach a client before a holiday and a live date.
 - [Line widths](frameworks/minimum-line-widths.md): read when a hairline
@@ -236,6 +234,7 @@ Templates, examples, checklists:
 - [Vendor and craft checks](checklists/vendor-and-craft-checks.md): read
   before a vendor starts, at each gate and before a case is written.
 - [Crafts and strategy](library/j1/index.md): direct crafts, find insight.
+- [Lines, tools, assets, route](library/m15/index.md): review copy, pick tools.
 Pack files:
 - [UAE angle](uae.md): read for how the UAE changes the craft.
 - [Tools](tools.md): read to operate design tools; [sources](sources.md): tags.

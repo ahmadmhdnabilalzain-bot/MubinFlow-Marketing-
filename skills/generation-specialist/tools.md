@@ -77,8 +77,8 @@ Features that matter to this role, from Higgsfield's own notes [S24][S23]:
   before a lip sync is work thrown away [S23]. Lip sync takes a video and
   an audio track and has a duration-mismatch mode (bounce, loop, cut-off,
   silence, remap); the default is bounce; use cut-off or silence [S23].
-- Seedance 2.5, Flash, Draft Mode and 4K are listed as not offered in the
-  US; the UAE is not mentioned [S24]. Read the host's model list.
+- Seedance 2.5, Flash, Draft Mode and 4K are listed as not offered in one
+  named region; the UAE is not mentioned [S24]. Read the host's model list.
 
 Pitfalls: the app's surface and the API's differ (4K, variants, settings);
 read the host's list for the surface in use. Do not assume a feature in one

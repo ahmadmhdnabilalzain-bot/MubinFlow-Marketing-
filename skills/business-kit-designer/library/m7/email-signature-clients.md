@@ -1,0 +1,90 @@
+# Email signatures: what each mail client does to them
+
+Verified: 2026-12-14 (Gmail and Microsoft help pages read; a 2007
+Microsoft page on the Word rendering engine read; the check script
+ran). Per-client CSS support tables on caniemail.com load by script
+and were not readable here, so no support claim below is taken from
+them.
+
+Use when: a client's staff paste a signature into Gmail, Outlook or
+Apple Mail and it breaks, or a template must work in all three. Not
+for: the build steps (see [email signature](
+../../playbooks/make-the-email-signature.md)); newsletters (the
+graphic-designer pack holds email design).
+
+Map: limits from "Limits"; clients from "Client by client"; Arabic
+from "Arabic"; the script from "Ran here"; choice from "Choosing".
+
+## Limits
+
+- Gmail: up to 10,000 characters in a signature, and an image counts
+  toward that limit; resize if it errors [S10651].
+- Working size: about 10 KB of HTML, far under any limit [judgment].
+- Width: 600 px at most [judgment]; most phones show less.
+
+## Client by client
+
+- Gmail: signatures are set in Settings; formatting and images are
+  added through the box or by pasting; keep to a table with inline
+  styles [S10651] [judgment].
+- Outlook: Microsoft's page covers new Outlook for Windows, classic
+  Outlook for Windows, Outlook on the web and Outlook.com, and says
+  that for bullets, tables or borders you may build the signature in
+  Word and paste it in [S10657]. The 2007 page records that Outlook
+  then used Word's engine to render HTML, with only a subset of HTML
+  and CSS level 1 [S10652]; it is old, so treat it as the reason to
+  keep layout in tables with inline styles and test, not as today's
+  support list [unverified].
+- Apple Mail: no source read today; test on a Mac and an iPhone
+  [unverified].
+- Rule: the same file is never assumed to render the same; the test is
+  the proof (see the script and the checklist).
+- Starting point: a two-column table (logo, text), inline styles, no
+  background images, no web fonts, a system font stack with the Arabic
+  font as a fallback list [judgment].
+- Dark mode: a transparent logo with dark text may vanish; supply a
+  logo version that holds on both grounds.
+- Trap: a screenshot of the signature as an image. It is blocked,
+  unreadable to a screen reader and not clickable.
+
+## Arabic
+
+- Put the Arabic block in its own table with `dir="rtl"` as an HTML
+  attribute and the same on its cells; CSS alone can be dropped on
+  paste [judgment]. Keep Latin names and numbers in their own spans.
+- Check Arabic names mix with Latin company names without flipping.
+- Digits: Western unless the client says otherwise; the phone number
+  is one unbroken left-to-right run.
+
+## Ran here
+
+`../../scripts/signature-check.mjs` checks one signature file for
+size, width, real text, image alt and size, and `dir="rtl"` on Arabic.
+Its four tests pass. It does not render the file in a mail client; no
+client was run here.
+
+## Worked example (invented)
+
+Khaleej Legal, a Sharjah firm, has 12 staff. One template, fields from
+the data sheet: name, title, phone, firm, an Arabic line. The HTML
+passes the script (4.2 KB, 520 px wide, alt on the logo). The client
+pastes it into Gmail and Outlook with us watching; Apple Mail is
+checked by a screenshot from the partner's iPhone. The legal footer is
+the firm's own text, placed not written.
+
+## Choosing
+
+- One HTML table template, pasted per person: staff up to a few
+  dozen. Misfit: a firm of hundreds; use the central signature tool
+  of their mail system.
+- A central tool in the mail system: a large staff with changing
+  details. Misfit: a tiny client with no admin.
+- An image banner as a swap-in block below the text: a campaign line.
+  Misfit: the whole signature as one image.
+- Plain text only: a client with strict policy. Misfit: a brand
+  that needs its mark in every message.
+
+## Quality gate
+
+The script passes; each client tested with a screenshot on file;
+both modes checked; Arabic block right to left; footer client-owned.

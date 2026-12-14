@@ -24,6 +24,71 @@ facts, the voice lines, a log of replied reviews.
 - Offering anything in exchange for a review or its removal is
   prohibited. [S10]
 
+## Policy reference (read 2026-12-14)
+
+- Reply tips from Google's own page: short and simple; no identical
+  thanks to everyone, reply where there is a helpful update or an
+  answer; conversational, not promotional; for a negative review keep
+  privacy, apologise where fitting, explain limits, address the
+  reviewer by name, sign with a name or initials, answer promptly. A
+  complex case moves to phone or email. [S12008]
+- A reply posts as the business, never your personal name; the
+  reviewer is told and may edit the review, which changes its date.
+  You can edit or delete your reply afterwards. [S12007]
+- Report only what breaks policy. Google "doesn't get involved in
+  conflict between businesses and customers"; a report takes days;
+  status shows in the Reviews Management Tool. A review-based extortion
+  scam has its own report route. [S12009]
+- Removal grounds in the Maps policy: paid or incentivised reviews,
+  one person on several accounts, unusual volumes or patterns, a
+  conflict of interest (staff, former staff, competitor, relative),
+  content on a competitor to harm it, harassment, hate, a specific
+  threat, unsubstantiated allegations of crime or unethical conduct,
+  personal information without consent. [S12010]
+- What the business may not do: offer anything for a review or for
+  changing or removing one; discourage negative reviews or ask only
+  happy customers; pressure a customer to review on the premises; ask
+  for set wording or a staff member's name; set staff a review quota.
+  [S12010]
+
+## Advanced methods
+
+- Evidence pack before a flag. Screenshot, review date, the reviewer's
+  other reviews, the visit record the client can confirm without naming
+  the person, the policy line. Rule: no pack, no flag. Start: one flag
+  per review. Depart: a cluster of one-star reviews inside 48 hours with
+  no text goes to the Account Manager as a pattern, not one flag each.
+  Trap: flagging a true complaint, which wastes the single appeal.
+- Reply sweep by value. Rank unanswered reviews by: fresh and negative,
+  fresh and a question, old and negative, praise. Reply in that order;
+  praise gets a short specific line, not a template [S12008].
+- Request link, not a gate. Send every customer the same review link or
+  QR code; never screen by satisfaction first, which the policy bars.
+  [S12007][S12010]
+- Follow-up once. After the client resolves it, one polite note that
+  they may update their review; never ask for removal, never offer
+  anything. [S12010]
+- Read-out. Count weekly: reviews, unanswered over 48 hours, flags sent,
+  flags accepted. A low acceptance rate means the flags are
+  disagreements, not violations [judgment].
+
+## Choosing
+
+- Fair complaint with facts: public reply, then private route. Not a
+  flag: it is not a violation, and a flag loses the one appeal.
+- Review from a former staff member or competitor: flag with the
+  conflict of interest ground, and reply short and neutral. Not an
+  argument: the reply is read by every later customer.
+- Review naming a person or a patient: flag as personal information,
+  reply without repeating it. Not a detailed defence: it confirms the
+  visit.
+- A burst of text-free one-star ratings: hand up as a pattern. Not a
+  reply to each: it feeds the attack.
+- Client wants to offer a discount for an updated review: refuse. Not
+  "a thank-you gift": any incentive breaks the policy. [S12010]
+- Praise: a two-line specific reply. Not a template, which Google
+  itself advises against. [S12008]
+
 ## Steps
 
 1. Read the review and the client's record through the client contact;

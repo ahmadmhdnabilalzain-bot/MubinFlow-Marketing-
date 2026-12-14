@@ -214,3 +214,5 @@ clichés, benchmark and score sheet.
 - Cities, environments: [playbook](../blender/playbook-city-and-environment.md)
 - [H5 library](library/h5/index.md): read for despill, AI mattes, lens and
   defocus, solve, sky, clean plates, Nuke, Fusion, Natron, open code.
+- [M9 library](library/m9/index.md): read for EXR ids, colour, repair,
+  glow, capture, tools, rejected routes.

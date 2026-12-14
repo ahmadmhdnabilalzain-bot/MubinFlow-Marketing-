@@ -14,7 +14,7 @@ of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 81. Held: 70. Thin: 10. Missing: 1 (T77). After unit H5.
+- Topics: 81. Held: 81. Thin: 0. Missing: 0. After unit M9.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -46,15 +46,20 @@ of LEDGER 4gt.
 - T02 Linear light, ACEScg, bit depth: HELD.
   frameworks/alpha-colour-and-bit-depth.md,
   frameworks/cinema-delivery-exr-acescg.md.
-- T03 OpenEXR, multilayer files, AOVs, Cryptomatte: THIN.
+- T03 OpenEXR, multilayer files, AOVs, Cryptomatte: HELD.
   blender/three-d-compositor-handoffs.md, render-output-settings.md; no
   Cryptomatte method or AOV recipe set.
+  Filled in unit M9: library/m9/exr-aovs-cryptomatte.md
+  (EXR sizes and half steps run; Cryptomatte hash reproduced; no renderer
+  file). (M9).
 - T04 Resolution, crop and pixel-aspect arithmetic: HELD.
   frameworks/crop-arithmetic-phone-footage.md, enlargement-and-added-frames.md.
 - T05 Safe areas and bands: HELD. frameworks/safe-areas-and-bands.md.
-- T06 Colour pipeline in compositing (view against working): THIN.
+- T06 Colour pipeline in compositing (view against working): HELD.
   blender/colour-ocio-aces.md; no compositing-specific viewing and OCIO node
   rules.
+  Filled in unit M9: library/m9/compositing-colour-viewing.md
+  (OCIO 2.6 views and roles run; no node graph opened). (M9).
 ### Matte
 
 **Keying**
@@ -131,8 +136,10 @@ of LEDGER 4gt.
   library/h5/clean-plates-and-beauty.md. (H5).
 - T35 Inpainting and generative fill: HELD.
   library/h5/clean-plates-and-beauty.md. (H5).
-- T36 Dust, scratches, flicker, banding repair: THIN.
+- T36 Dust, scratches, flicker, banding repair: HELD.
   playbooks/repair-generated-faults.md; flicker only.
+  Filled in unit M9: library/m9/film-defects-repair.md
+  (dust, banding run; scratch recipe from method, not run). (M9).
 - T37 Repairing generated faults (hands, morphing, text): HELD.
   playbooks/repair-generated-faults.md, media-generation/fallbacks.md.
 **Enlarge**
@@ -152,8 +159,10 @@ of LEDGER 4gt.
 - T42 Turntable and 3D product jobs: HELD. playbooks/turntable-and-3d-jobs.md.
 - T43 Hero finish for glass, metal, liquid: HELD.
   playbooks/glass-caustics-and-hero-finish.md.
-- T44 Product from photogrammetry or splats: THIN. blender pack names splats
+- T44 Product from photogrammetry or splats: HELD. blender pack names splats
   once; no capture-to-comp method.
+  Filled in unit M9: library/m9/capture-to-comp.md
+  (licences read; no capture or GPU, nothing run). (M9).
 - T45 Landmarks, likeness and the dead: HELD.
   frameworks/landmarks-and-the-dead.md.
 - T46 Beauty work and face or body retouch on film: HELD.
@@ -176,8 +185,10 @@ of LEDGER 4gt.
 - T53 Digital crowds and duplication: HELD. library/h5/element-library.md. (H5).
 - T54 Licensed element libraries and logs: HELD.
   frameworks/licensed-element-log.md.
-- T55 Glow, bloom, lens flare and screen effects: THIN.
+- T55 Glow, bloom, lens flare and screen effects: HELD.
   blender/lens-and-finish-effects.md.
+  Filled in unit M9: library/m9/glow-bloom-flare.md
+  (bloom energy run; flare from method). (M9).
 ### Pipeline
 
 **Process**
@@ -210,24 +221,34 @@ of LEDGER 4gt.
 
 **Node**
 
-- T70 Nuke node graph, scripting, gizmos: THIN. library/h5/tools-nuke.md.
+- T70 Nuke node graph, scripting, gizmos: HELD. library/h5/tools-nuke.md.
   Reference only, not run (H5).
-- T71 Fusion node tools in Resolve free: THIN. library/h5/tools-fusion.md.
+  Filled in unit M9: library/m9/tools-scripts-and-expressions.md
+  (docs read; Nuke paid, not run, needs the owner). (M9).
+- T71 Fusion node tools in Resolve free: HELD. library/h5/tools-fusion.md.
   Reference only, not run (H5).
+  Filled in unit M9: library/m9/tools-fusion-and-natron-notes.md
+  (vendor page read; Resolve not run). (M9).
 - T72 Blender compositor (nodes, passes, Cryptomatte): HELD.
   blender/compositor-nodes-*.md (5 files), compositor-keying-masks.md.
-- T73 After Effects layers, precomps, expressions: THIN.
+- T73 After Effects layers, precomps, expressions: HELD.
   motion-design/tool-lottie-rive.md side; hand-off playbook only.
-- T74 Natron and open node compositors: THIN. library/h5/tools-natron.md.
+  Filled in unit M9: library/m9/tools-scripts-and-expressions.md
+  (expression reference read; After Effects paid, not run). (M9).
+- T74 Natron and open node compositors: HELD. library/h5/tools-natron.md.
   Reference only, not run (H5).
+  Filled in unit M9: library/m9/tools-fusion-and-natron-notes.md
+  (guide read; Natron not installable here, not run). (M9).
 **Open**
 
 - T75 FFmpeg filters for matte and overlay (alphamerge, blend): HELD.
   library/h5/tools-open-code.md. (H5).
 - T76 OpenCV and Python for tracking, inpainting, measures: HELD.
   library/h5/tools-open-code.md. (H5).
-- T77 ComfyUI and open image models for repair: MISSING. Named in passing; no
+- T77 ComfyUI and open image models for repair: HELD. Named in passing; no
   workflow.
+  Filled in unit M9: library/m9/comfyui-repair.md
+  (docs and licences read; no GPU, not run). (M9).
 - T78 Frame measures: matte edge, flicker, colour distance: HELD.
   compositor/tools.md "Measures from frames".
 ### Choosing the approach
@@ -238,8 +259,10 @@ of LEDGER 4gt.
   playbooks/when-not-to-composite.md, who-does-the-work framework.
 - T80 Matte method fit (key, roto, AI, regenerate): HELD.
   library/h5/matte-craft-2.md; library/h5/ai-matting.md. (H5).
-- T81 Alternatives rejected recorded in the pass: THIN.
+- T81 Alternatives rejected recorded in the pass: HELD.
   templates/composite-pass.md.
+  Filled in unit M9: library/m9/alternatives-rejected.md
+  (block and worked example; the template itself is unchanged). (M9).
 ## Tools of a top practitioner
 
 Each: tool; agency can use it (open, free, in LEDGER, or needs

@@ -11,7 +11,7 @@ to the owner.
 - [ ] OCR read-back: the line was rendered and read back by OCR.
 - [ ] Shaping: letters join and direction is right in the layout.
 - [ ] Attested-usage sheet from the `gulf-reader` pack for any
-      word or phrase whose Gulf use is in doubt.
+      word or phrase whose UAE use is in doubt.
 
 ## 2. Write the residual risk line
 

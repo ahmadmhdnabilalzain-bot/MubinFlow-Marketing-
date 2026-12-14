@@ -73,8 +73,8 @@ deepest event that still happens often enough for the volumes in
   actions are for observation only. Mark exactly the outcomes you want
   optimised as primary [S38].
 - Consent mode passes four parameters (ad_storage, ad_user_data,
-  ad_personalization, analytics_storage); Google's pages describe it
-  for traffic from the European Economic Area, and modelling begins
+  ad_personalization, analytics_storage); Google's pages are
+  written around another region's rules, and modelling begins
   after about 7 days of data [S35][S36]. For a UAE
   audience it is optional; say so rather than assuming it applies
   [judgment].

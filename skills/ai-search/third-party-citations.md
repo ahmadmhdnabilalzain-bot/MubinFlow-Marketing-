@@ -38,6 +38,21 @@ site. Digital PR aims at the sources they already use.
 5. **Track** placements and re-run the prompt set after 30 and 60
    days; expect lag as indexes refresh [judgment].
 
+## Choosing
+
+- Brief: nothing earned yet, small budget. List the five domains the
+  prompt set cites most in the category and work the cheapest honest
+  route first: a directory or chamber listing, then an expert quote.
+  Why not a press release: syndicated releases rarely become a cited
+  source [judgment].
+- Brief: has original data. Publish the method, pitch two outlets in
+  each language with the numbers, track 30 and 60 days. Why not a
+  link campaign: a fact is what editors quote.
+- Brief: competitor dominates one forum thread. Add disclosed,
+  useful answers by a named staff member; do not astroturf.
+- Brief: wrong fact in press. Correct at source before pitching
+  anything new.
+
 ## Rules
 
 - Never pay for fake reviews or fabricated mentions; platform and UAE

@@ -49,6 +49,46 @@ agreeing sources.
 - Profiles on platforms models cite often, such as YouTube and
   Reddit, only where the brand has something real to say [S25].
 
+## Organization markup: every property Google lists
+
+Google says there are no required properties; add all that apply
+[S12202]. For a UAE company, in order of value to disambiguation:
+
+- `name` and `alternateName`: the same pair as the site name; put the
+  Arabic name in `alternateName` [S12202].
+- `legalName`: the name on the trade licence, spelt as the licence
+  issuer spells it [S12202][judgment].
+- `url`: the one canonical home page.
+- `logo`: crawlable, at least 112 by 112 px, readable on white
+  [S12202].
+- `sameAs`: profile URLs you control or that are authoritative;
+  never a profile that belongs to a namesake.
+- `address` with `addressCountry` as a two-letter code (AE) and
+  `addressLocality` the emirate area; one entry per branch [S12202].
+- `telephone` with country code (+971) [S12202].
+- `vatID` or `taxID`: Google calls the VAT code a trust signal users
+  can look up; use the client's real registration, where one exists
+  [S12202]. Do not invent either.
+- `iso6523Code`: prefix 0199 for an LEI or 0060 for a DUNS number,
+  where the client holds one [S12202].
+
+Google also says special markup is not needed for AI features
+[S12201]. Markup helps knowledge panels and rich results and keeps
+facts machine-readable; do not sell it as a citation lever.
+
+## Choosing
+
+- Brief: single-branch UAE firm, new. Consistency audit, Business
+  Profile, Organization markup. Why not Wikipedia: no independent
+  notability yet.
+- Brief: namesake confusion. `legalName`, `sameAs` to the licence
+  record and the chamber listing, and an About page that states the
+  difference. Why not renaming: costs more than disambiguating.
+- Brief: multi-branch group. One parent Organization, per-branch
+  local pages and profiles; the parent's `name` identical everywhere.
+- Brief: wrong facts already in answers. Do the wrong-facts
+  playbook first; markup does not remove a bad press source.
+
 ## Failure modes
 
 - Old address on an aggregator that outranks the site.

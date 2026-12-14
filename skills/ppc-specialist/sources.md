@@ -3116,3 +3116,66 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: audience exclusions by campaign type; first-party data only
+## S11600
+- title: Manage access to your Google Ads account
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6372672
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: invite, remove, edit access; one admin risks tag access;
+  Admin level needed for monthly invoicing or credit line
+## S11601
+- title: About applying recommendations automatically
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10279006
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: auto-apply opt-in list; eligibility checked daily;
+  budget raising not included; opted-in items in Manage and History
+## S11602
+- title: Optmyzr pricing and plans
+- publisher: Optmyzr
+- url: https://www.optmyzr.com/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: plans tiered by monthly ad spend; 14-day free trial;
+  prices shown in USD or EUR
+## S11603
+- title: Adalysis pricing and plans
+- publisher: Adalysis
+- url: https://adalysis.com/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: price set by ad spend in USD, converted from other currencies;
+  30-day free trial; all features in all plans
+## S11604
+- title: Supermetrics pricing
+- publisher: Supermetrics
+- url: https://supermetrics.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: monthly or yearly billing; extras priced for destinations, users,
+  data sources, ad accounts
+## S11605
+- title: Funnel plans and pricing
+- publisher: Funnel
+- url: https://funnel.io/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Data Hub billed annually; 14-day free trial;
+  650+ connectors; priced in USD
+## S11606
+- title: About data sources (Looker Studio documentation)
+- publisher: Google Cloud Documentation
+- url: https://support.google.com/looker-studio/answer/6268208
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: connectors and data sources are documented;
+  the page names the product Data Studio

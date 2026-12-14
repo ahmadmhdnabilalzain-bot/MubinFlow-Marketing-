@@ -200,9 +200,8 @@ Frameworks:
 - [Order terms and IOs](frameworks/insertion-order.md): read to check an IO
 - [Discrepancies](frameworks/discrepancies.md): read when two counters
   disagree
-- [Make-goods](frameworks/make-goods.md): read for shortfalls, credits
-- [Pacing](frameworks/delivery-pacing.md): read when a buy under-delivers
-- [Media maths](frameworks/media-maths.md): read to check rates
+- [Pacing](frameworks/delivery-pacing.md), [maths](frameworks/media-maths.md),
+  [make-goods](frameworks/make-goods.md): read for a buy that misses; rates
 - [Fraud ladder](frameworks/fraud-response-ladder.md): read for fraud
 - [Ad-ops glossary](frameworks/ad-ops-glossary.md): read to decode terms
 - [WhatsApp costs](frameworks/whatsapp-message-costs.md): read to price chats
@@ -237,6 +236,7 @@ Templates, examples, checklists, context:
 - [Tools](tools.md): read for reports, limits and API per platform;
   [sources](sources.md): read to trace a tagged fact
 - [Google settings, other channels](library/l2/index.md): read for L2
+- [Rescue, scorecard, tool stack](library/m17/index.md): read for M17
 
 Shared packs: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),

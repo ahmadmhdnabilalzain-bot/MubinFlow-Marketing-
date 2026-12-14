@@ -13,7 +13,7 @@ and are being re-read; quote them as estimates. Back to
   available), 5.1 audio (not kept; stereo at most on v2) and Gulf
   dialect.
 - Arabic: v1 lists `ar` only; v2 lists `ar` and one dialect, `ar-EG`
-  (Egyptian) (finish-eleven.md, 2026-12-11). No Gulf or Emirati tag.
+  (a non-Gulf locale) (finish-eleven.md, 2026-12-11). No Gulf or Emirati tag.
   Treat a Gulf dub as untested: plan the speech-to-text read-back and
   the reader panel before delivery. Hindi, Urdu, Persian, Tagalog and
   English variants are listed, useful for UAE audiences; each language
@@ -48,8 +48,8 @@ and are being re-read; quote them as estimates. Back to
 
 - Use it for: speech or singing in another voice (`voice_id`, cloned or
   designed), with `remove_background_noise` for field recordings. Avoid
-  it for an Arabic or Gulf accent: the accent list is American, British,
-  Australian, Canadian, Indian, Nigerian, Scottish, South African.
+  it for an Arabic or Gulf accent: the accent list holds no Arabic or
+  Gulf accent.
 - `eleven_voice_changer_v2` is the default (48 kHz out; ask for
   `wav_48000`). v2 controls: `voice_changer_mode`, `pitch_shift_
   semitones` (singing), `accent_strength`, `melody_strength`,

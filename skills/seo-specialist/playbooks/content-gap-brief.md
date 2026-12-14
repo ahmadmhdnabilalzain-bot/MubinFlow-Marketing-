@@ -76,3 +76,17 @@ keyword.
 
 Gap analysis 1 day per 50 pages; brief 30 to 60 minutes each
 [judgment].
+
+
+## Choosing what to brief
+
+- Brief: a cluster with no page. Brief a new page of the type the
+  results show.
+- Brief: a page exists but sits at position 8 to 20. Update brief,
+  not a new page; add the missing sections.
+- Brief: question demand with no commercial value. Fold into an
+  existing page; no standalone page.
+- Brief: expert topic (health, finance, law). Brief with named expert
+  review and a source list; the copywriter does not invent facts.
+- Brief: AI answer already satisfies the query. Brief only if the
+  page can add what an answer cannot (price, booking, data).

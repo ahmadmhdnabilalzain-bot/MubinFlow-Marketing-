@@ -73,3 +73,19 @@ an AI answer shown. The page now opens with a three-step diagnosis, then
 a "book a technician in Abu Dhabi" block with a WhatsApp link. Click
 volume is lower than before, but bookings from the page are measured and
 reported instead of traffic alone.
+
+
+## Choosing the response
+
+- Brief: informational head terms losing clicks. Keep the page,
+  add a conversion step, and value it on assisted conversions; do not
+  chase the answer box with new pages.
+- Brief: transactional or local terms. Little change; protect the
+  Business Profile and service page first.
+- Brief: client wants to block AI features. Explain the cost
+  (links and impressions go too) and use the Search Console setting
+  or `max-snippet` for single pages only; both also limit
+  use as direct input to AI Overviews and AI Mode [S16][S12202].
+- Brief: forecast needed. Lower informational forecasts, show the
+  range, and measure the UAE effect in the client's own Search
+  Console.

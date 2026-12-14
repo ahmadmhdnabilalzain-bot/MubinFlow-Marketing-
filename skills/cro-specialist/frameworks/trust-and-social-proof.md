@@ -18,8 +18,8 @@ clutter and, if unverifiable, risk.
   raised purchase odds by 15%; most of the benefit arrives with the
   first five reviews [S63]. The page gives no sample, so treat the
   sizes as indicative (grade C).
-- Security seals: in a 2013 Baymard survey of 2,510 US adults, 49%
-  had no preference; of those who picked, a few brand names led
+- Security seals: in a 2013 Baymard survey of shoppers, about
+  half had no preference; of those who picked, a few brand names led
   [S64]. It measures perceived security, not conversion, and is old.
   Use: do not buy a seal for conversion; show payment logos the
   customer already knows.

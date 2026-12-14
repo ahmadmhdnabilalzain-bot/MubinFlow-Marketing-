@@ -238,4 +238,5 @@ Checklists and context:
   [design-foundations](../design-foundations/SKILL.md).
 - [Statistics, other models, programme](library/j8/index.md): read for
   Bayesian, sequential, CUPED, sample ratio, B2B, SaaS, listings, programme.
+- [M14 index](library/m14/index.md): read for research choice, tools, consent.
 - [Research, test, page craft](library/f5/index.md): read for F5 methods.

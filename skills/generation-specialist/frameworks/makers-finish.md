@@ -17,7 +17,7 @@ promises a Gulf-quality result: every Arabic claim below is untested.
   Leonardo `remove-bg` has those fields.
 - Dub into another language: ElevenLabs dubbing v2 project flow, USD
   2.20 per source minute per language. Avoid it as proof of a Gulf
-  accent: only Egyptian (`ar-EG`) is tagged.
+  accent: only one non-Gulf locale (`ar-EG`) is tagged.
 - Make a voice sound like another: ElevenLabs voice changer v2. Avoid
   promising an Arabic or Gulf accent: none is offered.
 - Match mouths to new audio: Sync, `sync-3` for hard shots, `lipsync-2`

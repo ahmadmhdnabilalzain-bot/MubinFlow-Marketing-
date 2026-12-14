@@ -150,3 +150,28 @@ layered hero, 880 x 1200 px, key light top left at 35 degrees:
   that repeats every few frames.
 - A highlight that is a hard white circle.
 - Every effect at once: richness turned into noise.
+
+## Choosing
+
+Pick how deep to go by the brand's style and the job. [judgment]
+
+- Two moves only (one light, three tones): fits a flat or geometric
+  brand style and any piece at restraint level 1. Does not fit a
+  product film; it needs real light.
+- Four layered depths with parallax: fits a hero, a title scene or an
+  explainer opener drawn in code. Does not fit an interface walk-through,
+  where parallax fights the screen being read.
+- Full lighting (key, rim, contact shadow, grain): fits a premium
+  object brief. Costs render time and a risk of a muddy palette; keep
+  the ground behind text dark enough. Near alternative: photograph or
+  lit model, which beats vector depth for a product.
+- Grain and noise: fits a drawn piece that looks too clean. Does not
+  fit gradients in 8-bit video, where noise raises banding risk and
+  file weight; dither at low strength instead and compare the bitrate.
+- Stop rule: when the tone-bin count (9 over the frame, 7 on the lit
+  area for a dark scene) is met and the hero still reads at quarter
+  size, stop adding.
+
+Traps: shadows from two light directions; rim light on every object,
+so none stands out; depth made only of blur; a gradient on text so its
+contrast changes mid-word.

@@ -47,8 +47,8 @@ Continues ppc-specialist.md.
   `ppc-specialist/playbooks/launch-72h.md`
 - Post-campaign review: **held**.
   `ppc-specialist/playbooks/post-campaign-review.md`
-- Rescue of failing accounts: **thin**. `ppc-specialist/playbooks/audit.md`; no
-  triage playbook for an inherited failing account
+- Rescue of failing accounts: **held**.
+  `ppc-specialist/library/m17/rescue-an-account.md`
 ### Policy
 
 **Policy**
@@ -77,8 +77,8 @@ Continues ppc-specialist.md.
   `ppc-specialist/frameworks/make-goods.md`
 - Rep meetings and media negotiation: **held**.
   `ppc-specialist/checklists/rep-meeting-brief.md`
-- Agency scorecards and benchmarks: **thin**. `measurement/benchmarks.md`; no
-  agency-versus-in-house scorecard in the PPC pack
+- Agency scorecards and benchmarks: **held**.
+  `ppc-specialist/library/m17/agency-scorecard.md`
 - WhatsApp message costs: **held**.
   `ppc-specialist/frameworks/whatsapp-message-costs.md`
 - API automation and bulk edits: **held**.
@@ -93,8 +93,8 @@ Continues ppc-specialist.md.
   `ppc-specialist/frameworks/automation-controls.md`, `bidding.md`
 - Choosing test design for the budget: **held**.
   `ppc-specialist/frameworks/test-sample-arithmetic.md`
-- Recording why other options were rejected: **thin**. Plan template; no why-not
-  field
+- Recording why other options were rejected: **held**.
+  `ppc-specialist/library/m17/options-rejected-record.md`
 
 ## Tools of a top practitioner
 
@@ -115,9 +115,11 @@ Each: can the agency use it, and is it taught to vendor depth.
   `ppc-specialist/frameworks/api-automation.md`
 - Meta Marketing API. Use: free. Depth: partly.
   `ppc-specialist/frameworks/api-automation.md`
-- Optmyzr, Adalysis, Madgicx. Use: paid, needs the owner. Depth: no. Paid; needs
+- Optmyzr, Adalysis, Madgicx. Use: paid, needs the owner. Depth: partly (choice
+  rules, not hands-on). `ppc-specialist/library/m17/paid-tool-stack.md`; needs
   the owner
-- Supermetrics and Funnel.io. Use: paid, needs the owner. Depth: no. Paid; needs
+- Supermetrics and Funnel.io. Use: paid, needs the owner. Depth: partly (choice
+  rules, not hands-on). `ppc-specialist/library/m17/paid-tool-stack.md`; needs
   the owner
 - Looker Studio. Use: free. Depth: no. Not in the PPC pack; see
   `marketing-analyst`

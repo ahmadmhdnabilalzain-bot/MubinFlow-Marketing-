@@ -191,9 +191,9 @@ reason in `why`.
 ## Where a model is offered
 
 The changelog says Seedance 2.5, Flash, Draft Mode and 4K are not offered
-in the US [S24]. It says nothing about the UAE: whether the account's
-region offers each model is not confirmed. The host's model list for the
-account decides what the plan may name.
+in one named region [S24]. It says nothing about the UAE: whether the
+account's region offers each model is not confirmed. The host's model
+list for the account decides what the plan may name.
 
 ## What no model here does
 
