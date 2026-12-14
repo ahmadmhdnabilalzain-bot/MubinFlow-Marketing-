@@ -24,6 +24,15 @@ screen takes minutes and changing it costs an hour. Reviewing a
 finished page invites patching, because nobody wants to throw away
 ten sections. [judgment]
 
+## Premium brand heroes
+
+A brand or sales site builds the hero as a real WebGL scene over a
+designed poster, with the headline as text that paints first
+([premium brand sites](../frameworks/premium-brand-sites.md)). Build
+two or three candidate heroes, review them cold, keep the best. The
+poster, the scene and the Arabic hero are each reviewed. Restraint
+heroes are for content-heavy, form-heavy or very-low-budget work.
+
 ## Steps
 
 1. **Build one screen and nothing else.** The headline, the object

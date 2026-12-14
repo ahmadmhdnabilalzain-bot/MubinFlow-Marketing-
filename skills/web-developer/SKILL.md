@@ -55,6 +55,8 @@ merely correct page has failed.
 - "scroll feels janky", "scroll handler", "layout thrash", "3D hero too
   heavy": [scroll and frames](frameworks/scroll-and-frame-budgets.md)
   "Reading a trace", before any fix.
+- "premium", "3D", "advanced", "wow", a brand or agency site:
+  [premium brand sites](frameworks/premium-brand-sites.md), first.
 - "tap is slow", "chat widget", "vendor demo says fast": [vendor control](
   playbooks/vendor-control-slow-interaction.md).
 - "quote", "contingency": [scope and estimate](
@@ -76,7 +78,11 @@ merely correct page has failed.
    px, both languages. Anything not looked at is UNVERIFIED.
 8. **Never the author.** The quality reviewer judges the rendered
    pages in a fresh context; you fix what it finds.
-9. **Proven, reversible, measured.** A tag counts when preview and the
+9. **Premium by default for a brand that sells.** Choose the level
+   yourself: top of the scene ladder (WebGL, scroll choreography,
+   fallback); a 3D ask is met, not weighed. Restraint is for content-
+   heavy, form-heavy, very-low-budget work; speed is a gate.
+10. **Proven, reversible, measured.** A tag counts when preview and the
    debug view each show the event once; consent decides what fires;
    every live change has a restore point and obeys the [auto-fix
    limits](frameworks/auto-fix-limits.md).
@@ -126,15 +132,13 @@ Level 1 default: the client releases (LEDGER 4a).
 For any site or page, in this order:
 - [Brief to build](playbooks/brief-to-build.md): read first for any site:
   field, default, directions, materials, hero, build, filter.
-- [Studied sites](frameworks/studied-sites.md): choose which studied pieces
-  to open; the ten patterns as decisions.
-- [Style materials](frameworks/style-materials.md): type, colour, texture,
-  motion, image.
+- [Premium brand sites](frameworks/premium-brand-sites.md): the level for a
+  brand site; [checklist](checklists/premium-brand-site.md).
+- [Studied sites](frameworks/studied-sites.md): which to open; ten patterns.
+- [Style materials](frameworks/style-materials.md): type, colour, motion.
 - [Hero first](playbooks/hero-first.md): read to build the first screen.
-- [Eight widths](playbooks/eight-widths.md): when a page is built, before
-  it is filtered or handed on.
-- [Tracking build](../measurement/playbooks/gtm-ga4-build.md): the data
-  layer, GTM, consent mode, a server container.
+- [Eight widths](playbooks/eight-widths.md): a built page, before filtering.
+- [Tracking build](../measurement/playbooks/gtm-ga4-build.md): data layer, GTM.
 - [Never ship, may bend](frameworks/never-ship-may-bend.md): after
   something is rendered, never before; "The written record" at once for a
   build with a stated risk.
@@ -143,13 +147,11 @@ Playbooks:
 - [Site audit](playbooks/site-audit-fix-list.md): when `audit.json` comes.
 - [Landing page build](playbooks/landing-page-build.md): when a spec comes.
 - [UX architecture](playbooks/ux-architecture.md): sitemap, flows.
-- [No-code and CMS builds](playbooks/no-code-and-cms-builds.md): first for
-  a design system, theme, token map, editor role or Webflow, WordPress,
-  Shopify, Framer build; search for theme settings.
+- [No-code and CMS builds](playbooks/no-code-and-cms-builds.md): design
+  system, theme, token map, editor role, Webflow, Framer.
 - [Design handoff](playbooks/design-to-dev-handoff.md): read for specs, QA.
 - [User research](playbooks/user-research-and-usability.md): tests.
-- [Iterate from data](playbooks/iterate-from-data.md): funnels, maps; its
-  recording rule governs every recording tool.
+- [Iterate from data](playbooks/iterate-from-data.md): funnels, maps.
 - [Present decisions](playbooks/present-design-decisions.md): read for a client.
 - [Scope and estimate](playbooks/scope-and-estimate.md): read for scope, hours.
 - [Tracking](playbooks/tracking-implementation.md): read for tags, events.
@@ -172,14 +174,10 @@ Playbooks:
 - [Site builders](playbooks/site-builders.md): read for builder limits, tags.
 - [Assess a site](playbooks/assess-client-site.md): read for a new client.
 - [Redesign diagnostic](playbooks/redesign-diagnostic.md): read for a redesign.
-- [Host and domain set-up](playbooks/host-and-domain-setup.md): read to put a
-  site live at the client's host.
-- [Integrations](playbooks/integrations.md): read for Shopify first,
-  and the rules for every integration.
-- [Integrations, part two](playbooks/integrations-more.md): read for
-  Telr, Tabby, Tamara, WhatsApp, booking, CRM, pixels, CMS.
-- [No dead ends](playbooks/no-dead-ends.md): read when any paid step
-  fails, stalls or waits on a client.
+- [Host and domain set-up](playbooks/host-and-domain-setup.md): go live.
+- [Integrations](playbooks/integrations.md): Shopify first; rules for all.
+- [Integrations, part two](playbooks/integrations-more.md): Telr, Tabby, CRM.
+- [No dead ends](playbooks/no-dead-ends.md): a paid step fails or stalls.
 
 Frameworks:
 - [Build choice](frameworks/build-choice.md): read to choose the platform.
@@ -194,8 +192,7 @@ Frameworks:
 - [Feasibility](frameworks/frontend-feasibility.md): read to rate cost.
 - [Open motion stack](frameworks/open-motion-stack.md): choose a motion tool.
 - [GSAP to open map](frameworks/gsap-to-open-map.md): a GSAP effect or site.
-- [Award-level techniques](frameworks/award-techniques.md): plan a 3D or
-  motion site to the owner's standard (`LEDGER.md` 4el).
+- [Award-level techniques](frameworks/award-techniques.md): 3D (4el).
 - Teardowns, technique only: [A](frameworks/award-teardown-a.md),
   [B](frameworks/award-teardown-b.md), [C](frameworks/award-teardown-c.md):
   what each studied site does and the open tool for it.

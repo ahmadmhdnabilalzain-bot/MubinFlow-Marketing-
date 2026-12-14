@@ -111,8 +111,11 @@ adds waiting time, not your effort. [judgment]
 - **Form: native post, or script**: a native HTML form with a server
   endpoint first; script only for inline validation and a thank-you
   state. The form must work with scripts off.
-- **Hero: image, loop or scene**: image or loop by default; a scene
-  only when the visitor acts on it, behind the fallback ladder.
+- **Hero: image, loop or scene**: a lean paid page for a low-ticket
+  offer: image or loop. A page for a brand selling a premium service,
+  or a client asking for 3D: a lazy WebGL scene over a designed
+  poster ([premium brand sites](../frameworks/premium-brand-sites.md)).
+  Choose it yourself; never ask the owner.
 - **Arabic**: built with the page, not afterwards, whenever the spec
   asks.
 - **Does not fit**: a multi-page site or a shop; use
