@@ -168,8 +168,7 @@ Frameworks:
 - [Cultural sensitivity](frameworks/cultural-sensitivity.md): read to
   review religion, symbols and representation.
 - [Ramadan phases](frameworks/ramadan-phases.md): read for tone by phase;
-  [copy](frameworks/ramadan-copy.md) for season copy.
-- Ramadan [image](frameworks/ramadan-image.md),
+  [copy](frameworks/ramadan-copy.md), [image](frameworks/ramadan-image.md),
   [sound](frameworks/ramadan-sound.md).
 - [Pre-testing](frameworks/pre-testing.md): read to plan a test or check an
   audience decision with buyers;
@@ -204,8 +203,9 @@ Frameworks:
 - Ad formats [1 to 11](frameworks/ad-format-library.md) and
   [12 to 21](frameworks/ad-format-library-2.md): read to pick paid-social
   formats, the funnel map and the risk screen.
-- [Refusals](frameworks/ad-rejections.md): read when a tactic looks like a
-  trick (pods, fake scarcity, fake screenshots).
+- [Refusals](frameworks/ad-rejections.md): for a trick (pods, fake scarcity).
+- [Platforms, responsibility, leadership](library/j9/index.md): read for
+  experiential, dynamic, email, out-of-home, green claims, seasons.
 - [Craft standards](frameworks/craft-standards-awards.md): read to hold
   work to D&AD, Cannes Lions and Effie yardsticks and keep a credit log.
 - Sector craft, load the client's sector (a second if it straddles two):
