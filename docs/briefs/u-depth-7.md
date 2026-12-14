@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# Brief: depth review, seventh wave (units D29 to D36; 4gt, 4gw, 4gx)
+# Brief: depth review, seventh wave (units D29 to D38; 4gt, 4gw, 4gx)
 
 Your kickoff message names your unit. Lead:
 `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch `claude/u-depth-<d..>`
@@ -61,6 +61,10 @@ so the lead can continue them; never leave work unpushed.
   (Remotion), each with a decision rule against generating pixels.
 - D36 (S15500+): managing-director, project-manager and
   operations-manager. The tables use a column layout; keep it.
+- D37 (S15600+): gulf-reader and quality-reviewer.
+- D38 (S15700+): cro-specialist, marketing-strategist and
+  performance-lead. Unbounce and Webflow help pages refuse automated
+  reads; their settings stay unclaimed unless you can read them.
 
 ## Additions to D27 (zernio and the other vendor packs)
 
