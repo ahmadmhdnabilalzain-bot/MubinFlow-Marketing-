@@ -974,3 +974,18 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - supports: ICV run under the Ministry of Industry and Advanced Technology;
   certifying bodies authorised by MoIAT; certified companies gain
   advantages in tender awards by ICV score
+
+## S19932
+- title: Internet Guidelines (prohibited content categories, VoIP and
+  VPN notes, allowed VoIP list)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority (TDRA)
+- url: https://tdra.gov.ae/en/about/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: voice and video calls are VoIP, a regulated activity, to be
+  provided by licensed providers or in collaboration with them;
+  licensees must block non-compliant VoIP; TDRA may grant exemptions;
+  allowed list names Microsoft Teams, Zoom, Google Meet (meeting only),
+  Webex, Slack, BOTIM and others and does not name WhatsApp
