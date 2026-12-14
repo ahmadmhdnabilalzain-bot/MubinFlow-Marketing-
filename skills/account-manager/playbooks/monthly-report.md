@@ -36,6 +36,11 @@ notes on what changed in campaigns, invoice and media-spend status.
    [Client report review](../checklists/client-report-review.md): vanity metrics
    leading, averages hiding a tail, attribution claims that the measurement plan
    cannot support, a result promised that the Performance Lead did not agree.
+   Also check the dating: which basis each figure uses, and whether any
+   window had closed ([platform change history](
+   ../frameworks/platform-change-history.md), Method). Worked case: a
+   lead count that fell on the day a platform dropped a window is
+   restated on one basis before the headline is written.
 5. **Brief the Managing Director** for high-value accounts (see the reporting
    stage in `org/org.json`) and for any red status. Done when they have seen the
    draft 24 hours before the client.
