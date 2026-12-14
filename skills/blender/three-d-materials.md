@@ -190,3 +190,21 @@ What to copy from it:
 - Every material has a named reference (photo or sheet).
 - No material still named Material or at default grey.
 - Whether the surface reads as real is `viewer-or-check`.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A matte pack, card or rubber: Principled with Metallic 0 and
+  Roughness 0.4 to 0.6; not a glossy base with a coat.
+- Glass, gems and clear liquid: Cycles with real thickness and
+  Transmission Weight 1; not EEVEE refraction, which models one
+  event only.
+- A brand colour that must be exact: Base Color from the brand
+  sheet under the Standard view transform, checked with the swatch
+  script; not a graded look that moves the hue.
+- A label: an image texture at 4K for macros; not a small texture,
+  which shimmers.
+- Near alternative: a shader from a free library (Poly Haven,
+  ambientCG, CC0), when the surface is common (wood, concrete) and
+  not the brand's own.

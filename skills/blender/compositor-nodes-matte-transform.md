@@ -260,3 +260,17 @@ Outputs: Dimensions, Resolution, Location, Rotation, Scale
 ### Sequencer Strip Info (`SequencerStripInfo`)
 
 Outputs: Start Frame, End Frame, Location, Rotation, Scale
+
+## Choosing
+
+Re-read 2026-12-14: node names checked against `bpy` 5.3.1 (0
+unknown of 18 listed) [S13921].
+
+- A green or blue screen with a clean, evenly lit plate: the
+  Keying node, then clean up (compositor-keying-masks.md).
+- A subject that is not on a screen: a mask or rotoscoping; not a
+  key, which pulls colour from skin and props.
+- Moving, scaling or rotating a layer: Transform with the filter
+  set (bicubic for stills); not repeated transforms, which soften.
+- Camera or object tracking: the tracking nodes and clip tools
+  (tracking-and-stabilisation.md); not hand-keyed position.

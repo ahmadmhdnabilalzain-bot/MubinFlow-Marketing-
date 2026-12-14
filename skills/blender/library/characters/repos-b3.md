@@ -267,3 +267,22 @@ Blender Studio characters (CC-BY [S736]). Check each page before use.
 - gives: character creation based on a closed-source predecessor
 - headless in 5.3: unverified
 - verdict: REJECT: archived, licence unclear
+
+## Re-read and Choosing (2026-12-14)
+
+Licence field and last push of the repositories named here were read
+again today through the GitHub search API [S13922]; none differed
+from the verdicts above. Rhubarb's LICENSE.md was read in full: MIT,
+and the lip-sync data it produces belongs to the user.
+
+- Lip sync: the Rhubarb command line, with output kept; not a
+  Blender add-on wrapper whose repository has no licence.
+- Motion capture from video: a permissive pose model (MediaPipe,
+  Apache-2.0) with the agency's own retarget; not an AGPL stack
+  shipped inside a client product.
+- Bodies: MPFB2 with its licence read per asset; not an unreviewed
+  mix of bundled assets.
+- Rigs: Rigify (bundled), BlenRig or GameRig (GPL, used as tools);
+  not a rig built by hand for one shot.
+- Near alternative: Mixamo or a mocap library, when the client
+  accepts their terms; not assumed here.

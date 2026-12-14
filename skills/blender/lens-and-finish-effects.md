@@ -118,3 +118,17 @@ Compare crops at 100% of three frames with and without each effect;
 write what the effect added. An effect with no written reason is
 removed. Sharpness, bloom taste and grain look are
 `viewer-or-check`.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- An effect that separates, connects, unifies or hides: use it;
+  not one added to "look cinematic".
+- Depth of field: in the camera for a hero frame; in the
+  compositor for a layer shot or a draft.
+- Motion blur: in the render for physical motion; not a vector
+  blur on a very fast whip.
+- Grain: one pass at the end for unity; not on a noisy plate.
+- Near alternative: grade and grain in Resolve or the finishing
+  engine's layers, when the shot is not rendered here.

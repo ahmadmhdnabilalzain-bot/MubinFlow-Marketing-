@@ -156,3 +156,17 @@ describes Sequential (strokes one after another), Concurrent
 - Count opaque pixels at three frames, as above; zero on a frame that
   should show strokes is a fail.
 - The drawn shape against the brief's sketch: `viewer-or-check`.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- Annotations over a product, parented so they move with it:
+  Grease Pencil strokes written from points; not a flat overlay
+  added in the edit.
+- Brand scribbles: shapes authored in a vector tool and written
+  as points; not freehand guesses at the brand's shape.
+- Brand type or the logo: curves or an image plate; never
+  strokes drawn to look like it.
+- A hand-drawn 2D character: the characters library
+  (library/characters/character-grease-pencil-2d.md).

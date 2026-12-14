@@ -268,3 +268,19 @@ Sequence strip to group other strips as a single sequence strip
   `color_saturation`, `strobe`, `transform`, `crop`, `use_proxy`, `proxy`,
   `animation_offset_start`, `content_trim_start`, `animation_offset_end`,
   `content_trim_end`
+
+## Choosing
+
+Re-read 2026-12-14: 0 unknown of 92 listed names against `bpy`
+5.3.1 [S13921]. Use `strips_all` (5.x): `sequences_all` raised
+`AttributeError` here (python-headless.md).
+
+- Placing clips by script: `strips.new_movie` and friends with
+  frame numbers from the plan; not the operators, which need a
+  window.
+- Strip time: the 5.1 names (`content_duration`,
+  `content_trim_start`); not the removed old ones.
+- A scene as a clip: a Scene strip; not a pre-render when the scene
+  is small and the render runs once anyway.
+- Near alternative: an OpenTimelineIO file (built into the 5.3
+  Python API) for an interchange with Resolve.

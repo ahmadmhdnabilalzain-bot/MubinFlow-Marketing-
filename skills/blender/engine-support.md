@@ -75,3 +75,17 @@ Check `deviceUsed` before paying for a second render (render-engines
 - An effect the pack describes (glow, grain, depth of field) is
   available to the film only through a separate pass or a layer
   until the engine lists it. Mark it `needs pass` in the plan.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A join: pick from the eight kinds listed; not an effect from
+  the refused list.
+- A local grade, stabilise or denoise need: a separate pass outside
+  the engine, imported as a layer or a clean source; not a
+  refused step.
+- A clip whose own sound matters and is ramped: cut the sound as
+  its own item; not the clip's audio.
+- Near alternative: the draft engine or Resolve for an effect the
+  engine does not list; mark it `needs pass` in the plan.

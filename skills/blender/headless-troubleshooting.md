@@ -132,3 +132,16 @@ use behind one helper function so the change is a single edit.
 
 Every failure is logged with the exit code, the first error line and the
 recovery tried; no job is called done on a `FINISHED` return alone.
+
+## Choosing
+
+Deepened 2026-12-14 on `bpy` 5.3.1 and Blender 4.0.2 (version
+differences are in python-headless.md).
+
+- A job that exits with an error: the "stop the job" part; a job
+  that exits 0 with a wrong file: the "return success" part, and
+  check the output, never the exit code.
+- A crash in an EEVEE or GPU-context step: set the compositor
+  device to CPU or move to a machine with a GPU context; not retries.
+- A name that fails on the installed version: probe the enum or
+  attribute on that build; not a search for old forum fixes.

@@ -241,3 +241,16 @@ Until then the quality bar holds the area `not scored`.
 - A render with the raw-string object beside it, to show the
   difference to the Arabic editor.
 - Arabic correctness itself is `viewer-or-check`.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- Arabic in a final film: shaped outlines to curves (script 1);
+  not Blender's text object, which does not join letters.
+- A draft for internal review only: the reshaper route (script 2);
+  not for delivery.
+- A brand lockup supplied as vector artwork: import it as curves;
+  not retype it.
+- Every Arabic line: held for the Arabic editor before it
+  ships; not cleared on a machine's reading.

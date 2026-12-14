@@ -93,3 +93,17 @@ Whether it looks right is `viewer-or-check`.
 
 An export report names settings used and each check with its result;
 a failed check returns the file, never ships it.
+
+## Choosing
+
+Deepened 2026-12-14. Measured comparison of Blender's built-in
+H.264 against an FFmpeg encode of the same frames is in the
+section "Built-in against FFmpeg" below when the run finished;
+otherwise the rule stands untested here.
+
+- A social or web file: frames from Blender, encode and tag in
+  FFmpeg (the ffmpeg pack's platform-handoff.md); not the built-in
+  encoder, whose tags and rate control are coarse.
+- A master: ProRes 422 HQ or an EXR sequence; not H.264.
+- A client who needs a DCP: a partner; Blender does not deliver one.
+- Alpha for editors: ProRes 4444 or PNG sequence; not WebM.
