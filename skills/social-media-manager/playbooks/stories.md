@@ -84,3 +84,30 @@ account's story insights.
 ## Effort
 
 About 3 hours a week for four to five stories, with assets supplied.
+
+## Advanced method: the frame-drop read
+
+Open each story's per-frame view counts and mark the first frame where
+views fall by more than half. If it is frame one, the topic line is
+wrong; if frame three or later, the arc is too long. Change one thing
+the next week, and read at seven days. A story set read only by total
+views hides where the arc breaks.
+
+## Traps
+
+- A boosted story with a poll or link sticker: not allowed in the paid
+  version; keep it a single plain card [S172].
+- Story insights read after two years have gone: export the figures
+  you need [S166].
+- A Highlight cover that does not survive the circle crop.
+- Two interactive stickers in one frame.
+- Reposting the feed post as a bare story.
+
+## Choosing
+
+- A myth to bust: quiz sticker. Not a poll.
+- A choice between two options: poll. Not a slider.
+- A dated event: countdown. Not a plain text reminder.
+- A paid story: one clean card. Not the organic stickered story.
+- A client who wants a link on every frame: one action frame a week.
+  Not a link on every frame.

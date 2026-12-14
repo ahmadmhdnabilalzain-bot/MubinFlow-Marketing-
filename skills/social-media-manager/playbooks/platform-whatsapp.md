@@ -93,3 +93,34 @@ One hour a week.
 No platform gives dialect advice; the dialect choice is ours
 (`copywriter` dialect files). Search summaries only; re-read the
 official page before quoting. Arabic lines stay `[4cx pending]`.
+
+## Advanced method: the window and allowance plan
+
+For a client with a service inbox, count conversations a month and
+average messages per conversation. Design the flow so a reply lands
+inside the 24-hour window and the free allowance [S149]; list which
+flows need a template (reminders, follow-ups after the window) and
+price only those, with the rate kept as a symbol and dated. A flow
+that cannot land inside the window is redesigned or dropped, not
+funded by default.
+
+## Traps
+
+- Mixing support into a Channel: followers cannot message and the
+  thread is public.
+- Promising posting to a Channel from a tool; there is no publishing
+  endpoint in the Business Platform [S141].
+- A rate printed in a quote that changes on the next quarter day [S149].
+- Using an AI assistant that breaches the AI provider terms [S150].
+- Sending marketing templates to people who never opted in [S75].
+
+## Choosing
+
+- One-way tips and drops to opted-in followers: a Channel. Not the
+  Business Platform.
+- Bookings and service questions: the Business Platform and inbox.
+  Not a Channel.
+- Reminders after the window: an approved utility template, priced on
+  the day. Not free text.
+- A client with under 1,000 service messages a month: the free
+  allowance covers it. Not a paid plan.

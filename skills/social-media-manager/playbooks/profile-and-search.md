@@ -83,3 +83,32 @@ current hours.
 ## Effort
 
 Half a day per client, plus a quarterly check.
+
+## Advanced method: the five-second test log
+
+Run the clarity test on three people who are in the audience, not
+colleagues. Record what each says the account is, who it is for and
+what to do next, in their words, in each language of the profile. The
+log is kept; rewrite until all three answer correctly. Keep their
+phrasing for the bio: it is the audience's search language.
+
+## Traps
+
+- A keyword-stuffed name that reads as spam and breaks the brand.
+- A bio link that does not reflect the latest post.
+- Highlights named by internal terms (Services) and not by customer
+  questions (Prices).
+- A handle changed on an account with many followers and old tags.
+- A licence number missing where a regulated client must show it.
+- A lead form without a stated purpose and consent [S171].
+
+## Choosing
+
+- A local service: city and service in the name field. Not the
+  brand name alone.
+- A clinic: booking page or WhatsApp link first, licence shown where
+  required. Not a general site link.
+- A brand with a strong name and no search need: the name field as the
+  brand. Not keywords.
+- A free guide: one link, minimum fields, stated consent. Not a gate
+  by follow.

@@ -90,3 +90,30 @@ Half a day with the client brief, one review meeting.
 - Across the platforms (see each `platform-*.md`): none of the
   official pages reached gives dialect advice. Dialect is our call,
   tested per client (`testing-copy.md` in `copywriter`). WS4 gap 9.
+
+## Advanced method: score, then stress-test
+
+After scoring, test the two best platforms against capacity: count the
+pieces a month needed at the cadence and the pieces the client can
+feed. If the second platform needs more than the first's spare
+capacity, its cadence is cut or it is parked. Re-score each quarter
+using the account's own results, not the first impression. A platform
+that scored 9 and delivers a third of its job metric after 90 days is
+moved down.
+
+## Traps
+
+- A platform chosen because a competitor is there.
+- Four active platforms for a team of one plus a designer.
+- Targets from benchmarks, not the client's baseline.
+- Sector rules read after the platform is chosen.
+- A TikTok plan for a restricted paid category [S86].
+
+## Choosing
+
+- A local service with WhatsApp bookings: Instagram plus Google
+  Business Profile; park the rest. Not five platforms.
+- A B2B firm: LinkedIn, with executive posts. Not TikTok.
+- A young food brand: Instagram and TikTok from the same pieces. Not
+  separate content.
+- A client asking about X: the X role test. Not a default yes.

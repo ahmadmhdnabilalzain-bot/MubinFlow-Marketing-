@@ -85,3 +85,32 @@ The [pre-publish checklist](../checklists/pre-publish.md) passes.
 ## Effort
 
 Fifteen minutes per post.
+
+## Advanced method: the post-time proof
+
+For every scheduled post, record scheduled time, time seen live, the
+time zone the tool reported and any edit. A tool that shows a
+different hour than Gulf time is recorded once and checked on the
+next three posts. After a month the log shows each tool's drift and
+failure rate; a tool with more than one failed publish in 30 is
+replaced or restricted to formats it handles well.
+
+## Traps
+
+- A stickered story, trial reel or similar scheduled in a tool that
+  cannot publish it: the tool silently drops the feature.
+- Assuming the account's time zone is Gulf time.
+- Deleting a live post to fix a typo where an edit would do.
+- Scheduling a topical post a week ahead with no news check at its
+  slot.
+- A scheduled post in a queue after a safe-stop.
+
+## Choosing
+
+- A standard feed or reel the tool supports: the tool. Not manual.
+- A story with stickers or a trial reel: manual, by the client's
+  release. Not scheduled.
+- A post due in the approver gap: banked and news-checked. Not
+  live.
+- A failed publish: retry once, then manual, then log. Not a third
+  retry.

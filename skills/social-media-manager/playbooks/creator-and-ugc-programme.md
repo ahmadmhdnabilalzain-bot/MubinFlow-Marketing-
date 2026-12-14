@@ -63,3 +63,46 @@ Daleel Home Care: 10 customer videos and 4 micro creators a month in
 Abu Dhabi, budget capped per piece; customer videos earn a service
 voucher with a written licence; creators sign usage for 6 months of
 paid; the best four are Spark-eligible after authorisation.
+
+## Platform mechanics for rights and paid use (read 2026-12-14)
+
+- On Instagram and Facebook, paid use of a creator's post runs through
+  partnership ads: the creator gives permission per post, and the
+  brand can restrict who may tag it by keeping an approved-creator
+  list [S15011]. A contract clause on paid use is therefore matched by
+  a platform permission, post by post; get both.
+- The paid partnership label is required on organic branded content,
+  and the brand's approval of the first tag is a request in the app
+  [S15005]; the brief gives the creator the brand's account name and a
+  date to approve by.
+- TikTok's equivalent is the creator's authorisation of the post for
+  ads; check the periods offered in Ads Manager on the day, because
+  the period is the code's life, not the boost window [judgment: the
+  figures were not read on TikTok's own page].
+
+## Advanced method: the rights ledger
+
+One row per piece: creator, post link, organic rights (period), paid
+rights (period, platform permission given, date), exclusivity (category,
+period), label checked, takedown clause, and expiry date of each. A
+reminder runs 30 days before any expiry: renew or take the paid use
+down. Paying for the next piece never renews the last.
+
+## Traps
+
+- Paid use on a post whose platform permission lapsed: the ad stops or
+  runs unlicensed.
+- A creator brief with a script: authenticity falls.
+- Gifted posts with no label.
+- Judging UGC by organic views when the job was ad material.
+
+## Choosing
+
+- Proof and social material at volume: customers and micro creators,
+  with a licence. Not one macro creator.
+- Ad creative as the job: a rights ledger with paid periods first.
+  Not an organic-only brief.
+- A client who cannot manage a roster: a small fixed bench of three to
+  five. Not an open call.
+- A creator with past health-claim breaches: refuse. Not brief
+  tighter.

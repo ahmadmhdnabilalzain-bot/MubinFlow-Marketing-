@@ -92,3 +92,33 @@ Two hours a week for broadcast; service accounts need staffed hours.
 No platform gives dialect advice; the dialect choice is ours
 (`copywriter` dialect files). Search summaries only; re-read the
 official page before quoting. Arabic lines stay `[4cx pending]`.
+
+## Advanced method: the X role test
+
+Before opening or reviving an account, count the client's last 90 days
+of mentions and service questions that came from X, and the share of
+the audience on X from platform audience data. Fewer than ten service
+questions a month and no media or government audience means a listen-
+only role, not a posting schedule. A role chosen by this count is
+written in the platform strategy and reviewed at 90 days.
+
+## Traps
+
+- Building a reply bot on keyword search: not permitted [S36].
+- Counting the API cost per read for a monitoring job and finding the
+  3 million read cap after the month closes [S35].
+- A link in every post on a metered API budget [S34].
+- Treating the automated label as optional for a bot account [S37].
+- Using the hook of another platform's video on X without frame-one
+  subject and captions.
+
+## Choosing
+
+- A media or government audience, news-led: daily posts and a named
+  spokesperson. Not three a week.
+- A client with customer questions on X: service role, one-hour
+  replies in service hours. Not a broadcast calendar.
+- A client with no X audience: listen only. Not an account for
+  completeness.
+- Automation request: replies to people who engaged, one each, opt-in
+  honoured. Not replies to everyone who mentions us.
