@@ -362,3 +362,21 @@ date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: request budget, Reddit limit, upstream 429s
+
+## S14604
+- title: Webhooks
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/webhooks
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: retries, backoff, envelope, routing, profileIds, redeliver
+
+## S14605
+- title: Timezones and scheduling
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/guides/timezones
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scheduledFor reading, past times, queue slots, DST, errors
