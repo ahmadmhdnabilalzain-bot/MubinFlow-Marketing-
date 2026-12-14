@@ -179,3 +179,4 @@ compliance owner before any render is paid for.
   [logo](b4-playbook-logo.md).
 - [Vehicles and action](library/vehicles-action/index.md): read for cars,
   chases, destruction, fire, explosions, shooter looks.
+- [Characters](library/characters/index.md): read for rigs, mocap, lip sync.
