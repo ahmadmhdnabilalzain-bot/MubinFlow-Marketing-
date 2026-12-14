@@ -1,6 +1,6 @@
 # Sound effects and music by request
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Both come from ElevenLabs. Mixing, ducking and placing them is
 editing (video-production pack). Music clearance and platform music
@@ -27,13 +27,16 @@ or too quiet can.
 
 - Model: `eleven_text_to_sound_v3` follows multi-part prompts more
   closely. The API default is still v2, deprecated and ending 1 March
-  2027: set `model_id` explicitly [S3].
+  2027: set `model_id` explicitly [S3][S17622][S17623].
 - Fields: `text`; `duration_seconds`, which is guessed from the
   prompt if left unset; `loop` (default false); `prompt_influence`
   (0 to 1, default 0.3: higher follows the prompt more closely and
   varies less) [S3]. Duration range: the capability page says 0.1 to
   30 seconds, the API page says at least 0.5 and at most 30. The
-  pages disagree: use the stricter, 0.5 to 30 seconds.
+  pages disagree (re-read 14 Dec, unchanged): use the stricter, 0.5 to
+  30 seconds. The capability page prices 40 credits a second once a
+  length is set and offers WAV at 48 kHz for effects that do not loop
+  [S17622]; the API default output is `mp3_44100_128` [S17623].
 - Exclusions: no exclusion or negative field exists on the effect
   request in the pages read. State what the sound is, positively.
   [judgment]
@@ -67,13 +70,14 @@ needs no exclusion list.
 ## Music: the prompt route
 
 - `model_id` set to `music_v2_5`. The API default is `music_v1`,
-  deprecated and ending 31 January 2027 [S38][S6].
+  deprecated and ending 31 January 2027 [S38][S6][S17625][S17624].
 - `music_length_ms` 3,000 to 600,000 on the API; the capability page
-  says 5 minutes at most [S38][S4]: ask for the piece's length plus a
+  says 5 minutes at most [S38][S4][S17625]: ask for the piece's length plus a
   short tail, 300,000 at most.
-- `force_instrumental` true guarantees no vocals [S38].
+- `force_instrumental` true guarantees no vocals; it works only with
+  `prompt` [S38][S17625].
 - A prompt answers five questions: genre, mood, instrumentation,
-  tempo, production era. Any left open, the model fills with the
+  tempo, production era [S17626]. Any left open, the model fills with the
   most average choice [S5]. Decide all five.
 - Studio words move real levers: "close-mic'd", "bone-dry", "tape
   saturation", "plate reverb" [S5].
@@ -85,7 +89,8 @@ needs no exclusion list.
   a plain intro and a held final chord. Level and ducking are set in
   the edit. [judgment]
 - Audio reference: about 30 seconds of client-owned audio guides
-  style, copyright-screened, not for genre change [S4][S5]. A paid
+  style, copyright-screened, on paid plans, not for genre change
+  [S4][S5][S17624][S17626]. A paid
   call; it must be a step in the header.
 - Never name an artist or a song (never-in-a-request.md).
 - Provenance: `sign_with_c2pa` exists for mp3 [S38]; the policy is in
@@ -146,3 +151,19 @@ piece, one step; worst case two calls.
 - The deprecated default model left set.
 - A seed passed with a prompt.
 - A loop cut off the bar line.
+
+## Choosing
+
+- A bed under speech: prompt route, `music_v2_5`, `force_instrumental`
+  true, sparse arrangement; the plan route only when the brief asks for
+  chunked control or a named change at a time.
+- A loop wanted: state bars, BPM and key, then count the length from the
+  sum; a loop is mostly the bans, so describe only what is wanted.
+- A sound effect for one action: one short hit, repeated in the edit;
+  layer separate effects instead of asking for a scene in one call.
+- A sound the library can supply: use the library; each generated effect
+  is a piece and counts against the ceiling (sound-finish.md).
+- Generated sound inside a clip is switched off whenever the piece has
+  its own voice or music; two sources cannot be separated later.
+- Never name an artist or song; never choose a longer file than the
+  slot; never leave the default model set.

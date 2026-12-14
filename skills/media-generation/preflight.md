@@ -1,5 +1,6 @@
 # Pre-flight checklist
 
+Verified: 2026-12-14
 Run before every attempt, the first included. Every item passes or
 fails on evidence. If an item cannot be checked the answer is
 "cannot check": stop. A failed item is fixed before submission; a
@@ -45,7 +46,7 @@ rule exists to prevent. Never "submit to see".
    motion, or text only; the shot does not hit two of the weaknesses
    in choosing-models.md.
 9. Parameters come from the host's list for the model, or from
-   model-parameters.md with "pack, 2026-12-06" written on the
+   model-parameters.md with "pack, 2026-12-14" written on the
    sheet. Field names match that list.
 10. Every field with a costly default is set explicitly: tier or
     mode, resolution, quality, sound, batch (always 1), duration,
@@ -97,3 +98,18 @@ rule exists to prevent. Never "submit to see".
 
 Pass: all 25 pass or are not applicable with a reason. Any failure:
 fix it, or stop and take the fallback.
+
+## Choosing
+
+- Run the whole list before the first attempt of a step and the rows
+  that changed before the second; a row that cannot be checked stops
+  the step, it is not skipped.
+- A short, cheap request (one still) still runs rows A to D: the cost
+  of the list is minutes, the cost of a wasted attempt is the budget.
+- Row 9 reads "host list" when the host supplied one and "pack" with
+  the date of model-parameters.md otherwise; a pack date older than
+  the file's Verified line is stale, so stop and ask for the host list.
+- Where two rows seem to conflict (smallest size against the 4K ask in
+  writing), the written brief wins and the sheet quotes it.
+- Never "submit to see": a failed row fixed after the call is a spent
+  attempt.

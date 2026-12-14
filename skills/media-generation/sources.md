@@ -462,3 +462,338 @@ Every source below was opened on the retrieval date.
 - tier: P
 - supports: successful requests charged; estimate endpoint; balance funds
   expire one year after being added
+
+## S17600
+- title: Seedance 2.0 image to video (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/seedance-2/image-to-video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: duration 4 to 15 default 5; resolution 480p to 4k default 720p;
+  generate_audio default true; end_image_url; no aspect field
+
+## S17601
+- title: Seedance 2.0 text to video (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/seedance-2/text-to-video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: prompt required; aspect_ratio six values default 16:9; same
+  duration, resolution and audio defaults
+
+## S17602
+- title: Seedance 2.0 reference to video (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/seedance-2/reference-to-video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: image_urls 1 to 9, video_urls 1 to 3, audio_urls 1 to 3; audio
+  alone not enough; audio 2 to 15 s each, 15 s total
+
+## S17603
+- title: Kling 3.0 Pro text to video (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/kling-3/pro-text-to-video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: duration 3 to 15; sound default on; cfg_scale 0 to 1 default 0.5;
+  multi_prompt 1 to 6 shots at most 512 characters; prompt at most 2,500
+
+## S17604
+- title: Kling 3.0 Pro image to video (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/kling-3/pro-image-to-video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: image_url required; last_image_url optional; no aspect field; same
+  prompt and multi-shot limits
+
+## S17605
+- title: Kling O3 first and last frame (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/kling-o3/first-last-frame
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first_frame_url, last_frame_url; mode std, pro, 4k default pro;
+  sound default off; aspect_ratio has no default
+
+## S17606
+- title: Soul 2 generate (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/soul-2/generate
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: seven aspect ratios; 720p or 1080p; batch_size 1 or 4; seed 1 to
+  1,000,000; enhance_prompt; style_id; style_strength has no effect; character
+  strength above 0
+
+## S17607
+- title: Marketing Studio Image generate and edit (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/marketing-studio-image/generate-and-edit
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: prompt 1 to 5,000; quality; 1k, 2k, 4k; image_urls up to 16;
+  enhancement needs preset_id and quality high
+
+## S17608
+- title: Cinema Studio 4.0 generate (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/cinema-studio-4/generate
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: duration 4 to 30 default 5; resolution 480p or 720p only; 30
+  images, 10 videos, 10 audio, 50 items; creative controls omitted for auto
+
+## S17609
+- title: Seedance 2.5 overview (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five workflows: text, image, reference, video edit, video extend
+
+## S17610
+- title: Seedance 2.5 video edit (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/video-edit
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: source plus up to 9 videos; 30 images; 10 audio; 50 items; no
+  duration; resolution to 1080p; bitrate_mode default high
+
+## S17611
+- title: Seedance 2.5 video extend (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/seedance-2-5/video-extend
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: duration 4 to 30 default 5; same reference limits and bitrate_mode
+
+## S17612
+- title: Kling O3 video edit (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/kling-o3/video-edit
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one source video 3 to 15.5 s, at most 200 MB; up to four images
+  and four elements; mode default pro
+
+## S17613
+- title: Genjutsu restyle (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/genjutsu/restyle
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: preset_id required; source at least 4 s, at most 200 MiB, first 30
+  s used; up to 5 character images; resolution to 1080p default 720p
+
+## S17614
+- title: Genjutsu motion transfer (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/genjutsu/motion-transfer
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: source at least 4 s, trimmed to 30; 1 to 8 images; legacy endpoint
+  hidden
+
+## S17615
+- title: Genjutsu object swap (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/genjutsu/object-swap
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: source at least 4 s and 409,600 pixels per frame; 1 to 8 images
+
+## S17616
+- title: Grok Image 2.0 generate and edit (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/grok-image-2/generate-and-edit
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 10 references; quality low or medium; resolution 1k or 2k;
+  one image per request
+
+## S17617
+- title: Rate limits (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: concurrency is the limit; queued above it; queue full gives 429
+  with Retry-After
+
+## S17618
+- title: Idempotent requests (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/idempotency
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Idempotency-Key 1 to 255 visible ASCII characters; same key and
+  different body gives 422
+
+## S17619
+- title: File uploads (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/file-uploads
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: presigned upload URL expires after one hour; public_url used as
+  input
+
+## S17620
+- title: Kling 3.0 API overview (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/kling-3
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Standard, Pro, 4K and Turbo variants of text and image to video
+
+## S17621
+- title: Video generation models (Higgsfield API Docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/models/video-generation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 22 video model families, 67 catalogue entries on 2026-12-14
+
+## S17622
+- title: Sound effects (ElevenLabs Docs)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/sound-effects
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: v2 deprecated, removal 1 March 2027; v3 prompts; duration 0.1 to
+  30 on this page; 40 credits per second when set; WAV 48 kHz for non-looping
+
+## S17623
+- title: Create sound effect (ElevenLabs API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-sound-effects/convert
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: duration_seconds 0.5 to 30; loop default false; prompt_influence 0
+  to 1 default 0.3; model_id default v2
+
+## S17624
+- title: Eleven Music (ElevenLabs Docs)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/music
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cleared for nearly all commercial uses; Audio Reference about 30 s
+  on paid plans, screened for copyright; music_v1 removal 31 January 2027
+  (models page)
+
+## S17625
+- title: Compose music (ElevenLabs API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/music/compose
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: music_length_ms 3,000 to 600,000; model_id default music_v1;
+  force_instrumental prompt only; chunks 3 to 120 s; output_format auto gives
+  mp3_48000_192 on v2
+
+## S17626
+- title: Music best practices (ElevenLabs Docs)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/music/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five questions; BPM and key; just and start with; loops state bars
+  and bans; instrumental only
+
+## S17627
+- title: Create speech (ElevenLabs API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-speech/convert
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model_id default eleven_multilingual_v2; stability 0.5;
+  similarity_boost 0.75; style 0; speed 1; seed 0 to 4294967295; three
+  dictionary locators
+
+## S17628
+- title: Eleven v4 (ElevenLabs Docs)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/eleven-v4
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Stability and Similarity only; Style and Speed sliders and SSML
+  not available
+
+## S17629
+- title: Speech to text (ElevenLabs Docs)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/speech-to-text
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: keyterm prompting up to 1,000; diarisation up to 32 speakers
+
+## S17630
+- title: Dreamina Seedance 2.0 prompt guide (BytePlus)
+- publisher: BytePlus
+- url: https://docs.byteplus.com/docs/en/modelark/seedance-2-0-prompt-guide.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: timing unstable; slow gentle movement; Shot 1 2 3; constraint
+  wording; edit and extend wording
+
+## S17631
+- title: Veo video generation prompt guide (Google Cloud)
+- publisher: Google Cloud
+- url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/video-gen-prompt-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: subject, action, context; negative prompts without no or do not
+
+## S17632
+- title: Best practices for generating videos (Google Cloud)
+- publisher: Google Cloud
+- url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/best-practice
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: avoid quotation marks to stop text rendering; colon before speech
+
+## S17633
+- title: Text to video prompt guide (Kling)
+- publisher: Kling
+- url: https://kling.ai/quickstart/text-to-video-prompt-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: subject, movement, scene, then camera language, lighting, atmosphere

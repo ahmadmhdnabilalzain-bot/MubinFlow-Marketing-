@@ -1,5 +1,6 @@
 # The request sheet
 
+Verified: 2026-12-14
 One sheet per piece, opened before the first call and closed at
 accept or stop. The header is fixed before money moves; each step has
 its own attempt blocks. The sheet lets the operator see what was
@@ -27,7 +28,7 @@ asked, what came back and why a second attempt was or was not made.
 - `estimate`: the plan's estimate for the piece (asked of the host if
   the brief gives none), the ceiling of twice that, and
   `spent_so_far`.
-- `parameters_source`: "host list, <date>" or "pack, 2026-12-06".
+- `parameters_source`: "host list, <date>" or "pack, 2026-12-14".
 
 ## Each attempt
 
@@ -77,7 +78,7 @@ steps: S1 plate still (Marketing Studio Image),
        S2 animation (Seedance 2.0 image to video)
 worst_case_calls: 4
 estimate: <from the host>; ceiling twice that; spent_so_far: 0
-parameters_source: pack, 2026-12-06
+parameters_source: pack, 2026-12-14
 
 step: S2  attempt: 1  idempotency_key: P-014-S2-a1
 model: Seedance 2.0 image to video
@@ -125,3 +126,17 @@ route: template. Reason: a price and a date over the client's own
 - Never reuse a sheet for a new piece.
 - Never edit an attempt 1 record afterwards; add attempt 2 below.
 - "Tweaks" is not a change: name it.
+
+## Choosing
+
+- Header fields are fixed before any call; an attempt block is written
+  before the call and finished after it, never reconstructed later.
+- One sheet per piece. A set of pieces (a still, a clip, a voice) is
+  several sheets under one plan, so each piece's two attempts stay
+  countable.
+- A template route ends the sheet at the header with zero calls: write
+  it, so the choice not to generate is on record.
+- A missing field is written "none in its schema" or "not observed",
+  never left blank: a blank cannot be told from a forgotten line.
+- Where a sheet and the host's current list disagree, the host's list
+  wins and the sheet notes the difference with the date.
