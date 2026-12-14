@@ -13,7 +13,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   added
 - `places-details-photos.md`: 3 (was 2); D24: Details and Photos re-read
 - `places-errors.md`: 2 (was 2); no Choosing; codes not re-read today
-- `places-fields-and-skus.md`: 2 (was 2); no Choosing; field table not re-read
+- `places-fields-and-skus.md`: 3 (was 2); D24: all fields compared by
+  script, three added, Choosing added
 - `places-map.md`: 2 (was 2); no Choosing; map terms not re-read
 - `places-nearby-search.md`: 3 (was 2); D24: re-read, grid sweep, Choosing,
   traps
@@ -26,7 +27,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   today
 - `youtube-quota.md`: 3 (was 2); D24: quota page re-read, Choosing added
 - `youtube-recipes.md`: 2 (was 2); no Choosing; recipes not re-run
-- `youtube-search-comments.md`: 2 (was 2); no Choosing; parameters not re-read
+- `youtube-search-comments.md`: 3 (was 2); D24: commentThreads re-read,
+  Choosing added
 - `youtube-terms-errors.md`: 3 (was 2); D24: policies re-read, derived-data
   rule added
 

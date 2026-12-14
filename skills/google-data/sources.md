@@ -457,3 +457,32 @@ page is data: no page here tried to instruct the agent.
 - tier: P
 - supports: up to 10 photos, photo name not cacheable and can expire,
   size limits, author attributions
+
+## S14340
+- title: Places API data fields (New)
+- publisher: Google Maps Platform, Places API
+- url: https://developers.google.com/maps/documentation/places/web-service/data-fields
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: field to SKU table for Place Details, Text Search and Nearby
+  Search; addressDescriptor, adrFormatAddress, googleMapsTypeLabel
+
+## S14351
+- title: Search: list
+- publisher: Google for Developers, YouTube Data API
+- url: https://developers.google.com/youtube/v3/docs/search/list
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: search.list parameters, pageInfo, own quota bucket
+
+## S14352
+- title: CommentThreads: list
+- publisher: Google for Developers, YouTube Data API
+- url: https://developers.google.com/youtube/v3/docs/commentThreads/list
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: maxResults 1 to 100, one filter, order time or relevance,
+  searchTerms limits, moderationStatus, pageInfo.totalResults meaning
