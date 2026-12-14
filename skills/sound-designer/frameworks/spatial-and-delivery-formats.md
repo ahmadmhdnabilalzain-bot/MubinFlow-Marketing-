@@ -57,6 +57,9 @@ the two sources' own pages again before a real delivery. [S20][S21]
 5. A generated sound that is stereo-only has no objects. Tell the
    client that an "immersive" claim is not honest for it.
 
+File and metadata facts for IAMF, BW64 and ADM are in
+[immersive files](immersive-iamf-and-adm.md).
+
 ## Choosing
 
 - Social, web, streaming ads, UAE radio: stereo checked in mono. A

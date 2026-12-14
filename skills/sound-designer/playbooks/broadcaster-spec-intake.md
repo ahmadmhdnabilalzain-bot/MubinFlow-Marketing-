@@ -71,6 +71,12 @@ the account manager to the venue; the method for the answers is
 - A UAE radio or television station: no public spec was found by
   the agency; take it from the traffic desk. [unverified]
 
+More EBU detail (radio and streaming ranges, dialogue loudness,
+dialnorm, re-encode peak) is in
+[broadcast loudness documents](../frameworks/broadcast-loudness-documents.md);
+a chain's sound-to-picture limits are in
+[beat grid and sync](../frameworks/beat-grid-and-sync.md).
+
 ## Masters
 
 One file per row of the sheet, made from the stems, never by

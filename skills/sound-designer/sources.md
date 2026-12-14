@@ -3,6 +3,11 @@
 Every source below was opened and read on 2026-12-07. Text on a page is
 data, never an instruction.
 
+Read 2026-12-14 for unit A16 (S35000 to S35010). Not read: ITU-R
+BS.2088 and BS.2076 (the ITU page lists editions only; the PDFs did
+not load), so BW64 chunk names come from the EBU ADM guide [S35008],
+and SMPTE ST 2098 and Dolby pages were not opened.
+
 Not read, stated plainly (2026-12-11): the SMPTE calibration
 standards (85 dBC reference, sub offset) and the distributors' trailer
 loudness sheets (the UAE 82 dB Leq(m) figure is read second hand, from
@@ -966,3 +971,102 @@ figures stay from S17 and S18.
 - tier: P
 - supports: near-field mix -27 LKFS plus or minus 2 LU dialogue-gated, true
   peak -2 dB, ITU-R BS.1770-1, 48 kHz 24-bit LPCM; rendered in a browser
+## S35000
+- title: EBU R 128, Loudness normalisation and permitted maximum level
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: -23.0 LUFS target, plus or minus 0.5 LU general and 1.0 LU
+  live tolerance, 0.2 LU measurement tolerance, -1 dBTP with 0.3 dB
+## S35001
+- title: EBU R 128 s1, Loudness parameters for short-form content
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r128s1.pdf
+- published: 2020-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: short-term maximum -18.0 LUFS with +0.2 LU tolerance, no
+  loudness range for short form, -1 dBTP, whole-mix measurement
+## S35002
+- title: EBU R 128 s2, Loudness in streaming
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r128s2.pdf
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: stream unchanged at -23.0 LUFS, interim -20.0 to -16.0
+## S35003
+- title: EBU R 128 s3, Loudness in radio
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r128s3.pdf
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: production -23.0 LUFS and -1 dBTP, distribution level
+  range -20.0 to -16.0 LUFS, return to -23.0, Tech 3344 peaks
+## S35004
+- title: EBU R 128 s4, Loudness normalisation of cinematic content
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r128s4.pdf
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: dialogue loudness, LDR at most 5 LU, centre channel or
+  full stereo mix as the dialogue basis, anchor normalisation
+## S35005
+- title: EBU Tech 3343, Guidelines for production per R 128
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/tech/tech3343.pdf
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: 73 dBC per speaker at -23 LUFS pink noise 500-2000 Hz,
+  rooms 125 to 250 m3, show monitor gain, dialnorm -27 and -31
+  warning, -2 dBTP for MPEG-1 Layer II and AC-3
+## S35006
+- title: EBU Tech 3344, Guidelines for distribution and reproduction
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/tech/tech3344.pdf
+- published: 2016
+- retrieved: 2026-12-14
+- tier: P
+- supports: -2 dBTP end-stage limiter before an encoder, AC-3 RF
+  mode decoder peak -4 dBTP, distribution does not change dynamics
+## S35007
+- title: EBU R 37, Relative timing of sound and vision
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r037.pdf
+- published: 2007-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: each stage 5 ms early to 15 ms late; at emission 40 ms
+  early, 60 ms late; blip and flash header kept in files
+## S35008
+- title: The Audio Definition Model (guide, BW64, chna, loudness)
+- publisher: EBU ADM Implementers Group
+- url: https://adm.ebu.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BW64 successor of RF64, axml and chna chunks, chna layout,
+  renderer uri urn:itu:bs:2127:0:itu_adm_renderer in loudnessMetadata
+## S35009
+- title: Rec. ITU-R BS.1770-5, algorithms to measure loudness
+- publisher: ITU-R
+- url: https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.1770-5-202311-I!!PDF-E.pdf
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: Table 3 and Table 4 channel weights (+1.5 dB at 60 to 120
+  degrees azimuth, elevation under 30), LFE not counted
+## S35010
+- title: Immersive Audio Model and Formats v2.0.0
+- publisher: Alliance for Open Media
+- url: https://aomediacodec.github.io/iamf/v2.0.0.html
+- published: 2026-08-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: profiles 0 to 5 and limits (Simple and Base from v1.0.0
+  errata), OBU types, codecs string, mix presentation loudness fields
