@@ -140,3 +140,16 @@ and eyes; extra or missing items against the brief; repeated texture.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+
+Re-read 2026-12-14 [S17419][S17411]:
+
+- Do not send `max_output_tokens` to image models; it can fail the
+  request [S17411].
+- 512px exists only on Gemini 3.1 Flash Image, 8K only on Nano Banana
+  3 [S17419].
+- Up to 14 reference images; more is refused [S17419].
+- Every image carries a SynthID watermark; do not promise a client a
+  mark-free file [S17419].
+- Text in images is legible but check every letter, Arabic included.

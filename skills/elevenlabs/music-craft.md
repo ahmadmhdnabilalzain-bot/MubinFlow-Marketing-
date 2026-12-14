@@ -97,3 +97,20 @@ remix tool [S4]. A finetune on client-owned tracks can build a brand
 sound; the page says uploads are screened, and enterprise customers may
 train on catalogues they exclusively own [S4]. A finetune costs USD 1.50
 [S11].
+
+## Choosing
+
+Read 2026-12-14 [S17402]: a prompt answers genre, mood,
+instrumentation, tempo and era; what is left open the model fills
+with the most average choice.
+
+- A brand bed: answer all five, add a BPM and a key, say
+  "instrumental only", since most prompts get lyrics by default.
+- A loop: state bars, BPM, key, and what is banned ("no melody, just
+  drums"); for loops the exclusion is the prompt.
+- A cue that changes: narrate in order with "start with just ... then
+  bring in"; unmarked silence gets filled.
+- A voice-over sits on top: leave the mid range thin; see "Making
+  room for a voice" above.
+- Exploration: short evocative keywords; long detail is not better
+  [S17402].

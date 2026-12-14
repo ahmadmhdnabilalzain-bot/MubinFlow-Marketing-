@@ -95,3 +95,12 @@ Verified: 2026-12-14
   each year.
 - Not suited: a claim about "UAE users" from a country-agnostic
   count; label it as the sample it is.
+
+## Traps
+
+- A UAE commercial ad does not come back from the official Meta Ad
+  Library API [S24].
+- A post visible in the UAE may be blocked on the web in another
+  country, and the reverse; set `region` knowingly [S17452].
+- The vendor's permission to use output is not a UAE legal opinion
+  [S17455].

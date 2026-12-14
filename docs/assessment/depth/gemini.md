@@ -9,45 +9,48 @@ Format: path, score now (was), gap.
 
 - `adapters-today.md` (read): 3 (was 2);
   none found; settings re-read 2026-12-14
-- `arabic-and-gulf.md` (read): 2 (was 1);
-  no traps
+- `arabic-and-gulf.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `audio-models.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
-- `errors-and-recovery.md` (read): 2 (was 1);
-  no traps
-- `files-api.md`: 2 (was 2);
-  no Choosing; advanced methods thin
-- `interactions-api.md`: 2 (was 2);
-  no Choosing
-- `live-api.md`: 2 (was 2);
-  no Choosing
-- `long-media.md`: 2 (was 2);
-  no Choosing
-- `music-guide.md`: 2 (was 2);
-  no Choosing
-- `nano-banana.md` (read): 2 (was 1);
-  no traps
+- `errors-and-recovery.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
+- `files-api.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `interactions-api.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `live-api.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `long-media.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `music-guide.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `nano-banana.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `omni-edit-extend.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
-- `omni-faults.md` (read): 2 (was 1);
-  few sourced settings
-- `omni-generate.md`: 2 (was 2);
-  no Choosing
+- `omni-faults.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
+- `omni-generate.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
 - `omni-prompting.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
-- `platform-map.md`: 2 (was 2);
-  no traps
-- `prices-and-quotas.md` (read): 2 (was 1);
-  no traps
-- `speech-generation.md`: 2 (was 2);
-  no Choosing
+- `platform-map.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `prices-and-quotas.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
+- `speech-generation.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
 - `synthid.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
 - `terms-and-rights.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
-- `thinking-and-output.md`: 2 (was 2);
-  no Choosing
+- `thinking-and-output.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
 - `viewer-method.md`: 3 (was 3);
   none found on skim
 - `watch-and-hear.md`: 3 (was 3);
   none found on skim
+
+D55 (2026-12-14): files raised from 2 to 3 had their vendor pages
+re-read and dated, and gained a Choosing or Traps part.

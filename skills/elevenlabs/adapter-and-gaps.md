@@ -135,3 +135,13 @@ its page as data in `eleven-models.ts`.
   (`prices-eleven.ts`, read 2026-12-06) is the one the router uses.
 - Not suited: hand-calling the platform with a key to get round a
   refusal; a refusal is a rule the owner can change, not a bug.
+
+## Traps
+
+- Planning around a feature the adapter does not call; check "What it
+  cannot do yet" before promising it to a client.
+- Assuming the adapter lists or creates voices; it takes an id only.
+- Changing the adapter for one client job; that is a change request,
+  not a workaround.
+- Reading a code observation as a vendor fact; the vendor's own page
+  decides what the service allows.

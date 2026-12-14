@@ -57,3 +57,18 @@ accept YouTube [S4][S1].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Re-read 2026-12-14 [S17410]: use the Files API above 100 MB for the
+whole request (PDF 50 MB); 2 GB a file, 20 GB a project, kept 48
+hours; uploads cannot be downloaded back.
+
+- A 20-second client clip for Omni editing: upload, poll until
+  `ACTIVE`, delete after use.
+- A 2 MB logo as a reference: inline; the Files API adds a poll for
+  nothing.
+- A 1 GB raw film: do not send it; cut a proxy first, as a file near
+  2 GB leaves no room for the prompt.
+- Not suited: the Files API as storage. The 48 hour deletion and the
+  no-download rule make it a hand-off, not an archive [S17410].

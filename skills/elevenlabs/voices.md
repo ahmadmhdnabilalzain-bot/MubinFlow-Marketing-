@@ -88,3 +88,15 @@ and the original sample files. Without it, no clone is made [S14]
   foreigner trying (see Arabic file).
 - Training-audio flaws: v4 reproduces recording noise, plosives and level
   jumps in a clone [S10].
+
+## Traps
+
+- A designed voice on v4 may sound less performative than on earlier
+  models [S10].
+- An instant clone built from over three minutes can lose stability
+  [S18].
+- A voice that exists in the app but not in the API workspace
+  returns 404 `voice_not_found` [S17401].
+- A Free plan voice from the Library cannot be used through the API
+  [S11].
+- Auditioning one line only; judge on the longest line in the script.

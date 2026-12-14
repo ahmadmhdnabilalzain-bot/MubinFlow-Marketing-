@@ -127,3 +127,13 @@ copied to client storage (files-and-retention.md).
   limits checked first.
 - Not suited: any recipe with a person's likeness without a release;
   the recipes name fictional clients and none uses a real face.
+
+## Traps
+
+- Recipe 4: multi-shot durations are summed for billing on Kling 3.0
+  [S17440].
+- Recipe 6: the source video for Kling O3 edit must be 15.5 seconds
+  or less and 200 MB or less [S17441].
+- Recipe 7: Seedance extend counts the source toward the 10-video
+  limit [S17438].
+- Any recipe: public URLs only; `asset://` is refused [S17436].

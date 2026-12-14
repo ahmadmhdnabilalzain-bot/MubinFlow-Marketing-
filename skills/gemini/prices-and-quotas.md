@@ -136,3 +136,16 @@ minute and 40 a day [S3][S7].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+
+Re-read 2026-12-14 [S17417][S17420]:
+
+- Carbon on the paid tier: USD 4.00 input and 20.00 output per
+  million tokens, thinking included; not on Free [S17417].
+- Grounding with Search: 5,000 free requests a month shared across
+  Gemini 3 and newer, then USD 14 per 1,000 [S17417].
+- Batch gives 50% off but is not for work a client waits on
+  [S17417].
+- Quotas are per project; a second key does not add headroom
+  [S17420].

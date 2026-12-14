@@ -73,3 +73,11 @@ product's adapter.
   adapter.
 - Not suited: copying a connector id into an API body, or buying
   through any door the agent holds; the agent never tops up.
+
+## Traps
+
+- The connector and the API name a model differently; match by the
+  table above before copying a parameter.
+- Funds added to the API balance expire after one year [S17435].
+- Console limits are per account and model; read them before a batch
+  [S17431].

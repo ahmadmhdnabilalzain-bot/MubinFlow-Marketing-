@@ -47,3 +47,11 @@ the product.
    person's release (SKILL.md, Acting alone).
 3. A need no endpoint serves, or a follower figure not read, is named
    in `notRead` (adapter.md), never guessed from a feed.
+
+## Traps
+
+- Two routes to one datum can differ in source and so in value;
+  note which route a figure came from [judgment].
+- A route that returns cached data hides change; set the age you can
+  accept [S17451].
+- A route used by a loop needs the credit budget set first.

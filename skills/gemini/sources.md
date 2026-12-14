@@ -463,3 +463,111 @@ aistudio.google.com.
 - retrieved: 2026-12-14
 - tier: P
 - supports: best-performance languages, sizes, thinking, references
+
+## S17410
+- title: Files API (re-read)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/files
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: upload limits, retention, download rule
+
+## S17411
+- title: Thinking (re-read)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/thinking
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: thinking levels, output caps, 1M context
+
+## S17412
+- title: Music generation (re-read)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/music-generation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Lyria models, limits, deprecation
+
+## S17413
+- title: Speech generation (re-read)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/speech-generation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: TTS formats, voices, limits
+
+## S17414
+- title: Interactions API overview (re-read)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/interactions-overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: store default, state, limitations
+
+## S17415
+- title: API errors (re-read)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/api-errors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: error codes, Live close codes
+
+## S17416
+- title: Long decode (re-read)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/long-decode
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: output beyond 64K, background hops
+
+## S17417
+- title: Pricing (re-read)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid-tier prices, batch, grounding
+
+## S17418
+- title: Gemini Omni (re-read)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/omni
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: durations, references, extension limits
+
+## S17419
+- title: Image generation (re-read)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/image-generation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Nano Banana sizes, references, limits
+
+## S17420
+- title: Rate limits (re-read)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-project limits, spend limits
+
+## S17421
+- title: Live API (re-read)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/live-api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Live session overview

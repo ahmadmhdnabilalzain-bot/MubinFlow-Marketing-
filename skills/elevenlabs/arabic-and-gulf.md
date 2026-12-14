@@ -118,3 +118,19 @@ subdued in Ramadan pieces and avoid party sounds in daytime messaging
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Read 2026-12-14 [S17404][S17408]: the vendor's Arabic page claims
+voices that adapt to regional accents and gives no accuracy figure.
+
+- Government, finance, legal, health: MSA, a voice whose sample is
+  Arabic, a native review before release.
+- Retail and social: Gulf colloquial script, a voice whose own
+  sample has the accent; the accent comes from the voice, not a
+  setting.
+- English line for a Gulf audience: an English voice, names
+  respelled through a dictionary.
+- Mixed Arabic and English: split per language and join, or tag the
+  switch; test both halves.
+- Not suited: claiming Gulf quality from the vendor page; measure it.

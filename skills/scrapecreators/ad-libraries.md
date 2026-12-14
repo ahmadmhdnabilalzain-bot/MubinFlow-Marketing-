@@ -95,3 +95,14 @@ provider that scrapes it. Say so in every deliverable.
   (terms-and-privacy.md).
 - Political and issue ads are a separate class with spend ranges;
   they are not commercial benchmarks.
+
+## Choosing
+
+- A rival's current Meta ads, any country: the Ad Library website;
+  the official API will not return a UAE commercial ad [S24].
+- A rival's Google ads: the Transparency Center with the region set to
+  anywhere before reporting an advertiser as absent [S24].
+- Spend or results: neither library gives them for UAE commercial
+  ads; say so and do not estimate from impressions.
+- Not suited: a library as proof an ad is not running; absence in one
+  region is not absence everywhere.

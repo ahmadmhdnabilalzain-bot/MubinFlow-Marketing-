@@ -82,3 +82,14 @@ Arabic.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+
+- Routing a recording with music under it to a voice changer: it
+  keeps the music artefacts; isolate first.
+- Dubbing when only captions were wanted: USD 2.20 a minute a
+  language against transcription at USD 0.20 an hour [S17400].
+- Sending a rights question as an audio question: consent comes
+  first, see [terms and rights](terms-and-rights.md).
+- Choosing Flash for long Arabic copy to save cost: half price,
+  weaker reading of numbers [S17407].

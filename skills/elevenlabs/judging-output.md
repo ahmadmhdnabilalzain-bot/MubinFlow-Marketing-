@@ -96,3 +96,15 @@ reader panel on the transcript) names its result beside it.
 3. The model: v4 against Multilingual v2 for long steady reads.
 4. Settings, one at a time, seed fixed.
 5. The input recording, if a clone or a voice change is in the chain.
+
+## Choosing
+
+- A voice-over for a client: run both layers, measure and read back,
+  before any listener hears it; one layer alone passes bad takes.
+- A bed or sound effect: layer 1 only, plus one human listen; a
+  read-back has nothing to read.
+- Arabic or mixed copy: add the Gulf reader's check; the vendor
+  states no Arabic accuracy figure [S17404].
+- A line failing twice for the same cause: change the script or the
+  voice, not the settings; see [voice settings](voice-settings.md).
+- Not suited: judging by one take; compare at least two.

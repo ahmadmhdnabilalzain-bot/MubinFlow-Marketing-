@@ -105,3 +105,20 @@ already carries likes, comments and play counts (instagram.md).
   not start the next page.
 - Spend is recorded per client, per task and per day, from the
   `credits_charged` values, not from the estimate.
+
+## Traps
+
+Re-read 2026-12-14 [S17451][S17450][S17455]:
+
+- `cache_max_age` sets only how old a copy you accept; every value
+  reads the same cached copy [S17451].
+- Cache is rolling out endpoint by endpoint; an endpoint without it
+  always bills a live read [S17451].
+- Turning off "Store full API responses" stops new cache writes, so
+  a later cache hit may not exist [S17450].
+- Credits are one-time purchases that do not expire; prices can
+  change at any time; refunds are at the vendor's discretion
+  [S17455].
+- A retry that returns an empty page can still be charged [S17452];
+  see
+  [errors and recovery](errors-and-recovery.md).

@@ -106,3 +106,17 @@ so (`terms-and-rights.md`).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Re-read 2026-12-14 [S17413]: a unary call returns a complete WAV at
+24 kHz mono 16-bit; streaming returns headerless raw PCM; text in,
+audio out only.
+
+- A fixed script read aloud, a few seconds: TTS unary, WAV.
+- A live read as it is made: `stream: true`, and add the container
+  yourself, since chunks carry no header.
+- A client voice: voice replication needs reference and consent
+  audio; see [terms and rights](terms-and-rights.md).
+- Not suited: Arabic ad reads that need a Gulf accent; measure it
+  with the check in [Arabic and Gulf](arabic-and-gulf.md).

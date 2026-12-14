@@ -87,3 +87,14 @@ Arabic claim above is unproven.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+
+Re-read 2026-12-14 [S17413][S17412]:
+
+- TTS takes text only and the pages name no dialect setting, so a Gulf read
+  comes from the voice and the written colloquial script.
+- Music prompts for artist voices are blocked; do not brief a track
+  "in the voice of" a singer [S17412].
+- Measure Arabic accuracy with the gulf-reader check; the pages give
+  no figure.

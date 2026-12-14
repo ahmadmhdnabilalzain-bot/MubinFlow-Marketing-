@@ -128,3 +128,20 @@ use a phoneme where the sounds matter more than the spelling [S8].
   join the letters.
 - Name different on every take: use an alias that is a real word, not an
   invented spelling.
+
+## Choosing
+
+Read 2026-12-14 [S17407][S17405]: normalisation is on by default; a
+larger model reads "$1,000,000" as one million dollars, a Flash
+model as "one thousand thousand".
+
+- Numbers, dates, phone numbers, currencies: write them as words in
+  the script; do not rely on the model, least of all on Flash or
+  Turbo.
+- One brand name: an alias rule, `word_boundaries` kept true.
+- A sound that spelling cannot carry: a phoneme rule with an
+  alphabet; test it with the chosen voice, as IPA results vary by
+  voice and phrase [S17407][S17405].
+- A repeatable job: pin the dictionary `version_id`.
+- Not suited: many break tags; the vendor warns they cause speed-up
+  and noise. Use sentence breaks instead [S17407].

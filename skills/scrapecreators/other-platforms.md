@@ -76,3 +76,12 @@ before use; none is covered further here.
    "ten items", do not promise a benchmark.
 3. Use two platforms per rival at most for a weekly watch; more
    dilutes the signal and multiplies the cost.
+
+## Traps
+
+- Coverage differs by platform; read the endpoint's own page for its
+  fields before promising a metric [judgment].
+- Cache and credit rules are the same across platforms only where the
+  endpoint says it supports caching [S17451].
+- Platform terms bind the user of the data, not only the vendor
+  [S17455].

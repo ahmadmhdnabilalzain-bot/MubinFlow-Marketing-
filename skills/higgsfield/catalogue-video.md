@@ -69,3 +69,11 @@ Fuller rules and the product's ranked routes: choosing-a-model.md.
 Seconds of wall time per tier, per-second price for a tier, any
 content-policy list, behaviour of audio in Arabic, a seed on most
 film models: not found. Measure and record.
+
+## Traps
+
+- The counts (22 families, 67 entries) move; re-read before quoting
+  [S17447].
+- A listed model may return 423 (blocked) or 503 (not ready) [S17430].
+- Limits differ per workflow of one family; read the workflow page,
+  not the family page.

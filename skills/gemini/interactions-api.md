@@ -113,3 +113,17 @@ values yourself; valid JSON can still be wrong [S16].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Re-read 2026-12-14 [S17414]: requests are stored by default
+(`store=true`); `previous_interaction_id` needs the store; stateless
+use sends the full history.
+
+- A multi-turn Omni edit: stateful with `previous_interaction_id`.
+- A client's confidential footage: `store=false`, and resend context;
+  see [terms and rights](terms-and-rights.md).
+- Mixing models in one chain: the later model must accept the earlier
+  one's output types, so check before chaining.
+- Not suited: stateful chains for one-shot jobs; they keep data you
+  then have to delete [S17414].

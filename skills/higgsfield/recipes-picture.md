@@ -112,3 +112,13 @@ cost logged; output copied to storage.
 - Arabic social background: recipe 10, with the Arabic text set as
   live type afterwards.
 - Not suited: using recipe outputs as final art for a regulated claim.
+
+## Traps
+
+- Each output of a batch counts separately in the queue [S17431];
+  check the estimate first [S17435].
+- Ads Studio needs a unique idempotency key per intended generation
+  [S17445].
+- Soul 2 `seed` is random from 1 to 1,000,000 unless set; set it to
+  repeat a result, and vary one thing at a time [S17442].
+- Save outputs within seven days [S17435].

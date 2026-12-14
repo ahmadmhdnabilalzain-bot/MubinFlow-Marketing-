@@ -108,3 +108,16 @@ model made no image [S14].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+
+Re-read 2026-12-14 [S17415][S17420]:
+
+- 429 `rate_limit_exceeded` counts RPM, TPM or RPD; exceeding any one
+  triggers it, and limits are per project, not per key [S17420].
+- Daily limits reset at midnight Pacific time, not UAE midnight
+  [S17420].
+- Spend limits run on a rolling 10 minutes by tier, a separate stop
+  from RPM [S17420].
+- A `failed_precondition` 400 can mean billing is off [S17415].
+- Live: 120 seconds idle closes with 1008 [S17415].
