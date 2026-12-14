@@ -299,7 +299,7 @@ page was opened.
 - publisher: X API docs
 - url: https://docs.x.com/x-api/getting-started/pricing
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: API pricing
 
@@ -308,7 +308,7 @@ page was opened.
 - publisher: X API docs
 - url: https://docs.x.com/x-api/fundamentals/post-cap
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: read cap
 
@@ -317,7 +317,7 @@ page was opened.
 - publisher: X Help Center
 - url: https://help.x.com/en/rules-and-policies/x-automation
 - published: 2026-04
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: automation, mentions, replies, DMs
 
