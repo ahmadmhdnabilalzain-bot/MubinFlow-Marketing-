@@ -1297,3 +1297,130 @@
 - retrieved: 2026-12-14
 - tier: S
 - supports: bdi is the HTML bidirectional isolate element
+
+## S12100
+- title: How to optimize your flow sending frequency
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/10948996125083
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recommended delays per flow type; A/B test of delays by random split
+
+## S12101
+- title: How to create an unengaged segment
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/32826141659675
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 5 received, 0 opens and clicks in 90 days; Apple Privacy Open
+  filter; 3 to 6 month spam-folder note
+
+## S12102
+- title: How to create a sunset flow
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360017518492
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sunset segment definition; flow filters; 1 to 3 emails; grace
+  delay; suppression criteria 365 and 90 days
+
+## S12103
+- title: Understanding the double opt-in process
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115005251108
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-list opt-in setting; default sender; imports skip double opt-
+  in; SMS rules; Smart Opt-in
+
+## S12104
+- title: Understanding Smart Sending in Klaviyo
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115002779311
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: defaults email 16 h, SMS 24 h, push 24 h; per message switch;
+  transactional exempt
+
+## S12105
+- title: How to reduce spam complaint rates
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360057985791
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: complaints may not reach the profile; double opt-in and global
+  unsubscribe advice
+
+## S12106
+- title: Understanding bot clicks
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/22981852783899
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Bot Click event property from 2022-01-01; security software clicks
+  before humans
+
+## S12107
+- title: Understanding display options
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/4408802299547
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: device visibility, show/hide variants top to bottom with fallback,
+  content repeat, conflicting rules
+
+## S12108
+- title: Validate the token (Turnstile)
+- publisher: Cloudflare Turnstile docs
+- url: https://developers.cloudflare.com/turnstile/get-started/server-side-validation/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Siteverify required; token valid 300 seconds, single use, can be
+  forged
+
+## S12109
+- title: Conditional logic reference for templates
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/7655926841499
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: conditions for show/hide and custom Django-style if/else in emails
+
+## S12110
+- title: Personalizing Emails with Names and Fallback Values
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/54029159108891
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first_name tag with default filter; works in subject, preheader,
+  body
+
+## S12111
+- title: Use Conditional Merge Tags
+- publisher: Mailchimp
+- url: https://mailchimp.com/help/use-conditional-merge-tag-blocks/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: IF, ELSE, ELSEIF, IFNOT, operators; no AND/OR; not in subjects or
+  unique URLs; not in test emails
+
+## S12112
+- title: Liquid reference
+- publisher: Braze Documentation
+- url: https://www.braze.com/docs/user_guide/personalization_and_dynamic_content/liquid/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Liquid up to version 5; not all of Shopify Liquid; test before send
