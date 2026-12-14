@@ -1521,3 +1521,47 @@
 - tier: P
 - supports: standard enhancements replaced by per-feature OPT_IN or
   OPT_OUT from API v22.0
+
+## S14484
+- title: WhatsApp templates, media, messaging limits, throughput and
+  marketing messages sunset
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: limits 250, 2,000, 10,000, 100,000, unlimited; 80 mps default,
+  1,000 mps upgrade, 20 mps shared numbers; marketing on Cloud API
+  stops 2027-10-13, new accounts from 2027-04-13
+
+## S14485
+- title: Gmail clipping; Gmail sender requirements
+- publisher: Klaviyo; Google Workspace Admin Help
+- url: https://help.klaviyo.com/hc/en-us/articles/115000591251
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 102 KB desktop, 20 KB iOS, 75 KB other mobile; one-click
+  unsubscribe above 5,000 messages a day (support.google.com/a/answer/81126)
+
+## S14486
+- title: Instagram content publishing; Google Ads account limits
+- publisher: Meta for Developers; Google Ads Help
+- url: https://developers.facebook.com/documentation/instagram-platform/content-publishing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 100 posts per 24 hours with carousel counted once, and a
+  carousel section figure of 50; Google Ads limits (answer 6372658)
+
+## S14462
+- title: WhatsApp Business Platform pricing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md
+- published: 2026-10-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-message billing by category and market; five categories
+  including Meta Business Agent from 2026-07-01; service messages
+  charged from 2026-10-01 after 1,000 free per number a month; free
+  entry point window; rate updates 2027-01-01

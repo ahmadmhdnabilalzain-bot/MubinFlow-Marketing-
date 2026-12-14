@@ -1,6 +1,6 @@
 # WhatsApp: templates, media, Status and Channels
 
-Verified: 2026-12-06 (messaging limits, per-user cap, pricing and
+Verified: 2026-12-14 (messaging limits, per-user cap, pricing and
 sunset dates re-read 2026-12-10)
 
 Limits below are for the WhatsApp Business Platform (Cloud API).
@@ -73,9 +73,11 @@ Status and Channels have no developer spec; see the end.
 - This pack prints no per-message rate. Read Meta's pricing page and
   the UAE rate card on the day you quote, and write down the date
   read; a rate seen earlier is a snapshot, not a current price.
-  The pricing page and its rate card disagreed on whether service
-  messages are charged when last read (10 Dec 2026): treat the
-  charge as unconfirmed until the card is read again [S86].
+  On 2026-12-14 the pricing page states it plainly: service messages
+  are charged from 1 October 2026 after the first 1,000 a month per
+  business phone number (no roll-over), a fifth category (Meta Business
+  Agent) exists from 1 July 2026, and rate updates take effect on 1
+  January 2027 [S14462]. The 10 December disagreement is resolved.
 - Meta changes prices only on 1 January, 1 April, 1 July and
   1 October [S86]; re-read the card after each date.
 The cost model sits in the CRM and email pack's WhatsApp cost-model
@@ -105,3 +107,45 @@ Law and platform ad policy: see the
 [compliance pack](../../compliance/SKILL.md).
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Re-read 2026-12-14 [S14484]
+Template components (body 1,024, header and footer 60, button labels 25,
+up to 10 buttons), messaging limits (250 start, 2,000 by a scaling path,
+then 10,000, 100,000 and unlimited by automatic scaling), throughput (80
+messages a second by default, 1,000 by automatic upgrade, 20 for numbers
+shared with the Business app) and the marketing sunset (accounts created
+from 13 April 2027 cannot send marketing on Cloud API; the global stop is
+13 October 2027, with the Marketing Messages API for WhatsApp as the
+successor) were all read again and match.
+
+## Advanced methods
+1. **Template library by purpose.** Keep a named set: order
+   confirmation (utility), delivery update (utility), abandoned cart
+   (marketing), win-back (marketing), one-time code (authentication);
+   each with a version and a quality rating.
+2. **Warm-up plan.** For a new portfolio start with the 250 limit:
+   send to engaged contacts in daily batches of 50 to 100, keep
+   templates high quality, and plan the path to 2,000 [S58][judgment].
+3. **Webhook headroom.** Size the webhook server for three times the
+   outbound rate [S59].
+4. **Per-user cap handling.** On error 131049 do not retry for 24
+   hours; queue and keep the sequence idempotent.
+5. **Migration plan.** Plan marketing sends on the Marketing Messages
+   API well before 13 April 2027 for any new account.
+
+## Choosing
+- Order and delivery updates: utility templates. Not marketing
+  templates, which cost more.
+- Re-engagement: marketing template with a quick reply and a URL
+  button; stay under 3 buttons so all show.
+- Enquiries from ads: reply inside the 24-hour window with a session
+  message and reply buttons; the entry point window avoids charges
+  [S14462].
+- Small business with the Business app: expect the 20 messages a
+  second cap when Cloud API is shared.
+
+## Traps
+- More than 3 buttons: only two show; desktop may not show them.
+- Quick replies placed between other button types; the API errors.
+- Percent-encoding missing in a URL variable with Arabic text.
+- Treating a template as free because it was sent inside a window.
