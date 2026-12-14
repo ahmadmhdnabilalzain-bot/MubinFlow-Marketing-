@@ -7,7 +7,7 @@ were read in full and deepened today; the rest were scored from
 their headings, source tags and length, a skim not a full read.
 Format: path, score now (was), gap.
 
-- `ad-libraries.md` (read): 1 (was 2);
+- `ad-libraries.md` (read): 2 (was 2);
   no Choosing
 - `adapter.md` (read): 2 (was 1);
   few sourced settings; no traps

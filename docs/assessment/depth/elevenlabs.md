@@ -11,8 +11,8 @@ Format: path, score now (was), gap.
   unsourced; no traps
 - `arabic-and-gulf.md`: 2 (was 2);
   no Choosing
-- `audio-isolation-and-effects.md` (read): 1 (was 1);
-  no Choosing; no traps
+- `audio-isolation-and-effects.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `dialogue.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
 - `dubbing.md` (read): 3 (was 1);
@@ -41,8 +41,8 @@ Format: path, score now (was), gap.
   none found; settings re-read 2026-12-14
 - `studio-and-agents.md` (read): 2 (was 1);
   no traps
-- `terms-and-rights.md`: 1 (was 1);
-  no Choosing; no traps
+- `terms-and-rights.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `transcription-and-alignment.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
 - `voice-design.md` (read): 3 (was 1);
