@@ -180,6 +180,24 @@ date and `[unverified]`, and your report lists the page.
   panel-traffic-estimates, reading-method-results,
   ltv-and-cac-uncertainty, utm-convention, playbooks/gtm-ga4-build,
   library/examples).
+- D77 (S19600+): marketing-strategist files D64 listed as still
+  below 3 (frameworks, playbooks, library g9, l3, m14, uae.md).
+  Method files: source each method to its primary open text (the
+  author's paper, an official guide); a paywalled text stays
+  [unverified], not invented.
+- D78 (S19700+): graphic-designer playbooks and frameworks D68
+  listed as still below 3; score by reading, not by the D13 table.
+- D79 (S19800+): community-manager library j4, j5 and m11 method
+  files and playbooks D74 left at 2; for Facebook help, use
+  `fetch_content` with the help-centre search page.
+- D80 (S19900+): compliance, uae-market and uae-media-buying files at
+  2 that D49 and D65 did not reach.
+- D81 (S20000+): platform-specs, app-marketing and ecommerce files
+  D47 left at 2; source the [judgment] methods or keep them
+  labelled.
+- D82 (S20100+): copywriter files D56 left at 2 or below; crm
+  salesforce-reference and flow-timing (HubSpot, Mailchimp and Zoho
+  delay settings; Salesforce object pages).
 
 ## One fact, one place
 
