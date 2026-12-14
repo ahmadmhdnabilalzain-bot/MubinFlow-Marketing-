@@ -20,7 +20,7 @@ control.
   users viewing a language with its own localised graphic are excluded
   from the default-graphics experiment, even when the icon is the asset
   tested [S18116]. Localised experiments can also test descriptions, in
-  up to five languages [S18116].
+  up to five languages [S8407][S18116].
 - Apple: product page optimisation tests up to three treatments of icon,
   screenshots and previews against the original; each treatment goes to a
   share of traffic you set, can be localised, and results show estimated
@@ -28,7 +28,7 @@ control.
   Ready for Distribution state. Releasing a version that carries tested
   assets mid-test can disturb the result; tests are not available for
   custom product pages; treatments show on iOS and iPadOS 15 or later
-  [S18117].
+  [S8408][S18117].
 
 The pages read do not list the app name, subtitle or keywords as testable
 assets; treat changes to them as before-and-after changes that can move
