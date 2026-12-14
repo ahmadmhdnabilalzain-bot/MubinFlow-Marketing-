@@ -1962,3 +1962,26 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: financial services, pharma and health, housing, employment,
   credit, social issues, elections or politics, and some countries
   may not have immediate access to all generative AI features
+
+## S19918
+- title: About TikTok Pixel Consent Mode
+- publisher: TikTok for Business help
+- url: https://ads.tiktok.com/resources/help/article/about-tiktok-pixel-consent-mode
+- published: 2026-11-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: hold, grant, revoke commands; hold queues events; revoke
+  stops collection and deletes earlier website data tied to that
+  user's consented visits; advertiser chooses the solution by
+  jurisdiction
+
+## S19919
+- title: General Data Protection Regulation (Meta Pixel cookie consent)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/meta-pixel/implementation/gdpr
+- published: 2023-07-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: fbq('consent','revoke') before init and fbq('consent',
+  'grant') after consent; revoke is called on every page; page is
+  written for the EU, names no UAE rule

@@ -110,10 +110,13 @@ person submitted knowingly [judgment].
 - Hashed email or phone sent to a conversion API is pseudonymised, not
   anonymised: the PDPL separates the two terms, and pseudonymised data
   stays personal data. [S21][judgment]
-- Send the consent state with each event and drop the event if
-  consent is denied. Exact parameter names differ by platform:
-  [unverified]; read the platform documentation in the measurement
-  pack before building.
+- Send the consent state with each event; drop it if consent is
+  denied. Read 2026-12-14: Meta's pixel takes `fbq('consent',
+  'revoke')` before `init`, on every page, and `'grant'` after
+  agreement [S19919] (2023, written for the EU). TikTok's pixel has
+  hold (queues, sends none), grant and revoke; revoke stops later
+  collection and deletes earlier data tied to that person's consented
+  visits [S19918] (November 2026). Neither names a UAE rule.
 - The PDPL treats sending to a platform abroad as cross-border
   processing. Record each platform as a recipient and country
   (data-protection file, section 5). [S21]
