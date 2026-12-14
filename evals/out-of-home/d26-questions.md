@@ -29,7 +29,7 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - file: skills/out-of-home/loops-and-motion.md
 - level: basic
 
-### Q5. A trigger map has ten weather bands for a Dubai roadside electronic sign. What breaks?
+### Q5. Ten weather bands on a Dubai roadside electronic sign. What breaks?
 - answer: The cap of 8 different messages a day for roadside static
   electronic signs. Fold bands to 8 or fewer; prefer 2 or 3 scheduled
   versions.
@@ -37,7 +37,7 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - level: expert
 - kind: selection
 
-### Q6. Mall screen with a working weather feed, versus a Dubai roadside face: which trigger method for each?
+### Q6. Weather-trigger method for a mall screen and for a Dubai roadside face?
 - answer: Mall: triggered versions with a default creative. Roadside:
   scheduled versions, because the 8-message cap and per-file approval fit
   it. A live feed is not worth the risk on the roadside.
