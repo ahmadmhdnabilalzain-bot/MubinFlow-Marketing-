@@ -33,16 +33,6 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: learning phase exit near 50 results in the week
   after a significant edit
 
-## S4
-- title: About Smart Bidding
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/7065882
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Smart Bidding strategies. Evaluation guide only, not a
-  start condition: see S4001 for the exact words
-
 ## S5
 - title: About Target ROAS bidding
 - publisher: Google Ads Help
@@ -78,15 +68,6 @@ Every volatile fact in this pack carries a tag from this list.
 - retrieved: 2026-12-06
 - tier: P
 - supports: brand queries in Performance Max; negative keywords; lead quality
-
-## S9
-- title: Performance Max best practices for lead generation
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/13775965
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: qualifying questions and reCAPTCHA against spam leads
 
 ## S10
 - title: About invalid traffic
@@ -174,7 +155,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: UAE Government portal
 - url: https://assets.u.ae/api/public/content/83fd7b167a6c4d948c161a6c5307f316?v=bf3ffd55
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: standard VAT rate of 5 per cent
 
@@ -408,40 +389,6 @@ Every volatile fact in this pack carries a tag from this list.
   lift randomises test and control groups; access via the Meta
   representative; objectives fixed once running
 
-## S42
-- title: Advantage+ campaign experience for sales, app and leads
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/marketing-api/advantage-campaigns
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: (read as a search summary; page not opened) campaign-
-  level budget spreads spend across ad sets by the system and may
-  not spend equally
-
-## S43
-- title: Prohibited commercial practices
-- publisher: Meta Transparency Centre
-- url: https://transparency.meta.com/policies/ad-standards/deceptive-content/prohibited-commercial-practices/
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: ads must follow the matching Community Standard; deceptive
-  pricing, unauthorised endorsements, guaranteed investment returns
-  barred; replaces the old Unacceptable business practices page, which
-  returns 404
-
-## S44
-- title: Health and wellness
-- publisher: Meta Transparency Centre
-- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/
-- published: 2026-07-22
-- retrieved: 2026-12-11
-- tier: P
-- supports: no set-time result promises without qualifiers; no cure
-  claims for listed diseases; replaces the old Unrealistic outcomes page,
-  which returns 404
-
 ## S45
 - title: UAE Media Council launches Advertiser Permit
 - publisher: WAM (Emirates News Agency)
@@ -491,9 +438,9 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: IAB and Media Rating Council
 - url: https://www.iab.com/wp-content/uploads/2015/06/MRC-Viewable-Ad-Impression-Measurement-Guideline.pdf
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
-- supports: (read as a search summary; page not opened) viewable
+- supports: viewable
   means half the pixels in view for a set time, which differs for
   video
 
@@ -502,9 +449,9 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google Ad Manager Help
 - url: https://support.google.com/admanager/answer/10368261
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
-- supports: (read as a search summary; page not opened) a buyer
+- supports: a buyer
   may treat a node not listed in the publisher's ads.txt as
   unauthorised
 
@@ -519,29 +466,6 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: a fitted baseline from control series that were not
   themselves affected; the pre-period and post-period are set before
   the read; conclusions depend on that assumption
-
-## S52
-- title: About Performance Max campaigns
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/10724817
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: one campaign serves across Search, YouTube, Display,
-  Discover, Gmail and Maps; controls are brand exclusions, negative
-  keywords and search themes, and an exact-match Search keyword is
-  served ahead of it
-
-## S53
-- title: Tips to improve your local ranking on Google
-- publisher: Google Business Profile Help
-- url: https://support.google.com/business/answer/7091
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: verify the business; complete and accurate information
-  (address, hours, category) makes a profile more likely to show in
-  local results
 
 ## S4001
 - title: About Smart Bidding
@@ -618,7 +542,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/13258081
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: unified enhanced conversions setting since April 2026; capture
   methods; minimum fields; normalisation and hashing; 30 days to see impact;
@@ -629,7 +553,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/2998031
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: offline import and enhanced conversions for leads moving to the Data
   Manager API from 15 June 2026; median 10 per cent more conversions with first-
@@ -640,7 +564,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/9744275
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: GCLID is a URL parameter from auto-tagging; needed for website
   conversion tracking and offline import
@@ -650,7 +574,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google Ads Data Manager Help
 - url: https://support.google.com/google-ads/answer/14639041
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Data Manager under Tools; sources such as BigQuery and HubSpot;
   activation for conversion import and Customer Match
@@ -660,7 +584,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/10000067
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: consent mode is not a banner; basic and advanced modes; cookieless
   pings; modelling; ad_storage
@@ -670,27 +594,17 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google for Developers
 - url: https://developers.google.com/tag-platform/security/guides/consent
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: set the default consent state before tags and update on the
   visitor's choice
-
-## S5606
-- title: BigQuery Data Transfer Service for Google Ads
-- publisher: Google Cloud Documentation
-- url: https://cloud.google.com/bigquery/docs/google-ads-transfer
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: daily transfers; refresh window up to 30 days; backfill; date-
-  partitioned tables; Google Ads API v26 reports
 
 ## S5610
 - title: Handling Duplicate Pixel and Conversions API Events
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: redundant set-up; event ID and name pairing; 48-hour window; fbp or
   external ID route and its limits
@@ -700,7 +614,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/customer-information-parameters
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: hashing and normalisation; IP and user agent unhashed; country code
   on phone; same parameters from browser and server
@@ -710,7 +624,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/end-to-end-implementation
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: assets and system user; staged onboarding goals; server-only data
   control; API access tier labels
@@ -720,17 +634,18 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: TikTok for Business Help
 - url: https://ads.tiktok.com/help/article/events-api?lang=en
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Pixel or Events API required for Web Conversions; pixel plus Events
   API with de-duplication recommended
+  (page updated April 2025; read 2026-12-14 with the TinyFish fetch tool)
 
 ## S5614
 - title: Conversions API deduplication
 - publisher: Snap for Developers
 - url: https://developers.snap.com/marketing-api/Conversions-API/Deduplication
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: one unique identifier per conversion shared by pixel and server
   event for the same Pixel ID; placeholder pitfalls
@@ -1196,3 +1111,474 @@ Every volatile fact in this pack carries a tag from this list.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Smart Bidding strategies; label change June 2026
+
+## S18200
+- title: About daily budgets
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/190490051321426
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: day spend up to 75% over budget, 175% cap; ad set budget sharing
+  up to 20% more (210%); weekly cap 7 times daily budget, week Sunday to
+  Saturday; mid-week change prorated with 25% flexibility
+
+## S18201
+- title: About the learning phase for ad sets in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/112167992830700
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: exit after about 50 results in the week after the last significant
+  edit; Shops ads need 17 website and 5 Meta purchases; Learning limited
+  status; budget changes can re-enter learning
+
+## S18202
+- title: About Smart Bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7065882
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: evaluate over periods with at least 30 conversions, a month or
+  longer; 50 conversions for Target ROAS
+
+## S18203
+- title: About bid strategy statuses
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6263057
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Learning never lasts more than 7 days; triggers are new strategy,
+  composition change, goal change; budget, target, creative and targeting
+  changes do not trigger it
+
+## S18204
+- title: About Conversion Lift
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/221353413010930
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: guide: a campaign in the past year with 5,000 USD spend and 500
+  conversions (1-day click, 7-day click or 1-day view), prorated beyond 90
+  days; self-serve needs CAPI with EMQ above 5 or a low-funnel source; test
+  and control groups; intent-to-treat
+
+## S18205
+- title: CausalImpact: an R package for causal inference using Bayesian
+  structural time-series models
+- publisher: Google (open-source package documentation)
+- url: https://google.github.io/CausalImpact/CausalImpact.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: controls must not be affected by the intervention; covariate
+  relation assumed stable from pre-period; 95% posterior interval; response
+  may hold NA, covariates may not
+
+## S18206
+- title: Autocorrelation plot, NIST/SEMATECH e-Handbook of Statistical Methods
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/eda/section3/autocopl.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: autocorrelated data is not random; the independence assumption
+  fails when autocorrelations are not near zero; AR models
+
+## S18207
+- title: An introduction to Meridian GeoX
+- publisher: Google Developers (Meridian)
+- url: https://developers.google.com/meridian/geox/intro-to-geox
+- published: 2026-09-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: GeoX designs and analyses geo experiments to calibrate an MMM;
+  design stage returns budget and minimum detectable effect; FAQ headings
+  read, answers collapsed [unverified]
+
+## S18208
+- title: About overdelivery and your average daily budget
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1704443
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a day may spend up to twice the average daily budget; the month no
+  more than 30.4 times; billed cost against served cost report
+
+## S18209
+- title: AI Max for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/15910366
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AI Max available only for Search campaigns, not Display, Video or
+  Shopping; search term matching, text customisation, final URL expansion; the
+  page read carries no beta label
+
+## S18210
+- title: About the Google Partners programme
+- publisher: Google Partners
+- url: https://partners.google.com/about
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three tiers (Member, Partner, Premier Partner); Partner
+  requirements are performance, spend and certifications; promotional offers
+  give new clients Google Ads credits; badge
+
+## S18211
+- title: About the incentive program for new advertisers
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/about-the-incentive-program-for-new-advertisers
+- published: 2026-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated June 2026; read with the TinyFish fetch tool; new
+  advertisers only; AE listed for advertisers without a TikTok Shop; ladder
+  coupon and discount coupon; not guaranteed, may change without notice;
+  redeemed once per advertiser
+
+## S18212
+- title: Terms and conditions of new advertiser campaign rebates
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/terms-of-use-website-conversions-campaign-rebate
+- published: 2025-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated October 2025; ad credits equal shortfall in target results
+  times base spend per result; base spend is the lower of actual cost and
+  minimum spend; editing the campaign cancels eligibility; credits within 2
+  weeks, one use, no cash value; TikTok may amend or cancel
+
+## S18213
+- title: Learning Phase
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/learning-phase
+- published: 2026-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated June 2026; volatility typically starts to decline after
+  about 25 results or 7 days; avoid pausing, retriggering edits and
+  unreasonable budgets or creative volumes
+
+## S18214
+- title: Meta Platforms second quarter 2026 earnings call transcript
+- publisher: Meta Investor Relations
+- url: https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Advantage+ end-to-end solutions run-rate over 75 billion USD;
+  Advantage+ sales campaigns with Advantage+ Audience, Placements and Budget;
+  read with pdftotext 2026-12-14
+
+## S18215
+- title: About A/B testing for Meta Ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1738164643098669
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: A/B test splits audience so nobody sees both versions; use the
+  same budget for both; informal on-off testing not recommended; choose a
+  hypothesis first; create in Ads Manager or Experiments
+
+## S18216
+- title: About invalid traffic
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/11182074
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: invalid traffic found before the end of the billing month is
+  removed from billing; credits for traffic found later; MRC accreditation
+
+## S18217
+- title: Prohibited commercial practices
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/ad-standards/deceptive-content/prohibited-commercial-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads must comply with the Community Standard; prohibits deceptive
+  pricing, unauthorised endorsements and guaranteed investment returns
+
+## S18218
+- title: Health and wellness
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bars promises of specific outcomes within a set timeframe without
+  disclaimers or qualifiers; weight-loss ads must show time taken; before and
+  after only for cosmetic products and procedures
+
+## S18219
+- title: Inauthentic Behavior
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/community-standards/inauthentic-behavior/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bars inauthentic assets used to deceive about identity or origin
+  of an audience; the page does not name engagement pods or bought followers
+  [unverified for those]
+
+## S18220
+- title: About offline conversion imports
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2998031
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: from 15 June 2026 offline conversion import and enhanced
+  conversions for leads uploads move to the Data Manager API and are blocked
+  in the Google Ads API; enhanced conversions for web and leads one setting
+  since April 2026
+
+## S18221
+- title: Conversions API for Business Messaging
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/business-messaging
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads that click to WhatsApp expose a click ID (ctwa_clid) that must
+  be sent back with the event; dataset set up first; Meta does not help
+  deduplicate messaging events, so deduplicate before sending
+
+## S18222
+- title: Connect your CRM to Meta using Conversions API for CRM
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/571704773472628
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CRM sends lead stage data to Meta through a partner or directly;
+  Google Sheets also possible; lead ads in Leads Center sync
+
+## S18223
+- title: Performance Max best practices for lead generation
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13775965
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: use lead-specific goals such as Qualified Lead; reduce spam with
+  qualifying questions, reCAPTCHA and server-side validation
+
+## S18224
+- title: About Target ROAS bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268637
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Search and Shopping need at least 15 conversions in the past 30
+  days; Display 15 with values; App 10 a day or 300 in 30 days; Video Action
+  30 in 30 days; labels change from June 2026; budget-limited bidding change
+  from 17 August 2026; day spend up to 2 times average daily budget
+
+## S18225
+- title: Answering your top questions about Performance Max
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14587068
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign-level brand exclusions block branded queries including
+  misspellings and other scripts better than negative keywords; Performance
+  Max serves on Search too
+
+## S18226
+- title: About Quality Score for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167118
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Quality Score is a diagnostic tool and not an input in the ad
+  auction
+
+## S18227
+- title: About keyword matching options
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7478529
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: broader match types capture narrower ones; use Smart Bidding with
+  all match types, works best with broad match; identical phrase or broad
+  keyword shares priority with an identical Performance Max term
+
+## S18228
+- title: Lift Study (Marketing API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/guides/lift-studies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: randomised test and control groups of accounts; Conversion Lift
+  Measurement currently limited, contact the Meta representative for access
+
+## S18229
+- title: Time zone database, Asia/Dubai zone
+- publisher: IANA
+- url: https://data.iana.org/time-zones/tzdb/asia
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Asia/Dubai standard offset 4:00 from 1920, with no daylight-saving
+  rule lines
+
+## S18230
+- title: Dubai Shopping Festival 2027
+- publisher: Visit Dubai
+- url: https://www.visitdubai.com/en/dubai-shopping-festival-2027
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: festival from 4 December 2026 to 17 January 2027
+
+## S18231
+- title: Ramadan 2027 is likely to start on this date in the UAE
+- publisher: Time Out Dubai
+- url: https://www.timeoutdubai.com/news/when-is-ramadan-2027
+- published: 2026-12-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: expected start Monday 8 February 2027, ending around Monday 8
+  March; Eid Al Fitr holiday expected Wednesday 10 to Friday 12 March;
+  tentative until moon sighting; read with the TinyFish fetch tool
+
+## S18232
+- title: About Performance Max campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10724817
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one campaign serves across Search, YouTube, Display, Discover,
+  Gmail and Maps; exact-match Search keywords take priority; controls are
+  brand exclusions, negative keywords, search themes, channel prioritisation
+  tiers
+
+## S18233
+- title: Tips to improve your local ranking on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7091
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verify the business; complete and accurate information makes a
+  profile more likely to show in local results; category, hours, photos and
+  videos
+
+## S18234
+- title: About Optimization score
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9061546
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: score is an estimate of how well an account is set to perform, 0
+  to 100%; each recommendation shows its effect on the score; shown for active
+  Search, Display, Video Action, App, Performance Max, Demand Gen and Shopping
+  campaigns
+
+## S18235
+- title: BigQuery Data Transfer Service for Google Ads
+- publisher: Google Cloud documentation
+- url: https://cloud.google.com/bigquery/docs/google-ads-transfer
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reports from Google Ads API v26; refresh window 1 to 30 days,
+  default 7; most frequent schedule once every 24 hours; backfill within the
+  source retention; date-partitioned tables; manager-level transfer advised
+  over per-customer transfers; custom GAQL reports need segments.date to
+  backfill
+
+## S18236
+- title: [GA4] BigQuery Export
+- publisher: Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily export of raw unsampled events; standard properties up to 1
+  million events a day; streaming export; sandbox charges beyond limits
+
+## S18237
+- title: About attribution models and attribution settings
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2198119873776795
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: models standard, incremental, custom; standard settings
+  click-through 1-day or 7-day, view-through 1-day, engage-through 1-day;
+  results across ad sets with different models cannot be compared in the
+  Campaign Overview table
+
+## S18238
+- title: About conversion windows
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3123169
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default window 30 days; click-through window 1 to 30, 60 or 90
+  days for Search and Display; engaged-view and view-through 1 to 30 days; a
+  change applies to future conversions only; time lag report capped at the
+  window
+
+## S18239
+- title: About attribution models
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6259715
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first click, linear, time decay and position-based models no
+  longer supported; conversion actions upgraded to data-driven; last click
+  still supported; data-driven is the default; model comparison report
+
+## S18240
+- title: Best practices: Conversions API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: redundant pixel and server setup; identical event_name and an
+  event_id, or external_id with fbp, so events can be deduplicated
+
+## S18241
+- title: Conversions API overview
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api
+- published: 2026-09-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: page updated 28 September 2026; connects website, app, business
+  messaging and offline events from a server, platform, app or CRM; server
+  events process like pixel events
+
+## S18242
+- title: Advantage+ campaign experience for sales, app and leads
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/advantage-campaigns
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Advantage+ state needs Advantage+ audience, campaign budget and
+  placements; existing-customer budget percentage field not available for new
+  Advantage+ campaigns; old ASC API creation ends from v25.0

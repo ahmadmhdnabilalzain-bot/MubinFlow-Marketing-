@@ -1,6 +1,8 @@
 # Choosing automation or manual control, per platform
 
-Verified: 2026-12-14. Read when a client or vendor says "let the AI
+Verified: 2026-12-14 (vendor pages read today: [S18202], [S18224],
+[S18201], [S18213], [S18203]; Snapchat and LinkedIn lines stay
+[unverified]). Read when a client or vendor says "let the AI
 run it" or "turn automation off". The thresholds for switching on
 sit in [automation governance][gov] and the accept-or-constrain
 steps in [the playbook][acc]; bidding in [bidding](../l1/bidding.md) and
@@ -18,8 +20,11 @@ not a reason.
 
 ## Fit and misfit by platform
 
-- Google Search, 40 or more tracked results a month: Smart Bidding
-  fits (see bidding). Misfit: values not passed, or tracking in
+- Google Search, 40 or more tracked results a month [judgment]: Smart
+  Bidding fits (see bidding). Google judges a strategy over at least 30
+  conversions, 50 for Target ROAS [S18202], and Search Target ROAS asks
+  for 15 conversions in the past 30 days [S18224]. Misfit: values not passed,
+  or tracking in
   doubt. Manual with a CPC cap fits a new account or a regulated
   category where every query needs a human read.
 - Performance Max: fits a shop with a clean feed, values and
@@ -30,7 +35,9 @@ not a reason.
   a small audience (a niche B2B list) or a regulated claim that
   needs placement control.
 - TikTok and Snapchat auto-bid: fit a launch with enough budget
-  to pass learning; misfit under the learning budget (check with
+  to pass learning (TikTok: volatility falls after about 25 results or
+  7 days [S18213]; Meta: about 50 results in the week after an edit
+  [S18201]); misfit under the learning budget (check with
   the script `../../scripts/learning-feasibility.mjs`).
 - LinkedIn: auto-bid with cost cap fits when the audience is large
   enough; misfit under a small matched audience.

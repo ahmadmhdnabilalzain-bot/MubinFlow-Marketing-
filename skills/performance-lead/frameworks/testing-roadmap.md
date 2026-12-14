@@ -1,7 +1,9 @@
 # Prioritising a testing roadmap
 
-Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+Verified: 2026-12-14. The scoring and capacity rules are the agency's own
+judgment; the platform test mechanics were read on Meta's A/B testing
+page on 2026-12-14 [S18215], and the learning guides on [S18201] and
+[S18202].
 
 Use this each month to choose which tests run. Test design and
 statistics are in the [measurement pack](../../measurement/SKILL.md)
@@ -32,6 +34,18 @@ many cells and every cell stays unreadable. Put the test budget
 [allocation and pacing](allocation-and-pacing.md)) toward one or two
 large tests, not ten small ones.
 
+## Platform test mechanics, read 2026-12-14
+
+- Meta's A/B test splits the audience so that nobody sees both versions,
+  asks for the same budget in both, a hypothesis before the variable,
+  and advises against switching ad sets on and off by hand, which
+  overlaps audiences [S18215].
+- A Meta ad set exits learning after about 50 results in the week
+  after its last significant edit [S18201]; a Google strategy is judged
+  over at least 30 conversions, 50 for Target ROAS [S18202]. A test
+  that cannot reach these counts in its window is read on cost per
+  qualified result, not on the platform's status [judgment].
+
 ## Order of operations
 
 1. **Measurement fixes** (call tracking, WhatsApp events, offline
@@ -46,9 +60,9 @@ large tests, not ten small ones.
 
 Write, before the test begins: the single metric; the minimum
 detectable lift that would justify the work; the maximum duration;
-the stop-loss (the owner stops the test if cost per result worsens by more than
-40 per cent after the minimum spend) [judgment]; and the action for
-each outcome (roll out, iterate, abandon).
+the stop-loss (the performance lead stops the test if cost per
+result worsens by more than 40 per cent after the minimum spend)
+[judgment]; and the action for each outcome (roll out, iterate, abandon).
 
 ## Default test plan for a new account
 

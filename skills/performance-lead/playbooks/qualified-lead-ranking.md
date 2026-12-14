@@ -1,6 +1,8 @@
 # Playbook: rank channels on qualified lead cost
 
-Verified: 2026-12-11. **Trigger.** A month of leads with outcomes
+Verified: 2026-12-14 (vendor pages re-read: [S18220], [S18221],
+[S18222]; the ranking is the agency's own method). **Trigger.** A month of
+leads with outcomes
 exists, and someone ranks channels by form fills or cost per lead.
 **Inputs.** The lead log with source and stage, the spend by channel
 (`ad-report`), call and WhatsApp logs.
@@ -11,10 +13,19 @@ the form-fill ranking, with the shift explained, inside the
 ## What the method rests on
 
 Platforms can learn from outcomes you send back: offline conversion
-imports for Google [S6], and the Conversions API for messaging and for
-CRM for Meta [S11] [S12]. The method here is the same idea on a
+imports for Google, moved to the Data Manager API on 15 June 2026
+[S18220], and the Conversions API for messaging and for CRM for Meta
+[S18221][S18222]. The method here is the same idea on a
 spreadsheet: judge by what sales call qualified. Speed of reply moves
-the qualified rate [S14], so response minutes sit in the table.
+the qualified rate [S14] [unverified], so response minutes sit in the table.
+
+## Choosing
+
+- Under about ten qualified leads a channel: rank by range, not a point.
+- A channel that sends calls: count calls above a minimum length, set
+  with the client, before ranking.
+- Two sources for one person: the earliest source wins, the rest listed.
+- Stage coverage under 90 per cent: publish the rank as provisional.
 
 ## Steps
 

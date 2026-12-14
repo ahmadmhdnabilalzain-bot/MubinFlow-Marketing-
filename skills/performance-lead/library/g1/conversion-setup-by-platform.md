@@ -1,6 +1,8 @@
 # Conversion set-up by platform: events, server data, offline upload
 
-Verified: 2026-12-13. Read when you must decide what each ad platform
+Verified: 2026-12-14 (every vendor page below re-read today; LinkedIn lines
+stay [unverified]: the Microsoft Learn page did not open). Read when you
+must decide what each ad platform
 is told, by which route, and how to check it, or when a specialist's
 tracking plan needs signing. Account and tag installation steps are in
 the client-onboarding pack (`setup-google`, `setup-meta`,

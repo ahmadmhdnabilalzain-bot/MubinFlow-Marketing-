@@ -1,5 +1,7 @@
 # Playbook: sign off a specialist's plan
 
+Verified: 2026-12-14. A method file: no vendor setting governs it.
+
 **Trigger.** A specialist submits `seo-audit`, `keyword-map`,
 `seo-change-set`, `paid-media-plan`, `campaign-build`, `cro-audit`,
 `experiment-plan`, `landing-page-spec`, `lifecycle-map`,
@@ -51,6 +53,14 @@ with the reasons.
   a note on the pattern.
 - Review the craft only at the level that changes the decision; do
   not rewrite the specialist's work.
+
+## Choosing
+
+- Tracking unproven or numbers unreconciled: return.
+- A fixable gap that does not change the money: sign off with changes.
+- Clean on every must-pass line: sign off; a clean artifact needs no
+  invented edit.
+- A returned-twice pattern: the Managing Director, with the pattern.
 
 ## Quality gate
 

@@ -1,6 +1,7 @@
 # Playbook: find the queries paid should stop buying
 
-Verified: 2026-12-11. **Trigger.** A search report shows paid and
+Verified: 2026-12-14 (Google pages re-read: [S18226], [S18227]; Meta
+lift study page [S18228]). **Trigger.** A search report shows paid and
 organic on the same queries; or the paid bill rises while organic
 traffic holds.
 **Inputs.** The paid search-terms report, organic query data
@@ -11,10 +12,24 @@ the `optimisation-plan` ([programme](seo-paid-programme.md)).
 
 ## What the method rests on
 
-Quality Score is a diagnostic, not a KPI [S21], and keyword matching
-decides which queries a term buys [S33]; so the read is by query, with
+Quality Score is a diagnostic and not an auction input [S18226], and
+keyword matching decides which queries a term buys, broader types
+capturing the narrower ones [S18227]; so the read is by query, with
 money on each row. A lift or pause test is the proof that paid adds
-anything on a query organic already wins [S41].
+anything on a query organic already wins. Meta's API lift study is limited to
+accounts
+that ask their representative [S18228]; on Google, run a time-boxed
+pause with a rollback date.
+
+## Choosing
+
+- Paid and organic both in the top three, ad carries no extra offer:
+  pause test with a rollback date.
+- A competitor bids on the brand term: keep paid; read the share lost.
+- Organic position four or lower: paid is not overlap; leave it.
+- Matching widened by Smart Bidding on broad match: read the
+  search-terms report first, since broad match reaches queries the
+  keyword list never named [S18227].
 
 ## Steps
 

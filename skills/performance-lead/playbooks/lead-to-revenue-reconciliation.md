@@ -1,6 +1,7 @@
 # Playbook: reconcile leads to revenue with a CRM sheet
 
-Verified: 2026-12-10. **Trigger.** Monthly report, a platform that
+Verified: 2026-12-14 (time zone [S18229] and the VAT guidance [S19]
+re-read that day). **Trigger.** Monthly report, a platform that
 claims more leads than sales saw, a client who asks "which channel
 made money", or any forecast that must reach revenue.
 **Inputs.** Platform lead and conversion exports, the lead log or CRM
@@ -43,7 +44,7 @@ reports are read through the exports the platform gives
 1. **Fix the keys.** Phone number is the key; email second. Dedupe
    one person who called, messaged and filled a form
    ([UAE angle](../uae.md)). Done when no phone appears twice.
-2. **Fix time and money.** All dates in UAE time (UTC+4) [S20]; value
+2. **Fix time and money.** All dates in UAE time (UTC+4) [S18229]; value
    ex VAT [S19]; a platform account in another zone or currency gets
    the Rates and offsets sheet ([tools](../tools.md)).
 3. **Match platform to CRM** by click id, utm and call number. Count
@@ -61,6 +62,15 @@ reports are read through the exports the platform gives
    ([forecasting](../frameworks/forecasting-ranges.md)).
 8. **Write the finding** in business terms for the performance story
    ([performance story](performance-story.md)).
+
+## Choosing
+
+- Client has a CRM export: weekly join on phone number, deduplicated.
+- Client has a sheet only: the sheet is the ledger; name the owner who
+  updates it weekly.
+- Platform total above the ledger: report the ledger, with the platform
+  figure beside it and its attribution setting named.
+- Dates in two time zones: shift to UTC+4 before any join [S18229].
 
 ## Worked example: Tharwa Advisory, one month
 

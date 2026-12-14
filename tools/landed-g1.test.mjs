@@ -48,13 +48,13 @@ for (const [id, c] of Object.entries(PACKS)) {
     let tags = 0;
     for (const f of all) {
       const text = read(f);
-      assert.match(text, /^Verified: 2026-12-13/m, f);
+      assert.match(text, /^Verified: 2026-12-1[34]/m, f);
       for (const s of new Set(text.match(/\[S56\d\d\]/g) || [])) {
         tags += 1;
         const n = s.slice(1, -1);
         const block = (sources.split(`## ${n}\n`)[1] || '')
           .split('\n## ')[0];
-        assert.match(block, /retrieved: 2026-12-13/, `${f} ${n}`);
+        assert.match(block, /retrieved: 2026-12-1[34]/, `${f} ${n}`);
       }
     }
     assert.ok(tags >= 6, `${id} cites too few S56xx sources`);

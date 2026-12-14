@@ -1,8 +1,8 @@
 # Incrementality and holdouts in a plan
 
-Verified: 2026-12-10; vendor lift and MMM pages read 2026-12-14
-[S15708][S15709]. Meta's lift help page refused automated reads, so no
-Meta setting is claimed here: open it on the day.
+Verified: 2026-12-14. Vendor lift and MMM pages read that day
+[S15708][S15709][S18204]; Meta's Conversion Lift help page opened on the
+rendered read and its settings are below.
 
 Use when you sign a paid plan, and when a report claims a result that
 paid media "caused".
@@ -100,6 +100,16 @@ say the effect stays unknown and what that costs.
   incremental conversion value, iCPA (spend over incremental
   conversions) and iROAS (incremental value over spend) [S15708]. Geo
   study: iROAS, incremental conversions, value and cost [S15708].
+- Meta Conversion Lift: no extra cost, in Experiments or through the
+  Meta representative; as a guide the account needs a campaign from the
+  past year with USD 5,000 of spend and 500 conversions (1-day click,
+  7-day click or 1-day view), prorated beyond 90 days (a 180-day run
+  needs USD 10,000 and 1,000); self-serve also needs the Conversions
+  API with an event match quality above 5, or a supported low-funnel
+  source. Test and control are random groups; the test group is
+  everyone eligible to see the ads, seen or not (intent to treat), so
+  the lift is a conservative estimate [S18204]. Meta's API route to the
+  same study is limited: ask the representative [S18228].
 - Meridian is Google's open-source marketing mix model: channel ROI,
   response curves per channel, budget allocation; priors carry business
   knowledge in; control variables (such as query volume for brand

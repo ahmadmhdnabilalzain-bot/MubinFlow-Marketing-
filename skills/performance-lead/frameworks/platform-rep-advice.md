@@ -1,7 +1,8 @@
 # Weighing advice from platform representatives
 
-Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+Verified: 2026-12-14. The programme notes below were re-read on vendor
+pages on 2026-12-14 [S18209][S18210][S18211][S18212][S18214]; the
+weighing method is the agency's own judgment.
 
 Use this when a Google, Meta, TikTok, LinkedIn or marketplace
 representative, or an in-platform recommendation, proposes a change.
@@ -63,33 +64,39 @@ treat their advice as a hypothesis to test.
 
 ## Programmes offered to agencies: dated notes
 
-Refreshed 2026-12-10. Refresh each quarter; the next refresh is due
-2027-03-10. A note older than 100 days is read as a question to ask,
+Refreshed 2026-12-14. Refresh each quarter; the next refresh is due
+2027-03-14. A note older than 100 days is read as a question to ask,
 not a fact. Reps offer beta access, credits and partner status;
 the way to weigh any of them is below the notes.
 
 - **Google (Ads, AI Max, Performance Max):** Google documents AI Max
-  for Search campaigns on its help pages, and an earlier version
-  of the page labelled it beta and sent readers to a Google Ads
-  representative; the current label and availability are
-  `[unverified]` (https://support.google.com/google-ads/answer/15910366).
+  for Search campaigns only, not Display, Video or Shopping; the
+  page read on 2026-12-14 carries no beta label [S18209]. Earlier
+  versions did, so ask the rep which features of it are still
+  limited to selected accounts.
   Optimisation score is a score of account set-up, not a programme
-  [S25]. Credits or partner-status benefits: none confirmed on a page
-  we could open (https://partners.google.com/about) [unverified].
+  [S25]. The Partners page lists three tiers (Member, Partner,
+  Premier Partner), says the Partner badge needs performance, spend
+  and certifications, and says promotional offers give new clients
+  Google Ads credits [S18210]. Amounts are not on the page.
 - **Meta (Advantage+, creative tools):** Meta's own calls show the
   push to end-to-end automation and generative creative tools
-  [S26][S27]. Beta lists, credits and partner benefits sit behind the
+  [S26][S27][S18214] (Advantage+ run-rate over 75 billion USD, Q2 2026
+  call). Beta lists, credits and partner benefits sit behind the
   business help centre and a rep; none was confirmed on an open page
   [unverified]. Ask in writing which controls (placements, audience
   limits, creative edits) stay available under the offered setting.
-- **TikTok:** the new-advertiser incentive page, last updated November
+- **TikTok:** the new-advertiser incentive page, last updated June
   2026, says incentives are for new advertisers, are not guaranteed
-  and vary by region and availability; the UAE is among the regions
-  it lists [S28]. A separate rebate gives ad credits when a trial
+  and vary by region and availability; the UAE is among the regions it
+  lists for advertisers without a TikTok Shop; coupons are a ladder
+  (spend X, get Y) or a discount (a per cent off, up to a cap), redeemed
+  once per advertiser [S18211]. A separate rebate gives ad credits when a trial
   campaign misses its target results, using a formula on the
   shortfall and the lower of actual cost and the minimum spend; the
-  terms were updated December 2026 and allow TikTok to change or
-  cancel the offer at any time [S29]. Credits are not profit: the
+  terms, last updated October 2025, cancel eligibility if the campaign
+  is edited in the trial, pay credits within two weeks, and allow TikTok
+  to amend or cancel the offer [S18212]. Credits are not profit: the
   client still pays the media that earns them.
 - **Amazon Ads and noon:** credits, managed-service minimums and
   early-access programmes are described on the sellers' pages as

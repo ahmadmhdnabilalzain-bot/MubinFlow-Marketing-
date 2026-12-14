@@ -1,6 +1,7 @@
 # Delivery pacing for guaranteed and direct buys
 
-Verified: 2026-12-10. Use when a flight is sold by impressions, plays
+Verified: 2026-12-14 (MRC guideline and Ad Manager SupplyChain page read
+that day [S49][S50]). Use when a flight is sold by impressions, plays
 or days (a publisher takeover, a sponsorship, a fixed-rate banner,
 an app placement) and delivery is behind or ahead. Budget pacing for
 auction channels is in
@@ -51,12 +52,16 @@ Change one thing, log it, and read the next day's delivery.
   that is a gap for the next order
   ([contract checklist](../checklists/agency-vendor-contract.md)).
 - Viewable impressions follow the counter's own rule; the industry
-  standard counts an impression viewable when half the pixels are in
-  view for a set time, and the time differs for video [S49]. Write
+  standard counts a display impression viewable when half the pixels
+  are in view for one continuous second, and a video impression when
+  half the pixels are in view for two continuous seconds [S49] (read
+  from the MRC guideline on 2026-12-14). Write
   which rule the order uses.
 - Where an ad travels through resellers, ask the publisher for the
   seller lines that authorise them; a node not listed in the
-  publisher's file can be treated as unauthorised [S50].
+  publisher's file can be treated as unauthorised: the SupplyChain object
+  lists the sellers and resellers a
+  buyer can check against ads.txt and sellers.json [S50].
 - The person places and signs every order; you check the numbers.
 
 ## Advanced reads [judgment]

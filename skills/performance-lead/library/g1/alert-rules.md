@@ -1,6 +1,7 @@
 # Playbook: alert rules for spend and tracking, brief to hand-in
 
-Verified: 2026-12-13. Trigger: a campaign is about to launch or has
+Verified: 2026-12-14 (budget pages re-read today [S18208], [S18200]). Trigger:
+a campaign is about to launch or has
 launched without watch rules, a tracking break cost money, or the
 client's budget is large enough that a day's fault matters. Inputs:
 `paid-media-plan`, `campaign-build`, `budget-allocation`, the daily
@@ -17,12 +18,14 @@ Each rule has a starting threshold, when to depart, and the trap.
 
 1. PACE. Alert when a day's spend passes the platform's cap on the daily
    budget: Google may spend up to twice the average daily budget on a
-   day [S1]; Meta up to 75 per cent over, with a weekly cap of seven
-   times the daily budget [S2]. Warn at 1.5 times.
+   day [S18208]; Meta up to 75 per cent over (a 175 per cent day cap),
+   210 per cent with ad set budget sharing, and never above seven
+   times the daily budget in a Sunday-to-Saturday week [S18200]. Warn at 1.5
+   times.
    Depart: with a lifetime budget or a shared budget, pace against the
    whole, not the day. Trap: reading the cap as a fault; Google
    overdelivery is normal inside the monthly limit (30.4 times the
-   daily budget) [S1].
+   daily budget) [S18208].
 2. NO RESULTS. Alert when results are zero and the chance of zero, at
    the account's own recent rate per AED, is under 1 per cent
    [judgment]: the chance is `exp(-expected results)`. Expected 5: the

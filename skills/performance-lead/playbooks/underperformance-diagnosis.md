@@ -1,5 +1,10 @@
 # Playbook: diagnose underperformance
 
+Verified: 2026-12-14. Vendor page re-read: invalid traffic [S18216]; the
+layer order is the agency's own method [judgment]. The lead-response
+study [S14]: the article page opened but its body is behind a paywall,
+so the figure stays [unverified].
+
 **Trigger.** A channel is red against its floor, or blended
 efficiency or qualified leads miss target for two weekly reads.
 **Inputs.** The channel's reports, change log, tracking audit, lead
@@ -32,7 +37,7 @@ layer cannot be read while an earlier one is broken.
 2. **Traffic quality.** Read the search-terms or placement report for
    irrelevant terms; the geography and language mix; share of new
    against returning users; bounce and engagement by source; invalid
-   clicks credited by Google [S10]. Done when you can state the share
+   clicks credited by Google [S18216]. Done when you can state the share
    of spend on queries or audiences that cannot buy.
 3. **Creative.** Check click-through rate and frequency trend, the
    number of live angles, the fatigue signs
@@ -65,6 +70,17 @@ layer cannot be read while an earlier one is broken.
 - Two layers failing: fix the earlier one, re-read after one
   conversion cycle.
 
+## Choosing
+
+- Red in one channel only: layers 1 and 2 first (tracking, traffic).
+- Red in every channel at once: tracking, offer, landing page and sales
+  follow-up are shared faults; do not rewrite creative.
+- A platform status of learning or limited: read the status before
+  the layers, since an edit within the week resets it
+  ([learning phase, Meta][S18201]; [Google statuses][S18203]).
+- Under about 15 outcomes a month: diagnose with the lead sheet, not
+  with rates.
+
 ## Worked example: Sahaab Skin Clinic
 
 Tracking counts page views only, so reported "conversions" are
@@ -80,6 +96,9 @@ Nothing else is judged until two weeks of clean data exist.
 - Blaming the market for an offer problem.
 - Skipping layer 6 because sales belong to the client; it is still
   yours to report ([performance story](performance-story.md)).
+
+- Judging an ad set in learning on a day's cost per result; Meta says
+  results are less stable and cost usually higher there [S18201].
 
 ## Effort
 

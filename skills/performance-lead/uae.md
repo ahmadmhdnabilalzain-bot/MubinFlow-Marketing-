@@ -1,6 +1,9 @@
 # The UAE angle for the Performance Lead
 
-Verified: 2026-12-10. General facts on people, calendar and language
+Verified: 2026-12-14 (read today: [S18221], [S18223], [S18216], [S18229],
+[S18230], [S18231]; the 5 per cent VAT line re-read in the guidance PDF [S19];
+the regulator's name is
+settled by the compliance pack). General facts on people, calendar and language
 are in the [UAE market pack](../uae-market/SKILL.md); platform ad rules
 are in the [compliance pack](../compliance/SKILL.md). This file holds
 the consequences for judging, allocating and deciding.
@@ -16,9 +19,10 @@ bidder of the real signal.
    walk-ins or direct messages.
 2. For ads that click to WhatsApp, Meta provides a click identifier;
    store it with the conversation and send outcomes back through the
-   Conversions API for messaging [S11].
+   Conversions API for messaging [S18221].
 3. Deduplicate by phone number: one person may call, message and fill
-   a form. Meta does not deduplicate messaging events for you [S11].
+   a form. Meta does not help deduplicate messaging events, and says to
+   deduplicate before sending [S18221].
 4. Report cost per qualified lead across all four channels together
    ([lead quality loop](playbooks/lead-quality-loop.md)).
 5. Sector rules and data-protection law limit what customer data may
@@ -28,8 +32,8 @@ bidder of the real signal.
 
 Form-fill and call spam is common on service and finance terms
 [judgment]: competitors, job seekers and bots. Controls: qualifying questions,
-reCAPTCHA and phone verification [S9]; invalid click monitoring and
-credits [S10]; marking spam in the lead log and excluding it from
+reCAPTCHA and phone verification [S18223]; invalid click monitoring and
+credits [S18216]; marking spam in the lead log and excluding it from
 uploads. Watch the spam rate weekly; above 10 per cent is a
 tracking and targeting problem, not a creative one [judgment].
 
@@ -52,9 +56,11 @@ tracking and targeting problem, not a creative one [judgment].
 ## Cost swings around Ramadan and the big sales
 
 Ramadan 2027 is forecast to start about Mon 8 February and Eid
-al-Fitr on Tue 9 or Wed 10 March, estimates until announced [S18]
+al-Fitr on Tue 9 or Wed 10 March, estimates until announced [S18231]; the Eid
+al-Fitr holiday is
+expected from Wed 10 to Fri 12 March
 (the UAE market pack's moving calendar holds them); the Dubai
-Shopping Festival runs 4 December 2026 to 17 January 2027 [S17].
+Shopping Festival runs 4 December 2026 to 17 January 2027 [S18230].
 White Friday and year-end sales spike auction cost. Use
 [seasonality](frameworks/seasonality-auction.md) and the
 [peak-season plan](playbooks/peak-season-plan.md): adjust targets by
@@ -84,7 +90,7 @@ returns, so:
 - Check whether the client's prices include VAT: UAE standard rate is
   5 per cent [S19]. State the basis in every `budget-allocation`.
 - The UAE is on Gulf Standard Time, UTC+4, with no daylight saving
-  [S20]. Set the account time zone to it and check that analytics,
+  [S18229]. Set the account time zone to it and check that analytics,
   the CRM and call tracking agree; a mismatch moves conversions
   across the day boundary and breaks daily pacing.
 - If an ad account was created with the wrong currency or time zone
@@ -118,6 +124,18 @@ returns, so:
   one is misleading under the consumer protection law and its
   regulation [S47]. Rules for offer wording are in the compliance
   pack.
+
+## Choosing
+
+- Calls and WhatsApp carry the sales: count them before judging any
+  platform number.
+- A client with two languages: separate campaigns only when keywords,
+  offers or pages differ.
+- A peak date not yet announced: plan on the range and mark it an
+  estimate until the announcement.
+- Cash on delivery above a fifth of orders: report delivered revenue.
+- A wrong currency or time zone that cannot change: the dated-rate
+  method above, not a guess.
 
 ## Reading the breakdowns for the UAE
 
