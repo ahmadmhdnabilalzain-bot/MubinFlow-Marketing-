@@ -5825,3 +5825,197 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile
+## S34000
+- title: Shopify API limits
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Leaky bucket; array input max 250; pagination cap 25,000; 500,000
+  variants then 10,000 new variants a day; Storefront Customer Account figures
+## S34001
+- title: GraphQL Admin API rate limits
+- publisher: Shopify
+- url: https://shopify.dev/docs/apps/build/apis/graphql-admin/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Points per second and bucket by plan; single query max 1,000; field
+  cost table
+## S34002
+- title: REST Admin API rate limits
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/admin-rest/usage/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Legacy since 2024-10-01; 2, 4, 20, 40 requests/s; bucket 40 or 400;
+  page offset over 100,000 returns 429
+## S34003
+- title: Storefront API
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/storefront
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: No fixed limit for buyer traffic; checkout creation throttled;
+  tokenless complexity 1,000; 100 tokens per shop
+## S34004
+- title: Bulk operations (GraphQL Admin)
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/bulk-operations/queries
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Five concurrent bulk queries per shop from 2026-01, one before;
+  10-day run limit; re-enable after 31 days idle
+## S34005
+- title: Store API rate limiting
+- publisher: WooCommerce
+- url: https://github.com/woocommerce/woocommerce/blob/trunk/docs/apis/store-api/rate-limiting.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Off by default; 25 requests per 10 s; checkout option 3 per 60 s;
+  POST only
+## S34006
+- title: Action Scheduler performance
+- publisher: Action Scheduler (WooCommerce)
+- url: https://raw.githubusercontent.com/woocommerce/action-scheduler/trunk/docs/perf.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Defaults: 30 s per request, batch of 25, one concurrent batch;
+  failed actions kept three months from 4.0.0
+## S34007
+- title: Webflow rate limits
+- publisher: Webflow
+- url: https://developers.webflow.com/data/reference/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 60 and 120 requests a minute by site plan; one publish a minute;
+  headers
+## S34008
+- title: Webflow pricing and plan comparison
+- publisher: Webflow
+- url: https://webflow.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Starter, Basic, Premium site plans; Team column caps; Localize
+  Essential and Advanced tiers
+## S34009
+- title: Framer pricing
+- publisher: Framer
+- url: https://www.framer.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pages, collections, items, automations, locales, add-on packs and
+  ceilings; Advanced Hosting limits
+## S34010
+- title: KHR_texture_basisu
+- publisher: Khronos Group
+- url: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_texture_basisu/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ETC1S and UASTC in KTX2; width and height multiples of 4; full mip
+  pyramid; required without fallback
+## S34011
+- title: EXT_meshopt_compression
+- publisher: Khronos Group
+- url: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_meshopt_compression/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ratified; modes and filters 0 to 3
+## S34012
+- title: KHR_meshopt_compression
+- publisher: Khronos Group
+- url: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_meshopt_compression/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Release Candidate; adds colour filter 4 and bitstream version 1;
+  exclusion with EXT
+## S34013
+- title: KHR_draco_mesh_compression
+- publisher: Khronos Group
+- url: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_draco_mesh_compression/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ratified; TRIANGLES or TRIANGLE_STRIP only; fallback and required
+  rules
+## S34014
+- title: KHR_mesh_quantization
+- publisher: Khronos Group
+- url: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Khronos/KHR_mesh_quantization/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ratified; extra integer attribute types
+## S34015
+- title: EXT_texture_webp
+- publisher: Khronos Group
+- url: https://github.com/KhronosGroup/glTF/blob/main/extensions/2.0/Vendor/EXT_texture_webp/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ratified; WebP as glTF image format with optional fallback
+## S34016
+- title: KTX Artist Guide
+- publisher: Khronos Group
+- url: https://raw.githubusercontent.com/KhronosGroup/3D-Formats-Guidelines/main/KTXArtistGuide.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ETC1S for colour, UASTC for normal and packed maps; linear
+  assignment for data maps
+## S34017
+- title: Blender glTF exporter documentation
+- publisher: Khronos glTF-Blender-IO
+- url: https://raw.githubusercontent.com/KhronosGroup/glTF-Blender-IO/main/docs/blender_docs/scene_gltf2.rst
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Images option PNG, JPEG, WebP, None; compressed-images options;
+  Draco and Meshopt export options; extension lists
+## S34018
+- title: Basis Universal README
+- publisher: Binomial LLC
+- url: https://raw.githubusercontent.com/BinomialLLC/basis_universal/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Codec list: ETC1S, UASTC LDR 4x4, UASTC HDR, ASTC HDR 6x6, XUASTC
+  LDR 4x4 to 12x12; v2.5
+## S34019
+- title: npm registry: three, meshoptimizer, draco3d, @gltf-transform/cli,
+  ktx2-encoder
+- publisher: npm
+- url: https://registry.npmjs.org/three/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Latest versions on 2026-12-14: three 0.187.0, meshoptimizer 1.3.0,
+  draco3d 1.5.9, glTF Transform CLI 4.5.1, ktx2-encoder 0.6.0
+## S34020
+- title: three.js GLTFLoader source, package 0.187.0
+- publisher: three.js
+- url: https://registry.npmjs.org/three/-/three-0.187.0.tgz
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GLTFLoader handles both EXT_ and KHR_meshopt_compression
+## S34021
+- title: EXT_mesh_gpu_instancing and KHR_gaussian_splatting
+- publisher: Khronos Group
+- url: https://github.com/KhronosGroup/glTF/blob/main/extensions/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Both listed as Complete, Ratified

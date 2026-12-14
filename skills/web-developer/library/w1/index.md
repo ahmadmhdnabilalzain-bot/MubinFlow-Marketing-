@@ -36,6 +36,9 @@ In the code listings the lines that set `window.__report` and
    effects worth buying, adaptive resolution, instancing, LOD.
 7. [Camera, scroll and picking](3d-camera-and-picking.md):
    scroll rail, selective rendering, BVH picking, framing.
+8. [Codecs and texture modes 2026](3d-compression-2026.md): extension
+   status, meshopt EXT or KHR, Draco rules, Basis modes, exporter
+   image options, versions.
 
 ## Playbooks (brief to launch, quality gate, worked example)
 

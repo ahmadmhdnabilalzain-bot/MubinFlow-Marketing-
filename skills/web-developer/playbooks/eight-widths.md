@@ -69,7 +69,24 @@ The eight are where you look, not where you switch.
    breaks 1024. Use fluid sizes (`clamp()`), container queries and
    logical properties before adding a breakpoint. Done when a full
    second set exists after the last change.
-7. **Hand the pictures on.** The quality reviewer judges these
+7. **Test each rule per row and per breakpoint, and read the code
+   order, not the prose.** A spec or style note often says "three
+   columns from 1024, two from 768, one below". Turn each row into
+   its own check: the width, the computed value (read in the
+   browser, not assumed) and the picture. Then read the stylesheet
+   top to bottom: with equal weight the later rule wins, whatever
+   order the prose lists them. Order `min-width` queries smallest
+   first and `max-width` queries largest first, and keep one kind
+   in a file. Done when every row of every rule table has a computed
+   value at its width and at the width just either side of it.
+   - Worked case: the note lists 1024 (three columns) before 768
+     (two columns), and the code copies that order with both as
+     `min-width`. At 1280 the 768 rule comes later and wins: two
+     columns, though the note says three. The 1280 picture showed
+     it; the computed `grid-template-columns` confirmed it; moving
+     the 768 block above the 1024 block fixed it, and all eight
+     were rendered again. [judgment]
+8. **Hand the pictures on.** The quality reviewer judges these
    pictures in a fresh context, never the maker's notes on them.
 
 ## Decision points
