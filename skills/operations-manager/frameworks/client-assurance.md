@@ -55,7 +55,9 @@ other numbers [judgment]:
    [business continuity](business-continuity.md). A bank or insurer
    client also asks about its policy review: see the compliance
    pack's [bank and insurer clients](
-   ../../compliance/central-bank-outsourcing-and-op-risk.md).
+   ../../compliance/central-bank-outsourcing-and-op-risk.md); the board
+   review interval is in [exact clauses](
+   ../../compliance/central-bank-exact-clauses.md), section 1.
 10. **AI use:** which agents see client data, whether providers train
     on it, human release of anything public. Source:
     [AI agent operations](ai-agent-operations.md).

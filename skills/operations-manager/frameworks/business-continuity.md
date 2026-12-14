@@ -10,7 +10,8 @@ before a material system change) are in the compliance pack's
 [bank and insurer clients](
 ../../compliance/central-bank-outsourcing-and-op-risk.md), sections
 "Operational Risk Management Regulation" and "Outsourcing Regulation
-for Banks".
+for Banks". Exact clauses (review interval, change steps):
+[exact clauses](../../compliance/central-bank-exact-clauses.md).
 
 ## Terms
 

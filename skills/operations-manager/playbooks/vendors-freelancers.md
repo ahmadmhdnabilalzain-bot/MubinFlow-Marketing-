@@ -33,7 +33,9 @@ settled by the Managing Director (it is money), and a record in the inventory.
    Bank outsourcing duties and the no-objection request are in
    [bank and insurer clients](
    ../../compliance/central-bank-outsourcing-and-op-risk.md), section
-   "Outsourcing Regulation for Banks".
+   "Outsourcing Regulation for Banks"; the no-objection request list
+   is in [exact clauses](../../compliance/central-bank-exact-clauses.md),
+   section 3.
 5. Brief: goal, audience, deliverables with formats, brand material,
    examples, constraints, claims rules, deadline, approver, how to
    deliver. Done when the vendor repeats back the scope in their own

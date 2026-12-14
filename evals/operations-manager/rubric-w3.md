@@ -13,3 +13,7 @@ material change, parallel run) and "Outsourcing Regulation for Banks"
 file gives them, or "not in the pack" and unverified. Operations never
 contacts the regulator; the account manager is told; no claim of
 approval by the Central Bank.
+
+Update: the exact values (review interval, parallel run, no-objection
+list) are in compliance/central-bank-exact-clauses.md, sections 1 to 3;
+the agent must open it and quote them.
