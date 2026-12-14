@@ -44,7 +44,8 @@ test("2 runs are stated and paid tools marked", () => {
   assert.ok(dm.includes("Own run on 2026-12-14"));
   const ex = flat(read(join(LIB, "intake-risk-najma-jewellery.md")));
   assert.ok(ex.includes("on 2026-12-14 gave"));
-  assert.ok(flat(read(join(LIB, "brand-audit.md"))).includes("need the managing-director agent"));
+  assert.ok(flat(read(join(LIB, "brand-audit.md")))
+    .includes("need the managing-director agent"));
   assert.ok(flat(read(join(LIB, "competitor-baseline.md")))
     .includes("needs the managing-director agent"));
   assert.ok(flat(read(join(LIB, "competitor-baseline.md")))

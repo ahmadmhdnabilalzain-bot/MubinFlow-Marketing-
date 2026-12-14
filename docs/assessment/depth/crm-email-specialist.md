@@ -9,91 +9,81 @@ The files marked "deepened" were read in full and re-scored.
 
 Totals: 1 at 0, 33 at 1, 50 at 2, 2 at 3.
 
-- frameworks/b2b-long-cycle-nurture.md
-  score 1: no Choosing section, no dated vendor read, few cited sources, short
+- 1>2 frameworks/b2b-long-cycle-nurture.md - no fresh vendor read; Choosing and
+  traps added
 - frameworks/chatbots-ai-replies.md
   score 2: no Choosing section
 - frameworks/conversions-to-ad-platforms.md
   score 2: settings and methods spot-checked only
-- frameworks/crm-data-model.md
-  score 1: no Choosing section, no dated vendor read, few cited sources, short
+- 1>2 frameworks/crm-data-model.md - Zoho and Salesforce dedup rules unread
 - frameworks/crm-platforms-uae.md
   score 2: no Choosing section
 - frameworks/dm-platform-limits.md
   score 2: no Choosing section
-- frameworks/dmarc-reports.md
-  score 1: no Choosing section, no traps or failure modes, no dated vendor
-    read
+- 1>2 frameworks/dmarc-reports.md - RFC tag text read from Google page only
 - frameworks/dynamic-content.md
   score 2: was 1 (read); deepened. Missing: HubSpot and Braze default-value
     syntax unread
 - frameworks/email-design.md
   score 2: no Choosing section
-- frameworks/engagement-merges-and-rule-checks.md
-  score 1: no Choosing section, no traps or failure modes, few cited sources
-- frameworks/flow-timing.md
-  score 1: no Choosing section, no dated vendor read, few cited sources, short
+- 1>2 frameworks/engagement-merges-and-rule-checks.md - no fresh vendor read;
+  Choosing and traps added
+- 1>2 frameworks/flow-timing.md - platform delay settings stated neutrally, not
+  read
 - frameworks/frequency-sunset.md
   score 2: was 1 (read); deepened. Missing: Braze and HubSpot caps unread;
     no UAE cap benchmark
 - frameworks/health-reminders-recycled-numbers.md
   score 2: no Choosing section, no traps or failure modes
-- frameworks/lead-source-taxonomy.md
-  score 1: no Choosing section, no dated vendor read, few cited sources, short
+- 1>2 frameworks/lead-source-taxonomy.md - no fresh vendor read; Choosing and
+  traps added
 - frameworks/lifecycle-models.md
   score 2: no dated vendor read, few cited sources, short
 - frameworks/list-growth-optin.md
   score 2: was 1 (read); deepened. Missing: Mailchimp and HubSpot opt-in
     settings unread
-- frameworks/message-queue-and-stale-rules.md
-  score 1: no Choosing section, few cited sources
+- 1>2 frameworks/message-queue-and-stale-rules.md - no fresh vendor read;
+  Choosing and traps added
 - frameworks/metrics-after-mpp.md
   score 2: was 1 (read); deepened. Missing: HubSpot, Mailchimp fields unread
 - frameworks/platform-braze-moengage.md
   score 2: no Choosing section
 - frameworks/platform-klaviyo-mailchimp.md
   score 2: no Choosing section
-- frameworks/privacy-duties.md
-  score 1: no Choosing section, short
+- 1>2 frameworks/privacy-duties.md - no fresh vendor read; Choosing and traps
+  added
 - frameworks/refused-practices.md
   score 2: no Choosing section
-- frameworks/sales-marketing-sla.md
-  score 0: no Choosing section, no dated vendor read, few cited sources, short
-- frameworks/stop-rules.md
-  score 1: no Choosing section, no traps or failure modes, no dated vendor
-    read,
-- frameworks/subject-lines.md
-  score 1: no Choosing section, no dated vendor read
+- 0>2 frameworks/sales-marketing-sla.md - Salesforce and Zoho rotation settings
+  unread
+- 1>2 frameworks/stop-rules.md - Yahoo and Microsoft complaint lines unread
+- 1>2 frameworks/subject-lines.md - no fresh vendor read
 - frameworks/testing-small-lists.md
   score 2: was 1 (read); deepened. Missing: HubSpot and Mailchimp test
     thresholds unread
-- frameworks/volume-ramp.md
-  score 1: no Choosing section, no traps or failure modes, no dated vendor
-    read
+- 1>2 frameworks/volume-ramp.md - Microsoft and Yahoo sender rules unread
 - frameworks/whatsapp-cost-model.md
   score 2: no Choosing section
 - library/e3/arabic-merge-fields.md
   score 3: settings and methods spot-checked only
 - library/e3/chatbot-voice-callback.md
   score 3: settings and methods spot-checked only
-- library/e3/choosing-channel-and-flows.md
-  score 1: no traps or failure modes, few cited sources
+- 1>2 library/e3/choosing-channel-and-flows.md - no fresh vendor read; Choosing
+  and traps added
 - library/e3/crm-calendar-uae.md
   score 2: no traps or failure modes
 - library/e3/language-preference.md
   score 2: few cited sources
-- library/e3/uae-benchmarks.md
-  score 1: no traps or failure modes, few cited sources
-- library/e3/uae-content-rules-playbook.md
-  score 1: no Choosing section, no traps or failure modes, few cited sources
+- 1>2 library/e3/uae-benchmarks.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 library/e3/uae-content-rules-playbook.md - no fresh vendor read; Choosing
+  and traps added
 - library/g6/accessible-email.md
   score 2: settings and methods spot-checked only
-- library/g6/build-and-test-an-email.md
-  score 1: no Choosing section, no traps or failure modes, few cited sources,
-    short
-- library/g6/build-najd-dates-eid-email.md
-  score 1: no Choosing section, no traps or failure modes, few cited sources,
-    short
+- 1>2 library/g6/build-and-test-an-email.md - no fresh vendor read; Choosing and
+  traps added
+- 1>2 library/g6/build-najd-dates-eid-email.md - no fresh vendor read; Choosing
+  and traps added
 - library/g6/bulk-sender-thresholds.md
   score 2: settings and methods spot-checked only
 - library/g6/email-attribution.md
@@ -132,60 +122,56 @@ Totals: 1 at 0, 33 at 1, 50 at 2, 2 at 3.
   score 2: short
 - library/g6/whatsapp-template-api.md
   score 2: few cited sources
-- library/g6/wire-a-crm-flow.md
-  score 1: no Choosing section, no traps or failure modes, few cited sources,
-    short
-- library/g6/wire-baraka-studio-leads.md
-  score 1: no Choosing section, no traps or failure modes, few cited sources,
-    short
+- 1>2 library/g6/wire-a-crm-flow.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 library/g6/wire-baraka-studio-leads.md - no fresh vendor read; Choosing
+  and traps added
 - library/g6/zoho-reference.md
   score 2: settings and methods spot-checked only
-- playbooks/assess-from-outside.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
+- 1>2 playbooks/assess-from-outside.md - no fresh vendor read; Choosing and
+  traps added
 - playbooks/consent-and-preferences.md
   score 2: no Choosing section
 - playbooks/core-flows.md
   score 2: no Choosing section
-- playbooks/crm-setup-clean.md
-  score 1: no Choosing section, short
+- 1>2 playbooks/crm-setup-clean.md - no fresh vendor read; Choosing and traps
+  added
 - playbooks/deliverability.md
   score 2: no Choosing section
 - playbooks/dm-funnels.md
   score 2: no Choosing section
-- playbooks/email-campaign.md
-  score 1: no Choosing section, few cited sources
+- 1>2 playbooks/email-campaign.md - no fresh vendor read; Choosing and traps
+  added
 - playbooks/incident-misend-deliverability.md
   score 2: no Choosing section
-- playbooks/launch-send.md
-  score 1: no Choosing section, few cited sources
-- playbooks/lead-nurture-renewal.md
-  score 1: no Choosing section, few cited sources
+- 1>2 playbooks/launch-send.md - no fresh vendor read; Choosing and traps added
+- 1>2 playbooks/lead-nurture-renewal.md - no fresh vendor read; Choosing and
+  traps added
 - playbooks/lead-scoring-routing.md
   score 2: no Choosing section
-- playbooks/lifecycle-map.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- playbooks/lifecycle-report.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- playbooks/mentoring-governance.md
-  score 1: no Choosing section, few cited sources
-- playbooks/platform-build-handoff.md
-  score 1: no Choosing section, few cited sources
-- playbooks/platform-migration.md
-  score 1: no Choosing section, few cited sources
+- 1>2 playbooks/lifecycle-map.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 playbooks/lifecycle-report.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 playbooks/mentoring-governance.md - no fresh vendor read; Choosing and
+  traps added
+- 1>2 playbooks/platform-build-handoff.md - no fresh vendor read; Choosing and
+  traps added
+- 1>2 playbooks/platform-migration.md - no fresh vendor read; Choosing and traps
+  added
 - playbooks/reporting-optimisation.md
   score 2: no Choosing section
-- playbooks/retention-loyalty.md
-  score 1: no Choosing section, few cited sources
-- playbooks/segmentation-personalisation.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- playbooks/send-log-reconciliation.md
-  score 1: no Choosing section, few cited sources
-- playbooks/small-business-budget.md
-  score 1: no Choosing section, few cited sources
+- 1>2 playbooks/retention-loyalty.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 playbooks/segmentation-personalisation.md - no fresh vendor read; Choosing
+  and traps added
+- 1>2 playbooks/send-log-reconciliation.md - no fresh vendor read; Choosing and
+  traps added
+- 1>2 playbooks/small-business-budget.md - no fresh vendor read; Choosing and
+  traps added
 - playbooks/sms-marketing.md
   score 2: no Choosing section
-- playbooks/upgrade-flow.md
-  score 1: no Choosing section, few cited sources
+- 1>2 playbooks/upgrade-flow.md - no fresh vendor read; Choosing and traps added
 - playbooks/whatsapp-marketing.md
   score 2: no Choosing section
 - tools.md
