@@ -84,7 +84,8 @@ through the secure form, what only the client does, how to test.
   with the "Connect with customers through WhatsApp" use case, link
   or create a messaging account, then generate a temporary access
   token on the API Setup page to send a first test message; a
-  permanent system-user token comes after. [S18916] Client gives the account and phone
+  production token is a separate step this page does not cover.
+  [S18916] Client gives the account and phone
   number IDs, a system-user token and the app secret. Client only:
   business verification, number, display name approval, paying Meta.
   Consented contacts only, approved templates only, marketing only
@@ -141,7 +142,7 @@ invites editors; publishing triggers a rebuild by webhook. [judgment]
 ## Choosing
 
 - Telr: fits a UAE-licensed merchant who can pass its document and
-  website review; plan two to three weeks of client-side paperwork.
+  website review; the client's paperwork sets the date. [judgment]
   Misfit: a site whose terms, refund policy or contact block are not
   yet written (the review checks them).
 - Tabby or Tamara: fits a basket where instalments lift conversion;
