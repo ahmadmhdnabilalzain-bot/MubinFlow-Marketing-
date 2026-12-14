@@ -1402,3 +1402,62 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: chart choice by question, share charts, small-screen fit,
   complexity ladder for readers
+
+## S12420
+- title: Data retention (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2 or 14 months for user-level and key events; 2 months for age,
+  gender, interests
+
+## S12421
+- title: Sessions (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/9191807
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 30-minute timeout default, adjustable; session id is a timestamp;
+  engaged-session timer
+
+## S12422
+- title: DebugView (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/7201382
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: debug_mode parameter, real-time event view for one device or all
+
+## S12423
+- title: Referral exclusions (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/10327750
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ignore_referrer, returning users still attributed, self-referral
+  handling
+
+## S12424
+- title: Filter out internal traffic (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/10104470
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: traffic_type rule, 10 data filters, filter effect is permanent,
+  web only
+
+## S12425
+- title: Cross-domain measurement (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/10071811
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: _gl linker parameter, same tag id across domains, subdomain self-
+  referrals

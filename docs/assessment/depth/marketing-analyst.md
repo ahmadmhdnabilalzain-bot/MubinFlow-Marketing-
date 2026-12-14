@@ -159,4 +159,7 @@ deepened. Examples, checklists and templates are not scored.
 - frameworks/chart-choice.md: 0 to 2
   left: tool-specific chart settings
 
+- playbooks/tracking-audit.md: 1 to 2
+  left: no BigQuery or Tag Manager settings read
+
 Still 0 or 1 after this pass: every other file marked 0 or 1 above.

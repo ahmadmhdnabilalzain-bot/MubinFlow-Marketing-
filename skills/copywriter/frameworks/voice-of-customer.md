@@ -88,3 +88,50 @@ reviewer wrote.
   Manager.
 - **Privacy**: never put names, numbers or order details from chats
   into copy or examples.
+
+## Method in depth: coding customer words (read 2026-12-14)
+The rule above (a phrase seen three times is a theme) is the start of
+thematic analysis, a systematic way to turn many raw snippets into
+themes by tagging each with a code [S12418]. The Nielsen Norman Group
+describes it for research interviews; the steps carry over to reviews,
+chats and calls.
+1. **Code twice.** A descriptive code says what the snippet is about
+   ("delivery window"). An interpretive code says what it means
+   ("fear of wasted day") [S12418]. Copy angles come from the second.
+2. **Theme means several sources.** A theme appears across participants
+   or sources, not three times in one thread [S12418]. Count sources,
+   not lines: three mentions by one reviewer is one source.
+3. **Keep the code list short.** Software gives thorough but many codes
+   that must be condensed [S12418]; for a copy brief, merge to 8 to 12
+   codes `[judgment]`.
+4. **Choose the tool by the data.** Spreadsheet with a code column for
+   30 to 100 snippets; a board (affinity grouping) for a team in a
+   workshop; dedicated software only for large, repeated studies and
+   when the owner approves the cost [S12418].
+5. **Write the record.** For each theme: codes, sources, three verbatim
+   phrases, language, and one contradiction. Contradicting data is kept
+   and explained, not dropped [S12418].
+6. **Arabic and English separately.** Code each language in its own
+   column first; merge themes after. A phrase in Gulf Arabic and a
+   formal Arabic phrase for the same worry are one theme with two
+   wordings.
+
+## Traps
+- Quoting only memorable reviews and missing the rest of the set.
+- A "theme" that restates the brief's adjective.
+- Coding after you have chosen the angle.
+- Merging contradictions into an average.
+
+## Choosing
+- Review mining: fits a client with 50 or more reviews; does not fit a
+  new business (use interviews or chat logs).
+- Switch interviews: fits a considered purchase and a team with access
+  to recent buyers; do not fit an impulse buy with no one to call.
+- Chat and call logs: fit service businesses; do not fit retail without
+  chat.
+- Affinity grouping: fits a quick team session; journaling fits a
+  single writer who must show how themes were reached.
+Choose by what data the client holds today and the cost of a wrong
+angle.
+
+Sources: [S12418].

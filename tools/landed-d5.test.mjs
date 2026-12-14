@@ -9,6 +9,7 @@ const DEEPENED = {
     'playbooks/experiment-analysis.md',
     'frameworks/cohort-ltv-funnel.md',
     'frameworks/chart-choice.md',
+    'playbooks/tracking-audit.md',
   ],
   copywriter: [
     'playbooks/landing-page-copy.md',
@@ -16,6 +17,7 @@ const DEEPENED = {
     'playbooks/paid-ad-copy.md',
     'playbooks/email-and-whatsapp.md',
     'playbooks/social-captions.md',
+    'frameworks/voice-of-customer.md',
   ],
 };
 
