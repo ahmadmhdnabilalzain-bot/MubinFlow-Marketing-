@@ -158,9 +158,8 @@ if(e.isIntersecting)document.body.style.background=e.target.dataset.bg}),
 - Phone cost: stroke-dashoffset on one path; pathLength=1 avoids measuring.
   [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
-- Support: scroll() and view() timelines are Baseline 2026: Chrome 115,
-  Firefox 159, Safari 26 [S17806][S17807]. Guard with @supports; older
-  phones get the final state (see vendor-reads.md).
+- Support: scroll() and view() timelines are Baseline 2026 (Chrome 115,
+  Firefox 159, Safari 26) [S17806][S17807]; guard with @supports.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 

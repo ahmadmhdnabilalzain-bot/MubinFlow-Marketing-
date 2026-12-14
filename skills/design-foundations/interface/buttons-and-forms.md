@@ -6,7 +6,9 @@ their states on a site or app.
 Map: buttons from "Buttons"; inputs from "Inputs"; choice controls from
 "Choice"; states from "States"; code from "Build".
 
-Verified: 2026-12-14
+Verified: 2026-12-14. Read today: GOV.UK button names ("Confirm and send",
+"Accept and send") [S52] and text input [S54]; NN/g response limits 0.1, 1 and
+10 s [S44]; WCAG non-text contrast 3:1 [S8].
 
 ## Buttons
 

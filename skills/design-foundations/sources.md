@@ -72,7 +72,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: W3C WAI
 - url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 3:1 for controls, states and graphics
 
@@ -81,7 +81,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: W3C WAI
 - url: https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: focused item not entirely hidden by sticky content
 
@@ -90,7 +90,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: W3C WAI
 - url: https://www.w3.org/WAI/WCAG22/Understanding/focus-appearance.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 2 CSS px indicator and 3:1 change of contrast
 
@@ -99,7 +99,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: W3C WAI
 - url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 4.5:1 text and 3:1 large text
 
@@ -153,7 +153,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/CSS/:focus-visible
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: focus ring only when the browser judges it helpful
 
@@ -162,7 +162,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-color-scheme
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: dark and light user preference query
 
@@ -351,7 +351,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Nielsen Norman Group
 - url: https://www.nngroup.com/articles/modal-nonmodal-dialog/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: modal interrupts and demands an action
 
@@ -360,7 +360,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Nielsen Norman Group
 - url: https://www.nngroup.com/articles/skeleton-screens/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: spinners 2 to 10 s, none under 1 s
 
@@ -378,7 +378,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Nielsen Norman Group
 - url: https://www.nngroup.com/articles/errors-forms-design-guidelines/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: form error reporting
 
@@ -396,7 +396,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Nielsen Norman Group
 - url: https://www.nngroup.com/articles/response-times-3-important-limits/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: 0.1 s, 1 s, 10 s limits
 
@@ -423,7 +423,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Laws of UX
 - url: https://lawsofux.com/jakobs-law/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: users expect familiar patterns
 
@@ -432,7 +432,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Laws of UX
 - url: https://lawsofux.com/millers-law/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: 7 plus or minus 2 and its limits
 
@@ -468,7 +468,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: GOV.UK Design System
 - url: https://design-system.service.gov.uk/components/button/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: button guidance
 
@@ -486,7 +486,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: GOV.UK Design System
 - url: https://design-system.service.gov.uk/components/text-input/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: labels, hints and errors
 
@@ -693,7 +693,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: hover capability query
 
@@ -720,7 +720,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: showModal, autofocus, focus handling
 
@@ -729,7 +729,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-padding
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: offset for anchored and focused scroll
 
