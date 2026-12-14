@@ -7,7 +7,7 @@ Verified: 2026-12-14
 One fullscreen triangle, one `ShaderMaterial`, no textures unless the
 effect needs a real image. Four demos in `lab/cap-shaders/` (Vite,
 three r187, nothing else): `01-gradient`, `02-liquid`, `03-flow`,
-`04-blob`. Each has a phone tier and a poster for reduced motion.
+`04-glass`. Each has a phone tier and a poster for reduced motion.
 Finish every shader with the same two lines: film grain, then
 triangular dither (`src/glsl/finish.glsl`).
 
@@ -115,28 +115,52 @@ Idle "ghost" pointer drifts on a Lissajous path after 1.5 s without
 input, so a phone with no hover still moves. Pointer events only; keep
 `touch-action: pan-y` so scroll works.
 
-## 04 Raymarched blob
+## 04 Raymarched glass over a real screen
 
-Five orbiting spheres plus one on the cursor, joined by polynomial
-`smin(k = 0.62)`, a small sine ripple on the field. Sphere-trace with
-`t += d * 0.85`, stop at 0.002. Normal by tetrahedron, 4 map calls.
+A bevelled slab (rounded-box SDF, radius 0.15, half size 0.95 x 0.55 x
+0.16) is sphere-traced in front of a real interface screenshot. The
+screen is the subject; the glass only bends it.
 
-- Matcap drawn on a 256 px 2D canvas (`src/lib/matcap.js`): radial
-  base, blurred key box top-left, warm kick bottom-right. No file.
-- Fresnel `pow(1 - n.v, 2.6)` blends rose and coral over the matcap;
-  AO from one extra map call at `p + n*0.28`; sand specular.
-- Misses within 0.03 of the surface blend a rim colour by
-  `(1 - smoothstep(0, 0.03, minDist))^2 * 0.55`: soft silhouette that
-  doubles as anti-aliasing at 0.7 scale.
+- Normal by tetrahedron; rotate it into slab space (`slabP(n)`): the
+  flat face is `(0,0,1)`, so `bevel = 1 - n.z` is zero on the face.
+- Refraction offset `-n.xy * 0.42` only: a flat face adds no shift, so
+  labels stay readable. Colour split +-4 percent of the offset.
+- Frost: five taps, radius `0.0016 + bevel * 0.004`.
+- Edge: `pow(bevel, 1.6)` sand fresnel, key specular `pow(., 60)`,
+  coral kick `pow(., 24)`.
+- Tilt follows pointer and scroll (`0.28` and `0.34` rad per unit).
 
-| Value | Desktop | Phone |
-| --- | --- | --- |
-| steps | 56 | 28 |
-| render scale | 1.0 | 0.7 |
-| camera | `q * 2` | `q * 2 * (1/aspect) * 0.9` |
+Steps 56 desktop, 28 phone, render scale 0.8 on phone. Phone uses the
+390x844 screenshot and parks the slab low (`uCentre (0,-0.85)`).
 
-Pitfall: portrait aspect crops the blob unless `q` is widened by
-`1/aspect`. The first phone shot was a cropped lump.
+Pitfalls: a tilted slab shifts the whole interior unless the normal is
+taken back to slab space (first render smeared the screen to white). A
+light screen under white copy is unreadable: use the dark screen or a
+scrim. A first version with spheres and a matcap was dropped: the
+owner's rule bans blob and primitive-sphere subjects.
+
+## Page chrome (all four)
+
+`src/lib/chrome.js`, no GSAP. Lenis (`autoRaf`) feeds a scroll state
+`{p, v}`; `ease()` smooths it once per frame.
+
+- Scroll uniforms: 01 offsets the field and time; 02 adds to the
+  transition progress (button still flips it); 03 turns scroll speed
+  into three fluid jets; 04 tilts the slab and drifts the screen.
+- Entrance: `.copy > *` start at opacity 0, 26 px down, clip-path
+  `inset(0 0 100% 0)`; `body.in` releases them, 110 ms stagger.
+- Beats: two statements per page, revealed by IntersectionObserver.
+- Magnetic CTA: translate toward the pointer, clip-path circle fill in
+  coral opens from the pointer position. No colour-only hover.
+- Ground: fixed SVG turbulence grain at 7 percent over the canvas.
+- Only transform, opacity and clip-path animate. Reduced motion shows
+  all text at once and the poster in place of the canvas.
+- `?s=0.6` pins scroll progress so captures show the scrolled state.
+
+Palette: ink `#0a0c0d`, deep teal `#0e3b40`, turquoise `#2fb3a8`,
+coral `#ff6b4a`, peach `#ffb08a`, sand `#f6e9d6`. The first navy and
+electric blue palette read as the banned neon blue-purple; fluid dye
+also went lilac. Teal, coral and sand fixed demo 1 and 2.
 
 ## Reduced motion, no GL, software GL
 
@@ -159,14 +183,33 @@ only for captures.
 
 ## Honest side by side
 
-Strong: 03 and 02 read as shipped work; 01 is close to Unicorn's
-film look in structure. Weaker: 01 palette is saturated blue where the
-reference is pastel with white; 03 colours drift lilac in the capture
-because the scripted path is short; 04 is a clean matcap blob but
-lacks Lusion's studio realism (no reflections of a room, no depth of
-field). SwiftShader gives stills only: frame rate and feel on a real
-GPU or phone were not measured. Dither effect was not measured in
-numbers (JPEG hides it); the toggle `?dither=0&grain=0` exists.
+Compared with the Lusion and Unicorn captures [S39300][S39301]:
+
+- 01 gradient: closest to the Unicorn film look. Teal, coral and sand
+  with grain holds next to it; theirs has more white and fine
+  chromatic detail. Would sit on a studio page as a hero ground.
+- 02 liquid: real screens, readable mid-transition, prismatic rim in
+  the spirit of Lusion's streak. Strong.
+- 03 fluid: motion quality is good but the capture is pale and
+  pearl-like; colour does not pop. Would not yet sit beside Unicorn.
+- 04 glass: honest, real subject, but flat next to Lusion: no room
+  reflections, no depth of field, glass is a single slab.
+
+Never list (LEDGER 4ix): no three-column grid, no centred hero, no
+alternating rows, no default shadows, no neon blue-purple (after the
+palette change), no stock or blob visuals, grain ground, scroll-linked
+uniforms, staged entrances, magnetic hover, transform-only motion.
+Known gaps: the chrome is one headline plus two beats, so the pages
+are technique labs, not finished landing pages; 03 is only partly
+teal. No placeholder art: demos 2 and 4 show real interface screens.
+
+Not measured: frame rate on a real GPU or phone (SwiftShader only),
+dither effect in numbers. WebGPU/TSL: not built, no adapter here. A
+TSL `Fn` port of demo 1 should map one to one (`mx_noise_float` for
+simplex), but this is unverified. Use WebGPU only when compute is
+needed (particles above 100k, fluid at 512+ grid); for fullscreen
+fragment work WebGL2 is enough and ships everywhere. R3F: wrap the same
+fragment in `shaderMaterial` from drei; not built or tested.
 
 ## Sources
 

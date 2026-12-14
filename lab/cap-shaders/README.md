@@ -8,7 +8,7 @@ Four custom GLSL demos, one page each. Recipe:
 | `01-gradient` | domain-warped simplex gradient, silk shading, grain, dither |
 | `02-liquid` | hover lens and liquid transition between two screens |
 | `03-flow` | stable fluids on half-float ping-pong targets |
-| `04-blob` | raymarched smooth-union blob, matcap, iridescent rim |
+| `04-glass` | raymarched bevelled glass over a real screen |
 
 - `npm install`, `npm run dev` (port 4711).
 - Stills: `NODE_PATH=$(npm root -g) node tools/shoot.mjs [prefix]`

@@ -13,9 +13,11 @@
 <body>
 <picture class="poster">
   <source media="(max-width: 699px)" srcset="/posters/01-phone.jpg">
-  <img src="/posters/01-desktop.jpg" alt="" width="1600" height="1000">
+  <img src="/posters/01-desktop.jpg" alt="Moving gradient of teal, coral and
+  sand" width="1600" height="1000">
 </picture>
-<canvas class="stage" id="c"></canvas>
+<canvas class="stage" id="c" aria-label="Moving gradient of teal, coral and
+  sand"></canvas>
 <div class="copy">
   <div class="tag">01 / gradient mesh</div>
   <h1>Colour that moves like silk.</h1>
@@ -23,6 +25,14 @@
   dithering. One draw call, no assets.</p>
   <a class="cta" href="#">Start a project</a>
 </div>
+<section class="beats">
+  <article class="beat"><span class="num">01</span>
+    <h2>Scroll drags the field.</h2><p>The same noise, sampled further down.
+  Nothing is looped or pre-rendered.</p></article>
+  <article class="beat"><span class="num">02</span>
+    <h2>Grain and dither close it.</h2><p>Triangular dither removes banding in
+  the dark teal; grain keeps the ground alive.</p></article>
+</section>
 <script>
   if (location.search.includes('bare')) document.body.classList.add('bare');
 </script>

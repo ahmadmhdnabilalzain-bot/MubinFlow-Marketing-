@@ -13,7 +13,8 @@
 <body class="scrim">
 <picture class="poster">
   <source media="(max-width: 699px)" srcset="/posters/03-phone.jpg">
-  <img src="/posters/03-desktop.jpg" alt="" width="1600" height="1000">
+  <img src="/posters/03-desktop.jpg" alt="Fluid colour field" width="1600"
+  height="1000">
 </picture>
 <canvas class="stage" id="c" aria-label="Fluid colour field"></canvas>
 <div class="copy">
@@ -21,7 +22,16 @@
   <h1>Move through the colour.</h1>
   <p>Stable fluids on half-float targets. Move the pointer, or let it
   drift on its own.</p>
+  
 </div>
+<section class="beats">
+  <article class="beat"><span class="num">01</span>
+    <h2>Scrolling stirs it.</h2><p>Scroll speed becomes three jets across the
+  width.</p></article>
+  <article class="beat"><span class="num">02</span>
+    <h2>Slow stays quiet.</h2><p>Dye follows pointer speed, so a slow hand
+  never floods the page.</p></article>
+</section>
 <script>
   if (location.search.includes('bare')) document.body.classList.add('bare');
 </script>

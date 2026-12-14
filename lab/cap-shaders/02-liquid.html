@@ -13,15 +13,24 @@
 <body>
 <picture class="poster">
   <source media="(max-width: 699px)" srcset="/posters/02-phone.jpg">
-  <img src="/posters/02-desktop.jpg" alt="Two product screens: a
-  campaign overview and a content planner" width="1600" height="1000">
+  <img src="/posters/02-desktop.jpg" alt="Two product screens: a campaign
+  overview and a content planner" width="1600" height="1000">
 </picture>
-<canvas class="stage" id="c" aria-label="Product screens"></canvas>
+<canvas class="stage" id="c" aria-label="Two product screens: a campaign
+  overview and a content planner"></canvas>
 <div class="copy low">
   <div class="tag">02 / hover lens, liquid transition</div>
   <h1>One screen melts into the next.</h1>
   <button class="cta" id="swap" aria-pressed="false">Switch screen</button>
 </div>
+<section class="beats right">
+  <article class="beat"><span class="num">01</span>
+    <h2>Scroll is the transition.</h2><p>Progress follows the page, the button
+  flips it by hand.</p></article>
+  <article class="beat"><span class="num">02</span>
+    <h2>The lens follows your hand.</h2><p>Pointer speed bends the glass and
+  splits the colour.</p></article>
+</section>
 <script>
   if (location.search.includes('bare')) document.body.classList.add('bare');
 </script>

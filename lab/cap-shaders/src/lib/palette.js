@@ -5,11 +5,11 @@ import * as THREE from 'three';
 THREE.ColorManagement.enabled = false;
 
 export const TOKENS = {
-  ink: '#0a0d24',
-  deep: '#1a2bd6',
-  electric: '#3d52ff',
+  ink: '#0a0c0d',
+  deep: '#0e3b40',
+  electric: '#2fb3a8',
   coral: '#ff6b4a',
-  rose: '#ff9fbd',
+  rose: '#ffb08a',
   sand: '#f6e9d6',
 };
 

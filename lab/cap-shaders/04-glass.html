@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>04 Raymarched glass</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="preload" as="image" href="/posters/04-desktop.jpg"
+  media="(min-width: 700px)">
+<link rel="preload" as="image" href="/posters/04-phone.jpg"
+  media="(max-width: 699px)">
+</head>
+<body class="scrim">
+<picture class="poster">
+  <source media="(max-width: 699px)" srcset="/posters/04-phone.jpg">
+  <img src="/posters/04-desktop.jpg" alt="A bevelled glass slab refracting a
+  product screen" width="1600" height="1000">
+</picture>
+<canvas class="stage" id="c" aria-label="A bevelled glass slab refracting a
+  product screen"></canvas>
+<div class="copy">
+  <div class="tag">04 / raymarched glass</div>
+  <h1>Glass over the real screen.</h1>
+  <p>A raymarched bevelled slab refracts and frosts a real
+  interface. Tilt it with the pointer or the scroll.</p>
+  
+</div>
+<section class="beats right">
+  <article class="beat"><span class="num">01</span>
+    <h2>The edge does the work.</h2><p>Refraction and a small colour split
+  live on the bevel only.</p></article>
+  <article class="beat"><span class="num">02</span>
+    <h2>The screen stays readable.</h2><p>The flat middle is clear glass:
+  labels never smear.</p></article>
+</section>
+<script>
+  if (location.search.includes('bare')) document.body.classList.add('bare');
+</script>
+<script type="module" src="/src/demos/04-glass.js"></script>
+</body>
+</html>

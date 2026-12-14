@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { createStage, loop, makeTriangle, usePoster, FULL_VERT }
   from '../lib/stage.js';
 import { colour } from '../lib/palette.js';
+import { initChrome, ease } from '../lib/chrome.js';
 import noise from '../glsl/noise.glsl?raw';
 import finish from '../glsl/finish.glsl?raw';
 import frag from '../glsl/02-liquid.frag?raw';
@@ -9,6 +10,7 @@ import frag from '../glsl/02-liquid.frag?raw';
 // Demo 2: hover lens + liquid transition between two real screens.
 const Q = new URLSearchParams(location.search);
 const stage = createStage(document.getElementById('c'));
+const st = initChrome();
 const phone = innerWidth < 700;
 const names = ['overview', 'planner'].map(
   (n) => `/screens/${n}${phone ? '-phone' : ''}.jpg`);
@@ -64,6 +66,7 @@ async function start() {
   scene.add(mesh);
   const input = pointerState(u);
   loop(stage, (t, dt) => {
+    ease(st, dt);
     input.update(dt);
     u.uTime.value = t;
     u.uRes.value.set(size.w, size.h);
@@ -91,16 +94,18 @@ function pointerState(u) {
   };
   btn.addEventListener('click', flip);
   stage.renderer.domElement.addEventListener('click', flip);
-  if (stage.still) u.uP.value = target;
-  const ease = (dt, k) => 1 - Math.exp(-dt * k);
+  let manual = target;
+  const eased = (dt, k) => 1 - Math.exp(-dt * k);
   return { update(dt) {
-    u.uMouse.value.lerp(aim, ease(dt, 9));
+    u.uMouse.value.lerp(aim, eased(dt, 9));
     const v = u.uMouse.value.clone().sub(prev)
       .multiplyScalar(0.25 / Math.max(dt, 1e-3));
     prev.copy(u.uMouse.value);
     const vel = forced ? new THREE.Vector2(+Q.get('vx') || 0.12, 0) : v;
-    u.uVel.value.lerp(vel, ease(dt, 10));
-    u.uHover.value += ((forced ? 1 : hover) - u.uHover.value) * ease(dt, 6);
-    if (!stage.still) u.uP.value += (target - u.uP.value) * ease(dt, 2.6);
+    u.uVel.value.lerp(vel, eased(dt, 10));
+    u.uHover.value += ((forced ? 1 : hover) - u.uHover.value) * eased(dt, 6);
+    manual += (target - manual) * eased(dt, 2.6);
+    const sc = Math.min(1, st.smooth * 1.7);
+    u.uP.value = stage.still ? target : Math.min(1, manual + sc);
   } };
 }

@@ -3,13 +3,16 @@ import { createStage, loop, makeTriangle, usePoster, FULL_VERT }
   from '../lib/stage.js';
 import { Fluid } from '../lib/fluid.js';
 import { colour } from '../lib/palette.js';
+import { initChrome, ease } from '../lib/chrome.js';
 import finish from '../glsl/finish.glsl?raw';
 import frag from '../glsl/03-flow.frag?raw';
 
 // Demo 3: cursor-driven stable fluids, ping-pong half-float targets.
 const stage = createStage(document.getElementById('c'));
+const st = initChrome();
+const Q = new URLSearchParams(location.search);
 const CFG = { curl: 24, pressure: 0.8, velDecay: 0.35, dyeDecay: 0.9 };
-const INKS = ['electric', 'rose', 'coral', 'sand'].map(colour);
+const INKS = ['electric', 'coral', 'rose'].map(colour);
 
 function dyeColour(t, a) {
   const f = (t * 0.3) % INKS.length, i = Math.floor(f);
@@ -61,16 +64,27 @@ function start() {
       push(sim, gp[0], gp[1], g[0], g[1], t);
       gp = g;
     }
+    ease(st, dt);
+    scrollWave(sim, st.vel, t);
     sim.step(Math.min(dt, 1 / 30), CFG);
     draw(t);
   });
+}
+
+// Scroll speed shoves the fluid: three jets across the width.
+function scrollWave(sim, vel, t) {
+  if (Math.abs(vel) < 0.4) return;
+  for (const x of [0.2, 0.5, 0.8]) {
+    const y = 0.5 + 0.2 * Math.sin(t + x * 6);
+    push(sim, x, y, x, y - vel * 0.0006, t);
+  }
 }
 
 function push(sim, x, y, nx, ny, t) {
   const dx = (nx - x) * 5200, dy = (ny - y) * 5200;
   if (Math.abs(dx) + Math.abs(dy) < 1) return;
   // Dye scales with speed: slow moves must not pile up into white.
-  const amount = 0.08 + 0.3 * Math.min(1, Math.hypot(dx, dy) / 2500);
+  const amount = 0.16 + 0.5 * Math.min(1, Math.hypot(dx, dy) / 2500);
   sim.splat(nx, ny, dx, dy, dyeColour(t, amount), 0.0016);
 }
 
@@ -80,6 +94,7 @@ function scripted(sim, draw) {
   for (let i = 1; i <= 170; i++) {
     const t = i / 60, g = ghost(t * 3.2 + 2);
     push(sim, p[0], p[1], g[0], g[1], t * 3.2);
+    if (Q.has('s') && i > 100 && i < 130) scrollWave(sim, +Q.get('s') * 60, t);
     sim.step(1 / 60, CFG);
     p = g;
   }

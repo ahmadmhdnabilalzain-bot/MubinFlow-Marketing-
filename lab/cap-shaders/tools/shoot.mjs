@@ -35,7 +35,7 @@ async function one(browser, name, s) {
   await page.waitForFunction('window.__ready === true', null,
     { timeout: +(process.env.WAIT || 120000) })
     .catch(() => console.log(name, 'not ready'));
-  await page.waitForTimeout(600);
+  await page.waitForTimeout(1500);
   const num = name.slice(0, 2);
   const file = poster ? `public/posters/${num}-${s.tag}.jpg`
     : `shots/${name}-${s.w}${process.env.TAG || ''}.jpg`;

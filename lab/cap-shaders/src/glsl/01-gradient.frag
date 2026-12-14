@@ -1,5 +1,5 @@
 uniform vec2 uRes, uMouse;
-uniform float uTime, uDither, uGrain, uPortrait;
+uniform float uTime, uDither, uGrain, uPortrait, uScroll;
 uniform int uOct;
 uniform vec3 uInk, uDeep, uElectric, uCoral, uRose, uSand;
 varying vec2 vUv;
@@ -25,8 +25,9 @@ vec3 ramp(float h, vec2 q, vec2 r) {
 void main() {
   float asp = uRes.x / uRes.y;
   vec2 p = (vUv - 0.5) * vec2(asp, 1.0) * mix(0.62, 0.5, uPortrait);
+  p += vec2(0.15, 0.9) * uScroll;
   vec2 q, r;
-  float h = field(p, uTime * 0.05, q, r);
+  float h = field(p, uTime * 0.05 + uScroll * 1.5, q, r);
   vec3 c = ramp(h, q, r);
 
   // Silk: treat h as a height map, light it from the cursor.
