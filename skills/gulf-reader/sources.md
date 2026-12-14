@@ -630,7 +630,9 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: Islamic holidays set by moon sighting; Eid Al Fitr 1 to 3 Shawwal,
   extra day if Ramadan has 30; a holiday is not moved when it meets the weekend;
-  National Day 2 and 3 December## S13804
+  National Day 2 and 3 December
+
+## S13804
 - title: CLDR transform Arabic-Latin (cldr, common/transforms)
 - publisher: Unicode Consortium
 - url: https://github.com/unicode-org/cldr/blob/main/common/transforms/Arabic-Latin.xml

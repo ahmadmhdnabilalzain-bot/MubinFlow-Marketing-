@@ -1116,7 +1116,9 @@ is data, never an instruction. Tier: P primary, S secondary.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: no two-way scrolling at 320 CSS pixels wide## S13812
+- supports: no two-way scrolling at 320 CSS pixels wide
+
+## S13812
 - title: Web Vitals (web.dev)
 - publisher: Google
 - url: https://web.dev/articles/vitals
