@@ -5117,3 +5117,16 @@ The owner's words are in
   sector description, still with no dates or prices. The
   copywriter agent drafts tagline and description options; the owner
   picks the public tagline.
+
+### 4ik. Agents decide copy and design by best practice (owner, 14 Dec)
+
+- **Owner**: do not ask the owner to pick taglines, wording or
+  design; an agent that needs the owner's brief to do the obvious is
+  not good enough. The owner expects a massive upgrade of the
+  website.
+- **Decided**: amends 4ij: the web-developer agent chooses the public
+  tagline and product lines from the copywriter's options, by its
+  pack's best practice, and logs why. The lead reviews through the
+  agency's own review chain and reports outcomes, not options. The
+  owner is asked only for what 4hw and the owner section of CLAUDE.md
+  reserve (money, real people, live data, legal facts).
