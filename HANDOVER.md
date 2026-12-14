@@ -198,6 +198,64 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 14 December, 23:00 UTC (wrap-up: all running units merged)
+
+- Owner instruction: finish the running units, get them green, merge,
+  update this file and stop. Done; no unit or scheduled check runs.
+- Merged into `claude/ecstatic-sagan-pzwc9n`, then to `main`:
+  - platform: `site_workspace` (write, seed, install from an
+    allowlist, Vite build in Docker, preview ids), `site_check` (bar
+    and never-list checks at eight widths, a picture per width),
+    `packages/vision` (tool pictures reach the model as images), pack
+    hygiene (no pack line asks for a command), the GPU studio behind
+    `media_make` and `media_render`. All are wired in
+    `MARKETING_TOOLS`, `TOOLS`, the agent files and host-prod.
+  - packs: the master web guide (4jg, 4jh: G1 to G52, 31 cases) and
+    seventeen capability units (recipes and starters) under
+    `skills/web-developer/templates/`, linked from
+    `library/craft/index.md` (a11y has a recipe only). Blender
+    scripts ship as real `.py` files; starters may hold `.py`.
+- Checks on the final tree: `npm run check` green; validate-pack 57
+  of 57; line length ok.
+- Changed on the way: the agent file cap is 1300 lines, because every
+  agent carries every tool's schema; the runner test reads the model
+  from the agent file (4hg); a dead one-unit test was removed.
+
+**Open, in order (next lead):**
+
+1. Security before previews go live: `site_check` previews run with
+   `allowLocal`, which opens every private address to the page, not
+   just the preview's host and port. Narrow it in
+   `packages/site-look/src/proxy.ts` before the host wires
+   `check.resolvePreview` (today a preview check answers "not
+   connected"). The workspace bind mount has no disk quota: give each
+   workspace a size-limited volume and count directories in the
+   preview copy.
+2. Production host for `site_workspace`: Docker with node:22-slim, a
+   network "site-workspace-npm" that reaches only the npm registry,
+   writable root and preview folders owned by the build user. Docker
+   has never run the workspace end to end.
+3. Gaps the units reported: `site_speed` takes only an https address,
+   not a `pv_` id; the `site_check` "guide" check group (pure
+   black and white, contrast, measure, nav links and the rest of
+   4jg and 4jh) is not built; site-look may refuse the 127.0.0.1
+   preview host.
+4. Media: the web developer cannot author a `generation-plan` (four
+   gates and sign-off); until decided, the generation specialist
+   writes it with need `site-imagery`. The Runpod Serverless endpoint
+   on the EU-RO-1 volume is not created yet.
+5. Craft quality: the spatial starter is legible but sparse mid-scroll;
+   the perf starter misses its blocking-time target (320 to 500 ms
+   against 200); the gpgpu lab demos break the never list (the recipe
+   and starter do not); scrollseq's Blender render and H.264 playback
+   are unverified.
+6. Then the step the platform units were for: the agent builds a site
+   cold through `packages/runner`, audited item by item.
+7. Known local failures not in CI: pilot `nobudget` and `site-only`
+   tests (5, present before this wave); host-prod picture test needs
+   `scene.webm`. Agent files carry restricted tools for every role; a
+   later change could list them only for their callers.
+
 #### 14 December, 21:50 UTC (4jd to 4jf: the agent does it alone)
 
 - Owner rulings: the lead makes nothing for the agent (4jd);
