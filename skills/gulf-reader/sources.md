@@ -735,3 +735,90 @@ Every volatile fact in this pack cites one of these.
 - supports: Ramadan starts at crescent sighting, 29 or 30 days, 354-day
   year, 11 days earlier yearly, greetings, suhoor and iftar, Hagg
   Al-Layla, iftar cannon
+
+## S33400
+- title: CLDR Releases/Downloads
+- publisher: Unicode Consortium
+- url: https://cldr.unicode.org/index/downloads
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CLDR 49 released 2026-10-22; 48.2 on 2026-03-17; 48 on
+  2025-10-29; 47 on 2025-03-13; 46 on 2024-10-24; 45 on 2024-04-17
+
+## S33401
+- title: CLDR 49 supplementalData.xml (tag release-49)
+- publisher: Unicode Consortium (CLDR repository)
+- url: https://raw.githubusercontent.com/unicode-org/cldr/release-49/common/supplemental/supplementalData.xml
+- published: 2026-10-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: week start Monday for AE (calendar page view note: the
+  first workday follows the weekend end); weekend Saturday and Sunday
+  by the world default, AE not listed apart; calendar preference for
+  AE: gregorian, islamic-umalqura, islamic, islamic-civil,
+  islamic-tbla; islamic eras `ah` (start 622-07-19) and `bh`
+
+## S33402
+- title: CLDR 41 to 46 supplementalData.xml (tags release-41, 45, 46)
+- publisher: Unicode Consortium (CLDR repository)
+- url: https://raw.githubusercontent.com/unicode-org/cldr/release-45/common/supplemental/supplementalData.xml
+- published: 2024-10-24
+- retrieved: 2026-12-14
+- tier: P
+- supports: AE listed with Saturday as first day in releases 41 to 45;
+  moved to the Monday group in release 46; weekend start Saturday and
+  end Sunday by world default in 41 and 45 to 49
+
+## S33403
+- title: CLDR 49 Arabic locale data (ar.xml, ar_AE.xml)
+- publisher: Unicode Consortium (CLDR repository)
+- url: https://raw.githubusercontent.com/unicode-org/cldr/release-49/common/main/ar.xml
+- published: 2026-10-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic Hijri era abbreviation `هـ`; calendar names for
+  islamic, islamic-civil, islamic-rgsa, islamic-tbla; ar_AE holds
+  only inheritance marks and a few numbering overrides
+
+## S33404
+- title: Unicode Standard, Version 18.0.0
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/versions/latest/
+- published: 2026-09-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: Unicode 18.0 is the latest version; 13,007 characters
+  added, 172,808 in total
+
+## S33405
+- title: camel-tools release history and metadata
+- publisher: Python Package Index (CAMeL Lab, NYU Abu Dhabi)
+- url: https://pypi.org/pypi/camel-tools/json
+- published: 2026-06-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: latest 1.6.0 uploaded 2026-06-08, Python 3.11 or later
+  (3.11 to 3.14 listed); 1.5.7 on 2025-09-17 needed Python below 3.13;
+  1.5.0 on 2023-03-17 needed below 3.11; Rust compiler needed
+
+## S33406
+- title: camel_tools 1.6.0 documentation: Packages
+- publisher: CAMeL Lab, New York University Abu Dhabi
+- url: https://camel-tools.readthedocs.io/en/latest/reference/packages.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: data packages and sizes (dialect id 282.3 MB trained on 25
+  city dialects and MSA; MSA morphology db 40.5 MB, r13)
+
+## S33407
+- title: CAMeLBERT-Mix model card
+- publisher: CAMeL Lab on Hugging Face
+- url: https://huggingface.co/CAMeL-Lab/bert-base-arabic-camelbert-mix
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pre-training corpus sizes: Mix 167 GB, 17.3 billion words;
+  MSA 107 GB, 12.6 billion; dialectal 54 GB, 5.8 billion; classical
+  6 GB, 847 million

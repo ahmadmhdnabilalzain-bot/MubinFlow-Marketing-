@@ -38,7 +38,9 @@ sectors [S5922]:
 
 Islamic holidays are decided by moon sighting [S5922]. So: a plan
 that fixes an Islamic date by a calendar app is provisional; copy
-that says "Eid is on Tuesday" before the announcement is a finding.
+that says "Eid is on Tuesday" before the announcement is a finding:
+print the Gregorian date as "expected" or Hijri-only wording, never a
+table day ([numerals and dates](../../frameworks/numerals-and-dates.md)).
 The page was updated 29 October 2026 and carries a note that a
 holiday does not move to another day if it falls on a weekend or on
 another holiday [S5922]. Re-read the page the day the copy is read.
