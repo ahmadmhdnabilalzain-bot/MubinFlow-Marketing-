@@ -1,23 +1,22 @@
 Producer: client-onboarding. A line marked Optional is left out when
 the intake does not answer it; the missing answer is then asked once
 through the account manager, or recorded as an assumption in the
-Open items. Sign-off: account-manager. Readers: every
-consumer in the Hand-off table. Each line in the block says what a
-senior fills in. The source of a claim is recorded in the field that
-has one: Evidence in the competitors table and the source line in
-Customers use `stated` (the client said it), `observed` (you saw or
-ran it) or `assumed` (say how to confirm); elsewhere keep the label in
-your notes. A field with no value, including any number asked of a new
-client (a budget, a baseline, a rate, a target, a date) and any fact the
-client alone knows (the zone, the licence and its authority, a permit,
-who pays the platforms, buyer and user, the people), says "Not known:",
-what would make it known and who is asked. It is never 0 and never a
-placeholder, and every reader treats it as no value, not as zero. The
-standing of the brief, complete or awaiting the client, is worked out by
-the engine from these lines; never write it. Section 13 lists every
-"Not known" once, worded for the client; with none it says "Not
-applicable:" and why. A competitor that is a category, not a firm, has "Not
-applicable:" and why in its site address. The KPI tree is not
+Open items. Sign-off: account-manager. Readers: every agent; the Hand-off table
+has one row, `to: "all"`, never a row per agent (what each starts with: the
+hand-off test). Each line in the block says what a senior fills in. The source
+of a claim is recorded in the field that has one: Evidence in the competitors
+table and the source line in Customers use `stated` (the client said it),
+`observed` (you saw or ran it) or `assumed` (say how to confirm); elsewhere keep
+the label in your notes. A field with no value, including any number asked of a
+new client (a budget, a baseline, a rate, a target, a date) and any fact the
+client alone knows (the zone, the licence and its authority, a permit, who pays
+the platforms, buyer and user, the people), says "Not known:", what would make
+it known and who is asked. It is never 0 and never a placeholder, and every
+reader treats it as no value, not as zero. The standing of the brief, complete
+or awaiting the client, is worked out by the engine from these lines; never
+write it. Section 13 lists every "Not known" once, worded for the client; with
+none it says "Not applicable:" and why. A competitor that is a category, not a
+firm, has "Not applicable:" and why in its site address. The KPI tree is not
 here: the marketing strategy owns it.
 
 ```
@@ -181,20 +180,5 @@ engine names it. Nobody is asked what the intake already answers.
 
 ## Hand-off
 | To | What they do next | By |
-| `marketing-strategist` | First read and open questions | YYYY-MM-DD |
-| `marketing-analyst` | Baseline, tracking repairs | YYYY-MM-DD |
-| `project-manager` | Start date, dependencies, fixed dates | YYYY-MM-DD |
-| `account-manager` | Sign-off and release of the brief | YYYY-MM-DD |
-| `seo-specialist` | Goals, markets, languages, conversion events | YYYY-MM-DD |
-| `operations-manager` | Resources, languages, capacity needs | YYYY-MM-DD |
-| `managing-director` | Read the account snapshot and risks | YYYY-MM-DD |
-| `arabic-editor` | Build the Arabic brand sheet | YYYY-MM-DD |
-| `copywriter` | Read the brand voice and claims | YYYY-MM-DD |
-| `graphic-designer` | Read the brand files and look | YYYY-MM-DD |
-| `social-media-manager` | Read audience, channels, goals | YYYY-MM-DD |
-| `ppc-specialist` | Read goals, budgets, conversion events | YYYY-MM-DD |
-| `cro-specialist` | Read goals and conversion paths | YYYY-MM-DD |
-| `crm-email-specialist` | Read the customer list and consent | YYYY-MM-DD |
-| `web-developer` | Read the site, platform and access | YYYY-MM-DD |
-| `logo-designer` | Names, tone and uses for a logo, if bought | YYYY-MM-DD |
+| `all` | Read the brief; each role starts at its own lines | YYYY-MM-DD |
 ```
