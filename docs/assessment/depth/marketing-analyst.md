@@ -23,8 +23,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,traps,dated src,rules
 - 2 frameworks/consent-and-privacy.md
   left: Safari and Apple pages not re-read
-- 0 frameworks/creative-test-reading.md
-  lacks Choosing,traps,dated src,rules
+- 2 frameworks/creative-test-reading.md
+  left: TikTok and Google test pages unread
 - 2 frameworks/dashboard-tool.md
   lacks Choosing,rules
 - 1 frameworks/data-cleaning-decisions.md
@@ -33,18 +33,18 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,dated src,rules
 - 0 frameworks/incident-note-format.md
   lacks Choosing,traps,dated src,rules,depth
-- 0 frameworks/insight-writing.md
-  lacks Choosing,traps,dated src,rules
+- 2 frameworks/insight-writing.md
+  left: no client-reading study found
 - 2 frameworks/list-health-and-deliverability.md
   left: Yahoo and Apple pages not re-read
-- 0 frameworks/llm-assisted-analysis.md
-  lacks Choosing,traps,dated src,rules,depth
+- 2 frameworks/llm-assisted-analysis.md
+  left: vendor data-handling terms unread
 - 2 frameworks/media-mix-incrementality.md
   lacks Choosing,traps
 - 1 frameworks/mix-model-spec.md
   lacks Choosing,traps,rules
-- 0 frameworks/opportunity-sizing.md
-  lacks Choosing,traps,dated src,rules
+- 2 frameworks/opportunity-sizing.md
+  left: keyword planner page unread
 - 1 frameworks/personal-data-reports.md
   lacks Choosing,traps,rules
 - 2 frameworks/platform-vs-analytics.md
@@ -53,8 +53,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,traps,dated src,rules
 - 2 frameworks/reporting-apis.md
   left: other vendors' limits not re-read
-- 0 frameworks/retired-metrics.md
-  lacks Choosing,traps,dated src,rules,depth
+- 2 frameworks/retired-metrics.md
+  left: other retired benchmarks unread
 - 2 frameworks/signal-vs-noise.md
   lacks Choosing,traps
 - 1 frameworks/spreadsheet-methods.md
@@ -185,3 +185,13 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: Arabic report reading studies unread
 - playbooks/deep-dive.md: 0 to 2
   left: no cohort or LTV method page read
+- frameworks/retired-metrics.md: 0 to 2
+  left: other retired benchmarks unread
+- frameworks/creative-test-reading.md: 0 to 2
+  left: TikTok and Google test pages unread
+- frameworks/insight-writing.md: 0 to 2
+  left: no client-reading study found
+- frameworks/llm-assisted-analysis.md: 0 to 2
+  left: vendor data-handling terms unread
+- frameworks/opportunity-sizing.md: 0 to 2
+  left: keyword planner page unread

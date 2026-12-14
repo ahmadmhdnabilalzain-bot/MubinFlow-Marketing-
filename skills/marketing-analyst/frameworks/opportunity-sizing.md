@@ -113,3 +113,45 @@ illustrative inputs the client must confirm from the planner.
 - Score: add call tracking (impact 12 bookings x AED 1,814 = 21,768 a
   month, confidence 0.7, effort 3 days) = 5,079; new landing page
   (impact 10 bookings, 0.5, 10 days) = 907. Do tracking first.
+
+## Impression share, read 2026-12-14 [S14118]
+Google defines impression share as impressions divided by the
+estimated eligible impressions, built from the auctions where the ad
+showed or was competitive enough to show; it excludes search partners;
+small fluctuations are not necessarily a signal to act; a dash can
+mean too little data, and processing can take 24 to 48 hours [S14118].
+So "reachable share" taken from impression share is an estimate of
+Google's own, not a measure of market demand, and a campaign with a
+dash gets a range, not a figure.
+
+## Decision rules
+1. **Lower number binds.** When top-down and bottom-up differ by over
+   about 30 per cent, the lower binds and the gap is the first finding.
+2. **Range or refuse.** A prize with no low, base and high is sent
+   back.
+3. **Contribution, not revenue**, with the horizon and VAT basis named.
+4. **Separate demand pools** for Arabic and English, and for Ramadan,
+   Eid, summer and sale periods.
+5. **No test bigger than the traffic**: if the sample arithmetic needs
+   more than eight weeks of the page's traffic, choose a bigger lever.
+
+## Traps
+- Adding platform audience estimates across platforms.
+- Using impression share as demand.
+- Multiplying a funnel of rates taken from different periods.
+- Sizing a prize on revenue for a low-margin product.
+- A target set above the ceiling and then blamed on the agency.
+
+## Choosing
+- Top-down chain: fits a new service or channel with no history; a
+  bottom-up budget fits an account with unit costs.
+- Both with triangulation: fits any target above last year's; a
+  single method fits a small decision under a day's work.
+- Score table: fits many ideas for one budget; two options get a
+  written trade-off.
+- Test first: fits an option whose confidence is 0.3 and whose prize
+  is large; just do it fits a cheap, reversible action.
+Choose by how much history exists and how large and reversible the
+decision is.
+
+Sources: [S98], [S14118].

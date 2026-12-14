@@ -72,3 +72,54 @@ Performance Lead.
 - Reading a test that crossed Ramadan, Eid or a sale as one period.
 - Pooling placements, then explaining the average.
 - Giving the reason as fact when only the result is known.
+
+## Run and sourced 2026-12-14
+- **The worked example, rechecked.** A short `node` calculation gives
+  the standard error 0.0158 and the interval for the 0.02 gap of
+  minus 0.011 to plus 0.051, as above. The views each variant needs to
+  detect a gap from 0.52 (80% power, 5% alpha, normal approximation):
+  0.54 about 9,800; 0.56 about 2,400; 0.60 about 600. So the note's
+  "about 10,000 each" holds, and a test built to see two points
+  needs ten times the sample of one built to see eight.
+- **Platform test design.** Meta's help page says an A/B test shows
+  each version to a separate segment of the audience so nobody sees
+  both, asks for a hypothesis before choosing the variable, wants the
+  same budget on both versions, and does not recommend informal
+  testing by switching ad sets on and off, which gives uneven delivery
+  and unreliable results [S14115]. So a result from hand-built ad sets
+  carries the delivery limit in step 2.
+
+## Decision rules
+1. **Decide the smallest gap that matters before the test**, and size
+   the views from it; a test that cannot see that gap is not run.
+2. **One primary metric.** Others are guardrails or notes.
+3. **Draw is a result.** Log "not separable at this size", and either
+   run longer, or choose the next variable.
+4. **No winner on a guardrail loss.** A cover that wins taps and loses
+   bookings is a loss.
+5. **Holiday windows** are two tests, never pooled.
+6. **Repeat before generalising.** A win on one creator or one week is
+   a candidate pattern until a second run agrees `[judgment]`.
+
+## Traps
+- Peeking daily and stopping on the first gap ([signal vs noise](
+  signal-vs-noise.md)).
+- Reading hold rate from different definitions on two platforms.
+- Calling the platform's "winner" a business result without the
+  downstream metric.
+- A comment thread read as proof of cause.
+
+## Choosing
+- Platform A/B tool: fits one platform, one variable, equal exposure;
+  does not fit a cross-platform question.
+- Hand-built ad sets: fit a quick directional look only; label the
+  delivery imbalance.
+- Interval on the gap: fits rates with counts; a model-based read
+  ([Bayesian reading](../library/g7/bayesian-reading.md)) fits a team
+  that will act on probabilities and has agreed priors.
+- Qualitative read: fits explaining a result; it never replaces the
+  counts.
+Choose by the decision's smallest useful gap and the sample the
+account can reach.
+
+Sources: [S212], [S14115].

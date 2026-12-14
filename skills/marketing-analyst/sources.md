@@ -1595,3 +1595,53 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: sample size depends on alpha, beta and the standard deviation; no
   correct answer without assumptions
+## S14114
+- title: Bounce rate and engagement rate (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12195621
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: engaged session over 10 seconds, key event or 2 or more views;
+  bounce rate is the complement of engagement rate; metrics not in reports by
+  default; session_start excluded
+## S14115
+- title: About A/B testing for Meta Ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1738164643098669
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: versions shown to separate audience segments so nobody sees both,
+  same budget in both, hypothesis first, informal on-off testing not
+  recommended
+## S14116
+- title: RICE: Simple prioritization for product managers
+- publisher: Intercom
+- url: https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/
+- published: 2018-01-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: reach times impact times confidence over effort, confidence 100 80
+  50 per cent, impact scale 3 2 1 0.5 0.25, effort in person-months
+## S14117
+- title: LLM01: Prompt Injection (OWASP GenAI Security Project)
+- publisher: OWASP
+- url: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: direct and indirect injection, seven mitigations: constrain
+  behaviour, validate output format, filter, least privilege, human approval,
+  segregate external content, adversarial testing; unclear any method fully
+  prevents
+## S14118
+- title: About impression share (Google Ads Help)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2497703
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: impression share is impressions over estimated eligible
+  impressions, estimated from competitive auctions, small fluctuations not
+  necessarily actionable, search partners excluded, 24 to 48 hour processing
