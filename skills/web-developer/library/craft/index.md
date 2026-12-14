@@ -95,6 +95,12 @@ then replace every copy string and image slot before building.
 - [Page transitions](cap-transitions.md): read when a page change
   should be a camera move through one world, not a blink; starter
   `cap-transitions-starter`.
+- [Blender models](cap-blender-model.md): read when a product must
+  be a real modelled 3D object built by script; starter
+  `blender-products-starter`.
+- [Blender to the web](cap-blender-export.md): read to bake, export,
+  compress and load those models on a page; starter
+  `blender-products-starter`.
 - [Real depth](cap-depth.md): read for layered plates, a camera in Z
   and moving light; starter `cap-depth-starter`.
 - [Performance and loading](cap-perf.md): read when a heavy WebGL

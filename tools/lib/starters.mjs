@@ -8,7 +8,7 @@ import { problem } from './util.mjs';
 export const FILE_CAP = 8 * 1024 * 1024;
 export const KIT_CAP = 20 * 1024 * 1024;
 const CODE = ['.md', '.html', '.css', '.js', '.mjs', '.ts', '.tsx', '.jsx',
-  '.json', '.txt', '.glsl', '.frag', '.vert', '.wgsl'];
+  '.json', '.txt', '.glsl', '.frag', '.vert', '.wgsl', '.py'];
 const ASSET = ['.svg', '.png', '.jpg', '.jpeg', '.webp', '.avif', '.gltf',
   '.glb', '.bin', '.hdr', '.exr', '.woff', '.woff2', '.ttf', '.otf'];
 const ALLOWED = new Set([...CODE, ...ASSET]);
