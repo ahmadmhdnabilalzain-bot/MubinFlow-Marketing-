@@ -742,3 +742,11 @@ test('flow style: input schemas are wrapped and indented under the key', () => {
   assert.ok(text.slice(at).split('\n')[0].includes('{type: object'));
   assert.ok(text.split('\n').every((l) => l.length <= 80));
 });
+
+test('an agent file is at most 1200 lines', () => {
+  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+    const n = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
+      'utf8').split('\n').length;
+    assert.ok(n <= 1200, `${id} has ${n} lines`);
+  }
+});
