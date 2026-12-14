@@ -1,6 +1,6 @@
 # X, Threads, Bluesky and Truth Social
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Text platforms. X and Threads give a window, not a history.
 
@@ -67,3 +67,26 @@ Rules for X work:
   (recipes-community.md) and never reply from a public read.
 - Arabic text: expect right-to-left runs mixed with Latin handles;
   store raw and normalised text separately.
+
+## Traps
+
+- Reading `user-tweets` as recent output: it is about 100 top posts,
+  not chronological.
+- Reading X search as complete: it is Google-indexed discovery; recent
+  posts can be missing and the ranking is Google's.
+- Reading `is_blue_verified` as trust: the mark is paid.
+- Using Threads search for dates: date filtering is gone; sort by
+  the post's own time and say the window is 20 to 30 posts.
+
+## Choosing
+
+- "What does this account say": `user-tweets`, labelled as the
+  top-engagement window; add Threads posts only as a text read.
+- "What is said about the brand now": the client's social listening,
+  not this API.
+- A complaint on X that needs an answer: the community manager's
+  queue; the agency never replies from a public read.
+- A political or personal account: not read without the client's
+  written release and a stated need.
+- Not suited: a posting-cadence or recent-output analysis on X; use
+  the client's own export instead.

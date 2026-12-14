@@ -1,6 +1,6 @@
 # UAE and Gulf use
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Handles, scripts and languages
 
@@ -78,3 +78,20 @@ Verified: 2026-12-10
   and day stated (the dirham is pegged at 3.6725 to the dollar,
   Central Bank of the UAE, updated 10 Dec 2026).
 - Reports use Gulf time (UTC+4).
+
+## Choosing
+
+- Which `region` to try for a UAE read: `AE`, then the creator's own
+  country, one at a time, kept fixed through a cursor chain; accept
+  that coverage is partial and say so.
+- Which source for UAE rivals' ads: the Meta Ad Library website read
+  by a person; the API libraries do not return UAE commercial ads and
+  TikTok's library does not list the UAE.
+- Which language handling: store raw text, match on normalised text,
+  and have the reader panel check a Khaleeji sample before trusting
+  any classifier.
+- Which window for a seasonal read: the same season in the earlier
+  year, not the adjacent month; Ramadan moves about 11 days earlier
+  each year.
+- Not suited: a claim about "UAE users" from a country-agnostic
+  count; label it as the sample it is.

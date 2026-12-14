@@ -65,7 +65,7 @@ figure for them.
 Finding one without paging 649: use `category` (all, motion,
 product-shot, effects) and `query` (all words must match).
 
-## Use it for / avoid it for
+## Choosing: use it for, avoid it for
 
 - Use it for a quick social set from one packshot where the look
   matters more than exact geometry: product_shots for stills,
