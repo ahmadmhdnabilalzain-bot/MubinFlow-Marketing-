@@ -44,8 +44,18 @@ Instagram and YouTube menus: see [tools](../../tools.md) and
   every filter. [S12006]
 - TikTok: bulk delete up to 100 comments; blocking removes a person's
   view of your videos and messages. [S12022]
-- Facebook, Discord, Telegram, Slack and Discourse help pages were not
-  re-read in this pass.
+- Instagram, read in full again: hand-hide is mobile only and own posts
+  only; the custom list is comma-separated; spam folder spares accounts
+  you already connect with; restrict sends a chat to Message Requests.
+  [S19300][S19301][S19302]
+- Google reviews: a report ends as Decision pending, no violation or
+  Escalated; one appeal, up to 10 reviews; replies are checked first
+  (usually 10 minutes, up to 30 days). [S19303][S19306]
+- WhatsApp: block with optional report; a report sends up to five last
+  messages; a group is left, not blocked. [S19305]
+- Facebook Page help (hide, ban, profanity filter) answered "page isn't
+  available" on 2026-12-14 [S19307]: its settings stay [unverified].
+  Discord, Telegram, Slack and Discourse were not re-read in this pass.
 
 ## Test
 

@@ -22,6 +22,15 @@ what the platform controls do; the rungs of action are in the
   told, so a rising comment count can hide a high hide rate. [S37]
 - Message requests that look offensive, unwanted or spam go to a
   separate Spam folder; no notification. Reports are anonymous. [S38]
+  Read again 2026-12-14: path is Messages, requests, Spam; Delete all
+  clears the folder; Accept moves a thread to the main inbox; accounts
+  already connected to you are never hidden, whatever the words; the
+  report is anonymous except for intellectual property. [S19301]
+- Hide by hand: your own posts only, in the iOS or Android app only; the
+  commenter is not told. The custom list is comma-separated. [S19300]
+- Restrict: the person's new comments show only to them until you
+  Approve; their chat moves to Message Requests; you get no alerts from
+  them. [S19302]
 
 ## How to set them
 
@@ -47,6 +56,10 @@ what the platform controls do; the rungs of action are in the
 
 - Filters set once and forgotten: slang and new scams slip through.
 - A genuine complaint lost in the Spam folder: check weekly.
+- Hand-hiding on a desktop: the step exists only in the mobile app, so
+  a rota that says "hide from the laptop" fails. [S19300]
+- Restricting someone you meant to block: they keep posting, unseen by
+  others, and keep messaging into Message Requests. [S19302]
 
 ## Choosing
 

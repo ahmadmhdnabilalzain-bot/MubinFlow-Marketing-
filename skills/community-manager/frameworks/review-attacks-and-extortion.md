@@ -22,6 +22,18 @@ and profile links of the reviewers; when you first saw the rise and when
 the demand came; any earlier attempt. [S45] Store it in the client's
 system. Done when the Account Manager has the folder.
 
+## What Google's pages say today (read 2026-12-14)
+
+- The extortion form is for a direct demand for money or favours; a
+  wave of one-stars with no demand goes through the ordinary report.
+  [S19304]
+- Evidence Google asks for: screenshots with date, time and the
+  sender's contact, links to each review, the date you first saw the
+  rise and the date of the first demand. [S19304]
+- Report statuses: Decision pending; Report reviewed - no policy
+  violation; Escalated - check your email. One appeal, up to 10
+  reviews at a time. [S19303]
+
 ## What you do not do
 
 - Do not pay, answer the demand, bargain, or offer anything. Google says
