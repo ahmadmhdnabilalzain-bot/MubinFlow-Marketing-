@@ -8,8 +8,8 @@ setting, and none of the 29 library files was re-read in full.
 
 | File | Before | After | Missing now |
 |---|---|---|---|
-| checklists/pre-handoff.md | 0 | 0 | Choosing, dated source, traps, rules |
-| checklists/review-check.md | 0 | 0 | Choosing, dated source, traps, rules |
+| checklists/pre-handoff.md | 0 | 2 | read in full; checklist has no Choosing by design |
+| checklists/review-check.md | 0 | 2 | read in full; checklist has no Choosing by design |
 | frameworks/arabic-and-bilingual.md | 1 | 3 | none by marks |
 | frameworks/cdl-and-lut-discipline.md | 2 | 3 | none by marks |
 | frameworks/cinema-and-hdr-finishing.md | 1 | 3 | none by marks |
@@ -29,7 +29,7 @@ setting, and none of the 29 library files was re-read in full.
 | library/h3/chroma-and-illuminants.md | 3 | 3 | none by marks |
 | library/h3/colour-scripts.md | 3 | 3 | none by marks |
 | library/h3/container-tags.md | 3 | 3 | none by marks |
-| library/h3/daleel-night-call-film.md | 1 | 1 | Choosing, traps, rules |
+| library/h3/daleel-night-call-film.md | 1 | 3 | none by marks |
 | library/h3/day-for-night.md | 3 | 3 | none by marks |
 | library/h3/delivery-limits.md | 3 | 3 | none by marks |
 | library/h3/dolby-vision-and-hdr-trims.md | 3 | 3 | none by marks |
@@ -42,10 +42,10 @@ setting, and none of the 29 library files was re-read in full.
 | library/h3/relight-and-primaries.md | 3 | 3 | none by marks |
 | library/h3/resolve-colour-management.md | 3 | 3 | none by marks |
 | library/h3/rimal-phone-launch-pipeline.md | 2 | 2 | traps, rules |
-| library/h3/sahaab-hdr-or-sdr-decision.md | 1 | 1 | Choosing, traps, rules |
+| library/h3/sahaab-hdr-or-sdr-decision.md | 1 | 3 | none by marks |
 | library/h3/tonemap-operators.md | 3 | 3 | none by marks |
 | library/m8/alternatives-rejected.md | 3 | 3 | none by marks |
-| library/m8/example-rimal-recut-handoff.md | 1 | 1 | Choosing, traps, rules |
+| library/m8/example-rimal-recut-handoff.md | 1 | 3 | none by marks |
 | library/m8/ffmpeg-colour-filters.md | 3 | 3 | none by marks |
 | library/m8/fusion-and-fairlight-touchpoints.md | 3 | 3 | none by marks |
 | library/m8/grade-round-trip.md | 3 | 3 | none by marks |

@@ -21,3 +21,13 @@ colleague. Each item passes or fails on evidence.
       does not re-grade it for the colourist.
 - [ ] Taste notes are marked taste and sent to the Director, not
       presented as faults.
+- [ ] The scope scale used is named; a reading of 940 on a 10-bit scale
+      is not called clipped legal white (frameworks/reading-scopes.md).
+- [ ] Each "Rejected alternatives" entry has evidence that says what
+      the entry claims; re-read one source or measure yourself.
+- [ ] A window or key edge is checked on a phone at full brightness,
+      on the first, middle and last frame of the shot.
+- [ ] No legaliser was applied before the grade was finished
+      (EBU R 103 caution).
+- [ ] Platform claims match the dated page read; an unread platform is
+      marked unverified, not assumed.

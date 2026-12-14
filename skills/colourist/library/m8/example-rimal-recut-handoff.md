@@ -86,3 +86,23 @@ Rejected alternatives recorded (three):
 To `film-editor`: the graded shots, shot 4 on the original. To the
 post house: CDL per shot, the look cube, a reference render, the pass.
 To `quality-reviewer`: the pass with the table.
+
+## Choosing
+
+Use this route when a signed grade changes after a re-cut and goes to a
+post house in another tool.
+- Swapped clip: probe it first; a proxy with a different rate or frame
+  count goes back to the editor. Not a grade on the proxy.
+- Re-use a grade by reel and timecode, then open every red or blue
+  match by hand. Not trust of green alone.
+- Hand-off to another tool: CDL per shot and one checked 33-point cube
+  with a reference render. Not a project file the post house cannot
+  open.
+- Free edition: window plus qualifier, noise handled in the draft
+  engine or left. Not a promise of Studio tools.
+
+Traps: a cube with rows outside 0 to 1; a pass that says "calibrated"
+with no probe report.
+
+Reopen if: the delivery range, the edition or the post house's tool
+changes.

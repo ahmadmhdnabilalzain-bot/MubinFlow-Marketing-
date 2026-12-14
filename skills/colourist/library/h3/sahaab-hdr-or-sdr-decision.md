@@ -79,3 +79,22 @@ cannot see: the route decision is the colourist's.
   orange in a clinic) and high-key beauty (promises more than the
   clinic can show).
 - Needs the owner: the screen model, and any HDR purchase.
+
+## Choosing
+
+Use this route when the screen is unknown or the platform has no
+verified HDR row.
+- Screen unknown, social destination: SDR now, an HDR10 master only on
+  a confirmed PQ screen of 600 nits or more and a client who approves a
+  second grade. Not HDR on spec.
+- HLG phone source to SDR: pick the operator by what the film must
+  hold (skin, white coat): mobius here. Not hable when the picture
+  must stay bright and clean; not clip.
+- A claim-sensitive sector: a neutral look. Not a warm hospitality
+  look.
+
+Traps: tagging an HLG file SDR without converting; a tone map chosen
+on a test strip but never on the film's own frames.
+
+Reopen if: the lobby screen's model arrives, or a platform HDR row is
+verified.
