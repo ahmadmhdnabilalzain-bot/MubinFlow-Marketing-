@@ -60,7 +60,7 @@ Protocol; failure modes.
   when a same-day dashboard is an agreed deliverable and the cost is
   approved [judgment]. Above 1 million events a day on standard, the
   export is paused or limited; filter events or move to 360 [S4107]
-  [unverified: consequence of passing the limit not captured].
+  (consequence read 2026-12-14, below).
 
 ## What the export lacks
 
@@ -135,3 +135,40 @@ Protocol; failure modes.
 4. Export over the daily limit; events missing.
 5. Measurement Protocol without `client_id` match; events orphaned.
 6. `api_secret` pasted into a shared document.
+
+## Read again on 2026-12-14
+
+Google's export pages [S14319][S14320] settle the point left open
+above: a standard property that keeps exceeding 1 million events a day
+has its daily export paused, and the days missed are not reprocessed;
+if it far exceeds the limit Google may pause at once. Editors and
+administrators get an email each time, naming the pause date.
+Streaming has no volume limit. The sandbox is free but its limits
+apply; a Cloud project over its storage quota, or one moved from free
+to paid while above the sandbox size, stops writing tables silently
+[S14320]. Streaming is best effort, may miss late or failed events,
+and its `events_intraday_` table is not the table to report from;
+query `events_YYYYMMDD` [S14319]. User attribution for existing users
+needs about 24 hours, so take it from the daily export [S14319].
+
+## Choosing
+
+- Month-end numbers for a board: daily export, query dated tables,
+  never intraday.
+- Same-day pacing dashboard for a launch: streaming for the launch
+  weeks only, with the cost approved (USD 0.05 per GB).
+- 800,000 events a day and growing: exclude `scroll` and
+  `user_engagement` now, before the pause, and set an alert on the
+  count.
+- A page of figures under 100,000 rows with no need for raw events:
+  the Data API, not the export.
+- Property already past 1 million: filter by stream or event first;
+  move to 360 only if the client needs every event.
+
+## Traps
+
+- Not watching the notification inbox: the pause date arrives by
+  email, and missed days are gone for good [S14320].
+- Joining intraday and daily tables for the same date: double rows.
+- Starting the link on the day a report is due: history begins at the
+  link, not before.

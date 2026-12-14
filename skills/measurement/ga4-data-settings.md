@@ -1,6 +1,7 @@
 # GA4 data settings: retention, signals, attribution, identity
 
-Verified: 2026-12-13. Each setting is from Google's help page named by
+Verified: 2026-12-13; retention and attribution pages re-read
+2026-12-14 [S14321][S14322]. Each setting is from Google's help page named by
 its source id. Limits differ for 360; this pack covers standard
 properties, which is what a UAE small business has.
 
@@ -142,3 +143,34 @@ History shows who, but not why [judgment].
 4. Signals on, privacy notice silent.
 5. Blended identity with no User-ID; thresholds everywhere.
 6. Exploration used for a board figure; sampled or thresholded.
+
+## Read again on 2026-12-14
+
+- Retention [S14321]: user-level data 2 or 14 months on a standard
+  property (key event data follows it); other event data may be 2 or
+  14 months, with 26, 38 and 50 months for 360 only. Google signals
+  data lasts at most 26 months whatever the setting, and Google Ads
+  data inside Analytics sits in a rolling 36-month window, so a report
+  that spans more shows zero Ads metrics for older days. Large and XL
+  properties are held to 2 months.
+- Attribution page [S14322]: the three settings are unchanged (model,
+  channels, key event lookback of 7 or 30 days for acquisition events,
+  30, 60 or 90 for others). It now also describes a central place to
+  manage conversion settings across Analytics and Ads, offered to
+  some properties only, and says the model change reaches history.
+  Data-driven for paid and organic began on 1 November 2021 and the
+  rule-based models on 14 June 2021, so earlier dates show partial
+  data.
+
+## Choosing
+
+- New property for a UAE small business: retention 14 months,
+  Google signals off, Device-based identity until User-ID exists,
+  data-driven with paid and organic channels, 90-day lookback; log it.
+- Impulse retail or food: 30-day lookback; start with 30 and compare.
+- Long-cycle service with an enquiry form: keep 90 days and add the
+  CRM lead events so late conversions land.
+- Client wants a three-year Ads trend inside Analytics: refuse; use
+  Google Ads reporting for the part beyond 36 months [S14321].
+- Client wants demographics: the cost is thresholding and a privacy
+  notice that names signals; decide with the compliance pack.

@@ -2100,3 +2100,83 @@
 - tier: P
 - supports: priors, geo-level modelling, reach and frequency, GeoX
   calibration, ROI and response curves, budget optimisation
+
+## S14319
+- title: Exporting data from Google Analytics 4 properties to BigQuery
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily, fresh daily and streaming export, USD 0.05 per GB,
+  intraday table, user attribution delay
+
+## S14320
+- title: Set up BigQuery Export
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9823238
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 million events a day on standard, pause and no
+  reprocessing, email notice, sandbox limits, failure causes
+
+## S14321
+- title: Data retention
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2 or 14 months, signals 26 months, Google Ads 36-month
+  window, Large and XL 2 months
+
+## S14322
+- title: Select attribution settings
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10597962
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: attribution model, channels, lookback windows, deprecated
+  models, model start dates
+
+## S14323
+- title: Upload click conversions (enhanced conversions for leads)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/docs/conversions/upload-clicks
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: conversion_date_time rule, consent field, click-through
+  window partial failure message
+
+## S14324
+- title: Import offline conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7014069
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: offline import is legacy, Data Manager, upload an extra day,
+  24 to 48 hours to process, template and hashing rules
+
+## S14325
+- title: Conversions API offline events
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/offline-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_time up to 7 days, whole request fails, 62 days for
+  store events, offline dedup 7 days
+
+## S14326
+- title: Measurement Protocol, send events
+- publisher: Google Analytics developer guides
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events
+- published: 2026-12-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24, 48 and 72 hour windows, 25 events and 130 kB limits,
+  synthetic session_id warning
