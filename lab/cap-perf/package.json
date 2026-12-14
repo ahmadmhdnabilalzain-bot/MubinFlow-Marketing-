@@ -1,0 +1,29 @@
+{
+  "name": "cap-perf-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Proven three.js recipes for the web-developer pack",
+  "scripts": {
+    "dev": "vite --port 4711",
+    "build": "vite build",
+    "preview": "vite preview --port 4712",
+    "shots": "node tools/shoot.mjs",
+    "poster": "node tools/poster.mjs"
+  },
+  "dependencies": {
+    "lenis": "1.3.30",
+    "postprocessing": "6.39.6",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "ktx2-encoder": "^0.6.0",
+    "lighthouse": "^13.8.0",
+    "meshoptimizer": "^1.3.0",
+    "sharp": "^0.35.6",
+    "vite": "8.4.3"
+  }
+}

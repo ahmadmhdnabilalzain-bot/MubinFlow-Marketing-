@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cap perf: after</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="preload" as="image" fetchpriority="high" type="image/webp"
+  href="/posters/cam-phone.webp" media="(max-width: 699px)">
+<link rel="preload" as="image" fetchpriority="high" type="image/webp"
+  href="/posters/cam-desktop.webp" media="(min-width: 700px)">
+</head>
+<body>
+<header class="hero" id="hero">
+  <div class="stage-box" id="box">
+    <picture class="poster" id="poster">
+      <source media="(max-width: 699px)" srcset="/posters/cam-phone.webp">
+      <img src="/posters/cam-desktop.webp" width="1600" height="1000"
+        fetchpriority="high" decoding="async"
+        alt="A vintage camera on a pale studio floor">
+    </picture>
+  </div>
+  <nav class="nav"><a href="#/">Home</a><a href="#/about">About</a></nav>
+  <div class="copy">
+    <div class="tag">Poster first, live scene after</div>
+    <h1>Loads like a still. Moves like a film.</h1>
+    <p>The photograph is the first paint; the real-time scene arrives
+      behind it without moving a pixel.</p>
+  </div>
+  <div class="hud" id="hud"></div>
+</header>
+<main id="main"><section class="more">
+  <h2>What the page does after the hero</h2>
+  <p>Neutral demo copy for a Dubai studio site. The text below the fold
+    is what a layout shift would push around.</p>
+  <p>Brand work, product shots and a short contact form follow here.</p>
+</section></main>
+<section class="page" id="about" hidden>
+  <nav class="nav"><a href="#/">Home</a><a href="#/about">About</a></nav>
+  <h1>About</h1><p>No canvas lives here. The GPU is released.</p>
+  <div class="hud" id="hud2"></div>
+</section>
+<script type="module" src="/src/after.js"></script>
+</body>
+</html>
