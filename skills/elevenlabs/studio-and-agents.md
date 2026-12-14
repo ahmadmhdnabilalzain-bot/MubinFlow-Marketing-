@@ -54,7 +54,8 @@ Only enough depth to say what the product would and would not use.
   uses.
 - `apply_text_normalization`: `auto`, `on`, `apply_english`
   (assumes English) or `off`; for Arabic and mixed copy use `off`
-  and normalise in the script ([normalisation](normalisation-and-pronunciation.md)).
+  and normalise in the script
+  ([normalisation](normalisation-and-pronunciation.md)).
 - `pronunciation_dictionary_locators`: JSON strings of dictionary id
   and version, applied to the whole project.
 - `auto_convert` starts conversion at creation; `callback_url`
