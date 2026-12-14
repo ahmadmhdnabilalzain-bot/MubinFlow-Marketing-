@@ -198,6 +198,30 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 14 December, 20:05 UTC (no VAT, minimum bar, eight products)
+
+- Owner decisions 4io to 4is: no VAT on agency prices; the search
+  service is named "SEO and GEO" (internal ids stay); the minimum
+  bar (every site must beat the best showcased sites); mubinflow.ae
+  shows eight products; coming-soon cards are name plus "Coming
+  soon" only, Insurance Brokers has a description and "Book a demo"
+  to contact, Marketing has a description and "Start" to the app.
+- Merged into the integration branch: web-developer premium pack,
+  no-VAT across app, packs and evals, the invoice wording, and the
+  minimum bar (`skills/web-developer/checklists/minimum-bar.md`, 21
+  items). Lead checks pass up to typecheck; typecheck and test:core
+  re-running before the PR to `main`.
+- Marketing hero lab: three candidates judged cold against the bar.
+  B dropped. A (`claude/hero-lab-a`, round two) and C
+  (`claude/hero-lab-c`, round three) continue; the winner goes into
+  `site/` on `claude/site-design` (accepted, waiting for the hero).
+- mubinflow.ae: hero lab `claude/hero-lab-ae` round three; site
+  worker on `claude/mubinflow-ae-redesign` replacing the old
+  sections with the eight-product family page.
+- Next: pick the Marketing hero, integrate both heroes, specialist
+  reviewers, operations-manager sign-off, videos to the owner. Open
+  the SEO and GEO service (`available: false`) before launch.
+
 #### 14 December, 18:30 UTC (websites by the agents)
 
 - PR #40 merged to `main` (c9b689cb8): prices, live replies, logo
