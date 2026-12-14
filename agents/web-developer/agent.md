@@ -834,6 +834,10 @@ For every task:
 - execution:
   - web-developer builds landing pages
 
+### Tools of your own
+
+- `media_make`, act `make`: make each asset of a signed generation plan
+
 ### Action classes you own
 
 Levels: `alone` means you act; `standing` means you act only inside
