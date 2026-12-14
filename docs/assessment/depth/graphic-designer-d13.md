@@ -193,3 +193,9 @@ Replaces the structural score above for these files. Before to after.
 - playbooks/export-handoff.md: 2 to 2 (no sourced figures).
 Not read in full, so still unscored: packaging-and-finishing, colour,
 the sector files, brand-presence, wayfinding follow-ups.
+
+## D53 (read today, 2026-12-14)
+
+2>3 library/f1/grids.md, density-and-rhythm.md, photo-direction.md.
+Still 2: photo.md, m7 brand-guidelines-authoring, brief-to-handin,
+choosing-format-medium-finish (process files, no vendor page).

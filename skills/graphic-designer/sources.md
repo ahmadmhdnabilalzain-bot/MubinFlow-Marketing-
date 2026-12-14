@@ -1752,3 +1752,60 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: 24 by 24 CSS pixel targets, spacing exception, inline and
   essential exceptions
+
+## S17200
+- title: Line length
+- publisher: Butterick's Practical Typography
+- url: https://practicaltypography.com/line-length.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 45 to 90 characters, or 2 to 3 alphabets, per line
+
+## S17201
+- title: Line spacing
+- publisher: Butterick's Practical Typography
+- url: https://practicaltypography.com/line-spacing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: optimal line spacing 120 to 145 per cent of point size
+
+## S17202
+- title: Point size
+- publisher: Butterick's Practical Typography
+- url: https://practicaltypography.com/point-size.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: print body 10 to 12 pt; web body 15 to 25 px
+
+## S17203
+- title: Understanding SC 1.4.12 Text Spacing
+- publisher: W3C, WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: line height 1.5, paragraph spacing 2, letter spacing
+  0.12, word spacing 0.16 times the font size
+
+## S17204
+- title: What Instagram aspect ratios are supported?
+- publisher: Instagram Help Centre
+- url: https://help.instagram.com/1631821640426723
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: uploads up to 1080 px wide; ratio 1.91:1 to 3:4 kept at
+  original resolution for widths of 320 to 1080 px
+
+## S17205
+- title: Best practices for aspect ratios in Meta ads
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/103816146375741
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1.91:1 horizontal, 4:5 and 9:16 vertical ratios for
+  mobile ads; check the Ads Guide per placement

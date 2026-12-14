@@ -1,6 +1,7 @@
 # Photography direction: briefing, lighting, lens and selection
 
-Verified: 2026-12-13
+Verified: 2026-12-14
+Pages read today: Instagram and Meta help read today.
 
 When you need X, read from the line of Y:
 - Writing a shot brief: "Shot brief".
@@ -94,3 +95,15 @@ This file is what the designer must ask for so the layout can work.
   Not a stylised grade: it misleads on colour.
 
 Each is an idea, not a default; the brief decides.
+
+## Sourced figures and traps
+
+- Instagram keeps a photo at its original resolution when the width
+  is 320 to 1080 px and the ratio is between 1.91:1 and 3:4, and
+  uploads up to 1080 px wide [S17204]. Wider than 1.91:1 is cropped.
+- Meta's ad guide lists 1.91:1 horizontal, 4:5 and 9:16 vertical as
+  ratios to cover as much of a mobile screen as possible [S17205].
+- So the 3:1 banner above is for web, not for feed: shoot it as a
+  crop of a wider frame, never as the only frame.
+- The 15 to 20 per cent empty space and the lens ranges are
+  [judgment]; no vendor states them.
