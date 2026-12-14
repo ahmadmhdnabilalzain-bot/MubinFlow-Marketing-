@@ -4861,3 +4861,13 @@ The owner's words are in
 - **Open**: the hosting AED 500, per month or per year (lead
   recommends per year); a set-up fee for search (none named, so
   none).
+
+### 4hp. Outside talent: their price plus 20% (owner, 14 Dec)
+
+- **Owner**: UGC creators, photographers, videographers and any other
+  outside talent: whatever their price, the agency adds 20%. That is
+  the whole rule.
+- **Decided**: this replaces the UGC margin bands of 4ga; the client
+  price is the talent's price x 1.2 for every talent line, ad-use
+  rights included as their own line at the same 20%. The talent's
+  payout stays a pass-through (4ga, 4gb, 4gc otherwise unchanged).
