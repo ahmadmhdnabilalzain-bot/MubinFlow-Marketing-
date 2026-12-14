@@ -271,3 +271,30 @@ gradient, a colour patch); method in `docs/research/s3-toolbox.md`.
 4. Render twice and compare checksums; they matched in every run here.
 5. Presence of every element on the final file
    ([in-code.md](in-code.md)).
+
+## Versions read 2026-12-14, and Choosing
+
+The npm registry shows hyperframes 0.10.42 (Apache-2.0) against the
+0.10.15 this file was proved on [S16011]. Rule: on any upgrade, run
+`lint`, `check` and a draft render of the test piece before trusting an
+old line of this file; the commands and flags above can move.
+
+- HyperFrames or Remotion: HyperFrames for one-off pieces written as
+  HTML and CSS, for a team that knows the web and not React, and while
+  the Remotion company licence is undecided. Remotion for a series from
+  typed props. Both are determinate when the page only seeks.
+- HyperFrames or an editor: HyperFrames for brand-exact graphics, type
+  and charts that are re-rendered; the editor for cutting footage.
+- Quality preset: `draft` while iterating (17 s on the test piece);
+  `looks` to review colour and blur; `delivery` only with a bitrate or
+  CRF set to the platform's cap, because the default is large.
+- Format: MP4 for a finished post; WebM or MOV with a transparent
+  page for a graphic that an editor will lay over footage; PNG
+  sequence when a compositor needs every frame; GIF only for a
+  platform that refuses video.
+- In the page: anime.js for tweens (MIT); a hand-written `renderAt(t)`
+  for particles and paths; no library that reads the real clock.
+
+Traps: `Math.random`, `Date.now` or `requestAnimationFrame` in the
+page (lint refuses it); fonts not loaded before frame 0; `share` or
+`publish` against the telemetry rule above.

@@ -1323,3 +1323,15 @@ pages refused automated access; every Adobe fact is tagged
 - tier: P
 - supports: level AAA, interaction-triggered motion can be disabled,
   reduce-motion setting, scrolling allowed
+
+## S16011
+- title: npm registry entries for hyperframes, remotion, motion, lenis,
+  lottie-web, dotlottie-web, rive canvas, animejs, three, pixi.js
+- publisher: npm
+- url: https://registry.npmjs.org/hyperframes/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: current versions and licence fields (hyperframes 0.10.42
+  Apache-2.0; remotion 4.0.549 licence file; motion 15.0.2 MIT; lenis
+  1.3.30 MIT; lottie-web 5.13.0 MIT; animejs 5.0.1 MIT)

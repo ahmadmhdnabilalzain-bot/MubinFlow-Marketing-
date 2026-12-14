@@ -211,3 +211,24 @@ spring's peak.
 - A CSS transition for a hover-like effect: it runs on the page's
   clock, not the frame's.
 - A transparent WebM from a distributed render with chunk flicker [S6].
+
+## Choosing
+
+- Frame function or timeline: write the piece as a pure function of
+  the frame when it will be rendered, tested and versioned; use a
+  timeline library only inside a page host that seeks it.
+- Props and variants or copies: one composition with typed props for
+  any piece that will be made in more than two versions; separate
+  copies only for one-offs.
+- Motion blur on or off: on for fast moves and wipes, with a sample
+  count that matches the cost (8 is the example in the vendor's
+  docs); off for slow moves, type and interface pieces, where it
+  softens text for nothing.
+- Fonts: wait for them before frame 0 in every tool; a render started
+  before the font loads falls back silently.
+- Alpha: render with alpha only when a compositor needs it; a plain MP4
+  is smaller and plays everywhere.
+
+Traps: a clock read inside a component; a random value not seeded from
+the frame; an asset fetched at render time over the network; comparing
+two renders by eye and not by checksum.
