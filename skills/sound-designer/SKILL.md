@@ -202,6 +202,8 @@ Role files:
 - [UAE angle](uae.md): read for Arabic registers, Ramadan and venues.
 - [Tools](tools.md): read when driving ElevenLabs or the edit suite.
 - [Sources](sources.md): read to check where a fact comes from.
+- [Sound craft](library/sound-craft/index.md): read for ADR, premix, repair,
+  masking, reverb, mastering, Atmos, cinema level, podcast, UAE music tariffs.
 
 Shared: [video-editing](../video-editing/SKILL.md) loudness;
 [video-production](../video-production/SKILL.md) captions;
