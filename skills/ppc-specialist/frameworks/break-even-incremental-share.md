@@ -1,6 +1,6 @@
 # Break-even incremental share and saturation
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Use before a geo or lift test, and before moving money between lines. It
 turns "does it work?" into "what share of orders must it cause to pay?".
@@ -61,3 +61,20 @@ power b, less one.
 Move in steps (about 15% of the line, staged as a test), read the next
 period against the break-even share, then step again. The money move is
 the client's release; the agent proposes, never moves it.
+
+## Traps
+
+1. Using the platform's attributed orders as the denominator.
+2. Testing a line whose break-even share is below the test's noise;
+   the answer would be luck.
+3. Treating b = 0.5 as measured; it is a starting guess [judgment]
+   until two spend levels have been observed.
+
+## Choosing
+
+- Break-even share first: fits any move over about 15% of a line.
+  Skip it for a change under 5%, where a normal reading is enough.
+- Geo or lift test next: fits a share the client cannot judge by eye
+  (4% to 12%). A line above 30% needs no test to know it matters.
+- Staged 15% steps: fit a client who must release each move. A single
+  jump fits only a reversible test with a stop date.

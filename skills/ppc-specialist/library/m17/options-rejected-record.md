@@ -3,8 +3,9 @@
 Read this when you write or change a paid media plan. A plan that
 says only what was chosen cannot be defended in month three, when the
 client asks "why not TikTok?" or "why not Performance Max?". The plan
-template has no field for it, so attach the record under "Platforms
-left out" in the plan and keep it in the same file.
+template holds it in the "Options rejected" section, between
+"Platform choice" and "Structure"; fill that section, one entry for each
+option, and keep it in the same file.
 
 ## What a top practitioner knows
 

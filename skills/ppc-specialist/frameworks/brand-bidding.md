@@ -1,6 +1,6 @@
 # Brand and competitor bidding
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Use when deciding whether to bid on the client's own name, rival names,
 or a rival's brand in ad copy.
@@ -54,3 +54,36 @@ Business Profile reviews visible with review assets. Do not bid on
 rival clinics' names: healthcare policy and regulator rules on
 comparative claims make it high risk
 ([compliance](../../compliance/SKILL.md)).
+
+## Performance Max and brand: what Google states (read 2026-12-14)
+
+- A Search campaign holding an exact match keyword wins the query
+  over Performance Max; search themes carry the weight of phrase and
+  broad match, so they do not [S13302].
+- Brand exclusions and negative keywords are campaign controls in
+  Performance Max, next to Final URL expansion; Final URL expansion
+  can swap the landing page and write headlines, so review both
+  [S13302].
+- Channel prioritisation can group Google surfaces and give search
+  partners and the Display Network their own tiers [S13302].
+
+## Traps
+
+1. Brand cost per click is so low that the account looks efficient;
+   report brand and non-brand apart or the blended figure lies.
+2. Bidding on a rival's name in a regulated sector (clinic, school).
+3. Leaving Performance Max without brand exclusions, then crediting
+   it with sales the brand campaign would have won.
+4. A brand floor that never gets re-tested.
+
+## Choosing
+
+- Brand campaign always on: fits a name a rival or reseller bids on,
+  or a business with a weak organic listing. Does not fit a name no
+  one else bids on and an organic first place: run a pause test
+  ([incrementality](incrementality.md)) before paying.
+- Brand exclusions on Performance Max: fit any account that also runs
+  a brand Search campaign. Not needed where brand Search is off by
+  decision and brand sales are welcome inside Performance Max.
+- Competitor terms: fit a business with a clear price or speed edge
+  and room under the 10% cap. Not for healthcare or education.
