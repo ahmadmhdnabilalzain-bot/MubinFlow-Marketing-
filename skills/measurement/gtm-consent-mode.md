@@ -168,9 +168,6 @@ Google's consent guide (last updated 2026-10-13) [S14331]:
 
 - UAE-only audience with a banner: one global default of `denied`
   for all four types, update on choice; no region rules needed.
-- Audience that includes the EEA or UK as well: region-scoped
-  defaults, `denied` there, and the CMP's own rules elsewhere; the
-  compliance pack states the legal position.
 - A client with no banner: do not turn on `granted` as a default to
   "keep numbers"; fix the banner, or collect no personal identifiers.
 - Tags blocked by a default of `denied`: use the Google tags' built-in

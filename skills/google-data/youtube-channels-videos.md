@@ -120,8 +120,12 @@ viewers are. Viewer geography is not in the public API.
   [YouTube quota](youtube-quota.md)) [S23].
 - A channel with an empty uploads playlist: no public films, or
   an invalid channel. Say "no public uploads read".
-- Reporting an engagement rate with a rounded subscriber figure
-  as the denominator; use views.
+- Working out an engagement rate (likes or comments over views or
+  subscribers) from these figures: the developer policy bars new or
+  derived metrics from API data (see
+  [YouTube terms and errors](youtube-terms-errors.md)). Report the
+  counts as read, dated; take rates for the client's own channel
+  from its YouTube Studio analytics instead.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
