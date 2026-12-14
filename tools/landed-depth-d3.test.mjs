@@ -45,12 +45,13 @@ test('own sources S12200 onwards carry the retrieval date', () => {
 test('evals hold enough questions, expert and selection', () => {
   const files = ['evals/ai-search/d3-questions.md',
     'evals/seo-specialist/d3-questions.md',
-    'evals/seo-specialist/d3-questions-2.md'];
+    'evals/seo-specialist/d3-questions-2.md',
+    'evals/seo-specialist/d3-questions-3.md'];
   const t = files.map(read).join('\n');
   const n = (t.match(/^### Q\d+/gm) || []).length;
-  assert.ok(n >= 60, `${n} questions`);
+  assert.ok(n >= 90, `${n} questions`);
   const exp = (t.match(/\(expert\)/g) || []).length;
   const sel = (t.match(/^### Q\d+ \(selection\)/gm) || []).length;
-  assert.ok(exp >= n / 3 - 2, `${exp} expert`);
+  assert.ok(exp >= n / 2 - 3, `${exp} expert`);
   assert.ok(sel >= n / 3 - 2, `${sel} selection`);
 });

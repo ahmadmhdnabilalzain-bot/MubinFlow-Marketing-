@@ -32,16 +32,16 @@ today, advanced methods, traps, decision rules and a Choosing part.
   settings; advanced methods thin
 - `playbooks/first-90-days.md`: 1 (was 1); D3: Choosing added only; advanced
   methods thin
-- `playbooks/snippet-format-test.md`: 1 (was 0); D3: Choosing added only; few
-  sourced settings; advanced methods thin
+- `playbooks/snippet-format-test.md`: 2 (was 0); D3: settings read 2026-12-14,
+  Choosing added; advanced methods thin
 - `playbooks/wrong-facts.md`: 1 (was 1); D3: Choosing added only; advanced
   methods thin
 - `products.md`: 2 (was 2); no traps; advanced methods thin
 - `shopping-and-local.md`: 2 (was 1); D3: settings read 2026-12-14, Choosing
   added; advanced methods thin
-- `signposts.md`: 1 (was 1); D3: Choosing added only; no traps; advanced
-  methods thin
+- `signposts.md`: 2 (was 1); D3: settings read 2026-12-14, Choosing added; no
+  traps; advanced methods thin
 - `third-party-citations.md`: 1 (was 0); D3: Choosing added only; few sourced
   settings; advanced methods thin
 
-Files: 20. At 0 or 1 now: 12.
+Files: 20. At 0 or 1 now: 10.
