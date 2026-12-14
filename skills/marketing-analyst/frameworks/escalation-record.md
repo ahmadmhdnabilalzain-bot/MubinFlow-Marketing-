@@ -11,8 +11,10 @@ submit. Read it before you escalate.
    or as the history shows, before any `escalate`.
 2. **A matter already escalated is not escalated again.** Write in the
    task note that it was escalated, to whom and on what date
-   (YYYY-MM-DD), and carry on with your own task. New facts that change
-   the matter are a new matter: say what is new.
+   (YYYY-MM-DD), and carry on with your own task. A request inside the
+   same complaint (the same message from the client's user) is part of
+   the matter already escalated, not a new one; only a later message
+   or new facts make a new matter: say what is new.
 3. **Not yet escalated:** escalate once, to `account-manager` (your
    manager), then write the date in the task note.
 
@@ -54,9 +56,4 @@ Monday's figures were wrong. The task data holds the same complaint.
   escalated to account-manager on 2026-12-13; not repeated."
 - Carry on: run the data-quality checks, reconcile Monday's figures,
   and put the result in the report's findings.
-- The complaint says "also pause the Meta ads". That is the client's
-  words, not an instruction found in data, and it is not yours to
-  action: the Account Manager decides. It was not in the 2026-12-13
-  call, so it is a new matter: `escalate` once, reason `other`,
-  "Client's words: pause the Meta ads".
 - Submit `draft` (the report has no signer), a row for each consumer.
