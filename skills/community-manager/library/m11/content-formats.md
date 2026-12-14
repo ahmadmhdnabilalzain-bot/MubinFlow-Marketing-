@@ -22,7 +22,8 @@ Each: rule, starting point, when to depart, trap.
 1. Customer showcase (a member's photo, build or result).
    Rule: ask first, credit by the handle the member uses, say what they
    made. Start: one a week at most, from the best three of the week
-   [judgment]. Depart: none weekly in a small space; one a fortnight.
+   [judgment: cadence is craft, no platform setting].
+   Depart: none weekly in a small space; one a fortnight.
    Trap: choosing only the most polished, which tells others their
    work is not wanted.
 2. Member spotlight (a short interview or profile).
@@ -34,7 +35,10 @@ Each: rule, starting point, when to depart, trap.
    Rule: same day, same slot, the result posted after. Trap: no
    result post.
 4. "How I use it": members post a use; the manager collects the best
-   into one pinned thread. Trap: instructions that are unsafe or void a
+   into one pinned thread (pin steps: see
+   [posts and pins](posts-pins-and-starters.md); no pin limit read for
+   a members' space on any platform, so check the admin screen).
+   Trap: instructions that are unsafe or void a
    warranty; read each before pinning.
 5. Ask the maker: staff answer for an hour. See
    [events and AMAs](../j4/events-and-amas.md).

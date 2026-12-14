@@ -123,3 +123,11 @@ and X help read; sources S19800 to S19809):
 - 2>2 library/m11/filter-lists-by-platform.md - TikTok help unread
 - 2>2 library/j4/platform-choice.md - Facebook, Instagram help unread
 - 2>2 library/j4/volunteer-moderators.md - thresholds are judgment
+
+Deepened in unit D92 (2026-12-14, WhatsApp and Instagram help read,
+TikTok help unreadable; sources S21100 to S21102):
+
+- 2>3 library/j5/whatsapp-business-setup.md - none further
+- 2>2 library/m11/posts-pins-and-starters.md - TikTok pin help unread
+- 2>2 library/m11/comment-section-tactics.md - TikTok pin help unread
+- 2>2 library/m11/content-formats.md - cadence is judgment, no source
