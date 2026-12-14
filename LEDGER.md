@@ -5035,3 +5035,15 @@ The owner's words are in
   mubinflow.ae upgrade (`site-mubinflow-ae/`, from the live site,
   with a place for the marketing product). Visual output only;
   nothing deployed without the owner's yes.
+
+### 4ie. MubinFlow becomes a brand of sector products (owner, 14 Dec)
+
+- **Owner**: mubinflow.ae started as HR and payroll; an insurance
+  app was then built on it. The brand stays MubinFlow, with one app
+  per sector: MubinFlow - Insurance Broker, MubinFlow - Marketing,
+  MubinFlow - Legal, and more sectors later.
+- **Decided**: the mubinflow.ae redesign presents the brand and its
+  sector products, with the HR, payroll and finance system as their
+  shared base; adding a sector is one more entry, not a redesign.
+  Legal and later sectors show as coming, with no features
+  promised; the insurance client stays unnamed.
