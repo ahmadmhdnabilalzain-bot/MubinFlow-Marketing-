@@ -116,6 +116,19 @@ the bidirectional order can move the brand to the other end.
 - Truncated brand names on mobile: shorten the brand suffix.
 
 
+## What Google reads to build the title link (read 2026-12-14)
+
+Sources, in the page's own words [S12209]: the `<title>` element, the
+main visual title, headings such as H1, `og:title`, large prominent
+text, other page text, anchor text on and to the page, and WebSite
+structured data. A rewrite happens when the title is half empty
+(`| Site Name`), obsolete, repeated boilerplate, or in another script
+than the page. Updates need a recrawl: days to weeks [S12209].
+Rules to apply: one distinct title per page, brand once at the start
+or end, the same language and script as the page, no price text that
+goes stale. Request a recrawl after a change; do not edit again
+within the week.
+
 ## Choosing
 
 - Brief: rewrite 300 titles. Template formula plus a hand-written set

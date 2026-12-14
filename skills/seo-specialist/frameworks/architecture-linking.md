@@ -21,6 +21,21 @@ without the [migration playbook](../playbooks/migration-protection.md).
    contain every folder. Use readable words and hyphens; keep one case.
    [S49]
 
+## What a crawlable link is (Google, read 2026-12-14)
+
+- Google reliably follows `<a>` elements with an `href`. A `span`
+  with a click handler, an `onclick` only anchor, or a
+  `javascript:` href may not be followed [S12210].
+- Links inserted by JavaScript are fine if they are real anchors
+  with `href`; confirm the anchor text in the rendered HTML with URL
+  Inspection [S12210].
+- An empty anchor, or an image link with empty `alt`, gives no anchor
+  text; the image's `alt` serves as the anchor [S12210].
+- Anchor text: descriptive, short, natural. "Click here" and "read
+  more" waste the signal; so does a whole sentence [S12210].
+- Test: read only the anchors out of context; each should say what
+  the target page is about [S12210].
+
 ## How to audit it
 
 1. Crawl and export internal inlink counts and click depth.

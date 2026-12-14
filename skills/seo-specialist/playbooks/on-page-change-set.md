@@ -75,6 +75,14 @@ more than the page's intent supports.
 including samples [judgment].
 
 
+## Spec rules from Google's own pages
+
+- Title: distinct, concise, same script as the page, brand at one end
+  [S12209]. H1 aligned with it.
+- Internal links in the set must be `<a href>` with descriptive
+  anchors; list the anchor text per link [S12210].
+- Sitemap `lastmod` changes only with real edits [S12211].
+
 ## Choosing the scope of a change set
 
 - Brief: one money page, one sprint. Full page change: title,
