@@ -137,7 +137,7 @@ Other category rules [S105]
 ## 4. LinkedIn
 
 Source: the advertising policies page, last revised 18 November 2025
-[S106].
+[S106]; re-opened 2026-12-14, the revision date was unchanged.
 - Ads do not run until approved; review usually takes within 24
   hours; rejection reasons appear in Campaign Manager and by email
   [S106]. Plan 48 hours of buffer before a deadline [judgment].
