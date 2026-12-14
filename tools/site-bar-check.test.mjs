@@ -78,6 +78,7 @@ test('placeholders are found in visible text', () => {
   assert.equal(findPlaceholders(t).length, 3);
   assert.deepEqual(findPlaceholders('Fixed price, AED 4,900'), []);
   assert.equal(findPlaceholders('TODO fix this').length, 1);
+  assert.deepEqual(findPlaceholders('Define your brand guardrails'), []);
 });
 
 test('Arabic text is detected', () => {
@@ -178,7 +179,7 @@ test('statesResult reports failing elements', () => {
 });
 
 test('mergeText keeps the larger h1 and every size', () => {
-  const a = { entries: [{ size: 80, chars: 20 }], h1: 80, text: 'a', dir: 'ltr' };
+  const a = { entries: [{ size: 80, chars: 20 }], h1: 80, text: 'a' };
   const b = { entries: [{ size: 16, chars: 90 }], h1: null, text: 'b' };
   const m = mergeText(a, b);
   assert.equal(m.h1, 80);

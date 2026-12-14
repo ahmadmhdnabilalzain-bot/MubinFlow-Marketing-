@@ -163,10 +163,9 @@ export function rtlTextNodes(arabicSrc) {
     const el = n.parentElement;
     const o = { checkOpacity: true, checkVisibilityCSS: true };
     if (!el || !re.test(n.nodeValue) || !el.checkVisibility(o)) continue;
-    const cs = getComputedStyle(el);
-    if (cs.direction === 'rtl' && !/isolate|override/.test(cs.unicodeBidi)) {
-      out.push(n);
-    }
+    // A bdi or dir wrapper puts the run in its own text node, which
+    // has no Arabic, so it is never listed here.
+    if (getComputedStyle(el).direction === 'rtl') out.push(n);
   }
   return out;
 }

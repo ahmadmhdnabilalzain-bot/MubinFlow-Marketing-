@@ -1,9 +1,12 @@
 // Pure text and style rules for site-bar-check.
 
+// Whole-line patterns catch template text, not a sentence that happens
+// to say "your brand".
 const PLACEHOLDERS = [
-  /your brand/i, /name surname/i, /lorem/i, /\bTODO\b/, /example inc/i,
-  /company name/i, /your name here/i, /sample text/i, /insert (?:text|copy)/i,
-  /heading goes here/i, /\[(?:brand|name|text)\]/i,
+  /^your (?:brand|company|logo|name)(?: \w+)?\.?$/i, /\bYour Brand\b/,
+  /name surname/i, /lorem/i, /\bTODO\b/, /example inc/i,
+  /^company name$/i, /your name here/i, /sample text/i,
+  /insert (?:text|copy)/i, /heading goes here/i, /\[(?:brand|name|text)\]/i,
 ];
 
 // Visible-text lines that match a placeholder pattern.
