@@ -1,5 +1,13 @@
 # First-click and five-second tests
 
+Verified: 2026-12-14. Re-read that day: Optimal Workshop reports task
+success of 87% after a correct first click against 46% after a wrong one
+in the original study, and 70% against 24% in its tree-test data [S5504];
+a five-second guide gives 20 to 30 participants as a starting point for
+patterns and 50 or more to measure recall, and notes that complex screens
+may need ten seconds [S5505][S5506]. Optimal Workshop sells the tool, so
+its figures are a vendor's.
+
 Use before building or changing a first screen, a landing page or a
 menu when no traffic exists to test, or to explain a high bounce rate.
 Not a substitute for a live A/B test; these tests find confusion, not
@@ -35,7 +43,7 @@ distracted visitor on a phone in sun. Pair it with replay
    first: "What do you remember?" then "What is this page for?" then
    "Who is it for?" then "What would you do next?" [S5505].
 2. Use 50 or more people to read recall rates with confidence
-   [S5505]; for a quick read, 15 finds big misses.
+   [S5505]; for a quick read, 15 finds big misses [judgment].
 3. Tag answers: purpose correct, audience correct, offer remembered,
    action named. Pass: 4 in 5 name the purpose [judgment].
 4. Five seconds is a convention, not a law: busy pages need longer,

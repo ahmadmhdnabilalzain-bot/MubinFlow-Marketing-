@@ -289,3 +289,55 @@ comes first in a CRO tool build?
 Expected answer: Fix the consent method; no tool is installed before it,
 then Clarity with Strict masking, key recordings favourited inside 30 days.
 File: `playbooks/cro-tool-build.md`
+
+### D62-Q34 (expert)
+A deck says a decoy tier lifts the top plan. What primary evidence does the
+pack hold, and what do you advise?
+
+Expected answer: Frederick, Lee and Baskin (JMR 2014): the attraction effect
+may be limited to stylised numeric product displays, does not typically
+occur when attributes are shown perceptually, and its practical size is
+questioned. Do not add a bad tier on the story; measure revenue per visitor.
+File: `library/f5/pricing-page-tests.md`
+
+### D62-Q35 (core)
+What share of sites show "free shipping" only in a banner, and what did
+testing find about users?
+
+Expected answer: 32% of sites; as many as 27% of users missed it. State the
+cost on the product page and in the cart.
+File: `library/f5/shipping-and-delivery-messaging.md`
+
+### D62-Q36 (selection)
+A client's filters offer price, brand and size only. Which gaps does the
+pack name, and what caveat on the sample?
+
+Expected answer: Colour and user rating from the five essential filters (51%
+of sites lack them), category-specific filters (42%), multiple values per
+filter (14%), counts per option. Samples are mainly US sites.
+File: `library/f5/merchandising-tests.md`
+
+### D62-Q37 (core)
+What did NN/g's writing study score for concise, scannable, objective and
+combined text, and how many users always scan?
+
+Expected answer: +58%, +47%, +27%, and +124% combined in measured usability;
+79% always scanned, 16% read word by word. English text only.
+File: `library/f5/headline-and-value-prop.md`
+
+### D62-Q38 (expert)
+A first-click test shows 60% correct. What does the pack's source say about
+task success after a wrong first click and what is the vendor caveat?
+
+Expected answer: Task success 87% after a correct first click against 46%
+after a wrong one in the original study; 70% against 24% in tree tests; the
+source sells the tool.
+File: `library/f5/first-click-and-five-second.md`
+
+### D62-Q39 (core)
+State the four forces and the inequality for a switch.
+
+Expected answer: Push of the situation and pull of the new option against
+anxiety and habit; the switch happens when push plus pull outweigh anxiety
+plus habit.
+File: `library/f5/jtbd-and-language-mining.md`

@@ -1,5 +1,13 @@
 # Headlines and value propositions
 
+Verified: 2026-12-14. NN/g pages re-read that day: 79% of test users
+always scanned a new page, 16% read word by word [S5531]; the
+writing-style study scored concise text 58%, scannable 47%, objective
+27% and the combination 124% higher in measured usability [S5532]; the
+"first two words" test shows scanners read about 11 characters of a link
+or headline [S5533]. Those figures are from studies of English text; no
+Arabic equivalent was read, so test Arabic headlines on their own.
+
 Use when writing or testing the first line of a page, an ad's landing promise
 or a section header, and when "the page does not say what we do". Voice and
 brand wording are signed by the brand owner ([microcopy and UX

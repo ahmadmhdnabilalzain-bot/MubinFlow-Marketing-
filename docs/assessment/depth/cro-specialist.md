@@ -142,3 +142,11 @@ Format: path, score, what is missing.
 - 2>3 playbooks/clarity-settings.md - no project run here
 - 0>3 playbooks/cro-tool-build.md - none
 - 1>3 playbooks/small-scale-personalisation.md - none
+- 2>3 library/f5/pricing-page-tests.md - lab figures unverified
+- 1>3 library/f5/shipping-and-delivery-messaging.md - US samples
+- 1>3 library/f5/merchandising-tests.md - US samples
+- 1>3 library/f5/headline-and-value-prop.md - no Arabic study read
+- 1>3 library/f5/first-click-and-five-second.md - vendor figures
+- 1>3 library/f5/jtbd-and-language-mining.md - interview guide unread
+- 1>2 library/j8/b2b-pages.md - one source
+- 1>2 library/j8/saas-activation.md - one source

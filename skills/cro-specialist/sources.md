@@ -2722,3 +2722,21 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: 1 to 2% holdout; three to six months; same unit; fixed size
+
+## S18135
+- title: The Limits of Attraction (abstract, Crossref record)
+- publisher: Journal of Marketing Research (Frederick, Lee, Baskin)
+- url: https://api.crossref.org/works/10.1509/jmr.12.0061
+- published: 2014-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: attraction effect limited to numeric product displays
+
+## S18136
+- title: Product pages need to show estimated shipping costs
+- publisher: Baymard Institute
+- url: https://baymard.com/research-articles/show-shipping-costs-on-product-pages
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 43% of sites lack it; 21% of US shoppers abandoned for total cost

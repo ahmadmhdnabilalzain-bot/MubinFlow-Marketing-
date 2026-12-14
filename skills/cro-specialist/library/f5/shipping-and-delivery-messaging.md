@@ -1,5 +1,13 @@
 # Shipping thresholds and delivery messaging
 
+Verified: 2026-12-14. Baymard pages re-read that day: extra costs lead
+the abandonment reasons at 40% [S5526]; 32% of sites show free shipping
+only in a banner, and as many as 27% of users missed it in testing
+[S5528]; 43% of sites show no estimated shipping cost on the product
+page, and 21% of US shoppers abandoned a recent order for not seeing the
+total up front [S18136]. The samples are mainly US sites and shoppers:
+read them as a checklist and check the UAE shop's own recordings.
+
 Use when carts are abandoned at the shipping step, when a free-delivery
 threshold is being set or changed, or when same-day and next-day promises
 appear on pages. Payment methods and cash on delivery are in [wallet and BNPL

@@ -1,5 +1,11 @@
 # Category pages, filters, sorting and merchandising
 
+Verified: 2026-12-14. Baymard pages re-read that day; the figures below
+match them: 80% of sites with serious product-list problems, 51% lacking
+the five essential filters, 69% lacking some of four sorts [S5529]; 42%
+lacking category-specific filters [S5542]; 14% not allowing several
+values in one filter [S5530]. Samples are mainly US sites.
+
 Use when a store's category pages have high exits, when shoppers
 cannot narrow a long list, or when the client asks which products to
 show first. Not for search relevance tuning inside a search tool; read

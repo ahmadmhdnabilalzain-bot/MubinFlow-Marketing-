@@ -1,5 +1,12 @@
 # Jobs to be done and customer-language mining
 
+Verified: 2026-12-14. The four-forces model re-read on the Jobs to Be
+Done site [S5507]: two forces push a buyer toward a switch (the push of
+the situation, the pull of the new option) and two hold them back
+(anxiety and habit); the switch happens when push plus pull outweigh
+anxiety plus habit. The interview method of the second school is a
+vendor's guide [S5508] and was not re-read.
+
 Use when a page, offer or ad must be written from what buyers say, when
 the reason people buy or stall is unknown, or when a test backlog has
 ideas but no customer evidence. Not for a site with no past buyers to
