@@ -7529,3 +7529,33 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: World.step, timestep, numSolverIterations, rigid-body sleep
   and wakeUp, enabledTranslations and enabledRotations, roundCuboid,
   roundCylinder, convexHull, applyImpulseAtPoint
+## S39360
+- title: Observed live: apple.com/airpods-pro media and scroll behaviour
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/airpods-pro/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases; one mp4 per section (large 1800x1050,
+  0.74 to 1.35 MB, 2.5 to 5 s; hero 6 MB, 7.5 s), preload none,
+  start and end frame jpg posters; some clips play in real time on
+  entering view, others have currentTime tied to scroll; page 28952 px
+  tall at 1440x900
+## S39361
+- title: Observed live: apple.com/siri highlight clip
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/siri/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Highlight clip is one mp4 of 556 KB, 5.5 s, 1260x680,
+  fetched by range requests and played in real time when in view
+## S39362
+- title: Lab measurements: cap-scrollseq frames against video
+- publisher: MubinFlow lab (own measurement)
+- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: X
+- supports: Byte weight, decode and seek cost and scrub lag of the
+  150 frame demo film in lab/cap-scrollseq/shots/measure.json
