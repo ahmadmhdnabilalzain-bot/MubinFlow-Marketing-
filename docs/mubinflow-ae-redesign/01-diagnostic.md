@@ -78,17 +78,30 @@ phone screens.
 
 ## What fails
 
-| # | Finding | Evidence | Standard line |
-|---|---|---|---|
-| 1 | The idea is "a suite", the site cannot say "which one is mine". The first screen holds no sector door. | `screens/before-en-1440-fold.png` | 1 Concept |
-| 2 | Hero image too small to read at 1440 and removed on phones; the phone hero is a shrink of the centred desktop text, with 6 chips and a grid below. | `before-en-375-fold.png`, `before-en-768-fold.png` | 2, 10 |
-| 3 | 23 identical white tiles form the longest uninterrupted block; no scale change, no pause. Page rhythm is paper, paper, ink, paper-2, ink, paper, paper. | `before-en-1440-full.png` | 2 Craft |
-| 4 | Yellow in 23 icons weakens the highlighter signature. | same | 2 |
-| 5 | Phone page is 12,400 px: the FAQ alone is 20 questions in four groups. | `before-en-375-full.png` | 10 |
-| 6 | Motion is two transitions and nothing else; sections arrive as flat blocks. Purposeful but sparse. | design-direction.md "Motion" | 3 |
-| 7 | Arabic hero composition equals the English one mirrored; Arabic weight is 74% above English. | speed table | 9 |
-| 8 | No place for a second product line (Marketing) or for a list of sectors that grows. Nav is four in-page links. | `Header.astro` | 1 |
-| 9 | The 1920 view is a 1160 px column on a wide grey field; the grid and bands do not grow. | `before-en-1920-fold.png` | 2 |
+- 1. finding: The idea is "a suite", the site cannot say "which one is mine".
+  The first screen holds no sector door.; evidence:
+  `screens/before-en-1440-fold.png`; standard line: 1 Concept
+- 2. finding: Hero image too small to read at 1440 and removed on phones; the
+  phone hero is a shrink of the centred desktop text, with 6 chips and a grid
+  below.; evidence: `before-en-375-fold.png`, `before-en-768-fold.png`; standard
+  line: 2, 10
+- 3. finding: 23 identical white tiles form the longest uninterrupted block; no
+  scale change, no pause. Page rhythm is paper, paper, ink, paper-2, ink, paper,
+  paper.; evidence: `before-en-1440-full.png`; standard line: 2 Craft
+- 4. finding: Yellow in 23 icons weakens the highlighter signature.; evidence:
+  same; standard line: 2
+- 5. finding: Phone page is 12,400 px: the FAQ alone is 20 questions in four
+  groups.; evidence: `before-en-375-full.png`; standard line: 10
+- 6. finding: Motion is two transitions and nothing else; sections arrive as
+  flat blocks. Purposeful but sparse.; evidence: design-direction.md "Motion";
+  standard line: 3
+- 7. finding: Arabic hero composition equals the English one mirrored; Arabic
+  weight is 74% above English.; evidence: speed table; standard line: 9
+- 8. finding: No place for a second product line (Marketing) or for a list of
+  sectors that grows. Nav is four in-page links.; evidence: `Header.astro`;
+  standard line: 1
+- 9. finding: The 1920 view is a 1160 px column on a wide grey field; the grid
+  and bands do not grow.; evidence: `before-en-1920-fold.png`; standard line: 2
 
 ## Redesign, repair or leave (redesign-diagnostic steps 1 to 6)
 
@@ -115,18 +128,21 @@ phone screens.
 Scored by the maker, so provisional: the standard says a reviewer
 who did not make the page must score. These are the baseline.
 
-| Line | Score | Evidence |
-|---|---|---|
-| 1 Concept | 2 | Clear, "one system", but generic; and now out of date |
-| 2 Craft | 2 | Clean, tokens, no template look; no scale contrast |
-| 3 Motion | 2 | Two transitions, no rhythm |
-| 4 3D | n/a | The idea needs none |
-| 5 Type | 3 | Montserrat and Plex Arabic; clear scale |
-| 6 Detail | 3 | States, 404, result pages |
-| 7 Performance | 4 | LCP 1.4 s, 118 KB, CLS 0 (lab) |
-| 8 Accessibility | not checked by me here; the site's own axe test is in `pnpm check` | |
-| 9 Arabic | 2 | Correct and shaped; no native review (stated by the site); one composition mirrored |
-| 10 Mobile | 2 | Hero image dropped; the first screen is text and chips |
+- 1 Concept. score: 2; evidence: Clear, "one system", but generic; and now out
+  of date
+- 2 Craft. score: 2; evidence: Clean, tokens, no template look; no scale
+  contrast
+- 3 Motion. score: 2; evidence: Two transitions, no rhythm
+- 4 3D. score: n/a; evidence: The idea needs none
+- 5 Type. score: 3; evidence: Montserrat and Plex Arabic; clear scale
+- 6 Detail. score: 3; evidence: States, 404, result pages
+- 7 Performance. score: 4; evidence: LCP 1.4 s, 118 KB, CLS 0 (lab)
+- 8 Accessibility. score: not checked by me here; the site's own axe test is in
+  `pnpm check`
+- 9 Arabic. score: 2; evidence: Correct and shaped; no native review (stated by
+  the site); one composition mirrored
+- 10 Mobile. score: 2; evidence: Hero image dropped; the first screen is text
+  and chips
 
 Pass line needs lines 1 to 3 at 3 or more: the live site is below it
 on 1, 2 and 3 (hence "better visuals" is a fair ask).

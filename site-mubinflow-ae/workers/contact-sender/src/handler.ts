@@ -27,7 +27,8 @@ export async function handleRequest(
     return json(200, { ok: true });
   }
   // A failed or timed-out send is logged where it happens, with its code.
-  if (error !== "send-failed" && error !== "send-timeout") log("warn", "contact.refused", requestId, { error });
+  if (error !== "send-failed" && error !== "send-timeout")
+    log("warn", "contact.refused", requestId, { error });
   return failure(error);
 }
 

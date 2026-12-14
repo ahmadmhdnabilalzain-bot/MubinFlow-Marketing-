@@ -42,11 +42,14 @@ for (const p of pages) {
       await expect(page.locator("h1")).toHaveCount(1);
     });
 
-    test("axe finds no WCAG 2.2 AA violations in any state", async ({ page }) => {
+    test("axe finds no WCAG 2.2 AA violations in any state", async ({
+      page,
+    }) => {
       await page.setViewportSize({ width: 1280, height: 800 });
       await open(page, p.path);
       const scan = async () =>
-        (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()).violations;
+        (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze())
+          .violations;
       expect(await scan()).toEqual([]);
       await page.locator("label[for=marketing-s2]").click();
       await page.locator("label[for=insurance-s3]").click();
@@ -138,7 +141,9 @@ for (const p of pages) {
       }
     });
 
-    test("reduced motion removes animation and transition", async ({ page }) => {
+    test("reduced motion removes animation and transition", async ({
+      page,
+    }) => {
       await page.emulateMedia({ reducedMotion: "reduce" });
       await open(page, p.path);
       const motion = await page.evaluate(() => {
@@ -150,10 +155,17 @@ for (const p of pages) {
           scroll: getComputedStyle(document.documentElement).scrollBehavior,
         };
       });
-      expect(motion).toEqual({ animation: "none", transition: "0s", scroll: "auto" });
+      expect(motion).toEqual({
+        animation: "none",
+        transition: "0s",
+        scroll: "auto",
+      });
     });
 
-    test("no third-party request, cookie or storage", async ({ page, context }) => {
+    test("no third-party request, cookie or storage", async ({
+      page,
+      context,
+    }) => {
       const hosts = new Set<string>();
       page.on("request", (r) => hosts.add(new URL(r.url()).hostname));
       await open(page, p.path);
@@ -165,7 +177,9 @@ for (const p of pages) {
       expect(stored).toBe(0);
     });
 
-    test("no inline script or style, so the strict CSP holds", async ({ page }) => {
+    test("no inline script or style, so the strict CSP holds", async ({
+      page,
+    }) => {
       await open(page, p.path);
       const inline = await page.evaluate(() => ({
         // The FAQ data block (application/ld+json) is data, not a script
@@ -179,18 +193,27 @@ for (const p of pages) {
       expect(inline).toEqual({ scripts: 0, styles: 0, attrs: 0 });
     });
 
-    test("contact form: errors, then an honest answer when not connected", async ({
+    test(
+
+      "contact form: errors, then an honest answer when not connected",
+
+      async ({
       page,
     }) => {
       await open(page, p.path);
       const form = page.locator("form[data-contact]");
       await form.locator("button").click();
       await expect(form.locator("#c-name")).toBeFocused();
-      await expect(form.locator("#c-name")).toHaveAttribute("aria-invalid", "true");
+      await expect(form.locator("#c-name")).toHaveAttribute(
+        "aria-invalid",
+        "true",
+      );
       // Name, e-mail, message and the consent box; the subject has a default.
       await expect(form.locator(".field__error:visible")).toHaveCount(4);
       await expect(form.locator("#c-consent")).not.toBeChecked();
-      await expect(form.locator('input[name="subject"][value="demo"]')).toBeChecked();
+      await expect(
+        form.locator('input[name="subject"][value="demo"]'),
+      ).toBeChecked();
       const sent: Record<string, unknown>[] = [];
       await page.route("**/api/contact", (route) => {
         sent.push(route.request().postDataJSON() as Record<string, unknown>);
@@ -202,14 +225,21 @@ for (const p of pages) {
       // Everything is filled but the box: nothing is sent.
       await form.locator("button").click();
       await expect(form.locator("#c-consent")).toBeFocused();
-      await expect(form.locator("#c-consent")).toHaveAttribute("aria-invalid", "true");
+      await expect(form.locator("#c-consent")).toHaveAttribute(
+        "aria-invalid",
+        "true",
+      );
       await expect(form.locator("#c-consent-error")).toBeVisible();
       expect(sent).toHaveLength(0);
       await form.locator("#c-consent").check();
       await form.locator('input[name="subject"][value="privacy"]').check();
       await form.locator("button").click();
       await expect.poll(() => sent.length).toBe(1);
-      expect(sent[0]).toMatchObject({ consent: true, subject: "privacy", name: "Test" });
+      expect(sent[0]).toMatchObject({
+        consent: true,
+        subject: "privacy",
+        name: "Test",
+      });
       await expect(form.locator(".agree a")).toHaveAttribute(
         "href",
         p.lang === "ar" ? "/ar/privacy/" : "/privacy/",
@@ -223,9 +253,7 @@ for (const p of pages) {
   });
 }
 
-test("Arabic mirrors the layout", async ({
-  page,
-}) => {
+test("Arabic mirrors the layout", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await open(page, "/ar/");
   const box = async (sel: string) => {
@@ -233,9 +261,15 @@ test("Arabic mirrors the layout", async ({
     if (b === null) throw new Error(`${sel} is not visible`);
     return b;
   };
-  expect((await box(".brand")).x).toBeGreaterThan((await box(".site-header .btn")).x);
-  expect((await box(".why__plate")).x).toBeGreaterThan((await box(".why__text")).x);
-  expect((await box(".story__stage")).x).toBeLessThan((await box(".story__steps")).x);
+  expect((await box(".brand")).x).toBeGreaterThan(
+    (await box(".site-header .btn")).x,
+  );
+  expect((await box(".why__plate")).x).toBeGreaterThan(
+    (await box(".why__text")).x,
+  );
+  expect((await box(".story__stage")).x).toBeLessThan(
+    (await box(".story__steps")).x,
+  );
   const tracking = await page
     .locator("h1")
     .evaluate((el) => getComputedStyle(el).letterSpacing);
@@ -243,10 +277,19 @@ test("Arabic mirrors the layout", async ({
 });
 
 const everyPage = [
-  "/", "/ar/", "/privacy/", "/ar/privacy/", "/terms/", "/ar/terms/",
+  "/",
+  "/ar/",
+  "/privacy/",
+  "/ar/privacy/",
+  "/terms/",
+  "/ar/terms/",
 ];
 
-test("every page: axe clean, one h1, listing meta, hreflang pair, no cookies", async ({
+test(
+
+  "every page: axe clean, one h1, listing meta, hreflang pair, no cookies",
+
+  async ({
   page,
   context,
 }) => {
@@ -256,18 +299,25 @@ test("every page: axe clean, one h1, listing meta, hreflang pair, no cookies", a
     for (const width of [1280, 375]) {
       await page.setViewportSize({ width, height: 800 });
       await open(page, path);
-      const found = (await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze())
-        .violations;
+      const found = (
+        await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze()
+      ).violations;
       expect(found, `${path} at ${width}`).toEqual([]);
       const overflow = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
       );
       expect(overflow, `${path} at ${width}`).toBeLessThanOrEqual(0);
     }
     await expect(page.locator("h1")).toHaveCount(1);
     await expectListing(page);
-    await expect(page.locator('link[rel="alternate"][hreflang="en"]')).toHaveCount(1);
-    await expect(page.locator('link[rel="alternate"][hreflang="ar"]')).toHaveCount(1);
+    await expect(
+      page.locator('link[rel="alternate"][hreflang="en"]'),
+    ).toHaveCount(1);
+    await expect(
+      page.locator('link[rel="alternate"][hreflang="ar"]'),
+    ).toHaveCount(1);
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
       "href",
       `${ORIGIN}${path}`,
@@ -281,15 +331,23 @@ test("every page: axe clean, one h1, listing meta, hreflang pair, no cookies", a
   expect(await context.cookies()).toEqual([]);
 });
 
-test("header: five anchors, current section marked, phone menu", async ({ page }) => {
+test("header: five anchors, current section marked, phone menu", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1280, height: 800 });
   await open(page, "/");
   const nav = page.locator(".site-nav a");
   await expect(nav).toHaveCount(5);
   const header = await page.locator(".site-header").boundingBox();
   expect(header?.height ?? 999).toBeLessThan(90);
-  await page.evaluate(() => document.querySelector("#family")?.scrollIntoView({ block: "center" }));
-  await expect(page.locator('.site-nav a[aria-current="true"]')).toHaveAttribute("href", "#family");
+  await page.evaluate(() =>
+    document
+      .querySelector("#family")
+      ?.scrollIntoView({ block: "center", behavior: "instant" }),
+  );
+  await expect(
+    page.locator('.site-nav a[aria-current="true"]'),
+  ).toHaveAttribute("href", "#family");
 
   await page.setViewportSize({ width: 375, height: 800 });
   await open(page, "/");
@@ -317,50 +375,66 @@ test("footer and legal pages link up in both languages", async ({ page }) => {
     await expect(page).toHaveURL(new RegExp(`${terms}$`));
     await expect(page.locator("main section")).toHaveCount(11);
     // The terms carry no article numbers; the privacy notice does.
-    await expect(page.locator("main")).not.toContainText(/Article \d|المادة \d/);
+    await expect(page.locator("main")).not.toContainText(
+      /Article \d|المادة \d/,
+    );
     // header links on an inner page lead back to the home page
-    await page.locator(".site-footer a").filter({ hasText: /Marketing|التسويق/ }).click();
+    await page
+      .locator(".site-footer a")
+      .filter({ hasText: /Marketing|التسويق/ })
+      .click();
     await expect(page).toHaveURL(new RegExp(`${home}#marketing$`));
   }
 });
 
-test("questions: grouped, one open at a time, and the FAQ data equals the page", async ({ page }) => {
-  for (const path of ["/", "/ar/"]) {
-    const blocked: string[] = [];
-    page.on("console", (m) => {
-      if (/Content Security Policy/i.test(m.text())) blocked.push(m.text());
-    });
-    await open(page, path);
-    const items = page.locator(".faq details");
-    const count = await items.count();
-    expect(count).toBeGreaterThanOrEqual(6);
-    expect(await page.locator(".faq__group > h3").count()).toBeGreaterThanOrEqual(2);
-    await expect(items.first().locator("p")).toBeHidden();
-    await items.first().locator("summary").click();
-    await expect(items.first().locator("p")).toBeVisible();
-    await items.nth(1).locator("summary").click();
-    await expect(items.nth(1).locator("p")).toBeVisible();
-    await expect(items.first().locator("p")).toBeHidden();
+test(
+  "questions: grouped, one open at a time, and the FAQ data equals the " +
+    "page",
+  async ({ page }) => {
+    for (const path of ["/", "/ar/"]) {
+      const blocked: string[] = [];
+      page.on("console", (m) => {
+        if (/Content Security Policy/i.test(m.text())) blocked.push(m.text());
+      });
+      await open(page, path);
+      const items = page.locator(".faq details");
+      const count = await items.count();
+      expect(count).toBeGreaterThanOrEqual(6);
+      expect(
+        await page.locator(".faq__group > h3").count(),
+      ).toBeGreaterThanOrEqual(2);
+      await expect(items.first().locator("p")).toBeHidden();
+      await items.first().locator("summary").click();
+      await expect(items.first().locator("p")).toBeVisible();
+      await items.nth(1).locator("summary").click();
+      await expect(items.nth(1).locator("p")).toBeVisible();
+      await expect(items.first().locator("p")).toBeHidden();
 
-    const shown = await items.evaluateAll((all) =>
-      all.map((d) => [
-        d.querySelector("summary")?.textContent?.trim() ?? "",
-        d.querySelector("p")?.textContent?.trim() ?? "",
-      ]),
-    );
-    const data = JSON.parse(
-      (await page.locator('script[type="application/ld+json"]').textContent()) ?? "{}",
-    ) as { "@type": string; mainEntity: { name: string; acceptedAnswer: { text: string } }[] };
-    expect(data["@type"]).toBe("FAQPage");
-    // The data carries the same text without the invisible bidi isolates.
-    const plain = (x: string) => x.replace(/[\u2066-\u2069]/g, "");
-    expect(data.mainEntity.map((q) => [q.name, q.acceptedAnswer.text])).toEqual(
-      shown.map(([q = "", a = ""]) => [plain(q), plain(a)]),
-    );
-    expect(JSON.stringify(data)).not.toMatch(/[\u2066-\u2069]/);
-    expect(blocked).toEqual([]);
-  }
-});
+      const shown = await items.evaluateAll((all) =>
+        all.map((d) => [
+          d.querySelector("summary")?.textContent?.trim() ?? "",
+          d.querySelector("p")?.textContent?.trim() ?? "",
+        ]),
+      );
+      const data = JSON.parse(
+        (await page
+          .locator('script[type="application/ld+json"]')
+          .textContent()) ?? "{}",
+      ) as {
+        "@type": string;
+        mainEntity: { name: string; acceptedAnswer: { text: string } }[];
+      };
+      expect(data["@type"]).toBe("FAQPage");
+      // The data carries the same text without the invisible bidi isolates.
+      const plain = (x: string) => x.replace(/[\u2066-\u2069]/g, "");
+      expect(
+        data.mainEntity.map((q) => [q.name, q.acceptedAnswer.text]),
+      ).toEqual(shown.map(([q = "", a = ""]) => [plain(q), plain(a)]));
+      expect(JSON.stringify(data)).not.toMatch(/[\u2066-\u2069]/);
+      expect(blocked).toEqual([]);
+    }
+  },
+);
 
 test("launch files exist and follow the launch switch", async ({ request }) => {
   const robots = await (await request.get("/robots.txt")).text();
@@ -374,32 +448,45 @@ test("launch files exist and follow the launch switch", async ({ request }) => {
     expect(home.headers()["x-robots-tag"]).toMatch(/noindex/);
   }
   const sitemap = await (await request.get("/sitemap.xml")).text();
-  for (const path of everyPage) expect(sitemap).toContain(`<loc>${ORIGIN}${path}</loc>`);
+  for (const path of everyPage)
+    expect(sitemap).toContain(`<loc>${ORIGIN}${path}</loc>`);
   expect((await request.get("/og.png")).ok()).toBe(true);
 });
 
-test("first screen: the promise and both live actions; all six products on the page", async ({
-  page,
-}) => {
-  for (const [width, height] of [
-    [1440, 900],
-    [375, 812],
-  ] as const) {
-    await page.setViewportSize({ width, height });
-    await open(page, "/");
-    await expect(page.locator("[data-sector]")).toHaveCount(8);
-    const h1 = await page.locator(".hero h1").boundingBox();
-    expect((h1?.y ?? Infinity) + (h1?.height ?? 0), `${width} h1`).toBeLessThanOrEqual(height);
-    const actions = page.locator(".hero .actions .btn");
-    await expect(actions).toHaveCount(2);
-    for (const box of await actions.all()) {
-      const b = await box.boundingBox();
-      expect((b?.y ?? Infinity) + (b?.height ?? 0), `${width} action`).toBeLessThanOrEqual(height);
+test(
+  "first screen: the promise and both live actions; all six products on " +
+    "the page",
+  async ({ page }) => {
+    for (const [width, height] of [
+      [1440, 900],
+      [375, 812],
+    ] as const) {
+      await page.setViewportSize({ width, height });
+      await open(page, "/");
+      await expect(page.locator("[data-sector]")).toHaveCount(8);
+      const h1 = await page.locator(".hero h1").boundingBox();
+      expect(
+        (h1?.y ?? Infinity) + (h1?.height ?? 0),
+        `${width} h1`,
+      ).toBeLessThanOrEqual(height);
+      const actions = page.locator(".hero .actions .btn");
+      await expect(actions).toHaveCount(2);
+      for (const box of await actions.all()) {
+        const b = await box.boundingBox();
+        expect(
+          (b?.y ?? Infinity) + (b?.height ?? 0),
+          `${width} action`,
+        ).toBeLessThanOrEqual(height);
+      }
     }
-  }
-});
+  },
+);
 
-test("hero scene: reduced motion keeps the still picture and loads no scene", async ({
+test(
+
+  "hero scene: reduced motion keeps the still picture and loads no scene",
+
+  async ({
   browser,
 }) => {
   const context = await browser.newContext({ reducedMotion: "reduce" });
@@ -408,45 +495,71 @@ test("hero scene: reduced motion keeps the still picture and loads no scene", as
   page.on("request", (r) => scripts.push(r.url()));
   await page.goto("/");
   await page.waitForTimeout(1500);
-  await expect(page.locator("[data-hero]")).not.toHaveAttribute("data-scene", "on");
+  await expect(page.locator("[data-hero]")).not.toHaveAttribute(
+    "data-scene",
+    "on",
+  );
   await expect(page.locator(".scene__poster img")).toBeVisible();
   expect(scripts.filter((u) => /world\./.test(u))).toEqual([]);
   await context.close();
 });
 
-test("hero scene: loads after the page, behind the poster, and gives way on a slow device", async ({
-  page,
-}) => {
-  const requested: string[] = [];
-  page.on("request", (r) => requested.push(r.url()));
-  await page.goto("/");
-  const gl = await page.evaluate(() => document.createElement("canvas").getContext("webgl2") !== null);
-  test.skip(!gl, "this browser has no WebGL");
-  expect(requested.filter((u) => /world\./.test(u)), "not in the first load").toEqual([]);
-  // The scene comes after the page; a device that cannot hold the frame
-  // rate (a software GPU here) is handed back the still picture.
-  await expect.poll(() => requested.filter((u) => /world\./.test(u)).length, { timeout: 15000 }).toBeGreaterThan(0);
-  await expect(page.locator(".scene__poster img")).toBeVisible();
-});
+test(
+  "hero scene: loads after the page, behind the poster, and gives way on a " +
+    "slow device",
+  async ({ page }) => {
+    const requested: string[] = [];
+    page.on("request", (r) => requested.push(r.url()));
+    await page.goto("/");
+    const gl = await page.evaluate(
+      () => document.createElement("canvas").getContext("webgl2") !== null,
+    );
+    test.skip(!gl, "this browser has no WebGL");
+    expect(
+      requested.filter((u) => /world\./.test(u)),
+      "not in the first load",
+    ).toEqual([]);
+    // The scene comes after the page; a device that cannot hold the frame
+    // rate (a software GPU here) is handed back the still picture.
+    await expect
+      .poll(() => requested.filter((u) => /world\./.test(u)).length, {
+        timeout: 15000,
+      })
+      .toBeGreaterThan(0);
+    await expect(page.locator(".scene__poster img")).toBeVisible();
+  },
+);
 
-test("hero scene: forced on, the tour is tall and its caption follows the scroll", async ({
-  page,
-}) => {
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto("/?scene=force");
-  const gl = await page.evaluate(() => document.createElement("canvas").getContext("webgl2") !== null);
-  test.skip(!gl, "this browser has no WebGL");
-  await expect(page.locator("[data-hero]")).toHaveAttribute("data-scene", "on", { timeout: 20000 });
-  const tour = await page.locator("[data-tour]").boundingBox();
-  expect(tour?.height ?? 0).toBeGreaterThan(800 * 2.5);
-  const first = page.locator("[data-stop][data-on]");
-  await expect(first).toHaveAttribute("data-stop", "overview");
-  await page.evaluate(() => window.scrollTo(0, 1400));
-  await expect(page.locator("[data-stop][data-on]")).not.toHaveAttribute("data-stop", "overview", { timeout: 8000 });
-  // Nothing in the scene is the only way to anything: the cards follow it.
-  await page.locator('[data-sector="marketing"]').scrollIntoViewIfNeeded();
-  await expect(page.locator('[data-sector="marketing"] a')).toBeVisible();
-});
+test(
+  "hero scene: forced on, the tour is tall and its caption follows the " +
+    "scroll",
+  async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/?scene=force");
+    const gl = await page.evaluate(
+      () => document.createElement("canvas").getContext("webgl2") !== null,
+    );
+    test.skip(!gl, "this browser has no WebGL");
+    await expect(page.locator("[data-hero]")).toHaveAttribute(
+      "data-scene",
+      "on",
+      { timeout: 20000 },
+    );
+    const tour = await page.locator("[data-tour]").boundingBox();
+    expect(tour?.height ?? 0).toBeGreaterThan(800 * 2.5);
+    const first = page.locator("[data-stop][data-on]");
+    await expect(first).toHaveAttribute("data-stop", "overview");
+    await page.evaluate(() => window.scrollTo(0, 1400));
+    await expect(page.locator("[data-stop][data-on]")).not.toHaveAttribute(
+      "data-stop",
+      "overview",
+      { timeout: 8000 },
+    );
+    // Nothing in the scene is the only way to anything: the cards follow it.
+    await page.locator('[data-sector="marketing"]').scrollIntoViewIfNeeded();
+    await expect(page.locator('[data-sector="marketing"] a')).toBeVisible();
+  },
+);
 
 test("the language link switches between the two pages", async ({ page }) => {
   await open(page, "/");
@@ -456,182 +569,247 @@ test("the language link switches between the two pages", async ({ page }) => {
   await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
 });
 
-test("unknown addresses get the not-found page with HTTP 404, in the right language", async ({
-  page,
-}) => {
-  for (const [path, lang, heading, home] of [
-    ["/no-such-page/", "en", "Page not found", "/"],
-    ["/deep/er/missing", "en", "Page not found", "/"],
-    ["/ar/no-such-page/", "ar", "الصفحة غير موجودة", "/ar/"],
-  ] as const) {
-    const response = await page.goto(path);
-    expect(response?.status(), path).toBe(404);
-    await expect(page.locator("html")).toHaveAttribute("lang", lang);
-    await expect(page.locator("h1")).toHaveText(heading);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
-    await expect(page.locator("main .btn--solid")).toHaveAttribute("href", home);
-    await expect(page.locator("main .missing__demo")).toHaveAttribute("href", `${home}#contact`);
-    const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
-    expect(results.violations, path).toEqual([]);
-    for (const width of [320, 1280]) {
-      await page.setViewportSize({ width, height: 800 });
-      const over = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+test(
+  "unknown addresses get the not-found page with HTTP 404, in the right " +
+    "language",
+  async ({ page }) => {
+    for (const [path, lang, heading, home] of [
+      ["/no-such-page/", "en", "Page not found", "/"],
+      ["/deep/er/missing", "en", "Page not found", "/"],
+      ["/ar/no-such-page/", "ar", "الصفحة غير موجودة", "/ar/"],
+    ] as const) {
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(404);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator("h1")).toHaveText(heading);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        "content",
+        /noindex/,
       );
-      expect(over, `${path} at ${width}`).toBeLessThanOrEqual(0);
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+      await expect(page.locator("main .btn--solid")).toHaveAttribute(
+        "href",
+        home,
+      );
+      await expect(page.locator("main .missing__demo")).toHaveAttribute(
+        "href",
+        `${home}#contact`,
+      );
+      const results = await new AxeBuilder({ page })
+        .withTags(AXE_TAGS)
+        .analyze();
+      expect(results.violations, path).toEqual([]);
+      for (const width of [320, 1280]) {
+        await page.setViewportSize({ width, height: 800 });
+        const over = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        );
+        expect(over, `${path} at ${width}`).toBeLessThanOrEqual(0);
+      }
     }
-  }
-});
+  },
+);
 
-test("titles and social tags carry no invisible direction marks; HSTS is in the headers file", async ({
-  page,
-  request,
-}) => {
-  for (const path of everyPage) {
-    await page.goto(path);
-    const texts = await page.evaluate(() => [
-      document.title,
-      ...[...document.querySelectorAll("meta[content]")].map((m) => m.getAttribute("content") ?? ""),
-    ]);
-    for (const text of texts) expect(text, `${path}: ${text}`).not.toMatch(/[\u2066-\u2069]/);
-  }
-  const headers = await (await request.get("/_headers")).text();
-  expect(headers).toContain("Strict-Transport-Security: max-age=31536000\n");
-  expect(headers).not.toMatch(/includeSubDomains|preload/);
-});
-
-test("icons, manifest and the social image load under the cross-origin headers", async ({
-  page,
-  request,
-}) => {
-  const problems: string[] = [];
-  page.on("console", (m) => {
-    if (m.type() === "error") problems.push(m.text());
-  });
-  page.on("requestfailed", (r) => problems.push(`${r.url()} ${r.failure()?.errorText ?? ""}`));
-  for (const path of ["/", "/ar/"]) {
-    const response = await page.goto(path);
-    const headers = response?.headers() ?? {};
-    expect(headers["cross-origin-opener-policy"]).toBe("same-origin");
-    expect(headers["cross-origin-resource-policy"]).toBe("same-origin");
-    const hrefs = await page.evaluate(() => ({
-      ico: document.querySelector('link[rel="icon"][href$=".ico"]')?.getAttribute("href"),
-      svg: document.querySelector('link[rel="icon"][type="image/svg+xml"]')?.getAttribute("href"),
-      touch: document.querySelector('link[rel="apple-touch-icon"]')?.getAttribute("href"),
-      manifest: document.querySelector('link[rel="manifest"]')?.getAttribute("href"),
-    }));
-    expect(hrefs).toEqual({
-      ico: "/favicon.ico",
-      svg: "/favicon.svg",
-      touch: "/app-icon-180.png",
-      manifest: "/site.webmanifest",
-    });
-    // Fetched by the page itself, as a browser would, under its own policy.
-    const loaded = await page.evaluate(async (urls) => {
-      const out: Record<string, number> = {};
-      for (const url of urls) out[url] = (await fetch(url)).status;
-      return out;
-    }, ["/favicon.ico", "/favicon.svg", "/app-icon-180.png", "/app-icon-512.png", "/site.webmanifest", "/og.png"]);
-    for (const [url, status] of Object.entries(loaded)) expect(status, url).toBe(200);
-    const shown = await page.evaluate(
-      () =>
-        new Promise<number>((resolve) => {
-          const img = new Image();
-          img.onload = () => resolve(img.naturalWidth);
-          img.onerror = () => resolve(0);
-          img.src = "/og.png";
-        }),
-    );
-    expect(shown).toBe(1200);
-  }
-  const manifest = (await (await request.get("/site.webmanifest")).json()) as {
-    name: string;
-    display: string;
-    icons: { src: string; sizes: string }[];
-  };
-  expect(manifest.name).toBe("MubinFlow");
-  expect(manifest.display).toBe("browser");
-  expect(manifest.icons.map((i) => i.sizes)).toEqual(["180x180", "512x512"]);
-  for (const icon of manifest.icons) expect((await request.get(icon.src)).status()).toBe(200);
-  const ico = await (await request.get("/favicon.ico")).body();
-  expect([ico.readUInt16LE(2), ico.readUInt16LE(4)]).toEqual([1, 3]);
-  expect(problems).toEqual([]);
-});
-
-test("every page: its own title and description, and no sideways scroll on a phone", async ({
-  page,
-}) => {
-  const titles = new Set<string>();
-  const descriptions = new Set<string>();
-  for (const path of everyPage) {
-    for (const width of [320, 375]) {
-      await page.setViewportSize({ width, height: 700 });
+test(
+  "titles and social tags carry no invisible direction marks; HSTS is in " +
+    "the headers file",
+  async ({ page, request }) => {
+    for (const path of everyPage) {
       await page.goto(path);
-      const over = await page.evaluate(
-        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
-      );
-      expect(over, `${path} at ${width}`).toBeLessThanOrEqual(0);
+      const texts = await page.evaluate(() => [
+        document.title,
+        ...[...document.querySelectorAll("meta[content]")].map(
+          (m) => m.getAttribute("content") ?? "",
+        ),
+      ]);
+      for (const text of texts)
+        expect(text, `${path}: ${text}`).not.toMatch(/[\u2066-\u2069]/);
     }
-    titles.add(await page.title());
-    descriptions.add(
-      (await page.locator('meta[name="description"]').getAttribute("content")) ?? "",
-    );
-  }
-  expect(titles.size).toBe(everyPage.length);
-  expect(descriptions.size).toBe(everyPage.length);
-  expect([...titles, ...descriptions].every((text) => text.length > 10)).toBe(true);
-});
+    const headers = await (await request.get("/_headers")).text();
+    expect(headers).toContain("Strict-Transport-Security: max-age=31536000\n");
+    expect(headers).not.toMatch(/includeSubDomains|preload/);
+  },
+);
 
-test("the form shows a state for each outcome: limit, server failure, refusal, success", async ({
-  page,
-}) => {
-  await open(page, "/");
-  const form = page.locator("form[data-contact]");
-  const status = form.locator("[data-status]");
-  const fill = async () => {
-    await fillContact(form);
-  };
-  await expect(form.locator('input[name="subject"]')).toHaveCount(3);
-  for (const code of [429, 504, 500, 502, 503, 422, 403]) {
-    await page.unroute("**/api/contact");
-    await page.route("**/api/contact", (route) => route.fulfill({ status: code, body: "{}" }));
-    await fill();
-    await form.locator("button").click();
-    await expect(status, String(code)).toHaveAttribute("data-state", "error");
-    // The limit has its own sentence; every other failure the general one.
-    await expect(status).toHaveText(
-      code === 429
-        ? "Too many requests from this connection. Please wait a minute and try again."
-        : code === 504
-          ? "Your request may have been sent. If you have no reply within two working days, please send it once more."
-          : "Could not send your request. Please try again in a few minutes.",
+test(
+  "icons, manifest and the social image load under the cross-origin " +
+    "headers",
+  async ({ page, request }) => {
+    const problems: string[] = [];
+    page.on("console", (m) => {
+      if (m.type() === "error") problems.push(m.text());
+    });
+    page.on("requestfailed", (r) =>
+      problems.push(`${r.url()} ${r.failure()?.errorText ?? ""}`),
     );
-    // What the visitor wrote is kept after a failure.
-    await expect(form.locator("#c-message")).toHaveValue("Hello");
-    await expect(form.locator("button")).toBeEnabled();
-  }
-  await page.unroute("**/api/contact");
-  // The connection drops after the request left: it may have arrived.
-  await page.route("**/api/contact", (route) => route.abort());
-  await form.locator("button").click();
-  await expect(status).toHaveAttribute("data-state", "error");
-  await expect(status).toHaveText(
-    "Your request may have been sent. If you have no reply within two working days, please send it once more.",
-  );
-  // Offline, nothing left the browser: the plain failure sentence.
-  await page.context().setOffline(true);
-  await form.locator("button").click();
-  await expect(status).toHaveText("Could not send your request. Please try again in a few minutes.");
-  await page.context().setOffline(false);
-  await page.unroute("**/api/contact");
-  await page.route("**/api/contact", (route) => route.fulfill({ status: 200, body: '{"ok":true}' }));
-  await form.locator("button").click();
-  await expect(status).toHaveAttribute("data-state", "ok");
-  await expect(status).toHaveText("Request sent. We will reply by e-mail.");
-  await expect(form.locator("#c-message")).toHaveValue("");
-  await expect(form.locator("#c-consent")).not.toBeChecked();
-});
+    for (const path of ["/", "/ar/"]) {
+      const response = await page.goto(path);
+      const headers = response?.headers() ?? {};
+      expect(headers["cross-origin-opener-policy"]).toBe("same-origin");
+      expect(headers["cross-origin-resource-policy"]).toBe("same-origin");
+      const hrefs = await page.evaluate(() => ({
+        ico: document
+          .querySelector('link[rel="icon"][href$=".ico"]')
+          ?.getAttribute("href"),
+        svg: document
+          .querySelector('link[rel="icon"][type="image/svg+xml"]')
+          ?.getAttribute("href"),
+        touch: document
+          .querySelector('link[rel="apple-touch-icon"]')
+          ?.getAttribute("href"),
+        manifest: document
+          .querySelector('link[rel="manifest"]')
+          ?.getAttribute("href"),
+      }));
+      expect(hrefs).toEqual({
+        ico: "/favicon.ico",
+        svg: "/favicon.svg",
+        touch: "/app-icon-180.png",
+        manifest: "/site.webmanifest",
+      });
+      // Fetched by the page itself, as a browser would, under its own policy.
+      const loaded = await page.evaluate(
+        async (urls) => {
+          const out: Record<string, number> = {};
+          for (const url of urls) out[url] = (await fetch(url)).status;
+          return out;
+        },
+        [
+          "/favicon.ico",
+          "/favicon.svg",
+          "/app-icon-180.png",
+          "/app-icon-512.png",
+          "/site.webmanifest",
+          "/og.png",
+        ],
+      );
+      for (const [url, status] of Object.entries(loaded))
+        expect(status, url).toBe(200);
+      const shown = await page.evaluate(
+        () =>
+          new Promise<number>((resolve) => {
+            const img = new Image();
+            img.onload = () => resolve(img.naturalWidth);
+            img.onerror = () => resolve(0);
+            img.src = "/og.png";
+          }),
+      );
+      expect(shown).toBe(1200);
+    }
+    const manifest = (await (
+      await request.get("/site.webmanifest")
+    ).json()) as {
+      name: string;
+      display: string;
+      icons: { src: string; sizes: string }[];
+    };
+    expect(manifest.name).toBe("MubinFlow");
+    expect(manifest.display).toBe("browser");
+    expect(manifest.icons.map((i) => i.sizes)).toEqual(["180x180", "512x512"]);
+    for (const icon of manifest.icons)
+      expect((await request.get(icon.src)).status()).toBe(200);
+    const ico = await (await request.get("/favicon.ico")).body();
+    expect([ico.readUInt16LE(2), ico.readUInt16LE(4)]).toEqual([1, 3]);
+    expect(problems).toEqual([]);
+  },
+);
+
+test(
+  "every page: its own title and description, and no sideways scroll on a " +
+    "phone",
+  async ({ page }) => {
+    const titles = new Set<string>();
+    const descriptions = new Set<string>();
+    for (const path of everyPage) {
+      for (const width of [320, 375]) {
+        await page.setViewportSize({ width, height: 700 });
+        await page.goto(path);
+        const over = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        );
+        expect(over, `${path} at ${width}`).toBeLessThanOrEqual(0);
+      }
+      titles.add(await page.title());
+      descriptions.add(
+        (await page
+          .locator('meta[name="description"]')
+          .getAttribute("content")) ?? "",
+      );
+    }
+    expect(titles.size).toBe(everyPage.length);
+    expect(descriptions.size).toBe(everyPage.length);
+    expect([...titles, ...descriptions].every((text) => text.length > 10)).toBe(
+      true,
+    );
+  },
+);
+
+test(
+  "the form shows a state for each outcome: limit, server failure, " +
+    "refusal, success",
+  async ({ page }) => {
+    await open(page, "/");
+    const form = page.locator("form[data-contact]");
+    const status = form.locator("[data-status]");
+    const fill = async () => {
+      await fillContact(form);
+    };
+    await expect(form.locator('input[name="subject"]')).toHaveCount(3);
+    for (const code of [429, 504, 500, 502, 503, 422, 403]) {
+      await page.unroute("**/api/contact");
+      await page.route("**/api/contact", (route) =>
+        route.fulfill({ status: code, body: "{}" }),
+      );
+      await fill();
+      await form.locator("button").click();
+      await expect(status, String(code)).toHaveAttribute("data-state", "error");
+      // The limit has its own sentence; every other failure the general one.
+      await expect(status).toHaveText(
+        code === 429
+          ? "Too many requests from this connection. Please wait a minute " +
+          "and " +
+              "try again."
+          : code === 504
+            ? "Your request may have been sent. If you have no reply within " +
+          "two " +
+              "working days, please send it once more."
+            : "Could not send your request. Please try again in a few minutes.",
+      );
+      // What the visitor wrote is kept after a failure.
+      await expect(form.locator("#c-message")).toHaveValue("Hello");
+      await expect(form.locator("button")).toBeEnabled();
+    }
+    await page.unroute("**/api/contact");
+    // The connection drops after the request left: it may have arrived.
+    await page.route("**/api/contact", (route) => route.abort());
+    await form.locator("button").click();
+    await expect(status).toHaveAttribute("data-state", "error");
+    await expect(status).toHaveText(
+      "Your request may have been sent. If you have no reply within two " +
+        "working days, please send it once more.",
+    );
+    // Offline, nothing left the browser: the plain failure sentence.
+    await page.context().setOffline(true);
+    await form.locator("button").click();
+    await expect(status).toHaveText(
+      "Could not send your request. Please try again in a few minutes.",
+    );
+    await page.context().setOffline(false);
+    await page.unroute("**/api/contact");
+    await page.route("**/api/contact", (route) =>
+      route.fulfill({ status: 200, body: '{"ok":true}' }),
+    );
+    await form.locator("button").click();
+    await expect(status).toHaveAttribute("data-state", "ok");
+    await expect(status).toHaveText("Request sent. We will reply by e-mail.");
+    await expect(form.locator("#c-message")).toHaveValue("");
+    await expect(form.locator("#c-consent")).not.toBeChecked();
+  },
+);
 
 /** Fills the contact form with a valid message and ticks the box. */
 async function fillContact(form: Locator) {
@@ -641,7 +819,9 @@ async function fillContact(form: Locator) {
   await form.locator("#c-consent").check();
 }
 
-test("a slow send says so for the whole wait, in both languages", async ({ page }) => {
+test("a slow send says so for the whole wait, in both languages", async ({
+  page,
+}) => {
   for (const [path, sending] of [
     ["/", "Sending. This can take several seconds."],
     ["/ar/", "جارٍ الإرسال. قد يستغرق ذلك عدة ثوانٍ."],
@@ -657,13 +837,15 @@ test("a slow send says so for the whole wait, in both languages", async ({ page 
     });
     await fillContact(form);
     await form.locator("button").click();
-    // Announced to a screen reader, visible, and the button cannot be pressed twice.
+    // Announced to a screen reader, visible, and the button cannot be pressed
+    // twice.
     await expect(status).toHaveText(sending);
     await expect(status).toHaveAttribute("aria-live", "polite");
     await expect(status).toBeVisible();
     await expect(form.locator("button")).toBeDisabled();
     await expect(form).toHaveAttribute("aria-busy", "true");
-    // Still the same after longer than a real send takes to start looking broken.
+    // Still the same after longer than a real send takes to start looking
+    // broken.
     await page.waitForTimeout(1500);
     await expect(status).toHaveText(sending);
     await expect(form.locator("button")).toBeDisabled();
@@ -678,7 +860,9 @@ test("a slow send says so for the whole wait, in both languages", async ({ page 
 test("the rate limit has its own sentence in Arabic too", async ({ page }) => {
   await open(page, "/ar/");
   const form = page.locator("form[data-contact]");
-  await page.route("**/api/contact", (route) => route.fulfill({ status: 429, body: "{}" }));
+  await page.route("**/api/contact", (route) =>
+    route.fulfill({ status: 429, body: "{}" }),
+  );
   await fillContact(form);
   await form.locator("button").click();
   await expect(form.locator("[data-status]")).toHaveText(
@@ -686,7 +870,13 @@ test("the rate limit has its own sentence in Arabic too", async ({ page }) => {
   );
 });
 
-test("the phone menu opens, closes on Escape and returns focus to its button", async ({ page }) => {
+test(
+
+  "the phone menu opens, closes on Escape and returns focus to its button",
+
+  async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 375, height: 812 });
   for (const path of ["/", "/ar/"]) {
     await open(page, path);
@@ -740,11 +930,15 @@ const allRoutes = [
   "/ar/maybe-sent/",
 ];
 
-test("reflow: at 320 px with text at 200% no route scrolls sideways", async ({ page }) => {
+test("reflow: at 320 px with text at 200% no route scrolls sideways", async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 320, height: 700 });
   const overflow = () =>
     page.evaluate(
-      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      () =>
+        document.documentElement.scrollWidth -
+        document.documentElement.clientWidth,
     );
   for (const path of allRoutes) {
     await page.goto(path);
@@ -754,14 +948,21 @@ test("reflow: at 320 px with text at 200% no route scrolls sideways", async ({ p
     expect(await overflow(), path).toBeLessThanOrEqual(0);
     if (path !== "/" && path !== "/ar/") continue;
     // The home pages also with each product step and every answer open.
-    for (const id of ["marketing-s2", "marketing-s3", "insurance-s2", "insurance-s3"]) {
+    for (const id of [
+      "marketing-s2",
+      "marketing-s3",
+      "insurance-s2",
+      "insurance-s3",
+    ]) {
       await page.evaluate((x) => {
         (document.getElementById(x) as HTMLInputElement).checked = true;
       }, id);
       expect(await overflow(), `${path} ${id}`).toBeLessThanOrEqual(0);
     }
     await page.evaluate(() => {
-      for (const d of document.querySelectorAll<HTMLDetailsElement>(".faq details")) {
+      for (const d of document.querySelectorAll<HTMLDetailsElement>(
+        ".faq details",
+      )) {
         d.removeAttribute("name");
         d.open = true;
       }
@@ -777,7 +978,9 @@ test("touch targets on a phone are at least 44 px high", async ({ page }) => {
     const short = await page.evaluate(() =>
       [
         ...document.querySelectorAll<HTMLElement>(
-          ".site-header .btn, .site-header .brand, details.menu summary, .lang, .chips label, .site-footer a, form button, .panel__close, .hero .btn, .product--live .btn",
+          ".site-header .btn, .site-header .brand, details.menu summary, " +
+            ".lang, .chips label, .site-footer a, form button, " +
+            ".panel__close, .hero .btn, .product--live .btn",
         ),
       ]
         .filter((el) => el.offsetParent !== null)
@@ -792,55 +995,74 @@ test("touch targets on a phone are at least 44 px high", async ({ page }) => {
   }
 });
 
-test("a form post without scripts lands on a result page, in the form's language", async ({
-  page,
+test(
+  "a form post without scripts lands on a result page, in the form's " +
+    "language",
+  async ({ page, browser }) => {
+    for (const [path, lang] of [
+      ["/sent/", "en"],
+      ["/check-form/", "en"],
+      ["/not-sent/", "en"],
+      ["/ar/sent/", "ar"],
+      ["/ar/check-form/", "ar"],
+      ["/ar/not-sent/", "ar"],
+      ["/maybe-sent/", "en"],
+      ["/ar/maybe-sent/", "ar"],
+    ] as const) {
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(200);
+      await expect(page.locator("html")).toHaveAttribute("lang", lang);
+      await expect(page.locator("h1")).toHaveCount(1);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
+        "content",
+        /noindex/,
+      );
+      await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
+      const home = lang === "ar" ? "/ar/" : "/";
+      await expect(page.locator("main .btn--solid")).toHaveAttribute(
+        "href",
+        path.endsWith("/sent/") ? home : `${home}#contact`,
+      );
+      const results = await new AxeBuilder({ page })
+        .withTags(AXE_TAGS)
+        .analyze();
+      expect(results.violations, path).toEqual([]);
+    }
+    const sitemap = await (await page.request.get("/sitemap.xml")).text();
+    expect(sitemap).not.toMatch(/sent|check-form/);
+
+    // With scripts off the browser's own checks run (the form is not marked
+    // novalidate in the markup), and the form posts as a form.
+    const context = await browser.newContext({ javaScriptEnabled: false });
+    const plain = await context.newPage();
+    await plain.goto("/");
+    const form = plain.locator("form[data-contact]");
+    await expect(form).not.toHaveAttribute("novalidate", "");
+    await expect(form).toHaveAttribute("method", "post");
+    await expect(form).toHaveAttribute("action", "/api/contact");
+    expect(
+      await form
+        .locator("#c-name")
+        .evaluate((el: HTMLInputElement) => el.validity.valueMissing),
+    ).toBe(true);
+    expect(
+      await form
+        .locator("#c-consent")
+        .evaluate((el: HTMLInputElement) => el.required),
+    ).toBe(true);
+    await expect(plain.locator("noscript")).toHaveCount(0);
+    await context.close();
+  },
+);
+
+test("page weight: the first load on a phone stays inside the budget", async ({
   browser,
 }) => {
-  for (const [path, lang] of [
-    ["/sent/", "en"],
-    ["/check-form/", "en"],
-    ["/not-sent/", "en"],
-    ["/ar/sent/", "ar"],
-    ["/ar/check-form/", "ar"],
-    ["/ar/not-sent/", "ar"],
-    ["/maybe-sent/", "en"],
-    ["/ar/maybe-sent/", "ar"],
-  ] as const) {
-    const response = await page.goto(path);
-    expect(response?.status(), path).toBe(200);
-    await expect(page.locator("html")).toHaveAttribute("lang", lang);
-    await expect(page.locator("h1")).toHaveCount(1);
-    await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-    await expect(page.locator('link[rel="canonical"]')).toHaveCount(0);
-    const home = lang === "ar" ? "/ar/" : "/";
-    await expect(page.locator("main .btn--solid")).toHaveAttribute(
-      "href",
-      path.endsWith("/sent/") ? home : `${home}#contact`,
-    );
-    const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
-    expect(results.violations, path).toEqual([]);
-  }
-  const sitemap = await (await page.request.get("/sitemap.xml")).text();
-  expect(sitemap).not.toMatch(/sent|check-form/);
-
-  // With scripts off the browser's own checks run (the form is not marked
-  // novalidate in the markup), and the form posts as a form.
-  const context = await browser.newContext({ javaScriptEnabled: false });
-  const plain = await context.newPage();
-  await plain.goto("/");
-  const form = plain.locator("form[data-contact]");
-  await expect(form).not.toHaveAttribute("novalidate", "");
-  await expect(form).toHaveAttribute("method", "post");
-  await expect(form).toHaveAttribute("action", "/api/contact");
-  expect(await form.locator("#c-name").evaluate((el: HTMLInputElement) => el.validity.valueMissing)).toBe(true);
-  expect(await form.locator("#c-consent").evaluate((el: HTMLInputElement) => el.required)).toBe(true);
-  await expect(plain.locator("noscript")).toHaveCount(0);
-  await context.close();
-});
-
-test("page weight: the first load on a phone stays inside the budget", async ({ browser }) => {
   for (const path of ["/", "/ar/"]) {
-    const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+      deviceScaleFactor: 3,
+    });
     const page = await context.newPage();
     let bytes = 0;
     page.on("response", async (response) => {
@@ -852,72 +1074,92 @@ test("page weight: the first load on a phone stays inside the budget", async ({ 
     await page.goto(path, { waitUntil: "load" });
     // The local server does not compress, so this counts more than a
     // visitor downloads: the budget is met with room to spare.
-    expect(Math.round(bytes / 1024), `${path}: ${Math.round(bytes / 1024)} kB`).toBeLessThanOrEqual(
-      budget.phoneFirstLoadKB,
-    );
+    expect(
+      Math.round(bytes / 1024),
+      `${path}: ${Math.round(bytes / 1024)} kB`,
+    ).toBeLessThanOrEqual(budget.phoneFirstLoadKB);
     await context.close();
   }
 });
 
-test("footer: the company's social links are plain links with names, opened safely", async ({
-  page,
-}) => {
-  const expected = [
-    ["Instagram", "https://www.instagram.com/quotesdone.technologies"],
-    ["LinkedIn", "https://www.linkedin.com/company/quotesdone/"],
-    ["TikTok", "https://www.tiktok.com/@quotesdone.technologies"],
-    ["YouTube", "https://youtube.com/@quotesdone.technologies"],
-    ["Facebook", "https://www.facebook.com/share/1Bm84ttJGy/"],
-  ] as const;
-  for (const path of ["/", "/ar/", "/privacy/"]) {
-    const hosts: string[] = [];
-    page.on("request", (r) => hosts.push(new URL(r.url()).host));
-    await page.goto(path);
-    const links = page.locator('.site-footer a[target="_blank"]');
-    await expect(links).toHaveCount(expected.length);
-    for (const [i, [name, href]] of expected.entries()) {
-      const link = links.nth(i);
-      await expect(link).toHaveAttribute("href", href);
-      await expect(link).toHaveAttribute("rel", "noopener noreferrer");
-      await expect(link).toHaveText(name);
-      await expect(link).toHaveAccessibleName(
-        path.startsWith("/ar") ? new RegExp(`QuotesDone Technologies.*على.*${name}`) : `QuotesDone Technologies on ${name}`,
-      );
-      expect(new URL(href).search).toBe("");
+test(
+  "footer: the company's social links are plain links with names, opened " +
+    "safely",
+  async ({ page }) => {
+    const expected = [
+      ["Instagram", "https://www.instagram.com/quotesdone.technologies"],
+      ["LinkedIn", "https://www.linkedin.com/company/quotesdone/"],
+      ["TikTok", "https://www.tiktok.com/@quotesdone.technologies"],
+      ["YouTube", "https://youtube.com/@quotesdone.technologies"],
+      ["Facebook", "https://www.facebook.com/share/1Bm84ttJGy/"],
+    ] as const;
+    for (const path of ["/", "/ar/", "/privacy/"]) {
+      const hosts: string[] = [];
+      page.on("request", (r) => hosts.push(new URL(r.url()).host));
+      await page.goto(path);
+      const links = page.locator('.site-footer a[target="_blank"]');
+      await expect(links).toHaveCount(expected.length);
+      for (const [i, [name, href]] of expected.entries()) {
+        const link = links.nth(i);
+        await expect(link).toHaveAttribute("href", href);
+        await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+        await expect(link).toHaveText(name);
+        await expect(link).toHaveAccessibleName(
+          path.startsWith("/ar")
+            ? new RegExp(`QuotesDone Technologies.*على.*${name}`)
+            : `QuotesDone Technologies on ${name}`,
+        );
+        expect(new URL(href).search).toBe("");
+      }
+      // Nothing is loaded from any of those sites.
+      expect(
+        hosts.filter((host) => !/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host)),
+      ).toEqual([]);
+      const results = await new AxeBuilder({ page })
+        .withTags(AXE_TAGS)
+        .analyze();
+      expect(results.violations, path).toEqual([]);
     }
-    // Nothing is loaded from any of those sites.
-    expect(hosts.filter((host) => !/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host))).toEqual([]);
-    const results = await new AxeBuilder({ page }).withTags(AXE_TAGS).analyze();
-    expect(results.violations, path).toEqual([]);
-  }
-});
+  },
+);
 
-test("sector cards: marketing leaves the site, every other one opens the form with its product", async ({ page }) => {
-  await open(page, "/");
-  const marketing = page.locator('[data-sector="marketing"] a');
-  await expect(marketing).toHaveAttribute("href", /^https:\/\/marketing\./);
-  await expect(marketing).toHaveAttribute("rel", "noopener");
-  await expect(page.locator('[data-sector="insurance"] a')).toHaveAttribute(
-    "href",
-    "/?product=insurance#contact",
-  );
-  // Coming-soon cards are a name and a mark: no link, no button.
-  for (const id of ["projects", "legal", "events", "fnb", "facilities", "factories"]) {
-    const card = page.locator(`[data-sector="${id}"]`);
-    await expect(card, id).toContainText("Coming soon");
-    await expect(card.locator("a, button"), id).toHaveCount(0);
-  }
-  await page.goto("/?product=legal#contact");
-  await expect(page.locator("#c-product")).toHaveValue("legal");
-  await expect(page.locator("[data-soon-note]")).toBeVisible();
-  await page.goto("/?product=insurance#contact");
-  await expect(page.locator("#c-product")).toHaveValue("insurance");
-  await expect(page.locator("[data-soon-note]")).toBeHidden();
-  await page.goto("/ar/?product=fnb#contact");
-  await expect(page.locator("#c-product")).toHaveValue("fnb");
-  // An unknown product is ignored, not trusted.
-  await page.goto("/?product=marketing#contact");
-  await expect(page.locator("#c-product")).toHaveValue("marketing");
-  await page.goto("/?product=hr#contact");
-  await expect(page.locator("#c-product")).toHaveValue("");
-});
+test(
+  "sector cards: marketing leaves the site, every other one opens the form " +
+    "with its product",
+  async ({ page }) => {
+    await open(page, "/");
+    const marketing = page.locator('[data-sector="marketing"] a');
+    await expect(marketing).toHaveAttribute("href", /^https:\/\/marketing\./);
+    await expect(marketing).toHaveAttribute("rel", "noopener");
+    await expect(page.locator('[data-sector="insurance"] a')).toHaveAttribute(
+      "href",
+      "/?product=insurance#contact",
+    );
+    // Coming-soon cards are a name and a mark: no link, no button.
+    for (const id of [
+      "projects",
+      "legal",
+      "events",
+      "fnb",
+      "facilities",
+      "factories",
+    ]) {
+      const card = page.locator(`[data-sector="${id}"]`);
+      await expect(card, id).toContainText("Coming soon");
+      await expect(card.locator("a, button"), id).toHaveCount(0);
+    }
+    await page.goto("/?product=legal#contact");
+    await expect(page.locator("#c-product")).toHaveValue("legal");
+    await expect(page.locator("[data-soon-note]")).toBeVisible();
+    await page.goto("/?product=insurance#contact");
+    await expect(page.locator("#c-product")).toHaveValue("insurance");
+    await expect(page.locator("[data-soon-note]")).toBeHidden();
+    await page.goto("/ar/?product=fnb#contact");
+    await expect(page.locator("#c-product")).toHaveValue("fnb");
+    // An unknown product is ignored, not trusted.
+    await page.goto("/?product=marketing#contact");
+    await expect(page.locator("#c-product")).toHaveValue("marketing");
+    await page.goto("/?product=hr#contact");
+    await expect(page.locator("#c-product")).toHaveValue("");
+  },
+);

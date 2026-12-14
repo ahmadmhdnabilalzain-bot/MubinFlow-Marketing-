@@ -26,7 +26,10 @@ function stopsFor(items: Item[], aspect: number): Stop[] {
   const out: Stop[] = [{ pos: v(0, 4.2, 17.5 * back), look: v(0, 1.4, -2.2) }];
   live.forEach((_, n) => {
     const x = (n - (live.length - 1) / 2) * 4.9;
-    out.push({ pos: v(x * 0.9, 2.3, 7.8 * Math.max(1, back * 0.9)), look: v(x, 1.6, 1) });
+    out.push({
+      pos: v(x * 0.9, 2.3, 7.8 * Math.max(1, back * 0.9)),
+      look: v(x, 1.6, 1),
+    });
   });
   if (items.some((i) => !i.live)) {
     out.push({ pos: v(0, 5.6, 17 * back), look: v(0, 1, -6.5) });
@@ -58,11 +61,19 @@ function reveal(built: Built, f: number, last: number, t: number): void {
 /** Called once the page has its tall layout: the scroll marks move. */
 export const refresh = () => ScrollTrigger.refresh();
 
-export async function mount(hero: HTMLElement, canvas: HTMLCanvasElement): Promise<boolean> {
+export async function mount(
+  hero: HTMLElement,
+  canvas: HTMLCanvasElement,
+): Promise<boolean> {
   const items = JSON.parse(canvas.dataset.world ?? "[]") as Item[];
   let renderer: WebGLRenderer;
   try {
-    renderer = new WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: "low-power" });
+    renderer = new WebGLRenderer({
+      canvas,
+      alpha: true,
+      antialias: true,
+      powerPreference: "low-power",
+    });
   } catch {
     return false;
   }
@@ -73,8 +84,25 @@ export async function mount(hero: HTMLElement, canvas: HTMLCanvasElement): Promi
   const tour = hero.querySelector<HTMLElement>("[data-tour]");
   const caps = Array.from(hero.querySelectorAll<HTMLElement>("[data-stop]"));
   let stops = stopsFor(items, 1.6);
-  const st = { target: 0, f: 0, px: 0, py: 0, tx: 0, ty: 0, run: true, slow: 0, n: 0, dead: false, frames: 0, sum: 0 };
-  const quality = () => Math.min(window.devicePixelRatio || 1, window.innerWidth < 700 ? 1.5 : 1.75);
+  const st = {
+    target: 0,
+    f: 0,
+    px: 0,
+    py: 0,
+    tx: 0,
+    ty: 0,
+    run: true,
+    slow: 0,
+    n: 0,
+    dead: false,
+    frames: 0,
+    sum: 0,
+  };
+  const quality = () =>
+    Math.min(
+      window.devicePixelRatio || 1,
+      window.innerWidth < 700 ? 1.5 : 1.75,
+    );
 
   const size = () => {
     const w = canvas.clientWidth;
@@ -102,7 +130,8 @@ export async function mount(hero: HTMLElement, canvas: HTMLCanvasElement): Promi
     st.tx = (e.clientX / window.innerWidth - 0.5) * 0.7;
     st.ty = (e.clientY / window.innerHeight - 0.5) * 0.4;
   };
-  if (window.matchMedia("(pointer: fine)").matches) window.addEventListener("pointermove", onMove, { passive: true });
+  if (window.matchMedia("(pointer: fine)").matches)
+    window.addEventListener("pointermove", onMove, { passive: true });
 
   const seen = new IntersectionObserver(([e]) => {
     st.run = e?.isIntersecting ?? true;
@@ -130,7 +159,8 @@ export async function mount(hero: HTMLElement, canvas: HTMLCanvasElement): Promi
     st.sum += raw;
     if (++st.frames < 45) return;
     // ?scene=force skips the test (screenshots and video on a software GPU).
-    const forced = new URLSearchParams(location.search).get("scene") === "force";
+    const forced =
+      new URLSearchParams(location.search).get("scene") === "force";
     const ok = forced || st.sum / st.frames < 0.04;
     if (!ok) stop();
     verdict(ok);

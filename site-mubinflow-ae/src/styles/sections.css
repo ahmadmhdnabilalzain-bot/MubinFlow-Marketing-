@@ -192,21 +192,42 @@
 
 /* the chosen step: text open, label inked, its screen in view */
 
-.story__radio:nth-of-type(1):checked ~ .story__grid .story__step:nth-child(1) label,
-.story__radio:nth-of-type(2):checked ~ .story__grid .story__step:nth-child(2) label,
-.story__radio:nth-of-type(3):checked ~ .story__grid .story__step:nth-child(3) label {
+.story__radio:nth-of-type(1):checked
+  ~ .story__grid
+  .story__step:nth-child(1)
+  label,
+.story__radio:nth-of-type(2):checked
+  ~ .story__grid
+  .story__step:nth-child(2)
+  label,
+.story__radio:nth-of-type(3):checked
+  ~ .story__grid
+  .story__step:nth-child(3)
+  label {
   color: inherit;
 }
 
 .story__radio:nth-of-type(1):checked ~ .story__grid .story__step:nth-child(1) p,
 .story__radio:nth-of-type(2):checked ~ .story__grid .story__step:nth-child(2) p,
-.story__radio:nth-of-type(3):checked ~ .story__grid .story__step:nth-child(3) p {
+.story__radio:nth-of-type(3):checked
+  ~ .story__grid
+  .story__step:nth-child(3)
+  p {
   display: block;
 }
 
-.story__radio:nth-of-type(1):checked ~ .story__grid .story__step:nth-child(1) .story__num,
-.story__radio:nth-of-type(2):checked ~ .story__grid .story__step:nth-child(2) .story__num,
-.story__radio:nth-of-type(3):checked ~ .story__grid .story__step:nth-child(3) .story__num {
+.story__radio:nth-of-type(1):checked
+  ~ .story__grid
+  .story__step:nth-child(1)
+  .story__num,
+.story__radio:nth-of-type(2):checked
+  ~ .story__grid
+  .story__step:nth-child(2)
+  .story__num,
+.story__radio:nth-of-type(3):checked
+  ~ .story__grid
+  .story__step:nth-child(3)
+  .story__num {
   background: var(--mark);
   color: var(--ink);
   box-shadow: none;
@@ -218,9 +239,18 @@
   opacity: 1;
 }
 
-.story__radio:nth-of-type(1):focus-visible ~ .story__grid .story__step:nth-child(1) label,
-.story__radio:nth-of-type(2):focus-visible ~ .story__grid .story__step:nth-child(2) label,
-.story__radio:nth-of-type(3):focus-visible ~ .story__grid .story__step:nth-child(3) label {
+.story__radio:nth-of-type(1):focus-visible
+  ~ .story__grid
+  .story__step:nth-child(1)
+  label,
+.story__radio:nth-of-type(2):focus-visible
+  ~ .story__grid
+  .story__step:nth-child(2)
+  label,
+.story__radio:nth-of-type(3):focus-visible
+  ~ .story__grid
+  .story__step:nth-child(3)
+  label {
   outline: 2px solid currentcolor;
   outline-offset: 2px;
 }

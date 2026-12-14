@@ -7,7 +7,8 @@ export async function readJson(request: Request): Promise<Result<unknown>> {
   const type = mediaType(request.headers.get("content-type"));
   if (type !== "application/json") return fail("unsupported-media-type");
   const body = await readCapped(request);
-  if (!body.ok) return fail(body.error === "too-large" ? "too-large" : "invalid-message");
+  if (!body.ok)
+    return fail(body.error === "too-large" ? "too-large" : "invalid-message");
   try {
     return ok(JSON.parse(new TextDecoder().decode(body.bytes)));
   } catch {

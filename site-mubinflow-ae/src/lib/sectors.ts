@@ -12,7 +12,7 @@
  * Marketing product's own site; every other live card is "contact": the
  * form on this page with that product selected.
  */
-export type SectorStatus = "live" | "soon";
+type SectorStatus = "live" | "soon";
 
 export interface SectorCopy {
   /** The sector, shown after "MubinFlow". */
@@ -42,7 +42,7 @@ export interface Sector {
 }
 
 // The marketing address is a placeholder until the site exists.
-export const MARKETING_URL = "https://marketing.mubinflow.ae/";
+const MARKETING_URL = "https://marketing.mubinflow.ae/";
 
 const soon = (en: string, ar: string): Sector["copy"] => ({
   en: { name: en },
@@ -78,7 +78,11 @@ export const SECTORS: readonly Sector[] = [
     id: "insurance",
     status: "live",
     kind: "contact",
-    screen: { src: "/products/insurance-renewals.webp", width: 1440, height: 500 },
+    screen: {
+      src: "/products/insurance-renewals.webp",
+      width: 1440,
+      height: 500,
+    },
     copy: {
       en: {
         name: "Insurance Brokers",
@@ -98,18 +102,42 @@ export const SECTORS: readonly Sector[] = [
       },
     },
   },
-  { id: "projects", status: "soon", kind: "contact",
-    copy: soon("Projects Management", "إدارة المشاريع") },
-  { id: "legal", status: "soon", kind: "contact",
-    copy: soon("Legal", "القانون") },
-  { id: "fnb", status: "soon", kind: "contact",
-    copy: soon("F&B", "الأغذية والمشروبات") },
-  { id: "events", status: "soon", kind: "contact",
-    copy: soon("Event Management", "إدارة الفعاليات") },
-  { id: "facilities", status: "soon", kind: "contact",
-    copy: soon("Facilities Management", "إدارة المرافق") },
-  { id: "factories", status: "soon", kind: "contact",
-    copy: soon("Factories", "المصانع") },
+  {
+    id: "projects",
+    status: "soon",
+    kind: "contact",
+    copy: soon("Projects Management", "إدارة المشاريع"),
+  },
+  {
+    id: "legal",
+    status: "soon",
+    kind: "contact",
+    copy: soon("Legal", "القانون"),
+  },
+  {
+    id: "fnb",
+    status: "soon",
+    kind: "contact",
+    copy: soon("F&B", "الأغذية والمشروبات"),
+  },
+  {
+    id: "events",
+    status: "soon",
+    kind: "contact",
+    copy: soon("Event Management", "إدارة الفعاليات"),
+  },
+  {
+    id: "facilities",
+    status: "soon",
+    kind: "contact",
+    copy: soon("Facilities Management", "إدارة المرافق"),
+  },
+  {
+    id: "factories",
+    status: "soon",
+    kind: "contact",
+    copy: soon("Factories", "المصانع"),
+  },
 ];
 
 export type SectorId = Sector["id"];

@@ -23,7 +23,8 @@ const name = t.sectors[id];
 const note = "note" in story ? story.note : undefined;
 ---
 
-<section class={`story story--${tone}`} id={story.id} aria-labelledby={`${id}-title`}>
+<section class={`story story--${tone}`} id={story.id}
+  aria-labelledby={`${id}-title`}>
   <div class="wrap story__wrap">
     <header class="story__head">
       <p class="product__brand">
@@ -84,10 +85,15 @@ const note = "note" in story ? story.note : undefined;
       </div>
     </fieldset>
     <p class="story__foot">
-      <a class={`btn ${tone === "ink" ? "btn--solid" : "btn--solid"}`} href={sectorHref(sector, t.lang)} {...(sector.kind === "external" ? { rel: "noopener" } : {})}>
-        {name.action}<span class={`go go--${sector.kind}`} aria-hidden="true"></span>
+      <a class="btn btn--solid"
+        href={sectorHref(sector, t.lang)}
+          {...(sector.kind === "external" ? { rel: "noopener" } : {})}>
+        {name.action}
+          <span class={`go go--${sector.kind}`} aria-hidden="true"></span>
       </a>
-      <span class="story__small">{note ? `${t.story.demo} ${note}` : t.story.demo}</span>
+      <span class="story__small">
+          {note ? `${t.story.demo} ${note}` : t.story.demo}
+        </span>
     </p>
   </div>
 </section>

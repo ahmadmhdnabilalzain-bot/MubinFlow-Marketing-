@@ -25,14 +25,17 @@ const main =
     : { href: `${home}#contact`, label: t.result.back };
 ---
 
-<Base t={t} unlisted title={`${copy.title} · MubinFlow`} description={copy.body}>
+<Base t={t} unlisted title={`${copy.title} · MubinFlow`}
+  description={copy.body}>
   <Header t={t} page="privacy" langPage="home" />
   <main id="main" class="wrap missing">
     <h1>{copy.title}</h1>
     <p class="lede">{copy.body}</p>
     <div class="actions">
       <a class="btn btn--solid" href={main.href}>{main.label}</a>
-      {kind === "missing" && <a class="missing__demo" href={`${home}#contact`}>{t.nav.cta}</a>}
+      {kind === "missing" && (
+          <a class="missing__demo" href={`${home}#contact`}>{t.nav.cta}</a>
+        )}
     </div>
   </main>
   <Footer t={t} page="privacy" />

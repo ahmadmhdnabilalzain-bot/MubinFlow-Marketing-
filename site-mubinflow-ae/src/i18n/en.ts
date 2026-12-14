@@ -27,8 +27,7 @@ export const en = {
     lede:
       "MubinFlow is a family of all-in-one systems, one for every UAE " +
       "sector. Two are live today and more are coming.",
-    cta:
-      "Book a demo",
+    cta: "Book a demo",
   },
   stack: {
     label: "The MubinFlow products, standing on one shared base",
@@ -170,10 +169,7 @@ export const en = {
     id: "start",
     title: "How to begin",
     rows: [
-      [
-        "Marketing",
-        "Press Start. You go straight into the product.",
-      ],
+      ["Marketing", "Press Start. You go straight into the product."],
       [
         "Insurance Brokers",
         "Book a demo. The form opens with the product chosen, and we " +
@@ -243,15 +239,21 @@ export const en = {
     },
     check: {
       title: "Please check the form",
-      body: "A field was missing or the box was not ticked. Go back, complete the form and send it again.",
+      body:
+        "A field was missing or the box was not ticked. Go back, complete " +
+        "the form and send it again.",
     },
     failed: {
       title: "Your request was not sent",
-      body: "Something went wrong, or too many requests came from your connection. Please wait a few minutes and try again.",
+      body:
+        "Something went wrong, or too many requests came from your " +
+        "connection. Please wait a few minutes and try again.",
     },
     unsure: {
       title: "Your request may have been sent",
-      body: "The mail service did not confirm in time. If you have no reply within two working days, please send it once more.",
+      body:
+        "The mail service did not confirm in time. If you have no reply " +
+        "within two working days, please send it once more.",
     },
     back: "Back to the form",
   },
@@ -276,7 +278,11 @@ export const en = {
       "This product is coming soon. Your request joins the early-access " +
       "list and we reply by e-mail. We promise no date.",
     subject: "Subject",
-    subjects: { demo: "Book a demo", privacy: "Privacy request", other: "Something else" },
+    subjects: {
+      demo: "Book a demo",
+      privacy: "Privacy request",
+      other: "Something else",
+    },
     consentBox:
       "I agree to QuotesDone Technologies using these details to answer my " +
       "request, including processing by its hosting and e-mail provider, " +
@@ -294,8 +300,12 @@ export const en = {
     sending: "Sending. This can take several seconds.",
     sent: "Request sent. We will reply by e-mail.",
     failed: "Could not send your request. Please try again in a few minutes.",
-    limited: "Too many requests from this connection. Please wait a minute and try again.",
-    unsure: "Your request may have been sent. If you have no reply within two working days, please send it once more.",
+    limited:
+      "Too many requests from this connection. Please wait a minute and " +
+      "try again.",
+    unsure:
+      "Your request may have been sent. If you have no reply within two " +
+      "working days, please send it once more.",
   },
   footer: {
     tagline: "A family of systems, one for each UAE sector.",
@@ -325,55 +335,93 @@ export const en = {
       [
         "Who we are",
         [
-          "This website is run by QuotesDone Technologies, Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275), the maker of MubinFlow. We decide how the personal data described here is used: we are the controller of this data.",
+          "This website is run by QuotesDone Technologies, Dubai, United " +
+            "Arab Emirates (DET Dubai Trader Licence No. 1633275), the " +
+            "maker of MubinFlow. We decide how the personal data described " +
+            "here is used: we are the controller of this data.",
         ],
       ],
       [
         "What we collect",
         [
-          "Only what you send through the form: your name, your e-mail address, your message and the subject you choose. We also note the language of the page you used.",
-          "When you send the form we use your IP address for a short time, only to limit how many requests one connection can send. It is not kept with your message.",
-          "This website sets no cookies, stores nothing in your browser and loads nothing from other companies. Our hosting provider handles the technical data needed to deliver a page to you, such as your IP address.",
+          "Only what you send through the form: your name, your e-mail " +
+            "address, your message and the subject you choose. We also note " +
+            "the language of the page you used.",
+          "When you send the form we use your IP address for a short " +
+            "time, only to limit how many requests one connection can send. " +
+            "It is not kept with your message.",
+          "This website sets no cookies, stores nothing in your browser " +
+            "and loads nothing from other companies. Our hosting provider " +
+            "handles the technical data needed to deliver a page to you, " +
+            "such as your IP address.",
         ],
       ],
       [
         "Why, and on what basis",
         [
-          "We use your details to answer your request and to arrange a demonstration, which is what you ask us for when you send the form. We do so with your consent, which you give by ticking the box on the form (Articles 4 and 6 of UAE Federal Decree-Law No. 45 of 2021 on the Protection of Personal Data).",
-          "You can withdraw your consent at any time; it does not affect what was done before. We do not use your details for marketing or for anything else, and we make no automated decisions about you.",
+          "We use your details to answer your request and to arrange a " +
+            "demonstration, which is what you ask us for when you send the " +
+            "form. We do so with your consent, which you give by ticking " +
+            "the box on the form (Articles 4 and 6 of UAE Federal " +
+            "Decree-Law No. 45 of 2021 on the Protection of Personal Data).",
+          "You can withdraw your consent at any time; it does not affect " +
+            "what was done before. We do not use your details for marketing " +
+            "or for anything else, and we make no automated decisions about " +
+            "you.",
         ],
       ],
       [
         "Who handles it",
         [
-          "QuotesDone Technologies, and Cloudflare, our hosting and e-mail delivery provider, which passes the form's message to our company mailbox and processes the data on our behalf. Cloudflare operates a global network, so this processing may take place outside the UAE; you agree to that transfer when you tick the box on the form (Article 23). We do not sell your details or pass them to anyone else.",
+          "QuotesDone Technologies, and Cloudflare, our hosting and " +
+            "e-mail delivery provider, which passes the form's message to " +
+            "our company mailbox and processes the data on our behalf. " +
+            "Cloudflare operates a global network, so this processing may " +
+            "take place outside the UAE; you agree to that transfer when " +
+            "you tick the box on the form (Article 23). We do not sell your " +
+            "details or pass them to anyone else.",
         ],
       ],
       [
         "How long we keep it",
         [
-          "Your message stays in our company mailbox for 12 months after our last message with you, then we delete it. If you become a client, your agreement sets out what happens from then on.",
+          "Your message stays in our company mailbox for 12 months after " +
+            "our last message with you, then we delete it. If you become a " +
+            "client, your agreement sets out what happens from then on.",
         ],
       ],
       [
         "How we protect it",
         [
-          "The form is sent over an encrypted connection, and only the company's management can open the mailbox it arrives in. If a breach ever puts your data at serious risk, we will tell you and the UAE Data Office and say what we have done (Article 9).",
+          "The form is sent over an encrypted connection, and only the " +
+            "company's management can open the mailbox it arrives in. If a " +
+            "breach ever puts your data at serious risk, we will tell you " +
+            "and the UAE Data Office and say what we have done (Article 9).",
         ],
       ],
       [
         "Your rights",
         [
-          "Under the same law you can ask us what data of yours we process, why, who receives it and how long we keep it (Article 13); to receive it in a form you can move elsewhere (Article 14); to correct or erase it (Article 15); to restrict its use (Article 16); and to object to its use for direct marketing or statistics, or where it does not comply with the law (Article 17).",
-          "To make a request or withdraw your consent, choose 'Privacy request' in the form on this site and say what you want. We do not charge for it.",
-          "If you believe we have not handled your data as the law requires, you can complain to the UAE Data Office (Article 24).",
+          "Under the same law you can ask us what data of yours we " +
+            "process, why, who receives it and how long we keep it (Article " +
+            "13); to receive it in a form you can move elsewhere (Article " +
+            "14); to correct or erase it (Article 15); to restrict its use " +
+            "(Article 16); and to object to its use for direct marketing or " +
+            "statistics, or where it does not comply with the law (Article " +
+            "17).",
+          "To make a request or withdraw your consent, choose 'Privacy " +
+            "request' in the form on this site and say what you want. We do " +
+            "not charge for it.",
+          "If you believe we have not handled your data as the law " +
+            "requires, you can complain to the UAE Data Office (Article 24).",
         ],
       ],
       [
         "Other points",
         [
           "This website is for businesses and is not directed at children.",
-          "We update this notice when what we do changes; the date at the top shows the current version.",
+          "We update this notice when what we do changes; the date at the " +
+            "top shows the current version.",
         ],
       ],
     ],
@@ -390,73 +438,113 @@ export const en = {
       [
         "This website",
         [
-          "This website describes MubinFlow, a product of QuotesDone Technologies, a sole establishment licensed in Dubai, United Arab Emirates (DET Dubai Trader Licence No. 1633275). The site and its form are for businesses and for people aged 18 or over acting for one. By using it you accept these terms.",
+          "This website describes MubinFlow, a product of QuotesDone " +
+            "Technologies, a sole establishment licensed in Dubai, United " +
+            "Arab Emirates (DET Dubai Trader Licence No. 1633275). The site " +
+            "and its form are for businesses and for people aged 18 or over " +
+            "acting for one. By using it you accept these terms.",
         ],
       ],
       [
         "Information, not an offer",
         [
-          "The site gives general information about the product. It is not an offer and does not form a contract. MubinFlow is delivered fitted to each client, so the modules, features, integrations, dates and price a client receives are those written in that client's signed agreement, and nothing on this site promises them.",
-          "The screens, payslip, salary file and other figures shown use fictional demo data: the company, the people and the amounts are not real.",
+          "The site gives general information about the product. It is " +
+            "not an offer and does not form a contract. MubinFlow is " +
+            "delivered fitted to each client, so the modules, features, " +
+            "integrations, dates and price a client receives are those " +
+            "written in that client's signed agreement, and nothing on this " +
+            "site promises them.",
+          "The screens, payslip, salary file and other figures shown use " +
+            "fictional demo data: the company, the people and the amounts " +
+            "are not real.",
         ],
       ],
       [
         "Built for the UAE",
         [
-          "Where the site describes UAE rules, such as the Wage Protection System, end-of-service pay or e-invoicing, it describes what the software is built to do. It is not legal, tax or payroll advice and not a certification by any authority. Each company remains responsible for its own compliance.",
+          "Where the site describes UAE rules, such as the Wage " +
+            "Protection System, end-of-service pay or e-invoicing, it " +
+            "describes what the software is built to do. It is not legal, " +
+            "tax or payroll advice and not a certification by any " +
+            "authority. Each company remains responsible for its own " +
+            "compliance.",
         ],
       ],
       [
         "Ownership",
         [
-          "The MubinFlow name and wordmark, the text, the icons and the design of this site belong to QuotesDone Technologies. You may not copy them for commercial use without our written permission.",
+          "The MubinFlow name and wordmark, the text, the icons and the " +
+            "design of this site belong to QuotesDone Technologies. You may " +
+            "not copy them for commercial use without our written " +
+            "permission.",
         ],
       ],
       [
         "The software",
         [
-          "A client receives a licence to use the system fitted for them. The software and its customisations remain the property of QuotesDone Technologies. The client's data belongs to the client; how it is returned or exported is set in the client's agreement, which holds the full terms.",
+          "A client receives a licence to use the system fitted for them. " +
+            "The software and its customisations remain the property of " +
+            "QuotesDone Technologies. The client's data belongs to the " +
+            "client; how it is returned or exported is set in the client's " +
+            "agreement, which holds the full terms.",
         ],
       ],
       [
         "Using this site",
         [
-          "Do not misuse the site: no attempts to break or overload it, no automated submissions of the form, no unlawful or misleading content in a message.",
+          "Do not misuse the site: no attempts to break or overload it, " +
+            "no automated submissions of the form, no unlawful or " +
+            "misleading content in a message.",
         ],
       ],
       [
         "Liability",
         [
-          "We take care to keep this site accurate, but we provide it as it is and do not promise that it is free of errors or always available, and you should not rely on it alone when making a decision. Links to other websites are for convenience; we do not control them. Nothing in these terms limits a liability that the law does not allow to be limited.",
+          "We take care to keep this site accurate, but we provide it as " +
+            "it is and do not promise that it is free of errors or always " +
+            "available, and you should not rely on it alone when making a " +
+            "decision. Links to other websites are for convenience; we do " +
+            "not control them. Nothing in these terms limits a liability " +
+            "that the law does not allow to be limited.",
         ],
       ],
       [
         "Changes",
         [
-          "We may update these terms; the date at the top shows the current version.",
+          "We may update these terms; the date at the top shows the " +
+            "current version.",
         ],
       ],
       [
         "Accessibility",
         [
-          "We aim for this site to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA. This is an aim, not a statement that the site conforms.",
-          "How it is tested today: automated checks on every page in English and Arabic, and a walk through each page with the keyboard alone.",
-          "Known limits: the site has not yet been audited with a screen reader.",
+          "We aim for this site to meet the Web Content Accessibility " +
+            "Guidelines (WCAG) 2.2 at level AA. This is an aim, not a " +
+            "statement that the site conforms.",
+          "How it is tested today: automated checks on every page in " +
+            "English and Arabic, and a walk through each page with the " +
+            "keyboard alone.",
+          "Known limits: the site has not yet been audited with a screen " +
+            "reader.",
           "Last reviewed on 3 December 2026.",
-          "To report a barrier, use the form on this site, choose 'Something else' as the subject and say what did not work; we will fix it.",
+          "To report a barrier, use the form on this site, choose " +
+            "'Something else' as the subject and say what did not work; we " +
+            "will fix it.",
         ],
       ],
       [
         "Law and language",
         [
-          "These terms are governed by the federal laws of the United Arab Emirates as applied in the Emirate of Dubai, and the courts of the Emirate of Dubai have jurisdiction. These terms exist in Arabic and English; if they differ, the Arabic version prevails.",
+          "These terms are governed by the federal laws of the United " +
+            "Arab Emirates as applied in the Emirate of Dubai, and the " +
+            "courts of the Emirate of Dubai have jurisdiction. These terms " +
+            "exist in Arabic and English; if they differ, the Arabic " +
+            "version prevails.",
         ],
       ],
       [
         "Contact",
-        [
-          "To reach us about these terms, use the form on this site.",
-        ],
+        ["To reach us about these terms, use the form on this site."],
       ],
     ],
   },

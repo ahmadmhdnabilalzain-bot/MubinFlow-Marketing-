@@ -41,7 +41,8 @@ const soon = SECTORS.filter((s) => s.status === "soon");
                 href={sectorHref(s, t.lang)}
                 {...(s.kind === "external" ? { rel: "noopener" } : {})}
               >
-                {c.action}<span class={`go go--${s.kind}`} aria-hidden="true"></span>
+                {c.action}
+                  <span class={`go go--${s.kind}`} aria-hidden="true"></span>
               </a>
               <span class="action__kind">{t.stack.kinds[s.kind]}</span>
             </div>

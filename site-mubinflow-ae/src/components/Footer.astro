@@ -41,7 +41,8 @@ const followLabel = (name: string) => {
       <nav aria-labelledby="f-company">
         <h2 id="f-company">{t.footer.company}</h2>
         <ul>
-          <li><a href="https://quotesdone-technologies.com" rel="noopener">{t.footer.about}</a></li>
+          <li><a href="https://quotesdone-technologies.com"
+            rel="noopener">{t.footer.about}</a></li>
           <li><a href={`${base}#contact`}>{t.footer.contact}</a></li>
           {/* The company's own accounts: plain text links, nothing loaded
               from those sites. One line per account in data/social.ts. */}
@@ -72,7 +73,8 @@ const followLabel = (name: string) => {
     <div class="site-footer__base">
       <p>{t.footer.made} {t.footer.licence}.</p>
       <p>{t.footer.copyright}</p>
-      <a class="lang" href={PATHS[page][other]} lang={t.nav.otherLang} hreflang={t.nav.otherLang}>{t.nav.other}</a>
+      <a class="lang" href={PATHS[page][other]} lang={t.nav.otherLang}
+        hreflang={t.nav.otherLang}>{t.nav.other}</a>
     </div>
   </div>
 </footer>

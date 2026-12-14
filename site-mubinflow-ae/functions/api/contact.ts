@@ -46,7 +46,10 @@ const failed = (status: number, error: string): Outcome => ({
   page: error === "send-timeout" ? "maybe-sent" : "not-sent",
 });
 
-export async function onRequestPost({ request, env }: Context): Promise<Response> {
+export async function onRequestPost({
+  request,
+  env,
+}: Context): Promise<Response> {
   const requestId = requestIdOf(request);
   const form = isFormPost(request);
   // Another website must not be able to post in a visitor's name. This is
@@ -55,20 +58,33 @@ export async function onRequestPost({ request, env }: Context): Promise<Response
   if (!fromThisSite(request, form)) {
     log("warn", "contact.cross-site", requestId);
     if (!form) return json(403, { ok: false, error: "cross-site" });
-    return new Response("This form can only be sent from the MubinFlow website.\n", {
-      status: 403,
-      headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
-    });
+    return new Response(
+      "This form can only be sent from the MubinFlow website.\n",
+      {
+        status: 403,
+        headers: {
+          "content-type": "text/plain; charset=utf-8",
+          "cache-control": "no-store",
+        },
+      },
+    );
   }
   const outcome = await handle(request, env, requestId);
   if (!form) return json(outcome.status, outcome.body);
   // A form post gets a page, never raw JSON. 303: the browser follows with GET.
   const prefix = pageLanguage(request) === "ar" ? "/ar" : "";
   const to = new URL(`${prefix}/${outcome.page}/`, request.url);
-  return new Response(null, { status: 303, headers: { location: to.href, "cache-control": "no-store" } });
+  return new Response(null, {
+    status: 303,
+    headers: { location: to.href, "cache-control": "no-store" },
+  });
 }
 
-async function handle(request: Request, env: Env, requestId: string): Promise<Outcome> {
+async function handle(
+  request: Request,
+  env: Env,
+  requestId: string,
+): Promise<Outcome> {
   const body = await readBody(request);
   if (!body.ok) return failed(body.status, body.error);
   // Honeypot: real visitors never fill this field.

@@ -12,7 +12,8 @@ export interface ForwardPayload {
   lang: PageLanguage;
 }
 
-type ForwardError = "rate-limited" | "not-configured" | "send-failed" | "send-timeout";
+type ForwardError =
+  "rate-limited" | "not-configured" | "send-failed" | "send-timeout";
 export type ForwardOutcome = { ok: true } | { ok: false; error: ForwardError };
 
 /** Stable codes the sender may answer with that the Function passes on. */
@@ -65,7 +66,9 @@ export async function forwardToSender(
   try {
     // One wait for the whole exchange: a sender that answers its headers
     // and then stalls on the body is late too.
-    const exchange = binding.fetch(request).then((response) => readAnswer(response, requestId));
+    const exchange = binding
+      .fetch(request)
+      .then((response) => readAnswer(response, requestId));
     const first = await within(exchange, timeoutMs);
     if (first === LATE) {
       abort.abort();
@@ -74,25 +77,37 @@ export async function forwardToSender(
     }
     return first;
   } catch (err) {
-    log("error", "contact.sender-unreachable", requestId, { error: nameOf(err) });
+    log("error", "contact.sender-unreachable", requestId, {
+      error: nameOf(err),
+    });
     return { ok: false, error: "send-failed" };
   }
 }
 
-async function readAnswer(response: Response, requestId: string): Promise<ForwardOutcome> {
+async function readAnswer(
+  response: Response,
+  requestId: string,
+): Promise<ForwardOutcome> {
   let answer: unknown;
   try {
     answer = await response.json();
   } catch {
-    log("error", "contact.sender-answer-unreadable", requestId, { status: response.status });
+    log("error", "contact.sender-answer-unreadable", requestId, {
+      status: response.status,
+    });
     return { ok: false, error: "send-failed" };
   }
   if (response.status === 200 && isOk(answer)) return { ok: true };
   const error = passedOn(answer);
-  log(error === "rate-limited" ? "warn" : "error", "contact.sender-refused", requestId, {
-    status: response.status,
-    error,
-  });
+  log(
+    error === "rate-limited" ? "warn" : "error",
+    "contact.sender-refused",
+    requestId,
+    {
+      status: response.status,
+      error,
+    },
+  );
   return { ok: false, error };
 }
 

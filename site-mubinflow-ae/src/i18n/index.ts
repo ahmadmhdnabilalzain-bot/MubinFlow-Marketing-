@@ -4,8 +4,11 @@ import { en, type Dict } from "./en";
 export type Locale = "en" | "ar";
 const FSI = "\u2068";
 const PDI = "\u2069";
-const LATIN_RUN =
-  /[A-Za-z0-9](?:[A-Za-z0-9@.,:%_/\-]| (?=[A-Za-z0-9]))*[A-Za-z0-9%]|[A-Za-z0-9]/g;
+const LATIN_RUN = new RegExp(
+  "[A-Za-z0-9](?:[A-Za-z0-9@.,:%_/\\-]| (?=[A-Za-z0-9]))*[A-Za-z0-9%]" +
+    "|[A-Za-z0-9]",
+  "g",
+);
 
 /**
  * Wrap every Latin-script or numeric run in a right-to-left string in
@@ -25,7 +28,14 @@ export function isolate(text: string): string {
 }
 
 /** Keys whose values are codes or addresses, not text to display. */
-const NOT_TEXT = new Set(["lang", "dir", "home", "otherHref", "otherLang", "id"]);
+const NOT_TEXT = new Set([
+  "lang",
+  "dir",
+  "home",
+  "otherHref",
+  "otherLang",
+  "id",
+]);
 
 function isolateAll<T>(value: T, key = ""): T {
   if (typeof value === "string") {
@@ -43,6 +53,3 @@ function isolateAll<T>(value: T, key = ""): T {
 export const dictionaries: Record<Locale, Dict> = { en, ar: isolateAll(ar) };
 export const dict = (locale: Locale): Dict => dictionaries[locale];
 export type { Dict };
-
-export const fill = (text: string, n: number): string =>
-  text.replace("{n}", String(n));

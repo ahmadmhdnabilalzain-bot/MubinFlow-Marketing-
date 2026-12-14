@@ -7,7 +7,10 @@ export const LATE = Symbol("late");
  * not an abort signal, because the wait must end even when the other side
  * ignores the signal.
  */
-export async function within<T>(work: Promise<T>, ms: number): Promise<T | typeof LATE> {
+export async function within<T>(
+  work: Promise<T>,
+  ms: number,
+): Promise<T | typeof LATE> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   const late = new Promise<typeof LATE>((resolve) => {
     timer = setTimeout(() => resolve(LATE), ms);

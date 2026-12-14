@@ -57,7 +57,8 @@ Pages Functions cannot declare a `send_email` binding, so a separate Worker,
 the `CONTACT_SENDER` service binding. The sender sends one e-mail:
 
 - from `demo@mubinflow.com` ("MubinFlow website") to the secret `CONTACT_TO`;
-- `replyTo` the visitor's address; subject "Demo request: <name>", "Privacy request:
+- `replyTo` the visitor's address; subject "Demo request: <name>", "Privacy
+  request:
   <name>" or "Website message: <name>" by the subject chosen (book a demo,
   privacy request, something else), with line
   breaks and control characters removed and the length capped;
@@ -99,12 +100,14 @@ seconds on Cloudflare. The sender waits 2 seconds for the rate limiter
 (then goes ahead without it) and 20 seconds for the mail service; the
 Function waits 25 seconds for the sender, answer body included, and must
 stay strictly longer than everything the sender does. The page script sets
-no time limit of its own and shows "Sending" for the whole wait; either timeout answers
+no time limit of its own and shows "Sending" for the whole wait; either timeout
+answers
 `send-timeout` (504), never `send-failed`. Both waits are a timer raced
 against the call (`src/lib/within.ts`), not an abort signal alone:
 Cloudflare's service-binding page says a cancellation passes through a
 binding, but does not say the binding's `fetch` rejects when the signal on
-the Request fires, so the code does not depend on it. Nothing retries a send, ever: a send that timed out may
+the Request fires, so the code does not depend on it. Nothing retries a send,
+ever: a send that timed out may
 still have gone through, and a retry would deliver the mail twice.
 
 Duplicate submissions: the protections are the send button, disabled while
@@ -130,11 +133,13 @@ and the unit tests check that the visitor's address appears only as
 
 ```bash
 pnpm build:functions   # artefacts/functions/: Functions artefacts (see below)
-pnpm build:sender      # workers/contact-sender/dist/index.js (dry run, no upload)
+pnpm build:sender      # workers/contact-sender/dist/index.js (dry run, no
+upload)
 ```
 
 `build:functions` runs `wrangler pages functions build` (Wrangler 4.165.0,
-pinned) with `--minify`, `--outfile` for the bundle and `--output-config-path` for the
+pinned) with `--minify`, `--outfile` for the bundle and `--output-config-path`
+for the
 routing file, then writes `_routes.json` itself with `/api/*`. Wrangler
 resolves `--outdir` relative to the config file, which is why the sender
 writes into its own folder. Verified in the installed Wrangler source and
@@ -159,9 +164,11 @@ by running both builds; nothing is deployed.
    | Field | File |
    | --- | --- |
    | `manifest` | JSON map of static paths to hashes (the static upload) |
-   | `_worker.bundle` | `artefacts/functions/_worker.bundle` (multipart Worker body) |
+   | `_worker.bundle` | `artefacts/functions/_worker.bundle` (multipart Worker
+   body) |
    | `_routes.json` | `artefacts/functions/_routes.json` |
-   | `functions-filepath-routing-config.json` | `artefacts/functions/functions-filepath-routing-config.json` |
+   | `functions-filepath-routing-config.json` |
+   `artefacts/functions/functions-filepath-routing-config.json` |
    | `_headers`, `_redirects` | the site build output, as before |
 
 ### Rate limit
@@ -175,7 +182,8 @@ windows exist, so the limit is 5 per 60 seconds.
 
 The limit fails open, on purpose: if the binding is absent, or the limiter
 itself errors, delivery still works and the request logs a warning
-(`contact.rate-limit-unbound` or `contact.rate-limit-error`, no IP). Binding block for the API upload
+(`contact.rate-limit-unbound` or `contact.rate-limit-error`, no IP). Binding
+block for the API upload
 (`namespace_id` must be unused on the account; `wrangler.jsonc` has 1001):
 
 ```json

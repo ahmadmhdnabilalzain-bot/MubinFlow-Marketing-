@@ -2,9 +2,12 @@
 import "../styles/global.css";
 import "../styles/hero.css";
 import "../styles/sections.css";
-import latin from "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
-import arabic from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
-import arabicBold from "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url";
+import latin from
+  "@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url";
+import arabic from
+  "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-400-normal.woff2?url";
+import arabicBold from
+  "@fontsource/ibm-plex-sans-arabic/files/ibm-plex-sans-arabic-arabic-600-normal.woff2?url";
 import { bare, type Dict } from "../i18n";
 import { LAUNCHED, ORIGIN, PATHS, type PageId } from "../lib/site";
 
@@ -35,14 +38,18 @@ const image = `${ORIGIN}/og.png`;
     <title>{title}</title>
     <meta name="description" content={description} />
     {/* Until launch.json says launched, every page asks not to be indexed. */}
-    {(!LAUNCHED || unlisted) && <meta name="robots" content="noindex, nofollow" />}
+    {(!LAUNCHED || unlisted) && <meta
+        name="robots"
+        content="noindex, nofollow"
+      />}
     {
       !unlisted && (
         <>
           <link rel="canonical" href={canonical} />
           <link rel="alternate" hreflang="en" href={ORIGIN + PATHS[page].en} />
           <link rel="alternate" hreflang="ar" href={ORIGIN + PATHS[page].ar} />
-          <link rel="alternate" hreflang="x-default" href={ORIGIN + PATHS[page].en} />
+          <link rel="alternate" hreflang="x-default"
+            href={ORIGIN + PATHS[page].en} />
         </>
       )
     }
@@ -57,8 +64,10 @@ const image = `${ORIGIN}/og.png`;
     {
       t.lang === "ar" && (
         <>
-          <link rel="preload" href={arabic} as="font" type="font/woff2" crossorigin />
-          <link rel="preload" href={arabicBold} as="font" type="font/woff2" crossorigin />
+          <link rel="preload" href={arabic} as="font" type="font/woff2"
+            crossorigin />
+          <link rel="preload" href={arabicBold} as="font" type="font/woff2"
+            crossorigin />
         </>
       )
     }

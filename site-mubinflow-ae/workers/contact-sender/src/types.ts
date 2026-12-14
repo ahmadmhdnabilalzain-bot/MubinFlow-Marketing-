@@ -60,5 +60,4 @@ export type SenderError =
   | "send-timeout";
 
 export type Result<T> =
-  | { ok: true; value: T }
-  | { ok: false; error: SenderError };
+  { ok: true; value: T } | { ok: false; error: SenderError };

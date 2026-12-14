@@ -7,7 +7,13 @@ import {
 
 interface Messages {
   errors: Record<
-    "name" | "email" | "emailInvalid" | "message" | "tooLong" | "subject" | "consent",
+    | "name"
+    | "email"
+    | "emailInvalid"
+    | "message"
+    | "tooLong"
+    | "subject"
+    | "consent",
     string
   >;
   sending: string;
@@ -58,7 +64,13 @@ if (form !== null) {
   const messages = JSON.parse(form.dataset.messages ?? "{}") as Messages;
   const status = form.querySelector<HTMLElement>("[data-status]");
   const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
-  const fields: ContactField[] = ["name", "email", "message", "subject", "consent"];
+  const fields: ContactField[] = [
+    "name",
+    "email",
+    "message",
+    "subject",
+    "consent",
+  ];
 
   // A radio group answers with a list: its first button stands for it.
   const control = (field: ContactField) => {
@@ -87,7 +99,11 @@ if (form !== null) {
   };
   if (product !== null) {
     const wanted = new URLSearchParams(location.search).get("product") ?? "";
-    if (Array.from(product.options).some((o) => o.value === wanted && wanted !== "")) {
+    if (
+      Array.from(product.options).some(
+        (o) => o.value === wanted && wanted !== "",
+      )
+    ) {
       product.value = wanted;
     }
     product.addEventListener("change", syncNote);
@@ -124,7 +140,10 @@ if (form !== null) {
     if (button !== null) button.disabled = true;
     fetch(form.action, {
       method: "POST",
-      headers: { "content-type": "application/json", accept: "application/json" },
+      headers: {
+        "content-type": "application/json",
+        accept: "application/json",
+      },
       body: JSON.stringify({ ...input, website: data.website ?? "" }),
     })
       .then((response) => {
@@ -138,7 +157,9 @@ if (form !== null) {
       })
       // The connection failed. Online, the request may already have left
       // and arrived, so say that; offline, nothing was sent.
-      .catch(() => say(navigator.onLine ? messages.unsure : messages.failed, "error"))
+      .catch(() =>
+        say(navigator.onLine ? messages.unsure : messages.failed, "error"),
+      )
       .finally(() => {
         form.removeAttribute("aria-busy");
         if (button !== null) button.disabled = false;

@@ -15,7 +15,10 @@ try {
   const block = text.split(/\n\s*\n/)[0] ?? "";
   for (const line of block.split("\n").slice(1)) {
     const at = line.indexOf(":");
-    if (at > 0) siteHeaders[line.slice(0, at).trim().toLowerCase()] = line.slice(at + 1).trim();
+    if (at > 0)
+      siteHeaders[line.slice(0, at).trim().toLowerCase()] = line
+        .slice(at + 1)
+        .trim();
   }
 } catch {
   // No build yet: the first request will 404 anyway.
@@ -37,7 +40,9 @@ const types = {
 };
 
 createServer(async (req, res) => {
-  const path = normalize(decodeURIComponent(new URL(req.url, "http://x").pathname));
+  const path = normalize(
+    decodeURIComponent(new URL(req.url, "http://x").pathname),
+  );
   let file = join(root, path);
   if (!file.startsWith(root)) {
     res.writeHead(403).end();
@@ -46,16 +51,23 @@ createServer(async (req, res) => {
   try {
     if ((await stat(file)).isDirectory()) file = join(file, "index.html");
     const body = await readFile(file);
-    const head = { ...siteHeaders, "content-type": types[extname(file)] ?? "application/octet-stream" };
+    const head = {
+      ...siteHeaders,
+      "content-type": types[extname(file)] ?? "application/octet-stream",
+    };
     res.writeHead(200, head);
     res.end(body);
   } catch {
     // As Cloudflare Pages does: the nearest 404.html up the tree, with 404.
-    let dir = path.endsWith("/") ? path : path.slice(0, path.lastIndexOf("/") + 1);
+    let dir = path.endsWith("/")
+      ? path
+      : path.slice(0, path.lastIndexOf("/") + 1);
     for (;;) {
       try {
         const body = await readFile(join(root, dir, "404.html"));
-        res.writeHead(404, { ...siteHeaders, "content-type": types[".html"] }).end(body);
+        res
+          .writeHead(404, { ...siteHeaders, "content-type": types[".html"] })
+          .end(body);
         return;
       } catch {
         if (dir === "/" || dir === "") break;

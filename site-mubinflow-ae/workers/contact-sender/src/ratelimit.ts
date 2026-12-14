@@ -15,22 +15,33 @@ const LIMITER_TIMEOUT_MS = 2_000;
  * never logged or written to the e-mail.
  *
  * The limit fails OPEN, on purpose: without the binding, or when the
- * binding itself errors or does not answer in time, the request proceeds and a warning (no IP) is
- * logged. A missing limiter must not stop a real demo request; the
- * honeypot, the consent box and the origin check still stand.
+ * binding itself errors or does not answer in time, the request proceeds
+ * and a warning (no IP) is logged. A missing limiter must not stop a real
+ * demo request; the honeypot, the consent box and the origin check still
+ * stand.
  */
-export async function admit(request: Request, env: Env, requestId: string): Promise<boolean> {
+export async function admit(
+  request: Request,
+  env: Env,
+  requestId: string,
+): Promise<boolean> {
   if (env.RATE_LIMIT === undefined) {
     log("warn", "contact.rate-limit-unbound", requestId);
     return true;
   }
   const key = keyFor(request);
   // No visitor address reached us: all such requests share one bucket.
-  if (key === SHARED_KEY) log("warn", "contact.rate-limit-shared-key", requestId);
+  if (key === SHARED_KEY)
+    log("warn", "contact.rate-limit-shared-key", requestId);
   try {
-    const answer = await within(env.RATE_LIMIT.limit({ key }), LIMITER_TIMEOUT_MS);
+    const answer = await within(
+      env.RATE_LIMIT.limit({ key }),
+      LIMITER_TIMEOUT_MS,
+    );
     if (answer === LATE) {
-      log("warn", "contact.rate-limit-timeout", requestId, { afterMs: LIMITER_TIMEOUT_MS });
+      log("warn", "contact.rate-limit-timeout", requestId, {
+        afterMs: LIMITER_TIMEOUT_MS,
+      });
       return true;
     }
     const { success } = answer;

@@ -26,7 +26,12 @@ export async function readBody(request: Request): Promise<BodyResult> {
     return { ok: false, status, error: body.error, form };
   }
   const text = new TextDecoder().decode(body.bytes);
-  if (form) return { ok: true, raw: Object.fromEntries(new URLSearchParams(text)), form };
+  if (form)
+    return {
+      ok: true,
+      raw: Object.fromEntries(new URLSearchParams(text)),
+      form,
+    };
   try {
     return { ok: true, raw: asRecord(JSON.parse(text) as unknown), form };
   } catch {

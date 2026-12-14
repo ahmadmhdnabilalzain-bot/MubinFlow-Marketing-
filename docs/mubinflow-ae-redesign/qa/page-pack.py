@@ -9,7 +9,8 @@ for n in sorted(os.listdir(src)):
     out = os.path.join(dst, n.replace(".png", ".webp"))
     for scale in (1.0, 0.8, 0.65, 0.5):
         w = round(im.width * scale)
-        r = im.resize((w, round(im.height * w / im.width)), Image.LANCZOS) if scale < 1 else im
+        h = round(im.height * w / im.width)
+        r = im.resize((w, h), Image.LANCZOS) if scale < 1 else im
         for q in (70, 55, 40, 30):
             r.save(out, "WEBP", quality=q, method=6)
             if os.path.getsize(out) < 150_000: break

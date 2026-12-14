@@ -19,9 +19,13 @@ export type CappedBody =
  * over the cap is refused before reading; a missing or wrong length is
  * caught while reading.
  */
-export async function readCapped(request: Request, max = MAX_BODY_BYTES): Promise<CappedBody> {
+export async function readCapped(
+  request: Request,
+  max = MAX_BODY_BYTES,
+): Promise<CappedBody> {
   const declared = Number(request.headers.get("content-length") ?? Number.NaN);
-  if (Number.isFinite(declared) && declared > max) return { ok: false, error: "too-large" };
+  if (Number.isFinite(declared) && declared > max)
+    return { ok: false, error: "too-large" };
   const reader = request.body?.getReader();
   if (reader === undefined) return { ok: true, bytes: new Uint8Array() };
   const chunks: Uint8Array[] = [];

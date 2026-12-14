@@ -30,7 +30,9 @@ describe("composeEmail", () => {
     );
   });
 
-  it("names the subject the visitor chose, in the subject line and the body", () => {
+  it(
+    "names the subject the visitor chose, in the subject line and the body",
+    () => {
     const demo = composeEmail(payload, TO, NOW);
     expect(demo.subject).toBe("Demo request: Sara Khan");
     expect(demo.text).toContain("Subject: Book a demo");
@@ -42,11 +44,17 @@ describe("composeEmail", () => {
     expect(other.subject).toBe("Website message: Sara Khan");
     expect(other.text).toContain("Subject: Something else");
   });
-  it("records the consent and the notice it refers to, and no IP address", () => {
+  it(
+    "records the consent and the notice it refers to, and no IP address",
+    () => {
     const mail = composeEmail(payload, TO, NOW);
     expect(mail.text).toContain("Consent: given, notice of 3 December 2026");
-    expect(mail.html).toContain("<strong>Consent:</strong> given, notice of 3 December 2026");
-    expect(`${mail.text}${mail.html}${mail.subject}`).not.toMatch(/\b\d{1,3}(\.\d{1,3}){3}\b|\bIP\b/);
+    expect(mail.html).toContain(
+      "<strong>Consent:</strong> given, notice of 3 December 2026",
+    );
+    expect(`${mail.text}${mail.html}${mail.subject}`).not.toMatch(
+      /\b\d{1,3}(\.\d{1,3}){3}\b|\bIP\b/,
+    );
   });
   it("keeps a header-injection attempt in the name on one line", () => {
     const hostile = {
@@ -60,12 +68,12 @@ describe("composeEmail", () => {
 
   it("caps the subject length", () => {
     const long = { ...payload, name: "N".repeat(120) };
-    expect(composeEmail(long, TO, NOW).subject.length).toBeLessThanOrEqual(
-      200,
-    );
+    expect(composeEmail(long, TO, NOW).subject.length).toBeLessThanOrEqual(200);
   });
 
-  it("includes the language, the UTC time and the message in the text body", () => {
+  it(
+    "includes the language, the UTC time and the message in the text body",
+    () => {
     const { text } = composeEmail({ ...payload, lang: "ar" }, TO, NOW);
     expect(text).toContain("Name: Sara Khan");
     expect(text).toContain("Email: sara@example.ae");

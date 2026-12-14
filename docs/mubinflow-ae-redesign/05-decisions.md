@@ -25,23 +25,37 @@ positioning and are replaced in the full build.
 
 ## Decisions and why
 
-| Decision | Why |
-|---|---|
-| Real screens only | Insurance Broker from the platform's own demo screen (its banner says fictional data); Marketing from this repo's app, client home, made-up demo client. No invented UI |
-| Headline "One system for your whole business." | A benefit in six words; the family idea moves to the lede |
-| Each live product has its own action in the first screen | Insurance "Book a demo", Marketing "Open"; a caption says in words where each goes |
-| Cards: down arrow = the form here, up-and-out arrow = another site | Kind of click known in advance; arrows mirrored correctly in Arabic |
-| Other cards open `/?product=<id>#contact` | The form preselects; coming-soon ones say early access, no date, with a note in the form |
-| Product "marketing" accepted as a general enquiry | The Marketing site links to this form; unknown values still refused, in the form's script, the function and the sender |
-| `id="contact"` kept | The Marketing site links to it |
-| No price or VAT line anywhere | 4io. The old module copy that mentioned VAT filings is reworded to corporate tax only |
-| Search service named "SEO and GEO" with a plain gloss | 4ip. Arabic keeps the Latin acronyms, isolated, with an explanation |
-| Latin names isolated in Arabic | The brand sits in its own span; the dictionary isolates Latin runs |
-| Highlighter is a wrap-safe background, not a pseudo-element | It overshot in Arabic at 1440 |
-| No smooth-scroll library | Scrubbed camera smoothing gives the feel without scroll-jacking, and anchors to the form stay native |
-| `?scene=force` skips the frame-rate probe | Needed to photograph the scene on a software GPU; harmless in use |
-| CSP: `worker-src 'self'` added | No worker is used; the rule keeps the policy to own-origin scripts and workers |
-| First-load budget counts up to the load event | The scene is fetched after it and never blocks first paint |
+- Real screens only. why: Insurance Broker from the platform's own demo screen
+  (its banner says fictional data); Marketing from this repo's app, client home,
+  made-up demo client. No invented UI
+- Headline "One system for your whole business.". why: A benefit in six words;
+  the family idea moves to the lede
+- Each live product has its own action in the first screen. why: Insurance "Book
+  a demo", Marketing "Open"; a caption says in words where each goes
+- Cards: down arrow = the form here, up-and-out arrow = another site. why: Kind
+  of click known in advance; arrows mirrored correctly in Arabic
+- Other cards open `/?product=<id>#contact`. why: The form preselects;
+  coming-soon ones say early access, no date, with a note in the form
+- Product "marketing" accepted as a general enquiry. why: The Marketing site
+  links to this form; unknown values still refused, in the form's script, the
+  function and the sender
+- `id="contact"` kept. why: The Marketing site links to it
+- No price or VAT line anywhere. why: 4io. The old module copy that mentioned
+  VAT filings is reworded to corporate tax only
+- Search service named "SEO and GEO" with a plain gloss. why: 4ip. Arabic keeps
+  the Latin acronyms, isolated, with an explanation
+- Latin names isolated in Arabic. why: The brand sits in its own span; the
+  dictionary isolates Latin runs
+- Highlighter is a wrap-safe background, not a pseudo-element. why: It overshot
+  in Arabic at 1440
+- No smooth-scroll library. why: Scrubbed camera smoothing gives the feel
+  without scroll-jacking, and anchors to the form stay native
+- `?scene=force` skips the frame-rate probe. why: Needed to photograph the scene
+  on a software GPU; harmless in use
+- CSP: `worker-src 'self'` added. why: No worker is used; the rule keeps the
+  policy to own-origin scripts and workers
+- First-load budget counts up to the load event. why: The scene is fetched after
+  it and never blocks first paint
 
 ## Gates
 
@@ -62,12 +76,15 @@ the hero.
 
 ## The brand page below the cards
 
-| Section | Why it is there | Proof it shows |
-|---|---|---|
-| Product stories (Marketing, Insurance Brokers) | The two live products need depth, not a card | Three real screens each, one per step; made-up demo data, said so |
-| Why one family | The reason for one brand | The company and licence line, the naming rule, the single form |
-| How to begin | A visitor must know what each click does | Three kinds of click, in words |
-| Questions | Honest answers, no dates | Seven answers, FAQ data equals the page |
+- Product stories (Marketing, Insurance Brokers). why it is there: The two live
+  products need depth, not a card; proof it shows: Three real screens each, one
+  per step; made-up demo data, said so
+- Why one family. why it is there: The reason for one brand; proof it shows: The
+  company and licence line, the naming rule, the single form
+- How to begin. why it is there: A visitor must know what each click does; proof
+  it shows: Three kinds of click, in words
+- Questions. why it is there: Honest answers, no dates; proof it shows: Seven
+  answers, FAQ data equals the page
 
 Deleted: Suite, Fit, Working, SalaryFile, Uae and the old FAQ (HR and payroll
 positioning), with their copy, styles and tests. Not claimed anywhere: counts,

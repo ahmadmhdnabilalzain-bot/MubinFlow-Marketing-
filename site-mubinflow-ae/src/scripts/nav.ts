@@ -1,7 +1,9 @@
 // Marks the header link of the section in view, and closes the phone
-// menu after a choice, on Escape, and when focus or a tap leaves it. Neither changes layout.
+// menu after a choice, on Escape, and when focus or a tap leaves it.
+// Neither changes layout.
 const nav = document.querySelector<HTMLElement>(".site-nav[data-spy]");
-const links = nav === null ? [] : [...nav.querySelectorAll<HTMLAnchorElement>("a")];
+const links =
+  nav === null ? [] : [...nav.querySelectorAll<HTMLAnchorElement>("a")];
 const targets = links
   .map((a) => {
     const hash = new URL(a.href, window.location.href).hash;
@@ -45,7 +47,11 @@ menu?.addEventListener("focusout", (event) => {
   if (next instanceof Node && !menu.contains(next)) menu.open = false;
 });
 document.addEventListener("pointerdown", (event) => {
-  if (menu?.open === true && event.target instanceof Node && !menu.contains(event.target)) {
+  if (
+    menu?.open === true &&
+    event.target instanceof Node &&
+    !menu.contains(event.target)
+  ) {
     menu.open = false;
   }
 });

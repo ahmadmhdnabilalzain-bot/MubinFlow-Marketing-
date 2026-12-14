@@ -133,8 +133,8 @@ html[lang="ar"] .hero h1 {
 
 /* The highlighter: one phrase in the headline. Wrap-safe at any width. */
 .hl {
-  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 92% /
-    100% 0.38em;
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 92% / 100%
+    0.38em;
   box-decoration-break: clone;
   -webkit-box-decoration-break: clone;
   animation: hl-sweep 700ms 200ms var(--ease) both;
@@ -167,7 +167,9 @@ html[lang="ar"] .hero h1 {
   grid-area: 1 / 1;
   opacity: 0;
   transform: translateY(8px);
-  transition: opacity 300ms var(--ease), transform 300ms var(--ease);
+  transition:
+    opacity 300ms var(--ease),
+    transform 300ms var(--ease);
   font-weight: 600;
   font-size: var(--fs-15);
   padding: 8px 14px;

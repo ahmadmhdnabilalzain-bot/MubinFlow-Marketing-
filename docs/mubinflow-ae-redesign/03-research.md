@@ -15,16 +15,39 @@ and the UAE pieces are banks and free zones, not software.
 
 ## From the taste library (studied sites)
 
-| Piece | What was taken | Where it lands |
-|---|---|---|
-| `rasa-mantle.md` (software story page) | The diagram is the hero; one accent marks only the part being talked about; labels sit on the parts so the picture explains. | The first screen is a **stack diagram**: sector blocks standing on a foundation slab. The highlighter marks the products that are live. |
-| `content-software.md` | Highlighter marks on the three or four phrases a skimmer needs; footnote numbers promise each claim is explained. | The live site's own signature (highlighter) is kept and made rarer: it marks one phrase in the headline and the status words ("Built", "Launching"), not 23 icons. |
-| `xql-group.md` (marketing agency) | A proof row on the first screen; prices printed; one button colour used once a screen. | Marketing page: services with their prices in one table, before VAT. On the home first screen the proof row is a **status row**: what is built, launching, planned. No invented figures. |
-| `ironflow.md` | Audience named in the first line so the wrong visitor leaves; products named like parts, priced in plain sight. | Each sector door names who it is for in a line and carries its status. |
-| `gulf-dmcc.md` | The Arabic hero rebuilt as its own lockup, not translated; "set up in three steps" answers "how hard is it". | Arabic hero has its own line breaks and the highlighted word set in the Arabic phrase; three numbered steps on the Marketing page. |
-| `gulf-emirates-nbd.md` | Full mirror including controls; Western digits; consent buttons of equal weight. | Digits Western everywhere; the stack diagram mirrors (order of sectors runs right to left, slab stays). |
-| `gulf-mashreq-neo.md` (what not to do) | One colour used on buttons, links, labels, icons and the hero is noise; a notice bar plus a consent bar eats a phone's first screen. | The accent is kept for status and the mark only; no bars over the phone first screen. |
-| `wf-samples.md` and the weak-version paragraphs | The default to leave: gradient, tilted screenshot, vague headline, three icon cards. | The route is checked against it in 04. |
+- `rasa-mantle.md` (software story page). what was taken: The diagram is the
+  hero; one accent marks only the part being talked about; labels sit on the
+  parts so the picture explains.; where it lands: The first screen is a **stack
+  diagram**: sector blocks standing on a foundation slab. The highlighter marks
+  the products that are live.
+- `content-software.md`. what was taken: Highlighter marks on the three or four
+  phrases a skimmer needs; footnote numbers promise each claim is explained.;
+  where it lands: The live site's own signature (highlighter) is kept and made
+  rarer: it marks one phrase in the headline and the status words ("Built",
+  "Launching"), not 23 icons.
+- `xql-group.md` (marketing agency). what was taken: A proof row on the first
+  screen; prices printed; one button colour used once a screen.; where it lands:
+  Marketing page: services with their prices in one table, before VAT. On the
+  home first screen the proof row is a **status row**: what is built, launching,
+  planned. No invented figures.
+- `ironflow.md`. what was taken: Audience named in the first line so the wrong
+  visitor leaves; products named like parts, priced in plain sight.; where it
+  lands: Each sector door names who it is for in a line and carries its status.
+- `gulf-dmcc.md`. what was taken: The Arabic hero rebuilt as its own lockup, not
+  translated; "set up in three steps" answers "how hard is it".; where it lands:
+  Arabic hero has its own line breaks and the highlighted word set in the Arabic
+  phrase; three numbered steps on the Marketing page.
+- `gulf-emirates-nbd.md`. what was taken: Full mirror including controls;
+  Western digits; consent buttons of equal weight.; where it lands: Digits
+  Western everywhere; the stack diagram mirrors (order of sectors runs right to
+  left, slab stays).
+- `gulf-mashreq-neo.md` (what not to do). what was taken: One colour used on
+  buttons, links, labels, icons and the hero is noise; a notice bar plus a
+  consent bar eats a phone's first screen.; where it lands: The accent is kept
+  for status and the mark only; no bars over the phone first screen.
+- `wf-samples.md` and the weak-version paragraphs. what was taken: The default
+  to leave: gradient, tilted screenshot, vague headline, three icon cards.;
+  where it lands: The route is checked against it in 04.
 
 Patterns (from `studied-sites.md`) applied as decisions: 1 one idea
 acted out (the foundation and what stands on it); 3 proof beside the

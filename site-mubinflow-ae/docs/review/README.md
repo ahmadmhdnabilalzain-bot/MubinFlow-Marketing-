@@ -6,20 +6,20 @@ site in headless Chromium at device scale 1.
 
 ## Results (`pnpm check`, all on the built site)
 
-| Check | Result |
-|---|---|
-| Build | 2 pages, no warnings |
-| Typecheck (`astro check`, `tsc`) | 0 errors, 0 warnings, 0 hints |
-| Lint (ESLint strict) | clean |
-| Unit tests | 30 passed |
-| Browser checks | 37 passed |
-| axe, WCAG 2.0 to 2.2 A and AA, English and Arabic, default and changed states, 1280 and 375 px | 0 violations |
-| Horizontal scroll at 320, 375, 768, 1280, 1440 px | none; no element crosses the viewport edge |
-| CLS | 0.0000 in English and Arabic at 375 and 1440 px |
-| Filled buttons in any view | at most 2 |
-| Reduced motion | no animation, no transition, no smooth scroll |
-| Third-party requests, cookies, storage | none |
-| Inline script, inline style | none (the CSP in `public/_headers` holds) |
+- Build. result: 2 pages, no warnings
+- Typecheck (`astro check`, `tsc`). result: 0 errors, 0 warnings, 0 hints
+- Lint (ESLint strict). result: clean
+- Unit tests. result: 30 passed
+- Browser checks. result: 37 passed
+- axe, WCAG 2.0 to 2.2 A and AA, English and Arabic, default and changed states,
+  1280 and 375 px. result: 0 violations
+- Horizontal scroll at 320, 375, 768, 1280, 1440 px. result: none; no element
+  crosses the viewport edge
+- CLS. result: 0.0000 in English and Arabic at 375 and 1440 px
+- Filled buttons in any view. result: at most 2
+- Reduced motion. result: no animation, no transition, no smooth scroll
+- Third-party requests, cookies, storage. result: none
+- Inline script, inline style. result: none (the CSP in `public/_headers` holds)
 
 ## Rounds after the first
 

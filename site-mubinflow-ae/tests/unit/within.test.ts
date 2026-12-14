@@ -6,7 +6,9 @@ describe("within", () => {
     expect(await within(Promise.resolve(7), 50)).toBe(7);
   });
 
-  it("answers LATE when the work never finishes, and leaves no timer behind", async () => {
+  it(
+    "answers LATE when the work never finishes, and leaves no timer behind",
+    async () => {
     vi.useFakeTimers();
     const pending = within(new Promise(() => {}), 1000);
     await vi.advanceTimersByTimeAsync(1000);
@@ -17,7 +19,9 @@ describe("within", () => {
 
   it("passes a failure on and clears its timer", async () => {
     vi.useFakeTimers();
-    await expect(within(Promise.reject(new Error("no")), 1000)).rejects.toThrow("no");
+    await expect(within(Promise.reject(new Error("no")), 1000)).rejects.toThrow(
+      "no",
+    );
     expect(vi.getTimerCount()).toBe(0);
     vi.useRealTimers();
   });

@@ -40,16 +40,16 @@ explains the product-as-interface approach of the worked example.
 
 ## Tokens
 
-| Token | Value | Use |
-|---|---|---|
-| ink | `#10151c` | text, filled button, the salary-file band |
-| paper | `#f4f6f8` | page background |
-| sheet | `#ffffff` | the payslip only |
-| text-2 | `#434c59` | secondary text on paper |
-| text-3 | `#5b6471` | muted text on paper |
-| rule | ink at 12% | hairlines |
-| surface-2 | `#e9edf1` | every other module group and the worked example |
-| mark | `#f7c948` | the highlighter mark. Approved by the owner, 3 December 2026 |
+- ink. value: `#10151c`; use: text, filled button, the salary-file band
+- paper. value: `#f4f6f8`; use: page background
+- sheet. value: `#ffffff`; use: the payslip only
+- text-2. value: `#434c59`; use: secondary text on paper
+- text-3. value: `#5b6471`; use: muted text on paper
+- rule. value: ink at 12%; use: hairlines
+- surface-2. value: `#e9edf1`; use: every other module group and the worked
+  example
+- mark. value: `#f7c948`; use: the highlighter mark. Approved by the owner, 3
+  December 2026
 
 Type: Montserrat Variable for Latin, in the wordmark's two voices (600
 for headings, 400 for text). IBM Plex Sans Arabic for Arabic (approved by

@@ -1,7 +1,7 @@
 /**
  * Builds the Pages Functions artefacts for a Direct Upload deployment:
-   *   artefacts/functions/_worker.bundle  the compiled Functions (multipart body)
-   *   artefacts/functions/_routes.json    sends only /api/* to the Functions
+ *   artefacts/functions/_worker.bundle  the compiled Functions (multipart body)
+ *   artefacts/functions/_routes.json    sends only /api/* to the Functions
  * The lead uploads both with the Pages "create deployment" API; see README.
  */
 import { execFileSync } from "node:child_process";

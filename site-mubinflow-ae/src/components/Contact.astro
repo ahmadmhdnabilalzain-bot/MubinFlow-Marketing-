@@ -25,15 +25,20 @@ const messages = JSON.stringify({
     <p>{t.contact.body}</p>
   </div>
 
-  <form class="form" action="/api/contact" method="post" data-contact data-messages={messages}>
+  <form class="form" action="/api/contact" method="post" data-contact
+    data-messages={messages}>
     <div class="field">
       <label for="c-name">{t.contact.name}</label>
-      <input id="c-name" name="name" type="text" autocomplete="name" required maxlength={LIMITS.name} aria-describedby="c-name-error" />
+      <input id="c-name" name="name" type="text" autocomplete="name" required
+        maxlength={LIMITS.name} aria-describedby="c-name-error" />
       <p class="field__error" id="c-name-error" hidden></p>
     </div>
     <div class="field">
       <label for="c-email">{t.contact.email}</label>
-      <input id="c-email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" required maxlength={LIMITS.email} aria-describedby="c-email-error" />
+      <input id="c-email" name="email" type="email" dir="ltr"
+        autocomplete="email" inputmode="email" required
+          maxlength={LIMITS.email}
+          aria-describedby="c-email-error" />
       <p class="field__error" id="c-email-error" hidden></p>
     </div>
     <div class="field">
@@ -42,7 +47,9 @@ const messages = JSON.stringify({
         <option value="">{t.contact.productAny}</option>
         {
           PRODUCTS.map((id) => (
-            <option value={id} data-soon={SECTORS.find((s) => s.id === id)?.status === "soon" ? "" : null}>
+            <option value={id}
+              data-soon={SECTORS.find((s) => s.id === id)?.status === "soon"
+                ? "" : null}>
               {t.stack.brand} - {t.sectors[id].name}
             </option>
           ))
@@ -53,7 +60,8 @@ const messages = JSON.stringify({
     <fieldset class="choice" aria-describedby="c-subject-error">
       <legend>{t.contact.subject}</legend>
       <label>
-        <input id="c-subject" type="radio" name="subject" value="demo" checked />
+        <input id="c-subject" type="radio" name="subject" value="demo" checked
+          />
         <span>{t.contact.subjects.demo}</span>
       </label>
       <label>
@@ -68,18 +76,24 @@ const messages = JSON.stringify({
     </fieldset>
     <div class="field">
       <label for="c-message">{t.contact.message}</label>
-      <textarea id="c-message" name="message" rows="6" required maxlength={LIMITS.message} aria-describedby="c-message-error"></textarea>
+      <textarea id="c-message" name="message" rows="6" required
+        maxlength={LIMITS.message}
+        aria-describedby="c-message-error"></textarea>
       <p class="field__error" id="c-message-error" hidden></p>
     </div>
     <!-- Honeypot: hidden from people, filled by naive bots. -->
     <div class="hp" aria-hidden="true">
       <label for="c-company">Company website</label>
-      <input id="c-company" name="website" type="text" tabindex="-1" autocomplete="off" />
+      <input id="c-company" name="website" type="text" tabindex="-1"
+        autocomplete="off" />
     </div>
     <div class="agree">
-      <input id="c-consent" name="consent" type="checkbox" required aria-describedby="c-consent-error" />
+      <input id="c-consent" name="consent" type="checkbox" required
+        aria-describedby="c-consent-error" />
       <label for="c-consent">{t.contact.consentBox}</label>
-      <a href={PATHS.privacy[t.lang === "ar" ? "ar" : "en"]}>{t.contact.consentLink}</a>
+      <a href={PATHS.privacy[t.lang === "ar" ? "ar" : "en"]}>
+        {t.contact.consentLink}
+      </a>
       <p class="field__error" id="c-consent-error" hidden></p>
     </div>
     <div class="form__end">

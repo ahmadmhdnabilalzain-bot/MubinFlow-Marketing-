@@ -24,7 +24,8 @@ export function fromThisSite(request: Request, formPost = false): boolean {
   const site = request.headers.get("sec-fetch-site");
   const originOk =
     origin !== null &&
-    (origin === new URL(request.url).origin || ALLOWED_ORIGINS.includes(origin));
+    (origin === new URL(request.url).origin ||
+      ALLOWED_ORIGINS.includes(origin));
   if (origin !== null && !originOk) return false;
   if (site !== null && site !== "same-origin" && site !== "none") return false;
   // A form-encoded post needs no preflight, so another website can make a

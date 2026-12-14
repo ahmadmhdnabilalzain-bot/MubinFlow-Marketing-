@@ -25,13 +25,9 @@ export const PRODUCTS = [
 export type ContactProduct = (typeof PRODUCTS)[number];
 
 export type ContactField =
-  | "name"
-  | "email"
-  | "message"
-  | "subject"
-  | "product"
-  | "consent";
-export type ContactError = "required" | "too-long" | "email" | "choice" | "consent";
+  "name" | "email" | "message" | "subject" | "product" | "consent";
+export type ContactError =
+  "required" | "too-long" | "email" | "choice" | "consent";
 
 export interface ContactInput {
   name: string;

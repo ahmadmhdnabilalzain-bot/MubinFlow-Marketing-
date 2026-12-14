@@ -54,7 +54,10 @@ for (const width of widths) {
       window.scrollTo(0, 0);
     });
     await page.waitForLoadState("networkidle");
-    await page.screenshot({ path: `${out}${name}-${width}.png`, fullPage: true });
+    await page.screenshot({
+      path: `${out}${name}-${width}.png`,
+      fullPage: true,
+    });
     await page.screenshot({ path: `${out}${name}-${width}-fold.png` });
     if (name.startsWith("home") && [375, 1440].includes(width)) {
       // One module panel that carries both a real screen and worked output.
@@ -63,9 +66,15 @@ for (const width of widths) {
       await panel.scrollIntoViewIfNeeded();
       await page.waitForLoadState("networkidle");
       await page.waitForTimeout(300);
-      await panel.screenshot({ path: `${out}${name}-${width}-panel-payroll.png` });
-      await page.locator("#faq").screenshot({ path: `${out}${name}-${width}-faq.png` });
-      await page.locator("#fit").screenshot({ path: `${out}${name}-${width}-fit.png` });
+      await panel.screenshot({
+        path: `${out}${name}-${width}-panel-payroll.png`,
+      });
+      await page
+        .locator("#faq")
+        .screenshot({ path: `${out}${name}-${width}-faq.png` });
+      await page
+        .locator("#fit")
+        .screenshot({ path: `${out}${name}-${width}-fit.png` });
       const form = page.locator("#contact");
       await form.scrollIntoViewIfNeeded();
       await form.screenshot({ path: `${out}${name}-${width}-form.png` });

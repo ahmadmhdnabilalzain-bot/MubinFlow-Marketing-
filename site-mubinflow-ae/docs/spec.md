@@ -6,7 +6,8 @@ and Arabic. Inner pages wait for the owner's view of the home page.
 ## What the site is for
 
 MubinFlow is HR, payroll, finance and operations software for UAE small
-and medium businesses, made by QuotesDone Technologies in Dubai. It is in development: no customers, no
+and medium businesses, made by QuotesDone Technologies in Dubai. It is in
+development: no customers, no
 pricing and no launch date are stated anywhere, because the repository
 states none. A visitor should leave knowing what the product does that
 others do not (it shows the working behind every figure), what each of
@@ -16,14 +17,18 @@ its modules does, what state it is in, and how to write to the company.
 
 Every product statement on the page comes from the repository:
 
-| Statement | Source |
-|---|---|
-| Payslip figures, trace, explanations | `packages/engine` run on `cases/payroll/overtime-day-night.json` |
-| SIF lines and validator report | `packages/wps` (`payslipToSifEmployee`, `generateSif`, `validateSif`, `renderReport`) |
-| Source statuses and the no-default rule | `HANDOVER.md`, "WPS layout" section, last paragraph |
-| "Layout matches two bank guides. Not confirmed by MOHRE or a bank test." | printed by `renderReport`; `docs/research/2026-11-25-wps-primary-sources.md` |
-| Modules, their descriptions and states | `docs/MODULES.md` (from `docs/catalogue/mubinflow-baseline.md` and the folders it names) |
-| Company name, licence, sister products | the owner's brief |
+- Payslip figures, trace, explanations. source: `packages/engine` run on
+  `cases/payroll/overtime-day-night.json`
+- SIF lines and validator report. source: `packages/wps`
+  (`payslipToSifEmployee`, `generateSif`, `validateSif`, `renderReport`)
+- Source statuses and the no-default rule. source: `HANDOVER.md`, "WPS layout"
+  section, last paragraph
+- "Layout matches two bank guides. Not confirmed by MOHRE or a bank test.".
+  source: printed by `renderReport`;
+  `docs/research/2026-11-25-wps-primary-sources.md`
+- Modules, their descriptions and states. source: `docs/MODULES.md` (from
+  `docs/catalogue/mubinflow-baseline.md` and the folders it names)
+- Company name, licence, sister products. source: the owner's brief
 
 `scripts/generate-sample.ts` writes `src/data/sample.json` from the product
 code. The site never types a payroll figure by hand; `tests/unit` fails if
@@ -36,11 +41,11 @@ the page says "Sample data" beside them.
 
 The site stays small: no page per module (owner's ruling, 3 December).
 
-| Page | Paths | State |
-|---|---|---|
-| Home | `/`, `/ar/` | built |
-| Privacy notice | `/privacy/`, `/ar/privacy/` | built; an engineering draft that needs a legal check |
-| Terms of use | `/terms/`, `/ar/terms/` | built; an engineering draft that needs a legal check |
+- Home. paths: `/`, `/ar/`; state: built
+- Privacy notice. paths: `/privacy/`, `/ar/privacy/`; state: built; an
+  engineering draft that needs a legal check
+- Terms of use. paths: `/terms/`, `/ar/terms/`; state: built; an engineering
+  draft that needs a legal check
 
 Six pages in all. Launch files: `robots.txt` and `sitemap.xml` are
 generated, `public/og.png` is the share image, and `launch.json` is the

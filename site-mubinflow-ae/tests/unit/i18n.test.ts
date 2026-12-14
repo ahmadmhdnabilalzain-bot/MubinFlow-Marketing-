@@ -54,7 +54,13 @@ describe("dictionaries", () => {
     ]);
     for (const text of [...strings(en), ...strings(ar)]) {
       if (sectorStatus.includes(text)) continue;
-      expect(text).not.toMatch(/under development|in development|launch|coming soon|early access|beta|now live|unlimited|no limits/i);
+      expect(text).not.toMatch(
+        new RegExp(
+          "under development|in development|launch|coming soon|early access" +
+            "|beta|now live|unlimited|no limits",
+          "i",
+        ),
+      );
       expect(text).not.toMatch(/قيد التطوير|الإطلاق|تجريبي[ةه]? قريب/);
     }
   });
@@ -65,21 +71,36 @@ describe("dictionaries", () => {
     );
     expect(isolate("الوحدات الـ{n} كلها")).toBe("الوحدات الـ{n} كلها");
     const ids = new Set(["products", "marketing", "insurance", "start"]);
-    for (const text of strings({ ...ar, lang: "", dir: "", home: "", nav: {} })) {
+    for (const text of strings({
+      ...ar,
+      lang: "",
+      dir: "",
+      home: "",
+      nav: {},
+    })) {
       if (ids.has(text)) continue;
-      const bare = text.replace(/\u2068[^\u2069]*\u2069/g, "").replace("{n}", "");
+      const bare = text
+        .replace(/\u2068[^\u2069]*\u2069/g, "")
+        .replace("{n}", "");
       expect(bare, text).not.toMatch(/[A-Za-z0-9]/);
     }
   });
 
   it("Arabic buttons and labels use no masculine imperative", () => {
     const labels = [
-      ar.skip, ar.nav.cta, ar.hero.cta, ar.contact.title, ar.contact.send,
+      ar.skip,
+      ar.nav.cta,
+      ar.hero.cta,
+      ar.contact.title,
+      ar.contact.send,
       ...Object.values(ar.sectors).map((c) => c.action ?? ""),
-      ...Object.values(ar.nav), ...Object.values(ar.footer),
+      ...Object.values(ar.nav),
+      ...Object.values(ar.footer),
     ];
     for (const label of labels) {
-      expect(label, label).not.toMatch(/^(احجز|شاهد|اكتب|اختر|انتقل|سجّل|اطلب|اقرأ|قرّر|استورد|اسأل)/);
+      expect(label, label).not.toMatch(
+        /^(احجز|شاهد|اكتب|اختر|انتقل|سجّل|اطلب|اقرأ|قرّر|استورد|اسأل)/,
+      );
     }
   });
 
@@ -95,7 +116,9 @@ describe("dictionaries", () => {
     }
   });
 
-  it("questions: 6 to 10 in 2 or 3 groups, each answer one to three sentences", () => {
+  it(
+    "questions: 6 to 10 in 2 or 3 groups, each answer one to three sentences",
+    () => {
     for (const d of [en, ar]) {
       expect(d.faq.groups.length).toBeGreaterThanOrEqual(2);
       expect(d.faq.groups.length).toBeLessThanOrEqual(3);
@@ -113,20 +136,32 @@ describe("dictionaries", () => {
 
   it("no VAT and no price line on the brand page", () => {
     const page = [en, ar].flatMap((d) => [
-      ...strings(d.sectors), ...strings(d.products), ...strings(d.family),
-      ...strings(d.story), ...strings(d.start), ...strings(d.faq),
+      ...strings(d.sectors),
+      ...strings(d.products),
+      ...strings(d.family),
+      ...strings(d.story),
+      ...strings(d.start),
+      ...strings(d.faq),
     ]);
     for (const text of page) {
-      expect(text).not.toMatch(/\bVAT\b|\bAED\b|\bprice|\u0636\u0631\u064a\u0628\u0629/i);
+      expect(text).not.toMatch(
+        /\bVAT\b|\bAED\b|\bprice|\u0636\u0631\u064a\u0628\u0629/i,
+      );
     }
   });
 
-  it("integration is promised only for systems with an API, and no vendor is named", () => {
-    for (const text of [...strings(en), ...strings(ar)]) {
-      expect(text).not.toMatch(/\bany system\b(?! (with|that offers) an API)/i);
-      expect(text).not.toMatch(/seamless|24\/7|SLA\b/i);
-    }
-  });
+  it(
+    "integration is promised only for systems with an API, and no vendor is " +
+      "named",
+    () => {
+      for (const text of [...strings(en), ...strings(ar)]) {
+        expect(text).not.toMatch(
+          /\bany system\b(?! (with|that offers) an API)/i,
+        );
+        expect(text).not.toMatch(/seamless|24\/7|SLA\b/i);
+      }
+    },
+  );
 
   // The product's own forbidden-wording lists (packages/glossary). Run
   // over the site's Arabic when the site sits inside the repository.
@@ -139,7 +174,16 @@ describe("dictionaries", () => {
     foldArabic: (text: string) => string;
     matchesOf: (group: ForbiddenGroup, text: string) => string[];
   }
-  const forbidden = join(import.meta.dirname, "..", "..", "..", "packages", "glossary", "src", "forbidden.ts");
+  const forbidden = join(
+    import.meta.dirname,
+    "..",
+    "..",
+    "..",
+    "packages",
+    "glossary",
+    "src",
+    "forbidden.ts",
+  );
   it.skipIf(!existsSync(forbidden))(
     "Arabic passes the repository's forbidden-wording lists",
     async () => {
@@ -173,7 +217,13 @@ describe("dictionaries", () => {
 
   it("titles are at most 60 characters and descriptions at most 155", () => {
     for (const d of [en, ar]) {
-      const notices = [d.notFound, d.result.sent, d.result.check, d.result.failed, d.result.unsure];
+      const notices = [
+        d.notFound,
+        d.result.sent,
+        d.result.check,
+        d.result.failed,
+        d.result.unsure,
+      ];
       const titles = [
         d.meta.title,
         d.privacy.metaTitle,
@@ -187,52 +237,72 @@ describe("dictionaries", () => {
         ...notices.map((n) => n.body),
       ];
       for (const t of titles) expect(bare(t).length, t).toBeLessThanOrEqual(60);
-      for (const t of descriptions) expect(bare(t).length, t).toBeLessThanOrEqual(160);
+      for (const t of descriptions)
+        expect(bare(t).length, t).toBeLessThanOrEqual(160);
       expect(bare(d.meta.description).length).toBeLessThanOrEqual(155);
       // The two legal pages are listed in search: full-length, distinct text.
       for (const doc of [d.privacy, d.terms]) {
-        expect(bare(doc.metaTitle).length, doc.metaTitle).toBeGreaterThanOrEqual(50);
-        expect(bare(doc.description).length, doc.description).toBeGreaterThanOrEqual(120);
+        expect(
+          bare(doc.metaTitle).length,
+          doc.metaTitle,
+        ).toBeGreaterThanOrEqual(50);
+        expect(
+          bare(doc.description).length,
+          doc.description,
+        ).toBeGreaterThanOrEqual(120);
       }
       expect(new Set(titles).size).toBe(titles.length);
       expect(new Set(descriptions).size).toBe(descriptions.length);
     }
   });
 
-  it("security.txt names the form, the languages and an expiry at least 60 days away", () => {
-    const text = securityText();
-    expect(text).toContain("Contact: https://mubinflow.ae/#contact\n");
-    expect(text).toContain("Preferred-Languages: en, ar\n");
-    expect(text).toContain("Canonical: https://mubinflow.ae/.well-known/security.txt\n");
-    expect(text).not.toMatch(/@|mailto:|tel:/);
-    const expires = /^Expires: (.+)$/m.exec(text)?.[1] ?? "";
-    expect(new Date(expires).toISOString()).toBe(expires);
-    const days = (new Date(expires).getTime() - Date.now()) / 86_400_000;
-    expect(days, "move SECURITY_EXPIRES in src/lib/site.ts forward").toBeGreaterThan(60);
-    expect(days).toBeLessThanOrEqual(366);
-  });
+  it(
+    "security.txt names the form, the languages and an expiry at least 60 " +
+      "days away",
+    () => {
+      const text = securityText();
+      expect(text).toContain("Contact: https://mubinflow.ae/#contact\n");
+      expect(text).toContain("Preferred-Languages: en, ar\n");
+      expect(text).toContain(
+        "Canonical: https://mubinflow.ae/.well-known/security.txt\n",
+      );
+      expect(text).not.toMatch(/@|mailto:|tel:/);
+      const expires = /^Expires: (.+)$/m.exec(text)?.[1] ?? "";
+      expect(new Date(expires).toISOString()).toBe(expires);
+      const days = (new Date(expires).getTime() - Date.now()) / 86_400_000;
+      expect(
+        days,
+        "move SECURITY_EXPIRES in src/lib/site.ts forward",
+      ).toBeGreaterThan(60);
+      expect(days).toBeLessThanOrEqual(366);
+    },
+  );
 
-  it("social links: https, no query or fragment, no tracking, one entry per account", () => {
-    expect(social.map((a) => `${a.name} ${new URL(a.url).host}`)).toEqual([
-      "Instagram www.instagram.com",
-      "LinkedIn www.linkedin.com",
-      "TikTok www.tiktok.com",
-      "YouTube youtube.com",
-      "Facebook www.facebook.com",
-    ]);
-    expect(new Set(social.map((a) => a.id)).size).toBe(social.length);
-    for (const account of social) {
-      const url = new URL(account.url);
-      expect(url.protocol, account.url).toBe("https:");
-      expect(url.search, account.url).toBe("");
-      expect(url.hash, account.url).toBe("");
-      expect(url.username + url.password).toBe("");
-      expect(account.name).not.toBe("");
-      // The accessible name is built from this, in each language.
-      for (const d of [en, ar]) {
-        expect(d.footer.follow).toContain("{n}");
-        expect(bare(d.footer.follow)).toContain("QuotesDone Technologies");
+  it(
+    "social links: https, no query or fragment, no tracking, one entry per " +
+      "account",
+    () => {
+      expect(social.map((a) => `${a.name} ${new URL(a.url).host}`)).toEqual([
+        "Instagram www.instagram.com",
+        "LinkedIn www.linkedin.com",
+        "TikTok www.tiktok.com",
+        "YouTube youtube.com",
+        "Facebook www.facebook.com",
+      ]);
+      expect(new Set(social.map((a) => a.id)).size).toBe(social.length);
+      for (const account of social) {
+        const url = new URL(account.url);
+        expect(url.protocol, account.url).toBe("https:");
+        expect(url.search, account.url).toBe("");
+        expect(url.hash, account.url).toBe("");
+        expect(url.username + url.password).toBe("");
+        expect(account.name).not.toBe("");
+        // The accessible name is built from this, in each language.
+        for (const d of [en, ar]) {
+          expect(d.footer.follow).toContain("{n}");
+          expect(bare(d.footer.follow)).toContain("QuotesDone Technologies");
+        }
       }
-    }
-  });
+    },
+  );
 });

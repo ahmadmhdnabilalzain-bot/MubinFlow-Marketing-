@@ -2,7 +2,9 @@
 import sys, os
 from PIL import Image
 src, label = sys.argv[1:3]
-out = os.path.join(os.path.dirname(__file__), '..', 'screens', 'hero' if label == 'hero' else '')
+here = os.path.dirname(__file__)
+sub = 'hero' if label == 'hero' else ''
+out = os.path.join(here, '..', 'screens', sub)
 os.makedirs(out, exist_ok=True)
 for f in sorted(os.listdir(src)):
     if not f.startswith(label + '-') or not f.endswith('.png'): continue
@@ -15,4 +17,6 @@ for f in sorted(os.listdir(src)):
         im = im.resize((1440, int(im.height * 1440 / im.width)))
     if not fold and im.height > 9000:
         im = im.crop((0, 0, im.width, 9000))
-    im.quantize(colors=48, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.NONE).save(os.path.join(out, f), optimize=True)
+    q = im.quantize(colors=48, method=Image.Quantize.MEDIANCUT,
+                    dither=Image.Dither.NONE)
+    q.save(os.path.join(out, f), optimize=True)

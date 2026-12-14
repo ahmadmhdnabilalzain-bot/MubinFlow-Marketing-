@@ -19,7 +19,9 @@ describe("sectors", () => {
   it("every card leads to the form with its product, except marketing", () => {
     const external = SECTORS.filter((s) => s.kind === "external");
     expect(external.map((s) => s.id)).toEqual(["marketing"]);
-    const forForm = SECTORS.filter((s) => s.kind === "contact").map((s) => s.id);
+    const forForm = SECTORS.filter((s) => s.kind === "contact").map(
+      (s) => s.id,
+    );
     // Every card that leads to the form is a product the form accepts; the
     // form also accepts marketing, for enquiries sent from its own site.
     for (const id of forForm) expect(PRODUCTS, id).toContain(id);
@@ -43,7 +45,9 @@ describe("sectors", () => {
         } else {
           expect(c.line, s.id).toBeTruthy();
           expect(c.action, s.id).toBeTruthy();
-          expect(c.line, s.id).not.toMatch(/VAT|AED|\u0636\u0631\u064a\u0628\u0629/i);
+          expect(c.line, s.id).not.toMatch(
+            /VAT|AED|\u0636\u0631\u064a\u0628\u0629/i,
+          );
         }
       }
     }

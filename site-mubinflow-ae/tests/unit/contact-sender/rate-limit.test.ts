@@ -19,17 +19,17 @@ const payload = {
 };
 
 function limiter(success: boolean) {
-  const limit = vi.fn<(options: { key: string }) => Promise<{ success: boolean }>>(
-    async () => ({ success }),
-  );
+  const limit = vi.fn<
+    (options: { key: string }) => Promise<{ success: boolean }>
+  >(async () => ({ success }));
   const binding: RateLimitBinding = { limit };
   return { binding, limit };
 }
 
 function makeEnv(rateLimit?: RateLimitBinding) {
-  const send = vi.fn<(message: OutgoingEmail) => Promise<{ messageId: string }>>(
-    async () => ({ messageId: "m" }),
-  );
+  const send = vi.fn<
+    (message: OutgoingEmail) => Promise<{ messageId: string }>
+  >(async () => ({ messageId: "m" }));
   const env: Env = {
     EMAIL: { send },
     CONTACT_TO: TO,
@@ -51,16 +51,26 @@ describe("contact sender rate limit", () => {
   it("sends when the visitor is under the limit, keyed on the IP", async () => {
     const { binding, limit } = limiter(true);
     const { env, send } = makeEnv(binding);
-    const res = await handleRequest(post({ "x-visitor-ip": IP }), env, () => NOW);
+    const res = await handleRequest(
+      post({ "x-visitor-ip": IP }),
+      env,
+      () => NOW,
+    );
     expect(res.status).toBe(200);
     expect(limit).toHaveBeenCalledWith({ key: `ip:${IP}` });
     expect(send).toHaveBeenCalledTimes(1);
   });
 
-  it("answers 429 rate-limited and sends nothing when the limit is hit", async () => {
+  it(
+    "answers 429 rate-limited and sends nothing when the limit is hit",
+    async () => {
     const { binding } = limiter(false);
     const { env, send } = makeEnv(binding);
-    const res = await handleRequest(post({ "x-visitor-ip": IP }), env, () => NOW);
+    const res = await handleRequest(
+      post({ "x-visitor-ip": IP }),
+      env,
+      () => NOW,
+    );
     expect(res.status).toBe(429);
     expect(await res.json()).toEqual({ ok: false, error: "rate-limited" });
     expect(send).not.toHaveBeenCalled();
@@ -84,14 +94,22 @@ describe("contact sender rate limit", () => {
     expect(warn).not.toHaveBeenCalled();
   });
 
-  it("still sends, with one structured warning, when the binding is absent", async () => {
+  it(
+    "still sends, with one structured warning, when the binding is absent",
+    async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     const { env, send } = makeEnv(undefined);
-    const res = await handleRequest(post({ "x-visitor-ip": IP }), env, () => NOW);
+    const res = await handleRequest(
+      post({ "x-visitor-ip": IP }),
+      env,
+      () => NOW,
+    );
     expect(res.status).toBe(200);
     expect(send).toHaveBeenCalledTimes(1);
     expect(warn).toHaveBeenCalledTimes(1);
-    expect(JSON.stringify(warn.mock.calls)).toContain("contact.rate-limit-unbound");
+    expect(JSON.stringify(warn.mock.calls)).toContain(
+      "contact.rate-limit-unbound",
+    );
   });
 
   it("fails open, with a warning, when the limiter itself throws", async () => {
@@ -102,7 +120,11 @@ describe("contact sender rate limit", () => {
       }),
     };
     const { env, send } = makeEnv(binding);
-    const res = await handleRequest(post({ "x-visitor-ip": IP }), env, () => NOW);
+    const res = await handleRequest(
+      post({ "x-visitor-ip": IP }),
+      env,
+      () => NOW,
+    );
     expect(res.status).toBe(200);
     expect(send).toHaveBeenCalledTimes(1);
     const text = JSON.stringify(warn.mock.calls);
@@ -111,15 +133,21 @@ describe("contact sender rate limit", () => {
     expect(text).not.toContain("limiter down");
   });
 
-  it("waits 2 seconds for the limiter, then sends anyway with one warning", async () => {
+  it(
+    "waits 2 seconds for the limiter, then sends anyway with one warning",
+    async () => {
     const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
     vi.useFakeTimers();
-    const binding: RateLimitBinding = { limit: vi.fn(() => new Promise<{ success: boolean }>(() => {})) };
+    const binding: RateLimitBinding = {
+      limit: vi.fn(() => new Promise<{ success: boolean }>(() => {})),
+    };
     const { env, send } = makeEnv(binding);
     let res: Response | undefined;
-    const pending = handleRequest(post({ "x-visitor-ip": IP, "x-request-id": "ray-6" }), env, () => NOW).then(
-      (r) => (res = r),
-    );
+    const pending = handleRequest(
+      post({ "x-visitor-ip": IP, "x-request-id": "ray-6" }),
+      env,
+      () => NOW,
+    ).then((r) => (res = r));
     await vi.advanceTimersByTimeAsync(1_999);
     expect(send).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(1);
@@ -127,8 +155,15 @@ describe("contact sender rate limit", () => {
     vi.useRealTimers();
     expect(res?.status).toBe(200);
     expect(send).toHaveBeenCalledTimes(1);
-    expect(warn.mock.calls.map((c) => JSON.parse(String(c[0])) as unknown)).toEqual([
-      { level: "warn", event: "contact.rate-limit-timeout", requestId: "ray-6", afterMs: 2000 },
+    expect(
+      warn.mock.calls.map((c) => JSON.parse(String(c[0])) as unknown),
+    ).toEqual([
+      {
+        level: "warn",
+        event: "contact.rate-limit-timeout",
+        requestId: "ray-6",
+        afterMs: 2000,
+      },
     ]);
   });
 
@@ -138,7 +173,11 @@ describe("contact sender rate limit", () => {
     const spies = ["log", "warn", "error"].map((m) =>
       vi.spyOn(console, m as "log").mockImplementation(() => {}),
     );
-    const limited = await handleRequest(post({ "x-visitor-ip": IP }), env, () => NOW);
+    const limited = await handleRequest(
+      post({ "x-visitor-ip": IP }),
+      env,
+      () => NOW,
+    );
     const seen = JSON.stringify([
       await limited.text(),
       ...spies.map((s) => s.mock.calls),

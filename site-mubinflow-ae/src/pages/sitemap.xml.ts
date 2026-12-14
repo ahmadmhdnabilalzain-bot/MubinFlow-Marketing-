@@ -10,14 +10,18 @@ export const GET: APIRoute = () => {
     <loc>${ORIGIN}${pair[lang]}</loc>
     <xhtml:link rel="alternate" hreflang="en" href="${ORIGIN}${pair.en}"/>
     <xhtml:link rel="alternate" hreflang="ar" href="${ORIGIN}${pair.ar}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${pair.en}"/>
+    <xhtml:link rel="alternate" hreflang="x-default"
+      href="${ORIGIN}${pair.en}"/>
   </url>`,
     ),
   );
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+  xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${urls.join("\n")}
 </urlset>
 `;
-  return new Response(xml, { headers: { "content-type": "application/xml; charset=utf-8" } });
+  return new Response(xml, {
+    headers: { "content-type": "application/xml; charset=utf-8" },
+  });
 };

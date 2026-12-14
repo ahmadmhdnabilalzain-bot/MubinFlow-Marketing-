@@ -69,7 +69,8 @@ for (const lang of ["en", "ar"]) {
     await page.waitForLoadState("networkidle");
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(900);
-    const title = (await page.locator("h1").first().textContent())?.trim() ?? "";
+    const title =
+      (await page.locator("h1").first().textContent())?.trim() ?? "";
     const png = await page.screenshot({ type: "png" });
     for (const w of WIDTHS) {
       await sharp(png)
@@ -91,6 +92,15 @@ await browser.close();
 if (only.length === 0) {
   writeFileSync(
     join(here, "..", "src", "data", "screens.json"),
-    JSON.stringify({ width: VIEW.width, height: VIEW.height, widths: WIDTHS, screens: manifest }, null, 2) + "\n",
+    JSON.stringify(
+      {
+        width: VIEW.width,
+        height: VIEW.height,
+        widths: WIDTHS,
+        screens: manifest,
+      },
+      null,
+      2,
+    ) + "\n",
   );
 }

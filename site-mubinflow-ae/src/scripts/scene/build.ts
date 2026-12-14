@@ -66,7 +66,11 @@ function tower(item: Item, seed: number, size: number, edge: Material): Group {
     const h = size * 2.1 * l.h;
     const geo = new BoxGeometry(size * l.w, h, size * l.w);
     const mat = item.live
-      ? new MeshStandardMaterial({ color: INK, roughness: 0.55, metalness: 0.1 })
+      ? new MeshStandardMaterial({
+          color: INK,
+          roughness: 0.55,
+          metalness: 0.1,
+        })
       : new MeshBasicMaterial({
           color: SILHOUETTE,
           transparent: true,
@@ -98,7 +102,11 @@ function shade(size: number): Mesh {
   }
   const m = new Mesh(
     new CircleGeometry(size * 1.15, 24),
-    new MeshBasicMaterial({ map: new CanvasTexture(c), transparent: true, depthWrite: false }),
+    new MeshBasicMaterial({
+      map: new CanvasTexture(c),
+      transparent: true,
+      depthWrite: false,
+    }),
   );
   m.rotation.x = -Math.PI / 2;
   m.position.y = 0.01;
@@ -106,7 +114,7 @@ function shade(size: number): Mesh {
 }
 
 /** The product's real screen, framed, standing in front of its tower. */
-export function screenPlane(url: string, onLoad: () => void): Group {
+function screenPlane(url: string, onLoad: () => void): Group {
   const g = new Group();
   const tex = new TextureLoader().load(url, (t) => {
     const img = t.image as { width: number; height: number };
@@ -116,7 +124,10 @@ export function screenPlane(url: string, onLoad: () => void): Group {
   tex.colorSpace = SRGBColorSpace;
   tex.anisotropy = 4;
   const w = 3.7;
-  const plane = new Mesh(new PlaneGeometry(1, 1), new MeshBasicMaterial({ map: tex }));
+  const plane = new Mesh(
+    new PlaneGeometry(1, 1),
+    new MeshBasicMaterial({ map: tex }),
+  );
   const frame = new Mesh(
     new BoxGeometry(1, 1, 0.06),
     new MeshStandardMaterial({ color: INK, roughness: 0.5 }),
@@ -128,8 +139,12 @@ export function screenPlane(url: string, onLoad: () => void): Group {
 }
 
 /** Sets the screen's size from the picture's own proportions. */
-export function fitScreen(g: Group, aspect: number): void {
-  const { plane, frame, w } = g.userData as { plane: Mesh; frame: Mesh; w: number };
+function fitScreen(g: Group, aspect: number): void {
+  const { plane, frame, w } = g.userData as {
+    plane: Mesh;
+    frame: Mesh;
+    w: number;
+  };
   plane.scale.set(w, w / aspect, 1);
   frame.scale.set(w + 0.12, w / aspect + 0.12, 1);
 }
@@ -160,7 +175,13 @@ export function build(scene: Scene, items: Item[], redraw: () => void): Built {
     const size = item.live ? 1.5 : 1.1;
     const edge = item.live
       ? new LineBasicMaterial({ color: MARK })
-      : new LineDashedMaterial({ color: INK, dashSize: 0.14, gapSize: 0.1, transparent: true, opacity: 0.6 });
+      : new LineDashedMaterial({
+          color: INK,
+          dashSize: 0.14,
+          gapSize: 0.1,
+          transparent: true,
+          opacity: 0.6,
+        });
     const t = tower(item, seed, size, edge);
     t.position.set(x, 0, item.live ? 0 : -6.5);
     t.add(shade(size));
@@ -172,7 +193,13 @@ export function build(scene: Scene, items: Item[], redraw: () => void): Built {
   return built;
 }
 
-function addLive(t: Group, item: Item, size: number, built: Built, redraw: () => void): void {
+function addLive(
+  t: Group,
+  item: Item,
+  size: number,
+  built: Built,
+  redraw: () => void,
+): void {
   const light = new PointLight(MARK, 10, 9);
   light.position.set(0, size * 2.6, size * 0.6);
   t.add(light);

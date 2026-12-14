@@ -42,17 +42,35 @@ describe("parsePayload", () => {
     const privacy = parsePayload({ ...base, subject: "privacy" });
     expect(privacy.ok && privacy.value.subject).toBe("privacy");
   });
-  it("does not carry the consent flag or anything else into the e-mail payload", () => {
-    const parsed = parsePayload({ ...base, lang: "en", extra: "x" });
-    expect(parsed.ok && Object.keys(parsed.value).sort()).toEqual(
-      ["email", "lang", "message", "name", "product", "subject"],
-    );
-  });
+  it(
+    "does not carry the consent flag or anything else into the e-mail " +
+      "payload",
+    () => {
+      const parsed = parsePayload({ ...base, lang: "en", extra: "x" });
+      expect(parsed.ok && Object.keys(parsed.value).sort()).toEqual([
+        "email",
+        "lang",
+        "message",
+        "name",
+        "product",
+        "subject",
+      ]);
+    },
+  );
   it("rejects an address with control characters or direction marks", () => {
-    for (const email of ["sa\u0000ra@example.ae", "sara@exam\u202Eple.ae", "sara\u200E@example.ae", "sara@example\u009F.ae"]) {
-      expect(parsePayload({ ...base, email }).ok, JSON.stringify(email)).toBe(false);
+    for (const email of [
+      "sa\u0000ra@example.ae",
+      "sara@exam\u202Eple.ae",
+      "sara\u200E@example.ae",
+      "sara@example\u009F.ae",
+    ]) {
+      expect(parsePayload({ ...base, email }).ok, JSON.stringify(email)).toBe(
+        false,
+      );
     }
-    expect(parsePayload({ ...base, email: "sara.khan+demo@example.ae" }).ok).toBe(true);
+    expect(
+      parsePayload({ ...base, email: "sara.khan+demo@example.ae" }).ok,
+    ).toBe(true);
   });
 
   it("rejects a message with missing fields", () => {

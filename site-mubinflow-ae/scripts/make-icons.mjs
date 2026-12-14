@@ -6,7 +6,9 @@ import sharp from "sharp";
 const svg = readFileSync(new URL("../public/favicon.svg", import.meta.url));
 const sizes = [16, 32, 48];
 const images = await Promise.all(
-  sizes.map((size) => sharp(svg, { density: 384 }).resize(size, size).png().toBuffer()),
+  sizes.map((size) =>
+    sharp(svg, { density: 384 }).resize(size, size).png().toBuffer(),
+  ),
 );
 
 const header = Buffer.alloc(6);
