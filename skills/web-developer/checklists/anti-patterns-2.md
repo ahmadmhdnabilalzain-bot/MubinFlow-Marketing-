@@ -3,9 +3,9 @@
 Verified: 2026-12-14
 
 Part 2 of THE single never list (2D SaaS widgets: LEDGER 4jb). Read
-[part 1](anti-patterns.md) first for the rules, the owner rulings and how items are checked. Same
-format: rule, why, instead, how checked. Item ids are quoted in
-reports.
+[part 1](anti-patterns.md) first for the rules, the owner rulings and
+how items are checked. Same format: rule, why, instead, how checked.
+Item ids are quoted in reports.
 
 ## Motion and interaction
 
