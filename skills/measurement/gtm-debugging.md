@@ -102,3 +102,38 @@ Per change, on the QA environment first [S4125]:
 5. No new request to an unknown host.
 6. Previous version number written down for revert [S4127].
 Sign off with date and tester name; keep the sheet with the version.
+
+## Read again on 2026-12-14
+
+Google's DebugView page [S14342]: the seconds stream shows events
+from the last 60 seconds with the device's own time stamps; the
+minutes stream is one circle per minute for the last 30 minutes, and
+clicking a circle fills the seconds stream; the right column shows top
+events and the user properties of the selected device. With several
+debug devices on, pick one in the device selector so developers do not
+cross-read each other. DebugView does only limited attribution, like
+Realtime; read source and medium in the acquisition reports, not
+here [S14342]. Debug mode for one's own device is best for tests;
+for all devices it needs a configuration change and must be removed
+afterwards.
+
+## Choosing
+
+- "Tag not firing": layer 2, Tag Assistant; do not open DebugView
+  first.
+- "Event in DebugView, not in the report": layer 4: wait 24 to 48
+  hours, then check key event, custom dimension, thresholds.
+- "Number doubled": network tab count first, then containers on the
+  page, then history `page_view`.
+- "Source wrong": acquisition reports, not DebugView [S14342].
+- Client cannot install an extension: environment preview link
+  [S4125].
+
+## Traps
+
+- Leaving `debug_mode: true` on live traffic: developer traffic
+  filter and polluted DebugView.
+- Testing logged in as an internal user in a property that filters
+  internal traffic: events vanish and the fix looks broken.
+- Judging a fix at 10:00 the same day: intraday data is a partial
+  view [S4141].

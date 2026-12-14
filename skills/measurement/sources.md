@@ -2280,3 +2280,62 @@
 - tier: P
 - supports: event_id and event name match, 48 hour window, browser first
   behaviour, single-source events kept
+
+## S14342
+- title: Monitor events in DebugView
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7201382
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: seconds and minutes streams, device selector, debug mode on
+  one or all devices, limited attribution analysis
+
+## S14343
+- title: User engagement
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11109416
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: engagement_time_msec, when engaged time is sent
+
+## S14344
+- title: Engagement rate and bounce rate
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12195621
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: engaged session rules, engagement rate, bounce rate as the
+  inverse, adding metrics to detail reports
+
+## S14345
+- title: CrUX methodology
+- publisher: Chrome for Developers, Chrome UX Report
+- url: https://developer.chrome.com/docs/crux/methodology
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: eligibility, sufficiently popular pages and origins,
+  undisclosed minimum, automatic inclusion and removal
+
+## S14346
+- title: Campaign (resource reference)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/reference/rpc/latest/Campaign
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign name must not hold null, line feed or carriage
+  return characters
+
+## S14347
+- title: Default channel group
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9756891
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: manual traffic channel rules, medium regex, shopping and
+  cross-network name tests

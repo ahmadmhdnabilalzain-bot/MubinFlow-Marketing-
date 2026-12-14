@@ -1,6 +1,6 @@
 # Traffic estimates from panel tools
 
-Verified: 2026-12-10
+Verified: 2026-12-10; vendor method pages tried again 2026-12-14 (see below)
 
 Read when a strategist or client quotes Similarweb, Semrush or similar
 traffic numbers for a competitor, or asks to forecast from them.
@@ -43,3 +43,40 @@ panel-and-model tool [judgment].
 - Quoting engagement ratios (bounce, time) as if measured.
 - Using one number to claim "market share"; a panel is not a
   market.
+
+## Read again on 2026-12-14
+
+The vendor method pages could still not be read: Similarweb's help and
+data pages returned a bot check, and the Semrush data-accuracy address
+returned "page doesn't exist". So the vendor models stay [unverified];
+the calibration method above is the safeguard.
+
+One public check exists that does not depend on a vendor: the Chrome
+UX Report includes a page or origin only if it is "sufficiently
+popular", a minimum number of visitors it does not disclose, and
+removes it automatically if it falls below [S14345]. So a competitor
+origin that has field data in the PageSpeed or CrUX answer is above
+that unknown line; one with none is below it or has few Chrome
+visitors [S14345][judgment: a presence test, not a size]. Use it to
+sanity check a panel tool that shows a large number for a site that
+has no field data.
+
+## Choosing
+
+- Ranking five competitors for a pitch: panel tool for order of
+  magnitude, plus ad library counts and social following; say "about".
+- Forecasting the client's traffic: the client's own history; never a
+  panel estimate [judgment].
+- A client quoting "Similarweb says 400,000 visits": ask for the
+  month and the country filter; check for field data on the origin
+  [S14345]; compare with a calibrated ratio.
+- App competitor: store rank and review velocity before panel
+  numbers.
+
+## Traps
+
+- Comparing a tool's January with its March after a model revision.
+- Reading a panel's "UAE" share as UAE residents; it is visits from
+  UAE addresses.
+- Treating a missing CrUX record as proof of tiny traffic: the
+  threshold is Chrome visitors only [S14345].
