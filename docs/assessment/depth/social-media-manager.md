@@ -43,27 +43,27 @@ Scores of the other files, lowest first:
 - owner-terms.md: 0: no vendor source, no Choosing
 - playbooks/content-package-handoff.md: 0: no source, no Choosing, thin traps
 - 0>2 playbooks/content-system-and-batching.md - other schedulers unread
-- playbooks/creator-and-ugc-programme.md: 0: no source, no Choosing, thin traps
+- 0>2 playbooks/creator-and-ugc-programme.md - TikTok authorisation unread
 - 0>2 playbooks/listening-to-ideas.md - no vendor listening limits read
 - 0>2 playbooks/live-and-event-coverage.md - TikTok LIVE own page unread;
-- playbooks/production-vendors-and-budget.md: 0: no source, no Choosing, thin tr
-- playbooks/repurposing-flywheel.md: 0: no vendor source, no Choosing
+- 0>2 playbooks/production-vendors-and-budget.md - UAE day rates unread
+- 0>2 playbooks/repurposing-flywheel.md - none further
 - 0>2 playbooks/weekly-report.md - other platforms insight windows unread
-- frameworks/angle-log.md: 1: no vendor source, no Choosing
-- frameworks/award-craft.md: 1: no Choosing, thin traps
-- frameworks/campaign-idea.md: 1: no vendor source, no Choosing
-- frameworks/creator-media-kit.md: 1: no Choosing, thin traps
+- 1>2 frameworks/angle-log.md - no vendor source exists
+- 1>2 frameworks/award-craft.md - Cannes kit not re-read
+- 1>2 frameworks/campaign-idea.md - no vendor source exists
+- 1>2 frameworks/creator-media-kit.md - TikTok kit fields unread
 - 1>2 frameworks/crisis-severity.md - other platforms report routes unread
 - 1>2 frameworks/engagement-tactics.md - benchmarks not re-read
 - 1>2 frameworks/launch-sequence.md - paid platform launch tools unread
 - 1>2 frameworks/ranking-signals.md - none; sources S59 onward not re-read
 - 1>2 frameworks/reels-scorecard.md - second-hand quote remains
 - 1>2 frameworks/response-matrix.md - tool limits by platform not re-read
-- frameworks/retention-analytics.md: 1: no source, no Choosing, thin traps
+- 1>2 frameworks/retention-analytics.md - TikTok analytics unread
 - 1>2 frameworks/retention-engineering.md - TikTok retention report unread
-- frameworks/series.md: 1: no vendor source, no Choosing
+- 1>2 frameworks/series.md - no vendor source exists
 - 1>2 frameworks/social-seo.md - platform search pages not re-read
-- frameworks/studied-social.md: 1: no vendor source, no Choosing
+- 1>2 frameworks/studied-social.md - no vendor source exists
 - 1>2 frameworks/trend-forecasting.md - trend surfaces unread
 - library/f3/audio-clips.md: 1: no vendor source, thin traps
 - library/f3/presence-zahra-kitchen.md: 1: no Choosing, thin traps
@@ -80,21 +80,21 @@ Scores of the other files, lowest first:
 - library/m6/secure-and-hand-over-accounts.md: 1: no vendor source, thin traps
 - library/m6/shoot-logistics.md: 1: no vendor source
 - playbooks/assess-new-client.md: 1: no vendor source, no Choosing
-- playbooks/brand-collaborations.md: 1: no Choosing, thin traps
+- 1>2 playbooks/brand-collaborations.md - none further
 - playbooks/direct-the-video.md: 1: no Choosing, thin traps
-- playbooks/instagram-account-stages.md: 1: no Choosing, thin traps
+- 1>2 playbooks/instagram-account-stages.md - none further
 - playbooks/monthly-calendar.md: 1: no vendor source, no Choosing
 - playbooks/on-camera-direction.md: 1: no vendor source, no Choosing
-- playbooks/paid-social-creative.md: 1: no Choosing, thin traps
-- playbooks/platform-strategy.md: 1: no Choosing, thin traps
-- playbooks/platform-whatsapp.md: 1: no Choosing, thin traps
-- playbooks/platform-x.md: 1: no Choosing, thin traps
-- playbooks/profile-and-search.md: 1: no Choosing, thin traps
-- playbooks/schedule-and-publish.md: 1: no Choosing, thin traps
+- 1>2 playbooks/paid-social-creative.md - TikTok steps unreadable
+- 1>2 playbooks/platform-strategy.md - no platform weights read
+- 1>2 playbooks/platform-whatsapp.md - none further
+- 1>2 playbooks/platform-x.md - X video guidance unread
+- 1>2 playbooks/profile-and-search.md - none further
+- 1>2 playbooks/schedule-and-publish.md - tool limits by vendor unread
 - playbooks/signoff-workflow.md: 1: no vendor source, no Choosing, thin traps
 - playbooks/social-study.md: 1: no vendor source, no Choosing
-- playbooks/stories.md: 1: no Choosing, thin traps
-- playbooks/trend-monitoring.md: 1: no Choosing, thin traps
+- 1>2 playbooks/stories.md - none further
+- 1>2 playbooks/trend-monitoring.md - trend surfaces unreadable
 - playbooks/video-brief.md: 1: no Choosing, thin traps
 - frameworks/ai-production.md: 2: no Choosing
 - frameworks/api-limits.md: 2: no Choosing

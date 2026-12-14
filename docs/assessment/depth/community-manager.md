@@ -40,14 +40,14 @@ Scores of the other files, lowest first:
 - 0>2 playbooks/turn-comments-into-ideas.md - none further
 - 0>2 playbooks/write-reply-sets-and-holding-line.md - Arabic sets not sampled
 - frameworks/cover-budget-and-honest-figure.md: 1: no vendor source, no Choosing
-- frameworks/escalation-speed.md: 1: no vendor source, no Choosing
-- frameworks/holding-lines.md: 1: no vendor source, no Choosing
-- frameworks/incident-run-sheet.md: 1: no vendor source, no Choosing
-- frameworks/intent-classes.md: 1: no vendor source, no Choosing
-- frameworks/out-of-hours-and-night-cover.md: 1: no Choosing, thin traps
-- frameworks/religion-and-our-own-error.md: 1: no vendor source, no Choosing
-- frameworks/review-attacks-and-extortion.md: 1: no Choosing, thin traps
-- frameworks/whatsapp-message-count-design.md: 1: no Choosing, thin traps
+- 1>2 frameworks/escalation-speed.md - no vendor source exists
+- 1>2 frameworks/holding-lines.md - none further
+- 1>2 frameworks/incident-run-sheet.md - no vendor source exists
+- 1>2 frameworks/intent-classes.md - no vendor source exists
+- 1>2 frameworks/out-of-hours-and-night-cover.md - per-platform table not
+- 1>2 frameworks/religion-and-our-own-error.md - no vendor source exists
+- 1>2 frameworks/review-attacks-and-extortion.md - none further
+- 1>3 frameworks/whatsapp-message-count-design.md - none further
 - library/j4/events-and-amas.md: 1: no vendor source, thin traps
 - library/j4/moderator-wellbeing.md: 1: no vendor source, thin traps
 - library/j4/onboarding-path.md: 1: no vendor source, thin traps
@@ -57,17 +57,17 @@ Scores of the other files, lowest first:
 - library/j4/rewards-and-gamification.md: 1: no vendor source
 - library/j4/shift-handover-and-training.md: 1: no vendor source, thin traps
 - library/j5/answer-bank.md: 1: no vendor source, thin traps
-- library/j5/chatbot-handoff.md: 1: no vendor source
-- library/j5/comment-coding.md: 1: no vendor source, thin traps
+- 1>3 library/j5/chatbot-handoff.md - none further
+- 1>2 library/j5/comment-coding.md - none further
 - library/j5/gulf-dialect-guide.md: 1: no vendor source
-- library/j5/minors-in-community.md: 1: no vendor source, thin traps
+- 1>2 library/j5/minors-in-community.md - UAE child rules unread
 - library/j5/rumour-correction.md: 1: no vendor source
-- library/j5/seasonal-moderation.md: 1: no vendor source, thin traps
-- library/j5/ticketing-routing.md: 1: no vendor source, thin traps
+- 1>2 library/j5/seasonal-moderation.md - none further
+- 1>3 library/j5/ticketing-routing.md - Freshdesk page unread
 - library/j5/value-narrative-and-spot-checks.md: 1: no vendor source
 - library/m11/choosing-channel-and-tool.md: 1: no vendor source, thin traps
 - library/m11/playbook-run-a-member-content-month.md: 1: no source, thin traps
-- playbooks/write-community-rules.md: 1: no vendor source, no Choosing
+- 1>2 playbooks/write-community-rules.md - no vendor source exists
 - frameworks/arabic-english-mixed.md: 2: no vendor source
 - frameworks/building-a-brand-community.md: 2: no Choosing
 - frameworks/clinic-review-replies.md: 2: no Choosing
