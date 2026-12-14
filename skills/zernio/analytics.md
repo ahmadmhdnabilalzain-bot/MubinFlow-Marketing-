@@ -1,6 +1,6 @@
 # Analytics through Zernio
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## When to read
 
@@ -75,6 +75,38 @@ method, not as the method:
 | Threads | likes, comments, shares, views | [S34] |
 | Snapchat | views, reach, shares | [S34] |
 | Google Business | none per post; location level only | [S34][S31] |
+
+## Read caps that bite a batch job (read 2026-12-14) [S14603]
+
+- Analytics reads by API key share a cap per workspace on a 30-second
+  sliding window, in groups: post analytics (`GET /v1/analytics` and
+  its stored routes), account insights (the live platform routes),
+  ads listings and ad analytics. Each group allows half the plan's
+  per-minute rate in 30 seconds, at least 300. Dashboard requests do
+  not count.
+- The live account-insights routes also count per account on each
+  endpoint: 120 requests an hour; past a cap the answer is `429` with
+  `Retry-After`, `details.scope` and `details.window`.
+- A user can have at most 50 analytics queries running at once, across
+  keys and dashboard sessions; past it a `429` with `Retry-After: 2`
+  and `details.scope: concurrent_analytics_queries`. Send the monthly
+  reads one client after another, not 30 at once.
+- YouTube Analytics quota answers `503` with `Retry-After` (midnight
+  Pacific for the daily quota), or the last saved report with
+  `meta.cached`; it never answers `429`.
+
+## Choosing
+
+- Monthly report for one client: `GET /v1/analytics` with
+  `profileId`, one read, 48 hours after the last post of the month.
+- Best hours: `best-time` only past 20 posts on the platform; below
+  that keep the starting hours and say "low confidence".
+- Many clients overnight: a loop with limited concurrency and a
+  daily `delta` cursor, not one live account route per client.
+- A number needed now: the app's live figure, labelled as such, not a
+  Zernio read inside the 90-minute sync.
+- Not suited: using analytics for a client who connected posting
+  only; there is nothing to read until they add the scope.
 
 ## What it cannot give
 
