@@ -13,8 +13,9 @@ handle card numbers ([guardrails](guardrails.md)).
   offered in the UAE, so UAE accounts use postpay or invoicing
   [S50].
 - Postpay charges on the 1st of the month or when the balance hits a
-  threshold, whichever comes first. The threshold starts low (a US
-  example is USD 50) and rises over time without notice [S51].
+  threshold, whichever comes first. The threshold starts low and
+  rises over time without notice [S51]; read yours in the billing
+  summary, not from a help-page example.
 - Monthly invoicing (terms may vary by country) generally needs a
   business registered at least a year, an account in good standing for
   6 months or more, and spend of at least USD 5,000 a month in three

@@ -41,8 +41,7 @@ From the product data specification [S9124]:
 - Price: the real price with ISO 4217 currency; it must match the
   landing page, structured data and checkout, and must be buyable
   without joining a programme. Do not submit 0.
-- Tax: the US and Canada exclude tax; for all other countries,
-  including the UAE, include VAT in the price [S9124]. Send AED
+- Tax: for the UAE, include VAT in the price [S9124]. Send AED
   with VAT in; a feed that sends the net price will be disapproved
   for a mismatch.
 - Availability: in_stock, out_of_stock, preorder, backorder; a price
