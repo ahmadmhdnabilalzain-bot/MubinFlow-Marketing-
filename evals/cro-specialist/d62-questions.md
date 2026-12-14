@@ -95,3 +95,82 @@ Expected answer: None neutral exists; the benchmark pages read carry no
 UAE row. Give the client's own last 8 weeks, and any vendor figure as a
 range with tier, year and sample; Unbounce's stays [unverified].
 File: `frameworks/benchmarks-and-lead-quality.md`
+
+### D62-Q12 (core)
+In GrowthBook, which change to a running experiment is safe and which
+risks moving users between arms?
+
+Expected answer: Changing the overall exposure is safe; changing the split
+mid-experiment risks users switching variations and multiple-exposure
+warnings. To ramp, keep the split and change exposure.
+File: `library/f5/feature-flags.md`
+
+### D62-Q13 (expert)
+GrowthBook shows a sample-ratio warning on a front-end exposure set-up.
+What does its own troubleshooting page say to do?
+
+Expected answer: Fire the main exposure event from the backend as the
+denominator, and use the front-end "seen" event as an activation metric;
+control and variant must emit the callback under the same conditions.
+File: `library/j8/sample-ratio-diagnosis.md`
+
+### D62-Q14 (selection)
+A price test must hold across a visitor's phone and laptop, and the team
+uses PostHog. Which identity mode, and what does it cost you?
+
+Expected answer: Experience continuity with a user id; it is not
+compatible with bootstrapping, so flicker control needs another route.
+Device bucketing suits a banner test.
+File: `library/f5/feature-flags.md`
+
+### D62-Q15 (core)
+How many Play experiments can run at once for one app, and what is the
+Apple limit on treatments?
+
+Expected answer: One default-graphics experiment or up to five localised
+ones, not both; Apple allows up to three treatments against the original.
+File: `library/j8/listing-tests.md`
+
+### D62-Q16 (expert)
+Why can a Play default-graphics test of the icon miss French users?
+
+Expected answer: Users viewing a language that has its own localised
+graphic are excluded from the default-graphics experiment, even when the
+icon is the asset tested.
+File: `library/j8/listing-tests.md`
+
+### D62-Q17 (core)
+What are the three parts of Google's Quality Score, and is it an auction
+input?
+
+Expected answer: Expected click-through rate, ad relevance and landing page
+experience, each rated against other advertisers; it is a 1 to 10 keyword
+diagnostic and not an auction input.
+File: `library/f5/channel-scent.md`
+
+### D62-Q18 (expert)
+What lookback does GrowthBook use for CUPED by default and when do you
+switch it off for a metric?
+
+Expected answer: 14 days of pre-exposure data, settable by organisation,
+metric or metric-experiment; switch off where the metric has no value
+before entry; weaker for rare metrics and new users.
+File: `library/j8/cuped-worked.md`
+
+### D62-Q19 (core)
+What do GA4's user, session and event segments return, and why can a
+segment and an audience disagree?
+
+Expected answer: User scope returns all of a matching user's activity,
+session scope only matching sessions, event scope only matching events.
+Audiences are not calculated retroactively and users leave them over time.
+File: `library/f5/segmentation.md`
+
+### D62-Q20 (selection)
+A video sits below the fold on a landing page. Which attributes keep it from
+costing load, and why not autoplay?
+
+Expected answer: `loading="lazy"`, `preload="none"` and a `poster`;
+autoplay leaves no control to the visitor and loads early. Browsers
+without support ignore `loading`, so the poster loads at once.
+File: `library/f5/video-on-page.md`

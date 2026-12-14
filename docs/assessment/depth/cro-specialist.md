@@ -123,3 +123,13 @@ Format: path, score, what is missing.
 - 1>3 frameworks/gated-content-decisions.md - none
 - 1>3 frameworks/benchmarks-and-lead-quality.md - Unbounce unverified
 - 1>3 uae.md - FTA VAT page unread
+- 2>3 library/f5/feature-flags.md - run needs an SDK key
+- 2>3 library/f5/growthbook-setup.md - run needs an SDK key
+- 1>3 library/f5/site-search-analysis.md - none
+- 1>3 library/f5/video-on-page.md - none
+- 1>3 library/f5/segmentation.md - none
+- 2>3 library/j8/listing-tests.md - two lines corrected
+- 1>3 library/f5/channel-scent.md - Quality Score corrected
+- 2>3 library/j8/cuped-worked.md - none
+- 2>3 library/j8/sample-ratio-diagnosis.md - none
+- 2>3 library/j8/bayesian-reading.md - none

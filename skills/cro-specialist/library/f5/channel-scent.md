@@ -1,5 +1,9 @@
 # Ad-to-page scent by channel
 
+Verified: 2026-12-14. Google's Quality Score pages [S18121][S18122] and
+Meta's click-to-WhatsApp help page [S18123] re-read that day; one line
+corrected (Quality Score has three parts, not two).
+
 Use when paid traffic lands on a page and bounces, when a campaign is
 launching, or when several channels send people to one page. The general rule
 is in [message match](../../frameworks/message-match-and-first-screen.md); this
@@ -16,8 +20,12 @@ audit from "Scent audit"; choice from "Choosing".
 ## Search
 
 1. One ad group, one theme, one page: the keyword words appear in the
-   headline [S5535]. Landing page experience is one of two scored parts
-   of Quality Score with ad relevance [S5534].
+   headline [S5535]. Landing page experience is one of three parts of
+   Quality Score, with expected click-through rate and ad relevance, each
+   rated above average, average or below average against other advertisers
+   on the same search. Quality Score runs 1 to 10 at keyword level, is a
+   diagnostic and not an input to the auction, and should not be
+   optimised or averaged across keywords [S18121][S18122].
 2. Split ad groups that mix intents; match the ad's language to the
    search terms [S5535].
 3. High intent (a service plus place): the page leads with the offer,
@@ -44,9 +52,13 @@ Trap: sending every ad to the home page.
 
 Ads that click to WhatsApp open a chat with the business instead of
 a page [S5540]. The "page" is the first message and the greeting.
+Meta's page lists the set-up: a WhatsApp Business app account or the
+Business API, connected to the Facebook Page or the business portfolio;
+creation steps differ by objective (traffic, engagement, leads, sales,
+awareness) [S18123].
 1. Write the prefilled message in the ad's words ("Hi, I saw the
    Deep Clean offer, villa size ___"). Test that it opens correctly in
-   the app: a generic system message can replace the custom text.
+   the app [judgment; not on the Meta page].
 2. Reply time is the conversion rate: set a reply promise and an after-hours
    message ([chat
    attribution](../../frameworks/chat-attribution-and-answered-rate.md)).

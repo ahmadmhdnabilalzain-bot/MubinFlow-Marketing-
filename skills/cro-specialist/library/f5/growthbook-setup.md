@@ -1,5 +1,14 @@
 # GrowthBook set-up: attributes, assignment and exposure
 
+Verified: 2026-12-14 against GrowthBook's flag-experiment page
+[S18107], JavaScript SDK page [S18108] and glossary [S18111]: the
+tracking callback runs when the feature is evaluated and the user
+qualifies; only attributes marked as identifiers can be the hash
+attribute; secure attribute hashing needs enabling in the SDK
+connection and SHA-256 of the value plus the organisation's salt;
+changing the overall exposure is safe, changing the split risks users
+switching arms. Not run: no warehouse or SDK key.
+
 Use to build a first GrowthBook experiment or to debug one whose arms
 look wrong. The statistics engine and priors are in [test platform
 statistics](../../playbooks/test-platform-statistics.md); the tool
@@ -58,7 +67,7 @@ percent exposure for a day, same 50/50 split.
 - GrowthBook self-hosted: fits a client with a developer and a
   warehouse; it needs hosting and upkeep.
 - GrowthBook cloud, PostHog, Statsig free tiers: fit a small start;
-  the owner approves the data location and any spend.
+  the managing-director agent settles the data location and any spend.
 - A visual-editor tool: fits no-developer copy tests ([test
   engineering](test-engineering.md)).
 Not run here: no warehouse or SDK key was available; the steps are from

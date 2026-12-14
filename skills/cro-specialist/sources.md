@@ -2470,3 +2470,156 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: benchmark page carries no UAE row; tier X
+
+## S18107
+- title: Feature Flag Experiments
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/features/feature-flag-experiments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: exposure on evaluation; seed per phase; ramp by exposure
+
+## S18108
+- title: JavaScript SDK
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/lib/js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: secure attributes SHA-256 plus salt; hashAttribute
+
+## S18109
+- title: Bootstrapping feature flags
+- publisher: PostHog docs
+- url: https://posthog.com/docs/feature-flags/bootstrapping
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bootstrap with known id avoids anonymous-to-identified change
+
+## S18110
+- title: Keeping flag evaluations stable
+- publisher: PostHog docs
+- url: https://posthog.com/docs/feature-flags/stable-identity-for-flags
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: device bucketing fits bootstrapping; continuity does not
+
+## S18111
+- title: Glossary
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/kb/glossary
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sample ratio mismatch is a health check warning
+
+## S18112
+- title: Search-Log Analysis: the most overlooked opportunity in web UX
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/search-log-analysis/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: logs show visitors struggling; some fixes are easy
+
+## S18113
+- title: Ecommerce search UX: 8 query types
+- publisher: Baymard Institute
+- url: https://baymard.com/research-articles/ecommerce-search-query-types
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 56% of sites fail search needs; exact searches 12%
+
+## S18114
+- title: Lazy loading video
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/lazy-loading-video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: loading lazy, preload, poster, autoplay on video
+
+## S18115
+- title: Segment builder
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9304353
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user, session, event scope; segments differ from audiences
+
+## S18116
+- title: Run A/B tests on your store listing
+- publisher: Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/6227309
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one default-graphics or up to five localised experiments; exclusion
+
+## S18117
+- title: Overview of product page optimization
+- publisher: Apple App Store Connect Help
+- url: https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/overview-of-product-page-optimization/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to three treatments; Ready for Distribution; iOS 15 or later
+
+## S18118
+- title: Troubleshooting experiments
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/kb/experiments/troubleshooting-experiments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ratio errors; backend exposure; activation metric
+
+## S18119
+- title: CUPED and post-stratification
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/statistics/cuped
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default 14-day lookback; where to set it; weaker for rare metrics
+
+## S18120
+- title: Statistical details
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/statistics/details
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: prior mean and variance; default improper prior
+
+## S18121
+- title: About Quality Score for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167118
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three components; 1 to 10 keyword level; not an auction input
+
+## S18122
+- title: 5 ways to use Quality Score to improve your performance
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167130
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: use as diagnostic; landing page experience status
+
+## S18123
+- title: How to create ads that click to WhatsApp in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/447934475640650
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: set-up needs; objectives; regional exclusions
