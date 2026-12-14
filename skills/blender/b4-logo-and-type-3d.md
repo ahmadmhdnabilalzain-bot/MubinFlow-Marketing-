@@ -95,8 +95,9 @@ parameter profiles (clean, restrained, elastic) [S824].
 - **Latin text**: a text object with extrude and bevel is enough;
   fonts must be licensed for embedding (`../compliance/SKILL.md`).
 - **Per-letter motion**: in geometry nodes, String to Curves
-  (`GeometryNodeStringToCurves`) gives each letter as an instance
-  [unverified, check the output names in a test]; Fill Curve gives a
+  (`GeometryNodeStringToCurves`) gives each letter as an instance;
+  its outputs on bpy 5.3.1 are Curve Instances, Remainder, Line, Word
+  and Pivot Point [S19006]; Fill Curve gives a
   face; an extrude gives depth (the manual's Fill Curve and Curve to
   Mesh pages). Delay each letter by its index for a stagger
   of 2 to 3 frames [judgment].
@@ -119,7 +120,14 @@ parameter profiles (clean, restrained, elastic) [S824].
   -pix_fmt yuva444p10le`) is the safe master [judgment]; WebM VP9
   with alpha (`-c:v libvpx-vp9 -pix_fmt yuva420p`) for the web. The
   stock decoder can drop VP9 alpha, so decode with `libvpx-vp9` when
-  compositing [S823].
+  compositing [S823]. Run on FFmpeg 6.1.1 on 2026-12-14 with a
+  half-transparent test card: the ProRes line wrote a 4444 file that
+  `ffprobe` reported as `yuva444p12le` (the encoder chose 12 bits,
+  not the 10 asked for), and the WebM line wrote a file `ffprobe`
+  reports as `yuv420p` with the stream tag `alpha_mode=1`: the alpha
+  sits in a side channel, so a probe that shows no `a` in the pixel
+  format does not mean the alpha is lost [S19011]. Check alpha by
+  decoding with `libvpx-vp9`, not by the pixel format.
 - Over a colour for a quick check:
   `ffmpeg -f lavfi -i color=0x101014:s=1080x1080:r=24 -c:v libvpx-vp9
   -i sting.webm -filter_complex "[0][1]overlay=shortest=1"

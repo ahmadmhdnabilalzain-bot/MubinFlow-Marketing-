@@ -30,7 +30,9 @@ before acting.
 - Link: https://extensions.blender.org/add-ons/cell-fracture/ [S614]
 - Licence: GPL-3.0-or-later. Version 0.2.1, Blender 4.2 and later.
 - Gives: fractured pieces from a mesh (Voronoi style).
-- Headless: operator likely callable; not tested here. [unverified]
+- Headless: the operator is `object.add_fracture_cell_objects`, read
+  from the extension source 2026-12-14 [S19008]; not run, because the
+  code is third-party. [unverified]
 - Verdict: use. Needs an install step in `blender -b` (extension
   repo); try it once and keep the pieces as a saved .blend.
 
