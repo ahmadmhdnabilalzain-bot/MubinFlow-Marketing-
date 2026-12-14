@@ -130,3 +130,110 @@ Brief: a senior asks for a third try on the same prompt. Agree? Why not?
 
 Expected answer: No; two attempts only; offer a changed shot or more pictures
 with cost and date. File: `playbooks/client-in-the-room.md`.
+
+### GD118 (core)
+What are the Kling 4.0 prompt limits?
+
+Expected answer: 26,000 characters English only, 11,000 non-English only, mixed
+by a weighted sum. File: `frameworks/makers-video-kling-minimax.md`.
+
+### GD119 (expert)
+Does writing "4K" in a Kling prompt change the output?
+
+Expected answer: No; resolution is a field. File: `frameworks/makers-video-
+kling-minimax.md`.
+
+### GD120 (selection)
+Brief: a 25-second clip with a voice reference. Kling 4.0 or Veo? Why?
+
+Expected answer: Kling 4.0 (to 30 s, 3 voices); Veo on Google Cloud is 4 to 8 s
+only. File: `frameworks/makers-video-kling-minimax.md`.
+
+### GD121 (core)
+Where can Veo 3.1 be called today?
+
+Expected answer: Google Cloud (GA models), not the Gemini key. File:
+`frameworks/makers-video-google-grok.md`.
+
+### GD122 (expert)
+What durations does Veo 3.1 take on the Cloud page?
+
+Expected answer: 4, 6 or 8 seconds; reference images only at 8. File:
+`frameworks/makers-video-google-grok.md`.
+
+### GD123 (selection)
+Brief: a 12-second clip on a Gemini API key. Veo or Omni? Why?
+
+Expected answer: Omni Flash; it takes 3 to 15 s and Veo is closed on that key.
+File: `frameworks/makers-video-google-grok.md`.
+
+### GD124 (core)
+How long do Alibaba task ids and links last?
+
+Expected answer: 24 hours; download at once. File: `frameworks/makers-video-
+alibaba-flux.md`.
+
+### GD125 (expert)
+Why do cross-region Alibaba calls fail?
+
+Expected answer: Model, endpoint and key must sit in one region. File:
+`frameworks/makers-video-alibaba-flux.md`.
+
+### GD126 (selection)
+Brief: a 40-second clip with many references. Wan 3.0 or Happy Wan? Why?
+
+Expected answer: Happy Wan; Wan 3.0 stops at 30 s and 10 reference images. File:
+`frameworks/makers-video-alibaba-flux.md`.
+
+### GD127 (core)
+How many references does Seedream 5.5 take?
+
+Expected answer: 10. File: `frameworks/makers-picture-seedream-soul.md`.
+
+### GD128 (expert)
+What fails with transparent output on Seedream?
+
+Expected answer: JPEG with a transparent background fails. File:
+`frameworks/makers-picture-seedream-soul.md`.
+
+### GD129 (selection)
+Brief: a new photoreal person from text only. Seedream or Soul? Why?
+
+Expected answer: Soul 2.0; Seedream is for packs and edits. File:
+`frameworks/makers-picture-seedream-soul.md`.
+
+### GD130 (core)
+Which licence limits the Bria RMBG 3.0 weights?
+
+Expected answer: CC BY-NC 4.0; use the API for client work. File:
+`frameworks/makers-finish-cutout.md`.
+
+### GD131 (expert)
+Why is Bria's own benchmark one view only?
+
+Expected answer: A vendor in its own test. File: `frameworks/makers-finish-
+cutout.md`.
+
+### GD132 (selection)
+Brief: a glass bottle cut-out. Bria, Photoroom or Leonardo? Why?
+
+Expected answer: Photoroom or Leonardo with semi-transparency kept; Bria trailed
+on semi-transparent items. File: `frameworks/makers-finish-cutout.md`.
+
+### GD133 (core)
+Which Arabic tags does ElevenLabs dubbing v2 list?
+
+Expected answer: `ar` and one non-Gulf regional tag; none for the Gulf. File:
+`frameworks/makers-finish-voice-sync.md`.
+
+### GD134 (expert)
+Why avoid the one-call dubbing endpoint?
+
+Expected answer: It is deprecated; use the v2 project flow. File:
+`frameworks/makers-finish-voice-sync.md`.
+
+### GD135 (selection)
+Brief: a Gulf-accent dub for a film. Tool or native re-record? Why?
+
+Expected answer: Native re-record if the accent matters; the tool's Gulf accent
+is untested. File: `frameworks/makers-finish-voice-sync.md`.
