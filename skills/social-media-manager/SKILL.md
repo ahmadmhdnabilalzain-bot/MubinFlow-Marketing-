@@ -44,8 +44,8 @@ Community Manager's, with `community-rules`). Media:
   form takes a child's photo, name or birthday; then compliance
   [data protection](../compliance/data-protection.md).
 - [Vertical cutdowns](frameworks/vertical-cutdowns.md): read for 'how
-  long can the reel be', 'safe area', 'story caption', 'frame rate
-  rejected', 'remux or repeat frames', 'convert 24 fps'.
+  long can the reel be', 'safe area', 'story caption', 'reel cover', 'frame
+  rate rejected', 'remux or repeat frames', 'convert 24 fps'.
 - [Setting labels](frameworks/setting-labels.md): 'turn on', 'switch on'.
 - [Rival watch](playbooks/competitor-and-benchmark-watch.md): read when
   a rival changed price or launched; what changed at a competitor.
