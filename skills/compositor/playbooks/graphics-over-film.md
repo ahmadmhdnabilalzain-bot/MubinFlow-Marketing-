@@ -52,6 +52,16 @@ The shot, brand assets with licence lines, the design tokens from
    the graphic, not only the first frame.
 7. Check the graphic with the sound off: it still makes sense.
 
+## Choosing
+
+- Screen space (a layer on the picture): price badges, titles, lower
+  thirds; place by the platform's safe zones.
+- Scene space (tracked into the shot): a logo on a wall, a screen
+  replaced; needs a track, light on the element and reflections.
+- Near alternative: type set by the designer and laid in the edit; fits
+  all real words in Arabic or Latin, since a model must never draw
+  letters.
+
 ## Decision points
 
 - Logo must be in the product's reflection but the plate has none:

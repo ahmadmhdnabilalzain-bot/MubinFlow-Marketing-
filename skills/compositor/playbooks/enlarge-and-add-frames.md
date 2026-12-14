@@ -53,6 +53,20 @@ shot generated at its best size?), the rough cut's speed changes.
 9. Keep the original and the result; name the service, version and
    settings in the pass for the record.
 
+## Choosing
+
+- No enlargement: the destination is 1080 x 1920 or less and the shot
+  is at it; the usual case.
+- Re-render at size: a generated shot; ask the Generation Specialist.
+- Plain resize on the bench: factor to 1.5; says so in the pass.
+- Video enlargement service: factor 1.5 to 2 on a shot worth the
+  estimate; test two seconds with a face and a label.
+- Another shot: factor over 2.
+- Added frames: hold or blend for a short ramp; a model for a long
+  ramp, tested on hands and fast edges.
+Near alternative: a longer slow motion from a high rate at source;
+needs the shoot to have recorded it.
+
 ## Decision points
 
 - Face in the shot is invented by the enlarger and differs from the

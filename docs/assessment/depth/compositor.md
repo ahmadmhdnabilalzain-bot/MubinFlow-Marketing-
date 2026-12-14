@@ -36,34 +36,34 @@ playbooks/brief-enlarge-and-repair.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/brief-the-desk.md | 1
   needs: Choosing, decision rule
-playbooks/clean-up-and-remove.md | 1
-  needs: Choosing, decision rule
-playbooks/cut-out-a-subject.md | 1
-  needs: Choosing, decision rule, source ids
-playbooks/enlarge-and-add-frames.md | 1
-  needs: Choosing, traps, decision rule
-playbooks/graphics-over-film.md | 1
-  needs: Choosing, decision rule
+playbooks/clean-up-and-remove.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/cut-out-a-subject.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/enlarge-and-add-frames.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/graphics-over-film.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/open-the-job.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
 playbooks/put-a-product-in-a-scene.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
-playbooks/repair-generated-faults.md | 1
-  needs: Choosing, traps, decision rule
+playbooks/repair-generated-faults.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/run-many-vendors.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
-playbooks/stills-pass.md | 1
-  needs: Choosing, decision rule
-playbooks/track-and-attach.md | 1
-  needs: Choosing, decision rule
-playbooks/turntable-and-3d-jobs.md | 1
-  needs: Choosing, decision rule
+playbooks/stills-pass.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/track-and-attach.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/turntable-and-3d-jobs.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/when-not-to-composite.md | 3 (was 1, read)
   deepened D12: Choosing, traps, rules
 playbooks/where-a-cut-out-runs.md | 1
   needs: Choosing, decision rule
-playbooks/write-the-composite-pass.md | 1
-  needs: Choosing, traps, decision rule
+playbooks/write-the-composite-pass.md | 2 (read, was 1)
+  deepened D12: Choosing added
 tools.md | 1
   needs: Choosing, decision rule
 uae.md | 1
@@ -98,8 +98,8 @@ frameworks/who-does-the-work.md | 2
   needs: Choosing
 playbooks/action-effects-and-the-hit-frame.md | 2
   needs: Choosing
-playbooks/deadline-clock.md | 2
-  needs: Choosing
+playbooks/deadline-clock.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/glass-caustics-and-hero-finish.md | 2
   needs: Choosing
 library/h5/ai-matting.md | 3

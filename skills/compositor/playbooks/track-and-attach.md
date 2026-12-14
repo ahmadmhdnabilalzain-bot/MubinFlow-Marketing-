@@ -54,6 +54,20 @@ move (from the shot's description or by looking).
 9. Check at normal speed on a phone-size view: slip shows as
    swimming.
 
+## Choosing
+
+- One point: a label that only follows. Two points: it must also scale
+  and turn.
+- Planar track (four points): a screen, poster or table top in
+  perspective; the default for flat things.
+- 3D solve: a solid thing in the space or a travelling camera; a
+  person's task.
+- On a generated plate: test two features first; if they part by more
+  than 2 px the surface morphs and no track holds an insert; change the
+  shot.
+Near alternative: stabilise the plate and attach with no track; fits a
+locked shot only.
+
 ## Tolerances at other sizes
 
 A tolerance names a frame, never a bare "1080 width". The base here is

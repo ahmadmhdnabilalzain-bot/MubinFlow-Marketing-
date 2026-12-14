@@ -53,6 +53,19 @@ the `generation-plan` (for a generated shot, a re-take may be cheaper).
    viewer would notice. Either way the patch carries the plate's light,
    grain and track; "painted out" with a fill is never the answer.
 
+## Choosing
+
+Go by the object, from the cheapest rung up:
+- At the frame edge: reframe or crop (rung 1).
+- Short and in the way of the cut: another take, asked of the Film
+  Editor (rung 2).
+- A still object on a locked shot: patch from other frames (rung 3).
+- A small still object on a still plate: fill (rung 4).
+- A moving object over a moving plate: a video inpainting service
+  (rung 5; an `effects` asset) or a new shot (rung 6).
+Near alternative: paint it out by hand frame by frame; never over about
+2 seconds, where a rung 3 patch or a new shot costs less.
+
 ## Decision points
 
 - The object crosses a face or a hand: hold for machine check; the bench
