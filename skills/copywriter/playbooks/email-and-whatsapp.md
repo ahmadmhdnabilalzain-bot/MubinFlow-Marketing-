@@ -22,7 +22,8 @@ each list, send tool.
    opt-out honoured [S15]. Email marketing needs consent and
    unsubscribe; see `compliance` ([compliance](../../compliance/SKILL.md)).
    Done when each segment has a permission note; if it lacks one,
-   stop and escalate to the Account Manager.
+   stop, say "prepared, stopped" and escalate to the
+   Creative Director, reason `missing-input`.
 1a. **Check each promise against operations.** For every promise of
    speed, hours, stock, price, eligibility or channel in the sequence,
    compare it with the client's policy or support document. Number each

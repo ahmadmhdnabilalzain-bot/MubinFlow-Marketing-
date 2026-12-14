@@ -127,4 +127,4 @@ file pattern.
 | To | What they do next | By |
 |---|---|---|
 | `film-editor` | Place mixdown, keep E3 at 472 | 2027-02-17 |
-| `quality-reviewer` | Listen against notHeard | 2027-02-17 |
+| `quality-reviewer` | Read back against notHeard | 2027-02-17 |

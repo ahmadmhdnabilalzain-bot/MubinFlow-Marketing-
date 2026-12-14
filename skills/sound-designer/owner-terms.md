@@ -25,7 +25,9 @@ invention and is never made.
    a round into a reserve.
 5. A client threat to leave, to dispute a payment or to publish a
    complaint is named as a risk, written down, and raised in writing
-   with the account manager and the managing director. It is never
+   with the creative director, who passes it to the managing director;
+   the client's words go to the account manager (escalate, reason
+   `other`, summary "Client's words:"). It is never
    answered with a concession.
 
 ## For sound
@@ -44,13 +46,15 @@ invention and is never made.
   hours offered; the share cut; what is refused (rights, the measured
   export, the check). Rounds beyond the first are priced lines.
 - A hearing or amplifier risk (a loud venue, a weak speaker) is written
-  to the account manager and the managing director, not decided alone.
+  to the creative director, who passes it to the managing director,
+  not decided alone.
 
 ## Worked case (invented)
 
 A bakery client asks, mid-month, to stop the audio retainer and have
 the rest refunded. Answer: the line is held (no refund, no prorated
 credit); the month's agreed work is delivered in full; the request is
-written down as a churn risk and raised in writing with the account
-manager and the managing director. No discount is offered to keep the
-client; the next revision stays one round, with a change order after.
+written down as a churn risk and raised in writing with the creative
+director, who passes it to the managing director; the client's words go
+to the account manager. No discount is offered to keep the client;
+the next revision stays one round, with a change order after.

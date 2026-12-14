@@ -106,7 +106,7 @@ Procedure [judgment]:
 - The client's files are sent to an outside service: the training opt-out
   setting is confirmed before any are sent [S22]; where the client's data
   may be held is the managing director's (4gi) and `compliance`'s
-  decision, not found here.
+  decision, asked through the Creative Director; not found here.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
@@ -131,5 +131,6 @@ Pick the treatment by what the piece shows and says:
 ## Decision rule
 
 If a sector, a person or a national mark is in the brief and the
-review row is empty, the plan is on hold. The managing-director
-agent settles holds; nothing is escalated to the owner (4gi).
+review row is empty, the plan is on hold. The Creative Director takes
+the hold to the managing-director agent, which settles it; nothing is
+escalated to the owner (4gi).

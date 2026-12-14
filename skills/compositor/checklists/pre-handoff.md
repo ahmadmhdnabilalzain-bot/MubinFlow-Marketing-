@@ -61,7 +61,8 @@ Each item passes or fails on evidence. Mark the evidence beside it.
 
 ## Honest limits
 
-- [ ] Everything a tool only measured is not claimed as looked at.
+- [ ] Everything a tool only measured is not claimed as looked at;
+      what no one saw or heard is written "not checked".
 - [ ] Every hard matte, roto, hero face and service result is marked
       `held for machine check`, with frames and hours.
 - [ ] Declined and changed shots each carry the rule and the

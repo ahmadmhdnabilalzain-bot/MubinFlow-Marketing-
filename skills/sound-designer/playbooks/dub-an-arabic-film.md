@@ -50,7 +50,7 @@ cast, timing table, lip-sync grade per line, mix, rights line.
    the mouth shape fits the open vowels), B (within 6 frames), C
    (visible drift). Ship A and B. C goes back to step 2 or 5. Done
    when the table has a grade on each line. The grade from a model
-   is from timings only; mouth shape is `not heard, not seen`.
+   is from timings only; mouth shape is `not checked`.
 7. Rebuild the sound around the new voice. Keep the source music
    and effects stems if the delivery gives them (an M&E track:
    music and effects with no speech). If it does not, ask the
@@ -111,7 +111,7 @@ maker, not on.
 2. Automated read-back: transcript against script for the whole dub
    with the picture ([listening check](native-listener-test.md)).
 3. You: loudness measured on the export, dub within 1 LU of the
-   source, rights row for every voice and track, the `not heard` list.
+   source, rights row for every voice and track, the `not checked` list.
 4. `film-editor`: conforms picture, subtitles and on-screen text to
    your final timings.
 5. `quality-reviewer`: reviews the finished film against the

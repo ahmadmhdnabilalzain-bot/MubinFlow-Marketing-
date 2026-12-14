@@ -114,4 +114,4 @@ Reference is the store place under c0207/snd/.
 | To | What they do next | By |
 |---|---|---|
 | `film-editor` | Place mixdown; E3 stays at 340 | 2027-05-12 |
-| `quality-reviewer` | Listen against notHeard | 2027-05-12 |
+| `quality-reviewer` | Read back against notHeard | 2027-05-12 |

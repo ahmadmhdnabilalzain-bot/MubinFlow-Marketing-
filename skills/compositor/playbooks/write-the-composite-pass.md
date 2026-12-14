@@ -77,7 +77,9 @@ and after files; the signed `rough-cut` and `generation-plan`.
 
 Each row has before, after, method and numbers; the counts add up;
 nothing paid outside an asset; no claim that anything was looked at
-when a tool only measured it; say "checked by automated readers".
+when a tool only measured it;
+say "checked by automated readers"; write
+"not checked" for what cannot be seen or heard.
 
 ## Output
 

@@ -49,8 +49,8 @@ The request's status and error from the host, the asset row, the plan's
 3. On 429 `account_queue_full`: wait the `Retry-After` and resubmit with
    the same key; nothing was charged [S17]. Tell the project manager when
    the delay moves the delivery date.
-4. On 403 balance: stop; the managing director settles it (4gi), by
-   the owner's standing rules; no workaround.
+4. On 403 balance: stop; tell the Creative Director, who takes it to the
+   managing director (4gi), by the owner's standing rules; no workaround.
 5. On 423 or 503: wait with backoff; if a model stays blocked past the
    day, use the plan's named fall-back and record that the model was
    blocked. A 404 (model not found for this account) is not a wait: the
@@ -96,11 +96,11 @@ the limits are the host's.
 Words: "retired", "old version", "premium", "prepayment".
 
 1. The managing director settles a version premium or a prepayment
-   credit by the owner's standing rules (4gi). Send one line: the
-   model, the figure, the date. Done when the answer is on the plan.
+   credit by the owner's standing rules (4gi). Send one line to the
+   Creative Director: the model, the figure, the date. Done when the answer is on the plan.
 2. The client's authorised user gives the client's approvals (a
-   changed look, a changed date); the managing director settles what
-   the agency pays.
+   changed look, a changed date); the managing director, through the
+   Creative Director, settles what the agency pays.
 3. A canary re-run after a model change is the agency's cost, never a
    client line. Done when the re-run is logged against the agency.
 

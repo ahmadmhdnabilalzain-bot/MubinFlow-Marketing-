@@ -204,8 +204,8 @@ column is not released.
 2. A policy page's date is written beside every rule used.
 3. "Eligible (limited)" means a restricted run; tell the account manager
    what it cannot do.
-4. Experimental or unapproved treatments are escalated, never worded
-   around.
+4. Experimental or unapproved treatments are declined with an alternative, never
+   worded around.
 5. A disapproval is answered by changing the claim, not by rewording the
    same claim.
 

@@ -90,5 +90,5 @@ Match the brief to a row, then to the recipe it names:
 ## Decision rule
 
 The row is a starting route, never a prompt. If the brief matches no
-row after splitting, the managing-director agent settles the scope,
-not a model.
+row after splitting, the Creative Director takes the scope to the managing-director
+agent, which settles it; not a model.
