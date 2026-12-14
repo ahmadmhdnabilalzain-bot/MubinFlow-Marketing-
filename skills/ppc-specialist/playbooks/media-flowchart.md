@@ -41,6 +41,15 @@ Rows are weeks, grouped by market, then platform. Columns:
   marketplace retail media and outdoor, as funded lines or as a stated
   reason for none ([uae-media-buying](../../uae-media-buying/SKILL.md)).
 
+## Run today
+
+The impressions row was run 2026-12-14: AED 35,000 at a planning CPM
+of AED 12 gives 2,916,667 impressions (35,000 / 12 x 1,000), and AED
+4,000 gives 333,333. Check every row the same way before it goes out.
+No platform sets a CPM for you: Google and Meta quote none for a plan,
+so the figure stays a range from a rep quote or an export, marked as
+an assumption [judgment].
+
 ## Done when
 
 A planner can lay the sheet beside the content calendar and see, for

@@ -93,6 +93,24 @@ pixel is installed or missing.
 - For a regulated sector, no advert wording is drafted here; mark it
   for the client's expert and [compliance](../../compliance/SKILL.md).
 
+## Read on the vendor pages, 2026-12-14
+
+- Meta Ad Library: holds all active ads across Meta technologies,
+  searchable by anyone by term, name or Page. Inactive ads show only
+  for social issue, election or political ads and for ads delivered to
+  the UK and EU, so a UAE advertiser's ended ads are not there
+  [S18813]. Age-restricted ads are hidden from people not logged in
+  [S18813].
+- TikTok Ad Library: covers ads shown in the EEA, Switzerland and the
+  UK only, so a UAE advertiser is not in it; write "not covered", never
+  "nothing found" [S18814].
+- Google Ads Transparency Center: search by advertiser or website name,
+  filter by serving region and date [S18815]. Whether a UAE-only
+  advertiser appears under that filter was not read [unverified].
+- Search results page: the ads you see are one auction on one day; a
+  Quality Score or landing page rating is not visible from outside
+  [S18811].
+
 ## Never claim without access
 
 Cost per click, cost per result, return on spend, quality, share of
@@ -148,8 +166,9 @@ Effort: about two hours; six to eight looks. Stop at three opportunities.
 - Outside assessment: fits a signed client with no ad account shared
   yet, or a prospect's first call. Does not fit a client who can
   share exports; use the [audit](audit.md), which sees spend.
-- Ad library read: fits finding who else buys the client's queries.
-  It cannot show the client's own spend; an empty library proves
-  nothing.
+- Ad library read: fits finding who else buys the client's queries
+  on Meta [S18813]. It cannot show the client's own spend; an empty
+  library proves nothing, and TikTok's library does not cover the UAE
+  at all [S18814].
 - Three opportunities and stop: fits the two-hour effort. A full plan
   does not fit, because the figures it needs sit inside an account.

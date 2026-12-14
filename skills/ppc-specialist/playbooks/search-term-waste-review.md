@@ -122,6 +122,16 @@ Twenty minutes a week once the line is set; an hour in the first month.
 - Dynamic Search and Shopping terms show the match type Exact and no
   keyword; do not read that as an exact-match keyword [S16911].
 
+- A leak that returns after you add the negative may be an
+  auto-applied recommendation adding broad match keywords again; read
+  the account's History tab for auto-apply before adding more
+  negatives [S18804].
+- Search partner traffic is in the search terms report; the partner
+  site list is not. Read the Content suitability placement report for
+  sites, then exclude a site rather than a word [S18805][S18806].
+- Asset text counts too: callouts and sitelinks cannot repeat ad text,
+  so a negative never fixes a repeat policy refusal [S18801].
+
 ## Choosing
 
 - Weekly review: fits any account over AED 100 a day. Daily review

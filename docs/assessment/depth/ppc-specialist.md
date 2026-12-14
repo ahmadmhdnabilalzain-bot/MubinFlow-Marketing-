@@ -36,7 +36,7 @@ Files at 1 or lower after this pass are worked examples, templates or glossaries
 - 1>2 library/l2/example-fikra-payroll-channels.md - D40 traps, Choosing
 - 1>2 library/l2/example-tilal-tiles-google.md - D40 traps, Choosing
 - 1>2 library/m17/example-noor-scorecard.md - D40 traps, Choosing
-- playbooks/assess-from-outside.md*: 2 (Choosing, sources absent)
+- 2>3 playbooks/assess-from-outside.md - D69: Google Transparency UAE unread
 - examples/daleel-build.md: 2
 - examples/sahaab-plan.md: 2
 - examples/tharwa-linkedin.md: 2
@@ -45,16 +45,16 @@ Files at 1 or lower after this pass are worked examples, templates or glossaries
 - frameworks/auction.md: 2
 - frameworks/automation-controls.md: 2
 - frameworks/bilingual-tests-and-khda.md: 2
-- frameworks/break-even.md*: 2
+- 2>3 frameworks/break-even.md - D69: no vendor setting; formulas run
 - frameworks/channel-rejections.md: 2
 - frameworks/fraud-response-ladder.md: 2
 - frameworks/google-scaling-rules.md: 2
 - frameworks/invalid-traffic.md: 2
 - frameworks/media-maths.md: 2
-- frameworks/message-match.md*: 2
+- 2>3 frameworks/message-match.md - D69: none
 - frameworks/meta-lead-routes.md: 2
 - frameworks/meta-retargeting-ladder.md: 2
-- frameworks/pause-and-start.md*: 2
+- 2>3 frameworks/pause-and-start.md - D69: Meta pause page unread
 - frameworks/regulated-ads-routing.md: 2
 - frameworks/structure.md: 2
 - frameworks/test-sample-arithmetic.md: 2
@@ -62,17 +62,17 @@ Files at 1 or lower after this pass are worked examples, templates or glossaries
 - library/m17/agency-scorecard.md: 2
 - library/m17/example-sama-rescue.md: 2
 - library/m17/options-rejected-record.md: 2
-- playbooks/audit.md*: 2
-- playbooks/build-from-plan.md*: 2
-- playbooks/craft-comparison.md*: 2
+- 2>3 playbooks/audit.md - D69: none
+- 2>3 playbooks/build-from-plan.md - D69: none
+- 2>2 playbooks/craft-comparison.md - D69: Effie case access unconfirmed
 - playbooks/disapproval.md: 2
 - playbooks/launch-72h.md: 2
 - playbooks/marketplace-ooh-linkups.md: 2
-- playbooks/media-flowchart.md*: 2
+- 2>3 playbooks/media-flowchart.md - D69: no vendor CPM; arithmetic run
 - playbooks/meta.md: 2
 - playbooks/optimisation.md: 2
-- playbooks/paid-media-plan.md*: 2
-- playbooks/search-term-waste-review.md*: 2
+- 2>3 playbooks/paid-media-plan.md - D69: none
+- 2>3 playbooks/search-term-waste-review.md - D69: none
 - playbooks/testing.md: 2
 - playbooks/tracking-check.md: 2
 - tools.md: 2
