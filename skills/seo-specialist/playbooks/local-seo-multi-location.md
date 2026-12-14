@@ -7,7 +7,7 @@ business adding cities. Inputs: `client-brief`, `access-checklist`
 `keyword-map`. Output: a location data sheet, a location-page template
 in a `seo-change-set`, a monthly per-location section in the
 `ranking-report`. Read [local SEO](local-seo.md) first; this file adds
-what changes with scale. Verified: 2026-12-10.
+what changes with scale. Verified: 2026-12-14.
 
 ## What a senior does
 
@@ -127,6 +127,44 @@ sector are in [UAE](../uae.md).
   client's licence; a person exports; not available to the agent.
 - Location-page template and markup: a `seo-change-set` for the
   web-developer.
+
+
+## Settings read from Google, 2026-12-14
+
+- One profile per location; separate service-area profiles need separate
+  staff and service areas, and a service area should not extend beyond
+  about two hours' drive from the base; practitioners and departments
+  inside a business may have their own pages in some cases [S14041].
+- Virtual offices and unstaffed co-working offices are not eligible
+  [S14041].
+- Review rules apply per profile: no incentives, no gating, no quotas
+  [S14042].
+
+## Advanced methods
+
+1. Location master sheet. One row per branch: legal name, display name,
+   address, phone, hours, category, URL, profile ID, photos date, review
+   count; one owner per row.
+2. Naming rule. Same brand name on every profile; the branch goes in
+   the address or page title, not in the profile name unless it is the
+   real-world name.
+3. Page template per branch with unique local facts (team, parking,
+   nearby landmarks, hours, reviews), not only a name swap.
+4. Bulk upload and verification plan by batch of 10 so suspensions are
+   caught early.
+5. Holiday hours calendar maintained for Ramadan, Eid and National Day
+   and pushed to all profiles.
+6. Cannibalisation check: two branch pages must not rank for the same
+   query; split by area.
+
+## Choosing
+
+- Brief: 3 branches. Manual management with the master sheet.
+- Brief: 20 or more. Bulk upload tool, owner roles, a monthly audit.
+- Brief: franchise with different owners. Agree who controls each
+  profile in writing.
+- Brief: pop-up or event site. No profile unless it is staffed and
+  has signage; use posts on the main one.
 
 ## Failure modes
 

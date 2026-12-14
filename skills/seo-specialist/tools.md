@@ -1,6 +1,6 @@
 # Tools the SEO specialist operates
 
-Verified: 2026-12-06. Quotas and plans change; re-check before building
+Verified: 2026-12-14. Quotas and plans change; re-check before building
 automation. Each entry: use, key settings, limits, what a program can
 do, pitfalls.
 
@@ -122,6 +122,54 @@ is their home, with the sources:
 - Search Console performance data: last 16 months. [S109]
 - Search Console API: 25,000 rows a request, 50,000 rows a day per
   search type, query and inspection quotas. [S19][S22][S100]
+
+
+## Limits and settings read again, 2026-12-14
+
+- Googlebot for Search crawls the first 2 MB of a supported file and the
+  first 64 MB of a PDF; each resource referenced in HTML has its own
+  limit; Google's crawlers overall default to 15 MB, and projects may
+  set lower [S14078][S14079].
+- Search Analytics: `rowLimit` 1 to 25,000 (default 1,000), RE2 regex
+  filters, 50,000 rows a day per search type [S14074][S14002]; bulk
+  export to BigQuery is daily and omits anonymised queries [S14013].
+- PageSpeed Insights API: lab data from Lighthouse; Google plans to
+  stop the real-world data in it and points to the CrUX API, which
+  needs a Cloud API key [S14066][S14067].
+- Keyword Planner: 12-month averages, no data for tiny or sensitive
+  terms [S14007][S14008].
+- IndexNow: up to 10,000 URLs per POST; Bing, Naver, Seznam.cz,
+  Yandex and Yep participate; Google does not [S14030].
+- Merchant Center: title 1 to 150 characters, description up to 5,000
+  [S14043][S14044].
+- Disavow file: 100,000 lines and 2 MB [S14023].
+- Search Console permissions: Owner, Full user, Restricted user,
+  Associate [S14040].
+
+## Choosing a tool
+
+- Brief: one-off audit of a small site. Search Console, a free crawl
+  and PageSpeed Insights; no paid suite.
+- Brief: large shop with recurring crawls. A licensed desktop crawler or
+  cloud crawler (needs the owner), plus the bulk export.
+- Brief: field speed for many URLs. CrUX API with a key, not the PSI
+  field fields.
+- Brief: rank tracking for a monthly report. A fixed-sample tracker
+  beside Search Console; paid trackers need the owner.
+- Brief: link research. Search Console links as a sample first; a paid
+  backlink index only for a defined job.
+- Brief: no budget. Search Console, Trends, Planner bands, SERP reads
+  and the agency's own `site_look` and `site-audit` tools.
+
+## Traps
+
+- Reporting a vendor score as a Google measure; Google does not
+  endorse third-party tools [S14072].
+- Building a script on an API field that is being discontinued [S14066].
+- Quoting 2 MB as a hard rule for every Google crawler: the limit
+  differs by crawler [S14079].
+- Sharing an Owner role with a vendor when Full user is enough
+  [S14040].
 
 ## site_look (the agency's own tool)
 

@@ -57,6 +57,50 @@ Verified: 2026-12-06.
 - Marketplace listing duplicates the store copy: write different copy
   for each to avoid competing with yourself [judgment].
 
+
+## Settings read from Google, 2026-12-14
+
+- Product markup has two classes: product snippets for pages where
+  people cannot buy directly, and merchant listings for pages where they
+  can; merchant-listing properties also make the page eligible for
+  snippets; add as many properties as you have; display is at the
+  discretion of each experience [S14071].
+- Google recommends structured data for shipping and return policies
+  nested under the organisation, and variants markup to show which
+  products belong to one parent [S14071].
+- Merchant Center: title 1 to 150 characters, description up to 5,000
+  [S14043][S14044].
+- Faceted URLs: disallow sprawl, build a few landing pages, use
+  canonicals toward the unfiltered page [S14021].
+
+## Advanced methods
+
+1. Category demand test: a category page exists only if the query set
+   has demand and at least a handful of products; else merge into the
+   parent.
+2. Variant policy: a URL per variant only when searches differ (colour
+   names in Arabic, sizes); else one URL with selectable variants and
+   markup that groups them [S14071].
+3. Template attributes: write each product page from real attributes
+   (size, material, origin) and add hand-written copy for the top 20 by
+   revenue.
+4. Feed-to-page diff weekly: price, stock, title, image.
+5. Review markup only for reviews shown on the page and collected by the
+   store.
+6. Out-of-stock rule per product type: keep live with back-in-stock,
+   redirect discontinued items, or 410.
+
+## Choosing
+
+- Brief: small catalogue, 100 products. Hand-written copy and manual
+  checks.
+- Brief: 5,000 SKUs. Rules-based templates and exception handling for
+  the top sellers.
+- Brief: marketplace-first brand. Own-site pages for brand and margin,
+  different copy from marketplaces.
+- Brief: a client with only imported supplier text. Rewrite the top 50
+  first; noindex the rest until rewritten if the sets are duplicates.
+
 ## Failure modes
 
 - Parameters creating 30,000 URLs. Detect: crawl count against product

@@ -85,6 +85,55 @@ Only when the client has given access.
 - Stating a Search Console figure that was not read. Detect: no export.
 - Linking an orphan nobody wants indexed. Detect: no reason in the row.
 
+## Settings read from Google, 2026-12-14
+
+- Redirects: Googlebot follows up to 10 hops; the URL Inspection
+  tool follows none. A 301 or 308 is a strong signal that the
+  target is the page to process; a 302 or 307 is weak and the
+  source may stay in results. Server-side redirects are read most
+  reliably; JavaScript redirects only when nothing else is possible
+  [S14005][S14006].
+- A 2xx page that is empty or shows an error message is reported as
+  a soft 404 [S14006]. Fix by status code if the page is gone, by
+  content if it is a real thin page.
+- Search Console history for the join step: the API returns at most
+  50,000 rows a day per search type, so a big site's page export is
+  partial; say so in the fix list [S14002].
+
+## Advanced methods
+
+1. Cause tree. Write each finding as template, rule, count, one
+   example URL; a rule that explains 200 rows is one fix row.
+2. Value join. Multiply a finding's URL count by that URL group's
+   clicks over 16 months; rank by clicks touched, not by count.
+3. Fix-class split. Mark each row config (robots, headers), template
+   (theme), content (copy) or platform (CMS limit); owners differ
+   and the effort figure changes with the class.
+4. Regression guard. For every fixed row write one check a script can
+   rerun (for example, status of 20 sample URLs) and file it with the
+   row; the next audit reruns them before looking for new faults.
+5. Sample honesty. When the audit is a 30-page sample, quote its
+   coverage as pages read over pages known, per template.
+
+## Choosing
+
+- Brief: small brochure site, 30 pages or fewer. Read all findings,
+  open every example, a one-page fix list. Why not scoring by
+  formula: too few rows to need it.
+- Brief: large shop, template faults. Group by cause, rank by
+  clicks touched, with Search Console. Why not page-by-page rows.
+- Brief: pre-sales read, no access. Use outside facts only and mark
+  Search Console "not read". Why not guessed traffic.
+- Brief: migration planned. Hold URL-moving fixes for the move plan
+  ([site moves](site-move-redirects.md)).
+
+## More traps
+
+- Calling a 302 on a permanent move "fine": it is a weak signal.
+- Counting a redirect chain as a fault at 2 hops with no user
+  impact, and missing the loop on a money page.
+- Fixing soft 404s by adding filler text to an empty template.
+
 ## Effort
 
 An hour to two for a small site; half a day with Search Console

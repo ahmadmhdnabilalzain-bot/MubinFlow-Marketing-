@@ -1,6 +1,6 @@
 # Testing language and location redirects
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Use when a UAE site sends visitors to the Arabic or English version, or
 to a city or emirate page, by browser language or location, and someone
@@ -73,6 +73,55 @@ browser language set to Arabic, English and one other language:
   Remove it for crawlers and rely on hreflang and a banner.
 - Search results show the wrong language page: hreflang pairs, return
   links and canonicals ([hreflang](../playbooks/hreflang-pairs.md)).
+
+
+## Settings read from Google, 2026-12-14
+
+- Google's default crawler IPs appear to be in the USA and requests carry
+  no Accept-Language, so locale-adaptive pages may not be crawled,
+  indexed or ranked per locale; Google recommends separate locale URLs
+  with hreflang [S14028].
+- Googlebot also crawls from IPs outside the USA, with the same user
+  agent string; treat it as you would a visitor from that country; you
+  can verify these crawls by reverse DNS [S14028].
+- Robots meta tags and robots.txt must give the same rules in every
+  locale [S14028].
+
+## Advanced methods
+
+1. Header-matrix test. Request one URL with Accept-Language set to
+   `ar`, `en`, `fr`, none; a different body or redirect for each is a
+   locale-adaptive rule to remove or justify.
+2. Cache-key test. Request twice with different headers and read
+   `Vary` and the cache status header; a shared cache that ignores the
+   header serves one language to everyone.
+3. Banner pattern. Replace the redirect with a banner that suggests
+   the other language, stored in a cookie, loaded after render; the
+   URL never changes without a click.
+4. Deep-link test. Open 20 search-result URLs in each language from a
+   UAE mobile address; each must land on itself.
+5. Verify the crawler. Check reverse DNS of Googlebot hits in logs
+   before concluding what Google saw.
+6. Rule inventory. List every rule that can change the answer (device,
+   language, IP, cookie, A/B test) with its owner.
+
+## Choosing
+
+- Brief: bilingual site with a language redirect on the home page only.
+  Replace it with a banner and a visible switcher. Why not removing
+  language choice: visitors still need it.
+- Brief: city pages shown by geo rule. Remove the rule; link the city
+  pages and let search send people there.
+- Brief: a CDN doing the redirect. Test at the edge and origin
+  separately; fix at the edge.
+- Brief: single-language launch. Skip the matrix; test the home and
+  one deep link only.
+
+## More traps
+
+- Testing from an office network and calling it UAE mobile.
+- Letting an A/B tool redirect by language.
+- Fixing the redirect but leaving a stale cached 301.
 
 ## Output
 

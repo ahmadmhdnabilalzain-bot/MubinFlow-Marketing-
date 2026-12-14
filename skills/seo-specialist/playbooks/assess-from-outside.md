@@ -156,3 +156,50 @@ or a connection can give; at most three ids in `topThree`.
 
 Effort: about two hours and six to ten looks. Stop when the three
 opportunities and the fixed lines are written.
+
+## Facts to read from outside, 2026-12-14
+
+- Robots file is per host, protocol and port, max 500 KiB, cached
+  about 24 hours; a `Disallow` stops crawling, not indexing; it is
+  not a way to keep a page out of results [S14009].
+- Sitemap limits 50 MB or 50,000 URLs per file; the address count
+  you read is the file's, not the site's; an index file lists
+  child sitemaps [S14010].
+- Sitemap `priority` and `changefreq` carry no weight with Google;
+  a `lastmod` that is the same on every URL is a sign it is
+  unmaintained [S14010].
+- A `site:` count is a rough sample, and Page indexing in Search
+  Console is the only coverage report; you do not have it [S14000].
+
+## Advanced methods
+
+1. Money-page probe. Search the exact title of each money page in
+   quotes; a page that does not return for its own title is a
+   lead for an indexing check, not proof.
+2. Rendering probe. View source, then the rendered text, for one
+   money page; a gap is a JavaScript lead.
+3. Competitor first page. For three head terms in each language,
+   record who holds the page and what type; this sets what the
+   client's page must become.
+4. Parity probe. Compare the mobile and desktop text of one page;
+   missing text on mobile is a lead.
+5. Grade each opportunity by what the searcher sees first, and say
+   which finding is observed, inferred or assumed.
+
+## Choosing
+
+- Brief: pre-sales, 1 hour, no access. Steps 1 to 6 and three
+  opportunities. Why not a crawl: not allowed and not needed.
+- Brief: client has bilingual pages. Look at one page in each
+  language and the switcher. Why not English only.
+- Brief: site hosted on a builder. Note platform limits as
+  `notAssessed` instead of recommending server changes.
+- Brief: client asks for a traffic estimate. Decline the figure;
+  say what access would give it.
+
+## More traps
+
+- Reading a blocked section as a fault when it is intended.
+- Treating the sitemap address count as the number of pages.
+- Calling a missing title in search a ranking loss: Google may
+  rewrite titles.

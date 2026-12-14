@@ -1,6 +1,6 @@
 # Framework: GEO and AEO strategy and method
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Map: for the fact sheet and re-run, read from "The fact sheet and the
 re-run"; for the position and method, read from the top.
@@ -170,6 +170,53 @@ and compliance, not what an answer already says.
   person with access exports; the agent analyses. [S77][S93]
 - Server logs for AI bots: from the host or CDN, read with the
   [log playbook](../playbooks/log-file-analysis.md).
+
+
+## Facts re-read 2026-12-14
+
+- Google: AI features rest on core ranking; eligibility is indexed,
+  snippet-eligible and included in generative AI features in Search
+  Console; AEO and GEO are SEO; commodity content adds little;
+  separate pages per fan-out variant risk scaled content abuse
+  [S14056].
+- Reports: Google's Generative AI performance report (clicks,
+  impressions, CTR by page, device and country) and Bing's AI
+  Performance (citations, grounding query sample) are the two first-party
+  measures; neither is total AI traffic [S14061][S14062].
+- Bots: OpenAI, Anthropic and Perplexity each split search, user and
+  training bots; user-fetch bots may ignore robots.txt [S14050]
+  [S14051][S14052].
+
+## Advanced methods
+
+1. Eligibility ladder before strategy: access, index, snippet,
+   setting, then content; skip a rung and the next is wasted.
+2. Share-of-answer table. For 30 prompts per language, record which
+   brands are named and which sources are cited; compute appearance
+   rate with the range from three runs.
+3. Source gap map. List the domains cited for the category and mark
+   where the client is absent; those are the targets for earned
+   mentions.
+4. Fact sheet as source of truth: one page of dated facts that every
+   profile and directory repeats.
+5. Fan-out coverage. Take each money page and list the sub-questions an
+   AI answer might ask; fold answers into the page as sections, not new
+   pages.
+6. Quarterly re-run with the same prompt set, same settings, and a
+   written log of any product change in between.
+
+## Choosing
+
+- Brief: "rank in ChatGPT". Allow OAI-SearchBot, fix facts and mentions
+  and run the prompt set; promise no citation.
+- Brief: local business. Profile, reviews and consistent facts first;
+  AI answers draw on them.
+- Brief: B2B with long sales cycle. Source gap work (trade press,
+  associations) and authored expert pages.
+- Brief: low-demand category (prompt pilot shows few shortlists). Do
+  basics only and re-run in 90 days.
+- Brief: client with budget for a tracker. Buy only after the pilot
+  shows movement; trackers' prompt lists are their own.
 
 ## Failure modes
 

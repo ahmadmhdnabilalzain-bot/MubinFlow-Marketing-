@@ -5,7 +5,7 @@ shop, office. Inputs: `client-brief`, `access-checklist` (Business Profile
 access), NAP (name, address, phone) facts. Outputs: profile changes and local
 pages in a `seo-change-set`; local section of the `ranking-report`.
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 ## How Google ranks local results
 
@@ -123,6 +123,54 @@ the profile and the site. Report on a named date each month.
 Fields match the real world, nothing in the name beyond the name, review
 asks are policy-safe, local pages hold genuine differences, and
 reporting separates map, organic and call data.
+
+
+## Settings read from Google, 2026-12-14
+
+- Business Profile content guidelines: name as in the real world, no
+  hours, phone, URL or keywords in it; one profile per business and per
+  location; fewest categories that describe the core business; a
+  precise address or service area; P.O. boxes, remote mailboxes and
+  virtual offices are not eligible; a co-working office needs signage,
+  customers received and staff on site; service-area businesses hide the
+  address and set a service area, and separate profiles need separate
+  staffed locations [S14041].
+- Local ranking help: verify, keep information complete and accurate
+  (address, hours, category, extras) [S14012].
+- Maps contribution policy: no incentives of any kind for reviews or
+  for removing negative ones; no review gating (soliciting only happy
+  customers); no pressure to review on premises; no staff quotas or
+  requests for specific content; genuine solicitation without incentive
+  is allowed [S14042].
+
+## Advanced methods
+
+1. Grid check. Read the local pack from 9 points around the business
+   at 1 km spacing, in Arabic and English, on a UAE phone; the shape of
+   where you appear shows distance limits.
+2. Category test. Change one category at a time, log the date, and
+   read profile views over 4 weeks; never change several together.
+3. Review velocity. Count new reviews per month and reply time in both
+   languages; set a monthly target from the leader in the pack.
+4. Landing page match. The profile website URL goes to the page for
+   that location with the same name, address and phone as the profile.
+5. Photo and attribute audit: current photos of entrance, interior,
+   team and work; attributes like accessibility and payment types.
+6. Suspension plan. Keep evidence (licence, signage photos, utility
+   bill) ready to reinstate a suspended profile.
+
+## Choosing
+
+- Brief: clinic with one location. Profile, reviews in both languages,
+  one location page. Why not citations first.
+- Brief: home service across emirates. One service-area profile at the
+  staffed base, address hidden; separate profiles only for staffed
+  sites.
+- Brief: client wants to add keywords to the name. Decline; suspension
+  risk [S14041].
+- Brief: client wants a review push at the till. Allow a neutral ask
+  after service, same for all; no incentive and no staff quota
+  [S14042].
 
 ## Failure modes
 

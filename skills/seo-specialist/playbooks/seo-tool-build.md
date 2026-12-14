@@ -40,6 +40,59 @@ English), UAE location, the question to answer, and the budget.
 - No action that contacts people, spends money or edits a live site
   without the managing director's sign-off.
 
+
+## Settings read from the vendors, 2026-12-14
+
+- Robots file: one per host, protocol and port; size limit 500 KiB
+  (the rest is ignored); cached up to 24 hours, longer on 5xx or 429;
+  if it cannot be fetched Google uses the last good copy for up to
+  30 days, then crawls as if none existed after that if the site is
+  otherwise reachable [S14009].
+- Sitemap: at most 50 MB uncompressed or 50,000 URLs per file, UTF-8,
+  absolute URLs; Google ignores `priority` and `changefreq` and uses
+  `lastmod` only when it is consistently accurate [S14010].
+- Search Console: a Domain property covers all subdomains and
+  protocols and needs DNS verification; a URL-prefix property covers
+  one prefix. An account holds up to 1,000 properties [S14011].
+- Page indexing report and Performance report limits are in
+  [indexing triage](../frameworks/indexing-triage.md) [S14000].
+
+## Advanced methods
+
+1. Tooling plan as a test. Each tool answers one written question;
+   a tool with no question is dropped from the plan.
+2. Two-route rule. Any figure that drives a recommendation is read
+   from two routes (Google's data, then a crawl or a log); if they
+   differ by more than a band, report the gap, not an average.
+3. Frozen baseline. Export Search Console, a crawl and speed data on
+   day 0 with the date in the file name, so later change is
+   measured against a fixed copy.
+4. Property choice. Domain property for reading, URL-prefix
+   properties per language folder for sitemaps and per-section
+   reports; both, not either.
+5. Rerunnable checks. Keep each check as a command or script in the
+   hand-in so the next specialist reruns it unchanged.
+
+## Choosing
+
+- Brief: audit for a new client with access. Domain property plus
+  one crawl plus Keyword Planner. Why not paid suites first: they
+  add cost before the free data is read.
+- Brief: site on a hosted builder with no server access. Skip log
+  files and edge rules; use Search Console and a crawl. Why not a
+  log plan the client cannot supply.
+- Brief: bilingual site in folders. URL-prefix properties for /ar/
+  and /en/ beside the domain property. Why not the domain alone:
+  per-language sitemap and report filters are lost.
+- Brief: 100,000 URLs. Split sitemaps by template, 50,000 at most
+  each, and use a sitemap index [S14010].
+
+## More traps
+
+- Verifying only a URL-prefix property and missing subdomain data.
+- A sitemap full of redirecting or noindex URLs.
+- Editing the robots file without saving the previous copy.
+
 ## Quality gate
 
 - Checker clean of errors; warnings answered in the plan.

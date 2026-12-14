@@ -63,6 +63,63 @@ settings.md)).
 - Trap: third-party "traffic estimates" quoted as facts; label them
   estimates and give the tool and date.
 
+
+## Settings read from Google, 2026-12-14
+
+- Keyword Planner shows an error for very low-volume or sensitive
+  keywords: they cannot be discovered or forecast [S14007].
+- Average monthly searches is the 12-month average by default, for
+  the keyword and its close variants, in the location and network
+  you set. Historical searches show exact-match stats whatever
+  match type you pick; clicks and cost forecasts do respond to
+  match type [S14007][S14008].
+- Competition means the share of advertisers showing on the keyword
+  relative to all keywords: an ad measure, not organic difficulty
+  [S14008].
+- Top of page bid low and high are about the 20th and 80th
+  percentile of what advertisers paid; use them as a buyer-value
+  signal in AED, with the date and location [S14008].
+- Organic impression share is the share of searches for a keyword
+  idea that showed a listing from your website; it describes your
+  own site, not a rival's [S14008].
+
+## Advanced methods
+
+1. Triangulate three sources. Keyword Planner band, Search Console
+   impressions for ranking queries, and Trends direction. Report
+   a number only when two agree within a band; else write a range.
+2. Language fork. Run Arabic and English as separate lists, then map
+   pairs by intent. Never sum volumes of translations: one person
+   may search both ways.
+3. Value ranking. Rank terms by top of page bid times estimated
+   click share, not volume; a term with a high bid has a buyer.
+4. SERP-owner filter. For each term record who owns the first page
+   (service page, directory, map pack, video). Drop terms where the
+   client cannot become that type of result.
+5. Competitor truth set. Take rivals from the first-page set of 20
+   money terms, not from the client's list; count appearances.
+6. Freshness stamp. Every row carries pull date, location and
+   language; refresh seasonal terms by Hijri and Gregorian month.
+
+## Choosing
+
+- Brief: new service business, no site history. Keyword Planner
+  plus a SERP read of 20 terms. Why not Search Console: no data.
+- Brief: site with 12 months of traffic. Search Console first, then
+  Planner for gaps. Why not estimates over real queries.
+- Brief: video-led category. Add YouTube and TikTok demand from the
+  pack's routes. Why not Planner alone: it sees web search only.
+- Brief: no paid-data budget. Use autocomplete, related searches
+  and Search Console, and label volumes unavailable.
+- Brief: tiny local terms. Expect "no data"; rank by SERP type and
+  Search Console impressions, not by absent volume.
+
+## More traps
+
+- Adding the Arabic and English volumes of the same need.
+- Quoting top of page bid as what the client will pay per click.
+- Treating a missing term as zero demand [S14007].
+
 ## Quality gate
 
 Every number carries its source, date, location and language. A claim

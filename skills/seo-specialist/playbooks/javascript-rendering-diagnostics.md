@@ -8,7 +8,7 @@ Inspection output, developer's stack note. Output: a rendering finding
 in the `seo-audit` and a ticket in the `seo-change-set` for the
 web-developer.
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 ## What a senior decides first
 
@@ -112,6 +112,45 @@ fails more often than the same page in the HTML. [S6][S47]
   rendered DOM. [tools](../tools.md)
 - `web_fetch` returns the raw response; use it for the raw side of the
   comparison.
+
+
+## Settings read from Google, 2026-12-14
+
+- Canonical by script must equal the HTML canonical [S14027]. Google's
+  own example adds a `noindex` robots meta by script to error pages of
+  a client-rendered app, and assumes the HTML has no other robots meta
+  tag; so keep the raw HTML and the script consistent [S14027].
+- Lazy loading must load content when it enters the viewport, without
+  scrolling or clicks, because Google does not interact with the page;
+  do not lazy-load content visible at once; infinite scroll needs
+  paginated URLs [S14046].
+- Dynamic rendering is a workaround; prefer server-side or static
+  rendering or hydration; other crawlers may not run script [S14045].
+
+## Advanced methods
+
+1. Three-view diff. Compare raw HTML, rendered DOM (URL Inspection
+   live test) and a no-script text dump; the gap names the content that
+   depends on script.
+2. Resource check. In the live test open "More info" and read blocked
+   resources; a blocked script or API call explains missing content.
+3. Link extraction both ways: count `<a href>` in raw and in rendered
+   HTML; a large gap means navigation built by script.
+4. Timing test: throttle the CPU and network in the browser and see
+   what text is present at load; slow script risks being skipped.
+5. State test: load a URL cold (no cookies, no local storage) and check
+   the content; a login or consent wall can hide it.
+6. Framework map: list per template whether it is server-rendered,
+   static, hydrated or client-only; fixes differ.
+
+## Choosing
+
+- Brief: SPA, client-only. Move to server or static rendering for money
+  templates; a dynamic-rendering service is a temporary patch.
+- Brief: mostly server-rendered with a tabbed review widget. Check that
+  the widget text is in the DOM without a click.
+- Brief: infinite scroll listing. Add paginated URLs underneath.
+- Brief: small site on a builder. Test three pages; do not rebuild.
 
 ## Quality gate
 

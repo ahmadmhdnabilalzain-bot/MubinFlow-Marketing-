@@ -1,6 +1,6 @@
 # Pages crawled but not indexed: rank the causes
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Use when Search Console's Page indexing report shows many URLs as
 "Crawled - currently not indexed" and someone asks which to fix
@@ -90,3 +90,63 @@ pages. The product group earned most orders before. Raw HTML shows
 the description loads by script after a tab click. Cause 1. Change
 set row to the web-developer: render the description in the HTML. The
 filter pages are left alone. Recheck in 4 weeks on a sample of 200.
+
+## Report settings read from Google, 2026-12-14
+
+- Example lists are capped at 1,000 URLs and may omit URLs even
+  below the cap [S14000]. Count by template from the crawl.
+- Each reason carries a Source: Google or Website. Only "Website"
+  reasons are yours to fix [S14000].
+- "Validate fix" queues only the known URLs of that issue, not the
+  site. It takes up to about two weeks and can take much longer.
+  Do not press it again until it passes or fails [S14000].
+- One remaining instance fails the whole validation. A page that
+  turns noindex, 404 or login-gated counts as "fixed" (state Other),
+  so a pass can hide pages you removed by accident [S14000].
+- Validation speed-up: submit a sitemap of only the key URLs,
+  filter the report by it, then validate [S14000].
+- An issue lives until 90 days after its last instance; a repeat
+  inside 90 days keeps the first-detected date [S14000].
+- Under about 500 pages Google says the report is not needed; check
+  with `site:` searches and URL Inspection [S14000].
+- Duplicate reasons differ: "without user-selected canonical" (you
+  gave none), "Google chose different canonical than user" (you
+  gave one and Google disagreed), "Alternate page with proper
+  canonical" (fine) [S14000].
+
+## Advanced methods
+
+1. Template sampling. Draw 30 URLs per template from the crawl, not
+   the 1,000-URL sample, and inspect 5 per template by hand.
+2. Sitemap per template. One sitemap file per page type turns the
+   report filter into an index-rate table per template [S14000].
+3. Before/after by date. Plot first-detected dates against the
+   release log; a step on one day names the release.
+4. Log check. Count Googlebot hits per template in server logs
+   ([log analysis](../playbooks/log-file-analysis.md)); no hits
+   means a discovery fault, hits without indexing a quality or
+   duplication fault.
+5. Canonical audit. Compare user-declared and Google-selected
+   canonical for 20 pages per template; a systematic mismatch is a
+   signal conflict (redirects, hreflang, internal links).
+
+## Choosing
+
+- Brief: shop after a redesign, thousands of product pages. Start
+  at rendering, then duplication; fix by template. Why not a
+  sitewide quality rewrite: it is the slowest cause.
+- Brief: news or blog with fast turnover. Expect "Crawled - not
+  indexed" on thin posts; prune or merge
+  ([pruning](pruning-consolidation.md)). Why not mass requests.
+- Brief: site under 500 pages. Use `site:` and URL Inspection on
+  the 20 money pages. Why not the report: it adds noise.
+- Brief: "Discovered - not indexed" on 10,000 or more URLs. Treat as
+  crawl capacity and URL sprawl ([facets](duplicates-facets.md)).
+
+## More traps
+
+- Pressing "Validate fix" after fixing a sample: it fails on the
+  first leftover instance and restarts the wait.
+- Reading "Other" validation state as success.
+- Treating "Duplicate, Google chose different canonical" as a
+  Google fault: Source says Website for a reason.

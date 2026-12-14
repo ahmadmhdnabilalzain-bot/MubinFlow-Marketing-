@@ -6,7 +6,7 @@ against the comparable period, or an alert fires [judgment]. Inputs:
 status dashboard. Output: a diagnosis note (cause, evidence, plan), and a
 `seo-change-set` if needed.
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 ## Diagnosis order (stop when a cause explains the whole drop)
 
@@ -60,6 +60,46 @@ meanwhile. [S33]
   ([trust](../frameworks/clusters-eeat.md)).
 - Do not blame "the algorithm" in a client report without evidence of
   timing and segment.
+
+
+## Settings read from Google, 2026-12-14
+
+- Google's guide names five causes to test: algorithmic update,
+  technical issue, security issue, spam issue (manual action or
+  automated) and seasonality or changing interest, plus a reporting
+  glitch; start with the Search Console Data Anomalies page [S14015].
+- Technical faults: check the Crawl stats and Page indexing reports
+  for a matching spike; a misplaced noindex shows as a slow drop,
+  because it depends on Google recrawling the page [S14015].
+- Security: Security Issues report; spam: Manual Actions report
+  [S14015].
+- Update events and durations: the ranking-updates page [S14014].
+  Core update changes can take days or months to confirm [S14016].
+
+## Advanced methods
+
+1. Shape reading. A cliff on one day points to a release, an update
+   start or a block; a slope points to seasonality, demand or a slow
+   canonical or noindex effect.
+2. Impressions versus clicks. Fall in both: ranking or demand. Clicks
+   alone: CTR, features or AI answers.
+3. Position-band table. Count queries per position band before and
+   after; a small shift (2 to 4) differs from a large one (4 to 29)
+   and the response differs [S14015].
+4. Control segment. Compare to pages or languages you did not touch.
+5. Counterfactual test. Each hypothesis must say what you would see
+   if it were wrong.
+
+## Choosing
+
+- Brief: cliff on one day, release the day before. Roll back first,
+  test, then fix forward. Why not wait for the next update.
+- Brief: slow slope across all pages. Check seasonality (Ramadan,
+  summer) and demand with Trends before pages.
+- Brief: drop inside a core update window with no site change. Wait
+  until a week after the end, then size the drop in positions.
+- Brief: drop only in clicks, impressions flat. Check features and AI
+  answers on the lost terms ([zero-click](../frameworks/zero-click-ai.md)).
 
 ## Output: the diagnosis note
 

@@ -68,6 +68,36 @@ the same fortnight) and crediting one. Change one, log the date.
 - Pack differs by language: treat Arabic and English as two markets and
   keep two rows per service [judgment].
 
+
+## Settings read from Google, 2026-12-14
+
+- Google's tips: verify the business; keep information complete and
+  accurate (address, hours, category, extras) [S14012].
+- Profile rules: real-world name, fewest categories, one profile per
+  location, no virtual offices [S14041].
+- Review rules: no incentives, no gating, no staff quotas [S14042].
+
+## Advanced methods
+
+1. Grid sampling for the market test: 9 points at 1 km around the
+   business, same terms, in both languages, same phone, signed out.
+2. Difference table: for each factor record client value minus the
+   median of pack leaders; sort by gap.
+3. One-factor change: change a single factor per month on the client
+   profile and log pack position and profile views.
+4. Distance read: if the client is outside the cluster where the leaders
+   sit, say the pack is distance-bound and work on organic and
+   Maps-only terms.
+5. Review quality: replies, recency and specific mentions of services,
+   not only count.
+6. Category read: compare primary categories of the top three; a
+   mismatch is a cheap test.
+
+## More traps
+
+- Reading a single point as the market.
+- Copying a rival's categories without matching the service.
+
 ## Choosing
 
 - Market test on the client's own pack: fits any client with a pack to

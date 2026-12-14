@@ -99,6 +99,32 @@ Trap: one page per question, hundreds of times over, from a list. That
 is a pattern the spam policy names when pages are made mainly to rank
 ([scaled content](scaled-content-policy.md)).
 
+
+## API settings read 2026-12-14
+
+- The Search Analytics query takes filters with `includingRegex` and
+  `excludingRegex` in RE2 syntax; `rowLimit` runs from 1 to 25,000
+  with a default of 1,000; `startRow` is zero-based; past the last
+  row the response is successful with zero rows; `dataState` omitted
+  returns final data only [S14074].
+- A day yields at most 50,000 rows per search type, sorted by clicks,
+  so rare question queries are cut first on a large site [S14002].
+- Anonymised queries never appear, so the list is partial [S14001].
+
+## Advanced methods
+
+1. Question-class regex files, versioned and dated, for English, Arabic
+   and Gulf forms; the unmatched top 100 are read by hand each run.
+2. Need clustering: group by the decision behind the question (cost,
+   safety, time, comparison, eligibility) before grouping by words.
+3. Answer-fit score: for each group record the section that answers it,
+   the page and the date; a group with no section is a content gap.
+4. Overlap rule: only groups present in two or more source kinds go to
+   a brief.
+5. Seasonality tag: questions that spike around Ramadan, Eid or the
+   summer are tagged and scheduled before the date.
+6. Refresh cadence: re-pull quarterly and diff against the last list.
+
 ## Choosing
 
 - A brief for one page: three sources, one hour, a heading list. A

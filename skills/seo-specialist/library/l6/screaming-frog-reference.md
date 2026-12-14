@@ -79,6 +79,32 @@ the [change-set review](../../checklists/change-set-review.md)).
 Trap: reading the free 500-URL crawl of a 6,000-page store as the whole
 site.
 
+
+## Read-today note, 2026-12-14
+
+The vendor's user guide sits behind a bot check; a second attempt on
+2026-12-14 by plain request and by the pack's render tool returned only
+the check page, so no setting here was re-read today. Google facts that
+shape any crawler setup were read today: Googlebot follows up to 10
+redirect hops [S14006]; canonical set by script must equal the HTML
+one [S14027]; lazy-loaded content must load without scroll or click
+[S14046]; Crawl Stats counts each redirect hop [S14017]. Re-read the
+vendor guide, or open each menu in the installed version, before a paid
+audit.
+
+## Methods that do not depend on the vendor page
+
+1. Two-crawl diff: crawl raw and rendered on the same URL list and diff
+   title, canonical, robots, hreflang, H1 and link count per URL.
+2. Extraction test set: write each XPath, test on three pages, and log
+   expected against extracted values before the full crawl.
+3. Stop rule: abort when the host returns 429 or 5xx above 2 per cent
+   of requests in a minute [S14019].
+4. Segment by template with a regex from the URL pattern so each issue
+   count is per template.
+5. Store the configuration file with the date beside the export so the
+   next crawl uses the same settings.
+
 ## Choosing
 
 - Desktop crawler: fits sites under about 100,000 URLs and one analyst;

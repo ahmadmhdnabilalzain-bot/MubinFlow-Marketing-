@@ -95,6 +95,43 @@ Small site (under 500 URLs): 1 to 2 days. Mid-size (up to 20,000): 3 to
 5 days. Larger or multi-language: 1 to 2 weeks [judgment].
 
 
+
+## Settings read 2026-12-14
+
+- Page indexing report: examples capped at 1,000 per reason; Source
+  column tells what is yours to fix; "Crawled - currently not indexed" is
+  not by itself a fault [S14000].
+- Redirects: 301 or 308 strong, 302 or 307 weak; 10 hops followed
+  [S14006].
+- Robots file: 500 KiB, cached about 24 hours [S14009]; sitemap: 50,000
+  URLs or 50 MB per file [S14010].
+- Crawl Stats: for sites over about a thousand pages; each redirect hop
+  counted as a request [S14017].
+- AI eligibility: indexed, snippet-eligible, included in generative AI
+  features [S14056].
+
+## Advanced methods
+
+1. Evidence table. Every finding has URL, tool, date, screenshot or
+   export name, and a confidence label; no finding without evidence.
+2. Root-cause grouping: findings from one template are one row.
+3. Revenue weighting: each finding carries the clicks and conversions
+   of the URLs it touches, from Search Console and analytics.
+4. Two-reader review: a second specialist reads the top 10 findings
+   with the evidence and tries to refute them.
+5. Fix-owner map: config, template, content or platform, so the
+   developer, writer and platform owner each get their own list.
+6. Re-audit script: the checks that can be automated (status, canonical,
+   robots, sitemap, titles) run again after fixes.
+
+## More Choosing
+
+- Brief: audit for a site on a builder. Report platform limits as
+  such and rank fixes within them.
+- Brief: client expects a 100-page PDF. Deliver a ranked list and an
+  appendix; the list is the product.
+- Brief: audit before a pitch. Outside-in only, with the limits stated.
+
 ## Choosing the audit depth
 
 - Brief: new retained client. Full run, all steps, baseline first.

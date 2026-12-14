@@ -1,6 +1,6 @@
 # Framework: designing SEO split tests by element
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when: deciding whether a title, description, internal-link module,
 schema variation or template change works, before rolling it out across
@@ -137,6 +137,44 @@ the variant group), in a branch with the change log entry; the change is
 prepared for the client's release (release level, LEDGER 4a). Testing platforms
 exist (SearchPilot is one); their claims are the vendor's own; this agent does
 not run one. [S107]
+
+
+## Settings read 2026-12-14
+
+- For tests that use variant URLs or redirects, Google's rules are:
+  never show Googlebot different URLs from users (cloaking), use
+  `rel="canonical"` on variants, use 302 redirects, and end the test
+  once the data suffice [S14031].
+- For time-series analysis of a single change, CausalImpact needs
+  control series that were not affected and a stable pre-period
+  relationship [S14032].
+
+## Advanced methods
+
+1. Power by simulation. Take 8 weeks of page-level clicks, add a
+   synthetic lift to a random half, rerun the analysis 500 times and
+   count how often the interval excludes zero; that is the power for
+   that lift.
+2. Minimum detectable effect. Report the smallest lift the test could
+   have detected before launch; a test that cannot see 5 per cent is
+   not run.
+3. Stratified split. Stratify by traffic tertile and language so the
+   two groups match.
+4. Interference check. Pages that link to each other across groups
+   contaminate the test; split by cluster, not by page.
+5. Variance trim. Cap page-level clicks at the 95th percentile so one
+   spike does not decide the result.
+6. Analysis freeze. Fix the analysis code and dates before the data
+   arrive and record any change.
+
+## Choosing
+
+- Brief: title pattern for 300 pages. Page-level split with a bootstrap.
+- Brief: new template on 40 pages. Staged rollout, not a test.
+- Brief: internal-link module. Split by cluster, not page, to avoid
+  contamination.
+- Brief: schema change. Test on rich-result impressions and CTR, not
+  rank [S14025].
 
 ## Failure modes
 

@@ -1,6 +1,6 @@
 # Framework: structured data as an entity graph
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when: a site needs more than one markup block per page: brand,
 people, services, products and articles that should resolve to the same
@@ -90,6 +90,55 @@ which supports [ai-search](../../ai-search/SKILL.md) entity work
   (`+971`).
 - Ramadan and holiday hours: update `openingHoursSpecification` with
   the client's confirmed dates [judgment].
+
+
+## Settings read from Google, 2026-12-14
+
+- Organization markup has no required properties; add every
+  recommended property that applies, because they set administrative
+  facts, disambiguate the entity, and affect logo and knowledge
+  panel [S14024].
+- Process Google gives: add markup, follow the guidelines, validate
+  with the Rich Results Test (fix critical errors; non-critical ones
+  are not needed for eligibility), deploy a few pages, inspect them
+  with URL Inspection, then request recrawl; keep a sitemap current
+  [S14024].
+- General policy: a structured data manual action removes rich result
+  eligibility but does not change web ranking; correct markup is not a
+  guarantee of display; markup must represent the main content and
+  must not mark up hidden content; JSON-LD is the recommended format;
+  do not block marked-up pages [S14025].
+
+## Advanced methods
+
+1. Graph diff in CI. Extract the `@id` set and key properties from 10
+   sample URLs per template at each release; fail the release when an
+   `@id` changes or a required fact differs from the master sheet.
+2. Single source of truth. Keep one facts file (name, address, phone,
+   hours, licence number, profile URLs) feeding markup, footer, profile
+   and listings; markup is generated, not typed.
+3. Conflict scan. Search the rendered site for two values of one fact
+   (two phone numbers, two names); each is a fix.
+4. Visible-match rule. Every marked-up value must appear on the page
+   to a visitor; extraction compared with page text catches the rest.
+5. Subtype ladder. Choose the narrowest true subtype and write down
+   why a parent type was not enough.
+6. Language nodes. Keep one entity with names in both scripts rather
+   than two entities, and test an Arabic template page separately.
+
+## Choosing
+
+- Brief: small service firm, 10 pages. Organization, WebSite,
+  LocalBusiness subtype and BreadcrumbList by plugin settings; check
+  by hand. Why not a hand-built graph: low return.
+- Brief: shop with feeds. Product and Offer from the catalogue fields,
+  with Merchant Center aligned; do not mark up what the page hides.
+- Brief: publisher with authors. Person nodes with stable `@id` and
+  real credentials; Article authorship points at them.
+- Brief: multi-location chain. One Organization, one location node per
+  branch with its own `@id`, page per branch.
+- Brief: client wants "schema for AI". Say Google lists no special
+  markup for it; sell consistency, not citation [S30].
 
 ## Failure modes
 

@@ -1,6 +1,6 @@
 # Paid placements in AI answers
 
-Verified: 2026-12-10. Ads inside AI answers are a beta market that
+Verified: 2026-12-14. Ads inside AI answers are a beta market that
 changes by the month. Open the owner's page before quoting any
 country, format or limit. Organic work (the other files here) and paid
 work are separate: neither buys the other.
@@ -118,6 +118,61 @@ planned [judgment].
    [wrong facts playbook](playbooks/wrong-facts.md).
 5. The client releases every budget, campaign and creative; the agent
    drafts and prepares only.
+
+
+## Re-read on 2026-12-14 (earlier reading 2026-12-10 kept above)
+
+- Availability: the UAE is still listed "Available" for self-service
+  Ads Manager; the advertiser and billing entity must be in a listed
+  country [S43]. Delivery to UAE users is a separate fact.
+- Minimum daily budget: AED 65 for an AED billing account, unchanged
+  [S45]. A daily budget is an average over a 7-day week (Sunday to
+  Saturday, account timezone), so one day can run over or under, and a
+  campaign can use its week early and stop until the next week
+  [S45]. Use a campaign-total budget when a hard cap matters.
+- Policy page dated 9 December 2026: financial, legal and healthcare
+  ads are allowed only on a limited basis and only when pre-approved
+  by OpenAI [S47]. The 10 December reading said one named market
+  only; today's page text does not name a market, so ask for written
+  pre-approval per client and plan on no ads until it comes
+  [unverified].
+- All assets are reviewed end to end, copy, images, video and
+  landing page; wellness claims without evidence outside medical or
+  regulatory frameworks are barred [S47]. Advertisers must follow
+  the law where they operate and must not misstate their location
+  [S47].
+- Google: ads within AI Overviews and AI Mode are described for
+  English in the United States and select English-speaking markets,
+  expanding over time; the UAE is not named [S49][S8901].
+
+## Advanced methods
+
+1. Test design. One campaign, one landing page, one conversion event,
+   a total budget cap, and a stop rule written before launch (for
+   example 30 conversions or 4 weeks).
+2. Incrementality read. Pause the campaign for a week and watch
+   branded search and direct visits; if they do not fall, the ads
+   mostly captured demand that existed.
+3. Landing-page check. The page must load fast on a phone on UAE
+   mobile networks and show the offer in the ad's language.
+4. Cost frame. Compare cost per conversion with the client's
+   search campaign on the same product, same period, same event.
+5. Creative log. Keep every approved and rejected asset with the
+   reason; rejections show where the policy line sits.
+6. Weekly read, monthly verdict. Daily numbers swing in beta; read
+   weekly and decide monthly.
+
+## More Choosing
+
+- Brief: restaurant with delivery, wants new customers. ChatGPT ads
+  test with a total-budget cap; why not a daily budget alone: it
+  averages over a week.
+- Brief: clinic or bank. No ChatGPT ads until pre-approval is in
+  writing; spend on organic and search. Why not test and see.
+- Brief: client wants Google AI Mode ads. Keep Search, Shopping and
+  Performance Max healthy; do not promise placement [S49].
+- Brief: agency billing entity abroad. Move billing to the UAE
+  entity first [S43].
 
 ## Measurement
 

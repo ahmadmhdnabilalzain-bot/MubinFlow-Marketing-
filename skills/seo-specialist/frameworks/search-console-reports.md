@@ -1,6 +1,6 @@
 # Framework: Search Console and analytics reports that matter
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 Use when: baselining, diagnosing or reporting. Not for: replacing a
 rank tracker; Search Console reports averages, not a position for a
@@ -29,10 +29,16 @@ fixed set of terms.
 
 ## AI features in Search Console
 
-AI Overview and AI Mode clicks and impressions are counted inside the
-standard Performance data; they are not split out as a separate filter
-in the standard report [S93]. Do not report "AI traffic" from
-this report; report what Google shows (see
+Earlier reading (2026-12-06): AI Overview and AI Mode clicks and
+impressions were counted inside the standard Performance data with no
+separate filter [S93]. Reading on 2026-12-14: Google now has a
+Generative AI performance report, rolled out to all properties on 31
+August 2026. It shows clicks, impressions and CTR for AI Overviews
+and AI Mode by page, device and country; it is empty if the property
+is excluded from the features or has too few impressions; it leaves
+out Search Labs experiments and the Gemini app [S14061]. Report these
+figures as "in Google's AI features" and keep them apart from classic
+Performance; do not call them total AI traffic (see
 [zero-click and AI answers](zero-click-ai.md)).
 
 ## Limits that change how you work
@@ -129,3 +135,32 @@ April would seem to start with a fall.
 - Reporting total clicks including brand, hiding the non-brand trend.
 - Quoting the Links report as a backlink count.
 - Missing 16-month history because nobody exported.
+
+## Advanced methods
+
+1. Query-class tables. Classify queries by regex into brand,
+   non-brand, question, local and Arabic script, and keep the regex
+   file under version control; every report uses the same file.
+2. Page-group filters. Name page groups by regex (service, article,
+   city) so each report shows the group, not single URLs.
+3. Compare mode. Compare 28 days with the same 28 days of the previous
+   year, and flag Ramadan and Eid shifts on both sides.
+4. Tail check. Count queries with one impression; a rising share
+   suggests long-tail growth or AI-feature impressions; read it
+   beside the generative AI report [S14061].
+5. Sampling discipline. Links data is a sample; Performance rows past
+   the API cap are lost; state both limits in every export note.
+6. Join to analytics by landing page and week, not day, because the
+   two sources attribute days differently.
+
+## Choosing
+
+- Brief: monthly client report. Performance (non-brand clicks), Page
+  indexing summary, one AI report line. Why not every report: noise.
+- Brief: diagnosis of a drop. Performance by page and query, Page
+  indexing, Crawl stats, Manual actions, Security issues, in that
+  order.
+- Brief: question about AI exposure. Generative AI performance report
+  first; classic Performance is not a substitute [S14061].
+- Brief: link claim from a vendor. Search Console links as a sample
+  only; do not quote counts.

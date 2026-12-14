@@ -5,7 +5,7 @@ a competitor gaining; before a content or link plan. Inputs:
 `client-brief`, `research-dossier`, `competitor-watch`, `keyword-map`,
 Search Console, rival data exports. Output: a gap sheet and a ranked
 opportunity list that feeds `keyword-map`, `seo-change-set` and the
-[content brief](content-gap-brief.md). Verified: 2026-12-10.
+[content brief](content-gap-brief.md). Verified: 2026-12-14.
 
 ## What a senior decides
 
@@ -116,6 +116,44 @@ ranked list with the reason for each, handed to the `keyword-map` and
 - `web_search` and `web_fetch`: public results pages, sitemaps and
   public pages.
 - Rank tracker: the client's.
+
+
+## Settings and data limits, read 2026-12-14
+
+- Keyword Planner volumes are 12-month averages by default and small or
+  sensitive terms return no data; competition means advertisers, not
+  organic difficulty [S14007][S14008].
+- Search Console is the client's own truth; rival data from tools are
+  estimates, to be labelled with tool and date [S14001].
+- Google Trends is a normalised sample; compare brands in one pull of
+  up to 8 groups [S14003][S14004].
+- Link spam rules decide which rival tactics are not to be copied
+  [S14057].
+
+## Advanced methods
+
+1. Rival set from SERPs: count appearances across 30 money terms in both
+   languages; the top 5 domains are the real competitors.
+2. Page-type gap: for each term list the type and format the rivals use
+   and the type the client has.
+3. Evidence gap: what rivals show that the client does not (prices,
+   reviews, licences, photos, data).
+4. Link gap by quality: referring domains that link to two or more
+   rivals but not the client, filtered by the five-question test.
+5. Win-probability tag: easy (client already page 2), medium (needs a
+   new page and links), hard (rival is an official body or marketplace).
+6. Opportunity score = value per click x probability x inverse effort,
+   with each term stated as a range.
+
+## Choosing
+
+- Brief: new client in a crowded category. Narrow the set to 20 terms
+  where the client can match the page type.
+- Brief: client fixed on one big rival. Check the rival's page types;
+  often it is a marketplace and not a peer.
+- Brief: quarterly review. Update the sheet and report entries and exits.
+- Brief: no paid tools. Use SERP reads, Search Console, Trends and
+  Planner bands.
 
 ## Failure modes
 

@@ -5,7 +5,7 @@ for three months or more; a fact on a page changes (tax rule, price,
 hours, law); before a content push on a client with an old blog.
 Inputs: Search Console (16 months), analytics, `keyword-map`, content
 inventory, change log. Output: a decay sheet with one action per URL, a
-refresh brief for the copywriter, a log. Verified: 2026-12-10.
+refresh brief for the copywriter, a log. Verified: 2026-12-14.
 
 ## What a senior does
 
@@ -106,6 +106,46 @@ Eid; put the year in the text, not the URL. Hijri dates move about 11
 days earlier each year: do not hard-code a Gregorian date; the calendar
 is in `uae-market`. Arabic and English versions are refreshed
 together, or the stale one is marked.
+
+
+## Settings read from Google, 2026-12-14
+
+- Google estimates a page's date from several factors, not one; give it
+  a visible date labelled "Published" or "Last updated", and mark it up
+  with `datePublished` and `dateModified` on an Article subtype in ISO
+  8601 with a time zone [S14039].
+- Change the visible and marked-up modified date only when the content
+  changed in substance; Google warns against faking freshness [S14039]
+  [S14022].
+- Core update guidance: improvements can show in days, but the system
+  may take months to confirm a sitewide gain; deleting content is a
+  last resort [S14016].
+
+## Advanced methods
+
+1. Decay curve. For each URL plot 16 months of clicks; classify as
+   seasonal (same shape last year), decayed (down and no season),
+   displaced (rank down, rival up) or stable.
+2. Refresh scoring. Score = (impressions kept) x (conversion value) x
+   (fix effort inverse); refresh the top 10 first.
+3. Fact register. A table of volatile facts (rules, fees, deadlines,
+   hours) with the page list, source, owner and next check date.
+4. Refresh types: fact fix, rewrite of the answer block, new evidence
+   (price, photo, data), merge into a stronger page, retire with 301.
+5. Before and after window: record 28 days before and 28 after for each
+   refresh; compare with untouched controls of the same traffic.
+6. Trigger list: Hijri or fiscal dates, new regulation, price change,
+   product change; each sets a review date.
+
+## Choosing
+
+- Brief: tax or legal content. Fact register first; each page shows
+  its review date and reviewer.
+- Brief: big old blog with 400 posts. Decay sheet, refresh top 20,
+  merge or retire the rest (see the pruning framework).
+- Brief: seasonal page (Ramadan offers). Keep one evergreen URL and
+  update it yearly rather than a new URL each year.
+- Brief: low-traffic site. Refresh by value, not by age.
 
 ## Failure modes
 

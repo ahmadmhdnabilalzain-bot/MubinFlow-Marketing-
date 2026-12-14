@@ -42,6 +42,33 @@ Verified: 2026-12-14.
 - Building area pages before the profile and reviews are sound.
 - Directory spree with wrong data.
 
+
+## Settings read 2026-12-14
+
+- Complete, accurate profile information helps local results; verify the
+  business [S14012].
+- Profile naming, category and address rules are in [S14041]; review
+  rules in [S14042].
+- Apple's business listing service is now called Apple Business
+  (formerly Apple Business Connect); the page read did not show UAE
+  availability or terms [S14073].
+
+## Advanced methods
+
+1. Source of truth sheet first, then a citation audit by search of the
+   phone and name in both scripts.
+2. Priority listings: Google, Bing, Apple, Facebook, then sector and
+   chamber listings.
+3. Duplicate handling by each platform's route; document each request.
+4. Proof pack for suspensions: licence, signage, utility bill.
+5. Review 6-monthly and at every move or rebrand.
+6. Count only listings that match the sheet; report match rate.
+
+## More traps
+
+- Adding the same listing in two names.
+- Changing the profile to match a wrong directory.
+
 ## Choosing
 
 - This brief: fits a local business with a pack to win; does not fit

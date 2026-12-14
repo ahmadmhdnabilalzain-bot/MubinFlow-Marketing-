@@ -4,44 +4,44 @@ Scored 2026-12-14 against LEDGER 4gt. 3 = every vendor setting read
 today, advanced methods, traps, decision rules and a Choosing part.
 0 = thin and unsourced. Format: path, score now (was), gap.
 
-- `access-decision.md`: 1 (was 1); D3: Choosing added only; advanced methods
-  thin
+- `access-decision.md`: 2 (was 1); D21: OpenAI, Anthropic, Perplexity bots read
+  2026-12-14, Choosing
 - `ai-agent-readiness.md`: 2 (was 1); D3: settings read 2026-12-14, Choosing
   added; advanced methods thin
-- `arabic-and-bilingual.md`: 1 (was 1); D3: Choosing added only; advanced
-  methods thin
-- `arabic-prompt-sets.md`: 1 (was 0); D3: Choosing added only; few sourced
-  settings; advanced methods thin
+- `arabic-and-bilingual.md`: 2 (was 1); D21: language signals read 2026-12-14,
+  Choosing; Arabic data thin
+- `arabic-prompt-sets.md`: 2 (was 0); D21: AI Mode and ChatGPT settings read
+  2026-12-14, Choosing
 - `content-that-gets-cited.md`: 2 (was 1); D3: settings read 2026-12-14,
   Choosing added; advanced methods thin
 - `crawlers-and-access.md`: 2 (was 1); D3: settings read 2026-12-14, Choosing
   added; advanced methods thin
 - `entity-and-brand-signals.md`: 2 (was 1); D3: settings read 2026-12-14,
   Choosing added; advanced methods thin
-- `evidence-table.md`: 1 (was 1); D3: Choosing added only; no traps; advanced
-  methods thin
-- `geo-decision-test.md`: 1 (was 0); D3: Choosing added only; few sourced
-  settings; no traps; advanced methods thin
+- `evidence-table.md`: 2 (was 1); D21: Google AI guide read 2026-12-14, methods,
+  Choosing
+- `geo-decision-test.md`: 2 (was 0); D21: eligibility and fan-out read
+  2026-12-14, methods
 - `how-ai-search-works.md`: 2 (was 1); D3: settings read 2026-12-14, Choosing
   added; no traps; advanced methods thin
 - `measurement.md`: 2 (was 1); D3: settings read 2026-12-14, Choosing added;
   advanced methods thin
-- `paid-in-answers.md`: 1 (was 1); D3: Choosing added only; advanced methods
-  thin
-- `playbooks/audit.md`: 1 (was 0); D3: Choosing added only; few sourced
-  settings; advanced methods thin
-- `playbooks/first-90-days.md`: 1 (was 1); D3: Choosing added only; advanced
-  methods thin
+- `paid-in-answers.md`: 2 (was 1); D21: ads pages re-read 2026-12-14, earlier
+  reading kept
+- `playbooks/audit.md`: 2 (was 0); D21: bot facts read, test run 2026-12-14,
+  methods, Choosing
+- `playbooks/first-90-days.md`: 2 (was 1); D21: Google and Bing AI reports read
+  2026-12-14, methods
 - `playbooks/snippet-format-test.md`: 2 (was 0); D3: settings read 2026-12-14,
   Choosing added; advanced methods thin
-- `playbooks/wrong-facts.md`: 1 (was 1); D3: Choosing added only; advanced
-  methods thin
+- `playbooks/wrong-facts.md`: 2 (was 1); D21: Removals tool read 2026-12-14,
+  taxonomy, Choosing
 - `products.md`: 2 (was 2); no traps; advanced methods thin
 - `shopping-and-local.md`: 2 (was 1); D3: settings read 2026-12-14, Choosing
   added; advanced methods thin
 - `signposts.md`: 2 (was 1); D3: settings read 2026-12-14, Choosing added; no
   traps; advanced methods thin
-- `third-party-citations.md`: 1 (was 0); D3: Choosing added only; few sourced
-  settings; advanced methods thin
+- `third-party-citations.md`: 2 (was 0); D21: link spam rules read 2026-12-14,
+  methods, Choosing
 
-Files: 20. At 0 or 1 now: 10.
+Files: 20. At 0 or 1 now: 0.

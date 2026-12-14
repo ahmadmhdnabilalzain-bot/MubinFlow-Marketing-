@@ -65,6 +65,55 @@ effect, and there is no guaranteed date [judgment]. Say this at kickoff
 and show a leading-indicator list: indexed pages, impressions on target
 clusters, crawl errors, review velocity. Do not promise a ranking.
 
+
+## Settings that set the pace, read 2026-12-14
+
+- Search Console shows the last 3 months by default; change the range
+  on day 1 and export, then schedule the daily bulk export to
+  BigQuery, which carries all performance data except anonymised
+  queries [S14001][S14013].
+- A Domain property needs DNS verification, so ask for DNS access in
+  week 1, not week 3 [S14011].
+- Indexing fixes: "Validate fix" runs up to about two weeks or
+  longer, so a fix shipped after day 60 may not be confirmed by day
+  90 [S14000].
+- Redirects shipped in the first change set: 301 or 308 for moves,
+  and test chains with a crawler (10 hops followed, Inspection tool
+  none) [S14006].
+- A new sitemap is read as a hint; keep it to indexable 200 URLs,
+  one file under 50,000 URLs [S14010].
+
+## Advanced methods
+
+1. Dependency order. Ask which fix unblocks which: indexing before
+   titles, titles before links to those pages, links before
+   content. A task waiting on another is marked blocked, not late.
+2. Leading list. Agree 5 leading indicators on day 14 (indexed
+   share of mapped URLs, non-brand impressions on target clusters,
+   crawl errors, valid sitemap URLs, review velocity) with the day-0
+   value beside each.
+3. One-owner log. Every change has an owner, date, URL set and the
+   metric it should move; no change ships without a row.
+4. 30-60-90 gates. At day 30 the baseline and emergencies are done;
+   at 60 the first change set is live and checked; at 90 you show
+   leading indicators and a range for the next 90 days.
+5. Kill list. Name the work you will not do in 90 days (for example
+   link outreach on a site with indexing faults) and say why.
+
+## Choosing
+
+- Brief: site with a live fault (noindex, blocked robots). Days 1 to
+  14 are emergencies only. Why not a keyword map first.
+- Brief: new site, no history. Verify, sitemap, profile, a map of 5
+  clusters; set impressions as the 90-day measure. Why not a
+  traffic target.
+- Brief: migration within 90 days. Run the migration playbook first
+  ([migration](migration-protection.md)). Why not on-page changes.
+- Brief: local service business. Profile and citations in the first
+  45 days ([local](local-seo.md)). Why not a blog first.
+- Brief: reduced budget. Read the cut framework before planning:
+  [scope](../frameworks/scope-under-a-cut.md). Why not a full plan.
+
 ## Decision points
 
 - If Search Console is empty because the site was never verified, you

@@ -7,7 +7,7 @@ sheet, `budget-allocation`. Output: an attribution map, a Looker Studio
 or sheet dashboard spec, and a forecast range for the `ranking-report`.
 Read [forecasting and testing](../frameworks/forecasting-testing.md) and
 [KPIs](../frameworks/kpis-share-of-search.md); KPI names come from the
-`measurement` pack. Verified: 2026-12-10.
+`measurement` pack. Verified: 2026-12-14.
 
 ## What a senior does
 
@@ -125,6 +125,49 @@ and the leading indicators that would tell which one is happening.
 - Imports into GA4 (Measurement Protocol, event import): prepared by the analyst
   or developer; sending is a change to the client's live analytics, so it is
   prepared for the client's release (release level, LEDGER 4a).
+
+
+## Settings read 2026-12-14
+
+- GA4 data retention: user-level and event data can be kept 2 or 14
+  months on a standard property (26 or 38 on 360); this setting limits
+  explorations, not the standard reports, so export the data you need
+  for a 16-month view before it expires [S14068].
+- Search Console shows 16 months of performance data; the bulk export
+  to BigQuery is a daily scheduled export of all data except anonymised
+  queries [S14013]. Together the two give a history that GA4 alone
+  cannot.
+- Search Console clicks and GA4 sessions are different counts and will
+  not match; join by landing page and week and report the gap
+  [S14001].
+
+## Advanced methods
+
+1. Funnel table by landing page: clicks, sessions, key events, leads,
+   qualified leads, closed revenue, each from its own system, with the
+   conversion rate between steps.
+2. Lead-to-revenue lag. Measure the median days from first organic
+   session to closed deal on the client's last 20 deals; use it to
+   shift revenue against the month of the click.
+3. Assisted view. Count organic as first or assisting touch where the
+   CRM keeps a source field; report both, never summed.
+4. Range forecast: clicks range x conversion range x close rate range x
+   average value range; show low, base and high with the assumption
+   list.
+5. Sensitivity table: which input changes the answer most; spend effort
+   to firm that input.
+6. Data contract: field names, owners and refresh times for the
+   dashboard, in one page.
+
+## Choosing
+
+- Brief: lead-gen firm with a CRM. Funnel table through to revenue.
+- Brief: shop with GA4 ecommerce. Revenue by landing page and a range
+  forecast; check consent loss.
+- Brief: no CRM. Count leads from a form export and a call log; mark
+  revenue "not measured".
+- Brief: board asks what SEO is worth. Show money won with the method,
+  range and caveats; not sessions.
 
 ## Failure modes
 
