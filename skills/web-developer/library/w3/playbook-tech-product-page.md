@@ -69,3 +69,10 @@ invoices in Arabic and English.
 - A 3D object that adds 4 MB and does not explain the product.
 - A hero loop of 11 MB. A banner that shifts the layout.
 - Invented customer logos.
+
+## Fits and does not fit
+
+This playbook fits the kind of site named in its trigger; it does not fit the
+neighbouring kinds in the [index](index.md). The worked example is one case, not
+a template: say why its choices fit this brief and why the near alternatives
+(another route, another tier) do not.

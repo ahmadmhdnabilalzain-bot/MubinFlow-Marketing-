@@ -75,3 +75,10 @@ eight cases, Arabic and English.
 - A script-only shell for the home page (no heading in the HTML).
 - A hero film of 11 MB; a cookie wall over the work.
 - Case pages that exist only as a gallery overlay with no URL.
+
+## Fits and does not fit
+
+This playbook fits the kind of site named in its trigger; it does not fit the
+neighbouring kinds in the [index](index.md). The worked example is one case, not
+a template: say why its choices fit this brief and why the near alternatives
+(another route, another tier) do not.
