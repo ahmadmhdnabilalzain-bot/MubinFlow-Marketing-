@@ -5146,3 +5146,79 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: AWS me-central-1 is Middle East (UAE), 3 zones, opt-in required;
   Azure lists UAE North (Dubai) and UAE Central (Abu Dhabi); the
   Google Cloud locations page names no UAE region
+## S17700
+- title: About Shopify Markets (developer guide)
+- publisher: Shopify
+- url: https://shopify.dev/docs/apps/build/markets
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a market is a buyer group matched by conditions; markets
+  nest and inherit; most specific match wins; IDs and handles are not
+  stable targeting keys; help-centre Markets pages showed a bot check
+## S17701
+- title: Hydrogen overview (2026-10)
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/headless/hydrogen
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Hydrogen 2026-10 is a toolkit added to Next.js, React
+  Router, Nuxt, Astro or SvelteKit; 2026-04 and earlier is Legacy
+  Hydrogen; React and Vue bindings; Node 22.12+ or 24
+## S17702
+- title: @shopify/hydrogen on the npm registry
+- publisher: npm
+- url: https://registry.npmjs.org/@shopify/hydrogen
+- published: 2026-12-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: latest 2026.10.4 (2026-12-01); 2026-04 line at 2026.4.9
+  (2026-11-26); peer dependencies react 18 or 19, vue 3.5, vite 5 to 8
+## S17703
+- title: Conversions API, using the API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/using-the-api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_time up to 7 days old or the whole request errors;
+  62 days for physical_store events; same event_id and name kept once
+## S17704
+- title: Deduplicate Pixel and server events (re-read)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: match on event ID and name; first received preferred; a
+  server event is kept if no browser event came in the past 48 hours
+## S17705
+- title: Meta Pixel API reference (re-read)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/meta-pixel/reference
+- published: 2024-07-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard events incl. Purchase, Lead, Contact,
+  InitiateCheckout, CompleteRegistration; eventID as fourth fbq
+  parameter for deduplication
+## S17706
+- title: WhatsApp click to chat (re-read)
+- publisher: WhatsApp FAQ
+- url: https://faq.whatsapp.com/5913398998672934
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: wa.me/<number> in international format without zeroes,
+  brackets or dashes; ?text= URL-encoded; wa.me/?text= without a number
+## S17707
+- title: Shopify Payments supported countries
+- publisher: Shopify
+- url: https://help.shopify.com/en/manual/payments/shopify-payments/supported-countries
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: UAE listed among supported countries [unverified]; the
+  page showed a bot check on 2026-12-14 and the render tool returned
+  nothing

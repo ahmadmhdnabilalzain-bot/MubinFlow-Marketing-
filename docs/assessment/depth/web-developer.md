@@ -207,3 +207,17 @@ region).
 - 2>2 playbooks/tracking-implementation.md - ad platform lines not read
 - 2>2 uae.md - no UAE host plan limits named; none read
 - 2>2 library/f4/shopify-liquid-hydrogen.md - Hydrogen versions unread
+
+## D58 (2026-12-14): Markets, Hydrogen, Meta, WhatsApp read
+
+Ids S17700 to S17707. Read: Shopify Markets developer guide and Market
+object, Hydrogen 2026-10 overview and legacy getting-started, npm
+registry for Hydrogen, Meta CAPI and Pixel pages, WhatsApp click to
+chat. Unreadable: Shopify Payments supported countries and the
+Markets help-centre pages (bot check; render tool empty; a plain
+fetch was refused by the session, not retried).
+
+- 2>3 library/f4/shopify-liquid-hydrogen.md - Hydrogen versions read
+- 2>2 playbooks/shopify-store-setup.md - Payments [unverified]
+- 2>3 tools.md - Meta lines read; LinkedIn line still unverified
+- 2>3 playbooks/forms-crm-whatsapp.md - wa.me format read today

@@ -51,7 +51,9 @@ controls. Goes into the `landing-page-build` and `qa-report`.
 
 - A click-to-chat link has the form `https://wa.me/<number>` with the
   number in full international format and no zeros, brackets, dashes
-  or plus sign; `?text=` carries a URL-encoded first message. [S74]
+  or plus sign; `?text=` carries a URL-encoded first message;
+  `wa.me/?text=` alone lets the person pick the contact. Read
+  2026-12-14. [S74][S17706]
 - Example: `https://wa.me/971500000000?text=Hello%20Sahaab` (fictional
   number; checked that the format matches the WhatsApp help page).
 - Put campaign context into the pre-filled text in a short code, e.g.
