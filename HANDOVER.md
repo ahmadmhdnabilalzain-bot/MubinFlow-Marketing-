@@ -198,6 +198,13 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 14:30 UTC (finish everything first).** The owner
+  wants every open issue fixed, then one final confirmation
+  (`LEDGER.md` 4hc). The loop runs, stopped in error at 14:24, were
+  resumed. Open: the onboarding fix (`claude/fw-e3r7-onb`) and its
+  re-sit; the contract drift (`claude/u-contract-drift`); the three
+  loop runs to their end condition. Then the confirmation, then the
+  design of the app.
 - **14 December, 14:00 UTC (property re-sit; fix wave).** The written
   re-sit of the property items: account manager and managing
   director pass; client onboarding falls short and gets a fix wave

@@ -4597,3 +4597,98 @@ The owner's words are in
   - The exam items that test the old refusal are re-keyed in the
     private repository, and the affected agents are re-checked before
     the gate.
+
+### 4hc. Finish everything, then one final confirmation (owner, 14 Dec)
+
+- **Owner**: no cut-off, and nothing closed while an issue is open.
+  Finish all of exam 3, fix every issue, then give one final
+  confirmation that we are good to go. After that, in order: the
+  design of the app; the web developer's first test, on the agency's
+  own website; then the owner shares material and tests the product
+  as a normal customer with his own apps, which is the real test.
+- **Lead's reading (technical)**:
+  - Exam 3 is done only when the written round, the practical, the
+    property re-sits and the three end-to-end loop runs all pass, with
+    every cause fixed. Then the lead reports one confirmation (the
+    gate, 4fj).
+  - The lead wrongly stopped the loop runs at 14:24 UTC; they were
+    resumed in the same run directories. The stop is a harness fault
+    and is not counted against the agents.
+  - No design work starts before the confirmation.
+
+### 4hd. A quotation within minutes, work in parallel (owner, 14 Dec)
+
+- **Owner**: an enquiry (for example a Dubai clinic) gets its
+  quotation in 5 to 10 minutes, and 10 is already too long. The work
+  runs in parallel: one agent reads the client's website and social
+  accounts while others prepare; the team agrees and the quote goes
+  out. With 50 clinics the agency cannot answer a week later.
+- **Lead's reading (technical)**:
+  - Two stages. Stage 1, the quotation: a parallel quick scan of the
+    public site and accounts, the few intake questions, a package
+    priced by the costing rule (API cost times five, 4ch; no minimum,
+    4cl) and one sign-off. No multi-reviewer review before the quote.
+  - Stage 2, after the client accepts: the deeper assessments,
+    recommendation, strategy and plans, with review capped by the
+    engine's rules (two returns, then the signer decides).
+  - The exam-3 loop runs are re-run against this design, and their
+    time to quotation is measured and reported.
+
+### 4he. The flow to a quotation, restated (owner, 14 Dec)
+
+- **Owner** (restating 4q direction-43, 4ci, 4fu, 4gj): any business
+  comes in through the chat and picks a service. It shares its website
+  and profile; the agent asks for what it needs to understand the
+  business. A deep scan of the site and accounts (last 30 posts, what
+  it sells, its past strategy) takes one to two minutes, behind a
+  loading screen ("we're studying your business"). In parallel:
+  competitors are the top five of that category in Dubai, from a
+  standing list the agency keeps (Dubai is the bar even for a client
+  in another emirate), with what they post and why it works; another
+  agent plans the three packages (animation, real footage, the
+  client's own photos); costing; the quotation goes out. The client
+  then finalises. The 31 agents exist to work in parallel.
+- **Lead's reading (technical)**: the built onboarding runs a heavy
+  sequence before any quote (nine assessments, a recommendation, six
+  reviewers). It is replaced by this flow as a fixed pipeline in code,
+  each step with a time budget, the parallel steps run together, and
+  the top-five list per category stored and refreshed, not researched
+  per client. The deeper documents come after the client accepts.
+
+### 4hf. The agents reason; no fixed script, no timers (owner, 14 Dec)
+
+- **Owner**: nothing in the agents' work is fixed in code; that is
+  why the agency uses AI: reasoning, logic and the knowledge packs.
+  No time limit either: the question is why the work would need that
+  time at all.
+- **Lead's reading (technical)**: replaces the lead's reading in 4he
+  ("a fixed pipeline in code, each step with a time budget") and the
+  lead's earlier proposal to move hard rules into code. The agents
+  decide what the business is, who competes, what the packages are
+  and what to ask. Code stays only as plumbing: starting agents
+  together, fetching pages and posts through the connectors, showing
+  the client progress, storing work, and the price arithmetic of 4ch.
+  Speed comes from the agents doing only the work a quotation needs,
+  in parallel, as their packs describe 4he.
+
+### 4hg. Costing in two parts; Sonnet agents, Opus prompts (owner, 14 Dec)
+
+- **Owner**: costing is the simplest part and an agent does it
+  faster than a person. Two parts, then times five (4ch):
+  - The agents' own work (their talk to reach the quote, then to
+    make the package): a rough average from the runs already done,
+    as calls and tokens at the model's rate, fixed per package.
+  - Generation, per piece by its kind (a carousel; an animation or
+    motion-graphics film; a cinematic film with generated
+    characters, 30 to 45 seconds by client): price the footage
+    generated, not delivered (for example two minutes generated for
+    45 seconds clean), plus GPU time (RunPod, Blender), voice and
+    sound (ElevenLabs) and effects.
+- **Owner**: every agent runs Sonnet; only the agents that write the
+  final prompt sent to a generation model run Opus. This replaces the
+  lead's "highest model for every role" (4be, runtime.json).
+- **Lead's reading (technical)**: the agents' average is measured
+  from run logs of the lean flow (4he), not from the exam-3 loop runs,
+  whose extra rounds would inflate it; it is stored, dated and
+  refreshed from later logs. The ×5 is arithmetic done by a calculator
+  tool the costing agent calls.

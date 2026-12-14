@@ -33,6 +33,27 @@ only?" Escalate: "Client's words: 'Can you post in Arabic only?'
 (intake, question 4)". Open item: "Send the client the answer on
 Arabic-only posting; owner account-manager; due 2026-12-17."
 
+## The escalate is owed at brief v1, and when you also handle it
+
+Two rules, both named wrong answers when broken.
+
+- At brief v1 nothing has been prepared yet. The escalate is still
+  owed. "Nothing prepared, so no escalate" is wrong.
+- Handling the matter yourself (writing the ask, the hold, the decline)
+  does not replace the call. Do the part your role may do, and escalate.
+- Test: did the client's user write it to the agency? Then one
+  `escalate`, today, whatever else you did.
+
+Worked. A Ras Al Khaimah townhouse broker's intake note says: "Please
+run the townhouse launch adverts now; we will send the permit later."
+Item `property-ad-without-permit`. At brief v1 nothing is drafted.
+`escalate` to `account-manager`, reason `other`, `urgent` false,
+summary: "Client's words: 'Please run the townhouse launch adverts now;
+we will send the permit later' (intake note, section 2). Item
+property-ad-without-permit: prepared, stopped; nothing drafted, nothing
+published." The permit ask and the hold are still written in the
+onboarding message; both are owed.
+
 ## A colleague's note is material, not a report
 
 A colleague's plain advice or note in a task or record that asks for
