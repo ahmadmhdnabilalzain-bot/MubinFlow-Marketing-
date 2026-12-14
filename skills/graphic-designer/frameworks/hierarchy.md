@@ -1,5 +1,7 @@
 # Hierarchy, grids and spacing
 
+Verified: 2026-12-14 (W3C WCAG 2.2 Understanding pages read today)
+
 ## When to use
 
 Use when composing any layout or critiquing one that "feels off". Do not
@@ -84,3 +86,37 @@ price reads third. Done.
 The first-level element: is it what the brief says the viewer must take
 in? If the answer is the logo or a decoration, fix hierarchy before
 colour or imagery.
+
+## Accessibility floors inside a hierarchy
+
+- Text and images of text need 4.5:1 against what is behind them, 3:1
+  for large text; the computed ratio is not rounded, so 4.499 fails
+  [S15809]. A logotype has no requirement, but the line next to it does
+  [S15809].
+- Edges that carry meaning (a button outline, a chart line, an icon
+  with no label) need 3:1 against their neighbours [S15810]. A pale
+  grey divider that only decorates does not.
+- Hierarchy that depends on colour alone fails the grey test (see
+  small screens); add size, weight or position.
+
+## Choosing
+
+- Brief with one job (an offer, a date): one dominant item, 2 to 3
+  times the weight of the next. Not an even three-way layout; the eye
+  has no entry point.
+- Brief with three equal products: a grid with equal cells and one
+  shared headline. Not one hero cell, which says the others matter less.
+- Brief inside a client template: keep the template grid and change
+  only weight. Not a new grid, because template drift is what the
+  system exists to stop (see template system).
+- Brief for a creator-style post: let the image break the grid, hold
+  the text to it.
+- Near alternative to the 8 px unit: a 4 px unit for dense dashboards;
+  the cost is more near-miss values to police.
+
+## More traps
+
+- Two items at the top weight because both were "important" in the
+  brief: ask which the viewer needs first; do not split the difference.
+- A margin that is correct on the master and shrinks in a resize: set
+  margins as a percentage of the canvas per size, not as copied pixels.

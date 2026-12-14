@@ -115,3 +115,35 @@ the 120 px figure, which needs 3:1 only.
 
 Greyscale preview. If the first-level element and the call to action
 vanish, fix value contrast before touching hue.
+
+## Sourced detail and traps
+
+- Contrast is computed from luminance, not hue; people with colour
+  vision deficiency still see light-dark contrast, so a hue change with
+  no luminance change does not help them [S15809].
+- Ratios are not rounded: 4.499:1 fails 4.5:1 [S15809]. Write the
+  unrounded figure in the deliverable.
+- The 3:1 rule covers each state of a control (focus, selected) and the
+  graphics needed to read a chart; inactive controls are exempt
+  [S15810].
+- Trap: a brand colour tested on white passes, then the same colour as
+  a button fill with white label fails; test the pair actually used.
+- Trap: opacity and overlay modes change the rendered pixel; measure
+  the rendered pair, not the token.
+- Trap: a gradient has many pairs; measure at its lightest point under
+  the text.
+
+## Choosing
+
+- Brand supplied with values: use them; fix failing pairs by moving the
+  text colour, not the brand colour. Not a "corrected" brand blue,
+  which the client never approved.
+- No palette supplied: build the 9-step ramps and choose pairs from
+  them. Not a hand-picked set of hex codes, which will not extend.
+- A pair fails by a little: the smallest-passing-step method, one
+  model for the whole answer. Not a visual guess.
+- Print and screen both: define the screen value first, then the
+  nearest ink build (see print basics). Not the reverse, because ink
+  cannot reach many screen colours.
+- Near alternative to WCAG ratio: APCA values; use as a second opinion
+  only, because the standard is still the WCAG 2 ratio.

@@ -1712,3 +1712,43 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: ownership, 1,000,000 USD revenue plan rule, stealth, licence to
   Midjourney
+
+## S15809
+- title: Understanding SC 1.4.3 Contrast (Minimum)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4.5:1 for text, 3:1 for large text, no rounding, logotypes exempt,
+  applies to images of text
+
+## S15810
+- title: Understanding SC 1.4.11 Non-text Contrast
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3:1 for interface components, states and graphics needed to
+  understand content
+
+## S15811
+- title: Understanding SC 1.4.12 Text Spacing
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: line height 1.5, paragraph gap 2, letter spacing 0.12, word
+  spacing 0.16, no loss of content
+
+## S15812
+- title: Understanding SC 2.5.8 Target Size (Minimum)
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 by 24 CSS pixel targets, spacing exception, inline and
+  essential exceptions

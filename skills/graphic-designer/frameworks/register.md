@@ -1,5 +1,7 @@
 # Polished or creator style
 
+Verified: 2026-12-14
+
 ## When to use
 
 Use when the brief does not say whether the asset should look produced
@@ -65,3 +67,28 @@ deliverable.
 Whether the audience stage matches the register. Cold audience plus
 corporate polish usually fails on hook rate; warm audience plus
 raw footage usually fails on trust.
+
+## Choosing
+
+- Clinic, bank, legal firm: polished and cleared. Near alternative: a
+  polished frame around a doctor's own short talk; not raw phone
+  footage, which signals nobody checked it.
+- Coffee roaster, restaurant, fashion: creator-style for reach, a
+  polished end card. Not a fully produced studio spot for cold feed
+  traffic, which reads as an ad.
+- Home services (AC, cleaning): creator-style with a real technician,
+  polished price panel. Not stock "smiling worker" footage.
+- Retargeting, branded search: polished proof and offer. Not another
+  creator hook, because the viewer already knows you.
+- Unknown: run the hook test (see variations) with one variable,
+  register. Not a split by "gut feel".
+
+## More traps
+
+- The same founder face in every creator-style piece wears out; plan a
+  second voice (a staff member) after the first month [judgment].
+- Creator-style Arabic captions typed by hand drift in spelling and
+  letter shape; a native reader checks the caption, not only the
+  cover.
+- A UAE creator's paid post needs the platform's partnership label and
+  the advertising rules (see `compliance`).

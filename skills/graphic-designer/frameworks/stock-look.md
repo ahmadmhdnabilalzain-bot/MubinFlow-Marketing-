@@ -1,5 +1,7 @@
 # Stock look: the images that could belong to anyone
 
+Verified: 2026-12-14
+
 ## When to use
 
 Use before a picture is briefed and again when it is judged. A stock
@@ -42,3 +44,27 @@ fidelity rules.
 - Treating a banned stock image as a rhythm device ("three cups").
 - Fixing it with a filter or a crop; the idea is still stock.
 - A list of banned images with no replacement named.
+
+## Choosing
+
+- A brief for a place with a real venue: shoot or commission the real
+  venue. Not a stock "cafe interior", which fails the swap test.
+- A brief with no budget for a shoot: use the client's own phone
+  photographs at the best light they can get, with a shot list (see
+  shot-list playbook). Not generated place or product plates.
+- Abstract concept (security, growth): a diagram or a real object from
+  the client. Not a padlock or an arrow, which are the stock look.
+- Seasonal greeting: the client's own place at that season. Not the
+  crescent and lantern with a logo.
+- Near alternative: licensed stock chosen by the three tests; it
+  costs search time and still carries the risk of the same photograph
+  appearing for a rival (see licensing).
+
+## More traps
+
+- Banning an image without naming its replacement leaves the designer
+  to fall back to it; write the replacement in the shot list.
+- Judging by one frame: a clean frame in a stock sequence still reads
+  as stock; judge the set.
+- An AI plate of the client's product: fails the fidelity rules, and
+  fails the Only-here test by definition.

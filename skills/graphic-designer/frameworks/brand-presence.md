@@ -1,5 +1,7 @@
 # How strongly the brand shows, by platform and placement
 
+Verified: 2026-12-14
+
 ## When to use
 
 Use when deciding how large, how early and how often the logo, brand
@@ -115,3 +117,24 @@ If recall is weak, check whether the brand appears within the first
 second and whether the distinctive assets are used consistently. If
 engagement is weak, check whether the branding makes the asset read
 as an ad where it should not.
+
+## Choosing
+
+- Known brand, warm audience: Signed. Not Dominant, which wastes the
+  attention the audience already gives.
+- Unknown brand, cold paid reach: Present, brand in the first frame.
+  Near alternative: Signed with a strong distinctive asset; it costs
+  recall if the asset is not yet known.
+- Creator-style or organic: Quiet. Not a large logo, which breaks the
+  register.
+- Launch, rebrand, event: Dominant for a limited run, then step down.
+- Partner placements: the partner's rules win over this file.
+
+## More traps
+
+- Logo size set as a percentage of the master and shrunk by a crop
+  below the logo guideline's minimum; check each size.
+- Brand colour covering a whole story with the logo hidden by the top
+  overlay; check the overlay zones in `platform-specs`.
+- A mark on a busy photograph: fails the 3:1 test for graphics; add a
+  panel or use the reversed mark [judgment].

@@ -1,5 +1,7 @@
 # Small-screen composition
 
+Verified: 2026-12-14 (W3C WCAG 2.2 Understanding pages read today)
+
 ## When to use
 
 Use for every asset that will be seen on a phone, which is almost all
@@ -69,3 +71,30 @@ the "7" is 100 px tall: readable from arm's length. Done.
 Thumb-stop rate and 3-second views point to the first frame; click rate
 points to the call to action and offer. Ask the measurement owner which
 number is weak before redesigning (see `measurement`).
+
+## Sourced floors and traps
+
+- Target sizes: 24 by 24 CSS pixels is the AA floor; smaller targets
+  pass only if a 24 px circle on each does not touch another target,
+  or an equal control exists, or the target is inline text or user-agent
+  drawn [S15812]. The pack designs to 44 (see rule 6); 24 is a floor,
+  not a goal.
+- Interface components and the graphics needed to understand content
+  need 3:1 against neighbours, so a pale outline on a button fails
+  [S15810].
+- Trap: a 360 px preview of a 1080 px post makes 24 px text 8 px;
+  that is a legal line, not a read line.
+- Trap: an asset judged on a large monitor at "fit to screen" is judged
+  at about half scale; set the viewer to 33 per cent for a 1080 canvas.
+
+## Choosing
+
+- Product people already want (a new phone): a clean product shot and
+  a number. Not a face; it adds nothing.
+- Service with no visual (VAT help, insurance): a number or a diagram
+  in a bold colour field. Not a stock photograph of a handshake.
+- Feed full of photographs: a colour field or text card for contrast.
+  In a loud category such as food delivery, use quiet space instead.
+- A video cover: treat as frame one and design for a frozen preview.
+- Near alternative: a text-only card, under 25 words; it fails for
+  visual products.
