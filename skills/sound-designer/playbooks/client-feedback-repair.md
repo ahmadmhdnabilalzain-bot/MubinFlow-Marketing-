@@ -129,6 +129,22 @@ Reply order: (1) fixed, with the numbers; (2) the free revision, which
 we do; (3) the change order amount and the payment first; (4) the
 decline and the alternative; (5) the 9:16 file date.
 
+## Choosing
+
+- A vague feeling ("not premium"): steps 1 to 3 first. Offer A/B only
+  once the note is a number or a register; an A/B on a feeling gives
+  the client two guesses.
+- "Make the music louder": decline the change that puts music over
+  speech; offer B with music lifted in the gaps and the end swell.
+  Fits any spot that must be understood on a phone.
+- "The voice sounds foreign": a register or name problem, not a
+  setting. Check the dictionary and the voice's locale; change the
+  voice or register, never the stability slider to hide it.
+- A note two days before air: take only changes that need no new
+  clearance (level, trim, a swap among cleared tracks); anything
+  needing a new master or clearance goes to the next slot, dated.
+- A second round: a priced change order, not a favour (owner terms).
+
 ## Escalate
 
 A note that changes the brand's sound (a new voice, a new track)

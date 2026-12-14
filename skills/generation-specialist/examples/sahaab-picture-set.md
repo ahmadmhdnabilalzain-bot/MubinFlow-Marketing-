@@ -135,6 +135,29 @@ an invented result (see `compliance`). Returned to the Graphic Designer with
 the points scored (a face close enough to read, a claim, a comparison) and
 replaced by P3. Review on the production plan: change, 2027-04-11.
 
+## Alternatives rejected
+
+- sk-pic-1: Chosen: GPT Image 2.6 because the interior holds no real
+  thing.
+  - Rejected 1: Soul 2.0. Why: its style pull altered the room's
+    proportions in one test. Tried: yes (1 frame).
+  - Rejected 2: a photograph of the showroom. Why: none supplied.
+    Tried: no.
+  - Reopen when: a showroom photograph arrives.
+- sk-pic-2, sk-pic-2c: Chosen: GPT Image 2.6 with a reference and a
+  label edit because the label must read.
+  - Rejected 1: the same picture without the label edit. Why: a
+    hand-held label never survived a first run. Tried: yes.
+  - Rejected 2: a composite of the supplied label. Why: it costs a
+    bench slot and the edit passed. Tried: no.
+  - Reopen when: the label edit fails twice.
+- sk-pic-3: Chosen: GPT Image 2.6 edit because three real products must
+  each stay true.
+  - Rejected 1: three separate pictures joined. Why: light would differ
+    on each. Tried: no.
+  - Rejected 2: a studio shoot. Why: not in the budget. Tried: no.
+  - Reopen when: a shoot is funded.
+
 ## Total
 - Total: 1540000, within the reserve of 2500000
 - Over the reserve: Not applicable:

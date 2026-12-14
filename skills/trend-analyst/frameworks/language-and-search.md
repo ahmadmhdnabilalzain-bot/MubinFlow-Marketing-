@@ -58,3 +58,19 @@ which language the post is in.
 - Searching English only and calling the market quiet.
 - Running one Arabic spelling and reading a low figure as no interest.
 - Assuming another country's trend is Emirati: check by place.
+
+## Traps
+
+- Reading the Arabic series with the region left at "worldwide".
+- Splitting one idea across three spellings and quoting the biggest.
+- Copying an English trend's wording into Arabic without an editor.
+
+## Choosing
+
+- Arabic-first audience: run Arabic first with the variant sum; the
+  English series is the second opinion.
+- Young bilingual audience: run both and write the mix; one post per
+  language, not one mixed caption.
+- Community audience (Hindi, Urdu, Tagalog): name the group and have
+  a reader of that language screen the lyrics.
+- One-language trend: send it for that audience only.

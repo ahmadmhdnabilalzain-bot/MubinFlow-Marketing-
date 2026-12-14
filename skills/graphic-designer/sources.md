@@ -1582,3 +1582,45 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-14
 - tier: P
 - supports: 4 working days; required scaled drawing, material spec and mock-up
+
+## S13200
+- title: PDF/X
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/PDF/X
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: ISO 15930 parts and flavours (X-1a, X-3, X-4, X-5, X-6),
+  one identification string per file, output intent and page boxes,
+  forbidden active content
+
+## S13201
+- title: Overprinting
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Overprinting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: knockout against overprint, PostScript knocks out by
+  default, black text overprint, trapping, large areas need trap or
+  rich black
+
+## S13202
+- title: Rich black
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Rich_black
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: typical, cool and warm rich black mixes, 240 per cent
+  rule of thumb, black swatch depends on profile and tool
+
+## S13203
+- title: Dot gain
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Dot_gain
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: definition and 30 to 50 per cent example, causes, paper
+  absorbency, optical gain as a separate effect

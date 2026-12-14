@@ -70,6 +70,20 @@ invoices in Arabic and English.
 - A hero loop of 11 MB. A banner that shifts the layout.
 - Invented customer logos.
 
+## Choosing
+
+- **Real interface as hero** (default): the product is a screen. Does
+  not fit a hardware product; show the object.
+- **Short loop of the flow**: only when a flow explains the value. Does
+  not fit when one screen already does; a loop adds weight for nothing.
+- **3D accent** (0.5 MB or less): the product is spatial (a device, a
+  sensor). Does not fit software; a decorative object that explains
+  nothing is the failure mode in the teardown.
+- **Rive** for an interactive explainer; **video** for a recording of a
+  real flow; **CSS scroll timeline** for reveals. Choose the lightest
+  that shows the flow.
+- Decide by the one fact the visitor needs before they act. [judgment]
+
 ## Fits and does not fit
 
 This playbook fits the kind of site named in its trigger; it does not fit the

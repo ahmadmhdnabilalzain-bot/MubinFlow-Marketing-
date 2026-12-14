@@ -72,6 +72,29 @@ Labels and records:
 - Source of truth for the product: supplied photographs `P-0041` to
   `P-0045` (250 g Ethiopia bag, five angles).
 
+## Alternatives rejected
+
+- S2: Chosen: bench patch of the bag fold, because the fibres are
+  read at 200 per cent and a patch holds them.
+  - Rejected 1: regenerate the bag. Why: the model changed the label
+    text on every run. Tried: yes (3 runs).
+  - Rejected 2: AI matte and relight. Why: the fold edge is thin paper
+    that a model matte eats. Tried: no.
+  - Reopen when: the supplied artwork can be placed by a track.
+- S5: Chosen: still-plate patch, because frames 241 to 270 show the
+  area clear.
+  - Rejected 1: AI removal. Why: it invented steam over the cup
+    area. Tried: yes (2 frames).
+  - Rejected 2: reshoot. Why: no day booked. Tried: no.
+  - Reopen when: a day is booked.
+- S7: Chosen: noise before the encode at 10 bits, because the platform
+  preview re-encode kept the wall clean.
+  - Rejected 1: a blur and grade pass. Why: it moved the wall colour
+    off the plate by more than the grade limit. Tried: yes.
+  - Rejected 2: regenerate the wall. Why: the generator banded again.
+    Tried: no.
+  - Reopen when: the platform changes its encode.
+
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|

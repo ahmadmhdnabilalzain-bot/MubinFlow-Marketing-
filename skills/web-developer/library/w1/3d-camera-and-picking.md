@@ -155,6 +155,16 @@ a tall surface, using the aspect for a wide one, then back off by about
 - Picking tested with the BVH on the heaviest model, touch included.
 - Off-screen canvases are paused; one canvas per page unless justified.
 
+## Choosing
+
+- **Page-owned camera on a scroll rail**: a short story, a menu or a
+  tour. Wrong on a long reading page; tie only the hero to the rail.
+- **Visitor-owned orbit**: a product or part viewer, with limits.
+- **Plain raycaster**: up to about 20,000 triangles under the pointer.
+- **BVH picking**: heavy models or hover. **Proxy meshes**: when parts
+  are known and the model is heavy; also gives larger touch targets.
+- Decide by who owns the camera and the triangle count. [judgment]
+
 ## Fits and does not fit
 
 Fits: a scroll rail for a short story; orbit for a product; BVH for

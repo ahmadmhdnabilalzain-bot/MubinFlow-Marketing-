@@ -45,3 +45,19 @@ Rows are weeks, grouped by market, then platform. Columns:
 
 A planner can lay the sheet beside the content calendar and see, for
 each week, what runs, where, for how much, and at what assumed price.
+
+## Traps
+
+1. One unmarked CPM carried through the whole sheet.
+2. A row that starts before its creative is approved.
+3. Weeks that do not sum to the phase, or a reserve counted twice.
+4. Flat spend across a season with a burst of demand.
+
+## Choosing
+
+- One-page flowchart: fits a launch, a season or a multi-market push.
+  A short always-on plan fits the paid media plan alone.
+- Weekly rows: fit a flight over four weeks. Daily rows fit only a
+  burst (a hero day, the last ten nights).
+- A CPM range from a rep quote: fits a buy not yet placed. An export
+  from the client's own history: fits a repeat of a past flight.

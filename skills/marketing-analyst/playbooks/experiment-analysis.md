@@ -97,3 +97,87 @@ rules before the first dirham.
    owner's decision; the reply is short and plain.
 Template: [staged test budget](../frameworks/staged-budget-format.md).
 Worked: [Lamsa Candles](../examples/staged-test-noor.md).
+
+## Advanced methods (vendor settings read 2026-12-14)
+Settings below are GrowthBook's, an open-source platform the pack names
+in [tools](../tools.md); the reasoning holds for any platform, but read
+the platform's own page for its numbers.
+
+### Looking early: sequential testing
+- **Why.** Reading a fixed-sample test before its planned end inflates
+  false positives well above the 5 per cent you set. Two honest fixes:
+  do not look, or use an estimator built for looking [S12402].
+- **Setting.** Confidence sequences replace confidence intervals. They
+  are always wider than fixed-sample intervals; the loss is smallest at
+  the tuning sample size N*. Set N* to the total sample (both arms)
+  where you expect to decide; the default is 5,000. Three arms with
+  3,000 users each compare two arms at a time, so set 6,000. Fix it
+  before the test starts and never change it [S12402].
+- **Scope.** Frequentist engine only [S12402]; a Bayesian read needs its
+  own stopping rule ([Bayesian reading](../library/g7/bayesian-reading.md)).
+- **Depart** from sequential when the test must run whole weeks anyway
+  (weekday and weekend mix, Friday effects): then read once at the end
+  and say the interim looks were not decisions.
+- **Trap.** Using N* far from the real decision size, then reading wide
+  intervals as "no effect". Wide is the price of looking.
+
+### Fewer users needed: CUPED and post-stratification
+- **Rule.** Use the same metric measured before exposure to remove
+  between-user noise. Variance falls with the square of the correlation
+  between the pre-period and the test metric. Published cases: about 40
+  per cent variance cut on some Netflix engagement metrics, about 20 per
+  cent more traffic's worth for a Microsoft team [S12403].
+- **Start.** Lookback 14 days, the platform default [S12403]. Lengthen
+  for low-frequency metrics (a monthly buyer); shorten for engagement
+  metrics, where the days just before exposure predict best.
+- **Does not apply** to quantile metrics, to ratio metrics that are a
+  bandit's goal, or to a metric nobody has a pre-period value for (new
+  visitors, a new product): turn it off per metric [S12403]. Read the
+  icon that shows where it was not used.
+- **Post-stratification** needs pre-computed dimensions and at least one
+  dimension (country, device) in the assignment query [S12403]. It
+  weights per-segment lifts, so a 48/52 split in one segment does not
+  bias the lift.
+- **Trap.** Reporting the adjusted lift next to the raw lift of another
+  test. Say which was used. Re-run the analysis after toggling [S12403].
+- **UAE note.** Most clients have few returning users in the pre-period
+  (new brands, ad-led traffic); expect little gain and say so.
+
+### Sample ratio mismatch: find the cause, do not just flag it
+Causes the vendor lists, most common first [S12404]:
+1. **Exposure fired on the page, not the server.** Slow variants lose
+   users before the event fires; the loss differs by arm. Fix: fire the
+   exposure on the backend as the denominator, then filter to the
+   activated users for the metric.
+2. **A condition that differs by arm** in the code that logs exposure,
+   or an activation filter downstream of the change.
+3. **Identifier mismatch** between the randomising id and the id in the
+   warehouse (cookie against login): shows as multiple-exposure
+   warnings as well.
+4. **Redirect tests** on the front end: a known SRM source; check the
+   platform's note for URL redirect tests.
+Rule: p below 0.001 means do not read the lift. If the bias cannot be
+fixed, the only clean option is to re-randomise and rerun [S12404].
+
+## Traps
+- Calling a CUPED win a bigger effect: it is a tighter interval.
+- Reading five metrics and reporting the one that moved (see
+  [multiple comparisons](../library/g7/multiple-comparisons.md)).
+- Stopping on a sequential bound while the arms differ in device mix.
+- A run shorter than two business cycles (two weeks) with a weekday
+  pattern in the metric.
+
+## Choosing
+- Fixed sample, read once: fits a test with a planned size, a calendar
+  that is clean, a client who will wait; does not fit a ship-or-kill
+  call the owner wants early.
+- Sequential: fits a client who will look daily and a change that could
+  harm; costs wider intervals. Near alternative, fixed sample plus a
+  disciplined "do not look" note, loses when the looks will happen.
+- CUPED on: fits stores with returning buyers and metrics with history;
+  does not fit new traffic or quantile metrics.
+- Before and after with a control market: fits low volume and a change
+  that cannot be split; weaker evidence, say so.
+Choose by traffic, calendar, who will look, and what a wrong call costs.
+
+Sources: [S12402], [S12403], [S12404].

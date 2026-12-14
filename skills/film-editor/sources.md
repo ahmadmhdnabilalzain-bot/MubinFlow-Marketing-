@@ -653,3 +653,35 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: the first action is c2pa.created or c2pa.opened; one hard binding
   (c2pa.hash.*) per manifest; trainedAlgorithmicMedia as digital source type
   in an example
+
+## S12700
+- title: FFmpeg Filters Documentation (minterpolate, framerate, fps,
+  atempo)
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: option names, defaults and ranges for minterpolate,
+  framerate, fps and atempo; the frame counts in speed-and-time were
+  run with FFmpeg 6.1.1 on a test clip
+
+## S12701
+- title: English Timed Text Style Guide
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/217350977-English-Timed-Text-Style-Guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 42 characters per line; adult reading speed up to 20
+  characters per second, children's up to 17; single ellipsis character
+
+## S12702
+- title: Timed Text Style Guide: General Requirements
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event duration 5/6 s minimum and 7 s maximum, two lines at
+  most, line-break rules, positioning, currency and brand-name rules

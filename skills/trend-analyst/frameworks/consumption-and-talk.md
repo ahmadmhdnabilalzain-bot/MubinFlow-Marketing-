@@ -62,3 +62,19 @@ clients, ride at the speed in [speed and timing](speed-and-timing.md).
 - Bought views or comments in the set: see
   [when not to follow](../playbooks/when-not-to-follow.md).
 - Leaving the past list unread, then riding a return as if new.
+
+## Traps
+
+- Reading one week as a class; a class needs the same weeks and the
+  same place for both readings.
+- Using another subject's median as the bar.
+- Treating missing consumption data as "low".
+
+## Choosing
+
+- Dominant: fits an established line's long campaign; near
+  alternative for a new brand: emergent.
+- Emergent: fits a launch or revival; needs a second source before
+  money.
+- Fading or micro: fits a cheap post only; not budget or product.
+- Past: diagnostic list; no asset built against it.

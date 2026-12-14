@@ -71,3 +71,10 @@ Without the four dates the review is "monitor again".
 ## Effort
 
 20 minutes a ride.
+
+## Choosing
+
+- A miss caused by speed: fix the chain; the type stays.
+- A miss caused by fit: tighten the five tests; the type may go.
+- A beat: ask what the leaders did not do; note it before copying it.
+- One ride: a log line, not a policy.

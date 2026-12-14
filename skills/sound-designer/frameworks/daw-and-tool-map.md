@@ -88,6 +88,20 @@ DAW; a person runs this session."
 5. Nothing was added that the pass does not list.
 6. The person records the app, version and plugins used.
 
+## Choosing
+
+- Do it yourself (measure, level, notch, fold): anything the agent's
+  own tools can do and measure. A free tool the client's user can
+  run beats a paid one nobody holds.
+- Hand over: spectral repair that needs ears, a booth, a stage mix, a
+  Dolby deliverable. Write the line from this file; a hand-over
+  without a spec fits no job, because the return cannot be checked.
+- Paid tools (a DAW licence, a restoration suite) are named "needs
+  the owner"; nothing is bought. Where a free route reaches the
+  same result at lower quality, say the loss in dB or minutes.
+- A returned session: check it against the spec on the export
+  before accepting; a "done" is a claim.
+
 ## Failure modes
 
 - A CapCut draft sent as the master.

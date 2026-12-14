@@ -87,6 +87,22 @@ see only stable voices. Record the date, the count, and any
 voice that has left. A change of count by more than 3 is written in
 the pass. [judgment]
 
+## Choosing
+
+- Advertising or short film with a man's voice: Fares, Yousuf,
+  Mohammed or Khalifa Emirati. Only previews were scored (Gemini,
+  2026-12-10): Yousuf 4.8, Mohammed 5 but heard as Modern Standard,
+  not Emirati, Khalifa 3 and set aside. Fares is unscored; test it.
+- Social and conversational: Hamad, Misk or Dana; verified on v4, so
+  the model need not be reopened. Misk and Dana for a woman-facing
+  service.
+- A long-running series: prefer a voice with a 730-day notice period
+  over one with 90 or 180; a withdrawal mid-series means a new voice.
+- A list older than a month: re-read before casting. Reusing a
+  stale list fits no job, since voices are withdrawn.
+- No candidate passes: white dialect, or a recorded person; a list
+  entry is a candidate to test, never a pick.
+
 ## Worked example
 
 Daleel Home Care wants a Gulf voice for an Abu Dhabi spot. The sheet

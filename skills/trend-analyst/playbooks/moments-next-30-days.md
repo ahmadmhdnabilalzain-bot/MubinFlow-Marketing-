@@ -48,13 +48,25 @@ the client entered); the open slots.
 
 20 minutes a week; an hour in the weeks before Ramadan.
 
+## UAE official holiday list, read 2026-12-14 [S12905]
+
+The UAE government page (updated 29 Oct 2026) lists: Gregorian New
+Year, 1 January; Eid Al Fitr, 1 to 3 Shawwal (day 30 of Ramadan also
+a holiday if Ramadan has 30 days); Arafah Day, 9 Dhu al-Hijjah; Eid
+Al Adha, 10 to 12 Dhu al-Hijjah; Hijri New Year, 1 Muharram; the
+Prophet's birthday, 12 Rabi' Al-Awwal; National Day, 2 and 3
+December. Islamic dates follow moon sighting. A holiday that meets
+another holiday or the weekend is not moved (Cabinet Resolution 27 of
+2024) [S12905]. The page applies to the public and private sectors.
+Release the "next 30 days" with every Islamic date as a window until
+announced.
+
 ## Method notes
 
 - Source order: the market pack's calendars first; the organiser's
   or authority's own page for an announced date; never a listings
-  site alone. A page that could not be read today (the UAE
-  government holiday page returned no text to this agent on
-  2026-12-14) is marked "not re-read" with its last reading date.
+  site alone. A page that cannot be read on the day is marked
+  "not re-read" with its last reading date.
 - Write each date as a window with a "confirm by" date: moon dates
   carry the three-day slack; an announced event carries "organiser
   page, read on <date>".

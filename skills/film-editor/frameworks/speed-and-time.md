@@ -1,6 +1,6 @@
 # Speed and time
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read before any speed change, hold, reverse or retime. Speed is the
 editor's cheapest repair for generated footage and the easiest to
@@ -90,6 +90,68 @@ faults](generated-faults.md), Texture across a merge.
 In the shot row's `why`, write the percentage and the reason: "112 per
 cent: the steam drifts at 100". The `rhythm` field gives the ASL after
 retiming. A timeline position is in frames at the film's rate.
+
+## Settings reference (FFmpeg filters page, read 2026-12-14) [S12700]
+
+Run here on a 3 s, 72-frame, 24 fps test clip; frame counts below are
+what `ffprobe -count_frames` reported.
+
+- `setpts=PTS/1.25` speeds picture to 125 per cent: 59 frames out of
+  72. Divide the timestamps to speed up, multiply to slow down.
+- `fps=24` converts to a constant rate by duplicating or dropping
+  frames; it blends nothing. `fps=30` on the 72-frame clip gave 90
+  frames: one repeat in four, the judder named above.
+- `framerate=fps=24` makes new frames by linear blend of two source
+  frames. Range `interp_start` 15 to `interp_end` 240 (of 255);
+  `scene` default 8.2 cuts the blend at a scene change. Not for
+  interlaced media. On `setpts=PTS*1.5` it gave 108 frames in 0.16 s:
+  smooth on still-like clips, ghosting on fast limbs.
+- `minterpolate` modes: `dup` repeats, `blend` averages, `mci` moves
+  pixels along estimated motion. `mci` takes `mc_mode` (`obmc` default,
+  `aobmc` adaptive), `me_mode` (`bilat` default, `bidir`), `me`
+  (`epzs` default), `mb_size` 16, `search_param` 32, `vsbmc` 0 or 1
+  (smaller blocks at object edges, less blur), `scd` (`fdiff` default)
+  with `scd_threshold` 10. On the test clip at 1.5 times slower it gave
+  106 frames in 1.5 s, ten times the cost of `framerate`, and two
+  frames short of 108: it loses frames at the clip's end; check it.
+- `atempo` takes 0.5 to 100. Above 2 it skips samples rather than
+  blending; chain two (`atempo=sqrt(3),atempo=sqrt(3)` for 3) [S12700].
+  A speed change that keeps pitch is `atempo`; one that follows the
+  picture's rate (a tape-stop) is a resample, done in the sound pass.
+
+## Which retime for which shot
+
+| Shot | Method | Why |
+|---|---|---|
+| Drift in cloth, steam, liquid | `setpts` 105 to 125 | no new frames needed |
+| Slow a still-like subject | `framerate` | blend hides itself |
+| Slow a subject with limbs | `minterpolate` mci, `vsbmc=1` | blend ghosts |
+| 24 to 30 for a platform | `fps=30`, then look at pans | repeats frames |
+| Scene change inside the clip | cut the clip first | all modes tear |
+
+## Traps
+
+- `minterpolate` on a clip with a cut inside it smears across the cut
+  unless `scd` is on; trim to one shot first.
+- Slow motion made twice (a service, then `minterpolate`) compounds
+  the smear; interpolate once, at the first step of the repair order.
+- Counting a retimed clip by source frames: the timeline length is the
+  count after `setpts`, so read it with `ffprobe` and not by sum.
+- Audio left at 100 per cent under a sped picture: the voice drifts.
+
+## Choosing
+
+- **`setpts` only** fits generated clips that drift. Not a shot that
+  must run slower than 80 per cent: there are no frames to show.
+- **`framerate`** fits a still-like subject and a fast turnaround. Not
+  a hand, a wheel or a cut-in: it ghosts. Near alternative `mci`,
+  rejected here because it costs ten times as much for no gain on a
+  still-like subject.
+- **`minterpolate` mci** fits a hero shot with moving limbs and a
+  deadline that allows a look at every frame. Not a clip with a cut
+  inside, or a batch of fifty: the cost and the end-frame loss.
+- **Leave the speed alone and cut shorter** fits any shot that does not
+  need slow motion; most do not.
 
 ## Failure modes
 

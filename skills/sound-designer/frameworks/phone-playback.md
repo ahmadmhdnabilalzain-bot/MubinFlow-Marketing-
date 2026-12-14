@@ -47,6 +47,18 @@ person can hear is stated too.
 - Keep the voice at the centre.
 - Trim music low end under 80 Hz if it only eats headroom.
 
+## Choosing
+
+- A phone-first film (feed, Reels, Stories): mix on a phone speaker
+  first, then earphones; fold to mono, keep the voice clear at low
+  level.
+- A film for a lobby TV or a venue: check the venue's speakers; a
+  phone mix may be thin there. Phone-first does not fit a cinema.
+- Bass-heavy effects or music: add mid harmonics so the phone can
+  reproduce them; a bass-only effect fails on a phone speaker.
+- A check the machine cannot make (how it sounds in a pocket, in a
+  car): write `not heard` and offer the client a phone test.
+
 ## Failure modes
 
 - A film that is only right in headphones.

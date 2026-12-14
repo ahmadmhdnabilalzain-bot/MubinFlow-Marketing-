@@ -73,3 +73,23 @@ more than 120 words.
 
 20 minutes a day a client for up to three clients; shared sources
 are read once for all.
+
+## Method notes, read 2026-12-14 [S12900][S12907]
+
+- Search interest is a sample, scaled 0 to 100, with noise added that
+  shows most on low queries [S12900]. A one-day jump on a niche term
+  is never an alert alone.
+- Save the CSV export of each chart with its date [S12907]; compare
+  from the saved file, not from memory.
+- The daily scan reads the same terms in the same order every day, so
+  that a change is the world's and not the reader's.
+
+## Choosing
+
+- One client, one season: run the full six steps; 20 minutes.
+- Three or more clients: read shared sources once, then each client's
+  terms; do not repeat chart reads.
+- A quiet week: log "nothing" with the sources read; an empty note
+  with no source list is a missed scan.
+- Breaking news: skip steps 2 and 3, run the screen and the news
+  read first, then resume.

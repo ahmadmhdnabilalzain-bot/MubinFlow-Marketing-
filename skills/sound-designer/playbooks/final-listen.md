@@ -41,6 +41,20 @@ and the read-back below stands in for the ear. Never write "heard".
 - A paid broadcast spot: the read-back above is the gate; the spot
   is `held: read-back` until it is on record.
 
+## Choosing
+
+- A spoken Arabic or bilingual film: all seven steps, transcript on
+  the full mix and the phone fold. The transcript is the gate.
+- A music-only or effects-only piece: skip steps 2 and 3; run the
+  numbers, the band check and the seams. A transcript check on no
+  speech returns nothing and proves nothing.
+- A paid broadcast spot: the gate is the read-back on record; hold
+  the spot until it is. A social post may ship with a `not heard` list.
+- A quick repair under an hour: steps 1 and 2 only, and say the rest
+  was not run.
+- Word error within 2 points of the full mix: the phone fold passes;
+  a larger gap names a band or a level fault, not a reason to ship.
+
 ## Failure modes
 
 - Reading a pass as "heard".

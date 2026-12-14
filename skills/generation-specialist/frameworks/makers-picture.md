@@ -24,7 +24,7 @@ Seedream 5.5 and Soul in
 Source: OpenAI, Google and BytePlus pages and the Higgsfield catalogue,
 read 2026-12-11. Prices in US dollars.
 
-## Choose by the job
+## Choosing (by the job)
 
 - Edit that must leave the rest alone: use Nano Banana 3's hard mask
   (black pixels are kept) or GPT Image 2.6's markup edit. Avoid

@@ -74,3 +74,19 @@ date read before acting.
 ## Effort
 
 One to three days depending on panels and sites.
+
+## Choosing
+
+- Maker's template first: every sign and vehicle. Misfit: none; with
+  no template the job waits.
+- Cut vinyl letters: a name and a number, flat colour, a smooth
+  surface. Misfit: a photo or a gradient, which is a print on film.
+- Printed film or board: a logo with gradients or fine detail.
+  Misfit: thin Arabic strokes under the maker's minimum, which need
+  thickening or a cut layer.
+- Lit box or channel letters: night trade, a landlord that asks.
+  Misfit: a tight budget; the electrical drawing is the maker's and
+  adds a permit step.
+- Door plate or small plate: engraved or printed on one panel.
+  Misfit: a large facade, which needs the large-format sums (see
+  sign arithmetic).

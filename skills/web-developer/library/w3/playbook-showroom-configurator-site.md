@@ -89,6 +89,23 @@ combinations. Base price AED 6,900; options AED 0 to 4,200.
 - A configurator reachable only by mouse.
 - A catalogue that lets an invalid pair render.
 
+## Choosing
+
+- **Route A (images)**: few independent options and fixed angles; the
+  image total (angles times combinations) is under a few dozen. Does
+  not fit 90 combinations or a free orbit.
+- **Route B (real-time)**: many options, a free camera, wheel close-ups.
+  Does not fit a weak-phone audience on its own; pair it with Route D.
+- **Route D (hybrid)**: real-time on desktop, three stills and a
+  "rotate in 3D" tap on phones. The default for UAE workshops where
+  most traffic is phones and the client still wants the showpiece.
+- **Never pixel streaming**: it needs a server per visitor, a cost
+  nobody has budgeted, and fails on a bad connection.
+- **Price on the server, always**: a client-only total can be
+  tampered with; the handler recomputes from the catalogue.
+- Decide by the option count and the phone share from the client's own
+  analytics, not by what the reference sites did. [judgment]
+
 ## Fits and does not fit
 
 This playbook fits the kind of site named in its trigger; it does not fit the

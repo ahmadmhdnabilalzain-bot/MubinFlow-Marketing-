@@ -87,3 +87,13 @@ the list.
 ## Effort
 
 Two hours for one campaign, most of it in steps 2 and 4.
+
+## Choosing
+
+- Dry run first: fits every build; the print is what a person signs.
+- Search build from data: fits a plan of one or a few campaigns.
+  Manual build in the interface: fits Performance Max or Demand Gen
+  that the tool does not write; still record each setting in the
+  `campaign-build`.
+- Merge ad groups: fit under about 30 conversions a month. Split them
+  only where each theme can reach its own volume.

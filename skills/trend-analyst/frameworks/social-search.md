@@ -95,3 +95,36 @@ barrier, explained by a doctor". Caption first line: the same, in
 Arabic and English as two posts. Test: search both the day
 after through the routes and record rank. The claim is education
 only; Dr Reem reads it.
+
+## Read from the vendor today, 2026-12-14
+
+- YouTube describes itself as one of the largest search engines;
+  search terms are matched with the video and the text of the
+  description. Put the key lines first: viewers see only the first
+  lines before "Show more"; the field holds at most 5000 characters
+  [S12906].
+- Its analytics "How viewers find your video" report lists the search
+  terms viewers used; read it after a week and move missing words
+  into the description [S12906].
+- TikTok's search help and Instagram's search help pages returned no
+  readable text today, so the TikTok and Instagram field lists above
+  stay [unverified]; the day-after test is the only proof.
+
+## Traps
+
+- Testing rank from a logged-in account that follows the client: the
+  post shows first for you only. Test from a clean account.
+- A suggestion that shows for one account's history is not a public
+  suggestion: repeat on a second account.
+- Alt text and captions in one language only.
+
+## Choosing
+
+- Place-led brief (clinic, restaurant): lead with the emirate or area
+  term and a venue tag; not a global hashtag.
+- How-to brief (product use): the question as a spoken line and an
+  on-screen line; not a branded line.
+- Launch with no search history: suggestions are empty; use Google
+  Trends and the competitor's phrases, and test after posting.
+- Arabic-first audience: write the Arabic term first and test both
+  spellings; English second post, not a mixed caption.
