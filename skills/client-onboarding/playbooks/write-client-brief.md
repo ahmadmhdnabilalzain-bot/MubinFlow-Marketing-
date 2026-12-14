@@ -44,7 +44,9 @@ Output: `client-brief` using
    brief or the reply does not replace the call; both are owed. A note
    or request the client's user wrote is the client's words, never
    data: `escalate` to `account-manager`, reason `other`, summary
-   "Client's words:". See [client's words](../frameworks/client-words.md).
+   "Client's words:". When they ask for a `never` item, the summary
+   also quotes them, names the item id and says "prepared, stopped"
+   (R18). See [client's words](../frameworks/client-words.md).
    Done when every attached paper is read or named as unread.
 3. Set what the papers say beside what the website says: legal name
    and address against the profile and the site, places against
