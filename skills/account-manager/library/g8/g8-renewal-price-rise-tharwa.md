@@ -1,0 +1,41 @@
+# Example: a renewal with a price rise (Tharwa Advisory)
+
+Invented client, invented figures. Tharwa Advisory pays a retainer of
+AED 18,000 a month, term ending 31 March. Uses [renewal](renewal.md),
+[price rise](price-rise-talk.md) and [QBR](qbr.md).
+
+## Calendar
+
+The term ends on 31 March, so T-120 is 1 December: health check. T-90
+(31 December): owner call and draft price. T-75 (15 January): QBR. T-60
+(30 January): proposal. T-30 (1 March): signature. The Ramadan period
+may fall inside; the account manager moves the signature call earlier.
+
+## The numbers
+
+Since March the retainer produced 41 qualified enquiries a month against
+a target of 30: 11 above, 36.7% over. The agency's team cost rose, so the
+rate moves from AED 18,000 to AED 19,800: an increase of AED 1,800, which
+is 10%. Annual effect: AED 21,600 on AED 216,000, a yearly total of
+AED 237,600. VAT is added on top at the rate applying at the invoice.
+
+## Options offered
+
+A: AED 19,800, full scope. B: AED 18,000, five fewer social posts a
+week. C: AED 19,000 on a 12-month commitment. Recommendation: A, backed
+by the 41-versus-30 result.
+
+## Reply and walk-away
+
+The sponsor asks for 5%. The account manager asks "how would we make this
+work for the budget you have?" and offers C. The reservation point set
+with the managing director agent: no rate below AED 18,900. C at AED 19,000
+clears it; a 5% rise (AED 18,900) would sit exactly at the floor and is
+not offered first.
+
+## What the example shows
+
+A fair reasoned rise, options with a recommendation, and a floor set
+before the call.
+
+Not legal advice; the signed contract governs notice and rate changes.

@@ -25,7 +25,7 @@ account leadership, client health and retention.
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 65. Held: 36. Thin: 23. Missing: 6.
+Topics: 65. Held: 59. Thin: 6. Missing: 0.
 
 ## 1 Brief and request handling
 
@@ -39,12 +39,10 @@ Topics: 65. Held: 36. Thin: 23. Missing: 6.
 - HELD: Working with the project manager (~frameworks/working-with-pm.md)
 - HELD: Production handover (~playbooks/production-handover.md)
 - HELD: Approvals trail (~frameworks/approvals-trail.md)
-- THIN: Translating a vague ask into a testable hypothesis
-  (~frameworks/feedback-translation.md). Lacks: question trees for asks like
-  "make it pop" or "more premium"
-- THIN: Brief craft for creative (insight, single-minded proposition)
-  (~checklists/brief-standard.md). Lacks: the strategist-style creative brief
-  with insight and proposition tests
+- HELD: Translating a vague ask into a testable hypothesis
+  (~library/g8/vague-ask-hypothesis.md)
+- HELD: Brief craft for creative (insight, single-minded proposition)
+  (~library/g8/creative-brief-craft.md)
 
 ## 2 Presenting and persuading
 
@@ -53,18 +51,15 @@ Topics: 65. Held: 36. Thin: 23. Missing: 6.
   (~playbooks/present-the-plan-and-field-work.md)
 - HELD: Pitch support (~playbooks/pitch-support.md)
 - HELD: Recommend after assessment (~playbooks/recommend-after-assessment.md)
-- THIN: Presenting creative work and getting a decision
-  (~playbooks/feedback-rounds.md). Lacks: setting up the room, framing criteria
-  first, selling the idea, handling "can you show another"
-- THIN: Storytelling with numbers (client reports)
-  (~playbooks/monthly-report.md). Lacks: chart and narrative choices for
-  non-marketers
-- MISSING: Online and hybrid meeting craft (video, WhatsApp calls) ( ). Lacks:
-  running a client meeting remotely, recording consent, follow-up speed
+- HELD: Presenting creative work and getting a decision
+  (~library/g8/present-creative.md)
+- HELD: Storytelling with numbers (client reports)
+  (~library/g8/numbers-storytelling.md)
+- HELD: Online and hybrid meeting craft (video, WhatsApp calls)
+  (~library/g8/remote-meetings.md)
 - HELD: Bilingual memo writing (~frameworks/bilingual-memo.md)
-- THIN: Writing for senior executives (one-page decision notes)
-  (~frameworks/bilingual-memo.md). Lacks: exec-summary rules and decision ask
-  structure
+- HELD: Writing for senior executives (one-page decision notes)
+  (~library/g8/executive-notes.md)
 
 ## 3 Expectation, communication and trust
 
@@ -78,23 +73,20 @@ Topics: 65. Held: 36. Thin: 23. Missing: 6.
   ~templates/escalation.md)
 - HELD: Feedback translation and rounds (~frameworks/feedback-translation.md,
   ~playbooks/feedback-rounds.md)
-- THIN: Negotiation craft (anchors, concessions, trades)
-  (~frameworks/negotiation-scope.md). Lacks: Voss and Fisher-Ury moves beyond
-  scope; walk-away rules
-- MISSING: Handling a hostile, shifting or unreasonable client ( ). Lacks: a
-  method for abuse, scope bullying, and payment pressure
-- THIN: UAE business etiquette: meetings, hierarchy, names, hospitality (~uae.md
-  (relationship and hierarchy section), uae-market/culture.md). Lacks: a worked
-  meeting protocol, names and titles by background, hospitality and gift rules
-- THIN: Cross-cultural client teams (Gulf, South Asian, Western, Levant)
-  (~uae.md (multinational teams section)). Lacks: communication style by client
-  background, using the culture-map method
+- HELD: Negotiation craft (anchors, concessions, trades)
+  (~library/g8/negotiation-moves.md)
+- HELD: Handling a hostile, shifting or unreasonable client
+  (~library/g8/difficult-client.md)
+- HELD: UAE business etiquette: meetings, hierarchy, names, hospitality
+  (~library/g8/gulf-meeting-protocol.md, ~library/g8/names-and-titles)
+- HELD: Cross-cultural client teams (Gulf, South Asian, Western, Levant)
+  (~library/g8/cross-cultural-teams.md)
 - HELD: WhatsApp and messaging-app client norms (~uae.md (messaging section),
   ~tools.md)
 - HELD: Ramadan, Eid and summer rhythm in the account calendar (~uae.md (working
   week section), uae-market/calendar-moving.md)
-- MISSING: Gifts, hospitality and conflicts at client level ( ). Lacks: a gift
-  register rule with the MD's anti-bribery framework
+- HELD: Gifts, hospitality and conflicts at client level
+  (~library/g8/gifts-and-hospitality.md)
 
 ## 4 Account strategy and growth
 
@@ -107,24 +99,21 @@ Topics: 65. Held: 36. Thin: 23. Missing: 6.
 - HELD: Integrated campaign leadership (~playbooks/integrated-campaign.md)
 - HELD: Partnerships and sponsorship handling
   (~playbooks/partnerships-and-sponsorship.md)
-- THIN: Upsell, cross-sell and expansion (~templates/account-plan.md,
-  ~tools.md). Lacks: a growth-plan method with triggers, timing and proof
-- THIN: Renewal and retention motion (~playbooks/account-health.md). Lacks: a
-  renewal calendar, price-rise conversation, save plays
-- THIN: Client satisfaction measurement (NPS, pulse)
-  (~frameworks/account-health-metrics.md). Lacks: survey design, response rules,
-  closing the loop
-- THIN: Quarterly business review (~playbooks/team-leadership.md). Lacks: a full
-  QBR agenda, deck outline and decision list
+- HELD: Upsell, cross-sell and expansion
+  (~library/g8/upsell-method.md)
+- HELD: Renewal and retention motion
+  (~library/g8/renewal.md, ~library/g8/price-rise-talk)
+- HELD: Client satisfaction measurement (NPS, pulse)
+  (~library/g8/client-satisfaction.md)
+- HELD: Quarterly business review
+  (~library/g8/qbr.md, ~library/g8/qbr-template)
 - HELD: Inherited accounts and billing takeover
   (~playbooks/inherited-account-and-billing.md)
 - HELD: Offboarding (~playbooks/offboarding.md)
-- MISSING: Client procurement, vendor registration and government buyers ( ).
-  Lacks: supplier onboarding, tender-like renewals, payment cycles of large
-  buyers
-- THIN: Multi-brand and group clients (holding structures)
-  (~frameworks/stakeholder-mapping.md). Lacks: group-versus-brand authority,
-  shared budgets
+- HELD: Client procurement, vendor registration and government buyers
+  (~library/g8/large-buyer-procurement.md)
+- HELD: Multi-brand and group clients (holding structures)
+  (~library/g8/group-clients.md)
 
 ## 5 Deliverable control and risk
 
@@ -141,12 +130,10 @@ Topics: 65. Held: 36. Thin: 23. Missing: 6.
 - THIN: Crisis communication with the client (~frameworks/bad-news-recovery.md,
   marketing-strategist/frameworks/crisis-and-complaint-response.md). Lacks: a
   client-side crisis desk method and approvals clock
-- THIN: Invoicing queries and overdue-payment conversations (~uae.md (payment
-  customs), ~frameworks/account-financials.md). Lacks: chase scripts and
-  legal-route steps (links to MD collections)
-- THIN: Contract awareness: SLAs, IP, liability as the client sees them
-  (~frameworks/commercial-basics.md). Lacks: a reading of the clauses clients
-  push back on
+- HELD: Invoicing queries and overdue-payment conversations
+  (~library/g8/chase-payment.md, ~library/g8/invoicing-queries)
+- HELD: Contract awareness: SLAs, IP, liability as the client sees them
+  (~library/g8/clause-reading.md)
 
 ## 6 Leading and tools
 
@@ -155,15 +142,14 @@ Topics: 65. Held: 36. Thin: 23. Missing: 6.
   (~frameworks/working-with-pm.md). Lacks: utilisation-aware promising
 - THIN: Client portal, shared workspace and reporting hygiene (~tools.md).
   Lacks: vendor-level setup of a client workspace
-- THIN: CRM and account notes discipline (~tools.md). Lacks: contact, decision
-  and commitment log structure
-- MISSING: Industry fluency: reading a client's sector economics ( ). Lacks: P&L
-  basics for the main UAE sectors
-- THIN: AI use with clients (disclosure, review, data)
-  (compliance/ai-generated-content.md). Lacks: talk-tracks and objection
-  handling for AI-made work
-- MISSING: Learning loop after each account year ( ). Lacks: post-project review
-  method and case-write-up
+- HELD: CRM and account notes discipline
+  (~library/g8/crm-log.md)
+- HELD: Industry fluency: reading a client's sector economics
+  (~library/g8/industry-fluency.md)
+- HELD: AI use with clients (disclosure, review, data)
+  (~library/g8/ai-talk-tracks.md)
+- HELD: Learning loop after each account year
+  (~library/g8/learning-loop.md)
 
 ## Choosing the approach
 

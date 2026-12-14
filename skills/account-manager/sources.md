@@ -367,3 +367,262 @@ Every source used in this pack, retrieved on the date shown.
 - tier: P
 - supports: adding a payment method in Billing settings and setting it
   as the primary payment method
+## S6300
+- title: The Culture Map (the eight scales of culture)
+- publisher: Erin Meyer
+- url: https://erinmeyer.com/books/the-culture-map/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: eight scales incl. trust, disagreeing, deciding, scheduling;
+  comparison tool
+## S6301
+- title: The Lewis Model: dimensions of behaviour
+- publisher: Cross Culture
+- url: https://www.crossculture.com/the-lewis-model-dimensions-of-behaviour/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: linear-active, multi-active and reactive types
+## S6302
+- title: Country comparison tool
+- publisher: Hofstede Insights (The Culture Factor)
+- url: https://www.theculturefactor.com/country-comparison-tool?countries=united+arab+emirates
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: UAE can be compared on power distance and other dimensions; scores
+  are in the tool, not copied
+## S6303
+- title: What is BATNA?
+- publisher: Program on Negotiation, Harvard Law School
+- url: https://www.pon.harvard.edu/daily/batna/translate-your-batna-to-the-current-deal/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: BATNA as the benchmark for an offer
+## S6304
+- title: BATNA and risky negotiation tactics
+- publisher: Program on Negotiation, Harvard Law School
+- url: https://www.pon.harvard.edu/daily/batna/batna-the-danger-of-take-it-or-leave-it/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: risks of take-it-or-leave-it offers
+## S6305
+- title: The power of calibrated questions
+- publisher: The Black Swan Group
+- url: https://www.blackswanltd.com/newsletter/the-power-of-calibrated-questions-shaping-conversations-with-precision
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: calibrated questions, labels and mirrors as negotiation moves
+## S6306
+- title: Global bribery offenses guide: United Arab Emirates (2019)
+- publisher: DLA Piper
+- url: https://www.dlapiper.com/en/insights/publications/2019/09/global-bribery-offenses-guide/united-arab-emirates
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: bribery in the public and private sector; gifts and hospitality to
+  public servants; dated 2019
+## S6307
+- title: Digital Procurement Platform: supplier registration user manual v8.0
+- publisher: UAE Ministry of Finance (copy on mohesr.gov.ae)
+- url: https://www.mohesr.gov.ae/Ar/AboutTheMinistry/Documents/MoF_DPP_User%20Manual_Supplier_Registration_ENG_20220420_v8.0.pdf
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: federal supplier registration steps on the unified platform (read as
+  a PDF; not summarised line by line)
+## S6308
+- title: Procurement
+- publisher: Federal Authority for Government Human Resources
+- url: https://www.fahr.gov.ae/en/about-us/procurement/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: suppliers must register in the federal suppliers register; tenders,
+  invoices and payment on the unified platform
+## S6309
+- title: Dubai Law Regulating Family Business Ownership
+- publisher: Trowers & Hamlins
+- url: https://www.trowers.com/insights/dubai-law-regulating-family-business-ownership
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Dubai Law No. 9 of 2020 regulates family business ownership in the
+  emirate
+## S6310
+- title: The Double Diamond
+- publisher: Design Council
+- url: https://www.designcouncil.org.uk/our-resources/the-double-diamond/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: discover then define the problem before developing and delivering
+## S6311
+- title: How Might We
+- publisher: IDEO Design Kit
+- url: https://www.designkit.org/methods/how-might-we.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: framing a challenge as a how-might-we question
+## S6312
+- title: Design critiques: encourage a positive culture
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/design-critiques/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: agreed objectives are needed so feedback is not subjective
+## S6313
+- title: Writing good survey questions: 10 best practices
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/survey-best-practices/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: neutral language, no double-barrelled questions, balanced scales, no
+  predicting behaviour
+## S6314
+- title: Inverted pyramid: writing for comprehension
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/inverted-pyramid/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: conclusion first, then supporting detail
+## S6315
+- title: Plain language guide: organise
+- publisher: Digital.gov (US government)
+- url: https://www.plainlanguage.gov/guidelines/organize/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: put the main point first; organise by reader need (US source, method
+  only)
+## S6316
+- title: How to calculate prime cost
+- publisher: Toast
+- url: https://pos.toasttab.com/blog/on-the-line/prime-cost
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: restaurant prime cost: full-service about 65% of sales,
+  limited-service about 60% or less
+## S6317
+- title: About the Net Promoter System
+- publisher: Bain & Company
+- url: https://www.netpromotersystem.com/about/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Net Promoter score method and the 0 to 10 question
+## S6318
+- title: Record a video meeting
+- publisher: Google Meet Help
+- url: https://support.google.com/meet/answer/9308681
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: participants are notified when a recording starts; consent for notes
+  or transcripts
+## S6319
+- title: Project postmortem
+- publisher: Atlassian Team Playbook
+- url: https://www.atlassian.com/team-playbook/plays/project-postmortem
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: structure of a project post-mortem (page read as a stub; method from
+  title and summary)
+## S6320
+- title: Log activities on records
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/records/log-activities
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: calls, meetings, emails and notes logged on a record (page returned
+  thin text)
+## S6321
+- title: Copyright and Artificial Intelligence
+- publisher: US Copyright Office
+- url: https://www.copyright.gov/ai/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Part 2 (29 January 2025) addresses copyrightability of generative AI
+  outputs
+## S6322
+- title: Artificial intelligence
+- publisher: UAE Government portal u.ae
+- url: https://u.ae/en/about-the-uae/digital-uae/digital-technology/artificial-intelligence
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: UAE government AI tools and the policies that support them
+## S6323
+- title: Adjustment on account of bad debt relief
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/content/adjustment.on.account.of.bad.debt.relief.aspx
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the FTA lists this VAT adjustment (page body not read; navigation
+  only)
+## S6324
+- title: DIFC Small Claims Tribunal: fees, limits and legal costs
+- publisher: FRM Legal Counsels
+- url: https://frmlegalcounsels.com/difc-small-claims-tribunal/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: the tribunal can generally hear claims up to AED 500,000 within DIFC
+  Courts jurisdiction
+## S6325
+- title: Privacy violations and secret disclosure under the UAE
+- publisher: Chambers and Partners
+- url: https://chambers.com/articles/privacy-violations-and-secret-disclosure-under-the-uae
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: cybercrime law article 44 and privacy offences
+## S6326
+- title: The new UAE copyright law 2021: key takeaways
+- publisher: Gowling WLG
+- url: https://gowlingwlg.com/en/insights-resources/articles/2022/the-new-uae-copyright-law-2021-key-takeaways
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: work made for hire; limits on assigning future works; moral rights
+  cannot be assigned or waived
+## S6327
+- title: Examining the new UAE Civil Code, part 1 (May 2026)
+- publisher: Mayer Brown
+- url: https://www.mayerbrown.com/en/insights/publications/2026/05/examining-the-new-uae-civil-code-part-1-force-majeure-exceptional-circumstances-and-relief-in-times-of-crisis
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: old article 249 on exceptional circumstances is article 224 of the
+  new Civil Code
+## S6328
+- title: The essential guide to quarterly business reviews
+- publisher: Gainsight
+- url: https://www.gainsight.com/essential-guide/quarterly-business-reviews-qbrs/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: QBR elements: ROI, wins, challenges, next steps (read as a search
+  excerpt; the page blocked direct fetch)
+## S6329
+- title: In brief: limiting contractual liability in the UAE
+- publisher: Lexology
+- url: https://www.lexology.com/library/detail.aspx?g=0b2686bb-893a-4176-b0a5-10daef0210a0
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: liability cannot be limited for fraud or gross negligence, old Civil
+  Transactions Law article 383 (read as a search excerpt)
