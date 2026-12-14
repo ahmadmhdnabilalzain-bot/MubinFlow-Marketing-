@@ -23,7 +23,9 @@ Map: tactics from "Tactics"; order from "First hour"; choice from
    under the question so others see it.
 3. Thread, do not scatter. One reply per member, to the member's own
    comment. When ten ask the same thing, answer once in a pinned or
-   top reply and point to it.
+   top reply and point to it. Instagram: a business account pins by
+   swiping left and tapping the pin icon [S21101]. TikTok: pin help
+   did not load, check the app [unverified] [S21102].
 4. Hand a question to a member who knows. "Salma, you ordered this
    last month, how was the fit?" only with the member's consent
    already given in the space; never name a customer from an order.
@@ -55,6 +57,8 @@ still applies.
   [UAE file](../../uae.md). Not decided here.
 - Reply pods or bought comments: never. See the social-media-manager
   pack's rejected tactics.
+- Instagram gives the business comment filter, restrict and per-post
+  comment controls beside pins [S21101]; set them before a launch post.
 - Auto-replies in a thread read as a bot; see
   [chatbot hand-off](../j5/chatbot-handoff.md).
 

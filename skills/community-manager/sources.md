@@ -1133,3 +1133,43 @@ bot wall), so the law's articles were not read there.
   replies only; case-insensitive; a word also mutes its hashtag; time
   Forever, 24 hours, 7 days or 30 days; push alerts for followed
   accounts are not muted; one entry at a time
+
+## S21100
+- title: WhatsApp Business app help: greeting, away, quick replies, labels
+- publisher: WhatsApp Help Center
+- url: https://faq.whatsapp.com/501866148528310
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: greeting sent on first message and after 14 days of
+  inactivity; recipients Everyone, not in address book, except, only;
+  greeting off while Meta Business Agent is connected; away message
+  schedule Always, Custom, Outside business hours (needs hours set);
+  quick replies maximum 50, deleted ones cannot be recovered, media not
+  on Web or Desktop (faq.whatsapp.com/1791149784551042, /2565868990219715);
+  labels maximum 20, now rolling into lists (/3398508707096369)
+
+## S21101
+- title: About protecting your business on Instagram; pin a post
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/320320152895514
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: business accounts can pin positive comments (swipe left, tap
+  the pin icon); comment filter, comment controls, restrict. The page
+  states no pin count. The profile-pin page (help.instagram.com/
+  318456537074409) returned no body; its search snippet says up to 3
+  posts [unverified]
+
+## S21102
+- title: TikTok pin comment help pages
+- publisher: TikTok Support
+- url: https://support.tiktok.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: nothing. Every support.tiktok.com page returned "Something
+  went wrong" through the render tool and fetch_content. TikTok's own
+  discover pages are creator videos, not help. Pin lines for TikTok stay
+  [unverified]

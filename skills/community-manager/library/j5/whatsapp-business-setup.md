@@ -19,6 +19,23 @@ Map: app from "Business app"; API from "Cloud API"; opt-in from
 2. Greeting, away message (names the next opening time), quick replies
    for the top 10 questions from the [answer bank](answer-bank.md).
 3. Labels for new, waiting, done; a catalogue if goods are sold.
+
+Settings read 2026-12-14 [S21100]:
+
+- Greeting: Tools > Greeting message. Sent on a first message and
+  after 14 days of silence in that chat, so a customer who wrote last
+  week gets none. Recipients: Everyone, not in address book, everyone
+  except, only send to. Off while Meta Business Agent is connected.
+- Away: Tools > Away message. Schedule is Always, Custom or Outside
+  business hours; the last works only if hours are set in the profile,
+  so set hours first. Start with Outside business hours, recipients
+  Everyone; depart to Custom for a holiday closure.
+- Quick replies: at most 50; a deleted one cannot be recovered, so
+  keep the text in the answer bank. Media does not work on Web or
+  Desktop. Type "/" in a chat; profile hours and address become
+  default replies once the profile sections are filled.
+- Labels: at most 20, and WhatsApp is turning labels into lists, so
+  the screen may differ by phone. Use five or fewer.
 4. One phone, one owner, two-step verification on, a second admin.
 
 ## Cloud API
@@ -55,5 +72,7 @@ it and block the admin. Blocking high volumes of unknown messages is a
 separate advanced setting; it could catch a genuine first message, so
 leave it off for a number that takes new enquiries [S19305][judgment].
 
-Failure modes: personal number used; away message with no time;
+Failure modes: greeting expected after 14 days but a chat is recent;
+hours unset so the away schedule never fires; quick replies lost on
+delete; personal number used; away message with no time;
 templates sent to a bought list; one phone with one person who leaves.

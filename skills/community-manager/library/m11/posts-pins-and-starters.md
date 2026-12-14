@@ -10,9 +10,14 @@ Decision rule: a post earns its place by what a member can do in one
 line after reading it. If the next step is unclear, rewrite.
 
 Map: forms from "Four forms"; rules from "Method"; method choice from
-"Choosing". Pin features differ by platform and change; the pack did
-not read each platform's pin page [S11003]; open the admin screen and
-confirm before promising a pin to a client.
+"Choosing".
+
+Pin features differ by platform and change. Read 2026-12-14: Instagram
+business accounts can pin positive comments by swiping left and tapping
+the pin icon, and the help page gives no count [S21101]; Instagram's
+"up to 3 posts" profile pin is a search snippet only [unverified]. TikTok
+help pages did not load, so TikTok pins stay [unverified] [S21102].
+Open the admin screen and confirm before promising a pin to a client.
 
 ## Four forms
 
