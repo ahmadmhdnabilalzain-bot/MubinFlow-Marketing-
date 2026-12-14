@@ -26,7 +26,9 @@ the choice from "Choosing".
   25.2 at 375, 34.1 at 768, 39.8 at 1024, 48 at 1440 and 1920.
 - Starting point: body 16 to 18 px, h1 32 to 48, h2 24 to 32, over
   320 to 1440 px. Keep the max no more than 2.5 times the min; the
-  script fails above that. [judgment]
+  script fails above that. Exception: display headlines at
+  `clamp(3.5rem, 9vw, 10rem)` ([G18](
+  ../../checklists/master-guide.md)). [judgment]
 - Depart: tight data tables and buttons stay fixed in rem; fluid is for
   headings and large display text. [judgment]
 - Trap: `clamp()` inside `calc()` with a unitless number; units must

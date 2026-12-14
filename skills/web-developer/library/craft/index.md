@@ -65,3 +65,25 @@ media [S39218][S39219][S39220]. Decide live or baked first.
   passes and load order by device.
 - [Showcase patterns](3d-showcase-patterns.md): read for fanned cards,
   spring books, a wire sphere, frosted panels or clay stills.
+
+## Capabilities with starters
+
+Each recipe below comes with a code starter in
+`skills/web-developer/templates/`. Seed it with `site_workspace`,
+then replace every copy string and image slot before building.
+
+- [Camera choreography](cap-camera.md): read when a 3D object should
+  be shown by a moving camera on scroll; starter `cap-camera-starter`.
+- [DOM to WebGL](cap-domgl.md): read when page images must bend, warp
+  or move into 3D in step with the layout; starter `domgl-starter`.
+- [Kinetic type](cap-kinetic.md): read when type itself is the hero
+  or must react to scroll and pointer; starter `kinetic-starter`.
+- [Microinteractions](cap-micro.md): read for button, form, filter
+  and route states that give feedback; starter `micro-starter`.
+- [Custom shaders](cap-shaders.md): read for a live shader backdrop,
+  hover reveal or cursor fluid; starter `cap-shaders-starter`.
+- [Art-directed imagery](cap-imagery.md): read when site images must
+  share one grade and crop; starter `imagery-starter`.
+- [Spatial hero](spatial-starter.md): read for a 3D spatial hero in
+  React Three Fiber with a scroll camera rail; starter
+  `spatial-starter`.
