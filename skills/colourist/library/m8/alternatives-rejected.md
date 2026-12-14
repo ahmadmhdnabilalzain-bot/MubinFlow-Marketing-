@@ -12,14 +12,16 @@ When you need X, read from the line of Y:
 ## When to use
 
 Use it whenever the grade pass names a look, a route, a LUT or a tool.
-The grade-pass template holds the look and its reason
-(`../../templates/grade-pass.md`); this file adds the record of what was
-considered and refused, so a reviewer, a client or the next colourist
-can see why, and does not re-propose the same thing. It follows
+The grade-pass template holds the look and its reason, and its
+"Rejected alternatives" field under "Look"
+(`../../templates/grade-pass.md`); this file says how to fill that field:
+the record of what was considered and refused, so a reviewer, a client
+or the next colourist can see why, and does not re-propose the same
+thing. It follows
 the pack's "Choosing" rule: a method is chosen for a kind of brief, and
-the others are named with the reason they do not fit. The template has
-no field of its own for this: put the block under "Look" until it gains
-one.
+the others are named with the reason they do not fit. The record
+goes in the "Rejected alternatives" field of the "Look" block, at most
+five entries; both worked examples carry one.
 
 ## What to record
 

@@ -23,6 +23,11 @@
 - Delivery checks: peak 91 per cent, floor 4 per cent; BT.709 on all
   three tags; phone check at half and full brightness passed on all
   faces.
+- Rejected alternatives:
+  - Chosen: CDL per shot, no LUT. Rejected: a cool LUT on all shots.
+    Why: a look on skin could suggest a treatment result. Evidence:
+    the brand guide's no-glow rule; skin angle held on the s2
+    reference. Reopen if: the clinic's guide allows a skin look.
 
 ## Per shot
 
