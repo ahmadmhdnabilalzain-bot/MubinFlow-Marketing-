@@ -59,13 +59,14 @@ speakers in different rooms; the result looks locked and drifts.
 - Converting a compound clip or timeline to multicam is one way:
   convert a copy, never the original [S7100].
 
-## Premiere (not read: Adobe pages refused the fetch)
+## Premiere (S16708, read 2026-12-14)
 
-Premiere builds a multi-camera source sequence from selected clips,
-syncing by in point, out point, timecode, clip marker or audio; the
-sequence is then switched in the Program monitor with the number
-keys. These are the editor's working facts and are [judgment]; open
-the vendor guide before a handover that depends on a setting.
+Clip > Create Multi-Camera Source Sequence, syncing by in or out
+points, timecode, audio or clip marker. Offset Audio by takes -100 to
++100 frames; Create Single Multicam Source Sequence keeps gaps; audio
+modes are Camera 1, All Cameras (up to 32 channels) and Switch Audio.
+Full settings and traps: [Premiere reference](premiere-and-ae-reference.md).
+Switching in the Program monitor with number keys is [judgment].
 
 ## Final Cut Pro (S7101, S7102)
 

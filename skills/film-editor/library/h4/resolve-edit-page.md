@@ -1,7 +1,9 @@
 # Reference: DaVinci Resolve edit page, Fusion clips and proxies
 
-Verified: 2026-12-14. Version read: DaVinci Resolve 19.1 manual,
-February 2025 [S7100].
+Verified: 2026-12-14. Edit commands read from the 19.1 manual
+[S7100]. Project settings, proxies and interchange re-read on
+2026-12-14 from the Resolve 21 Reference Manual, July 2026 [S16710];
+the product page names Resolve 21 [S16715].
 
 ## When to use
 
@@ -9,7 +11,8 @@ The agency edits in Blender with FFmpeg and holds no Resolve seat
 (LEDGER 4bv). Read this to brief a person who has the seat, to judge
 a cut returned from one, or to write a hand-over that survives the
 trip. Never write that you used Resolve. Free Resolve is held in
-reserve; the Studio licence is a purchase and needs the owner.
+reserve; the Studio licence is a purchase the managing-director agent settles
+under the standing rules.
 References are ideas (4gx).
 
 ## The pages and what each is for
@@ -70,6 +73,58 @@ them in the hand-over notes.
 - Trap: a proxy carries the audio embedded; replacement audio synced
   later is not in it [S7100]. Relink to originals before the final.
 
+## Project settings that decide the result [S16710]
+
+- Timeline frame rate: set before any media goes in. The first import
+  into an empty pool offers to match the media; once clips are in the
+  pool the rate cannot change. Importing an AAF or XML sets it in the
+  import dialog.
+- Drop-frame timecode is off by default; interlace processing is a
+  separate tick for interlaced media.
+- Mixed frame rates: a "Mixed frame rate format" menu conforms the way
+  the source editor did (Final Cut Pro 7, Final Cut Pro X and Media
+  Composer differ); it sits in Master Settings and in the Load AAF or
+  XML dialogs, and it too is fixed once the pool holds media.
+- Mixed frame sizes follow the Image Scaling setting; Super Scale
+  (Studio only) makes 2x, 3x or 4x more pixels, which then need
+  optimising or caching to stay light.
+- Sizing: zoom no more than 10 to 20 percent over native, or it softens.
+- Proxy and optimised media: resolution is Original, Half, Quarter,
+  Eighth, Sixteenth or automatic; format is uncompressed, ProRes or
+  DNxHD, chosen per project. Where the proxy files land is a
+  preference: a Proxy subfolder beside the media, the project setting,
+  or ask each time.
+- Render cache format has its own setting; background caching starts
+  after a set number of idle seconds.
+- Scratch disk: the first volume in the storage list holds stills and
+  cache, so make it the fastest.
+
+## Interchange out of Resolve [S16710]
+
+- File > Export > Export AAF, XML, DRT; also right-click a timeline in
+  the pool: Timelines > Export. A .drt file moves a timeline between
+  Resolve projects; no media goes with it.
+- An imported AAF left unedited can be exported again with its original
+  audio and effects, if the original file is still where it was.
+- An edited timeline needs Generate New AAF, which drops audio and
+  effects Resolve does not support. XML keeps unsupported effects inside
+  the file even after edits.
+- EDL: one video track only, the one with the destination control. A
+  Missing Clips EDL lists offline media with reel, source and record
+  timecode, to hand to whoever holds the media.
+- Round-trip presets in Deliver (Final Cut Pro or Avid AAF) write the
+  rendered media and the matching file together.
+Trap: exporting a plain AAF after rendering graded media for a round
+trip: the manual says use the preset, not the menu command.
+Related: the [interchange reference](../h9/interchange-reference.md).
+
+## Free and Studio, read 2026-12-14 [S16715]
+
+Studio is USD 295 once. The free version works with 8-bit formats to
+60 fps and UHD 3840 x 2160; Studio adds 10-bit to 120 fps and beyond
+4K, and the Neural Engine tools. A brief at 10-bit or 100 fps needs a
+person with Studio.
+
 ## What to write for a person who has the seat
 
 1. Timeline name, frame rate, resolution, colour management setting.
@@ -89,10 +144,9 @@ them in the hand-over notes.
   composite wants the compositor's own pack.
 - Proxies: fit 4K and RAW on a thin machine; skip them when the
   material is light H.264 on a fast disk.
-- Free Resolve versus Studio: free fits a person who only cuts and
-  grades; features that need Studio are listed in the vendor's
-  comparison page; check before you promise a person a result
-  (unread today: the page was not fetched).
+- Free Resolve versus Studio: free fits a person who cuts and grades at
+  8-bit, 60 fps or less, UHD or less; anything above, or Super Scale and
+  the Neural Engine tools, needs Studio [S16715].
 
 Related: [grade in the edit](grade-in-the-edit.md),
 [seats](../../frameworks/nle-seats-and-routes.md), [index](index.md).

@@ -16,9 +16,7 @@ edit of shot footage. The routes it competes with are in
 
 - **Remotion**: a video is React components; a frame number drives every
   animation; rendering is server side, client side or on Lambda
-  [S14907]. The licence is separate and commercial terms apply by company
-  size: read the licence page for the client before the build, because the
-  terms were not read here [unverified].
+  [S14907]. The licence is separate (read 2026-12-14, below).
 - **HyperFrames** (HeyGen): a video is HTML, CSS and seekable animation;
   the renderer seeks each frame in headless Chrome and encodes with
   FFmpeg, so the same input gives the same video; Apache 2.0 with no
@@ -27,6 +25,33 @@ edit of shot footage. The routes it competes with are in
   CSS or WAAPI first, because the agency's web motion rule is Motion and
   Lenis, never GSAP (the framework allows GSAP; this agency does not
   choose it). It lists a skill to port a Remotion project [S14906].
+
+## Remotion licence, read 2026-12-14 [S16700] [S16701] [S16702]
+
+- Free: individuals, companies and teams of up to 3 people, and
+  non-profits (not government bodies or trade groups without written
+  permission). No difference in features; any number of renders,
+  locally or in the cloud; no contact needed.
+- Company licence: required from 4 people. Creators: USD 25 a month per
+  person who makes videos with Remotion, by hand or with coding agents.
+  Automators: USD 0.01 a render, USD 100 a month minimum, for batch or
+  product use. Enterprise from USD 500 a month.
+- Headcount is the whole organisation, not the number of users. From
+  Remotion 5.0 contractors and founders count; staying on 4.0 is allowed.
+- Agency rule: if the client gets only the finished file, only the
+  agency's headcount counts; if the client owns or runs the project,
+  both headcounts add and the owner of the project buys the licence; a
+  hired studio or freelancers add to headcount.
+- Not allowed: selling Remotion itself, or taking any submitted Remotion
+  project for rendering. Allowed: users making personalised videos from
+  your template.
+- Automators must report render counts from 5.0 (telemetry, or a
+  monthly verified report); client-side rendering has telemetry on by
+  default.
+Rule for the agency: count headcount before the build, deliver files
+only, and keep the project in the agency's hands. Whether the agency's
+headcount is under 4 is the managing-director agent's figure to give.
+Trap: handing the client the repository: the licence duty moves to them.
 
 ## A decision rule: code or timeline
 
@@ -70,7 +95,8 @@ hand-over.
   the end; always play the rendered file.
 - A data row with a longer name that wraps: add a longest-name test row.
 - Arabic digits or separators changing by locale between machines.
-- A licence or a hosted-render cost found after the quote.
+- A licence found after the quote: at 4 people or more it is a cost line
+  (USD 25 a month a seat, or USD 0.01 a render from a USD 100 floor).
 - Treating a code video as cheaper for a one-off: the build is the cost.
 
 ## Choosing

@@ -29,7 +29,7 @@ examples/sahaab-video-deliverable.md 1 no Choosing, no dated settings
 1>2 frameworks/effects-request.md - Choosing added; vendor and venue figures not
 1>2 frameworks/film-brief-structure.md - Choosing added; vendor and venue figure
 1>2 frameworks/generated-faults.md - Choosing, traps, methods added; vendor sett
-frameworks/nle-seats-and-routes.md 2 settings not reread
+2>3 frameworks/nle-seats-and-routes.md - Premiere, Final Cut lines re-dated; Res
 1>2 frameworks/pace-by-platform.md - Choosing, traps; platform ceilings live in
 frameworks/picture-lock.md 1->2 settings, traps, Choosing added
 1>2 frameworks/picture-side-of-a-dub.md - Choosing added; vendor and venue figur
@@ -43,13 +43,13 @@ frameworks/speed-and-time.md 1->2 settings, traps, Choosing added
 frameworks/trailer-structure.md 1->2 settings, traps, Choosing added
 library/h4/bins-and-selects.md 2 settings not reread
 library/h4/documentary-edit.md 2 settings not reread
-library/h4/final-cut-reference.md 2 settings not reread
+2>3 library/h4/final-cut-reference.md - Apple proxy, import, XML pages read 2026
 library/h4/grade-in-the-edit.md 2 settings not reread
 1>2 library/h4/index.md - Choosing added
 library/h4/montage-and-match.md 2 settings not reread
 library/h4/multicam-method.md 2 settings not reread
-library/h4/premiere-and-ae-reference.md 2 settings not reread
-library/h4/resolve-edit-page.md 2 settings not reread
+2>3 library/h4/premiere-and-ae-reference.md - Adobe pages read 2026-12-14 (S1670
+2>3 library/h4/resolve-edit-page.md - Resolve 21 manual and product page read 20
 library/h4/series-edit.md 2 settings not reread
 library/h9/ffprobe-reports.md 2 settings not reread
 1>2 library/h9/index.md - Choosing added
@@ -112,4 +112,5 @@ playbooks/words-and-captions.md 1->2 settings, traps, Choosing added
 1>2 tools.md - Choosing, traps; suite README not re-read
 1>2 uae.md - Choosing added; Ramadan dates in uae-market
 0>2 frameworks/voice-handover-elevenlabs.md - new file; settings from API refere
-0>2 frameworks/code-rendered-video.md - new file; licence terms of Remotion not
+2>3 frameworks/code-rendered-video.md - Remotion licence read 2026-12-14 (S16700
+0>3 library/h4/avid-and-frameio.md - new file; Avid KB, 2019 guide (old), Frame.
