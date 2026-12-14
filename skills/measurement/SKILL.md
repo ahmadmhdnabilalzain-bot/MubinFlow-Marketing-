@@ -157,8 +157,8 @@ partial period). Estimates carry a range. Modelled values are labelled.
   metric judges a campaign, or separating leading from lagging.
 - [Unit economics](unit-economics.md): read when setting a target CPA or
   ROAS, checking viability, or working CAC, LTV and payback.
-- [UTM convention](utm-convention.md): read when tagging any link or
-  when traffic shows as direct, unassigned or split across spellings.
+- [UTM convention](utm-convention.md), [case](utm-case-normalisation.md):
+  read when tagging any link or when traffic is direct or split.
 - [Naming conventions](naming-conventions.md): read when naming a
   campaign, ad set, ad, creative file or email.
 - [Event taxonomy](event-taxonomy.md): read when specifying or auditing
@@ -199,17 +199,15 @@ partial period). Estimates carry a range. Modelled values are labelled.
   [key events](ga4-conversions-audiences.md): read for GA4 Admin.
 - [Default channel group](ga4-default-channel-group.md): read when
   traffic lands in the wrong channel, or for engaged-session rules.
-- [BigQuery and API](ga4-bigquery-and-api.md): read for the export or
-  server events to GA4.
+- [BigQuery and API](ga4-bigquery-and-api.md): read for export, server events.
 - [GTM container](gtm-web-container.md), [consent](gtm-consent-mode.md),
   [server](gtm-server-side.md), [debugging](gtm-debugging.md): any
   Tag Manager task.
 - [Tracking examples](library/examples/index.md): read for a plan for a
   clinic, cafe, shop, B2B firm or home service.
-- [Clean rooms and tag gateway](clean-rooms-and-tag-gateway.md): read
-  when a clean room or the Google tag gateway is proposed.
-- [Attribution](attribution.md): read when platform and analytics numbers
-  disagree, or choosing a model or window.
+- [Clean rooms, tag gateway](clean-rooms-and-tag-gateway.md): read if proposed.
+- [Attribution](attribution.md), [GA4 windows](ga4-attribution-settings.md):
+  read when counts disagree, or choosing a model, window or counting.
 - [Incrementality](incrementality.md): read when asked whether a channel
   truly adds sales, or planning a holdout, geo test or lift study.
 - [Choosing a method](choosing-a-method.md): read when deciding between
@@ -230,12 +228,11 @@ partial period). Estimates carry a range. Modelled values are labelled.
   tracking, consent banners, hashing or messaging consent are in play.
 - [Reporting cadence](reporting-cadence.md): read when planning what is
   reviewed daily, weekly, monthly or quarterly, and by whom.
-- [Offline events to GA4](offline-events-to-ga4.md): read when a CRM
-  sale or call must appear in GA4.
+- [Offline events](offline-events-to-ga4.md), [import](ga4-import-and-dedup.md):
+  read when a CRM sale reaches GA4, or an order may count twice.
 - [Google Ads conversion upload](google-ads-conversion-upload.md): read
   for Ads uploads, adjustments, identifiers, the Data Manager API.
-- [Heatmap and recording consent](replay-and-heatmap-consent.md): read
-  when installing a replay or heatmap tool.
+- [Replay consent](replay-and-heatmap-consent.md): read before a heatmap tool.
 - [Panel traffic estimates](panel-traffic-estimates.md): read when a
   tool's competitor traffic number is quoted or used.
 - [Sources](sources.md): read when you need the origin or retrieval date

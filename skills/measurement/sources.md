@@ -3269,3 +3269,144 @@
 - tier: P
 - supports: dated versions v24 to v26.3 with conversion, lift and enhanced
   conversions changes
+
+## S37000
+- title: About Data Import
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10071301
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: kinds of import; 1 GB source size; 120 uploads per property per
+  day; 1 GB storage per type; source counts per type; SFTP frequency; join
+  times
+
+## S37001
+- title: Import events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10325025
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event CSV fields; 2 calendar days plus today timestamp rule;
+  (unassigned imported); 10 event data sources; name and value limits
+
+## S37002
+- title: About improving measurement for purchase events (Beta)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/16391665
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: multi-source purchase de-duplication; refund exemption; earlier
+  timestamp wins; insert-only; identifiers; 30 minute import; 3 day BigQuery
+  update
+
+## S37003
+- title: Minimize duplicate key events with transaction IDs
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12313109
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: transaction_id de-duplication; empty string de-duplicates all;
+  unique per order; same ID for different orders undercounts
+
+## S37004
+- title: What's new in Google Analytics (2026 releases)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9164320
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 11 December 2026 multi-source de-duplication; 7 December
+  unassigned imported; 11 August conversion windows; 11 June Source Group
+
+## S37005
+- title: Exporting data from Google Analytics 4 properties to BigQuery
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily, fresh daily and streaming table; limits; USD 0.05 per GB
+  and 600,000 events per GB; streaming exclusions; table update window
+
+## S37006
+- title: Set up BigQuery Export
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9823238
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 million daily limit; pause rule and notification; streaming no
+  limit; fresh daily for 360 only; payment rule
+
+## S37007
+- title: BigQuery Export schema
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7029846
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: late-event update for up to three days; intraday table deleted;
+  event_original_occurrence_timestamp after 72 hours
+
+## S37008
+- title: BigQuery Fresh Daily export (GA360)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/15604391
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fresh daily is 360 only; arrives by 5 AM; 60 minute batches
+
+## S37009
+- title: Select attribution settings
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10597962
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reporting attribution model; channels; key event lookback 30 or 7
+  and 90, 60 or 30 days; defaults for conversion settings
+
+## S37010
+- title: URL builders: collect campaign data with custom URLs
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10917952
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameter values case sensitive; Meta and meta separate; lowercase
+  advice
+
+## S37011
+- title: Import campaign data
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10071305
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: utm_id, source, medium, campaign must match exactly; Facebook and
+  facebook differ; currency required; daily re-upload
+
+## S37012
+- title: Event collection limits
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-property collection limits; 100,000 events per user per day;
+  name and value lengths
+
+## S37013
+- title: About conversion counting options
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3438531
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Every and One counting; applies to future conversions only; repeat
+  rate

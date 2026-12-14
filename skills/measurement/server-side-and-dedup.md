@@ -57,7 +57,9 @@ conversions than the order system. Stack context:
 - **Google Analytics**: purchases are counted once per `transaction_id`;
   empty or constant ids break it [S61]. The Measurement Protocol does
   not add other de-duplication; do not send an event from both the tag
-  and the server unless you rely on `transaction_id` [S82].
+  and the server unless you rely on `transaction_id` [S82]. The exact
+  `refund` event is exempt, so partial refunds repeat; table and
+  checks in [import and de-dup](ga4-import-and-dedup.md) [S37002].
 - **Google Ads**: conversions from the tag and imports share an order
   id field for sales; a duplicate gclid plus conversion name and time
   is not reported twice on offline import [S74].
