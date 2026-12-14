@@ -42,5 +42,14 @@ Each item passes or fails on evidence. Record the evidence beside it.
 - [ ] An automatic shot match, if used, ran on ungraded clips and its
       result was re-read against the strict table
       (playbooks/match-shots.md).
+- [ ] HDR master: white at 203 cd/m2 (75 per cent HLG, 58 per cent PQ),
+      each face in its level row, MaxFALL read on the active image
+      (frameworks/hdr-reference-levels.md).
+- [ ] Flashes, flicker and patterns tested against BT.1702-3 with the
+      frame-rate spacing counted, and any run over five seconds
+      listed (frameworks/photosensitivity-flash-tests.md).
+- [ ] The ACES output transform ID is copied from the config, the gamut
+      compression is applied once, and no look is applied twice
+      (library/h3/aces-2-output-ids-and-gamut.md).
 - [ ] Every claim about a platform names the page read and its date,
       or says "unverified".
