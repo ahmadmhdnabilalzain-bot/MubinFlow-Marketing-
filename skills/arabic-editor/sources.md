@@ -400,3 +400,254 @@ Every volatile fact in this pack cites one of these.
 - supports: the small-sample two-reader estimate N = (n1+1)(n2+1)/(m+1)
   - 1; the catalogue record was seen, the paper's text was not read
   [unverified]
+
+## S5900
+- title: قائمة المصطلحات (Islamic Financial Services Board Arabic glossary)
+- publisher: Islamic Financial Services Board
+- url: https://www.ifsb.org/ar/%D9%82%D8%A7%D8%A6%D9%85%D8%A9-%D8%A7%D9%84%D9%85%D8%B5%D8%B7%D9%84%D8%AD%D8%A7%D8%AA/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic definitions of murabaha, ijara, sukuk, takaful, mudaraba,
+  musharaka, wakala, arbun, qard and the takaful fund words
+
+## S5901
+- title: المالية الإسلامية (CBUAE Islamic finance page, Arabic)
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/ar/our-operations/islamic-finance/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the central bank supervises Islamic banks, windows, finance
+  companies and takaful firms; count of 43 institutions on the day read
+
+## S5902
+- title: الهيئة العليا الشرعية (CBUAE Higher Sharia Authority page, Arabic)
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/ar/our-operations/islamic-finance/shariah/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the authority sets standards, adopts AAOIFI standards, oversees
+  internal sharia supervisory committees
+
+## S5903
+- title: Federal Decree-Law No. 14 of 2018 on the Central Bank, financial
+  institutions and insurance (Arabic text)
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/ar/legislations/3284
+- published: 2018
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic definitions of sharia-compliant activities, takaful
+  company, insured, Higher Sharia Authority
+
+## S5904
+- title: قانون رقم (8) لسنة 2007 بشأن حسابات ضمان التطوير العقاري في إمارة دبي
+- publisher: Dubai Legislation Portal
+- url: https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2007/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%20(8)%20%D9%84%D8%B3%D9%86%D8%A9%202007.html
+- published: 2007
+- retrieved: 2026-12-13
+- tier: P
+- supports: definition of the escrow account, the developer, off-plan units
+
+## S5905
+- title: تسجيل مشروع عقاري (DLD register a project service, Arabic)
+- publisher: Dubai Land Department
+- url: https://dubailand.gov.ae/ar/eservices/register-project/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: off-plan project registration, escrow account opening, the Oqood
+  portal, project approval certificate
+
+## S5906
+- title: تصريح إعلانات عقارية (DLD real estate ad permit, Arabic)
+- publisher: Dubai Land Department
+- url: https://dubailand.gov.ae/ar/eservices/real-estate-ad-permit/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: a permit for property advertising through the Trakheesi system;
+  excerpt only, the service text was not fully read
+
+## S5907
+- title: قانون رقم (4) لسنة 2019 بشأن مؤسسة التنظيم العقاري
+- publisher: Dubai Legislation Portal
+- url: https://dlp.dubai.gov.ae/Legislation%20Ar%20Reference/2019/%D9%82%D8%A7%D9%86%D9%88%D9%86%20%D8%B1%D9%82%D9%85%20(4)%20%D9%84%D8%B3%D9%86%D8%A9%202019%20%D8%A8%D8%B4%D8%A3%D9%86%20%D9%85%D8%A4%D8%B3%D8%B3%D8%A9%20%D8%A7%D9%84%D8%AA%D9%86%D8%B8%D9%8A%D9%85%20%D8%A7%D9%84%D8%B9%D9%82%D8%A7%D8%B1%D9%8A.html
+- published: 2019
+- retrieved: 2026-12-13
+- tier: P
+- supports: the regulator's Arabic name and the term real estate activities;
+  excerpt only
+
+## S5908
+- title: قرار مجلس الوزراء بشأن نظام الإعلانات الصحية
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/ar/legislations/2354
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic conditions for health advertisements: no superlatives, no
+  urgency lines, no guaranteed cure, no safety claim, not aimed at minors
+
+## S5909
+- title: Federal Decree-Law on medical products, the pharmacy profession and
+  pharmaceutical establishments (Arabic)
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/ar/legislations/2751
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic definitions of pharmaceutical product, dosage form,
+  patient leaflet, excipients, supplements and cosmetics in scope
+
+## S5910
+- title: قانون اتحادي رقم (15) لسنة 2020 في شأن حماية المستهلك
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/ar/legislations/1455
+- published: 2020
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic definitions of consumer, supplier, goods, service, price,
+  defect, discounts, promotion, explanatory data
+
+## S5911
+- title: قرار مجلس الوزراء بشأن اللائحة التنفيذية لقانون حماية المستهلك
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/ar/legislations/2157
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: price display, misleading advertising, warranty data, after-
+  sales service, licence for promotions and discounts
+
+## S5912
+- title: مرسوم بقانون اتحادي رقم (45) لسنة 2021 في شأن حماية البيانات الشخصية
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/ar/legislations/1972
+- published: 2021
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic terms: controller, processor, data subject, consent,
+  biometric data, cross-border processing, data protection officer
+
+## S5913
+- title: ضريبة القيمة المضافة (u.ae VAT page, Arabic)
+- publisher: UAE Government portal
+- url: https://u.ae/ar/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: VAT at 5 per cent, mandatory registration threshold AED 375,000,
+  Arabic names of the guides
+
+## S5914
+- title: مرسوم بقانون اتحادي بشأن الإجراءات الضريبية
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/ar/legislations/1625
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic terms: tax registration number, registrant, tax period,
+  tax residency certificate
+
+## S5915
+- title: مرسوم بقانون اتحادي رقم (8) لسنة 2017 في شأن ضريبة القيمة المضافة
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/ar/legislations/1227/download
+- published: 2017
+- retrieved: 2026-12-13
+- tier: P
+- supports: tax invoice within 14 days, registration number on invoices,
+  zero rate; the PDF scan reads poorly [unverified]
+
+## S5916
+- title: المعاجم والمصطلحات (UAE Federal Supreme Council terminologies page)
+- publisher: UAE Government
+- url: https://uaesupremecouncil.org/ar-AE/resources/terminologies.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: government Arabic for cloud, machine learning, API, AI,
+  augmented reality, big data, blockchain
+
+## S5917
+- title: قطاع الاتصالات (u.ae telecommunications page, Arabic)
+- publisher: UAE Government portal
+- url: https://u.ae/ar/information-and-services/infrastructure/telecommunications
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the regulator's Arabic name, mobile and 5G wording; excerpt only
+
+## S5918
+- title: مرسوم بقانون اتحادي بشأن تنظيم علاقات العمل
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/ar/legislations/1541
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic terms: employer, worker, work permit, probation, notice
+  period, end-of-service gratuity, work patterns
+
+## S5920
+- title: Federal Decree-Law No. (55) of 2023 on media regulation (English
+  text, re-read for Articles 17 to 20)
+- publisher: Dubai Development Authority (text of the law)
+- url: https://dda.gov.ae/-/media/FC851090038F4C97B352FBB5F0BD929F.pdf
+- published: 2023-10-02
+- retrieved: 2026-12-13
+- tier: P
+- supports: the content standards on heritage and national identity, values,
+  public morals and young people; advert labelling
+
+## S5923
+- title: خدمات وتصاريح الضيافة (Dubai DET hospitality services, Arabic)
+- publisher: Dubai Department of Economy and Tourism
+- url: https://www.dubaidet.gov.ae/ar/licences-and-permits/hospitality-services-and-permits
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: hotels, holiday homes and time-share are the named classes;
+  excerpt only
+
+## S5924
+- title: نظام الحلال الإماراتي (MOIAT halal page)
+- publisher: Ministry of Industry and Advanced Technology
+- url: https://www.moiat.gov.ae/ar/programs/halal
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: halal certificate for final products under Cabinet Resolution 10
+  of 2014; excerpt only
+
+## S5925
+- title: General Food Labelling Requirements, Code of Practice No. 5 of 2019
+- publisher: Abu Dhabi Agriculture and Food Safety Authority
+- url: https://www.adafsa.gov.ae/CMS/Guidelines/Code%20of%20Practice%20No.%20(05)%20of%202019%20General%20Food%20Labelling%20Requirements.pdf
+- published: 2019
+- retrieved: 2026-12-13
+- tier: P
+- supports: Abu Dhabi food label rules exist and treat production date on
+  pre-packaged food; excerpt only [unverified]
+
+## S5926
+- title: المدارس (KHDA Education Directory, Arabic)
+- publisher: Knowledge and Human Development Authority
+- url: https://web.khda.gov.ae/ar/Education-Directory/Schools
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the directory names curriculum, grades, fee card and school
+  calendar for each school; excerpt only
+
+## S5927
+- title: Language Plural Rules (CLDR charts, Arabic rows)
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic has six cardinal plural categories: zero, one, two,
+  few (n mod 100 in 3 to 10), many (n mod 100 in 11 to 99), other
