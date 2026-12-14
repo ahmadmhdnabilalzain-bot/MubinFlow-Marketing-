@@ -14,6 +14,11 @@ text carries "see every cost before you confirm" instead.
 
 ## Fields (Apple)
 
+Read on App Store Connect 14 December 2026 [S9700]: promotional text up
+to 170 characters; keywords up to 100 bytes, each over two characters,
+and the app name and company name are already searchable, so do not
+repeat them; other apps' names are not allowed.
+
 - Promotional text (170 max): "Split Ramadan bills into four payments.
   See every cost before you confirm. Pay in two taps." (about 80
   characters; counted by the script)
@@ -34,6 +39,11 @@ store tells developers not to repeat it [S9700]. Fixed list:
 passes with room for Arabic keywords, which cost more bytes each.
 
 ## Fields (Google Play)
+
+Read on Play Console Help 14 December 2026 [S17519]: name 30, short
+description 80, full description 4,000 characters, counted the same for
+full-width and half-width; repeated or irrelevant keywords in these
+fields risk suspension, so no stuffing.
 
 - Name (30 max): "Rasid: Bills and Instalments" (28 characters)
 - Short description (80 max): "Split any bill into 2 to 4 payments.

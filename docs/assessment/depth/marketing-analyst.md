@@ -241,3 +241,9 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: VAT rules page text unread beyond rate
 - uae.md: 1 to 2
   left: working-week page unread; peg page blocked
+
+## Deepened in unit D56 (score before to after, read 2026-12-14)
+- tools.md: 1 to 3
+  left: Looker schedule limits, TikTok API unread; 30 key events [unverified]
+- frameworks/stakeholder-challenge.md: 1 to 2
+  left: communication method; only the call-length setting is vendor-read

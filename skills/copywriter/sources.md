@@ -45,9 +45,12 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/specialty/international/localized-versions
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: hreflang rules
+- supports: hreflang rules; each version lists itself and all others;
+  both pages must point at each other or the tags are ignored; x-default
+  for unmatched languages; Google detects page language by its own
+  algorithms, not by hreflang or the lang attribute
 ## S7
 - title: Editorial policy
 - publisher: Google Advertising Policies Help
@@ -971,7 +974,7 @@
 - publisher: WhatsApp Help Center
 - url: https://faq.whatsapp.com/405903568419894/
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: catalogue item needs a unique title, one image, a country of origin;
   price, sale price, description, link and product code optional; prices not in
@@ -1000,7 +1003,7 @@
 - publisher: Google Business Profile Help
 - url: https://support.google.com/business/answer/3038177
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: description must not hold links, promotions or prices; name is the
   real-world name; repeated bilingual names and keywords in the name refused;
@@ -1010,7 +1013,7 @@
 - publisher: Google Maps contribution policy
 - url: https://support.google.com/contributionpolicy/answer/7400114
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: reviews must reflect a genuine experience; incentives for a review,
   or to change or remove one, are not allowed
@@ -1037,7 +1040,7 @@
 - publisher: Google Business Profile Help
 - url: https://support.google.com/business/answer/3039617
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: the business description must not exceed 750 characters and
   holds no URLs or HTML; the name is entered as on real-world signage
@@ -1605,3 +1608,151 @@
 - supports: UAE Media Council regulation, licence or permit requirements,
   A'men reporting platform with advertising content category for unauthorised
   or non-compliant ads, TDRA monitors online advertising of medical products
+## S17500
+- title: About responsive search ads (Google Ads Help)
+- publisher: Google
+- url: https://support.google.com/google-ads/answer/7684791
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 15 headlines and 4 descriptions per RSA; 30, 90 and 15
+  characters; pinning to headline 1, 2 or description 1 always shows, to
+  headline 3 or description 2 may not; pinning is not recommended for most
+  advertisers; pin 2 or 3 variants per slot; text customisation
+## S17501
+- title: About text generation in Meta Ads Manager
+- publisher: Meta
+- url: https://www.facebook.com/business/help/180641596861873
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to five variations of primary text and headline; English,
+  Portuguese, Spanish inputs only; no per-variation reporting; branding tone
+  and blocked words; some verticals lack access
+## S17502
+- title: Health and wellness (Meta Advertising Standards), re-read
+- publisher: Meta
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 18-plus targeting for weight, cosmetic and supplement ads;
+  clickbait with a set timeframe and no qualifier barred; incurable-disease
+  cure claims barred; ad must state the time taken for noticeable results
+## S17503
+- title: Fake and misleading content, reviews (Google Maps contributor policy)
+- publisher: Google
+- url: https://support.google.com/contributionpolicy/answer/7400114
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid or incentivised reviews barred; merchants may not offer
+  payment, discounts or goods for a review or its removal; may not
+  selectively solicit positive reviews; may ask for genuine reviews
+## S17504
+- title: Rules and eligibility (Cannes Lions 2027)
+- publisher: Cannes Lions
+- url: https://www.canneslions.com/awards/awards-support/rules-and-eligibility
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: entry submitted as published or aired; genuine brief on a normal
+  paying contract; not speculative or conceptual; AI use declared; proof of
+  impact for each claim; media final at payment
+## S17505
+- title: Prohibited commercial practices (Meta Advertising Standards)
+- publisher: Meta
+- url: https://transparency.meta.com/policies/ad-standards/deceptive-content/prohibited-commercial-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: deceptive pricing, unauthorised endorsements and guaranteed
+  returns named as prohibited commercial practices
+## S17506
+- title: Spam (Meta Community Standards)
+- publisher: Meta
+- url: https://transparency.meta.com/policies/community-standards/spam/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: buying or selling engagement barred; cash giveaways for
+  engagement barred; like and share gating barred
+## S17507
+- title: Email sender guidelines (Google Workspace Admin Help)
+- publisher: Google
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: from 1 February 2024 all senders SPF or DKIM, spam rate under
+  0.3% in Postmaster Tools; 5,000 a day or more adds SPF, DKIM, DMARC and
+  one-click unsubscribe with a visible unsubscribe link for marketing mail
+## S17508
+- title: Sender best practices (Yahoo Sender Hub)
+- publisher: Yahoo
+- url: https://senders.yahooinc.com/best-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: spam rate under 0.3%; list-unsubscribe with one-click POST
+  (RFC 8058) recommended for bulk senders; visible unsubscribe link;
+  unsubscribes honoured within 2 days
+## S17509
+- title: Template categorization (WhatsApp Business Platform)
+- publisher: Meta
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: marketing, utility and authentication categories; utility must
+  be non-promotional and tied to the user's order or account; mixed content
+  is marketing; a utility template found to be marketing is approved or
+  changed to marketing, review may be requested within 60 days
+## S17510
+- title: Influencing your title links in Google Search
+- publisher: Google
+- url: https://developers.google.com/search/docs/appearance/title-link
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no limit on title length; title link truncated to fit device
+  width; Google picks the title link from several sources automatically
+## S17518
+- title: Instagram feed image ad specifications (Meta Ads Guide)
+- publisher: Meta
+- url: https://www.facebook.com/business/ads-guide/image/instagram-feed
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: primary text 125 characters; headline 40 characters
+## S17519
+- title: Create and set up your app, store listing limits (Play Console Help)
+- publisher: Google
+- url: https://support.google.com/googleplay/android-developer/answer/9859152
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: app name 30, short description 80, full description 4,000
+  characters; limits count full and half width alike; repetitive keywords
+  in these fields can lead to suspension
+## S17520
+- title: Text size in translation (W3C Internationalization)
+- publisher: W3C
+- url: https://www.w3.org/International/articles/article-text-size
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: translated text normally expands; short strings expand most
+  (up to 10 characters 200 to 300 per cent, over 70 about 130 per cent,
+  IBM figures for European languages); no Arabic rate given
+## S17521
+- title: Product title requirements and guidelines (Amazon Seller Central)
+- publisher: Amazon
+- url: https://sellercentral.amazon.ae/help/hub/reference/external/GYTR6SYGFA5E3EQC
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: titles at most 75 characters including spaces; no promotional
+  phrases; no !, $, ?, _, {, }, ^ characters; no all capitals; the page's
+  own applies-to line read United States, so confirm the category on the
+  live form

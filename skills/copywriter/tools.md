@@ -1,6 +1,6 @@
 # Tools the copywriter operates
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Use for what each tool does for the role, what to set, what limits to
 respect. Limits for ad fields live in
@@ -33,7 +33,10 @@ respect. Limits for ad fields live in
   see the format that wins and the entities they cover.
 - **Search Console** (via the SEO Specialist): queries, clicks,
   impressions for your pages; use the query list to rewrite titles.
- Google may rewrite titles and snippets and sets no fixed length [S4][S5].
+  Google may rewrite titles and snippets and sets no fixed length
+  [S4][S5]. Read 14 December 2026: there is no limit on a title, and
+  the title link is cut to fit the device width; Google chooses it
+  from several sources [S17510].
 - **SERP preview**: paste title and description to see truncation;
   confirm in the live result.
 - **Arabic keyword tools**: check variants in the tool the SEO Specialist uses;
@@ -44,10 +47,11 @@ respect. Limits for ad fields live in
 Ask the PPC Specialist or Social Media Manager for the current
 field list; this pack does not restate limits.
 
-- **Google responsive search ads**: 3 to 15 headlines and 2 to 4
-  descriptions, with the character limits in `platform-specs`; assets
-  combine in any order, so each stands alone; asset ratings suggest,
-  not decide; heavy pinning is discouraged [S11]. Editorial rules
+- **Google responsive search ads**: 3 to 15 headlines of 30
+  characters and 2 to 4 descriptions of 90, two paths of 15; assets
+  combine in any order, so each stands alone; text pinned to headline
+  1, headline 2 or description 1 always shows, pinning is not
+  recommended for most advertisers [S17500][S11]. Editorial rules
   apply to every asset [S7].
 - **Meta ads**: primary text, headline and description fields, with
   truncation that varies by placement; read the preview; policy rules
@@ -57,11 +61,14 @@ field list; this pack does not restate limits.
 - **Google Business Profile posts and product text**: short, factual;
   accuracy supports ranking and trust.
 - **WhatsApp Business templates**: authored in WhatsApp Manager or via
-  API; each template needs a category; templates are reviewed
- automatically and only approved ones send [S16]. What the API
-  lets a program do: create and submit templates, read status. Pitfall:
-  a utility-looking template with promotion is categorised as
-  marketing [S16].
+  API; each template needs a category (marketing, utility or
+  authentication); only approved ones send [S16]. Read 14 December
+  2026: utility must be non-promotional and tied to the user's order,
+  account or service; a generic survey is not utility; mixed content
+  is marketing. A template chosen as utility that WhatsApp judges to
+  be marketing is approved as marketing, and a review can be asked
+  for within 60 days [S17509]. What the API lets a program do: create
+  and submit templates, read status.
 
 ## Email tools
 
@@ -69,8 +76,11 @@ field list; this pack does not restate limits.
   preview at mobile width; add preheader and plain-text part; check
   dynamic fields with fallbacks.
 - Bulk-sender rules: Gmail and Yahoo require one-click unsubscribe and
-  low spam-complaint rates [S21][S22]; the CRM Specialist sets headers,
-  you supply the visible unsubscribe copy.
+  low spam-complaint rates [S21][S22]. Read 14 December 2026: spam rate
+  under 0.3% for all senders; 5,000 a day to Gmail adds DMARC and
+  one-click unsubscribe with a visible link [S17507]; Yahoo wants
+  unsubscribes honoured within 2 days [S17508]. The CRM Specialist
+  sets headers; you supply the visible unsubscribe copy.
 - Vendor subject-line studies are correlational or give no method
   [S23][S24]; test locally.
 
@@ -91,7 +101,19 @@ field list; this pack does not restate limits.
 - Use the client's CMS preview for pages; do not paste unreviewed text
   into live systems.
 
+## Choosing
+
+- Copy for a promotion on WhatsApp: write it as marketing; do not
+  disguise it as utility to dodge the category [S17509].
+- A search ad that must carry a legal line: pin it to description 1,
+  not headline 3, which may not show [S17500].
+- A title for search: write for the first 50 to 60 characters of the
+  phone view; length is not a rule, the cut is [S17510] [judgment].
+- Email under 5,000 a day to Gmail: the same 0.3% bar applies [S17507].
+
 ## Pitfalls
+
+- Pinning the same line to every slot, which removes the test [S17500].
 
 - Pasting text from a document into an ad tool and losing curly quotes
   or non-breaking spaces; re-check counts.

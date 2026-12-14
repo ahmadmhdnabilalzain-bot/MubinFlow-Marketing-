@@ -1,6 +1,6 @@
 # Tools the Marketing Analyst operates
 
-Verified: 2026-12-06. Limits are the vendors' and change; re-check
+Verified: 2026-12-14. Limits are the vendors' and change; re-check
 before committing to a client.
 
 ## Google Analytics 4
@@ -9,10 +9,15 @@ before committing to a client.
 - **Reports that matter.** Traffic acquisition (session scope), user
   acquisition, events, key events, explorations (funnel, path, cohort),
   DebugView, data quality indicator.
-- **Limits.** 40-character event names, 25 parameters, 30 key events;
-  explorations sample above 10 million events; data thresholds on
-  demographics [S1][S3][S12][S11].
-- **API.** Data API reads reports (200,000 tokens a day standard),
+- **Limits.** 40-character event names, 25 event parameters of 100
+  characters, 25 user properties, 100,000 events per user per day
+  (read 14 December 2026 [S17511]); a key event whose name passes 40
+  characters is not reported as a key event [S17511]. The 30 key
+  events cap was not on the page read [unverified]. Explorations
+  sample above 10 million events; data thresholds on demographics
+  [S1][S3][S12][S11].
+- **API.** Data API reads reports (standard property: 200,000 core tokens a
+  day, 40,000 an hour, 14,000 an hour per project [S17512]),
   Measurement Protocol writes server-side events, the Admin API
   changes configuration, BigQuery export gives raw events [S17][S22][S16].
 - **Pitfalls.** Reading explorations as totals; forgetting 14-month
@@ -27,8 +32,8 @@ before committing to a client.
 ## Looker Studio
 - **Use.** Dashboards and scheduled PDF digests. Detail in
   [dashboard tool](frameworks/dashboard-tool.md).
-- **Limits.** Five sources per blend; extracts of 100 MB; free
-  schedules once a day [S101][S103][S104].
+- **Limits.** Five sources per blend and five tables [S17514];
+  extracts of 100 MB; free schedules once a day [S101][S103][S104].
 - **API.** Community connectors let a program add sources; checks on
   current terms before building [unverified].
 - **Pitfalls.** Credentials tied to a leaver; blends on mixed grain.
@@ -36,7 +41,8 @@ before committing to a client.
 ## Spreadsheets
 - **Use.** Prepared tables, reconciliation, pacing. See
   [spreadsheet methods](frameworks/spreadsheet-methods.md).
-- **Limits.** 20 million cells per Sheets file [S105]; IMPORTRANGE
+- **Limits.** 20 million cells or 100 MB per Sheets file
+  [S105][S17516]; IMPORTRANGE
   10 MB [S108]; Apps Script fetch quotas [S109].
 - **API.** Sheets API and Apps Script write tables on a schedule.
 
@@ -55,8 +61,9 @@ before committing to a client.
 ## Search Console
 - **Use.** Query, page, country, device performance; feeds
   `ranking-report` consumers.
-- **Limits.** 50,000 rows a day per site per type through the API,
-  25,000 rows per request, data 2 to 3 days late [S123][S125].
+- **Limits.** 50,000 rows a day per search type through the API, 25,000
+  rows per request, 1,200 queries a minute per site [S17513]; data 2
+  to 3 days late [S123][S125].
 - **Pitfall.** Anonymised queries missing from tables [S124].
 
 ## Commerce and CRM
@@ -71,9 +78,22 @@ before committing to a client.
 ## Warehouse (where one exists)
 - BigQuery with GA4 export suits clients with over 100,000 events a
   day or the need for user-level joins `[judgment]`. Standard property
-  daily export is capped at 1 million events [S16]. Keep a view per
+  daily export is capped at 1 million events [S16][S17515]. Keep a view per
   dashboard so logic lives in one place. Costs: storage, queries and
   streaming per GB [S16].
+
+## Choosing
+
+- A client over about 1 million events a day on a standard property:
+  the daily export will drop days; use streaming or a 360 property, or
+  report from the API with the token budget in mind [S17515][S17512].
+- Over 5 sources in a dashboard: build a view in the warehouse; a blend
+  stops at five [S17514].
+- Over 25,000 rows of query data: page with `startRow`; past 50,000 a
+  day per type the rest is not exposed, so export to a warehouse early
+  [S17513].
+- Event names above 40 characters silently drop: name events in short
+  snake case and check key events in DebugView [S17511].
 
 ## Chart and design
 - Use the [chart choice](frameworks/chart-choice.md) rules in every

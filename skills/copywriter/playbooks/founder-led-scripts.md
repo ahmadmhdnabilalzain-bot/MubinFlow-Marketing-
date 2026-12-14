@@ -29,10 +29,13 @@ loses viewers. Write beats and capture the voice first.
    point only.
    **Length from words.** A founder speaks about 2.2 to 2.5 words a
    second on camera, so 100 to 110 words fills 45 seconds
-   [judgment]; the 2.5 figure is in the
-   [video playbook](video-and-reel-scripts.md). Count the words
-   in each language after writing; time the founder's own read, which
-   decides. Gaps for B-roll or a pause count as time, not words.
+   [judgment]; BBC puts live subtitle rates at 160 to 180 words a
+   minute, 2.7 to 3 a second [S14106], so 2.2 to 2.5 leaves room for
+   breath and pauses; the 2.5 figure is in the
+   [video playbook](video-and-reel-scripts.md). No primary speech-rate
+   page was read for founders, so the founder's own timed read wins.
+   Count the words in each language after writing.
+   Gaps for B-roll or a pause count as time, not words.
 3. **Choose a story that is specific and costly to tell**: a mistake,
    a number the founder changed their mind on, a customer who was
    right when they were wrong [judgment]. A brand history is not a
@@ -57,6 +60,16 @@ loses viewers. Write beats and capture the voice first.
    organic engagement and not prop up weak ones [unverified].
 8. **Give the founder an edit note**: lines that may be cut, the one
    that must stay, the proof shot.
+
+## Choosing
+
+- A founder who speaks fluently and fast: script three beats, not
+  lines; edit from their take.
+- A founder who freezes on camera: voice-over on B-roll from the
+  script, their face only for the last line.
+- A claim in the founder's mouth: gate it before the take, not after.
+- A founder post to be boosted on LinkedIn: only with their approval
+  and only if it already earns organic reach [unverified].
 
 ## Worked example (Tharwa Advisory, fictional)
 

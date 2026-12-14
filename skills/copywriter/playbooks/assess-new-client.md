@@ -130,6 +130,16 @@ every service page. Where the bound cut some, read the rest with
 read. A signer returns an assessment that judged the site from fewer
 than every service page.
 
+## Choosing
+
+- Five looks or fewer for the whole task: home, the goal page, one
+  service page, about, then the second-language page, in that order.
+- A site behind a sign-in or a booking wall: write "not seen" for it;
+  never grade from memory.
+- A regulated sector: grade the claims first; the wording of the
+  approver's papers outranks style.
+- A rival's site: no look before a signed research dossier names it.
+
 ## Quality gate
 
 Each of these passes on evidence:

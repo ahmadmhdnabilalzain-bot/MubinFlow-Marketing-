@@ -79,6 +79,27 @@ limits; the [template](../templates/copy-deliverable.md).
   suggestions, and keep their voice unless the guide says otherwise.
 - **Spellchecker disagrees with the brand**: the brand wins; note it.
 
+## Choosing
+
+- Point edit on changed lines: steps 5 to 10 on those lines only.
+- A new piece: all twelve steps.
+- A client's own text: fix errors, mark taste as suggestions.
+- Time short: cut rhythm polish, keep facts, claims and the final pass.
+
+## Limits to test in step 8
+
+Read on each vendor's own page, 14 December 2026; test the paste, not
+the document count:
+
+- Google responsive search ad: headline 30, description 90, path 15
+  characters [S17500].
+- Instagram feed: primary text 125, headline 40 [S17518].
+- Google Play: name 30, short description 80, full 4,000 [S17519].
+- App Store Connect: promotional text 170 characters; keywords 100
+  bytes, which Arabic letters use faster than Latin [S9700].
+- Meta text generation reads English, Portuguese and Spanish only, so
+  an Arabic variant is never machine-made [S17501].
+
 ## Quality gate
 
 All checklist items pass; no unlogged claims; no open `[ ]`

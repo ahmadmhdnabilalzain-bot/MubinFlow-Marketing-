@@ -1,6 +1,6 @@
 # Framework: wording this agency refuses, with the replacement
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## When to use it
 
@@ -18,9 +18,9 @@ pack; this file holds the words.
 ## The refusals
 
 **Fake scarcity.** "Only 3 left", "selling fast", a stock bar, with no
-stock data behind it. A low-stock bar that does not match stock, or
-"limited stock" with no sales history, misleads [judgment]. Replace
-with a true deadline, or the real count.
+stock data behind it. Meta names deceptive pricing a prohibited
+commercial practice [S17505]; a low-stock bar that does not match stock
+misleads [judgment]. Replace with a true deadline, or the real count.
 
 **Fake urgency.** A countdown that restarts, an "ends tonight" that
 does not. A timer must hit a real end and prices must return after it
@@ -28,16 +28,18 @@ does not. A timer must hit a real end and prices must return after it
 
 **Invented testimonials and review posing.** A review you wrote, a
 quote with a stock name, "10,000 happy customers" with no count.
-Replace with real quotes held with permission and contact details
-[judgment].
+Unauthorised endorsements are named by Meta [S17505]. Replace with real
+quotes held with permission and contact details.
 
 **Invented apologies and reasons.** "We made a mistake, so 50 per cent
 off". Replace with the true reason or no reason.
 
 **Outcome promises.** "Lose 5 kg in 7 days", "3x your sales". Meta bars
 time-framed result promises without qualifiers in health and weight
-contexts [S105]; the claim also needs proof. Replace with the process,
-the evidence you hold and a typical, labelled result.
+contexts, and wants the ad to state the time taken for noticeable
+results [S17502] (earlier read [S105]); the claim also needs
+proof. Replace with the process, the evidence you hold and a typical,
+labelled result.
 
 **Personal-state lines.** "Tired of your embarrassing skin?" Asserting
 or implying a personal condition breaches the personal-attributes rule
@@ -49,7 +51,8 @@ the advertiser owns, or a review site owned by the seller. It must
 stay recognisable as an ad [judgment]. Replace with a labelled advertorial.
 
 **Engagement bait.** "Comment YES and tag three friends to win" used to
-farm reach, and pod instructions. Replace with a real question the
+farm reach, and pod instructions. Meta bars like and share gating and
+cash giveaways for engagement [S17506]. Replace with a real question the
 audience wants to answer; prize mechanics go through the promotions
 file in `compliance`.
 
@@ -58,9 +61,11 @@ customer. Disclose the link in the same line [judgment].
 
 **Spec work passed off as run work.** A demo spot, a case film or an
 entry that never ran, or that was changed after airing, entered or
-shown as live work. Award rules require the work to be submitted
-exactly as published on a real paying contract and brief, with proof of
-impact for each claim [S139][S140]. Replace with the unaired piece
+shown as live work. Cannes Lions 2027 rules require the entry as
+published or aired,
+from a normal paying contract and genuine brief, not speculative or
+conceptual, AI use declared, and proof of impact for each claim
+[S17504] (also [S139][S140]). Replace with the unaired piece
 labelled "concept, not run" and no results.
 
 **A real person's grief used as a hook.** A victim's or family's real
@@ -71,7 +76,9 @@ and offer the consent route only through the client's care team
 
 **Fake reviews and review rewards.** Reviews written for the business,
 or offered a discount or gift for posting or removing one. Google
-bars incentives and fake engagement [S142]. Replace with a QR card and
+Maps bars payment, discounts or goods for a review or for removing
+one, and bars selectively asking only happy customers [S17503]; it
+allows asking every customer for a genuine review. Replace with a QR card and
 a plain request to real customers
 ([micro budget](../playbooks/micro-budget-business.md)).
 
@@ -79,6 +86,25 @@ a plain request to real customers
 outside the checked set, written "because you are clever". Replace with
 English and Arabic only; the language is not offered; tell the account
 manager.
+
+## Choosing
+
+- A client wants urgency: a real deadline with a real end passes;
+  a looping timer never does. Pick the deadline, not the timer.
+- A client wants reviews: ask every customer in the same words; do not
+  filter to the happy ones, which Google names as barred [S17503].
+- A client wants a before-and-after: health and weight ads go to
+  18-plus and state the time taken [S17502]; else drop the image.
+- An entry is wanted for an award: only run work qualifies [S17504].
+
+## Settings read 2026-12-14
+
+Meta health: 18-plus targeting, cure claims for named incurable
+diseases barred [S17502]. Google Maps: no incentive of any kind for a
+review [S17503]. Cannes Lions 2027: eligibility rules above [S17504].
+Meta Spam standard: engagement trading barred [S17506]. Unread:
+Meta's page on misleading claims did not open; UAE rows are in
+`compliance`.
 
 ## Failure modes
 

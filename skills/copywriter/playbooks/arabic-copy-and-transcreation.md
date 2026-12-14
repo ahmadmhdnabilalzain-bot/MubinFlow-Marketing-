@@ -1,6 +1,6 @@
 # Playbook: Arabic copy and transcreation
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -37,8 +37,14 @@ exists, placement limits, and the gulf-reader's attested-usage check
    and price order left-to-right
    ([bidi rules](../frameworks/arabic-craft.md)). Done when a layout
    preview shows no reversed runs.
-7. **Check length**: Arabic often needs more room; fit it to the
-   placement (`platform-specs`) without cutting facts.
+7. **Check length**: translated text normally grows, short strings
+   most (up to 10 characters 200 to 300 per cent, over 70 about 130
+   per cent, in IBM's figures for European languages, read at W3C
+   14 December 2026 [S17520]); no Arabic rate is given there, so
+   count the Arabic against the placement (`platform-specs`) and never
+   cut facts to fit. Google counts a character as one in Arabic as in
+   Latin (only Korean, Japanese and Chinese count as two)
+   [S17500].
 8. **SEO layer**: Arabic title, description and h1 with natural query
    wording; confirm variants with the SEO Specialist.
 9. **Seasonal wording**: use greetings from [UAE](../uae.md); never
@@ -63,6 +69,17 @@ exists, placement limits, and the gulf-reader's attested-usage check
   for facts; transcreate persuasive lines; review everything.
 - **Medical, tax and legal Arabic**: translate, do not transcreate;
   the subject approver reads the Arabic too.
+
+## Choosing
+
+- Legal, medical or tax line: translate; the subject approver reads
+  the Arabic.
+- Slogan, hook or pun: transcreate, from the brief, not the English.
+- Product facts and specifications: localise; keep numbers exact.
+- Client-supplied Arabic: edit for typography, not register.
+- Tight placement (a 30-character search headline): write the Arabic
+  first at that limit, then the English; short strings grow most
+  [S17520].
 
 ## Short on time
 

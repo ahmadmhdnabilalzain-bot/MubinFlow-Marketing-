@@ -1871,3 +1871,65 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: Eid Al Fitr 1 to 3 Shawwal (4 days), Eid Al Adha 10 to 12 Dhu Al
   Hijjah, Hijri New Year, National Day 2 and 3 December, Islamic holidays by
   moon sighting, page dated 29 Oct 2026
+## S17511
+- title: Analytics collection and configuration limits (GA4)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event name 40 characters; 25 event parameters; parameter value
+  100 characters; 25 user properties; 100,000 events per user per day
+## S17512
+- title: Data API quotas (Google Analytics)
+- publisher: Google
+- url: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard property core tokens 200,000 a day, 40,000 an hour,
+  14,000 an hour per project
+## S17513
+- title: Search Console API data limits and usage limits
+- publisher: Google
+- url: https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Search Analytics exposes at most 50,000 rows a day per search
+  type, 25,000 rows a request; per-site 1,200 queries a minute
+## S17514
+- title: Blend data (Looker Studio, how blends work)
+- publisher: Google
+- url: https://support.google.com/looker-studio/answer/9061420
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to five data sources and five tables in a blend
+## S17515
+- title: BigQuery Export (GA4)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard properties have a daily export limit of 1 million
+  events; daily and streaming exports
+## S17516
+- title: Files you can store in Google Drive (Sheets cell limit)
+- publisher: Google
+- url: https://support.google.com/docs/answer/37603
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: spreadsheets up to 20 million cells or 100 MB
+## S17517
+- title: About phone call conversion tracking (Google Ads Help)
+- publisher: Google
+- url: https://support.google.com/google-ads/answer/6100664
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: calls from ads count when they last at least the minimum call
+  length; default 60 seconds; lowering to 15 or 30 seconds counts more
+  calls; call reporting must be on

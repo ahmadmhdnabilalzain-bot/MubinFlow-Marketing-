@@ -48,6 +48,13 @@ terms per page from the SEO brief, and which languages ship.
 8. Write Arabic as its own pages with their own headings, not a mirror
    ([transcreation](../../frameworks/localisation-transcreation.md)).
    Done when each language page stands alone.
+   Search facts read 14 December 2026: if the Arabic pages are fully
+   translated they are not duplicates of the English; hreflang tags
+   work only when each page names itself and the other, and an
+   x-default page covers unmatched languages; Google finds the page
+   language by its own algorithms, not by hreflang or `lang`
+   [S6]. A title has no length limit and is cut to the device width
+   [S17510]. Hand the tags to the web developer; do not write them.
 9. Cross-check: one voice, one set of terms (a glossary), no claim
    repeated with a different number, each page's search term in its
    title and first heading.

@@ -1,6 +1,6 @@
 # Worked example: marketplace listing for Rimal Roastery beans
 
-Verified: 2026-12-13. Fictional client. Method:
+Verified: 2026-12-14. Fictional client. Method:
 [marketplace copy](marketplace-copy.md).
 
 ## Facts sheet
@@ -18,6 +18,12 @@ Coffee, Medium Roast, Roasted in Dubai, 250 g, Best Seller!" gave
 `85 characters: FIX` with three findings: length over 75, the banned
 character "!", and a promotion phrase. The place and the claim move to
 the bullets.
+
+Rules read on Amazon Seller Central, 14 December 2026 [S17521]: at most
+75 characters with spaces; no promotional phrase; none of ! $ ? _ { } ^;
+no all capitals. The page's applies-to line said United States, so the
+checker's 75 is Amazon's global rule, not a UAE-specific read. noon's
+title rules need a seller account and were not read [unverified].
 
 ## Bullets
 
