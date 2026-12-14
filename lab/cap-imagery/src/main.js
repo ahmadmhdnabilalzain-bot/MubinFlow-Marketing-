@@ -20,3 +20,25 @@ function start() {
 }
 if (!params.has('poster')) start();
 window.__ready = true;
+
+// Choreography: transform, opacity and filter only. Skipped entirely
+// for reduced motion, so content is simply there.
+function choreograph() {
+  if (reduce) return;
+  document.documentElement.classList.add('rv');
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll('.grid li, .stage > *, h2.mono, .dev')
+    .forEach((el, i) => { el.style.setProperty('--i', i % 4); io.observe(el); });
+  const par = [...document.querySelectorAll('[data-par]')];
+  const tick = () => par.forEach((el) => {
+    const r = el.parentElement.getBoundingClientRect();
+    const k = (r.top + r.height / 2 - innerHeight / 2) * el.dataset.par;
+    el.style.translate = `0 ${k.toFixed(1)}px`;
+  });
+  addEventListener('scroll', () => requestAnimationFrame(tick),
+    { passive: true });
+  tick();
+}
+choreograph();

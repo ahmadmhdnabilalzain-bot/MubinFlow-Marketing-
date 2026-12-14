@@ -46,7 +46,7 @@ h2.mono { padding: 24px 0 16px; }
   box-shadow: 0 1px 2px #0003, 0 12px 24px -6px #0003,
     0 50px 90px -20px #0006; }
 .c1 { width: 50%; right: 4%; top: 10%; }
-.c2 { width: 24%; right: 40%; bottom: 10%; }
+.c2 { width: 24%; right: 40%; bottom: 14%; }
 .c3 { width: 20%; right: 8%; bottom: -8%; border-radius: 22px; }
 .dot { position: absolute; width: 18px; height: 18px; border-radius: 50%;
   background: var(--accent); left: 4%; bottom: 8%; }
@@ -56,11 +56,26 @@ h2.mono { padding: 24px 0 16px; }
   .dev { width: 118vw; right: -9vw; bottom: -300px; }
   .cover h1 { font-size: 64px; }
   .grid { grid-template-columns: 1fr; }
-  .stage { height: 640px; }
+  .stage { height: 700px; }
   .big { font-size: 76px; }
-  .c1 { width: 92%; right: 4%; top: 36%; }
-  .c2 { width: 56%; right: auto; left: 4%; bottom: 8%; }
+  .c1 { width: 92%; right: 4%; top: 46%; }
+  .c2 { width: 56%; right: auto; left: 4%; bottom: 14%; }
   .c3 { width: 42%; right: 4%; bottom: -4%; }
   .dot { bottom: 34%; }
   .tag { display: none; }
 }
+
+/* Reveals: blur-in + rise (IntersectionObserver ignores clip-path), staggered by --i. No layout props. */
+.rv .grid li, .rv .stage > *, .rv h2.mono, .rv .dev {
+  opacity: 0; filter: blur(8px); transform: translateY(28px) scale(.97);
+  transition: opacity .7s cubic-bezier(.2, .7, .2, 1),
+    filter .9s cubic-bezier(.2, .7, .2, 1),
+    transform .9s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+.rv .grid li.in, .rv .stage > .in, .rv h2.mono.in, .rv .dev.in {
+  opacity: 1; filter: none; transform: none; }
+.grid img { transition: transform 1.2s cubic-bezier(.2, .7, .2, 1); }
+.grid li:hover img { transform: scale(1.06) rotate(-.4deg); }
+.grid li:hover span { transform: translateY(-4px); }
+.grid span { transition: transform .4s; }

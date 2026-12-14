@@ -89,6 +89,19 @@ if (reduce || low || still) return;    // draws once, no loop
 // else rAF loop, paused by IntersectionObserver
 ```
 
+## Choreography (never-list)
+
+Sections reveal with opacity, blur and translate (no layout props),
+staggered 90 ms by `--i`; crops drift on scroll with `translate`
+(`data-par` -0.03 to 0.04 of distance from centre). Hovers scale and
+rotate the image, not just fade. Reduced motion skips all of it.
+Pitfalls: IntersectionObserver ignores clip-path, so a clipped-to-zero
+element never fires; the revealed class needs equal specificity.
+Never-list check of the demo: no icon grids, no centred hero, no
+alternating rows, custom layered shadows, one accent on ink and paper,
+grain on every ground, scroll choreographed. Weak spot: sections 02 and
+03 are uniform tile grids; vary tile sizes in production.
+
 ## Phone version (375)
 
 Own device cut-out (`device-phone`, 390/780 w), shown at 118vw and

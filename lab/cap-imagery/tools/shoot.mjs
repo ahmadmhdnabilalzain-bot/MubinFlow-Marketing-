@@ -27,7 +27,14 @@ for (const s of SIZES) {
     for (const img of await page.$$('img[loading=lazy]')) {
       await img.scrollIntoViewIfNeeded();
     }
-    await page.evaluate(() => scrollTo(0, 0));
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.body.scrollHeight; y += 400) {
+        scrollTo(0, y); await new Promise((r) => setTimeout(r, 120));
+      }
+      scrollTo(0, 0);
+      document.querySelectorAll('.rv *').forEach((e) => e.classList.add('in'));
+    });
+    await page.waitForTimeout(1500);
     await page.waitForTimeout(600);
     const base = `shots/page-${label}-${s.n}`;
     await page.screenshot({ path: `${base}-fold.jpg`, type: 'jpeg',
