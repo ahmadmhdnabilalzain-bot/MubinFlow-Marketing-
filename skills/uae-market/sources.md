@@ -873,3 +873,15 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - tier: P
 - supports: FTA worked example: revenue above AED 3 million in the prior
   period removes eligibility
+
+## S14211
+- title: Google Fonts METADATA.pb for Arabic families (ofl directory)
+- publisher: Google Fonts repository on GitHub
+- url: https://github.com/google/fonts/tree/main/ofl
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: licence OFL, weights, variable axes and subsets of Cairo, Tajawal,
+  Almarai, IBM Plex Sans Arabic, Noto Sans Arabic, Readex Pro,
+  Amiri, El Messiri, Noto Kufi Arabic, Noto Naskh Arabic; Changa,
+  Reem Kufi, Mada, Lalezar OFL
