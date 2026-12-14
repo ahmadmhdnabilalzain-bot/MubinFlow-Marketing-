@@ -69,3 +69,12 @@ Files plus manifest in the `design-deliverable`.
 ## Effort
 
 Thirty minutes for a post; two hours for a full campaign matrix.
+
+## Choosing
+
+- Scripted batch export: more than ten files. Misfit: a single post,
+  which exports by hand in minutes.
+- Manifest as CSV: a hand-off to the social and PPC desks. Misfit: a
+  web build, which takes JSON.
+- Export from the signed source every time: always. Misfit: re-saving
+  a JPEG for another size, which softens it.

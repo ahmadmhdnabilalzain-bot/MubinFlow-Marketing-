@@ -93,3 +93,16 @@ order: avif, webp, jpg. LCP image preloaded.
 Colour looks dull on upload: the profile is missing or the file is
 CMYK. Colour looks fine but the asset is soft: it was upscaled or
 double compressed.
+
+## Choosing
+
+- JPEG: a photograph for social or email. Misfit: text over flat
+  colour, which rings; use PNG.
+- PNG: flat graphics and transparency. Misfit: a photo feed post over
+  the size cap.
+- WebP with a JPEG fallback: web hero images. Misfit: a social upload,
+  which takes JPEG or PNG.
+- AVIF: a web page with a fallback in place. Misfit: any upload to a
+  social platform.
+- SVG: logo and icon. Misfit: a photograph.
+- TIFF: a print vendor or archive master. Misfit: web and social.

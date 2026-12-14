@@ -93,3 +93,15 @@ client and Director, in `design-deliverable`.
 ## Effort
 
 An hour for the comparison and note; the plan runs on the clock.
+
+## Choosing
+
+- Full reprint: more than one error, or items already handed out.
+  Misfit: one wrong field on one small item, where a partial reprint of
+  that item costs less.
+- Express reprint: a hard event date inside the standard lead time.
+  Misfit: no date pressure; the uplift buys nothing.
+- Redirect only: a wrong QR destination on a host the client controls.
+  Misfit: a wrong printed fact, which a redirect cannot fix.
+- Sticker: refused and priced so the client sees why; it fails a
+  readable wrong title or a covered code.

@@ -1,7 +1,7 @@
 # Arabic in Word, Excel and slides: the bidirectional traps
 
-Verified: 2026-12-14 (Microsoft's right-to-left support page read; no
-Office program was run here; Google Docs help was not read).
+Verified: 2026-12-14 (Microsoft's and Google's right-to-left help
+pages read; no Office or Google program was run here).
 
 Use when: a client's own staff will edit an Arabic or bilingual
 template in Microsoft Office or Google Docs, or an editable file comes
@@ -55,9 +55,47 @@ Map: the rules from "How the program decides"; the traps from
    check each chart; speaker notes follow their own direction.
 8. Headers, footers and page numbers: set direction there too; they
    are separate stories in the document.
-9. Google Docs: its right-to-left controls and fonts were not read
-   today; run the test paragraph before promising a template
-   [unverified].
+9. Google Docs, Sheets and Slides: see the next section; run the test
+   paragraph in the client's own account before promising a template.
+
+## Set-up on the staff machine
+
+- Typing needs the keyboard layout for Arabic added in Windows; Alt+Shift
+  toggles between installed keyboards, and the Language bar shows the
+  current one [S10653].
+- The display language (menus) and the authoring language are separate.
+  A staff member can keep English menus and type Arabic. Setting a new
+  editing language as preferred makes it the default in all Office
+  programs, so tell staff before they change it [S10653].
+- The paragraph buttons only show when a right-to-left language is
+  enabled; a template that "has no direction button" usually means the
+  language is not enabled on that machine [S10653].
+- Rule: ship a one-page set-up note with every Arabic template: add the
+  keyboard, check the two buttons, run the test paragraph [judgment].
+
+## Google Docs, Sheets and Slides
+
+- The right-to-left controls appear on their own when a file holds
+  right-to-left text or when you type it; they can be forced from the
+  home screen: Menu, Settings, "Always show right-to-left controls",
+  and the setting covers all three apps [S13210].
+- Docs: the Paragraph direction button on the toolbar sets one
+  paragraph. A table has its own setting: Format, Table, Table
+  properties, Column order, Right-to-left or Left-to-right [S13210].
+- Sheets: the Direction button flips the columns of the current sheet
+  only, not the others; the Cell direction button sets one cell.
+  Typing right-to-left text flips a cell by itself and it flips back
+  when you type left-to-right [S13210]. So a cell that mixes scripts
+  follows what was typed last [judgment]: set the cell direction by
+  hand in a shipped template.
+- Slides: Paragraph direction on the format toolbar, per text box
+  paragraph [S13210]. There is no theme-level direction in the help
+  page, so set it per layout placeholder and test [unverified].
+- Trap: a Docs template copied from Word keeps its direction, but a
+  new paragraph typed by staff follows the keyboard language; tell
+  staff to check the button on each pasted block [judgment].
+- Trap: a Sheets workbook with one sheet flipped and the others not
+  shows columns in two orders; flip every sheet or none.
 
 ## The test paragraph
 
@@ -77,6 +115,9 @@ style, not the line, was the repair.
 
 ## Choosing
 
+- Google Workspace client: ship a styled Doc copy and set direction on
+  each sheet and cell. Misfit: an Office-only client, who needs the
+  .dotx instead.
 - Direction set in the paragraph style: any shipped template. Misfit:
   none; but a style cannot fix pasted text, so give staff a one-line
   note on the direction button.

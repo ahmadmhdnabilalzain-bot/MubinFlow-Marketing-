@@ -145,3 +145,22 @@ settings were not re-read for the other files.
 - frameworks/what-we-never-state.md: 1 to 1; no Choosing section, no source ids
   cited, traps thin
 
+
+## Scored by reading (files read in full)
+
+Replaces the structural score above for these files. Before to after.
+- library/m7/arabic-in-office-tools.md: 2 to 3 (Google, Microsoft set-up).
+- frameworks/sign-arithmetic.md: 2 to 3.
+- frameworks/print-arithmetic.md: 2 to 3.
+- frameworks/kit-spec-table.md: 2 to 2 (figures are [judgment]).
+- frameworks/printed-arabic-bars-check.md: 2 to 3.
+- playbooks/make-signage-artwork.md: 1 to 2 (maker figures unverified).
+- playbooks/hand-off-to-print.md, make-the-business-card.md,
+  make-the-stationery.md, make-invoice-and-quotation.md,
+  make-the-deck.md, make-the-email-signature.md,
+  make-brochures-and-folders.md, plan-large-format-and-fleet.md,
+  make-the-stamp-artwork.md, handle-a-printed-error.md,
+  set-the-bilingual-editions.md, build-the-data-sheet.md,
+  library/f2/specify-the-print-job.md: 2 to 3 each.
+Not read in full, so unscored: card and brochure libraries, sector
+files, remaining f2 and j3 library files.

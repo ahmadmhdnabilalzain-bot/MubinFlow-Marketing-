@@ -1114,3 +1114,14 @@ those opened again for this pack are listed.
 - tier: P
 - supports: signature steps for new and classic Outlook, web and Outlook.com;
   use Word for tables
+
+## S13210
+- title: Edit & view text from right to left
+- publisher: Google Docs Editors Help
+- url: https://support.google.com/docs/answer/65166
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: always-show right-to-left controls setting; Docs paragraph
+  and table column-order direction; Sheets sheet and cell direction
+  and auto-flip; Slides paragraph direction

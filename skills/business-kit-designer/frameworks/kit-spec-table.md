@@ -83,3 +83,14 @@ to hold 20 mm, and re-run the type minimum on the shorter side.
 
 An unusual size (square card, folded card) changes the type minimums and
 the die. Ask for the printer's template before touching the layout.
+
+## Choosing
+
+- This table as the first call to the printer: any new kit job.
+  Misfit: a printer whose sheet is already in hand; the sheet wins.
+- 90 x 50 card: a standard card. Misfit: a printer stocking 85 x 55
+  only, where the sheet decides.
+- Saddle stitch: 4 to 12 page brochures. Misfit: more pages, which
+  need perfect binding.
+- Arabic minimums: any small item. Misfit: none; check on the proof,
+  not on screen.

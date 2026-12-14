@@ -107,3 +107,14 @@ Result: the write-up states why not a CMYK gold (looks mustard).
 ## Effort
 
 Three hours, plus the vendors' quote time.
+
+## Choosing
+
+- Full spec by item (use, process, stock, finish, profile, proof,
+  yield): any item over a few hundred copies or with a finish. Misfit:
+  a one-off office print from the client's own printer.
+- Three-quantity quote: a job whose run is still open. Misfit: a
+  fixed reprint, where one quote at the known quantity is enough.
+- Dedicated run: a brand colour that must match. Misfit: a ganged job
+  with a digital proof, which suits loose colour.
+- Start from last year's spec: never; each line traces to this brief.
