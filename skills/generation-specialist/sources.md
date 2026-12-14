@@ -1262,3 +1262,34 @@ automated reading and are not sources.
 - tier: P
 - supports: acrossfade default 44100 samples, xfade default 1 s, loudnorm
   defaults I -24 LRA 7 TP -2 and linear fallback
+
+## S38101
+- title: API pricing and costs (re-read in full)
+- publisher: Runway
+- url: https://docs.dev.runwayml.com/guides/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rates per model and feature, professional and HDR surcharges
+  (5, 20, 40 over 4 MP), reference video caps, upscale, frame rate, avatar
+  and audio rates, recipes, auto-duration billing
+
+## S38102
+- title: C2PA Technical Specification 2.5
+- publisher: C2PA
+- url: https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: action labels, c2pa.created digitalSourceType rule, c2pa.placed
+  and ingredient rules, 16.4.1.4.5, 16.4.1.12, 16.5.12
+
+## S38103
+- title: IPTC Digital Source Type vocabulary (humanEdits, composite terms)
+- publisher: IPTC
+- url: https://cv.iptc.org/newscodes/digitalsourcetype/humanEdits
+- published: 2024-09-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: definitions of humanEdits and
+  compositeWithTrainedAlgorithmicMedia
