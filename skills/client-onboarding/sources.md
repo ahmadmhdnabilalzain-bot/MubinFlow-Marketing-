@@ -307,3 +307,194 @@
 - tier: P
 - supports: adding a payment method in Billing settings and setting it
   as the primary payment method
+
+## S5600
+- title: Set up enhanced conversions for web using the Google tag
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13258081
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: unified enhanced conversions setting since April 2026; capture
+  methods; minimum fields; normalisation and hashing; 30 days to see impact;
+  GA4-imported goals unsupported
+
+## S5601
+- title: About offline conversion imports
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2998031
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: offline import and enhanced conversions for leads moving to the Data
+  Manager API from 15 June 2026; median 10 per cent more conversions with first-
+  party data; GCLID route
+
+## S5602
+- title: Google Click Identifier (GCLID): Definition
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9744275
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GCLID is a URL parameter from auto-tagging; needed for website
+  conversion tracking and offline import
+
+## S5603
+- title: About Google Ads Data Manager
+- publisher: Google Ads Data Manager Help
+- url: https://support.google.com/google-ads/answer/14639041
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Data Manager under Tools; sources such as BigQuery and HubSpot;
+  activation for conversion import and Customer Match
+
+## S5607
+- title: Verify your business on Google
+- publisher: Business Profile Help
+- url: https://support.google.com/business/answer/7107242
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: verification options are set by Google; video verification; phone
+  codes cannot be received by automated menus
+
+## S5608
+- title: Add and manage Play Console users and permissions
+- publisher: Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/9844686
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: owner and admin roles; account and app permissions; groups; access
+  expiry dates; only the owner links a payments profile
+
+## S5609
+- title: LinkedIn Insight Tag installation and status
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a418880
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Signals manager route; tag placement; sensitive-data pages;
+  Unverified status clears within about 24 hours of a visit
+
+## S5610
+- title: Handling Duplicate Pixel and Conversions API Events
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: redundant set-up; event ID and name pairing; 48-hour window; fbp or
+  external ID route and its limits
+
+## S5612
+- title: Conversions API End-to-End Implementation
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/end-to-end-implementation
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: assets and system user; staged onboarding goals; server-only data
+  control; API access tier labels
+
+## S5613
+- title: About Events API
+- publisher: TikTok for Business Help
+- url: https://ads.tiktok.com/help/article/events-api?lang=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Pixel or Events API required for Web Conversions; pixel plus Events
+  API with de-duplication recommended
+
+## S5614
+- title: Conversions API deduplication
+- publisher: Snap for Developers
+- url: https://developers.snap.com/marketing-api/Conversions-API/Deduplication
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: one unique identifier per conversion shared by pixel and server
+  event for the same Pixel ID; placeholder pitfalls
+
+## S5615
+- title: Embedded Signup overview
+- publisher: Meta for Developers (WhatsApp Business Platform)
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/embedded-signup/overview
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: what Embedded Signup collects and returns; customer owns the assets;
+  account model split into WhatsApp account and Messaging account
+
+## S5616
+- title: WhatsApp Cloud API Get Started
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/cloud-api/get-started
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: create a Meta app with the WhatsApp use case; test number; first
+  message
+
+## S5617
+- title: Email sender guidelines
+- publisher: Gmail Help
+- url: https://support.google.com/mail/answer/81126
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: requirements for all senders and for senders over 5,000 messages a
+  day; spam rate under 0.3 per cent; DMARC alignment; one-click unsubscribe
+
+## S5618
+- title: Set up SPF
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/33786
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: up to 10 include tags; ~all recommended; up to 48 hours to take
+  effect
+
+## S5619
+- title: Set up DKIM
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/180504
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 2048-bit key preferred, 1024 minimum for Gmail; default selector
+  google
+
+## S5620
+- title: Set up DMARC
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/2466580
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: record shape; allow 48 hours after SPF and DKIM; report mailbox
+
+## S5621
+- title: Yahoo sender best practices
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: DMARC at least p=none; rua recommended; one-click unsubscribe RFC
+  8058; DKIM at least 1024 bits
+
+## S5622
+- title: About two-factor authentication for your business portfolio
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/865384580786591
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: (page title and search excerpt only; body not opened) a two-factor
+  requirement for a business portfolio exists

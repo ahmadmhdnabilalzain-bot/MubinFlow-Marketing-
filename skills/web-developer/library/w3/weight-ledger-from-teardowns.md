@@ -123,3 +123,10 @@ Report script weight separately; the median was 1.5 MB and the heaviest 6.3 MB.
 The ledger snippet and the staged limits were exercised on a local
 three.js page and on the 41 sites (software graphics, one run per
 mode). [S724]
+
+## Fits and does not fit
+
+Stages fit scene-heavy pages; a flat landing page uses the flat budget alone. A
+phone column fits every build; it does not replace a real handset check.
+Self-hosting fits any build with decoders or wasm; it does not fit a client page
+already on a managed host that forbids it, which is escalated instead.

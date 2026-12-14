@@ -1,0 +1,52 @@
+# Worked example: paid social for Rimal Roastery
+
+Verified: 2026-12-13. Fictional client. Method:
+[paid social copy](paid-social-copy.md).
+
+## Brief
+
+Goal: first orders from coffee enthusiasts, 25 to 44, Dubai and Abu
+Dhabi. Placements: Instagram feed, Reels, TikTok. Offer: first bag
+swap-or-refund trial; no discount.
+
+## Limits (read from platform specs and TikTok help, date above)
+
+- Instagram feed: primary text shows 125 characters before "see more".
+- Reels: primary text 44 characters.
+- TikTok: ad text up to 100 English characters, 4 to 60 recommended
+  [S5714]; non-Spark text carries no links or hashtags [S5709].
+
+## Ads
+
+Test: one variable, the angle (freshness against trial). Everything else
+is held.
+
+| Ad | Placement | Text | Count |
+|---|---|---|---|
+| A1 | IG feed | Roasted in Dubai, at your door within 5 days of roast. | 54 |
+| A2 | IG feed | Not right? We swap your first bag. Roasted in Dubai. | 52 |
+| B1 | Reels | Roasted this week. Tried yet? | 29 |
+| B2 | Reels | First bag not right? We swap it. | 33 |
+| C1 | TikTok | Roast-to-door in 5 days. Swap it if you do not love it. | 55 |
+
+- Every first line is a complete message; none begins with the brand.
+- Reels text sits under the 44 limit and repeats the hook of the video.
+- Headline on feed: "Fresh beans, roasted in Dubai" (29); button "Shop
+  now".
+- Arabic A1: "محمّصة في دبي، وتصلك خلال 5 أيام من التحميص." (Gloss:
+  roasted in Dubai, reaches you within 5 days of roasting.) Written as
+  Arabic, address plural-neutral, no gender in the line.
+
+## Claims log
+
+| Claim | Proof | Rung |
+|---|---|---|
+| Within 5 days of roast | Fixture: roast-to-door in 5 days | 2 (ops) |
+| We swap your first bag | Client confirms the policy in writing | 2 |
+| Roasted in Dubai | Premises in Al Quoz | 1 |
+
+## Decision record
+
+Rejected: a percentage discount (the first-order margin is AED 53.59
+and a discount lowers it), a countdown (no real deadline), a result
+claim on taste. The test reads on first-order cost, not on clicks.

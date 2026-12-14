@@ -23,9 +23,8 @@
   ([UAE market](../uae-market/SKILL.md)).
 - **Ad spend**: paid by the client direct to the platform and never
   part of the sheet.
-- **Region of the card**: Higgsfield prices are as offered to
-  customers in the United States and may differ elsewhere [S3]; the
-  price the agency's account shows governs.
+- **Region of the card**: Higgsfield's published prices may differ
+  by region [S3]; the price the agency's account shows governs.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

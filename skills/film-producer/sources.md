@@ -145,3 +145,14 @@ the files of the units that cite them.
 - supports: where to search for a holder: credits, metadata,
   catalogues, collecting societies, and the ISWC (work) and ISRC
   (recording) identifiers; no rule of law is taken from it
+## S88
+- title: Higgsfield public sample "The Fall" (the owner's reference)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/s/d1NjFzX9VVY
+- published: 2026-12-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: the anchor film: Happy Wan, 1080p, 45 s, nine shots, prompt
+  as shown on the page; frames and track checked by a person and by
+  Gemini; cut times, shot lengths and sound hits measured with ffmpeg
+  on 2026-12-13

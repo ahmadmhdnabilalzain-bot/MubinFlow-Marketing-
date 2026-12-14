@@ -162,3 +162,10 @@ exists only inside a canvas cannot be found or read aloud. See
   supplied and signed by the venue. The venue states them; the site
   displays them.
 - A dish model loaded for every item at once.
+
+## Fits and does not fit
+
+Depth image fits venues with good photographs; it does not fit layered dishes.
+Turntable fits solid single dishes; real-time fits layered or assembled dishes
+and costs most. Plain photograph and button fits a venue whose guests decide by
+location and hours. Say why for this venue and why not the neighbours.

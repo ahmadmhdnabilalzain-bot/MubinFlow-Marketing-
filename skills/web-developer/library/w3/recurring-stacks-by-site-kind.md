@@ -121,3 +121,10 @@ HTML text. See
 [scene fallbacks and RTL](../../frameworks/scene-fallbacks-and-rtl.md); the
 teardown found Arabic alternates on 4 of 41 sites, so it is a differentiator.
 [S724]
+
+## Fits and does not fit
+
+Each default fits only its kind: the scroll-story stack does not fit a studio
+page or a restaurant; the DOM-first stack does not fit a world-style idea. State
+the kind, why its default fits this brief, and why the neighbouring kind's stack
+does not.

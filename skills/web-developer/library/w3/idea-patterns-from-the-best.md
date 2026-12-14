@@ -97,3 +97,9 @@ Never claim a compliance or certification in the idea line.
 Starting from a technique ("we need WebGL") instead of an idea. The two
 lightest rich pages in the teardown (1.0 and 1.7 MB) carried voice and
 motion with no 3D engine at all. [S724]
+
+## Fits and does not fit
+
+Each of the nine patterns fits only the client kind named in it; none is a
+default. For a brief, name the pattern chosen, why it fits this seller and
+proof, and why the two nearest patterns do not.

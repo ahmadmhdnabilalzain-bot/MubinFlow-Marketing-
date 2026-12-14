@@ -88,3 +88,10 @@ combinations. Base price AED 6,900; options AED 0 to 4,200.
 - One glb per colour. PNG textures. A client-only total.
 - A configurator reachable only by mouse.
 - A catalogue that lets an invalid pair render.
+
+## Fits and does not fit
+
+This playbook fits the kind of site named in its trigger; it does not fit the
+neighbouring kinds in the [index](index.md). The worked example is one case, not
+a template: say why its choices fit this brief and why the near alternatives
+(another route, another tier) do not.

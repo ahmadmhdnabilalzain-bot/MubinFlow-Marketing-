@@ -79,3 +79,10 @@ Oud Atelier Dubai, an invented perfume house launching a limited bottle,
 - A 41 MB scene set sent to a phone behind a counter.
 - Texture PNGs; a script-only shell; an enter gate for no reason.
 - Sixty-three screens with no job each.
+
+## Fits and does not fit
+
+This playbook fits the kind of site named in its trigger; it does not fit the
+neighbouring kinds in the [index](index.md). The worked example is one case, not
+a template: say why its choices fit this brief and why the near alternatives
+(another route, another tier) do not.

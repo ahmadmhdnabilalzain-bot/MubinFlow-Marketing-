@@ -138,3 +138,9 @@ if (process.argv[2]) {
 - **Trap**: reading the stack and promising "we will build it with the same
   tools". Tools are the last decision; see
   [recurring stacks](recurring-stacks-by-site-kind.md).
+
+## Fits and does not fit
+
+Probing fits a brief that names a site or a rival; it does not fit finding a
+style, where studied sites serve. Four sites at once fits public pages; it does
+not fit a site that blocks automation, which is recorded, not worked around.

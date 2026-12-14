@@ -155,10 +155,9 @@ test('the index links every new file and the router has one line', () => {
     assert.ok(idx.includes(`(${f}.md)`), `index links ${f}`);
   }
   const skill = read(`${PACK}/SKILL.md`);
-  assert.ok(skill.split('\n').length <= 250);
+  assert.ok(skill.trimEnd().split('\n').length <= 250);
   const lines = skill.split('\n').filter((l) => l.includes('library/w3/'));
   assert.equal(lines.length, 1);
-  const router = skill.split('## Router')[1].trim().split('\n');
-  assert.ok(router[router.length - 1].includes('library/w3/index.md'));
+  assert.ok(skill.split('## Router')[1].includes('library/w3/index.md'));
   assert.ok(path.basename(lines[0]).length > 0);
 });

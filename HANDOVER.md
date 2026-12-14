@@ -56,6 +56,32 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 00:00 UTC (overnight, 4gy).** Mastery and fill
+  units under the 4gs-4gx bar (rule, starting point, depart-when,
+  trap, a "Choosing" part per 4gx; methods run where possible).
+  Merged since step 1: U-ref-edit (4gx wording), T1 Zernio (new
+  shared pack `zernio`), T2 GTM/GA4, T3 ads, T4 SEO/CRO; craft maps
+  M1-M4 (`docs/assessment/craft-map/`, every agent); Blender B1
+  (cities), B2 (vehicles, destruction, fire), B4 (product films),
+  scripts in `skills/blender/scripts/` run by the lead in official
+  Blender 5.3.1; W2 web motion, W5 new shared pack
+  `design-foundations` (96 free font families measured); F1-F5
+  (graphic, print, social, web engineering, CRO); G1, G2, G5.
+  Checks at `c91ebc908`: lines, org, validate 56/0, tools 1090/0,
+  pack scripts 257/0, gen up to date.
+  Running (cap 20, Sonnet): U-ffmpeg, B3 characters, W1 3D, W3
+  award-site teardowns, W4 fast sites, W6 motion catalogue, G3,
+  G4, G6-G12, H1-H5. Briefs: `docs/briefs/u-web-mastery.md`,
+  `u-fill-m3.md` (rule 6: files in `library/<unit>/` with
+  `index.md`, one Router line, SKILL.md at most 250 lines),
+  `u-fill-2.md`, `u-fill-3.md`.
+  Remaining, in order: H6-H9; M3 summary units 7-16; a
+  cross-agent "choosing / why-not" unit; a UAE-only sweep of older
+  mentions of other markets (4fq); then re-key exam 2 and exam 3
+  materials to 4gg-4gy (technical and selection questions only),
+  sit exam 2 for all 31, mark, fix, re-sit; exam 3 the same; the
+  gate. PR #14 merges to `main` when its newest check run passes.
+
 - **Step 1 done** (13 December, 23:15 UTC): sitting e1-r3 marked
   (results in `mubinflow-exams`, branches `marks-e1r3/<agent>`);
   per 4gp there is no further exam 1 sitting. Fixes for all 15

@@ -127,3 +127,10 @@ rung completes an enquiry.
   configuration.
 - Share link restores the exact state; a bad link falls back to
   defaults.
+
+## Fits and does not fit
+
+Route A fits a short catalogue and weak phones; it does not fit free orbit.
+Route B fits many options and part moves; it does not fit low-end phone
+audiences. Route D fits mixed audiences. Route C fits none of our clients. Name
+the route, why it fits this option count, and why the other two do not.

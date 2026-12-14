@@ -218,3 +218,169 @@ Every volatile fact in this pack cites one of these.
 - supports: two accounts free; accounts 3 to 10 USD 6 each a month;
   11 to 100 USD 3; 101 and over USD 1; paid by connected account a
   month; no per-post fee on the page
+
+## S5820
+- title: Price anchoring 101
+- publisher: Program on Negotiation, Harvard Law School
+- url: https://www.pon.harvard.edu/daily/negotiation-skills-daily/price-anchoring-101/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the first offer anchors the exchange; weigh both sides' knowledge of
+  the bargaining zone and BATNA before opening
+## S5822
+- title: Quarterly economic review, June 2026
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/media/ge5opjeq/qer_june_2026.pdf
+- published: 2026-06
+- retrieved: 2026-12-13
+- tier: P
+- supports: the central bank's 2026 inflation forecast is 2.3%; Dubai consumer
+  prices averaged 3.7% above a year earlier in January to April 2026; Abu Dhabi
+  1.4% in January to February
+## S5823
+- title: Gabor-Granger pricing method
+- publisher: Conjointly
+- url: https://conjointly.com/products/gabor-granger/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: use 8 to 15 price levels; respondents who see a price is being set
+  may understate willingness to pay
+## S5824
+- title: Van Westendorp pricing model: definition and how it works
+- publisher: Sawtooth Software
+- url: https://sawtoothsoftware.com/resources/blog/posts/van-westendorp-pricing-sensitivity-meter
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the four questions; the line-crossing method gives an acceptable
+  range and price points; for established products, monadic questions and
+  conjoint are usually better for an optimal price
+## S5825
+- title: What is a conjoint analysis and how is it used
+- publisher: Sawtooth Software
+- url: https://sawtoothsoftware.com/conjoint-analysis
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: choice data across respondents yields feature values and choice
+  simulations for price sensitivity, willingness to pay and demand
+## S5826
+- title: Gabor Granger method: price testing in 5 questions
+- publisher: OpinionX
+- url: https://www.opinionx.co/blog/gabor-granger-method
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: one price at a time with a yes or no; demand times price gives
+  revenue per target customer; about 100 participants show roughly where the
+  peak sits and about 300 give a price to be confident in; the most profitable
+  price sits above the revenue peak unless extra customers cost nothing
+## S5827
+- title: Time-driven activity-based costing
+- publisher: Robert S. Kaplan and Steven R. Anderson, Harvard Business School
+- url: https://www.hbs.edu/ris/Publication%20Files/04-045_d62528d4-7931-4ea1-a205-d9683c639d6e.pdf
+- published: 2004
+- retrieved: 2026-12-13
+- tier: P
+- supports: unit cost of capacity = cost of capacity supplied over practical
+  capacity, practical capacity about 80 to 85% of theoretical; time equations
+  estimate the time an activity takes from its characteristics; a model built in
+  one place can be a template for others
+## S5828
+- title: Van Westendorp pricing guide
+- publisher: OpinionX
+- url: https://www.opinionx.co/blog/van-westendorp-pricing-guide
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: optimal price point is the crossing of too cheap and too expensive;
+  the range runs from marginal cheapness to marginal expensiveness; the method
+  gives an acceptable range, not demand
+## S5829
+- title: Van Westendorp price sensitivity meter
+- publisher: Conjointly
+- url: https://conjointly.com/products/van-westendorp/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: definitions of the four crossing points and the acceptable range;
+  the method suits a single product and only approximates elasticity
+
+## S6000
+- title: Permit Fees (Dubai Film and TV Commission)
+- publisher: Dubai Film and TV Commission
+- url: https://www.filmdubai.gov.ae/s/site/how-to-film-in-dubai/permit-fees
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scripted long-form location fee AED 2,500 for up to 30
+  days; fines AED 25,000 (no permission), 15,000 (no location
+  permission), 25,000 (activity differs from permit). The page is
+  script-rendered: only the search excerpt was read, not the page
+
+## S6001
+- title: Adobe Stock license information
+- publisher: Adobe
+- url: https://stock.adobe.com/license-terms
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: standard licence up to 500,000 copies or views; enhanced
+  and extended beyond that; extended for resale products; editorial
+  assets barred from advertising; audio extended licence for TV,
+  radio, paid video, apps and point of sale
+
+## S6002
+- title: What goes into the cost of a font licence
+- publisher: Monotype
+- url: https://www.monotype.com/resources/expertise/how-font-licensing-pricing-works-what-drives-cost
+- published: 2025-09-15
+- retrieved: 2026-12-13
+- tier: P
+- supports: font licences are separate by use; desktop counted by
+  users, web by monthly page views, apps by titles, ads and email by
+  impressions, servers by service
+
+## S6003
+- title: Understanding the UAE Media Council's Advertiser Permit regime
+- publisher: Lexology
+- url: https://www.lexology.com/library/detail.aspx?g=fc922d9b-8ca9-4e93-9479-e644d512458e
+- published: 2026
+- retrieved: 2026-12-13
+- tier: S
+- supports: from 1 February 2026 an individual publishing advertising
+  content online from the UAE needs an advertiser permit. Excerpt
+  only; the regulator's own page returned no text
+
+## S6004
+- title: UAE film tax credits and incentives
+- publisher: Entertainment Partners
+- url: https://www.ep.com/production-incentives/africa-and-middle-east/uae/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Abu Dhabi cash rebate on qualifying spend, applied for
+  online; one page says 30%, another a 35% baseline: the rate is
+  read from the film commission on the day. Excerpts only
+
+## S6005
+- title: How to calculate advertising agency commission rates
+- publisher: Agency Management Institute
+- url: https://agencymanagementinstitute.com/advertising-agency-commission-rates/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: a 15% commission is 15% of gross; gross is net times
+  1.1765 (17.65% on net), not net times 1.15
+
+## S6006
+- title: How quantity and print run length affect unit cost
+- publisher: Print Playbook
+- url: https://playbook.nd4c.com/guide/how-quantity-and-print-run-length-affect-unit-cost
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: set-up, file preparation and make-ready are fixed, so unit
+  cost falls as the run grows. Excerpt only

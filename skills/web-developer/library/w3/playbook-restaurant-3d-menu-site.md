@@ -83,3 +83,10 @@ Zahrat Al Khaleej Kitchen, an invented family restaurant in Abu Dhabi,
 - A chef-unchecked model that looks wrong sells worse than a photo.
 - Dietary or halal claims written by the agency instead of supplied.
 - A film hero of 8 MB on a page opened in a hurry.
+
+## Fits and does not fit
+
+This playbook fits the kind of site named in its trigger; it does not fit the
+neighbouring kinds in the [index](index.md). The worked example is one case, not
+a template: say why its choices fit this brief and why the near alternatives
+(another route, another tier) do not.

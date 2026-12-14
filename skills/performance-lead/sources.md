@@ -612,3 +612,125 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: volatility typically starts to decline after about 25 campaign
   results or 7 days; the page gives no 50-conversion figure; the FAQ URL
   returned the same page
+
+## S5600
+- title: Set up enhanced conversions for web using the Google tag
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13258081
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: unified enhanced conversions setting since April 2026; capture
+  methods; minimum fields; normalisation and hashing; 30 days to see impact;
+  GA4-imported goals unsupported
+
+## S5601
+- title: About offline conversion imports
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2998031
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: offline import and enhanced conversions for leads moving to the Data
+  Manager API from 15 June 2026; median 10 per cent more conversions with first-
+  party data; GCLID route
+
+## S5602
+- title: Google Click Identifier (GCLID): Definition
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9744275
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GCLID is a URL parameter from auto-tagging; needed for website
+  conversion tracking and offline import
+
+## S5603
+- title: About Google Ads Data Manager
+- publisher: Google Ads Data Manager Help
+- url: https://support.google.com/google-ads/answer/14639041
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Data Manager under Tools; sources such as BigQuery and HubSpot;
+  activation for conversion import and Customer Match
+
+## S5604
+- title: About consent mode
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10000067
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: consent mode is not a banner; basic and advanced modes; cookieless
+  pings; modelling; ad_storage
+
+## S5605
+- title: Set up consent mode on websites
+- publisher: Google for Developers
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: set the default consent state before tags and update on the
+  visitor's choice
+
+## S5606
+- title: BigQuery Data Transfer Service for Google Ads
+- publisher: Google Cloud Documentation
+- url: https://cloud.google.com/bigquery/docs/google-ads-transfer
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: daily transfers; refresh window up to 30 days; backfill; date-
+  partitioned tables; Google Ads API v26 reports
+
+## S5610
+- title: Handling Duplicate Pixel and Conversions API Events
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: redundant set-up; event ID and name pairing; 48-hour window; fbp or
+  external ID route and its limits
+
+## S5611
+- title: Customer Information Parameters
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/customer-information-parameters
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: hashing and normalisation; IP and user agent unhashed; country code
+  on phone; same parameters from browser and server
+
+## S5612
+- title: Conversions API End-to-End Implementation
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/end-to-end-implementation
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: assets and system user; staged onboarding goals; server-only data
+  control; API access tier labels
+
+## S5613
+- title: About Events API
+- publisher: TikTok for Business Help
+- url: https://ads.tiktok.com/help/article/events-api?lang=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Pixel or Events API required for Web Conversions; pixel plus Events
+  API with de-duplication recommended
+
+## S5614
+- title: Conversions API deduplication
+- publisher: Snap for Developers
+- url: https://developers.snap.com/marketing-api/Conversions-API/Deduplication
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: one unique identifier per conversion shared by pixel and server
+  event for the same Pixel ID; placeholder pitfalls

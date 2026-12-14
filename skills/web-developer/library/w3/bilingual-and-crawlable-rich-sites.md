@@ -130,3 +130,9 @@ it loads only when Arabic text appears was not checked. [S724]
    no text is drawn inside the canvas.
 5. Search console and structured data tools show no hreflang error after launch
    ([structured data](../../frameworks/structured-data-redirects.md)).
+
+## Fits and does not fit
+
+HTML-first with a canvas layer fits any public page; it does not fit a logged-in
+tool, where keyboard rules still hold. A language URL per version fits sites
+that want search in both languages; a client swap alone does not.

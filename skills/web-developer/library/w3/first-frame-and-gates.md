@@ -230,3 +230,12 @@ driver's own performance notes, frame time by `requestAnimationFrame`
 averaging 16.7 ms with a 95th percentile of 16.8 ms on a 960 by 540
 page, poster shown with reduced motion, scroll value reaching 1, frames
 stopping off-screen. [S724]
+
+## Fits and does not fit
+
+Poster-first fits any page with a heavy scene and a booking or enquiry action;
+it does not fit an entrance-is-the-idea world that the client signed with a gate
+(use section 2). A gate fits sound-led or very large scenes; it does not fit a
+menu or a clinic. The governor and pause fit live scenes; they do nothing for a
+video-only page. Say why this fits the brief and why the near alternative (gate,
+no gate, video loop) does not.
