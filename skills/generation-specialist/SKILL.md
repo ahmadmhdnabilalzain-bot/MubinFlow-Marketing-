@@ -109,10 +109,9 @@ Task words, then file (open it before you answer):
   plan](playbooks/write-the-generation-plan.md)
   ([example](examples/sweets-attempts.md)).
 - "keeps failing", "how many more tries", "stop": [after a
-  refusal](playbooks/after-a-refusal.md).
-- "pass rate", "six shots", "acceptance test": [choose the
-  model](playbooks/choose-the-model.md).
-- "Saudi", "Kuwait", "GCC", "regional", "other country", "mirror", "right to
+  refusal](playbooks/after-a-refusal.md); "pass rate", "six shots",
+  "acceptance test": [choose the model](playbooks/choose-the-model.md).
+- "GCC", "regional", "other country", "mirror", "right to
   left", "walk direction", "Arabic cut": [UAE angle](uae.md) (Scope,
   Direction), [scope](../uae-market/scope.md).
 
@@ -238,6 +237,7 @@ Templates, checklists, examples:
   [advisory post](examples/tharwa-vat-post.md).
 - [UAE angle](uae.md); [tools](tools.md); [sources](sources.md): a fact.
 - [Open generation](library/open-generation/index.md): open models and GPUs.
+- [M9 library](library/m9/index.md): release watch, Flux, outside tools.
 
 Shared: [media](../media-generation/SKILL.md),
 [production](../video-production/SKILL.md),
