@@ -15,10 +15,16 @@ here needed a run; the methods are the reviewer's own.
   ("an analysis technique aimed at identifying the root causes of
   defects; by directing corrective measures at root causes, the
   likelihood of defect recurrence is minimised") [S7503].
-- Not read: the quality-society pages on the five whys, the cause-and-
-  effect diagram and the Pareto chart (the pages refused this reader).
-  The three methods are standard quality tools; their use here is
-  [judgment] and is not claimed as a copy of any one source.
+- Read 2026-12-14: the Lean Enterprise Institute page on 5 Whys (keep
+  asking until the root cause is reached; five is not the point; it fits
+  gaps from a standard) [S21005]; the IHI page on the cause and effect
+  diagram (classic categories Materials, Methods, Equipment,
+  Environment, People; a process form per step) [S21004]; the ISTQB
+  entry on root cause analysis [S21006].
+- Not read: the ASQ pages (a bot check blocked this reader) and any
+  Pareto chart source. The six-branch creative fishbone in section 4 and
+  the escape question are this pack's own [judgment], adapted from the
+  five-branch form.
 
 ## 1. A report the maker can act on
 
@@ -71,7 +77,8 @@ its defects beneath it.
 
 Ask "why" of the defect, then of the answer, until the answer is a thing a
 person or a process can change: a missing input, a missing check, an
-unclear rule. Usually three to five steps.
+unclear rule. Usually three to five steps; the number is not the point,
+the stop is: the method asks until the root cause is reached [S21005].
 
 Example (invented): Hessa Dates & Gifts, a 12-card Ramadan set, six cards
 show the price as "AED 85" where the sheet says "AED 58".
@@ -94,8 +101,10 @@ cause; ask what let a careless slip reach the client.
 
 ## 4. Cause map for creative work
 
-Use a fishbone of six branches to make sure no branch was skipped
-[judgment]:
+Use a fishbone of six branches to make sure no branch was skipped. The
+classic form groups causes under materials, methods, equipment,
+environment and people [S21004]; the six here are the pack's own
+adaptation for creative work [judgment]:
 
 - Brief: unclear, late, changed, silent on a point.
 - Reference: wrong, low quality, absent, not the signed version.

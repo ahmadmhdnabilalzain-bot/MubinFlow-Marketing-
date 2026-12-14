@@ -252,3 +252,21 @@ substantiation}.md (not re-read this pass except the four named); uae.md;
 playbooks/{critique-rendered-work,review-generation-plan}.md. Not read:
 ISPOR and WHO translation pages (404 or bot check), ITU BT.1702 and
 BS.1770 pages, Fogra39 (404).
+
+## Deepened in D91 (before>after path - what is missing)
+Sources S21000 to S21007, read 2026-12-14; evals d91-questions.md.
+- 2>3 library/review-method/acceptance-sampling.md - ISO 2859 counts paid
+- 2>3 library/review-method/test-case-design.md - creative use [judgment]
+- 2>3 library/review-method/defect-root-cause.md - ASQ blocked
+- 2>3 library/review-method/provenance-check.md - no detector run
+- 2>3 library/review-method/regression-review.md - none
+- 2>3 library/review-method/brief-traceability.md - none
+- 2>2 library/review-method/arabic-proof-rows.md - spelling rows by eye
+
+Still below 3 after D91: library/review-method/{approach-fit,arabic-
+proof-rows,back-translation-panel,claims-and-provenance-run,gulf-
+register-rubric,review-method-run,claim-substantiation}.md (method
+files of the pack's own; ISPOR, WHO and UAE law pages refused or 404);
+frameworks/named-moves.md; library/measured-qc/{qc-tools-register,
+design-print-qa}.md; uae.md; playbooks/{critique-rendered-work,
+review-generation-plan}.md.
