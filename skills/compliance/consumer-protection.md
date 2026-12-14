@@ -1,6 +1,6 @@
 # Consumer protection: claims, prices, offers, guarantees
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read this before writing any price, discount, "free", guarantee,
 warranty, delivery or "results" claim for a UAE consumer audience.
@@ -31,6 +31,43 @@ comparisons and testimonials are in
 - Free zones: I did not find a primary statement of how Law 15/2020
   applies to each free zone. Treat the client's licence location as a
   stop-and-ask fact, not an assumption. [judgment]
+
+## 1a. Read 2026-12-14: the 2026 amendment and the portal summary
+
+- Press coverage of Cabinet Decision 166 of 2026 (tier S; the
+  official text was not found on the legislation site) says it
+  amends three articles of Decision 66 of 2023: Article 40 widens a
+  platform operator's responsibility to goods and services offered
+  or sold through a website, app or other channel, so a platform
+  cannot refuse a complaint only because an independent seller
+  supplied the item; Article 9 lets the minister set temporary
+  price measures in a crisis, bars selling above them and requires
+  refund of any unjustified excess; Article 41 leaves penalties to a
+  later Cabinet decision, existing penalties applying meanwhile
+  [S14200].
+- It does not make every complaint a refund: the outcome still
+  depends on terms, the circumstances and evidence [S14200].
+- The government portal (read today) summarises the law as amended
+  by Decree-Law 5 of 2023: it covers suppliers, advertisers and
+  agents on the mainland and in free zones and goods sold through
+  e-commerce platforms registered in the UAE, but not e-commerce
+  between UAE consumers and businesses registered abroad [S14201].
+- The portal also says the supplier must issue a dated invoice in
+  Arabic (other languages may be added), must not use consumer data
+  for marketing, and that unclear information or labelling, misleading
+  prices or false data on goods or services carry up to two years'
+  imprisonment and a fine not above AED 2 million [S14201]. The
+  free-zone point above is therefore settled for scope, not for
+  each free zone's own rules: still ask.
+- Telemarketing rules: Cabinet Resolutions 56 and 57 of 2024 (rules
+  and penalties) [S14201]; see [electronic marketing](
+  electronic-marketing.md).
+- Choosing, for an agency drafting a price line: write the line to
+  the strictest reading (all-in price, stated period, stated
+  conditions) when the client sells through a platform, because the
+  platform may now share the liability and will hold the agency's
+  proofs; use the lighter store-front wording only when the client
+  sells direct in its own premises [judgment].
 
 ## 2. Misleading advertising
 

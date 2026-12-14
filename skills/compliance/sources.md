@@ -1603,3 +1603,25 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: Penal Code Article 184: insulting the state, flag, emblem or
   symbols, up to five years and AED 500,000
+
+## S14200
+- title: Bought something online in the UAE? Who is responsible?
+- publisher: Gulf News
+- url: https://gulfnews.com/business/bought-something-online-in-the-uae-who-is-responsible-if-things-go-wrong-1.500756834
+- published: 2026-11-22
+- retrieved: 2026-12-14
+- tier: S
+- supports: Cabinet Decision 166 of 2026 amends Articles 9, 40 and 41 of
+  Decision 66 of 2023: platform responsibility, temporary price
+  measures with refund of excess, penalty schedule to follow
+
+## S14201
+- title: Consumer protection
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Law 15 of 2020 as amended by Decree-Law 5 of 2023: scope, supplier
+  duties, dated Arabic invoice, up to two years and AED 2 million
+  for misleading prices; Cabinet Resolutions 56 and 57 of 2024

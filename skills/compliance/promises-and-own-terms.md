@@ -47,6 +47,20 @@ when the terms say the same. To report the client's own badge, mark
 the line "Client material: the site shows a ... badge": a marked
 report is not a promise we make.
 
+## Choosing the wording
+
+- Client's policy matches the promise: use the policy's words, with
+  the period and the condition in the same line.
+- Policy narrower than the promise: narrow the line, or ask the
+  client in writing to change the policy; never keep both.
+- Sells through a marketplace: the platform's own return terms may
+  sit above the client's; record both and quote the narrower. Under
+  the 2026 amendment a platform can be answerable for an independent
+  seller's items [S14200 in the consumer-protection file].
+- "Guarantee" with no period or maker: replace by the exact remedy
+  ("refund for faulty items within 3 days") rather than ask counsel
+  for a pass.
+
 ## Fixing a hold
 
 Narrow the line to what the terms give ("refund for faulty items
