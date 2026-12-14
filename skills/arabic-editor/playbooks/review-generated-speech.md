@@ -1,5 +1,7 @@
 # Review generated speech from its transcript and report
 
+Verified: 2026-12-14
+
 ## Trigger
 
 Arabic speech has been generated and the product supplies a timed
@@ -65,3 +67,32 @@ Verdict in three lines: text, sound, what was avoided or left out.
 ## Effort
 
 About ten minutes per minute of audio, plus the person's listen.
+
+## Method notes: reading a transcript against a script
+
+1. Normalise both texts the same way before comparing (same digit
+   family, no marks, no tatweel), or the diff drowns in noise.
+2. Diff by word, then group: numbers, names, function words, other.
+   A number word that differs is a level 3 and stops the take.
+3. Mark every place the transcript shows a name exactly as the sheet
+   writes it and note whether the transcriber was primed; a primed
+   transcript is no evidence for that name.
+4. Keep the take number with each finding, so a retry is compared with
+   the take it replaced.
+Starting point: one read of the diff, then the viewer's report. Depart
+when no transcript exists: write "speech not checked" and stop.
+Trap: a transcript that matches because the transcriber shares the
+voice's habit; match is no proof of sound.
+
+## Choosing: accept, retake or drop the line
+
+- Text checks pass, no sound question open: accept as "text checked,
+  sound unconfirmed". Why not "sounds right": the agent cannot hear.
+- A price or number word differs: retake only when the cause is known.
+  Why not an immediate retry: it spends the attempt budget.
+- A name at low sureness: retake, or write the line without the name.
+  Why not keep it: a wrong name is level 3.
+- A dialect line: standard Arabic or leave it out. Why not accept on a
+  transcript: a transcript cannot confirm dialect.
+Fits: any generated Arabic speech with a transcript. Does not fit:
+judging a human recording (a listener does that).

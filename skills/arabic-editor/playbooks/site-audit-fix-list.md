@@ -1,5 +1,7 @@
 # Playbook: turn the site audit into a fix list
 
+Verified: 2026-12-14
+
 Trigger: the client's public site has been audited with
 [site-audit](../tools.md) and `audit.json` is in the task. Output:
 a fix list for the client, in the pack's own artifact where one fits.
@@ -54,3 +56,33 @@ step 1 equals the rows plus the findings sent on.
 ## Effort
 
 An hour or two for a small site [judgment].
+
+## Method notes
+
+1. Count first: audit findings, those owned here, those sent on; the
+   rows must equal the first two.
+2. Open one example per kept finding before writing a row; a row built
+   from the tool's text alone is a guess.
+3. Group by cause, then rank by page type (booking, price and contact
+   pages first) and by traffic where the client gives it.
+4. Give each row a check that someone can run: the URL, the element and
+   the expected text.
+5. Re-test after the fix and write "measured twice" or "measured once".
+Starting point: sample the Arabic pages by template (home, product,
+price, legal, form), not by count. Depart when the site is small enough
+to read in full.
+Trap: calling a site clean because the audit found nothing in Arabic;
+the audit never reads Arabic.
+
+## Choosing: how to prioritise a row
+
+- A wrong price or contact on a booking page: now. Why not next: it
+  loses enquiries today.
+- A mixed digit family on a legal page: next; ask the sheet which
+  family. Why not now: no money is lost.
+- A spelling slip on an old blog post: later, grouped with others.
+  Why not row by row: one cause, one row.
+- Language and direction attributes: send to the web developer.
+  Why not fix here: the editor does not own the template.
+Fits: a site audit with Arabic findings. Does not fit: a full Arabic
+review of the site, which is sampled by the written-copy playbook.

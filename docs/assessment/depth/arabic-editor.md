@@ -18,7 +18,7 @@ Format: path, before, after, what is missing (at most 12 words).
   read; method and Choosing added
 - frameworks/machine-and-translated-arabic.md: 1, 1, no dated source; no
   Choosing; few sourced settings;
-- frameworks/machine-made-phrasing.md: 1, 1, no dated source; no Choosing; few
+- frameworks/machine-made-phrasing.md: 1, 2, no dated source; no Choosing; few
   sourced settings;
 - frameworks/mixed-direction-lines.md: 1, 1, no Choosing;
 - frameworks/numerals-dates-currency.md: 1, 2, vendor-grade settings partly
@@ -38,9 +38,9 @@ Format: path, before, after, what is missing (at most 12 words).
   read; method and Choosing added
 - frameworks/term-base.md: 0, 2, vendor-grade settings partly read; method and
   Choosing added
-- frameworks/transliteration-of-names.md: 1, 1, no Choosing;
+- frameworks/transliteration-of-names.md: 1, 2, no Choosing;
 - frameworks/verse-and-poetry.md: 1, 1, no Choosing; few sourced settings;
-- frameworks/writing-for-the-ear.md: 0, 0, no dated source; no Choosing; few
+- frameworks/writing-for-the-ear.md: 0, 2, no dated source; no Choosing; few
   sourced settings;
 - library/g4/legal-notice-arabic.md: 3, 3, meets bar
 - library/g4/review-sector-copy.md: 1, 1, no Choosing; few sourced settings;
@@ -85,7 +85,7 @@ Format: path, before, after, what is missing (at most 12 words).
 - playbooks/review-bilingual-equivalence.md: 1, 1, no dated source; no
   Choosing; few sourced settings;
 - playbooks/review-crisis-statement.md: 1, 1, no Choosing; few sourced settings;
-- playbooks/review-generated-speech.md: 0, 0, no dated source; no Choosing;
+- playbooks/review-generated-speech.md: 0, 2, no dated source; no Choosing;
   few sourced settings;
 - playbooks/review-lettering-and-subtitles-in-motion.md: 1, 1, no Choosing;
 - playbooks/review-replies-and-community.md: 0, 2, vendor-grade settings
@@ -96,5 +96,5 @@ Format: path, before, after, what is missing (at most 12 words).
 - playbooks/review-voice-script.md: 1, 1, no Choosing; few sourced settings;
 - playbooks/review-written-copy.md: 0, 2, vendor-grade settings partly read;
   method and Choosing added
-- playbooks/site-audit-fix-list.md: 0, 0, no dated source; no Choosing; few
+- playbooks/site-audit-fix-list.md: 0, 2, no dated source; no Choosing; few
   sourced settings;
