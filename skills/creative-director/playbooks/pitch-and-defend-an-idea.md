@@ -210,7 +210,7 @@ and what it costs") is untouched.
 - Present AI-made work honestly: fits all AI work; disclose and show
   the human layer.
 - Pricing creative: the price is cost times 5; never a lower fee for a
-  longer term, never a discount for the pitch.
+  longer term.
 - Pitch arc (tension, idea, proof, plan): fits big ideas; a short note
   fits a repeat piece.
 

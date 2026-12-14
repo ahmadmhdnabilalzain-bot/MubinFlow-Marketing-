@@ -176,3 +176,6 @@ Before>after, path, what is still missing for a 3.
 - 1>2 library/m15/playbook-line-review.md - house method
 - 1>2 library/m15/playbook-route-for-brief.md - house method
 - 1>2 library/m15/playbook-tools-and-asset-record.md - plan terms change
+
+Not scored (artifact shells, checklists, examples, scripts): templates
+are parsed hand-off shapes and were left as they are.

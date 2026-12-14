@@ -120,3 +120,6 @@ Before>after, path, what is still missing for a 3.
 - 1>2 library/j7/playbook-screen-the-mark.md - register pages are the agent's
 - 1>2 library/j7/playbook-set-type-and-colour.md - licence texts per face unread
 - 1>2 library/m15/playbook-edit-ready-master.md - tool versions not read
+
+Not scored (artifact shells, checklists, examples, scripts): templates
+are parsed hand-off shapes and were left as they are.
