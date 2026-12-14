@@ -68,6 +68,9 @@ which is wrong for 1, 2 and 11 and up.
   is the one that holds without the stylesheet. Keep CSS
   `direction` only where no attribute can be set. Finding: "duplicate
   direction", fix: delete the CSS line.
+  W3C, read 2026-12-14 [S10014]: "Never use CSS to apply the base
+  direction." and "you want the directional information to be
+  available even when the CSS is not."
 - Layout: use logical properties (`margin-inline-start`,
   `padding-inline`, `inset-inline-start`) so one rule serves both
   directions [S10016]; physical `left` and `right` are a review flag.
