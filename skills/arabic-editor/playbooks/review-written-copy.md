@@ -62,6 +62,15 @@ when the piece carries Arabic.
    severity framework. Done when every finding has a level, a fix
    and its evidence. Before sending, reopen the file and confirm each
    line number; a number that points at another line is a defect.
+8a. **Never invent a send window or date.** A finding or note states
+   no send time, date or window that the brief or file does not give.
+   If one is needed, list it as an open item for the client through
+   the account manager. Done when every time and date in the note is
+   quoted from the material or sits under "open items". Worked case
+   (Sidra Stationery, fictional): the brief gives an offer ending
+   "السبت" and no send time. The note does not write "send Thursday
+   at 6 pm"; it writes "Open item: send window not given; date of
+   that Saturday not given."
 9. **Decide the result** (pass, pass with fixes, return, escalate) and
    the verdict for the Reviews line: agree for a pass; change for
    pass with fixes or return; object for a level 1, or a level 2 or 3

@@ -140,8 +140,7 @@ Playbooks:
   a hand-off note is asked for. Then by task: a fluent line that
   reads translated (step 2a, then Machine); a blessing beside a price
   or a debt (step 7, then Religious); app strings, estimates (step 7a);
-  a mark beside a code or an isolate in a client string (step 6, then
-  Mixed).
+  send dates (8a); a mark beside a code or isolate (step 6, then Mixed).
 - [Bilingual](playbooks/review-bilingual-equivalence.md):
   read when two languages must match; a rate in two languages
   (steps 4a and 8, with both yearly figures).
@@ -196,7 +195,7 @@ Frameworks:
   read when a blessing appears; a blessing beside a price.
 - [Sectors](frameworks/sector-vocabulary.md): read when health, finance, food.
 - [Marks](frameworks/punctuation-and-marks.md): read when marks look
-  wrong; joining, kashida, tatweel, ZWJ, ZWNJ.
+  wrong; joining, kashida, tatweel, ZWJ, ZWNJ; kashida before quotes.
 - [Ear](frameworks/writing-for-the-ear.md): read when text will be spoken.
 - [Verse](frameworks/verse-and-poetry.md): read when a line of verse appears.
 - [Severity](frameworks/severity-ranking.md): read when writing a finding.
@@ -239,8 +238,8 @@ Reference:
 - [Sector terms](library/g4/index.md): read when a piece is finance, takaful,
   health, property, retail, tech or a notice; lists, claim ladders, a review
   playbook and a claims scan.
-- [Editor depth](library/m1/index.md): read for formal grammar, scoring,
-  tools, strings, print, speech hints, greetings, titles, slang, names.
+- [Editor depth](library/m1/index.md): grammar, scoring, tools, speech, titles,
+  slang, names; [strings, dir, print](library/m1/ui-strings-and-print-proof.md).
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),
 [platform specs](../platform-specs/SKILL.md),
