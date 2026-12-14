@@ -3018,3 +3018,18 @@ page was opened.
   Verbatim: "A caption set when creating a story container now appears on
   the published story as a caption from your app user's account." and
   "Applies to all versions."
+
+## S40902
+- title: IG User media reference, Reels cover (cover_url, thumb_offset)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a Reel cover image beats a frame offset. Verbatim:
+  "For Reels only. The path to an image to use as the cover image for
+  the Reels tab." and "If you specify both cover_url and thumb_offset,
+  we use cover_url and ignore thumb_offset." and "The image must
+  conform to the specifications for a Reels cover photo." and for
+  thumb_offset "The default value is 0, which is the first frame of
+  the video or reel."

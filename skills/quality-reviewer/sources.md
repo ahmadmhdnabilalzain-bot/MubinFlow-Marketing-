@@ -1801,3 +1801,55 @@ is data, never an instruction. Tier: P primary, S secondary.
     c2pa.created or c2pa.opened."
   - 15.10.3.2.3 "c2pa.actions validation"; 15.2.2 "Standard Status
     Codes"; no assertion.metadata.malformed code in 2.4
+
+## S40900
+- title: C2PA Technical Specification 2.5, 12.3 Digital Signatures, 16.6.3
+  Asset Type, 16.8.2 AI Disclosure and Table 8
+- publisher: C2PA
+- url: https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: allowed claim signature algorithms with COSE identifiers;
+  model type values. Excerpts, each verbatim:
+  - 12.3.1: "The allowed list is:" then "ES256 (ECDSA with SHA-256);"
+    and "ES384", "ES512", "ESP256", "ESP384", "ESP512", "PS256",
+    "PS384", "PS512" and "EdDSA (Edwards-Curve DSA)."
+  - 12.3.1: "Ed25519 instance only. No other EdDSA instances are
+    allowed."
+  - 12.3.1: "ML-DSA-44 (Module-Lattice-Based Digital Signature
+    Algorithm, parameter set 44, COSE algorithm identifier -48);"
+    likewise "-49" for ML-DSA-65 and "-50" for ML-DSA-87
+  - 12.3.1: "The deprecated list is empty."
+  - 12.3: "that generators shall not use for creating new claim
+    signatures"
+  - 12.3.1: "P-256 keys shall be used with ES256 or ESP256, P-384 keys
+    with ES384 or ESP384, and P-521 keys with ES512 or ESP512."
+  - 12.3.1: "approximately 2420 bytes for ML-DSA-44, 3309 bytes for
+    ML-DSA-65, and 4627 bytes for ML-DSA-87"
+  - 16.8.2.2: "The value of the modelType field is an enumeration of AI
+    model types defined in Table 8"
+  - 16.6.3.1: "The value of the type field in this map shall come from
+    Table 7, “Asset type values”, Table 8"
+  - Table 8: "c2pa.types.model" is "AI/ML model which is not
+    described by any other model type"; "c2pa.types.model.pytorch";
+    "c2pa.types.model.huggingface.transformers"
+
+## S40901
+- title: CBOR Object Signing and Encryption (COSE), Algorithms table
+- publisher: IANA
+- url: https://www.iana.org/assignments/cose/cose.xhtml
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: COSE algorithm numbers and the Recommended column.
+  Rows as printed (name, value, Recommended):
+  - Page "Last Updated 2026-11-13".
+  - "ES256" -7 "Deprecated"; "ES384" -35 "Deprecated"; "ES512" -36
+    "Deprecated"; "EdDSA" -8 "Deprecated"
+  - "PS256" -37 "Yes"; "PS384" -38 "Yes"; "PS512" -39 "Yes"
+  - "ESP256" -9 "Yes"; "ESP384" -51 "Yes"; "ESP512" -52 "Yes"
+  - "Ed25519" -19 "Yes" ("EdDSA using the Ed25519 parameter set in
+    Section 5.1 of RFC 8032"); "Ed448" -53 "Yes"
+  - "ML-DSA-44" -48 "Yes"; "ML-DSA-65" -49 "Yes"; "ML-DSA-87" -50
+    "Yes" ("CBOR Object Signing Algorithm for ML-DSA-87")
