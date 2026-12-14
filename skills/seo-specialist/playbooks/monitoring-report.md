@@ -74,6 +74,44 @@ unexplained.
 Monthly report 3 to 6 hours; weekly monitoring 30 minutes [judgment].
 
 
+
+## Settings read 2026-12-14
+
+- Search Console: newest data are preliminary and change for some
+  hours; the default view is 3 months; report from complete days
+  [S14001].
+- Page indexing and Crawl Stats are the two alert sources for faults;
+  the API cap is 50,000 rows a day per search type [S14000][S14017]
+  [S14002].
+- Google's AI report gives AI Overview and AI Mode clicks and
+  impressions separately; Bing's AI Performance gives citations
+  [S14061][S14062].
+- Update events and durations come from the ranking-updates page
+  [S14014].
+
+## Advanced methods
+
+1. Alert thresholds: 5xx for bots above 2 per cent of requests in an
+   hour, indexed share of mapped URLs falling below 90 per cent,
+   non-brand clicks down more than 20 per cent week on week with no
+   season; each alert has an owner and a first action.
+2. Annotated chart: one chart of non-brand clicks with the change log
+   and update windows drawn on it.
+3. One-page template: outcome (leads and revenue), visibility range,
+   health, what changed, what is next, decisions needed.
+4. Variance rule: report a range for any metric that moves less than the
+   normal weekly noise; calculate the noise from 12 weeks.
+5. Archive: save the exports and the report PDF with the date.
+6. Leading-lagging pair: show leading indicators beside outcomes so a
+   quiet month still shows progress.
+
+## More Choosing
+
+- Brief: client wants daily data. Offer alerts, not daily reports.
+- Brief: new client in first 90 days. Add the leading list each report.
+- Brief: low-traffic site. Report the 3-month range and impressions, not
+  week-on-week clicks.
+
 ## Choosing the cadence
 
 - Brief: small client, one language. Monthly report, light weekly

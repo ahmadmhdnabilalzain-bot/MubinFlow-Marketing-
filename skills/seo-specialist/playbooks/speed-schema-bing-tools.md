@@ -59,6 +59,49 @@ whether the client has Bing Webmaster Tools access.
   skip the weekly work.
 - Trap: pushing every URL daily; submit changes only.
 
+
+## Read again 2026-12-14
+
+- PageSpeed Insights gives lab data from Lighthouse and field data from
+  the Chrome UX Report over the previous 28 days; Core Web Vitals are
+  LCP, CLS and INP, rated Good, Needs Improvement or Poor [S14065].
+- Change to plan for: the PSI API page says Google plans to discontinue
+  the real-world (CrUX) data in that API and recommends the CrUX API
+  instead; build scripts on the CrUX API for field data and use PSI only
+  for lab data [S14066][S14067].
+- The CrUX API returns aggregated real-user data for a page or an origin
+  and needs a Google Cloud API key [S14067].
+- Structured data tests: the Rich Results Test and URL Inspection catch
+  most technical errors; correct markup does not guarantee display
+  [S14025].
+
+## Advanced methods
+
+1. Field-first table. For each template record field LCP, INP and CLS
+   at the 75th percentile from the CrUX API, with the date; add lab
+   traces only for causes.
+2. Origin versus page fallback. When a URL has no field data, state that
+   the origin figure is used, and which template shares its problem.
+3. Median of three lab runs on a throttled mobile profile; never report
+   a single run.
+4. Third-party audit: list scripts by transfer size and blocking time;
+   the owner of each decides keep, defer or remove.
+5. Real-device check on a mid-range phone on a UAE mobile network for
+   the home and one money page.
+6. Release gate: a performance budget per template (LCP target, script
+   size) checked on staging.
+
+## Choosing
+
+- Brief: a site with enough traffic for field data. Judge by the CrUX
+  figures and fix the worst template first.
+- Brief: a new or low-traffic site. Use lab traces and a real device;
+  say field data is not available.
+- Brief: a tool script for many URLs. CrUX API, not the PSI API field
+  fields [S14066].
+- Brief: Bing needs. Verify, submit the sitemap, enable IndexNow and
+  stop unless desktop traffic justifies more.
+
 ## Quality gate
 
 `check-seo-tooling.mjs` flags a speed plan that reports lab score as

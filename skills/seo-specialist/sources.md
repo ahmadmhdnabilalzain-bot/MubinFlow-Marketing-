@@ -2523,3 +2523,98 @@
 - supports: for domain or subdomain moves; not for www to non-www; notice
   for 180 days; keep redirects at least 180 days; keep the old domain
   at least a year
+
+## S14063
+- title: Manual Actions report
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/9044175
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: request review explains issue, steps and outcome; do not
+  resubmit before a decision; reviews take days or weeks, link ones
+  longer; patterns of affected pages; bought-site note; ugc rel and
+  consolidating interactive content
+
+## S14064
+- title: Security issues report
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/9044101
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: categories hacked content, malware, social engineering;
+  sample URLs incomplete; may not reproduce a warning; report is the
+  source of truth
+
+## S14065
+- title: About PageSpeed Insights
+- publisher: Google PageSpeed Insights Docs
+- url: https://developers.google.com/speed/docs/insights/v5/about
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: lab data from Lighthouse, field data from CrUX over 28 days;
+  Core Web Vitals LCP, CLS and INP; Good, Needs Improvement, Poor
+
+## S14066
+- title: PageSpeed Insights API: get started
+- publisher: Google PageSpeed Insights Docs
+- url: https://developers.google.com/speed/docs/insights/v5/get-started
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: plan to discontinue real-world data in the API and use the
+  CrUX API; API key recommended for frequent queries
+
+## S14067
+- title: Chrome UX Report API
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/crux/api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: aggregated real-user data at page or origin level; needs a
+  Google Cloud API key
+
+## S14068
+- title: Data retention
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user-level and event data retention 2 or 14 months (26 and
+  38 on Analytics 360); Google signals data up to 26 months
+
+## S14069
+- title: Influencing your title links in Google Search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/title-link
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: avoid vague, long, stuffed, repeated or boilerplate titles;
+  truncation by device width; site name at one end; write in the page's
+  language and script
+
+## S14070
+- title: Control your snippets in search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/snippet
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: snippets mainly from page content; meta description used when
+  it describes the page better
+
+## S14071
+- title: Product structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/product
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: product snippets versus merchant listings; add as many
+  properties as available; policies nested under the organisation;
+  variants; display at each experience's discretion

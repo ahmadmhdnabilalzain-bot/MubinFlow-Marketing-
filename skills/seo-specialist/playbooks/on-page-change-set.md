@@ -83,6 +83,46 @@ including samples [judgment].
   anchors; list the anchor text per link [S12210].
 - Sitemap `lastmod` changes only with real edits [S12211].
 
+
+## Settings read from Google, 2026-12-14
+
+- Title links: avoid vague titles ("Home"), long or verbose titles,
+  keyword stuffing, and repeated or boilerplate titles that differ in
+  one detail; truncation depends on device width, not a fixed length;
+  add the site name at one end; write the title in the page's
+  language and script (not transliterated) [S14069].
+- Snippets come mainly from page content; Google sometimes uses the
+  meta description when it describes the page better, so write a
+  specific one but expect rewrites [S14070].
+- Search-result titles and snippets can be rewritten per query; a
+  reported "title change" in the results is not proof the tag failed
+  [S14069][S14070].
+
+## Advanced methods
+
+1. Row format: URL, element, current text, new text, reason (intent or
+   fault), verify command, owner, risk. A row without a reason is
+   deleted.
+2. Title patterns by template: brand position, separator, power words
+   per intent; tested on 20 pages in a split test before rolling out
+   ([designs](../frameworks/seo-test-designs.md)).
+3. Description logic: one sentence answering the query, one proof, one
+   action; written in the page language.
+4. Internal link rows list anchor text, source URL and target URL, and
+   the count of inlinks before and after.
+5. Rollback copy: keep the old text in the change log so a bad change
+   is reverted in one step.
+6. Measurement window: 4 to 6 weeks with a control, never read at day 3.
+
+## More Choosing
+
+- Brief: Arabic and English pages. Write each title natively; do not
+  transliterate; check both scripts display in the results.
+- Brief: titles rewritten by Google. Fix boilerplate, H1 alignment and
+  anchor text first; do not chase the rewrite.
+- Brief: CMS that auto-appends text. Change the template rule, not each
+  page.
+
 ## Choosing the scope of a change set
 
 - Brief: one money page, one sprint. Full page change: title,
