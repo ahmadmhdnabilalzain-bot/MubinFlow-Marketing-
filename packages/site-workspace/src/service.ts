@@ -137,6 +137,10 @@ export class SiteWorkspace {
       throw new WorkspaceRefusal("not-ready", "there is no package.json: "
         + "seed a starter or name the packages to install");
     }
+    if (has("npm-shrinkwrap.json")) {
+      throw new WorkspaceRefusal("refused", "npm-shrinkwrap.json is not "
+        + "used: the lockfile is package-lock.json");
+    }
     const lock = has("package-lock.json");
     if (lock) {
       checkLockfile(readFileSync(path.join(tree.root,

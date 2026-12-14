@@ -7,7 +7,8 @@ import { WorkspaceRefusal } from "./confine";
 export type Pkg = { name: string; version: string };
 
 /** The allowed packages and their exact versions. */
-export const ALLOWED: Readonly<Record<string, string>> = list.packages;
+export const ALLOWED: Readonly<Record<string, readonly string[]>> =
+  list.packages;
 
 /** Names that are never installed, whatever the file says. */
 const NEVER = /^(gsap|@gsap\/.+)$/;
@@ -28,9 +29,9 @@ export function checkPackage(p: Pkg): void {
     throw new WorkspaceRefusal("refused", `${p.name} is not on the `
       + `allowlist: ${Object.keys(ALLOWED).join(", ")}`);
   }
-  if (p.version !== want) {
+  if (!want.includes(p.version)) {
     throw new WorkspaceRefusal("refused", `${p.name} is allowed at `
-      + `exactly ${want}, not ${p.version}`);
+      + `exactly ${want.join(" or ")}, not ${p.version}`);
   }
 }
 
@@ -62,13 +63,26 @@ export function checkManifest(text: string): Manifest {
 
 const REGISTRY = "https://registry.npmjs.org/";
 
-/** Judges a lockfile that came with a starter: its own packages are
- * the allowed ones, and everything it names is fetched from the npm
- * registry and nowhere else (no link, no git, no other address). */
+type Entry = { resolved?: string; integrity?: string; inBundle?: boolean;
+  version?: string; name?: string };
+
+/** A package of the lockfile is a tarball of the npm registry, with
+ * its checksum; one bundled in another package has no address. */
+function fromRegistry(key: string, p: Entry): boolean {
+  if (p.inBundle === true) return true;
+  const name = p.name ?? key.split("node_modules/").pop() ?? "";
+  const file = `${name.split("/").pop()}-${p.version}.tgz`;
+  return typeof p.resolved === "string" && typeof p.integrity === "string"
+    && p.resolved === `${REGISTRY}${name}/-/${file}`;
+}
+
+/** Judges a lockfile that came with a starter: everything it names is
+ * a tarball of the npm registry with its checksum, and nothing else (no
+ * link, no git, no other address). Its root must equal `package.json`,
+ * which is checked against the allowlist: `npm ci` fails if not. */
 export function checkLockfile(text: string): void {
   let l: { lockfileVersion?: unknown; packages?: Record<string,
-    { link?: boolean; resolved?: string; dependencies?: Record<string,
-      string>; devDependencies?: Record<string, string> }> };
+    Entry & { link?: boolean }> };
   try { l = JSON.parse(text); } catch {
     throw new WorkspaceRefusal("bad-input", "package-lock.json is not "
       + "JSON");
@@ -78,11 +92,8 @@ export function checkLockfile(text: string): void {
       + "a version 2 or 3 lockfile");
   }
   for (const [k, p] of Object.entries(l.packages)) {
-    if (k === "") {
-      checkManifest(JSON.stringify({ dependencies: p.dependencies,
-        devDependencies: p.devDependencies }));
-    } else if (p.link === true || (p.resolved !== undefined
-      && !p.resolved.startsWith(REGISTRY))) {
+    if (k === "") continue;
+    if (p.link === true || !fromRegistry(k, p)) {
       throw new WorkspaceRefusal("refused", "the lockfile names "
         + `${k.slice(0, 80)} from outside the npm registry`);
     }

@@ -11,7 +11,8 @@ import { WORKSPACE_LIMITS, type WorkspaceLimits } from "./limits";
 /** Top-level names the build owns. */
 const BUILD_OWNED = new Set(["node_modules", "dist"]);
 /** Files only the install writes. */
-const INSTALL_OWNED = new Set(["package-lock.json"]);
+const INSTALL_OWNED = new Set(["package-lock.json",
+  "npm-shrinkwrap.json"]);
 
 export type FileRow = { path: string; bytes: number };
 

@@ -61,7 +61,7 @@ describe.skipIf(!ON)("install, build and preview for real", () => {
       ok: true });
     const i = await ws.act(ctx, { act: "install", packages: [
       "vite", "@vitejs/plugin-react", "react", "react-dom"].map((name) =>
-      ({ name, version: ALLOWED[name] as string })) });
+      ({ name, version: ALLOWED[name]![0] as string })) });
     expect(i).toMatchObject({ ok: true, data: { status: "installed" } });
     const b = await ws.act(ctx, { act: "build" });
     expect(b, JSON.stringify(b)).toMatchObject({ ok: true,

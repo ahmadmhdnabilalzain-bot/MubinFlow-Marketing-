@@ -16,7 +16,7 @@ const STARTER: Record<string, string> = {
   "web-developer/templates/starter/index.html": "<div id=root></div>",
   "web-developer/templates/starter/src/main.tsx": "export {}",
   "web-developer/templates/starter/package.json": JSON.stringify({
-    name: "s", dependencies: { react: ALLOWED.react } }),
+    name: "s", dependencies: { react: ALLOWED.react![0] } }),
   "web-developer/templates/starter/hero.png": "PNG",
 };
 const BIN = Buffer.from([0, 255, 1, 2, 0, 128, 10, 13]);
@@ -93,14 +93,14 @@ describe("install, build, preview", () => {
   it("run the whole way to a preview id", async () => {
     await act({ act: "seed", from: "web-developer/templates/starter" });
     const i = await act({ act: "install", packages: [{ name: "vite",
-      version: ALLOWED.vite as string }] });
+      version: ALLOWED.vite![0] as string }] });
     expect(i).toMatchObject({ ok: true, data: { status: "installed" } });
     expect(runner.jobs[0]).toMatchObject({ phase: "install",
       timeoutSec: 300 });
     const pkg = JSON.parse(readFileSync(path.join(dir,
       "ws/c1/t1/files/package.json"), "utf8"));
-    expect(pkg.devDependencies).toEqual({ vite: ALLOWED.vite });
-    expect(pkg.dependencies).toEqual({ react: ALLOWED.react });
+    expect(pkg.devDependencies).toEqual({ vite: ALLOWED.vite![0] });
+    expect(pkg.dependencies).toEqual({ react: ALLOWED.react![0] });
     expect(await act({ act: "build" })).toMatchObject({ ok: true,
       data: { status: "built" } });
     const p = await act({ act: "preview" });
@@ -143,7 +143,7 @@ describe("install, build, preview", () => {
         output: "x".repeat(10_000) + "error: no entry" };
     }));
     await bad.act(ctx, { act: "install", packages: [{ name: "vite",
-      version: ALLOWED.vite as string }] });
+      version: ALLOWED.vite![0] as string }] });
     const r = await bad.act(ctx, { act: "build" });
     expect(r).toMatchObject({ ok: true, data: { status: "failed",
       exitCode: 1 } });
@@ -155,7 +155,7 @@ describe("install, build, preview", () => {
       if (j.phase === "install") plainSite()(j);
     }));
     await odd.act(ctx, { act: "install", packages: [{ name: "vite",
-      version: ALLOWED.vite as string }] });
+      version: ALLOWED.vite![0] as string }] });
     expect(await odd.act(ctx, { act: "build" })).toMatchObject({ ok: true,
       data: { status: "failed" } });
   });
@@ -228,16 +228,18 @@ describe("isolation", () => {
     } } as unknown as FakeRunner);
     await Promise.all([1, 2, 3].map(() => slow.act(ctx,
       { act: "install", packages: [{ name: "vite",
-        version: ALLOWED.vite as string }] })));
+        version: ALLOWED.vite![0] as string }] })));
     expect(most).toBe(1);
   });
 });
 
 describe("a starter with a lockfile", () => {
-  const LOCK = (resolved = "https://registry.npmjs.org/react/-/r.tgz",
-    deps: object = { react: ALLOWED.react }) => JSON.stringify({
+  const LOCK = (resolved = `https://registry.npmjs.org/react/-/react-${
+    ALLOWED.react![0]}.tgz`,
+    deps: object = { react: ALLOWED.react![0] }) => JSON.stringify({
     lockfileVersion: 3, packages: { "": { dependencies: deps },
-      "node_modules/react": { version: ALLOWED.react, resolved } } });
+      "node_modules/react": { version: ALLOWED.react![0], resolved,
+        integrity: "sha512-x" } } });
   const put = (lock: string) => act({ act: "seed", from: "x/y" });
   const withLock = (lock: string) => {
     STARTER["x/y/package.json"] = STARTER[
@@ -255,7 +257,7 @@ describe("a starter with a lockfile", () => {
     withLock(LOCK());
     await put(LOCK());
     await act({ act: "install", packages: [{ name: "vite",
-      version: ALLOWED.vite as string }] });
+      version: ALLOWED.vite![0] as string }] });
     expect(runner.jobs[0]?.phase).toBe("install");
   });
   it("is refused if it names a package from outside the registry",
@@ -269,9 +271,19 @@ describe("a starter with a lockfile", () => {
       }
       expect(runner.jobs).toHaveLength(0);
     });
-  it("is refused if its own packages are not allowed", async () => {
-    withLock(LOCK(undefined, { "left-pad": "1.3.0" }));
-    await put("");
+  it("is refused when a shrinkwrap would be read instead", async () => {
+    withLock(LOCK());
+    STARTER["x/y/npm-shrinkwrap.json"] = LOCK("https://evil.example/x.tgz");
+    await put(LOCK());
+    expect(await act({ act: "install", packages: [] })).toMatchObject({
+      ok: false, code: "refused" });
+    delete STARTER["x/y/npm-shrinkwrap.json"];
+  });
+  it("is refused beside a package.json that names others", async () => {
+    withLock(LOCK());
+    STARTER["x/y/package.json"] = JSON.stringify({
+      dependencies: { "left-pad": "1.3.0" } });
+    await put(LOCK());
     expect(await act({ act: "install", packages: [] })).toMatchObject({
       ok: false, code: "refused" });
   });

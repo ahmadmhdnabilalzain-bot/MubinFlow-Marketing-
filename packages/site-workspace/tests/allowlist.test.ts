@@ -12,14 +12,16 @@ const refused = (f: () => unknown) => {
 };
 
 describe("the allowlist", () => {
-  it("starts with the fourteen named, each at an exact version", () => {
+  it("starts with the fifteen named, each at an exact version", () => {
     expect(Object.keys(ALLOWED).sort()).toEqual(["@react-three/drei",
       "@react-three/fiber", "@react-three/postprocessing",
       "@theatre/core", "@theatre/studio", "@vitejs/plugin-react", "lenis",
-      "motion", "opentype.js", "react", "react-dom", "three", "typescript",
+      "motion", "opentype.js", "postprocessing", "react", "react-dom",
+      "three", "typescript",
       "vite"]);
-    for (const v of Object.values(ALLOWED)) {
-      expect(v).toMatch(/^\d+\.\d+\.\d+$/);
+    expect(ALLOWED.motion).toEqual(["15.0.2", "12.23.24"]);
+    for (const vs of Object.values(ALLOWED)) {
+      for (const v of vs) expect(v).toMatch(/^\d+\.\d+\.\d+$/);
     }
   });
   it("never holds GSAP, and refuses it by name", () => {
@@ -30,7 +32,7 @@ describe("the allowlist", () => {
       version: "2.1.0" }))).toMatch(/never used/);
   });
   it("accepts only the exact version", () => {
-    checkPackage({ name: "vite", version: ALLOWED.vite as string });
+    checkPackage({ name: "vite", version: ALLOWED.vite![0] as string });
     expect(refused(() => checkPackage({ name: "vite",
       version: "8.0.0" }))).toMatch(/exactly/);
     expect(refused(() => checkPackage({ name: "left-pad",
@@ -38,7 +40,7 @@ describe("the allowlist", () => {
   });
   it("judges a package.json: no other package, no steering key", () => {
     const ok = JSON.stringify({ name: "x", dependencies:
-      { react: ALLOWED.react } });
+      { react: ALLOWED.react![0] } });
     expect(checkManifest(ok).name).toBe("x");
     expect(refused(() => checkManifest("{"))).toMatch(/not JSON/);
     expect(refused(() => checkManifest(JSON.stringify({ dependencies:
@@ -51,10 +53,10 @@ describe("the allowlist", () => {
   });
   it("adds packages exact, build tools to the dev ones", () => {
     const m = withPackages({ name: "x" }, [
-      { name: "react", version: ALLOWED.react as string },
-      { name: "vite", version: ALLOWED.vite as string }]);
-    expect(m.dependencies).toEqual({ react: ALLOWED.react });
-    expect(m.devDependencies).toEqual({ vite: ALLOWED.vite });
+      { name: "react", version: ALLOWED.react![0] as string },
+      { name: "vite", version: ALLOWED.vite![0] as string }]);
+    expect(m.dependencies).toEqual({ react: ALLOWED.react![0] });
+    expect(m.devDependencies).toEqual({ vite: ALLOWED.vite![0] });
     expect(m.private).toBe(true);
   });
 });
