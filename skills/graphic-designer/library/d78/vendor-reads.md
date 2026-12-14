@@ -7,7 +7,7 @@ today. Other files link here instead of repeating the block.
 
 - LCP good at 2.5 s or less [S19701].
 - Text 4.5:1, large text 3:1 [S19702]; interface parts and graphics
-  3:1 [S19706].
+  3:1 [S19706]. Enhanced level 7:1, large text 4.5:1 [S19716].
 - Flashing: no more than three flashes in any one second [S19703].
 - Auto-moving content over 5 seconds, shown beside other content,
   needs pause, stop or hide [S19704].

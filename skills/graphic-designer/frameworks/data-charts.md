@@ -33,7 +33,7 @@ number, not a chart.
    about performance, savings or outcomes go to `compliance` first.
 8. Colour never carries meaning alone: add labels, patterns or
    direct annotation so greyscale and colour-blind viewers read the
-   same story [S1].
+   same story [S1]; chart marks 3:1 against neighbours [S19706].
 9. Direction in Arabic layouts. Mirror what carries time: a time
    axis, a timeline, a sequence of years or steps runs right to left,
    earliest on the right [S23] [S117]. Do not mirror what is not time:

@@ -217,3 +217,20 @@ judgment).
 D68 later: 1>2 playbooks/paid-ads.md, social-carousel.md (Instagram
 photo size read; Meta Ads Guide 404 today, [unverified]).
 1>2 playbooks/prepare-print-files.md (Verified line, sources linked).
+
+## D78 (read today, 2026-12-14)
+
+Reads: WCAG 2.2 Understanding pages (1.4.3, 1.4.6, 1.4.10, 1.4.11,
+1.4.12, 2.2.2, 2.3.1, 2.5.8), web.dev LCP, IAB lightweight ad guide
+(PDF), Meta AI info label page, Google Ads July 2026 AI label page,
+YouTube GenAI and thumbnail pages, TikTok newsroom 2024 post, Adobe
+Firefly Content Credentials page and Gen AI guidelines (via
+`fetch_content`; curl refused). All in `library/d78/vendor-reads.md`.
+2>3 playbooks/web-visuals.md, banners.md, ai-images.md.
+2>3 frameworks/accessibility.md, covers-thumbnails.md, colour.md.
+2>3 frameworks/wcag-22-design.md, small-screen.md, text-in-images.md,
+data-charts.md (one line each, S19707 or S19702 or S19706).
+Unreadable: none. TikTok line stays [unverified] (2024 post only).
+Still below 3: the 40 playbooks and frameworks with no vendor setting
+(process files: scope-and-estimate, usability-check, naming, ...) and
+sector files; they need method sources, not vendor pages.

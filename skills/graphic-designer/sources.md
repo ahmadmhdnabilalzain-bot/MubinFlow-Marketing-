@@ -2034,3 +2034,12 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: make the thumbnail as large as possible; accurate titles;
   judge CTR on Home and Suggested in the first 24 hours
+
+## S19716
+- title: Understanding SC 1.4.6 Contrast (Enhanced)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-enhanced.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: enhanced level 7:1 for text, 4.5:1 for large text
