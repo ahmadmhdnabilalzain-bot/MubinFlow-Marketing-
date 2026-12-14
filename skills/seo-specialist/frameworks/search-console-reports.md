@@ -16,7 +16,8 @@ fixed set of terms.
 - Page indexing: why URLs are or are not indexed; states include
   "Crawled - currently not indexed" and "Discovered - currently not
   indexed". Example URL lists are capped at 1,000. [S17]
-- Core Web Vitals: field data from a 28-day window by URL group. [S25]
+- Core Web Vitals: field data by URL group and device, status from the
+  worst metric; a fix is checked in a 28-day monitoring session. [S25]
 - Crawl Stats (domain properties): requests by response and purpose,
   host status. Sites under about 1,000 pages rarely need it [S103].
 - Links: a sample, not a full list; tables show up to 1,000 rows and

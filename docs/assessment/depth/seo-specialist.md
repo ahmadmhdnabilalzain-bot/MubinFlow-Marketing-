@@ -12,8 +12,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   methods, Choosing added
 - `frameworks/core-web-vitals.md`: 2>3 (was 1); D51: web.dev, Search Console,
   CrUX, FID pages read 2026-12-14
-- `frameworks/duplicates-facets.md`: 2 (was 1); D21: settings read 2026-12-14,
-  methods, Choosing added
+- `frameworks/duplicates-facets.md`: 2>3 (was 1); D51: canonical, facet,
+  pagination pages read 2026-12-14; method claim fixed
 - `frameworks/executive-seo-communication.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
 - `frameworks/forecasting-testing.md`: 2 (was 1); D21: settings read 2026-12-14,
@@ -22,10 +22,10 @@ today, advanced methods, traps, decision rules and a Choosing part.
   bot pages read 2026-12-14
 - `frameworks/google-updates-december-2026.md`: 2 (was 1); D21: dashboard
   re-read 2026-12-14, durations, methods, Choosing
-- `frameworks/html-css-basics.md`: 2 (was 1); D21: settings read 2026-12-14,
-  methods, Choosing added
-- `frameworks/indexing-triage.md`: 2 (was 0); D21: report settings read
-  2026-12-14, Choosing added; no sitewide proof
+- `frameworks/html-css-basics.md`: 2>3 (was 1); D51: robots meta, JS SEO, locale
+  pages read 2026-12-14
+- `frameworks/indexing-triage.md`: 2>3 (was 0); D51: Page indexing help read in
+  full 2026-12-14
 - `frameworks/kpis-share-of-search.md`: 2 (was 0); D21: data rules read
   2026-12-14, Choosing added; brand regex untested
 - `frameworks/link-quality-spam.md`: 2 (was 1); D21: settings read 2026-12-14,
@@ -42,8 +42,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   move, error-code, helpful content pages read 2026-12-14
 - `frameworks/scope-under-a-cut.md`: 2 (was 0); D21: floor sum, timing, Choosing
   added; judgment-led, few vendor settings
-- `frameworks/search-console-reports.md`: 2 (was 1); D21: settings read
-  2026-12-14, methods, Choosing added
+- `frameworks/search-console-reports.md`: 2>3 (was 1); D51: report, quota,
+  retention pages read 2026-12-14
 - `frameworks/search-intent-serp.md`: 2 (was 0); D21: settings read 2026-12-14,
   methods, Choosing added
 - `frameworks/seo-test-designs.md`: 2 (was 1); D21: settings read 2026-12-14,

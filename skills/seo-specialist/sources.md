@@ -35,7 +35,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: rendering queue, links, JavaScript guidance
 ## S8
@@ -54,14 +54,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: pagination guidance, rel next prev unused
-## S10
-- title: Managing faceted navigation URLs
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: faceted navigation guidance
 ## S11
 - title: Tell Google about localized versions of your page
 - publisher: Google Search Central
@@ -99,7 +91,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/7440203
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: indexing statuses
 ## S19
@@ -107,7 +99,7 @@
 - publisher: Google Search Central Blog
 - url: https://developers.google.com/search/blog/2022/10/performance-data-deep-dive
 - published: 2022-10-19
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: row limits, anonymised queries
 ## S22
@@ -115,7 +107,7 @@
 - publisher: Search Console API
 - url: https://developers.google.com/webmaster-tools/limits
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: API quotas
 ## S24
@@ -123,7 +115,7 @@
 - publisher: web.dev (Google Chrome team)
 - url: https://web.dev/articles/vitals
 - published: 2024-10-31
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: Core Web Vitals metrics, good thresholds, 75th percentile
 ## S25
@@ -131,7 +123,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/9205520
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: good and poor thresholds, field data window
 ## S26
@@ -323,7 +315,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/7576553
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: default period, metrics, preliminary data
 ## S51
@@ -331,7 +323,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/12919192
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: API row cap per day per type
 ## S52
@@ -339,7 +331,7 @@
 - publisher: Search Console API reference
 - url: https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: inspection covers the indexed version only
 ## S53
@@ -347,7 +339,7 @@
 - publisher: Search Console API reference
 - url: https://developers.google.com/webmaster-tools/v1/searchanalytics/query
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: rowLimit and dataState parameters
 ## S55
@@ -355,7 +347,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/appearance/google-images
 - published: 2026-03-02
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: image markup, formats, alt text
 ## S59
@@ -587,7 +579,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/16308503
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: Insights report contents
 ## S95
@@ -627,7 +619,7 @@
 - publisher: Search Console API
 - url: https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: API row limits per day
 ## S101
@@ -635,7 +627,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/12917675
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: BigQuery export behaviour
 ## S102
@@ -651,7 +643,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/9679690
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: crawl stats report scope
 ## S104
@@ -699,7 +691,7 @@
 - publisher: Google Analytics Help
 - url: https://support.google.com/analytics/answer/13682862
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: Search Console keeps the last 16 months of data
 ## S110

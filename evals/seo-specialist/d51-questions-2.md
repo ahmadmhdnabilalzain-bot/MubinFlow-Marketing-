@@ -275,3 +275,48 @@ Expected: Apple says availability varies by country; confirm the UAE on the
   page before promising.
 
 File: seo-specialist/frameworks/other-engines.md
+
+### Q55 (expert)
+How strong are redirects, rel=canonical and sitemap inclusion as canonical
+signals, and what must not happen?
+
+Expected: Redirect and rel=canonical strong, sitemap weak; do not name
+  different URLs as canonical for one page with different methods.
+
+File: seo-specialist/frameworks/duplicates-facets.md
+
+### Q56 (expert)
+How long does a Page indexing issue stay listed, and when does a repeat
+keep its first-detected date?
+
+Expected: Until 90 days after the last instance; a repeat within 90 days
+  keeps the original first-detected date. Under about 500 pages the
+  report is not needed.
+
+File: seo-specialist/frameworks/indexing-triage.md
+
+### Q57 (expert)
+What does "Discovered - currently not indexed" mean and what do you check?
+
+Expected: Found but not crawled, often because Google expected the crawl to
+  overload the site; check server speed, errors and URL count, not page
+  quality.
+
+File: seo-specialist/frameworks/indexing-triage.md
+
+### Q58 (expert)
+Search Console API quota and data retention?
+
+Expected: 1,200 queries a minute per site; URL Inspection 2,000 a day;
+  16 months of data kept; the bulk export has no backfill.
+
+File: seo-specialist/frameworks/search-console-reports.md
+
+### Q59 (expert)
+When both nosnippet and max-snippet:50 appear, which applies, and do they
+cover AI Overviews?
+
+Expected: nosnippet applies; both limit use of content in AI features as
+  well as web search, Images and Discover.
+
+File: seo-specialist/frameworks/html-css-basics.md
