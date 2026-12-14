@@ -54,8 +54,9 @@ UAE, federal and emirate
   federal legislature. Files: minors-capacity-and-age-rules. Next:
   2027-03-10.
 - Operational Risk Management Regulation, Circular 1/2026 of the
-  Central Bank, issued 3 Feb 2026, in force 14 September 2026; replaces
-  the 2018 regulation [S30817] [unverified against the circular].
+  Central Bank, in force 14 September 2026; replaces the 2018 regulation
+  [S39302] (rulebook text read 2026-12-14). Issue date 3 Feb 2026 is
+  from a law firm note [S30817] [unverified against the text].
   Files: central-bank-outsourcing-and-op-risk. Next: 2027-03-10.
 - Under-15 social media resolution: Cabinet Resolution 106 of 2026,
   announced 17 June 2026, effect on Gazette publication, then 12 months
