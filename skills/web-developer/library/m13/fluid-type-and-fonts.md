@@ -20,7 +20,7 @@ the choice from "Choosing".
   rem part keeps the user's size in play. [S11211]
 - Formula: slope = (max - min) / (maxVw - minVw); base = min - slope *
   minVw; middle = base in rem + slope * 100 in vw.
-- Ran here: `scripts/fluid-type.mjs 24 48 320 1440` prints
+- Ran here: the sum for 24 to 48 px over 320 to 1440 gives
   `clamp(1.5rem, 1.071rem + 2.143vw, 3rem)`. A heading set with
   `clamp(1.5rem, 1.05rem + 2.25vw, 3rem)` measured 24 px at 320,
   25.2 at 375, 34.1 at 768, 39.8 at 1024, 48 at 1440 and 1920.

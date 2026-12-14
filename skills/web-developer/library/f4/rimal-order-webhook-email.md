@@ -32,8 +32,8 @@ Fridays.
 ## Edges ([API and webhooks](api-and-webhooks.md))
 
 - Inbound: order-paid webhook. Verify the signature against the raw
-  body with `scripts/webhook-check.mjs` on a captured delivery before
-  coding the handler. Reject deliveries older than 5 minutes.
+  body, as `scripts/webhook-check.mjs` does, on a captured delivery
+  before coding the handler. Reject deliveries older than 5 minutes.
 - Store: insert the event id with a unique index. A duplicate id returns
   200 and does nothing. That removes the double email.
 - Reply: 200 within 3 seconds, then a worker sends the email.

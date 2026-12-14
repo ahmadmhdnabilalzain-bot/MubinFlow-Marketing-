@@ -41,13 +41,13 @@ has not confirmed.
 3. **Cues.** `rhubarb -f json -r phonetic -d script.txt -o cues.json
    voice.wav` for Arabic; `-r pocketSphinx` for English [S728]. For a
    hero Arabic line use the alignment route instead:
-   `node scripts/alignment-cues.mjs --in alignment.json --out
-   cues.json`.
-4. **Check the plan.** `node scripts/viseme-keys.mjs --cues cues.json
-   --fps 24 --dry-run`; read the event count; fix odd cues by hand.
-5. **Key** in Blender: write the job with `node scripts/viseme-keys.mjs
-   --cues cues.json --fps 24 --object Face --out apply.py --save
-   talk.blend`, then `blender -b char.blend --python apply.py`.
+   `scripts/alignment-cues.mjs`, which turns the alignment json into
+   cues json.
+4. **Check the plan.** `scripts/viseme-keys.mjs` in dry-run mode at
+   24 fps prints the plan; read the event count; fix odd cues by hand.
+5. **Key** in Blender: `scripts/viseme-keys.mjs` writes the job
+   (cues, 24 fps, object Face, save as talk.blend) and the engine
+   applies it to the character file.
 6. **Act.** Blinks, brows on stressed words, head sway; body gestures
    on key words.
 7. **Test frames,** then render a PNG sequence.

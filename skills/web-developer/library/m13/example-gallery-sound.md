@@ -6,7 +6,7 @@ all figures are invented.
 Brief: "A quiet, elegant exhibition page, with a soft sound when a
 work opens, readable on every phone, in English and Arabic."
 
-- Type: `scripts/fluid-type.mjs 28 56 320 1440` for the display
+- Type: the fluid-type sum for 28 to 56 px over 320 to 1440 for the display
   headings (ratio 2, passes); Arabic headings 15 percent larger; body
   fixed 17 px. Display face `optional` with a preload; body `swap` with
   a matched fallback. Measured: no font-caused layout shift.

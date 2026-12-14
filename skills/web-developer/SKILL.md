@@ -163,7 +163,7 @@ Playbooks:
   [WooCommerce](playbooks/woocommerce-setup.md): read for that platform.
 - [Technical SEO](playbooks/technical-seo-changes.md): read for a change set.
 - [Core Web Vitals](playbooks/core-web-vitals.md): read when a page is slow.
-- [Measure in a sandbox](playbooks/measure-in-sandbox.md): Lighthouse, contrast.
+- [Measure in a sandbox](playbooks/measure-in-sandbox.md): speed, contrast.
 - [Vendor control](playbooks/vendor-control-slow-interaction.md): slow taps.
 - [Bilingual RTL](playbooks/bilingual-rtl-pages.md): read for Arabic pages.
 - [Monitor](playbooks/monitor-and-maintain.md): read for routine care, alerts.

@@ -5,9 +5,8 @@ Verified: 2026-12-14
 ## Technique
 
 Wrap every Latin run (brand, acronym, price, phone number) in an
-isolate, and set direction on the document, not on pieces. The
-page lives in `lab/craft-layout/7-rtl.html` and every other demo loads
-with `?lang=ar`.
+isolate, and set direction on the document, not on pieces. Build
+every page so it also loads in Arabic (`?lang=ar` is a handy switch).
 
 ## The failure
 
@@ -63,7 +62,7 @@ joins; arrows that point away from the action.
 ## Phone
 
 Check at 375 with `?lang=ar`: Arabic lines run 10 to 20 percent taller;
-re-run the phone audit (`node scripts/audit-phone.mjs --ar`).
+re-run `site_check` at 375 with the Arabic page.
 
 ## Sources
 

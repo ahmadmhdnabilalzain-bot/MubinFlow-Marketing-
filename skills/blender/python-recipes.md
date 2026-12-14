@@ -4,8 +4,8 @@ Verified: 2026-12-10 (bpy 5.3.1 on Python 3.13, Linux, 4 CPU cores, no
 GPU).
 
 Read for: working starting points for an edit, a compositor pass and a
-log of the environment. Each script was run with `python -I script.py
-<folder>` and produced the files described [S40]. The product's engine
+log of the environment. Each script was tried in isolated mode, given a
+folder, and produced the files described [S40]. The product's engine
 builds its own jobs (engine-support.md); these show the data API the
 engine relies on and what a failure looks like.
 
@@ -16,7 +16,7 @@ engine relies on and what a failure looks like.
   about 0.4 seconds and held about 440 MB of memory at rest (measured)
   [S40]. Other versions listed on the index on the same day: 5.3.0,
   5.2.0 to 5.2.5, 5.1.0 to 5.1.2 [S40].
-- Run with `python -I` so a stray `PYTHONPATH` or a file named like a
+- Use Python's isolated mode so a stray `PYTHONPATH` or a file named like a
   library in the folder cannot change what loads.
 - Cycles is enabled by default in the module; the engine can be set
   directly (`scene.render.engine = 'CYCLES'`) [S40].

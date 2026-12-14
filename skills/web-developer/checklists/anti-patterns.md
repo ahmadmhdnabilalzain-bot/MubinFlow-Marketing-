@@ -10,9 +10,9 @@ Part 2 ([motion, copy, tech](anti-patterns-2.md)) is part of the same
 list. Item ids (L1, S1, I1, M1, C1, T1) are quoted in reports.
 
 How each item is checked:
-- Mechanical: a named check of `tools/site-bar-check.mjs` (voids,
-  sizes, ratio, overflow, covered, states, placeholder, timing,
-  arabic). A mechanical pass is necessary, never enough.
+- Mechanical: the named checks of `site_check` (voids, sizes,
+  ratio, overflow, covered, states, placeholder, timing, arabic). A mechanical
+  pass is necessary, never enough.
 - By eye: the cold reviewer looks at desktop and phone stills and
   scroll frames, beside the closest atlas reference, and marks each
   item pass or fail with the frame. Any fail is a page fail.

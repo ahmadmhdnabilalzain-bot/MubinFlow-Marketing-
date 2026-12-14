@@ -2,8 +2,8 @@
 
 Verified: 2026-12-14
 
-Working recipes, each run in `lab/craft-layout/` (demo pages, shots and
-audit scripts) and measured against eight live showcase sites. Read the
+Working recipes, each built as a demo page and measured against
+eight live showcase sites. Read the
 recipe for the problem in front of you; each ends with its phone and
 right-to-left version. Never copy a named site's code, design or
 assets: these record technique only. [S39115][S39210]
@@ -38,8 +38,8 @@ assets: these record technique only. [S39115][S39210]
 
 ## 3D
 
-Recipes run in `lab/craft-3d/` (Vite, three.js r187), each with a demo
-and 1440 and 375 shots. Only Lusion and Unicorn Studio ran live WebGL
+Recipes built on Vite and three.js r187, each with a demo and 1440
+and 375 shots. Only Lusion and Unicorn Studio ran live WebGL
 in our captures; Apple, Endless Tools and Umbrel ship pre-rendered
 media [S39218][S39219][S39220]. Decide live or baked first.
 

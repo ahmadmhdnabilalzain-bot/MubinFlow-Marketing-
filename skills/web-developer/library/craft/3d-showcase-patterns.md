@@ -75,7 +75,7 @@ behind it: keep the canvas moving. Phone: one stack, blur 14 px.
 
 ## 5. Clay stills (Teenage Engineering), demo 15
 
-Render offline (`tools/clay.mjs`): matte `MeshStandardMaterial`
+Render the stills offline (`media_render`): matte `MeshStandardMaterial`
 (`#efeee9`, roughness 0.88), environment 0.45, key 2.8, black ground,
 no floor mirror. Ship six 640 px jpg files in a strict CSS grid with
 lower-case mono labels. No WebGL on the page, so the page costs

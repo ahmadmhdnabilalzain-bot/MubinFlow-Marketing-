@@ -54,7 +54,7 @@ read first and bind every item below; this file holds no never items.
 ## Video capture for review
 - [ ] A screen capture of the scroll on phone and desktop, both
       languages, with motion on and with reduced motion
-      (`tools/capture.mjs --video`).
+      (`web_capture` with `video`).
 - [ ] The quality reviewer judges the capture in a fresh context.
 
 ## Performance gates
