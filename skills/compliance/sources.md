@@ -1582,3 +1582,24 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: health, finance and legal ads gated to one named market, UAE not
   named; licence proof; geographic compliance
+
+## S14205
+- title: United Arab Emirates Flag Guidelines (2023)
+- publisher: UAE Government portal (u.ae)
+- url: https://assets.u.ae/api/public/content/60b2594585de4a418ddd19ea803e344c?v=5b538ac5
+- published: 2023-01-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: flag law basis (Federal Law 2 of 1971, amended by Decree-Law 13 of
+  2019), geometry, colours, bans on disposables, edibles and altered
+  proportions, half-mast
+
+## S14206
+- title: Dirham - the UAE's national currency
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/the-uae-national-currency
+- published: 2026-11-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: Penal Code Article 184: insulting the state, flag, emblem or
+  symbols, up to five years and AED 500,000

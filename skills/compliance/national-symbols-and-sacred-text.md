@@ -1,6 +1,6 @@
 # Flag, emblem, leaders' likeness and sacred text in UAE advertising
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Read before any ad, pack, sleeve or post that uses a national flag or
 emblem, the image or likeness of a ruler or leader (photographed or
@@ -27,6 +27,31 @@ UAE
 - Emblem: no federal text on commercial use of the federal emblem was
   opened [unverified]. Treat it as barred.
 
+## The flag guidebook, dated (read 2026-12-14)
+
+The earlier copy was undated. The edition read today is the 2023
+United Arab Emirates Flag Guidelines on the government portal
+[S14205].
+
+- Law: Federal Law No. 2 of 1971, amended by Federal Decree-Law No.
+  13 of 2019: rectangular, width twice the height; a red band at the
+  pole of one quarter of the width, then green, white and black
+  horizontal bands of equal height [S14205].
+- Colours given: white (Pantone 000 C, #FFFFFF), black (Black 6 C,
+  #000000), red (186 C, #C8102E), green (348 C, #00843D) [S14205].
+- Incorrect use named by the guide: printing on disposable
+  materials; use on edibles such as sweets or cakes of any size;
+  altering proportion, size or shape to fit an object; decorated
+  edges or additions; attaching anything else to the pole [S14205].
+- The portal states that insulting the state, its flag, emblem or
+  symbols carries up to five years and AED 500,000 under Article 184
+  of the Penal Code [S14206]. Whether a commercial use counts is for
+  counsel; the guide's wording is the reason to leave it out.
+- Trap: a "National Day" pack that uses the flag's four colours as a
+  band is a colours-only design, but one that reproduces the flag's
+  proportions and order reads as the flag. Break the order and
+  proportion, or leave the colours out [judgment].
+
 ## Rules to apply
 
 1. National flag or emblem in a paid ad, pack or sleeve in the UAE:
@@ -48,6 +73,20 @@ UAE
 - Does a generated image of the leader need approval, or is it barred?
 - Is the item single-use, and does a UAE rule on sacred text name
   packaging, print or promotional material?
+
+## Choosing
+
+- National Day or Flag Day campaign: use words and brand colours,
+  no flag, no emblem, no portrait. Fits every client; costs the
+  patriotic image, which a skyline or a family scene can carry.
+- A client who insists on the flag: written permission from the
+  issuing UAE authority first; the compliance lead confirms, not the
+  agency. Do not start the shoot before the permit exists.
+- Edible or single-use items (cake, cup, box): no flag at all, since
+  the guide names both uses [S14205].
+- Sacred text: no published rule found, so default to plain
+  greetings; ask counsel only if the client's religious content is
+  the product itself.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
