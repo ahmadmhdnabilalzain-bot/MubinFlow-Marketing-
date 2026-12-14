@@ -13,8 +13,9 @@ is not drafting: you spot, explain and route.
    billing and a deposit; flag a "pay when paid" clause.
 2. Liability cap: client wants no cap; agency wants fees paid. A cap
    cannot exclude liability for fraud or gross negligence under the old
-   Civil Transactions Law, article 383 [S6329]; the new Civil Code
-   renumbered provisions, so counsel checks [S6327].
+   Civil Transactions Law, article 383 [S6329]; the new law
+   renumbered provisions and the new number was not readable, so
+   counsel checks [S6327][S8806].
 3. Indemnity: who pays if a third party sues over the work. Ask for
    mutual, limited to the fees, and exclusion for client-supplied
    material.

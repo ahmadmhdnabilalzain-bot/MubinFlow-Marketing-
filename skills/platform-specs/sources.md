@@ -1246,3 +1246,15 @@
 - supports: GSM 7-bit default alphabet and extension table; Arabic cannot
   be encoded in it and needs UCS2; each extension character reduces the
   count by one
+
+## S8804
+- title: Marketing API authorization and Access Tier
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/overview/authorization/
+- published: 2026-05-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: Marketing API Access Tier labels renamed (Standard Access is now
+  Limited Access, Advanced Access is now Full Access); the platform-wide
+  permission levels standard and advanced access are unrelated; Full access
+  threshold 500 calls in 15 days; limited access is for development only

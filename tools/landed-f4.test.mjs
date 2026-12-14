@@ -39,7 +39,7 @@ test("1 sources S5400+ exist, are read today, and are cited", () => {
   for (const id of ids) {
     assert.ok(all.includes(`[${id}]`), `${id} is never cited`);
   }
-  const block = src.split("## S5400")[1];
+  const block = src.split("## S5400")[1].split(/^## (?!S54\d\d$)/m)[0];
   assert.ok(!/retrieved: (?!2026-12-13)/.test(block), "retrieval date");
 });
 

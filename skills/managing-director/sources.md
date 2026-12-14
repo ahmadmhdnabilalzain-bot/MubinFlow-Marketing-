@@ -822,3 +822,13 @@
 - supports: Federal Decree Law 45 of 2021 on personal data protection, in
   force 2 January 2022; Federal Decree Law 34 of 2021 on rumours and
   cybercrimes
+## S8805
+- title: UAE Civil Transactions Law: what changes for contracts
+- publisher: Althea and Jacobs Legal Consultants
+- url: https://altheajacobs.com/uae-civil-transactions-law/
+- published: 2026-11-16
+- retrieved: 2026-12-14
+- tier: S
+- supports: Federal Decree-Law 25 of 2025 in force 1 June 2026; Articles 121,
+  122, 224 and 340 as cited; framework terms join later contracts; consent by
+  conduct or custom; the portal page (S5800) returned 403 today

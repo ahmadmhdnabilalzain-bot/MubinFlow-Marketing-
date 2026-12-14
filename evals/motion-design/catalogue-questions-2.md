@@ -230,8 +230,9 @@ File: `catalogue/index.md`
 State the GSAP and Remotion licence conditions to check before shipping.
 
 Expected answer: GSAP and its plugins are free in commercial projects as long
-as end users are not charged to use the product, and tools that rebuild a
-visual animation builder are excluded [S907]. Remotion is free for
+as no tool lets users build animations without code in competition with
+Webflow; the summary still mentions end-user fees, so confirm with counsel
+[S907][S8800]. Remotion is free for
 individuals, for-profit organisations with up to three employees, and
 non-profits; a company licence otherwise [S910]. Confirm with counsel.
 File: `catalogue/index.md`

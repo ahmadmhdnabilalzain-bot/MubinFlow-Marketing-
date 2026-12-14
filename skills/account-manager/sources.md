@@ -626,3 +626,14 @@ Every source used in this pack, retrieved on the date shown.
 - tier: S
 - supports: liability cannot be limited for fraud or gross negligence, old Civil
   Transactions Law article 383 (read as a search excerpt)
+
+## S8806
+- title: UAE Civil Transactions Law: what changes for contracts
+- publisher: Althea and Jacobs Legal Consultants
+- url: https://altheajacobs.com/uae-civil-transactions-law/
+- published: 2026-11-16
+- retrieved: 2026-12-14
+- tier: S
+- supports: hardship is Article 224 of the new law (Federal Decree-Law 25 of
+  2025, in force 1 June 2026); penalty clauses Article 340; old article
+  numbers were not mapped (Mayer Brown page blocked today)

@@ -586,3 +586,13 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: show_frames, show_packets, read_intervals, count_frames, output
   writers and sections
+## S8808
+- title: Unicode Standard Annex 9, Unicode Bidirectional Algorithm
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr9/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: U+202B is the right-to-left embedding (RLE) and U+202C its
+  terminator (PDF); the explicit embedding controls exist for text whose
+  base direction the renderer would otherwise take as left to right

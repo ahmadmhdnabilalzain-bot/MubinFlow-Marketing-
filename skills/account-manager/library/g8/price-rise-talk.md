@@ -15,8 +15,8 @@ this file is how to say it.
    rise needs the client's agreement, unless the contract sets an
    indexation clause. Courts may adjust a contract for exceptional,
    general, unforeseeable events: the old Civil Transactions Law had
-   this at article 249 and the new Civil Code at article 224
-   [S6327]; do not threaten it, and let counsel advise.
+   this at article 249 and the new law at article 224
+   [S6327][S8806]; do not threaten it, and let counsel advise.
 3. Give notice early: at least 90 days before renewal, and at the date
    the contract names.
 4. Tell the reason once, with facts: what changed (the scope, the costs

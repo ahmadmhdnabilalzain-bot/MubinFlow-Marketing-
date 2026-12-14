@@ -5,7 +5,7 @@ Use when a site needs scroll stories, page transitions, timelines,
 or Apache-2.0), pinned, with the licence read from the package's own
 file. GSAP is not in it: see [GSAP to open map](gsap-to-open-map.md).
 
-Verified: 2026-12-11
+Verified: 2026-12-11; Lenis and Baseline lines re-read 2026-12-14
 
 ## Pinned versions (read from the npm registry on 2026-12-11)
 
@@ -29,10 +29,12 @@ Verified: 2026-12-11
 
 1. **CSS scroll-driven animations** (`animation-timeline: scroll()` or
    `view()`): reveals, progress bars, parallax, pinned-feel sections.
-   Zero script. The page's support badges list Chrome 115, Firefox 159
-   and Safari 26, so write the end state as the default and let the
-   animation enhance. [S215] Done when the page reads correctly with
-   the property ignored.
+   Zero script. `animation-timeline` is Baseline 2026, newly available
+   (working across the latest browsers since October 2026; the page's
+   badges list Chrome 115, Firefox 159 and Safari 26), so older phones
+   and browsers still lack it: write the end state as the default and
+   let the animation enhance. [S215][S8802] Done when the page reads
+   correctly with the property ignored.
 2. **View Transitions** for page and state changes: same-document
    transitions list Chrome 111, Firefox 144 and Safari 18 on the
    page's badges. [S216][S193] A plain link must still work; a
@@ -47,11 +49,13 @@ Verified: 2026-12-11
 5. **Lenis**: smooth scroll, only for a camera-led 3D page where the
    scroll position drives the camera and the wheel steps would show.
    It keeps the native scroll position, so find, anchors and the
-   keyboard work. Off under reduced motion. Never on a plain content
-   page: it adds weight and a lag some users dislike. [S212]
-   [judgment] Verify in the build that it turns off by itself under
-   reduce; the reading that it does from 1.3.26 is
-   [unverified: a search summary only].
+   keyboard work. Never on a plain content page: it adds weight and a
+   lag some users dislike. [S212] [judgment] Under reduced motion
+   Lenis 1.3.30 honours the setting by default (`respectReducedMotion`
+   is true): smoothing is disabled (the lerp is forced to 1),
+   programmatic scrolls are instant and Lenis keeps running, so it
+   does not switch itself off. [S8801] Still create it only in the
+   no-preference branch; see [smooth scroll](../library/w2/smooth-scroll.md).
 6. **three.js** for live 3D; **React Three Fiber** when the site is a
    React or Next.js app, plain three for one hero on a static page;
    **drei** for loaders, controls, environment and text helpers.
@@ -84,5 +88,5 @@ sections 1 to 4 on CSS scroll-driven reveals and one anime.js SVG path
 draw (the palm trunk); section 5 a lazy three.js box turn driven by
 scroll with Lenis on; section 6 plain HTML with the order form. Weight:
 poster 180 KB, page shell 90 KB script, scene 380 KB code plus a
-1.1 MB model, loaded after the poster. Under reduce: Lenis off, six
+1.1 MB model, loaded after the poster. Under reduce: Lenis not created, six
 stills each with its words. No GSAP anywhere.
