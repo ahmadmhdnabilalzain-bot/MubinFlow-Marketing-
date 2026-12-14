@@ -1,6 +1,6 @@
 # Framework: aligning web search with app stores, video, social and marketplaces
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when: the client is findable on more than Google's web results:
 an app, a YouTube channel, social search (TikTok, Instagram), a
@@ -105,6 +105,51 @@ next action. Keep surfaces apart; do not add impressions across them.
   report line.
 - Video where buyers watch (how-to, repair, recipes) and not where
   they read (tax, legal): decide by the results page, not fashion.
+
+
+## Surface limits read 2026-12-14
+
+- Google Play: app name 30 characters, short description 80, full
+  description 4,000, one localised name per language; repeated or
+  irrelevant keywords in these fields can lead to suspension
+  [S14033].
+- App Store: keywords up to 100 bytes per locale, not repeating the
+  app or company name; promotional text up to 170 characters;
+  description up to 4,000 characters in plain text [S14034].
+- YouTube: a channel default description allows at most 5,000
+  characters [S14035].
+- Use each limit to plan the shared term sheet: the core phrase must fit
+  the shortest field (30 characters) in both scripts before it goes
+  anywhere else [judgment].
+
+## Advanced methods
+
+1. Demand matrix. Rows are clusters, columns are surfaces, cells hold
+   evidence (query counts, store search-term rank, video search terms);
+   a surface with no evidence is not funded.
+2. Shortest-field-first. Write each core phrase for the 30-character
+   field in English and Arabic, then expand for longer fields.
+3. Drift scan. Monthly: compare the brand and product name across the
+   site, store listings, channel, profiles and marketplaces; log
+   differences and fix toward the entity name.
+4. Cross-feed. Export store search terms and YouTube search terms into
+   the keyword map; export Search Console queries to the other
+   owners.
+5. One-line-per-surface report: spend, visits, the next action and the
+   owner, so no surface hides inside "SEO".
+6. Dependency rule: store and marketplace changes follow the pack that
+   owns them; this role checks only the alignment.
+
+## Choosing
+
+- Brief: app-only startup. App store first, web landing pages second.
+  Why not a content site first.
+- Brief: restaurant. Maps and profile first, YouTube optional.
+- Brief: retailer on Noon and Amazon. Marketplace titles and site titles
+  aligned; do not duplicate site copy.
+- Brief: video-led brand. YouTube plus site transcripts; coordinate
+  with the social team.
+- Brief: client wants every channel. Pick two and say why the rest wait.
 
 ## Failure modes
 

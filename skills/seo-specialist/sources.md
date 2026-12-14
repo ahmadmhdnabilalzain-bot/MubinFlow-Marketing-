@@ -2259,3 +2259,53 @@
 - supports: up to 10,000 URLs per POST; key 8 to 128 characters; 200 on
   success; submission shared across participating engines (Bing, Naver,
   Seznam.cz, Yandex, Yep)
+
+## S14031
+- title: Website testing and Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/website-testing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: do not cloak test pages; Googlebot lacks cookies; use
+  rel canonical on variants; 302 not 301; run only as long as needed
+  and remove variants after
+
+## S14032
+- title: CausalImpact
+- publisher: Google open-source project
+- url: https://google.github.io/CausalImpact/CausalImpact.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Bayesian structural time-series estimate of a counterfactual;
+  needs unaffected control series and stable pre-period relationship
+
+## S14033
+- title: Create and set up your app listing (store listing limits)
+- publisher: Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/9859152
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: app name 30 characters, short description 80, full
+  description 4,000; keyword repetition can lead to suspension
+
+## S14034
+- title: Platform version information
+- publisher: Apple App Store Connect Help
+- url: https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: keywords up to 100 bytes; promotional text 170 characters;
+  description 4,000 characters in plain text
+
+## S14035
+- title: Set channel default upload settings
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/12948449
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: description allows a maximum of 5,000 characters
