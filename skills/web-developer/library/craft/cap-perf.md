@@ -4,8 +4,9 @@ Verified: 2026-12-14
 
 ## Technique
 
-Poster first, live scene behind it, budgeted by pixels. Lab:
-`lab/cap-perf` (`before.html` naive, `after.html` built). Pieces:
+Poster first, live scene behind it, budgeted by pixels. Start from
+the starter `templates/cap-perf-starter/` (seed it with
+`site_workspace`, then write your own scene and posters). Pieces:
 
 1. `tier.js` classifies the GPU before three.js exists (poster, low,
    high; software GL gets the poster only).
@@ -16,21 +17,23 @@ Poster first, live scene behind it, budgeted by pixels. Lab:
 4. `budget.js` trades pixel ratio for frame time while it plays.
 5. `lifecycle.js` stops the loop offscreen and on a hidden tab, and
    frees everything on a route change.
-6. `tools/optimise.mjs` builds meshopt geometry and KTX2 textures.
+6. Assets are prepared before they ship as meshopt geometry and KTX2
+   textures (see Tuned values); `media_make` makes the posters.
 
 ## Evidence from the reference [S39216][S39218]
 
 Lusion's bundle: `DPR = min(1.5, devicePixelRatio)`, a 2560x1440 pixel
 cap, mobile width 812, one fixed canvas, webp textures. Apple's Siri
 page: `preload="none"`, small and large sources by media query, media
-paused off screen. The lab copies the idea (cap and budget pixels,
+paused off screen. The starter copies the idea (cap and budget pixels,
 load nothing heavy before the first paint), not their code.
 
 ## Measured (lab, not field)
 
 Chromium with CPU 4x and Slow 4G (1.6 Mbps, 150 ms), phone viewport
 390x844 at DPR 2.625, median of 3, SwiftShader GL [S39443].
-`tools/measure.mjs`. TBT is the load phase only: first paint to the
+Check your own page the same way with `site_check` (eight widths)
+and `web_capture`. TBT is the load phase only: first paint to the
 first live frame.
 
 | Page | LCP | CLS | TBT | Bytes | Scene live |
@@ -43,9 +46,8 @@ first live frame.
 Targets: LCP under 2.5 s met (text, 0.42 s). CLS under 0.05 met
 (0.003 against 0.517). TBT under 200 ms NOT met: 320 to 500 ms, one
 long task of about 700 ms at first shader compile under software GL.
-A real GPU compiles faster; a real-GPU job is queued
-(`gpu-jobs/perf`, results on `claude/gpu-renders`): treat it as an
-upper bound, a 4090 is not a phone.
+A real GPU compiles faster, so treat these as a worst case and
+re-measure on hardware before promising numbers to a client.
 
 Honest reading:
 - Poster-first did not change LCP: Chrome skips low-entropy images
@@ -60,7 +62,7 @@ Honest reading:
 - Lighthouse 13.8 mobile ran but is not usable here: SwiftShader
   frames never go idle, so TBT came out at minutes. Not reported.
 
-## Behaviour proofs (`tools/behaviour.mjs`, Playwright)
+## Behaviour proofs (checked in a real browser)
 
 - Offscreen: 0 frames in 1.5 s with the hero scrolled away; resumes.
 - Hidden tab: 0 frames while `document.hidden`.
@@ -69,9 +71,9 @@ Honest reading:
   record left by three. Remount works each time (new canvas).
 - Pixel ratio: with a 240x180 canvas and 40 ms of fake cost it went
   1.25, 1.06, 0.90, 0.77, 0.75 (floor) in four steps.
-- `tools/budget.test.mjs`: 4 passing tests (step down, slow step up,
+- Four unit tests passed on the controller (step down, slow step up,
   hidden-tab gap ignored, lock after flapping). Recovery upward could
-  not be shown in the browser: SwiftShader never gets under budget.
+  not be shown in the browser: software GL never gets under budget.
 
 ## Code pattern
 
@@ -112,11 +114,11 @@ time: a lost context cannot be reused.
 
 ## Phone and reduced motion
 
-Phone: low tier, `camera-512.glb`, RoomEnvironment (0 bytes), no
+Phone: low tier, a 512 px asset set, RoomEnvironment (0 bytes), no
 mirror floor, portrait framing from the bounding box, copy below the
 object. Reduced motion or no WebGL or software GL: poster only, three
-is never downloaded (`?tier=poster` shot). Intro animation is off
-under `prefers-reduced-motion`.
+is never downloaded (force the tier in the address to check).
+Intro animation is off under `prefers-reduced-motion`.
 
 ## Pitfalls hit
 
