@@ -67,7 +67,8 @@ figures could not be re-checked.
 - Amazon audio ad: -14 dBFS RMS; -0.2 dBFS peak.
 - Gulf radio: the station's traffic desk names it; take it in
   writing [unverified].
-- Anghami: unverified; ask.
+- Anghami: no advertiser spec page found by search on 2026-12-14
+  (only other publishers' sheets came back); unverified; ask.
 
 ## When the standard move is wrong
 

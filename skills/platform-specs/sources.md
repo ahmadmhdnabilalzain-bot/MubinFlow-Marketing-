@@ -1753,3 +1753,33 @@
 - tier: P
 - supports: list of App Store countries and regions; United Arab Emirates
   listed
+
+## S16615
+- title: Lead Gen Form: specifications
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a423364
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: form headline 60, details 160, up to 12 fields, 3 custom questions
+  of 100 characters, privacy text 2000, 5 checkboxes of 500
+
+## S16616
+- title: Lead Gen Form Fields
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a425337
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 12 fields; first name, last name, email preselected; custom
+  questions required
+
+## S16617
+- title: Streaming TV and Prime Video ad specs
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/dsp/video/streaming-tv-prime-video-ads
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: locale list that includes UAE; supply source availability varies by
+  locale
