@@ -30,8 +30,8 @@ fits this brief and why the near ones do not.
   server against client components, caching, server functions.
 - [Astro and Svelte](astro-and-svelte.md): read for content sites with
   islands, content collections, Svelte state and SvelteKit.
-- [Build tools](build-tools.md): read for Vite, packages, `npm ci`,
-  secrets in environment variables, bundle size.
+- [Build tools](build-tools.md): read for Vite, packages, the
+  clean install, secrets in environment variables, bundle size.
 - [Testing and CI](testing-and-ci.md): read for unit, end-to-end and
   visual tests and a GitHub Actions pipeline.
 
@@ -60,7 +60,7 @@ fits this brief and why the near ones do not.
 
 - `scripts/webhook-check.mjs` with its test: checks a captured
   webhook delivery against its signature, the raw body and the replay
-  window. Run `node scripts/webhook-check.mjs` from the pack folder.
+  window. Read it, then write its check into the workspace as a test.
 
 ## Beside this unit
 

@@ -87,8 +87,7 @@ need to be turned by the visitor.
 - Words in the video are baked into a frame, so every language
   needs its own render; plan two renders, not a subtitle trick on
   one. Each Arabic word passes the automated Arabic checks
-  (run `skills/arabic-editor/scripts/text-hygiene.mjs`
-  and `dialect-markers.mjs`; steps in
+  (text hygiene and dialect markers; steps in
   `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
   before it is
   rendered (attested usage; checked by automated readers).

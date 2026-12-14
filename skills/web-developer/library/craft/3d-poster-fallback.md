@@ -33,9 +33,9 @@ await mountHero(canvas);
 canvas.classList.add('on');                   // 0.6 s fade over poster
 ```
 
-Build the stills with `tools/poster.mjs`: open
-`09-poster.html?bare=1&still=1&tier=high` at 1600x1000 and 780x1688,
-screenshot, save jpg (27 KB each for a flat studio backdrop).
+Build the stills from the poster page in still mode at high tier:
+`site_look` it at 1600x1000 and 780x1688 and keep the pictures as
+jpg (27 KB each for a flat studio backdrop).
 
 ## Settings that matter
 

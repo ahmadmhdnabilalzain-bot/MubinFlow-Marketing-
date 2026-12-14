@@ -162,3 +162,44 @@ and massive editorial type over the canvas.
 - Why: dark plus boxes is a template with the lights off.
 - Instead: a real scene with light and depth; type that fills it.
 - Checked: by eye: remove the boxes; if no scene remains, it fails.
+
+## Added from the master guide (LEDGER 4jg)
+
+Same format. Ids continue the S and M series of the lists above.
+The guide's other avoid items already sit in items L1-L3, S1, S2,
+M1, M2, M4, I1, D1-D3 and C1; see [master guide, part 2](
+master-guide-2.md).
+
+### S7. Pure black or pure white
+- Rule: never an opaque `#000`, `#fff`, `black`, `white` or lightness 0
+  or 1 in CSS, SVG or inline styles, nor as a WebGL clear or
+  background colour; a translucent highlight is allowed ([G46](
+  master-guide-3.md)).
+- Why: pure black hides depth and glares; pure white glares.
+- Instead: tinted charcoal or slate, warm off-white ([G2](
+  master-guide.md)).
+- Checked: search styles and scene code for each form; any hit fails.
+
+### M7. `transition: all` and unnamed fades
+- Rule: no `transition: all` and no lazy `0.2s ease` fade standing as
+  the motion; every transition names the properties it moves.
+- Why: `all` animates layout and paint properties by accident.
+- Instead: name transform, opacity or clip-path ([G27](
+  master-guide-2.md)).
+- Checked: search `transition` declarations for `all`; any hit fails.
+
+### C7. Generic fluff or labels
+- Rule: no "Revolutionize your workflow" style copy; no "Learn more",
+  "Click here", "Read more" or their Arabic forms; no headline of
+  more than 4 words.
+- Why: generic copy fits any company and says nothing.
+- Instead: short, concrete headlines and bespoke labels ([G43-G45](
+  master-guide-3.md)).
+- Checked: search the copy in both languages; count headline words.
+
+### I7. Media off the site's grade
+- Rule: no image, loop or model outside the one colour grade and
+  lighting mood of the site; no unedited bright stock on a dark page.
+- Why: one off-grade asset breaks the world the scene built.
+- Instead: regrade or remake it, or cut it ([G51](master-guide-3.md)).
+- Checked: by eye: assets side by side against the stated grade.

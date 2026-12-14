@@ -43,8 +43,9 @@ Verified: 2026-12-13
 ## Tools, libraries, questions
 
 - Script: `scripts/rich-site-check.mjs` checks a rich page's HTML and a
-  scene budget by tier; its test is beside it. Run
-  `node skills/web-developer/scripts/rich-site-check.mjs page.html`.
+  scene budget by tier; its test is beside it. Read it for the rules, and apply
+  them to the
+  page.
 - [Libraries with licences and verdicts](repos-w4.md).
 - Sources S800 to S852 in [sources](sources.md).
 - Questions with keys: `evals/web-developer/w4-questions.md`.

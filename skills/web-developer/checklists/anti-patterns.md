@@ -10,9 +10,9 @@ Part 2 ([motion, copy, tech](anti-patterns-2.md)) is part of the same
 list. Item ids (L1, S1, I1, M1, C1, T1) are quoted in reports.
 
 How each item is checked:
-- Mechanical: a named check of `tools/site-bar-check.mjs` (voids,
-  sizes, ratio, overflow, covered, states, placeholder, timing,
-  arabic). A mechanical pass is necessary, never enough.
+- Mechanical: the named checks of `site_check` (voids, sizes,
+  ratio, overflow, covered, states, placeholder, timing, arabic). A mechanical
+  pass is necessary, never enough.
 - By eye: the cold reviewer looks at desktop and phone stills and
   scroll frames, beside the closest atlas reference, and marks each
   item pass or fail with the frame. Any fail is a page fail.
@@ -40,7 +40,7 @@ How each item is checked:
 ### L4. Boxed-in monotony
 - Rule: not every section in one centred wrapper with equal padding.
 - Why: even rhythm is flat; nothing is allowed to be big or close.
-- Instead: full-bleed grounds, breakouts, offset columns; text 60-75ch.
+- Instead: full-bleed grounds, breakouts, offset columns; text 55-75ch.
 - Checked: by eye: the same section width and gap down the page fails.
 
 ### L5. Stacked flat colour-block bands

@@ -207,8 +207,8 @@ walk and blind task visitors (`docs/standards/automated-review.md`).
 
 - Use: read a client's live public site as a visitor and get ranked
   findings, each with evidence and the pack that owns the fix.
-- Command: `pnpm --filter ./packages/site-audit audit <url> --out
-  audit`. It writes `audit.md` and `audit.json`.
+- Reached: the platform runs it and writes `audit.md` and
+  `audit.json`; the agent reads them. It has no command for it.
 - Reads: public pages only, by GET and HEAD. It asks `robots.txt`
   first and obeys it, makes 1 request a second to a host and reads 30
   pages at most. It measures the home page and up to four key pages in
@@ -227,7 +227,8 @@ walk and blind task visitors (`docs/standards/automated-review.md`).
 
 ## Choosing
 
-- **Own tool first, or a vendor tool**: `site_look` and `site-audit` for
+- **Own tool first, or a vendor tool**: `site_look` and the `site-audit` report
+  for
   an outside read of a public page; the vendor's own console when the
   client has granted access and the question is about their account.
 - **Free first**: use free tiers and open tools; a paid tool is named

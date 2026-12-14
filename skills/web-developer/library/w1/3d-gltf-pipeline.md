@@ -82,13 +82,16 @@ hero. [S515] [judgment]
 the common steps (prune, dedup, weld, flatten, join, instance, palette,
 compress); `draco`, `meshopt`, `etc1s`, `uastc`, `webp`, `resize`,
 `simplify` and `instance` are separate commands for control. [S508]
-Run `gltf-transform inspect` and `validate` before and after.
+Have the build script inspect and validate the model before and
+after (the converter's `inspect` and `validate` steps).
 
-The script below is the build written against the scripting API. It
-ran on the source model and wrote three variants:
+The script below is reference: the build written against the scripting
+API. Read it, then write it into the workspace with `site_workspace`
+(`act` = write); it is not run from here. It ran on the source model
+and wrote three variants:
 
-```js
-// node pipeline.mjs in.glb outDir  -> meshopt, draco and ktx2 variants
+```js reference
+// pipeline.mjs in.glb outDir  -> meshopt, draco and ktx2 variants
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
@@ -196,8 +199,9 @@ units returned level 0 at 5, 1 at 25 and 2 at 60. Build LODs with
 
 ## Check before anything ships
 
-Run `scripts/check-glb-budget.mjs model.glb`: it reads the header and
-the JSON chunk and fails on file size, texture bytes, triangles, draw
+Read `scripts/check-glb-budget.mjs` and apply its checks to the model:
+it reads the header and the JSON chunk and fails on file size, texture bytes,
+triangles, draw
 calls, estimated GPU bytes, an image above 2048 px, an embedded camera
 or light. It notes any material left on the glTF default of full metal,
 which renders black without an environment. [S510]

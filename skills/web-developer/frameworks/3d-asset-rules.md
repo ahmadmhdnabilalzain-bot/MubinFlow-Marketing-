@@ -61,7 +61,11 @@ prints before and after sizes and every line is inside budget.
 
 `@gltf-transform/cli` 4.5.0 lists these commands: `inspect`,
 `validate`, `optimize`, `draco`, `meshopt`, `weld`, `reorder`,
-`resize`, `etc1s`, `uastc`, `webp`. [S12306] Method, in order:
+`resize`, `etc1s`, `uastc`, `webp`. [S12306] Method, in order. The agent has no
+shell: these are the converter's
+steps, written into the build script in the workspace (see
+[the glTF pipeline](../library/w1/3d-gltf-pipeline.md)) and run by
+the workspace build:
 
 1. `gltf-transform inspect model.glb` first. Its report says whether
    the scene is geometry-heavy, texture-heavy or has too many draw

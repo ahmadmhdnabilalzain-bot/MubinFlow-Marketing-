@@ -147,7 +147,7 @@ if __name__ == '__main__':
     print('forms used:', sorted(set(glyphs))[:5])
 ```
 
-Run it as `python -I script.py FONT.ttf 'text'` in an environment with
+The script takes the font file and the text, in an environment with
 `uharfbuzz` and `fonttools` installed; neither ships inside the `bpy`
 wheel [S56]. Vendor the wheels for a machine without internet.
 

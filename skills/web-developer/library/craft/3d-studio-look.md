@@ -36,8 +36,8 @@ rim.position.set(5, 3.5, -5);
 
 Contact shadow: render everything above the floor with a depth
 override from below, blur twice, draw as a decal at y = 0.004
-(`lab/craft-3d/src/lib/contact-shadows.js`, after the three.js
-example webgl_shadow_contact [unverified]). Call `render(scene)` after
+(after the three.js example webgl_shadow_contact [unverified]). Call
+`render(scene)` after
 objects move.
 
 Reflective floor: `Reflector` with a custom shader that blurs 24 taps,
