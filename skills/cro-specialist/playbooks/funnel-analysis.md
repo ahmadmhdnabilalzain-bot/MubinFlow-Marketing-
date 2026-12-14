@@ -73,6 +73,31 @@ event list, the ad-group map, the last 8 weeks of data.
   reopen it quickly [S13524], and write the date range and the open or
   closed choice beside every figure you hand over.
 
+## Open or closed: the numbered check [S33011]
+
+1. Write the question. "Of those who started, how many finished?" is
+   a closed funnel. "Where do people enter, and what do they do from
+   there?" is an open funnel.
+2. Run both for the same dates. Closed counts a user at step 1 only
+   from the first instance of step 1 in their stream; open puts a user
+   in at the first step they qualify for.
+3. Compare the total entrants. Open counts everyone who did any
+   step; closed only those who did step 1. A large gap (over a fifth
+   of the open total [judgment]) means people do not begin at step 1:
+   fix the entry before the steps.
+4. Leak ranking uses the closed funnel; sizing a step uses the open
+   funnel. Never quote one rate against the other.
+5. Write "open" or "closed", the date range and the step order beside
+   every figure.
+
+Worked case (Google's own five-user example, steps A, B, C): user 1
+does A, B, C; user 2 B, C; user 3 A, C; user 4 C; user 5 B, A, B, C.
+Closed: users 1, 3 and 5 enter, giving A = 3, B = 2, C = 2 (user 3
+skipped B, so drops out). Open: all five enter, user 5 at B on the
+first qualifying action, giving A = 2, B = 3, C = 4. Entrants 3
+against 5; step A is lower in the open count, so never compare step 1
+alone.
+
 ## Decision points
 
 - Segments under 100 events: say "too small to read".

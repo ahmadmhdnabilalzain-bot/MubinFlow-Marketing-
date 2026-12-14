@@ -30,6 +30,10 @@ file `f5-index`; the pack check requires the name `index.md` here.
   price or checkout.
 - [GrowthBook set-up](growthbook-setup.md): read to build or debug a
   GrowthBook experiment.
+- [Safe rollouts and ramps](growthbook-rollouts-and-ramps.md): read to
+  release a fix with guardrails, or when a ramp stalls or retries.
+- [Decisions, bandits, holdouts](growthbook-decisions-bandits-holdouts.md):
+  read to set the stop rule, choose a bandit, or run a holdout.
 - [Experiment QA](experiment-qa.md): read before a test goes live or
   when a ratio alarm sounds.
 - [Multivariate and bandits](multivariate-and-bandits.md): read when

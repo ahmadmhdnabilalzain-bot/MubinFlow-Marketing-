@@ -103,6 +103,35 @@ change worth acting on, run length, and who may stop the test.
   [S4206]. Many metrics on a Bayesian result raise false positives; name
   one primary metric first.
 
+## 8. Release, decision and holdout checks (GrowthBook)
+
+Numbered checks to run in order; files hold the settings [S33000][S33005].
+
+1. Learning or releasing? To learn an effect: an experiment. To ship a
+   fix safely: a [safe rollout](../library/f5/
+   growthbook-rollouts-and-ramps.md); an inconclusive end means ship.
+2. Write the decision criteria and target MDE before launch
+   ([decision framework](../library/f5/
+   growthbook-decisions-bandits-holdouts.md)): "Clear Signals" for a
+   redesign, "Do No Harm" for a fix. One or two goal metrics.
+3. Set the minimum runtime to 7 days or more; the default is 3.
+4. Split check first. GrowthBook warns only below p 0.001; this
+   pack acts from 0.01 (rule 5). Paused ramps are resumed by hand.
+5. More than two arms and one metric that pays off soon: a bandit
+   may fit; two arms: never. Bandit effects are biased: report a
+   choice, not an uplift.
+6. A change set for the year: a holdout of 5%, an analysis period of
+   2 to 4 weeks, no metric with a conversion window.
+7. A ratio metric as decision metric: [delta
+   method](../frameworks/ratio-metrics-delta-method.md).
+
+Worked case: a Dubai florist ships a new delivery-date picker. A fix,
+not a question: safe rollout with payment success and page errors as
+guardrails, "Do No Harm". Day 3 the 25% step shows a 53.4/46.6 split
+over 5,100 users (p about 0.000001): the ramp holds, the cause is a
+picker script blocking the first-party tag in one arm. Fix; new ramp;
+no lift is quoted at release.
+
 ## Choosing
 
 - Client wants a fixed end date and a yes or no: frequentist, fixed
