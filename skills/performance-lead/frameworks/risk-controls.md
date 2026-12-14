@@ -56,13 +56,13 @@ more than one day of a stated limit.
 2. Contain. Under the safe-stop rule only the agent that owns the
    channel stops it: the PPC specialist for paid campaigns, the CRM
    specialist for flows, and so on. The Performance Lead orders the
-   stop in the `optimisation-plan` channel and by direct message, and
-   the channel agent stops or lowers the daily budget and logs it. If the
-   channel agent has not acted within 1 hour in working hours (15
-   minutes when daily spend is above 200 per cent of plan), the Performance Lead
-   tells the Account Manager and the Managing Director, who ask a
-   person to stop it. A stop costs a day; a runaway costs the month.
-   Starting again is a release.
+   stop (`order-safe-stop` first, then one urgent `stop-rule` escalation
+   to the owner), and the channel agent stops or lowers the daily budget
+   and logs it. If the channel agent has not acted within 1 hour in
+   working hours (15 minutes when daily spend is above 200 per cent of
+   plan), the Performance Lead tells the Managing Director, who decides.
+   A stop costs a day; a runaway costs the month. Starting again is a
+   release (see the restart classes below).
 3. Diagnose in order: automated rule or script, someone's budget
    edit, tracking tag misfire, bid-strategy switch, inventory
    expansion (new network or placement), click fraud.
@@ -91,8 +91,8 @@ allowed to make it. Each row is a step with its owner.
   by direct message): the covering owner lowers the budget or stops
   the affected campaign. You never stop another role's channel.
 - No reply in 1 hour in working hours, 15 minutes when spend is
-  above 200 per cent of plan (you): tell the Account Manager and the
-  Managing Director, who ask a person to act.
+  above 200 per cent of plan (you): tell the Managing Director, who
+  decides.
 - Edit the tag or pixel (the covering owner, as a release item):
   a change to tracking is a gated release, not a hotfix. Prepare the
   fault note for the web-developer through the Account Manager.
@@ -100,7 +100,12 @@ allowed to make it. Each row is a step with its owner.
   report and in the next review. On Google, a data exclusion for the
   outage dates keeps bids from learning on bad signals; the covering
   owner applies it [judgment].
-- Restart anything stopped (a release: the client's authorised user).
+- Restart anything stopped (a release: the client's authorised user,
+  asked by the owner: `launch-or-unpause-campaign` for the PPC
+  specialist, `restart-sends-or-flows` for the CRM email specialist,
+  `restart-stopped-test` for the CRO specialist,
+  `restart-social-after-stop` for the social media manager,
+  `restart-stopped-page-or-form` for the web developer).
 - Tell the client (the Account Manager, same day, plain terms: what
   happened, what it cost, what is contained).
 - Record the lesson (you): gap in cover, alert, or test that would have

@@ -50,8 +50,8 @@ specification where one is chosen.
    looked at on the dummy at arm's length.
 9. Cost the finish before showing it: stock, one special process,
    quantity. Done when the note says what the pick costs to print
-   against a plain version, from the printer's quote or marked
-   UNVERIFIED.
+   against a plain version, from the printer's quote or "not
+   checked".
 10. Hand the pick to print preparation (print-files playbook) and
     run the pre-handoff checklist once. Done when the file and the
     note are attached.

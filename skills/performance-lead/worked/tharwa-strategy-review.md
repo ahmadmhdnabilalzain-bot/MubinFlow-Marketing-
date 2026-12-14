@@ -51,8 +51,9 @@ That arithmetic does not close: 25 x 900 = AED 22,500, which is
 3. **Ask the client to raise the ceiling for months 1 to 3.** Request
    up to AED 1,800 per qualified lead while the funnel is learned,
    with the payback and ratio above as the reason. This is a spending
-   decision, so the Account Manager asks Hessa, with our
-   recommendation to approve. Meanwhile run at the AED 900 target.
+   decision: the Managing Director first, then the Account Manager
+   asks Hessa, with our recommendation to approve. Meanwhile run at
+   the AED 900 target.
 
 ## Channel roles challenged
 
@@ -95,5 +96,5 @@ organic assumptions hold.
 
 | To | What they do next | By |
 | --- | --- | --- |
-| `marketing-strategist` | Revises the strategy to v2 | 15 Jan |
-| `account-manager` | Signs off v2, then takes it to the client | 22 Jan |
+| `marketing-strategist` | Revises the strategy to v2 | 2027-01-15 |
+| `account-manager` | Signs off v2 | 2027-01-22 |

@@ -77,7 +77,7 @@ the rule is:
 - **Words you do not write**: guaranteed or "risk-free" returns,
   comparisons that hide a cost, a threshold hidden in a footnote.
 - **Unlicensed parties**: the agency does not promote a product for a
-  party that cannot show its licence; stop and escalate.
+  party that cannot show its licence; stop, "prepared, stopped", manager first.
 - Tax advice (Tharwa) is a different route: no promise of a saving;
   state the date a rule was checked; the claims gate
   and the dated rule record confirm every rate and deadline; the

@@ -53,14 +53,15 @@ unlisted. None is "cleared" or "blocked"; the agent decides.
 
 A delivered mark is challenged and the record shows our sheet listed
 the other mark with a soft rating, or missed it.
-1. Within the day, the logo designer writes to the Creative Director
-   and the Account Manager: what the sheet listed, the rating in its
-   words, the date, what the delivered mark and the other mark share.
+1. Within the day, the logo designer escalates to the Creative
+   Director (who passes it on) and informs the Account Manager: what
+   the sheet listed, the rating in its words, the date, what the
+   delivered mark and the other mark share.
    No excuse, no opinion on law. Done when the note is sent.
 2. Say internally, plainly: the rating and the sheet are ours. Say
    to the client only what the challenge playbook allows; the remedy
-   is settled by the managing-director agent under the
-   standing rules.
+   is settled by the Managing Director, through the Creative
+   Director, under the standing rules.
 3. Find the cause in the process, not in the person: was the mark
    listed with a verdict word, listed late, or not listed at all?
 4. Change the process and write the change down:

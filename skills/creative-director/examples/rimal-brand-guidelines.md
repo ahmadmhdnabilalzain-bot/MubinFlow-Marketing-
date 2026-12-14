@@ -14,7 +14,8 @@
 
 This is the working summary set; the full file carries the logo files
 and templates. The copywriter drafted the Voice and messaging
-section; the creative director owns and signs the whole.
+section; the creative director owns the whole;
+the account manager signs it.
 
 ## Purpose and personality
 

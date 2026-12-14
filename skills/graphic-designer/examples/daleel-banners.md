@@ -141,4 +141,4 @@ Not applicable: one concept across sizes; no test in this set.
 
 | To | What they do next | By |
 |----|-------------------|----|
-| `ppc-specialist` | Upload; stop under its own rule at capacity | 2026-12-10 |
+| `ppc-specialist` | Upload to the ad account | 2026-12-10 |

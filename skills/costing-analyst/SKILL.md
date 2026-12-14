@@ -38,8 +38,8 @@ signature on a proposal is the owner's decision and stays theirs.
    sheet that uses the row is incomplete, not priced, not issued.
 4. **Count, do not guess**: text runs from their playbook steps at
    the published price; generations at the published unit price x
-   1 / 0.9 (90% pass first time, owner 4de); revision rounds only as
-   their own line.
+   1 / 0.9 (90% pass first time, owner 4de); an extra revision round
+   is a change order, paid first, on its own line.
 5. **Price is cost x 5, rounded up to AED 10**: nothing is added,
    discounted or floored; to change a price, change the package.
 6. **Apart means apart**: permits, licences, printing at cost, never
@@ -91,8 +91,8 @@ Default level 1 until the owner sets a wider one.
   whose page cannot be read, and every check dropped when the load
   doubles (the Manager accepts it, with the date, in writing; no
   person is added to review).
-- **Managing Director**: a package whose sheet cannot be priced
-  because a page cannot be read for a row above 10% of the total.
+- **Managing Director** (via the Operations Manager): a package whose
+  sheet cannot be priced: a page unread for a row above 10% of it.
 - **Generation Specialist**: a retry rate or model choice you doubt;
   a first-pass rate under target is a readiness issue, never a price.
 - **The plan's producer**: a plan with no mix or counts goes back.

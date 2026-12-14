@@ -102,7 +102,7 @@ Cut by **20 to 30 per cent** first (for capacity, see the steps
 below); a deep cut resets learning and
 loses auction position. If the cut leaves the channel below its
 learning minimum, the channel owner stops it instead (safe stop); starting it
-again is a release.
+again is the PPC specialist's `launch-or-unpause-campaign` release.
 
 ## Capacity steps (one rule, three levels)
 

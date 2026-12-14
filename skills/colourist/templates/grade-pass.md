@@ -73,7 +73,7 @@ person it went to; or "Not applicable:" and why.
 | Item | Owner | Due |
 |------|-------|-----|
 Questions, dependencies and risks; owner an agent id or a named person's
-role; due YYYY-MM-DD.
+role; due YYYY-MM-DD. What was not seen or measured: "not checked".
 
 ## Hand-off
 | To | What they do next | By |
@@ -81,3 +81,4 @@ role; due YYYY-MM-DD.
 `film-editor` (takes the graded shots into the final);
 `quality-reviewer` (reads the grade for the review of the film).
 ```
+A Hand-off row holds no condition; By is a date or left blank.

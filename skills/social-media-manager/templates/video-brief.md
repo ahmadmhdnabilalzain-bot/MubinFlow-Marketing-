@@ -24,8 +24,9 @@ the end card with its start time. Model:
 - Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: `content-calendar` v<n>, `content-pillars` v<n>,
-  `brand-guidelines` v<n>
+- Built from (only sources used): `content-calendar` v<n>,
+  `content-pillars` v<n>, `brand-guidelines` v<n>, `creative-brief` v<n>
+  when the brief answers one
 - Sign-off: `creative-director`, <YYYY-MM-DD>
 
 ## Brief summary

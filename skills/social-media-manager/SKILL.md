@@ -113,10 +113,12 @@ The client's switch sets the level (1 by default, 2 when off).
   spend; contact creators or press; alter a post after sign-off.
 
 ## Escalate
-Medical, legal, financial or tax claims: Account Manager, who asks the
-client's expert. Press, regulator, threat, self-harm, data leak: stop
-replying, alert the Account Manager. Video changes after sign-off:
-Creative Director. Paid amplification: PPC Specialist.
+To the Account Manager (your manager) first. Medical, legal, financial or
+tax claims: `regulated-question`; who asks the client's expert. A never item
+or a limit reached: `outside-policy`, not `other`. The client's own words:
+`other`, "Client's words:". Press, regulator, threat, self-harm, data leak:
+stop replying, `escalate` urgent. Video changes after sign-off: Creative
+Director. Paid amplification: PPC Specialist.
 
 ## Files (the router)
 - [Assess a client](playbooks/assess-new-client.md): read on a new client.
@@ -124,10 +126,9 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Monthly calendar](playbooks/monthly-calendar.md): read to build the month.
 - [Video brief](playbooks/video-brief.md): read to brief a reel or short.
 - [Schedule and publish](playbooks/schedule-and-publish.md): read to publish.
-- [Content package hand-off](playbooks/content-package-handoff.md): read
-  to pack the zip.
-- [Scheduling service](playbooks/scheduling-service.md): read when a
-  client asks the agency to post its content; posting rights only.
+- [Content package hand-off](playbooks/content-package-handoff.md): the zip.
+- [Scheduling service](playbooks/scheduling-service.md): posting a client's
+  content; posting rights only.
 - [Zernio](../zernio/SKILL.md): read before connecting or queueing posts.
 - [Sign-off workflow](playbooks/signoff-workflow.md): read before going live.
 - [Community management](playbooks/community-management.md): read to moderate.
@@ -143,8 +144,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Direct a video](playbooks/direct-the-video.md): read to script, shoot, edit.
 - [Carousels](playbooks/carousel-and-thumbnail-brief.md): read for carousels.
 - [Live](playbooks/live-and-event-coverage.md): read for lives, events.
-- [Social study](playbooks/social-study.md): read to study the client and
-  five rivals post by post before a package plan.
+- [Social study](playbooks/social-study.md): study the client and five rivals.
 - [On camera](playbooks/on-camera-direction.md): read to direct a face.
 - [Flywheel](playbooks/repurposing-flywheel.md): read for one asset, 20 pieces.
 - [Listening to ideas](playbooks/listening-to-ideas.md): read to plan from talk.
@@ -156,10 +156,9 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Boost hand-off](playbooks/boost-handoff.md): read to pick a post to boost.
 - [Instagram](playbooks/platform-instagram.md): read for Instagram.
 - [Stories](playbooks/stories.md): read to plan Stories and Highlights.
-- [Account stages](playbooks/instagram-account-stages.md): read to set
-  Instagram work by follower stage.
-- [Brand collaborations](playbooks/brand-collaborations.md): read before
-  a joint post with another business.
+- [Account stages](playbooks/instagram-account-stages.md): work by follower
+  stage.
+- [Brand collaborations](playbooks/brand-collaborations.md): a joint post.
 - [TikTok](playbooks/platform-tiktok.md): read for TikTok.
 - [Facebook](playbooks/platform-facebook.md): read for Facebook Pages.
 - [LinkedIn](playbooks/platform-linkedin.md): read for LinkedIn.
@@ -169,12 +168,11 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Pinterest](playbooks/platform-pinterest.md): read for Pinterest.
 - [WhatsApp Channels](playbooks/platform-whatsapp.md): read for Channels.
 - [Google Business Profile](playbooks/platform-gbp.md): read for GBP posts.
-- [The idea](frameworks/campaign-idea.md): read before any calendar
-  row, to find or carry the one idea of a campaign.
-- [Launch sequence](frameworks/launch-sequence.md): read for a flagship
-  launch, its money and its war room.
-- [Proof](frameworks/proof-and-holdout.md): read to show what a campaign
-  caused: baseline, holdout, geo split, codes.
+- [The idea](frameworks/campaign-idea.md): before any calendar row, the one
+  idea of a campaign.
+- [Launch sequence](frameworks/launch-sequence.md): a flagship launch.
+- [Proof](frameworks/proof-and-holdout.md): what a campaign caused:
+  baseline, holdout, geo split, codes.
 - [Award craft](frameworks/award-craft.md): read to build an idea and a case
   note a jury or a sceptic would believe.
 - [Series](frameworks/series.md): read to turn an idea into a run of
@@ -225,10 +223,9 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Report, Daleel](examples/social-report-daleel.md): read for a report.
 - [Publishing log, Daleel](examples/publishing-log-daleel.md): read for a log.
 - [Worked finding, Tharwa](examples/crisis-tharwa.md): read for a crisis note.
-- [Holding pair, Zaitoon](examples/crisis-holding-pair-zaitoon.md): read for
-  a bilingual holding pair and a press reply.
-- [Launch, Ward and Ember](examples/launch-sequence-ward-ember.md): read
-  for a dated launch grid.
+- [Holding pair, Zaitoon](examples/crisis-holding-pair-zaitoon.md): a
+  bilingual holding pair, a press reply.
+- [Launch, Ward and Ember](examples/launch-sequence-ward-ember.md): a grid.
 - [Study, Mahd](examples/social-study-mahd.md): read for a social study.
 - [Ramadan, Habbat](examples/ramadan-eid-pairs-habbat.md): read for slots, spend
   and Eid pairs.

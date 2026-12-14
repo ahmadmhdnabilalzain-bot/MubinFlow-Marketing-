@@ -27,8 +27,8 @@ evidence in the table.
   a legal threat, a data leak, impersonation of the client with
   financial harm, a post that insults religion or the state, or harm
   to a person. Stop all publishing and automated replies, alert the
-  Account Manager and managing director at once; counsel decides the
-  wording.
+  Account Manager at once, who passes it to the managing director;
+  counsel decides the wording.
 - Illness or product-safety reports (food, a cream, a device) are
   the one case where a health claim does not raise a rating alone: a
   first report is level 2, a second of the same product or place in
@@ -56,8 +56,8 @@ in a row.
 
 At level 4: stop publishing and automated replies on every platform
 and in the client's tools (booking bot, WhatsApp auto-reply); pause
-paid through the PPC Specialist; tell the Account Manager and the
-managing director; save screenshots with times; name the releaser for
+paid through the PPC Specialist; tell the Account Manager, who passes
+it to the managing director; save screenshots with times; name the releaser for
 each hour and a deputy; draft, never decide, the press reply. The
 privacy rule and the minute table are in the
 [crisis playbook](../playbooks/crisis.md).
@@ -132,8 +132,8 @@ long the gap between trigger and alert was. That gap is the metric.
   it. Not a statement.
 - A creator partner in trouble: level 3. Pause shared content, call
   the Account Manager. Not a public defence.
-- A press query: level 4. No reply from the team; route to the
-  managing director. Not a quick "no comment".
+- A press query: level 4. No reply from the team; route to the Account
+  Manager, who passes it up. Not a quick "no comment".
 - A first illness report: level 2 and a log; a second in seven days:
   level 3. Not a public reply naming the cause.
 

@@ -61,7 +61,8 @@ Total AED 439.89; x 5 = 2,199.45; rounded up to 2,200.
   moves only when the package does.
 - Floors a small package: a small mix prices small.
 - Adds a line for the one free revision: it is on the agency and the
-  x 5 covers it (LEDGER 4gg); only a sold extra round is a line.
+  x 5 covers it (LEDGER 4gg); an extra round is a change order, paid
+  first, and its own line.
 - Prices on a stated average post: a film costs about five times a
   picture on the worked sheets; use the mix.
 

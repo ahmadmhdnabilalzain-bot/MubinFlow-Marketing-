@@ -1,8 +1,9 @@
 # Structure: security questionnaire answers
 
 Producer: `operations-manager`. Sign-off: a person at the agency (the
-Managing Director signs; the account manager sends). Nothing is sent
-until signed. The artifact is `security-questionnaire-answers`; its
+Managing Director signs; the account manager prepares the reply).
+Nothing is sent until signed. The artifact is
+`security-questionnaire-answers`; its
 [template](../templates/security-questionnaire-answers.md) is the
 contract, and this page keeps the reasons for the layout.
 

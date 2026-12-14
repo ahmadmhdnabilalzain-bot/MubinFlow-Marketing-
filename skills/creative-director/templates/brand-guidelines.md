@@ -3,7 +3,8 @@
 A small-business set runs 12 to 25 pages. Every rule is checkable and
 has a misuse example; both scripts are specified throughout. The
 copywriter drafts the verbal identity section (voice guide and
-messaging framework); the creative director owns and signs the whole.
+messaging framework); the creative director owns the whole;
+the account manager signs it.
 Each field line says what a senior fills in; write "Not known:" and how
 it will be found, or "Not applicable:" and why.
 

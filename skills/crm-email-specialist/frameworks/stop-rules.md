@@ -32,7 +32,8 @@ the damage.
 1. Pause the live sends the domain owns, on every channel, at once.
    This is a protective action: no release is needed to stop.
 2. Save the evidence: the counts, the send, the segment, the source.
-3. Tell the performance lead and account manager the same hour.
+3. Two urgent `stop-rule` escalations at once: the performance lead and
+   the account manager.
 4. Find the cause before any restart: source of the list, a segment
    that was not meant to be in it, frequency, a subject that misled.
 5. Restart only through the ramp in [volume ramp](volume-ramp.md),

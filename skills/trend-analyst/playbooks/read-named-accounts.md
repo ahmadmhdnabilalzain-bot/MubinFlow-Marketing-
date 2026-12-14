@@ -43,9 +43,9 @@ working paper.
 ## Failure modes
 
 - Reading only the top post of each account.
-- Naming a rival in a client-facing document: the rival study is the
-  agency's own working paper and is not shown to the client; the note
-  speaks of "accounts in the field", not names.
+- Naming a rival in anything a client sees: the rival study is the
+  agency's own working paper and is never shown to the client. The
+  paper may name accounts; client text says "accounts in the field".
 - Storing commenters.
 
 ## Effort

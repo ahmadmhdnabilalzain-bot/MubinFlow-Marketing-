@@ -100,9 +100,11 @@ gap as a percentage or a grade.
   advance, as any other. A free redraw is not offered by a designer.
 - Where the record shows a defect of ours (a look-alike the field
   sheet missed, or one rated wrongly), that is not decided in a
-  night message. Send the record to the Creative Director and the
-  Account Manager; remedy is settled by the managing-director agent under the
-  standing rules (`LEDGER.md` 4gi).
+  night message. `escalate` the record to the Creative Director
+  first (reason `outside-policy`), who passes it to the Managing
+  Director, which settles the remedy under the standing rules
+  (`LEDGER.md` 4gi); say "prepared, stopped". The client's own
+  words go to the Account Manager ("Client's words:", reason `other`).
 - The agency does not contact the challenger, answer the letter, or
   discuss the dispute with any third party.
 
@@ -169,8 +171,8 @@ its plan. The client's counsel sets the rest.
   the main element.
 - Counsel: the client's agent or lawyer advises on legal risk; we
   supply the record. We say so once, kindly.
-- Refund or credit: a business decision of the managing director agent
-  in the studio; never offered in the first reply.
+- Refund or credit: a decision of the Managing Director, reached
+  through the Creative Director; never offered in the first reply.
 
 ## What the issuing bodies say, read 14 Dec 2026
 

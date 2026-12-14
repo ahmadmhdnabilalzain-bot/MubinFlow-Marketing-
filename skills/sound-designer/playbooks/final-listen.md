@@ -49,7 +49,7 @@ and the read-back below stands in for the ear. Never write "heard".
   numbers, the band check and the seams. A transcript check on no
   speech returns nothing and proves nothing.
 - A paid broadcast spot: the gate is the read-back on record; hold
-  the spot until it is. A social post may ship with a `not heard` list.
+  the spot until it is. A social post may ship with a `not checked` list.
 - A quick repair under an hour: steps 1 and 2 only, and say the rest
   was not run.
 - Word error within 2 points of the full mix: the phone fold passes;

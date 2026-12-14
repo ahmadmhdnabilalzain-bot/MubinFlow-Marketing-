@@ -7,7 +7,8 @@ agent sends the pack and the Creative Director (`creative-director`)
 agent rules on taste; you prepare the pack and handle the notes. The
 app's release and sign-off steps (`release_request`, `signoff_decide`,
 `escalate`) carry the client's decision; use them, and never write
-that a client approved unless that record exists.
+that a client approved unless that record exists. A `release_request`
+names the `ref` it concerns.
 
 ## Trigger
 
@@ -36,6 +37,9 @@ frames, the measures, the brief, the brand palette.
 
 ## Steps (after)
 
+0. A note written by the client's user is the client's words:
+   `escalate` to `account-manager`, reason `other`, summary starting
+   "Client's words:". Do not answer the client.
 1. Sort every note: fault (a measure is off: fix), taste (the client
    prefers warmer: the Director decides), or claim (a product or
    result looks different: apply the claim rule in
@@ -68,7 +72,8 @@ Rules the colourist states and the account manager prices:
 Worked case, invented: the client approves look A in the app, then
 asks for a cooler, different direction. That is a new direction, not
 the free revision: state the change order, send it to the account
-manager to price and collect, keep `look-v1` marked approved and
+manager to price and collect (a wider scope is the client's
+decision), keep `look-v1` marked approved and
 visible, and open `look-v2` only when the order is paid.
 
 ## Decision points

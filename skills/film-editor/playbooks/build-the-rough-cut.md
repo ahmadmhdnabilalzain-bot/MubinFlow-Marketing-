@@ -91,5 +91,5 @@ Two hours for a 22-second film of six shots.
   plain join; a finishing engine or a person's NLE fits a film that
   needs layers, retimes with ramps or colour work (see
   [nle seats](../frameworks/nle-seats-and-routes.md)).
-- **Show a draft to the client** fits a film still before lock, labelled
-  draft; their change is then a new version.
+- **A client's view of a draft** is the `account-manager`'s to show,
+  never yours; their change is then a new version.

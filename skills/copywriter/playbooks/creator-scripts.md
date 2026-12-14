@@ -63,8 +63,8 @@ that feels natural to TikTok, using its styles and features. [S87]
    if the creator has had it. Ask for the product or service to be used
    before filming, and write "to be filmed after use" in the brief where
    it has not been. A scripted "I have used it for a month" that is
-   false is a false endorsement; stop and escalate to the Account
-   Manager.
+   false is a false endorsement; stop, write nothing false and give the true
+   alternative in the task note.
 7. **Add one honest limit** where the category allows: who it is not
    for, or what it needs. It reads as proof [judgment]. In health,
    finance and any Level C job, skip it unless the signer writes it.
@@ -168,7 +168,7 @@ winning hook with a second creator before calling it a pattern
 - **Creator rewrites a must-say**: re-run the claims log on the new
   wording. If it stays true and inside the rules, accept it; if not,
   restore it, and if they refuse, drop the line only if it is not a
-  legal or approval line. Otherwise escalate.
+  legal or approval line. Otherwise stop and say so in the task note.
 - **Creator wants to drop the limit or add a claim**: a new claim needs
   evidence before it is filmed, not after.
 - **A script that "sounds forced" to the creator**: believe them. They

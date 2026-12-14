@@ -44,6 +44,8 @@ Each item passes or fails on evidence. Record the evidence beside it.
       at full size and 3 of 5 at 32 px, sector placed by 3 of 5.
 - [ ] The blind guide task placed the mark right 3 times in 3.
 - [ ] The words are "checked by automated readers", with dates.
+- [ ] What could not be seen or heard (a print proof, a spoken
+      name) is written "not checked", not passed.
 - [ ] Every face has a licence line that allows logo use.
 - [ ] No generated picture or traced bitmap is in the mark.
 - [ ] No sheet claims the mark is registrable, available or unique.

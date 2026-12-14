@@ -6,7 +6,7 @@ signer: the `film-editor` takes it into the `video-deliverable`. Fill
 every field. Where something does not apply write "Not applicable:" and
 why; where it is not yet known write "Not known:" and how it will be
 found. Nothing is described as heard: a field about listening says
-"measured" or "not heard". Playbook:
+"measured" or "not checked". Playbook:
 [make the sound-pass](../playbooks/make-the-sound-pass.md). Examples
 follow this block heading for heading.
 
@@ -71,13 +71,13 @@ peak in dBFS; loudness; common to all language versions (yes or no).
 |------|-------|-----|
 Risks, unverified items and decisions still open, one row each; owner
 is an agent id, `client` or a named person with their role; due is
-YYYY-MM-DD or a dash. Held as `not heard`: the phone and earphone
+YYYY-MM-DD or a dash. Held as `not checked`: the phone and earphone
 listen, any low effect or swell. The Arabic reading is the reader panel.
 
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
 One row per consumer: `film-editor` (places the stems into the
-`video-deliverable`), `quality-reviewer` (listens to the finished
+`video-deliverable`), `quality-reviewer` (reads back the finished
 film); give the stem references; by is YYYY-MM-DD or a dash.
 ```

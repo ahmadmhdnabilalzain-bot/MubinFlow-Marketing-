@@ -48,11 +48,14 @@ as the client works, but keep the approval in writing.
 
 ## Step 3: handle feedback
 
+A comment written by the client's user is the client's words: `escalate`
+to `account-manager`, reason `other`, summary "Client's words: ...".
 Sort every comment into one of four kinds and answer each:
 1. Fact error (wrong name, price, number, licence): fix at once;
    confirm the source.
 2. Brief change (new audience, message or action): stop; send back to
-   the Director; re-scope (`scope-and-estimate-design.md`).
+   the Director; re-scope (`scope-and-estimate-design.md`). A wider
+   scope is the client's decision, not yours.
 3. Evidence-backed objection (the data says otherwise): re-open the
    decision; show the evidence both ways; change if it holds.
 4. Taste ("more modern", "bolder", "I prefer red"): ask what the

@@ -3,6 +3,123 @@
 Part 6 of 8.
 
 #### `piece-carries-arabic`
+Row: email-campaign needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `came-by-proposal`
+Row: client-brief needs proposal (draft).
+When: the client came by a proposal.
+Holds when in scope: the client's profile says so.
+
+#### `channel-runs-paid`
+Row: performance-report needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-organic-social`
+Row: performance-report needs social-report (draft).
+When: the client runs that channel.
+Holds when in scope: organic-social.
+
+#### `channel-runs-organic-search`
+Row: performance-report needs ranking-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: search-optimisation.
+
+#### `channel-runs-lifecycle`
+Row: performance-report needs lifecycle-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: email-and-messaging.
+
+#### `channel-runs-lifecycle`
+Row: optimisation-plan needs lifecycle-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: email-and-messaging.
+
+#### `channel-runs-paid`
+Row: optimisation-plan needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-organic-search`
+Row: optimisation-plan needs ranking-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: search-optimisation.
+
+#### `channel-runs-paid`
+Row: learning-log needs paid-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: paid-social, paid-search.
+
+#### `channel-runs-lifecycle`
+Row: learning-log needs lifecycle-report (signed-off).
+When: the client runs that channel.
+Holds when in scope: email-and-messaging.
+
+#### `service-sold-alone`
+Row: change-order needs service-plan (signed-off).
+When: the client bought one service alone.
+Holds when in scope: standalone.
+
+#### `mark-carries-arabic`
+Row: logo-routes needs arabic-brand-sheet (signed-off).
+When: the mark carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `logo-not-sold-alone`
+Row: brand-guidelines needs marketing-strategy (signed-off).
+When: the client did not buy a logo alone.
+Holds when in scope: organic-social, paid, paid-social, paid-search,
+search-optimisation, search-keywords, email-and-messaging, conversion, website.
+
+#### `logo-not-sold-alone`
+Row: brand-guidelines needs research-dossier (signed-off).
+When: the client did not buy a logo alone.
+Holds when in scope: organic-social, paid, paid-social, paid-search,
+search-optimisation, search-keywords, email-and-messaging, conversion, website.
+
+#### `piece-carries-arabic`
+Row: brand-guidelines needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `client-writes-arabic`
+Row: brand-guidelines needs arabic-brand-sheet (signed-off).
+When: the client writes Arabic.
+Holds when in scope: the client's profile says so.
+
+#### `logo-sold-alone`
+Row: brand-guidelines needs logo-brief (signed-off).
+When: the client bought a logo alone.
+Holds when in scope: logo-identity.
+
+#### `logo-sold-alone`
+Row: brand-guidelines needs logo-routes (signed-off).
+When: the client bought a logo alone.
+Holds when in scope: logo-identity.
+
+#### `work-from-request`
+Row: creative-brief needs work-request (draft).
+When: the work is asked for by a client's request.
+Holds when in scope: the producing agent only.
+
+#### `piece-carries-arabic`
+Row: creative-brief needs arabic-brand-sheet (signed-off).
+When: the piece carries Arabic.
+Holds when in scope: the released plan says so.
+
+#### `client-writes-arabic`
+Row: creative-brief needs arabic-brand-sheet (signed-off).
+When: the client writes Arabic.
+Holds when in scope: the client's profile says so.
+
+#### `work-from-request`
+Row: creative-direction needs work-request (draft).
+When: the work is asked for by a client's request.
+Holds when in scope: the producing agent only.
+
+#### `piece-carries-arabic`
 Row: creative-direction needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
 Holds when in scope: the released plan says so.
@@ -167,122 +284,3 @@ Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.
 Needs: client-brief.
-
-#### `assessment-search`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-paid`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-conversion`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-lifecycle`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-website`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `agency-recommendation`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: recommendation.
-Needs: client-brief, assessment-social, assessment-copy, assessment-design,
-assessment-arabic, assessment-search, assessment-paid, assessment-conversion,
-assessment-lifecycle, assessment-website, win-plan.
-
-#### `win-plan`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief, assessment-social, assessment-copy, assessment-design,
-assessment-arabic, assessment-search, assessment-paid, assessment-conversion,
-assessment-lifecycle, assessment-website.
-
-#### `research-dossier`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `competitor-watch`
-Service: always. Cadence: monthly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: research-dossier.
-
-#### `marketing-strategy`
-Service: always. Cadence: once.
-Client approval: always. Release: yes, by person.
-Screen: strategy.
-Needs: client-brief, measurement-plan, research-dossier, agency-recommendation.
-
-#### `roadmap-90d`
-Service: always. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: marketing-strategy, measurement-plan.
-
-#### `content-pillars`
-Service: always. Cadence: quarterly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: marketing-strategy, research-dossier.
-
-#### `measurement-plan`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief, access-checklist, agency-recommendation.
-
-#### `budget-allocation`
-Service: always. Cadence: monthly.
-Client approval: always. Release: yes, by person.
-Screen: plan.
-Needs: marketing-strategy.
-
-#### `project-plan`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: roadmap-90d, marketing-strategy, client-brief, onboarding-pack,
-resource-confirmation, content-pillars.
-
-#### `status-report`
-Service: always. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: project-plan, task-log.
-
-#### `task-log`
-Service: always. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: none.
-
-#### `work-request`
-Service: always. Cadence: on-event.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief, proposal, roadmap-90d.
-
-#### `change-order`
-Service: always. Cadence: on-event.
-Client approval: always. Release: yes, by person.
-Screen: change.
-Needs: proposal, roadmap-90d, work-request, service-plan (service-sold-alone).

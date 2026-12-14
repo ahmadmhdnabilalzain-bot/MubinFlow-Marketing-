@@ -55,7 +55,8 @@ not to bypass it.
 - A charity or public body with a tender form: follow its form and
   state scope in its terms.
 - A pitch: free pitching is a business decision, not a design one;
-  the Managing Director decides, and the agency rule applies.
+  the Managing Director decides, reached through the Creative
+  Director, and the agency rule applies.
 
 ## Trap
 

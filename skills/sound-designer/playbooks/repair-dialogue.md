@@ -53,7 +53,7 @@ repaired file: the word before and after each cut, breath at line
 starts, sibilance and the room tone under silences are read from
 words, timings and spectra. Reader panel on the transcript. Write
 each answer on the [final listen](final-listen.md) list; a quality a
-machine cannot read stays `not heard`.
+machine cannot read stays `not checked`.
 
 ## A late or absent speaker's recording
 

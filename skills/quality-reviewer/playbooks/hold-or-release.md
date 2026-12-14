@@ -11,7 +11,8 @@ be run; or a record field is blank and you are tempted to hold.
 - **Refuse or return**: a fault found; one change named.
 - **Hold**: no fault found, but an item is unanswered; the piece does
   not move. A hold is not a refusal: no attempt is counted against
-  it, and no money is spent.
+  it, and no money is spent. The host's judge call takes only
+  `accept` or `refuse`: a hold makes no judge call.
 
 ## Steps
 1. List each unanswered item with its missing input: the viewer's
@@ -160,8 +161,10 @@ Near alternative to a hold, "pass pending": it is a pass that hides a
 hold; do not write it.
 
 ## Decision points
-- A hold that outlasts the piece's slot goes to the operations manager
-  with the cost of waiting.
+- A hold: `task_update` to `blocked` with the reason, and `escalate`
+  to the operations manager, reason `missing-input` (else `other`);
+  it passes it up. A hold past the piece's slot says the cost of
+  waiting.
 - An answer from an automated check overrules an unsure viewer, never
   a found problem the check has not seen.
 - A hold lifted without its evidence is a rubber stamp: do not.
@@ -170,8 +173,8 @@ hold; do not write it.
 Every held item has an input, an owner and a block.
 
 ## Output
-A hold list in the review; the host's record shows `held`, not
-`accepted`.
+A hold list in the review and the task `blocked`; no judge call is
+made, so the host's record shows neither `accept` nor `refuse`.
 
 ## Failure modes
 - Holding everything and releasing nothing: the maker learns the

@@ -45,7 +45,8 @@ person who checked it.
 - [ ] Fonts and licences are in the delivery; every bought picture has a
   licence line.
 - [ ] QR decoded in code and scanned on two phones; vCard opens on both
-  phone families; email signature tested in three apps.
+  phone families; email signature tested in three apps. A test nobody
+  ran is written "not checked".
 
 ## Handing over
 

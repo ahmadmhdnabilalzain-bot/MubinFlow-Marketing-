@@ -32,9 +32,9 @@ has approved.
    argument.
 6. Sign-off and client approval of the line: level 2, the Account
    Manager signs off; level 3, the Account Manager signs off and the
-   client's named approver approves; level 4, the managing director and
-   counsel decide. A public statement is a release by the client; no
-   standing release covers it.
+   client's named approver approves; level 4, the Account Manager passes
+   it to the managing director and counsel decides. A public statement is
+   a release by the client; no standing release covers it.
 7. Reply once publicly; move individuals to private; pin or post one
    clarification where appropriate. Do not answer every comment.
 8. Monitor every 30 minutes for the first four hours, then hourly;

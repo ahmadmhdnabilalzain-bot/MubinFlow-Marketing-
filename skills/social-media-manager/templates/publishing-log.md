@@ -14,8 +14,8 @@ The Marketing Analyst reads Reading and Tracking.
 - Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: `content-calendar` v<n>, `copy-deliverable` v<n>,
-  `design-deliverable` v<n>
+- Built from (only sources used): `content-calendar` v<n>,
+  `copy-deliverable` v<n>, `design-deliverable` v<n>
 
 ## Published posts
 

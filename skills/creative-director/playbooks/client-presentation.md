@@ -67,10 +67,10 @@ meeting:
 2. **Sort:** a legal or cultural block is a stop, not a note; a
    strategy conflict goes back to the brief owner; a craft call is
    yours; a taste split is the client's to resolve.
-3. **Escalate through the account manager to the managing director**
-   when two senior people conflict on the same decision, or one asks
-   for a stop to be lifted; bring the deadline and the cost of each
-   option, not an opinion.
+3. **Send it to the account manager** (`escalate`, reason `other`,
+   "Client's words:") when two client seniors conflict on a decision.
+   A request to lift a stop goes to the managing director; bring the
+   deadline and the cost of each option, not an opinion.
 4. **In the room,** present one recommendation; do not let the loudest
    person decide. Write the decision, who made it and the date.
 

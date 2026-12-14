@@ -52,8 +52,10 @@ questions are never a machine row.
 
 ## Moderation rules
 
-- Hide, delete, block, report: criteria, each with a rule number, and who
-  may act on each.
+- Moderation classes: each class the client lists for hide, delete, block
+  or report (spam, abuse, personal data, a scam link, a threat), with its
+  criteria, a rule number and who may act on it. A class not listed here is
+  never moderated alone.
 - Keyword filter lists: Arabic, English and transliterated terms.
 - Keyword review date: YYYY-MM-DD.
 

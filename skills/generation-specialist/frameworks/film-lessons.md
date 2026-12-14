@@ -147,8 +147,8 @@ and a noncommercial-licence project: ideas only, nothing taken (RP5).
 
 1. **A promise of motion is a hard rule.** If the brief promises motion,
    never swap quietly to stills with a slow zoom or to another render
-   engine; tell the Creative Director; the managing director settles any
-   money [repo, OpenMontage].
+   engine; tell the Creative Director, who takes any money to the
+   managing director [repo, OpenMontage].
 2. **Slideshow-risk check before render**, six counts: repetition,
    decorative visuals, weak motion, unclear shot purpose, too much type,
    and unsupported cinematic claims. The maker's scoring is

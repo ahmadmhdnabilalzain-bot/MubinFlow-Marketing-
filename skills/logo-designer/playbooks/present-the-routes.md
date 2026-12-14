@@ -47,8 +47,9 @@ an unranked pair hands the work back to them.
    and use the single revision, with feedback that is specific and
    inside the brief ([revision rules](../frameworks/revision-rules.md)).
    Done when the page names the next step.
-8. Send through the Account Manager for release. Done when the
-   client has the pages and the reply route.
+8. Send through the Account Manager, who requests `shown-to-client`
+   naming the `ref` of `logo-routes`. Done when the client has the
+   pages and the reply route.
 
 ## Decision points
 

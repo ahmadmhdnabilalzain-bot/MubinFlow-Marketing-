@@ -185,7 +185,8 @@ test('no-one items are listed apart, with what to do', () => {
   const apart = body.slice(body.indexOf('### The product never does'));
   assert.match(apart, /`no-promise`: Promise a result/);
   assert.match(apart, /nearest\s+workable\s+alternative/);
-  assert.match(apart, /`escalate`\s+to\s+`managing-director`/);
+  assert.match(apart, /`escalate`\s+to\s+your\s+manager/);
+  assert.match(apart, /passes\s+it\s+to\s+`managing-director`/);
   assert.match(apart, /`outside-policy`/);
   const never = body.slice(body.indexOf('### Never, for your role'),
     body.indexOf('### The product never does'));

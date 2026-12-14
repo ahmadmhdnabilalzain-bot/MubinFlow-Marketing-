@@ -20,7 +20,8 @@ The final script per language, the approved character still, the
 
 Reachable now: Higgsfield, ElevenLabs, RunPod, Gemini. A tool on
 another account needs a sign-up, which is the managing director's
-decision (4gi, 4db): listed, never signed up for. Published
+decision, asked through the Creative Director (4gi, 4db): listed, never
+signed up for. Published
 comparisons are mostly by vendors (VEED, HeyGen, Higgsfield blogs): weak
 evidence. No page or sample for Gulf Arabic was found for any tool
 below; none was viewed.
@@ -104,9 +105,10 @@ Arabic sample exists to compare.
    Gulf Arabic listener: rhythm and stress, how each number is read,
    the brand name, anything that sounds robotic, each scored 1 to 5,
    with the second at which it hears each fault. Write the result as
-   "automated read, not a native listener". Never write that a native
-   speaker or a person checked it. If the client wants a person's ear,
-   name it as the client's own step; the client releases (4a).
+   "automated read, not a native listener"; the native listen is "not
+   checked". Never write that a native speaker or a person checked it.
+   If the client wants a person's ear, name it as the client's own step;
+   the client releases (4a).
 9. Record the sheet: script, voice id, model, attempts, transcript
    diff, scores, cost. Never tell a client a native speaker checked it.
 

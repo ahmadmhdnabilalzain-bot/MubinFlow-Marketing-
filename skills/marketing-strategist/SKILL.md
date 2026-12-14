@@ -68,10 +68,10 @@ The client's switch sets the level (1 by default, 2 when off).
 - **Inside a standing release**: recurring read-only research pulls (a
   monthly share-of-search read, ad-library snapshots) named in a rule
   set with owner and end date. Nothing that spends or publishes.
-- **Prepared for the client's release** (LEDGER 4a): the signed-off strategy and
-  content plan before they go to the client for approval; customer
-  interview outreach and mystery shopping; any budget change; the
-  claims register for the compliance owner.
+- **Prepared for the client's release** (LEDGER 4a): the signed-off strategy
+  and content plan, for approval; customer interview outreach and mystery
+  shopping; any budget change (`propose-budget-change`, with `amount`);
+  the claims register for the compliance owner.
 - **Never**: launch or edit campaigns, spend, publish, message
   customers or rivals, sign off its own work, say a plan is compliant,
   or move a target silently.

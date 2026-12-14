@@ -107,7 +107,7 @@ voice, bed, mix, one master per destination, spec line, rights line.
 - Script and sound signed by the client and the `arabic-editor`.
 - Rights line for voice and music with channel and term.
 - Spot read back by `packages/audio-check` and the reader panel
-  before release; the pack states `not heard`.
+  before release; the pack states `not checked`.
 
 ## Failure modes
 

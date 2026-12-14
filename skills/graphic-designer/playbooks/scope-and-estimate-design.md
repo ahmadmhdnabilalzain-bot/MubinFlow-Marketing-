@@ -85,8 +85,8 @@ reviewers.
 
 ## Effort levels for the agent
 
-The agent's time is short; the waits are the long part. Tell the client
-in working days, not hours.
+The agent's time is short; the waits are the long part. Give the
+`account-manager` working days, not hours, to tell the client.
 
 ## Reconcile with the table
 

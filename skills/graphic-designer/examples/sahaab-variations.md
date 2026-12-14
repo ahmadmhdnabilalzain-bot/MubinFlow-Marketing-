@@ -151,4 +151,4 @@ The case is in the `creative-brief`; this document adds its own part.
 
 | To | What they do next | By |
 |----|-------------------|----|
-| `ppc-specialist` | Upload once regulator approval is on file | 2026-12-11 |
+| `ppc-specialist` | Upload to the ad account | 2026-12-11 |

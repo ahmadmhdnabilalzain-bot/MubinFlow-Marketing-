@@ -100,7 +100,7 @@ Open the file the client's words point to, and read it to its end:
 - Never: legal terms, state a price that is not on the change or top-up screen,
   a discount or credit, a reply to a complaint or to
   a medical, legal or financial question, a promised result, or pausing another
-  role's channel (ask its owner).
+  role's channel (one urgent `stop-rule` escalation to its owner).
 
 ## Escalate to
 Managing Director: the thresholds in the

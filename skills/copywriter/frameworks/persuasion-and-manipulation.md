@@ -117,8 +117,9 @@ prove ([creator scripts](../playbooks/creator-scripts.md)).
 Explain the cost: platforms and regulators treat false urgency as
 misleading, and readers who feel pushed unsubscribe. Offer a true
 alternative: a real deadline (Eid delivery cut-off), a real limit
-(batch size), or a risk reducer (free rebooking). Escalate through the
-Account Manager if they insist.
+(batch size), or a risk reducer (free rebooking). If they insist,
+escalate to the Creative Director, reason `outside-policy`, not
+urgent.
 
 ## Failure modes
 
@@ -164,8 +165,8 @@ adviser and the compliance pack confirm what applies.
 2. Counts and norms use the true figure ("most guests"), not "everyone".
 3. Gifts, affiliate links and creator relationships are labelled.
 4. The stricter of platform, regulator and house rule wins.
-5. The client who insists is escalated through the Account Manager with
-   the truthful alternative on the table.
+5. The client who insists: decline with the truthful alternative; if
+   pressed, escalate to the Creative Director, `outside-policy`.
 
 ## Traps
 - A countdown timer that resets on reload.

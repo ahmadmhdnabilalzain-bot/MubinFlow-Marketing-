@@ -232,4 +232,4 @@ plan, then the specialist reviews each setting against the list.
 ## Hand-off
 
 The plan, the filters used, the date pulled and what was not
-checked, to the managing director with the client summary.
+checked, to the performance-lead with the client summary.

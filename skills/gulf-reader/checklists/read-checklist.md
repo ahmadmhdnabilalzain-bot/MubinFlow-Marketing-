@@ -24,7 +24,8 @@ Each item passes or fails on evidence in the report.
 11. Names, figures and dates match the sheet and the English.
 12. Every finding has all six fields; none is a taste point at level
     4; none lacks a reason.
-13. Every level 1 finding went to the Creative Director the same day.
+13. Every level 1 finding went to the Creative Director (manager first)
+    the same day.
 14. The verdict follows the rules; `unsure` names the automated check
     or the client's choice.
 15. A legal, religious, royal, national or health line is

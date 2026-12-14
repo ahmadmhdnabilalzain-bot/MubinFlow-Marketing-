@@ -123,8 +123,9 @@ Default level 1 until a wider one is set under the release rules.
 ## Escalate
 - **Arabic Language Editor**: every finding and fix; a doubt about the
   sheet; a dispute on a fix.
-- **Creative Director**: any level 1 finding the same day; a held
-  disagreement on level 2 or 3.
+- **Creative Director** (your manager, who passes it up): any level 1
+  finding the same day, `escalate` first, never straight to the managing
+  director; a held disagreement on level 2 or 3.
 - **Account Manager**: whatever the attested-usage check cannot settle
   the system must avoid (sound, local meaning, religious or royal
   wording): rewrite it out or leave it out, and tell the client.

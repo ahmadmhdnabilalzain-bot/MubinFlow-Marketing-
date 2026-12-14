@@ -95,7 +95,7 @@ the class sets who pays.
 - **d. A real-world licence:** charged as stated, at the licence's own
   price, not x 5.
 - **e. A refund or a stop:** no refund (4ea); name it as a risk to the
-  account manager and the managing director (4gi).
+  creative director, who passes it to the managing director (4gi).
 - **f. A re-export** of the approved master to a new crop, size or
   format: a delivery task, sorted by what changed, never by how it
   was logged.

@@ -70,4 +70,4 @@ Liability cap; on-site audit right; indemnity.
 
 ## Sign-off
 
-Managing Director to sign before the account manager sends.
+Managing Director to sign before the account manager prepares the reply.

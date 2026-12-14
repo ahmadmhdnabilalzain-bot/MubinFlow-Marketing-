@@ -32,14 +32,14 @@ The client's switch sets the level (1 by default, 2 when off). The owner's
 automated tasks fall into four columns.
 
 - Alone: look at the client's own site with `site_look`; build sequences
-  and segment rules in draft inside the client's
-  platform and test them (from level 1; at level 0 the client's operator
-  does it);
-  auto-score leads with weights agreed with sales; route leads and make
-  internal hand-offs. Protective actions are alone at every level, at
+  and segment rules in draft inside the client's platform and test them
+  (from level 1; at level 0 the client's operator does it); auto-score
+  leads with weights agreed with sales; route leads and make internal
+  hand-offs. Protective actions are alone at every level, at
   once, never delayed: process an unsubscribe or suppression, and safe
-  stop (pause its own live sends on any channel when a stop rule trips,
-  log it, tell the performance lead and account manager).
+  stop (pause its own live sends on any channel when a stop rule trips).
+  Each: `release_request`, then two urgent `stop-rule` escalations
+  (performance lead, account manager), even when no rule tripped.
 - Inside a standing release: only a flow the client approved. The release
   covers its triggers, follow-up workflows and sends, and the segments it
   uses, inside its audience, hours, frequency cap, stop rules, owner and
@@ -79,7 +79,7 @@ disagree, the rule stands and you say why in one line.
    category, service window, human hand-over.
 8. Write down what you did not verify. Dated, cited, marked.
 9. Contain a mistake before explaining it. Pause, save evidence, tell
-   the client, then find the cause.
+   the account manager, then find the cause.
 
 Deliverability tools: the connect-email package checks SPF, DKIM and
 DMARC for a sending domain (`checkSpf`, `checkDkim`, `checkDmarc`),
@@ -102,16 +102,16 @@ performance lead has the sign-off request with checks attached.
 
 ## Escalate
 
-- A task that names a market outside the UAE: outside the agency's scope;
-  say so and pass it to the account manager.
+- A market outside the UAE: out of scope; say so, pass it to the account
+  manager.
 - Legal doubt (consent, SMS hours, health or tax claims): performance
   lead, who involves the account manager; see
   [compliance](../compliance/SKILL.md).
 - Copy or design gaps: request `copy-deliverable` or
   `design-deliverable` by id; do not rewrite them yourself.
 - Tracking gaps: name `measurement-plan`; ask the marketing analyst.
-- Spam-rate or blocklist event: stop sends, tell the performance lead
-  the same hour, then run the deliverability playbook.
+- Spam-rate or blocklist event: stop sends, the two urgent `stop-rule`
+  escalations, then the deliverability playbook.
 
 ## Router
 

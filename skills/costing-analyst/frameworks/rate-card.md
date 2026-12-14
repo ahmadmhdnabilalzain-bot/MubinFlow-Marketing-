@@ -198,7 +198,8 @@ price and date. A page that cannot be read keeps the row's last reading with its
 own date, tagged `[unverified]` with the reason and the date tried; a
 row never read has an empty price and a sheet using it is incomplete:
 not priced, not issued. Either way the row is listed to the Operations
-Manager (Managing Director when it is above 10% of the total)
+Manager (who passes it to the Managing Director when it is above 10%
+of the total)
 ([refresh](../playbooks/refresh-rate-card.md)).
 
 ## Choosing

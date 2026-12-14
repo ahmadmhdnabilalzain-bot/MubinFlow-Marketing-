@@ -66,7 +66,8 @@ Worked example: [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
   (the client through the Account Manager, or the Managing Director).
 - Will not do, and who does it: stopping another role's channel, spend
   above a limit, speaking to the client, promising a result; name the
-  channel owner or the Account Manager. Empty lists say "None".
+  channel owner, the Managing Director (spend) or the Account
+  Manager. Empty lists say "None".
 - Authority levels: [Acting alone](../SKILL.md#acting-alone).
 
 ## Tests and lead quality

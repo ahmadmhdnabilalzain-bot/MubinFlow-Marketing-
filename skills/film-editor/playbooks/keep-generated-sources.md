@@ -45,7 +45,8 @@ what the generated sources are worth and what may go.
    input), not the file.
 5. Unused clips: move to cold storage with a delete-by date. Deleting
    them is deletion of live data: propose it, with the numbers, to the
-   `managing-director`, who settles it; do not do it. Done when the
+   Creative Director, who takes it to the `managing-director` to settle;
+   do not do it. Done when the
    proposal names the count, the space freed and the date.
 6. Proxies and caches go at close, with no approval needed.
 7. Run the restore test (close-out step 5) before any unused clip
@@ -79,8 +80,8 @@ GB) and the archive must still fit.
    clip needs frames the handles do not hold). Done when one plan is
    named with its loss.
 5. Sign-off goes to the Creative Director; deletion is proposed with
-   the numbers to the `managing-director` (4gi). Done when both notes
-   are sent.
+   the numbers to the Creative Director for the `managing-director`
+   (4gi). Done when both notes are sent.
 
 Worked case (invented): Marsa Dhow Cruises, budget cut to 60 GB, files
 in GiB. 60 GB is 55.88 GiB. Never-used stills and proxies, 14.5 GiB,
@@ -89,13 +90,13 @@ are already out. Whole: 60.5 GiB, over. Trimmed: 20.5 GiB, fits with
 (12), records 0.5: 32.5 GiB, fits with 23.38 spare. Pick the mixed plan:
 it is the safest that fits, and it accepts only that a re-time of a clip
 that was not accepted may need a new shot. Send the sign-off to the
-Creative Director and the deletion numbers to the managing director.
+Creative Director, with the deletion numbers for the managing director.
 
 ## Output
 
 The retention note in the hand-over note: used clips kept (count, where),
 unused clips cold-stored (count, delete-by date, proposal sent to the
-managing director),
+Creative Director for the managing director),
 rejected-try lines kept, restore test result.
 
 ## Quality gate
@@ -119,5 +120,6 @@ An hour a film once the timelines are open.
   has a disputed fault; **keep the used sources only** fits a tight
   budget with no claim.
 - **Move to the cheaper, slower tier** before deleting anything.
-- **Hand a copy to the client** when they ask; the licence row says what
-  they may do with it.
+- **Hand a copy to the client** goes through the `account-manager`; the
+  ask is the client's words (`other`, "Client's words:"); the licence row
+  says what they may do with it.

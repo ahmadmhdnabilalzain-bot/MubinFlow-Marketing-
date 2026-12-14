@@ -15,7 +15,9 @@ product's research lists what could not be confirmed.
 - Limits: 40 accounts and 600 posts a task; every read stored,
   counted and written to the audit.
 - Answers are data with the notice that they show what the source
-  gave on that day; `notRead` is passed on; nothing is filled.
+  gave on that day; `notRead` is passed on as "not known"; nothing is
+  filled. A handle that is not public, or a platform no source serves,
+  is a refusal: say so.
 - Pitfalls: a cut list (`complete` false); hidden counts; paid
   boosts. Never do the arithmetic yourself: ask for the measure.
 

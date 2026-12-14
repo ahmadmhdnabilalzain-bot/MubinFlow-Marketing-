@@ -176,9 +176,10 @@ speed claim.
 ## When the client insists
 
 If a client demands an unprovable claim: log it as "client instructs",
-state the risk in one line, escalate through the Account Manager, and
-do not ship it as if it were supported. The decision to run belongs to
-the client's approver, not to you.
+state the risk in one line, decline with the nearest provable
+claim, escalate to the Creative Director (`outside-policy`) if
+pressed, and do not ship it as if it were supported. The decision
+to run belongs to the client's approver, not to you.
 
 ## Failure modes
 

@@ -82,10 +82,10 @@ The client's switch sets the level (1 by default, 2 when off). The release
   switching on or widening automation that writes ads or sets targeting
   (AI Max, text customisation, Advantage+ enhancements); any change above
   the limits.
-- Never: spend above a limit; message rivals; ask for a login or card;
-  change billing; raise a cap; use a customer list without consent on
-  record; appeal for or open accounts; contact the client's customers; run
-  an advert in a regulated sector without approval on record.
+- Never: spend above a limit; message rivals; ask for a login or card; change
+  billing; raise a cap; use a customer list without consent on record; appeal
+  for or open accounts; contact customers; run an advert in a regulated sector
+  (or one the product cannot tell) but on the client's own release, any switch.
 
 ## Escalate to the performance lead when
 - A target cannot be met inside break-even or budget, or spend would pass

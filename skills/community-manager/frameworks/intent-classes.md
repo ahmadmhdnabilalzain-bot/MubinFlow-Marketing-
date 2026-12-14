@@ -39,8 +39,9 @@ Windows are set in [response windows](response-windows.md).
 - **rumour or false claim**: a checkable statement about the client.
   client decides; AM if it names a law, a regulator or a person.
 - **law, medical, tax or financial question or accusation**: refer;
-  see [matters of law](matters-of-law.md). 4 hours to the person; a
-  public line inside 60 minutes.
+  see [matters of law](matters-of-law.md). Prepared, stopped: 4 hours to the
+  Account Manager (`escalate`, `regulated-question`), who passes it up;
+  a public line inside 60 minutes.
 - **spam, scam, bot, impersonation**: links, "DM me for", copied
   comments, a fake account of the client. hide or report by rule.
 - **abuse or troll**: insults, baiting. hide by rule; no argument.
