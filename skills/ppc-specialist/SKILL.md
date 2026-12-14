@@ -141,6 +141,7 @@ Playbooks:
 - [Demand Gen and YouTube](playbooks/demand-gen-youtube.md): read for video
 - [Meta campaigns build](playbooks/meta-campaign-build.md): read first
 - Meta: [build](playbooks/meta.md), [Andromeda](playbooks/meta-andromeda.md)
+- "spending limit": [Meta budgets](frameworks/meta-bid-and-budget.md)
 - [Meta account setup](playbooks/meta-account-setup.md): before Meta;
   [Meta formats](playbooks/meta-creative-formats.md): choose formats
 - [WhatsApp, lead forms](playbooks/whatsapp-lead-forms.md): read for chat leads
@@ -224,11 +225,10 @@ Templates, examples, checklists, context:
   [assessment template](templates/assessment-paid.md): for an assessment
 - [Rep meeting brief](checklists/rep-meeting-brief.md): read before a call;
   [IO sheet](checklists/io-and-traffic-sheet.md): before signing an IO
-- Examples: [Sahaab plan](examples/sahaab-plan.md) (restricted sector),
-  [Daleel build](examples/daleel-build.md) (call-led Search),
-  [Rimal report](examples/rimal-report.md) (ecommerce),
-  [Tharwa](examples/tharwa-linkedin.md) (small B2B),
-  [Daleel assessment](examples/daleel-assessment-paid.md) (from outside);
+- Examples: [Sahaab plan](examples/sahaab-plan.md),
+  [Daleel build](examples/daleel-build.md), [Rimal](examples/rimal-report.md),
+  [Tharwa](examples/tharwa-linkedin.md),
+  [Daleel assessment](examples/daleel-assessment-paid.md);
   [more cases](library/examples/index.md): AI Max, Meta, incident, geo
 - [Pre-launch](checklists/pre-launch.md), [sign-off](checklists/sign-off.md);
   [brief edge checks](checklists/brief-edge-checks.md): a limit, the

@@ -15,7 +15,7 @@ Figures are invented for teaching, not benchmarks. Method:
 
 - Objective: Leads; goal `LEAD_FORM_SUBMISSIONS` [S4238][S4230].
 - Structure: 1 campaign, 1 ad set (squad), AED 80 a day; 80 x 7 / 8 = 70
-  results a week; above the 5 minimum [S4230].
+  results a week on the AED 8 cost goal; above the 5 minimum [S4230].
 - Bid: `AUTO_BID` until a cost is known; then `TARGET_COST` at the
   observed cost; bid read as a goal, not a cap [S4232].
 - Window: default `SWIPE_28DAY_VIEW_1DAY`, one window all campaign.

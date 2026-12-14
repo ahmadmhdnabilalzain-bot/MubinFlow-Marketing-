@@ -152,8 +152,8 @@ Playbooks (one per job):
   [weekly review](playbooks/weekly-review.md): weekly `optimisation-plan`
 - [Diagnosis](playbooks/underperformance-diagnosis.md): results miss;
   [lead quality loop](playbooks/lead-quality-loop.md): WhatsApp, phone
-- [Gate](playbooks/launch-readiness-gate.md): before first spend;
-  [scale decision](playbooks/scale-decision.md): to raise or cut spend
+- [Gate](playbooks/launch-readiness-gate.md): before first spend, fails ranked
+  money, measurement, rest; [scale decision](playbooks/scale-decision.md)
 - [Measurement governance](playbooks/measurement-governance.md): read for
   attribution and lift tests; tests need the three files above
 - [Performance story](playbooks/performance-story.md): read to brief the AM, MD

@@ -67,8 +67,10 @@ exception, not the habit [S13525].
   supported in Travel campaigns. It is for Target CPA and Target ROAS
   on Search, Shopping, Demand Gen and Display, and all strategies on
   Performance Max [S13525]. Size it from last year's conversion-rate
-  index for the same window and enter less than the index, because the
-  setting is "up to" the figure you give [S13525][judgment].
+  index for the same window and enter the expected change itself: for
+  an expected +50% conversion rate, Google says the adjustment
+  increases it "by up to 50%" [S40502]. Do not enter less than the
+  index.
 - **A window over 14 days** (Ramadan, Dubai Shopping Festival): do not
   use the adjustment; Google says it works less well [S13525]. Raise
   budget first, then move the target in steps of 10 to 15 per cent, one

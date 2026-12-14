@@ -96,9 +96,10 @@ Before the event:
    Bidding already manages seasonal events; it suits events of 1 to 7
    days and works less well past 14 days; it applies to Target CPA and
    Target ROAS Search, Shopping and Demand Gen campaigns [S4105].
-   Size it from last year's conversion-rate index for the same window,
-   then halve the uplift if the offer is new [judgment]. Done when the
-   adjustment covers the event dates only.
+   Size it from last year's conversion-rate index for the same window
+   and enter the expected change itself, not a lower figure [S40502];
+   for a new offer with no history, write the estimate and its basis.
+   Done when the adjustment covers the event dates only.
 2. Fix the rollback numbers in the plan: daily cap, the break-even
    return for the sale price ([break-even](break-even.md)), stock
    limit, refusal rate. Record who may stop what.

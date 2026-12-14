@@ -14,7 +14,7 @@ benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 ## Every setting chosen
 
 - Objective: Leads, event: booking started (deep enough, 150 x 7 / 20 = 52 a
-  week).
+  week on the AED 20 cost goal).
 - Structure: 1 campaign, 1 ad set (one budget funds learning).
 - Bid: highest volume (no cost goal yet).
 - Audience: Advantage+, suggestion: past clients and engagers (hint, not wall).
