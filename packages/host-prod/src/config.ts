@@ -88,6 +88,8 @@ export const HostConfigSchema = z.strictObject({
         /** Measured GPU seconds a picture and a Blender frame take. */
         secondsPerImage: z.number().positive().max(3600).optional(),
         secondsPerFrame: z.number().positive().max(3600).optional(),
+        /** The samples that frame time was measured at. */
+        samplesMeasured: z.number().int().positive().max(4096).optional(),
         /** Send 3D shots to the worker's Blender. Off if absent. */
         blenderShots: z.boolean().default(false),
         /** Most one Blender render may cost, in US dollars. */

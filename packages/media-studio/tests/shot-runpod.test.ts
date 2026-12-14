@@ -46,6 +46,9 @@ describe("the host's RunPod shot engine", () => {
       .toContain("not estimated");
     expect(runpodShotGuard(cfg(), 10)).toBeUndefined();
     expect(runpodShotGuard(cfg(), 100)).toContain("over the cap");
+    const m = cfg({ samplesMeasured: 16 });
+    expect(runpodShotGuard(m, 10, 16)).toBeUndefined();
+    expect(runpodShotGuard(m, 10, 100)).toContain("over the cap");
   });
   it("says so when the key is not stored, and sends nothing", async () => {
     const seen: string[] = [];

@@ -130,6 +130,7 @@ function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
       runpodBlender: runpodShotEngine({ endpointId: rp.endpointId,
         openKey: () => d.vault.open(rp.keySecret),
         secondsPerFrame: rp.secondsPerFrame,
+        samplesMeasured: rp.samplesMeasured,
         microsPerSecond: priceOf(RUNPOD_STUDIO_PRICES,
           "serverless:gpu-24gb-pro-second", 1),
         capMicros: Math.round(rp.blenderMaxUsd * 1_000_000) }) } : {};

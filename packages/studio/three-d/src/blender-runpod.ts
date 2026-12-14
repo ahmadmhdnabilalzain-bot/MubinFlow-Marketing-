@@ -26,7 +26,7 @@ export type RunpodShotDeps = {
   sleep?: (ms: number) => Promise<void>;
   /** The host's money check for `frames` frames: words to refuse the
    * render, or undefined to go ahead. Without it nothing is sent. */
-  guard: (frames: number) => string | undefined;
+  guard: (frames: number, samples?: number) => string | undefined;
   /** Most milliseconds to wait for one frame; 900,000 if unset. */
   maxWaitMs?: number;
 };
@@ -117,7 +117,8 @@ export function runpodBlenderRenderer(d: RunpodShotDeps): ShotRenderer {
       const from = o.from ?? 1, to = o.to ?? c.frames, step = o.step ?? 1;
       const frames: number[] = [];
       for (let n = from; n <= to; n += step) frames.push(n);
-      const refused = d.guard(frames.length);
+      const refused = d.guard(frames.length,
+        o.samples ?? (shot as any).render?.samples);
       if (refused) throw new Error(refused);
       mkdirSync(o.outDir, { recursive: true });
       const t0 = Date.now();

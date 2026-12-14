@@ -15,6 +15,9 @@ export type RunpodShotConfig = {
   secondsPerFrame?: number | undefined;
   /** Millionths of a dollar for one GPU second, from the price table. */
   microsPerSecond: number;
+  /** The Cycles samples the seconds per frame were measured at; a
+   * render at more samples is priced up in proportion. */
+  samplesMeasured?: number | undefined;
   /** The most one render may cost, in millionths of a dollar. */
   capMicros: number;
   fetch?: typeof fetch;
@@ -22,11 +25,14 @@ export type RunpodShotConfig = {
 };
 
 /** The guard: words to refuse the render, or undefined to go on. */
-export function runpodShotGuard(c: RunpodShotConfig, frames: number):
-string | undefined {
+export function runpodShotGuard(c: RunpodShotConfig, frames: number,
+  samples?: number): string | undefined {
   if (!c.secondsPerFrame) return "no measured GPU seconds per frame is "
     + "set, so a RunPod Blender render is not estimated or started";
-  const est = Math.ceil(frames * c.secondsPerFrame * c.microsPerSecond);
+  const scale = c.samplesMeasured && samples && samples > c.samplesMeasured
+    ? samples / c.samplesMeasured : 1;
+  const est = Math.ceil(frames * c.secondsPerFrame * scale
+    * c.microsPerSecond);
   return est > c.capMicros ? `the RunPod render is estimated at ${est} `
     + `micros for ${frames} frames, over the cap of ${c.capMicros}`
     : undefined;
@@ -42,7 +48,7 @@ export function runpodShotEngine(c: RunpodShotConfig): ShotRenderer {
       const key = await c.openKey();
       if (!key) throw new Error("the RunPod key is not stored");
       return runpodBlenderRenderer({ endpointId: c.endpointId, key,
-        guard: (n) => runpodShotGuard(c, n),
+        guard: (n, s) => runpodShotGuard(c, n, s),
         ...(c.fetch ? { fetch: c.fetch } : {}),
         ...(c.sleep ? { sleep: c.sleep } : {}) }).render(shot, o);
     },
