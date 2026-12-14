@@ -4598,22 +4598,20 @@ The owner's words are in
     private repository, and the affected agents are re-checked before
     the gate.
 
-### 4hc. Exam 3 closed; the gate is confirmed (owner, 14 Dec)
+### 4hc. Finish everything, then one final confirmation (owner, 14 Dec)
 
-- **Owner**: no cut-off of open work. Close exam 3 now: "give me a
-  final confirmation. We're done, we're good to go." Next, in order:
-  the design of the app; then the web developer's first test, on the
-  agency's own website; then the owner shares material and tests the
-  product as a normal customer with his own apps, which is the real
-  test.
+- **Owner**: no cut-off, and nothing closed while an issue is open.
+  Finish all of exam 3, fix every issue, then give one final
+  confirmation that we are good to go. After that, in order: the
+  design of the app; the web developer's first test, on the agency's
+  own website; then the owner shares material and tests the product
+  as a normal customer with his own apps, which is the real test.
 - **Lead's reading (technical)**:
-  - Exam 3 closes on the record as it stands: the written round and
-    the practical pass for all 31 under the exam's own pass rule. The
-    stricter re-sit rule the lead added for the property items is
-    recorded but no longer blocks.
-  - The three end-to-end loop runs stop where they are. Their logs are
-    kept; they are reported as not finished, not as passed.
-  - This is the owner's confirmation at the gate (4fj): paid
-    generation for tests is no longer barred by 4fj.
-  - Fixes already in progress (the onboarding methods, the contract
-    drift) are finished and merged as normal work.
+  - Exam 3 is done only when the written round, the practical, the
+    property re-sits and the three end-to-end loop runs all pass, with
+    every cause fixed. Then the lead reports one confirmation (the
+    gate, 4fj).
+  - The lead wrongly stopped the loop runs at 14:24 UTC; they were
+    resumed in the same run directories. The stop is a harness fault
+    and is not counted against the agents.
+  - No design work starts before the confirmation.
