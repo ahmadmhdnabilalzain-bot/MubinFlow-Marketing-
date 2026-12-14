@@ -141,9 +141,8 @@ Route by the client's words first:
   before any deliverable goes for review.
 - [Coordinate a launch](playbooks/launch-runbook.md): read at go-live.
 - [Retrospective](playbooks/retrospective.md): read when a phase closes.
-- [Chair the internal kickoff](playbooks/meeting-kickoff.md): read for
-  the team's start meeting.
-- [Chair the weekly WIP meeting](playbooks/meeting-wip.md): read weekly.
+- Meetings: [kickoff](playbooks/meeting-kickoff.md) at the start,
+  [weekly WIP](playbooks/meeting-wip.md) every week.
 - [Scope, requirements and acceptance](playbooks/scope-and-acceptance.md):
   read for a baseline, acceptance criteria or creep.
 - [Tender, RFP and bid costing](playbooks/tender-costing.md): read for
@@ -164,6 +163,8 @@ Route by the client's words first:
   creators post in groups.
 - [Maintain the dashboard](playbooks/project-dashboard.md): read to
   refresh it.
+- [Planning toolkit and delivery types](library/g10/index.md): charter,
+  levelling, risk run, lead times, procurement, events, sites, closure.
 
 - [Work breakdown and responsibility matrix](frameworks/work-breakdown.md):
   read when decomposing scope or assigning roles.
@@ -208,10 +209,8 @@ Route by the client's words first:
   report and alerts.
 - [task-log](templates/task-log.md): read when recording a task state
   change.
-- [service-plan](templates/service-plan.md): read when planning a
-  service sold alone (logo, website or profile).
-- [service-update](templates/service-update.md): read when reporting on
-  a service sold alone.
+- [service-plan](templates/service-plan.md) and
+  [service-update](templates/service-update.md): read for a service sold alone.
 - [run-sheet and venue file](frameworks/run-sheet-and-venue-file.md): read
   when planning load-in, an event day or a venue's rules.
 - [meeting-notes](templates/meeting-notes.md): the record the host writes
