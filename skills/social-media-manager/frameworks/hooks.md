@@ -123,3 +123,20 @@ information, not a diagnosis.
 [own]: ../../creative-director/frameworks/ownable-idea-and-hero-story.md
 [hl]: ../../copywriter/frameworks/verbal-hooks-retention.md
 [pn]: ../../creative-director/frameworks/platform-native-creative.md
+
+## Choosing
+
+- A client with a visible person: a spoken, on-camera opening in the
+  first frame. Not a logo card: the brand shows as part of the picture.
+- A product or service with a clear use: show the use at once. Not a
+  teaser that withholds the subject.
+- A regulated claim (clinic, tax): a question or an approved fact. Not
+  a promised outcome.
+- An Arabic audience: write the Arabic hook fresh. Not a calque of the
+  English hook: Arabic hooks often open with the addressee or a short
+  question.
+- A B2B post: a named audience in the first line. Not a general
+  "tips" opener.
+- Choosing between two hooks: the one the case can pay off in the first
+  15 seconds. Not the more shocking one: a hook the content cannot
+  keep raises early drop-off.
