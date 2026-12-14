@@ -38,8 +38,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   methods, Choosing added
 - `frameworks/programmatic-seo-guardrails.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `frameworks/pruning-consolidation.md`: 2 (was 1); D3: settings read
-  2026-12-14, Choosing added; advanced methods thin
+- `frameworks/pruning-consolidation.md`: 2>3 (was 1); D51: core update, site
+  move, error-code, helpful content pages read 2026-12-14
 - `frameworks/scope-under-a-cut.md`: 2 (was 0); D21: floor sum, timing, Choosing
   added; judgment-led, few vendor settings
 - `frameworks/search-console-reports.md`: 2 (was 1); D21: settings read
@@ -166,8 +166,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   Choosing added; advanced methods thin
 - `playbooks/speed-schema-bing-tools.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `playbooks/store-seo.md`: 2 (was 1); D21: settings read 2026-12-14, methods,
-  Choosing added
+- `playbooks/store-seo.md`: 2>3 (was 1); D51: variants, pagination, availability
+  read 2026-12-14; stock-out redirect rule unverified
 - `playbooks/traffic-drop-diagnosis.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
 - `playbooks/update-and-spam-watch.md`: 2 (was 1); D21: settings read

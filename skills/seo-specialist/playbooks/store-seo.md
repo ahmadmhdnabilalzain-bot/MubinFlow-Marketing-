@@ -5,7 +5,7 @@ Trigger: an online store (Rimal Roastery). Inputs: `landing-page-build`
 Outputs: audit section, templates in a `seo-change-set`. General store practice
 lives in the [ecommerce pack](../../ecommerce/SKILL.md).
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 ## Steps
 
@@ -22,25 +22,33 @@ Verified: 2026-12-06.
    product (not the supplier text), images with alt text, price, stock
    status, delivery and returns details, reviews if genuine, Product
    markup with Offer ([structured data](../frameworks/structured-data.md)).
-   [S37]
-4. Variants: give each variant its own URL where search demand differs,
-   or keep one URL with a variant selector; if separate variant URLs
-   exist, canonical them to the main product URL. [S95]
+   [S17033]
+4. Variants: Google asks that each variant be identifiable by a
+   separate URL, as a path (`/t-shirt/green`) or a query parameter
+   (`/t-shirt?color=green`), grouped with variant markup [S17042]. Give
+   each variant its own URL where search demand differs, or keep one
+   URL with a variant selector; whether separate variant URLs canonical
+   to the main product URL is a choice per catalogue [judgment].
 5. Facets and filters: decide which become landing pages and block or
    neutralise the rest ([facets](../frameworks/duplicates-facets.md)).
-   [S10]
-6. Pagination: self-canonical, crawlable links, no `rel=next/prev`
-   dependence. [S9]
+   [S14021]
+6. Pagination: each page its own canonical, never the first page as
+   canonical, no fragment page numbers, crawlable links; Google no
+   longer uses `rel=next/prev` [S9502].
 7. Out-of-stock and discontinued: temporary out of stock stays live
    with a back-in-stock option; permanently gone products redirect to
    the closest equivalent or return 410; empty categories noindex or
-   404. [unverified][judgment] Check the current Merchant Center
-   availability guidance before changing feeds.
+   404 [judgment]; Google's Search Central pages were searched on
+   2026-12-14 and name no rule for these cases [unverified]. In the
+   feed, `availability` is a real-time status; to hide a product
+   temporarily pause it, do not delete it, since a re-added offer takes
+   a long time to show; `preorder` is only for unreleased products,
+   `backorder` for existing ones taking orders [S17043].
 8. Merchant Center free listings: feed accuracy matches the page (price,
    availability); this is a separate surface and a ranking support for
-   product searches; coordinate with the performance lead. [S96]
+   product searches; coordinate with the performance lead. [S17044]
 9. Reviews and user content: only real reviews are marked up; mark
-   user-generated links `ugc`. [S27]
+   user-generated links `ugc`. [S14058]
 10. Speed on product and category templates
     ([Core Web Vitals](../frameworks/core-web-vitals.md)).
 11. Internal search results: `noindex` and keep out of crawl paths.
@@ -51,7 +59,7 @@ Verified: 2026-12-06.
   demand exists.
 - Copy for 500 products: write templates with real attributes plus
   hand-written copy for the top 20 by revenue; do not create
-  boilerplate-only pages at scale. [S26]
+  boilerplate-only pages at scale. [S17040]
 - Cash on delivery and returns: details on the page serve buyers and
   reduce friction; the SEO job is to make sure they are crawlable text.
 - Marketplace listing duplicates the store copy: write different copy

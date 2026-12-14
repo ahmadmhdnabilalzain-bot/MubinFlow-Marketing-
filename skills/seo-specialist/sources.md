@@ -614,14 +614,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: free listing eligibility
-## S97
-- title: SEO Starter Guide
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: updating or deleting old content, link advice
 ## S98
 - title: March 2024 core update and new spam policies
 - publisher: Google Search Central Blog
@@ -2757,3 +2749,74 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: no required properties; add recommended properties that apply
+
+## S17038
+- title: SEO Starter Guide
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: keep content up to date; update or delete what is no longer
+  relevant
+
+## S17039
+- title: Core updates
+- publisher: Google Search Central
+- url: https://developers.google.com/search/updates/core-updates
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: avoid quick fixes; deleting content is a last resort; wait a full
+  week after a core update completes before analysing
+
+## S17040
+- title: Spam policies for Google web search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: doorway abuse and scaled content abuse defined
+
+## S17041
+- title: Site moves with URL changes
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: server-side permanent redirects; 301 no PageRank loss; avoid
+  chains (Googlebot follows up to 10 hops); avoid redirecting many
+  URLs to the home page; keep redirects at least 1 year
+
+## S17042
+- title: Designing a URL structure for ecommerce sites
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/ecommerce/designing-a-url-structure-for-ecommerce-sites
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: each product variant identifiable by a separate URL: path segment
+  or query parameter; pair with variant structured data
+
+## S17043
+- title: Availability [availability]
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/6324448
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: availability is a real-time status; pause rather than delete to
+  hide a product; preorder only for unreleased products, backorder
+  for existing ones
+
+## S17044
+- title: Free listings for products
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/9199328
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free listings give organic reach across Search, Shopping and Maps
+  from Merchant Center product data

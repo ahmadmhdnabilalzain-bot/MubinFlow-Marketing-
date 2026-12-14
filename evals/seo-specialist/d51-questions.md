@@ -78,3 +78,54 @@ A WordPress site has two SEO plugins and two Product blocks. Fix?
 Expected: Pick one plugin to emit schema and disable the other's.
 
 File: seo-specialist/frameworks/structured-data.md
+
+### Q10 (expert)
+What does Google say about deleting older content to look fresh?
+
+Expected: It will not make the site seem fresh and is on Google's list of
+  things that do not work; deleting is a last resort for content that
+  cannot be salvaged.
+
+File: seo-specialist/frameworks/pruning-consolidation.md
+
+### Q11 (expert)
+Redirect chains: how many hops does Googlebot follow, and what does
+Google advise?
+
+Expected: Up to 10 hops; point straight to the final URL. 301 loses no
+  PageRank.
+
+File: seo-specialist/frameworks/pruning-consolidation.md
+
+### Q12 (selection)
+A client wants every page under 10 clicks deleted. Response?
+
+Expected: Decline; run the per-URL decision tree, merge overlaps first.
+
+File: seo-specialist/frameworks/pruning-consolidation.md
+
+### Q13 (expert)
+How should paginated category pages be canonicalised, and does
+rel=next/prev still matter to Google?
+
+Expected: Each page its own canonical, never the first page; no fragment
+  page numbers; Google no longer uses rel=next/prev.
+
+File: seo-specialist/playbooks/store-seo.md
+
+### Q14 (expert)
+Merchant feed: preorder or backorder for an existing product taking
+orders?
+
+Expected: Backorder; preorder is for unreleased products. To hide a
+  product temporarily, pause it, do not delete it.
+
+File: seo-specialist/playbooks/store-seo.md
+
+### Q15 (selection)
+5,000 SKUs, supplier text only. Plan?
+
+Expected: Templates from real attributes, hand-written copy for the top
+  sellers, noindex duplicates until rewritten.
+
+File: seo-specialist/playbooks/store-seo.md
