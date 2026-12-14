@@ -125,7 +125,9 @@ with the phone log and inbox over the same days.
   calls from ads and phone-number calls on the website) counts one per
   interaction [S15703]. Leads: One. Sales: Every.
 - Conversion windows: click-through 30 days by default, settable 1 to
-  90; engaged-view 3 days; view-through 1 day [S15704]. A change applies
+  90; engaged-view 3 days by default, settable 1 to 30 since 11 August
+  2026 ([measurement](../../measurement/ga4-attribution-settings.md));
+  view-through 1 day [S15704]. A change applies
   to conversions from that day on, not to history [S15704]. Windows of
   at least 7 days are recommended; match the window to the sale cycle
   (clinic consultation: 30; furniture: 60 to 90) [S15704][judgment].

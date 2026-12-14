@@ -44,8 +44,10 @@ account manager needs to speak to a client.
    [S36405]. The page gives no date: do not quote one. A trend that
    breaks when a model changed is restated, not explained away.
 3. **Conversion windows (Google).** Defaults: click 30 days,
-   engaged-view 3 days, view-through 1 day; click window 1 to 30, 60
-   or 90 days. A change applies only to conversions from that day
+   engaged-view 3 days, view-through 1 day. Since 11 August 2026 the
+   click window is any whole 1 to 90 days and engaged-view any whole
+   1 to 30 ([measurement](../../measurement/ga4-attribution-settings.md)).
+   A change applies only to conversions from that day
    on, never backwards [S36406]. A report taken before the window
    closed is interim.
 4. **Meta windows.** After 2026-01-12 only 1d_click, 7d_click,
