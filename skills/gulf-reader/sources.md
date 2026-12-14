@@ -827,11 +827,11 @@ Every volatile fact in this pack cites one of these.
 - title: Gumar, the Gulf Arabic corpus; the Annotated Gumar Corpus
 - publisher: CAMeL Lab, New York University Abu Dhabi
 - url: https://nyuad.nyu.edu/en/research/centers-labs-and-projects/computational-approaches-to-modeling-language-lab/research/gumar-corpus.html
-- also: https://camel.abudhabi.nyu.edu/annotated-gumar-corpus/
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: more than 112 million words, about 1,200 documents, genre
+- supports: (also camel.abudhabi.nyu.edu/annotated-gumar-corpus/)
+  more than 112 million words, about 1,200 documents, genre
   and audience; annotated Emirati subset of 200,000 words from eight
   novels; the 2016 paper's 110 million figure is older
 
@@ -840,10 +840,10 @@ Every volatile fact in this pack cites one of these.
   eras
 - publisher: Unicode Consortium (CLDR repository)
 - url: https://raw.githubusercontent.com/unicode-org/cldr/release-48/common/supplemental/supplementalData.xml
-- also: release-36, 38, 40, 42, 43, 44, 45, 46, 47 and 49 of the same file
 - published: 2026
 - retrieved: 2026-12-14
 - tier: P
-- supports: era codes absent to release 42; `code` equal to the
+- supports: (also releases 36 to 47 and 49 of the same file)
+  era codes absent to release 42; `code` equal to the
   calendar name with alias `ah` from 43 to 47; `ah` and `bh` with
   start 622-07-19 from 48; islamic-tbla one day earlier

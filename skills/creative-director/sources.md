@@ -1413,11 +1413,11 @@
 - title: UAE Design System 4.0.4, Layout and spacing; Colour system
 - publisher: TDRA
 - url: https://designsystem.gov.ae/guidelines/layout-and-spacing
-- also: https://designsystem.gov.ae/guidelines/colour
 - published: 2026
 - retrieved: 2026-12-14
 - tier: P
-- supports: breakpoints, container padding and maximum, 6-column grid,
+- supports: (also the colour page, designsystem.gov.ae/guidelines/colour)
+  breakpoints, container padding and maximum, 6-column grid,
   gutter, spacing scale, primary and secondary defaults, ministry and
   authority palette rules, AE Gold component rule, gradient and
   pattern rules, contrast ratios
@@ -1438,7 +1438,7 @@
 - title: National Digital Accessibility Policy (u.ae page)
 - publisher: UAE Government portal
 - url: https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/policies/government-services-and-digital-transformation/national-digital-accessibility-policy
-- published: 2025-05-06 (page updated)
+- published: 2025-05-06
 - retrieved: 2026-12-14
 - tier: P
 - supports: scope of the policy; the PDF link could not be fetched
