@@ -1,7 +1,8 @@
 # Web QA: measured rows for a page or a site
 
-Read with [review a website](../playbooks/review-a-website.md) and the
-[website standard](website-standard.md). Those say what a good site is;
+Read with [review a website](../../playbooks/review-a-website.md) and the
+[website standard](../../frameworks/website-standard.md). Those say what a good
+site is;
 this file says which number answers which row and how to get it with open
 tools. Verified: 2026-12-13. Tags: [S#] source; [judgment] pack rule;
 [run here] executed on this host (Lighthouse 13.8.0, axe-core 4.14.1,
@@ -169,7 +170,8 @@ HTML_CodeSniffer or axe runner and sets an exit code from `--threshold`
 
 An automated tool finds a share of the failures; it cannot judge alt-text
 quality, focus order sense, or a keyboard trap's cost [judgment]. Pair it
-with the manual rows in [accessibility rows](accessibility-rows.md).
+with the manual rows in
+[accessibility rows](../../frameworks/accessibility-rows.md).
 Target size in WCAG 2.2: at least 24 by 24 CSS pixels for pointer targets
 unless spaced [S6824]; text spacing must survive line height 1.5, letter
 spacing 0.12 and word spacing 0.16 times the font size [S6825]. Both are
@@ -184,9 +186,10 @@ testable with a script that injects those values and screenshots.
   or 5xx on internal links, and no chain over one redirect hop for a
   link the page itself ships [judgment]. Check `tel:`, `mailto:`, WhatsApp
   and QR targets by the contact-points routine
-  ([check contact points](../playbooks/check-contact-points.md)).
+  ([check contact points](../../playbooks/check-contact-points.md)).
 - Language and direction: `lang` and `dir` on the root; hreflang
-  pairs return to each other ([Arabic edition rows](arabic-edition-rows.md)).
+  pairs return to each other
+  ([Arabic edition rows](../../frameworks/arabic-edition-rows.md)).
 - Structured data (JSON-LD): parse every `application/ld+json` block.
   A block with a missing closing brace failed JSON parsing with
   "Expecting ',' delimiter" [run here]; a block that does not parse is

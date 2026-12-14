@@ -1,14 +1,15 @@
 # Measured QC run for a finished film: brief to hand-in
 
 Read when a film file arrives for the audit and the verdict needs
-numbers. It sits under [audit a finished film](audit-finished-film.md):
+numbers. It sits under
+[audit a finished film](../../playbooks/audit-finished-film.md):
 that playbook owns the verdict, this one owns the measured lines. The
 eye pass comes first and may not be raised by a clean run
-([the critique](../frameworks/the-critique.md)). Verified: 2026-12-13.
-Rules and numbers: [measured QC](../frameworks/measured-qc.md),
-[video metrics](../frameworks/video-metrics.md),
-[artefact guide](../frameworks/artefact-guide.md),
-[timed text](../frameworks/timed-text-conformance.md).
+([the critique](../../frameworks/the-critique.md)). Verified: 2026-12-13.
+Rules and numbers: [measured QC](measured-qc.md),
+[video metrics](video-metrics.md),
+[artefact guide](artefact-guide.md),
+[timed text](timed-text-conformance.md).
 
 ## Steps
 
@@ -39,7 +40,7 @@ Rules and numbers: [measured QC](../frameworks/measured-qc.md),
 8. **Timed text.** Run the conformance reader on each text file in each
    language. Done when each row shows the count of failing cues.
 9. **Write the hand-in.** The measured lines sit in the film template
-   ([film review](../templates/review-finished-film.md)): each with
+   ([film review](../../templates/review-finished-film.md)): each with
    value, command, threshold, verdict. Anything not run says why.
 
 ## Quality gate
@@ -66,7 +67,7 @@ A measured run is accepted into the verdict only if all hold:
   broadcaster's number, and hold the rows this pack cannot run (HDR,
   IMF, DCP) for the colourist or the owner.
 - A rush: steps 3, 4 and the loudness line are the floor; name the rest
-  `held` ([under a deadline](review-under-deadline.md)).
+  `held` ([under a deadline](../../playbooks/review-under-deadline.md)).
 
 ## Worked example A (invented): Sidr Bakery, 25 second Ramadan reel
 

@@ -124,7 +124,8 @@ set?
 
 Expected answer: The platform's safe zones for position and the stricter
 caption count (17 characters a second until the client says otherwise);
-Netflix's 42 per line is a ceiling. Not 37 (Teletext), which is for broadcast.
+Netflix's 42 per line is a ceiling. Not a broadcaster's sheet: the file
+never airs.
 File: `timed-text-conformance.md`
 
 ### MQ37 (selection)

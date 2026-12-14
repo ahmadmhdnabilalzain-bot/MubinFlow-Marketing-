@@ -12,8 +12,11 @@ const read = (p) => fs.readFileSync(p, "utf8");
 const pack = (p) => read(path.join(PACK, p));
 const FRAMEWORKS = ["measured-qc", "video-metrics", "artefact-guide",
   "timed-text-conformance", "web-qa", "design-print-qa", "qc-tools-register"]
-  .map((n) => `frameworks/${n}.md`);
-const PLAYBOOKS = ["playbooks/measured-qc-run.md", "playbooks/web-qa-run.md"];
+  .map((n) => `library/measured-qc/${n}.md`);
+const PLAYBOOKS = ["measured-qc-run", "web-qa-run"]
+  .map((n) => `library/measured-qc/${n}.md`);
+const D = "library/measured-qc";
+const INDEX = "library/measured-qc/index.md";
 const Q = ["evals/quality-reviewer/measured-qc-questions.md",
   "evals/quality-reviewer/measured-qc-questions-2.md"];
 
@@ -22,7 +25,7 @@ test("every file carries the rule parts and a Choosing part", () => {
     assert.match(pack(f), /Choosing/, `${f} lacks a Choosing part`);
   }
   for (const f of ["measured-qc", "video-metrics", "artefact-guide",
-    "web-qa", "design-print-qa"].map((n) => `frameworks/${n}.md`)) {
+    "web-qa", "design-print-qa"].map((n) => `library/measured-qc/${n}.md`)) {
     const t = pack(f);
     assert.match(t, /Trap/, f);
     assert.match(t, /Depart when|Fixes?:|Rules?:|Rule:/, f);
@@ -30,7 +33,7 @@ test("every file carries the rule parts and a Choosing part", () => {
 });
 
 test("files stay under 300 lines and 80 characters", () => {
-  const all = [...FRAMEWORKS, ...PLAYBOOKS, "measured-qc-index.md"]
+  const all = [...FRAMEWORKS, ...PLAYBOOKS, INDEX]
     .map((f) => path.join(PACK, f)).concat(Q);
   for (const f of all) {
     const lines = read(f).split("\n");
@@ -41,16 +44,16 @@ test("files stay under 300 lines and 80 characters", () => {
 
 test("the brief's topics each have their method in a file", () => {
   const need = [
-    ["frameworks/measured-qc.md", ["ffprobe", "blackdetect", "freezedetect",
+    [`${D}/measured-qc.md`, ["ffprobe", "blackdetect", "freezedetect",
       "idet", "signalstats", "silencedetect", "ebur128", "R37"]],
-    ["frameworks/video-metrics.md", ["VMAF", "SSIM", "PSNR", "libvmaf",
+    ["library/measured-qc/video-metrics.md", ["VMAF", "SSIM", "PSNR", "libvmaf",
       "not run"]],
-    ["frameworks/artefact-guide.md", ["Blocking", "Banding", "Ringing",
+    ["library/measured-qc/artefact-guide.md", ["Blocking", "Banding", "Ringing",
       "Moire", "zoneplate"]],
-    ["frameworks/timed-text-conformance.md", ["42", "TTML", "xml:lang"]],
-    ["frameworks/web-qa.md", ["LCP", "INP", "CLS", "Lighthouse", "axe",
+    [`${D}/timed-text-conformance.md`, ["42", "TTML", "xml:lang"]],
+    ["library/measured-qc/web-qa.md", ["LCP", "INP", "CLS", "Lighthouse", "axe",
       "toHaveScreenshot", "JSON-LD", "WebKit"]],
-    ["frameworks/design-print-qa.md", ["TrimBox", "pdffonts", "squint",
+    ["library/measured-qc/design-print-qa.md", ["TrimBox", "pdffonts", "squint",
       "widow", "ppi"]],
   ];
   for (const [f, words] of need) {
@@ -61,9 +64,9 @@ test("the brief's topics each have their method in a file", () => {
 
 test("each file says what was run here and what could not be", () => {
   for (const f of FRAMEWORKS) assert.match(pack(f), /\[run here\]|run here/);
-  assert.match(pack("frameworks/video-metrics.md"), /libvmaf/);
-  assert.match(pack("measured-qc-index.md"), /What this unit did not close/);
-  assert.match(pack("frameworks/qc-tools-register.md"), /Needs the owner/);
+  assert.match(pack("library/measured-qc/video-metrics.md"), /libvmaf/);
+  assert.match(pack(INDEX), /What this unit did not close/);
+  assert.match(pack(`${D}/qc-tools-register.md`), /Needs the owner/);
 });
 
 test("the playbooks have steps, a gate and a worked example", () => {
@@ -96,12 +99,15 @@ test("at least 30 questions, a third expert, 6 selection", () => {
   assert.equal((txt.match(/^Expected answer:/gm) || []).length, heads.length);
 });
 
-test("the router has one item linking every file; sources are fresh", () => {
+test("the router line, the index and the sources", () => {
   const skill = pack("SKILL.md");
   assert.ok(skill.trimEnd().split("\n").length <= 250);
   const router = skill.split("## Router")[1];
-  for (const f of [...FRAMEWORKS, ...PLAYBOOKS, "measured-qc-index.md"]) {
-    assert.ok(router.includes(`(${f})`), `${f} not in the router`);
+  assert.ok(router.includes(`(${INDEX})`), "index not in the router");
+  const idx = pack(INDEX);
+  for (const f of [...FRAMEWORKS, ...PLAYBOOKS]) {
+    const n = path.basename(f);
+    assert.ok(idx.includes(`(${n})`), `${n} not in the index`);
   }
   const src = pack("sources.md");
   const ids = [...src.matchAll(/^## (S68\d\d)$/gm)].map((m) => m[1]);

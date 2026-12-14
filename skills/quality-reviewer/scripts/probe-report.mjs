@@ -3,7 +3,7 @@
 //   ffprobe -v error -print_format json -show_format -show_streams f.mp4 \
 //     | node probe-report.mjs [spec.json]
 // Each check returns pass, fail or held. It reads container facts only; it
-// does not look at pictures or listen (see frameworks/measured-qc.md).
+// does not look at pictures or listen (see library/measured-qc/measured-qc.md).
 import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 

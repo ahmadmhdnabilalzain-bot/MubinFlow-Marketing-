@@ -1,7 +1,7 @@
 # Design and print QA: type, layout, preflight and the glance test
 
-Read with the [design review checklist](../checklists/design-review.md)
-and [review a design deliverable](../playbooks/review-design-deliverable.md).
+Read with the [design review checklist](../../checklists/design-review.md)
+and [review a design deliverable](../../playbooks/review-design-deliverable.md).
 Those judge the idea and the brand fit; this file gives the measurable
 rows under them: typography, layout and spacing, print preflight and the
 glance test. Verified: 2026-12-13. Tags: [S#] source; [judgment] pack
@@ -46,12 +46,12 @@ not a finding. The eye pass names the fault, the measure confirms it.
   en dash for ranges; one numeral system per piece. Arabic text takes
   either Arabic-Indic digits or Western digits as the client's guide says,
   never a mix in one price [judgment]
-  ([Arabic edition rows](arabic-edition-rows.md)).
+  ([Arabic edition rows](../../frameworks/arabic-edition-rows.md)).
 - Arabic shaping: letters join and take position forms; a broken join,
   a letter in isolated form where it should join, a tashkeel (vowel mark)
   that collides with the line above, or a Latin full stop at the wrong
   end are faults caught by the reader panel and
-  [Arabic letterforms](arabic-letterforms.md).
+  [Arabic letterforms](../../frameworks/arabic-letterforms.md).
 - Mixed script: an English brand name inside Arabic text must sit on the
   same baseline with matching optical size; Arabic type looks smaller than
   Latin at the same point size, so the Latin is often set 10 per cent
@@ -70,12 +70,12 @@ Measure with a ruler tool or a script, not by eye:
   24, 40); a 13 px gap is a finding [judgment].
 - Safe areas: nothing important inside the platform's overlay zones
   (the caption, button and profile overlays of a vertical feed); see
-  [platform specs](../../platform-specs/SKILL.md).
+  [platform specs](../../../platform-specs/SKILL.md).
 - Touch targets: 24 by 24 CSS px at least, or spaced so a 24 px circle
   centred on each does not overlap another target [S6824]; 44 by 44 for a
   comfortable thumb [S6824].
 - Image treatment: same crop ratio, same grade, same edge treatment
-  across a set ([set consistency](../checklists/set-consistency.md)).
+  across a set ([set consistency](../../checklists/set-consistency.md)).
 
 ## 3. The squint test and the grey test
 
@@ -87,12 +87,13 @@ it, and scale back, so only masses are left:
 Pass: the eye lands on the headline first and the offer second, and the
 logo is findable. If three blocks have the same weight, the hierarchy has
 failed. This is the same idea as the five-second test in
-[glance reading](../../out-of-home/glance-reading.md).
+[glance reading](../../../out-of-home/glance-reading.md).
 
 Grey: convert to greyscale and look again. A hierarchy carried by colour
 alone fails for a colour-blind reader and in a one-colour print
-([logo sheet](../checklists/logo-sheet.md)). Colour alone as meaning is
-also a WCAG failure ([accessibility rows](accessibility-rows.md)).
+([logo sheet](../../checklists/logo-sheet.md)). Colour alone as meaning is
+also a WCAG failure
+([accessibility rows](../../frameworks/accessibility-rows.md)).
 
 ## 4. Print preflight, run from a PDF
 
@@ -123,7 +124,7 @@ Rows and thresholds [judgment]; read the supplier's own sheet first:
 - Size and boxes: trim size equals the order; bleed present on all four
   sides (UAE resellers commonly ask for 3 to 5 mm; the out-of-home pack
   records 5 mm from one supplier, so follow the supplier's sheet
-  [out-of-home](../../out-of-home/static-and-print-files.md)); TrimBox and
+  [out-of-home](../../../out-of-home/static-and-print-files.md)); TrimBox and
   BleedBox set.
 - Fonts: every font embedded, or converted to outlines. A missing font
   substitutes and re-flows the text, which for Arabic breaks the shaping.
@@ -136,7 +137,7 @@ Rows and thresholds [judgment]; read the supplier's own sheet first:
   printer].
 - Image resolution: 300 ppi at the final size for a card or a brochure;
   lower for a large-format board, as the viewing distance allows
-  ([glance reading](../../out-of-home/glance-reading.md)).
+  ([glance reading](../../../out-of-home/glance-reading.md)).
 - Line weight: no hairlines under 0.25 pt in print; text knocked out of
   a dark ground at 8 pt or more with no thin serifs [judgment].
 - Rich black and small text: text in four-colour black mis-registers; use
@@ -156,15 +157,15 @@ only for screens: none of this, check the pixel size and colour space.
 
 For any board, bus-side, lift screen or feed card: seven words or fewer,
 one idea, the brand findable, letters tall enough for the distance
-([glance reading](../../out-of-home/glance-reading.md) holds the tables).
+([glance reading](../../../out-of-home/glance-reading.md) holds the tables).
 Method: grab the final at actual aspect ratio, shrink to the size it
 appears from the nearest viewing distance, hold five seconds, and write
 what a person new to it would recall. The reviewer does not claim that a
 person did this; the row says "checked by the squint and brevity
 method" and holds `held for reader panel` where a person is required
-([viewer](reading-the-viewer.md)).
+([viewer](../../frameworks/reading-the-viewer.md)).
 
 Choosing between the tests: squint for hierarchy of a card or a post;
 brevity (words and seconds) for a board; the size sheet for a mark
-([logo sheet](../checklists/logo-sheet.md)); the grey test for any
+([logo sheet](../../checklists/logo-sheet.md)); the grey test for any
 piece going to a one-colour print.

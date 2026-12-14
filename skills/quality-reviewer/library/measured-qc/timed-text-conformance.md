@@ -3,8 +3,9 @@
 Read when a film ships with subtitles, captions or a text track, and the
 file must pass a platform's or client's rules. The reading speed and the
 end-card hold of burnt-in words are in
-[words on screen and captions](words-on-screen-and-captions.md) and
-[caption-timing.mjs](../scripts/caption-timing.mjs); this file is about
+[words on screen and captions](../../frameworks/words-on-screen-and-captions.md)
+and
+[caption-timing.mjs](../../scripts/caption-timing.mjs); this file is about
 the text file itself. Verified: 2026-12-13. Tags: [S#] source;
 [judgment] pack rule; [run here] executed on this host.
 
@@ -21,7 +22,7 @@ the text file itself. Verified: 2026-12-13. Tags: [S#] source;
   restated here [unverified]. Read the platform's current delivery
   spec on the day.
 - Burnt-in (open) captions: pixels, not a file; judged as picture
-  ([words on screen](words-on-screen-and-captions.md)).
+  ([words on screen](../../frameworks/words-on-screen-and-captions.md)).
 
 Choosing: a client's own Instagram or TikTok film: burnt-in for the
 first line of defence (sound off), plus SRT where the platform takes it.
@@ -53,15 +54,11 @@ delivery, and say so in the record [S6804] [S6805].
   check the one in force].
 - Currency: not converted [S6804].
 
-BBC's guide has another model: 37 characters a line for broadcast where
-the medium is Teletext (reduced if coloured text is used), and the region
-width sets the limit for online players; if both apply, use the smaller
-[S6806].
-
-Choosing: Netflix numbers for any streaming-style film; 37 for a
-broadcast-style or television deliverable; for a phone social film the
+Choosing: Netflix numbers for any streaming-style film; for a broadcast
+deliverable take the broadcaster's own sheet and tag the numbers
+[judgment]; for a phone social film the
 platform's own safe zones decide the position
-([platform specs](../../platform-specs/SKILL.md)) and 42 characters is
+([platform specs](../../../platform-specs/SKILL.md)) and 42 characters is
 a ceiling, not a
 target, because a vertical frame holds fewer [judgment].
 
@@ -84,7 +81,7 @@ the pack):
 
 ```python
 import re, sys
-T = r"(\d+):(\d+):(\d+)[,.](\d+)"
+T = r"(\d+):(\d+):(\d+)[,.](../../frameworks/\d+)"
 def sec(m): h, mi, s, ms = map(int, m); return h*3600 + mi*60 + s + ms/1000
 cues = []
 for blk in open(sys.argv[1], encoding="utf-8").read().strip().split("\n\n"):
@@ -110,7 +107,7 @@ translation: it cannot see that a line is wrong in meaning.
 Counting Arabic [judgment]: count every letter, space and digit as one,
 the combining marks (fatha, shadda and the rest, category Mn) in a second
 figure, and apply the stricter. The repository's
-[caption-timing.mjs](../scripts/caption-timing.mjs) does this count and
+[caption-timing.mjs](../../scripts/caption-timing.mjs) does this count and
 gives the seconds a text needs at 17 and at 20.
 
 ## 4. Conversion and the empty language
@@ -131,7 +128,7 @@ or a Latin brand name needs the base direction marked (a Unicode right-
 to-left mark, or the format's own direction attribute). Without it, the
 full stop lands at the wrong end or the brand reverses [judgment]. The
 reader panel decides; the machine check lists the cues that mix scripts
-([Arabic edition rows](arabic-edition-rows.md)).
+([Arabic edition rows](../../frameworks/arabic-edition-rows.md)).
 
 ## 5. Sync of the text to the picture
 
@@ -146,7 +143,7 @@ helped: split at the cut [judgment].
 ## 6. The record
 
 Each timed-text line in a film verdict states: the file format; the rule
-set used (Netflix, BBC or the client's); the language attribute; the
+set used (Netflix or the client's); the language attribute; the
 count of cues failing each row; and the run command. A pass is "0 of 214
 cues fail", never "looks fine". A held line says what is needed: the
 platform's current spec.

@@ -1,15 +1,16 @@
 # Measured film QC: the numbers behind a picture and sound verdict
 
 Read before a film verdict that rests on a file, not only on a viewer's
-report. The eye pass still comes first ([the critique](the-critique.md));
+report. The eye pass still comes first
+([the critique](../../frameworks/the-critique.md));
 a measure finds faults and cannot find a missing idea. Verified:
 2026-12-13. Every command below was run on this host with FFmpeg 6.1.1
 and ffprobe on generated test clips; output lines quoted are real.
-Scripts in this repository: [probe-report.mjs](../scripts/probe-report.mjs).
+Scripts in this repository: [probe-report.mjs](../../scripts/probe-report.mjs).
 Related: [video metrics](video-metrics.md), [artefacts](artefact-guide.md),
 [timed text](timed-text-conformance.md), [tools register](qc-tools-register.md).
 
-Tags: [S#] is a source in [sources](../sources.md); [judgment] is the
+Tags: [S#] is a source in [sources](../../sources.md); [judgment] is the
 pack's own rule; [run here] means the command was executed in this unit.
 
 ## 1. Read the file before you read the picture (ffprobe, MediaInfo)
@@ -24,7 +25,7 @@ frame rate (constant, and equal to the spec), field order, the four colour
 tags, size, audio rate and the gap between stream durations.
 
 Starting point: the spec is the platform's own ceiling sheet
-([delivery ceilings](../../platform-specs/delivery-ceilings.md)) or the
+([delivery ceilings](../../../platform-specs/delivery-ceilings.md)) or the
 client's contract, written as `{"width":1920,"height":1080,"fps":25,
 "sampleRate":48000}`.
 
@@ -174,7 +175,7 @@ frame grab at the frame the hands meet.
 Trap: AAC adds an encoder delay (priming) of about 1024 samples; a
 container with a correct edit list hides it, one without shows 20 ms or
 more. Re-measure after the final encode, not on the edit master
-([sync](../../video-editing/sync-and-multicam.md)).
+([sync](../../../video-editing/sync-and-multicam.md)).
 
 ## 6. Sound faults you can measure: loudness, silence, noise, hum
 
@@ -182,7 +183,7 @@ more. Re-measure after the final encode, not on the edit master
   Summary prints Integrated I, Loudness range LRA and peak. A pure tone
   clip printed I -21.8 LUFS, LRA 0.0 LU, and the line under True peak
   read -17.7 dBFS. Windows for each platform are in
-  [loudness standards](../../video-editing/loudness-standards.md); this
+  [loudness standards](../../../video-editing/loudness-standards.md); this
   file only gives the reading. Trap: the sample peak and the true peak
   differ, so never hold a sample-peak figure against a dBTP ceiling; read
   the figure under True peak, and run with `peak=true`.
@@ -200,7 +201,7 @@ more. Re-measure after the final encode, not on the edit master
   hum. White noise alone read -58.8 dB and -93.7 dB, 35 dB apart: clean.
   Rule [judgment]: a band within 6 dB of the broadband RMS says the gap is
   mostly hum. The fix belongs to the sound designer
-  ([diagnosis](../../video-editing/diagnosis-sound.md)).
+  ([diagnosis](../../../video-editing/diagnosis-sound.md)).
 - Sibilance and phase: a harsh "s" shows as a spike in the 5 to 9 kHz
   band; mono-compatibility is read with `pan=mono|c0=0.5*c0+0.5*c1`
   against stereo loudness; more than 3 LU of loss means phase trouble
@@ -215,5 +216,6 @@ floor is synthetic and needs only the silence check.
 Black, freeze, levels, loudness and sync are faults. None reads a wrong
 product, a morphed hand, a mistranslated line or a flat idea. The verdict
 form says "measured" for each line above and keeps the eye pass and the
-reader panel for the rest ([viewer](reading-the-viewer.md)). Never write
+reader panel for the rest ([viewer](../../frameworks/reading-the-viewer.md)).
+Never write
 that a person watched or listened; write the number and the command.

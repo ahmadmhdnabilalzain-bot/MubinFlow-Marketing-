@@ -4,12 +4,13 @@ Read when a frame looks wrong and the word for the fault decides the
 refusal and the fix. The names matter: "blocking" goes back to the
 encoder, "banding" to the grade or the bit depth, "moire" to the scaler or
 the subject, and a refusal that names the wrong one wastes a round
-([write a refusal](../playbooks/write-a-refusal.md)). Verified:
+([write a refusal](../../playbooks/write-a-refusal.md)). Verified:
 2026-12-13. Tags: [S#] source; [judgment] pack rule; [run here] executed
 on this host (FFmpeg 6.1.1, Python 3 with numpy).
 
 Faults of generated pictures (morph, hands, drift) are in the
-[fault catalogue](fault-catalogue.md); this file is about the file.
+[fault catalogue](../../frameworks/fault-catalogue.md); this file is about the
+file.
 
 ## How to look
 
@@ -46,7 +47,7 @@ or more over the reference says blocking [judgment].
 
 Fixes: raise the rate, use a two-pass or CRF encode, upload a higher
 quality file to a platform that will re-encode. Owner: the editor at
-export ([export](../../video-editing/export-and-delivery.md)).
+export ([export](../../../video-editing/export-and-delivery.md)).
 
 ### Banding (contouring)
 
@@ -154,7 +155,7 @@ own `ffmpeg -h filter=zoneplate` before using an option from a page
   gradient background are the two that show; check those two on the
   platform's own re-encode, not on the master.
 - A cinema or LED wall: banding and ringing show at size; judge frames at
-  200 per cent ([cinema frames](../playbooks/review-cinema-frames.md)).
+  200 per cent ([cinema frames](../../playbooks/review-cinema-frames.md)).
 - A brand film with cloth or architecture: moire first.
 - A film made from generated clips: look for blocking only after the
   generation tool's own encode; the faults in the catalogue come first.

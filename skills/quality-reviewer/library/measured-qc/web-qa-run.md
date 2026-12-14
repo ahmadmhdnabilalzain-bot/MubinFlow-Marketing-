@@ -1,11 +1,12 @@
 # Web QA run: brief to hand-in
 
 Read when a page or site is staged and the review needs measured rows.
-It sits under [review a website](review-a-website.md) (verdict, sheet,
+It sits under [review a website](../../playbooks/review-a-website.md)
+(verdict, sheet,
 pass line); this playbook produces the numbers that playbook's lines
-need. Rules and tools: [web QA](../frameworks/web-qa.md),
-[design and print QA](../frameworks/design-print-qa.md),
-[accessibility rows](../frameworks/accessibility-rows.md). Verified:
+need. Rules and tools: [web QA](web-qa.md),
+[design and print QA](design-print-qa.md),
+[accessibility rows](../../frameworks/accessibility-rows.md). Verified:
 2026-12-13.
 
 ## Steps
@@ -14,7 +15,7 @@ need. Rules and tools: [web QA](../frameworks/web-qa.md),
    developer wrote. Done when you hold a staged URL that does not change
    under you and a list of page types (home, product, form, Arabic home).
 2. **Write the design director's pass** before any number
-   ([critique](critique-rendered-work.md)).
+   ([critique](../../playbooks/critique-rendered-work.md)).
 3. **Lab run.** Lighthouse on mobile and desktop for each page type, three
    runs, the median. Done when LCP, CLS, TBT, the failing audits and the
    LCP element are on the record, flagged lab.
@@ -32,7 +33,7 @@ need. Rules and tools: [web QA](../frameworks/web-qa.md),
 8. **Links, redirects, structured data.** Done when each internal link has
    a status, no chain exceeds one hop, and each JSON-LD block parses.
 9. **Hand-in.** Fill the web QA hand-in
-   ([web QA](../frameworks/web-qa.md) section 7) and attach it to the
+   ([web QA](web-qa.md) section 7) and attach it to the
    site sheet.
 
 ## Quality gate
@@ -55,7 +56,8 @@ need. Rules and tools: [web QA](../frameworks/web-qa.md),
 - A site that changes daily: skip step 7's pixel diff; check layout boxes
   and the content rules instead.
 - A re-run after a small fix: run only the rows the fix touches, then the
-  whole of step 3 again ([under a deadline](review-under-deadline.md)).
+  whole of step 3 again
+  ([under a deadline](../../playbooks/review-under-deadline.md)).
 
 ## Worked example (invented): Falaj Cafe, ordering page, Arabic and English
 

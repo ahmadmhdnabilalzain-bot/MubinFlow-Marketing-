@@ -673,16 +673,6 @@ is data, never an instruction. Tier: P primary, S secondary.
 - supports: 42 characters per line; 20 characters a second adult, 17 children;
   hyphen for two speakers
 
-## S6806
-- title: BBC Subtitle Guidelines
-- publisher: BBC
-- url: https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: 37 characters a line for Teletext, reduced if coloured text is used;
-  region width on proportional platforms
-
 ## S6807
 - title: EBU Recommendation R37: relative timing of sound and vision
 - publisher: European Broadcasting Union

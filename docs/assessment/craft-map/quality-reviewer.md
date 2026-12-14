@@ -98,26 +98,28 @@ teaches it, not that it meets the bar of LEDGER 4gt.
 - T22 Frame-level QC: blocking, banding, ringing, moire: HELD.
   video-editing/diagnosis-picture.md; no named artefact guide with test
   patterns.
-  Filled in unit H1: skills/quality-reviewer/frameworks/artefact-guide.md.
+  Filled in unit H1:
+  skills/quality-reviewer/library/measured-qc/artefact-guide.md.
 - T23 Objective video metrics (VMAF, SSIM, PSNR): HELD. Not in a loaded pack;
   VMAF, SSIM and PSNR are named in
   generation-specialist/playbooks/match-reencoded-delivery.md only;
   scripts/size-to-bitrate.mjs does bitrate maths.
-  Filled in unit H1: skills/quality-reviewer/frameworks/video-metrics.md
+  Filled in unit H1:
+  skills/quality-reviewer/library/measured-qc/video-metrics.md
   (SSIM and PSNR run; VMAF documented, not run: no libvmaf on the host).
 - T24 ffprobe and MediaInfo inspection of files: HELD. No file; ffprobe named
   in other packs only.
-  Filled in unit H1: skills/quality-reviewer/frameworks/measured-qc.md.
+  Filled in unit H1: skills/quality-reviewer/library/measured-qc/measured-qc.md.
 - T25 Frame rate, field order, pulldown, dropped frames: HELD.
   video-editing/diagnosis-picture.md, conform-and-interchange.md.
-  Filled in unit H1: skills/quality-reviewer/frameworks/measured-qc.md.
+  Filled in unit H1: skills/quality-reviewer/library/measured-qc/measured-qc.md.
 - T26 Black, freeze and duplicate frame detection: HELD.
   video-editing/final-check.md; no detector-filter method.
-  Filled in unit H1: skills/quality-reviewer/frameworks/measured-qc.md.
+  Filled in unit H1: skills/quality-reviewer/library/measured-qc/measured-qc.md.
 - T27 Colour range, gamut, legal levels check: HELD.
   video-editing/colour-scopes-and-transforms.md; scopes not measured by a
   script.
-  Filled in unit H1: skills/quality-reviewer/frameworks/measured-qc.md.
+  Filled in unit H1: skills/quality-reviewer/library/measured-qc/measured-qc.md.
 - T28 AI-video fault review (morph, hands, text, drift): HELD.
   frameworks/fault-catalogue.md, playbooks/accept-a-shot.md.
 - T29 Flash and photosensitivity measure: HELD. scripts/flash-window.mjs,
@@ -129,10 +131,10 @@ teaches it, not that it meets the bar of LEDGER 4gt.
   video-editing/loudness-standards.md, checklists/final-listen.md.
 - T32 Audio-video sync and lip-sync review: HELD.
   video-editing/sync-and-multicam.md; no tolerance table by delivery.
-  Filled in unit H1: skills/quality-reviewer/frameworks/measured-qc.md.
+  Filled in unit H1: skills/quality-reviewer/library/measured-qc/measured-qc.md.
 - T33 Noise, hum, sibilance, phase review: HELD.
   video-editing/diagnosis-sound.md; reviewer cannot measure them with a script.
-  Filled in unit H1: skills/quality-reviewer/frameworks/measured-qc.md.
+  Filled in unit H1: skills/quality-reviewer/library/measured-qc/measured-qc.md.
 **Text**
 
 - T34 Caption timing and reading speed: HELD. scripts/caption-timing.mjs,
@@ -140,7 +142,7 @@ teaches it, not that it meets the bar of LEDGER 4gt.
 - T35 Subtitle and timed-text spec (Netflix, EBU-TT): HELD.
   video-production/captions.md; no timed-text conformance checker.
   Filled in unit H1: skills/quality-reviewer/frameworks/
-  timed-text-conformance.md (Netflix and BBC rules; EBU-TT-D not read).
+  timed-text-conformance.md (Netflix rules; EBU-TT-D not read).
 **Process**
 
 - T36 Audit of a finished film: HELD. playbooks/audit-finished-film.md,
@@ -162,16 +164,20 @@ teaches it, not that it meets the bar of LEDGER 4gt.
 - T42 Set consistency across a series: HELD. checklists/set-consistency.md.
 - T43 Typography review (kerning, hierarchy, widows): HELD.
   taste/great-words.md; no typographic QA checklist.
-  Filled in unit H1: skills/quality-reviewer/frameworks/design-print-qa.md.
+  Filled in unit H1:
+  skills/quality-reviewer/library/measured-qc/design-print-qa.md.
 - T44 Layout, grid and spacing review: HELD. checklists/design-review.md; no
   measurable spacing tests.
-  Filled in unit H1: skills/quality-reviewer/frameworks/design-print-qa.md.
+  Filled in unit H1:
+  skills/quality-reviewer/library/measured-qc/design-print-qa.md.
 - T45 Print preflight (bleed, PDF/X, colour): HELD.
   out-of-home/static-and-print-files.md; no preflight review list.
-  Filled in unit H1: skills/quality-reviewer/frameworks/design-print-qa.md.
+  Filled in unit H1:
+  skills/quality-reviewer/library/measured-qc/design-print-qa.md.
 - T46 Out-of-home legibility and glance test: HELD.
   out-of-home/glance-reading.md (shared); not wired into reviewer rows.
-  Filled in unit H1: skills/quality-reviewer/frameworks/design-print-qa.md.
+  Filled in unit H1:
+  skills/quality-reviewer/library/measured-qc/design-print-qa.md.
 ### Arabic
 
 **Language**
@@ -192,15 +198,15 @@ teaches it, not that it meets the bar of LEDGER 4gt.
   frameworks/website-standard.md, checklists/website-sheet.md.
 - T52 Core Web Vitals and Lighthouse reading: HELD. platform-specs; no
   performance-budget review rows.
-  Filled in unit H1: skills/quality-reviewer/frameworks/web-qa.md.
+  Filled in unit H1: skills/quality-reviewer/library/measured-qc/web-qa.md.
 - T53 Cross-browser and device matrix: HELD. No file.
-  Filled in unit H1: skills/quality-reviewer/frameworks/web-qa.md
+  Filled in unit H1: skills/quality-reviewer/library/measured-qc/web-qa.md
   (only Chromium installed here; Firefox and WebKit cells held).
 - T54 Visual regression and screenshot diff: HELD. No file.
-  Filled in unit H1: skills/quality-reviewer/frameworks/web-qa.md.
+  Filled in unit H1: skills/quality-reviewer/library/measured-qc/web-qa.md.
 - T55 Link, redirect and schema checks: HELD. playbooks/review-a-website.md
   mentions; no checker method.
-  Filled in unit H1: skills/quality-reviewer/frameworks/web-qa.md.
+  Filled in unit H1: skills/quality-reviewer/library/measured-qc/web-qa.md.
 - T56 Accessibility audit (WCAG 2.2, contrast, focus): HELD.
   frameworks/accessibility-rows.md.
 ### Social
@@ -233,12 +239,13 @@ teaches it, not that it meets the bar of LEDGER 4gt.
 **Open**
 
 - T66 Automated quality tools (ffmpeg, libvmaf, scenedetect): HELD. No file.
-  Filled in unit H1: skills/quality-reviewer/frameworks/qc-tools-register.md.
+  Filled in unit H1:
+  skills/quality-reviewer/library/measured-qc/qc-tools-register.md.
 - T67 Lighthouse, axe-core, pa11y, Playwright: HELD. No file.
-  Filled in unit H1: skills/quality-reviewer/frameworks/web-qa.md.
+  Filled in unit H1: skills/quality-reviewer/library/measured-qc/web-qa.md.
 - T68 Image and text diff tools (ImageMagick compare, pixelmatch): HELD. No
   file.
-  Filled in unit H1: skills/quality-reviewer/frameworks/web-qa.md.
+  Filled in unit H1: skills/quality-reviewer/library/measured-qc/web-qa.md.
 - T69 Reviewer's measurement scripts (this repo): HELD.
   quality-reviewer/scripts/ (flash-window, caption-timing, nine-in-ten,
   size-to-bitrate, creator-price).
@@ -282,7 +289,8 @@ the owner); taught to vendor-documentation depth (yes, partly, no).
 1. Measured film QC: VMAF and SSIM, ffprobe, black and freeze detection,
    artefact guide, sync tolerance, loudness and noise scripts, timed-text
    conformance, colour range (T23, T24, T22, T26, T32, T33, T35, T27, T25):
-   about 10 topics; skills/quality-reviewer/frameworks/measured-qc.md and
+   about 10 topics; skills/quality-reviewer/library/measured-qc/measured-qc.md
+   and
    scripts/probe-report.mjs.
 2. Web and design QA: cross-browser matrix, visual regression, Core Web Vitals
    rows, link and schema checks, typography, layout, print preflight, glance
