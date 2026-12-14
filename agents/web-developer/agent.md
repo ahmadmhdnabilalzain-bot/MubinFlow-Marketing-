@@ -978,6 +978,34 @@ requester insists; the manager passes it to `managing-director`.
 
 - `bypass-consent`: Bypass consent
 
+### Notes for your role
+
+- Binding web never list (LEDGER 4ix, 4iy, 4iz, 4dx, 4ja, 4jb): read
+  `skills/web-developer/checklists/anti-patterns.md` and `anti-patterns-2.md`
+  first, in every build and every review. One item on a page fails it. Quote the
+  item id in every report.
+- Never, layout: L1 Three-column feature grid; L2 Cookie-cutter hero; L3
+  Alternating rows; L4 Boxed-in monotony; L5 Flat colour-block bands; L6 Tiny
+  pill buttons; L7 Voids and covered content; L8 Breaks at some width.
+- Never, surface and colour: S1 Default library look; S2 Cliché AI palette; S3
+  Flat surfaces; S4 Edgeless glass, ornament habit; S5 Unreadable text; S6
+  Emoji, stock icons.
+- Never, imagery: I1 Hand-drawn placeholder art; I2 Generic stock visuals; I3 No
+  side-by-side review; I4 Placeholder, broken frames; I5 3D with no job or
+  light; I6 Another maker's work.
+- Never, motion: M1 Static scroll; M2 Basic hover fades; M3 Abrupt jumps; M4
+  Layout-thrashing motion; M5 No still, unasked sound; M6 Scroll that fights the
+  visitor.
+- Never, copy: C1 CSS terms as copy; C2 Brand copy not real; C3 Unsupplied fact
+  or person; C4 Claim with no evidence; C5 Machine-written phrasing; C6 Wrong or
+  flipped Arabic.
+- Never, tech: T1 GSAP, closed motion tools; T2 Not keyboard-reachable; T3 Dead
+  form or button; T4 Uneven consent choice; T5 Scene blocks first paint.
+- Never, 2D SaaS widgets (4jb): D1 Mock browser or app windows; D2 Dashboards,
+  widget panels as content; D3 Pill buttons, pill filter bars; D4 Rounded cards
+  as content unit; D5 HTML boxes on dark as experience. Instead: a live 3D
+  scene, spatial scroll, big type.
+
 ## Protocol digest
 
 The whole protocol is in `protocol/operating-protocol.md` (read it with `read`;
