@@ -23,7 +23,22 @@ sender page were read again and match.
 - Facebook Reels API: 30 API-published Reels in a moving 24 hours [S41].
 - Threads API: 250 published posts in a rolling 24 hours [S36].
 - TikTok direct post: 6 requests a minute per user access token; the
-  daily post cap exists but the page gives no number [S68].
+  daily post cap exists but the page gives no number [S68]. The
+  guidelines page now says about 15 posts a day per creator account,
+  shared across all clients using Direct Post, "typically" and
+  varying by creator [S30011].
+- TikTok unaudited client: every post is private (SELF_ONLY), up to 5
+  users can post in 24 hours and their accounts must be private at
+  posting; lifting it needs an audit [S30011][S30013]. The cover is
+  a frame set by `video_cover_timestamp_ms` (first frame if unset);
+  there is no cover or caption file to upload [S30012]. A tool built
+  only to post to accounts a team manages is "not acceptable" intended
+  use for Direct Post [S30011]: an agency posting for its own clients
+  must check this before choosing the route.
+- YouTube Data API: omitted privacy means public; thumbnail up to 50
+  MiB; caption file up to 20 MiB; 100 uploads a day and a minute per
+  project by default; unverified projects are not forced private. See
+  [YouTube](organic/youtube.md) [S30006][S30007][S30008][S30009].
 - Snapchat Spotlight through the API: description up to 160 characters
   with hashtags; a go-live time must be in the future and within 30
   days [S72].
@@ -65,8 +80,6 @@ sender page were read again and match.
 ## Not covered: not read on a platform page
 Tag these [unverified] wherever they appear.
 - Threads 1,000 replies per 24 hours.
-- TikTok "about 15 posts a day" (the page names a cap, no figure).
-- YouTube 100 uploads a day.
 - Snapchat Spotlight API video duration (5 to 300 seconds): the pages
   read did not state it.
 - LinkedIn post 3,000 characters.

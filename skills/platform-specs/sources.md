@@ -1839,3 +1839,269 @@
 - tier: P
 - supports: post up to 3,000 characters; drafts; scheduling; who can see
   and comment settings; brand partnership toggle; posting limits
+
+## S30000
+- title: Caption Add-ons (Instagram Platform content publishing)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/content-publishing/caption-add-ons
+- published: 2026-09-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: poll 2 to 4 options of 1 to 25 characters, 200-character JSON cap;
+  comment prompt; one add-on per media; non-empty caption; feed photo,
+  carousel, Reel only, not Stories; write-once; POLL_CREATION_FAILURE and
+  PROMPT_CREATION_FAILURE
+
+## S30001
+- title: IG User media reference (Instagram Graph API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: caption add-on poll runs 3 days by default,
+  is_poll_duration_extended leaves it open; cover_url wins over thumb_offset
+  on Reels; thumb_offset default 0; story limits: no link, poll or location
+  sticker through the API
+
+## S30002
+- title: IG User stories reference (Instagram Graph API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/stories
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: only one caption is returned per story even when several exist;
+  stories last 24 hours
+
+## S30003
+- title: Understand three-minute YouTube Shorts
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/15424877
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Shorts up to 3 minutes; claimed Short over one minute blocked
+  globally, no channel penalty; Shorts Audio Library most songs 90 seconds in
+  a 3 minute Short, some 60 or 30; Audio Library tracks get no Content ID
+  claim
+
+## S30004
+- title: Music eligibility for YouTube Shorts
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/13486873
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Shorts longer than one minute with an active claim are blocked; up
+  to 90 seconds of library music in a 3 minute Short; selecting audio shows
+  the seconds covered
+
+## S30005
+- title: YouTube recommended upload encoding settings
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MP4, closed GOP of half the frame rate; channels stereo or stereo
+  plus 5.1; audio bitrates; BT.709 colour space standardisation and
+  conversions; SDR and HDR video bitrates
+
+## S30006
+- title: Videos: insert (YouTube Data API)
+- publisher: Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/videos/insert
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: omitted privacyStatus defaults to public; upload quota bucket 1
+  unit per call, 100 uploads a day and 100 a minute per project
+
+## S30007
+- title: Thumbnails: set (YouTube Data API)
+- publisher: Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/thumbnails/set
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: thumbnail 50 MiB (2 MiB for Movies category); JPEG, PNG; Shorts
+  thumbnail only after processing succeeds
+
+## S30008
+- title: Captions: insert (YouTube Data API)
+- publisher: Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/captions/insert
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: caption file 20 MiB, errors above 20 and 100 MiB; name up to 150
+  UTF-8 bytes; file needs timing
+
+## S30009
+- title: Upload a video (YouTube Data API guide)
+- publisher: Google for Developers
+- url: https://developers.google.com/youtube/v3/guides/uploading_a_video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: privacyStatus defaults to public; videos from unverified API
+  projects are not restricted to private; no audit needed for public or
+  unlisted uploads
+
+## S30010
+- title: Videos locked as private
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/7300965
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a video locked as private after an unverified API service upload
+  cannot be appealed and must be re-uploaded
+
+## S30011
+- title: Content Sharing Guidelines (Direct Post)
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-sharing-guidelines
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unaudited clients post SELF_ONLY, 5 users in 24 hours, private
+  accounts; about 15 posts a day per creator; tools only for own managed
+  accounts not acceptable
+
+## S30012
+- title: Content Posting API: direct post reference
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-reference-direct-post
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: privacy_level must match creator options; cover is a frame chosen
+  by video_cover_timestamp_ms, first frame by default; no cover or caption
+  file upload; unaudited client error
+
+## S30013
+- title: Content Posting API: get started
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-get-started
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: content posted by unaudited clients is restricted to private
+  viewing mode until an audit
+
+## S30014
+- title: Reels publishing (Video API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/video-api/guides/reels-publishing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Facebook Reels closed GOP of 2 to 5 seconds
+
+## S30015
+- title: Build a query (X API search)
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/search/integrate/build-a-query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recent search query 512 characters self-serve, 4,096 enterprise;
+  long posts matched on full text in search; reposts matched on own shortened
+  text; quote post matching differs from filtered stream
+
+## S30016
+- title: Search operators (X API)
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/search/integrate/operators
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: min_likes, min_replies, min_reposts take integers in recent and
+  full-archive search; min_faves and min_retweets rejected with 400;
+  is:retweet; lang:ar
+
+## S30017
+- title: Build a rule (X API filtered stream)
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/filtered-stream/integrate/build-a-rule
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: stream rules match only the first about 280 characters of a long
+  post; note_tweet returned but not used for matching; matches quote and
+  original content
+
+## S30018
+- title: X Activity API introduction
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/activity/introduction
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: trends.new event, keyword 4 to 150 characters whole-word match,
+  optional woeid, default Worldwide
+
+## S30019
+- title: X API pay-per-use pricing
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/getting-started/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: credit-based pay-per-use, no subscriptions; per-resource read and
+  per-request write prices; 3 million post reads a month cap; first purchase
+  credit and auto-recharge match; xAI credit rates; trends.new event price
+
+## S30020
+- title: Limited-time offer templates (WhatsApp)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/limited-time-offer-templates
+- published: 2026-12-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: MARKETING only, no footer; offer text 16 characters; body 600;
+  code 15; URL button text 25; image or video header; expiration_time_ms;
+  timer hidden on web and desktop
+
+## S30021
+- title: Time-to-live (WhatsApp templates)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/time-to-live
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default TTL 10 minutes authentication, 30 days others;
+  customisable ranges per category; cleared on reclassification
+
+## S30022
+- title: Per-user marketing template message limits
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits
+- published: 2026-06-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: wait at least 24 hours before resending after the limit; repeated
+  retries can block up to 24 hours with 131049
+
+## S30023
+- title: Template category guidelines
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/updates-to-pricing/new-template-guidelines
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: templates with unclear contents, such as only a variable or
+  Congratulations, are categorised MARKETING; mixed content is MARKETING
+
+## S30024
+- title: WhatsApp Cloud API error codes
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 131049 wait at least 24 hours; 131066 replaces it for quality or
+  price from March 2027; 131050 user stopped marketing
+

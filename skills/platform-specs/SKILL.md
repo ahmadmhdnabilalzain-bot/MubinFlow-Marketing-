@@ -71,7 +71,8 @@ Status and Channels. Do not assume them; test in the live tool.
 
 Organic formats
 - [Instagram](organic/instagram.md): read when sizing or writing a
-  feed post, carousel, Reel, Story or profile on Instagram.
+  feed post, carousel, Reel, Story or profile on Instagram, or adding
+  a caption poll or comment prompt.
 - [Facebook](organic/facebook.md): read when sizing or writing a
   Facebook feed post, Reel, Story, cover or event.
 - [TikTok](organic/tiktok.md): read when preparing TikTok video,
@@ -80,15 +81,18 @@ Organic formats
   post, document, video, article or company page.
 - [Hashtags and handles](organic/hashtags-and-handles.md): read when a
   hashtag, handle or caption carries Arabic or must work as search text.
-- [X](organic/x.md): read when preparing an X post, media or profile.
+- [X](organic/x.md): read when preparing an X post, media or profile,
+  or building a search query, stream rule, trend alert or API budget.
 - [YouTube](organic/youtube.md): read when preparing a YouTube video,
-  Short, thumbnail or channel art.
+  Short (claims, music, length), thumbnail, channel art, colour space,
+  audio layout or an upload by API.
 - [Snapchat](organic/snapchat.md): read when preparing a Snap,
   Spotlight clip or public profile.
 - [Pinterest and Threads](organic/pinterest-threads.md): read when
   preparing a Pin or a Threads post.
 - [WhatsApp](organic/whatsapp.md): read when preparing Status,
-  Channels updates or business message templates and media.
+  Channels updates, business message templates (limited-time offer,
+  category, time to live) and media, or a per-user marketing limit.
 - [Google Business Profile](organic/google-business-profile.md): read
   when preparing profile photos, video or posts for Google Maps.
 

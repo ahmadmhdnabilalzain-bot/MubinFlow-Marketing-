@@ -15,8 +15,9 @@ platform files; this file links to them and does not repeat them.
    example Instagram Reel or LinkedIn document post.
    Done when each destination is one line in a table.
 2. For each destination, read its ceiling in the organic or paid
-   ceilings file, in five dimensions: pixels, frame rate, bit rate,
-   length, sound. Done when no cell is empty. A cell with no
+   ceilings file, in six dimensions: pixels, frame rate, bit rate,
+   length, sound and, for video, the destination's GOP (keyframe
+   interval). Done when no cell is empty. A cell with no
    published ceiling takes the figure marked `[judgment]` there.
 3. For each dimension take the highest ceiling among the
    destinations. The master is the smallest output that meets it:
@@ -113,14 +114,17 @@ tags come from the ceilings files; sources are cited there.
   also fits a Snapchat web Story (5 to 60 seconds) [S53]; YouTube
   Shorts takes up to 3 minutes [S45], Instagram Reels 15 minutes
   [S38] and Facebook Reels 3 to 90 seconds [S41].
-- Instagram, TikTok, YouTube Shorts: the master, unchanged.
+- Instagram, TikTok, YouTube Shorts: the master, unchanged (GOP 2 s
+  closed; for a YouTube-first encode, half the frame rate).
 - Snapchat: the master; its listed 720 x 1280 is the floor, so the
   master is not larger than needed [S37][judgment].
 - Over 60 seconds: cut a trimmed version for Snapchat web [S53].
 
 ### 3. Landscape video: YouTube and LinkedIn
 - Master: 1920 x 1080, 16:9, H.264 MP4, recorded frame rate, 8 Mbps
-  at 30 fps, AAC-LC stereo 48 kHz [S44][S82].
+  at 30 fps, AAC-LC stereo 48 kHz [S44][S82]. GOP: YouTube closed at half the
+  frame rate (15 at 30 fps) [S30005]; LinkedIn closed 2 s
+  [judgment], no figure published for uploads [unverified].
 - YouTube file: the master. Use 3840 x 2160 only when the client's
   brief asks for 4K in writing and the source was shot in 4K [S75].
 - LinkedIn file: the master; its limits sit above this [S82].
@@ -137,8 +141,9 @@ tags come from the ceilings files; sources are cited there.
   row 2; for a still, a 1080 x 1920 JPEG [S79][S53].
 - Keep text out of the top 14%, bottom 35% and sides 6% [judgment];
   see the Meta ads file for the source of those margins.
-- Facebook file: 30 fps, AAC stereo [S79]. Instagram and Snapchat
-  files: the master.
+- Facebook file: 30 fps, AAC stereo [S79]; closed GOP 2 s, inside
+  the 2 to 5 s range [S30014]. Instagram file: the master, closed GOP
+  2 s. Snapchat file: the master, closed GOP 2 s [judgment].
 
 ## When the rule is wrong
 - The client buys a TV or cinema use of the piece: the ceiling is
