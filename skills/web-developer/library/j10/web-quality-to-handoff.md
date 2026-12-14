@@ -1,0 +1,43 @@
+# Web quality depth, brief to hand-in
+
+Verified: 2026-12-14
+
+**Trigger**: a site is nearly built and needs hardening, caching, a
+screen-reader pass and a clean secrets handover before launch, or an
+audit asks for them. Files for each step are in [index](index.md).
+
+## Steps
+
+1. Inventory: list the host, CDN, scripts from other hosts, forms,
+   logins, keys and environments. Output: one table.
+2. Secrets: apply [environments and secrets](secrets-and-config.md);
+   list each key with owner, scope and rotation date.
+3. Headers: build the policy in [CSP and hardening](csp-and-hardening.md);
+   run `scripts/csp-check.mjs`; send it report-only.
+4. Caching: write the route table in [edge caching](edge-caching.md);
+   check headers with `curl -sI`.
+5. Assistive technology: run the script in [screen-reader
+   tests](screen-reader-tests.md) on each template.
+6. Triage the report-only week; enforce the policy.
+7. If an award entry is wanted, do the jury pass in
+   [award jury model](award-jury-model.md).
+8. Write the Engineering note and hand over.
+
+## Quality gate
+
+- `csp-check.mjs` passes; enforced after one week of reports.
+- Cache table matches live headers; no cart or login page cached.
+- Screen-reader record exists per template; faults fixed or listed.
+- No secret in code, bundle, image or ticket; rotation dates set.
+- The note below is filled.
+
+## Engineering note
+
+Host and CDN; policy value and what it does not cover; cache table;
+readers tested and not tested; keys and owners; what the host would
+not allow; next review date.
+
+## Misfit
+
+Do not run it for a one-page brochure on a builder that cannot set
+headers: do steps 1, 2 and 5 only and say why the others are skipped.
