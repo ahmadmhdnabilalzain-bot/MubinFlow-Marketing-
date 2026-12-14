@@ -161,3 +161,14 @@ posts. Returns when daily counts and the accounts count are back.
    and no regime change (Ramadan, Eid, school break, a sale) sits
    between them.
 4. The set has the minimum count. If not, report "not enough to say".
+
+## Choosing
+
+- Ratio of 7-day to 28-day mean: fits a first screen of many terms;
+  does not fit a tiny base ([noise](noise-and-tiny-base.md)).
+- Control-chart limits (z, EWMA, CUSUM): fit a series with 4 weeks of
+  history; do not fit a new term. Near alternative: a count of
+  independent sources.
+- Same-weeks-last-year: fits a season; does not fit a first-time event.
+- Source triangulation: fits any claim that will move money; slower,
+  so skip it for a free test.
