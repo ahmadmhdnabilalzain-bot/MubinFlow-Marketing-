@@ -989,3 +989,95 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
   licensees must block non-compliant VoIP; TDRA may grant exemptions;
   allowed list names Microsoft Teams, Zoom, Google Meet (meeting only),
   Webex, Slack, BOTIM and others and does not name WhatsApp
+
+## S31000
+- title: Guidelines for the National Currency Symbol "UAE Dirham", version 1.0
+- publisher: Central Bank of the UAE
+- url: https://www.centralbank.ae/media/e4ebcgtb/the_guidelines_for_the_national_currency_symbol_uae_dirham_english.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: left of numeral; height, baseline, weight; 12 px and 5 pt minimum;
+  clear space one third of height; black or white; no gradients; never with
+  AED; not a logo; receipts, cheques, price tags, keyboard 6 key; EPS, PNG,
+  SVG
+
+## S31002
+- title: UnicodeData.txt and Currency Symbols code chart (U+20A0 to U+20CF)
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 20C3 UAE DIRHAM SIGN, category Sc, bidi class ET; chart
+  https://www.unicode.org/charts/PDF/U20A0.pdf lists 20C3
+
+## S31003
+- title: UAX #9 Unicode Bidirectional Algorithm, revision 52
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr9/
+- published: 2026-09-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: rule W5: ET next to EN becomes EN; AN ET EN gives AN EN EN; ET
+  left over becomes neutral in W6
+
+## S31004
+- title: Unicode 18.0.0
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/versions/Unicode18.0.0/
+- published: 2026-09-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: Version 18.0.0 dated 16 September 2026 (page still carries a
+  draft-status banner)
+
+## S31009
+- title: Contact number pattern
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/docs/patterns/contact-number
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: separate country code; default by location; display with country
+  code and a space; second space after prefix; verify mobile
+
+## S31010
+- title: Date pattern
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/docs/patterns/date
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: day month year; 28/09/2023 and 28th Sep, 2023; ISO 8601 YYYY-MM-DD
+  hh:mm:ss TZ for logs, proof, printed page footer, OCR
+
+## S31011
+- title: Content guidelines
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/guidelines/content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 11 November 2026; 9am to 5:30pm; AED 1,500; British spelling;
+  numerals; Arabic written not translated
+
+## S31014
+- title: UAE dirham sign (U+20C3): copy, web font and React
+- publisher: dirham.js.org (third party)
+- url: https://dirham.js.org/
+- published: 2026-10
+- retrieved: 2026-12-14
+- tier: X
+- supports: UTF-8 E2 83 83, decimal 8387; Apple, Noto, Roboto lacked glyph as
+  of 5 October 2026; unicode-range web font method
+
+## S31008
+- title: Currency symbol pattern
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/docs/patterns/currency-symbol
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: symbol left of value, same height, baseline, weight; black or
+  white; not a logo; not on splash screens

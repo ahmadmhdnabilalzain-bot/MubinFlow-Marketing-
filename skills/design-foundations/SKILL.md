@@ -113,6 +113,9 @@ properties. Errors exit 1.
   read when styling the details of components.
 - [Colour roles and focus](interface/colour-roles-dark-focus.md): read
   when naming colours, adding dark mode or fixing focus.
+- [UAE Design System](interface/uae-design-system.md): read when the
+  client is a federal entity or names the UAE Design System: fonts,
+  scales, tokens, breakpoints, grid, assessment.
 - [Heuristics](experience/heuristics.md): read when reviewing a page
   or explaining a choice to a client.
 - [Architecture and flows](experience/architecture-and-flows.md): read
