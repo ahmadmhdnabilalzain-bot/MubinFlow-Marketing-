@@ -32,3 +32,10 @@ shows the price that applies.
 
 Pitfalls: a cached page shows an old price; a first-month price is not
 the rate; a free allowance is not a rate.
+
+## Choosing
+Read the vendor page first; use the estimate endpoint when the account
+key can read it (it governs). A page that renders only in a browser:
+`node tools/render-text.mjs <url> --wait 4000`. Trap: a sale banner
+or first-month price is not the rate. Decision: a page that shows no
+price (Higgsfield docs, read 2026-12-14) leaves the last reading.

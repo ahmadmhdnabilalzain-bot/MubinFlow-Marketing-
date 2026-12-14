@@ -132,6 +132,12 @@ size, never 4K without a written brief (4dc).
 - Per product and request in the Maps Platform list, with a free
   monthly allowance, 2026-12-10 [S10]. No Google product is in the
   default package mix.
+- 2026-12-14 [S10], read in a browser render (`tools/render-text.mjs`);
+  USD per 1,000 calls in the first volume band, free monthly calls
+  first: Dynamic Maps 10,000 free, 7.00; Static Maps 10,000 free, 2.00;
+  Place Details Essentials 10,000 free, 5.00; Place Details Pro 5,000
+  free, 17.00; Nearby Search Pro 5,000 free, 32.00. Lower bands fall
+  with volume. Still not in the default mix, so no sheet line uses it.
 
 ## Scheduling API (posting a client's content)
 - Per connected social account a month, read 2026-12-14 [S23] (bands
@@ -171,6 +177,13 @@ Manager (Managing Director when it is above 10% of the total)
 - Reading kept against re-read: keep the last reading dated and
   marked `[unverified]` when the page cannot be read, never an empty
   guess. Over 30 days, treat as unreadable.
+## Higgsfield tiers: attempts, 2026-12-14
+The Seedance 2.5 tier rates and the 2-credit GPT Image figure were tried
+again through a browser render of the pricing page and the model docs
+(the page shows a sale banner and no per-second tiers; the docs show
+parameters, not prices). The estimate endpoint needs the account key.
+The 2026-12-10 readings stand, tagged `[unverified]`.
+
 ## Readings of 2026-12-14
 Page text saved as plain text; SHA-256 of that text; read by the Costing
 Analyst role; expiry 2027-01-13. Higgsfield estimate endpoint: not read
@@ -194,8 +207,8 @@ address ai.google.dev/gemini-api/docs/pricing, not the S5 address.
   9596adf13e51b22b0244af189edb4b443dc27ac23db539aa21e8678af4e1bf50
 - Scheduling API [S23] docs.zernio.com/pricing
   bf4b9c0ffaf4e8ae765ff18149be233fc6ed29087e59f0a51c94a36968205ba9
-- Not read today: Google Maps price list [S10] (the page loaded but
-  its prices are drawn by script and are not in the text; no Google
-  product is in the default mix) and the Central Bank dirham page [S7]
-  (the request was refused, HTTP 403). Both keep their last reading; see
+- Read today by browser render: Google Maps price list [S10]
+  (sha256 0d38a0cd13cb1a2e6ce9053b6e7e28901a0dc562d3ac7466aca4526b78e95f15)
+- Not read today: the Central Bank dirham page [S7] (the request was
+  refused, HTTP 403); it keeps its last reading, see
   [currency](currency-and-rounding.md).
