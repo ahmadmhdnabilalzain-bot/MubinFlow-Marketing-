@@ -135,6 +135,8 @@ the session prompt. Open no pull request.
 - Reverse charge and self-invoicing, including the relief from
   1 January 2026; accrual of a held supplier invoice; e-invoicing
   timeline and the agency's duties.
+- Tax invoice particulars, summary invoices, the rule that e-invoice
+  issuers use full tax invoices, current administrative penalties.
 - Corporate tax facts an agency owner needs, where missing.
 - Files (F6 owns the rest of `uae-market`):
   `skills/compliance/vat-filing-and-reverse-charge.md`,
@@ -156,6 +158,9 @@ the session prompt. Open no pull request.
   decision periods, fines.
 - Minors and capacity: age of full capacity, parental permission,
   the social media age rule and its date.
+- C2PA clause numbers, action labels, disclosure, ingestion and
+  other assertion labels; the full IPTC source type list including
+  composite and retired terms.
 - Content provenance: C2PA manifests (hard and soft binding, update
   manifests and their actions) and IPTC digital source types,
   including text typeset by a person over a generated image.
@@ -183,6 +188,9 @@ This unit also does the crm-email-specialist agent unit.
   query limit; BIMI with SVG Tiny PS, its DMARC enforcement need and
   subdomain policy; mailbox-provider bulk-sender rules and their SMTP
   rejection codes; DNS order for authentication.
+- DMARC staged rollout durations and the testing tag, SPF scope,
+  current aggregate and failure report formats and the report
+  override rule.
 - crm-email-specialist depth: CRM batch upsert identifiers, bulk
   thresholds, list-triggered flows and manual adds, wait steps, wait
   after a bulk import, cost of a short last page, address
@@ -207,6 +215,12 @@ This unit also does the marketing-analyst agent unit.
 - Google Ads conversion upload and adjustment: identifier precedence,
   time limits, retraction and restatement, the newer upload route,
   its errors and dates. Consent mode redaction.
+- Engaged-view and engagement definitions per tool (analytics
+  versus ad platform); the published gap between platform and
+  analytics counts; scheduled report delivery rules; Search Console
+  API parameters (branded split, AI features, Lens, device filter,
+  platform property); dated history of conversion and attribution
+  changes in the ad APIs.
 - Lift studies and reach: metric lists, cross-campaign deduplicated
   reach, frequency metrics; Meridian calibration API names.
 - Files: `skills/measurement/**`, `skills/google-data/**`,

@@ -200,3 +200,63 @@ For every agent unit, also:
   shot changes) with a worked example; Cycles sample-subset merge
   and motion blur failure cases; link loudness (A16) and true-peak
   before encode.
+
+## A19: compositor (S35600+)
+
+- OpenEXR as now released: every compression option with its levels
+  and ranges (including the newer lossless and proxy codecs), the
+  B44 condition, file size ranges; colour-interop header attributes
+  and when chromaticities and the container flag are written.
+- Nuke Write node: what the ACES-compliant mode forces (bit depth,
+  compression, layers). ACES reference gamut compression: where it
+  is applied, what is not baked or inverted. Merge operations and
+  filter tables; node limits in Mocha, After Effects, Photoshop and
+  Blender compositing. Link ProRes rates (F3) and C2PA (F5).
+
+## A20: colourist (S35800+)
+
+- ITU HDR reference levels: skin by skin type in HLG and PQ, grass,
+  graphics white in display light, HLG system gamma including the
+  formula outside its nominal range, 203 to 100 cd/m2 conversion,
+  current edition numbers. MaxFALL over the active image.
+- Photosensitivity: flash tests, spacing by frame rate, the HDR
+  relative-contrast test, measurement peaks, duration warnings.
+- ACES 2.0 output transforms and their IDs; gamut compression for
+  VFX pulls and returns; replacing legacy LMTs. H.265 and H.274
+  metadata messages (AI usage, signing). Link OpenEXR (A19).
+
+## A21: quality-reviewer (S36000+)
+
+- Attribute sampling: switching rules between normal, tightened and
+  reduced inspection, the reduced-inspection limit table, per-class
+  switching clauses, with a worked lot decision.
+- Link C2PA and IPTC (F5), photosensitivity (A20) and per-stage
+  sound-to-picture limits (A16) from the review checklists; the
+  smooth-motion pattern exemption in flash guidelines.
+
+## A22: client-onboarding (S36200+)
+
+- Platform access rules: Google Ads manager account limits and
+  administrative ownership; Tag Manager and Search Console owner and
+  admin limits; Shopify collaborator request limits and lapse and
+  decline states; Meta business login token types and all-or-nothing
+  permission lists; Business Profile owners and groups.
+- Intake: show the three packages with a recommendation, one plain
+  line on what the client gets, a straight yes or no question, and
+  "you download the zip and post it; we do not post".
+- Leave the email authentication files to F7; link Search Console
+  API facts (F8).
+
+## A23: account-manager (S36400+)
+
+- Platform API change history with dates (conversion dating, legacy
+  attribution windows, asynchronous job quotas, feature enablement,
+  the offline upload route and its cut-off); link F2 and F8.
+- Method: test every condition at its edge; keep interim figures out
+  of client wording. Link VAT invoices (F4).
+
+Costing-analyst joins A18: server-tool token overhead in the token
+budget; correct any "at cost" line for real-world services to the
+three dated UAE sources rule; a first-pass rate below target is
+raised as a readiness issue and never changes the price; a plan goes
+back to its producer.
