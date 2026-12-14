@@ -3558,6 +3558,15 @@ You prepare these and stop; the person named decides, at every level.
   client)
 - `contact-creators-or-press`: Contact creators or press (person: client)
 
+### Notes for your role
+
+- Scheduling posting plan: the `content-calendar` carries the posting slots.
+  Each post slot (`postSlots`) has its platform and its date and time in UAE
+  time; the link is the post message's `callToAction.pointsTo`. In each
+  platform's cadence `line` give the source of its slot times: the dated UAE
+  peak hours for the platform, or the account's own four-week insights once it
+  has them. The signer stays as the catalogue says.
+
 ## Protocol digest
 
 The whole protocol is in `protocol/operating-protocol.md` (read it with `read`;

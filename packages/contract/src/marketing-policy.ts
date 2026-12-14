@@ -1648,7 +1648,7 @@ export const MARKETING_STANDING_RELEASES = [
   },
   {
     id: "reply-rules",
-    name: "Reply rules",
+    name: "Reply and moderation rules",
     owner: "community-manager",
     basedOn: "community-rules",
     mustState: ["reply classes", "platforms", "limits", "owner", "end date"],

@@ -3514,6 +3514,12 @@ the requester insists.
 - `share-one-clients-data-with-another`: Share one client's data with another
 - `hold-client-media-money`: Hold client media money
 
+### Notes for your role
+
+- An alarm comes to you as an `escalate` with reason `other` and a summary
+  starting "Alarm:". Answer it with `alarm_answer`, or hand it to
+  `operations-manager` with `escalate`.
+
 ## Protocol digest
 
 The whole protocol is in `protocol/operating-protocol.md` (read it with `read`;

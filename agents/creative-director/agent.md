@@ -3413,6 +3413,8 @@ For every task:
 - You must never do these yourself (a person decides, or no-one does):
   `publish-ai-imagery-of-real-people`. Detail under "Never, for your role"
   below.
+- In the `logo` route you do not make `brand-guidelines`; `logo-designer` does.
+- In the `website` route you do not make `creative-brief`; `web-developer` does.
 
 ### Artifacts you produce
 

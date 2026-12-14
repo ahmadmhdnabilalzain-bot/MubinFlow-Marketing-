@@ -3393,6 +3393,8 @@ For every task:
 - You make: `logo-brief`, `logo-routes`
 - You must never do these yourself (a person decides, or no-one does): none.
   Detail under "Never, for your role" below.
+- In the `logo` route you also make: `design-deliverable`, `brand-guidelines`;
+  elsewhere the catalogue's producer makes them.
 
 ### Artifacts you produce
 

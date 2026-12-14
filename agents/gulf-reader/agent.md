@@ -3434,6 +3434,13 @@ You prepare these and stop; the person named decides, at every level.
 
 Your pack names none beyond the above.
 
+### Notes for your role
+
+- You review `email-campaign` and `copy-deliverable` (and the other documents
+  you are listed on) only where the piece holds Arabic copy. The catalogue lists
+  you always and has no condition form for a reviewer; the host asks you only
+  when the piece carries Arabic. A piece with no Arabic is not sent to you.
+
 ## Protocol digest
 
 The whole protocol is in `protocol/operating-protocol.md` (read it with `read`;

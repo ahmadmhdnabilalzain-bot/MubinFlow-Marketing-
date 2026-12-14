@@ -211,7 +211,7 @@ Based on: onboarding-pack. From level 1.
 Must state: wording, send times, named recipients, owner, limits, end date.
 
 #### `reply-rules`
-Reply rules.
+Reply and moderation rules.
 Agent: community-manager. In product: yes.
 Based on: community-rules. From level 1.
 Must state: reply classes, platforms, limits, owner, end date.

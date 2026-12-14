@@ -1,27 +1,14 @@
 // The "Your role" section of an agent file, written from the org data.
-import { WIDTH } from './build-yaml.mjs';
+import { wrap } from './build-wrap.mjs';
+import { routeLines, noteLines } from './build-notes.mjs';
 
+export { wrap };
 const code = (id) => `\`${id}\``;
 const codes = (ids) => ids.map(code).join(', ');
 // The host's `operator` release queue is seated by the managing director.
 const SEAT = 'managing director';
 const queueName = (p) => (p === 'operator' ? SEAT : p);
 const LEVEL = { alone: 'alone', standing: 'standing', person: 'person' };
-
-// Wraps text at WIDTH; `first` starts line one, `rest` the others.
-export function wrap(text, first, rest = ' '.repeat(first.length)) {
-  const lines = [];
-  let cur = first;
-  for (const word of text.split(' ')) {
-    const blank = cur.trim() === '' || cur.endsWith('- ');
-    if (!blank && cur.length + 1 + word.length > WIDTH) {
-      lines.push(cur);
-      cur = rest + word;
-    } else cur += (blank ? '' : ' ') + word;
-  }
-  lines.push(cur);
-  return lines;
-}
 
 const bullet = (text, depth = 0) => wrap(text, `${'  '.repeat(depth)}- `);
 const list = (ids = []) => (ids.length ? codes(ids) : 'none');
@@ -271,6 +258,7 @@ function summaryLines(id, data) {
   lines.push(...wrap('You must never do these yourself (a person decides,'
     + ` or no-one does): ${list(mine.map((n) => n.id))}. Detail under`
     + ' "Never, for your role" below.', '- '));
+  lines.push(...routeLines(id, data.routes, arts));
   return lines;
 }
 
@@ -378,5 +366,5 @@ export function roleLines(id, data) {
     ...toolSection(id, data.callers ?? []),
     ...actionSection(id, classes, shared), '',
     ...standingSection(id, classes, standing), '',
-    ...neverSection(id, never)];
+    ...neverSection(id, never), ...noteLines(id, data.notes)];
 }

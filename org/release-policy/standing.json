@@ -46,7 +46,7 @@
     },
     {
       "id": "reply-rules",
-      "name": "Reply rules",
+      "name": "Reply and moderation rules",
       "owner": "community-manager",
       "basedOn": "community-rules",
       "mustState": [

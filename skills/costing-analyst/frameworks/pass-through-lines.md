@@ -1,10 +1,14 @@
 # Lines kept apart
 
+Ad spend is not here: it is the client's own money, paid on the
+client's own card, and never on the agency's quotation or invoice
+(LEDGER 4gr). A quotation may state the client's planned ad budget as
+information, outside every total.
+
 Use for what is listed beside the sheet total, at what it costs the
 agency, never multiplied by five (owner, LEDGER 4ch).
 
-## The four
-- The client's ad spend, paid by the client direct to the platform.
+## The three
 - Permits and licences from authorities (a filming permit, a media
   permit) and other government fees: the issuer's published figure.
 - Third-party licences: music, stock, fonts, creator rights: the
@@ -57,14 +61,14 @@ Printing 50 flyers (invented): three dated quotes, AED 900, 1,100 and
   printer's quote": it takes three dated sources.
 
 ## When the standard move is wrong
-Ad spend in the package fee (a managed-spend retainer): still listed
-apart; the fee is not on the sheet.
+Ad spend in the package fee (a managed-spend retainer): refused. The
+client pays the platform direct (4gr); the fee holds none of it.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
 
 ## Choosing
-- Apart, never x 5: ad spend, permits (issuer's figure), third-party
+- Apart, never x 5: permits (issuer's figure), third-party
   licences (rights holder's quote), printing (three dated sources).
   On the sheet at x 5: the agency's own API work. On the field-work
   card: shoots and real-world services (shooter's price + 20%).

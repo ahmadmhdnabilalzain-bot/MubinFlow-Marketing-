@@ -63,8 +63,8 @@ Worked fit: see [the bakehouse example](
 ../examples/fit-to-budget-bakehouse.md).
 
 ## Apart lines and a budget "all in"
-- A licence, permit, fee or ad spend the client names is listed
-  apart at cost and is outside the agency price. The client is
+- A licence, permit or fee the client names is listed apart at cost
+  and is outside the agency price; ad spend is the client's own. The client is
   told now whether the budget covers it: if the client says "all in"
   and the licence is not in the quote, ask the client to confirm
   whether the budget is the agency price only or the whole bill.

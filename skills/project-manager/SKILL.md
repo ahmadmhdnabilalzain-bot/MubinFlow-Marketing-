@@ -245,5 +245,5 @@ Route by the client's words first:
 Right first time (protocol 17): do not schedule a paid call until the
 signed plan confirms the brief, colours, words, sizes and rights of the
 asset. A second paid attempt of an item is planned only with its cause
-and its fix named; watch the first-shot rate and the waste the operator
-sees, and raise a falling rate to the operations manager.
+and its fix named; watch the first-shot rate and the waste, and raise
+a falling rate to the operations manager.

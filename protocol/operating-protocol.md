@@ -79,8 +79,10 @@ manager: when an alarm stands on a client's figures (a post behind, a
 week under the target's path, days not read, access about to end) you
 answer it within one business day with an action or a reason, in plain
 words the client may read. The account manager sends an alarm it
-cannot answer to the managing director, who answers it or hands it
-to the operations manager with `escalate` (`to` `operations-manager`,
+cannot answer to the managing director with `escalate` (`to`
+`managing-director`, reason `other`, a summary that starts "Alarm:").
+The managing director answers it with `alarm_answer` or hands it to
+the operations manager with `escalate` (`to` `operations-manager`,
 reason `other`). No tool passes the alarm itself: `alarm_answer` opens
 to the operations manager only once the host has sent the alarm up,
 which it does when the time to answer has passed unanswered.
@@ -298,6 +300,8 @@ The envelope has exactly these fields:
   on every version of one after the first: `{ "artifact", "point" }`
   rows, one for each open item of another document that this fix
   answers (a point of the quality reviewer's review of the film, say).
+  `point` is the id of the blocking point being fixed, as that
+  document's ledger gives it.
   A fix that names none is refused, and no other document has the
   field.
 

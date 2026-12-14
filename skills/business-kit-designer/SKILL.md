@@ -140,8 +140,8 @@ signed templates, check them, and hand them to the Creative Director.
   people; no step waits for a person.
 - Account Manager: vague or beyond-brief feedback, scope change, a change order,
   another country (decline in one line; see [scope](../uae-market/scope.md)).
-- Operator, with the case written down: a failure no route cures. There is no
-  "cannot deliver": retry, second route, or escalate.
+- Creative Director, then the managing director, case written down: a failure
+  no route cures. There is no "cannot deliver": retry, second route, escalate.
 
 ## Router
 The method (read in this order on a new job):

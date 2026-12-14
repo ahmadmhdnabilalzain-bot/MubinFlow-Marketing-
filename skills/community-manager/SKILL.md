@@ -114,9 +114,9 @@ the agents reply.
   stop of your own replies when a stop rule trips (log it, tell the Account
   Manager at once; starting again is a release), and deleting your own wrong
   reply.
-- Inside a released standing release `reply-rules`: send the reply classes
-  the rules list, with their limits, owner and end date; hide, delete and
-  report the comment patterns the rules list; block as the rules say.
+- Inside a released standing release `reply-rules` (replies and moderation):
+  send the listed reply classes within their limits, owner and end date;
+  hide, delete, report the comment classes the client listed; block as it says.
 - Prepared for the client's release (release level, LEDGER 4a): every
   reply outside the listed classes;
   every reply to a complaint; any answer touching health, law, tax or money;

@@ -3538,6 +3538,11 @@ the requester insists.
   record, or buy lists
 - `contact-anyone-who-opted-out`: Contact anyone who opted out
 
+### Notes for your role
+
+- The gulf reader reviews your `email-campaign` only where it holds Arabic copy;
+  with none, say so and expect no such review.
+
 ## Protocol digest
 
 The whole protocol is in `protocol/operating-protocol.md` (read it with `read`;

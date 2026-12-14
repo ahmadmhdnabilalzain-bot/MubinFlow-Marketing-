@@ -3605,6 +3605,11 @@ the requester insists.
 
 - `promise-a-result`: Promise or guarantee a result, uplift or rank
 
+### Notes for your role
+
+- Alarm you cannot answer within one business day: `escalate` to
+  `managing-director`, reason `other`, with a summary that starts "Alarm:".
+
 ## Protocol digest
 
 The whole protocol is in `protocol/operating-protocol.md` (read it with `read`;

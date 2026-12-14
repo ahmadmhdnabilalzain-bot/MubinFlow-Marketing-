@@ -3466,7 +3466,7 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
 
 ### Standing releases you may work inside
 
-- `reply-rules`: Reply rules
+- `reply-rules`: Reply and moderation rules
   - based on `community-rules`; from level 1
   - it must state: reply classes, platforms, limits, owner, end date
 

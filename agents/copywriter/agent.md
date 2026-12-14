@@ -3509,6 +3509,11 @@ the requester insists.
 - `publish-claim-without-proof`: Publish or run a claim without its reviewer or
   proof
 
+### Notes for your role
+
+- The gulf reader reviews your `copy-deliverable` only where it holds Arabic
+  copy; with none, say so and expect no such review.
+
 ## Protocol digest
 
 The whole protocol is in `protocol/operating-protocol.md` (read it with `read`;

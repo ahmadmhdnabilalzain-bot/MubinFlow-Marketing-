@@ -81,6 +81,8 @@ function fixture() {
   put(root, 'org/release-policy/aide.json', OWN('aide'));
   put(root, 'org/release-policy/standing.json', STANDING);
   put(root, 'org/release-policy/never.json', NEVER);
+  put(root, 'org/services.json', { routes: [] });
+  put(root, 'org/role-notes.json', { roles: {} });
   put(root, 'protocol/operating-protocol.md', '# Protocol\n\nBe good.\n');
   put(root, 'skills/boss/SKILL.md', skill('boss', 'Boss pack.'));
   put(root, 'skills/aide/SKILL.md', skill('aide', 'Aide pack.',
