@@ -432,3 +432,47 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: H.265 (HEVC) is a published standard codec
+
+## S7611
+- title: OpenImageIO documentation: oiiotool
+- publisher: Larry Gritz and contributors
+- url: https://openimageio.readthedocs.io/en/latest/oiiotool.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: oiiotool: --info, --printstats, --diff with --fail and --warn,
+  --pdiff, --colorconvert, --resize, --text
+
+## S7613
+- title: pyloudnorm 0.2.0 package metadata and docstrings
+- publisher: Christian Steinmetz
+- url: https://pypi.org/project/pyloudnorm/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: implements ITU-R BS.1770-4 integrated loudness in Python;
+  Meter(rate, filter_class, block_size, overlap) and normalize.loudness; read
+  from the installed package
+
+## S7614
+- title: librosa 1.0.1 docstrings: effects.split, beat.beat_track,
+  onset.onset_detect
+- publisher: librosa developers
+- url: https://librosa.org/doc/latest/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: defaults of split (top_db 60, frame 2048, hop 512), beat_track (sr
+  22050, start_bpm 120) and onset_detect; read from the installed package
+  because the web page was not reachable
+
+## S7615
+- title: ITU-R BS.1770-5 Algorithms to measure audio programme loudness and
+  true-peak audio level
+- publisher: ITU
+- url: https://www.itu.int/rec/R-REC-BS.1770
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BS.1770-5 (11/2023) is in force; BS.1770-4 (10/2015) is the previous
+  version that pyloudnorm implements

@@ -114,9 +114,8 @@ sensitive sequence, Arabic and culture are checked by the reader panel
 Playbooks:
 
 - [Film brief](playbooks/write-a-film-brief.md): read to write a brief.
-- [Take in the assets](playbooks/take-in-the-assets.md): read on arrival.
-- [Hand-off from generation](playbooks/take-in-from-generation.md): read
-  with the intake.
+- [Take in the assets](playbooks/take-in-the-assets.md) on arrival, with
+  [hand-off from generation](playbooks/take-in-from-generation.md).
 - [Choose takes](playbooks/choose-takes.md): several attempts.
 - [Build the rough cut](playbooks/build-the-rough-cut.md): read to cut.
 - [Fine cut and lock](playbooks/fine-cut-and-lock.md): read to trim, lock.
@@ -168,9 +167,8 @@ Playbooks:
 - [Clean frames, shot request](playbooks/clean-frames-and-shot-request.md):
   read when clips give too few frames.
 - [Fix a live film](playbooks/fix-a-live-film.md): a released film's fault.
-- [Sacred script in frame](playbooks/sacred-script-in-frame.md): lettering
-  that may be a verse or a holy name.
-- [Cut a recitation](playbooks/cut-a-recitation.md): a poem or long text.
+- [Sacred script in frame](playbooks/sacred-script-in-frame.md) (a verse or
+  holy name in lettering), [cut a recitation](playbooks/cut-a-recitation.md).
 - [Split a two-language brief](playbooks/split-a-two-language-brief.md):
   read when two briefs disagree.
 - [Batch from a template](playbooks/batch-from-a-template.md): many files.
@@ -248,3 +246,5 @@ screens: [out-of-home](../out-of-home/SKILL.md) loops-and-motion
 and film-delivery-playbook. Load [taste](../taste/SKILL.md) when making
 or checking work.
 - Cities, environments: [playbook](../blender/playbook-city-and-environment.md)
+- [Open tools depth](library/h9/index.md): OTIO, shot detection, scripted
+  and open editors, ffprobe reports; for "EDL", "XML", "round trip".

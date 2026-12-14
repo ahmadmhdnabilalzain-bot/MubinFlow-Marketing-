@@ -95,9 +95,10 @@ the best-practitioner bar of LEDGER 4gt.
   scripts/safe-names.mjs.
 - T23 Handing over to another editor: HELD. playbooks/hand-over-to-a-person.md.
 - T24 Batch and templated edits: HELD. playbooks/batch-from-a-template.md.
-- T25 Interchange: EDL, XML, AAF, OTIO: THIN.
-  video-editing/conform-and-interchange.md (89 lines), film-editor/tools.md; no
-  per-format field reference or round-trip loss table.
+- T25 Interchange: EDL, XML, AAF, OTIO: HELD.
+  film-editor/library/h9/interchange-reference.md (field table, measured
+  round-trip losses), otio-scripting.md, scripts/otio-check.mjs;
+  video-editing/conform-and-interchange.md. AAF and FCPXML not run.
 - T26 Proxies and media management: HELD. video-editing/media-management.md,
   blender/vse-proxies-sync-framerates.md.
 - T27 Bins, labels, metadata, selects logging: THIN.
@@ -179,11 +180,14 @@ the best-practitioner bar of LEDGER 4gt.
 - T56 FFmpeg for cut, concat, filters: THIN.
   motion-design/tool-ffmpeg-assembly.md (270 lines) is one file; no FFmpeg pack
   (LEDGER 4gs).
-- T57 Scripted editing (MoviePy, MLT, melt): MISSING. No file; only tools named
-  in passing.
-- T58 Open desktop editors (Kdenlive, Shotcut, Olive): MISSING. No file.
-- T59 Scene and shot detection, auto-assembly: MISSING. No file (PySceneDetect
-  or FFmpeg select).
+- T57 Scripted editing (MoviePy, MLT, melt): HELD.
+  film-editor/library/h9/scripted-editing.md, playbook-scripted-cutdown.md.
+- T58 Open desktop editors (Kdenlive, Shotcut, Olive): HELD.
+  film-editor/library/h9/open-desktop-editors.md (manual-level; no editor
+  window was run).
+- T59 Scene and shot detection, auto-assembly: HELD.
+  film-editor/library/h9/scene-and-shot-detection.md, playbook-auto-assembly.md,
+  ffprobe-reports.md.
 **Delivery**
 
 - T60 Export codecs: H.264, HEVC, ProRes, AV1: HELD.
