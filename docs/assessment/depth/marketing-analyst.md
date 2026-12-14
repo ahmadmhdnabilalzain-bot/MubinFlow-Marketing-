@@ -113,32 +113,32 @@ deepened. Examples, checklists and templates are not scored.
 - 3 library/l7/python-recipes.md
 - 2 library/l7/report-data-protection.md
   lacks traps,dated src,depth
-- 1 playbooks/anomaly-alerts.md
-  lacks Choosing,dated src
+- 2 playbooks/anomaly-alerts.md
+  left: no warehouse anomaly-model page read
 - 2 playbooks/attribution-incrementality.md
   left: no platform lift page read, no mix-model page read
 - 2 playbooks/dashboard-build.md
   left: other BI tools unread
-- 1 playbooks/data-collection.md
-  lacks Choosing,traps,rules
+- 2 playbooks/data-collection.md
+  left: peg page blocked, other warehouse engines unread
 - 2 playbooks/deep-dive.md
   left: no cohort or LTV method page read
 - 1 playbooks/effectiveness-case.md
   lacks Choosing,traps,rules
 - 1 playbooks/experiment-analysis.md
   lacks Choosing,traps,dated src
-- 1 playbooks/forecast-and-pacing.md
-  lacks Choosing,dated src,rules
+- 2 playbooks/forecast-and-pacing.md
+  left: other platform budget rules unread
 - 1 playbooks/measurement-method.md
   lacks Choosing,dated src,rules
 - 1 playbooks/measurement-plan.md
   lacks Choosing,traps,dated src
 - 2 playbooks/monthly-client-report.md
   left: Arabic report reading studies unread
-- 0 playbooks/monthly-learning-log.md
-  lacks Choosing,traps,dated src,rules
-- 1 playbooks/report-automation.md
-  lacks Choosing,dated src,rules
+- 2 playbooks/monthly-learning-log.md
+  left: no knowledge-base tool page read
+- 2 playbooks/report-automation.md
+  left: Looker schedule limits not re-read
 - 1 playbooks/tracking-audit.md
   lacks Choosing,dated src,rules
 - 2 playbooks/weekly-analysis.md
@@ -195,3 +195,13 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: vendor data-handling terms unread
 - frameworks/opportunity-sizing.md: 0 to 2
   left: keyword planner page unread
+- playbooks/forecast-and-pacing.md: 1 to 2
+  left: other platform budget rules unread
+- playbooks/data-collection.md: 1 to 2
+  left: peg page blocked, other warehouse engines unread
+- playbooks/anomaly-alerts.md: 1 to 2
+  left: no warehouse anomaly-model page read
+- playbooks/report-automation.md: 1 to 2
+  left: Looker schedule limits not re-read
+- playbooks/monthly-learning-log.md: 0 to 2
+  left: no knowledge-base tool page read

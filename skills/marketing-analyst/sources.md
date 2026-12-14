@@ -1645,3 +1645,51 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: impression share is impressions over estimated eligible
   impressions, estimated from competitive auctions, small fluctuations not
   necessarily actionable, search partners excluded, 24 to 48 hour processing
+## S14119
+- title: About average daily budgets (Google Ads Help)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6385083
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily spend can reach two times the average daily budget, monthly
+  limit 30.4 times, spend optimised across days
+## S14120
+- title: Scheduling queries (BigQuery)
+- publisher: Google Cloud
+- url: https://cloud.google.com/bigquery/docs/scheduling-queries
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: schedule converted to UTC without daylight saving, run_time and
+  run_date parameters in UTC, destination table templating by run_date
+## S14121
+- title: Analytics Intelligence: automated and custom insights
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9443595
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 50 custom insights per property, hourly daily weekly monthly
+  evaluation, hourly web only, has anomaly condition, email notifications,
+  insights kept one year
+## S14122
+- title: Quotas for Google Services (Apps Script)
+- publisher: Google for Developers
+- url: https://developers.google.com/apps-script/guides/services/quotas
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: script runtime 6 minutes, triggers total runtime 90 minutes
+  consumer and 6 hours Workspace, URL fetch 20,000 and 100,000 a day, custom
+  function 30 seconds
+## S14123
+- title: Thematic analysis of qualitative data
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/thematic-analysis/
+- published: 2022-08-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: a theme emerges when related findings recur across sources; coding
+  observations; risks of superficial analysis and ignoring conflicting data;
+  set goals for the analysis

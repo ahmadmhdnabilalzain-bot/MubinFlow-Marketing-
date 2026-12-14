@@ -145,3 +145,55 @@ hour. Worked: [Fanar flash sale](../examples/incident-layali.md).
 6. **Next check:** a fixed time, then hourly. Write "Not known" for
    what is not known (margin on a code, say) and who is asked.
 7. No personal data in the note.
+
+## Platform alert settings, read 2026-12-14 [S14121]
+- GA4 custom insights: up to 50 per property; evaluated hourly (web
+  data only), daily, weekly or monthly; a segment can be chosen; the
+  condition is a metric with a threshold (for example a fall of more
+  than 20 per cent in 30-day active users) or "has anomaly", where
+  Analytics decides and no value is entered; email notices go to
+  named addresses; insights are kept for one year [S14121].
+- Use "has anomaly" as a second opinion beside the hard rules, not in
+  place of them: its method is not shown, so it cannot be tuned or
+  explained to a client.
+
+## Base rate, recomputed
+Run in code today: a rule that catches 90 per cent of real faults and
+fires wrongly on 5 per cent of healthy days gives, over 1,000 days,
+for 10 faults 9.0 true and 49.5 false alerts (85 per cent false); for 1
+fault 0.9 true and 50.0 false (98 per cent false); for 50 faults 45.0
+true and 47.5 false (51 per cent false). So tighten the rule with a
+second condition (minimum volume, two checks in a row) before
+lowering the threshold.
+
+## Decision rules
+1. **Severity by AED at risk per hour**: page the Performance Lead for
+   spend faults and zero-outcome faults; a daily note for the rest.
+2. **Two conditions to fire**: a limit breach and a minimum volume, or
+   two consecutive breaches.
+3. **Hard rules stay** even with a model rule: spend cap, zero
+   outcomes, tracking event at zero.
+4. **Triage order is fixed**: data, tracking, platform, real change.
+5. **Mute with an expiry.** A silenced alert returns after a set date.
+6. **Alert owner** is a role with a response time; an alert with none
+   is deleted.
+
+## Traps
+- Alerting on cost per outcome with a handful of outcomes.
+- A rule that ignores weekday and holiday shape.
+- Alert fatigue: a team that mutes the channel after ten false alarms.
+- Treating a restated history as a new fault ([Bayan example]).
+- Raising an alert from a lagged day.
+
+## Choosing
+- Fixed hard rules: fit spend, billing, zero outcomes; they are
+  explainable and never miss the big faults.
+- Control limits on weekday history: fit steady series with 8 weeks of
+  data; do not fit new accounts.
+- Platform "has anomaly": fits a second look at many metrics for
+  little work; does not fit a fault you must explain to a client.
+- Rate rules (rows per ten minutes): fit event bursts and bot traffic;
+  daily limits fit spend.
+Choose by the cost of a miss against the cost of a false alarm.
+
+Sources: [S14121].
