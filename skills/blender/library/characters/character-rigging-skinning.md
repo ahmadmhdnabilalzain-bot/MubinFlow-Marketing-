@@ -1,8 +1,17 @@
 # Characters: rigs, skinning, faces and shape keys
 
-Read: 2026-12-13 from the Blender 5.3 manual. Steps marked [S755] were run
-with the bpy 5.3.1 module on that day; steps marked [unverified] were not
-run.
+Read: 2026-12-13 from the Blender 5.3 manual; read again in full 2026-12-14.
+Re-run on bpy 5.3.1 that day: enabling Rigify with `default_set=True`, the
+human meta-rig (1.58 x 0.29 x 1.98 m), generation in 5.3 s to give a `rig`
+with 706 bones, 160 deforming, a DEF collection and 220 `WGT-` widgets in
+`WGTS_rig`, a second generation giving 706 bones with the meta-rig kept, the
+pose library and vertex group operators named below, and the IK solver mode
+(default ANIMATION, other SIMULATION); all matched the numbers here. The
+lattice, driver, timing and 242,000-vertex memory runs were not repeated.
+Rigify basics (S701), skinning (S706) and shape key pages were re-read; S735,
+S757 to S759 are Blender Studio blog pages, so their habits are study only.
+Steps marked [S755] were run with the bpy 5.3.1 module on 2026-12-13; steps
+marked [unverified] were not run.
 
 Read for: giving an invented character a rig a script can animate:
 Rigify and its alternatives, skinning, a face for talking, correctives

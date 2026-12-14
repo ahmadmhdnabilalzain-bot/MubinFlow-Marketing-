@@ -9,6 +9,9 @@ Run, official 5.3.1 binary, 4 CPU cores: a liquid inflow into a 0.25 m
 domain with a glass effector, 64 divisions, 24 frames, mesh at Upres 2
 with speed vectors, cache type All, finished in 29.5 s and wrote
 115 MB: 24 data `.vdb`, 24 mesh `.bobj.gz` and 24 config files [S40].
+The same scene at 128 divisions took 256.3 s (10.7 s a frame) and wrote
+573.6 MB (23.9 MB a frame): 8.7 times the time and 5.0 times the disk for
+doubled divisions, on this scene with the mesh at Upres 2 and no noise [S40].
 The PyPI `bpy` module cannot run this bake (Mantaflow raises
 `LevelsetGrid has no attribute setConst`), as the vehicles pack
 records in `library/vehicles-action/fire-smoke-explosions.md`: bake
@@ -63,7 +66,9 @@ fits and why the near alternatives do not (4gx).
 - Voxel size = longest domain side / divisions. A 0.30 m domain at
   128 divisions is 2.3 mm a voxel. [derived from S800]
 - Doubling the divisions multiplies cells by 8; with the smaller time
-  steps it also needs, cost grows by about 16 [judgment].
+  steps it also needs, cost was expected to grow by about 16 [judgment].
+  Measured 2026-12-14, 64 to 128 divisions: 29.5 s to 256.3 s, 8.7 times
+  (one small scene on 4 cores: time your own) [S40].
 - **Starting point**: 96 for look tests, 128 to 192 for a hero cup pour,
   with upres factor 2 on the mesh [S802]. Defaults on 5.3.1, read
   2026-12-14: Resolution Divisions 32 (the default cube domain; the
@@ -202,9 +207,12 @@ fits and why the near alternatives do not (4gx).
   (`three-d-simulations.md` for the same fact for cloth). Choose the
   machine by vCPU count, bake, stop it, then render on the card
   (`render-engines-and-cost.md`).
-- Example only [judgment]: a 128-division pour of 150 frames bakes in
-  about 20 to 40 minutes on 8 cores. At USD 1.09 an hour that is under
-  USD 1, but measure; fluid time is not linear.
+- Measured, official 5.3.1 binary, 4 cores, 0.25 m domain, 128
+  divisions, mesh Upres 2, no noise: 10.7 s a frame, so 150 frames is
+  about 1,600 s, 27 minutes, and 3.6 GB of cache (23.9 MB a frame). At
+  USD 1.09 an hour that is USD 0.49; the earlier estimate of 20 to 40
+  minutes on 8 cores held up. A bigger or faster pour costs more: time
+  your own 24 frames.
 - Cost of render: the mesh and glass dominate; see
   `b4-product-films.md` section 4 for caustics and clamping.
 

@@ -3,6 +3,11 @@
 Read: 2026-12-13; method from the character files, not yet run end
 to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
+Read in full 2026-12-14: arithmetic re-done (480 frames at 45 s is 21,600 s,
+6.0 h, USD 6.54, USD 7.85 with 20 per cent, AED 28.8) and the three-layer
+overlay line re-run on FFmpeg 6.1.1; no capture was run (MediaPipe and the
+retarget tools are third-party code, read not executed).
+
 Read for: a human-scale scene (a pop-up, a queue, a market) with a
 few hero people and many extras, using motion from a filmed
 performer. Files used: [mocap](character-mocap-retarget.md),

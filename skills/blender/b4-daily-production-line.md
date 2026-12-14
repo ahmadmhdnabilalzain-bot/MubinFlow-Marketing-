@@ -144,7 +144,8 @@ All ordered by effect per cost [judgment unless cited]:
   ten times) and stop the machine when done
   (`render-engines-and-cost.md`).
 - Cost cap: a daily film has a budget in the job note; the usual cap is
-  AED 10 of compute [judgment, set by the owner for real jobs].
+  AED 10 of compute [judgment, set by the managing-director agent for real
+  jobs].
 
 ## 7. Quality gate (every film, every day)
 

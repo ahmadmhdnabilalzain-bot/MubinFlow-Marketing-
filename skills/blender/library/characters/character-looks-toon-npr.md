@@ -1,9 +1,12 @@
 # Characters: toon, anime and other non-photoreal looks
 
 Read: 2026-12-13 from the Blender 5.3 manual and public toon-shader
-breakdowns. Steps marked [S755] were run with the bpy 5.3.1 module on that
-day; steps marked [unverified] were not run. FFmpeg lines were run on FFmpeg
-6.1.1.
+breakdowns; read again in full 2026-12-14. Steps marked [S755] were run with
+the bpy 5.3.1 module on 2026-12-13; steps marked [unverified] were not run.
+FFmpeg lines were run on FFmpeg 6.1.1 and the twos encode (12 in, 24 out) and
+the multiply blend (50 frames from 2 s at 25 fps) re-run 2026-12-14. The
+Shader to RGB, Toon BSDF, Line Art and Freestyle texts (S722, S724 to S726)
+are manual pages; S756 is a studio blog page.
 
 Read for: choosing and building a stylised look (flat toon, anime,
 ink-and-paint, painterly) for an invented character, and finishing it

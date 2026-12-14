@@ -1,8 +1,11 @@
 # Characters: photoreal skin, eyes and light
 
-Read: 2026-12-13 from the Blender 5.3 manual. Steps marked [S755] were run
-with the bpy 5.3.1 module on that day; steps marked [unverified] were not
-run. Numbers marked [judgment] are examples to measure on the render
+Read: 2026-12-13 from the Blender 5.3 manual; read again in full 2026-12-14
+(the Principled BSDF subsurface text, S723, re-read and matching; the
+defaults and the grain filter below re-run on bpy 5.3.1 and FFmpeg 6.1.1).
+Steps marked [S755] were run with the bpy 5.3.1 module on 2026-12-13; steps
+marked [unverified] were not run. Numbers marked [judgment] are examples to
+measure on the render
 machine.
 
 Read for: rendering an invented human or creature so it holds up at
@@ -46,8 +49,9 @@ stylised character survives a mid-budget render, a photoreal one
 that is nearly right looks wrong [judgment].
 
 - No real person's likeness, ever (4fq); a "digital double" of a
-  client's owner is a decision for the owner of the business and the
-  person, never an agent's call.
+  client's owner needs that person's written consent and the
+  managing-director agent's ruling under the standing rules, never a
+  worker's call.
 - Depart to stylised when the character speaks in the film: lip
   sync errors are far more visible on a real face.
 
@@ -68,6 +72,10 @@ that is nearly right looks wrong [judgment].
   RANDOM_WALK_SKIN, weight 1 and a radius of (1, 0.2, 0.1) rendered in
   Cycles on the CPU at 320 x 180 and 16 samples in about 1 second
   [S755].
+- Defaults read 2026-12-13 on 5.3.1: a new Principled BSDF has the method
+  RANDOM_WALK (not the Skin variant), Subsurface Weight 0, radius (1.0, 0.2,
+  0.1) and scale 0.005, so skin needs the method and the weight set; nothing
+  here is on by default [S40].
 - Random Walk needs closed meshes without overlapping faces or
   holes [S723]; ears, nostrils and mouth interiors need thickness.
 - Weight should be 0 or 1, not in between [S723].
@@ -106,7 +114,9 @@ that is nearly right looks wrong [judgment].
 
 - Cycles, adaptive sampling with noise threshold 0.01, denoise with
   Open Image Denoise and albedo and normal passes so pores survive
-  [S32]. Over-denoising smears pores.
+  [S32]. Those are the 5.3.1 defaults: denoising on, OpenImageDenoise,
+  input passes RGB_ALBEDO_NORMAL (the others are RGB and RGB_ALBEDO),
+  prefilter ACCURATE, noise threshold 0.01 [S40]. Over-denoising smears pores.
 - Clamp indirect light to remove fireflies in skin and hair rather
   than raise samples (see
   [render-engines-and-cost.md](../../render-engines-and-cost.md)).
@@ -120,7 +130,8 @@ The formula and prices are in
 a measurement: a 1080p closeup with Random Walk (Skin) and 150,000
 hair strands at 60 seconds a frame, 10 seconds at 24 fps (240
 frames): 14,400 seconds, 4 hours, USD 4.36 on an L40S at USD 1.09 an
-hour, about AED 16, plus 20 per cent [judgment]. A mid shot at 25
+hour, about AED 16; with the 20 per cent allowance USD 5.23, about AED 19
+[judgment]. A mid shot at 25
 seconds a frame costs under half. Time three frames; do not trust
 this example.
 

@@ -3,6 +3,12 @@
 Read: 2026-12-13; the cue script and its Blender job were run with the
 bpy 5.3.1 module [S755]; the voice and Rhubarb steps were not run.
 
+Read in full 2026-12-14: `viseme-keys.mjs --dry-run` re-run on a four-cue
+file (8 events, B keyed at frame 5 for a cue at 0.3 s: the 2-frame lead),
+the job file written, the mux line re-run on FFmpeg 6.1.1 (H.264 and AAC),
+and arithmetic re-done (9,600 s is 2.67 h, USD 2.91, USD 3.49 with 20 per
+cent, AED 12.8); the viseme-keys test passes 9 of 9 with the bpy module.
+
 Read for: an invented character that speaks a script, in English
 or Arabic, for a Reel, an explainer or a welcome message. Files
 used: [lip sync](character-lipsync.md),

@@ -2,9 +2,10 @@
 
 Verified: 2026-12-14 (read in full; fluid domain, diffusion and cache
 manual pages re-read; the worked example is a calculation, not a bake,
-and no bake can be run on the PyPI bpy build: see
-`b4-liquids-and-sims.md`). Arithmetic re-done: 0.25 m / 128 = 1.95 mm;
-3,750 s is 1.04 h; USD 0.55 + 1.14 = 1.69; plus 20 per cent is 2.03,
+and the bake figures are checked against the official-binary runs in
+`b4-liquids-and-sims.md`: 128 divisions, 24 frames, 256 s, 574 MB).
+Arithmetic re-done: 0.25 m / 128 = 1.95 mm; 3,750 s is 1.04 h; USD 0.55 + 1.14 =
+1.69; plus 20 per cent is 2.03,
 which is AED 7.5 at 3.6725, so "about AED 8" rounds up.
 
 Read for: a pour, a splash or steam over a drink or product, from
@@ -60,11 +61,12 @@ of Arabic coffee poured from a dallah into a finjan, 1080 x 1920.
   domain (voxel about 2 mm), mesh upres 2.
 - Look: amber absorption, a warm rim, a little steam from a gas domain
   at 64 divisions with low vorticity.
-- Cost, example figures to be timed: bake 30 min (USD 0.55 at 1.09 an
-  hour; the L40S pod at that Secure Cloud price lists 16 vCPUs on
-  Runpod's pricing page, read 2026-12-14, so the bake and the render
-  can run on the same pod and the 8-core figure is a floor) [S23], render 150
-  frames at 25 s on the card:
+- Cost, example figures to be timed: bake 30 min (measured 27 min on 4
+  cores for 150 frames at 128 divisions; USD 0.55 at 1.09 an hour; the
+  L40S pod at that Secure Cloud price lists 16 vCPUs on Runpod's pricing
+  page, read 2026-12-14, so the bake and the render can run on the same
+  pod and the 8-core figure is a floor) [S23], render 150 frames at 25 s
+  on the card:
   3,750 s = 1.04 h, USD 1.14. Total USD 1.69, plus 20% is USD 2.03,
   about AED 8 [S23][judgment].
 - Finish: 24 fps encode, a soft cardamom-gold grade, the pour sound,

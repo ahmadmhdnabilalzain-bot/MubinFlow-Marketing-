@@ -3,6 +3,11 @@
 Read: 2026-12-13; method from the character files, not yet run end
 to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
+Read in full 2026-12-14: arithmetic re-done (270 x 480 to 1080 x 1920 is 16
+times the pixels, so about 11 s a frame from 0.7 s; 10,800 s is 3.0 h, USD
+3.27, USD 3.92 with 20 per cent, AED 14.4) and the mux line re-run on FFmpeg
+6.1.1; the playbook still has not been run end to end.
+
 Read for: a short film starring an invented 3D mascot (hops, waves,
 points, reacts) for a Reel, Story or web banner. Files used:
 [modelling](character-modelling-retopo.md),
@@ -88,7 +93,7 @@ imaginary hat, and points to the subscription offer.
   hours; on an L40S at USD 1.09 an hour that is USD 3.27, plus 20 per
   cent USD 3.92, about AED 15 after rounding up (3.6725 per dollar).
   These are example timings; measure three frames first.
-- Offer claim ("save on every bag") comes only from the owner's
+- Offer claim ("save on every bag") comes only from the client's
   confirmed subscription terms; no discount figure is invented.
 
 ## Failure modes
