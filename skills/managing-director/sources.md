@@ -1124,3 +1124,27 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: internal business use only; .ee. files need enterprise licence
+## S13600
+- title: Odoo documentation, install from source (requirements)
+- publisher: Odoo (GitHub, documentation repository)
+- url: https://raw.githubusercontent.com/odoo/documentation/master/content/administration/on_premise/source.rst
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Python 3.12+ and PostgreSQL 16+ in version 20
+## S13601
+- title: Odoo documentation, switch from Community to Enterprise
+- publisher: Odoo (GitHub, documentation repository)
+- url: https://raw.githubusercontent.com/odoo/documentation/master/content/administration/on_premise/community_to_enterprise.rst
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: web_enterprise module and subscription code
+## S13611
+- title: EspoCRM documentation, server configuration (crontab)
+- publisher: EspoCRM (GitHub, documentation repository)
+- url: https://raw.githubusercontent.com/espocrm/documentation/master/docs/administration/server-configuration.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scheduled jobs need a one-minute cron entry for cron.php

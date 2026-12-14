@@ -1040,3 +1040,19 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: Arabic translation file exists
+## S13620
+- title: restic rest-server README (append-only mode)
+- publisher: restic (GitHub)
+- url: https://raw.githubusercontent.com/restic/rest-server/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: --append-only blocks deletion and modification of backups
+## S13621
+- title: Borg documentation, borg serve
+- publisher: BorgBackup (GitHub)
+- url: https://raw.githubusercontent.com/borgbackup/borg/master/docs/usage/serve.rst
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: restrict-to-path and permissions on a serve key

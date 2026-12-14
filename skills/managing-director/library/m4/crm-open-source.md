@@ -18,7 +18,9 @@ agency's counsel confirms where it may sit (see the pack's `uae.md`).
 - Settings that matter: outbound email account (SMTP) and an inbound
   mailbox for case capture; teams and roles so each account manager
   sees only their clients; custom entities and fields for service lines;
-  a cron job for scheduled jobs and workflows [unverified]; the REST API
+  one cron entry that runs `cron.php` every minute, the string copied from
+  Administration > Scheduled Jobs [S13611], without which scheduled
+  jobs and workflows never fire; the REST API
   user with a key per integration.
 - Arabic: `ar_AR` is in the language list of the app metadata [S10320];
   translations are kept on POEditor [S10304]. RTL layout not read; test.
