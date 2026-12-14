@@ -22,9 +22,11 @@ test('1. each topic file has the method parts, cost and FFmpeg', () => {
   for (const f of TOPICS) {
     const t = read(`${DIR}/${f}`);
     assert.match(t, /decision rule/i, `${f} decision rule`);
-    assert.match(t, /default/i, `${f} default`);
+    assert.match(t, /starting point/i, `${f} starting point`);
     assert.match(t, /depart/i, `${f} depart`);
     assert.match(t, /trap/i, `${f} trap`);
+    assert.match(t, /^## Choosing/m, `${f} choosing`);
+    assert.match(t, /near\s+alternatives/, `${f} alternatives`);
     assert.match(t, /^## Cost/m, `${f} cost`);
     assert.match(t, /^## FFmpeg finish/m, `${f} FFmpeg`);
     assert.match(t, /tool-ffmpeg-assembly\.md/, `${f} FFmpeg link`);
@@ -42,7 +44,7 @@ test('1a. every topic lists its methods with the four parts', () => {
     assert.ok(entries.length >= 3, `${f} has ${entries.length} methods`);
     for (const e of entries) {
       const flat = e.replace(/\s+/g, ' ');
-      for (const w of ['Decision rule:', 'Default:', 'Depart when:',
+      for (const w of ['Decision rule:', 'Starting point:', 'Depart when:',
         'Trap:']) {
         assert.ok(flat.includes(w), `${f}: ${flat.slice(0, 30)} ${w}`);
       }
@@ -88,6 +90,7 @@ test('4. five playbooks with a gate and a UAE fixture client', () => {
   for (const f of PLAYBOOKS) {
     const t = read(`${DIR}/${f}`);
     assert.match(t, /^## Quality gate/m, `${f} gate`);
+    assert.match(t, /^## Choosing/m, `${f} fits`);
     assert.match(t, /^## Worked example: /m, `${f} example`);
     assert.match(t, CLIENTS, `${f} client`);
     assert.match(t, /ffmpeg/i, `${f} FFmpeg`);
@@ -119,7 +122,8 @@ test('5. the script plans cues and writes a bpy job', () => {
 });
 
 test('6. at least 30 questions, a third at expert depth, keyed', () => {
-  const t = read('evals/blender/b3-questions.md');
+  const t = read('evals/blender/b3-questions.md')
+    + read('evals/blender/b3-questions-2.md');
   const qs = t.split(/^### Q-B3-\d+$/m).slice(1);
   assert.ok(qs.length >= 30, `${qs.length} questions`);
   const expert = qs.filter((q) => q.includes('Depth: expert')).length;

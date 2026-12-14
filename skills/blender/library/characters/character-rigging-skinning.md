@@ -10,25 +10,39 @@ and a pose library. Basic constraints and keyframe API are in
 [three-d-animation-rigging.md](../../three-d-animation-rigging.md); the mesh
 in [character-modelling-retopo.md](character-modelling-retopo.md).
 
+## Choosing
+
+- A human or animal that walks: fits Rigify; does not fit a lattice rig,
+  because it has no legs to plant.
+- A ball or bean mascot that hops: fits lattice plus shape keys; does not fit
+  Rigify, because 700 bones serve nothing here.
+- A presenter bust that talks: fits head bone, jaw and shape keys; does not
+  fit a body rig, because no body shows.
+- A character for game export: fits Rigify then GameRig; does not fit plain
+  Rigify, because it lacks game-friendly deform bones.
+
+In the job note say why the chosen method fits this brief and why
+the near alternatives do not (LEDGER 4gx). Where none fits, say so.
+
 ## Methods at a glance
 
-- **Rigify rig.** Decision rule: pick it for any walking body. Default:
+- **Rigify rig.** Decision rule: pick it for any walking body. Starting point:
   generate from the human meta-rig and keep the meta-rig [S701]. Depart when:
   the character is a ball or a bust. Trap: deleting the meta-rig [S701].
 - **Lattice and shape keys.** Decision rule: pick it for a mascot that
-  squashes and speaks. Default: one lattice, shape keys for the face. Depart
-  when: the character walks or climbs. Trap: parts that do not share the
-  lattice float off [S755].
-- **Automatic weights.** Decision rule: pick it for the first pass. Default:
-  parent with automatic weights, then normalise and mirror [S706]. Depart
-  when: the mesh is open or the scale is not applied. Trap: trusting it
+  squashes and speaks. Starting point: one lattice, shape keys for the face.
+  Depart when: the character walks or climbs. Trap: parts that do not share
+  the lattice float off [S755].
+- **Automatic weights.** Decision rule: pick it for the first pass. Starting
+  point: parent with automatic weights, then normalise and mirror [S706].
+  Depart when: the mesh is open or the scale is not applied. Trap: trusting it
   without a pose test.
 - **Shape-key face.** Decision rule: pick it for talking and expression.
-  Default: nine viseme keys plus emotion keys [S707]. Depart when: eyes and
-  brows must be aimed live. Trap: editing topology after the keys [S708].
-- **IK on limbs.** Decision rule: pick it for planted feet and hands. Default:
-  default Animation mode [S710]. Depart when: a limb must lag its target.
-  Trap: Simulation mode lags on frame 1 [S710].
+  Starting point: nine viseme keys plus emotion keys [S707]. Depart when: eyes
+  and brows must be aimed live. Trap: editing topology after the keys [S708].
+- **IK on limbs.** Decision rule: pick it for planted feet and hands. Starting
+  point: default Animation mode [S710]. Depart when: a limb must lag its
+  target. Trap: Simulation mode lags on frame 1 [S710].
 
 ## Choose the rig
 
@@ -47,7 +61,7 @@ use it, and generated rather than hand-built unless it is unusual.
 - Nothing fits: a hand rig with IK, copy-transform and drivers. Last
   resort.
 
-Default: Rigify for any body that walks; the lattice rig for a ball.
+Starting point: Rigify for any body that walks; the lattice rig for a ball.
 - Depart from Rigify when a shot needs only a head turn or a wave;
   a three-bone rig and a shape key are faster and cannot break.
 - Lattice squash and stretch, run on 5.3.1 [S755]: one lattice
@@ -100,7 +114,7 @@ Facts that bite:
 - Automatic weights can leave parts that do not follow; then paint
   weights by hand [S706]. Always test with a pose set: arms up, arms
   forward, squat, head turn, jaw open.
-- Default workflow [judgment]: auto weights, then Normalize All,
+- Starting point workflow [judgment]: auto weights, then Normalize All,
   mirror the vertex groups, limit to 4 influences for game export,
   fix the shoulder, hip and neck by paint, test again.
 - Headless, run on 5.3.1 [S755]: select the mesh, then the rig (the

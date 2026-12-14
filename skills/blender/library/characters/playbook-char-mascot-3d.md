@@ -10,6 +10,16 @@ points, reacts) for a Reel, Story or web banner. Files used:
 [looks](character-looks-photoreal.md), cost in
 [render-engines-and-cost.md](../../render-engines-and-cost.md).
 
+## Choosing
+
+- Fits: a short branded hop, wave or point film with one simple mascot.
+- Does not fit: dialogue (use the lip sync playbook), a human walking among
+  people (use the crowd playbook), a flat drawn look (use the toon or 2D
+  playbook).
+
+Say in the job note why this playbook fits the brief and why the others
+do not (LEDGER 4gx).
+
 ## Trigger
 
 A brief with: the product truth, the call to action, the mascot idea

@@ -8,6 +8,15 @@ look. Files used: [looks](character-looks-toon-npr.md),
 [rigging](character-rigging-skinning.md),
 [modelling](character-modelling-retopo.md).
 
+## Choosing
+
+- Fits: a stylised explainer or story with a 3D character.
+- Does not fit: a photoreal look (use the mascot playbook with skin shading),
+  a drawn cut-out character (use the 2D playbook).
+
+Say in the job note why this playbook fits the brief and why the others
+do not (LEDGER 4gx).
+
 ## Trigger
 
 A script of 15 to 45 seconds, a character idea, a palette, a

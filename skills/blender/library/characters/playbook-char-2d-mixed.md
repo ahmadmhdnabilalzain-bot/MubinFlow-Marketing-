@@ -9,6 +9,15 @@ for an explainer or a social post. Files used:
 [Grease Pencil API](../../three-d-grease-pencil.md),
 [looks](character-looks-toon-npr.md).
 
+## Choosing
+
+- Fits: a drawn or cut-out character, alone or in a 3D set.
+- Does not fit: a body that must turn in 3D (use the toon playbook), a
+  photoreal film.
+
+Say in the job note why this playbook fits the brief and why the others
+do not (LEDGER 4gx).
+
 ## Trigger
 
 A script, a character idea, a ratio (1:1, 9:16, 16:9), whether the

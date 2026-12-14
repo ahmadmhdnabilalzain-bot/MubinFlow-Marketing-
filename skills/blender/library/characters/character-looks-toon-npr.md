@@ -12,25 +12,42 @@ cheaply. Drawn 2D work is in
 older Grease Pencil API in
 [three-d-grease-pencil.md](../../three-d-grease-pencil.md).
 
+## Choosing
+
+- An EEVEE explainer: fits Shader to RGB with a ramp; does not fit Toon BSDF,
+  because it is Cycles only.
+- A Cycles scene with glass or bounce: fits Toon BSDF; does not fit Shader to
+  RGB, because it is EEVEE only.
+- Ink on rigid props: fits Line Art; does not fit Freestyle, because it is
+  memory heavy.
+- An outline on a bendy character: fits inverted hull; does not fit Line Art,
+  because thin parts flicker.
+- Stylised body animation on a budget: fits twos; does not fit ones for
+  everything, because it doubles the render.
+
+In the job note say why the chosen method fits this brief and why
+the near alternatives do not (LEDGER 4gx). Where none fits, say so.
+
 ## Methods at a glance
 
-- **Shader to RGB toon.** Decision rule: pick it for EEVEE films. Default: a
-  constant colour ramp [S726]. Depart when: real glass or bounce light is
-  needed. Trap: SSS and pass effects fail under it [S726].
-- **Toon BSDF.** Decision rule: pick it for Cycles. Default: diffuse component
-  [S722]. Depart when: the film is EEVEE. Trap: mixing engines in one film.
-- **Line Art.** Decision rule: pick it for clean ink on rigid parts. Default:
-  one modifier per group [S724]. Depart when: the character bends a lot. Trap:
-  a hairline radius at small sizes [S755].
+- **Shader to RGB toon.** Decision rule: pick it for EEVEE films. Starting
+  point: a constant colour ramp [S726]. Depart when: real glass or bounce
+  light is needed. Trap: SSS and pass effects fail under it [S726].
+- **Toon BSDF.** Decision rule: pick it for Cycles. Starting point: diffuse
+  component [S722]. Depart when: the film is EEVEE. Trap: mixing engines in
+  one film.
+- **Line Art.** Decision rule: pick it for clean ink on rigid parts. Starting
+  point: one modifier per group [S724]. Depart when: the character bends a
+  lot. Trap: a hairline radius at small sizes [S755].
 - **Freestyle.** Decision rule: pick it for a drawn look on light scenes.
-  Default: a line style you create [S755]. Depart when: a big scene. Trap: no
-  line style, no lines [S755].
-- **Inverted hull.** Decision rule: pick it for a bendy character. Default:
-  Solidify with Flip Normals on [S755]. Depart when: thin parts and sharp
-  corners. Trap: Flip Normals off puts the shell inside [S755].
-- **Twos.** Decision rule: pick them for stylised body animation. Default:
-  render every second frame. Depart when: camera moves. Trap: rendering twos
-  shots at full rate wastes money.
+  Starting point: a line style you create [S755]. Depart when: a big scene.
+  Trap: no line style, no lines [S755].
+- **Inverted hull.** Decision rule: pick it for a bendy character. Starting
+  point: Solidify with Flip Normals on [S755]. Depart when: thin parts and
+  sharp corners. Trap: Flip Normals off puts the shell inside [S755].
+- **Twos.** Decision rule: pick them for stylised body animation. Starting
+  point: render every second frame. Depart when: camera moves. Trap: rendering
+  twos shots at full rate wastes money.
 
 ## Choose the technique
 
@@ -48,7 +65,7 @@ in only one.
 - Lines from passes: a Sobel filter on normal and depth passes in the
   compositor [judgment]. Both.
 
-Default for a mascot film: EEVEE, Shader to RGB with a two-step
+Starting point for a mascot film: EEVEE, Shader to RGB with a two-step
 ramp, an inverted-hull outline, a rim light. Depart to Cycles Toon
 BSDF when the scene needs real glass, mirrors or bounce light.
 
@@ -81,7 +98,7 @@ both engines appear in one film [judgment].
 sees [S724]. Each Line Art modifier runs its own occlusion, so many
 modifiers multiply the time; the cache option reuses the first
 modifier's data with some settings unavailable [S724]. Sources are
-scene, collection or object [S724]. Default: one modifier on the
+scene, collection or object [S724]. Starting point: one modifier on the
 character collection, one on props. Run on 5.3.1 [S755]:
 `bpy.ops.object.grease_pencil_add(type='LINEART_SCENE')` made a
 GREASEPENCIL object with a LINEART modifier; a sphere gave 2 strokes.
