@@ -24,8 +24,9 @@ Why reject on day one of DMARC is a trap, and what is the ramp?
 
 Expected answer: Invoices, booking and newsletter systems all send as the
 domain; any unsigned one vanishes. Ramp: p=none with reports 2 to 4 weeks, fix
-failing senders, quarantine at pct 25, 50, 100, then reject for a domain never
-forged. A shared system you do not control stays at none and logs why.
+failing senders, quarantine with t=y (RFC 9989 has no pct), then
+quarantine, then reject with t=y, then reject for a domain never forged.
+A shared system you do not control stays at none and logs why.
 File: `frameworks/setup-domain-email.md`
 
 ### G1-Q24 (expert)

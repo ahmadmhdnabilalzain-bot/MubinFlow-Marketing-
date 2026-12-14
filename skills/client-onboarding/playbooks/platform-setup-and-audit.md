@@ -44,9 +44,37 @@ handed to the performance lead and the PPC specialist. The files used:
    date.
 9. Authenticate the sending domain if email or forms send (SPF, DKIM,
    DMARC) and run the DNS script. Done when the headers read pass.
+   For DMARC at onboarding: publish `p=none` with an `rua` address
+   the client owns (or a report service that has published its
+   `_report._dmarc` record), then read the first aggregate report
+   with the crm-email-specialist pack's `dmarc-reports` framework
+   before any policy change. Done when each sender in the report is
+   named as legitimate or unknown.
 10. Write the hand-in: the record, the audit with evidence, the failed
     and waived items, and the first spend date the audit allows. Done
     when the account manager can read it in two minutes.
+
+## Onboarding checks for Search Console, BigQuery and LinkedIn
+
+Run with step 2 and step 5 above; each has its own file with values.
+1. Search Console: run the numbered check in
+   [Search Console set-up](../frameworks/setup-search-console.md).
+   Done when `sites.list` shows every needed property with
+   `siteOwner` or `siteFullUser` and the exact `siteUrl` is written.
+2. GA4 to BigQuery: run the numbered check in
+   [GA4 to BigQuery](../frameworks/setup-ga4-bigquery.md). Done when
+   the choice (daily or streaming), the region and the billing owner
+   are written and the client has said yes to any spend.
+3. LinkedIn: request roles as listed in
+   [other platforms](../frameworks/setup-other-platforms.md) section
+   4 (content admin and the paid media roles the plan needs; the
+   client keeps super admin). Done when the Manage admins screen shows
+   each agency user once with one Page role.
+Worked case: the clinic in the Search Console file adds the agency
+as content admin and Sponsored Content poster on a Page whose super
+admin is the practice manager; the agency's second user fails to add
+with the admin-limit message, so the practice manager removes a
+former agency's analyst and the add succeeds.
 
 ## Decision points
 
