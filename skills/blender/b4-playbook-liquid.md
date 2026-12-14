@@ -1,7 +1,11 @@
 # Playbook: liquid, steam and splash shot
 
-Verified: 2026-12-13 (a design from the manual and the B4 files; the
-worked example is a calculation, not a bake).
+Verified: 2026-12-14 (read in full; fluid domain, diffusion and cache
+manual pages re-read; the worked example is a calculation, not a bake,
+and no bake can be run on the PyPI bpy build: see
+`b4-liquids-and-sims.md`). Arithmetic re-done: 0.25 m / 128 = 1.95 mm;
+3,750 s is 1.04 h; USD 0.55 + 1.14 = 1.69; plus 20 per cent is 2.03,
+which is AED 7.5 at 3.6725, so "about AED 8" rounds up.
 
 Read for: a pour, a splash or steam over a drink or product, from
 brief to FFmpeg finish. Methods: `b4-liquids-and-sims.md`.
@@ -56,8 +60,10 @@ of Arabic coffee poured from a dallah into a finjan, 1080 x 1920.
   domain (voxel about 2 mm), mesh upres 2.
 - Look: amber absorption, a warm rim, a little steam from a gas domain
   at 64 divisions with low vorticity.
-- Cost, example figures to be timed: bake 30 min on an 8-core machine
-  (USD 0.55 at 1.09 an hour), render 150 frames at 25 s on the card:
+- Cost, example figures to be timed: bake 30 min (USD 0.55 at 1.09 an
+  hour; the L40S pod at that Secure Cloud price lists 16 vCPUs on
+  Runpod's pricing page, read 2026-12-14, so the bake and the render
+  can run on the same pod and the 8-core figure is a floor) [S23], render 150 frames at 25 s on the card:
   3,750 s = 1.04 h, USD 1.14. Total USD 1.69, plus 20% is USD 2.03,
   about AED 8 [S23][judgment].
 - Finish: 24 fps encode, a soft cardamom-gold grade, the pour sound,
@@ -71,14 +77,15 @@ of Arabic coffee poured from a dallah into a finjan, 1080 x 1920.
 ## Failure modes
 
 - Surface stepping: resolution too low or mesh smoothing too low.
-- Volume loss: raise particle radius [S800]; keep the narrow band thin.
+- Volume loss: raise particle radius [S800]; keep the narrow band
+  thin (the manual: a wide band can fill an inflow region) [S800].
 - Pour looks like jelly: viscosity too high; check the table [S804].
 - Liquid vanishes at a wall: obstacle distance and threshold
   [S800]; the domain edge cuts it.
 
 ## Choosing
 
-Deepened 2026-12-14; the solver and cost decisions are in
+Deepened 2026-12-14, read in full; the solver and cost decisions are in
 b4-liquids-and-sims.md.
 
 - A calm pour or a splash that must look physical: a fluid bake
