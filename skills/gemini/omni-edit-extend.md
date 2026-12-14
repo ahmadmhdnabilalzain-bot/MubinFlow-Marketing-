@@ -1,6 +1,6 @@
 # Omni: editing, extending, references
 
-Verified: 2026-12-14 (page re-read; no change to the figures). Page: [S1].
+Verified: 2026-12-14. Page: [S1].
 
 ## Editing a film
 

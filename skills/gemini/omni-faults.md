@@ -1,6 +1,6 @@
 # Omni: faults, tells and the measurement log
 
-Verified: 2026-12-14 (page re-read; no change to the figures). Platform statements are tagged [S1]. The tells
+Verified: 2026-12-14. Platform statements are tagged [S1]. The tells
 below are `[judgment]` from general practice with generated film: Google
 publishes no list of faults, so the first real briefs must supply the
 measurements (the log at the end).
