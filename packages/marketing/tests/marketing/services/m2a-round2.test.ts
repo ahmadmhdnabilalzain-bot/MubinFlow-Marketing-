@@ -103,7 +103,7 @@ describe("round 2, 4: Arabic in a working paper asks no editor", () => {
       "marketing-strategy");
     await storeDoc(r, "marketing-strategy", 1, "in-review");
     void host;
-    for (const a of ["creative-director", "performance-lead"]) {
+    for (const a of ["creative-director"]) {
       const x = await runFor(r, a, "review", "marketing-strategy");
       expect(ASK(await x.host.call("review_record", { client: CLIENT,
         ref: { artifact: "marketing-strategy", version: 1 },

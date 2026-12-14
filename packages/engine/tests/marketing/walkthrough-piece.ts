@@ -48,8 +48,8 @@ function calendar(language: string): Row {
 }
 
 const THERE: Id[] = ["marketing-strategy", "content-pillars",
-  "research-dossier", "brand-guidelines", "arabic-brand-sheet",
-  "creative-direction"];
+  "research-dossier", "agency-recommendation", "brand-guidelines",
+  "arabic-brand-sheet", "creative-direction"];
 const done = (artifact: string, status: string, key?: string) => ({
   artifact: artifact as Id, version: 1, status: status as "draft",
   clientApproved: true, period: PERIOD, ...(key ? { key } : {}) });
