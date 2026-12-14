@@ -89,3 +89,22 @@ payment decisions from the client, `measurement-plan`.
 
 New store, 30 products: three to five days. Theme change with Arabic:
 three to six days. Monthly care: two hours. [judgment]
+
+## Choosing
+
+- **Maintained theme with edits, or a custom theme**: a maintained
+  theme and its settings for catalogues under a few hundred products;
+  custom Liquid sections only for a layout the theme cannot reach.
+- **Shopify Payments, or a third-party gateway**: Shopify Payments where
+  the plan lists the UAE; a UAE gateway app when the client needs a
+  local method; read the plan page the same day, because lists move.
+- **App, or theme code**: theme code for display; an app for reviews,
+  subscriptions, loyalty and shipping, each vetted by
+  [vet an app](vet-app-or-plugin.md).
+- **Markets: one store, or two**: one store with Markets and Arabic
+  and English translations unless tax or legal entity differ.
+- **Checkout**: use checkout extensibility; never plan on
+  `checkout.liquid` for the information, shipping or payment steps
+  [S30].
+- **Trap**: pixels pasted into the theme that the sunset of script tags
+  on order-status pages removes; use customer events.

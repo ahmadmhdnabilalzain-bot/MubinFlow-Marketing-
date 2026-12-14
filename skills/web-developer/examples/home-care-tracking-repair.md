@@ -73,3 +73,10 @@ sheet should agree within the tolerance in the measurement pack
   technicians are full (a single setting, listed in the hand-over).
 - Call tracking numbers need a vendor and the ppc-specialist; not part
   of this change.
+
+## Choosing
+
+- **Copy this shape when** leads exist but events are doubled, missing
+  or unconsented; fix the data before reading any trend.
+- **Does not fit**: a site with no tags yet; use the tracking playbook
+  from step 1.

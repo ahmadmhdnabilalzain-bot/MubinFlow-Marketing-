@@ -23,7 +23,7 @@ developer asks for a CSP, fast pages and an accessibility pass.
    session cookie was removed from the public pages so they cached.
 5. Screen reader: NVDA with Chrome and VoiceOver on iPhone found an
    unnamed basket icon button and a dialog that left focus behind;
-   both fixed. JAWS not run (needs the owner).
+   both fixed. JAWS not run (needs the managing-director agent).
 
 ## Why the near options were not used
 
@@ -36,3 +36,16 @@ developer asks for a CSP, fast pages and an accessibility pass.
 
 Passes the gate. Gap listed: JAWS untested; the audience's device mix
 was not known.
+
+## Choosing
+
+- **Nonce with strict-dynamic, or a host allowlist**: nonce for a shop
+  with accounts and a tag manager; allowlist only for a static site with
+  one or two script hosts.
+- **Cache public pages, or none**: cache category and content pages at
+  the edge; bypass cart, checkout and account; remove the session
+  cookie from public pages so they can cache.
+- **Scan only, or add a screen reader**: add one; a scanner misses lost
+  focus and unnamed buttons.
+- **Does not fit**: a brochure site on a builder that cannot set
+  headers; run the inventory, secrets and screen-reader steps only.

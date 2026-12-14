@@ -78,3 +78,20 @@ them, live; a diff list with before and after evidence and a
 
 A change set of 20 items: half a day to two days, plus the one-week
 check. [judgment]
+
+## Choosing
+
+- **Batch by type, or all at once**: by type (titles, canonicals,
+  redirects, schema) so a change in rankings traces to one cause.
+- **Inside the mandate, or prepare**: only the Tier 1 items go live
+  alone; any change in how a page ranks is prepared on staging for the
+  client's release.
+- **Redirect, canonical or noindex**: 301 for a page that moved;
+  canonical for duplicates that must stay reachable; `noindex` for
+  pages that should not rank, never for pages that robots.txt blocks
+  (the tag cannot be read).
+- **Verify**: crawl before and after and diff status codes, titles and
+  canonicals.
+- **Does not fit**: content strategy and keyword choice; that is the
+  seo-specialist's.
+- **Trap**: a canonical pointing to a redirected URL.

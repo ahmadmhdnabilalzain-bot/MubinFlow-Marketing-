@@ -66,3 +66,12 @@ needs-client.
 - `account-manager`: take it into the recommendation, by <YYYY-MM-DD>.
 - `marketing-strategist`: read it into the win plan, by <YYYY-MM-DD>.
 ```
+
+## Choosing
+
+- **Use when only the signed brief exists** and the site is read from
+  outside, with no access and no login.
+- **Does not fit**: a build review or an audit with access; use the
+  [QA report](qa-report.md) or the
+  [site audit fix list](../playbooks/site-audit-fix-list.md).
+- **Trap**: a guarantee. State what was not assessed and why.

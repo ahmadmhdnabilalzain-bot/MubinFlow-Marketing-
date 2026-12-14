@@ -188,3 +188,19 @@ roaster's hands and the bag, no flat-lay beans. Leaned on:
   still yours to make specific.
 - A studied piece fits too well. Take the technique and change the
   material: the designs belong to their makers.
+
+## Choosing
+
+- **Define a style by its materials, not its adjectives**: use the
+  material sheet for any brief where the client says "premium" or
+  "modern"; it turns the word into type, colour, texture, motion and
+  image decisions that can be checked. Does not fit: a build that
+  inherits a signed brand kit; there, extend the kit.
+- **One signature material, not five**: pick the one that carries the
+  brand (type, a texture, a motion habit) and keep the rest quiet.
+- **Texture and motion**: texture only when it survives compression and
+  a phone screen; motion only where a state changes.
+- **When the standard move is wrong**: say which default you broke and
+  why, in a sentence taken from this client.
+- **Trap**: a competent but anonymous page. Compare against the weak
+  version of the category before sign-off.

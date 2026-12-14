@@ -139,3 +139,21 @@ one day or more [judgment].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- **Tag manager, or code in the page**: a tag manager for sites with
+  marketing tags that change; code in the page for one or two tags on
+  a site with developer control. Never both for the same event.
+- **Client-side only, or add server-side**: add server-side events
+  only where the plan asks or ad blockers lose a measured share of
+  purchases; it adds hosting, consent handling and deduplication work.
+- **Consent gate first**: defaults before any tag; test denied, then
+  granted, then a page change.
+- **Event names**: the plan's names, not each vendor's; map once in
+  the data layer.
+- **Test with a real order**: a preview-mode click is not proof.
+- **Does not fit**: a site with no consent banner design yet; do the
+  consent design first.
+- **Trap**: a purchase event firing again on a reload of the thank-you
+  page; deduplicate with the order id.

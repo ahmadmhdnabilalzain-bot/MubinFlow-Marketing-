@@ -105,3 +105,22 @@ Rimal Roastery has COD at 28% of orders with high returns. Controls:
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- **Gateway**: choose by what the client's account is licensed for and
+  which wallets and pay-later options the gateway lists on its own
+  page that day, not by habit; a gateway whose UAE availability is not
+  confirmed stays marked unverified.
+- **Pay later on the product page, or at checkout only**: on the product
+  page for baskets where the instalment changes the decision (higher
+  ticket); checkout only for low-ticket stores, to avoid clutter.
+- **COD on, or prepay only**: COD on for a store whose buyers expect it
+  and that can confirm every order by message first; prepay only for
+  made-to-order items, subscriptions and any product with a high
+  return rate.
+- **Tax-inclusive display**: always, for consumer prices.
+- **Does not fit**: another country's market; pass it to the
+  account-manager.
+- **Trap**: a COD fee added before the compliance pack states its
+  position.

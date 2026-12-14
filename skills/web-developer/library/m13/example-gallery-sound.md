@@ -23,3 +23,14 @@ work opens, readable on every phone, in English and Arabic."
 
 Near options rejected: GSAP-style scroll choreography (not used in this
 pack), a background music loop (annoys, fails autoplay).
+
+## Choosing
+
+- **Sound as a toggle, or autoplay**: a toggle, off by default,
+  remembered; autoplay fails on phones and annoys in public places.
+- **Cues, or a music bed**: short cues tied to a visible action; a
+  quiet bed only when the client asks and the toggle stays.
+- **Fluid type, or fixed steps**: fluid for display headings with
+  checked ratios; body text fixed.
+- **Does not fit**: a clinic or a checkout page, where sound adds no
+  value.

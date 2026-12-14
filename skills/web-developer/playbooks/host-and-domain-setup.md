@@ -86,3 +86,23 @@ domain is a licence, and only accredited registrars act on it.
 
 Guidance for builders, not legal advice; confirm domain rules with the
 registrar.
+
+## Choosing
+
+- **Change DNS records only, or move name servers**: records only
+  whenever the current DNS host can point to the new web host; move
+  name servers only when the client wants one console for DNS and the
+  full zone has been recreated and compared line by line. Never on the
+  same day as the web host move.
+- **Scoped token or a screen-share**: a scoped, expiring token if the
+  registrar offers it; otherwise a call where the client enters the
+  records while we watch. Never the owner login.
+- **Apex or www as the canonical**: pick one, redirect the other with a
+  301, and match it in the sitemap and canonical tags; apex needs a
+  host that supports ALIAS or flattened CNAME.
+- **Lower the TTL first, or accept the wait**: lower 72 hours ahead for
+  any shop or booking site; a brochure site can accept a slow switch.
+- **Does not fit**: registrar, ownership or transfer work. That stays
+  with the client at an accredited registrar. [S222]
+- **Trap**: forgetting SPF, DKIM and DMARC records when the zone is
+  re-created; mail then lands in spam or bounces.

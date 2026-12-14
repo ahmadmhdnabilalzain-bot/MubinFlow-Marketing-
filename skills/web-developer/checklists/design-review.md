@@ -57,3 +57,14 @@ the items are in
 - [ ] What works is named, with why, so it survives the fixes.
 - [ ] No more than two review rounds; decisions logged with the
       date.
+
+## Choosing
+
+- **Design review, or pre-handoff**: this one on rendered design work
+  from a junior, the graphic-designer or a client's designer; the
+  [pre-handoff checklist](pre-handoff.md) on a build.
+- **Idea first, then the Never-ship list**: if the idea fails, do not
+  polish the rest.
+- **Cold reviewer, or self-review**: a fresh agent shown only the
+  pictures for the idea test; self-review is not a cold read.
+- **Does not fit**: exploring directions. Use it only on what exists.

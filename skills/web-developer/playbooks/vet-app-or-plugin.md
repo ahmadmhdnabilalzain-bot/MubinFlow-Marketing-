@@ -63,3 +63,21 @@ by design, so they cannot. [S127]
 - A free plugin that is the front for a paid upsell and a tracker.
 - Two plugins doing one job (two SEO plugins writing the same tags).
 - Abandoned plugins left installed but deactivated: remove them.
+
+## Choosing
+
+- **Add-on, theme setting, or custom code**: a theme or platform
+  setting first; a few lines of child-theme code when the need is
+  display only; an add-on only for payments, shipping, forms, search
+  and other jobs that need updates and support.
+- **Free, or paid with support**: paid with support for anything on the
+  checkout or booking path; free only when the directory shows recent
+  updates, a tested-with version near the current core and no upsell
+  tracking.
+- **Accept, accept with limits, or reject**: accept with limits when
+  the feature is needed and the weight can be capped (load on idle, not
+  on cart); reject at any hard stop.
+- **Does not fit**: a tag-manager template for a pixel with no consent
+  category; fix consent first.
+- **Trap**: two plugins that do one job. Pick one, remove the other
+  and its tables.

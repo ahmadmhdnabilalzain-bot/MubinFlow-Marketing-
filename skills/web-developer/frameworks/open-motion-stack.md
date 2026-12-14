@@ -21,8 +21,9 @@ Verified: 2026-12-11; Lenis and Baseline lines re-read 2026-12-14
 - Pin exact versions in the lockfile. Before adding any package, open
   its licence file and write the licence in the build file. A package
   with no licence, a custom licence, AGPL or GPL is refused until the
-  owner decides. `@theatre/studio` is AGPL-3.0: use it on the agent's
-  own machine to author timelines, never ship it; counsel to confirm.
+  managing-director agent settles. `@theatre/studio` is AGPL-3.0: use
+  it on the agent's own machine to author timelines, never ship it;
+  counsel to confirm.
   [S212] [judgment]
 
 ## The choice, lightest first
@@ -90,3 +91,24 @@ scroll with Lenis on; section 6 plain HTML with the order form. Weight:
 poster 180 KB, page shell 90 KB script, scene 380 KB code plus a
 1.1 MB model, loaded after the poster. Under reduce: Lenis not created, six
 stills each with its words. No GSAP anywhere.
+
+## Choosing
+
+- **Take the lightest tool that does the effect**: CSS scroll-driven
+  animation, then View Transitions, then Motion, then anime.js, then
+  Lenis, then a scene. Each step up costs weight and INP; step up only
+  when the lighter one cannot do the job.
+- **Motion, or anime.js**: Motion for components, gestures, layout and
+  springs (React or plain); anime.js for SVG path draw and morph in a
+  story section with no React need.
+- **Lenis, or native scroll**: Lenis only where scroll position drives a
+  camera or a long story; native scroll on any page where people
+  compare, search and fill forms. Does not fit: product pages and
+  checkouts.
+- **Rive, Lottie or dotLottie, or CSS**: CSS for a spinner or hover;
+  dotLottie for a flat designed loop; Rive when the artwork reacts to
+  state.
+- **Trap**: adding a library for one effect that CSS covers. Count the
+  kilobytes and the licence line before the install.
+- **Trap**: `@theatre/studio` is AGPL; author on your own machine and
+  never ship it.

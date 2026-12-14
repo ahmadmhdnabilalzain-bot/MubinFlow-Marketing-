@@ -133,3 +133,20 @@ names the open tool we use instead ([GSAP map](gsap-to-open-map.md)).
 - Open build: shared tokens ([design system](design-system-and-tokens.md))
   so the 3D palette, the type and the app screens match.
 - Lesson: the site is judged with the product's screens beside it.
+
+## Choosing
+
+- **Read a teardown, or build from the brief**: read one entry when the
+  client asks for "a site like that" so the idea can be named in a
+  sentence; skip them when the brief is a booking or catalogue site,
+  where the studies of clinics and shops in
+  [studied sites](studied-sites.md) fit better.
+- **Open build, or the studio's stack**: always the open build (Motion,
+  Lenis, Three.js, Blender); the stack read is what the studio used,
+  not what we may use (`LEDGER.md` 4dx).
+- **Take the judgement, not the picture**: the lesson line of each entry
+  is the transferable part; the accolade count is the studio's own
+  claim and proves nothing about our build.
+- **Trap**: copying the weight. Most entries ship a full-screen scene;
+  the budget for the client's phone and the UAE network decides, not
+  the entry ([performance budget](performance-budget.md)).

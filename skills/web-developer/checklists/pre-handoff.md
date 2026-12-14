@@ -114,3 +114,19 @@ risk written in the `qa-report`. Never name a person as an owner.
 - [ ] Release slot proposed to the person who releases; smoke test steps listed.
 - [ ] Hand-over notes followed once from the top and attached.
 - [ ] `qa-report` complete with evidence for each line.
+
+## Choosing
+
+- **This checklist, or the review checklist**: this one for your own
+  build before it goes to the operations-manager; the
+  [review checklist](review.md) for another builder's work or an
+  inherited site.
+- **Full run, or the short run**: the full list for a new build or a
+  template change; the build and performance blocks only for a copy or
+  image edit.
+- **Evidence, never recall**: an item with no evidence in the
+  `qa-report` fails.
+- **Does not fit**: a design not yet built; use the
+  [design review](design-review.md).
+- **Trap**: ticking "tracking works" from a preview click; test with a
+  real submission.

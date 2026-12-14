@@ -48,9 +48,13 @@ What changes in this role in the UAE. General market facts live in the
 - Address forms: do not require a postcode. Ask for emirate (a
   dropdown of the seven), area or community, street or building, and
   unit or villa number, plus a delivery note and a map pin or
-  landmark. [S110] That most UAE addresses work without postcodes, and
-  the role of Makani codes and P.O. boxes, was not confirmed on an
-  official page; confirm with the courier's own form. [unverified]
+  landmark. [S110] Dubai Municipality's own pages
+  describe Makani as a 10-digit code for a building entrance, shown on a
+  plate at the entrance, with a lookup site and app; its own head-office
+  contact page prints a P.O. box as well as a Makani number, so ask for
+  both fields as optional. [S14803] That most UAE addresses work without
+  postcodes was not confirmed on an official page; confirm with the
+  courier's own form. [unverified]
 - Capture an alternative phone: delivery drivers call.
 
 ## Money and tax
@@ -165,3 +169,17 @@ date read before acting.
 - Calendar: plan content freezes and launches around Ramadan, Eid and
   the summer peak; approvals slow down in those weeks. [judgment]
   See [scope and estimate](playbooks/scope-and-estimate.md).
+
+## Choosing
+
+- **Address form**: emirate dropdown, area, street or building, unit,
+  optional Makani and P.O. box, a delivery note and a second phone; no
+  required postcode. Does not fit a courier whose own form demands a
+  field; follow the courier.
+- **Phone validation**: liberal on format, strict only on length.
+- **Time**: one zone, Asia/Dubai, for every slot; never a foreign
+  offset.
+- **Another country**: decline that part in one line and pass it to the
+  account-manager.
+- **Trap**: slots that cross midnight, checked on date strings rather
+  than instants.

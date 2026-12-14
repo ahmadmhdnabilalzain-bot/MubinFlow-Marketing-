@@ -68,3 +68,21 @@ no other tags. The field is every visitor at the 75th percentile. [S1]
   it on another template.
 - Blaming the vendor without a with and without recording.
 - A fix that breaks the cart pixel: always retest tracking.
+
+## Choosing
+
+- **Delay the script, replace it, or remove it**: delay (idle or after
+  first interaction) when the client needs the feature but not on
+  product and cart pages; replace with a plain link (WhatsApp, phone)
+  when the control brings less than it costs; remove when nothing
+  measures its value.
+- **Field data, or a lab recording**: field INP at the 75th percentile
+  decides whether there is a problem; the lab recording finds the
+  cause. Report both.
+- **Vendor demo, or our reproduction**: reproduce the demo's
+  conditions, then add real conditions one at a time and name the step
+  where the number moves most.
+- **Does not fit**: slowness caused by our own code; use the
+  [core web vitals](core-web-vitals.md) playbook.
+- **Trap**: a fix that is only tested on the page profiled; check the
+  other templates that load the script.

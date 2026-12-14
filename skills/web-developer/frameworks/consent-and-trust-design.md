@@ -134,3 +134,22 @@ Arabic page, with the footer link "Cookie choices". The enquiry form
 asks name, mobile and treatment; marketing messages are a separate
 unticked box; the page makes no outcome claim and shows no
 before-and-after images until the regulator's approval is on file.
+
+## Choosing
+
+- **Equal Reject and Accept, or hidden Reject**: equal prominence,
+  always; hiding the choice is a dark pattern and a trust loss at once.
+- **Banner on first screen, or after the first interaction**: on the
+  first screen, small and bottom-placed, for any site with non-essential
+  tags; a site with no such tags needs no banner and should say so in
+  its privacy page instead.
+- **Single-step or layered banner**: single step for two tag purposes;
+  layered (categories behind "Settings") for four or more, with the
+  reject path never behind the layer.
+- **Form: one field fewer, or one step more**: for lead forms, fewer
+  fields beat a progress bar; use steps only when the data is needed
+  to quote (insurance, clinic booking). [judgment]
+- **Does not fit**: legal text on regulated services; that goes to the
+  compliance pack. This file never says a site "is compliant".
+- **Trap**: pre-ticked boxes and "legitimate interest" wording copied
+  from a foreign template.

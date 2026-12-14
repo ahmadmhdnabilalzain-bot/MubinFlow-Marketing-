@@ -86,3 +86,20 @@ quote time, not quoted from memory.
 - A script tag on the thank-you page for the purchase event. Catch:
   use the platform's checkout events (see
   [tracking](tracking-implementation.md)).
+
+## Choosing
+
+- **Theme, headless or Hydrogen for Shopify**: theme for most
+  catalogues and apps; headless on our front end when a WebGL hero or
+  scroll scene is the idea; Hydrogen only when the client wants
+  Shopify-hosted rendering and its licence has been read. Not the Buy
+  Button channel on a store or blog.
+- **Direct API, or a connector app**: a connector for one-way syncs the
+  client can see (form to CRM); direct API only when the logic needs
+  retries, mapping or a webhook queue.
+- **Read live, or cache**: cache reads 60 seconds to 5 minutes; never
+  cache carts or prices at checkout.
+- **Key location**: server-side for any key that can write; a public
+  token in the browser only for read-only storefront data.
+- **Trap**: a provider described from memory; read its page the day you
+  write the line and cite it.

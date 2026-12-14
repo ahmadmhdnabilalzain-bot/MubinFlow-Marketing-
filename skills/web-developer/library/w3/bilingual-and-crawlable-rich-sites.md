@@ -136,3 +136,22 @@ it loads only when Arabic text appears was not checked. [S724]
 HTML-first with a canvas layer fits any public page; it does not fit a logged-in
 tool, where keyboard rules still hold. A language URL per version fits sites
 that want search in both languages; a client swap alone does not.
+
+## Choosing
+
+- **Server render or static prerender, or a client shell**: server or
+  prerender for every public page with a canvas; a client shell only
+  for a tool behind a login, where search is moot but keyboard and
+  screen-reader rules stay.
+- **Separate language URLs, or a switcher on one URL**: separate URLs
+  with `hreflang` lists on each, because a crawler cannot see a script
+  toggle.
+- **Object side in RTL**: mirror the composition (text at the inline
+  start, object opposite), never the model.
+- **Alt text, or `aria-hidden` for the canvas**: `aria-hidden` on the
+  canvas, with the content in HTML and a described poster in
+  `<noscript>`.
+- **Does not fit**: a one-language campaign page with no search goal;
+  keep `lang` correct and skip alternates.
+- **Trap**: `x-default` pointing to a language the client does not
+  serve.

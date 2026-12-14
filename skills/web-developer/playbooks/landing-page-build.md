@@ -101,3 +101,21 @@ second look (another agent or the operations-manager) can open the
 Single-language page from complete inputs: four to eight hours
 including QA. Bilingual: add three to five hours. Each missing input
 adds waiting time, not your effort. [judgment]
+
+## Choosing
+
+- **Static HTML on a CDN, or the client's platform**: static for a
+  campaign page on its own subdomain or path; the client's platform
+  when the page must sit under their domain with their theme, forms
+  and editors.
+- **Form: native post, or script**: a native HTML form with a server
+  endpoint first; script only for inline validation and a thank-you
+  state. The form must work with scripts off.
+- **Hero: image, loop or scene**: image or loop by default; a scene
+  only when the visitor acts on it, behind the fallback ladder.
+- **Arabic**: built with the page, not afterwards, whenever the spec
+  asks.
+- **Does not fit**: a multi-page site or a shop; use
+  [no-code and CMS builds](no-code-and-cms-builds.md) or
+  [WooCommerce](woocommerce-setup.md).
+- **Trap**: the page built before the budget; set it at step 3.

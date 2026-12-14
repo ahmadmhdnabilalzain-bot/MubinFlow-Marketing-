@@ -63,7 +63,7 @@ never cleared on a weak graphics card. Our builds do the opposite.
    grain only on a high tier, off on mid phones and under reduce.
    - Tool: the three.js `EffectComposer` (MIT) before any
      third-party package; a package under Zlib or other licences
-     goes to the owner first.
+     goes to the account-manager first.
    - Done when: the scene reads well with every pass off.
 8. **Display text in the canvas.** Baked to a texture or drawn from
    a glyph atlas; English only unless Arabic is drawn on a 2D canvas

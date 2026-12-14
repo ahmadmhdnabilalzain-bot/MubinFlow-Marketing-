@@ -90,3 +90,21 @@ position, so a letter moved on its own is drawn wrong. Rules:
 - A pinned section with no keyboard path. Catch: tab through it.
 - A scrub that plays on a phone at 20 frames a second. Catch: the
   throttled run; swap scrub for a one-shot reveal.
+
+## Choosing
+
+- **Leave a client's GSAP in place, or rebuild**: leave it until a
+  rebuild is on the plan; never add new GSAP features. A rebuild moves
+  the effects to the open tools in the map.
+- **Pick the open tool by the effect**: scroll-linked CSS timelines for
+  reveals and progress; Motion for sequences and springs; Lenis only
+  where smooth scroll is part of the idea; our splitter for Arabic-safe
+  text. If nothing in the map matches, the effect is probably not
+  worth its frame budget. [judgment]
+- **Pin with `position: sticky`, or a library pin**: sticky for any
+  single-section pin; a library pin only when a timeline must hold
+  several sections, with a reduced-motion fallback.
+- **Does not fit**: copying a named site's code or assets. Technique
+  only.
+- **Trap**: swapping the library and keeping the same motion budget.
+  Re-measure INP and scroll cost after the swap.

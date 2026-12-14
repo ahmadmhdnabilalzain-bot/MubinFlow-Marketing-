@@ -41,9 +41,24 @@ client's own figures), the brand files, the current page weights.
 - Weights within budget; the heavy script loads late.
 - Real-device result or a stated gap; no AR claim from a desktop run.
 - Zoom, keyboard, reduced motion and RTL checked.
-- Paid tools named "needs the owner"; nothing bought or assumed.
+- Paid tools named "settled by the managing-director agent"; nothing
+  bought or assumed.
 
 **Engineering note** (hand-in): feature, technique and rung, files and
 weights, fallbacks, test list with results and gaps, review date.
 
 Examples: `example-showroom-ar.md`, `example-gallery-sound.md`.
+
+## Choosing
+
+- **Which method file**: AR goes to `ar-and-model-viewer.md`, sound to
+  `web-audio.md`, type to `fluid-type-and-fonts.md`, client data to
+  `js-modules-and-client-data.md`; pick the rung with
+  `technique-choice.md` first.
+- **Build the fallback first**, then the feature; the page must work
+  with the feature off.
+- **Real devices, or a stated gap**: one iPhone, one Android and one
+  low-end Android for anything animated or 3D; otherwise the gap goes in
+  the note.
+- **Does not fit**: general engineering work; use the engineering
+  playbook in `../f4`.

@@ -41,3 +41,16 @@ not allow; next review date.
 
 Do not run it for a one-page brochure on a builder that cannot set
 headers: do steps 1, 2 and 5 only and say why the others are skipped.
+
+## Choosing
+
+- **Full run, or the short run**: the full eight steps for a shop, a
+  booking site or any site with accounts or third-party scripts; the
+  short run (inventory, secrets, screen reader) for a brochure site on a
+  builder that cannot set headers.
+- **Report-only first, always**: a policy enforced on day one breaks a
+  tag you did not list; a week of reports shows it.
+- **Award entry**: only after the jury pass; see
+  [award jury model](award-jury-model.md).
+- **Trap**: a cache table that does not match live headers; check with
+  `curl -sI` on each route.

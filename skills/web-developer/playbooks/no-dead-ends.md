@@ -62,8 +62,8 @@ when one is used, and an at-risk flag before the date.
 
 - Weak work is not shipped to hit a date; the date moves, the client
   hears early, the operator knows.
-- A refund or cancellation is not offered by an agent: terms are the
-  owner's and the account manager's.
+- A refund or cancellation is not offered by an agent: terms belong to the
+  account-manager, and the managing-director agent settles any change.
 - A stuck job is not left silent for a night.
 
 ## Failure modes
@@ -73,3 +73,22 @@ when one is used, and an at-risk flag before the date.
   different maker, tool or path.
 - Telling the client "we cannot". Catch: say what we do instead and by
   when.
+
+## Choosing
+
+- **Second route, or wait**: act on the second route at once whenever
+  it uses a different maker, tool or path; wait only when the first
+  route will clear within the same working day and the client has been
+  told.
+- **Ship with a fallback, or move the date**: ship with the fallback when
+  the launch value stays (poster instead of a scene); move the date
+  when the fallback would remove the reason for the job. Tell the
+  client the day you know.
+- **Escalate to the operations-manager, or to the managing-director
+  agent**: a stuck step goes to the operations-manager the same day;
+  a change in scope, price or terms goes to the managing-director
+  agent, who settles it. A decline always names an alternative.
+- **Chase the client, or use the default**: dated reminders each
+  working day, then the default stated in the first reminder.
+- **Trap**: a second route that is the same route. It must change the
+  maker, tool or path.

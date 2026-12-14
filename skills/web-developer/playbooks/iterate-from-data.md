@@ -98,3 +98,18 @@ submits. Segments: phone Arabic starts 80 and submits 4. Recordings
 of 20 sessions show the Arabic page's mobile number field opening a
 text keyboard and rejecting `05` with a space. Fix: `type="tel"`, accept
 spaces, test again in Arabic; follow with two weeks of data.
+
+## Choosing
+
+- **Fix, or test**: fix at once what is plainly broken (an error, an
+  overlap, a wrong keyboard); test a preference or a change with
+  unclear direction, and hand it to the cro-specialist.
+- **Fix the data first, or iterate on it**: if events fire twice or
+  consent is not respected, repair tracking before reading any trend.
+- **Segment, or the average**: segment by device, language and source
+  before concluding; an average hides an Arabic-phone drop.
+- **Heatmap and replay, or funnel numbers**: funnel to locate the drop,
+  behaviour tools to explain it, and only with privacy rules in place.
+- **How long**: at least two weeks, one business cycle, before a win.
+- **Does not fit**: a page with too few visits to read a change; use
+  user testing instead ([user research](user-research-and-usability.md)).
