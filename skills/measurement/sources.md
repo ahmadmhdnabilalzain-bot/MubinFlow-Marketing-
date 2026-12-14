@@ -2180,3 +2180,61 @@
 - tier: P
 - supports: 24, 48 and 72 hour windows, 25 events and 130 kB limits,
   synthetic session_id warning
+
+## S14327
+- title: About attribution models and attribution settings
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/2198119873776795
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard and incremental models, click-through 1 or 7 days,
+  view-through 1 day, engage-through 1 day, no comparison across models
+
+## S14328
+- title: Funnel exploration
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9327974
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10 steps, 4 segments, open and closed funnels, breakdown
+  attribution to first value, elapsed time
+
+## S14329
+- title: Data freshness
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11198161
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: realtime, intraday 2 to 6 hours, daily timeline, 7 day late
+  data, 12 day key event credit change
+
+## S14330
+- title: Implementing the BG/NBD model for customer base analysis in Excel
+- publisher: Bruce Hardie, London Business School (author's notes)
+- url: https://www.brucehardie.com/notes/004/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BG/NBD model of Fader, Hardie and Lee, spreadsheet fit
+
+## S14331
+- title: Set up consent mode on websites
+- publisher: Google for Developers, Tag Platform
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: 2026-10-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: four consent types, default and update, region scoping,
+  url_passthrough, ads_data_redaction, common issues
+
+## S14332
+- title: Consent mode in Tag Manager
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/10718549
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Consent Initialization trigger, built-in consent checks

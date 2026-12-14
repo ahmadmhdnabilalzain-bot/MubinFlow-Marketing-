@@ -137,3 +137,35 @@ shrinks [judgment].
    central case beside them.
 4. State the one input that would move the answer most and how it
    will be measured next.
+
+## Probabilistic customer-base models, read 2026-12-14
+
+For repeat buyers who can leave without telling you (a cafe, a
+roastery, a salon), Fader and Hardie's BG/NBD model estimates, from
+each customer's purchase count, last purchase date and age, how many
+more purchases to expect and the chance the customer is still active;
+the author's note shows how to fit it in a spreadsheet [S14330]. Use
+it when you hold a transaction log of at least 12 months and a few
+hundred repeat customers [judgment on size]. It is the wrong tool for
+subscriptions with a known end date (use cohort survival) and for
+one-off purchases (nothing to model).
+
+## Choosing
+
+- Under 100 customers or under 6 months: a plain cohort table with
+  the range from the file above; no model.
+- Retail or food with repeat purchase, 12 months of orders: BG/NBD
+  for expected purchases, times margin per order, discounted.
+- Contract clients (retainers, memberships): survival by start
+  month; LTV is margin times expected months.
+- Always show LTV to CAC as a range; payback in months is the
+  figure a client can check against cash.
+
+## Traps
+
+- Fitting a model to a year that included a launch discount: the
+  repeat rate is inflated.
+- Averaging LTV across a mix of one-off and loyal customers: report
+  by segment.
+- Quoting an LTV that needs a retention figure from a benchmark
+  rather than the client's own cohort.
