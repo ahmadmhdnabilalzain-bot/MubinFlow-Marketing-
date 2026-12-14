@@ -1776,3 +1776,36 @@
   maximum, up to 10 emojis; headline 70 to avoid truncation, 200 maximum;
   description 100, 300 maximum; description shows only for images under 200
   pixels wide or off-feed
+## S20122
+- title: Instagram Reels ad specifications (Meta Ads Guide)
+- publisher: Meta
+- url: https://www.facebook.com/business/ads-guide/update/image/instagram-reels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: primary text 44 characters recommended; 9:16, 1440 x 2560
+## S20123
+- title: TikTok auction in-feed ad specifications (Ads Manager help)
+- publisher: TikTok
+- url: https://ads.us.tiktok.com/help/article/video-ads-specifications
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a Spark Ad caption comes from the organic caption, 4 lines shown;
+  a non-Spark caption has no clickable links, @ or hashtags; display name one
+  line, 20 characters in languages other than Chinese, Japanese, Korean
+## S20124
+- title: Federal Decree-Law 36 of 2021 on Trademarks (English text)
+- publisher: Ministry of Economy and Tourism (moet.gov.ae)
+- url: https://www.moet.gov.ae/documents/20121/376326/Trademarks.pdf/691876a6-2dbb-90b1-f8b1-c52d4dfce538?t=1645596128927
+- published: 2021-09-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: Article 2 what a mark may be (names, words, letters, numbers,
+  shapes, colours, a sound or smell); Article 3 what cannot be registered (no
+  distinctive character, custom names of goods, flags and emblems, religious
+  symbols, misleading geography, a third party's name or trade name without
+  consent, similar to an earlier mark, copies or translations of a well-known
+  mark, the words Registered or Copyright); Article 21 ten years from filing,
+  renewable; cancellation for five years of non-use; English text is a
+  translation hosted by the ministry

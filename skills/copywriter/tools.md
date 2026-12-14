@@ -58,14 +58,17 @@ field list; this pack does not restate limits.
   on attributes and health apply [S12][S13]. Read 14 December 2026:
   Facebook feed image ad, primary text 50 to 150 characters, headline
   27 [S20120]; Instagram feed, primary text 125, headline 40
-  [S17518]. These are Meta's recommended lengths, not hard stops.
+  [S17518]; Reels primary text 44 [S20122]. These are Meta's
+  recommended lengths, not hard stops.
 - **LinkedIn single image ads**: introductory text 150 characters to
   avoid truncation (3,000 maximum, 10 emojis), headline 70 (200
   maximum), description 100 (300 maximum); the description shows only
   on small images or off the feed, so never put the offer there
   [S20121]. A figure is set in a pack file only here; other files link.
 - **TikTok and LinkedIn ads**: policy-specific; claims need support
-  [S18][S20].
+  [S18][S20]. TikTok in-feed, read 14 December 2026: a Spark Ad uses
+  the organic caption, 4 lines shown; other captions carry no links,
+  @ or hashtags; display name 20 characters [S20123].
 - **Google Business Profile posts and product text**: short, factual;
   accuracy supports ranking and trust.
 - **WhatsApp Business templates**: authored in WhatsApp Manager or via
