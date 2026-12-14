@@ -143,3 +143,46 @@ reason in one clause.
 - Spending the second half on a hope, not a signal.
 - A creator post a few hours early: the embargo had no minute.
 - A launch grid with no holiday in it.
+
+## Platform settings that carry a launch (read 2026-12-14)
+
+- Creator posts carry the paid partnership label; on Instagram the
+  brand must approve the first tag, and until it does the label shows
+  without the brand name [S15005]. Send and approve the tag request at
+  T minus 14, not on the day.
+- Scheduling: Instagram holds up to 25 posts a day and 30 days ahead
+  on a public account [S145], so the whole Open phase can be queued;
+  the live items stay manual.
+- A launch Live needs a public account of 1,000 followers or more and
+  can be rehearsed in Practice mode [S15008].
+- Originality: reuse of creators' footage is cleared in the contract;
+  a reshare of it without material edits is not recommended to
+  strangers [S15003].
+
+## Advanced method: the pre-mortem
+
+At T minus 21 the team writes five sentences, each starting "It is T
+plus 3 and the launch failed because...". The two most likely become
+rows in the grid with an owner and a trigger (a late asset, a creator
+who does not post, a sold-out product, an unapproved claim). A launch
+plan with no failure row is a wish.
+
+## Traps
+
+- Paid starting at T minus 38 before tracking is checked.
+- Creator money paid at signing.
+- A countdown post that goes out after the product sells out.
+- An unapproved claim in a hero asset found at T minus 2.
+- Twelve messages for a five-phase plan.
+
+## Choosing
+
+- A first store with a small cap: two tranches and a signal. Not all
+  spend up front.
+- A repeat product with a warm list: a shorter grid, Open and Sustain
+  only. Not a full tease.
+- A hard-dated venue event: the [live playbook][lv]. Not this grid.
+- A product with a regulated claim: the claim approved at T minus 28.
+  Not at the end.
+
+[lv]: ../playbooks/live-and-event-coverage.md

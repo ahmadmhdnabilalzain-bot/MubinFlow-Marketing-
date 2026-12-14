@@ -104,3 +104,32 @@ format, test a new first frame.
 [da]: ../../creative-director/frameworks/distinctive-assets.md
 [pn]: ../../creative-director/frameworks/platform-native-creative.md
 [ve]: ../../copywriter/playbooks/video-and-reel-scripts.md
+
+## Advanced method: the retention curve diagnosis log
+
+For each video that is read, record the curve shape (early cliff,
+steady slope, mid dip, late drop, spike), the guess, the one thing
+changed in the next video, and the next result at the same read date.
+After ten entries the account has its own table of what each shape
+meant here, which beats any generic table. Compare only inside one
+length band.
+
+## Traps
+
+- Changing hook, length and music at once: the cause is lost.
+- Reading a curve from under 100 views [S153].
+- Adding fast cuts to a calm product film because the table says cut
+  every 2 to 4 seconds: the table is for talking heads.
+- Captions placed under the platform's own UI.
+- Loud music under voice in a clip that will be viewed on mute.
+
+## Choosing
+
+- A talking-head expert: cut or change picture every 2 to 4 seconds
+  and caption it. Not one static take.
+- A process or product shot that moves on its own: let it run, add a
+  caption. Not extra cuts.
+- A long YouTube video: open on the title's promise. Not a long
+  channel intro.
+- A reel with an early cliff: change only the first frame and line.
+  Not the whole edit.

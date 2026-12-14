@@ -73,3 +73,29 @@ Rimal Roastery fits it as "get ready with the roaster": the true thing
 is the 5 a.m. roast ritual. The sound is in the business library; no
 people are shown mocked; the post is approved in the fast lane and
 goes out in 36 hours, with the decision logged as "adapt".
+
+## Advanced method: the trend ledger
+
+Log each trend seen, with the date first seen, stage when joined, the
+fit-test answers, the decision (ride, adapt, skip) and the result at
+48 hours against the account median. After ten entries, read which
+stage gave the best result for this account: many clients win in the
+climb and lose at the peak. That, not a general rule, sets the window.
+
+## Traps
+
+- Joining at the peak because the client asked in week three.
+- A trend sound not available to business accounts [S88], used
+  anyway: the post is muted or removed.
+- A dated trend referencing a conflict or a tragedy.
+- A reactive post skipping sign-off because it is quick.
+
+## Choosing
+
+- A bold consumer account: join in the climb. Not wait for the peak.
+- A regulated or professional account: skip audio trends; use a
+  format trend with true content. Not a dance.
+- A trend that fails one fit question: skip. Not adapt until it
+  passes by stretching.
+- A brand with a two-hour fast lane: reactive slots. Not a slow
+  five-day approval.

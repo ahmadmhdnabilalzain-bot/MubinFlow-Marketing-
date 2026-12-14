@@ -2411,3 +2411,13 @@ page was opened.
   RTMPS; constant bitrate; AAC or MP3 audio; bitrate ranges by codec,
   resolution and frame rate in a table read on the day; no low-latency
   option at 4K
+
+## S15010
+- title: Impersonation Accounts
+- publisher: Instagram Help
+- url: https://help.instagram.com/446663175382270
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an account pretending to be you or someone you know can be
+  reported through the Help Center impersonation route
