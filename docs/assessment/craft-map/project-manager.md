@@ -35,13 +35,12 @@ Topics: 70. Held: 40. Thin: 27. Missing: 3.
 - HELD: Marketing dependency chains (~frameworks/marketing-dependency-chains.md)
 - HELD: Kickoff meeting (~playbooks/meeting-kickoff.md)
 - HELD: Standards and PMO practice (~frameworks/pmo-and-standards.md)
-- THIN: Project charter and business case (~playbooks/project-plan.md). Lacks: a
-  one-page charter with benefits and go/no-go
-- THIN: Stakeholder identification and engagement plan
-  (~playbooks/stakeholder-map-and-contact-report.md). Lacks: engagement levels,
-  influence and interest grids, comms plan
-- MISSING: Benefits realisation tracking ( ). Lacks: tying a project's output to
-  the client's business result
+- HELD: Project charter and business case
+  (~library/g10/project-charter.md)
+- HELD: Stakeholder identification and engagement plan
+  (~library/g10/project-charter.md)
+- HELD: Benefits realisation tracking
+  (~library/g10/project-charter.md)
 
 ## 2 Planning and estimating
 
@@ -54,16 +53,14 @@ Topics: 70. Held: 40. Thin: 27. Missing: 3.
 - HELD: Plan review (~checklists/plan-review.md)
 - HELD: Service plan and update (retainers) (~templates/service-plan.md,
   ~templates/service-update.md)
-- THIN: Resource levelling and allocation across projects
-  (~frameworks/capacity-and-flow.md). Lacks: levelling method for shared people
-  and agents
-- THIN: Gantt, network diagrams and tooling for schedules
-  (~templates/project-plan.md). Lacks: diagram conventions and tool steps
-- THIN: Monte Carlo schedule and cost risk (~scripts/joint-chance.mjs). Lacks: a
-  distribution-based schedule run and its reading
-- THIN: Agile planning: backlog, sprints, planning poker
-  (~frameworks/methodology-choice.md). Lacks: story writing, sizing, sprint
-  goals for marketing work
+- HELD: Resource levelling and allocation across projects
+  (~library/g10/resource-levelling.md)
+- HELD: Gantt, network diagrams and tooling for schedules
+  (~library/g10/resource-levelling.md)
+- HELD: Monte Carlo schedule and cost risk
+  (~library/g10/schedule-risk-simulation.md)
+- HELD: Agile planning: backlog, sprints, planning poker
+  (~library/g10/agile-for-marketing.md)
 - HELD: Capacity and flow (Kanban) (~frameworks/capacity-and-flow.md)
 - HELD: Task state machine (~frameworks/task-state-machine.md)
 - HELD: Tender costing (~playbooks/tender-costing.md)
@@ -71,9 +68,8 @@ Topics: 70. Held: 40. Thin: 27. Missing: 3.
 - THIN: Programme and portfolio planning (many projects)
   (~frameworks/pmo-and-standards.md). Lacks: portfolio view, prioritisation
   scoring, shared-resource conflicts
-- THIN: UAE calendar, permits and lead times in plans (~uae.md,
-  compliance/permit-chain-check.md). Lacks: a lead-time table by permit and
-  sector
+- HELD: UAE calendar, permits and lead times in plans
+  (~library/g10/lead-times-uae.md)
 
 ## 3 Executing: people, suppliers, delivery
 
@@ -87,23 +83,18 @@ Topics: 70. Held: 40. Thin: 27. Missing: 3.
 - HELD: Meetings: kickoff, work in progress (~playbooks/meeting-wip.md,
   ~templates/meeting-notes.md)
 - HELD: Person-in-the-room routes (~frameworks/person-in-the-room-routes.md)
-- THIN: Production management: shoot scheduling, call sheets, wrap
-  (~playbooks/supplier-booking.md, film-producer pack not loaded). Lacks:
-  call-sheet and wrap-report method (sits with the film producer; the PM needs
-  the dependency view)
-- THIN: Event and activation project management
-  (~frameworks/run-sheet-and-venue-file.md). Lacks: vendor and crowd logistics,
-  permits, risk assessments, load-in
-- THIN: Website and app delivery project management
-  (~frameworks/marketing-dependency-chains.md). Lacks: build phases, staging,
-  UAT, go-live
+- HELD: Production management: shoot scheduling, call sheets, wrap
+  (~library/g10/production-coordination.md)
+- HELD: Event and activation project management
+  (~library/g10/event-delivery.md)
+- HELD: Website and app delivery project management
+  (~library/g10/website-delivery.md)
 - MISSING: Team leadership and conflict resolution ( ). Lacks: motivation,
   conflict, delegation for human and agent teams
-- THIN: Procurement and vendor contract management
-  (~playbooks/supplier-booking.md). Lacks: purchase orders, quotes, three-bid
-  rule, payment milestones
-- THIN: Negotiation with suppliers and clients (~playbooks/supplier-booking.md).
-  Lacks: trade-offs and concessions at project level
+- HELD: Procurement and vendor contract management
+  (~library/g10/procurement.md)
+- HELD: Negotiation with suppliers and clients
+  (~library/g10/procurement.md)
 
 ## 4 Monitoring and control
 
@@ -121,26 +112,23 @@ Topics: 70. Held: 40. Thin: 27. Missing: 3.
   ~checklists/go-live.md, ~checklists/cross-document-gate.md)
 - HELD: Budget and commercials (~frameworks/budget-and-commercials.md)
 - HELD: Reporting culture (~frameworks/reporting-culture.md)
-- THIN: Quantitative risk analysis and contingency sizing
-  (~frameworks/risk-register.md). Lacks: expected-value risk sizing and reserve
-  rules
-- THIN: Quality management (plans, audits, defect logs)
-  (~checklists/pre-delivery-gate.md). Lacks: a quality plan and defect-trend
-  reading
-- THIN: Issue and decision logs (~frameworks/documentation-standards.md). Lacks:
-  decision-log structure and ageing rules
+- HELD: Quantitative risk analysis and contingency sizing
+  (~library/g10/schedule-risk-simulation.md)
+- HELD: Quality management (plans, audits, defect logs)
+  (~library/g10/quality-plan.md)
+- HELD: Issue and decision logs
+  (~library/g10/lessons-register.md)
 
 ## 5 Closing and learning
 
 - HELD: Retrospective (~playbooks/retrospective.md)
 - HELD: Documentation standards (~frameworks/documentation-standards.md)
-- THIN: Project closure and handover to run (~playbooks/retrospective.md).
-  Lacks: a closure checklist, final acceptance, archive rules
-- THIN: Lessons-learned library (~library/worked-examples/index.md). Lacks: a
-  searchable lessons register across projects
-- THIN: Final account and invoice-ready close
-  (~frameworks/budget-and-commercials.md). Lacks: billing close and claims or
-  retention release
+- HELD: Project closure and handover to run
+  (~library/g10/project-closure.md)
+- HELD: Lessons-learned library
+  (~library/g10/lessons-register.md)
+- HELD: Final account and invoice-ready close
+  (~library/g10/project-closure.md)
 
 ## 6 Tools and AI-run delivery
 
@@ -155,8 +143,8 @@ Topics: 70. Held: 40. Thin: 27. Missing: 3.
   contracts between agents
 - MISSING: Remote and multi-time-zone team coordination ( ). Lacks: time zones,
   handoff windows, async rhythm
-- THIN: Project communications management (~frameworks/reporting-culture.md).
-  Lacks: communications matrix and escalation timing
+- HELD: Project communications management
+  (~library/g10/project-charter.md)
 
 ## Choosing the approach
 
@@ -167,8 +155,8 @@ techniques are never defaults.
 - HELD: Choosing a delivery method (~frameworks/methodology-choice.md)
 - THIN: Choosing a recovery option (~playbooks/recovery-plan.md). Lacks: an
   options table with costs and why-not
-- THIN: Choosing agent or human supplier for a task
-  (~playbooks/supplier-booking.md). Lacks: a fit rule by task risk and cost
+- HELD: Choosing agent or human supplier for a task
+  (~library/g10/procurement.md)
 - THIN: Choosing meeting and report cadence by project
   (~playbooks/run-cadence.md). Lacks: fit table by size and risk
 
