@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { splitLines } from './util.mjs';
+import { starterDirs, inStarter } from './starters.mjs';
 
 function walk(dir, base) {
   const out = [];
@@ -29,7 +30,9 @@ function loadEvals(evalsDir) {
 }
 
 export function loadContext({ root, packDir, id, cfg, packs }) {
-  const entries = walk(packDir, '');
+  const all = walk(packDir, '');
+  const starters = starterDirs(all);
+  const entries = all.filter((e) => !inStarter(e.rel, starters));
   const evalsDir = path.join(root, 'evals', id);
   const toShown = (abs) =>
     path.relative(root, abs).split(path.sep).join('/');
@@ -40,6 +43,7 @@ export function loadContext({ root, packDir, id, cfg, packs }) {
     cfg,
     packs,
     entries,
+    starters,
     md: loadMd(entries),
     evalsDir,
     evals: loadEvals(evalsDir),
