@@ -1,7 +1,7 @@
 # Retail and delivery platforms
 
-Verified: 2026-12-14 (ownership, noon rates). Reach: 2026-12-10. Read when a client sells food, grocery or goods
-that shoppers order through an app, or when a plan must say which
+Verified: 2026-12-14 (ownership, noon rates). Reach: 2026-12-10.
+Read when a client sells food, grocery or goods that shoppers order through an app, or when a plan must say which
 platform owns the customer. Ownership and promises change; this file
 dates each one. Store build, fees, listings and marketplace ads sit
 in the [ecommerce](../ecommerce/SKILL.md) pack, not here.
