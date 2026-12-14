@@ -29,7 +29,8 @@ study, with its limits; **Plausible** reasoning without direct proof;
   [S11][S15]. Firm.
 - Training crawling dominates and returns little traffic. Vendor
   measurement [S24]. Plausible, tier X.
-- AI summaries cut clicks. Research, US, one month [S25].
+- AI summaries cut clicks. Non-UAE research, one month [S25];
+  measure UAE clicks.
 - AI referrals convert better. Vendor claim [S23]. Unproven.
 - Paying for mentions or fake reviews. Hype; Google discounts
   inauthentic mentions [S3].

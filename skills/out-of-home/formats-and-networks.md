@@ -75,7 +75,7 @@ launch, or 7 for spectaculars, airport and other controlled inventory
   frame [S16][S13].
 - Product launch with a reveal: full motion where the site allows
   motion; confirm it, because roadside motion is often restricted
-  [S11][S18].
+  [S11].
 - Dwell places (lift, gym, waiting room, mall): more detail is allowed
   because viewers stay longer [S13].
 - Time or weather sensitive offer: dynamic creative

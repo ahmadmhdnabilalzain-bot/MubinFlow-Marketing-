@@ -33,11 +33,11 @@ reports, analytics and a fixed prompt set, and say what each cannot see.
   `utm-convention`. This pack defines no channel rule or source value.
 - Other products differ and change; sample referrers monthly rather
   than trusting a fixed list [judgment].
-- Many AI answers are read without a click. Pew found 8 per cent of
-  visits with an AI summary had a click on a result link, against 15
-  per cent without, and 1 per cent clicked a link in the summary (US,
-  900 adults, March 2025) [S25].
-  Expect fewer clicks and judge by conversions and brand demand.
+- Many AI answers are read without a click. Pew found fewer result
+  clicks on visits that showed an AI summary (non-UAE sample, figures
+  not quoted) [S25]. Expect fewer clicks, judge by conversions and
+  brand demand, and measure the UAE click share on the client's own
+  analytics [judgment].
 - Cloudflare reports AI Search referrals convert at three to five times
   traditional search; vendor claim, unreplicated here [S23].
 - What to do with AI-referred visits on the page is in cro-specialist

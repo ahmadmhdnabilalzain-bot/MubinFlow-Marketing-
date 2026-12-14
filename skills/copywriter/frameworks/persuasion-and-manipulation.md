@@ -60,16 +60,16 @@ only if the booking system shows it.
 
 ## The evidence, and the working test
 
-- **Manipulation works, and the mild kind hides.** A nationally
-  representative US experiment (Luguri and Strahilevitz, 2021)
-  randomised people to no, mild or aggressive dark patterns when
-  declining an enrolled plan: mild patterns more than doubled the
-  share who stayed enrolled, aggressive almost quadrupled it;
-  aggressive ones caused backlash, mild ones did not, and less-educated
-  people were more susceptible to the mild ones [S125]. A crawl of
-  about 11,000 shopping sites found 1,818 dark-pattern instances on
-  1,254 sites, about 11 per cent, and 22 third parties selling them
-  as a service [S126]. So the line is set by our rule, not by whether
+- **Manipulation works, and the mild kind hides.** A randomised
+  experiment (Luguri and Strahilevitz, 2021, non-UAE sample, figures
+  not quoted) compared no, mild and aggressive dark patterns when
+  declining an enrolled plan: mild patterns raised the share who
+  stayed enrolled, aggressive ones raised it more but caused backlash,
+  and less-educated people were more susceptible to the mild ones
+  [S125]. A crawl of shopping sites found dark patterns on about one
+  site in nine, and third parties selling them as a service [S126].
+  Treat both as direction; get the UAE rate by auditing the client's
+  own flow [judgment]. So the line is set by our rule, not by whether
   readers complain.
 - **A real fact beats a general appeal.** In a one-hotel field
   experiment a descriptive-norm message reused towels 44.1 per cent

@@ -5,9 +5,10 @@ site. Digital PR aims at the sources they already use.
 
 ## Evidence base
 
-- Pew: Wikipedia, YouTube and Reddit were the most frequently cited
-  sources in Google AI summaries and in standard results, together 15
-  per cent of AI summary sources (US, March 2025) [S25].
+- Pew studied which sources Google AI summaries cite and found
+  Wikipedia, YouTube and Reddit among the most frequent. Its share
+  figure is from a non-UAE sample and is not quoted here; measure the
+  UAE share with the audit prompts [S25][judgment].
 - Ahrefs: brand web mentions correlate most with AI Overview brand
   visibility (0.664); correlation only [S27].
 - Google: its generative features can show what is said about products

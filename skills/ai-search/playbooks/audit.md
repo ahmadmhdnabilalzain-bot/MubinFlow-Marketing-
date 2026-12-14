@@ -66,6 +66,6 @@ recommendation Firm, Research or Plausible per the
 
 ## Failure modes
 
-- Testing from a US IP and missing UAE answers.
+- Testing from a non-UAE IP and missing UAE answers.
 - Treating one run as the baseline.
 - Auditing the home page only.
