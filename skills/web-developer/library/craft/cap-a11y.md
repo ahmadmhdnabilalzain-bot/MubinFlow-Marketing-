@@ -2,8 +2,8 @@
 
 Verified: 2026-12-14
 
-Lab: `lab/cap-a11y/` (Vite, three r187, axe-core, sharp). Shots in
-`lab/cap-a11y/shots/`, audit output in `lab/cap-a11y/reports/`.
+Built and measured on our own test page (Vite, three r187, axe-core,
+sharp).
 Read this when a page has a 3D hero, motion or heavy imagery and must
 also pass axe, work by keyboard, survive dark, high-contrast and forced
 colours, honour reduced motion and data, and stay light.
@@ -65,8 +65,8 @@ Measured with Playwright and axe-core, 1440x900, decoded bytes:
 
 ### 2. Contrast tokens, four modes plus forced colours
 
-One source, `src/tokens.json`; `node tools/tokens.mjs` writes
-`tokens.css` and `reports/contrast.md` and exits 1 on any miss.
+One token source writes the stylesheet and a contrast report, and
+the build fails on any miss.
 Modes: light, dark, light-more, dark-more (`prefers-contrast: more`).
 A theme `select` sets `data-theme`; CSS order is light, dark media,
 dark attribute, more media (see generated file).
@@ -84,7 +84,7 @@ dark attribute, more media (see generated file).
 
 All body-size text pairs are held to AAA 7:1 [S39580]; borders and
 rings to 3:1. Forced colours (`forced-colors: active`) are measured
-by `tools/forced.mjs` from computed styles: body 21:1, link 13.99:1
+from computed styles: body 21:1, link 13.99:1
 (light) and 19.56:1 (dark), button and borders 21:1.
 
 `forced.css` loads last, because the `.btn` rule in `layout.css`
@@ -152,18 +152,18 @@ export function heroMode(state) {
 - Save-Data: an inline script at the end of `body` swaps each
   `data-lite-sizes` into `sizes` before lazy images start. Doing it
   from the deferred module fetched 800w then 480w (double download).
-- Sets built by `tools/make-media.mjs` with sharp: AVIF q48 effort 5,
+- Sets built with sharp: AVIF q48 effort 5,
   WebP q72, JPEG q76 mozjpeg. Measured on grained art, work-c-800:
   AVIF 23.8 KB, JPEG 39.8 KB, WebP 50.9 KB. WebP lost to JPEG on
   noisy images; do not assume it is the middle format. Measure.
 - System font stack only: zero font bytes. A web font costs 20 to
   100 KB per face.
-- Posters: cut from the live scene by `tools/poster.mjs`
+- Posters: cut from the live scene
   (1600x1280 and 1000x1000), same camera as live, no text baked in.
 
 ### 5. Weight budget and carbon per view
 
-Budgets (wire bytes, brotli text) enforced by `tools/audit.mjs`:
+Budgets (wire bytes, brotli text) enforced by the audit:
 full 200 KB, reduced 75 KB, lite 80 KB. Carbon from the Sustainable
 Web Design model v4 [S39581]: 0.300 kWh/GB (0.067 data centre,
 0.072 network, 0.161 device, operational plus embodied), grid 494
@@ -213,7 +213,7 @@ violations in 14 runs (7 scenarios, desktop and phone), 49 to 50
 rules passed each. One incomplete: `color-contrast` on the empty
 `#msg` textarea (axe could not resolve its background). Keyboard
 walk: 18 stops, all ringed, none under the header, smallest control
-44 px high. `tools/behaviour.mjs`: 14 checks pass (toggle stop and
+44 px high. The behaviour script: 14 checks pass (toggle stop and
 restart, no 3D request under OS reduced motion, form errors and axe
 in the error state, menu and Escape, skip link).
 

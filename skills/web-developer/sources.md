@@ -7558,7 +7558,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: Byte weight, decode and seek cost and scrub lag of the
-  150 frame demo film in lab/cap-scrollseq/shots/measure.json
+  150 frame demo film
 ## S39320
 - title: Observed live: lusion.co home hero, desktop and phone capture
 - publisher: Lusion (observed, not copied)
