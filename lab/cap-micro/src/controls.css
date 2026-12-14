@@ -23,8 +23,8 @@
 }
 .btn::before { /* light that follows the pointer */
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: radial-gradient(150px circle at var(--mx) var(--my),
-    rgb(255 255 255 / calc(var(--glow) * 0.32)), transparent 70%);
+  background: radial-gradient(170px circle at var(--mx) var(--my),
+    rgb(255 255 255 / calc(var(--glow) * 0.42)), transparent 70%);
 }
 .btn:active:not(:disabled) { --press: 1; }
 @media (hover: hover) {

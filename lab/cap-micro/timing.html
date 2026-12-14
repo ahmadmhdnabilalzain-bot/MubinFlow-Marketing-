@@ -1,1 +1,66 @@
-<!doctype html><title>x</title>
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A timing scale you can measure</title>
+<script type="module" src="/src/page3.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="brand">Harbour Ledger</span>
+  <nav class="nav" aria-label="Demos">
+    <a href="/index.html">Controls</a>
+    <a href="/transitions.html">Transitions</a>
+    <a href="/timing.html" aria-current="page">Timing</a>
+  </nav>
+</div></header>
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">Demo 3 &middot; timing and responsiveness</p>
+  <h1>Five durations. Five curves.</h1>
+  <p class="lede">Every transition in these demos reads from this scale.
+  Change a token and the whole set changes. The meter below is the
+  browser's own Event Timing, live.</p>
+  <div class="stack">
+    <button class="switch" id="reduce" role="switch" aria-checked="false"
+      aria-label="Preview reduced motion"><span class="switch__thumb">
+      </span></button>
+    <span class="lede" style="font-size:14px">Preview reduced motion</span>
+    <button class="btn btn--ghost" id="replay" data-light>Replay bars</button>
+  </div>
+</section>
+
+<div class="grid">
+  <div class="span-12"><table class="scale" id="scale">
+    <thead><tr><th>Token</th><th>Time</th><th>Use for</th>
+    <th class="hide-sm">Examples here</th><th>Run</th></tr></thead>
+    <tbody></tbody></table></div>
+
+  <div class="span-12"><div class="curves" id="curves"></div></div>
+
+  <section class="card span-6" data-light>
+    <h2>Interaction to Next Paint</h2>
+    <p>Press, tap and type anywhere on this site. Good is 200 ms or less.
+    </p>
+    <div class="meter" id="inp" data-grade="good">0 ms</div>
+    <p id="seen" style="margin:8px 0 0">0 interactions seen</p>
+  </section>
+
+  <section class="card span-6" data-light>
+    <h2>What failing looks like</h2>
+    <p>This handler holds the main thread for 320 ms. Press it, then read
+    the meter.</p>
+    <div class="stack">
+      <button class="btn" id="block" data-light>Block for 320 ms</button>
+      <button class="btn btn--accent" id="demo" data-light
+        data-label-idle="Save settings" data-label-loading="Saving"
+        data-label-done="Saved" data-label-error="Failed"><span
+        class="btn__label" aria-live="polite">Save settings</span>
+      </button>
+    </div>
+  </section>
+</div>
+</main>
+</body>
+</html>

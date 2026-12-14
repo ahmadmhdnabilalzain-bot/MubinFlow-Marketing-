@@ -1,13 +1,21 @@
 // Neutral, invented demo data. No real businesses.
 export const CLIENTS = [
-  { id: 1, name: 'Dunewood Cafe', kind: 'Hospitality', mrr: 'AED 4,200', hue: 28 },
-  { id: 2, name: 'Sandline Freight', kind: 'Logistics', mrr: 'AED 9,800', hue: 214 },
-  { id: 3, name: 'Palmstone Interiors', kind: 'Retail', mrr: 'AED 6,150', hue: 152 },
-  { id: 4, name: 'Marsa Dental', kind: 'Health', mrr: 'AED 3,600', hue: 188 },
-  { id: 5, name: 'Falaj Fresh', kind: 'Retail', mrr: 'AED 5,400', hue: 96 },
-  { id: 6, name: 'Cinder Bakery', kind: 'Hospitality', mrr: 'AED 2,900', hue: 12 },
-  { id: 7, name: 'Tidewater Marine', kind: 'Logistics', mrr: 'AED 11,300', hue: 236 },
-  { id: 8, name: 'Oasis Movement', kind: 'Health', mrr: 'AED 4,750', hue: 322 },
+  { id: 1, name: 'Dunewood Cafe', kind: 'Hospitality',
+    mrr: 'AED 4,200', hue: 28 },
+  { id: 2, name: 'Sandline Freight', kind: 'Logistics',
+    mrr: 'AED 9,800', hue: 214 },
+  { id: 3, name: 'Palmstone Interiors', kind: 'Retail',
+    mrr: 'AED 6,150', hue: 152 },
+  { id: 4, name: 'Marsa Dental', kind: 'Health',
+    mrr: 'AED 3,600', hue: 188 },
+  { id: 5, name: 'Falaj Fresh', kind: 'Retail',
+    mrr: 'AED 5,400', hue: 96 },
+  { id: 6, name: 'Cinder Bakery', kind: 'Hospitality',
+    mrr: 'AED 2,900', hue: 12 },
+  { id: 7, name: 'Tidewater Marine', kind: 'Logistics',
+    mrr: 'AED 11,300', hue: 236 },
+  { id: 8, name: 'Oasis Movement', kind: 'Health',
+    mrr: 'AED 4,750', hue: 322 },
 ];
 
 const mono = (c) => c.name.split(' ').map((w) => w[0]).join('');

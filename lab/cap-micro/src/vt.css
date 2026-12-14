@@ -42,9 +42,12 @@ html:active-view-transition-type(back)::view-transition-new(body) {
 /* Reduced motion: shared elements stop travelling and cross-fade;
    the change is still announced by the fade. */
 @media (prefers-reduced-motion: reduce) {
-  ::view-transition-group(*) { animation-duration: 0.001s; }
+  ::view-transition-group(*), ::view-transition-group(*.tile),
+  ::view-transition-group(hero) { animation-duration: 0.001s; }
 }
-:root[data-motion='reduced']::view-transition-group(*) {
+:root[data-motion='reduced']::view-transition-group(*),
+:root[data-motion='reduced']::view-transition-group(*.tile),
+:root[data-motion='reduced']::view-transition-group(hero) {
   animation-duration: 0.001s; }
 :root[data-motion='reduced']::view-transition-old(*),
 :root[data-motion='reduced']::view-transition-new(*) {
