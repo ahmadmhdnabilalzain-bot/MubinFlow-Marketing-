@@ -161,6 +161,23 @@ the live admin screen as well; defaults and menus move.
    cross-domain; compare weeks around the release.
 4. **Retention check before any history request.** Confirm the
    property's retention before promising a 24-month trend.
+5. **Channel-rule check.** List the 28-day sessions by session
+   default channel group, then by source and medium inside
+   Unassigned, Cross-network and Paid Shopping. Each source and
+   medium pair is read against the rules in measurement's [GA4
+   default channel group](../../measurement/SKILL.md) file; a pair
+   that lands in the wrong channel gets a tag fix or a custom group.
+   Done when every pair above 1 per cent of sessions has the rule that
+   placed it. Worked: a lead-generation campaign named `eid-workshop-
+   shop-leads` with medium `cpc` reads as Paid Shopping because the
+   name matches the shop rule; rename it to `eid-leads-search`.
+6. **Upload-route check.** For each offline or CRM conversion going
+   to Google Ads, confirm the route (the Data Manager API for any build
+   since 15 June 2026), the identifier kept (`gclid` beside hashed
+   user data), a transaction id on every event and the consent field.
+   Done when a test conversion shows in the conversion action's
+   diagnostics. Rules in measurement's [Google Ads conversion
+   upload](../../measurement/SKILL.md) file.
 
 ## Traps
 - Applying an internal-traffic exclude filter to live data untested.

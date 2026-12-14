@@ -1933,3 +1933,43 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: calls from ads count when they last at least the minimum call
   length; default 60 seconds; lowering to 15 or 30 seconds counts more
   calls; call reporting must be on
+
+## S31409
+- title: Limits and quotas
+- publisher: Data Manager API
+- url: https://developers.google.com/data-manager/api/limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 100,000 a day and 300 a minute ingestion; 50,000 a day other
+  services; 2,000 events and 10 destinations a request
+
+## S31416
+- title: Data API limits and quotas
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: core, realtime and funnel token, concurrency and server error
+  quotas; 120 thresholded requests an hour
+
+## S31424
+- title: fetchMultiDailyMetricsTimeSeries
+- publisher: Google Business Profile Performance API
+- url: https://developers.google.com/my-business/reference/performance/rest/v1/locations/fetchMultiDailyMetricsTimeSeries
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily series over a date range; monthly keyword impressions are a
+  separate method; no retention window stated
+
+## S31425
+- title: DailyMetric
+- publisher: Google Business Profile Performance API
+- url: https://developers.google.com/my-business/reference/performance/rest/v1/DailyMetric
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: metric names; impressions unique per user per day; deprecated
+  conversations and food orders

@@ -145,15 +145,17 @@ Pattern: `<client>_<type>_<name>_<position-or-date>_<language>`
 - Google Ads: a campaign name must not hold a null character, a line
   feed or a carriage return [S14346]. Paste from a spreadsheet cell
   with a line break and the create call fails.
-- GA4 default channel group, read today [S14347]: a manual campaign
-  is Paid Search, Paid Social, Paid Video or Paid Shopping only when
-  the source is on the platform's list of sites and the medium
-  matches `^(.*cp.*|ppc|retargeting|paid.*)$`; Paid Shopping also
-  tests the campaign name for "shop" or "shopping"; a campaign name
-  containing "cross-network" is Cross-network. So the words in a name
-  can move traffic between channels. Keep "shop" out of non-shopping
-  names and "cross-network" out of everything except cross-network
-  campaigns [S14347][judgment from the rule].
+- GA4 default channel group, read today [S14347][S31400]: a manual
+  campaign is Paid Search, Paid Social or Paid Video only when the
+  source is on the platform's list of sites and the medium matches
+  `^(.*cp.*|ppc|retargeting|paid.*)$`; Paid Shopping needs that
+  medium and either a shopping-site source or a campaign name
+  matching the "shop" or "shopping" regex; a campaign name
+  containing "cross-network" is Cross-network. Full rules in
+  [GA4 default channel group](ga4-default-channel-group.md). So the
+  words in a name can move traffic between channels. Keep "shop" out
+  of non-shopping names and "cross-network" out of everything except
+  cross-network campaigns [S14347][judgment from the rule].
 - Re-read 2026-12-14: Google's campaign reference repeats the rule
   and gives no length [S19508]; Meta's campaign reference lists the
   name as a string with no length stated [S19509]; TikTok's pages gave

@@ -165,15 +165,13 @@ partial period). Estimates carry a range. Modelled values are labelled.
   events, parameters or what counts as a conversion.
 - [GA4 recommended events](ga4-recommended-events.md): read for the
   recommended event names by journey stage, before an event list.
-- [Tracking stack](tracking-stack.md): read when setting up a tag
-  manager, analytics, pixels, enhanced conversions, call or chat tracking
-  or offline import.
+- [Tracking stack](tracking-stack.md): read when setting up a tag manager,
+  analytics, pixels, enhanced conversions, call or chat tracking.
 - [Server-side events and de-duplication](server-side-and-dedup.md): read
   when adding server events, or when browser and server counts disagree.
-- [First-party data stack](first-party-data-stack.md): read when
-  building a warehouse, sending CRM data to an ad platform, using
-  Customer Match, custom audiences, a clean room, the Google tag gateway
-  or the Data Manager API.
+- [First-party data stack](first-party-data-stack.md): read when building
+  a warehouse, sending CRM data to an ad platform, using Customer Match,
+  custom audiences, a clean room, the tag gateway or the Data Manager API.
 - [Small and noisy results](small-sample-decisions.md): read when
   someone asks whether a small or early result can be called, how to
   word it, or why an automatic rule keeps misfiring.
@@ -186,28 +184,26 @@ partial period). Estimates carry a range. Modelled values are labelled.
   again", "pool the two runs", "second test disagrees", "inconclusive,
   run it longer"; first ask whether the repeat was planned.
 - [Reconciling reports](reconciling-reports.md): read when two reports
-  for one period disagree, or totals across ads, ad sets and campaigns
-  do not add up.
-- [Spend for a target](spend-for-target.md): read when a volume or
-  revenue target must be turned into a budget, or attributed and
-  incremental return differ.
+  for one period disagree, or totals across levels do not add up.
+- [Spend for a target](spend-for-target.md): read when a target must be
+  turned into a budget, or attributed and incremental return differ.
 - [Lifetime value and CAC under uncertainty](
   ltv-and-cac-uncertainty.md): read when LTV needs decay and
   discounting, new-customer CAC includes returning customers, or
   average and marginal cost differ.
 - [Event limits in GA4](event-limits.md): read when naming events,
-  checking case, length or count limits, or auditing near-duplicate
-  event names.
+  checking length or count limits, or auditing near-duplicate names.
 - [GA4 and GTM build playbook](playbooks/gtm-ga4-build.md): read to
-  build or audit tracking from brief to hand-in; then run
-  `scripts/check-tracking-plan.mjs` on the plan.
+  build or audit tracking; then run `scripts/check-tracking-plan.mjs`.
 - [GA4 set-up](ga4-property-setup.md), [data settings](ga4-data-settings.md),
   [key events](ga4-conversions-audiences.md): read for GA4 Admin.
+- [Default channel group](ga4-default-channel-group.md): read when
+  traffic lands in the wrong channel, or for engaged-session rules.
 - [BigQuery and API](ga4-bigquery-and-api.md): read for the export or
   server events to GA4.
 - [GTM container](gtm-web-container.md), [consent](gtm-consent-mode.md),
-  [server](gtm-server-side.md), [debugging](gtm-debugging.md): read for
-  any Tag Manager task.
+  [server](gtm-server-side.md), [debugging](gtm-debugging.md): any
+  Tag Manager task.
 - [Tracking examples](library/examples/index.md): read for a plan for a
   clinic, cafe, shop, B2B firm or home service.
 - [Clean rooms and tag gateway](clean-rooms-and-tag-gateway.md): read
@@ -220,6 +216,8 @@ partial period). Estimates carry a range. Modelled values are labelled.
   a mix model, lift test, attribution or experiment for a decision.
 - [Reading method results](reading-method-results.md): read after any of
   those four tools has run, before writing what it means.
+- [Lift and reach metrics](lift-and-reach-metrics.md): read for lift
+  study fields, unique reach, frequency, Meridian calibration names.
 - [Test statistics](test-statistics.md): read when sizing, running or
   judging any test, or reading a change in a rate.
 - [Using benchmarks](benchmarks.md): read when a client or report asks
@@ -232,6 +230,8 @@ partial period). Estimates carry a range. Modelled values are labelled.
   reviewed daily, weekly, monthly or quarterly, and by whom.
 - [Offline events to GA4](offline-events-to-ga4.md): read when a CRM
   sale or call must appear in GA4.
+- [Google Ads conversion upload](google-ads-conversion-upload.md): read
+  for Ads uploads, adjustments, identifiers, the Data Manager API.
 - [Heatmap and recording consent](replay-and-heatmap-consent.md): read
   when installing a replay or heatmap tool.
 - [Panel traffic estimates](panel-traffic-estimates.md): read when a
@@ -242,9 +242,7 @@ partial period). Estimates carry a range. Modelled values are labelled.
 Brand-lift budgets, geo tests and DOOH proof of play are in
 [uae-media-buying](../uae-media-buying/SKILL.md) measurement.md. AI-crawler
 hits in logs are crawl, not citation or referral; see seo-specialist
-playbooks/log-file-analysis.md.
-
-Cross-pack facts (UAE law, platform ad policy) live in the compliance
-pack: [compliance](../compliance/SKILL.md). Format limits live in
+playbooks/log-file-analysis. UAE law and platform ad policy:
+[compliance](../compliance/SKILL.md). Format limits:
 [platform specs](../platform-specs/SKILL.md). UAE calendar and buying
-habits live in [UAE market](../uae-market/SKILL.md).
+habits: [UAE market](../uae-market/SKILL.md).

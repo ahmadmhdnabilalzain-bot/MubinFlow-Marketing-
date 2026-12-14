@@ -74,8 +74,11 @@ Event name and parameter name limits cannot be raised by upgrading to
   Check the 60-character label the developer chose: it is not
   collected.
 - **Key event with a name too long**: marking an event as a key event
-  appends a suffix; if the name exceeds 40 characters the event is not
-  reported as a key event [S315].
+  appends `_c`; if the name exceeds 40 characters the suffix is
+  missing and the event is not reported as a key event [S315][S31402].
+  Measurement Protocol and Data Import carry the same rules: 25
+  events and 130 kB a request, 25 user properties, user property name
+  24 and value 36 characters [S31404][S31406].
 - **Invalid name, over-long or invalid parameter, extra parameters,
   over-long user property**: for app streams Google documents the
   outcome: an invalid event name is ignored and an error event is

@@ -104,7 +104,22 @@ here. Use the client's own region list only if they supply it.
 ## url_passthrough and ads_data_redaction
 
 - `ads_data_redaction` true with `ad_storage` denied: Ads click ids in
-  requests are redacted [S4120]. Set via `gtagSet` [S4123].
+  requests are redacted [S4120]. Set via `gtagSet` [S4123]. Read
+  2026-12-14 [S31415]: Google Ads and Floodlight tags redact the ad
+  click identifiers in their network requests and send them through a
+  domain without third-party cookies (the page's example is
+  `pagead2.googlesyndication.com`). With `ad_storage` denied and no
+  redaction, the data sent still holds the full page URL with any ad
+  click parameters. The setting does nothing when `ad_storage` is
+  granted or when no consent command is used.
+- With `url_passthrough` the parameters that may be appended to
+  links are `gclid`, `dclid`, `gclsrc`, `_gl` and `wbraid`; make
+  redirects pass them, and make analytics tools ignore them in page
+  URLs [S31415]. Set it the same way on every Google tag and
+  destination tag [S31415].
+- Call `update` on the page where consent is granted: a page that
+  loads denied and reloads granted can lose data points, and many
+  consented GA4 sessions then lack a `session_start` [S31415].
 - `url_passthrough` true keeps click ids in URL parameters between
   pages when cookies are denied; needs the Conversion Linker tag with
   "Enable linking on all page URLs" [S4123]. Trade-off: URLs carry

@@ -10,10 +10,12 @@ number is late or truncated. Operating detail per tool is in
 
 ## Freshness and limits by source
 - **Google Analytics 4 Data API.** Standard property quota: 200,000
-  tokens a day, 40,000 an hour, 10 concurrent requests; a core request
-  returns up to 250,000 rows [S17][S18]. Request `returnPropertyQuota`
-  to see the cost of a query [S17]. Realtime covers the last 30 minutes
-  only [S19].
+  tokens a day, 40,000 an hour, 14,000 an hour per Cloud project per
+  property, 10 concurrent requests, 10 server errors an hour per
+  project [S31416]; a core request returns up to 250,000 rows
+  [S17][S18]. Full table in measurement's GA4 BigQuery and API file.
+  Request `returnPropertyQuota` to see the cost of a query [S17].
+  Realtime covers the last 30 minutes only [S19].
 - **Google Ads API.** Reports use GAQL [S113]. Clicks, impressions and
   cost target a one-hour delay; other attribution models take longer;
   impression share arrives daily [S115]. Conversions sit on the click
@@ -42,6 +44,19 @@ number is late or truncated. Operating detail per tool is in
   console export stops at 1,000 rows [S124]. Keep your own
   daily copy; a 16-month window is widely reported but not confirmed
   on an opened page [unverified].
+- **Google Business Profile Performance API.** Daily series by
+  `fetchMultiDailyMetricsTimeSeries` over a start and end date;
+  impressions (desktop and mobile, Search and Maps) count once per
+  user per day; call, website, messaging and direction clicks and
+  bookings are separate metrics; `BUSINESS_CONVERSATIONS` and
+  `BUSINESS_FOOD_ORDERS` are deprecated [S31424][S31425]. Monthly
+  search keyword impressions come from a separate monthly method
+  [S31424]. The pages read give no limit on how far back a range may
+  go [unverified]; keep your own daily copy.
+- **Google Data Manager API.** Per project: 100,000 ingestion
+  requests a day and 300 a minute; 50,000 a day for the other
+  services; up to 2,000 events per request. Daily quota resets at
+  midnight Pacific [S31409].
 - **Instagram insights.** Some metrics need over 100 followers, and
   unavailable data returns an empty set, not zero [S128]. Treat empty
   as missing.
