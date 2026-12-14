@@ -37,7 +37,7 @@ table row; a gap over the row means the wrong flavour or a re-encode.
 
 The plan carries the disclosure as a deliverable row, not a caption
 afterthought. The brand is a tagged partner on Instagram; on YouTube
-a setting adds a label.
+and TikTok a setting adds a label.
 
 1. **Instagram**: the paid partnership label is required by the
    platform's branded content policies for organic branded content in
@@ -51,9 +51,16 @@ a setting adds a label.
    it adds a label at the start of the video [S34205]. The paid
    setting also opens age and country restrictions, set in YouTube
    Studio on a computer [S34205].
-3. **TikTok**: its help page would not load today (a generic error
-   page). No TikTok rule is written here; read the page before a plan
-   names TikTok [S34206].
+3. **TikTok**: turn on the content disclosure setting for any post
+   that promotes a brand, product or service [S36601]. In the post
+   screen: Content disclosure and ads, then Disclose commercial
+   content, then choose Your brand or Branded content; Branded content
+   adds a Brand partnership tag, authorised for 60 days by default
+   [S36602]. Once saved, the post carries a Commercial content label,
+   and "Paid partnership" when it promotes a third party [S36602].
+   An undisclosed post may leave the For You feed; the poster has 24
+   hours to answer a notice [S36601]. Projects run through TikTok One
+   switch the setting on automatically [S36602].
 4. Applicable law is the creator's and the partners' own: a platform
    label does not replace it [S34205]. UAE advertiser rules:
    the `compliance` pack, `advertiser-and-creator-permits.md`.

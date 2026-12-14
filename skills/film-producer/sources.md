@@ -444,5 +444,28 @@ the files of the units that cite them.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: nothing: the page returned an error today; no TikTok fact
-  is written from it
+- supports: nothing: the page returned an error; see S36601 and S36602
+  for the TikTok disclosure facts, read later
+
+## S36601
+- title: About the Commercial Content Disclosure setting for creators
+- publisher: TikTok for Business Help Center
+- url: https://ads.tiktok.com/help/article/about-the-content-disclosure-setting-for-creators
+- published: 2026-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: setting must be on for content that promotes a brand,
+  product or service; Paid partnership label; undisclosed posts may
+  leave the For You feed; 24 hours to respond to a notice
+
+## S36602
+- title: How to turn on the Commercial Content Disclosure setting
+- publisher: TikTok for Business Help Center
+- url: https://ads.tiktok.com/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok
+- published: 2026-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: path Content disclosure and ads, Disclose commercial
+  content, Branded content, Brand partnership; 60-day default
+  authorisation; label shows Paid partnership; TikTok One projects
+  switch it on

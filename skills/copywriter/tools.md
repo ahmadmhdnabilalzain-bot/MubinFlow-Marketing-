@@ -50,8 +50,8 @@ field list; this pack does not restate limits.
 - **Google responsive search ads**: 3 to 15 headlines of 30
   characters and 2 to 4 descriptions of 90, two paths of 15; assets
   combine in any order, so each stands alone; text that must show in
-  every ad goes in headline 1 or description 1 (headline 2 may not show
-  on Display), pinning is not recommended for most advertisers
+  every ad goes in headline 1 or description 1 (headline 2 is Search
+  only) [S36610], pinning is not recommended for most advertisers
   [S17500][S11]. Editorial rules
   apply to every asset [S7].
 - **Meta ads**: primary text, headline and description fields, with

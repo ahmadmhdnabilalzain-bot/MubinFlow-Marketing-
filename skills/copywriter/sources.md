@@ -1868,3 +1868,14 @@
   production; Manage store presence edits listing text and graphics
   but is separate; Admin has all permissions; account owners and
   admins add users
+
+## S36610
+- title: About responsive search ads (pinning and Display note)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7684791
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: text pinned to headline 1, headline 2 or description 1
+  always shows; on the Display Network headline 2 may not show; text
+  that must be in every ad goes in headline 1 or description 1

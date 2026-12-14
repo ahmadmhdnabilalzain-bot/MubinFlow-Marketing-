@@ -31,9 +31,10 @@ desktop); the UAE was not on that list on the day read [S9104].
 
 ## Pinning
 
-1. Pinning to headline 1 or description 1 always shows that asset; a
-   pin to headline 2 shows on Search but may not on Display; pins to
-   headline 3 or description 2 are not guaranteed to show [S9102].
+1. Pinning to headline 1 or description 1 always shows that asset;
+   headline 2 is Search only (a pin there shows on Search but may not
+   on Display) [S36610]; pins to headline 3 or description 2 are not
+   guaranteed to show [S9102].
 2. Legal or regulated text that must appear in every ad must be
    pinned [S9102]. Starting point: pin the licence line or the
    required disclaimer in one position, and nothing else.

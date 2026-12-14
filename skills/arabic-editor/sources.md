@@ -1102,3 +1102,13 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: lexicon, lexeme, grapheme, phoneme, alias; prefer rule
   (4.9.2); exact-character matching, sensitive to case and diacritics
+
+## S36600
+- title: Date pattern
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/docs/patterns/date
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a displayed date is always day, month, year; example
+  28/09/2023; ISO 8601 only for logs, proof and OCR

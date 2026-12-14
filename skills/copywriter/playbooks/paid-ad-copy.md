@@ -173,9 +173,10 @@ platform-specs pack; they are not repeated here.)
 - Assets from another ad in the same group can borrow your text.
   Sensitive verticals are not eligible for this [S12410].
 - Pinned text in headline position 1 or description position 1 always
-  shows; headline 2 may not show on Display; position 3 or description
-  2 is not guaranteed. A legal line that must show every time goes in
-  headline 1 or description 1 [S12410].
+  shows; headline 2 is Search only (it may not show on Display);
+  position 3 or description 2 is not guaranteed. A legal line that
+  must show every time goes in headline 1 or description 1
+  [S12410][S36610].
 - Pinning cuts the combinations the system can test, so the vendor
   does not recommend it for most advertisers; if used, give each position two or
   three different assets, never near-identical ones [S12410].
