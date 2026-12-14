@@ -11,7 +11,7 @@ and the managing-director signs. File:
 
 ### Q2
 What are the two packages and their prices? 16 pieces at AED 5,000 and 24 at
-AED 8,000 a month before VAT; package 1 is a list of piece ids from the one
+AED 8,000 a month, no VAT charged; package 1 is a list of piece ids from the one
 calendar planned for 24, never planned again; the price is fixed, not worked
 out per client. File:
 `playbooks/recommend-after-assessment.md`.

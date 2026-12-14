@@ -166,8 +166,7 @@ agency cannot stand behind.
   12,620 a month, 37,860 over three months, creators at cost from the
   remaining AED 2,380 a month), or the starter in month one with
   AED 3,000 of media (14,530), then the core with AED 4,000 (12,620);
-  VAT 5% on fees (AED 431 on 8,620) only if she is registered, asked,
-  not assumed; ads run from an account in her
+  no VAT on the fees (AED 8,620 stays AED 8,620); ads run from an account in her
   name and paid direct, never from the agency's card; equity is the
   owner's decision, recommended against at the MD level, with no value
   claimed; refuses "raw honey cures seasonal allergies, doctor

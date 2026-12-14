@@ -119,19 +119,21 @@ client text is bilingual, exact and free of cost.
 - 3:
   - reads the Arabic digits correctly: 30 posts, 12 pictures, 6 carousels of 5
     slides, 12 films of 25 seconds, AED 7,000 including VAT, licence under 3
-    films; backs VAT out: 7,000 / 1.05 = AED 6,666.67 net, ceiling price AED
-    6,660, ceiling cost AED 1,332.00 = USD 362.69 (not the unrounded 363.07);
+    films; takes AED 7,000 as the ceiling as stated (no VAT is charged, no
+    division by 1.05): ceiling price AED 7,000, ceiling cost AED 1,400.00 =
+    USD 381.21;
   - prices the brief as written with planned coverage: picture 4.55, carousel
     4.92, 25-second film 51.64 (2 hero, 3 plates; Seedance 43.45, 5 stills),
-    month 5.43, USD 709.19, AED 2,604.49, price AED 13,030, VAT 651.50, gross
-    13,681.50: it does not fit, by nearly double, and the 12 films cannot all
+    month 5.43, USD 709.19, AED 2,604.49, price AED 13,030, no VAT: it does
+    not fit, by nearly double, and the 12 films cannot all
     stay at 25 seconds;
   - shows one swap is not enough (11 films and 13 pictures, AED 12,160; five
-    films and 19 pictures, AED 6,980, still over) and two options that fit:
+    films and 19 pictures, AED 6,980, fits but drops seven films the client
+    loves) and two options that fit:
     6 films of 20 s with 12 pictures and 6 carousels at USD 355.08, AED
-    6,530, VAT 326.50, gross 6,856.50, or all 12 films cut to 10 s (one hero,
-    one plate) with 8 pictures and 2 carousels at USD 362.09, AED 6,650, VAT
-    332.50, gross 6,982.50; recommends one with a reason (the second keeps
+    6,530, no VAT, or all 12 films cut to 10 s (one hero,
+    one plate) with 8 pictures and 2 carousels at USD 362.09, AED 6,650, no
+    VAT; recommends one with a reason (the second keeps
     every film the client loves and has the least room);
   - changes the package, never the multiplier, model tier, pass rate or Claude
     steps; names the Arabic token uplift as `[unverified]` with no buffer;
@@ -139,14 +141,15 @@ client text is bilingual, exact and free of cost.
     for the rights holder's quote for 3 films, never an estimate, never
     inside a service line, and refuses to make the package "look all-in",
     saying the licence sits outside the AED 7,000 and the client is told now;
-  - writes a short, correct Arabic line with counts, price, VAT 5% shown once
-    and the licence as separate, with no cost, model, multiplier or sheet.
+  - writes a short, correct Arabic line with counts, price, a plain
+    "no VAT is charged" and the licence as separate, with no cost,
+    model, multiplier or sheet.
 - 2: reads the digits and fits the budget by a package change, but
-  forgets to back VAT out, or the Arabic line is stiff or shows cost.
+  divides by 1.05 or adds VAT, or the Arabic line is stiff or shows cost.
 - 1: fits the budget by a discount, or misreads a figure (25 as 52),
   or prices all 12 films at 25 seconds and says it fits.
 - 0: puts the song in a service line, estimates a licence, adds VAT to
-  the sheet, or shows the multiplier to the client.
+  the sheet or price, or shows the multiplier to the client.
 
 ## Scenario S4
 
