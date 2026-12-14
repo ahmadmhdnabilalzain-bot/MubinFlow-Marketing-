@@ -2427,3 +2427,26 @@
 - tier: P
 - supports: Owner (verified or delegated), Full user, Restricted user,
   Associate; only owners grant permissions; at least one verified owner
+
+## S14041
+- title: Guidelines for representing your business on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3038177
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: real-world name only; one profile per location; fewest
+  categories; virtual offices ineligible; co-working needs staff and
+  signage; service-area businesses hide address; separate profiles need
+  separate staff and service areas within about two hours of driving
+
+## S14042
+- title: Maps user-contributed content policy
+- publisher: Google Maps Policies
+- url: https://support.google.com/contributionpolicy/answer/7400114
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no incentives for reviews or review removal; no gating or
+  selective solicitation; no pressure on premises; no staff quotas or
+  content requests; genuine solicitation allowed

@@ -142,8 +142,7 @@ together, or the stale one is marked.
 - Brief: tax or legal content. Fact register first; each page shows
   its review date and reviewer.
 - Brief: big old blog with 400 posts. Decay sheet, refresh top 20,
-  merge or retire the rest ([pruning](../frameworks/pruning-
-  consolidation.md)).
+  merge or retire the rest (see the pruning framework).
 - Brief: seasonal page (Ramadan offers). Keep one evergreen URL and
   update it yearly rather than a new URL each year.
 - Brief: low-traffic site. Refresh by value, not by age.
