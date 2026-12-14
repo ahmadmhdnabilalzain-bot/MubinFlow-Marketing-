@@ -33,7 +33,8 @@ If a proof is unsigned or a slot says `to confirm`, stop and read
    an unknown stock convert nothing yet and write "conversion pending
    stock" [S34403][S34404]. Worked case: a matt-laminated folder on
    coated board, printer's sheet "PSO Coated v3, matt film": use the
-   lamination profile, not the bare-sheet one; see [print condition
+   lamination profile, not the bare-sheet one; name the laminated set
+   apart from the base set [S40002]; see [print condition
    data sets](../library/f2/print-condition-data-sets.md).
 4. PDF/X flavour: ask for X-1a, X-3 or X-4. X-1a is CMYK only; X-3 and X-4
    allow colour management; X-4 allows transparency and layers and needs

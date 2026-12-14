@@ -1486,3 +1486,66 @@ those opened again for this pack are listed.
 - tier: P
 - supports: eciCMYK v2 on FOGRA59 succeeds eciCMYK on FOGRA53; same
   gamut, better grey balance
+
+## S40000
+- title: Can I email: data file (all features, all clients)
+- publisher: caniemail.com (community)
+- url: https://www.caniemail.com/api/data.json
+- published: 2026-09-16
+- retrieved: 2026-12-14
+- tier: S
+- supports: the per-feature, per-client table in the email client
+  feature data file: letters y, a, n, u, test dates, notes; verbatim
+  "last_update_date": "2026-09-16 13:05:00 +0000"; "Partially
+  supported"; "Support unknown"; html-dir "last_test_date":
+  "2021-11-01"
+
+## S40001
+- title: RFC 6350: vCard Format Specification, sections 5.1, 5.4, 6.2
+- publisher: IETF, RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc6350.txt
+- published: 2011-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: ALTID and LANGUAGE on each name line; FN and N cardinality;
+  verbatim "translations of a property in multiple languages generates
+  multiple property instances having different LANGUAGE (Section 5.1)
+  parameter that are tagged with the same ALTID value."; "Property
+  instances without the ALTID parameter MUST NOT be considered an
+  alternative representation of any other property instance."; "Property
+  instances having the same ALTID parameter value count as 1 toward
+  cardinality."; FN "Cardinality:  1*"; N "Cardinality:  *1"; "N;
+  ALTID=1;LANGUAGE=en:Yamada;Taro;;;"
+
+## S40002
+- title: ECI offset standards: FOGRA48/49/50 and Supplement 2020
+- publisher: European Color Initiative
+- url: https://www.eci.org/doku.php?id=en:colorstandards:offset
+- published: 2020-10-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: laminated stock has its own data sets FOGRA49 and FOGRA50,
+  apart from FOGRA39; verbatim "FOGRA49 and FOGRA50 cover standardized
+  offset printing based on FOGRA39 with additional surface finishing
+  namely matt and glossy laminated sheet-fed offset prints using OPP
+  films."; "ECI Offset Profiles - Supplement 2020 - Surface
+  Finishing"; "it is not meaningful to use measurements on laminated
+  prints for process control."
+
+## S40003
+- title: Open XML SDK source: main-part content types by document type
+- publisher: Microsoft, dotnet/Open-XML-SDK on GitHub
+- url: https://github.com/dotnet/Open-XML-SDK
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: main-part content types of macro-enabled templates, from
+  Packaging/WordprocessingDocument.cs, SpreadsheetDocument.cs and
+  PresentationDocument.cs; verbatim
+  "WordprocessingDocumentType.MacroEnabledTemplate =>
+  "application/vnd.ms-word.template.macroEnabledTemplate.main+xml"";
+  "SpreadsheetDocumentType.MacroEnabledTemplate =>
+  "application/vnd.ms-excel.template.macroEnabled.main+xml"";
+  "PresentationDocumentType.MacroEnabledTemplate =>
+  "application/vnd.ms-powerpoint.template.macroEnabled.main+xml"";
+  the ECMA-376 zip could not be downloaded, so ECMA-376 is unverified

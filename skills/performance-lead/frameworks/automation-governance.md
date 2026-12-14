@@ -110,6 +110,23 @@ envelope.
 - If a campaign never exits learning, the cause is almost always too
   little conversion volume per ad set; consolidate, do not split.
 
+## What sends a campaign back into learning
+
+Name the platform; the causes differ.
+
+1. Meta [S40102]: any change to targeting, to ad creative or to the
+   optimisation event; a new ad in the ad set; the bid strategy; an
+   ad set paused for 7 days or longer (it re-enters on unpausing).
+   "May restart", by size of change: budget amount, cost or ROAS
+   goal, bid control, ad set spending limit. Meta's own case: $100 to
+   $101 is unlikely to restart it; $100 to $1000 may.
+2. Google [S40103]: a new or reactivated strategy; campaigns, ad
+   groups or keywords added to or removed from it; a significant
+   change in conversion goals. Budget, target, creative and targeting
+   edits do not (it "never lasts more than 7 days").
+3. Check: before any edit, list which cause it matches; if it is a
+   Meta cause, batch it with the others on the one edit day.
+
 ## When the standard move is wrong
 
 Automation is the wrong tool when: conversions are fewer than about

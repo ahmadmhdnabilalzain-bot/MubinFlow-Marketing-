@@ -139,6 +139,8 @@ test('the body is router, habits, role, then the digest', () => {
   assert.ok(at('## Your role') < at('## Protocol digest'));
   assert.match(body, /to its last\s+line/);
   assert.match(body, /Close by shape: A number: what it changes/);
+  assert.match(body, /Exact values: Before an exact value/);
+  assert.match(body, /search your pack and the shared packs/);
   assert.match(body, /- You report to: `boss`/);
   assert.match(body, /`brief`: A brief/);
   assert.match(body, /standing release: `rules`/);

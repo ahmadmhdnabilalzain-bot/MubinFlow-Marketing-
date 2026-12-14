@@ -24,7 +24,11 @@ proof, or a product feed that must be searchable in Arabic.
 2. Plural check: all six forms where a count is shown; the counts 0, 1,
    2, 11 and 100 on screen.
 3. Direction: `lang`/`dir` on the root, logical properties, mirrored
-   and unmirrored elements as listed.
+   and unmirrored elements as listed. Once `dir` is set in markup,
+   delete any CSS `direction` line that repeats it (finding
+   "duplicate direction"): [rule and W3C excerpt](
+   ui-strings-and-print-proof.md#direction-and-mirroring). Done when
+   no stylesheet sets the base direction.
 4. Longest string and narrowest button; no truncation inside a word.
 5. Print: `pdffonts`, 400 percent zoom on shaping, line ends, kashida
    and gaps, mixed lines, digits.

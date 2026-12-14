@@ -21,7 +21,10 @@ client's mood and questions.
    decision. Cut the rest to the appendix. Done when each insight
    passes: would the client act differently knowing this.
 4. **Compare fairly.** Run the case check in
-   [tool limits](../frameworks/reporting-tool-limits.md) first.
+   [tool limits](../frameworks/reporting-tool-limits.md) every month,
+   first, and write it as its own finding ("run, no split rows" when
+   clean). Run the users-are-not-additive check on every user
+   figure; a summed user figure is relabelled or re-queried.
    Same-length windows, holiday-aligned
    ([baselines](../frameworks/baselines-seasonality.md)); say so in
    the report. Done when no comparison crosses Ramadan or Eid

@@ -15,11 +15,13 @@ the shipped page, `optimisation-plan` for what is next.
    SRM passed, stopping rule followed, primary metric result with
    interval, guardrails fine. Done when the performance-lead signs it
    off.
-2. Decide: `ship`, `do not ship` or `re-test` (rules in the [read-out
-   checklist](../checklists/test-readout-review.md)). Rules:
+2. Decide: `adopt`, `repeat`, `drop` or `park`, the learning-log
+   schema's values, written exactly (numbered checks in the [read-out
+   checklist](../checklists/test-readout-review.md#decision-field)).
+   Ship is `adopt`, do not ship is `drop`, re-test is `repeat`. Rules:
    - Win on primary, no guardrail breach: ship to 100%.
    - Loss: keep the control; record why the hypothesis failed.
-   - Flat: keep the simpler version or the cheaper to maintain; `re-test`
+   - Flat: keep the simpler version or the cheaper to maintain; `repeat`
      only if the sample could not see the planned effect.
    - Any guardrail breach: do not ship; investigate.
 3. Hand to the web-developer a clean implementation of the winner
@@ -44,7 +46,7 @@ the shipped page, `optimisation-plan` for what is next.
 - Id and date; page and segment.
 - Hypothesis in one line.
 - Result: lift with interval, sample, duration, SRM status.
-- Decision and owner.
+- Decision (`adopt`, `repeat`, `drop` or `park`) and owner.
 - Belief update: "visitors on mobile respond to X" with the grade.
 - Next test.
 

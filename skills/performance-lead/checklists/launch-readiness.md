@@ -4,6 +4,12 @@ Use with the [launch-readiness gate](../playbooks/launch-readiness-gate.md).
 Mark each item pass, fail or waived (name, reason, date). Tracking,
 policy and follow-up items cannot be waived.
 
+Which lines block launch: every line under "Tracking", "Account and
+signal hygiene" (Meta), "Policy and claims" and every Budgets and
+limits line on the envelope, stop-loss and safe stop (blocks). Advice
+only, noted and not holding launch: alerts, first-week budget share,
+angles, formats and language checks (note, owner and date).
+
 ## Tracking (must pass)
 
 - [ ] A real test form, call and WhatsApp click each appear in the
