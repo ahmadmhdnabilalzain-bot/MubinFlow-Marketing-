@@ -89,3 +89,34 @@ sheet (daily by campaign). Both are keyed on `campaign_key`. Cost per
 booked job = `SUM(cost)/SUM(booked_jobs)`. Ads is 12 hours stale; the
 sheet is 15 minutes. The Ads side is fixed at 12 hours whatever the
 blend setting, so the header states "Spend as of 06:00 GST".
+
+## Scheduled report delivery (read 2026-12-14 [S31428])
+
+Google now calls the tool Data Studio; the rules below are on its
+page for scheduled delivery.
+- Scheduling needs scheduling permission, editor or owner on the
+  report. The person who created the schedule is always in the
+  recipient list; at most 50 recipient addresses [S31428].
+- The sender is the user who last edited the schedule, including by
+  toggling Active. Hand a report over and the next person's edit
+  changes who it is sent as [S31428].
+- Send time follows the creator's operating system time zone and
+  cannot be changed inside the tool. A schedule built on a laptop set
+  to another zone fires in that zone, not Dubai time [S31428].
+- Email carries a PDF, a preview of page one and a link; filters and
+  dates use the report's defaults. A removed filter vanishes from
+  every schedule [S31428].
+- Without the Pro tier: one schedule per report, at most daily, no
+  custom subject, no "send now", no Chat or Slack delivery. With Pro:
+  up to 200 schedules per report, hourly at most [S31428].
+- Email quotas for non-Pro senders: individual accounts 200 a day and
+  800 a month; Workspace 500 a day and 3,000 a month; further emails
+  are dropped and the account cannot see its progress [S31428].
+- Chat delivery: up to 10 users and 10 spaces per schedule, only
+  spaces the sender belongs to, only users in the same organisation
+  [S31428].
+- Scheduled delivery fails on data behind IP-based VPC Service
+  Controls access levels unless a workaround is set [S31428].
+Check for a monthly client report [judgment]: put the account manager, not the
+analyst's personal address, as sender by having them save the
+schedule last, and name the zone in the subject line.

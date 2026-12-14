@@ -65,3 +65,44 @@ standard property?
 Expected: 14,000 (40,000 an hour per property; 200,000 a day).
 
 File: skills/measurement/ga4-bigquery-and-api.md Data API quotas
+
+### Q8
+What do "engaged" mean in GA4, Google Ads and TikTok, and may the figures be
+compared?
+
+Expected: GA4: a session over 10 seconds, with a key event or 2 or more
+  views. Google Ads engaged view: 10 seconds of a skippable in-stream ad.
+  TikTok engaged view: 6 seconds. Not comparable; write tool and
+  threshold beside the figure.
+
+File: skills/measurement/platform-vs-analytics-counts.md
+
+### Q9
+Google Ads shows more conversions than GA4 key events. Name four causes to
+check before blaming tracking.
+
+Expected: Modelling and identity signals (consent mode single control from
+  15 June 2026), attribution model and windows, counting method, report
+  time basis (interaction or conversion time); GA4 reports are not built
+  for media judging.
+
+File: skills/measurement/platform-vs-analytics-counts.md
+
+### Q10
+How do you get a branded against non-branded organic split for a UAE client
+in the Search Console API, and what limits it?
+
+Expected: filter dimension brandedClassification BRANDED or NON_BRANDED,
+  equals only, not combined with a query filter; data from 21 February
+  2026 for top-level properties with enough volume. Dates are Pacific.
+
+File: skills/google-data/search-console-api.md
+
+### Q11
+Who is the sender of a scheduled Data Studio report, and in which time zone
+does it fire?
+
+Expected: The user who last edited the schedule (even by toggling Active);
+  the creator's operating system time zone, not changeable in the tool.
+
+File: skills/marketing-analyst/frameworks/dashboard-tool.md

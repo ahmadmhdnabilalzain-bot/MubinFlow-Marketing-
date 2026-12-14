@@ -216,6 +216,8 @@ partial period). Estimates carry a range. Modelled values are labelled.
   a mix model, lift test, attribution or experiment for a decision.
 - [Reading method results](reading-method-results.md): read after any of
   those four tools has run, before writing what it means.
+- [Platform against analytics counts](platform-vs-analytics-counts.md): read
+  when "engaged" means different things or platform and GA4 counts differ.
 - [Lift and reach metrics](lift-and-reach-metrics.md): read for lift
   study fields, unique reach, frequency, Meridian calibration names.
 - [Test statistics](test-statistics.md): read when sizing, running or

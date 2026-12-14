@@ -18,6 +18,7 @@ privacy](consent-and-privacy.md).
 - Lines 53-96: identifiers, precedence, hashing, time stamps.
 - Lines 97-137: adjusting, retracting and restating.
 - Lines 138-174: limits, delays, errors and a worked case.
+- Lines 175-212: dated history of ad API conversion changes.
 
 ## Which route, and the dates
 
@@ -172,3 +173,40 @@ time with offset. Two weeks later the patient pays AED 3,900 after a
 discount: the job sends the same `transactionId` with value 3900,
 the same `gclid` and the same destination; the value is overwritten
 and the conversion count stays at one [S31412].
+
+## Dated history of conversion and attribution changes (ad APIs)
+
+Google Ads API release notes read 2026-12-14 [S31427], plus the dates
+above. Use it to tell whether an old script or a client's old advice
+still holds.
+- 17 Dec 2025 to 15 Jun 2026: the window in which a project must have
+  made an offline upload request to keep Ads API access [S31407].
+- 22 Apr 2026 (v24): `Campaign.view_through_conversion_optimization_
+  enabled` added.
+- 13 May 2026 (v24.1): lift reports gain control and treatment
+  values, point estimates, margins of error and p-values.
+- 15 Jun 2026: new offline and enhanced-conversions-for-leads builds
+  must use the Data Manager API; GA tag Ads cookie collection moves to
+  consent mode as the single control [S31407][S31426].
+- 22 Jul 2026 (v25): third-party conversion attribution partners for
+  YouTube, set per customer or per campaign.
+- 19 Aug 2026 (v25.1): Brand Lift and Conversion Lift reporting
+  (`LiftMeasurementConfig`, 24 new Conversion Lift metrics), limited to
+  allowlisted accounts; a metric for the original conversion value
+  before value rules.
+- 9 Sep 2026: legacy developer token sunset [S31407].
+- 23 Sep 2026 (v25.2): Firebase ad impression conversion action types
+  and the in-app ad revenue category.
+- 14 Oct 2026 (v26): `ConversionTrackingSetting.enablement_setting`
+  and `effective_enablement_setting` replace reading
+  `enhanced_conversions_for_leads_enabled`; new `MESSAGE_LEAD`
+  category; `ConversionAttributionEventType.CLICK` split out of
+  UNKNOWN; Search Lift for allowlisted accounts.
+- 11 Nov 2026 (v26.2): conversion attribution event type and
+  conversion-or-adjustment lag bucket segments for hotel segments.
+- 9 Dec 2026 (v26.3): lift outcome metrics for Brand, Conversion and
+  Search Lift; more `*_by_conversion_date` metrics.
+Meta: 7-day and 28-day view windows stopped being returned from 12
+January 2026 [S4][S5]. Snapchat changes: November 2024 and February
+2025 [S16503]. Meta's changelog page did not load as text today
+[unverified].

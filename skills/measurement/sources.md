@@ -3248,3 +3248,24 @@
 - tier: P
 - supports: 1,000 observed conversions a month; 5,000 US dollar budget;
   holdout up to 50 percent; certainty bands; 7 and 14 day lengths
+
+## S31426
+- title: Conversions vs. key events in Google Analytics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13965727
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: causes of key event against conversion gaps; 15 June 2026 consent
+  mode single control; one web and one app conversion per key event; not
+  exported to BigQuery
+
+## S31427
+- title: Google Ads API release notes
+- publisher: Google for Developers
+- url: https://developers.google.com/google-ads/api/docs/release-notes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dated versions v24 to v26.3 with conversion, lift and enhanced
+  conversions changes

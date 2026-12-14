@@ -1973,3 +1973,13 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: metric names; impressions unique per user per day; deprecated
   conversations and food orders
+
+## S31428
+- title: Schedule automatic report delivery
+- publisher: Google Cloud, Data Studio
+- url: https://docs.cloud.google.com/looker/docs/studio/schedule-automatic-report-delivery
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recipient and sender rules, time zone, Pro tier differences, email
+  quotas, Chat limits
