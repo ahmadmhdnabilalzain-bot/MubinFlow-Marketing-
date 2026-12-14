@@ -1767,3 +1767,43 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: issued 30 Sep 2025, effective 1 Jan 2026, Official Gazette
   No 808, state Active; Arabic text prevails over the English
+
+## S18403
+- title: Financial Services (TikTok Advertising Policies), re-read
+- publisher: TikTok
+- url: https://ads.tiktok.com/help/article/tiktok-ads-policy-financial-services?lang=en
+- published: 2026-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: page dated September 2026; UAE group (with Bangladesh, Oman,
+  Qatar, Saudi Arabia, South Africa) allows most financial services if
+  lawful, licensed locally or regionally and limited to 18 and over;
+  crypto needs a trade licence permitting financial virtual business
+  and 18+
+
+## S18404
+- title: Healthcare and Pharmaceuticals (TikTok Advertising Policies), full
+- publisher: TikTok
+- url: https://ads.tiktok.com/help/article/tiktok-ads-policy-healthcare-pharmaceuticals
+- published: 2026-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: page dated September 2026, read in full; UAE group table:
+  prescription medicines and contraceptives not allowed; OTC, devices,
+  supplements, cosmetic clinics, institutions, pharmacies may be allowed
+  with local approval and 18+; before-and-after for OTC medicines,
+  devices and supplements barred; cosmetics may not claim to cure acne
+  or hair loss
+
+## S18405
+- title: Snap Advertising Policies, re-read
+- publisher: Snap Inc.
+- url: https://snap.com/ad-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no date on the page; UAE listed where alcohol, dating and
+  hormonal contraceptive targeting is not permitted and where
+  prescription medicine targeting is permitted after pre-approval; UAE
+  absent from gambling and lottery lists; gambling form must come from
+  the advertiser, not an agency

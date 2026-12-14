@@ -1,6 +1,7 @@
 # Platform ad policies: TikTok, Snapchat, LinkedIn
 
-Verified: 2026-12-06
+Verified: 2026-12-06; TikTok finance and health pages and the Snap
+page re-read 2026-12-14.
 
 Scope: the three platforms outside Meta and Google. Platform policy is
 a second gate after UAE law. A platform can reject an ad that is legal
@@ -58,10 +59,17 @@ Healthcare, pharmaceuticals, cosmetics
 - Ads need proof of approval from the local regulator [S104].
 - Cosmetics may not make medical claims without a medical licence, nor
   promise permanent changes to the body [S104].
-- Before-and-after comparisons for OTC medicines, devices and
-  supplements are restricted in several markets; the UAE rule on this
-  was not confirmed on the page read [S104].
-- Part of the page (the final 19,536 characters) was not read.
+- Read in full 2026-12-14 (page dated September 2026) [S18404]: the
+  UAE group (with Qatar and South Africa) bars prescription medicine,
+  contraceptives and "medical claims", and the medical-claims row
+  names before-and-after comparisons for OTC medicines, devices and
+  food supplements. So that comparison is not allowed for the UAE.
+  The same group's cosmetics row bars claims to remove or cure acne
+  or wrinkles or treat hair loss, and promises of permanent change.
+- The page contradicts itself for the UAE group: a "medical-related
+  products" row bars supplements and family-planning goods, while the
+  supplements row says "may be allowed" with approval and 18+. Take
+  the stricter and ask the representative in writing [judgment].
 
 Alcohol and gambling
 - Alcohol page (September 2025): based on local law; requires
@@ -120,6 +128,8 @@ UAE-specific entries found [S105]
   medicine ad.
 - Gambling: the lottery list names other Middle East countries, not
   the UAE. Treat UAE gambling ads as not allowed.
+- Hormonal contraceptives: the UAE is on the list where targeting is
+  not permitted (page re-read 2026-12-14; still no date) [S18405].
 - Plastic surgery and some other categories need 18+ targeting.
 
 Other category rules [S105]
