@@ -106,3 +106,59 @@ A `perShot` row for each shot (correction as CDL, space named) in the
 ## Effort
 
 10 minutes a shot, plus a re-read.
+
+## The vendor's automatic match (Resolve 20, read 2026-12-14)
+
+The manual's Shot Match chapter gives the method and its limits
+[S13000]. Use it only as a start for the by-hand method above.
+
+- Since Resolve 16 the Shot Match command in the thumbnail timeline
+  menu uses an algorithm based on the DaVinci Neural Engine. The manual
+  says it gives best results in Rec. 709 at gamma 2.4, with the media
+  normalised by Resolve Color Management first.
+- Use the A button (auto colour) on each clip in the operation, the
+  clips you match and the clip you match to, before you run it.
+- It is meant to make clips look the same as the chosen clip, not to
+  make them look good. It "does no harm": matching an underexposed
+  interior to a noon exterior makes it split the difference.
+- The target clip may carry simple lift, gamma and gain primaries; the
+  manual warns that curves or secondaries on the target make a good
+  result much harder. The clips being matched must be ungraded: with
+  node adjustments the result is "unpredictable".
+- It is not for un-normalised log clips of different encodings (the
+  manual's example is LogC against RedLogCine), nor for normalised
+  beside un-normalised clips.
+- The adjustment is applied invisibly as the last adjustment of the
+  selected node, like a LUT, so none of the controls moves. You cannot
+  read or tweak it. The legacy method (checkboxes in User Preferences,
+  Color) neutralises the darkest and brightest levels and moves lift
+  and gain to span 0 to 100 per cent, which can flatten a deliberate
+  look [judgment].
+
+Rule: run it on an empty node, then read the strict table
+(measures-and-tolerances) and finish by hand on a neutral or the face.
+Trap: a shot that matches the scopes and has a green face; the machine
+matched the wall. Check skin before you accept.
+
+## Choosing
+
+- A scene of five or more filmed clips, same camera, same light, all
+  ungraded: run the automatic match to the hero, then finish by hand.
+  Not by hand from zero: the ten-minute rate in Effort is for hard
+  shots, and the machine saves it on the easy ones.
+- Generated shots with no common white (each from its own prompt):
+  by hand on a neutral, one shot at a time. Not the automatic match:
+  it averages unlike data and hides the fault from the sheet.
+- A filmed hero beside generated shots: by hand with the power method
+  above. Not gain alone: the ceilings differ.
+- Interior to exterior cut that the story motivates: keep half the
+  difference (measures-and-tolerances). Not a full match: it kills the
+  story.
+- Log shots of different cameras: normalise each by its own transform,
+  then match. Not the automatic match on raw log.
+
+Traps: matching to the average of all shots; matching a shot that has
+a node already; judging the match on a grab, not a lossless still.
+
+Reopen if: the engine changes, or the brand wants a deliberate jump at
+a cut.

@@ -115,3 +115,47 @@ checks (calibration-and-viewing).
 - Reading the whole frame when the subject is a small part.
 - Trusting the average: a dark background hides a clipped face.
 - Fixing a cast with saturation instead of balance.
+
+## Settings of the vendor's scopes (Resolve 20, read 2026-12-14)
+
+From the DaVinci Resolve 20 manual, chapter 127 [S13000]:
+
+- The waveform and parade scales always show 10-bit full-range data,
+  0 to 1023, whatever the project's Video/Data level is. Legal black is
+  then 64 and legal white 940, not 0 and 1023. Convert before you
+  compare with this pack's per-cent figures: per cent of range is
+  (code - 64) / 876 on that scale. Code 940 is 100, 64 is 0, 20 is
+  about -5 and 984 is about 105 (R 103's preferred limits [S13002]).
+- Waveform modes: Y (luma), CbCr, RGB with R, G and B buttons, YRGB
+  and YCbCr on the parade. Colorize shows channel colour. Extents draws
+  an outline round every overshoot and undershoot: use it to find a
+  single hot pixel that a thick trace hides.
+- Show Reference Levels adds Low and High markers: set them to the
+  delivery's floor and ceiling (for HDR, the peak the master carries).
+- Vectorscope: ALL, Low, Mid and High range views; the Low and High
+  Range sliders default to 0.30 and 0.70. Show 2X Zoom doubles the
+  graph; Show Skin Tone Indicator draws the line at the traditional
+  inphase angle, a guidepost for average skin hue, not a target.
+- The Graticule and the trace brightness sliders change visibility
+  only. Do not judge a "thin" trace as low saturation: raise the
+  brightness first.
+
+Rule: set the Reference Levels to the delivery spec before the first
+read, and write the scale (10-bit full or legal per cent) in the pass.
+Trap: reading 940 as "92 per cent" and calling a legal white clipped,
+or reading 100 on a tool that uses 8-bit 255 as headroom you have.
+
+## Choosing
+
+- A dark or a high-key shot, face on screen: waveform in Y for level,
+  vectorscope in Mid for skin. Not the parade: three channels hide the
+  face.
+- A neutral object in frame: parade with Colorize off, bars aligned.
+  Not the vectorscope: a cast under 3 per cent barely moves it.
+- A clipped sky: waveform Extents, then histogram. Not the average.
+- A saturated brand colour: vectorscope with 2X zoom and the brand
+  hue's angle. Not the picture: the monitor clips it before you see.
+- Legibility of type: relative luminance of the patch (above). Not
+  the scope.
+
+Reopen if: the engine or edition changes the scale or defaults.

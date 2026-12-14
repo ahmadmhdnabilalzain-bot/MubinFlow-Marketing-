@@ -789,3 +789,40 @@ and loudness are in the shared packs and are not repeated here.
 - tier: P
 - supports: two colour systems, ICC through lcms2 and OCIO for LUTs;
   device, working and look spaces; matrix shaper and cLUT profiles
+
+## S13000
+- title: DaVinci Resolve 20 Reference Manual, Color chapters 127, 129, 137,
+  138 and 140 (scopes, Shot Match, qualifiers, windows, window tracking)
+- publisher: Blackmagic Design
+- url: https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_20_Reference_Manual.pdf
+- published: 2025-07
+- retrieved: 2026-12-14
+- tier: P
+- supports: Matte Finesse controls and their ranges (Black Clip 0 to 100,
+  White Clip 0 to 100, Blur Radius 0 to 2000, In/Out Ratio, Morph
+  Operation and Radius, Denoise, Pre-Filter, Post-Filter), cloud tracker
+  commands, tracking with handles, Key Output Gain, scope scales, skin
+  tone indicator, Shot Match guidance
+
+## S13001
+- title: Upload video encoding settings, YouTube Help
+- publisher: Google YouTube Help
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: container, 4:2:0, closed GOP, frame rate kept as recorded,
+  BT.709 for SDR, how missing or mixed colour tags are interpreted,
+  full range converted to limited, BT.2020 without an HDR transfer
+  converted to BT.709 8-bit
+
+## S13002
+- title: EBU R 103 v3.0, video signal tolerance in digital television
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r103.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: preferred minimum and maximum code values by bit depth
+  (8-bit 5 to 246; 10-bit 20 to 984), out-of-gamut counted after 1 per
+  cent of the image, filter coefficients, caution on legalisers
