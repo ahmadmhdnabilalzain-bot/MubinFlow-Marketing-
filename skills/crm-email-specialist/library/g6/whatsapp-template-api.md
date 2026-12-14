@@ -1,13 +1,15 @@
 # WhatsApp template API: fields, limits, categories, errors
 
-Verified: 2026-12-13; fundamentals re-read 2026-12-14 [S16211]
+Verified: 2026-12-13; fundamentals, limits, pacing, per-user cap and
+quality re-read 2026-12-14 [S16211][S17900][S17901][S17902][S17903]
 
 The WhatsApp Business Platform sends business-started messages only as
 approved templates. This is the field reference behind the pack's
 [WhatsApp playbook](../../playbooks/whatsapp-marketing.md) and
 [cost model](../../frameworks/whatsapp-cost-model.md); the API is free
-to call, each message has a cost, and a provider (BSP) contract "needs
-the owner". Meta moved its docs in 2026: read the current page.
+to call, each message has a cost, and a provider (BSP) contract is
+settled by the managing-director agent under the standing rules.
+Meta moved its docs in 2026: read the current page.
 
 ## When to use, and when not
 
@@ -51,10 +53,32 @@ card). Consent and opt-in come first: see
   250 per messaging account while the business portfolio is
   unverified, up to 6,000 once it is verified and one number has an
   approved display name [S16211].
-- Three other limits sit beside it and were not read in depth:
-  messaging limits, template pacing and a per-user cap on marketing
-  templates [S16211][unverified]. A UAE person who receives many
+- Messaging limit [S17900]: set per business portfolio, shared by
+  every number in it, so one number can use all of it. New portfolio
+  250; business verification, partner verification, or 2,000
+  delivered messages to unique numbers in 30 days on high-quality
+  templates lifts it to 2,000. After that it rises one level
+  (10,000, 100,000, unlimited) within 6 hours when quality is high
+  and at least half the current limit was used in the last 7 days.
+  Read it with `whatsapp_business_manager_messaging_limit`; the old
+  `messaging_limit_tier` field is deprecated.
+- Template pacing [S17901]: a new, unpaused or not-green marketing
+  or utility template is sent up to an unstated threshold, then held
+  (`message_status` `held_for_quality_assessment`). Good feedback
+  releases the batch; bad feedback pauses the template and drops
+  every held message with error 132015. Meta aims to deliver within
+  an hour at the 99th percentile, so a launch template should be
+  sent in a small test batch days before.
+- Per-user marketing cap [S17902]: WhatsApp limits how many marketing
+  templates one person receives, by their recent read rate and inbox
+  load; the figure is not published. Error 131049: wait 24 hours
+  before resending, and never retry in a loop (repeat retries can
+  block that person for 24 hours). A reply opens a 24-hour window in
+  which marketing sends do not count. A UAE person who receives many
   brands' marketing may simply not be sent yours.
+- Quality [S17903]: green, yellow, red, unknown; all four can still
+  send; read `quality_score` per template. Any status but approved
+  cannot send.
 - Templates unused for 12 months are archived, then deleted after
   28 days unless restored.
 
@@ -78,7 +102,7 @@ card). Consent and opt-in come first: see
 6. **Quality and limits:** read quality on the template list, not
    only the account. Start: act at Medium (rewrite, cut frequency).
    Trap: waiting for Paused. Messaging-limit tiers: [volume ramp](
-   ../../frameworks/volume-ramp.md) [judgment].
+   ../../frameworks/volume-ramp.md) [S17900].
 
 ## Run here
 

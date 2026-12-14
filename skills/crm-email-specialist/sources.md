@@ -1696,3 +1696,105 @@
   messages free; the developer page S16210 is newer and says 7 days
   and a free tier of 1,000: treat the two as in conflict and plan on
   S16210
+
+## S17900
+- title: Messaging limits
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messaging-limits
+- published: 2026-05-21
+- retrieved: 2026-12-14
+- tier: P
+- supports: limit set per business portfolio, shared by all numbers in it; new
+  portfolio 250; to 2,000 by verification, partner verification or 2,000
+  delivered to unique numbers in 30 days on high-quality templates; then
+  automatic to 10,000, 100,000, unlimited when quality is high and at least
+  half the limit was used in the last 7 days; rise within 6 hours; denial
+  alerts INCREASED_CAPABILITIES_ELIGIBILITY_*; field
+  whatsapp_business_manager_messaging_limit replaces messaging_limit_tier
+
+## S17901
+- title: Template pacing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-pacing
+- published: 2026-05-21
+- retrieved: 2026-12-14
+- tier: P
+- supports: marketing and utility templates that are new, unpaused or not
+  GREEN are held after an unstated threshold; held message status
+  held_for_quality_assessment; good signal releases, bad signal pauses the
+  template and drops held messages with error 132015; utility pacing only for
+  7 days after a utility pause; Meta aims to deliver within an hour at the
+  99th percentile
+
+## S17902
+- title: Per-user marketing template message limits
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits
+- published: 2026-06-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: limit adapts to a person's recent marketing read rate and inbox; a
+  reply opens a 24-hour window where marketing sends do not count; wait 24
+  hours after error 131049 before resending; repeat retries inside 24 hours
+  can block further attempts to that user for 24 hours
+
+## S17903
+- title: Template quality rating
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-quality
+- published: 2026-06-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: GREEN high, YELLOW medium, RED low, UNKNOWN pending; all four can
+  be sent; quality_score field of the Template API gives score and date;
+  status other than APPROVED blocks sending
+
+## S17904
+- title: Frequency capping
+- publisher: MoEngage
+- url: https://moengage.com/docs/user-guide/settings/channels/delivery-controls/frequency-capping.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cross-channel and per-channel caps, first come first served, by
+  days; delivery-type and tag rules (tag rules depend on plan); SMS example 3
+  in 7 days; push capped per platform not per device; in-app and on-site caps
+  per session, hour or day, at most 10 in-app rules, 3 tag-based; rules
+  combine with AND; applies to upcoming campaigns only
+
+## S17905
+- title: Frequency capping and Do Not Disturb for Flows
+- publisher: MoEngage
+- url: https://moengage.com/docs/user-guide/flows-cross-channel-messaging/create/configure-flows/frequency-capping-fc-and-do-not-disturb-dnd-for-flows.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: flows created by default ignore both channel FC and DND; Ignore FC
+  and Ignore DND are per-flow switches; a DND-held message waits for the
+  window to end, plus 15 minutes at the stage; DND is checked before FC; users
+  move to the next stage by default when a message is blocked, or can be
+  removed
+
+## S17906
+- title: Message Queuing
+- publisher: MoEngage
+- url: https://moengage.com/docs/user-guide/settings/channels/delivery-controls/message-queuing.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: early access, push only; blocked messages are held and retried;
+  check order DND, frequency cap, minimum delay; event-triggered order DND,
+  campaign minimum delay, frequency cap, global minimum delay; dropped when
+  the queue time ends
+
+## S17907
+- title: Throttling
+- publisher: MoEngage
+- url: https://moengage.com/docs/user-guide/settings/channels/delivery-controls/throttling.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: requests-per-minute send rate for one-time and periodic campaigns
+  on push, email, SMS, MMS, RCS, WhatsApp, connector; workspace and campaign
+  level; minimum, maximum and default per channel; push maximum 500,000 a
+  minute

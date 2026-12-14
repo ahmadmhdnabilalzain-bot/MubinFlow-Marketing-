@@ -92,18 +92,33 @@ A launch is a ramp inside one day. Rules [judgment]:
 
 ## Raising a WhatsApp tier: the 100,000 steps
 
-Tiers cap unique business-initiated recipients in a rolling 24
-hours: 250, 2,000, 10,000, 100,000, unlimited [S14]. Plan the rise
-as a ramp too [judgment, rule of thumb until the page is re-read]:
+Read 2026-12-14 [S17900]. The limit caps unique people messaged
+outside a service window in a moving 24 hours, set per business
+portfolio and shared by every number in it: 250, then 2,000, 10,000,
+100,000, unlimited. The first step to 2,000 needs verification (the
+business, or the partner that onboarded it) or 2,000 delivered
+messages to unique numbers in 30 days on high-quality templates.
+After that the rise is automatic, one level within 6 hours, when
+quality is high and at least half the current limit was used in the
+last 7 days. Plan the rise as a ramp too:
 
-1. Ask for the rise early, with verification complete and the number
-   quality green; a business on the 10,000 tier plans to send at
-   least about half the cap (5,000 unique) on several days in a week.
+1. There is no request button after 2,000: use half the limit on
+   unique people, on some day in each 7, with green quality. At the
+   10,000 tier that is 5,000 unique people in a week. Verified
+   figures, not a rule of thumb.
 2. Never plan a day above the tier. At 10,000 a day, 240,000 contacts
    take 24 days; at 100,000 a day they take 3 days.
-3. A message that is blocked, reported or muted costs quality more
-   than the next message earns [S14][S46].
-4. Do not buy volume from a provider promising a higher tier.
+3. One number can use the whole portfolio limit; give a second
+   number's campaign its own share in the plan.
+4. A new or paused template is paced: sent to an unstated threshold,
+   then held until feedback; bad feedback drops the held messages
+   (error 132015) [S17901]. Send the template to a small group days
+   before a launch. A message blocked, reported or muted costs
+   quality more than the next message earns [S46].
+5. A person at their marketing cap fails with 131049: wait 24 hours,
+   never loop the retry [S17902].
+6. Do not buy volume from a provider promising a higher tier: the
+   tier follows quality and use, not payment.
 
 ## Ramp table for 500,000 and more a day
 
