@@ -43,6 +43,8 @@ and 375 shots. Only Lusion and Unicorn Studio ran live WebGL
 in our captures; Apple, Endless Tools and Umbrel ship pre-rendered
 media [S39218][S39219][S39220]. Decide live or baked first.
 
+- [GPU studio](gpu-studio.md): read when a page needs a generated
+  photograph or a Blender render, or before asking for either.
 - [Studio look](3d-studio-look.md): read when the scene looks flat or
   objects float with no contact shadow.
 - [Materials](3d-materials.md): read when glass, metal or paper look

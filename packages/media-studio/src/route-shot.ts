@@ -16,6 +16,9 @@ const canvasOf = (s: ShotInput) => (s as unknown as { canvas: Canvas })
   .canvas;
 
 function engineOf(i: RouteInput): ShotRenderer {
+  if (i.opts.shotEngine === "runpod-blender" && i.opts.runpodBlender) {
+    return i.opts.runpodBlender;
+  }
   return i.opts.blenderInstalled === true && i.opts.shotEngine === "blender"
     ? blenderRenderer : threeRenderer;
 }

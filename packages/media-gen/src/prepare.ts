@@ -19,6 +19,7 @@ import { falFilm } from "./fal-film";
 import { higgsfield } from "./higgsfield";
 import { chooseHiggsfield } from "./hf-routing";
 import { openaiImage } from "./openai-image";
+import { runpodStudio } from "./runpod-studio";
 import type {
   GeneratingMediaOptions, Kind, MediaAdapter, Purpose,
 } from "./types";
@@ -27,7 +28,7 @@ import type {
 export const ADAPTERS: readonly MediaAdapter[] =
   [googleImage, googleNanoBanana3, openaiImage, openaiCurrent,
     googleFilm, falFilm, higgsfield, byteplusSeedream, byteplusSeedance,
-    syncLipsyncAdapter, elevenVoice, elevenMusic, elevenSound];
+    syncLipsyncAdapter, runpodStudio, elevenVoice, elevenMusic, elevenSound];
 
 const refuse = (m: string) => marketingRefuse("invalid-input" as const, m);
 

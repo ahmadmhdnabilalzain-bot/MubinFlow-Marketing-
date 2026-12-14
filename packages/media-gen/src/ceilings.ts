@@ -3,7 +3,8 @@
 // takes them: a ceiling is a whole positive number or it is not set.
 // `openaiImageInputTokens` bounds the estimate of a GPT Image edit's
 // reference pictures; `runpodMatteSecondsPerFrame` bounds a film
-// cut-out on RunPod. Without either, that estimate is refused.
+// cut-out on RunPod; `runpodStudioSecondsPerImage` a studio picture.
+// Without either, that estimate is refused.
 import { z } from "zod";
 import { marketingOk, marketingRefuse } from "@payroll/marketing/marketing";
 import type { Ceilings } from "./types";
@@ -16,6 +17,7 @@ export const CeilingsInput = z.strictObject({
   openaiImageOutputTokens: count.optional(),
   openaiImageInputTokens: count.optional(),
   runpodMatteSecondsPerFrame: seconds.optional(),
+  runpodStudioSecondsPerImage: seconds.optional(),
   higgsfieldFromMultiple: z.number().min(1).max(100).optional(),
 });
 

@@ -867,6 +867,7 @@ For every task:
 
 - `site_workspace`: undefined
 - `site_check`: undefined
+- `media_make`, act `make`: make each asset of a signed generation plan
 
 ### Action classes you own
 
