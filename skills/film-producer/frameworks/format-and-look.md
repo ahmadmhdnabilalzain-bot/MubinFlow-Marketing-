@@ -46,10 +46,14 @@ a vertical-first campaign is shot 9:16 and not cropped from wide.
 [judgment]
 
 Protect the crops. Shoot a 16:9 master with the action in the middle
-third if a 9:16 cut will be made from it; at 3840 x 2160 the middle
-9:16 crop is 1215 x 2160 pixels, which is below 1080 x 1920 and will
-be soft: it needs a 1.58x upscale to fill 1080 x 1920. Say so, and
-shoot vertical if 9:16 is the hero. [judgment]
+third if a 9:16 cut will be made from it. The middle 9:16 crop is
+height x 9/16 wide: from 3840 x 2160 it is 1215 x 2160, which holds
+1080 x 1920 with room to reframe (a downscale of 0.89, no softness);
+from 1920 x 1080 it is 608 x 1080, which needs a 1.78x upscale to fill
+1080 x 1920 and will be soft. Say so, and shoot vertical if 9:16 is the
+hero. (An earlier version of this file said the 4K crop needed an
+upscale; the arithmetic above, checked 2026-12-14, shows it does not.)
+[judgment]
 
 ## Frame rate and what it says
 
@@ -125,6 +129,39 @@ Exposure time = (shutter angle / 360) / frame rate. [S-p1-16]
   prompt and fix the rest in the grade (see `film-lessons.md`).
 - Skin: protect it in the grade; the UAE audience spans very fair to
   very deep skin; keep it natural and avoid orange casts. [judgment]
+
+## Shutter and flicker, computed 2026-12-14
+
+Exposure time = (angle / 360) / frame rate. Under 50 Hz mains the light
+pulses at 100 Hz, so a flicker-free exposure is a whole multiple of
+1/100 s.
+
+- 24 fps: 180 degrees = 1/48 s, which beats against 1/100 s and can
+  band under LED or fluorescent light; 172.8 degrees = 1/50 s is flicker
+  safe; 86.4 degrees = 1/100 s is also safe, and crisper.
+- 25 fps: 180 degrees = 1/50 s, safe on a 50 Hz grid with no change.
+  This is a quiet reason to shoot 25 fps for a UAE broadcast job.
+- 30 fps: 180 degrees = 1/60 s, which bands under 50 Hz light; the
+  safe angles are 108 degrees (1/100 s) or 216 degrees (1/50 s).
+  Check: (1/100) x 30 x 360 = 108.
+- A phone's auto exposure picks its own time; lock it, and test.
+
+Not run on a camera: a test on the kit and the venue's light is the
+check; the arithmetic only tells you where to look. [judgment]
+
+## Choosing
+
+- **2.39:1 at 24 fps, 172.8 degrees** fits a cinema trailer or a
+  landscape and luxury hero shot under controlled light. It does not
+  fit a vertical-first campaign or a bright LED-wall scene.
+- **16:9 at 25 fps** fits a UAE television or YouTube master and a
+  50 Hz location. It does not fit a film that will be conformed to a
+  30 fps destination without a plan: judder.
+- **9:16 shot vertical at 30 fps** fits a social-only job. It does not
+  fit a job that also needs a cinema or TV master: shoot wide and
+  protect the crop, accepting a softer vertical.
+- **4K capture** fits a job that will be reframed or delivered at 4K.
+  It does not fit a 1080 x 1920 social job with no reframe.
 
 ## Looks by brief
 

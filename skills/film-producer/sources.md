@@ -353,3 +353,24 @@ the files of the units that cite them.
 - tier: P
 - supports: the fractional-year, equation-of-time and declination
   formulae used for the sun-height table in light-design
+
+## S12711
+- title: About video ad formats
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375464
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bumper 5 to 6 s non-skippable; skippable no maximum, under 3
+  min recommended; non-skippable 15 to 60 s by subtype; Shorts under 60
+  s; masthead over 10 s recommended
+
+## S12712
+- title: YouTube advertising formats
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2467968
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bumper up to 6 s; non-skippable 15 or 20 s by regional
+  standard, 30 s on TV only; skip after 5 s
