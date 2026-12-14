@@ -29,7 +29,8 @@ Read when showing prices, VAT or currency.
   arabic-editor pack); a device or font without it shows a blank box
   [judgment]. Trap: a price set in the symbol that the client's fonts
   do not carry. Decision rule: use the symbol only in artwork that
-  outlines it or embeds a font that holds it; in live text, web and email use "AED 120".
+  outlines it or embeds a font that holds it; in live text, web and
+  email use "AED 120".
 - Coins are 1, 5, 10, 25, 50 fils and AED 1; notes are held by the
   Central Bank [S14200]. Prices below one dirham are rare; round
   shown prices to the dirham or to 5 fils only where the shelf does.
