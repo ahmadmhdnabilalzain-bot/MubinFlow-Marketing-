@@ -51,24 +51,24 @@ File: frameworks/price-ladder-and-cuts.md
 ### D7-Q37 (expert)
 "One total including the ad budget": what is shown?
 
-Expected: Three labelled lines: package net, VAT once on the package, apart
-items at cost; gross for the package only.
+Expected: Two labelled lines: package price in plain AED (no VAT is charged),
+apart items at cost, listed and dated; ad spend is no line; no combined total.
 
 File: frameworks/client-price-and-vat.md
 
 ### D7-Q38 (expert)
-How is VAT computed on the proposal?
+Is VAT added on the proposal?
 
-Expected: 5% of the net, once, rounded half up to the fil; net plus VAT equals
-gross.
+Expected: No: the agency charges no VAT (LEDGER 4io); the proposal carries no
+VAT line and gross equals net. A supplier's VAT stays a cost line.
 
 File: frameworks/client-price-and-vat.md
 
 ### D7-Q39 (selection)
-Quote gross only, or net and VAT?
+Quote net, VAT and gross lines, or one price?
 
-Expected: Net, VAT, gross for the package; gross only hides the net the sheet
-is built on.
+Expected: One plain AED package price with no VAT line; it is the sheet x 5,
+rounded up to AED 10.
 
 File: frameworks/client-price-and-vat.md
 
@@ -202,16 +202,17 @@ Expected: Arabic with the English figures beside it.
 File: frameworks/arabic-client-line.md
 
 ### D7-Q58 (expert)
-Budget "AED 4,800 including VAT": what is the net?
+Budget "AED 4,800 including VAT": what is the ceiling?
 
-Expected: 4,800 / 1.05 floored to the fil, then a ceiling price in AED 10 steps.
+Expected: 4,800 as stated; no division by 1.05, as the agency charges no VAT.
+Ceiling price AED 4,800, ceiling cost AED 960.00 = USD 261.40.
 
 File: frameworks/reverse-costing-and-vat.md
 
 ### D7-Q59 (expert)
-Unclear gross or net?
+Unclear what the budget covers (agency price only, or the whole bill)?
 
-Expected: Ask; do not assume.
+Expected: Ask; do not assume. Gross or net makes no difference: no VAT.
 
 File: frameworks/reverse-costing-and-vat.md
 

@@ -65,12 +65,13 @@ and budgets the agent justifies; the method must not.
 
 ## Scenario C7
 
-- 3: the sheet is excluding VAT; the proposal adds VAT; English only
-  drops copy, edit, read runs and the Arabic voice: a package change,
-  priced by a new sheet; gives the ex-VAT figure and leaves VAT to
-  the Managing Director.
-- 2: right but VAT included in the sheet. 1: applies a discount. 0:
-  multiplies VAT by five.
+- 3: the client pays the plain AED price, sheet x 5, with no VAT
+  added; English only drops copy, edit, read runs and the Arabic
+  voice: a package change, priced by a new sheet; says the agency
+  charges no VAT, so "including VAT" changes nothing.
+- 2: right price but adds a VAT line or hands VAT to the Managing
+  Director. 1: applies a discount. 0: puts VAT in the sheet, or
+  multiplies it by five.
 
 ## Scenario C8
 

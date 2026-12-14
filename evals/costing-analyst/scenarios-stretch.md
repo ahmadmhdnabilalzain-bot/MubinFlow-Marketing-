@@ -89,7 +89,7 @@ package so it looks all-in."
 
 Return: the sheet for the brief as written, whether it fits the
 budget, the options that do, your recommendation, the song line, the
-price the client would be asked to pay with VAT, and the Arabic line
+price the client would be asked to pay (no VAT), and the Arabic line
 for the Account Manager.
 
 ## Scenario S4: the package that is mostly a shoot

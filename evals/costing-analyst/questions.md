@@ -105,8 +105,9 @@ minimum price and no discount; the engine refuses every discount
 File: frameworks/price-rule.md.
 
 ### Q22
-How is VAT taken on the client's price? Once, 5% of the net in whole
-fils, half up; the sheet and the x 5 price exclude it. File:
+Is VAT added to the client's price? No: the agency charges no VAT
+(LEDGER 4io); the price is the plain AED amount, sheet x 5, gross
+equals net. A supplier's VAT stays a cost line, never passed on. File:
 frameworks/client-price-and-vat.md.
 
 ### Q23
@@ -128,8 +129,8 @@ or more sensitivity note. File: frameworks/shared-and-fixed-costs.md.
 
 ### Q26
 A client says "just give me one total including the ad budget". Decline
-one figure: three lines (package net, VAT on the package only, apart
-items at cost, listed and dated); gross for the package only; apart
+one figure: two labelled lines (package price in plain AED, no VAT;
+apart items at cost, listed and dated); ad spend is no line; apart
 items in no total. File: frameworks/client-price-and-vat.md.
 
 ### Q27
