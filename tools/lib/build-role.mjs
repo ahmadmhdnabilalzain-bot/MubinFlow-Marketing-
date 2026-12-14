@@ -1,6 +1,10 @@
 // The "Your role" section of an agent file, written from the org data.
 import { wrap } from './build-wrap.mjs';
 import { routeLines, noteLines } from './build-notes.mjs';
+import {
+  standingFact, spendFact, reviewLines, otherClassLines, callFormLines,
+  directorLines,
+} from './build-facts.mjs';
 
 export { wrap };
 const code = (id) => `\`${id}\``;
@@ -108,14 +112,14 @@ function stageSection(id, org, arts) {
   return lines;
 }
 
-function classLines(c) {
+function classLines(c, standing) {
   const lv = [c.level0, c.level1, c.level2].map((l) => LEVEL[l] ?? l);
   const lines = bullet(`${code(c.id)}: ${c.what} (${c.kind})`);
   lines.push(...bullet(`level 0: ${lv[0]}; level 1: ${lv[1]};`
     + ` level 2: ${lv[2]}`, 1));
-  if (c.standing) {
-    lines.push(...bullet(`standing release: ${code(c.standing)}`, 1));
-  }
+  lines.push(...bullet(standingFact(c, standing), 1));
+  const spend = spendFact(c);
+  if (spend) lines.push(...bullet(spend, 1));
   if (lv.includes('person') && c.person) {
     lines.push(...bullet(`where a person releases: ${queueName(c.person)}`, 1));
   }
@@ -125,14 +129,14 @@ function classLines(c) {
   return lines;
 }
 
-function actionSection(id, classes, shared) {
+function actionSection(id, classes, shared, standing) {
   const mine = classes.filter((c) => c.owner === id);
   const lines = ['### Action classes you own', '',
     'Levels: `alone` means you act; `standing` means you act only inside',
     'the named standing release; `person` means you prepare it, stop and',
     'the person named for the class makes the release.', ''];
   if (mine.length === 0) lines.push('You own none.');
-  for (const c of mine) lines.push(...classLines(c));
+  for (const c of mine) lines.push(...classLines(c, standing));
   lines.push('', ...wrap('Open to every role, alone at every level: '
     + `${codes(shared.map((c) => c.id))}.`, ''));
   return lines;
@@ -365,7 +369,11 @@ export function roleLines(id, data) {
     ...artifactsSection(id, arts, life), '',
     ...stageSection(id, org, arts), '',
     ...toolSection(id, data.callers ?? []),
-    ...actionSection(id, classes, shared), '',
+    ...actionSection(id, classes, shared, standing), '',
     ...standingSection(id, classes, standing), '',
+    ...reviewLines(id, arts, org), '',
+    ...otherClassLines(id, classes, arts, org), '',
+    ...callFormLines(), '',
+    ...directorLines(id, org),
     ...neverSection(id, never), ...noteLines(id, data.notes)];
 }
