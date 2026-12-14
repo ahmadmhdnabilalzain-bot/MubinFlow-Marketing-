@@ -235,6 +235,7 @@ Manager.
   [value pricing](frameworks/value-pricing-and-rises.md),
   [AI policy](frameworks/client-ai-policy-template.md).
 - [Agency finance and security](g12-index.md): [files](library/g12/index.md).
+- [Strategy, people, culture](library/l5/index.md): rivals, plan, brand, pay.
 
 Shared: [UAE market](../uae-market/SKILL.md), [compliance](
 ../compliance/SKILL.md), [measurement](../measurement/SKILL.md),

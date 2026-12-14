@@ -40,17 +40,22 @@ Topics: 66. Held: 38. Thin: 25. Missing: 3.
 - HELD: Resource models and confirming resources
   (~frameworks/resource-models.md, ~playbooks/confirm-resources.md)
 - HELD: Continuous improvement (~frameworks/continuous-improvement.md)
-- THIN: Lean method: value-stream mapping, waste, kaizen
+- HELD: Lean method: value-stream mapping, waste, kaizen
   (~frameworks/continuous-improvement.md). Lacks: a value-stream map method for
   agency work and named wastes
-- THIN: Statistical process control and Six Sigma tools
+  Filled in L5: `operations-manager/library/l5/lean-value-stream.md`
+- HELD: Statistical process control and Six Sigma tools
   (~scripts/agreement-kappa.mjs). Lacks: control charts, capability, DMAIC steps
-- THIN: Root-cause analysis (5 whys, fishbone) (~playbooks/quality-system.md).
+  Filled in L5: `operations-manager/library/l5/spc.md`,
+  `operations-manager/scripts/spc-chart.mjs`
+- HELD: Root-cause analysis (5 whys, fishbone) (~playbooks/quality-system.md).
   Lacks: worked method and when each tool fits
+  Filled in L5: `operations-manager/library/l5/rca.md`
 - HELD: Operations review (~playbooks/ops-review.md, ~templates/ops-review.md)
 - HELD: Meeting retro (~playbooks/meeting-retro.md)
-- THIN: KPI and OKR design for operations (~playbooks/ops-review.md). Lacks:
+- HELD: KPI and OKR design for operations (~playbooks/ops-review.md). Lacks:
   operational KPI tree, target-setting, review cadence
+  Filled in L5: `operations-manager/library/l5/kpi-okr.md`
 
 ## 2 Quality and service
 
@@ -66,14 +71,17 @@ Topics: 66. Held: 38. Thin: 25. Missing: 3.
 - HELD: Watch rules and alerting (~playbooks/watch-rules.md)
 - HELD: Scope and change orders (operational view)
   (~playbooks/scope-and-change-orders.md, ~scripts/change-price.mjs)
-- THIN: Incident management: severity, comms, post-incident review
+- HELD: Incident management: severity, comms, post-incident review
   (~playbooks/incident-response.md). Lacks: SRE-style blameless review and error
   budgets
-- THIN: Problem and knowledge management (ITIL) (~playbooks/quality-system.md).
+  Filled in L5: `operations-manager/library/l5/service-management.md`
+- HELD: Problem and knowledge management (ITIL) (~playbooks/quality-system.md).
   Lacks: a known-error log and knowledge base routine
-- THIN: Service catalogue and request handling
+  Filled in L5: `operations-manager/library/l5/service-management.md`
+- HELD: Service catalogue and request handling
   (~playbooks/client-service-levels.md). Lacks: request types, intake queue, SLA
   clock rules
+  Filled in L5: `operations-manager/library/l5/service-management.md`
 - MISSING: Customer-support operations for end clients (client's own inbox) ( ).
   Lacks: response SLAs and escalation for a client's customers
 
