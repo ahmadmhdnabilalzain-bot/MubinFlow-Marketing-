@@ -79,7 +79,8 @@ turns them into something a maker can use:
 - The USP approach suits categories of high technological innovation
   [S15241]; in a category where products are alike, the idea (step 4)
   carries the difference, not the claim.
-- Brand equity is hard to quantify and has no agreed measure [S15243]:
+- Brand equity is a differential effect on response [S20500]; the
+  valuation standard sets requirements, not one method [S20501]:
   never promise a client a number from a proposition.
 
 ## Choosing

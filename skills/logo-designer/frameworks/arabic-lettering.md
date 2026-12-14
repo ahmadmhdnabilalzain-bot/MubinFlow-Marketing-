@@ -21,8 +21,12 @@ this page is judgment and says so.
   square, floriated and knotted variants; the plain and decorated
   forms differ [S31][judgment]. Naskh is a small, round script valued for its
   easy legibility [S32][S19119]. The classical scripts were codified as
-  "proportioned" [S32][S19119]; the proportion method itself was not read, so
-  the dot module below is judgment.
+  "proportioned" [S32][S19119]. The proportion method was read in a 2020
+  paper: the alif is drawn to criteria and measured in dots to give a
+  whole-number ratio, the other letters refer to the alif, and the dot
+  is a rhomboid, square or circle with no agreed size [S20504]. The
+  alif is given as 5, 7 or 9 dots by script and the count was never
+  agreed [S20504], so the module below is a working choice, not a rule.
 - Letters take up to four forms (isolated, initial, medial, final);
   right-joining letters have two; some letters never join [S29].
   Baselines may be flat, inclined or two-level, and not every font
@@ -54,9 +58,10 @@ this page is judgment and says so.
      similar letters, about equal to the ascender above; cut it
      short in a mark that sits tight.
 3. Choose the module. Take the dot (or the pen width) as 1 unit for
-   the whole word: stem, dot, gap, bowl radius are whole units
-   [judgment]. In geometric and Kufic styles the module is the stem; in
-   Naskh it is the pen nib and the stem swells and thins around it.
+   the whole word, as the proportioned scripts do [S20504]: stem, dot,
+   gap, bowl radius are whole units; the unit sizes are [judgment].
+   In geometric and Kufic styles the module is the stem; in Naskh it
+   is the pen nib and the stem swells and thins around it.
 4. Draw the letters in their forms. Write each letter of the name in
    the form it takes in the word, from the shaping engine
    (`outlineText` in `packages/vector-kit`, HarfBuzz), then redraw

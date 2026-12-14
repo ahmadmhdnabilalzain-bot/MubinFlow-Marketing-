@@ -11,6 +11,9 @@ Decision rule: set every setting on purpose, in the order below;
 a default left untouched is a decision somebody else made for the
 account.
 
+Settings read against Google Ads Help on 14 Dec 2026 [S18805][S18807]
+[S18808]; the rest of this file keeps its earlier reading [S9100].
+
 Map: campaign settings from "Campaign settings"; account settings
 from "Account settings"; checks from "Audit order".
 
@@ -27,8 +30,15 @@ attribution, ad rotation and conversion tracking [S9100].
    breaks every saved filter.
 2. Networks: choose per campaign type [S9100]. Starting point for
    Search: Search Network on; Search Partners off until a test shows
-   its cost per lead beside Google search. Depart: a brand-new
-   account with thin volume may keep partners on for one test month.
+   its cost per lead beside Google search (a new Search campaign has
+   them on, so off is a choice to record) [S18805]. Depart: a
+   brand-new account with thin volume may keep partners on for one
+   test month. Display: "Include Google Display Network" sits in the
+   same Networks setting; since October 2026 the Display share is set
+   with a High or Low priority tier and an optional daily cap, and
+   from February 2027 every Search campaign with it moves to that
+   model; the dated figures and the way to keep today's behaviour are
+   in [tools](../../tools.md) [S18807]. Starting point: off.
    Trap: account-level placement exclusions also apply to Search
    Partners sites since March 2024 [S9112], so the partner network
    is not unmanaged.
@@ -65,8 +75,11 @@ attribution, ad rotation and conversion tracking [S9100].
    phase; avoid big changes to targeting, creative or bid strategy in
    it [S9100].
 9. Ad rotation: how often ads in a group serve against each other
-   [S9100]. Starting point: optimise. Depart: a time-boxed copy test
-   needing even rotation, then back.
+   [S9100]. Starting point: optimise, which Smart Bidding applies
+   whatever is set [S18808]. Depart: a time-boxed copy test needing
+   even rotation, then back; Google does not advise "Do not
+   optimize" for most advertisers [S18808], so an experiment is the
+   cleaner test.
 10. Attribution model and conversion tracking: tracking must exist
     first, with real values if you bid on value [S9100]. See
     [attribution](../../frameworks/attribution.md).

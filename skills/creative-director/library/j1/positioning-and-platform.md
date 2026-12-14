@@ -120,8 +120,9 @@ shows the grading. Reverse test passes. Platform line: "Just enough."
   the position: for whom, category, benefit, reason; or the job the
   buyer hires the product for [S7712][S7713][S7711].
 - A distinctive asset grid says which parts of the platform are unique
-  and famous [S10][S40]; brand equity has no agreed measure
-  [S15243].
+  and famous [S10][S40]; brand equity is the differential effect
+  of brand knowledge on response [S20500]; ISO 10668 sets requirements
+  for a money valuation, not one method [S20501].
 
 ## More traps
 

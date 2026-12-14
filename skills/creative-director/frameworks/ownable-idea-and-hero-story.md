@@ -87,9 +87,10 @@ Add the five-part result and the hero test to the
 - The USP's three tests (a specific benefit, a claim competitors do not
   make, strength to move many) are the first and fifth ownable-idea
   tests in other words [S15241].
-- The three-act form (setup, confrontation, resolution) with an
-  inciting incident and a dramatic question gives a hero film a turn
-  [S15242]; a thirty-second film has room for one incident and one
+- A whole action has a beginning, a middle and an end [S20502]; the
+  three-act names (setup, confrontation, resolution), inciting incident
+  and dramatic question are modern usage [S15242] and give a hero film
+  a turn; a thirty-second film has room for one incident and one
   answer, not three acts. Use the question as the film's one line.
 - Memorable characters, place, incident, humour and music hold
   attention in the IPA reading [S90]; figures were not on the pages

@@ -119,15 +119,17 @@ date read before acting.
 ## What the sources add, read 14 Dec 2026
 
 - FMCG buying is frequent, low in engagement and low in price, sold in
-  high volume through wide distribution [S15245]. It follows that a
+  high volume [S20503]; wide distribution is a Wikipedia-only point
+  [S15245]. It follows that a
   pack must be recognised fast and that reach and availability beat a
   clever argument; a regional flavour or season on a familiar pack is
   the proven move in the cases above [S70].
 - Distinctive assets are sorted by fame and uniqueness, uniqueness
   first [S10][S40]; for a pack, colour and shape are the first two
   assets to protect.
-- Brand equity has no agreed measure [S15243]; judge a campaign on
-  sales and on asset recognition, not on an equity score.
+- Brand equity is a differential effect on response [S20500], with no
+  single valuation method [S20501]; judge a campaign on sales and on
+  asset recognition, not on an equity score.
 
 ## Choosing
 

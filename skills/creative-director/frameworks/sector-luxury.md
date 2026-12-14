@@ -122,8 +122,9 @@ date read before acting.
 - The 2026 and 2025 Ramadan examples show the region entering through a
   made object and a local maker (a bakhoor set, a Lebanese designer) or
   through regional faces rather than a single global one [S67][S68].
-- Brand equity has no agreed measure [S15243]; a luxury client judges
-  on desire and price protection, not on click lifts.
+- Brand equity is a differential effect on response [S20500] and
+  ISO 10668 fixes requirements, not one method [S20501]; a luxury
+  client judges on desire and price protection, not on click lifts.
 - National symbols, leaders and AI likenesses need approval; keep them
   out of luxury creative [S29][S30].
 
