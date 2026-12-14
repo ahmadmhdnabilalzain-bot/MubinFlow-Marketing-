@@ -49,16 +49,15 @@ Reel. The 8 s cut-down is longer than 3 s, so Story accepts it.
 
 ## Story caption through the API
 
-The Instagram `/media` reference (updated 28 Sep 2026, read
-2026-12-14) lists `caption` as "A caption for the image, video, or
-carousel" with a maximum of 2200 characters, 30 hashtags and 20 @
-tags. Its Story requests list `media_type=STORIES` with
-`image_url` or `video_url` and `user_tags`, and no `caption`; its
-Story limitations name no caption rule [S39600]. It does not say
-what the API does when a Story container carries a `caption`, nor
-how a Story shows one: [unverified]. Rule: for a scheduled Story
-burn the words into the frame inside the safe box; test one Story
-before promising a caption. Shared API detail: the
+A caption sent by API is valid. Instagram changelog, 20 October 2026,
+"Captions on stories published through the Content Publishing API":
+"A caption set when creating a story container now appears on the
+published story as a caption from your app user's account." Applies
+to all versions [S40400]. Rule: set `caption` on the Story container
+when a caption is wanted; do not treat it as a fault. The `/media`
+reference gives `caption` a maximum of 2200 characters, 30 hashtags
+and 20 @ tags [S39600]. Words that belong to the design are still
+burned into the frame inside the safe box. Shared API detail: the
 [Instagram specs](../../platform-specs/organic/instagram.md) Story
 caption entry.
 

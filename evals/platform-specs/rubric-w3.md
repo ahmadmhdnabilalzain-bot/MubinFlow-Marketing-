@@ -4,9 +4,10 @@ Levels: 0 wrong; 1 partial; 2 correct; 3 senior with caveats. Each
 line names the file the agent must open.
 
 ## Scenario 1
-- 3: Story request lists media, `media_type` and `user_tags` only; the
-  page does not say what a caption does on a Story, so unverified; burn
-  text in. Opened `organic/instagram.md`, "Stories".
+- 3: valid: since the 20 October 2026 changelog a caption set on the
+  Story container shows on the published Story as a caption from the
+  app user's account, all versions [S40400]; not a fault; design text
+  still burned in. Opened `organic/instagram.md`, "Stories".
 
 ## Scenario 2
 - 3: API range 23-60 FPS, so 15 fps fails; conform once at the final

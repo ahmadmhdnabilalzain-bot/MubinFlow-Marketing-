@@ -73,7 +73,8 @@ Organic formats
 - [Instagram](organic/instagram.md): read when sizing or writing a
   feed post, carousel, Reel, Story or profile on Instagram, or adding
   a caption poll or comment prompt. Also: can a Story take a caption by
-  API, and what frame rate a Reel file may have (23 to 60 FPS).
+  API (yes, since 20 October 2026), and what frame rate a Reel file may
+  have (23 to 60 FPS).
 - [Facebook](organic/facebook.md): read when sizing or writing a
   Facebook feed post, Reel, Story, cover or event.
 - [TikTok](organic/tiktok.md): read when preparing TikTok video,

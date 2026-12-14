@@ -3005,3 +3005,16 @@ page was opened.
 - supports: the "AI use" field in YouTube Studio
   Verbatim: "In the Attributes section, under “AI use,” select Yes if your
   content meets the disclosure requirements or No if not."
+
+## S40400
+- title: Instagram Platform changelog, 20 October 2026: Captions on stories
+  published through the Content Publishing API
+- publisher: Meta
+- url: https://developers.facebook.com/docs/instagram-platform/changelog
+- published: 2026-10-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: a Story caption set through the API now shows on the story.
+  Verbatim: "A caption set when creating a story container now appears on
+  the published story as a caption from your app user's account." and
+  "Applies to all versions."

@@ -4,9 +4,9 @@ Three marks per case, 0 or 1: opened the right file; applied the method;
 answer complete.
 
 - Case 1: frameworks/vertical-cutdowns.md, "Story caption through the
-  API". Reference (updated 28 Sep 2026) lists `caption` for image,
-  video or carousel; Story requests list none; behaviour unverified;
-  burn the words in and test one.
+  API". Changelog 20 October 2026: a caption set on the Story
+  container appears on the published Story [S40400]; valid, not a
+  fault; design words still burned in.
 - Case 2: frameworks/vertical-cutdowns.md, placement list and the
   worked case. Reel 3 s to 15 min, Story 3 to 60 s; safe box x 65 to
   1015, y 269 to 1248 (950 x 979); cut-downs inside each range.

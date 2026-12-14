@@ -3024,3 +3024,16 @@
   text, so words that appear only further into the original Post do not match
   the Repost." / "Self-serve512 characters1,024 characters" / "Without them, OR
   is applied before AND."
+
+## S40400
+- title: Instagram Platform changelog, 20 October 2026: Captions on stories
+  published through the Content Publishing API
+- publisher: Meta
+- url: https://developers.facebook.com/docs/instagram-platform/changelog
+- published: 2026-10-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: a Story caption set through the API now shows on the story.
+  Verbatim: "A caption set when creating a story container now appears on
+  the published story as a caption from your app user's account." and
+  "Applies to all versions."
