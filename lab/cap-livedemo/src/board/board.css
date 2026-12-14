@@ -48,6 +48,8 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
   .col { min-height: 0; padding-bottom: 12px; }
   .col header { padding-bottom: 8px; }
   .post { cursor: default; }
-  .post select { display: block; }
+  .post { display: flex; align-items: center; }
+  .post select { display: block; margin: 0 10px 0 0; width: 112px;
+    flex: none; }
   .hint { min-height: 44px; }
 }

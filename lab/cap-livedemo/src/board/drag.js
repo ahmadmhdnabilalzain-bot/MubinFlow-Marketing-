@@ -26,13 +26,7 @@ export function startDrag(card, ev, columns, hooks) {
   const box = card.getBoundingClientRect();
   const dx = ev.clientX - box.left;
   const dy = ev.clientY - box.top;
-  const ghost = card.cloneNode(true);
-  ghost.classList.add('ghost');
-  ghost.style.cssText = `width:${box.width}px;left:0;top:0;`
-    + `transform:translate(${box.left}px,${box.top}px) rotate(2deg)`;
-  document.body.append(ghost);
-  card.classList.add('is-placeholder');
-  document.body.classList.add('is-dragging');
+  const ghost = makeGhost(card, box);
   let last = '';
   const onMove = (e) => {
     ghost.style.transform = `translate(${e.clientX - dx}px,`
@@ -54,6 +48,18 @@ export function startDrag(card, ev, columns, hooks) {
   addEventListener('pointermove', onMove);
   addEventListener('pointerup', onUp);
   addEventListener('keydown', onKey);
+}
+
+/** Clone the card as a floating ghost; dim the real one. */
+function makeGhost(card, box) {
+  const ghost = card.cloneNode(true);
+  ghost.classList.add('ghost');
+  ghost.style.cssText = `width:${box.width}px;left:0;top:0;`
+    + `transform:translate(${box.left}px,${box.top}px) rotate(2deg)`;
+  document.body.append(ghost);
+  card.classList.add('is-placeholder');
+  document.body.classList.add('is-dragging');
+  return ghost;
 }
 
 /** Glide the ghost onto the placeholder, then remove it. */

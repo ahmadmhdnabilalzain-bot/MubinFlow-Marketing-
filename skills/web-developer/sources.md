@@ -7036,3 +7036,31 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39420
+- title: Endless Tools home page, first screen capture
+- publisher: Endless Tools
+- url: https://endlesstools.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Hero is a free canvas of draggable asset cards (image, 3D,
+  video) with hand-drawn annotations; the tool is shown as the page
+## S39421
+- title: Pitch home page, first screen capture
+- publisher: Pitch
+- url: https://pitch.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Hero holds a real textbox and a Generate button (aria
+  textbox, button disabled until input); the product input is the
+  call to action in screen one
+## S39422
+- title: Framer home page, first screen capture
+- publisher: Framer
+- url: https://www.framer.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Hero product panel (agent chat beside a canvas) is exposed
+  as one described image, so it is a recording, not playable UI

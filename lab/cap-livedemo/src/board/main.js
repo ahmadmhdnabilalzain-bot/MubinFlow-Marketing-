@@ -7,6 +7,7 @@ import { startDrag } from './drag.js';
 
 let plan = START.map((c) => [...c]);          // ids per day
 let held = null;                               // keyboard pick-up
+let heldFrom = null;                           // plan when picked up
 const els = {};                                // id -> <li>
 const cols = [];                               // day -> column element
 const live = h('p', { class: 'sr-only', 'aria-live': 'assertive' });
@@ -48,12 +49,13 @@ function keyDown(e, id) {
   if (e.key === ' ' || e.key === 'Enter') {
     e.preventDefault();
     held = held === id ? null : id;
+    if (held) heldFrom = plan.map((c) => [...c]);
     els[id].classList.toggle('is-held', held === id);
     announce(live, held ? `Picked up ${describe(id)}. Arrow keys move it, `
       + 'space drops, escape cancels.' : `Dropped. ${describe(id)}`);
   } else if (held === id && e.key === 'Escape') {
     held = null; els[id].classList.remove('is-held');
-    paint(false); announce(live, 'Cancelled');
+    plan = heldFrom; paint(true); announce(live, 'Cancelled');
   } else if (held === id && arrow(e, id)) e.preventDefault();
 }
 
@@ -86,7 +88,7 @@ function cardNode(id) {
   const sel = h('select', { 'aria-label': `Move ${c.title} to day`,
     onchange: (e) => { move(id, Number(e.target.value), 99);
       announce(live, describe(id)); } },
-  ...FULL.map((d, i) => h('option', { value: i }, d)));
+  ...FULL.map((d, i) => h('option', { value: i }, DAYS[i])));
   const li = h('li', { class: 'post' }, btn, sel);
   li.addEventListener('pointerdown', (e) => pointer(e, li, id));
   return li;
