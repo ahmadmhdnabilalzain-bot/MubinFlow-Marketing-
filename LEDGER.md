@@ -4671,7 +4671,7 @@ The owner's words are in
   Speed comes from the agents doing only the work a quotation needs,
   in parallel, as their packs describe 4he.
 
-### 4hg. Costing in two parts; Sonnet for agents, Opus for prompts (owner, 14 Dec)
+### 4hg. Costing in two parts; Sonnet agents, Opus prompts (owner, 14 Dec)
 
 - **Owner**: costing is the simplest part and an agent does it
   faster than a person. Two parts, then times five (4ch):
