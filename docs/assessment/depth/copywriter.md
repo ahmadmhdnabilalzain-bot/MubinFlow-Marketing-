@@ -11,8 +11,8 @@ deepened. Examples, checklists and templates are not scored.
   left: Gulf feminine forms unsourced
 - 2 frameworks/arabic-craft.md
   lacks Choosing,rules
-- 1 frameworks/awareness-stages.md
-  lacks Choosing,dated src,rules
+- 2 frameworks/awareness-stages.md
+  left: Schwartz book not read
 - 2 frameworks/british-house-style.md
   left: Arabic-script style, UAE client guides unread
 - 2 frameworks/claim-research.md
@@ -42,14 +42,14 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,rules
 - 2 frameworks/regulated-wording-by-regulator.md
   left: finance and tax regulator documents not re-read
-- 1 frameworks/sector-fmcg.md
-  lacks Choosing,traps,rules
+- 2 frameworks/sector-fmcg.md
+  left: pack labelling standard text unread; import guide unopened
 - 2 frameworks/sector-government.md
   lacks Choosing,rules
-- 1 frameworks/sector-hospitality.md
-  lacks Choosing,traps,rules
-- 1 frameworks/sector-luxury.md
-  lacks Choosing,traps,rules
+- 2 frameworks/sector-hospitality.md
+  left: tourism regulator rules unread; Visit Dubai blocked
+- 2 frameworks/sector-luxury.md
+  left: Cartier page blocked
 - 2 frameworks/social-search-words.md
   lacks Choosing,traps
 - 2 frameworks/specificity-proof-claims.md
@@ -242,3 +242,11 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: sector evidence lists unread
 - frameworks/proofreader-marks-and-error-count.md: 1 to 2
   left: CIEP and BS marks unread
+- frameworks/sector-fmcg.md: 1 to 2
+  left: pack labelling standard text unread; import guide unopened
+- frameworks/sector-hospitality.md: 1 to 2
+  left: tourism regulator rules unread; Visit Dubai blocked
+- frameworks/sector-luxury.md: 1 to 2
+  left: Cartier page blocked
+- frameworks/awareness-stages.md: 1 to 2
+  left: Schwartz book not read

@@ -116,3 +116,59 @@ date read before acting.
 - Arabic Language Editor: Ramadan and Eid lines.
 - Account Manager: rate, availability and terms in writing.
 - Quality Reviewer and compliance: alcohol, price and dated claims.
+
+## References re-read 2026-12-14
+The Jumeirah home page still opens with the feeling line "Feel The
+Heartbeat of Dubai" and the same "golden shores, warm Arabian
+hospitality" sentence [S96]. Visit Dubai's page refused automated
+reading today, so its earlier reading stays dated 2026-12-10 `[S97]`.
+Public pages move; a reference is an idea of method, never a standard
+for the client.
+
+## Methods
+1. **Offer line builder.** Fill one row per offer: dates, nights, rate
+   and what it includes, exclusions, cancellation basis, booking channel,
+   VAT and fee basis; write English and Arabic from that row. Trap:
+   a rate shown without the service charge and fee basis the booking
+   page shows, which is a price-claim risk.
+2. **Truth check on views and facilities.** Each room or venue word
+   (sea view, terrace, quiet) is checked against the room list or a
+   photo; "marina view" must be a marina view.
+3. **Menu line formula.** Dish, core ingredient, method or origin in one
+   line; story in a second line if any; allergen and halal statements
+   from the kitchen's own sheet, never invented.
+4. **Iftar and suhoor copy.** Time from the confirmed timetable, price
+   per person with inclusions, booking and cancellation terms, evening
+   voice; the date of the announcement of the month decides when the
+   campaign can say "starts".
+5. **Direct-booking benefit proof.** Each benefit is confirmed in
+   writing with the reservations lead.
+
+## Decision rules
+1. Rate and terms stay on the same screen as the benefit.
+2. Discounts carry dates and the prior rate record.
+3. "Best rate" appears only with a dated rate check.
+4. Age and dress rules are stated for adult venues; kids' club hours
+   and ages for family ones.
+5. Ramadan wording is greeting, evening and community, with stock and
+   table counts tied to the booking system.
+
+## Traps
+- A feeling line with no fact on the same screen.
+- A staycation price excluding fees the booking page adds.
+- Photos of a room category the offer does not include.
+- Scarcity lines with no inventory data.
+- Arabic and English terms that differ on cancellation.
+
+## Choosing
+- Feeling line then terms: fits resorts and luxury hotels; a rate-led
+  line fits a value hotel in a quiet period.
+- Specific moment copy: fits experiences (breakfast on the terrace); a
+  facts-first list fits a business hotel.
+- Direct-booking offer: fits a hotel with confirmed perks and a booking
+  engine; not a hotel that cannot beat the channels' terms.
+- Menu minimalism: fits fine dining; a descriptive line fits a casual
+  restaurant with unfamiliar dishes.
+Choose by who is booking, how far ahead and what the client can confirm.
+
+Sources: [S96], [S97].

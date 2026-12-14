@@ -1545,3 +1545,33 @@
 - supports: proofreading compares proof against copy, copy holding and double
   reading, scanning, checklists never comprehensive, difference from copy
   editing
+## S14121
+- title: Food safety (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/health-and-fitness/Policy-and-governance/food-safety-and-health-tips
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fine of AED 10,000 to 100,000 for false description or incorrect
+  labels, food registered in the ZAD system, municipalities check labels and
+  expiry dates
+## S14122
+- title: Calorie Declaration and Healthy Claims in Food Service Establishments
+  (Dubai Municipality guide)
+- publisher: Dubai Municipality, Food Safety Department
+- url: https://dmpmedia.dm.gov.ae/uploads/2021/04/Guide-for-Calorie-Declaration-in-Food-Establishments-v30-22-Nov-2020.pdf
+- published: 2020-11-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated 22 November 2020, section 3.3 prohibited and potentially
+  misleading claims, unsubstantiated claims, fear claims, nutrient conditions
+  for a healthy claim, nutrition information at premises
+## S14123
+- title: Web query: informational, navigational and transactional
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Web_query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three broad query categories (know, go, do), empirically validated
+  on query logs, long-tail term frequency, repeat queries

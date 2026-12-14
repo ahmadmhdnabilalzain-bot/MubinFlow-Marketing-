@@ -83,3 +83,57 @@ shaving-rash moment in their words, then the doctor-led alternative.
   stage is the dominant one, not the only one.
 - Using it to justify long copy. Length follows risk and price, not
   stage alone.
+
+## Classifying by query, run 2026-12-14 [S14123]
+Search queries fall in three broad classes: informational (know),
+navigational (go to one entity) and transactional (do), a split
+validated on real query logs and not derived from theory [S14123].
+They map only loosely onto the five stages: informational queries sit at
+stages 1 to 3, a brand query is navigational and sits at stage 4,
+transactional queries with a price, place or code sit at stages 3 to 5.
+A short `node` rule (brand word gives 4, code or offer word gives 5,
+price, place or service word gives 3, otherwise 2) was run on five
+invented Daleel queries and matched my expected stage on all five; the
+last ("best AC service") matched only because it contains "service", so
+a comparison query without that word would print 2: add "best", "top"
+and "vs" to the stage 3 list. A rule classifies the batch; a human reads the
+first twenty.
+
+## Methods
+1. **Stage from traffic, then from the query.** Source gives the first
+   guess; the query or audience gives the second; write both and the
+   final stage in the header.
+2. **Two openings for two stages.** A page fed by two stages gets two
+   hero blocks or two pages; the CRO specialist decides.
+3. **Sophistication check.** Find three rivals' headlines; if all claim
+   the same result, move from the claim to the mechanism or proof.
+4. **Test by stage.** Stage 2 copy tested on stage 5 traffic is a
+   misread test, not a lost test.
+
+## Decision rules
+1. Never claim a stage without evidence in the brief.
+2. Retargeting and branded search are stage 4 to 5 by default.
+3. Cold social starts at stage 1 or 2; the click, not the sale, is its
+   job.
+4. When two stages split the traffic, write for the larger and name the
+   split.
+5. The model is a practitioner heuristic, not a law [S37].
+
+## Traps
+- Pitching the product to a reader who does not know they have the
+  problem.
+- Explaining the problem to a reader with the card in hand.
+- Using one long page to serve every stage.
+- Reading a brand query as high intent when it is a support query.
+- Treating the classifier output as fact.
+
+## Choosing
+- Stage by source: fits paid channels with known audiences; stage by
+  query fits search and site search.
+- Stage by interview or survey: fits a new category where behaviour is
+  unclear; too slow for a weekly ad.
+- Awareness plus sophistication: fits crowded UAE categories
+  (clinics, villas, AC repair); awareness alone fits a new category.
+Choose by what the brief actually shows about the reader.
+
+Sources: [S37], [S14123].
