@@ -626,18 +626,25 @@ page was opened.
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/docs/threads/overview
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: Threads limits
+- supports: Threads limits; re-read 2026-12-14: text 500 characters, emoji
+  counted as UTF-8 bytes; image JPEG or PNG 8 MB, scaled above 4096 x 4096,
+  ratio 0.01:1 to 10:1; video 5 minutes, 1 GB; 250 API posts, 1,000 replies,
+  100 deletions and 500 location searches per rolling 24 hours; carousel
+  counts as one post
 
 ## S70
 - title: Threads posts / reply management
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/docs/threads/posts
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: Threads topic tags, reply control
+- supports: Threads topic tags, reply control; re-read 2026-12-14: topic tag 1
+  to 50 characters, one per post, first valid in-text tag is used;
+  link_attachment works for text-only posts; carousel 2 to 20 items;
+  is_made_with_ai set on the parent only
 
 ## S71
 - title: Posts (Pages API) and Page feed reference
@@ -872,36 +879,45 @@ page was opened.
 - publisher: Snapchat Help
 - url: https://help.snapchat.com/hc/en-us/articles/14669003687444-About-Snapchat-s-Monetization-Program
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: Spotlight length, eligibility
+- supports: Spotlight length, eligibility; re-read 2026-12-14: invitation
+  only; at least 50,000 followers and an eligible country; Spotlight videos
+  must be at least 30 seconds to earn revenue; ads follow watch time on
+  Stories and Spotlights
 
 ## S96
 - title: Profile Asset Management (Public Profile API)
 - publisher: Snap Developers
 - url: https://developers.snap.com/marketing-api/Public-Profile-API/ProfileAssetManagement
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: organic publishing API
+- supports: organic publishing API; re-read 2026-12-14: Spotlight MP4 5 to 300
+  seconds; description up to 160 characters; go_live_timestamp within 30 days;
+  upload in chunks of at most 32 MB; caption 250 characters, link sticker text
+  40, no emoji in either
 
 ## S97
 - title: Public Profile API Introduction
 - publisher: Snap Developers
 - url: https://developers.snap.com/marketing-api/Public-Profile-API/Introduction
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: API scope
+- supports: API scope; re-read 2026-12-14: API has Creator Discovery and
+  Content Management; partners post on behalf of brands or creators
 
 ## S98
 - title: Build your brand with Public Profiles
 - publisher: Snap for Business
 - url: https://forbusiness.snapchat.com/public-profiles
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: business Public Profile
+- supports: business Public Profile; re-read 2026-12-14: Public Profiles are
+  the permanent brand home; Spotlight and Snap Map posting; Promote button;
+  link to an ad account
 
 ## S99
 - title: What features come with a Public Profile on Snapchat?

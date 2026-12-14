@@ -1,6 +1,6 @@
 # Playbook: Threads
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -20,7 +20,14 @@ Instagram and one other platform run well [judgment].
 - Reply controls: everyone, accounts you follow, mentioned only,
   parent author only, followers only; replies can be hidden through
   the API. [S70]
-- One topic tag per post. [S70]
+- One topic tag per post, 1 to 50 characters; in-text, the first valid
+  tag is the one used. [S70]
+- Limits per rolling 24 hours: 250 API posts, 1,000 replies, 100
+  deletions and 500 location searches; a carousel counts as one post.
+  [S69] Image ratio 0.01:1 to 10:1 (9:16 advised), sRGB, scaled down
+  above 4096 x 4096. [S70]
+- A link preview comes from `link_attachment` or the first link, and
+  only on text-only posts; a media post gets none. [S70]
 
 ## Inputs
 
