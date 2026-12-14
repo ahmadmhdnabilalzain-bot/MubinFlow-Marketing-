@@ -5170,3 +5170,14 @@ The owner's words are in
   0.1, a static fallback for reduced motion and weak devices).
   Several candidate heroes are built in parallel and judged cold;
   the best wins. The pack is upgraded so the next run starts here.
+
+### 4io. No VAT on the agency's prices (owner, 14 Dec)
+
+- **Owner**: "we don't have VAT": the business charges no VAT.
+- **Decided**: replaces the VAT part of 4ii. Every public price, offer,
+  quote and checkout shows the plain AED price with no VAT line and
+  no "+5% VAT". VAT that suppliers charge the agency (print shops,
+  platforms) stays a cost line where the costing sheets have it; it is
+  never passed on as VAT. Clients' own VAT on their own products is
+  their matter and unchanged. If the business registers for VAT
+  later, the owner says so and this entry is replaced.
