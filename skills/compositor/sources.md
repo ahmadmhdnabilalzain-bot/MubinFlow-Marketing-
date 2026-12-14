@@ -1020,3 +1020,42 @@
 - tier: P
 - supports: weights for non-commercial purposes only, covering Fill, Canny,
   Depth, Redux and Kontext
+
+## S15400
+- title: Natron documentation: WriteFFmpeg node (2.5)
+- publisher: Natron community (Read the Docs)
+- url: https://natron.readthedocs.io/en/rb-2.5/plugins/fr.inria.openfx.WriteFFmpeg.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ProRes profiles are 10-bit intra and 4444 keeps alpha; DNxHR
+  has no alpha; no audio; advice to write frames and encode afterwards
+
+## S15401
+- title: Natron documentation: WriteOIIO and ReadOIIO nodes (2.5)
+- publisher: Natron community (Read the Docs)
+- url: https://natron.readthedocs.io/en/rb-2.5/plugins/fr.inria.openfx.WriteOIIO.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: file formats written, OCIO colour spaces, EXR data and display
+  window, file premultiplication state
+
+## S15402
+- title: Natron documentation: ReadFFmpeg node (2.5)
+- publisher: Natron community (Read the Docs)
+- url: https://natron.readthedocs.io/en/rb-2.5/plugins/fr.inria.openfx.ReadFFmpeg.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reads FFmpeg formats; transcode odd files to an intermediate;
+  containers with no timestamps; first frame of a video is 1
+
+## S15403
+- title: Natron documentation: execution of Natron projects and scripts
+- publisher: Natron community (Read the Docs)
+- url: https://natron.readthedocs.io/en/rb-2.5/devel/natronexecution.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: NatronRenderer, -b, -w, -o, -l, -t, -s options and examples
