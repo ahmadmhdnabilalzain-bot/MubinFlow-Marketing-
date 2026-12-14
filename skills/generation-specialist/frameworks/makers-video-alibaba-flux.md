@@ -96,3 +96,14 @@ uhd. Use BFL's names for a direct call.
 - A Happy Wan price "from 0.050" for 1080P work.
 - Using a FLUX draft on client work (4db).
 - Safety, fault or Arabic claims for these models: not found.
+
+## Choosing
+
+- Wan 3.0: a long clip (2 to 30 s) with up to 10 reference images and
+  audio references; watch the preview status.
+- Happy Wan: up to 45 s, 50 reference images, edit and extend in one
+  model; price 0.05 to 0.28 USD a second by tier and resolution.
+- FLUX 3 video: sizes hd to uhd in multiples of 32; the draft mode is
+  not used here.
+Near alternative: a cross-region call; fails, since model, endpoint and
+key must sit in one region.

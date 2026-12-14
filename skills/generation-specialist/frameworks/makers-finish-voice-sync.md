@@ -120,3 +120,13 @@ and are being re-read; quote them as estimates. Back to
   more than three dubbing jobs in flight; a source over 3 GB.
 - Arabic and Gulf speech through Sync: no sample was seen on any page.
   Judge mouth, teeth and timing on a real clip before promising it.
+
+## Choosing
+
+- ElevenLabs dubbing v2: translate a finished film's speech; the Gulf
+  accent stays unproven; plan a read-back and the reader panel.
+- Voice changer v2: make one voice sound like another; no Gulf accent
+  offered.
+- Sync `sync-3` for hard shots, `lipsync-2` for plain talking heads.
+Near alternative: re-record in Gulf Arabic with a native speaker; the
+only route that holds the accent when it matters.
