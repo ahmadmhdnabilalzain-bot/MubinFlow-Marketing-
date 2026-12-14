@@ -111,3 +111,27 @@ From sampled frames:
 - Text too small to read, shown for 3 seconds because the frame is
   pretty.
 - A mirrored device body in an Arabic piece.
+
+## Choosing
+
+Pick by the brief; the picks are judgment. [judgment]
+
+- Drawn flat frame: fits an explainer or a hook where the screen is
+  the point and the brand is graphic. Does not fit a premium hardware
+  brief, where edges, glass and reflection sell the device.
+- Drawn frame with turn (perspective, 12 to 25 degrees): fits a
+  reveal of two screens or a side view. Does not fit a walk-through
+  that needs the text legible; keep the screen face-on.
+- Screen replacement on filmed footage: fits a real hand holding a real
+  phone. Needs tracking and reflections kept on top; does not fit a
+  wobbling or occluded screen without a manual fix. Near alternative:
+  a drawn frame with a hand overlay.
+- Generic phone against a named model: use a generic outline unless the
+  client owns the product or has permission for the device's look;
+  trademarks and trade dress are a rights question, not a craft one.
+- Right-to-left products: mirror the screen content and the gesture
+  arrows, never the device frame or the hardware buttons.
+
+Traps: a frame that matches no real aspect ratio (a 9:16 screen in a
+9:19.5 body); text on the screen under 24 px at the canvas size; a
+screen that is brighter than the room it sits in, with no glow.

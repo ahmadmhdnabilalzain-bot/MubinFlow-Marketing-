@@ -6,7 +6,7 @@ a modal and a full page, or when a layout breaks between sizes.
 Map: breakpoints from "Breakpoints"; container queries from
 "Containers"; limits from "Floors"; method from "Method".
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Breakpoints
 
@@ -78,3 +78,30 @@ not the card.
    ../type/type-scales.md)), so breakpoints only restructure.
 4. Test in Chromium at the test widths and with text enlarged 200 per
    cent. Done when no width shows clipped or overlapping text.
+
+## Choosing
+
+- Few breakpoints, fluid type and space: fits a brand site of under
+  ten templates. Costs one afternoon to tune the `clamp()` pairs.
+  Does not fit a client whose designers hand over fixed frames at
+  four widths: use their widths and say so in the file.
+- Device-named breakpoints (375, 768, 1440): fit a fast mock-up and a
+  review against a design file. Do not fit production CSS, because
+  phones, folding screens and desktop windows land between them.
+  Near alternative: content breakpoints found by resizing, as above.
+- Container queries: fit components reused in a sidebar, a modal and
+  a full page (cards, price tables, media objects). Do not fit page
+  structure: nav and margins follow the viewport. A component that
+  appears in one place only needs a media query and no container.
+- `min-width` (mobile-first) against `max-width`: mobile-first keeps
+  the phone as the base CSS and adds layers. `max-width` fits only a
+  legacy desktop stylesheet being patched, never new work.
+- Orientation or `height` queries: use only for a hero that must fit
+  the first screen on a short landscape phone (height under 500 px);
+  otherwise leave height alone.
+
+Traps: a breakpoint inside a component that is also in a container
+query (two rules answer one question); `vh` heroes under the mobile
+address bar (use `svh` or `dvh`, see [safe areas](
+../phone/safe-areas-and-viewport.md)); more than four changes at one
+width, which hides which change broke the page.
