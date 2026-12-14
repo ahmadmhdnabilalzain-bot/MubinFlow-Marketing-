@@ -77,3 +77,14 @@ text" once; if they come back wrong twice, overlay.
   look; style words only for exploration.
 - Not suited: reusing a prompt across models; each model's limits
   and dialect differ.
+
+## Traps
+
+- Soul 2 may enhance a short prompt even with `enhance_prompt` false
+  [S17442].
+- Marketing Studio `auto` ratio is square when enhancement is off
+  [S17444].
+- The 1k, 2k and 4k values are tiers; pixels depend on the ratio
+  [S17444].
+- Prompts over 5,000 characters on Marketing Studio are refused
+  [S17444].

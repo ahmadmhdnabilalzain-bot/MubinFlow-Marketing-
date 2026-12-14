@@ -82,3 +82,10 @@ size, or when someone confuses a print size with a 4K tier.
 - Not suited: promising a print size from a model's tier name; the 4K
   tier is a pixel area, not a print size, and the printer's proof
   decides.
+
+## Traps
+
+- A tier name is not a size: 1k, 2k and 4k set the long side by
+  ratio [S17444].
+- Ads Studio output is fixed at 2k; it will not print large [S17445].
+- An upscale adds pixels, not detail; check a 100 percent crop.

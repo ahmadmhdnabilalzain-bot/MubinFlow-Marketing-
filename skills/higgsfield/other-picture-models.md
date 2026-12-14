@@ -95,3 +95,16 @@ from USD 0.04 [S97].
 - Qwen thinking without extension: schema error.
 - Recraft resolution sent to the wrong form: 422.
 - Text artefacts on every model but Ideogram and the GPT family.
+
+## Choosing
+
+Re-read 2026-12-14 [S17446]: the picture catalogue lists 14 model
+families and 17 entries.
+
+- Exact lettering or a logo lockup: Ideogram or Recraft, then check
+  every letter [judgment].
+- A fast draft grid: Z-Image Turbo [judgment].
+- An edit of a supplied photo: Qwen Image 3 edit or Grok Image 2.0
+  (up to ten references).
+- Not suited: any model here for a brand mark; marks come from the
+  logo designer, not a generator.

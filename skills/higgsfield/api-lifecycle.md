@@ -114,3 +114,19 @@ with an identical body [S11].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+
+Re-read 2026-12-14 [S17430][S17431][S17432][S17433][S17435]:
+
+- A 403 means insufficient balance, not a bad key; a 401 is the key.
+- A request above the concurrency limit is queued, not refused; a
+  429 `account_queue_full` means the queue itself is full: wait for
+  `Retry-After`.
+- A 422 on reuse of an idempotency key means the body changed; do
+  not mint a new key automatically.
+- Poll from 2 seconds up to 10 with jitter; stop on `completed`,
+  `failed`, `nsfw` or `canceled`.
+- Failed and `nsfw` requests are not charged; a request can be
+  cancelled only before processing starts.
+- Files are deleted seven days after finishing; save them first.

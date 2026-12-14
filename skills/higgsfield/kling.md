@@ -138,3 +138,17 @@ Read 2026-12-11 from `docs/benchmarks/makers/video-kling.md` and
 - Prompt overflow is truncated silently (2,500 or 3,072 characters)
   [S36][S38]: keep prompts short.
 - A reused `elements` id from another account is rejected [S36].
+
+## Choosing
+
+Re-read 2026-12-14 [S17440][S17441]: Kling 3.0 takes 3 to 15
+seconds; custom shots set `multi_shots` with 1 to 6 prompts of 512
+characters, summed for generation and billing; prompts over 2,500
+characters are cut; elements must belong to your account.
+
+- A 15-second one-shot: 3.0 with a plain prompt.
+- A four-shot story in one call: `multi_shots`; the shot durations
+  set the length and the bill, not the top-level `duration`.
+- Editing a client's clip: O3 video edit, one source of 3 to 15.5
+  seconds and 200 MB or less; do not send a `duration`.
+- Not suited: a prompt over 2,500 characters; the tail is lost.

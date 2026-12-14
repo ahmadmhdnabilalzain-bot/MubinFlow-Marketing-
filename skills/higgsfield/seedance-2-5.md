@@ -102,3 +102,21 @@ Judgment from the field, to be confirmed by your own bench
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Re-read 2026-12-14 [S17436][S17437][S17438]: duration 4 to 30, 480p
+to 1080p, six aspect ratios, bitrate `standard` or `high`, mp4 or
+mov; the endpoints take public media URLs, and `asset://` is refused.
+
+- A 6-second hero loop from a product photo: image to video; the
+  output framing follows the image.
+- A 25-second story with a character and a voice: reference to
+  video, within 30 images, 10 videos, 10 audio files, 50 items in
+  all [S17437].
+- A longer cut of a clip that already works: video extend; the source
+  counts toward the 10-video limit, so add at most 9 more [S17438].
+- Not suited: text to video for a pack shot that must match a real
+  product; use the image route.
+- Not suited: 4K delivery; 2.5 stops at 1080p on the API; Seedance 2.0
+  lists 4k [S17439].

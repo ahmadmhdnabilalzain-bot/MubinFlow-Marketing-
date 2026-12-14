@@ -132,3 +132,14 @@ weekly and carry their own usage notes.
 - Not suited: using usage figures as a client invoice line; the price
   to the client is cost x 5 on the agreed route, never a raw figure.
 
+
+## Traps
+
+- A webhook endpoint must be public HTTPS and answer within ten
+  seconds; a slow endpoint risks lost deliveries [S17434][judgment].
+- Webhooks cover `completed`, `failed` and `nsfw`; build a poll as
+  well for `canceled` [S17432][S17434].
+- Rotating an API key does not change idempotency identity
+  [S17433].
+- A changelog entry dated before today may already be out of date;
+  re-read before relying on it.
