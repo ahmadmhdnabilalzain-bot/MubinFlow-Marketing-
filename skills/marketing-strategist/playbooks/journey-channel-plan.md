@@ -9,7 +9,7 @@ Objectives and KPI tree are agreed ([objectives](objectives-kpi-tree.md)).
 ## Inputs
 
 Artifacts consumed: `research-dossier`, `client-brief`,
-`measurement-plan` v1; the KPI tree in the strategy.
+`measurement-plan` v1 where signed; the KPI tree in the strategy.
 
 Target segments and entry points ([audience](audience-segmentation.md)),
 positioning, baseline funnel, channel audit, budget, capacity.

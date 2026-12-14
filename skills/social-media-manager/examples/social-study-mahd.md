@@ -1,9 +1,10 @@
 # Example: the social study for Mahd Nursery Furniture
 
 Invented client. Beds, cots and changing units sold online in the UAE.
-Package chosen: four a week (17 a month). Read on 2026-12-11.
+Plan: the 24-piece package, planned once (the
+16-piece package is its subset). Read on 2026-12-11.
 
-## The five rivals
+## The five rivals (from the stored list of the category)
 
 | Rival | Line | Why |
 |---|---|---|
@@ -18,9 +19,10 @@ different thing.
 
 ## What was read
 
-Client: 58 posts in 12 months, 41 videos read, 3 not watched (a
-sign-in wall on one story highlight; counted, not judged). Each
-rival: the last 60 posts; videos read through the host's reader.
+Client: the last 30 posts, 22 videos read, 2 not watched (a sign-in
+wall on one story highlight; counted, not judged). Rivals: the
+studied post ids held in the stored entry; videos read through the
+host's reader.
 
 ## Faults found on the client (each with its still)
 
@@ -52,15 +54,16 @@ rival: the last 60 posts; videos read through the host's reader.
 The bar is above both on hook, cover, pace and voice. Level with the
 best on every attribute would fail.
 
-## The plan, 17 pieces
+## The plan, 24 pieces
 
-7 reels, 4 motion graphics, 4 carousels, 2 pictures; each with a hook
-and a cover (see [the packages](../playbooks/monthly-calendar.md)).
-Two carousels fill the safety-question gap; four reels are in Arabic
-first.
+4 posts, 4 carousels, 8 motion-graphics reels and 8 cinematic
+reels; each with a hook and a cover (see [the
+packages](../playbooks/monthly-calendar.md)). The 16-piece
+package is a list of these rows. Two carousels fill the
+safety-question gap; four reels are in Arabic first.
 
 ## Gate
 
-Five rivals, reasons written; 3 videos marked "not watched"; stills
+Five stored rivals, `asOf` fresh; 2 videos marked "not watched"; stills
 named by account, date and kind; a bar for each of the four types
 planned.

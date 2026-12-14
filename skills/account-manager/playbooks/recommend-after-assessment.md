@@ -1,30 +1,62 @@
 # Playbook: the agency recommends, after assessing a client
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
-**Trigger**: the `research-dossier` and all the assessments chosen for
-the client are signed, for a client whose `client-brief` is signed.
-**Inputs**: `client-brief`, `research-dossier`, and the chosen ones of
-`assessment-social`, `assessment-copy`, `assessment-design`,
-`assessment-arabic`, `assessment-search`, `assessment-paid`,
-`assessment-conversion`, `assessment-lifecycle`, `assessment-website`.
+**Trigger**: `cost-model` is signed for a client whose `client-brief`
+is signed. For a social-media client the planning is already done:
+the `research-dossier`, the four sold assessments, `competitor-watch`,
+`marketing-strategy`, `content-calendar` and the per-piece plans are
+signed before you write.
+**Inputs**: `client-brief`, `research-dossier`, `cost-model`,
+`marketing-strategy`, `content-calendar` (the 24-piece month),
+`competitor-watch`, and the chosen ones of `assessment-social`,
+`assessment-copy`, `assessment-design`, `assessment-arabic` (and, for
+other services, the other five assessments the client bought).
 **Output**: `agency-recommendation`
-([template](../templates/agency-recommendation.md)); one reviewer
-(marketing-strategist), signed by the managing-director; then the
-client reads it and chooses.
+([template](../templates/agency-recommendation.md)): the quote. One
+reviewer (marketing-strategist), signed by the managing-director; the
+client then reads it, chooses a package and accepts. That one click
+is the only acceptance; it also approves the strategy, the guidelines
+and the calendar.
 
-This is the first thing the client sees of the whole agency. It is not
-the strategy: the strategy comes after the client chooses. Say so in
-the summary, in one line.
+This is the first thing the client sees of the whole agency, and it
+is a quote, not a promise of more planning to come. Everything is
+already planned, down to the final generation prompts; after the
+client accepts the agency only presses generate. Say so in the
+summary, in one line. There is no `proposal` and no `win-plan` on
+this path.
+
+## Social-media quote: two packages from one plan
+
+The calendar was planned once, for the 24-piece month. You do not
+re-plan. You offer two packages, each per week, a month being four
+weeks, at fixed prices (before VAT until the owner says otherwise):
+
+- **Package 1, AED 5,000 a month, 16 pieces**: each week a static
+  post, a carousel, a motion-graphics reel and a cinematic reel.
+- **Package 2, AED 8,000 a month, 24 pieces**: each week a static
+  post, a carousel, two motion-graphics reels and two cinematic
+  reels.
+
+Package 1 is a list of piece ids taken from the same calendar rows,
+so nothing is re-planned. The price is not worked out per client:
+show the fixed price and what each package holds. The signed
+`cost-model` is made first because it checks the margin; if the
+costing analyst flags a plan whose cost passes half the price, the
+managing-director sees it before the quote goes out. Done when each
+package lists its piece ids, its fixed price and what the client
+receives.
 
 ## Steps
 
-1. **Read them all, in this order**: brief, dossier, then the
-   assessments chosen for the client. Write one line for each
+1. **Read them all, in this order**: brief, dossier, strategy,
+   calendar, `cost-model`, then the assessments chosen for the
+   client. Write one line for each
    assessment: what it found first, and what it could not judge. Done
    when each chosen assessment has its line and you could say each in
    a sentence aloud.
-2. **Refuse a gap.** If one assessment is not signed, or is signed but
+2. **Refuse a gap.** If `cost-model` is not signed, wait: the quote
+   is made after it. If one assessment is not signed, or is signed but
    its `looked` rows are all `given`, do not write. Ask its maker's
    signer to return it, or write to the managing-director that the
    recommendation waits. A discipline with nothing to find still
@@ -83,7 +115,10 @@ the summary, in one line.
     once the operator has set the cost. A real client's tier cannot
     be chosen until its prices are stated.
     Done when you hold an answer for each sum, dated.
-11. **Plan the tiers.** `lean`, `standard`, `ambitious`: a monthly
+11. **Plan the tiers.** For a social-media client the tiers are the
+    two packages above (16 and 24 pieces), picked from the one
+    calendar. For other services: `lean`, `standard`, `ambitious`:
+    a monthly
     sum for content and a monthly sum for boosting; which programme
     actions it holds; what it leaves out. A tier that holds a
     publishing action states its plan: the kinds of piece and how
@@ -98,8 +133,10 @@ the summary, in one line.
     carousel, reel, short film or creator-style film (with its length
     in seconds), story. Put the price of one from the product, never
     your own sum: it is the cost times the operator's multiplier, and
-    the product refuses another. Services apart from content (search
-    optimisation, website, conversion, email, messaging) are lines of
+    the product refuses another. For a social client the price is
+    the package's fixed price, never worked out per client. Services
+    apart from content (search optimisation, website, conversion,
+    email, messaging) are lines of
     their own with their own monthly price, never inside the content
     sum. Say in one line that work making no piece (set up, a claims
     sheet) is priced by the operator's price screen. A client document
@@ -112,9 +149,8 @@ the summary, in one line.
     Each tier carries its own targets: the rows the performance lead or
     the analyst made for that tier with `targets_project`, unchanged
     (the host refuses rows that differ from the record), with the "no
-    basis yet" lines as they are. Read the signed `win-plan` for what
-    the agency will do better; it is internal, so name no leader in the
-    recommendation.
+    basis yet" lines as they are. Read the signed strategy for what
+    the agency will do better; name no leader in the recommendation.
 12. **Say what is measured and when.** `measures`: what counts from
     day one with no access (orders or enquiries the client reports,
     followers, replies) and what waits for access, with the access
@@ -133,8 +169,8 @@ the summary, in one line.
     ask fits in two lines.
 15. **Self-check** against the
     [recommendation checks](../checklists/recommendation-checks.md);
-    send to the strategist, the sole reviewer (consult others, no
-    veto); answer each written note in the document; hand to the
+    send to the strategist, the sole reviewer (consult others,
+    no veto); answer each written note in the document; hand to the
     managing-director.
 
 ## Two tracks from day one
@@ -167,15 +203,15 @@ content that makes no such claim does not wait.
   and never a placeholder: do not compute with it, carry the "Not
   known:" and who is asked into your own document, and say what the
   work does meanwhile.
-- Fewer signed assessments than were chosen: stop; do not send
-  reviewers a partial draft.
+- Fewer signed assessments than were chosen, or `cost-model` not
+  signed: stop; do not send the reviewer a partial draft.
 - The client's media budget is not stated: each tier's total is the
   sum of its lines; the ask includes the budget as a ceiling.
 - Two assessments name the same fix: one programme action, both
   makers named as sources.
-- An assessment contradicts the dossier: both go to the reviewers
+- An assessment contradicts the dossier: both go to the reviewer
   with the contradiction named; do not choose quietly.
-- A reviewer objects: change the document or record why not; the
+- The reviewer objects: change the document or record why not; the
   managing-director sees both.
 
 ## Quality gate

@@ -52,7 +52,9 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
    (decision, reason, who is told, reversal trigger). Done when the
    sheet is attached to the internal note.
 
-Worked (invented): a Dubai fitness studio asks about three packages.
+Worked (invented; for a service other than the two fixed-price
+social-media packages of 4hi and 4hj): a Dubai fitness studio asks
+about three packages.
 Ask "which of these packages loses money?" and run all three.
 | Package | Sheet | Price | Checks+re-runs | Cost | Gap/month |
 |---|---|---|---|---|---|

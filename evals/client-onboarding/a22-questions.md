@@ -41,8 +41,9 @@ File: frameworks/access-limits-and-states.md
 ### A22-Q5 (selection)
 A bakery says "I don't know" to packages. What do you send?
 
-Expected: the three packages with counts (9, 17, 30), a recommendation,
-  one line on what they get, "you download the zip and post it; we do
-  not post", and a yes or no question.
+Expected: the packages are not offered at intake; names the two (16 pieces
+  AED 5,000, 24 pieces AED 8,000, before VAT) only if asked, says the quote
+  follows the study, one line on what they get, and "you download the zip
+  and post it; we do not post".
 
 File: frameworks/plain-word-intake.md

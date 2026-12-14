@@ -1,10 +1,12 @@
-# Checklist: agency-recommendation before it goes to the reviewers
+# Checklist: agency-recommendation before it goes to the reviewer
 
 Run it yourself first. Each item passes or fails on evidence.
 
-- [ ] `builtFrom` lists the `client-brief`, the `research-dossier` and
-      all the assessments chosen for this client, each signed, with
-      versions.
+- [ ] `builtFrom` lists the `client-brief`, the `research-dossier`,
+      the signed `cost-model` and all the assessments chosen for this
+      client, each signed, with versions.
+- [ ] A social-media client has two packages (16 and 24 pieces) at
+      the fixed prices, package 1 listed as piece ids of package 2.
 - [ ] `whatWeSaw` has one row for each assessment chosen for this client,
       each with the maker and the version.
 - [ ] Each of the three things points to at least two finding ids, one

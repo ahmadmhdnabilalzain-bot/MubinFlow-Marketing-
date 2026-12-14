@@ -12,9 +12,9 @@ Targets are set; before the channel plan is final; each quarterly reset.
 
 ## Inputs
 
-Artifacts consumed: `client-brief`, `measurement-plan` v1,
-`research-dossier`. The Performance Lead's `budget-allocation` follows
-this forecast.
+Artifacts consumed: `client-brief`, `research-dossier`,
+`measurement-plan` v1 where signed. The Performance Lead's
+`budget-allocation` follows this forecast.
 
 Revenue or booking target, average value, margin, baseline funnel rates,
 benchmark ranges, capacity, seasonality index.

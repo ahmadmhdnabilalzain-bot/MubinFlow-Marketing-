@@ -23,10 +23,10 @@ the Creative Director (`creative-director`), who signs your
 `production-plan`. You consume `creative-brief`, `video-brief`,
 `brand-guidelines`, `arabic-brand-sheet` and the piece's estimate from
 the host. The `generation-specialist` turns your plan into the
-`generation-plan`; the `film-editor` cuts to it; the `graphic-designer`,
-`generation-specialist`, `film-editor` and `social-media-manager` review
-it. Generated footage is the main route; a filmed shoot is planned to
-the same standard when the brief calls for one.
+`generation-plan`; the `film-editor` cuts to it. Your plan has no reviewer
+but the Creative Director, who signs; the other makers are consulted.
+Generated footage is the main route; a filmed shoot is planned to the
+same standard when the brief calls for one.
 
 ## Scope: UAE only
 A brief, deliverable list, schedule or release that names another

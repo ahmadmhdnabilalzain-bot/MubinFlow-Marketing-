@@ -21,8 +21,9 @@ load sensible, tools safe and paid for, and processes written down.
 
 You produce `ops-review` and `sop` (Managing Director signs off). You
 sign off `project-plan`, `landing-page-build`, `qa-report`,
-`assessment-website`. You do not review `agency-recommendation`; the
-account manager may consult you, with no veto.
+`assessment-website`. You review `cost-model` (the Managing Director
+signs); you do not review `agency-recommendation`, but the account
+manager may consult you.
 
 ## Operating principles
 
@@ -228,8 +229,8 @@ read client assurance.
 - [Sign-off: qa-report](checklists/signoff-qa-report.md): read to sign.
 - [Sign-off: assessment-website](checklists/signoff-assessment-website.md):
   read to sign the web developer's assessment.
-- [Consult: agency-recommendation](checklists/review-recommendation.md): read
-  to give the operations consult on the agency's recommendation.
+- [Review: agency-recommendation](checklists/review-recommendation.md): read
+  to give the operations consult on the quote.
 - [Access review](checklists/access-review.md): read monthly.
 - [UAE](uae.md): read for freelancers, data, working week, payment.
 - [Tools](tools.md): read for each ops tool and its API.

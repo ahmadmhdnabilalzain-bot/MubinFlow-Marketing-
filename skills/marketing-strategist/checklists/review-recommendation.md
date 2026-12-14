@@ -6,7 +6,8 @@ figure with no basis, harm to the client, or your own department
 unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
-You are the only reviewer of this document. Your note opens with your
+You are the only reviewer of this document, the quote, which reaches
+you after `cost-model` is signed. Your note opens with your
 department's position: `agree`, `change: <what and why>` or
 `object: <what and why>`.
 You judge whether the recommendation fits the dossier and leaves the
@@ -36,5 +37,6 @@ strategy free to be made well. You do not rewrite another discipline.
        freshness, regulated claims, confidential client names).
 8. [ ] The open questions include the ones the strategy will need
        answered (decision owner, seasonality, capacity limits).
-9. [ ] The note lists what the strategy will decide once the client
-       has chosen, in at most five lines.
+9. [!] The recommendation matches the signed `marketing-strategy`
+       (positioning, audience, content mix); where it departs, the
+       note says which and why.
