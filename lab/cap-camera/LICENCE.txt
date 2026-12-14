@@ -6,3 +6,7 @@ Assets in this lab
 - public/stills/*.jpg: renders of this lab's own scenes.
 - All code in src/ is ours; Theatre.js is Apache-2.0, three.js and
   postprocessing are MIT, Lenis is MIT.
+- public/models/*: Poly Haven glTF 1k, all CC0 1.0, retrieved
+  2026-12-14 through the public API (tools/fetch-models.py):
+  brass_vase_03 (Rico Cilliers), brass_diya_lantern (Bhargav Kubal),
+  ceramic_vase_02 (James Ray Cock), marble_bust_01 (Rico Cilliers).

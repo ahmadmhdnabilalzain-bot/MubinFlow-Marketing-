@@ -28,8 +28,14 @@ Three demos in the lab:
 
 1. `01-path`: four chapters on one scroll, eased holds, focus pulls,
    a light change per chapter. Keys authored, exported as JSON.
-2. `02-reveal`: dolly in, orbit, settle on the real screen face.
+2. `02-reveal`: dolly in, orbit, settle on the marble bust, the object
+   filling the frame so its surface reads.
 3. `03-portrait`: the same path re-framed per chapter for a phone.
+
+The subjects are real: four CC0 Poly Haven glTF objects (ceramic vase,
+brass vase, brass diya lantern, marble bust) with their own PBR maps,
+normalised to a height and grounded on a reflective floor. Primitives
+as subject matter fail the never list (placeholder art).
 
 ## Who uses it
 
@@ -105,30 +111,30 @@ the weights sum to at least 1 and the copy never blanks mid-move.
   HDRI or the ground stays pale and the change reads as a filter.
 - Landscape copy-safe shift: `camera.setViewOffset(w, h, -0.16 * w, 0,
   w, h)` moves the subject right of the copy without changing a key.
-- Fit margin 0.03 NDC for chapters; 0.02 for the screen face.
+- Fit margin 0.03 NDC for chapters; 0.04 for the settle.
 
-## Product reveal: settle on the screen
+## Object reveal: settle on the subject
 
 The path ends on a pose the viewport decides, so Theatre authors the
 approach and the code fits the landing:
 
 ```js
-// Theatre: dolly, orbit, elev, settle (0..1), glow, bokeh, range, copy
+// Theatre: dolly, orbit, elev, settle (0..1), bokeh, range, copy, key
 const e = smoothstep(v.settle);
 camera.position.lerpVectors(orbitPos(centre, v), fit.pos, e);
 camera.lookAt(vec.lerpVectors(centre, fit.aim, e));
-// fit: fitObject(probe, face, faceCentre, faceNormal, { margin: 0.02 })
+// fit: fitObject(probe, null, centre, front, { margin: 0.04, measure })
 ```
 
-The fit runs on a spare camera, face-on, on resize. At settle the
-screen fills 98% of the width at 1440 (laptop, desktop screenshot) and
-96% at 375 (phone, phone screenshot): the texture is shown at about
-its pixel width, so the UI text is readable. Art-direct the texture per
-breakpoint (a phone capture for phones), as in the 3D screens recipe.
-Along the way: `copy` fades out by the second key, `bokeh` falls to
-0.2 and `range` rises to 12 at settle (the screen must be sharp),
-`key` drops to 0.35 so the lit chassis does not glare on the glass, and
-the landscape view offset melts to zero so the face centres exactly.
+The fit runs on a spare camera, front-on, on resize, measured by the
+silhouette cloud (see below), so the bust fills the height at 1440 and
+the phone alike. Along the way: `copy` fades out by the third key,
+`bokeh` falls to 0.2 and `range` rises to 12 at settle (the subject is
+sharp), and the landscape view offset melts to zero so the subject
+centres exactly. Mock browser and app windows are banned (D1, D2): an
+object whose surface the camera can read replaces the screen face.
+For a product with a real screen, art-direct the texture per breakpoint
+and use the same fit on the face.
 
 ## Portrait: the void rule
 
@@ -156,7 +162,10 @@ Method, run per chapter on resize (`src/rig/frame.js`):
    depth grows taller); swing the view round 0.8 to 1.1 rad (the long
    axis recedes instead of spanning the width); then bleed the object
    off the sides by 0.12 to 0.55 NDC (a close-up, never a diagram).
-5. Store each chapter's pose. Theatre's eased `t` (0..3) lerps between
+5. Parts outside the chapter's subject that would sit under the copy
+   shrink to nothing for that chapter (scale eased at 0.14 a frame, so
+   nothing pops). The mask is decided from the framed pose.
+6. Store each chapter's pose. Theatre's eased `t` (0..3) lerps between
    poses, so the authored timing, holds and focus pulls are untouched.
 
 ```js
@@ -165,11 +174,29 @@ const p = frameSubject(probe, parts, centre, view,
 document.body.dataset.frame = JSON.stringify(report);  // for tests
 ```
 
-Measured in the lab with `tools/check.mjs` (16 chapter checks at 320x640,
-375x812, 414x896 and 768x1024): all pass; worst bottom void 0.33 and
-top void 0.04. At 375 the voids were 0.02/0.31, 0.01/0.27, 0.03/0.17,
-0.04/0.28. A script that fails the build when `ok` is false belongs in
+Measured in the lab with `tools/check.mjs` (16 chapter checks at
+320x640, 375x812, 414x896 and 768x1024): all pass; worst bottom void
+0.33. At 375 the top/bottom voids were 0.03/0.30, 0.02/0.06, 0.02/0.05,
+0.00/0.33. A script that fails the build when `ok` is false belongs in
 every project that uses this.
+
+## Page chrome (never list)
+
+The page around the canvas must pass the same list. Built in
+`src/rig/chrome.js` and `src/chrome.css`, transform and clip-path only:
+
+- Grain: a 128px noise tile, `soft-light`, jittered in steps.
+- Entrance: a curtain that scales away, mega letters that rise one by
+  one, nav links that unmask in order. HTML first: nothing waits for
+  WebGL (T5). Captures add `?still`, which switches transitions off.
+- Mega type: 21vw "OBJECTS" with `mix-blend-mode: difference` over the
+  canvas, drifting with scroll progress through a CSS variable.
+- Nav: square 46px links, a `scaleY` fill on hover and focus (never a
+  colour fade alone), a visible focus ring; a cursor dot and magnetic
+  links on fine pointers only.
+- Lenis drives the camera; no GSAP anywhere (T1).
+- Not pills (D3), not tracked-caps labels (S4); the chapter counter is
+  plain "1 / 4".
 
 ## Reduced motion and low tier
 
@@ -189,7 +216,7 @@ every project that uses this.
 - Focus as a distance breaks when the camera is re-framed: a pull that
   was sharp on the glass lands on air. Store the focus point.
 - Bounding-box voids look fine and are not (above).
-- A view offset must melt to zero at settle, or the screen face sits
+- A view offset must melt to zero at settle, or the subject sits
   10% off centre and is cropped on one side.
 - Ground colour must change in the scene background and in the floor
   shader together, or the floor shows as a pale patch on the dark one.
@@ -212,10 +239,15 @@ every project that uses this.
 Lusion's scenes carry custom shaders, hundreds of modelled objects and
 transitions between chapters that the camera alone does not make. This
 recipe reproduces the camera craft: authored holds and moves, focus
-pulls, a light and ground change per chapter, and a screen that lands
-readable. The set is five primitives, so it looks clean, not rich.
+pulls, a light and ground change per chapter, and a subject that lands
+readable. The set is four real objects at 1k textures: lit and
+material-true, but a quiet room next to a studio that models its own
+world. The lantern's glass renders near black and its chain is a thin
+line; the dusk chapter hides that with the lamp light, not a fix.
+The mega type blends oddly over bright specular parts (blue blotches);
+it reads as an effect, not a bug, but check it on each new set.
 
 ## Sources
 
 [S39460] Lusion. [S39461] Apple iPhone page. [S39462] Theatre.js core.
-[S39463] postprocessing.
+[S39463] postprocessing. [S39464] Poly Haven models (CC0).

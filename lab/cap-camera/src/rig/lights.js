@@ -5,7 +5,8 @@ import { SRGBColorSpace } from 'three';
 
 const root = document.documentElement.style;
 
-export function applyLight(v, { key }, scene, floor) {
+export function applyLight(v, { key, lamp }, scene, floor) {
+  lamp.intensity = v.lamp;
   key.color.setRGB(v.keyC.r, v.keyC.g, v.keyC.b);
   key.intensity = v.keyI;
   key.position.set(Math.cos(v.keyAz) * 6.4, 6, Math.sin(v.keyAz) * 6.4);

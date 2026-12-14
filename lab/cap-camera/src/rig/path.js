@@ -7,8 +7,10 @@ import { buildWorld, subjectOf } from './scene.js';
 import { makeScroll, pinnedChapter } from './scroll.js';
 import { applyLight } from './lights.js';
 import { frameSubject } from './frame.js';
+import { ndcRect, toPx } from '../lib/fit.js';
 import { CHAPTERS, LENGTH, stillAt } from './chapters.js';
 import { smooth } from '../lib/timeline.js';
+import { setProgress } from './chrome.js';
 
 const panels = () => [...document.querySelectorAll('.panel')];
 
@@ -18,7 +20,7 @@ export async function mountPath({ framed: force = false } = {}) {
     buildWorld()]);
   const { camera, renderer, scene, lights, post, shadows, floor } = world;
   const probe = new PerspectiveCamera(30, 1, 0.1, 100);
-  const state = { framed: force, poses: [], report: [] };
+  const state = { framed: force, poses: [], report: [], masks: [] };
   const layout = () => {
     const w = renderer.domElement.clientWidth;
     const h = renderer.domElement.clientHeight;
@@ -38,6 +40,10 @@ export async function mountPath({ framed: force = false } = {}) {
     place(camera, v, state);
     applyLight(v, lights, scene, floor);
     weigh(els, v.t);
+    setProgress(p);
+    if (state.framed) {
+      mask(world.hero, state.masks, v.t, pin === null ? 0.14 : 1);
+    }
     shadows.render(scene);
     post.render(new Vector3(v.fp.x, v.fp.y, v.fp.z), v.range, v.bokeh);
     window.__probe = { p, t: v.t, framed: state.framed };
@@ -75,6 +81,27 @@ function place(camera, v, st) {
   camera.updateProjectionMatrix();
 }
 
+// Portrait: parts that would sit under the copy shrink to nothing for
+// that chapter (decided from the framed pose, eased, never a hard pop).
+function mask(hero, masks, t, rate) {
+  const m = masks[Math.round(t)];
+  if (!m) return;
+  for (const [name, part] of Object.entries(hero.userData.parts)) {
+    const s = part.scale.x + ((m[name] ? 1 : 0.001) - part.scale.x) * rate;
+    part.scale.setScalar(s);
+    part.visible = s > 0.02;
+  }
+}
+
+function clearOfCopy(probe, hero, subject, copyBottom, h) {
+  const out = {}, keep = new Set([].concat(subject));
+  for (const [name, part] of Object.entries(hero.userData.parts)) {
+    const top = toPx(ndcRect(probe, part), 1, h).top;
+    out[name] = keep.has(part) || top >= copyBottom - 2;
+  }
+  return out;
+}
+
 function computePoses(st, probe, world, w, h) {
   const els = panels();
   probe.aspect = w / h;
@@ -83,8 +110,12 @@ function computePoses(st, probe, world, w, h) {
   const pinTop = els[0].parentElement.getBoundingClientRect().top;
   st.poses = CHAPTERS.map((c, i) => {
     const copyBottom = els[i].getBoundingClientRect().bottom - pinTop;
-    return frameSubject(probe, subjectOf(world.hero, c.subject),
-      world.centre, c.view, { w, h, copyBottom });
+    const subject = subjectOf(world.hero, c.subject);
+    const pose = frameSubject(probe, subject, world.centre, c.view,
+      { w, h, copyBottom });
+    st.masks[i] = clearOfCopy(probe, world.hero, c.subject === 'all'
+      ? Object.values(world.hero.userData.parts) : subject, copyBottom, h);
+    return pose;
   });
   st.report = st.poses.map((p, i) => ({ chapter: CHAPTERS[i].id,
     top: +p.top.toFixed(3), bottom: +p.bottom.toFixed(3), ok: p.ok,

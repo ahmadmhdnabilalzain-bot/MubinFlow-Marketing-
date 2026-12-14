@@ -30,7 +30,7 @@ for (const s of SIZES) {
     await pg.goto(`${BASE}/${page}.html?tier=${s.tier}&still=${c}${bare}`);
     await pg.waitForFunction('window.__ready === true', null,
       { timeout: 90000 }).catch(() => console.log('not ready', c));
-    await pg.waitForTimeout(900);
+    await pg.waitForTimeout(1500);
     const file = `${outDir}/${page}-${c}-${s.tag}.jpg`;
     await pg.screenshot({ path: file, type: 'jpeg', quality: 86 });
     const fr = await pg.evaluate(() => document.body.dataset.frame || '');

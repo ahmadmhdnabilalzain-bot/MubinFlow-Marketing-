@@ -7077,3 +7077,15 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: circleOfConfusionMaterial.worldFocusDistance and
   worldFocusRange in world units; bokehScale; resolutionScale
+## S39464
+- title: Poly Haven models: ceramic_vase_02, brass_vase_03,
+  brass_diya_lantern, marble_bust_01
+- publisher: Poly Haven (authors James Ray Cock, Rico Cilliers,
+  Bhargav Kubal, Rico Cilliers)
+- url: https://polyhaven.com/models
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CC0 1.0 glTF 1k models with diff, nor_gl and arm or rough
+  textures, fetched through the public API; licences in the lab
+  LICENCE.txt

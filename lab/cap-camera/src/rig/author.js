@@ -34,7 +34,8 @@ const hex = (h) => [1, 3, 5].map((i) => +(parseInt(h.slice(i, i + 2), 16)
 export function flatten(c, i) {
   const out = { [enc('t')]: i, [enc('fov')]: c.fov,
     [enc('range')]: c.range, [enc('bokeh')]: c.bokeh, [enc('env')]: c.env,
-    [enc('keyI')]: c.key.i, [enc('keyAz')]: c.key.az };
+    [enc('keyI')]: c.key.i, [enc('keyAz')]: c.key.az,
+    [enc('lamp')]: c.lamp };
   ['x', 'y', 'z'].forEach((a, k) => {
     out[enc('pos', a)] = c.pos[k];
     out[enc('aim', a)] = c.aim[k];
@@ -62,9 +63,9 @@ export const REVEAL_ROWS = [
   { at: 4.8, dolly: 6.4, orbit: 0.4, elev: 0.14, settle: 0, glow: 1.0,
     bokeh: 3, range: 2, copy: 0, key: 0.8 },
   { at: 7, dolly: 5, orbit: 0, elev: 0.03, settle: 1, glow: 1.0,
-    bokeh: 0.2, range: 12, copy: 0, key: 0.35 },
+    bokeh: 0.2, range: 12, copy: 0, key: 0.8 },
   { at: 8.4, dolly: 5, orbit: 0, elev: 0.03, settle: 1, glow: 1.0,
-    bokeh: 0.2, range: 12, copy: 0, key: 0.35 },
+    bokeh: 0.2, range: 12, copy: 0, key: 0.8 },
 ];
 
 export function revealState() {

@@ -2,21 +2,20 @@
 Run: python3 tools/mkpages.py (copy lives in COPY, keep it in step with
 src/rig/chapters.js)."""
 COPY = [
-    ("Establish.", "A wide frame sets the room. Everything in focus, "
-     "nothing rushed."),
-    ("Move in.", "The camera dollies to the glass. Focus pulls and the "
+    ("Four objects.", "One studio, four pieces. The camera starts wide "
+     "and unhurried."),
+    ("Move in.", "The camera dollies to the brass. Focus pulls and the "
      "room melts."),
-    ("Come around.", "An orbit to the other side. The light turns cold "
-     "and deep."),
-    ("Settle.", "A high, still frame on the card. The light warms to a "
-     "close."),
+    ("Light it.", "Dusk. The lantern is the only warm thing left in "
+     "the room."),
+    ("Settle.", "A last turn to the marble. The light warms to a close."),
 ]
 
 
 def panels():
     out = ""
     for i, (h, p) in enumerate(COPY):
-        out += (f'    <section class="panel"><div class="tag">0{i+1}</div>'
+        out += (f'    <section class="panel"><div class="tag">{i+1} / 4</div>'
                 f'<h2>{h}</h2>\n      <p>{p}\n      </p></section>\n')
     return out
 
@@ -30,7 +29,7 @@ def figures(name):
                 f'          srcset="/stills/{name}-{i}-tall.jpg">\n'
                 f'        <img src="/stills/{name}-{i}-wide.jpg"\n'
                 f'          alt="" loading="lazy"></picture>\n'
-                f'      <figcaption><div class="tag">0{i+1}</div>'
+                f'      <figcaption><div class="tag">{i+1} / 4</div>'
                 f'<h2>{h}</h2>\n        <p>{p}\n        </p>'
                 f'</figcaption></figure>\n')
     return out
@@ -45,6 +44,7 @@ def page(name, title, script):
 <title>{title}</title>
 <link rel="stylesheet" href="/src/style.css">
 <link rel="stylesheet" href="/src/path.css">
+<link rel="stylesheet" href="/src/chrome.css">
 </head>
 <body>
 <main>

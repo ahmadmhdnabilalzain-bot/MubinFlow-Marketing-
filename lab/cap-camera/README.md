@@ -14,9 +14,14 @@ cap-camera.md`.
   the reduced-motion stills without copy.
 - `node tools/check.mjs`: void rule at four phone sizes plus a scroll
   sweep; exits 1 on failure.
-- `node tools/extra.mjs`: screen fill ratio and reduced-motion shots.
+- `node tools/extra.mjs`: reduced-motion full-page shots.
 - Playwright is global: run with `NODE_PATH=$(npm root -g)` if needed.
 - Assets: see `LICENCE.txt`.
 
 Pages: `01-path` (four chapters), `02-reveal` (screen settle),
 `03-portrait` (always portrait-framed).
+
+Models: four CC0 Poly Haven glTF objects (`tools/fetch-models.py`),
+licences in `LICENCE.txt`. Page chrome (grain, curtain, nav, cursor,
+mega type): `src/rig/chrome.js` and `src/chrome.css`.
+`tools/mkpages.py` writes the two path pages.

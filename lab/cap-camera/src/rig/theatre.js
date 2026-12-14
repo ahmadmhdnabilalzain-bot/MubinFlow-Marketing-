@@ -11,7 +11,7 @@ export const PATH_SHAPE = {
   fov: t.number(30), range: t.number(4), bokeh: t.number(2),
   env: t.number(0.9), t: t.number(0),
   keyC: t.compound({ r: t.number(1), g: t.number(1), b: t.number(1) }),
-  keyI: t.number(2.4), keyAz: t.number(2.24),
+  lamp: t.number(0), keyI: t.number(2.4), keyAz: t.number(2.24),
   bgC: t.compound({ r: t.number(0.9), g: t.number(0.93), b: t.number(0.96) }),
 };
 

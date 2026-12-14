@@ -27,3 +27,5 @@ body[data-mode="stills"] .stills { display: block; }
 .bare .hud { display: none; }
 .stills figcaption { color: var(--ink); }
 .stills figure[data-tone="dark"] { --ink: #eef1f7; --mute: #aab3c8; }
+.panel .tag, .copy .tag, .stills .tag { font: 700 15px/1 system-ui,
+  sans-serif; letter-spacing: 0; text-transform: none; }
