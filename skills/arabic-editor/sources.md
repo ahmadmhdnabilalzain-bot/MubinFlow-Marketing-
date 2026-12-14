@@ -1125,3 +1125,150 @@ Every volatile fact in this pack cites one of these.
 - supports: kashida on the article before double quotation marks or
   brackets; the article stays outside the marks; one platform's
   house rule, not a law
+
+## S39001
+- title: Wiktionary entry ده
+- publisher: Wiktionary (community dictionary)
+- url: https://en.wiktionary.org/wiki/ده
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Egyptian Arabic masculine demonstrative "this";
+  used only as the marker
+  table's label for the word, in dialect-markers.mjs
+
+## S39002
+- title: Wiktionary entry دي
+- publisher: Wiktionary (community dictionary)
+- url: https://en.wiktionary.org/wiki/دي
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Egyptian Arabic feminine demonstrative "this, that";
+  used only as the marker
+  table's label for the word, in dialect-markers.mjs
+
+## S39003
+- title: Wiktionary entry عايز
+- publisher: Wiktionary (community dictionary)
+- url: https://en.wiktionary.org/wiki/عايز
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Egyptian Arabic "wanting" (ʕāyiz);
+  used only as the marker
+  table's label for the word, in dialect-markers.mjs
+
+## S39004
+- title: Wiktionary entry بتاع
+- publisher: Wiktionary (community dictionary)
+- url: https://en.wiktionary.org/wiki/بتاع
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Egyptian Arabic entry;
+  used only as the marker
+  table's label for the word, in dialect-markers.mjs
+
+## S39005
+- title: Wiktionary entry دلوقتي
+- publisher: Wiktionary (community dictionary)
+- url: https://en.wiktionary.org/wiki/دلوقتي
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Egyptian Arabic adverb "now";
+  used only as the marker
+  table's label for the word, in dialect-markers.mjs
+
+## S39006
+- title: Wiktionary entry هلق
+- publisher: Wiktionary (community dictionary)
+- url: https://en.wiktionary.org/wiki/هلق
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: North Levantine adverb "now" (South Levantine lists it as a
+  variant of هلأ);
+  used only as the marker
+  table's label for the word, in dialect-markers.mjs
+
+## S39007
+- title: Wiktionary entry هيك
+- publisher: Wiktionary (community dictionary)
+- url: https://en.wiktionary.org/wiki/هيك
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: North and South Levantine "so, thus";
+  used only as the marker
+  table's label for the word, in dialect-markers.mjs
+
+## S39008
+- title: Wiktionary entry كتير
+- publisher: Wiktionary (community dictionary)
+- url: https://en.wiktionary.org/wiki/كتير
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: adverb "very" labelled Egyptian, Moroccan, North and South
+  Levantine;
+  used only as the marker
+  table's label for the word, in dialect-markers.mjs
+
+## S39009
+- title: Wiktionary entry وايد
+- publisher: Wiktionary (community dictionary)
+- url: https://en.wiktionary.org/wiki/وايد
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: labelled Gulf Arabic;
+  used only as the marker
+  table's label for the word, in dialect-markers.mjs
+
+## S39010
+- title: Wiktionary entry الحين
+- publisher: Wiktionary (community dictionary)
+- url: https://en.wiktionary.org/wiki/الحين
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: "now" labelled Gulf Arabic and South Levantine Arabic;
+  used only as the marker
+  table's label for the word, in dialect-markers.mjs
+
+## S39011
+- title: KITAB-Bench: A Comprehensive Multi-Domain Benchmark for Arabic
+  OCR and Document Understanding
+- publisher: arXiv (Heakl and others)
+- url: https://arxiv.org/abs/2502.14949
+- published: 2025
+- retrieved: 2026-12-14
+- tier: P
+- supports: abstract read: vision-language models beat traditional OCR
+  by an average of 60% in character error rate; the per-engine figures
+  (Tesseract 0.54, Gemini-2.0-Flash 0.13) are from the lead's notes and
+  were not re-read in the paper body, so quote no figure from them
+
+## S39012
+- title: Dialect models considered for the dialect step, not used
+- publisher: lead's research notes (not re-read in this unit)
+- url: https://camel-lab.github.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: considered, not used: Lahja (MARBERT) has a non-commercial
+  licence; the CAMeL-Lab NADI model is Apache-2.0 but unstable on short
+  Gulf lines; neither has published UAE accuracy; the Gumar corpus is
+  research-only. No dialect model is used in the gate
+
+## S15602
+- title: Gulf Arabic: recent data about the variety spoken in Dubai
+- publisher: OpenEdition Books (IREMAM)
+- url: https://books.openedition.org/iremam/3931
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Dubai speech field data (2015-16); negators ma, mub, mis, la;
+  question words; used for the marker مب
