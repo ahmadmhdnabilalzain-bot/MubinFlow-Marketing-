@@ -12,7 +12,7 @@ Daleel Home Care (fictional). Illustrative figures; no real data.
   for a person, expected 2026-12-14
 - Client approval: not known: the buyer's procurement lead accepts the
   answers after signing, expected 2026-12-18, email kept on the file
-- Release: not known: the account manager sends it after signing,
+- Release: not known: the account manager prepares the reply after signing,
   expected 2026-12-15, level 1
 - Regime: federal (account manager to confirm the licence; see
   data-protection s1)

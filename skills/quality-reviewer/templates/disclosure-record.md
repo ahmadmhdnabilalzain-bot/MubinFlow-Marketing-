@@ -66,8 +66,8 @@ person with their role. Due is a date or a dash.
 ## Hand-off
 | To | What they do next | By |
 One row each for `creative-director` (reads the record before the
-review decision), `social-media-manager` (sets the organic rows) and
-`ppc-specialist` (sets the paid rows). By is a date or a dash.
+review decision) and `social-media-manager` (sets the rows). By is a
+date or a dash; no condition inside a row.
 ```
 
 Rules for the author:

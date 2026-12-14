@@ -42,7 +42,7 @@ The brief month by month; the written spec lines (sizes, 4K); the
 - A page that cannot be read: the row keeps its last dated reading,
   tagged `[unverified]` with reason and date (a row never read stays
   empty and the month's sheet is incomplete, not priced or issued);
-  tell the Operations Manager, and
+  tell the Operations Manager, who tells
   the Managing Director when the row is over 10% of the total
   ([refresh](refresh-rate-card.md)). Where the provider publishes
   no rate for the tier asked (4K, a landscape cut), keep the derived,

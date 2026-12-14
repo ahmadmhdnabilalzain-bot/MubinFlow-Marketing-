@@ -5,7 +5,7 @@
 - Attempt: 1 of 2
 - Reviewed: request file a3-a1, 2027-03-05
 - Author: `quality-reviewer`
-- Verdict: accept with range
+- Verdict: accept (the usable range is in the note)
 
 ## Inputs used
 The clip (5.0 s, 9:16, 24 fps); its still, A2 (accepted); difference

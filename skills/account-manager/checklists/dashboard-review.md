@@ -14,7 +14,8 @@ For `performance-dashboard`. Use in
 ## Use
 
 - [ ] Labels are consistent in the languages the client reads.
-- [ ] Access is limited to named client users; no shared logins.
+- [ ] Access is limited to named client users; no shared logins. A new
+  client user signs in with email and a one-time code only.
 - [ ] A dated PDF snapshot exists for the monthly report so numbers do not move
   under the client.
 - [ ] Data lags and known tracking gaps are shown on the view.

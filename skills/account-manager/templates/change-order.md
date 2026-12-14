@@ -16,7 +16,8 @@ client. Work starts only after client approval is on record. Process:
 - Built from: `proposal` v<n>, `roadmap-90d` v<n>, `work-request` v<n>
 - Sign-off: `managing-director`, YYYY-MM-DD
 - Client approval: name and role, YYYY-MM-DD, where the proof is
-- Release: who, YYYY-MM-DD, level <n>
+- Release: who, YYYY-MM-DD, level <n>; class `send-change-order-to-client`
+  (shown) or, signed, `move-client-date-or-scope` (`ref` this version)
 
 ## Request
 Sender (name and role); date (YYYY-MM-DD); channel; the client's words,
@@ -52,7 +53,7 @@ role. Due is a date (YYYY-MM-DD) or a dash.
 |---|---|---|
 | `project-manager` | Re-plan after client approval | date |
 | `operations-manager` | Confirm resources and capacity | date |
-| `managing-director` | Sign off the change order | date |
+| `managing-director` | Sign off this version of the change order | date |
 ```
 
 ## Client wording: a request for another country

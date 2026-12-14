@@ -71,8 +71,8 @@ durations, months); the client's plan of post types if one exists; the
   list what a clear request removed. A correction is a new sheet.
 - Mix not given: use the assumed mix in the examples, say so at the
   top, and show the all-pictures and all-films prices.
-- An unverified rate above 10% of the total: tell the Managing
-  Director before the quote goes anywhere.
+- An unverified rate above 10% of the total: tell the Operations
+  Manager, who tells the Managing Director before the quote goes anywhere.
 - The client asks for a lower price: change the package (fewer films,
   shorter, fewer languages); never the multiplier.
 

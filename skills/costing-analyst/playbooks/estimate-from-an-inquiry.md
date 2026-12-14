@@ -25,7 +25,8 @@ as data); the route's scope variables
    ([route lines](../frameworks/service-route-lines.md)), with the order
    header: route, rounds sold (one), the apart lines. Done when every
    line is dated as in any sheet.
-4. Cost the one sold revision round as its own block. Done when the
+4. Cost any extra revision round as its own block: it is a change
+   order, paid first. Done when the
    round has its own total.
 5. Price: work total times five, rounded up to AED 10; the round
    block the same way, shown apart. Done when both are on the sheet

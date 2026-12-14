@@ -93,8 +93,8 @@ read method file; output = the film-review template. One read a film:
 
 ## Failure modes
 - A playbook changes size: re-count on the sheet date.
-- Revision rounds the client asks for are a separate line with their
-  own count, never folded into these runs.
+- An extra round the client asks for is a change order, paid first,
+  a separate line with its own count, never folded into these runs.
 - A new model in `org/runtime.json`: re-price every run.
 
 ## Which model, cache and batch, read 2026-12-14 [S1]

@@ -23,7 +23,7 @@ owns the check ([financials](
    trend. Done when its invoice and date are noted.
 6. Update the counts if a playbook changed size, and read any rate
    that moved ([refresh](refresh-rate-card.md)); a rate over 10% goes
-   to the Operations Manager.
+   to the Operations Manager first.
 7. If the cause is lasting, issue a new sheet. A price changes only by
    a new sheet and the Managing Director's quote.
 

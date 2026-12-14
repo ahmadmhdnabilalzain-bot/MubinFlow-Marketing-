@@ -21,18 +21,26 @@ estimate, the account health score.
 1. **Classify the request** against the scope text, quoting the line. Done when
    the verdict is in scope, in scope but over the monthly volume, or out of
    scope.
-2. **Measure the cost.** Ask the specialist for hours (a delivery plan only)
-   and the Project Manager for the schedule impact. Send the work to the
-   costing analyst: the price is the cost sheet x 5 (4ch). Done when you hold
-   the sheet price in AED, and what slips.
+2. **Measure the cost.** Work needed from another role is asked through that
+   role's manager, never as a consult: the operations manager for the Project
+   Manager's schedule impact and the costing analyst's sheet (price is the
+   cost sheet x 5, 4ch); the creative director for a creative specialist's
+   hours (a delivery plan only). Done when you hold the sheet price in AED,
+   and what slips.
 3. **Choose the response.** Options: (a) swap: add it and drop something equal,
    (b) change order with price and date, paid first, (c) defer to the next
    quarter. No goodwill absorption: free work breaks the cost-sheet rule.
    Done when you have a recommendation and a reason in the client's terms.
 4. **Write the `change-order`** ([template](../templates/change-order.md)) for
-   every option. The Managing Director signs off every change order before
-   it goes to the client. Done when the Sign-off line is filled.
-5. **Prepare the message to the client the same day** for release, in the
+   every option. Every version, a revision included, is signed off by the
+   `managing-director` (the catalogue names no reviewer, so none reviews);
+   an earlier signature never carries over. Done when the Sign-off line is
+   filled.
+5. **Show the order, then send the signed one.** Showing the `change-order`
+   is the class `send-change-order-to-client`; the signed order that moves a
+   date or scope is its own class, `move-client-date-or-scope`: request it
+   with `release_request`, naming the change order's `ref`. Prepare the
+   message to the client the same day for release, in the
    client's channel, using the formula: "Yes, we can do that. It sits outside
    the current scope, so here is what it takes: hours, cost, date, and the
    option to swap with X." Done when the client has options, not a refusal.

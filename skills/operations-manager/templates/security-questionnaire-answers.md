@@ -2,8 +2,8 @@
 
 Artifact `security-questionnaire-answers`. Producer:
 `operations-manager`. Sign-off: `managing-director`, the owner's seat, before
-anything is sent. Readers: `account-manager` (sends it),
-`managing-director` (signs it). Answered for a buyer before a
+anything is sent. Readers: `account-manager` (reads it, prepares the
+buyer's reply), `managing-director` (signs it). Answered for a buyer before a
 contract, like the proposal. Method:
 [client assurance](../frameworks/client-assurance.md). Layout notes:
 [questionnaire layout](../frameworks/questionnaire-answers-structure.md).
@@ -76,8 +76,8 @@ indemnity.
 ## Hand-off
 | To | What they do next | By |
 One row each for `managing-director` (reads, then signs or returns it)
-and `account-manager` (sends it after the signature, and chases the
-buyer's approval). By is a date or a dash.
+and `account-manager` (prepares the buyer's reply after the signature
+and chases the buyer's approval). By is a date or a dash.
 ```
 
 Rules for the author:
