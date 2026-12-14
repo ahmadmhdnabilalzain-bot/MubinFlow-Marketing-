@@ -63,7 +63,8 @@ of Arabic coffee poured from a dallah into a finjan, 1080 x 1920.
 - Cost, example figures to be timed: bake 30 min (USD 0.55 at 1.09 an
   hour; the L40S pod at that Secure Cloud price lists 16 vCPUs on
   Runpod's pricing page, read 2026-12-14, so the bake and the render
-  can run on the same pod and the 8-core figure is a floor) [S23], render 150 frames at 25 s on the card:
+  can run on the same pod and the 8-core figure is a floor) [S23], render 150
+  frames at 25 s on the card:
   3,750 s = 1.04 h, USD 1.14. Total USD 1.69, plus 20% is USD 2.03,
   about AED 8 [S23][judgment].
 - Finish: 24 fps encode, a soft cardamom-gold grade, the pour sound,

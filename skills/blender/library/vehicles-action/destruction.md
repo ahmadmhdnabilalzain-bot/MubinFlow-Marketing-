@@ -1,7 +1,9 @@
 # Destruction: fracture, rigid bodies, constraints, debris
 
-Verified: 2026-12-13 (Blender 5.3.1 manual; defaults read and a stack
-run in bpy 5.3.1; extension list from the Blender Extensions API).
+Verified: 2026-12-14 (read in full; Blender 5.3.1 manual pages S605 to
+S608 re-read; defaults and a stack run on bpy 5.3.1; extension list
+from the Blender Extensions API re-read; S619 is a Houdini guide, a
+method source, not a Blender setting).
 
 Read for: breaking walls, glass, cars, props or towers, and keeping the
 simulation stable and affordable. Smoke and fire from the same event
@@ -57,9 +59,10 @@ glue, which gives full control of piece shape and where it breaks
 
 ## Rigid body settings that decide the look
 
-Defaults read in bpy 5.3.1: substeps per frame 10, solver iterations
-10, speed 1.0, split impulse off; per body mass 1.0 kg, friction 0.5,
-bounciness 0, margin 0.04 m, convex hull shape [S620].
+Defaults read in bpy 5.3.1 (re-read 2026-12-14): substeps per frame
+10, solver iterations 10, speed 1.0, split impulse off; per body mass
+1.0 kg, friction 0.5, bounciness 0, margin 0.04 m, convex hull shape,
+linear damping 0.04, angular damping 0.1, deactivation off [S620][S40].
 - Active bodies are simulated; passive stay static; both can follow
   the animation system when Animated is on. The simulation overrides
   position and rotation but does not change the object's own
@@ -69,7 +72,9 @@ bounciness 0, margin 0.04 m, convex hull shape [S620].
   sphere for simple blocks; mesh only for static ground. A mesh shape
   has no thickness, so fast or small bodies pass through it [S606].
 - Mass: set it from volume x density, not by eye. Blender has a Calculate
-  Mass operator (`rigidbody.mass_calculate`) [S620]. Typical densities in
+  Mass operator (`rigidbody.mass_calculate`) [S620]. The Concrete
+  preset gives 2,320 kg for a 1 m cube (run
+  2026-12-14 on 5.3.1 [S40]). Typical densities in
   kg per cubic metre: concrete about 2,400, brick 1,900, glass 2,500,
   oak 700, steel 7,850. [judgment]
 - Friction 0.6 to 0.9 for concrete and brick on themselves; 0.2 to 0.4

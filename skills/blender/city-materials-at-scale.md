@@ -55,7 +55,8 @@ general PBR rules are in three-d-materials.md.
 ## 3. Texture memory
 
 - Out of memory on the GPU: first lower texture resolution; each step
-  from 8K to 4K to 2K to 1K cuts pixels by four times; the manual's figures are 256 MB, 64 MB,
+  from 8K to 4K to 2K to 1K cuts pixels by four times; the manual's figures are
+  256 MB, 64 MB,
   16 MB and 4 MB per image [S409].
 - The Texture Cache stores images as tiled, mipmapped `.tx` files in
   a `blender_tx/` folder beside the image, so only the tiles and

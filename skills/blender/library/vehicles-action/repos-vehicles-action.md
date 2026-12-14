@@ -1,9 +1,17 @@
 # Open repositories, add-ons and free assets: vehicles and action
 
-Verified: 2026-12-13. Licences were read from each repository's LICENSE
-or README on raw.githubusercontent.com, and extension data from the
-Blender Extensions API (`extensions.blender.org/api/v1/extensions/`)
-[S614]. Nothing is vendored here. "Headless" means runs with
+Verified: 2026-12-14 (read in full). Extension versions, Blender ranges and
+licences re-read from the Extensions API the same day (all match this
+file); LICENSE files re-read on raw.githubusercontent.com for
+H-Style RBD Nodes, Structura, sketch3d FX, create-tracked-cameras,
+BlastFX, blender-cars and Jet Fluids (all match; Camera Shakify and
+FLIP Fluids keep their earlier readings, no single LICENSE path read;
+GitHub's API refused this session, so every "last push" date below is
+the earlier reading, not re-read). Licences were read from each
+repository's LICENSE or README on raw.githubusercontent.com, and
+extension data from the Blender Extensions API
+(`extensions.blender.org/api/v1/extensions/`) [S614]. Nothing is vendored here.
+"Headless" means runs with
 `blender -b` on 5.3; none of the add-ons below was installed and run
 in this session unless it says so, so each needs a test first.
 

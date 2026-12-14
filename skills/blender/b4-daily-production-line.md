@@ -110,7 +110,8 @@ All ordered by effect per cost [judgment unless cited]:
 - **Render at delivery size**; never render large to scale down
   (`render-engines-and-cost.md`).
 - **A time limit** on Cycles stops a runaway frame (Sampling, Time
-  Limit [S810]); set it at three times the timed frame. It is off at 0 by default and
+  Limit [S810]); set it at three times the timed frame. It is off at 0 by
+  default and
   counts render time only, not scene preparation [S810]. Defaults on
   5.3.1: adaptive sampling on, noise threshold 0.01, min samples 0,
   OpenImageDenoise [S40]; the manual's usual range is 0.1 to 0.001, so

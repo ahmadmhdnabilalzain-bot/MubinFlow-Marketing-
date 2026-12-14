@@ -1,14 +1,18 @@
 # Liquids, smoke, soft bodies and particles for product shots
 
 Verified: 2026-12-14 (read in full; the fluid domain, cache and soft
-body manual pages re-read and 5.3.1 defaults read headless the same
-day; figures marked [judgment] are to be timed on the job).
+body manual pages re-read; defaults read headless and a liquid bake
+run in the official Blender 5.3.1 Linux build, checksum checked,
+the same day; figures marked [judgment] are to be timed on the job).
 
-No bake was run. On the PyPI `bpy` 5.3.1 module, creating the liquid
-domain raised Mantaflow errors (`LevelsetGrid has no attribute
-setConst`, then `can't clean grid cache`), so the solver cannot be
-timed in this build; every time and cost below stays an estimate
-until a job runs it on a full Blender install [S40].
+Run, official 5.3.1 binary, 4 CPU cores: a liquid inflow into a 0.25 m
+domain with a glass effector, 64 divisions, 24 frames, mesh at Upres 2
+with speed vectors, cache type All, finished in 29.5 s and wrote
+115 MB: 24 data `.vdb`, 24 mesh `.bobj.gz` and 24 config files [S40].
+The PyPI `bpy` module cannot run this bake (Mantaflow raises
+`LevelsetGrid has no attribute setConst`), as the vehicles pack
+records in `library/vehicles-action/fire-smoke-explosions.md`: bake
+with the full binary.
 
 Read for: a pour, a splash, steam, a squashing pack or confetti,
 caches and their cost. Cloth and the first particle timings are in
@@ -62,7 +66,10 @@ fits and why the near alternatives do not (4gx).
   steps it also needs, cost grows by about 16 [judgment].
 - **Starting point**: 96 for look tests, 128 to 192 for a hero cup pour,
   with upres factor 2 on the mesh [S802]. Defaults on 5.3.1, read
-  2026-12-14: Resolution Divisions 32, Time Scale 1.0, CFL 2.0, time
+  2026-12-14: Resolution Divisions 32 (the default cube domain; the
+  cache frame range is 1 to 250 whatever the scene range, so set
+  `cache_frame_end` or the bake runs 250 frames: run here, it kept
+  going past frame 115 until stopped), Time Scale 1.0, CFL 2.0, time
   steps 1 to 4, adaptive steps on, FLIP ratio 0.97, Upres Factor 2,
   smoothing 1 and 1, concavity upper 3.5 and lower 0.4, cache type
   Replay, volume format OpenVDB, mesh format Binary Object [S40].
@@ -106,10 +113,8 @@ fits and why the near alternatives do not (4gx).
 ## 5. Liquid look: mesh, spray, foam, bubbles
 
 - Mesh generator Final gives the best quality; Preview is faster but
-  less smooth [S802]. In Python the enum reads `IMPROVED` (default)
-  and `BASIC`; the panel's Final and Preview are the same pair as the
-  manual words them (the mapping is by reading, not by a bake)
-  [S40].
+  less smooth [S802]. In Python the enum reads `IMPROVED` (shown as Final, the
+  default) and `UNION` (shown as Preview) [S40].
 - Smoothing positive iterations round the surface and can erase small
   drops; negative iterations sharpen and give ragged outlines [S802].
   Concavity upper and lower bounds shape crests: a lower bound above

@@ -53,7 +53,8 @@ three-d-geometry-nodes.md; buildings in city-buildings-procedural.md.
 ## 3. Collections and variants
 
 - Hold each variant (five tower types, eight tree types) in one
-  collection and instance the collection, picking by index: Instance on Points with its **Pick Instance**
+  collection and instance the collection, picking by index: Instance on
+  Points with its **Pick Instance**
   switch on and a random **Instance Index** [S40].
 - A scatter that places all variants equally looks mechanical. Weight
   the choices (60 per cent common, 5 per cent rare) with a Random

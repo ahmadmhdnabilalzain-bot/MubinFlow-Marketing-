@@ -108,7 +108,8 @@ fits and why the near alternatives do not (4gx).
 ## 5. Blender as the director for generation
 
 - Render a structure pass from Blender and give it to the generation
-  step: a clean beauty frame, a depth or mist pass [S813] (the mist pass must be on in the View
+  step: a clean beauty frame, a depth or mist pass [S813] (the mist pass must be
+  on in the View
   Layer before World ‣ Mist Pass shows Start, Depth and Falloff; the
   haze is complete beyond Start plus Depth [S813]), a normal
   pass, a line render. The generator restyles within that structure

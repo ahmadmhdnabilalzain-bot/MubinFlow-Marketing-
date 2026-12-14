@@ -1,6 +1,7 @@
 # Playbook: destruction and explosion film, brief to FFmpeg
 
-Verified: 2026-12-13 (Blender 5.3.1; bakes run in the official binary).
+Verified: 2026-12-14 (read in full; arithmetic re-done; the bake figures
+it quotes are the official-binary runs in sim-caches-and-cost.md).
 
 Read for: walls, glass, towers and props breaking; fire, smoke and
 blasts; demolition explainers, fire-safety films, game trailers and
@@ -109,9 +110,12 @@ Instagram: a mechanical demolition of an invented concrete block with
 a controlled dust cloud, then a tidy site and the logo.
 - Beats: 0 to 3 s build (slow dolly), 3 to 5 s the arm strikes, 5 to 8 s
   wall breaks and dust, 8 to 12 s settled site, logo.
-- Fracture: 60 pieces, concrete mass from 2,400 kg per cubic metre,
-  friction 0.8, glue threshold raised until 40 per cent of links break
-  on the strike; a gas dust domain 20 m wide at 10 cm cells, 5 s.
+- Fracture: 60 pieces, concrete mass from density (the Concrete preset
+  is 2,320 kg a cubic metre; 2,400 is a round figure), friction 0.8,
+  glue threshold raised until 40 per cent of links break on the
+  strike; a gas dust domain 20 m wide, 128 divisions (15.6 cm cells,
+  inside the 10 to 20 cm band for a plume), 5 s. An earlier line said
+  10 cm cells: that is 200 divisions, slower than the cost below.
 - Cost (example numbers): rigid body bake 3 s; dust bake 6.7 s a frame
   at 128 divisions, 125 frames = 14 min; Cycles 18 s a frame, 300
   frames = 1.5 h; total about 1.8 h, USD 2.0, plus 20% = USD 2.4, about
