@@ -6,6 +6,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { marketingAlternatives } from "./marketing-alternatives";
 import { requireBuiltFrom } from "./marketing-attention-case";
 import {
   MarketingStepId,
@@ -69,6 +70,7 @@ const Risk = z.strictObject({
 export const MarketingGenerationPlanBody = z.strictObject({
   assets: marketingTable(MarketingGenerationAsset, { min: 1 }),
   risks: marketingTable(Risk, { min: 1 }),
+  rejected: marketingAlternatives(MarketingStepId),
   total: marketingSection({ total: MarketingUsdMicros }),
 });
 export type MarketingGenerationPlanBody =
@@ -118,6 +120,16 @@ function checkStills(b: Body, ctx: Ctx) {
   });
 }
 
+function checkRejected(b: Body, ctx: Ctx) {
+  const ids = b.assets.map((a) => a.id);
+  b.rejected.forEach((r, i) => r.covers.forEach((id, j) => {
+    if (!ids.includes(id)) {
+      fail(ctx, ["rejected", i, "covers", j],
+        `${id} is not an asset of this plan`);
+    }
+  }));
+}
+
 function checkTotal(b: Body, ctx: Ctx) {
   const sum = b.assets.reduce((n, a) => n + a.estimate, 0);
   if (sum !== b.total.total) {
@@ -131,6 +143,7 @@ export const MarketingGenerationPlan = marketingArtifact(
 ).superRefine((doc, ctx) => {
   checkAssets(doc.body, ctx);
   checkStills(doc.body, ctx);
+  checkRejected(doc.body, ctx);
   checkTotal(doc.body, ctx);
   requireBuiltFrom(doc, ctx, ["production-plan"], "a generation plan");
 });
@@ -141,6 +154,7 @@ export type MarketingGenerationPlan =
 export const MARKETING_GENERATION_PLAN_SECTIONS = {
   "Assets": "assets",
   "Risks": "risks",
+  "Alternatives rejected": "rejected",
   "Total": "total",
 } as const;
 

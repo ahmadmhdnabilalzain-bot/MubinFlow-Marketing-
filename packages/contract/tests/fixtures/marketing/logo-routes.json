@@ -171,6 +171,24 @@
         }
       }
     ],
+    "checkPlan": [
+      {
+        "check": "Name reads at 24 px",
+        "how": "Test sheet",
+        "file": "tamar-a.svg",
+        "passLine": "4 of 5 reads, each built mark",
+        "when": "With the routes",
+        "result": "not run"
+      },
+      {
+        "check": "One colour on the bag stamp",
+        "how": "True-size proof at 30 mm against the stamp maker's sheet",
+        "file": "tamar-a.svg",
+        "passLine": "Holds in one colour",
+        "when": "Before hand-over",
+        "result": "not run"
+      }
+    ],
     "choice": {
       "chosen": null,
       "revisionRoundUsed": false

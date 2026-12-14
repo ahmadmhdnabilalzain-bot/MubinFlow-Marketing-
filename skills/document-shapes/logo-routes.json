@@ -4,6 +4,7 @@
     {"heading": "Search before drawing", "key": "search"},
     {"heading": "Built and dropped", "key": "built"},
     {"heading": "Routes", "key": "routes"},
+    {"heading": "Check plan", "key": "checkPlan"},
     {"heading": "Choice", "key": "choice"}
   ],
   "headerKeys": [],
@@ -13,9 +14,10 @@
       "search": {"$ref": "#/$defs/__schema21"},
       "built": {"$ref": "#/$defs/__schema22"},
       "routes": {"$ref": "#/$defs/__schema24"},
-      "choice": {"$ref": "#/$defs/__schema39"}
+      "checkPlan": {"$ref": "#/$defs/__schema39"},
+      "choice": {"$ref": "#/$defs/__schema41"}
     },
-    "required": ["search", "built", "routes", "choice"],
+    "required": ["search", "built", "routes", "checkPlan", "choice"],
     "additionalProperties": false,
     "$defs": {
       "__schema0": {
@@ -579,6 +581,24 @@
       "__schema37": {"type": "string", "minLength": 1, "maxLength": 200},
       "__schema38": {"type": "string", "minLength": 1, "maxLength": 400},
       "__schema39": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema40"}
+      },
+      "__schema40": {
+        "type": "object",
+        "properties": {
+          "check": {"type": "string", "minLength": 1, "maxLength": 200},
+          "how": {"type": "string", "minLength": 1, "maxLength": 300},
+          "file": {"type": "string", "minLength": 1, "maxLength": 200},
+          "passLine": {"type": "string", "minLength": 1, "maxLength": 200},
+          "when": {"type": "string", "minLength": 1, "maxLength": 200},
+          "result": {"type": "string", "minLength": 1, "maxLength": 200}
+        },
+        "required": ["check", "how", "file", "passLine", "when", "result"],
+        "additionalProperties": false
+      },
+      "__schema41": {
         "type": "object",
         "properties": {
           "chosen": {

@@ -131,6 +131,29 @@
       ],
       "pairing": "Arabic and Latin share a baseline and a stroke weight."
     },
+    "checkPlan": [
+      {
+        "check": "Shop sign reads at distance",
+        "how": "Sign proof sheet",
+        "file": "tamar-sign.svg",
+        "passLine": "Name reads on the sheet",
+        "when": "After signing, before the sign is made"
+      },
+      {
+        "check": "Bag stamp holds in one colour",
+        "how": "True-size stamp proof",
+        "file": "tamar-stamp.svg",
+        "passLine": "Dots and joins stay open",
+        "when": "After signing; the stamp file is built then"
+      },
+      {
+        "check": "Favicon reads at 16 px",
+        "how": "Test sheet at 16 px",
+        "file": "tamar-favicon.svg",
+        "passLine": "Mark recognised at 16 px",
+        "when": "After signing; the favicon file is built then"
+      }
+    ],
     "tradeMark": {
       "searchedBy": "client",
       "note": {

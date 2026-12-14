@@ -6,6 +6,7 @@ import {
   marketingTable,
 } from "./marketing-fields";
 import { marketingArtifact } from "./marketing-envelope";
+import { MarketingCheckRow } from "./marketing-alternatives";
 
 /** The small sizes of the test sheet, in pixels across. Large sizes
  *  are not recorded here: no later step in this document needs them,
@@ -62,6 +63,10 @@ const Route = z.strictObject({
   }
 });
 
+/** A check of these routes, with the result beside it ("not run"
+ * until the check can run). */
+const CheckRow = MarketingCheckRow.extend({ result: text(1, 200) });
+
 /** Three marks are built; two are shown. */
 const Built = marketingSection({
   names: z.array(text(1, 80)).length(3),
@@ -79,6 +84,7 @@ export const MarketingLogoRoutesBody = z.strictObject({
   search: marketingProse(1200),
   built: Built,
   routes: marketingTable(Route, { min: 2, max: 2 }),
+  checkPlan: marketingTable(CheckRow, { min: 1 }),
   choice: Choice,
 }).superRefine((b, ctx) => {
   const names = b.routes.map((r) => r.name);
@@ -120,6 +126,7 @@ export const MARKETING_LOGO_ROUTES_SECTIONS = {
   "Search before drawing": "search",
   "Built and dropped": "built",
   "Routes": "routes",
+  "Check plan": "checkPlan",
   "Choice": "choice",
 } as const;
 
