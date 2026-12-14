@@ -108,3 +108,14 @@ width and height of 100%. Text for the section stays in the HTML.
   spacing: seeking stalls. That is why this method exists.
 - Trap: a sequence with no poster state under reduced motion. The
   last frame must tell the whole story alone.
+
+## Fits and does not fit
+
+Fits: A short move of 60 frames or fewer that the visitor paces: a product
+  spin, a dish unwrapping.
+Does not fit: A move the visitor must rotate by hand (live 3D); a long film
+  (scrubbed video); a page with a tight image budget on phones.
+Fallback when it does not fit: a poster plus a looped video. Name why this
+  choice fits the
+brief and why the near alternatives do not; no technique here is a
+default (LEDGER 4gx).

@@ -87,6 +87,12 @@ arrow; use logical properties; check the transition in RTL with the
 type reveals moving by word. Done when the Arabic site's forward
 transition moves right to left.
 
+## Fits and does not fit
+
+Fits many pages the visitor moves between (portfolio, many dishes). Does not
+fit a single story page or a three-page brochure; use the story playbook or
+plain links, and say why.
+
 ## Quality gate
 
 - Every route works as a plain link with script off.

@@ -150,6 +150,17 @@ registry lists 5.0.1 as latest and 4.5.0 is the version the stack
 pins until a build tests the new one. [S607][S637] Not run in this
 unit.
 
+## Fits and does not fit
+
+Fits: Any new build under 4dx; list staggers; a sticky-pinned story of up to
+  about four beats.
+Does not fit: Overlapping beats that need labels and shared progress; a client
+  site already built on GSAP (leave it).
+Fallback when it does not fit: GSAP only if the client holds it. Name why this
+  choice fits the
+brief and why the near alternatives do not; no technique here is a
+default (LEDGER 4gx).
+
 ## Failure modes
 
 - A scripted scroll listener that reads layout on every event. Use

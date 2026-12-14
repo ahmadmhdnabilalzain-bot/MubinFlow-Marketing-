@@ -169,6 +169,17 @@ source file. [judgment]
 Licences: Rive's web runtime (rive-wasm) and lottie-web are MIT; read
 the file's own licence if it came from a marketplace. [S625][S628]
 
+## Fits and does not fit
+
+Fits: Lottie: one-way loops under about 50 KB. Rive: state-driven graphics
+  that react to input. Video: footage or anything heavy.
+Does not fit: Decorative loops behind a 1 MB runtime; a file the light Lottie
+  build cannot play; a graphic that is the only way to reach a control.
+Fallback when it does not fit: a still or a short video. Name why this choice
+  fits the
+brief and why the near alternatives do not; no technique here is a
+default (LEDGER 4gx).
+
 ## Failure modes
 
 - Lottie JSON of 800 KB used as a hero: video would be 5 times lighter.

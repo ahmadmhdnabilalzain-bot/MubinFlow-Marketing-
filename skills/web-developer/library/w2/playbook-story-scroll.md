@@ -99,6 +99,12 @@ trap in the pin, the skip link jumps past it, focus is visible.
 Done when a keyboard-only run reaches the call to action in under
 ten Tab presses and the Arabic words render as the plain text does.
 
+## Fits and does not fit
+
+Fits a launch or hero product with a story of three to six beats and one
+action. Does not fit a form or price-list page, or a page that must be
+skimmed; use the case-study playbook or a plain landing page, and say why.
+
 ## Quality gate
 
 The page ships only if every row holds. [judgment unless a source]

@@ -164,6 +164,16 @@ description, so the label carries the sentence. [S602]
   split by word, test the line, and set `dir="auto"` on the span with
   the Latin word. Mixed lines are where the bidi order breaks.
 
+## Fits and does not fit
+
+Fits: Headline reveals by line or word; Arabic by word only; counters.
+Does not fit: Arabic letter effects (never); an LCP headline; body text; links
+  inside split text without an aria plan.
+Fallback when it does not fit: a CSS-only rise on the heading. Name why this
+  choice fits the
+brief and why the near alternatives do not; no technique here is a
+default (LEDGER 4gx).
+
 ## Failure modes
 
 - Per-letter `span` on Arabic. Fails the render test above.

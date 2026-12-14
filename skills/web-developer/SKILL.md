@@ -243,8 +243,7 @@ Templates, examples, checklists, reference:
 - [Assessment checks](checklists/assessment-checks.md): before handing on.
 - [Review](checklists/review.md): review others' builds.
 - [UAE specifics](uae.md): read for Arabic, phones, VAT, .ae.
-- [Tools](tools.md): read to check what a tool can do.
-- [Sources](sources.md): read when tracing any tag [S..].
+- [Tools](tools.md): what a tool can do; [Sources](sources.md): tags [S..].
 - [Design foundations](../design-foundations/SKILL.md): type, fonts, UI.
 - [Engineering index](library/f4/index.md): read for code, APIs, auth.
 - [Motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.

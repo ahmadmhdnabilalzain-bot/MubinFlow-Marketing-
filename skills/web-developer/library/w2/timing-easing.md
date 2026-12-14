@@ -127,3 +127,13 @@ Work through these with the motion running and then frame by frame:
 Failure modes of taste: everything easing in at once (nothing is
 the focus), 1.2 s entrances on a pricing table, parallax on body text,
 and loops that never stop beside the call to action.
+
+## Fits and does not fit
+
+Fits: Setting any duration, ease or stagger; springs for sheets and drawers.
+Does not fit: Springs on buttons or text; long entrances on pricing or forms;
+  easing a scrub.
+Fallback when it does not fit: ease-out at 150 to 300 ms. Name why this choice
+  fits the
+brief and why the near alternatives do not; no technique here is a
+default (LEDGER 4gx).

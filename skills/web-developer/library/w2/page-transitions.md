@@ -160,6 +160,18 @@ motion. [S633] Rules:
 - A hard link (`data-astro-reload` or a normal `href`) to pages
   that do not share the layout, such as the checkout.
 
+## Fits and does not fit
+
+Fits: Native: plain multi-page sites. Astro ClientRouter: Astro sites with
+  persistent parts. Next.js and SvelteKit hooks: those apps. Swup: a live
+  scene that must survive.
+Does not fit: Any of them on a site of under five pages with nothing
+  persistent; a slow server; checkout flows.
+Fallback when it does not fit: plain links with no transition. Name why this
+  choice fits the
+brief and why the near alternatives do not; no technique here is a
+default (LEDGER 4gx).
+
 ## Failure modes
 
 - Transition held up by a slow next page: the click feels dead.

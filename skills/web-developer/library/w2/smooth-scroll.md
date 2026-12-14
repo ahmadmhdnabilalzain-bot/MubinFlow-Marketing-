@@ -120,6 +120,17 @@ Lenis running, and the reveal reached opacity 1 as expected. [S608]
 Trap: custom scroll that hijacks the wheel and moves the page by
 steps. Visitors on trackpads lose control. Never.
 
+## Fits and does not fit
+
+Fits: A camera-led 3D page or a choreographed story where wheel steps would
+  show.
+Does not fit: Content pages, shops, forms, articles; phone-first audiences
+  (touch is native anyway); a page already short of main-thread time.
+Fallback when it does not fit: native scroll with CSS anchors. Name why this
+  choice fits the
+brief and why the near alternatives do not; no technique here is a
+default (LEDGER 4gx).
+
 ## Failure modes
 
 - Two smooth-scroll sources: Lenis and `scroll-behavior: smooth` in
