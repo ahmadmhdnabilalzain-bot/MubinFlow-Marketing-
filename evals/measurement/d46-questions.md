@@ -49,3 +49,11 @@ read 2026-12-14.
 14. [selection] A shop asks for the Tabby fee for the margin model.
     Source and shape? Answer: the contract: variable commission plus
     fixed fee per order, gateway included [S16517].
+15. [expert] A standard GA4 property passes 1 million events a day for
+    weeks. What happens to the daily export and what are the fixes?
+    Answer: paused, earlier days not reprocessed; exclude streams and
+    events, or use streaming or 360 [S16518].
+16. [selection] A clinic books appointments online. Which Meta
+    standard event? Answer: `Schedule`, not `Purchase` [S16519].
+17. [selection] Name four Meta standard events and the one that lives
+    in the base code. Answer: any four of the list; PageView [S16519].

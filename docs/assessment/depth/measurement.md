@@ -10,12 +10,14 @@ today, advanced methods, traps, decision rules and a Choosing part.
 - `choosing-a-method.md`: 2 (was 2); no dated sources; tools not read today
 - `clean-rooms-and-tag-gateway.md`: 3 (was 1); D24: re-read, Choosing and
   traps added
-- `consent-and-privacy.md`: 2 (was 2); no Choosing; three unverified items
-  remain
+- `consent-and-privacy.md`: 2 (was 2); D46: Choosing added; Mozilla page
+  blocked, Chrome after April 2025 unread
 - `data-quality-checklist.md`: 2 (was 2); no Choosing; tolerances unsourced
 - `event-limits.md`: 3 (was 2); D24: limits re-read, Choosing and traps added
-- `event-taxonomy.md`: 2 (was 2); no Choosing; two unverified rules
-- `first-party-data-stack.md`: 2 (was 2); no Choosing; one cap unverified
+- `event-taxonomy.md`: 3 (was 2); D46: Meta standard events read,
+  Choosing and traps added
+- `first-party-data-stack.md`: 3 (was 2); D46: export pause rule read,
+  Choosing added
 - `funnel-metrics.md`: 2 (was 1); D24: GA4 funnel rules read; other platforms
   unread
 - `ga4-bigquery-and-api.md`: 3 (was 2); D24: pause rule read, Choosing added

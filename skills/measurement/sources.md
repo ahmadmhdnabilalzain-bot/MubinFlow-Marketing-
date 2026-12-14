@@ -2545,3 +2545,24 @@
 - tier: P
 - supports: variable commission set per merchant plus fixed fee per
   order, both include gateway charges, contract states them
+
+## S16518
+- title: Set up BigQuery Export (limits, filtering, failures)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9823238?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 million daily events on standard properties, pause and
+  no reprocessing, email notice, stream and event exclusion, time zone
+  change effect, data appears within 24 hours
+
+## S16519
+- title: Specifications for Meta Pixel standard events
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/402791146561655
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: seventeen standard events and their codes, page view in
+  base code

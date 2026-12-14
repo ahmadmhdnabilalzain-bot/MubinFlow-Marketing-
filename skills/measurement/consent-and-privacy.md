@@ -78,7 +78,11 @@ date read before acting.
   state before advising [unverified for after April 2025].
 - **Firefox**: tracking protection has presets that block some trackers
   and, in the strict preset, strip some query parameters; the Standard
-  preset detail was not confirmed [unverified].
+  preset detail was not confirmed [unverified]. Mozilla's support
+  pages returned only a bot check on 2026-12-14; search excerpts (not
+  page reads) say Strict blocks social trackers, all cross-site
+  cookies, tracking content, cryptominers and fingerprinters and
+  strips tracking parameters from links.
 - **Apple App Tracking Transparency**: when a person chooses not to be
   tracked, the app cannot use the advertising identifier or other
   identifiers such as email for tracking [S49]. Effect on Meta and
@@ -141,3 +145,15 @@ date read before acting.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Advice on browsers: state what is read and dated; Chrome after
+  April 2025 and Firefox Standard are not confirmed, so build for the
+  strictest case (first-party capture of click ids, server routes)
+  [judgment].
+- Email metrics under Apple Mail Privacy Protection: judge by clicks
+  and conversions, not opens [S34].
+- A client who wants opens for send times: decline and offer click
+  time; the managing-director agent settles any dispute under the
+  standing rules.
