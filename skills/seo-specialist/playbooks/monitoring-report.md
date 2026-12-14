@@ -72,3 +72,16 @@ unexplained.
 ## Effort
 
 Monthly report 3 to 6 hours; weekly monitoring 30 minutes [judgment].
+
+
+## Choosing the cadence
+
+- Brief: small client, one language. Monthly report, light weekly
+  alert check. Why not weekly reports: noise.
+- Brief: retailer in a peak season. Weekly during the window, daily
+  indexing and 5xx alerts around a release.
+- Brief: after a core update. Wait for the rollout to finish plus a
+  week before attributing a change [S32].
+- Brief: executive reader. One page: clicks, non-brand split,
+  conversions, what changed, what next
+  ([executive](../frameworks/executive-seo-communication.md)).
