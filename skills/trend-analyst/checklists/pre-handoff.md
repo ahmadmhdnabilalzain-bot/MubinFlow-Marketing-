@@ -33,7 +33,8 @@ fails on evidence.
 - [ ] `slots` ideas name their thing, pillar, language, make time and
       difference from the leaders.
 - [ ] Every Islamic date is "estimate" with its window until announced.
-- [ ] No rival is named in the text; no commenter is named or stored.
+- [ ] No rival is named in anything a client sees; no commenter is named
+      or stored.
 - [ ] No offer, price or date for the client is written that the
       client did not enter.
 - [ ] No claim of compliance or approval anywhere.

@@ -114,9 +114,9 @@ gets every field on every item. The structure is the fenced block.
 ## Hand-off
 | To | What they do next | By |
 | --- | --- | --- |
-| `graphic-designer` | read Sizes, Placements and Offer | date |
-| `copywriter` | read Offer, Call to action, Ad languages | date |
-| `marketing-analyst` | build the Items under Tracking | date |
+| `graphic-designer` | read Sizes, Placements and Offer | YYYY-MM-DD |
+| `copywriter` | read Offer, Call to action, Ad languages | YYYY-MM-DD |
+| `marketing-analyst` | build the Items under Tracking | YYYY-MM-DD |
 ```
 
 ## Traps

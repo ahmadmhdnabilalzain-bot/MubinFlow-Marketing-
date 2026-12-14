@@ -24,7 +24,7 @@ agent does not send to the client.
    its targets.
 4. Every move has a number, a trigger and an owner.
 5. Spend above the envelope is the client's decision, released by the
-   client's authorised user.
+   client's authorised user; it goes to the Managing Director first.
 
 ## Choosing
 
@@ -67,7 +67,8 @@ agent does not send to the client.
    owner to stop the worst two campaigns. Tier 2 must sit well apart
    from tier 1 and from the clean-signal pace, or it adds no step. A
    campaign is never stopped by the lead: the channel owner stops its
-   own, and you order it, with the Account Manager and Managing
+   own, and you order it (`order-safe-stop` first, then one urgent
+   `stop-rule` escalation to the owner), with the Managing
    Director told if it has not acted in 1 hour
    ([risk controls](../frameworks/risk-controls.md)).
 7. **Instruct each owner.** Web team: restore one purchase event with a

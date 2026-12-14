@@ -87,6 +87,6 @@ reference before any new creative launches.
 
 | To | What they do next | By |
 | --- | --- | --- |
-| `ppc-specialist` | Rebuilds conversion tracking | Day 2 |
-| `marketing-analyst` | Collects the booking log each Monday | Weekly |
-| `account-manager` | Explains the figures to the client | Day 3 |
+| `ppc-specialist` | Rebuilds conversion tracking | 2027-02-10 |
+| `marketing-analyst` | Collects the booking log | 2027-02-15 |
+| `account-manager` | Explains the figures to the client | 2027-02-11 |

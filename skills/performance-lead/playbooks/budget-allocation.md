@@ -96,7 +96,8 @@ missing. Never write a number the tool did not give, or a guarantee.
   ([marginal returns](../frameworks/marginal-returns.md)).
 - Client asks to move budget between channels mid-month: allowed in
   steps of up to 20 per cent of a campaign; a change of the total is
-  the client's decision, so ask through the Account Manager.
+  the client's decision: the Managing Director first, then the Account
+  Manager asks.
 - Capacity-bound client: write a throttle rule (cap or cut when the
   diary is above 90 per cent) [judgment].
 
