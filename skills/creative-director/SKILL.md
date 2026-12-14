@@ -201,10 +201,9 @@ Frameworks:
 - [Vendors and talent](frameworks/freelancers-studios-talent.md): read to
   choose and manage freelancers, studios, directors and talent; hiring
   staff belongs to the managing director.
-- [Ad formats](frameworks/ad-format-library.md): read to pick paid-social
-  formats 1 to 11.
-- [Ad formats 2](frameworks/ad-format-library-2.md): read for formats 12 to
-  21, the funnel map and the risk screen.
+- Ad formats [1 to 11](frameworks/ad-format-library.md) and
+  [12 to 21](frameworks/ad-format-library-2.md): read to pick paid-social
+  formats, the funnel map and the risk screen.
 - [Refusals](frameworks/ad-rejections.md): read when a tactic looks like a
   trick (pods, fake scarcity, fake screenshots).
 - [Craft standards](frameworks/craft-standards-awards.md): read to hold
@@ -236,6 +235,7 @@ Templates, examples, checklists:
   concept reaches the client.
 - [Vendor and craft checks](checklists/vendor-and-craft-checks.md): read
   before a vendor starts, at each gate and before a case is written.
+- [Crafts and strategy](library/j1/index.md): direct crafts, find insight.
 Pack files:
 - [UAE angle](uae.md): read for how the UAE changes the craft.
 - [Tools](tools.md): read to operate design tools; [sources](sources.md): tags.
