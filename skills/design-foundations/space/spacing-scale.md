@@ -6,7 +6,10 @@ cramped, loose or uneven. Pair with [grids and widths](grids-and-widths.md).
 Map: the scale from "Scale"; use by role from "Roles"; rhythm from
 "Rhythm"; faults from "Traps".
 
-Verified: 2026-12-14
+Verified: 2026-12-14. Read today: Carbon tokens 2, 4, 8, 12, 16, 24, 32,
+40, 48, 64, 80, 96, 160 px [S55]; GOV.UK units 0 to 9 in 5 px steps to 30,
+then 40, 50, 60, small screens 15 px at units 4 and 5, tablet breakpoint
+640 px [S51]; Tailwind `--spacing: 4px` [S64].
 
 ## Scale
 

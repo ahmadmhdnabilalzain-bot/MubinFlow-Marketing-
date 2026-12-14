@@ -36,7 +36,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: W3C WAI
 - url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 24 by 24 CSS px floor and spacing exception
 
@@ -45,7 +45,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: W3C WAI
 - url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 44 by 44 CSS px level AAA
 
@@ -144,7 +144,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: container-type and @container
 
@@ -288,7 +288,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: web.dev
 - url: https://web.dev/articles/accessible-tap-targets
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 48 px tap target, about 9 mm
 
@@ -450,7 +450,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Utopia
 - url: https://utopia.fyi/blog/designing-with-fluid-type-scales/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: X
 - supports: two scales interpolated with clamp
 
@@ -459,7 +459,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: GOV.UK Design System
 - url: https://design-system.service.gov.uk/styles/spacing/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: responsive and static spacing scales in px
 
@@ -477,7 +477,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: GOV.UK Design System
 - url: https://design-system.service.gov.uk/styles/layout/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: default maximum page width 1020 px
 
@@ -495,7 +495,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Carbon Design System
 - url: https://carbondesignsystem.com/elements/spacing/overview/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 2x grid, multiples of 2, 4 and 8
 
@@ -504,7 +504,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Carbon Design System
 - url: https://carbondesignsystem.com/elements/typography/overview/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: type scale 12, 14, 16, 18, 20, 24, 28 px
 
@@ -567,7 +567,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Tailwind CSS documentation
 - url: https://tailwindcss.com/docs/font-size
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: X
 - supports: xs 12 to 9xl and paired line heights
 
@@ -576,7 +576,7 @@ script and measured with fontTools on the downloaded files.
 - publisher: Tailwind CSS documentation
 - url: https://tailwindcss.com/docs/theme
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: X
 - supports: spacing base 4 px token
 
@@ -1002,3 +1002,23 @@ script and measured with fontTools on the downloaded files.
 - tier: P
 - supports: variable axis ranges in the request; display parameter, usually
   set to a value other than auto; text= can cut a file by up to 90 percent
+
+## S19200
+- title: Buttons (Human Interface Guidelines)
+- publisher: Apple Developer
+- url: https://developer.apple.com/design/human-interface-guidelines/buttons
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a button needs a hit region of at least 44 by 44 pt, and 60 by
+  60 pt in visionOS
+
+## S19201
+- title: Material Design 3, accessibility and structure
+- publisher: Google Material Design
+- url: https://m3.material.io/foundations/designing/structure
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: touch targets of at least 48 by 48 dp, about 9 mm whatever the
+  screen

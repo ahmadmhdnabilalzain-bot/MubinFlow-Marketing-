@@ -6,7 +6,8 @@ many columns a card grid uses.
 Map: column grids from "Columns"; widths from "Widths"; card grids from
 "Card grids"; ratios from "Ratios"; RTL from the last section.
 
-Verified: 2026-12-14
+Verified: 2026-12-14. Read today: GOV.UK default maximum page width
+1020 px [S53]; MDN container-type and container-name [S16].
 
 ## Columns
 
