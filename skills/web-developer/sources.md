@@ -6936,3 +6936,103 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39211
+- title: Poly Haven licence (all assets CC0)
+- publisher: Poly Haven
+- url: https://polyhaven.com/license
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Assets are CC0, effectively public domain; used for the lab
+  HDRI studio_small_09 and model Camera_01
+## S39212
+- title: three.js r187 source and addons, as installed from npm
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js/tree/r187
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: NeutralToneMapping, transmissionResolutionScale,
+  PMREMGenerator, HDRLoader, RoundedBoxGeometry, LatheGeometry,
+  TubeGeometry, ExtrudeGeometry bevels, SVGLoader, Reflector, shaders
+## S39213
+- title: three.js documentation, WebGLRenderer
+- publisher: three.js authors
+- url: https://threejs.org/docs/pages/WebGLRenderer.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: toneMapping and outputColorSpace renderer properties
+## S39214
+- title: postprocessing 6.39.6 README and package
+- publisher: pmndrs
+- url: https://github.com/pmndrs/postprocessing
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: EffectComposer, EffectPass, BloomEffect mipmapBlur,
+  DepthOfFieldEffect, NoiseEffect, VignetteEffect, ToneMappingEffect
+## S39215
+- title: Lenis 1.3.30 README
+- publisher: darkroom.engineering
+- url: https://github.com/darkroomengineering/lenis
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: autoRaf option, manual lenis.raf, scrollTo immediate, limit
+## S39216
+- title: Observed live: lusion.co network and bundle
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: One fixed WebGL2 canvas, antialias false, high-performance;
+  three r158 in the bundle; DPR=min(1.5,dpr); MAX_PIXEL_COUNT
+  2560x1440; mobile width 812; matcap.exr; webp base, normal and
+  packed ARM textures; depth-map webp per project tile
+## S39217
+- title: Observed live: unicorn.studio network and contexts
+- publisher: Unicorn Studio (observed, not copied)
+- url: https://unicorn.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: One WebGL2 context per shader scene, antialias false,
+  alpha true; webp textures and font atlases; mp4 timeline loops
+## S39218
+- title: Observed live: apple.com/siri media and DOM
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/siri/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases; pre-rendered mp4 with preload none and
+  media-query small and large sources; sticky local nav only
+## S39219
+- title: Observed live: endlesstools.io hero media
+- publisher: Endless Tools (observed, not copied)
+- url: https://endlesstools.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases; hero tiles are looping muted mp4 files that
+  pause off screen; larger demo video loaded lazily
+## S39220
+- title: Observed live: umbrel.com media
+- publisher: Umbrel (observed, not copied)
+- url: https://umbrel.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases; hero webm in wide and portrait variants;
+  device-rotation webp posters; videos paused off screen
+## S39221
+- title: Poly Haven public API: asset files and info
+- publisher: Poly Haven
+- url: https://api.polyhaven.com/files/Camera_01
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: File list, sizes and authors for Camera_01 and
+  studio_small_09 (1k hdr 1,615,248 bytes)

@@ -14,7 +14,7 @@ contact-shadow decal over a blurred reflective floor.
 ## Who uses it
 
 Lusion ships a matcap `.exr` and packed base, normal and ARM textures,
-on one fixed canvas [S39206]. Its tiles read as lit, soft objects on a
+on one fixed canvas [S39216]. Its tiles read as lit, soft objects on a
 pale field. The lab demo `01-studio` copies the intent, not the code.
 
 ## Minimal code
@@ -42,7 +42,7 @@ objects move.
 
 Reflective floor: `Reflector` with a custom shader that blurs 24 taps,
 clamps each tap to 1.4 and fades to the backdrop colour by radius
-(`src/lib/floor.js`) [S39202].
+(`src/lib/floor.js`) [S39212].
 
 ## Settings that matter
 
@@ -50,7 +50,7 @@ clamps each tap to 1.4 and fades to the backdrop colour by radius
   it to 0.14 and the scene went dull; below 0.6 PBR metal turns grey
   [judgment].
 - HDRI size 1k (1.6 MB .hdr) is enough for reflections; 2k is 6.3 MB
-  [S39211].
+  [S39221].
 - Neutral tone mapping keeps brand colours true; ACES shifts blues
   [judgment].
 - Key 2.4, rim 2.8, fill 0.35; camera fov 30 (a long lens reads as
@@ -75,5 +75,5 @@ no mirror target. Keep the environment: it is the cheapest quality.
 
 ## Sources
 
-[S39202] three.js r187. [S39203] WebGLRenderer. [S39206] Lusion.
-[S39211] Poly Haven files. [S39201] licence.
+[S39212] three.js r187. [S39213] WebGLRenderer. [S39216] Lusion.
+[S39221] Poly Haven files. [S39211] licence.

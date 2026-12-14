@@ -11,7 +11,7 @@ the licence next to the file. Demo: `04-gltf`.
 ## Who uses it
 
 Lusion's astronaut tunnel loads base, normal and packed ARM textures
-as webp [S39206]; the same texture split works in glTF.
+as webp [S39216]; the same texture split works in glTF.
 
 ## Minimal code
 
@@ -35,7 +35,7 @@ model.traverse((o) => {
 ## Settings that matter
 
 - Asset used: Poly Haven Camera_01, 1k textures, 26,987 triangles,
-  about 2.4 MB in total, CC0 [S39201][S39211]. HDRI studio_small_09
+  about 2.4 MB in total, CC0 [S39211][S39221]. HDRI studio_small_09
   1k, CC0.
 - Record: source URL, author, licence, retrieval date, in a
   `LICENCE.txt` beside the model
@@ -58,5 +58,5 @@ tier. Keep one model in view.
 
 ## Sources
 
-[S39201] Poly Haven licence. [S39211] Poly Haven files. [S39202]
-three.js GLTFLoader. [S39206] Lusion.
+[S39211] Poly Haven licence. [S39221] Poly Haven files. [S39212]
+three.js GLTFLoader. [S39216] Lusion.

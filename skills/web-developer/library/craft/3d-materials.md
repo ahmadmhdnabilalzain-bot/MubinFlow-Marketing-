@@ -11,7 +11,7 @@ environment. Demo: `02-materials`.
 ## Who uses it
 
 Lusion's objects share one look across tiles: matt chalk, lacquer and
-satin parts in one palette, lit from one environment [S39206].
+satin parts in one palette, lit from one environment [S39216].
 
 ## Minimal code
 
@@ -45,7 +45,7 @@ Mark studio furniture (floor shader, shadow decal) `userData.unlit`.
 ## Settings that matter
 
 - Glass: `thickness` 0.5 to 1.2 and `attenuationColor`; without
-  thickness it reads as a bubble [S39202]. Put something coloured
+  thickness it reads as a bubble [S39212]. Put something coloured
   behind it, or there is nothing to refract.
 - Satin metal: metalness 1, roughness 0.3 to 0.45. Below 0.2 it
   mirrors the HDRI and looks chrome [judgment].
@@ -53,7 +53,7 @@ Mark studio furniture (floor shader, shadow decal) `userData.unlit`.
 - Lacquer and paint: clearcoat 0.5 to 0.8, clearcoat roughness
   0.18 to 0.25.
 - All maps for colour (`map`, `emissiveMap`) are sRGB; data maps
-  (normal, roughness, ARM) stay linear [S39202].
+  (normal, roughness, ARM) stay linear [S39212].
 
 ## Failure it prevents
 
@@ -66,9 +66,9 @@ Mark studio furniture (floor shader, shadow decal) `userData.unlit`.
 
 Transmission re-renders the scene. Set
 `renderer.transmissionResolutionScale = 0.5` on the low tier
-[S39202], and keep at most one transmissive object in view.
+[S39212], and keep at most one transmissive object in view.
 
 ## Sources
 
-[S39202] three.js r187 (`transmissionResolutionScale`, physical
-material). [S39206] Lusion.
+[S39212] three.js r187 (`transmissionResolutionScale`, physical
+material). [S39216] Lusion.

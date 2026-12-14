@@ -16,7 +16,7 @@ device with a lit screen, and a stamp with a wax seal. Demo:
 
 Stripe Press shows books as lit 3D objects on dark [showcase-study].
 Lusion's tiles are rounded lacquer and satin forms, never raw boxes
-[S39206].
+[S39216].
 
 ## Minimal code
 
@@ -89,6 +89,6 @@ radial segments to 48 on the low tier [judgment].
 
 ## Sources
 
-[S39202] three.js r187 geometries and SVGLoader. [S39206] Lusion.
+[S39212] three.js r187 geometries and SVGLoader. [S39216] Lusion.
 The Stripe Press note comes from the pack's showcase study
 (`library/bar/showcase-study.md`), not from a capture.

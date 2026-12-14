@@ -35,3 +35,33 @@ assets: these record technique only. [S39115][S39210]
 
 - [Bidi and RTL](layout-bidi.md): read when Latin names or acronyms
   scramble inside Arabic, or a layout must mirror.
+
+## 3D
+
+Recipes run in `lab/craft-3d/` (Vite, three.js r187), each with a demo
+and 1440 and 375 shots. Only Lusion and Unicorn Studio ran live WebGL
+in our captures; Apple, Endless Tools and Umbrel ship pre-rendered
+media [S39218][S39219][S39220]. Decide live or baked first.
+
+- [Studio look](3d-studio-look.md): read when the scene looks flat or
+  objects float with no contact shadow.
+- [Materials](3d-materials.md): read when glass, metal or paper look
+  wrong or material types are mixed.
+- [Object craft](3d-object-craft.md): read when a build uses boxes,
+  planes or MeshBasicMaterial for a book, device or seal.
+- [Open glTF assets](3d-gltf-assets.md): read when you need a real
+  model or must record its licence.
+- [3D product screens](3d-product-screens.md): read when a screenshot
+  on a 3D device is blurry, dark or too small.
+- [Postprocessing](3d-postprocessing.md): read when adding bloom,
+  depth of field, grain or a vignette on a budget.
+- [Scroll scene](3d-scroll-scene.md): read when a camera follows the
+  scroll or a pinned panel goes blank.
+- [Portrait fit](3d-portrait-fit.md): read when the object is cropped
+  or under text at 375.
+- [Poster fallback](3d-poster-fallback.md): read when reduced motion,
+  no WebGL or software GL must still show the hero.
+- [Performance tier](3d-performance-tier.md): read when choosing DPR,
+  passes and load order by device.
+- [Showcase patterns](3d-showcase-patterns.md): read for fanned cards,
+  spring books, a wire sphere, frosted panels or clay stills.
