@@ -44,6 +44,8 @@ test('isChecked filters by extension and lock files', () => {
   assert.ok(!isChecked('a.txt'));
   assert.ok(!isChecked('package-lock.json'));
   assert.ok(!isChecked('yarn.lock'));
+  assert.ok(!isChecked('fonts/display.typeface.json'));
+  assert.ok(isChecked('fonts/display.json'));
 });
 
 function tempRoot() {
