@@ -61,8 +61,9 @@ coast or city road); audio plan; budget in AED; compliance notes
 - Path or physics: path unless the car must crash (hand-off trick).
 - Real HDRI or built sky: Poly Haven CC0 HDRI for studio and road
   reflections [S615]; built sky for Dubai-style sunset hero shots.
-- 24 or 25 fps: follow the brief; UAE TV masters are commonly 25 fps
-  [unverified]; social 24 to 30.
+- 24 or 25 fps: follow the brief; take the rate from the
+  broadcaster's own delivery sheet, which this pack has not read
+  (UAE TV masters are commonly 25 fps [judgment]); social 24 to 30.
 
 ## FFmpeg finish
 

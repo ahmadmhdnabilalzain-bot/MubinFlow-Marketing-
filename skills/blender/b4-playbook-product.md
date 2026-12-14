@@ -1,7 +1,9 @@
 # Playbook: product film (turntable, exploded view, macro)
 
 Verified: 2026-12-13 (a design from the manual and the B4 files; the
-worked example is a calculation, not a render).
+worked example is a calculation, not a render); FFmpeg `xfade` re-read
+and run on FFmpeg 6.1.1 on 2026-12-14 [S19010]; GPU rate from
+render-engines-and-cost.md, read 2026-12-14 [S13926].
 
 Read for: a hero product film from brief to FFmpeg finish. Methods:
 `b4-product-films.md`. Older general product rules:
@@ -38,8 +40,13 @@ message and a length; the client has approved building it in 3D.
 
 - Encode each shot: `ffmpeg -framerate 24 -i hero_%04d.png -c:v libx264
   -crf 16 -pix_fmt yuv420p hero.mp4`.
-- Join with short dissolves (`xfade`), add the music bed and 
+- Join with short dissolves (`xfade`), add the music bed
   (`tool-ffmpeg-assembly.md`); the end frame is a still held 2 to 3 s.
+  `xfade` needs both inputs at the same size, pixel format and
+  constant frame rate, and its duration runs 0 to 60 s [S19010]; a
+  fade of `duration=0.3` at an `offset` of 0.3 s before the clip's
+  end ran clean on 2026-12-14. CRF and pixel format: see
+  `encoding-and-colour-settings.md`.
 - Crops: 9:16, 4:5 and 16:9 from the master only if the safe area was
   framed for them (`../platform-specs/SKILL.md`); otherwise render
   the extra aspect, which costs less than a bad crop.
@@ -92,5 +99,8 @@ Deepened 2026-12-14.
   which shimmers at macro distance.
 - Backdrop white on brand: expose to the brand white; not a hard
   light that leaves it grey.
+- Dissolve or cut between shots: a 0.3 s `xfade` fits a product
+  that stays the same between shots; a hard cut fits a change of
+  scale from the hero to a macro. [judgment]
 - Near alternative: a product photograph with a motion move, when
   the product exists and the budget is small.

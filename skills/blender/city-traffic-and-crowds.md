@@ -66,7 +66,7 @@ city-scatter-and-instancing.md.
   colours is a convincing flow from above; a hundred models is not
   needed. [judgment]
 - Colour mix for the UAE: a large share of white, then silver, black
-  and grey; strong colours are rare. [unverified] Check against
+  and grey; strong colours are rare. [judgment] Check against
   local reference footage before using fixed percentages.
 - Headlights and tail lights at night: emissive meshes, not lights.
   Real lights per car do not scale (city-sky-light-atmosphere.md,

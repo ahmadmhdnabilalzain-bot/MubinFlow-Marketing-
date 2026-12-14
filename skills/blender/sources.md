@@ -2258,3 +2258,41 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: non-commercial use only; commercial licence via Meshcapade
+
+## S19008
+- title: Cell Fracture 0.2.1 (extension source and manifest)
+- publisher: Blender Extensions platform
+- url: https://extensions.blender.org/add-ons/cell-fracture/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GPL-3.0-or-later, Blender 4.2 and later, operator
+  name and option ranges and defaults read from the source
+
+## S19009
+- title: Understanding SC 2.3.1, Three Flashes or Below Threshold
+- publisher: W3C
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one second
+
+## S19010
+- title: FFmpeg filters documentation, xfade filter
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: xfade input rules, transitions, duration 0 to 60 seconds
+
+## S19011
+- title: FFmpeg 6.1.1 run: prores_ks 4444 and libvpx-vp9 alpha output
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-codecs.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: command lines run on a half-transparent test card; the
+  probe results quoted in b4-logo-and-type-3d.md
