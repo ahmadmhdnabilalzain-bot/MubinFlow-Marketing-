@@ -88,3 +88,22 @@ fills with dark text. The booking form gets visible labels, a
 `tel` field with a UAE example in the hint, errors beside the field,
 and a 3 px focus ring. The consent banner is non-sticky on phones.
 Result recorded in the `qa-report` with the tools used.
+
+## Choosing
+
+- **Target AA, or AAA on parts**: AA for every client site; AAA only for
+  the parts a brief names (body text contrast on a long-read, an
+  accessibility statement page). AAA as a blanket target is not
+  reachable for most visual identities and is not what the standard asks.
+- **Fix in the design, or in the build**: contrast, target size, focus
+  order and error wording are cheaper at design stage; markup and ARIA
+  faults belong to the build checks in
+  [accessibility AA](accessibility-aa.md). Does not fit: a build with
+  no design stage, where the checks go straight to the page.
+- **Scanner, or manual pass**: scanner on every page for the cheap
+  faults; a keyboard pass and a written screen-reader script on the
+  top three journeys. A scanner pass never proves conformance.
+- **Overlay widget, or fix the page**: fix the page, always.
+- **Near alternative for a tight budget**: keyboard, zoom to 400% and
+  contrast on the home, form and checkout pages only, with the rest
+  listed as known gaps in the hand-over. [judgment]

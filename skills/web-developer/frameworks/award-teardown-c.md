@@ -105,3 +105,16 @@ Verified: 2026-12-11
   closes that gap: level with the work on lines 1 to 5, above it on
   lines 6 to 10 (the quality reviewer's website standard).
   [judgment]
+
+## Choosing
+
+- **Use part C to set expectations of weight and floor**, not of
+  idea: it records sizes, sideways scroll at 390 px, missing `dir` and
+  missing reduced-motion rules. Use it to argue for the floor checks
+  in a client review.
+- **Gallery pick versus live check**: a gallery listing is a studio's
+  showcase; load the live page on a phone size before using it as a
+  reference. Does not fit: judging frame rate here (no graphics card).
+- **Near alternative**: [part A](award-teardown-a.md) when the work
+  needs ideas rather than measurements.
+- **Trap**: treating one load each as a census. It is a sample.

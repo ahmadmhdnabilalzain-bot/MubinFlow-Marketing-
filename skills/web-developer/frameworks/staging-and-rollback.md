@@ -76,3 +76,24 @@ hours; show a plain page with the WhatsApp number.
   to roll back past: take one immediately before the risky step.
 - Deploying on top of a half-synced plugin folder: deploy whole
   directories or an atomic build, not file by file.
+
+## Choosing
+
+- **Single staging copy, or one preview per branch**: one copy for a
+  brochure site or a WordPress build with one editor; a preview per
+  branch when two or more people change the site at once or the host
+  gives previews for free of build setup. Per-branch previews do not
+  fit a WordPress site with a large database: copying it each time is
+  slower than the change.
+- **Redeploy the earlier build, or restore a backup**: redeploy for
+  static and git hosts (seconds, no data loss); restore a backup only
+  when files and the database both changed and no orders arrived since.
+  A shop that took orders reverts code and fixes data forward.
+- **Release in the evening, or at once**: evening for any store or
+  booking page whose peak is after work; at once only for a fix to a
+  broken revenue path, where waiting costs more than the risk.
+- **Full smoke test, or the short one**: full after any template,
+  plugin or checkout change; the short one (home, changed page, one
+  form) for copy and image edits. [judgment]
+- Trap to skip: promising "instant" rollback on a plan that keeps no
+  earlier deployments. Read the host's plan page that day.

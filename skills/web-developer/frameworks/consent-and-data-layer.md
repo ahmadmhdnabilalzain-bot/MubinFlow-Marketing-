@@ -103,3 +103,23 @@ reading it, else `[unverified]`. Full steps and an invented case:
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- **Consent mode "basic", or "advanced"**: basic (tags do not load until
+  the visitor chooses) when the compliance pack asks for no pings
+  before consent; advanced (tags load and send cookieless pings while
+  denied) only where the compliance pack has approved it and the
+  client accepts the modelling. Check Google's page that day for what
+  each mode sends [S15].
+- **Banner from the CMP vendor, or custom**: a vendor CMP when the
+  client runs several tags and needs a consent log; custom only for a
+  site with one or two tags and a developer who will maintain it.
+- **Data layer first, or tags on the page**: data layer for any site
+  with more than two tags; pushing events straight into each vendor's
+  script breaks the day a tag is swapped.
+- **Default region rules**: one global denied default for a UAE-only
+  advertiser unless the compliance pack states otherwise.
+- **Trap**: a banner that records the choice but never replays
+  it on the next page, so tags fire denied or, worse, granted by habit.
+  Test with a second page load and a cleared cache.

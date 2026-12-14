@@ -69,3 +69,22 @@ Verified: 2026-12-13
 - A key pasted in chat and never rotated: treat as leaked.
 - A preview left running for a closed branch, still billing.
 - Alerts to a mailbox nobody reads.
+
+## Choosing
+
+- **Host environment settings, or the agency password manager**: host
+  settings for what the build reads; the password manager for what a
+  person types (admin logins, vendor consoles). Never one secret in
+  both places: two copies mean two rotations.
+- **Separate key per environment, or one shared test key**: separate
+  keys whenever the vendor allows; a shared test key is acceptable
+  only for a vendor with no sandbox, and then the preview is
+  login-protected and its sends are redirected to one test address.
+- **Previews for every branch, or only for review requests**: only for
+  review requests on a client plan with a build-minute cap; every
+  branch when the cap is high and the team is two people or more.
+- **Rotate on a calendar, or on an event**: both. The calendar catches
+  quiet leaks; the event (a person leaves, a key is pasted in chat)
+  catches the known ones. [judgment]
+- Does not fit: a site with no build and no secrets (a static
+  brochure); there the hand-over notes list the host login owner only.

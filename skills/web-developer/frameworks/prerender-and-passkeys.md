@@ -59,3 +59,23 @@ needed and no password can leak [judgment].
 - Prerendering a page with a side effect; double counts or emails.
 - Passkey as the only route, locking out someone with a new phone.
 - Claiming a speed gain from a lab test; use field data.
+
+## Choosing
+
+- **Prerender, prefetch or neither**: prerender a next page only when
+  field data shows most visits go there (product to basket); prefetch
+  (fetch the document, run nothing) when the path is likely but the page
+  has scripts with side effects; neither for a page that is one visit
+  in ten, because bandwidth and server load are paid for nothing [S210].
+- **Eagerness**: "conservative" for a client on a metered host or a
+  heavy page; "moderate" for a catalogue with clear hover paths on
+  desktop. Do not start at the widest setting.
+- **Passkey first, or email link first**: passkey after a first normal
+  sign-in for a shop with repeat buyers; email link for a low-frequency
+  portal where people forget they set one up. SMS one-time codes only
+  as a last fallback [S211][judgment].
+- **Does not fit**: a one-page site, a site with no login, or a build on
+  a platform that blocks custom head scripts. Say so rather than add a
+  plugin that fakes it.
+- **Trap**: counting prerendered loads as visits. A test visit must
+  show one pageview per real visit before the data is trusted.

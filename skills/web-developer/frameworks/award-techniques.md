@@ -271,3 +271,17 @@ only when it is wanted. Steps, in order. [judgment]
 7. Measure the preview: LCP is the poster, the scene adds no
    blocking time, the theme passes its own check, and the page works
    with scripts off. Done when those four are written with the run.
+
+## Choosing
+
+- **Pick the technique by the idea, not the catalogue**: write the
+  one-sentence idea first; take one signature technique and a quiet
+  base. Two or three effects fight for the same frame budget.
+- **Scene, or video loop**: scene when the visitor acts on the object;
+  loop when they only watch. The loop is lighter, works with scripts
+  off and keeps the first frame fast on a UAE phone. [judgment]
+- **Does not fit**: a clinic, law or advice site where trust and a
+  clear first step matter more than spectacle; use
+  [studied sites](studied-sites.md) patterns 3 and 7.
+- **Trap**: skipping the gates (Save-Data, reduced motion, memory
+  tier). A technique without its fallback is not done.

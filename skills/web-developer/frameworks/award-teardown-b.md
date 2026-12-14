@@ -105,3 +105,18 @@ Verified: 2026-12-11
 - Stack read: React, MobX, GSAP, Firebase, Lottie. [S233]
 - Lesson: a long relationship beats a one-off; the standard reviews the
   site against the product it sells.
+
+## Choosing
+
+- **Use part B for the second opinion**: after part A, when the brief's
+  kind (tile shop, science product, tool) matches an entry; the nine
+  here lean to product and tool pages, so a service or clinic brief
+  gets less from them.
+- **Which route for the effect**: flat motion with Lottie or dotLottie
+  or a short loop when the idea is a diagram; a 3D scene only when the
+  visitor changes the object (try-it-on-a-floor, configurators);
+  otherwise a loop is lighter. [judgment]
+- **Do not carry a smooth-scroll hijack onto a product page** where the
+  visitor compares and reads; keep it for a story page.
+- **Trap**: reading "awards claimed" as evidence the site performs on
+  a phone. Part C is the only part where sites were loaded.
