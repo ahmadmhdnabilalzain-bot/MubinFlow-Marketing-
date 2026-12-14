@@ -1496,3 +1496,35 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: level AAA: pointer targets at least 44 by 44 CSS pixels; the
   AA criterion 2.5.8 (S6824) asks 24 by 24 CSS pixels, re-read today
+
+## S18619
+- title: Meta Advertising Standards (introduction and policy areas)
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/ad-standards/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads are reviewed mainly by automated tools, typically within
+  24 hours, and again at any time; review covers images, video, text,
+  targeting and the landing page; a rejected ad can be edited or
+  reviewed again in Account Quality; areas: unacceptable content,
+  restricted goods and services, objectionable content, intellectual
+  property infringement, social issue, electoral or political
+  advertising, product and format-specific policies (read with the
+  render tool; replaces the unread S7509)
+
+## S18620
+- title: Visit Abu Dhabi: greeting, what to wear, guide to Ramadan
+- publisher: Department of Culture and Tourism, Abu Dhabi
+- url: https://visitabudhabi.ae/en/plan-your-trip/essential-info/guide-to-ramadan-in-abu-dhabi
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the three pages of S4001, S4002 and S4003 re-read today:
+  male visitors should not take the initiative to shake hands with an
+  Emirati woman, who will make it clear if she expects one, and a smile
+  is universally accepted; cover shoulders and legs at government
+  offices, more conservative dress recommended in Ramadan; dress is
+  respectful but not mandatory with shoulders and knees covered; eating
+  in malls in Ramadan is allowed and all restaurants reopen by iftar;
+  these are visitor courtesy, not an advertising rule

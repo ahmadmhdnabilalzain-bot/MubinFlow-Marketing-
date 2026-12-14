@@ -217,3 +217,75 @@ Expected: if GPL parts are used the GPL applies to all of FFmpeg; name the
   build before shipping a binary.
 
 File: library/measured-qc/qc-tools-register.md Traps
+
+### Q29
+How does Meta review an ad, and how soon?
+
+Expected: mainly automated, typically within 24 hours, covering images,
+  video, text, targeting and the landing page; it can be reviewed again
+  at any time (S18619).
+
+File: library/review-method/platform-policy-rows.md
+
+### Q30 (selection)
+A Meta ad was rejected. The maker wants it back as it was. What do you
+  say?
+
+Expected: an edited ad is a new ad and is reviewed anew; or request a
+  review in Account Quality if the rejection looks mistaken.
+
+File: library/review-method/platform-policy-rows.md Traps
+
+### Q31 (expert)
+The plain fetch of Meta's Advertising Standards returned nothing. What
+  is the rule before writing "not read"?
+
+Expected: use the render tool; write "not read" only if that also fails;
+  never write pass on a page you did not read.
+
+File: library/review-method/platform-policy-rows.md
+
+### Q32
+Which C2PA version did the pack read on 2026-12-14?
+
+Expected: 2.5, the newest listed; earlier reading 2.1.
+
+File: library/review-method/provenance-check.md
+
+### Q33 (expert)
+A file passes a presence sniff for a C2PA label. Is it valid?
+
+Expected: no; presence is not validation; signature and trust checks are.
+
+File: library/review-method/provenance-check.md Traps
+
+### Q34 (selection)
+An image arrives from a platform with no credentials. A fault?
+
+Expected: no; platforms strip or re-encode; absence is expected.
+
+File: library/review-method/provenance-check.md Choosing
+
+### Q35
+May a male visitor offer his hand to an Emirati woman?
+
+Expected: he should not take the initiative; she will make it clear if she
+  expects one; a smile is always accepted (S18620).
+
+File: uae.md
+
+### Q36 (expert)
+What force has the Abu Dhabi dress page for an advertising review?
+
+Expected: none; it is visitor courtesy; a stricter client brief wins.
+
+File: uae.md Traps
+
+### Q37 (selection)
+A mass-audience Ramadan reel shows a handshake between a man and woman.
+  Verdict?
+
+Expected: hold; show a smile or hand on chest unless the sheet says
+  otherwise.
+
+File: uae.md Choosing
