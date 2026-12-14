@@ -125,3 +125,53 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - answer: No; the owner's policy may be stricter. Ask for it.
 - file: skills/out-of-home/restricted-content-flags.md
 - level: expert
+
+### Q20. Who approves a permanent sign that could fall?
+- answer: A registered engineer's approval (Table 41); the owner or permit
+  holder applies.
+- file: skills/out-of-home/approvals-and-permits.md
+- level: expert
+
+### Q21. Non-standard 3D build: first step?
+- answer: Flag the engineer's and exceptional approvals at once; they set the
+  lead time.
+- file: skills/out-of-home/approvals-and-permits.md
+- level: expert
+- kind: selection
+
+### Q22. Balloon promotion: use a billboard's path?
+- answer: No: temporary signs have their own section of the manual.
+- file: skills/out-of-home/approvals-and-permits.md
+- level: basic
+- kind: selection
+
+### Q23. Add which Dubai checks to a digital face review?
+- answer: Hold 10 s, no story frames, colour sequence, Arabic share,
+  luminance.
+- file: skills/out-of-home/review-checklist.md
+- level: basic
+
+### Q24. Many owners, one campaign: masters?
+- answer: One master at the strictest spec, then a checked conversion per
+  owner.
+- file: skills/out-of-home/film-delivery-playbook.md
+- level: expert
+- kind: selection
+
+### Q25. A sheet misses the bitrate. Action?
+- answer: Ask once; design to the strictest common value meanwhile.
+- file: skills/out-of-home/reading-a-spec-sheet.md
+- level: basic
+- kind: selection
+
+### Q26. Print board and digital face in one buy: one file?
+- answer: No: separate files per format; CMYK with bleed for print, RGB for
+  screens.
+- file: skills/out-of-home/static-and-print-files.md
+- level: basic
+- kind: selection
+
+### Q27. Reseller summary and owner's sheet disagree. Which wins?
+- answer: The owner's sheet.
+- file: skills/out-of-home/landscape-and-owners.md
+- level: basic

@@ -9,19 +9,19 @@ the worker before and after deepening.
 
 | File | Before | After | Missing now |
 |---|---|---|---|
-| approvals-and-permits.md | 2 | 2 | no Choosing |
+| approvals-and-permits.md | 2 | 3 | re-read; Dubai manual read 14 Dec |
 | bilingual-lockups.md | 2 | 3 | re-read; Dubai manual read 2026-12-14 |
 | daypart-and-weather.md | 2 | 3 | re-read; Dubai manual read 2026-12-14 |
-| film-delivery-playbook.md | 2 | 2 | no Choosing |
-| formats-and-networks.md | 3 | 3 | none by marks |
+| film-delivery-playbook.md | 2 | 3 | Choosing added; judgment only |
+| formats-and-networks.md | 3 | 3 | re-read; Dubai manual read 14 Dec |
 | glance-reading.md | 2 | 3 | re-read; Dubai manual read 2026-12-14 |
-| landscape-and-owners.md | 2 | 2 | no Choosing |
-| led-wall-test-card.md | 2 | 2 | no Choosing |
+| landscape-and-owners.md | 2 | 3 | Choosing added; judgment only |
+| led-wall-test-card.md | 2 | 3 | Choosing added; judgment only |
 | loops-and-motion.md | 2 | 3 | re-read; Dubai manual read 2026-12-14 |
-| reading-a-spec-sheet.md | 2 | 2 | no Choosing |
-| refresh-and-gaps.md | 2 | 2 | no Choosing |
+| reading-a-spec-sheet.md | 2 | 3 | Choosing added; judgment only |
+| refresh-and-gaps.md | 2 | 3 | Choosing added; judgment only |
 | restricted-content-flags.md | 2 | 3 | re-read; Dubai manual read 2026-12-14 |
-| review-checklist.md | 2 | 2 | no Choosing |
-| static-and-print-files.md | 2 | 2 | no Choosing |
+| review-checklist.md | 2 | 3 | re-read; Dubai manual read 14 Dec |
+| static-and-print-files.md | 2 | 3 | Choosing added; judgment only |
 | type-and-contrast.md | 2 | 3 | re-read; Dubai manual read 2026-12-14 |
-| worked-examples.md | 2 | 2 | no Choosing |
+| worked-examples.md | 2 | 3 | Choosing added; judgment only |

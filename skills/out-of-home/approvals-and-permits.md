@@ -83,3 +83,31 @@ outdoor-and-site-permits.md.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## From Dubai's OOH Advertising Manual (read 2026-12-14)
+
+Edition No. 2, 2024 [S14500]: Table 41 says a registered engineer's
+approval is required for all permanent signs (unipoles, megacoms, mupis,
+lampposts, street furniture, bridge advertising, feature signs, brand
+towers) where the sign or its parts could fall off and endanger the
+public; temporary signs, umbrellas, balloons, dirigibles, bus, tram and taxi
+advertising, delivery boxes and maritime advertising have their own
+sections. Deviations from standard size, position or digital
+specification need an exceptional approval from the technical committee of
+RTA and Dubai Municipality (Appendix B of the manual, not read). The agent
+does not apply for these: it lists them in the approval record so the
+media owner or the client's permit holder does.
+
+## Choosing
+
+Craft practice [judgment]; confirm with the media owner.
+
+- A standard-format site on an owner's network: the owner holds the permit;
+  you supply the file and the category flags.
+- A one-off or non-standard sign (a 3D or special build): flag the
+  engineer's approval and the exceptional-approval route at once; they set
+  the lead time.
+- A temporary promotion (balloon, umbrella, event sign): its own section of
+  the manual; do not borrow a billboard's path.
+- Unsure which authority: ask the owner; do not guess between RTA, Dubai
+  Municipality and a free-zone authority.

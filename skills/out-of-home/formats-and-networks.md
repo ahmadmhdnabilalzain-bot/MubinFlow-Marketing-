@@ -90,3 +90,11 @@ launch, or 7 for spectaculars, airport and other controlled inventory
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Dubai digital rules sit beside these specs (read 2026-12-14)
+
+The manual's digital signage tables, [S14500], set hold, transition,
+luminance and content rules for Dubai faces; they are not file specs but
+they decide what may run on the screens in the lists above. See
+[Loops and motion](loops-and-motion.md) and
+[Type and contrast](type-and-contrast.md).

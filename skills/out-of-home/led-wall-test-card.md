@@ -68,3 +68,13 @@ The media owner's operator plays the card on site and returns
 photos; the agent writes the card spec, and the image readers
 (`packages/image-score`) and the reader panel read the photos back
 and write the report.
+
+## Choosing
+
+Craft practice [judgment]; confirm with the media owner.
+
+- A landmark or custom screen: run the full test card on site; pixel
+  map first.
+- A standard network face: the owner's proof of play and one photo are
+  enough.
+- Never skip the card on a screen with unusual shape (circular, wall).

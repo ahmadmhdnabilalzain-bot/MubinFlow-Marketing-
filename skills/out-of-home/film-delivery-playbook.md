@@ -78,3 +78,14 @@ the output is this record.
 
 A single site and spot: half a day plus approval time. Ten variants:
 two days plus approvals.
+
+## Choosing
+
+Craft practice [judgment]; confirm with the media owner.
+
+- One owner, one face: deliver exactly its sheet, named as it asks.
+- Several owners: one master at the strictest spec, then a conversion
+  per owner, each named and checked.
+- A static fallback frame: always include it, so a failed play shows a
+  normal ad.
+- A late change: re-issue the whole set with a new version name.

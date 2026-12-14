@@ -84,3 +84,10 @@ line to the managing partner with the reason; do not run it.
 An owner returns a film: "Aspect ratio mismatch." Cause: master is 16:9
 for a 4:1 face. Fix: rebuild the layout for the face's pixel map, not a
 letterboxed crop; resubmit; log round 2 [S12].
+
+## Choosing
+
+Craft practice [judgment]; confirm with the media owner.
+
+- Use the examples as a pattern for the order of questions, not for the
+  numbers: spec, glance, contrast, language, approval.
