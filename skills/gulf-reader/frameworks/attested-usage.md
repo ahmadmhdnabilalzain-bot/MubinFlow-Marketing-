@@ -111,7 +111,8 @@ risky word.
 - Searching only the Arabic spelling you were given: also search the
   spelling variants and the Latin-letter form that people type; a
   missed variant gives a false "not found".
-- Worked (invented sources, to show the counting): a caption line uses `الحين` ("now"). Source one: a
+- Worked, with invented sources to show the counting: a caption line
+  uses `الحين` ("now"). Source one: a
   government service page in the UAE, dated this year, using it in
   a notice. Source two: a UAE retailer's post, dated last month, in
   a reply. Different owners, both Emirati, same sense: attested; keep.
