@@ -352,3 +352,14 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - supports: scope of the Advertising Content Regulation Guidelines: written
   content, images, logos, animations, promotional displays,
   interactive elements, landmarks and symbols
+
+## S16800
+- title: Brand Lift minimum requirements
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/417527072254206
+- published: 2026-09-15
+- retrieved: 2026-12-14
+- tier: P
+- supports: Brand Lift minimum budget by country, as of 15 September 2026;
+  UAE row English (en_US) USD 22,000; default for unlisted countries
+  USD 15,000; highest requirement applies across several countries

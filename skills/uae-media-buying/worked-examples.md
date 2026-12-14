@@ -79,5 +79,23 @@ geo test or buy a lift study [S12].
 - Say no when the route does not fit; give the reason in the
   client's terms.
 
+## Choosing
+
+Use these two cases as the pattern for a new brief [judgment].
+- Budget below the outdoor band and calls untracked: refuse roadside,
+  fix measurement first, keep search as the base, propose a radio test
+  with a pass line, and leave the release to the client.
+- Budget fit for a marketplace test: audit the listing before buying
+  ads; fix the test length and spend; compute break-even from the
+  current contribution; read attributed sales beside total sales.
+- Attributed strong but total flat: the platform is capturing existing
+  demand [S14].
+- A budget too small for a lift study or geo test: plan no outdoor or
+  TV [S12].
+
+Before copying a case, replace every figure with the client's own and
+re-read the dated range in the rates file; a worked figure is never a
+quote.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
