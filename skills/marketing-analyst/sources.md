@@ -2050,3 +2050,60 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Generated insights 2 Apr 2025; Analytics Advisor 12 Dec 2025
+
+## S39700
+- title: URL builders: collect campaign data with custom URLs
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10917952
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign parameter values are case sensitive; Meta and meta differ
+  Verbatim: "Parameter values are case sensitive, e.g. utm_source=google is
+  different from utm_source=Google."; "Keywords with different
+  capitalization, such as Meta and meta, are treated as different values."
+
+## S39701
+- title: [GA4] Analytics dimensions and metrics: user metrics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12253918
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Total users is a unique count over the date range, so rows and
+  days are not additive Verbatim: "Total users The number of unique users
+  who triggered any event in the specified date range."
+
+## S39702
+- title: Extract data for faster performance
+- publisher: Google Cloud, Data Studio
+- url: https://docs.cloud.google.com/looker/docs/studio/extract-data-for-faster-performance
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: extract 100 MB and 750,000 row limits Verbatim: "Extracted data
+  sources can contain up to 750,000 rows."; "Extracted data sources can
+  contain up to 100 MB of data."
+
+## S39703
+- title: How blends work
+- publisher: Google Cloud, Data Studio
+- url: https://docs.cloud.google.com/looker/docs/studio/how-blends-work-in-looker-studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five sources and five tables per blend Verbatim: "You can blend up
+  to five distinct data sources."; "You can include up to five tables in a
+  blend."
+
+## S39704
+- title: Manage data freshness
+- publisher: Google Cloud, Data Studio
+- url: https://docs.cloud.google.com/looker/docs/studio/manage-data-freshness
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 12-hour fixed refresh for Search Console, YouTube Analytics;
+  BigQuery 1 to 50 minutes Verbatim: "refresh every 12 hours. That rate
+  can't be changed."; "BigQuery Minutes: Every 1 to 50 minutes Hours: Every
+  1 to 12 hours"

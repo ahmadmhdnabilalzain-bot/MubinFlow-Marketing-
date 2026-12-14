@@ -131,7 +131,17 @@ Task words to file:
 - "last month was", "the board quoted", "restate": [challenge
   framework](frameworks/stakeholder-challenge.md).
 - "how many charts", "refresh rate", "Analytics Advisor", "split
-  campaign rows", "case": [tool limits](frameworks/reporting-tool-limits.md).
+  campaign rows", "case", "same campaign twice", "Facebook and
+  facebook": [tool limits](frameworks/reporting-tool-limits.md),
+  "Campaign case check" (run every week and month, a finding).
+- "total users", "add up the users", "weekly users from daily",
+  "users by channel add up to more": [tool
+  limits](frameworks/reporting-tool-limits.md), "Users are not
+  additive".
+- "import failed", "imported events", "unassigned imported",
+  "cards per dashboard", "AI Mode report date": [tool
+  limits](frameworks/reporting-tool-limits.md), "Facts held in the
+  shared packs", which names the measurement and google-data files.
 - "monthly report": [monthly report](playbooks/monthly-client-report.md)
   and the [client report template](templates/client-report.md).
 - "we do not have access", "they insist on the number":
@@ -160,7 +170,8 @@ Frameworks (domain knowledge):
 - [Analytics data model](frameworks/analytics-data-model.md): read for GA4.
 - [Dashboard tool](frameworks/dashboard-tool.md): read for Looker Studio.
 - [Tool limits](frameworks/reporting-tool-limits.md): read for report
-  limits, AI feature dates, the campaign case check.
+  limits, AI feature dates, the campaign case check, the
+  users-are-not-additive check.
 - [Spreadsheets](frameworks/spreadsheet-methods.md): read for Sheets.
 - [Platform vs analytics](frameworks/platform-vs-analytics.md): read if differ.
 - [Consent and privacy](frameworks/consent-and-privacy.md): read on a drop.
