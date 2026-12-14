@@ -27,8 +27,8 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. Excluding VAT.
   (one generation a piece)
 - RunPod GPU time: none in this mix
 
-Total: USD 119.78. In AED: 439.88.
-Times five: AED 2,199.40. Selling price, rounded up to AED 10:
+Total: USD 119.78. In AED: 439.89.
+Times five: AED 2,199.45. Selling price, rounded up to AED 10:
 **AED 2,200** a month, excluding VAT.
 
 ## How the price moves
