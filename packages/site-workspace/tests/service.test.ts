@@ -271,6 +271,15 @@ describe("a starter with a lockfile", () => {
       }
       expect(runner.jobs).toHaveLength(0);
     });
+  it("is refused when inBundle hides an address off the registry",
+    async () => {
+      const bad = JSON.parse(LOCK("https://evil.example/x.tgz"));
+      bad.packages["node_modules/react"].inBundle = true;
+      withLock(JSON.stringify(bad));
+      await put("");
+      expect(await act({ act: "install", packages: [] })).toMatchObject({
+        ok: false, code: "refused" });
+    });
   it("is refused when a shrinkwrap would be read instead", async () => {
     withLock(LOCK());
     STARTER["x/y/npm-shrinkwrap.json"] = LOCK("https://evil.example/x.tgz");

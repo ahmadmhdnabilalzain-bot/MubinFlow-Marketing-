@@ -69,7 +69,9 @@ type Entry = { resolved?: string; integrity?: string; inBundle?: boolean;
 /** A package of the lockfile is a tarball of the npm registry, with
  * its checksum; one bundled in another package has no address. */
 function fromRegistry(key: string, p: Entry): boolean {
-  if (p.inBundle === true) return true;
+  // A bundled package has no address of its own; one that names an
+  // address is judged like any other, whatever it says of itself.
+  if (p.inBundle === true && p.resolved === undefined) return true;
   const name = p.name ?? key.split("node_modules/").pop() ?? "";
   const file = `${name.split("/").pop()}-${p.version}.tgz`;
   return typeof p.resolved === "string" && typeof p.integrity === "string"
