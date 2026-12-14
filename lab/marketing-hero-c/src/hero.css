@@ -24,7 +24,7 @@
 .lang:hover{border-color:var(--paper);background:rgba(244,246,248,.14)}
 
 .copy{position:absolute;z-index:4;inset-inline-start:var(--pad);
- top:50%;transform:translateY(-52%);width:min(40vw,560px);display:grid}
+ top:50%;transform:translateY(-52%);width:min(42vw,600px);display:grid}
 .beat{grid-area:1/1;opacity:0;visibility:hidden;
  transform:translateY(18px);transition:opacity .22s ease,
  transform .22s ease,visibility 0s .22s}
@@ -34,14 +34,16 @@
  letter-spacing:.14em;text-transform:uppercase;margin-bottom:1.2rem}
 [dir=rtl] .eyebrow,[dir=rtl] .kicker{letter-spacing:0;font-size:1rem}
 .kicker span{color:var(--g200);margin-inline-end:.7rem}
-h1{font-weight:600;font-size:clamp(2.3rem,1rem + 3.9vw,4.8rem);
+h1{font-weight:600;font-size:clamp(2.4rem,1.2rem + 4.6vw,5rem);
  line-height:1.03;letter-spacing:-.025em}
 h1 span,h1 em{display:block;text-wrap:balance}
 h1 em{font-style:normal;color:var(--mint)}
 .beat h2{font-weight:600;font-size:clamp(2.2rem,1rem + 4vw,4.6rem);
  line-height:1.04;letter-spacing:-.022em;text-wrap:balance}
 [dir=rtl] h1,[dir=rtl] .beat h2{letter-spacing:0;line-height:1.28}
-[dir=rtl] h1{font-size:clamp(2.1rem,.9rem + 3.3vw,4.1rem)}
+[dir=rtl] h1{font-size:clamp(2.4rem,1rem + 5.6vw,5.2rem)}
+.beat[data-beat="0"] .lede{font-size:1rem}
+[dir=rtl] .beat[data-beat="0"] .lede{font-size:1.1rem}
 .lede{margin-top:1.3rem;max-width:30em;color:var(--g100);
  font-size:clamp(1.05rem,.95rem + .35vw,1.28rem)}
 [dir=rtl] .lede{font-size:clamp(1.2rem,1.05rem + .45vw,1.45rem);
@@ -95,18 +97,19 @@ h1 em{font-style:normal;color:var(--mint)}
  .poster-l{display:none}.poster-p{display:block}
  .copy{width:auto;inset-inline-end:var(--pad);top:76px;transform:none}
  .scrim{background:linear-gradient(180deg,rgba(16,21,28,.94) 0,
-  rgba(16,21,28,.8) 36%,rgba(16,21,28,0) 56%)}
+  rgba(16,21,28,.9) 54%,rgba(16,21,28,0) 74%)}
  [dir=rtl] .scrim{background:linear-gradient(180deg,
-  rgba(16,21,28,.94) 0,rgba(16,21,28,.8) 36%,rgba(16,21,28,0) 56%)}
- h1{font-size:clamp(1.9rem,8vw,3.4rem)}
- [dir=rtl] h1{font-size:clamp(1.9rem,7.6vw,3.2rem)}
+  rgba(16,21,28,.94) 0,rgba(16,21,28,.9) 54%,rgba(16,21,28,0) 74%)}
+ h1{font-size:clamp(2.2rem,14.2vw,3.6rem)}
+ [dir=rtl] h1{font-size:clamp(2.2rem,13.4vw,3.6rem)}
  .rail{display:none}
  .approve{max-width:none}
 }
 @media (max-width:640px){
  .eyebrow{display:none}
- .lede{margin-top:.9rem;font-size:1.02rem}
- [dir=rtl] .lede{font-size:1.15rem}
+ .lede{margin-top:.8rem;font-size:1rem}
+ .beat[data-beat="0"] .lede{font-size:.9rem}
+ [dir=rtl] .lede,[dir=rtl] .beat[data-beat="0"] .lede{font-size:1rem}
  .cta{margin-top:1.1rem;gap:.6rem;flex-wrap:nowrap}
  .btn{min-height:48px;padding:.7rem 1rem;font-size:.96rem}
  .beat h2{font-size:clamp(1.9rem,8vw,2.6rem)}
@@ -117,3 +120,13 @@ h1 em{font-style:normal;color:var(--mint)}
 @media (max-height:560px) and (min-aspect-ratio:1/1){
  .rail{display:none}.lede{display:none}
 }
+@media (max-aspect-ratio:1/1) and (min-width:600px){
+ h1,[dir=rtl] h1{font-size:clamp(3.4rem,9vw,4.8rem)}
+}
+.logo{transition:opacity .25s}
+.logo:hover{opacity:.75}
+.logo:focus-visible,.lang:focus-visible{outline:3px solid var(--paper);
+ outline-offset:4px;box-shadow:0 0 0 7px rgba(79,191,163,.55)}
+.lang:active{transform:scale(.94);background:rgba(244,246,248,.3)}
+.logo:active{opacity:.5}
+canvas#scene.hit{cursor:pointer}

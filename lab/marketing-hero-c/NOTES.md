@@ -183,3 +183,33 @@ longer refracts them (a deliberate trade for crispness); the example
 cards are HTML, so on phones they are small at 320 px; the tours were
 recorded before the final poster tweak and run slow on software GL;
 frames were sampled by scroll position, not by video time.
+
+## Round four (cold review: FIX, 6/10)
+
+- Poster rebuilt: two drawings (landscape, portrait), each already
+  mirrored for Arabic, with real cards (words, not grey boxes) drawn
+  with a lit side, shade side, rim line and soft contact shadow. No CSS
+  rotation or flip, so no word is ever turned. Reduced motion shows
+  only the hero over the poster; the story is a separate plain block
+  below. Stills: `shots/poster-{en,ar}-{1440,375}.jpg`.
+- Phone first paint shows the real cards (poster), and the live scene
+  fades in over it. Example samples are a clean 2 + 1 grid on phones
+  and a spaced row on desktop: opaque, no overlap.
+- In-scene cards get a lit/shade gradient, rim line and a soft shadow
+  plane. One material language: lit satin panels with a white rim,
+  matching the frosted capsule rim.
+- Type scale (bar item 4: headline at least 4x body). Desktop: h1 is
+  66 to 80 px against a 16 px (EN) or 17.6 px (AR) lede, 4.1x to 5x
+  at 1024 and up. Phone: h1 is 53 px (EN) at 375 against 14.4 px, 3.7x;
+  Arabic phone is about 3.2x. Not fully met on phones: 4x would need
+  a 56 px headline or a 13 px body.
+- States: hover, focus-visible and pressed for buttons, language
+  switch, logo link, example cards (hover and pressed; they are not
+  focusable). `shots/states-controls-en-1440.png`.
+- The gate is a control: click it on the Decide beat to approve;
+  click it elsewhere to jump to Decide. It still plays on scroll.
+  `shots/gate-before-click.jpg`, `shots/gate-after-click.jpg`.
+- Timing: `shots/timing-poster.png`. Lighthouse phone profile (2 runs
+  each): EN FCP 1057/1203 ms, LCP 1281/1503 ms, CLS 0, TBT 9/0 ms. AR
+  FCP 1211/1206 ms, LCP 1882/1879 ms, CLS 0, TBT 28/12 ms. The LCP
+  element is now the headline text.

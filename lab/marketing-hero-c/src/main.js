@@ -54,16 +54,33 @@ function cardLabels() {
   }
 }
 
+function approve() {
+  const box = document.getElementById('approve');
+  if (!box || state.approved) return;
+  state.approved = true; state.flare = 1; state.snap = 1;
+  state.pulse = 1; box.classList.add('is-done');
+  box.querySelector('.ap-done').hidden = false;
+}
+
 function wireApprove() {
   const box = document.getElementById('approve');
   if (!box) return;
-  const done = box.querySelector('.ap-done');
-  document.getElementById('btn-approve').addEventListener('click', () => {
-    state.approved = true; state.flare = 1; state.snap = 1;
-    state.pulse = 1; box.classList.add('is-done'); done.hidden = false;
-  });
+  document.getElementById('btn-approve').addEventListener('click', approve);
   document.getElementById('btn-revise').addEventListener('click', () => {
     state.kick = 1; state.pulse = 0.6;
+  });
+  // The gate itself is a control: click it to approve (Decide beat),
+  // or to jump to the Decide beat from anywhere else.
+  canvas.addEventListener('click', (e) => {
+    const r = canvas.getBoundingClientRect();
+    const g = root.dir === 'rtl' ? 0.34 : 0.66;
+    const near = r.width < r.height
+      || Math.abs((e.clientX - r.left) / r.width - g) < 0.1;
+    if (!near || !state.live) return;
+    if (state.beat === 4) { approve(); return; }
+    const st = document.querySelector('.stage');
+    const top = st.offsetTop + (st.offsetHeight - innerHeight) * 0.7;
+    scrollTo({ top, behavior: 'smooth' });
   });
 }
 wireApprove();
@@ -91,6 +108,7 @@ else addEventListener('load', go, { once: true });
 if (!rm) frame.addEventListener('pointermove', onPointer, { passive: true });
 frame.addEventListener('pointerleave', () => { state.ptr.on = false; });
 canvas.addEventListener('pointerdown', () => { state.pulse = 1; });
+setInterval(() => canvas.classList.toggle('hit', state.live), 500);
 document.querySelectorAll('.btn-primary').forEach((b) => {
   b.addEventListener('pointerenter', () => { state.pulse = 0.85; });
 });

@@ -46,3 +46,6 @@
  .plist li{grid-template-columns:1fr auto;gap:.2rem 1rem}
  .plist i{grid-column:1/-1;min-width:0}
 }
+.plist li{transition:background .25s}
+.plist li:hover{background:rgba(11,107,87,.08)}
+.plist li:active{background:rgba(11,107,87,.16)}

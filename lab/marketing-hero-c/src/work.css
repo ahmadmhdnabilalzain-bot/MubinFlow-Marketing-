@@ -30,7 +30,7 @@
  transition:opacity .7s var(--ease) calc(.25s + var(--n) * .12s),
  transform .9s var(--ease) calc(.25s + var(--n) * .12s)}
 .wk-post{--n:0}.wk-ad{--n:1;--dy:-5svh}.wk-logo{--n:2;--dy:4svh}
-.wk-tag{position:absolute;top:4cqw;inset-inline-end:4cqw;
+.wk-tag{z-index:3;position:absolute;top:4cqw;inset-inline-end:4cqw;
  font:600 max(10px,3.4cqw)/1 var(--mono);letter-spacing:.08em;
  text-transform:uppercase;padding:.45em .9em;border-radius:99px;
  background:var(--ink);color:var(--mint);

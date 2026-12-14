@@ -20,6 +20,28 @@ function tick(mat) {
   mat.map = new CanvasTexture(c); mat.map.colorSpace = SRGBColorSpace;
 }
 
+// Lit side top-left, shade side bottom-right, and a thin rim line.
+function lit(x, rtl) {
+  x.globalCompositeOperation = 'source-atop';
+  const g = x.createLinearGradient(rtl ? W : 0, 0, rtl ? 0 : W, H);
+  g.addColorStop(0, 'rgba(255,255,255,.3)');
+  g.addColorStop(0.45, 'rgba(255,255,255,0)');
+  g.addColorStop(1, 'rgba(0,0,0,.3)');
+  x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.globalCompositeOperation = 'source-over';
+  x.strokeStyle = 'rgba(255,255,255,.6)'; x.lineWidth = 3;
+  x.beginPath(); x.roundRect(1.5, 1.5, W - 3, H - 3, 33); x.stroke();
+}
+
+function shadowTex() {
+  const c = document.createElement('canvas'); c.width = c.height = 128;
+  const x = c.getContext('2d');
+  const g = x.createRadialGradient(64, 64, 8, 64, 64, 62);
+  g.addColorStop(0, 'rgba(0,0,0,.75)'); g.addColorStop(1, 'rgba(0,0,0,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 128, 128);
+  return new CanvasTexture(c);
+}
+
 export function makeCards(labels, rtl) {
   const group = new Group();
   const cards = ART.map((fn, i) => {
@@ -27,17 +49,22 @@ export function makeCards(labels, rtl) {
     c.width = W * 2; c.height = H * 2;
     const x = c.getContext('2d'); x.scale(2, 2);
     fn(x, LABELS[i].map((k) => labels[k]), rtl);
+    lit(x, rtl);
     const map = new CanvasTexture(c); map.colorSpace = SRGBColorSpace;
     map.anisotropy = 4;
     const m = new MeshBasicMaterial({ map, transparent: true,
       depthWrite: false, depthTest: false });
     const mesh = new Mesh(new PlaneGeometry(0.46, 0.575), m);
+    const sm = new MeshBasicMaterial({ map: shadowTex(), transparent: true,
+      depthWrite: false, depthTest: false });
+    const shadow = new Mesh(new PlaneGeometry(0.66, 0.78), sm);
+    shadow.position.set(0.02, -0.055, -0.004); mesh.add(shadow);
     const bm = new MeshBasicMaterial({ transparent: true,
       depthWrite: false, depthTest: false }); tick(bm);
     const badge = new Mesh(new CircleGeometry(0.06, 24), bm);
     badge.position.set(0.19, 0.25, 0.01); mesh.add(badge);
     group.add(mesh);
-    return { mesh, badge, m, a: 0, i };
+    return { mesh, badge, m, a: 0, i, sm };
   });
   return { group, cards, vis: 1 };
 }
@@ -89,6 +116,7 @@ export function stepCards(set, o) {
     k.badge.scale.setScalar(k.i === 0 && !state.approved ? 0.001
       : Math.max(0.001, w));
     k.badge.material.opacity = k.m.opacity;
+    k.sm.opacity = k.m.opacity * 0.85;
     k.mesh.visible = k.m.opacity > 0.01;
   });
 }
