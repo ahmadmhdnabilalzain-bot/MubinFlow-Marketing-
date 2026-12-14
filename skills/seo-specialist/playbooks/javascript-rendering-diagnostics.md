@@ -63,7 +63,9 @@ fails more often than the same page in the HTML. [S6][S47]
      fingerprinted file names.
    - Lazy-loaded text that waits for a scroll or click event: load it
      when it enters the viewport (IntersectionObserver), not on a user
-     action [unverified: Google's lazy-loading page was not read].
+     action; Google asks that lazy-loading load all relevant content
+     whenever it is visible in the viewport, by IntersectionObserver or a
+     library that loads on viewport entry [S17051].
    - Links built with `onclick` or buttons: not crawlable.
 6. Measure the cost in the data: indexed share of the template in the
    page indexing report; "Discovered, currently not indexed" and

@@ -1,18 +1,18 @@
 # Shopping and local answers
 
-Verified: 2026-12-06. Feeds and profiles are the structured route into
+Verified: 2026-12-14. Feeds and profiles are the structured route into
 AI shopping and place answers.
 
 ## Google
 
 - Generative responses can include product listings and local business
   information; Merchant Center feeds and Business Profiles help
-  products and services appear [S3].
+  products and services appear [S12201].
 - Business Agent, a chat experience on Google Search for brands, is
-  named by Google as another merchant experience [S3].
+  named by Google as another merchant experience [S12201].
 - Universal Commerce Protocol (UCP) lets agents buy on AI Mode and
   Gemini. The help page lists the eligible countries and does not list
-  the UAE, so UAE merchants cannot use it today [S8903][S34]; check the
+  the UAE, so UAE merchants cannot use it today [S8903][S17012]; check the
   page again before saying so to a client.
 - Keep product title, price, availability, GTIN and images identical in
   feed and page; mismatches are a common disapproval cause
@@ -22,18 +22,21 @@ AI shopping and place answers.
 
 - Claim the business in Business Hub; verify identity to upload
   products; choose countries and currencies; keep `item_id` stable;
-  deliver by upload, hosted URL or SFTP [S7][S31].
-- Feeds supply catalogue data; the live site still confirms the offer
-  when a customer acts [S7].
+  deliver full snapshots by manual upload, hosted HTTPS URL or SFTP
+  [S17014]. Business Hub lets a business update key details; retailers can also
+  upload product feeds with pricing and availability [S17048].
+- Feeds supply catalogue data for discovery; browser use is a separate
+  capability that visits the site for the customer, and the feed does
+  not update a cart [S17014]. The live site still confirms the offer.
 - Check which countries the programme accepts before promising a UAE
-  retailer anything [S7].
+  retailer anything [S17014].
 
 ## Local businesses
 
-- Google Business Profile is the named local route [S3]. Complete
+- Google Business Profile is the named local route [S12201]. Complete
   categories, services, hours, photos, Arabic name, reply to reviews.
 - Test local questions in both languages from a Dubai or Abu Dhabi IP:
-  ChatGPT uses approximate IP location [S40].
+  ChatGPT uses approximate IP location [S17047].
 - Also claim Apple Business Connect and Bing Places for Business, the
   maps and local profiles behind Apple and Microsoft answers
   [judgment]; confirm each programme's UAE availability on its page.
@@ -51,21 +54,22 @@ AI shopping and place answers.
 
 ## Feed rules that decide approval (Merchant Center, read today)
 
-- The UAE and AED are listed in Google's supported countries and
-  currencies table [S12206]. The Universal Commerce Protocol list is
-  separate and did not show the UAE [S34]; do not mix them.
+- The UAE and AED are listed in Google's supported countries and currencies
+  table (read 2026-12-14) [S12206]. The Universal Commerce Protocol list is
+  separate and did not show the UAE [S17012]; do not mix them.
 - `id`: required, 50 characters at most, one per product, the SKU where
   possible, never changed on update, the same across languages
   [S12205].
-- `title`: 150 characters at most; `description`: 5,000 at most
-  [S12205].
+- `title`: 150 characters at most, no promotional text such as "free
+  shipping"; `description`: 5,000 at most [S12205].
 - `price`: number plus ISO 4217 code (`199.00 AED`); it must match the
   page, structured data and checkout. Outside the US and Canada the
   price includes VAT; price 0 is not allowed except narrow cases;
   every customer must be able to buy at it without joining a scheme
   [S12205].
 - `availability`: `in_stock`, `out_of_stock`, `preorder`, `backorder`;
-  preorder and backorder need `availability_date`; an out-of-stock
+  preorder and backorder need `availability_date` (preorder: up to one
+  year ahead); an out-of-stock
   item still shows its price on the page [S12205].
 - `gtin`: strongly recommended where one exists; 8 to 14 digits; never
   invent one [S12205].
@@ -85,7 +89,7 @@ AI shopping and place answers.
   completeness and reviews; skip Merchant Center. Why not a feed:
   nothing to list.
 - Brief: UAE retailer asking for "buy in ChatGPT". Say the programme
-  list on the day governs [S7]; do the feed work that serves Google
+  list on the day governs [S17014]; do the feed work that serves Google
   and ChatGPT alike; promise no date.
 - Brief: marketplace seller (Amazon.ae, Noon). The marketplace
   listing is the feed; own-site work serves branded demand. Why not

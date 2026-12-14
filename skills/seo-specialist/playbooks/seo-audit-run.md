@@ -4,6 +4,8 @@ Trigger: new client, a quarterly health check, a traffic drop that is
 not yet diagnosed ([traffic drop](traffic-drop-diagnosis.md)), or before
 a migration. Output: `seo-audit` ([template](../templates/seo-audit.md)).
 
+Verified: 2026-12-14.
+
 Inputs: `client-brief` (goals, markets, languages, conversion events the
 client tracks), `access-checklist`, `measurement-plan`,
 read access to Search Console and analytics, a full-site crawl, server
@@ -98,7 +100,7 @@ Small site (under 500 URLs): 1 to 2 days. Mid-size (up to 20,000): 3 to
 
 ## Settings read 2026-12-14
 
-- Page indexing report: examples capped at 1,000 per reason; Source
+- Page indexing report: examples capped at 1,000 URLs; Source
   column tells what is yours to fix; "Crawled - currently not indexed" is
   not by itself a fault [S14000].
 - Redirects: 301 or 308 strong, 302 or 307 weak; 10 hops followed

@@ -165,15 +165,6 @@ S reputable secondary, X practitioner or vendor.
 - tier: P
 - supports: CCBot token; opt-out; reverse DNS verification
 
-## S19
-- title: The /llms.txt file, v2.1
-- publisher: llmstxt.org (Jeremy Howard)
-- url: https://llmstxt.org/
-- published: 2024-09-03
-- retrieved: 2026-12-06
-- tier: P
-- supports: llms.txt is a proposal; format; markdown alternates
-
 ## S20
 - title: We Analyzed 137K Sites: 97% of llms.txt Files Never Get Read
 - publisher: Ahrefs blog
@@ -182,15 +173,6 @@ S reputable secondary, X practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: X
 - supports: llms.txt request study; seller of SEO software; 137,210 domains
-
-## S21
-- title: A Content Analysis of llms.txt Files from the July 2026 Crawl Archive
-- publisher: Common Crawl blog
-- url: https://commoncrawl.org/blog/a-content-analysis-of-llms-txt-files-from-the-july-2026-crawl-archive
-- published: 2026-07
-- retrieved: 2026-12-06
-- tier: S
-- supports: 584,107 llms.txt files; no crawler obliged to read; injections seen
 
 ## S22
 - title: Giving users choice with Cloudflare's new Content Signals Policy
@@ -281,33 +263,6 @@ S reputable secondary, X practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Business Hub claim; Business Agent; feeds
-
-## S32
-- title: Model Context Protocol specification
-- publisher: modelcontextprotocol.io
-- url: https://modelcontextprotocol.io/specification/latest
-- published: 2026-07-28
-- retrieved: 2026-12-06
-- tier: P
-- supports: MCP definition; latest revision identifier
-
-## S33
-- title: About the Universal Commerce Protocol (UCP) and UCP-powered checkout
-- publisher: Merchant Center Help
-- url: https://support.google.com/merchants/answer/16837055
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: UCP scope; US, Canada, Australia eligibility; select merchants
-
-## S34
-- title: Getting started with Universal Commerce Protocol on Google
-- publisher: Google for Developers
-- url: https://developers.google.com/merchant/ucp
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: UCP on AI Mode and Gemini; merchant of record
 
 ## S35
 - title: Build agent-friendly websites
@@ -737,3 +692,282 @@ S reputable secondary, X practitioner or vendor.
 - supports: total citations, average cited pages per day, grounding
   queries sample, page-level citation counts, visibility trend; counts
   citations not ranking; IndexNow keeps content fresh
+
+## S17000
+- title: Default channel group
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9756891
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AI Assistant channel (ChatGPT, Gemini, Deepseek, Copilot, Grok)
+  excludes AI Overviews and AI Mode; Organic Search includes them;
+  medium ai-assistant set by referrer list
+
+## S17001
+- title: OpenAI Drops UTM Parameters From ChatGPT Results
+- publisher: Search Engine Roundtable
+- url: https://www.seroundtable.com/utm-parameters-missing-chatgpt-42299.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: UTM tagging added June, dropped October, restored 15 October as a
+  bug per a LinkedIn post; visits fell into direct meanwhile
+
+## S17002
+- title: Google users are less likely to click links when an AI summary appears
+- publisher: Pew Research Center
+- url: https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: clicks on a result in 8% of visits with an AI summary against 15%
+  without; Wikipedia, YouTube, Reddit 15% of summary sources
+
+## S17003
+- title: Have it both ways: stay discoverable while disallowing AI training
+- publisher: Cloudflare blog
+- url: https://blog.cloudflare.com/accountable-mixed-use-ai-crawlers/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: vendor data: AI-search-referred consumers convert at three to over
+  five times traditional search; over 40% more likely to end
+  search after a summary
+
+## S17004
+- title: Attribution and factuality in Search generative AI features
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: only indexed, snippet-eligible pages can be linked; site must be
+  included in generative AI features; important information in
+  text; do not change a date without substantial change; Removals
+  last about 6 months; nosnippet and max-snippet limit AI use
+
+## S17005
+- title: GEO: Generative Engine Optimization
+- publisher: arXiv
+- url: https://arxiv.org/html/2311.09735v3
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: GEO-bench; visibility gains up to 40%; Cite Sources +115.1% for
+  fifth-ranked sites; academic 2023-24
+
+## S17006
+- title: Build agent-friendly websites
+- publisher: web.dev
+- url: https://web.dev/articles/ai-agent-site-ux
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: agents act on a site for a user; hover states, shifting layouts
+  and fluid motion break agent journeys
+
+## S17007
+- title: A content analysis of llms.txt files from the July 2026 crawl archive
+- publisher: Common Crawl
+- url: https://commoncrawl.org/blog/a-content-analysis-of-llms-txt-files-from-the-july-2026-crawl-archive
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 584,107 llms.txt files read; 3,793 mild steering, 102 promotional,
+  10 prompt injections
+
+## S17008
+- title: AI Overview brand correlation study
+- publisher: Ahrefs blog
+- url: https://ahrefs.com/blog/ai-overview-brand-correlation/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 75,000 brands; brand web mentions 0.664, anchors 0.527, branded
+  search volume 0.392, backlinks 0.218; vendor study, correlation
+  only
+
+## S17009
+- title: Help ensure cloud browser access to your site
+- publisher: OpenAI developers
+- url: https://developers.openai.com/commerce/agent-access
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cloud browser acts for a user; Web Bot Auth signatures verified by
+  Akamai, Cloudflare, HUMAN, Vercel; allowlist leaves other bots
+  unchanged; human review before consequential action; independent
+  of feeds and plugins
+
+## S17010
+- title: Google user-triggered fetchers
+- publisher: Google crawling infrastructure
+- url: https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Google-Agent traffic can be allowed; IP range JSON files; user
+  agent strings can be spoofed, verify requests
+
+## S17011
+- title: Model Context Protocol specification
+- publisher: modelcontextprotocol.io
+- url: https://modelcontextprotocol.io/specification/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: latest specification revision dated 2026-07-28
+
+## S17012
+- title: About the Universal Commerce Protocol (UCP) and UCP-powered checkout
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/16837055
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: phased early access by interest form;
+  native_commerce(checkout_eligibility) attribute shows Buy
+  button; merchant of record kept; Google Wallet FPAN cards; terms
+  list US, Canada, Australia, UK
+
+## S17013
+- title: Commerce overview
+- publisher: OpenAI developers
+- url: https://developers.openai.com/commerce/guides/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paths: feeds, cloud browser, accept ChatGPT Wallet payments, build
+  a plugin, Sign in with ChatGPT, claim business in Business Hub
+
+## S17014
+- title: Submit product feeds
+- publisher: OpenAI developers
+- url: https://developers.openai.com/commerce/guides/submit-product-feeds
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: feed is structured catalogue data; browser use separate; Business
+  Hub: claim, verify identity, choose countries and currencies,
+  stable item_id; delivery by upload, hosted HTTPS URL or SFTP;
+  full snapshots; feed does not update a cart
+
+## S17015
+- title: Intro to how structured data markup works
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: JSON-LD recommended, Microdata and RDFa equally fine; required
+  properties decide rich-result eligibility; rely on Google
+  documentation over schema.org for Google behaviour
+
+## S17016
+- title: The /llms.txt file
+- publisher: llmstxt.org
+- url: https://llmstxt.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: proposal by Jeremy Howard, 3 September 2024; markdown file at site
+  root for agents and documentation tools
+
+## S17017
+- title: We analyzed 137K sites: 97% of llms.txt files never get read
+- publisher: Ahrefs blog
+- url: https://ahrefs.com/blog/llmstxt-study/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 137,210 domains in Ahrefs Web Analytics with May 2026 traffic; 97%
+  of files zero requests; no AI bot requests for absent files;
+  vendor sample, requests not citation effect
+
+## S17018
+- title: Content Signals Policy
+- publisher: Cloudflare blog
+- url: https://blog.cloudflare.com/content-signals-policy/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: signals search, ai-input, ai-train in robots.txt; blank value
+  means preference not expressed there; Cloudflare serves no ai-
+  input signal for managed customers
+
+## S17019
+- title: Control how your content is used for generative AI
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/gen-ai-controls
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: training and grounding defined; Search Console generative AI
+  setting does not affect training; Google-Extended limits
+  training and non-Search grounding, not a ranking signal
+
+## S17020
+- title: About Applebot
+- publisher: Apple Support
+- url: https://support.apple.com/en-us/119829
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Applebot data powers Spotlight, Siri, Safari search and context
+  for AI output; Applebot-Extended opts out of training; Applebot
+  may still crawl
+
+## S17021
+- title: Meta web crawlers
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/sharing/webmasters/web-crawlers
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Meta-WebIndexer improves AI search quality; allowing it helps Meta
+  cite and link content
+
+## S17022
+- title: Enable and use web search
+- publisher: Claude Help Center
+- url: https://support.claude.com/en/articles/10684626-enable-and-use-web-search
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: web search setting; Team and Enterprise plans have an admin
+  setting
+
+## S17047
+- title: ChatGPT search
+- publisher: OpenAI Help Center
+- url: https://help.openai.com/en/articles/9237897-chatgpt-search
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: may partner with other search providers and rewrite the query into
+  targeted queries; approximate location from IP address; allow
+  OAI-SearchBot and OpenAI IP ranges to be eligible; results can
+  be incomplete or wrong
+
+## S17048
+- title: Businesses in ChatGPT: claim your business
+- publisher: OpenAI
+- url: https://openai.com/business/businesses-in-chatgpt/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Business Hub: update key business details; retailers can upload
+  product feeds with pricing and availability
+
+## S17055
+- title: Microsoft Confirms Ads Are In AI Overviews On Bing Search
+- publisher: Search Engine Roundtable
+- url: https://www.seroundtable.com/microsoft-ads-bing-ai-overviews-42578.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 19 November 2026: Microsoft Advertising blog quoted: ads next to
+  Bing AI Overviews via Performance Max and AI Max, no separate
+  set-up, available in all markets except China; Microsoft post
+  itself not opened

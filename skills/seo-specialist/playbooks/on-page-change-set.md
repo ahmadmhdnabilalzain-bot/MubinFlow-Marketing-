@@ -7,6 +7,8 @@ the style guide.
 Output: `seo-change-set` ([template](../templates/seo-change-set.md)).
 Feeds the web-developer and the copywriter.
 
+Verified: 2026-12-14.
+
 ## Steps
 
 1. Select the pages: those with a target cluster and visible upside
@@ -53,7 +55,7 @@ Feeds the web-developer and the copywriter.
   internal links before new links.
 - A page with no impressions after indexing: the problem is intent or
   indexing, not wording; send it to the [audit](seo-audit-run.md).
-- Never keyword-stuff, hide text or add boilerplate city lists. [S26]
+- Never keyword-stuff, hide text or add boilerplate city lists. [S17040]
 
 ## Quality gate
 

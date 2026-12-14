@@ -75,7 +75,7 @@ problem" claim.
    the crawl capacity limit; consistent responses raise it. [S110]
    Check robots.txt fetches: a 429 or 5xx on robots.txt makes Google stop
    crawling for 12 hours and then lean on the last good copy for up to 30
-   days. [S116] Done when each day outside the thresholds is listed.
+   days. [S14009] Done when each day outside the thresholds is listed.
 9. **AI crawlers.** For each verified AI crawler, report requests, the
    template mix and bytes. Sort by purpose: training (GPTBot,
    ClaudeBot), search index (OAI-SearchBot, PerplexityBot), user fetch
@@ -105,6 +105,9 @@ These are working thresholds, not Google's numbers. [judgment]
   linked: `noindex` first, and `Disallow` only after the `noindex` has
   been seen for a stated time and the indexed count has fallen, since
   a blocked URL cannot be fetched and its tag is never read. [S110][S4]
+  Google's own crawl-budget page says not to use `noindex` to save
+  crawling and not to use robots.txt to reallocate budget temporarily;
+  block only what should never be crawled [S110].
   `noindex` does not save crawling: Google still fetches the page to
   see the tag; it removes the page from the index and lets the
   later block land. Blocking does not move freed budget elsewhere

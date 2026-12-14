@@ -57,7 +57,9 @@ above: the page ranks and is indexed first, then the video. [S112]
 - `Clip` markup states exact start and end times and a label; Google
   supports it in every language Search serves. [S112]
 - `SeekToAction` lets Google find the moments itself, but is supported
-  for a short list of languages that does not include Arabic. [S112]
+  only for English, Spanish, Portuguese, Italian, Chinese, French,
+  Japanese, German, Turkish, Korean, Dutch and Russian; Arabic is not
+  on the list. [S112]
   [S113]
 - For YouTube-hosted video, timestamps in the description do the same
   work in all languages. [S112]
@@ -105,7 +107,9 @@ exception.
 - One video, two languages: set the spoken language as default, add the
   other as subtitles, and write the title and description for the
   default language first. Publish the second-language title through
-  YouTube's translation fields [unverified] only after an Arabic
+  YouTube's translation fields (Studio, Subtitles, Add language, then
+  Title and description; translated titles can show in search for
+  viewers of that language [S17050]) only after an Arabic
   editor has written it. [judgment]
 - Worked example (fictional client Daleel Home Care): an English title
   "How to clean a split AC filter at home (5 minutes)" and an Arabic

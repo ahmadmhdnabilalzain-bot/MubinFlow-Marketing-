@@ -1,6 +1,6 @@
 # How AI search works
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read this first. It explains the three stages behind every AI answer,
 so you can diagnose why a company is or is not named.
@@ -9,16 +9,16 @@ so you can diagnose why a company is or is not named.
 
 1. **Retrieval.** The system turns the question into one or more
    searches and fetches pages. ChatGPT search may rewrite the question
-   into targeted queries and send them to search partners [S40].
+   into targeted queries and send them to search partners [S17047].
    Google's generative features run "query fan-out": several related
-   searches at once against the Google index [S3][S5].
+   searches at once against the Google index [S12201][S17004].
 2. **Grounding.** The model reads the retrieved text and writes the
    answer from it, so facts are fresher than its training. Google calls
-   this retrieval-augmented generation, or grounding [S3][S4].
+   this retrieval-augmented generation, or grounding [S12201][S17019].
 3. **Generation and citation.** The model composes the answer and links
    the pages that support it. Google's systems check claims against top
    web results, data feeds and the Knowledge Graph before showing a
-   response [S5].
+   response [S17004].
 
 Of the three, a marketer can influence retrieval eligibility and
 grounding: whether a page can be fetched, indexed and read, and what it
@@ -28,42 +28,48 @@ separate:
 - **Training** shapes what a model "knows" without searching. It is
   slow, opaque and cannot be edited by a client.
 - **Grounding at answer time** is what a marketer can influence. Google
-  states the two are independent [S4].
+  states the two are independent: the Search Console setting for
+  generative AI features governs grounding and display in AI Overviews
+  and AI Mode, and does not affect model training; Google-Extended
+  limits training and non-Search grounding for products such as Gemini,
+  and is not a Search ranking signal [S17019].
 
 ## What this means in practice
 
 - A page cannot be cited if the retrieval step never finds it. For
   Google, a page must be indexed and eligible to show with a snippet
-  [S3][S5]. For ChatGPT search, the site must allow OAI-SearchBot and
-  its published IP ranges [S40].
+  [S12201][S17004]. For ChatGPT search, the site must allow OAI-SearchBot and
+  its published IP ranges [S17047].
 - Fan-out means one user question becomes several searches. Coverage
   of the sub-questions around a topic matters more than one page
-  targeting one phrase [S3]. Google warns that writing a page per
+  targeting one phrase [S12201]. Google warns that writing a page per
   variation to manipulate answers breaks its scaled content abuse
-  policy [S3].
+  policy [S12201].
 - Citation is selective. Google says supporting links balance relevance
   and quality signals from Search ranking with a diverse set of sources
-  [S5]. No product publishes a ranking formula for citations.
+  [S17004]. No product publishes a ranking formula for citations.
 - Answers differ by product, by day and by user location. ChatGPT
-  search uses approximate location from the IP address [S40]. Treat one
+  search uses approximate location from the IP address [S17047]. Treat one
   test as one sample, never as a result [judgment].
 
 ## How it differs by product
 
 - **Search-engine AI** (Google AI Overviews and AI Mode, Bing and
   Copilot): built on that engine's own index and ranking systems
-  [S3][S28]. Classic SEO eligibility comes first.
+  [S12201][S14062]. Classic SEO eligibility comes first.
 - **Chat assistants with search** (ChatGPT, Claude): decide per
   question whether to search; ChatGPT may use partner search providers
-  [S40]; Claude searches when it helps, with a workspace
-  setting on Team and Enterprise plans [S41].
+  [S17047]; Claude searches when it helps, with a workspace
+  setting on Team and Enterprise plans [S17022].
 - **Answer engines** (Perplexity): run their own crawler, PerplexityBot,
-  to surface and link sites [S14].
-- **Phone and browser assistants** (Apple Siri and Safari, Meta AI):
-  Apple uses Applebot-crawled data to add context and cite sources
-  [S15]; Meta runs Meta-WebIndexer to improve AI search quality [S16].
+  to surface and link sites [S14052].
+- **Phone and browser assistants** (Apple Siri and Safari, Meta AI): Applebot
+  data powers Spotlight, Siri and Safari search and gives AI models extra
+  context; disallowing Applebot-Extended opts out of training only, and Applebot
+  may still crawl [S17020]; Meta runs Meta-WebIndexer to improve AI search
+  quality [S17021].
 - **Agents** act for a user: they read pages, click and fill forms
-  [S6][S35]. See [agent readiness](ai-agent-readiness.md).
+  [S17009][S17006]. See [agent readiness](ai-agent-readiness.md).
 
 ## Query fan-out, with an example
 
@@ -82,7 +88,7 @@ sub-question your pages must answer in plain text.
   snippet eligibility first, then Search Console generative AI
   setting, then content [S12201]. Why not llms.txt: Google ignores it.
 - Brief: "why does ChatGPT not name us". Check `OAI-SearchBot` access
-  and CDN rules first; ChatGPT search uses partner search [S40]. Why
+  and CDN rules first; ChatGPT search uses partner search [S17047]. Why
   not content rewrite: a blocked bot cannot read a better page.
 - Brief: "why is the answer wrong about us". Training cannot be edited;
   fix the live sources the answer cites (wrong-facts playbook).
@@ -94,13 +100,13 @@ sub-question your pages must answer in plain text.
 1. Can the bot fetch the page? Check robots.txt, firewall and CDN
    rules, and login or script walls ([crawlers](crawlers-and-access.md)).
 2. Is the page indexed and eligible for a snippet in the engine behind
-   the product? [S3]
+   the product? [S12201]
 3. Is the answer on the page in plain text, not in an image or a script
-   that never renders? [S35]
+   that never renders? [S17006]
 4. Is the brand's fact consistent on other sites the engine reads?
    ([entity signals](entity-and-brand-signals.md))
 5. Only then look at content wording.
 
 What cannot be controlled: which sources a model picks, whether an
 answer appears at all (Google withholds AI responses on sensitive or
-low-consensus topics [S5]), and the order of citations.
+low-consensus topics [S17004]), and the order of citations.

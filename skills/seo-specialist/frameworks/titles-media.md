@@ -1,6 +1,6 @@
 # Framework: titles, descriptions, images and video
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 Use when: writing the metadata fields of a `seo-change-set`, or
 reviewing snippets and media. Not for: ad copy (see the copywriter).
@@ -9,21 +9,22 @@ reviewing snippets and media. Not for: ad copy (see the copywriter).
 
 - Google states there is no limit on `<title>` length; it truncates to
   fit the device width. Any "60 characters" rule is a heuristic, not a
-  Google limit. [S34]
+  Google limit. [S12209]
 - Working rule: front-load the main phrase and set the limit in
   pixels, not characters: rendered width under about 560 px at a 20 px
   desktop title size (see the next section), which is roughly 50 to 62
   characters in Latin script and 50 to 64 in Arabic, spaces included.
   Check rendered width in a snippet tool [judgment].
 - Every page needs a unique, descriptive title; avoid vague text such as
-  "Home", keyword stuffing and repeated boilerplate. [S34]
+  "Home", keyword stuffing and repeated boilerplate. [S12209]
 - Google can rewrite titles that are empty, boilerplate or inaccurate;
   it builds title links from the title, the main visible heading, other
   headings and more. Align the H1 with the title so the rewrite is
-  unlikely. [S34]
-- Titles use the page's own language and script; a mismatch can trigger
-  a rewrite. [S34]
-- Changes take days to weeks to show. [S34]
+  unlikely. [S12209]
+- Titles use the page's own language and script; a mismatch, such as an
+  English or transliterated title on an Arabic page, can trigger a
+  rewrite. [S12209] Test an Arabic title that carries a Latin brand.
+- Changes take days to weeks to show. [S12209]
 - Formula for commercial pages [judgment]: primary phrase, qualifier
   (place, price cue, proof), brand. Example: "Laser Hair Removal in
   Jumeirah, Dubai | Sahaab Skin Clinic".
@@ -33,7 +34,7 @@ reviewing snippets and media. Not for: ad copy (see the copywriter).
 ## Title width in pixels
 
 Google truncates a title by the width of the space it has, not by
-characters, and publishes no pixel figure. [S34] A working figure for a
+characters, and publishes no pixel figure. [S12209] A working figure for a
 desktop result is about 580 to 600 pixels at the result's title
 size; test it, do not trust it. [judgment] Measure rather than count:
 render the proposed title in a snippet tool or with the font the results
@@ -65,17 +66,18 @@ the bidirectional order can move the brand to the other end.
 
 ## Descriptions and snippets
 
-- No limit on length either; truncation depends on device width.
-  Google uses the description only when it describes the page better
-  than the page content. [S35]
+- Google publishes no character limit for a description; it uses the
+  meta description only when it describes the page better than the
+  page content, and `max-snippet` sets a maximum length [S14070].
+  Truncation by device width is observed, not stated [judgment].
 - Write a unique description for key pages; programmatic descriptions
-  are acceptable on large sites if readable and varied. [S35]
+  are acceptable on large sites if readable and varied. [S14070]
 - Purpose: win the click, not repeat keywords; state the offer and the
   proof, then a reason to click.
 - Controls: `nosnippet`, `max-snippet`, and `data-nosnippet` exist; use
   `data-nosnippet` for content that must not appear in a snippet
   (for example price tables under dispute) rather than blocking the
-  whole page. [S16][S35]
+  whole page. [S14026][S14070]
 
 ## Headings and body
 
@@ -89,9 +91,10 @@ the bidirectional order can move the brand to the other end.
 
 - Use `<img>` or `<picture>` elements with descriptive alt text and
   filenames that name the subject; CSS background images are not
-  indexed [S55].
+  indexed; Google reads `src` of `<img>`, including inside `<picture>`,
+  in BMP, GIF, JPEG, PNG, WebP, SVG and AVIF [S9504].
 - Alt text describes the image for a person who cannot see it, in the
-  page's language; do not stuff keywords [S55].
+  page's language; do not stuff keywords [S9504].
 - Compress and size images; they are the usual cause of poor LCP
   ([Core Web Vitals](core-web-vitals.md)).
 - Original photographs beat stock for trust; for a clinic, the images
@@ -100,10 +103,16 @@ the bidirectional order can move the brand to the other end.
 
 ## Video
 
-- A video earns video results only when it is on a page that is indexed
-  and the video is visible, not behind a user action, with a valid
-  thumbnail [S56]. Use `VideoObject` markup or a video sitemap
-  on pages where the video is the main content [S57][S58].
+- A video earns video results only when its watch page is indexed and
+  performing in Search, the video sits in a `<video>`, `<embed>`,
+  `<iframe>` or `<object>` element, loads without a click or swipe, is
+  not hidden behind other elements, has no URL fragment loading, and
+  has a valid thumbnail at a stable URL. Behind a paywall, add paywall
+  markup. An indexed watch page does not guarantee the video is indexed
+  [S14036]. Use `VideoObject` markup (required `thumbnailUrl`,
+  `uploadDate`) or a video sitemap (description up to 2,048 characters,
+  duration 1 to 28,800 seconds) on pages where the video is the main
+  content [S17023][S17024].
 - A YouTube video is a separate search asset; see
   [other engines](other-engines.md).
 

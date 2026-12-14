@@ -1,0 +1,156 @@
+# Questions D51: SEO sources read 2026-12-14
+
+Answer from the pack alone. Expert items are marked (expert); selection
+items (selection).
+
+### Q23 (expert)
+Which redirect codes does Google treat as strong and weak signals, and
+how many hops does it follow?
+
+Expected: 301 and 308 strong; 302 and 307 weak. Up to 10 hops; the URL
+  Inspection tool follows none.
+
+File: seo-specialist/playbooks/seo-audit-run.md
+
+### Q24 (expert)
+Robots file limits Google enforces?
+
+Expected: 500 KiB, content after is ignored; cached up to about 24 hours.
+
+File: seo-specialist/playbooks/seo-audit-run.md
+
+### Q25 (selection)
+Which title sources and rules go in a change set?
+
+Expected: Distinct, concise title in the page's script, brand at one end;
+  Google may rewrite per query, so a changed title in results does not
+  prove the tag failed.
+
+File: seo-specialist/playbooks/on-page-change-set.md
+
+### Q26 (expert)
+A page returns 200 with an error message. What does Google report?
+
+Expected: A soft 404; fix by status code if gone, by content if a real
+  thin page.
+
+File: seo-specialist/playbooks/read-site-audit.md
+
+### Q27 (expert)
+Search Console API row cap for a big site's page export?
+
+Expected: 50,000 rows per day per search type, so the export is partial;
+  say so in the fix list.
+
+File: seo-specialist/playbooks/read-site-audit.md
+
+### Q28 (selection)
+Core update just ended. When do you attribute a change?
+
+Expected: Wait a full week after it completes, then compare with the week
+  before it began rolling out.
+
+File: seo-specialist/playbooks/monitoring-report.md
+
+### Q29 (expert)
+Which link practices does Google's spam policy name besides paid links?
+
+Expected: Goods or products sent for a link, excessive link exchanges,
+  automated links, a link required by contract terms, advertorials and
+  guest posts with optimised anchors, low-quality directories, widely
+  distributed widget or footer links.
+
+File: seo-specialist/playbooks/link-building.md
+
+### Q30 (expert)
+Small site, domain change: move all at once or in sections?
+
+Expected: Google recommends all at once for small and medium sites; large
+  sites may go in sections or test one section first. Submit Change of
+  Address for every verified variant.
+
+File: seo-specialist/playbooks/site-move-redirects.md
+
+### Q31 (expert)
+Lighthouse performance weights?
+
+Expected: FCP 10, Speed Index 10, LCP 25, TBT 30, CLS 25 per cent; 90 or
+  above is good, 0 to 49 poor.
+
+File: seo-specialist/playbooks/speed-schema-bing-tools.md
+
+### Q32 (expert)
+Bing URL submission quota?
+
+Expected: 10,000 URLs per domain per day, resetting at midnight UTC; Bing
+  recommends IndexNow instead.
+
+File: seo-specialist/playbooks/speed-schema-bing-tools.md
+
+### Q33 (expert)
+What does the Keyword Planner top of page bid range mean?
+
+Expected: About the 20th and 80th percentile of what advertisers paid, from
+  the last 30 days; absent for keywords with little bid history. Competition
+  measures advertisers, not organic difficulty.
+
+File: seo-specialist/playbooks/keyword-competitor-data.md
+
+### Q34 (expert)
+Keyword Planner input limits and what it refuses?
+
+Expected: 80 characters and 10 words per keyword; sensitive categories such
+  as health and finance return nothing.
+
+File: seo-specialist/playbooks/keyword-research.md
+
+### Q35 (expert)
+Business Profile API limits and access?
+
+Expected: Access only after Google approves a request; default 300
+  queries a minute; 10 edits a minute per profile, which cannot be raised.
+
+File: seo-specialist/playbooks/local-seo-multi-location.md
+
+### Q36 (selection)
+Ten branches suspended after a mass edit. What route and evidence?
+
+Expected: Bulk reinstatement for 10 or more locations: spreadsheet of
+  profile IDs plus registration, licence or utility bills; never a
+  duplicate profile.
+
+File: seo-specialist/playbooks/local-seo-multi-location.md
+
+### Q37 (expert)
+Is a virtual office eligible for a Business Profile? Can you pay for a
+better local rank?
+
+Expected: No to both: a rented mailing address where the business does not
+  operate is ineligible; there is no way to request or pay for local rank.
+
+File: seo-specialist/playbooks/local-seo.md
+
+### Q38 (expert)
+How does Google treat robots.txt fetch failures (429 or 5xx)?
+
+Expected: Stops crawling for 12 hours, then uses the last good copy for up
+  to 30 days; after about 30 days of errors the behaviour changes.
+
+File: seo-specialist/playbooks/log-file-analysis.md
+
+### Q39 (expert)
+Should noindex or robots.txt be used to save crawl budget?
+
+Expected: Not noindex: Google still fetches the page. robots.txt only for
+  pages never to be crawled; it does not shift freed budget unless the
+  site hits its capacity limit. Use 404 or 410 for removed pages.
+
+File: seo-specialist/playbooks/log-file-analysis.md
+
+### Q40 (expert)
+How long can OpenAI search settings take to change after a robots.txt
+update?
+
+Expected: About 24 hours.
+
+File: seo-specialist/playbooks/log-file-analysis.md

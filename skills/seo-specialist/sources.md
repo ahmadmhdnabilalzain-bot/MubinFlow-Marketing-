@@ -19,7 +19,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: canonical signals and mistakes
 ## S5
@@ -27,7 +27,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/http-network-errors
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: status code handling, redirect hops, soft 404
 ## S6
@@ -35,7 +35,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: rendering queue, links, JavaScript guidance
 ## S8
@@ -54,20 +54,12 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: pagination guidance, rel next prev unused
-## S10
-- title: Managing faceted navigation URLs
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: faceted navigation guidance
 ## S11
 - title: Tell Google about localized versions of your page
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/specialty/international/localized-versions
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: hreflang rules, codes, x-default
 ## S12
@@ -75,7 +67,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: migration redirects, change of address, redirect duration
 ## S15
@@ -91,7 +83,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: indexing and snippet directives
 ## S17
@@ -99,7 +91,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/7440203
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: indexing statuses
 ## S19
@@ -107,7 +99,7 @@
 - publisher: Google Search Central Blog
 - url: https://developers.google.com/search/blog/2022/10/performance-data-deep-dive
 - published: 2022-10-19
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: row limits, anonymised queries
 ## S22
@@ -115,7 +107,7 @@
 - publisher: Search Console API
 - url: https://developers.google.com/webmaster-tools/limits
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: API quotas
 ## S24
@@ -123,7 +115,7 @@
 - publisher: web.dev (Google Chrome team)
 - url: https://web.dev/articles/vitals
 - published: 2024-10-31
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: Core Web Vitals metrics, good thresholds, 75th percentile
 ## S25
@@ -131,7 +123,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/9205520
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: good and poor thresholds, field data window
 ## S26
@@ -139,7 +131,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/essentials/spam-policies
 - published: 2026-11-23
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: link spam, scaled content, doorways, site reputation policies
 ## S27
@@ -147,7 +139,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
 - published: 2025-12-10
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: rel sponsored, ugc and nofollow
 ## S28
@@ -155,7 +147,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 - published: 2026-10-05
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: E-E-A-T, who how why, word count, freshness
 ## S29
@@ -163,7 +155,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 - published: 2026-12-01
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: AI-generated content guidance
 ## S30
@@ -179,7 +171,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/ranking/ranking-systems-guide
 - published: 2026-12-01
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: active and retired ranking systems
 ## S32
@@ -187,7 +179,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/updates/core-updates
 - published: 2026-12-01
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: core update analysis guidance and recovery
 ## S33
@@ -195,7 +187,7 @@
 - publisher: Google
 - url: https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history
 - published: 2026-12-06
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: core and spam update dates
 ## S34
@@ -230,20 +222,12 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: required product markup
-## S38
-- title: Guidelines for representing your business on Google
-- publisher: Google Business Profile Help
-- url: https://support.google.com/business/answer/3038177
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: profile name, category, service-area rules
 ## S39
 - title: Contributed content policy
 - publisher: Google Business Profile Help
 - url: https://support.google.com/business/answer/2622994
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: review incentive and gating rules
 ## S40
@@ -259,7 +243,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: ccTLD and URL structure for international sites
 ## S42
@@ -283,7 +267,7 @@
 - publisher: Pew Research Center
 - url: https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
 - published: 2025-07-22
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: S
 - supports: click rates with and without AI summaries
 ## S45
@@ -315,7 +299,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/site-move-no-url-changes
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: host and CDN moves, DNS TTL
 ## S49
@@ -331,7 +315,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/7576553
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: default period, metrics, preliminary data
 ## S51
@@ -339,7 +323,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/12919192
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: API row cap per day per type
 ## S52
@@ -347,7 +331,7 @@
 - publisher: Search Console API reference
 - url: https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: inspection covers the indexed version only
 ## S53
@@ -355,49 +339,17 @@
 - publisher: Search Console API reference
 - url: https://developers.google.com/webmaster-tools/v1/searchanalytics/query
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: rowLimit and dataState parameters
-## S54
-- title: Understanding page experience in Google Search results
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/page-experience
-- published: 2026-09-22
-- retrieved: 2026-12-06
-- tier: P
-- supports: no single page experience signal
 ## S55
 - title: Google image SEO best practices
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/appearance/google-images
 - published: 2026-03-02
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: image markup, formats, alt text
-## S56
-- title: Video SEO best practices
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/video
-- published: 2025-12-18
-- retrieved: 2026-12-06
-- tier: P
-- supports: video indexing requirements, watch pages
-## S57
-- title: Video sitemaps and alternatives
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps
-- published: 2026-05-20
-- retrieved: 2026-12-06
-- tier: P
-- supports: video sitemap required tags
-## S58
-- title: Video (VideoObject) structured data
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/video
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: VideoObject required properties
 ## S59
 - title: General structured data guidelines
 - publisher: Google Search Central
@@ -422,14 +374,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: product snippets versus merchant listings
-## S62
-- title: Product snippet structured data
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/product-snippet
-- published: 2026-09-08
-- retrieved: 2026-12-06
-- tier: P
-- supports: product snippet required properties
 ## S63
 - title: Local business structured data
 - publisher: Google Search Central
@@ -446,60 +390,12 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Organization markup properties
-## S65
-- title: Breadcrumb structured data
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: BreadcrumbList required properties
-## S66
-- title: Article structured data
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/article
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Article recommended properties
-## S67
-- title: Interaction to Next Paint (INP)
-- publisher: web.dev
-- url: https://web.dev/articles/inp
-- published: 2025-09-02
-- retrieved: 2026-12-06
-- tier: P
-- supports: INP thresholds
-## S68
-- title: First Input Delay (FID)
-- publisher: web.dev
-- url: https://web.dev/articles/fid
-- published: 2024-10-06
-- retrieved: 2026-12-06
-- tier: P
-- supports: FID retired and replaced by INP
-## S69
-- title: Cumulative Layout Shift (CLS)
-- publisher: web.dev
-- url: https://web.dev/articles/cls
-- published: 2023-04-12
-- retrieved: 2026-12-06
-- tier: P
-- supports: CLS thresholds
-## S70
-- title: Largest Contentful Paint (LCP)
-- publisher: web.dev
-- url: https://web.dev/articles/lcp
-- published: 2025-09-04
-- retrieved: 2026-12-06
-- tier: P
-- supports: LCP good threshold
 ## S71
 - title: Basic setup, Business Profile APIs
 - publisher: Google for Developers
 - url: https://developers.google.com/my-business/content/basic-setup
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: API access by approval
 ## S72
@@ -507,7 +403,7 @@
 - publisher: Google for Developers
 - url: https://developers.google.com/my-business/content/limits
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: API query and edit limits
 ## S73
@@ -555,7 +451,7 @@
 - publisher: OpenAI
 - url: https://developers.openai.com/api/docs/bots
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: OpenAI crawler roles and robots.txt control
 ## S79
@@ -659,7 +555,7 @@
 - publisher: Ahrefs
 - url: https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/
 - published: 2026-02-04
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: S
 - supports: AI Overview click-through change
 ## S92
@@ -675,7 +571,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/7042828
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: how AI Overview and AI Mode clicks are counted
 ## S94
@@ -683,7 +579,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/16308503
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: Insights report contents
 ## S95
@@ -702,28 +598,20 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: free listing eligibility
-## S97
-- title: SEO Starter Guide
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: updating or deleting old content, link advice
 ## S98
 - title: March 2024 core update and new spam policies
 - publisher: Google Search Central Blog
 - url: https://developers.google.com/search/blog/2024/03/core-update-spam-policies
 - published: 2024-03-05
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: helpful content merged into core, three new spam policies
 ## S99
 - title: General Guidelines (Search Quality Evaluator Guidelines)
 - publisher: Google
 - url: https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf
-- published: 2025-09-11
-- retrieved: 2026-12-06
+- published: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: YMYL, E-E-A-T, Needs Met scale
 ## S100
@@ -731,7 +619,7 @@
 - publisher: Search Console API
 - url: https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: API row limits per day
 ## S101
@@ -739,7 +627,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/12917675
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: BigQuery export behaviour
 ## S102
@@ -747,7 +635,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/9049606
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: links report sampling and limits
 ## S103
@@ -755,7 +643,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/9679690
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: crawl stats report scope
 ## S104
@@ -763,7 +651,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/2648487
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: when to use disavow
 ## S105
@@ -803,7 +691,7 @@
 - publisher: Google Analytics Help
 - url: https://support.google.com/analytics/answer/13682862
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: Search Console keeps the last 16 months of data
 ## S110
@@ -811,7 +699,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget
 - published: 2026-07-22
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: crawl budget audience and levers, 404 and 410, 304, noindex
 ## S111
@@ -819,7 +707,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/essentials/spam-policies
 - published: 2026-11-23
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: scaled content abuse, doorway abuse, site reputation abuse, scraping
 ## S112
@@ -827,7 +715,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/appearance/video
 - published: 2025-12-18
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: watch page, thumbnail, file fetch, key moments, removal
 ## S113
@@ -835,7 +723,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/appearance/structured-data/video
 - published: 2026-09-24
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: Clip and SeekToAction language support, VideoObject properties
 ## S114
@@ -843,7 +731,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/googlebot
 - published: 2026-02-03
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: crawl rate, 2 MB fetch limit, mobile crawler majority
 ## S115
@@ -851,7 +739,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot
 - published: 2026-11-23
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: reverse and forward DNS check, published IP range files
 ## S116
@@ -859,7 +747,7 @@
 - publisher: Search Console Help
 - url: https://support.google.com/webmasters/answer/9679690
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: report fields, host status, robots.txt fetch rules, scope limits
 ## S117
@@ -867,7 +755,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: Googlebot variants and other Google crawler tokens
 ## S118
@@ -875,7 +763,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 - published: 2026-12-01
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: generative AI at scale and the scaled content abuse policy
 ## S119
@@ -883,7 +771,7 @@
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/9884579
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: chapter timestamp rules, automatic chapters
 ## S120
@@ -891,7 +779,7 @@
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/2734796
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: caption upload methods, automatic captions in default language
 ## S121
@@ -899,7 +787,7 @@
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/12340300
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: title and thumbnail guidance, first-24-hour click-through reading
 ## S122
@@ -907,7 +795,7 @@
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/12948449
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: description length limit, keyword guidance
 ## S123
@@ -915,7 +803,7 @@
 - publisher: Google
 - url: https://status.search.google.com/summary
 - published: 2026-12-09
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: December 2026 core and spam update entries
 ## S124
@@ -923,7 +811,7 @@
 - publisher: Search Console Help
 - url: https://support.google.com/webmasters/answer/9044175
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: manual action types, fix and reconsideration steps, disavow use
 
@@ -932,7 +820,7 @@
 - publisher: Search Console Help
 - url: https://support.google.com/webmasters/answer/9044101
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: hacked content, malware, review steps, safe inspection
 
@@ -968,7 +856,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: drop shapes and causes, security and manual action checks
 
@@ -977,7 +865,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/essentials/spam-policies
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: hacked content types: code, page, content injection, redirects
 
@@ -1076,7 +964,7 @@
 - publisher: Google Business Profile Help
 - url: https://support.google.com/business/answer/4569145
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: appeals tool, evidence documents, bulk appeal route
 
@@ -1113,7 +1001,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/remove-information
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: Removals tool lasts about 6 months; permanent removal by
   deleting, login or noindex
@@ -1166,7 +1054,7 @@
 - publisher: Google Search Central Blog
 - url: https://developers.google.com/search/blog/2021/07/link-tagging-and-link-spam-update
 - published: 2021-07-26
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: affiliate links qualified with rel sponsored; sites failing to
   qualify may receive manual actions and algorithmic action; sponsored and
@@ -1268,7 +1156,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/apis/indexing-api/v3/quota-pricing
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 200 publish requests a day per project, 180 metadata requests a
   minute, 380 requests a minute, free
@@ -2700,3 +2588,293 @@
 - tier: P
 - supports: default 15 MB file limit for Google crawlers; projects may
   set smaller or larger limits
+
+## S17023
+- title: Video sitemaps and alternatives
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video:thumbnail_loc required; description at most 2,048
+  characters; duration 1 to 28,800 seconds; uploader name at most
+  255
+
+## S17024
+- title: Video structured data (VideoObject)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VideoObject required properties include thumbnailUrl and
+  uploadDate; SeekToAction and clip markup optional
+
+## S17025
+- title: Web Vitals
+- publisher: web.dev
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: good targets LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th
+  percentile; a page passes when all three meet them
+
+## S17026
+- title: Core Web Vitals report
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9205520
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: status per URL group and device by worst metric; LCP 2.5 s and 4
+  s, INP and CLS bands; 28-day validation monitoring
+
+## S17027
+- title: Chrome UX Report API
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/crux/api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CrUX API returns histogram of three bins and p75 for LCP, INP, CLS
+
+## S17028
+- title: Understanding page experience in Google Search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/page-experience
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no single page experience signal; core ranking systems use many
+  signals aligned with page experience
+
+## S17029
+- title: Interaction to Next Paint (INP)
+- publisher: web.dev
+- url: https://web.dev/articles/inp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: INP good at 200 ms or less, poor above 500 ms; lab tools cannot
+  measure INP, total blocking time is a proxy
+
+## S17030
+- title: First Input Delay (FID)
+- publisher: web.dev
+- url: https://web.dev/articles/fid
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: FID no longer a Core Web Vital; support ended 9 September 2024
+
+## S17031
+- title: Cumulative Layout Shift (CLS)
+- publisher: web.dev
+- url: https://web.dev/articles/cls
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CLS good at 0.1 or less, poor above 0.25
+
+## S17032
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev
+- url: https://web.dev/articles/lcp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP good at 2.5 seconds or less
+
+## S17033
+- title: Merchant listing structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: required name and image plus offers; images crawlable, minimum 50K
+  pixels; overlaps product snippets
+
+## S17034
+- title: Product snippet structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/product-snippet
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: product snippet properties for review and rating display
+
+## S17035
+- title: Local business structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/local-business
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: address required; recommended hours, geo, telephone; can sit on
+  any page
+
+## S17036
+- title: Breadcrumb structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BreadcrumbList with at least two ListItems; typical user path;
+  data-vocabulary.org no longer eligible
+
+## S17037
+- title: Article structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/article
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no required properties; add recommended properties that apply
+
+## S17038
+- title: SEO Starter Guide
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/seo-starter-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: keep content up to date; update or delete what is no longer
+  relevant
+
+## S17039
+- title: Core updates
+- publisher: Google Search Central
+- url: https://developers.google.com/search/updates/core-updates
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: avoid quick fixes; deleting content is a last resort; wait a full
+  week after a core update completes before analysing
+
+## S17040
+- title: Spam policies for Google web search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: doorway abuse and scaled content abuse defined
+
+## S17041
+- title: Site moves with URL changes
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: server-side permanent redirects; 301 no PageRank loss; avoid
+  chains (Googlebot follows up to 10 hops); avoid redirecting many
+  URLs to the home page; keep redirects at least 1 year
+
+## S17042
+- title: Designing a URL structure for ecommerce sites
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/ecommerce/designing-a-url-structure-for-ecommerce-sites
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: each product variant identifiable by a separate URL: path segment
+  or query parameter; pair with variant structured data
+
+## S17043
+- title: Availability [availability]
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/6324448
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: availability is a real-time status; pause rather than delete to
+  hide a product; preorder only for unreleased products, backorder
+  for existing ones
+
+## S17044
+- title: Free listings for products
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/9199328
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free listings give organic reach across Search, Shopping and Maps
+  from Merchant Center product data
+
+## S17045
+- title: URL structure best practices for Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/url-structure
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: URLs case sensitive; hyphens to separate words; readable words
+  over ID numbers; percent-encode non-ASCII characters in href
+
+## S17046
+- title: Review snippet structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LocalBusiness and Organization review markup only for sites that
+  capture reviews about other businesses; see self-serving review
+  guidelines
+
+## S17050
+- title: Translate your own video titles & descriptions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/6289575
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Studio, Subtitles, Add language, Title and description, Publish;
+  translated titles and descriptions help viewers find videos in
+  their language
+
+## S17051
+- title: Fix lazy-loaded content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: load all relevant content when visible in the viewport;
+  IntersectionObserver or library; paginated loading for infinite
+  scroll
+
+## S17052
+- title: Using the Indexing API
+- publisher: Google Search Central
+- url: https://developers.google.com/search/apis/indexing-api/v3/using-api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: only for job posting and livestream event pages; one URL per
+  request or 100 in a batch; do not circumvent limits with
+  multiple accounts
+
+## S17053
+- title: Request indexing for a URL: the URL Inspection tool
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9012289
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily limit on index requests per property; submit a sitemap when
+  many pages need indexing
+
+## S17054
+- title: Apple Business
+- publisher: Apple
+- url: https://businessconnect.apple.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Maps listing, Custom Actions and Apple Ads on Maps; feature and
+  service availability varies by country and region

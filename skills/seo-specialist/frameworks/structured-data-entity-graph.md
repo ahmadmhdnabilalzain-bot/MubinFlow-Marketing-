@@ -47,7 +47,8 @@ in an answer.
    site. Where a value is not on the page, do not mark it up. [S59]
 7. Test: Rich Results Test and URL Inspection for the rendered markup;
    the schema.org validator for vocabulary errors
-   [unverified: validator not read]; a crawler's custom extraction for
+   (validator.schema.org, opened 2026-12-14; it checks the vocabulary,
+   not Google eligibility); a crawler's custom extraction for
    the whole site (the `@id` set must be small and stable). Done when
    five URLs per template, one Arabic, pass and the extracted
    `@id` count matches the inventory.

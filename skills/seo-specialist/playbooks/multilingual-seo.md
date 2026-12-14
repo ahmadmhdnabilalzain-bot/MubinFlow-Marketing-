@@ -31,6 +31,11 @@ the US. [S41] See [UAE](../uae.md) for `.ae` notes.
    one URL pattern and the default-language decision is recorded.
 2. Give each language its own URL for every page; never switch language
    by cookie, session or script on one URL. [S41]
+   Google works out a page's language from its visible text, not from
+   `lang` attributes or the URL, so keep one language for content and
+   navigation per page and avoid side-by-side translations; translated
+   boilerplate around one-language content creates duplicates in
+   results [S41].
 3. Add hreflang between every pair of language versions: each page lists
    itself and all alternates, return links are required or the tags are
    ignored, use fully qualified URLs; use the HTML, header or sitemap

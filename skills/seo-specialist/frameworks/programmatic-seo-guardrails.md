@@ -13,7 +13,7 @@ pages with real local content ([local SEO](../playbooks/local-seo.md)).
 
 ## What the rules say
 
-All three policies below are Google's spam policies; read them before
+All four policies below are Google's spam policies; read them before
 quoting them. [S111]
 
 - **Scaled content abuse.** Many pages made mainly to manipulate rankings
@@ -32,10 +32,13 @@ quoting them. [S111]
   mainly to borrow its ranking signals. A client's own subfolder run by
   a white-label vendor can fall here. [S111]
 
-For generative AI, Google says it can help research and structure, but
-many pages made without added value may break the scaled-content policy,
-and every page, title, description, markup and image alt must be read
-and fact-checked by automated readers. [S118] The AI-content labelling rules for
+For generative AI, Google says it can help research and add structure,
+but many pages made without added value may break the scaled-content
+policy; output may hold hallucinations, so all of it must be fact-checked
+and reviewed by a person, and markup validated. For shops, Merchant
+Center requires the IPTC TrainedAlgorithmicMedia tag on AI images and
+AI-generated product titles and descriptions labelled as AI-generated
+separately. [S118] The AI-content labelling rules for
 the UAE are in [compliance](../../compliance/SKILL.md); cite them there.
 
 If such content is already on the site, Google's instruction is to

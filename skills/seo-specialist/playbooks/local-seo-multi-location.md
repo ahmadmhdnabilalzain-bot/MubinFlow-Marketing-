@@ -14,7 +14,7 @@ what changes with scale. Verified: 2026-12-14.
 Treat each location as a business with its own profile, page, reviews
 and data, run from one source of truth. Scale the process, never the
 content: copying one page with the place name swapped is a doorway
-page. [S26]
+page. [S17040]
 
 ## Step 1: one master list
 
@@ -29,16 +29,16 @@ then flow to the profile, the page, the markup and the citations.
 
 A location is a place customers visit, staffed during stated hours.
 Virtual offices, mailboxes and shared desks are not eligible; service-
-area businesses hide the address and set service areas. [S38] Do not
+area businesses hide the address and set service areas. [S14041] Do not
 create a profile or a page for a place with no presence. Never add
-keywords to a profile name. [S38]
+keywords to a profile name. [S14041]
 
 ## Step 3: location pages (site)
 
 1. One crawlable page per real location at a stable URL
    (`/locations/<area>/`), reached from a location hub and from the
    footer; do not hide locations behind a search box or a map script
-   that shows no links. [S6]
+   that shows no links. [S14027]
 2. Each page carries content only that location has: team, address and
    directions, parking, opening hours, local photos, local reviews,
    services and prices offered there, nearby landmarks, language
@@ -62,8 +62,9 @@ keywords to a profile name. [S38]
   location group, with named managers; former agencies and staff are
   removed. Done when no profile depends on one person's email.
 - Bulk work: for networks of many locations, bulk edit by spreadsheet
-  or API. The Business Profile API needs approval; limits are 300
-  queries a minute per API and 10 edits a minute per profile. [S71][S72]
+  or API. The Business Profile API is visible only after Google approves an
+  access request; default limits are 300 queries a minute per API and
+  10 edits a minute per profile, which cannot be raised. [S71][S72]
   Do not mass-edit names or addresses: such edits can trigger
   re-verification or suspension; change in small batches and log them.
 - Hours: set holiday and special hours in advance for Ramadan, Eid,
@@ -72,7 +73,8 @@ keywords to a profile name. [S38]
 - Suspension: appeal in the appeals tool with evidence (registration,
   licence, utility bill matching the profile). Never create a duplicate
   profile. Networks with ten or more suspended locations use the bulk
-  appeal route with a spreadsheet of profile IDs. [S141]
+  reinstatement route, attaching a spreadsheet of Business Profile IDs
+  with registration, licence or utility-bill evidence. [S141]
 - Duplicates: find by phone number and address; request removal or merge
   rather than leaving two.
 
@@ -82,7 +84,9 @@ keywords to a profile name. [S38]
    goal from the weakest nearby competitor, not an industry average.
 2. One consistent, honest ask after the real visit (SMS or WhatsApp
    link, QR code at the desk); same ask for everyone; no gating, no
-   incentives. [S39]
+   incentives: Google removes reviews paid for in cash or kind, and any
+   incentive such as a discount or free goods for a review, and treats
+   incentivised or biased reviews as rating manipulation. [S39]
 3. Reply within 2 working days in the reviewer's language
    [judgment]; replies are written by people who know the branch.
    Complaints with personal data move to private channels.
@@ -113,7 +117,7 @@ sector are in [UAE](../uae.md).
 
 - Ten locations, one with a weak profile: fix that one, not all ten.
 - Two branches in one building or one mall: check category and
-  guidelines before creating two profiles. [S38]
+  guidelines before creating two profiles. [S14041]
 - Brand term demand dominates: report location performance separately
   from brand search so a campaign does not hide a weak branch.
 

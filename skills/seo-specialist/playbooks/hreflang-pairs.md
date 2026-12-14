@@ -6,6 +6,8 @@ structure from the [multilingual playbook](multilingual-seo.md).
 Output: hreflang rows in a `seo-change-set`
 ([template](../templates/seo-change-set.md)).
 
+Verified: 2026-12-14.
+
 ## What hreflang is for
 
 It tells the search engine that two URLs are the same page in two
@@ -20,12 +22,12 @@ For each English and Arabic pair the site-audit check reports:
 
 - **Return links**: if the English page names the Arabic page, the
   Arabic page must name the English one. A missing return makes the
-  tags unreliable [S11].
-- **Self link**: each page lists itself among its alternates [S11].
+  tags unreliable [S12200].
+- **Self link**: each page lists itself among its alternates [S12200].
 - **x-default**: the fallback for a language selector or an
-  unmatched visitor [S11].
+  unmatched visitor [S12200].
 - **Language codes**: `ar` and `en` are the safe choices; a region is
-  allowed after the language (`en-AE`) but never alone [S11].
+  allowed after the language (`en-AE`) but never alone [S12200].
 - **Status**: every alternate answers 200 and is not redirected or
   blocked by `noindex` or the robots file.
 
@@ -41,11 +43,11 @@ For each English and Arabic pair the site-audit check reports:
    an Arabic URL. The `arabic-check` package renders the page and
    reads it back by OCR; the tool alone cannot.
 4. Fix the method, not the row. Use one method only: HTML head, HTTP
-   header or sitemap [S11]. Mixing them hides which one is wrong.
+   header or sitemap [S12200]. Mixing them hides which one is wrong.
 5. Check canonicals. Each language page canonicalises to itself; a
    canonical pointing at the English page cancels the Arabic one.
 6. Check the visible switcher links to the equivalent page, not to
-   the other language's home page [S41].
+   the other language's home page [S14077].
 7. Re-run the check after the fix and compare counts. Done when
    every row either passes or has a named reason.
 
@@ -58,7 +60,11 @@ Read on 2026-12-14 [S12200]:
   Pick one per site.
 - Each version lists itself and every other version. If two pages do
   not point at each other the tags are ignored; that is a security
-  rule so another site cannot claim your page as its alternate.
+  rule so another site cannot claim your page as its alternate. You may
+  omit some languages on some pages; Google still processes the pairs
+  that point at each other.
+- Google does not use hreflang or the HTML `lang` attribute to detect
+  the page's language; it reads the text.
 - URLs are fully qualified, with `https://`.
 - The code is ISO 639-1 language, then an optional ISO 3166-1 alpha 2
   region. A region alone is not allowed. Codes outside those lists,
@@ -108,7 +114,7 @@ country [judgment].
 
 - Return links missing on a third of pages after a CMS update.
   Detect: the check's return-link count falls on re-run.
-- Relative URLs in tags. Detect: tags must be fully qualified [S11].
+- Relative URLs in tags. Detect: tags must be fully qualified [S12200].
 - Arabic pages blocked in the robots file. Detect: status column.
 
 ## Effort
@@ -136,15 +142,15 @@ rendered page) and record:
 2. The canonical: it is present once, fully qualified, and points at
    the same URL and the same language. An Arabic page whose canonical is
    the English one is a cross-language canonical: Google may then drop
-   the Arabic page from the index. [S4] Pass line: zero.
+   the Arabic page from the index. [S14020] Pass line: zero.
 3. The hreflang set: it lists the page itself and its partner, with
-   the language codes the site uses, fully qualified. [S11]
+   the language codes the site uses, fully qualified. [S12200]
 4. The return: open the partner and check it lists the first page.
-   If two pages do not point at each other the tags are ignored. [S11]
+   If two pages do not point at each other the tags are ignored. [S12200]
 5. The language of the visible text matches the code. Google does not
    read hreflang or `lang` to detect language, it reads the text, so an
    English page under an Arabic URL is a content fault, not a tag
-   fault. [S11]
+   fault. [S12200]
 6. The sitemap entry agrees: the same pairs, the true `lastmod`, one
    method for the tags.
 7. Where a cache or CDN sits in front, request the URL twice, once

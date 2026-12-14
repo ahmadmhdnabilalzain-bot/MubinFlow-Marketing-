@@ -1,5 +1,7 @@
 # Framework: site architecture and internal linking
 
+Verified: 2026-12-14.
+
 Use when: judging how a site is organised, adding pages, or deciding
 which pages get internal links. Not for: URL changes on a live site
 without the [migration playbook](../playbooks/migration-protection.md).
@@ -11,15 +13,18 @@ without the [migration playbook](../playbooks/migration-protection.md).
 2. Every page worth ranking is reachable through crawlable `<a href>`
    links from a page that is itself linked from the home page or main
    navigation. Links that need a click handler or sit behind a search
-   box are not reliable for discovery. [S6]
+   box are not reliable for discovery. [S14027]
 3. Depth: money pages within three clicks of the home page [judgment].
    Depth is a proxy: what matters is the number and prominence of internal
    links a page receives.
 4. One category or service page per commercial intent; supporting
    articles link up to it, not sideways into competing pages.
 5. The URL reflects the hierarchy where it helps users; it need not
-   contain every folder. Use readable words and hyphens; keep one case.
-   [S49]
+   contain every folder. Use readable words and hyphens; keep one case:
+   Google treats URLs as case sensitive, prefers hyphens to separate
+   words and readable words to long ID numbers, and asks for percent
+   encoding of non-ASCII characters in `href` values, which matters for
+   Arabic slugs [S17045].
 
 ## What a crawlable link is (Google, read 2026-12-14)
 
@@ -70,7 +75,7 @@ without the [migration playbook](../playbooks/migration-protection.md).
 
 After any URL change, update internal links to the final URL; a link to
 a redirecting URL wastes a hop, and linking to duplicates works against
-the canonical you chose. [S4][S12]
+the canonical you chose. [S14020][S17041]
 
 ## Choosing the structure
 

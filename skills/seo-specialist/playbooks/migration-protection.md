@@ -53,9 +53,10 @@ Verified: 2026-12-14.
    launch. [S12][S16]
 7. Domain moves: verify old and new properties; use the Change of Address
    tool for domain or subdomain moves only, not for path or protocol
-   changes. [S12] Host or CDN moves with the same URLs: lower DNS TTL at
-   least a week ahead, keep the old host live until its traffic ends.
-   [S48]
+   changes. [S12] Host or CDN moves with the same URLs: lower DNS TTL to a
+   few hours at least a week ahead, keep the old host live until all
+   users and Googlebot are served by the new one, and check the
+   firewall or DoS protection does not block Googlebot. [S48]
 8. Launch timing: not during a core update or a client peak; pick a
    low-traffic window (for a retail client, not Ramadan evenings or
    Eid weeks [judgment]); keep the developer on call. For a large site, move one

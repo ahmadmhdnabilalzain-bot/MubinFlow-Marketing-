@@ -150,6 +150,11 @@ no date promised.
   and social engineering; sample URLs are not complete; a warning in
   search or the browser may not reproduce for you, so treat the report
   as the source of truth [S14064].
+- Disavow file: an advanced feature that can harm the site if misused;
+  plain text up to 100,000 lines and 2 MB, comments included [S104]. The
+  Links report is a sample with tables capped at 1,000 rows and exports
+  up to 100,000 rows, so a disavow list built from it alone is
+  incomplete [S102].
 - User-generated spam: mark user links `rel="ugc"` and consolidate
   interactive content in one path for easier monitoring [S14063]
   [S14058].

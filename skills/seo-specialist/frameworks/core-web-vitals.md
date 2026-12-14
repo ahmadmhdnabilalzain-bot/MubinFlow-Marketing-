@@ -1,6 +1,6 @@
 # Framework: Core Web Vitals
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 Use when: a client asks about speed, or an audit shows slow templates.
 Not for: arguing that speed alone will lift rankings; it will not.
@@ -8,32 +8,37 @@ Not for: arguing that speed alone will lift rankings; it will not.
 ## The three metrics and thresholds
 
 - LCP (largest contentful paint, loading): good at 2.5 seconds or
-  less. [S24][S70]
+  less. [S17025][S17032]
 - INP (interaction to next paint, responsiveness): good at 200
-  milliseconds or less; poor above 500 milliseconds. [S24][S25][S67]
+  milliseconds or less; poor above 500 milliseconds. [S17025][S17026][S17029]
 - CLS (cumulative layout shift, visual stability): good at 0.1 or less;
-  poor above 0.25. [S24][S25][S69]
-- Poor LCP is above 4 seconds. [S25]
+  poor above 0.25. [S17025][S17026][S17031]
+- Poor LCP is above 4 seconds; good, needs improvement and poor bands
+  are LCP 2.5 s and 4 s, INP 200 ms and 500 ms, CLS 0.1 and 0.25
+  [S17026].
 - A page group passes only when the 75th percentile of real visits meets
-  the "good" target for all three metrics. [S24][S25]
+  the "good" target for all three metrics. [S17025][S17026]
 - FID is retired: INP replaced it, and FID support ended on 9 September
-  2024. Do not report FID. [S24][S68]
+  2024. Do not report FID. [S17025][S17030]
 
 ## What speed does for ranking
 
-Google says there is no single page-experience signal [S54]; its ranking
+Google says there is no single page-experience signal [S17028]; its ranking
 systems use many signals that align with page experience, and good
 scores do not guarantee top rankings. Treat Core Web Vitals as a
-tie-breaker and a conversion lever, not as a rankings plan. [S24]
+tie-breaker and a conversion lever, not as a rankings plan. [S17025]
 Chasing a perfect lab score purely for SEO may not be the best use of
 time, so fix the worst template first and stop when it passes. [judgment]
 
 ## Field data first, lab data second
 
-- Field data: the Search Console report and the CrUX API (28-day window;
-  mobile and desktop separately; status by the worst metric). [S25][S45]
+- Field data: the Search Console report (status per URL group and per device,
+  taken from the worst metric; a group appears only with enough data for LCP and
+  CLS; fixes are checked in a 28-day monitoring session) and the CrUX API (p75
+  and a three-bin histogram per metric). [S17026][S17027]
 - Lab data: Lighthouse and PageSpeed Insights lab runs show causes but
-  cannot measure INP; total blocking time is the lab proxy. [S24]
+  cannot measure INP, as no user input occurs; total blocking time is
+  the lab proxy and is not itself a Core Web Vital. [S17025]
 - When a URL group has no field data (low traffic), report "insufficient
   data" and use lab results for diagnosis only.
 
@@ -93,7 +98,7 @@ widget is the usual input-delay source on UAE retail sites
 - Brief: low-traffic site, "insufficient data". Use lab only to find
   causes; report no pass or fail until field data exists.
 - Brief: "will this lift rankings". Say Google treats vitals as one
-  of many signals; justify spend by conversion [S24].
+  of many signals; justify spend by conversion [S17025].
 
 ## UAE notes
 

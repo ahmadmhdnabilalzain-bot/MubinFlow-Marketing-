@@ -74,8 +74,10 @@ the launch or change date, and the question being asked.
 - Default: new offer page or fixed template, request once, then wait
   seven days before asking again.
 - Trap: pasting 50 URLs one by one; use the sitemap.
-- The Indexing API is for job posting and livestream pages only
-  [unverified here]; quota is 200 publish requests a day [S4210].
+- The Indexing API is for job posting and livestream event pages only;
+  one URL per request or up to 100 in a batch, and splitting across
+  accounts to avoid limits is forbidden [S17052]. Quota is 200 publish
+  requests a day [S4210].
   Do not use it for ordinary pages.
 
 ## 5. Page indexing report
