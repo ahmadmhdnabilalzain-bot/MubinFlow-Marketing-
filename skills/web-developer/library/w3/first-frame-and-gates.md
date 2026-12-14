@@ -1,10 +1,10 @@
 # First frame, loaders, gates and layers
 
-Use when a page has a heavy scene, a loader, an enter button, a consent
-card or a pop-up, so the first screen a visitor sees is decided on
-purpose. It extends [scene fallbacks](scene-fallbacks-and-rtl.md) and
-[scroll and frame budgets](scroll-and-frame-budgets.md); it does not
-repeat their fallback ladder.
+Use when a page has a heavy scene, a loader, an enter button, a consent card or
+a pop-up, so the first screen a visitor sees is decided on purpose. It extends
+[scene fallbacks](../../frameworks/scene-fallbacks-and-rtl.md) and
+[scroll and frame budgets](../../frameworks/scroll-and-frame-budgets.md); it
+does not repeat their fallback ladder.
 
 Verified: 2026-12-13. Evidence: the 41-site teardown in
 `docs/benchmarks/web-award-sites/` [S724], findings 5 and 7.
@@ -127,9 +127,10 @@ and the mark is inside the budget the client signed.
 - **Check, built and run**: a fixed bottom bar with `max-height: 20vh`
   took 5 per cent of a 1440 by 900 window and 6 per cent of a 390 by 844
   one, and the hero button stayed reachable (`elementFromPoint` hit it).
-- **Depart when**: law or the consent tool requires a modal; then make
-  Reject as easy as Accept ([consent design](
-  consent-and-trust-design.md)) and keep the hero poster visible behind.
+- **Depart when**: law or the consent tool requires a modal; then make Reject as
+  easy as Accept
+  ([consent design](../../frameworks/consent-and-trust-design.md)) and keep the
+  hero poster visible behind.
 - **Trap**: a layer that arrives late and pushes the hero. Six sites in
   the teardown shifted more than 0.1 in the lab. Reserve the space.
 
@@ -213,11 +214,11 @@ export function scrollValue(read, k = 0.08) {
 
 ## Right to left and Arabic
 
-The gate, the poster and the layers mirror: the button sits at the
-inline end, the counter uses Arabic-Indic digits only if the brand type
-has them, and the consent bar keeps Reject beside Accept in the reading
-order. The test page for these patterns was run with `dir="rtl"` and
-Arabic text. See [scene fallbacks and RTL](scene-fallbacks-and-rtl.md).
+The gate, the poster and the layers mirror: the button sits at the inline end,
+the counter uses Arabic-Indic digits only if the brand type has them, and the
+consent bar keeps Reject beside Accept in the reading order. The test page for
+these patterns was run with `dir="rtl"` and Arabic text. See
+[scene fallbacks and RTL](../../frameworks/scene-fallbacks-and-rtl.md).
 
 ## Code that was run
 

@@ -7,12 +7,11 @@ idea needs it; keep the whole home page near 3 MB.
 Map: steps 1 to 3 positioning and plan; 4 to 6 build; 7 gate; worked
 example last.
 
-Verified: 2026-12-13. Method files: [recurring stacks](
-../frameworks/recurring-stacks-by-site-kind.md), [bilingual and crawlable
-rich sites](../frameworks/bilingual-and-crawlable-rich-sites.md),
-[first frame and gates](../frameworks/first-frame-and-gates.md).
-Evidence: 11 studio sites in the [teardown](
-../../../docs/benchmarks/web-award-sites/studios.md).
+Verified: 2026-12-13. Method files:
+[recurring stacks](recurring-stacks-by-site-kind.md),
+[bilingual and crawlable rich sites](bilingual-and-crawlable-rich-sites.md),
+[first frame and gates](first-frame-and-gates.md). Evidence: 11 studio sites in
+the teardown (`docs/benchmarks/web-award-sites/studios.md`).
 
 **Trigger**: a studio, agency, architect, photographer or maker needs a
 site that shows their work and wins trust; or the agency's own site.

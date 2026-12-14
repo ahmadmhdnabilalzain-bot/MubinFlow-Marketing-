@@ -1,10 +1,10 @@
 # Weight ledger: read a page's bytes, then set ours
 
-Use when a rich page needs a budget, when a reference site is judged,
-before a scene is promised to a client, and when a finished build's
-network is reviewed. It extends [performance budget](
-performance-budget.md) (the flat page) and [3D asset rules](
-3d-asset-rules.md) (the asset limits) to staged, scene-heavy pages.
+Use when a rich page needs a budget, when a reference site is judged, before a
+scene is promised to a client, and when a finished build's network is reviewed.
+It extends [performance budget](../../frameworks/performance-budget.md) (the
+flat page) and [3D asset rules](../../frameworks/3d-asset-rules.md) (the asset
+limits) to staged, scene-heavy pages.
 
 Verified: 2026-12-13. Evidence: the 41-site teardown [S724], findings 2
 to 5 and 12; loader documentation [S721][S722].
@@ -38,7 +38,7 @@ media, font, fetch for models) and a phone column.
 
 - **Stage 0, first paint**: HTML, CSS, script for the shell, fonts and
   the poster. Default: inside the flat-page budget of 500 KB total
-  transfer in [performance budget](performance-budget.md).
+  transfer in [performance budget](../../frameworks/performance-budget.md).
 - **Stage 1, the scene**: loaded after idle, before the first
   interaction. Default: 5 MB or less on desktop and 3 MB or less on a
   phone; the asset rules allow a 1.5 MB model and 4 MB of textures, so
@@ -61,7 +61,7 @@ The lesson is where the megabytes sat, and each has a rule.
 - **PNG textures**: one game site sent 17 MB as two PNGs (10.0 and 7.3
   MB). Rule: no PNG for roughness, ground or any texture the GPU
   uses; author in KTX2 (ETC1S for colour, UASTC for data maps) per
-  rule 4 of the [asset rules](3d-asset-rules.md).
+  rule 4 of the [asset rules](../../frameworks/3d-asset-rules.md).
 - **Big KTX2**: a resort site sent two seasonal maps of about 10 MB each.
   Rule: KTX2 at 4096 on a side is still large; 2048 at most, and one
   season loads, the second only on choice.
@@ -72,9 +72,10 @@ The lesson is where the megabytes sat, and each has a rule.
 - **Photographs**: a restaurant site sent three JPEGs of 7.5, 6.1 and
   3.0 MB; a video-AI site one 11.7 MB WebP. Rule: a hero photo is 150 KB
   or less at the size shown (flat-page budget); art-direct per width.
-- **Video**: hero films of 6.8 to 11 MB were common on car and hotel
-  pages. Rule: hero loop 1.5 MB or less as in [video-led pages](
-  video-led-pages.md); long films play on a tap, in segments.
+- **Video**: hero films of 6.8 to 11 MB were common on car and hotel pages.
+  Rule: hero loop 1.5 MB or less as in
+  [video-led pages](../../frameworks/video-led-pages.md); long films play on a
+  tap, in segments.
 
 ## 4. The phone is its own budget
 
@@ -88,7 +89,8 @@ assets; it does not.
 ## 5. Decoders and runtimes are ours to host
 
 Three.js decoders do not come from a CDN by default: the Draco decoder
-path and the KTX2 transcoder path are set by the page [S722][S721]. The
+path and the KTX2 transcoder path are set by the page [S722][S721]; one
+loader instance is reused and glTF loading uses it internally. [S720] The
 teardown found a Rive runtime wasm fetched from a public CDN at a pinned
 version, and a scene exported for one graphics backend only. [S724]
 Rules:
@@ -102,10 +104,11 @@ Rules:
 
 ## 6. Pair the numbers
 
-Report LCP with the scene's first-frame mark ([first frame and gates](
-first-frame-and-gates.md)): LCP cannot see a canvas [S717]. Report layout
-shift next to it; six teardown sites shifted over 0.1. Report script
-weight separately; the median was 1.5 MB and the heaviest 6.3 MB. [S724]
+Report LCP with the scene's first-frame mark
+([first frame and gates](first-frame-and-gates.md)): LCP cannot see a canvas
+[S717]. Report layout shift next to it; six teardown sites shifted over 0.1.
+Report script weight separately; the median was 1.5 MB and the heaviest 6.3 MB.
+[S724]
 
 ## 7. Failure modes
 

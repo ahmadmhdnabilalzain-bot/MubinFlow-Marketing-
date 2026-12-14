@@ -1,10 +1,10 @@
 # Showroom and configurator: choose the render route, then build it
 
-Use when a bike, car or part workshop wants a virtual showroom or a
-configurator (colours, parts, wheels, live price), and when a car or
-product site must be judged. It extends [3D asset rules](
-3d-asset-rules.md), [scene craft](scene-craft-techniques.md) and
-[scene fallbacks](scene-fallbacks-and-rtl.md) for this one job.
+Use when a bike, car or part workshop wants a virtual showroom or a configurator
+(colours, parts, wheels, live price), and when a car or product site must be
+judged. It extends [3D asset rules](../../frameworks/3d-asset-rules.md),
+[scene craft](../../frameworks/scene-craft-techniques.md) and
+[scene fallbacks](../../frameworks/scene-fallbacks-and-rtl.md) for this one job.
 
 Verified: 2026-12-13. Evidence: ten automotive pages and one
 configurator landing in the teardown [S724]; a 12-configurator reading
@@ -46,7 +46,7 @@ drop the GPU bill. [S701]
 
 ## 3. Build the model once
 
-1. Model in Blender ([blender pack](../../blender/SKILL.md)); name the
+1. Model in Blender ([blender pack](../../../blender/SKILL.md)); name the
    nodes `body`, `wheel_front`, `wheel_rear`, `seat`, `brake_caliper`.
 2. Export one glb. Paint is a material, never a second file. Wheel
    variants are separate nodes toggled by visibility; repeated parts
@@ -92,16 +92,18 @@ export function total(base, cfg, cat = CAT) {
 - **Rule**: the browser total is a display. The enquiry or order
   carries the configuration and the server prices it again from its own
   catalogue. **Trap**: trusting the client total.
-- Prices in AED; show VAT as the client's accountant sets it (see [UAE
-  specifics](../uae.md) and [UAE commerce](gulf-commerce.md)).
-- Payment and delivery wording: [UAE commerce](gulf-commerce.md).
+- Prices in AED; show VAT as the client's accountant sets it (see
+  [UAE specifics](../../uae.md) and
+  [UAE commerce](../../frameworks/gulf-commerce.md)).
+- Payment and delivery wording:
+  [UAE commerce](../../frameworks/gulf-commerce.md).
 
 ## 5. Make it usable
 
 - Every option is a real button in an HTML list that also drives the
   scene; keyboard users never need the canvas.
 - Picking a part by tap (raycast) is optional; for dense meshes use a
-  bounding-volume tree ([repos-w3](../repos-w3.md)).
+  bounding-volume tree ([repos-w3](repos-w3.md)).
 - The scene and the list show the same state; the 3D is a view of it.
 - Reduced motion: no auto-rotate, no cinematic moves; orbit only on
   drag. Arabic: option names, price and labels are HTML text and mirror.
@@ -110,9 +112,9 @@ export function total(base, cfg, cat = CAT) {
 
 ## 6. Fallback ladder
 
-Scene on a capable device; image set on a weak phone or Save-Data; a
-poster with the option list and an enquiry button when WebGL or script
-fails ([scene fallbacks](scene-fallbacks-and-rtl.md)). Done when each
+Scene on a capable device; image set on a weak phone or Save-Data; a poster with
+the option list and an enquiry button when WebGL or script fails
+([scene fallbacks](../../frameworks/scene-fallbacks-and-rtl.md)). Done when each
 rung completes an enquiry.
 
 ## 7. Checks before launch

@@ -7,11 +7,11 @@ only if the product is spatial.
 Map: steps 1 to 3 message and proof; 4 to 6 build; 7 gate; worked
 example last.
 
-Verified: 2026-12-13. Method files: [recurring stacks](
-../frameworks/recurring-stacks-by-site-kind.md), [weight ledger](
-../frameworks/weight-ledger-from-teardowns.md), [CRO page design](
-../frameworks/cro-page-design.md). Evidence: nine technology sites in
-the [teardown](../../../docs/benchmarks/web-award-sites/tech.md).
+Verified: 2026-12-13. Method files:
+[recurring stacks](recurring-stacks-by-site-kind.md),
+[weight ledger](weight-ledger-from-teardowns.md),
+[CRO page design](../../frameworks/cro-page-design.md). Evidence: nine
+technology sites in the teardown (`docs/benchmarks/web-award-sites/tech.md`).
 
 **Trigger**: a software product, app or developer tool needs a landing
 or home page that explains and converts.

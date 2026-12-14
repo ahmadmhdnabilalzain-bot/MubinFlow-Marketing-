@@ -1,11 +1,12 @@
 # Food and hospitality: a menu that turns and reveals, without the tax
 
-Use when a restaurant, café, bakery, caterer, hotel dining room or food
-brand wants more than a PDF menu: a dish that rotates, a menu that
-reveals each plate, a room you can feel. It extends [scene craft](
-scene-craft-techniques.md), [3D asset rules](3d-asset-rules.md) and
-[scene fallbacks](scene-fallbacks-and-rtl.md); the playbook is
-[3D menu site](../playbooks/restaurant-3d-menu-site.md).
+Use when a restaurant, café, bakery, caterer, hotel dining room or food brand
+wants more than a PDF menu: a dish that rotates, a menu that reveals each plate,
+a room you can feel. It extends
+[scene craft](../../frameworks/scene-craft-techniques.md),
+[3D asset rules](../../frameworks/3d-asset-rules.md) and
+[scene fallbacks](../../frameworks/scene-fallbacks-and-rtl.md); the playbook is
+[3D menu site](playbook-restaurant-3d-menu-site.md).
 
 Verified: 2026-12-13. Evidence: five food, hotel and consumer pages and
 a practitioner write-up for restaurant sites [S704]; a three.js food
@@ -33,7 +34,7 @@ So 3D is a choice that must beat a photograph and a button.
   image per dish. [S704]
 - **Option 2, turntable**: 36 to 48 frames or a 1.5 MB loop, rendered in
   Blender from a modelled or scanned dish, played by scrub or tap.
-  Works on every phone ([video-led pages](video-led-pages.md)).
+  Works on every phone ([video-led pages](../../frameworks/video-led-pages.md)).
 - **Option 3, real-time dish**: one glb per hero dish, 600 KB or less
   compressed with 1024 textures [judgment], loaded when the dish is
   one swipe away, one shared canvas. For layered dishes (a burger, a
@@ -139,20 +140,19 @@ Reduced motion: strength stays 0.
 
 ## 6. Arabic and right to left
 
-Menus are bilingual. The dish rail mirrors; dish names, descriptions
-and prices are HTML text in both languages (never drawn on the 3D
-canvas); numerals follow the client's style; the Arabic type pair is
-tested at the sizes used on the menu ([scene fallbacks and RTL](
-scene-fallbacks-and-rtl.md)). The teardown found Arabic alternates on 1
-of 5 hospitality sites. [S724]
+Menus are bilingual. The dish rail mirrors; dish names, descriptions and prices
+are HTML text in both languages (never drawn on the 3D canvas); numerals follow
+the client's style; the Arabic type pair is tested at the sizes used on the menu
+([scene fallbacks and RTL](../../frameworks/scene-fallbacks-and-rtl.md)). The
+teardown found Arabic alternates on 1 of 5 hospitality sites. [S724]
 
 ## 7. Search
 
 Each hero dish has its own URL and heading in the HTML, with the menu in
-structured data where the venue wants it ([structured data](
-structured-data-redirects.md)). A menu that exists only inside a canvas
-cannot be found or read aloud. See [bilingual and crawlable rich sites](
-bilingual-and-crawlable-rich-sites.md).
+structured data where the venue wants it
+([structured data](../../frameworks/structured-data-redirects.md)). A menu that
+exists only inside a canvas cannot be found or read aloud. See
+[bilingual and crawlable rich sites](bilingual-and-crawlable-rich-sites.md).
 
 ## 8. Failure modes
 

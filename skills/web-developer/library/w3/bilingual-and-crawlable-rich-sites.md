@@ -1,10 +1,10 @@
 # Bilingual and crawlable rich sites: the page is HTML, the scene is a layer
 
-Use when a 3D, scroll or motion-heavy page must be found by search,
-read by a screen reader, and work in Arabic and English. It extends
-[bilingual RTL pages](../playbooks/bilingual-rtl-pages.md) and
-[structured data and redirects](structured-data-redirects.md) to pages
-that carry a canvas; it does not repeat their hreflang rules.
+Use when a 3D, scroll or motion-heavy page must be found by search, read by a
+screen reader, and work in Arabic and English. It extends
+[bilingual RTL pages](../../playbooks/bilingual-rtl-pages.md) and
+[structured data and redirects](../../frameworks/structured-data-redirects.md)
+to pages that carry a canvas; it does not repeat their hreflang rules.
 
 Verified: 2026-12-13. Evidence: the 41-site teardown [S724], findings 10
 and 11; Google's localised-versions guide [S725].
@@ -54,10 +54,10 @@ Arabic-first site is in the bilingual playbook, step 8.) Each language
 version lists itself and all others, and `x-default` covers unmatched
 languages. [S725]
 
-- **Default**: server rendering or static prerendering for the page,
-  the scene loaded by a client module after idle ([first frame](
-  first-frame-and-gates.md)); framework choices in [headless and SPA](
-  headless-and-spa.md).
+- **Default**: server rendering or static prerendering for the page, the scene
+  loaded by a client module after idle
+  ([first frame](first-frame-and-gates.md)); framework choices in
+  [headless and SPA](../../frameworks/headless-and-spa.md).
 - **Depart when**: a page is a tool behind a login; then SEO is moot but
   keyboard and screen-reader rules stay.
 - **Trap**: a script-only shell, as on two teardown sites; the work and
@@ -82,8 +82,8 @@ export function placeAtInlineEnd(obj, offset = 1.2) {
 - Never mirror the model itself (a bike's chain side, a car's driver
   seat, a logo, a clock face). Mirror where it sits and where the camera
   drifts.
-- Scroll direction on horizontal sections follows the reading
-  direction ([scene fallbacks and RTL](scene-fallbacks-and-rtl.md)).
+- Scroll direction on horizontal sections follows the reading direction
+  ([scene fallbacks and RTL](../../frameworks/scene-fallbacks-and-rtl.md)).
 - Labels on parts are HTML positioned from projected points, so
   they shape and mirror as text. Never draw Arabic into a texture or on
   the canvas: shaping and bidirectional order break.
@@ -108,17 +108,16 @@ export function placeAtInlineEnd(obj, offset = 1.2) {
   [S724][S711]
 - Focus is never trapped in a canvas; Escape leaves any full-screen
   scene; controls have visible focus.
-- Contrast and target sizes follow [accessibility AA](
-  accessibility-aa.md).
+- Contrast and target sizes follow
+  [accessibility AA](../../frameworks/accessibility-aa.md).
 
 ## 6. Fonts for both scripts
 
-Arabic font files are large; load only the weights used, with the
-Latin and Arabic files split by `unicode-range` so an English page does
-not pay for Arabic ([media and fonts](media-and-fonts.md), "Arabic
-fonts"). One site in the set declares an Arabic font face on its English
-home page; whether it loads only when Arabic text appears was not
-checked. [S724]
+Arabic font files are large; load only the weights used, with the Latin and
+Arabic files split by `unicode-range` so an English page does not pay for Arabic
+([media and fonts](../../frameworks/media-and-fonts.md), "Arabic fonts"). One
+site in the set declares an Arabic font face on its English home page; whether
+it loads only when Arabic text appears was not checked. [S724]
 
 ## 7. Checks before launch
 
@@ -129,5 +128,5 @@ checked. [S724]
    named buttons.
 4. Switch to Arabic: layout, scene composition and numbers are right;
    no text is drawn inside the canvas.
-5. Search console and structured data tools show no hreflang error
-   after launch ([structured data](structured-data-redirects.md)).
+5. Search console and structured data tools show no hreflang error after launch
+   ([structured data](../../frameworks/structured-data-redirects.md)).

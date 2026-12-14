@@ -6,11 +6,11 @@ adding screens when each has no job.
 
 Map: steps 1 to 3 idea and plan; 4 to 6 build; 7 gate; worked example.
 
-Verified: 2026-12-13. Method files: [recurring stacks](
-../frameworks/recurring-stacks-by-site-kind.md), [first frame and gates](
-../frameworks/first-frame-and-gates.md), [weight ledger](
-../frameworks/weight-ledger-from-teardowns.md); the ideas are in
-[award techniques](../frameworks/award-techniques.md).
+Verified: 2026-12-13. Method files:
+[recurring stacks](recurring-stacks-by-site-kind.md),
+[first frame and gates](first-frame-and-gates.md),
+[weight ledger](weight-ledger-from-teardowns.md); the ideas are in
+[award techniques](../../frameworks/award-techniques.md).
 
 **Trigger**: a client wants a launch microsite, a brand story or a
 world-style scroll site; or a reference like the award sites is named.

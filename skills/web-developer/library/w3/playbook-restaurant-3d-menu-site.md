@@ -7,10 +7,10 @@ swipe ahead, and every rung of the fallback ladder completes a booking.
 Map: steps 1 to 3 brief and assets; 4 to 6 build; 7 gate; the worked
 example is the last section.
 
-Verified: 2026-12-13. Method files: [food and hospitality 3D](
-../frameworks/food-and-hospitality-3d.md), [first frame and gates](
-../frameworks/first-frame-and-gates.md), [weight ledger](
-../frameworks/weight-ledger-from-teardowns.md).
+Verified: 2026-12-13. Method files:
+[food and hospitality 3D](food-and-hospitality-3d.md),
+[first frame and gates](first-frame-and-gates.md),
+[weight ledger](weight-ledger-from-teardowns.md).
 
 **Trigger**: a restaurant, café, caterer or food brand asks for a 3D or
 interactive menu, or a competitor's site is the bar.

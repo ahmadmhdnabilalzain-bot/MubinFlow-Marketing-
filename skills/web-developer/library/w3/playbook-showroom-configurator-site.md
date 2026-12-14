@@ -7,10 +7,10 @@ scene is only a view.
 
 Map: steps 1 to 3 plan; 4 to 6 build; 7 gate; worked example last.
 
-Verified: 2026-12-13. Method files: [showroom and configurator choices](
-../frameworks/showroom-and-configurator-choices.md), [3D asset rules](
-../frameworks/3d-asset-rules.md), [weight ledger](
-../frameworks/weight-ledger-from-teardowns.md).
+Verified: 2026-12-13. Method files:
+[showroom and configurator choices](showroom-and-configurator-choices.md),
+[3D asset rules](../../frameworks/3d-asset-rules.md),
+[weight ledger](weight-ledger-from-teardowns.md).
 
 **Trigger**: a bike, car, motorcycle, boat or parts workshop wants to
 let buyers choose colours, parts or wheels and see a live price.

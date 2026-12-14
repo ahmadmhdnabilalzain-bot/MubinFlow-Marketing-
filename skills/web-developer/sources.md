@@ -2149,3 +2149,475 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: 4.5:1 text, 3:1 large text (18 point, 14 point bold)
+## S700
+- title: 8 Best Three.js Websites of 2026, Technique by Technique
+- publisher: Utsubo
+- url: https://www.utsubo.com/blog/best-threejs-websites-2026
+- published: 2026-09
+- retrieved: 2026-12-13
+- tier: X
+- supports: award sites on Three.js 2025-26; WebGPU with fallback
+## S701
+- title: We Reverse-Engineered 12 Product Configurators
+- publisher: Podifai
+- url: https://dev.to/podifai/we-reverse-engineered-12-product-configurators-heres-whats-actually-under-the-hood-12ld
+- published: 2026-03-13
+- retrieved: 2026-12-13
+- tier: X
+- supports: how 12 brand configurators render: engines, images, streaming
+## S702
+- title: Meet the best websites of 2025
+- publisher: Readymag blog
+- url: https://blog.readymag.com/websites-of-the-year-2025/
+- published: 2025-12-11
+- retrieved: 2026-12-13
+- tier: S
+- supports: a second award programme: practitioner jury plus public vote
+## S703
+- title: Standard "No Charge" GSAP License
+- publisher: GSAP (Webflow)
+- url: https://gsap.com/standard-license/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GSAP licence: permitted uses and the one barred use
+## S704
+- title: Restaurant website design: building an immersive hospitality site
+- publisher: Hon Tran (creative developer)
+- url: https://www.hontran.dev/blog/restaurant-website-design-immersive
+- published: 2026-07-10
+- retrieved: 2026-12-13
+- tier: X
+- supports: restaurant sites: displacement, scrub, pixel cap, pause
+## S705
+- title: Performance-Focused Real-Time 3D Car Configurator in Three.js
+- publisher: three.js forum (NormanDeen)
+- url: https://discourse.threejs.org/t/performance-focused-real-time-3d-car-configurator-in-three-js/87892
+- published: 2025-11-03
+- retrieved: 2026-12-13
+- tier: X
+- supports: a Three.js car configurator: paint, wheels, calipers, camera presets
+## S706
+- title: NOIRGRID BURGERS: an interactive 3D web experience built layer by layer
+- publisher: three.js forum
+- url: https://discourse.threejs.org/t/noirgrid-burgers-an-interactive-3d-web-experience-built-layer-by-layer/95492
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: a Three.js food page that lifts burger layers apart on scroll
+## S707
+- title: Lenis README
+- publisher: darkroom.engineering (GitHub)
+- url: https://raw.githubusercontent.com/darkroomengineering/lenis/main/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: autoRaf option and the manual raf loop for smooth scroll
+## S708
+- title: Page Visibility API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: visibilitychange fires when a tab is hidden or shown
+## S709
+- title: Intersection Observer API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: isIntersecting and thresholds to know when an element is in view
+## S710
+- title: Window: requestIdleCallback() method
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: idle work, and a timeout is strongly recommended for required work
+## S711
+- title: prefers-reduced-motion
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: media feature, widely available since January 2020
+## S712
+- title: View Transitions API overview
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/web-platform/view-transitions
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: same-document view transitions from Chrome 111; cross-document too
+## S713
+- title: animation-timeline
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scroll() and view() timelines for scroll-driven CSS animation
+## S714
+- title: ScrollTrigger
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/ScrollTrigger/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scrub, pin, snap options; scrub of 1 gives a one-second catch-up
+## S715
+- title: glTF Transform CLI and functions
+- publisher: glTF Transform docs
+- url: https://gltf-transform.dev/cli
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: transforms: meshopt, draco, textureCompress, simplify, instance
+## S716
+- title: The SOG format
+- publisher: PlayCanvas developer docs
+- url: https://developer.playcanvas.com/user-manual/gaussian-splatting/formats/sog/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: SOG: compact Gaussian-splat container, 15-20 times smaller than PLY
+## S717
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev
+- url: https://web.dev/articles/lcp
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: elements LCP counts: img, video poster, bg image, text; no canvas
+## S718
+- title: Page.addInitScript
+- publisher: Playwright docs
+- url: https://playwright.dev/docs/api/class-page
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: init script runs before page scripts on every navigation
+## S719
+- title: CDPSession
+- publisher: Playwright docs
+- url: https://playwright.dev/docs/api/class-cdpsession
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: raw Chrome DevTools Protocol session used for network byte counts
+## S720
+- title: DRACOLoader
+- publisher: three.js docs
+- url: https://raw.githubusercontent.com/mrdoob/three.js/dev/docs/pages/DRACOLoader.html.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: reuse one loader; picks JS or wasm decoder; glTF loader uses it
+## S721
+- title: KTX2Loader source
+- publisher: three.js (GitHub)
+- url: https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/jsm/loaders/KTX2Loader.js
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: setTranscoderPath: path is empty until the page sets it
+## S722
+- title: DRACOLoader source
+- publisher: three.js (GitHub)
+- url: https://raw.githubusercontent.com/mrdoob/three.js/dev/examples/jsm/loaders/DRACOLoader.js
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: setDecoderPath: decoder files are resolved from a path the page sets
+## S723
+- title: npm registry package metadata
+- publisher: npm registry
+- url: https://registry.npmjs.org/three
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: latest version, release date and licence field of each package
+## S724
+- title: Self-run site probe, 2026-12-13
+- publisher: this unit (Playwright, headless Chromium)
+- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-
+- published: 2026-12-13
+- retrieved: 2026-12-13
+- tier: X
+- supports: every measured number in the web-award-sites benchmark; one run each
+## S725
+- title: Localized versions of your pages
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: each version lists itself and all others; x-default fallback
+## S730
+- title: Licence of three
+- publisher: mrdoob/three.js (GitHub, npm)
+- url: https://raw.githubusercontent.com/mrdoob/three.js/dev/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S731
+- title: Licence of @react-three/fiber
+- publisher: pmndrs/react-three-fiber (GitHub, npm)
+- url: https://raw.githubusercontent.com/pmndrs/react-three-fiber/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S732
+- title: Licence of @react-three/drei
+- publisher: pmndrs/drei (GitHub, npm)
+- url: https://raw.githubusercontent.com/pmndrs/drei/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S733
+- title: Licence of postprocessing
+- publisher: pmndrs/postprocessing (GitHub, npm)
+- url: https://raw.githubusercontent.com/pmndrs/postprocessing/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: Zlib; npm field Zlib
+## S734
+- title: Licence of cannon-es
+- publisher: pmndrs/cannon-es (GitHub, npm)
+- url: https://raw.githubusercontent.com/pmndrs/cannon-es/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: see file; npm field MIT
+## S735
+- title: Licence of @dimforge/rapier3d-compat
+- publisher: dimforge/rapier.js (GitHub, npm)
+- url: https://raw.githubusercontent.com/dimforge/rapier.js/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: Apache 2.0; npm field Apache-2.0
+## S736
+- title: Licence of @theatre/core
+- publisher: theatre-js/theatre (GitHub, npm)
+- url: https://raw.githubusercontent.com/theatre-js/theatre/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: Apache 2.0; npm field Apache-2.0
+## S737
+- title: Licence of lenis
+- publisher: darkroomengineering/lenis (GitHub, npm)
+- url: https://raw.githubusercontent.com/darkroomengineering/lenis/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S738
+- title: Licence of locomotive-scroll
+- publisher: locomotivemtl/locomotive-scroll (GitHub, npm)
+- url: https://raw.githubusercontent.com/locomotivemtl/locomotive-scroll/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S739
+- title: Licence of motion
+- publisher: motiondivision/motion (GitHub, npm)
+- url: https://raw.githubusercontent.com/motiondivision/motion/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S740
+- title: Licence of ogl
+- publisher: oframe/ogl (GitHub, npm)
+- url: https://raw.githubusercontent.com/oframe/ogl/master/package.json
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: package.json licence field Unlicense; no licence file at root
+## S741
+- title: Licence of pixi.js
+- publisher: pixijs/pixijs (GitHub, npm)
+- url: https://raw.githubusercontent.com/pixijs/pixijs/dev/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S742
+- title: Licence of @babylonjs/core
+- publisher: BabylonJS/Babylon.js (GitHub, npm)
+- url: https://raw.githubusercontent.com/BabylonJS/Babylon.js/master/license.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: Apache 2.0; npm field Apache-2.0
+## S743
+- title: Licence of playcanvas
+- publisher: playcanvas/engine (GitHub, npm)
+- url: https://raw.githubusercontent.com/playcanvas/engine/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S744
+- title: Licence of @rive-app/canvas
+- publisher: rive-app/rive-wasm (GitHub, npm)
+- url: https://raw.githubusercontent.com/rive-app/rive-wasm/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S745
+- title: Licence of lottie-web
+- publisher: airbnb/lottie-web (GitHub, npm)
+- url: https://raw.githubusercontent.com/airbnb/lottie-web/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S746
+- title: Licence of @lottiefiles/dotlottie-web
+- publisher: LottieFiles/dotlottie-web (GitHub, npm)
+- url: https://raw.githubusercontent.com/LottieFiles/dotlottie-web/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S747
+- title: Licence of @barba/core
+- publisher: barbajs/barba (GitHub, npm)
+- url: https://raw.githubusercontent.com/barbajs/barba/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S748
+- title: Licence of swup
+- publisher: swup/swup (GitHub, npm)
+- url: https://raw.githubusercontent.com/swup/swup/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S749
+- title: Licence of @gltf-transform/cli
+- publisher: donmccurdy/glTF-Transform (GitHub, npm)
+- url: https://raw.githubusercontent.com/donmccurdy/glTF-Transform/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S750
+- title: Licence of meshoptimizer
+- publisher: zeux/meshoptimizer (GitHub, npm)
+- url: https://raw.githubusercontent.com/zeux/meshoptimizer/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S751
+- title: Licence of draco3d
+- publisher: google/draco (GitHub, npm)
+- url: https://raw.githubusercontent.com/google/draco/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: Apache 2.0; npm field Apache-2.0
+## S752
+- title: Licence of lil-gui
+- publisher: georgealways/lil-gui (GitHub, npm)
+- url: https://raw.githubusercontent.com/georgealways/lil-gui/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S753
+- title: Licence of three-mesh-bvh
+- publisher: gkjohnson/three-mesh-bvh (GitHub, npm)
+- url: https://raw.githubusercontent.com/gkjohnson/three-mesh-bvh/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S754
+- title: Licence of troika-three-text
+- publisher: protectwise/troika (GitHub, npm)
+- url: https://raw.githubusercontent.com/protectwise/troika/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S755
+- title: Licence of howler
+- publisher: goldfire/howler.js (GitHub, npm)
+- url: https://raw.githubusercontent.com/goldfire/howler.js/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S756
+- title: Licence of tone
+- publisher: Tonejs/Tone.js (GitHub, npm)
+- url: https://raw.githubusercontent.com/Tonejs/Tone.js/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S757
+- title: Licence of @14islands/r3f-scroll-rig
+- publisher: 14islands/r3f-scroll-rig (GitHub, npm)
+- url: https://raw.githubusercontent.com/14islands/r3f-scroll-rig/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field ISC
+## S758
+- title: Licence of three-globe
+- publisher: vasturiano/three-globe (GitHub, npm)
+- url: https://raw.githubusercontent.com/vasturiano/three-globe/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S759
+- title: Licence of lygia
+- publisher: patriciogonzalezvivo/lygia (GitHub, npm)
+- url: https://raw.githubusercontent.com/patriciogonzalezvivo/lygia/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: Prosperity 3.0.0; npm field Prosperity Lic
+## S760
+- title: Licence of gltfjsx
+- publisher: pmndrs/gltfjsx (GitHub, npm)
+- url: https://raw.githubusercontent.com/pmndrs/gltfjsx/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S761
+- title: Licence of animejs
+- publisher: juliangarnier/anime (GitHub, npm)
+- url: https://raw.githubusercontent.com/juliangarnier/anime/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licence file read: MIT; npm field MIT
+## S762
+- title: Licence of tweakpane
+- publisher: tweakpane/tweakpane (GitHub, npm)
+- url: https://registry.npmjs.org/tweakpane
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: npm licence field MIT; file not located

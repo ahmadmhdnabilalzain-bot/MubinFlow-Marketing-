@@ -5,7 +5,7 @@ each library's LICENSE file or, where none was found, the npm field
 ([S723] and the per-library sources). "Last release" is the npm
 publish date: the GitHub API was blocked here, so commit activity was
 not read. "Seen on" counts the 41 sites of the
-[teardown](../../docs/benchmarks/web-award-sites/libraries-seen.md).
+teardown (`docs/benchmarks/web-award-sites/libraries-seen.md`).
 Verdicts: use where commercial use is allowed; study only; reject.
 Sites' own code is never copied.
 
@@ -280,5 +280,4 @@ Sites' own code is never copied.
 - Study only: GSAP (owner rule 4dx), Spline runtime.
 - Reject: LYGIA for client work.
 
-Choice among these: see [recurring stacks](
-frameworks/recurring-stacks-by-site-kind.md).
+Choice among these: see [recurring stacks](recurring-stacks-by-site-kind.md).

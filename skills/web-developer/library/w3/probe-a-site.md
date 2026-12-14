@@ -7,7 +7,7 @@ teardown was done; `docs/benchmarks/web-award-sites/` holds the results.
 Read-only: never a way to copy a site.
 
 Verified: 2026-12-13. Playwright 1.63 with the pre-installed Chromium;
-tools: [detect-stack](../scripts/detect-stack.mjs). [S718][S719][S724]
+tools: [detect-stack](../../scripts/detect-stack.mjs). [S718][S719][S724]
 
 ## 1. Rules before the first request
 
@@ -130,11 +130,11 @@ if (process.argv[2]) {
 ## 5. Decision: when to probe, when to ask
 
 - **Rule**: probe when the brief names a site; do not probe to find a
-  "style" (use the [studied sites](studied-sites.md) library).
+  "style" (use the [studied sites](../../frameworks/studied-sites.md) library).
 - **Default**: probe three sites per brief: the named one, one weaker
   rival and one better one from another trade.
 - **Depart when**: the named site blocks the browser; then record the
   block and work from the sites in the benchmark.
-- **Trap**: reading the stack and promising "we will build it with the
-  same tools". Tools are the last decision; see [recurring stacks](
-  recurring-stacks-by-site-kind.md).
+- **Trap**: reading the stack and promising "we will build it with the same
+  tools". Tools are the last decision; see
+  [recurring stacks](recurring-stacks-by-site-kind.md).

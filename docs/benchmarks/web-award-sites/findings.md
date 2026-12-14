@@ -16,7 +16,7 @@ with Lenis on 6. React Three Fiber is on 3 (basement.studio,
 both Nuxt). Rive is on 2 (Oryzo, Figma). Next.js is on 15, Astro on
 4, Nuxt on 3, Webflow's runtime on 2.
 Method: [recurring stacks](
-../../../skills/web-developer/frameworks/recurring-stacks-by-site-kind.md).
+../../../skills/web-developer/library/w3/recurring-stacks-by-site-kind.md).
 
 ## 2. Weight: award recognition did not need a light page
 
@@ -40,7 +40,7 @@ median font weight 0.16 MB. Our own budgets in
 award-style sites, each of which ships a single 3D, texture or splat
 file of 2 MB or more (up to 14 MB).
 Method: [weight ledger](
-../../../skills/web-developer/frameworks/weight-ledger-from-teardowns.md).
+../../../skills/web-developer/library/w3/weight-ledger-from-teardowns.md).
 
 ## 3. Compression tools in the bundle do not make a light page
 
@@ -69,7 +69,7 @@ while its scene was still loading. In the lab, 22 of 39 sites with an
 LCP were at 2.5 s or better; 12 were over 4 s (software graphics
 inflates the 3D ones). Pair LCP with our own "first scene frame" mark.
 Method: [weight ledger](
-../../../skills/web-developer/frameworks/weight-ledger-from-teardowns.md).
+../../../skills/web-developer/library/w3/weight-ledger-from-teardowns.md).
 
 ## 6. Layout shift is common on big brands
 
@@ -87,7 +87,7 @@ Cursor, Liquid Death, Oatly, Noma, Mandarin Oriental, Nothing and
 makemepulse). At least 7 more sat on a loader or an enter gate
 (IVRESS, Sleep Well, Immersive Garden, obys, Primland, Hubtown,
 Ferrari). Method: [first frame and gates](
-../../../skills/web-developer/frameworks/first-frame-and-gates.md).
+../../../skills/web-developer/library/w3/first-frame-and-gates.md).
 
 ## 8. Automotive leads with film, not 3D
 
@@ -97,7 +97,7 @@ media, McLaren 11.0, Rimac 9.5, Rivian 8.0). The real-time car lives in
 a configurator: McLaren renders in the browser, Ferrari streams from a
 remote engine, Porsche and Tesla swap images, Nike uses Babylon.js
 [S701]. Method: [showroom and configurator choices](
-../../../skills/web-developer/frameworks/showroom-and-configurator-choices.md).
+../../../skills/web-developer/library/w3/showroom-and-configurator-choices.md).
 
 ## 9. Food and hospitality sell with a photograph and a button
 
@@ -106,7 +106,7 @@ Noma opens on one photograph and "Book a table"; Mandarin Oriental on a
 video and an icon row. A practitioner write-up for restaurant sites
 puts the booking path in the first bytes and caps the pixel ratio
 [S704]. Method: [food and hospitality 3D](
-../../../skills/web-developer/frameworks/food-and-hospitality-3d.md).
+../../../skills/web-developer/library/w3/food-and-hospitality-3d.md).
 
 ## 10. Arabic is almost absent
 
@@ -115,7 +115,7 @@ which also sets right-to-left, Notion, Nothing, Mandarin Oriental).
 None of the 11 studios and none of the 6 3D showcases does. For UAE
 clients a first-class Arabic build is a differentiator, not a
 formality. Method: [bilingual and crawlable rich sites](
-../../../skills/web-developer/frameworks/bilingual-and-crawlable-rich-sites.md).
+../../../skills/web-developer/library/w3/bilingual-and-crawlable-rich-sites.md).
 
 ## 11. Crawlable content is the exception among the 3D sites
 

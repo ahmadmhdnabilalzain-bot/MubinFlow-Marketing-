@@ -243,3 +243,4 @@ Templates, examples, checklists, reference:
 - [UAE specifics](uae.md): read for Arabic, phones, VAT, .ae.
 - [Tools](tools.md): read to check what a tool can do.
 - [Sources](sources.md): read when tracing any tag [S..].
+- [Creative web teardowns](library/w3/index.md): read for 3D, showroom, menu.

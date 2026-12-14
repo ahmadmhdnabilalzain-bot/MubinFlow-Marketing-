@@ -1,16 +1,17 @@
 # Recurring stacks, by kind of site
 
-Use when a brief names a kind of site (product launch, studio showcase,
-story scroll, tech page, car, restaurant, campaign game, consumer
-store) and the tools must be chosen. It turns what recurred across 41
-current sites into a default per kind. It extends [award techniques](
-award-techniques.md) (the ideas) and [open motion stack](
-open-motion-stack.md) (the licences); it does not repeat them.
+Use when a brief names a kind of site (product launch, studio showcase, story
+scroll, tech page, car, restaurant, campaign game, consumer store) and the tools
+must be chosen. It turns what recurred across 41 current sites into a default
+per kind. It extends [award techniques](../../frameworks/award-techniques.md)
+(the ideas) and [open motion stack](../../frameworks/open-motion-stack.md) (the
+licences); it does not repeat them.
 
 Verified: 2026-12-13. Evidence: [S724] findings 1, 3, 8, 9 and
-`libraries-seen.md`; award lists [S700][S702]. Owner rule 4dx stands:
-no GSAP in our builds; the open map is in [GSAP to open tools](
-gsap-to-open-map.md). Licences and verdicts: [repos-w3](../repos-w3.md).
+`libraries-seen.md`; award lists [S700][S702]. Owner rule 4dx stands: no GSAP in
+our builds; the open map is in
+[GSAP to open tools](../../frameworks/gsap-to-open-map.md). Licences and
+verdicts: [repos-w3](repos-w3.md).
 
 ## The rule behind all of it
 
@@ -43,9 +44,9 @@ techniques, section 1) still reads with the engine switched off.
   1.7 MB); a drivable-world portfolio cost 7.5 MB, mostly physics wasm.
 - **Depart when**: the idea is a world (drive, walk, fly); then use
   rule 3 with a physics engine only if the idea needs it.
-- **Trap**: a script-only shell (4 KB, no heading) makes the work
-  invisible to search; see [bilingual and crawlable rich sites](
-  bilingual-and-crawlable-rich-sites.md).
+- **Trap**: a script-only shell (4 KB, no heading) makes the work invisible to
+  search; see
+  [bilingual and crawlable rich sites](bilingual-and-crawlable-rich-sites.md).
 
 ## 3. Scroll story or 3D world
 
@@ -61,8 +62,7 @@ techniques, section 1) still reads with the engine switched off.
 - **Depart when**: the client holds a GSAP licence and the site already
   runs it; keep it there and add nothing new. [S703]
 - **Trap**: all scenes up front (one site pulled 41 MB of glb files
-  onto a phone). Stage them ([weight ledger](
-  weight-ledger-from-teardowns.md)).
+  onto a phone). Stage them ([weight ledger](weight-ledger-from-teardowns.md)).
 
 ## 4. Technology product page
 
@@ -76,16 +76,14 @@ techniques, section 1) still reads with the engine switched off.
 
 ## 5. Vehicle, workshop, showroom
 
-Film and photography lead; real-time 3D belongs to a separate
-configurator (1 of 10 car sites asked for WebGL on its home page).
-Choose the render route in [showroom and configurator choices](
-showroom-and-configurator-choices.md).
+Film and photography lead; real-time 3D belongs to a separate configurator (1 of
+10 car sites asked for WebGL on its home page). Choose the render route in
+[showroom and configurator choices](showroom-and-configurator-choices.md).
 
 ## 6. Restaurant, café, hospitality
 
 A photograph and a reservation button first; 3D only where a dish or a
-room needs turning. See [food and hospitality 3D](
-food-and-hospitality-3d.md).
+room needs turning. See [food and hospitality 3D](food-and-hospitality-3d.md).
 
 ## 7. Campaign game
 
@@ -111,15 +109,15 @@ requests; set a request budget too.
 - **Babylon.js**: rule-heavy configurators; two big brand tools in
   [S701] use it. Choose with the W1 pack's engine table.
 - **Spline**: a small accent by a designer who owns the plan; vendor
-  runtime, study only for builds we ship (see [repos-w3](
-  ../repos-w3.md)).
+  runtime, study only for builds we ship (see [repos-w3](repos-w3.md)).
 - **OGL or PixiJS**: a shader image or a 2D effect without a scene
   graph.
 - **CSS and video**: when the idea is flat. Prefer this first.
 
 ## Arabic and right to left
 
-Every kind above mirrors: the gate, the nav, the type pair and any 3D
-label as HTML text. See [scene fallbacks and RTL](
-scene-fallbacks-and-rtl.md); the teardown found Arabic alternates on 4
-of 41 sites, so it is a differentiator. [S724]
+Every kind above mirrors: the gate, the nav, the type pair and any 3D label as
+HTML text. See
+[scene fallbacks and RTL](../../frameworks/scene-fallbacks-and-rtl.md); the
+teardown found Arabic alternates on 4 of 41 sites, so it is a differentiator.
+[S724]
