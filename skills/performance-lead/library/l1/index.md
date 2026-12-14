@@ -24,6 +24,12 @@ the compliance pack.
   and to read "learning limited".
 - [Other platforms](short-video-and-b2b-platforms.md): read to pick
   TikTok, Snapchat, LinkedIn, Microsoft or Apple and its bid and budget.
+- [LinkedIn and TikTok in depth](linkedin-tiktok-in-depth.md): read to
+  sign a list upload, lead form, event ID set-up or creator post.
+- [Conversion adjustments](conversion-adjustments.md): read before a
+  refund, restatement or retraction reaches Google Ads.
+- [API versions and spend cap](api-versions-and-spend-cap.md): read for
+  sunset dates and a Meta account that stopped spending.
 - [Programmatic](programmatic.md): read to choose a deal type, check
   fees and supply paths, or refuse a DSP.
 - [Verification](verification.md): read for viewability, invalid
@@ -52,4 +58,4 @@ the compliance pack.
 ## Evals
 
 Questions with keys: `evals/performance-lead/l1-questions.md` and
-`l1-questions-2.md`.
+`l1-questions-2.md`. Fix wave 2: `fix2-b18-questions.md`.
