@@ -18,7 +18,7 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
 - `calendar-sport-culture.md`: 2 (was 2); no Choosing; event dates need checks
 - `culture.md`: 2 (was 2); Choosing added; halal and alcohol detail unsourced
 - `digits-and-bidi.md`: 2 (was 2); standards read 2026-12-13; no Choosing
-- `geography.md`: 1 (was 1); names from general knowledge; no Choosing
+- `geography.md`: 2 (was 1); Choosing added; Makani coverage unconfirmed
 - `languages.md`: 2 (was 1); draft law read; speaker shares unpublished
 - `media-platforms.md`: 2 (was 2); Choosing added; reach read 2026-12-10
 - `money.md`: 2 (was 0); was 22 lines; symbol, VAT, Choosing added

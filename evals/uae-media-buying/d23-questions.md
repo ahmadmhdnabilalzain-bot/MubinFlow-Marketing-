@@ -235,3 +235,27 @@ How long can survey approval take?
 Expected: Up to 48 hours; book before the flight.
 
 File: measurement.md
+
+### Q31 (expert)
+Why is a reseller's 15 to 30 percent discount not a quote?
+
+Expected: It was a reseller's report; get the station's net rate in writing,
+  valid 30 days with the season stated.
+
+File: rates-and-budgets.md
+
+### Q32 (selection)
+A Ramadan flight is requested two weeks before. Which routes?
+
+Expected: Inventory not season-priced, such as search and retail media;
+  seasonal outdoor and TV need four to six weeks.
+
+File: rates-and-budgets.md
+
+### Q33
+Which routes have no verified published rate?
+
+Expected: Roadside faces, Metro, airport, Shahid, YouTube in the UAE, press,
+  delivery apps and marketplaces.
+
+File: rates-and-budgets.md

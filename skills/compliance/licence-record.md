@@ -1,6 +1,6 @@
 # The licence record: what to log for every asset
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read when you bring any third-party or generated asset into a piece of
 work: music, sound effects, stock footage and photographs, fonts,
@@ -221,6 +221,21 @@ a font from a design tool.
    tool, plan, terms clause on commercial use, the prompt and a label
    decision. Layla signs off the brand use; the client releases (release level,
    LEDGER 4a).
+
+## Choosing the record depth
+
+- One-off social post with a stock image: log the licence name, terms
+  version, date retrieved, order number and media allowed; one row.
+- Paid media, outdoor or broadcast: log scope, territory, duration,
+  paid use and editing rights in full; ask the licensor for a written
+  confirmation when the licence text is silent on paid use.
+- Open-licence font (OFL) or open music: log the licence name, the
+  repository or page, the date read and the attribution text; keep the
+  licence file with the project.
+- Client-supplied asset: log who supplied it and the client's written
+  statement that it holds the rights; never assume.
+- Bot-protected licence pages (some stock sites could not be read on
+  2026-12-14): save the licence PDF or the order email as the record.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

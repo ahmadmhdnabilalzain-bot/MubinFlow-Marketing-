@@ -41,7 +41,8 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
 - `ip-and-likeness.md`: 2 (was 2); no Choosing; read 2026-12-06
 - `labour-and-admin-dates.md`: 2 (was 0); was a pointer; portal figures read
   today
-- `licence-record.md`: 1 (was 1); process file; two sources; no Choosing
+- `licence-record.md`: 2 (was 1); Choosing added; stock licence pages bot-
+  blocked
 - `map-of-regulators.md`: 2 (was 2); sourced; no Choosing
 - `media-access-and-retention.md`: 2 (was 1); seven-year tax clock added; VAT
   period open
@@ -55,14 +56,15 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
 - `permit-chain-check.md`: 2 (was 1); creator line re-read; Choosing added
 - `platform-ad-policies-meta-formats.md`: 2 (was 2); Meta pages dated
   2026-12-10; no Choosing
-- `platform-ad-policies-meta-google-more.md`: 1 (was 1); two sources; platform
-  pages undated
+- `platform-ad-policies-meta-google-more.md`: 2 (was 1); verification pages
+  re-read; UAE entry unconfirmed
 - `platform-ad-policies-meta-google.md`: 2 (was 2); no Choosing; platform
   pages 2026-12-06
 - `platform-ad-policies-other.md`: 2 (was 2); no Choosing; platform pages
   2026-12-06
 - `preflight-check.md`: 2 (was 1); no sources by design; Choosing added
-- `private-data-in-media.md`: 1 (was 1); two sources; redaction methods thin
+- `private-data-in-media.md`: 2 (was 1); metadata strip run; Choosing added;
+  photo EXIF not run
 - `promises-and-own-terms.md`: 2 (was 1); Choosing added; law read via
   consumer file
 - `promotions-and-competitions.md`: 2 (was 2); no Choosing; read 2026-12-06

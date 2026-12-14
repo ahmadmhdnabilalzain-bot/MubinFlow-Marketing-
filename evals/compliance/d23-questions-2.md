@@ -172,3 +172,99 @@ Can a gate be skipped to meet a date?
 Expected: No; shorten only by reusing a dated record that still holds.
 
 File: preflight-check.md
+
+### Q22 (expert)
+What is the retained effect of `-map_metadata -1` on a clip carrying title,
+comment and GPS tags?
+
+Expected: Title, comment, location and encoder tags are removed; only
+  container tags (brand, handler, language) remain. Burned-in names are not
+  touched.
+
+File: private-data-in-media.md
+
+### Q23 (selection)
+A bystander's face at the frame edge versus a plate on a car. Which redaction?
+
+Expected: Face: strong blur or mosaic only if no feature survives, otherwise
+  fill. Plate and any text: opaque fill, since blur can be sharpened.
+
+File: private-data-in-media.md
+
+### Q24
+What is the cheapest redaction?
+
+Expected: No capture: a demo account, clean profile and do-not-disturb.
+
+File: private-data-in-media.md
+
+### Q25 (expert)
+What do the Google verification update notices say about the UAE?
+
+Expected: The notices re-read name added regions and no UAE entry, so whether
+  a UAE advertiser is asked to verify stays unconfirmed; status updates within
+  5 business days.
+
+File: platform-ad-policies-meta-google-more.md
+
+### Q26 (selection)
+An account is suspended for misrepresentation. Open a new one?
+
+Expected: No: send the client the facts and appeal route; a second account can
+  look like circumvention.
+
+File: platform-ad-policies-meta-google-more.md
+
+### Q27
+Who completes an advertiser verification task?
+
+Expected: The client's licence-holder; the agency prepares the checklist only.
+
+File: platform-ad-policies-meta-google-more.md
+
+### Q28 (expert)
+What does the licence record need for paid media on a stock image?
+
+Expected: Scope, territory, duration, paid use and editing rights in full; ask
+  the licensor in writing where the text is silent on paid use.
+
+File: licence-record.md
+
+### Q29 (selection)
+A font under OFL: what is recorded?
+
+Expected: Licence name, repository or page, date read, attribution text; keep
+  the licence file with the project.
+
+File: licence-record.md
+
+### Q30
+What if a stock licence page cannot be read?
+
+Expected: Save the licence PDF or the order email as the record.
+
+File: licence-record.md
+
+### Q31 (expert)
+Which 2026 amendment articles does the press say touch consumer rules, and do
+they cover 'free' wording?
+
+Expected: Articles 9, 40 and 41 of Decision 66 of 2023: price measures,
+  platform responsibility, penalties; none on free or delivery wording.
+
+File: free-delivery-and-dated-claims.md
+
+### Q32 (selection)
+Courier cover differs by emirate. Which free-delivery line?
+
+Expected: 'Free delivery in Dubai and Abu Dhabi', naming areas, not 'UAE-
+  wide'.
+
+File: free-delivery-and-dated-claims.md
+
+### Q33
+When does a 'same day' line fit?
+
+Expected: A named zone, an order cut-off and stock held in that zone.
+
+File: free-delivery-and-dated-claims.md

@@ -86,5 +86,20 @@ If the log shows 29,000 plays, cost per verified play is AED 1.38
 - A client compares two quotes with different loop lengths; convert
   to cost per play first.
 
+## Choosing how to price a plan
+
+- Published range exists (FM radio spot): use it only as a sanity check
+  on a quote; the platform guide is a reseller (tier X) and discounts
+  of 15 to 30 percent were reported, not promised.
+- No published rate (roadside, Metro, airport, press, Shahid): do not
+  invent one; ask two sellers for written quotes valid 30 days with the
+  season stated, and convert to cost per play or per thousand.
+- Short flight inside Ramadan, Eid or National Day: add the season
+  column and hold a rate in writing; fits a client who can book four to
+  six weeks ahead. Not a fit for a late request, where the plan should
+  use inventory that is not season-priced (search, retail media).
+- Dollar quote or foreign platform: confirm currency and VAT first
+  (see the VAT file in compliance for the reverse charge).
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

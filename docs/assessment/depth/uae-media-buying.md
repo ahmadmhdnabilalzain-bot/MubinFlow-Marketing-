@@ -18,7 +18,7 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
 - `ooh-dubai.md`: 2 (was 2); guideline text itself unread; Choosing added
 - `press.md`: 2 (was 1); circulation audit not found; Choosing added
 - `public-space-rules.md`: 2 (was 2); 13 sources; no Choosing
-- `rates-and-budgets.md`: 1 (was 1); few published rates exist; quote-only
+- `rates-and-budgets.md`: 2 (was 1); Choosing added; few published rates exist
 - `retail-media.md`: 3 (was 2); noon settings read today; Amazon, Talabat
   rates open
 - `route-map.md`: 2 (was 2); 12 sources; no Choosing
