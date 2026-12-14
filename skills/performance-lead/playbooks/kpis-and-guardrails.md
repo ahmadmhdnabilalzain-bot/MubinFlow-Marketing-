@@ -1,7 +1,8 @@
 # Playbook: set channel KPIs and guardrails
 
-Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+Verified: 2026-12-14 (Meta budget and spending-limit pages read [S20904],
+[S20906]; the floor, ceiling and stop-loss figures are the agency's own
+judgment, not vendor settings.)
 
 **Trigger.** A channel is added, a budget changes, or the weekly
 review shows a channel without written limits.
@@ -27,7 +28,11 @@ on), **target**, **floor** (the worst result tolerated), **ceiling**
    break-even figure: a channel below break-even for two reads is in
    stop-loss. A new channel's floor is the allowable CPA plus
    30 per cent during its first learning period [judgment].
-3. **Set the ceiling.** The monthly cap, plus a daily alert at
+3. **Set the ceiling.** On Meta a daily budget is an average that may
+   run 75 per cent over on a day, and a lifetime budget is a hard cap
+   [S20904]; a campaign spending limit stops every ad at the limit
+   [S20906], so use it as the ceiling, not as a pacing tool. The monthly cap,
+   plus a daily alert at
    150 per cent of plan ([risk controls](../frameworks/risk-controls.md)).
 4. **Pick leading indicators** the specialists can act on: click-to-
    lead rate, qualified rate, impression share lost to budget,

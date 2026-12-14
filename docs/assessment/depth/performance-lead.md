@@ -136,3 +136,13 @@ Format: path, score, what is missing.
 - library/m14/team-and-commercial.md: 1: method, few sources
 - library/m14/video-ctv-audio.md: 1: reach and lift pages unfound
 - library/m14/example-wasl-creative-cadence.md: 1: fictional, no sources
+
+## D90 (read 2026-12-14)
+
+- 1>3 playbooks/weekly-review.md - Google lag and Meta budget read
+- 1>3 playbooks/kpis-and-guardrails.md - Meta budget and limit read
+- 1>3 playbooks/budget-allocation.md - Meta budget pages read
+- 1>3 library/m14/video-ctv-audio.md - Reach Planner, lift pages read
+- 1>2 library/m14/funnel-cro-handoff.md - ICE and PIE pages unread
+- 1>2 library/m14/team-and-commercial.md - fee terms unread, training read
+- 1>2 library/m14/example-wasl-creative-cadence.md - fictional, 50 read

@@ -1582,3 +1582,111 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: Advantage+ state needs Advantage+ audience, campaign budget and
   placements; existing-customer budget percentage field not available for new
   Advantage+ campaigns; old ASC API creation ends from v25.0
+
+## S20900
+- title: Find out how long it takes for your customers to convert
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6239119
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: conversions can be reported up to 90 days after the click,
+  depending on the conversion window; recent data looks weaker because later
+  conversions are missing while spend is fully reported
+
+## S20901
+- title: About Reach Planner
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9427120
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: plans reach, frequency, views and conversions for YouTube and
+  video partners; forecasts are estimates; reach curves flatten as budget
+  rises; frequency caps work on cookies per line item; Target Frequency 2 to 4
+  a week or 4 to 8 a month; effective frequency 1+ to 10+
+
+## S20902
+- title: About certainty of lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14744837
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: certainty is 1 minus p-value; Google aims for 90 per cent; results
+  below 50 per cent are not reported; table of 70 to 90 and 90 plus readings
+
+## S20903
+- title: About Brand Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9049825
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free survey tool for Video and Demand Gen; compares people who saw
+  the ad with eligible people who did not; metrics lifted users, cost per
+  lifted user, absolute, headroom and relative lift
+
+## S20904
+- title: About budgets in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/214319341922580
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily budget is an average, may run up to 75 per cent over on some
+  days; no more than 7 times the daily budget in a week ending Saturday;
+  lifetime budget is a hard cap
+
+## S20905
+- title: About campaign budgets and ad set budgets
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/458847204894307
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Advantage+ campaign budget spreads spend by opportunity; minimum
+  and maximum spend limits can be set per ad set; ad set budgets give control
+  when audiences or goals differ
+
+## S20906
+- title: About campaign spending limits
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/481733105308636
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a campaign spending limit stops all ads in the campaign at the
+  limit with a notification; replaced by lifetime budget when Advantage+
+  campaign budget is on
+
+## S20907
+- title: Google Ads training on Skillshop
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7539883
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free courses and certification in Search, Display, Measurement,
+  Video and Shopping
+
+## S20908
+- title: Meta Certification
+- publisher: Meta Blueprint
+- url: https://www.facebook.com/business/learn/certification
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free courses and practice tests, then an online exam;
+  certifications for media buying, media planning, creative strategy and
+  marketing science; specialist badges
+
+## S20909
+- title: Prioritize testing with the PIE framework
+- publisher: Widerfunnel
+- url: https://widerfunnel.com/pie-framework
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: [unverified] page returned not found on read; a search listing
+  says Chris Goward designed PIE to rank test target areas

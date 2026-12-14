@@ -1,13 +1,13 @@
 # YouTube, connected TV, audio and DOOH for performance
 
-Verified: 2026-12-14. Read when a client adds video, connected TV,
+Verified: 2026-12-14 (Reach Planner, Brand Lift and certainty-of-lift
+pages read today [S20901], [S20903], [S20902]). Read when a client adds video,
+connected TV,
 radio, streaming audio or screens to a performance plan. Specs and
 UAE buying routes sit in `platform-specs` and `uae-media-buying`
 (named in plain text, not linked); this file is the planning method.
-The platform pages on reach planning and brand lift could not be
-read today (Google Ads help returned its not-found page), so every
-number below is a method rule tagged [judgment]; the agent reads the
-platform's reach planner and lift study pages on the day.
+Numbers from Google's pages carry their source id; the agency's own
+rules are tagged [judgment]. Meta and CTV vendor pages were not read.
 
 ## Reach and frequency, planned not hoped
 
@@ -17,8 +17,14 @@ platform's reach planner and lift study pages on the day.
    enough times to remember), or response (action).
 3. Plan on a reach curve: the first impressions to a person add the
    most; later ones add less. Ask the platform's planner for reach at
-   three budget levels; find the budget where the curve flattens.
-4. Cap frequency per person per week so spend does not pile up on
+   three budget levels; find the budget where the curve flattens: Google
+   says reach curves flatten as budget rises because spend builds
+   frequency, while views stay near linear [S20901].
+4. In Google's planner a frequency cap works on cookies, so a person on
+   three devices can pass it; Target Frequency offers 2 to 4 a week or
+   4 to 8 a month, and "1+" to "10+" on-target reach shows people reached
+   at a chosen effective frequency [S20901]. Cap frequency per person per week
+   so spend does not pile up on
    the same people; for short offers use a higher cap, for always-on
    a lower one [judgment].
 5. Overlap: video, TV and audio reach the same people. Plan the
@@ -27,7 +33,11 @@ platform's reach planner and lift study pages on the day.
 ## Reading brand lift and incrementality
 
 A brand-lift study compares exposed and unexposed groups on survey
-questions (recall, consideration). Rule: read it as a direction with
+questions (recall, consideration); Google's tool is free for Video and
+Demand Gen and reports absolute, headroom and relative lift and cost per
+lifted user [S20903]. Certainty is 1 minus the p-value: Google aims at
+90 per cent, reports down to 50, and calls 70 to 90 "a good chance"
+[S20902]. Rule: read it as a direction with
 an interval, check the sample size, and never compare studies run on
 different questions. For sales, use a geo split or holdout
 ([geo test power][geo]) because lift studies measure attitudes, not
