@@ -34,6 +34,16 @@ per field; fill each as a senior would.
 - Name and title EN and AR: <values> | agreement to print: <yes/no>
 - Direct line and email: <values> | status
 
+## Card choices (logo package)
+- Faces: <one | two> | Languages: <EN | AR | both> | Size: <value>
+- QR: <yes | no> | link: <value> | tested on two phones: <date>
+- Draft picked: <1 | 2 | 3> | status
+
+## Stamp (logo package)
+- Trade licence copy: <file, or "none: no stamp"> | status
+- Trade name EN and AR, licence number, emirate: <from the licence>
+- Shape: <round | oval | rectangular> | blue and black files: <date>
+
 ## Credentials and proof
 - Certificates, memberships, awards: <name, body, number, year>
   | document | permission | status

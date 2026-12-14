@@ -42,7 +42,9 @@ Meta (campaigns package only)
   client straight to that one Meta screen; the agency does not create
   it for them.
 - Ask for the consent to cover only what the campaigns need: posts
-  and reels, comments, insights, and the ad account. The client can
+  and reels, comments, insights, and the ad account; plus messages
+  when the client said yes to comment and DM replies (4hr), which is
+  why Connect then asks for comments and messaging access. The client can
   withdraw it on Meta at any time; record the date it was given.
 - The agency never creates assets inside its own portfolio for the
   client. Only the owner of an asset can pick it on the consent page

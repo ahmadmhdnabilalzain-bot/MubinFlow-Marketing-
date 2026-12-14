@@ -11,7 +11,8 @@ printer's sheet contradicts.
 
 ## Print items
 
-- Business card: 90 x 50 or 85 x 55 mm; stock 300 to 400 gsm; matt or
+- Business card: 90 x 50 mm (UAE standard) or 85 x 55 mm [S40609];
+  stock 300 to 400 gsm; matt or
   soft-touch lamination, spot UV, foil, edge paint; type minimum 7 pt
   contact, 6 pt legal line.
 - Letterhead: A4 210 x 297 mm; stock 100 to 120 gsm uncoated; usually no

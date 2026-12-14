@@ -42,7 +42,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
   runs are shorter than a counted run: USD 0.50 and 0.30 Fable [estimate].
 - **Price (LEDGER 4hq)**: paid ads management with the daily comment and
   DM replies of section 5 is one service at AED 3,000 a month, ad spend
-  apart. Cost = sections 4 + 5: Fable AED 892 (USD 242.83), mix AED 325;
+  apart. Cost = sections 4 + 5: Fable AED 892 (USD 242.93), mix AED 325;
   margin AED 2,108 (70.3%) worst case, AED 2,675 (89.2%) on the mix. Half
   the price is AED 1,500: cost is under it, **no flag**. Set-up once
   (4 + 5): Fable AED 63, mix AED 16; no set-up fee is named, so it is the
@@ -65,8 +65,10 @@ Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
 - Monthly report: analyst S, 1 x 0.618 = 0.62
 - Monthly base: Fable 49.98; mix 12.49.
 - Monthly rework, x1.5 runs on the * tasks [estimate]: Fable 13.97; mix 3.49.
-- Zernio inbox: 10,000 messages a month included [S23]: USD 0.00
-- Monthly Claude with rework: Fable 63.95; mix 15.99; fees 0.00.
+- Zernio inbox meter: 10,000 outbound messages a month free per team,
+  then USD 1 per 10,000 [S14624]; worst case 1,000 replies for this
+  client, all billed: USD 0.10
+- Monthly Claude with rework: Fable 63.95; mix 15.99; fees 0.10.
 One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Community rules and reply sets*: community S, 3 x 0.863 = 2.59
 - Arabic edit of reply sets*: arabic editor S, 2 x 0.361 = 0.72
@@ -74,7 +76,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - One-off base: Fable 3.81; mix 0.95.
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 1.90; mix 0.48.
 - One-off Claude with rework: Fable 5.71; mix 1.43; fees 0.00.
-- **Monthly total**: Fable worst case USD 63.95 (AED 235); 4hg mix USD 15.99
+- **Monthly total**: Fable worst case USD 64.05 (AED 235); 4hg mix USD 16.09
   (AED 59).
 - **One-off**: Fable USD 5.71 (AED 21); mix USD 1.43 (AED 5).
 - Sold only inside the ads service (4hq), with no price of its own; its
@@ -142,10 +144,9 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
   nearest counted run, all **[estimate]**. The domain is the client's
   (never a line).
 
-### Hosting, when the agency hosts (LEDGER 4ho)
+### Hosting, when the agency hosts (LEDGER 4ho, 4hs)
 The client chooses: host it themselves, or the agency hosts on Cloudflare
-and the client pays AED 500 (before VAT; **open**: per month or per year,
-lead recommends per year).
+and the client pays AED 500 a year (4hs, before VAT).
 - Cloudflare Workers Paid, USD 5 a month for the account [S9], taken whole
   per site as the worst case: USD 5 = AED 18 a month, AED 220 a year.
 - Cloudflare Pro plan for the site's zone (web application firewall and bot
@@ -155,11 +156,10 @@ lead recommends per year).
 - Domain: Cloudflare Registrar sells at cost [S35500]; its per-name prices
   were not readable on the page: `[unverified]`. A domain the agency
   buys is a pass-through; the client's own domain is never a line.
-- Margin, per month at AED 500: AED 482 (96%) lean, AED 408 (82%) with
-  Pro: no flag. Per year at AED 500: AED 280 (56%) lean, no flag (cost AED
-  220 is under half, 250); with Pro cost AED 1,102 passes the price: **flag
-  to the Managing Director**. A per-year price holds only on the lean
-  plan.
+- Margin, per year at AED 500 (4hs): AED 280 (56%) lean, no flag (cost
+  AED 220 is under half, 250). With Pro the cost AED 1,102 passes the
+  price: Pro is quoted on its own line and never sold at AED 500. The
+  AED 500 holds only on the lean plan.
 
 ## 6b. Email, monthly: reference only, not offered (LEDGER 4hq)
 Not sold for now (4hq). WhatsApp marketing was removed first (4ho): Meta's
