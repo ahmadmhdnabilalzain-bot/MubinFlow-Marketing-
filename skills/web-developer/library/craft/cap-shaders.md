@@ -8,7 +8,8 @@ One fullscreen triangle, one `ShaderMaterial`, no textures unless the
 effect needs a real image. Starter code for the first pattern is in
 `templates/cap-shaders-starter/`: copy it with `site_workspace` act
 `seed`, then `install`, `build`, `preview`. It uses Vite, three r187
-and Lenis, nothing else. Four patterns below: `01-gradient`, `02-liquid`, `03-flow`,
+and Lenis, nothing else. Four patterns below: `01-gradient`, `02-liquid`,
+`03-flow`,
 `04-glass`. Each has a phone tier and a poster for reduced motion.
 Finish every shader with the same two lines: film grain, then
 triangular dither (`src/glsl/finish.glsl`).
@@ -69,7 +70,8 @@ phone). Grain is luminance weighted so shadows stay clean.
 ## 02 Hover lens and liquid transition
 
 Two screenshots of real pages (grab the real page with `site_look` or
-`web_capture` at 1280x800 and 390x844, 1.5x and 2.5x), mipmapped, anisotropic. Card drawn with a
+`web_capture` at 1280x800 and 390x844, 1.5x and 2.5x), mipmapped, anisotropic.
+Card drawn with a
 rounded-box SDF and a soft shadow, so nothing is a DOM overlay.
 
 - Front: `edge = p*1.9 - 0.45 - diag + fbm*0.55`; `mix = smoothstep(
@@ -168,7 +170,8 @@ also went lilac. Teal, coral and sand fixed patterns 01 and 02.
 ## Reduced motion, no GL, software GL
 
 `html.poster` hides the canvas and shows a `<picture>` poster (own
-phone source). Posters are captures of the live scene: take them with `web_capture`
+phone source). Posters are captures of the live scene: take them with
+`web_capture`
 at 1600x1000 and 780x1688 (jpg, 33 to 80 KB each), with the copy
 hidden.
 Demo 2 swaps screens by changing the image on the button, no motion.
