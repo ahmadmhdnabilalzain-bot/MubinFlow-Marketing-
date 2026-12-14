@@ -64,7 +64,9 @@ export function FragmentField() {
     const rand = rng(5);
     const warm = new Color(PALETTE.warm);
     const cool = new Color('#d8dee8');
-    for (let i = 0; i < count; i++) m.setColorAt(i, rand() > 0.85 ? warm : cool);
+    for (let i = 0; i < count; i++) {
+      m.setColorAt(i, rand() > 0.85 ? warm : cool);
+    }
     if (m.instanceColor) m.instanceColor.needsUpdate = true;
   }, [count]);
 
