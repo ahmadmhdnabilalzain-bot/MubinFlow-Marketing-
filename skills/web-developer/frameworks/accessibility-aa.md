@@ -4,7 +4,7 @@ Use when building, reviewing or auditing a page. No automatic test
 proves conformance; automated tools find only part of the problems.
 [S11]
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Status
 
@@ -54,7 +54,12 @@ up 96% of detected errors. [S11] Fix them first.
    `aria-describedby`; do not make people retype data already given
    (3.3.7). [S10]
 9. **Motion and media**: captions for speech video; no autoplay with
-   sound; respect `prefers-reduced-motion`.
+   sound; respect `prefers-reduced-motion`. The query matches when the
+   visitor turned on the device setting to remove or replace motion;
+   it is supported in all current browsers since January 2020. Scaling
+   and panning of large objects are the usual triggers, so a 3D scene
+   or a parallax hero needs a still or slow-fade alternative, not only
+   a shorter animation. Test with the setting on. [S12307]
 10. **Zoom**: content works at 200% zoom and 320 px width without
     horizontal scroll.
 11. **Direction**: Arabic pages use `dir="rtl"` on `<html>`; see
@@ -85,6 +90,21 @@ Checked: valid HTML5 (`type="tel"`, `autocomplete` token `tel`).
   it non-sticky or give the page scroll padding.
 - Contrast of text over a hero image changes with the crop; test at
   the narrowest and widest crop.
+
+## Choosing
+
+- **Automated checker only** (axe, WAVE, Lighthouse): a quick sweep of
+  many pages. Never as the sign-off; it finds only part of the
+  problems.
+- **Checker plus keyboard walk**: every build and every launch. The
+  default for a client page; cheap and finds focus and order errors.
+- **Add a screen-reader pass** by a person or a service when the
+  page has a form that takes payment or a booking, a 3D control or a
+  custom widget. Not needed for a static text page. State plainly
+  when none was run.
+- **Overlay widget**: not an option for conformance; fix the markup.
+- Decide by risk: the more a visitor must do on the page, the more
+  manual passes it needs. [judgment]
 
 ## Failure modes
 
