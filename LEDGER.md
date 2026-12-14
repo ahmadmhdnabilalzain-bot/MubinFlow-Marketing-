@@ -5012,3 +5012,12 @@ The owner's words are in
   repository or hosting later. The agent records its intake,
   research, two or three routes and its choice before any code.
   Nothing goes live without the owner's yes.
+
+### 4ic. TikTok data and Meta set-up on hold (owner, 14 Dec)
+
+- **Owner**: leave the TikTok scraper question and the Meta set-up
+  for later; the owner will raise them.
+- **Decided**: no purchase, no account step and no reminder on
+  either until the owner brings them back (supersedes the next
+  steps in 4hz and 4ia). Competitor research runs on public pages
+  only meanwhile.
