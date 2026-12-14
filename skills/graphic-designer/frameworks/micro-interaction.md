@@ -122,3 +122,22 @@ needed.
 
 Play it at one third speed. If two things move at once and the eye
 does not know where to go, remove one.
+
+## Choosing
+
+- A press or tick: 100 to 200 ms ease-out. Not a spring that outlasts
+  the action.
+- A sheet or page: 250 to 400 ms. Not over 500 ms on a phone.
+- A loading wait over 1 second: a skeleton. Under 1 second: nothing.
+- An attention cue once: a single move on first load. Not a loop beside
+  text; it fails the pause rule.
+- Reduced motion: a still or a fade as the alternative. Near
+  alternative: shorter durations only; fine for most, not for
+  vestibular triggers such as large parallax.
+
+## Traps
+
+- Motion that hides a slow page rather than the wait; fix the page.
+- Stagger over five items becomes a queue.
+- Arabic reveal animated letter by letter breaks joining (see Arabic
+  in motion).
