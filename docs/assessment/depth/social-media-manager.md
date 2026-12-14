@@ -31,8 +31,8 @@ Scores of the other files, lowest first:
 - 0>2 frameworks/localisation.md - no per-platform Arabic tool read
 - 0>3 frameworks/repurposing.md - TikTok and YouTube Shorts rules unread
 - 0>2 frameworks/staff-authored-content.md - LinkedIn employee posting rules
-- library/f3/build-platform-presence.md: 0: no source, no Choosing, thin traps
-- library/f3/craft-a-short-post.md: 0: no vendor source, no Choosing, thin traps
+- 0>2 library/f3/build-platform-presence.md - vendor pages partly unreadable
+- 0>2 library/f3/craft-a-short-post.md - vendor pages partly unreadable
 - library/f3/craft-fanar-optics.md: 0: no vendor source, no Choosing, thin traps
 - library/j2/creator-deal-hayat-clinic.md: 0: no source, no Choosing, thin traps
 - library/j2/plan-the-strategy-layer.md: 0: no source, no Choosing, thin traps
@@ -40,8 +40,8 @@ Scores of the other files, lowest first:
 - library/j2/yearly-plan-qamar-gifts.md: 0: no source, no Choosing, thin traps
 - library/m6/accounts-handover-dar-clinic.md: 0: no source, no Choosing, thin tr
 - library/m6/live-launch-bayt-fitness.md: 0: no source, no Choosing, thin traps
-- owner-terms.md: 0: no vendor source, no Choosing
-- playbooks/content-package-handoff.md: 0: no source, no Choosing, thin traps
+- 0>2 owner-terms.md - vendor pages partly unreadable
+- 0>2 playbooks/content-package-handoff.md - vendor pages partly unreadable
 - 0>2 playbooks/content-system-and-batching.md - other schedulers unread
 - 0>2 playbooks/creator-and-ugc-programme.md - TikTok authorisation unread
 - 0>2 playbooks/listening-to-ideas.md - no vendor listening limits read
@@ -65,37 +65,37 @@ Scores of the other files, lowest first:
 - 1>2 frameworks/social-seo.md - platform search pages not re-read
 - 1>2 frameworks/studied-social.md - no vendor source exists
 - 1>2 frameworks/trend-forecasting.md - trend surfaces unread
-- library/f3/audio-clips.md: 1: no vendor source, thin traps
+- 1>2 library/f3/audio-clips.md - vendor pages partly unreadable
 - library/f3/presence-zahra-kitchen.md: 1: no Choosing, thin traps
-- library/j2/ambassador-programmes.md: 1: no vendor source, thin traps
-- library/j2/creator-contracts.md: 1: no vendor source, thin traps
-- library/j2/new-platform-test.md: 1: no vendor source
-- library/j2/rate-cards.md: 1: no vendor source, thin traps
-- library/j2/voice-chart.md: 1: no vendor source
-- library/j2/yearly-arc.md: 1: no vendor source
-- library/m6/account-recovery.md: 1: no vendor source
-- library/m6/inbox-suites-and-care-handoff.md: 1: no vendor source
-- library/m6/mobile-editing-and-link-tools.md: 1: no vendor source
-- library/m6/run-a-live-event.md: 1: no vendor source, thin traps
-- library/m6/secure-and-hand-over-accounts.md: 1: no vendor source, thin traps
-- library/m6/shoot-logistics.md: 1: no vendor source
-- playbooks/assess-new-client.md: 1: no vendor source, no Choosing
+- 1>2 library/j2/ambassador-programmes.md - vendor pages partly unreadable
+- 1>2 library/j2/creator-contracts.md - vendor pages partly unreadable
+- 1>2 library/j2/new-platform-test.md - vendor pages partly unreadable
+- 1>2 library/j2/rate-cards.md - vendor pages partly unreadable
+- 1>2 library/j2/voice-chart.md - vendor pages partly unreadable
+- 1>2 library/j2/yearly-arc.md - vendor pages partly unreadable
+- 1>2 library/m6/account-recovery.md - vendor pages partly unreadable
+- 1>2 library/m6/inbox-suites-and-care-handoff.md - vendor pages partly
+- 1>2 library/m6/mobile-editing-and-link-tools.md - CapCut pages unreadable
+- 1>2 library/m6/run-a-live-event.md - vendor pages partly unreadable
+- 1>2 library/m6/secure-and-hand-over-accounts.md - vendor pages partly
+- 1>2 library/m6/shoot-logistics.md - vendor pages partly unreadable
+- 1>2 playbooks/assess-new-client.md - vendor pages partly unreadable
 - 1>2 playbooks/brand-collaborations.md - none further
-- playbooks/direct-the-video.md: 1: no Choosing, thin traps
+- 1>2 playbooks/direct-the-video.md - vendor pages partly unreadable
 - 1>2 playbooks/instagram-account-stages.md - none further
-- playbooks/monthly-calendar.md: 1: no vendor source, no Choosing
-- playbooks/on-camera-direction.md: 1: no vendor source, no Choosing
+- 1>2 playbooks/monthly-calendar.md - vendor pages partly unreadable
+- 1>2 playbooks/on-camera-direction.md - vendor pages partly unreadable
 - 1>2 playbooks/paid-social-creative.md - TikTok steps unreadable
 - 1>2 playbooks/platform-strategy.md - no platform weights read
 - 1>2 playbooks/platform-whatsapp.md - none further
 - 1>2 playbooks/platform-x.md - X video guidance unread
 - 1>2 playbooks/profile-and-search.md - none further
 - 1>2 playbooks/schedule-and-publish.md - tool limits by vendor unread
-- playbooks/signoff-workflow.md: 1: no vendor source, no Choosing, thin traps
-- playbooks/social-study.md: 1: no vendor source, no Choosing
+- 1>2 playbooks/signoff-workflow.md - vendor pages partly unreadable
+- 1>2 playbooks/social-study.md - vendor pages partly unreadable
 - 1>2 playbooks/stories.md - none further
 - 1>2 playbooks/trend-monitoring.md - trend surfaces unreadable
-- playbooks/video-brief.md: 1: no Choosing, thin traps
+- 1>2 playbooks/video-brief.md - vendor pages partly unreadable
 - frameworks/ai-production.md: 2: no Choosing
 - frameworks/api-limits.md: 2: no Choosing
 - frameworks/brand-safety.md: 2: no Choosing
