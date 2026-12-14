@@ -60,4 +60,5 @@ approximate. Format: time, step, pack file that told me to, judgement.
   plumbing done; 3D hero and below-hero composition left to the winning
   concept; sections are mount points. VAT removed (4io); SEO and GEO
   naming (4ip). Re-ran the checks and recaptured all pages.
-- 21:40 Screens: 1280 saved at 1024 wide, 1440 and 1920 at 960 wide, to keep the folder under 10 MB.
+- 21:40 Screens: 1280 saved at 1024 wide, 1440 and 1920 at 960
+  wide, to keep the folder under 10 MB.
