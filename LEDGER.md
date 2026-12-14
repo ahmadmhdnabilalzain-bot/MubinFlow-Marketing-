@@ -5057,3 +5057,14 @@ The owner's words are in
   type, imagery, motion and how the palette is used, never the
   palette or the logo; a missing state colour is a tint or shade of
   an existing one.
+
+### 4ig. Where mubinflow.ae lives (owner, 14 Dec)
+
+- **Owner**: the mubinflow.ae source is in the platform repository.
+- **Found**: an Astro static site in `site/` on the platform repo's
+  branch `claude/mubinflow-website`, deployed on Cloudflare Pages,
+  with its own spec and design-direction documents.
+- **Decided**: the redesign imports that folder as it is and
+  upgrades it in later commits, so the change can be ported back to
+  the platform repository. Porting back and deploying wait for the
+  owner's yes on the design.
