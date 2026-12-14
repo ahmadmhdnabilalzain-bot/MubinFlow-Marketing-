@@ -20,7 +20,9 @@ client's mood and questions.
 3. **Choose the story.** Pick the two or three insights that change a
    decision. Cut the rest to the appendix. Done when each insight
    passes: would the client act differently knowing this.
-4. **Compare fairly.** Same-length windows, holiday-aligned
+4. **Compare fairly.** Run the case check in
+   [tool limits](../frameworks/reporting-tool-limits.md) first.
+   Same-length windows, holiday-aligned
    ([baselines](../frameworks/baselines-seasonality.md)); say so in
    the report. Done when no comparison crosses Ramadan or Eid
    unadjusted.

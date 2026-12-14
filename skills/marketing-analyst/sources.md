@@ -1994,3 +1994,59 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: open funnel enters at any step, closed at step 1; a user
   who misses a step falls out of later steps; only the first run in
   the date range is reported; five-user counting example
+
+## S37300
+- title: Troubleshoot Data Studio (Looker Studio) reports
+- publisher: Google Cloud, Data Studio
+- url: https://docs.cloud.google.com/looker/docs/studio/troubleshooting-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GA4 Data API quotas apply; token usage dialog; advice to
+  reduce charts; no published chart or page cap
+
+## S37301
+- title: Manage data freshness
+- publisher: Google Cloud, Data Studio
+- url: https://docs.cloud.google.com/looker/docs/studio/manage-data-freshness
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: refresh options by connector; blend uses shortest interval
+
+## S37302
+- title: Extract data for faster performance
+- publisher: Google Cloud, Data Studio
+- url: https://docs.cloud.google.com/looker/docs/studio/extract-data-for-faster-performance
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: extract 100 MB and 750,000 row limits
+
+## S37303
+- title: How blends work
+- publisher: Google Cloud, Data Studio
+- url: https://docs.cloud.google.com/looker/docs/studio/how-blends-work-in-looker-studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five sources and five tables; join types; union distinct
+
+## S37304
+- title: Data Studio release notes
+- publisher: Google Cloud, Data Studio
+- url: https://docs.cloud.google.com/data-studio/release-notes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rebrand 16 Apr 2026; Conversational Analytics preview,
+  multi-region, GA dates
+
+## S37305
+- title: What's new in Google Analytics (archive)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/13420269
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Generated insights 2 Apr 2025; Analytics Advisor 12 Dec 2025
