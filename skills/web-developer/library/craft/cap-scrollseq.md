@@ -174,7 +174,7 @@ progress, so they hold on the phone set too.
   scene up with a view offset (y +10 percent).
 - Last frame painted at load (see Runtime). Video seek loop (see
   Video variant).
-- All-keyframe and normal-GOP video must be compared; the lighter GOP file looked
+- Compare all-keyframe and normal-GOP video; the lighter GOP file looked
   like a win until the scrub test.
 
 ## Honest comparison with the reference
