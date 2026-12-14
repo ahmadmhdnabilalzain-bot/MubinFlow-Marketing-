@@ -51,3 +51,9 @@ function plainMode() {
 }
 
 boot();
+
+// Staggered entrances for DOM text (the GL tiles move with scroll).
+const io = new IntersectionObserver((es) => es.forEach((e) => {
+  if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+}), { threshold: 0.2 });
+document.querySelectorAll('.rise').forEach((el) => io.observe(el));
