@@ -85,7 +85,8 @@ missing is stated.
   not tied to trend decisions
 - Audience and demographic reading: **thin**.
   `trend-analyst/frameworks/fit-and-risk.md`; no who-is-driving-it reading
-- Geography: UAE, emirate and city-level reading: **thin**.
+- Geography: UAE, emirate and city-level reading: **held**. `trend-
+  analyst/library/g11/uae-subcultures.md` (G11). Was thin.
 `trend-analyst/frameworks/ramadan-hours.md`; no emirate and expatriate-community
   split of a trend
 ### Theory
@@ -100,11 +101,15 @@ missing is stated.
 - Memes: formats, templates, lifespans: **thin**.
   `trend-analyst/frameworks/rights-in-trends.md` covers rights; no meme anatomy
   (template, remix, decay)
-- Subcultures and cultural movements: **missing**. No Emirati and resident
+- Subcultures and cultural movements: **held**. `trend-
+  analyst/library/g11/uae-subcultures.md` (G11). Was missing. No Emirati and
+  resident
   subculture mapping (car, fitness, gaming, fashion, food)
 - Fads versus trends versus macro-shifts: **held**.
   `trend-analyst/frameworks/trend-life.md`
-- Cultural strategy and cultural codes: **missing**. Cultural codes, dominant
+- Cultural strategy and cultural codes: **held**. `trend-
+  analyst/library/g11/cultural-codes.md` (G11). Was missing. Cultural codes,
+  dominant
   and emergent, are not taught
 - Seasonality and the UAE moments calendar: **held**.
   `trend-analyst/playbooks/moments-next-30-days.md`,
@@ -112,16 +117,23 @@ missing is stated.
 - Ramadan hours, time and media behaviour: **held**.
   `trend-analyst/frameworks/ramadan-time.md`,
   `trend-analyst/playbooks/ramadan-quarter.md`
-- Sport, entertainment and event moments: **thin**.
+- Sport, entertainment and event moments: **held**. `trend-
+  analyst/library/g11/event-moments.md` (G11). Was thin.
 `uae-market/calendar-sport-culture.md`; no event-moment playbook (F1, concerts,
   festivals)
-- Weather, summer and travel rhythms: **thin**. `uae-market/calendar-fixed.md`;
+- Weather, summer and travel rhythms: **held**. `trend-
+  analyst/library/g11/event-moments.md` (G11). Was thin. `uae-market/calendar-
+  fixed.md`;
   no summer-rhythm and travel-peak reading
-- Generational and youth culture: **missing**. No Gen Z, millennial and
+- Generational and youth culture: **held**. `trend-
+  analyst/library/g11/generations.md` (G11). Was missing. No Gen Z, millennial
+  and
   Emirati-youth culture map
-- Technology and AI trends: **thin**. `ai-search/SKILL.md`; no tech and AI trend
+- Technology and AI trends: **held**. `trend-analyst/library/g11/consumer-
+  trends-uae.md` (G11). Was thin. `ai-search/SKILL.md`; no tech and AI trend
   reading for consumers
-- Consumer and retail trends: **thin**. `ecommerce/seasonal-playbooks.md`; no
+- Consumer and retail trends: **held**. `trend-analyst/library/g11/consumer-
+  trends-uae.md` (G11). Was thin. `ecommerce/seasonal-playbooks.md`; no
   consumer-trend reading (quick commerce, wellness, resale)
 ### Fit
 
@@ -142,7 +154,8 @@ missing is stated.
   `trend-analyst/playbooks/when-not-to-follow.md`
 - Brand pile-ons and cancel moments: **held**.
   `trend-analyst/playbooks/brand-pile-on.md`
-- Authenticity and brand permission: **thin**.
+- Authenticity and brand permission: **held**. `trend-
+  analyst/library/g11/cultural-codes.md` (G11). Was thin.
   `trend-analyst/frameworks/fit-and-risk.md`; no brand-permission test
 - Competitor and category trend reading: **thin**.
   `trend-analyst/playbooks/read-ad-library.md`; no category-trend map
@@ -181,7 +194,9 @@ missing is stated.
   trend posts
 - Search, SEO and AI-search riding of trends: **thin**.
   `trend-analyst/frameworks/language-and-search.md`; no search-capture playbook
-- Social commerce and live shopping trends: **missing**. No live shopping and
+- Social commerce and live shopping trends: **held**. `trend-
+  analyst/library/g11/consumer-trends-uae.md` (G11). Was missing. No live
+  shopping and
   social commerce trend reading
 - Measurement of cultural impact (effie-style): **thin**.
   `document-shapes/effectiveness-case.json`; no trend-effect method
