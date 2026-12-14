@@ -8,7 +8,7 @@ const BASE = process.env.BASE || 'http://127.0.0.1:4712';
 const out = process.argv[2] || 'out';
 mkdirSync(out, { recursive: true });
 const ARGS = (process.env.GPU_ARGS || '--use-gl=angle --use-angle=vulkan '
-  + '--enable-gpu --ignore-gpu-blocklist').split(' ');
+  + '--enable-gpu --ignore-gpu-blocklist').split(/\s+/);
 const q = (a, p) => a[Math.min(a.length - 1, Math.floor(a.length * p))];
 
 async function run(b, path, vp) {

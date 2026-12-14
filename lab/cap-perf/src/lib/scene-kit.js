@@ -21,5 +21,5 @@ export async function studio(opts = {}) {
   floor.userData.unlit = shadows.plane.userData.unlit = true;
   shadows.blurPlane.userData.unlit = true;
   scene.add(floor, shadows);
-  return { ...stage, tier, lights, floor, shadows };
+  return Object.assign(stage, { tier, lights, floor, shadows });
 }

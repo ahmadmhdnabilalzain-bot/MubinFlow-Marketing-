@@ -14,7 +14,8 @@ new PerformanceObserver((l) => { for (const e of l.getEntries())
   if (!e.hadRecentInput) __m.cls += e.value; })
   .observe({ type: 'layout-shift', buffered: true });
 new PerformanceObserver((l) => { for (const e of l.getEntries())
-  { __m.lcp = e.startTime; (__m.l ||= []).push([Math.round(e.startTime), e.size, e.url.slice(-20), e.element?.tagName]); } })
+  { __m.lcp = e.startTime; (__m.l ||= []).push([Math.round(e.startTime),
+    e.size, e.element?.tagName]); } })
   .observe({ type: 'largest-contentful-paint', buffered: true });
 new PerformanceObserver((l) => { for (const e of l.getEntries())
   if (e.name === 'first-contentful-paint') __m.fcp = e.startTime; })
@@ -42,8 +43,9 @@ async function once(b, path) {
   const ready = Date.now() - t0;
   await page.waitForTimeout(3000);   // let late shifts and tasks land
   const m = await page.evaluate('window.__m');
-  m.sceneAt = await page.evaluate("performance.getEntriesByName('scene-ready')[0]?.startTime ?? 0");
-  if (process.env.TASKS) console.log(JSON.stringify(m.tasks.map(([s, d]) => [Math.round(s), Math.round(d)])), 'lcp', JSON.stringify(m.l));
+  m.sceneAt = await page.evaluate("performance.getEntriesByName("
+    + "'scene-ready')[0]?.startTime ?? 0");
+  if (process.env.TASKS) console.log(JSON.stringify(m.tasks), m.l);
   await ctx.close();
   // TBT of the load phase: FCP up to the first live frame. Frames after
   // that are software-GL cost and say nothing about a real GPU.
@@ -61,5 +63,7 @@ const rows = [];
 for (let i = 0; i < +runs; i += 1) rows.push(await once(b, path));
 await b.close();
 const out = {};
-for (const k of Object.keys(rows[0])) out[k] = +med(rows.map((r) => r[k])).toFixed(3);
+for (const k of Object.keys(rows[0])) {
+  out[k] = +med(rows.map((r) => r[k])).toFixed(3);
+}
 console.log(path, JSON.stringify(out));

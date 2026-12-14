@@ -27,7 +27,8 @@ const info = (p) => p.evaluate(`(() => { const h = __perf.handle;
   const p = await open(800, 500);
   const f0 = await frames(p); await p.waitForTimeout(1500);
   const f1 = await frames(p);
-  await p.evaluate('scrollTo(0, 3000)'); await p.waitForTimeout(600);
+  await p.evaluate("document.getElementById('main').style.height = '4000px'");
+  await p.evaluate('scrollTo(0, 3500)'); await p.waitForTimeout(600);
   const g0 = await frames(p); await p.waitForTimeout(1500);
   const g1 = await frames(p);
   await p.evaluate('scrollTo(0, 0)'); await p.waitForTimeout(1500);
@@ -52,7 +53,8 @@ const info = (p) => p.evaluate(`(() => { const h = __perf.handle;
     await p.waitForTimeout(500);
     const freed = await p.evaluate(`(() => { const r = __perf.lastInfo;
       return r; })()`).catch(() => null);
-    const canvases = await p.evaluate('document.querySelectorAll("canvas").length');
+    const canvases = await p.evaluate(
+      'document.querySelectorAll("canvas").length');
     const gone = await p.evaluate('__perf.handle === null');
     await p.evaluate("location.hash = '#/'");
     await p.waitForFunction('__perf.handle && window.__ready', null,
@@ -65,14 +67,19 @@ const info = (p) => p.evaluate(`(() => { const h = __perf.handle;
 }
 // 3. Adaptive DPR: small canvas, fake GPU cost on then off.
 {
-  const p = await open(480, 300, 'tier=high');
+  const p = await open(240, 180, 'tier=low');
   const dpr = () => p.evaluate('__perf.handle.dpr');
-  out.dpr = { start: await dpr() };
+  out.dpr = { start: await dpr(),
+    frameMs: await p.evaluate(`new Promise((r) => {
+      let n = 0; const t = performance.now();
+      const f = () => (++n < 20 ? requestAnimationFrame(f)
+        : r((performance.now() - t) / 20));
+      f(); })`) };
   await p.evaluate('globalThis.__fakeLoad = 40');
-  await p.waitForTimeout(12000);
+  await p.waitForTimeout(15000);
   out.dpr.afterSlow = await dpr();
   await p.evaluate('globalThis.__fakeLoad = 0');
-  await p.waitForTimeout(25000);
+  await p.waitForTimeout(40000);
   out.dpr.afterRecover = await dpr();
   out.dpr.trace = await p.evaluate('__perf.handle.budget.trace');
   await p.close();

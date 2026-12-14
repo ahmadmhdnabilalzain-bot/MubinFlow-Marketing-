@@ -29,7 +29,9 @@ export function createBudget(stage, tier, opts = {}) {
       if (dts.length < o.window) return;
       const a = avg();
       dts.shift();
-      if (a > o.targetMs * o.slack) apply(stage.dpr * o.down, `slow ${a.toFixed(1)}ms`);
+      if (a > o.targetMs * o.slack) {
+        apply(stage.dpr * o.down, `slow ${a.toFixed(1)}ms`);
+      }
       else if (a < o.targetMs * 1.1 && !locked && ++calm > o.upWindow) {
         apply(stage.dpr * o.up, `calm ${a.toFixed(1)}ms`);
       }
