@@ -22,8 +22,8 @@ Expected: Payment, a gifted or loaned product and affiliate links.
 File: content-types-and-disclosure.md
 
 ### Q3 (selection)
-A client's sponsored YouTube video should not reach viewers under 21
-or outside the UAE. How is that set?
+A client's sponsored YouTube video should be held back from a
+minimum age and from named countries. How is that set?
 
 Expected: Tick paid promotion, then set custom age and country
   restrictions in YouTube Studio on a computer. The law still rests on
