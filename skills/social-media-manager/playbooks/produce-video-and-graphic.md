@@ -71,6 +71,8 @@ goes in the `publishing-log` row. The asset then follows the
    plays on a real phone with sound off. Keep the source's native
    frame rate; convert only where a platform needs it (Instagram
    reels 30 fps minimum on its help page; TikTok 23 to 60). [S38004]
+   Re-mux or repeat frames: see the conform steps in
+   [vertical cutdowns](../frameworks/vertical-cutdowns.md).
 6. Add alt text and a cover frame that reads at thumbnail size.
 
 ## Steps: simple graphic

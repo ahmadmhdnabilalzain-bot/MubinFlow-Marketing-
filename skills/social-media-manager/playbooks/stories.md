@@ -36,11 +36,15 @@ account's story insights.
   [platform specs](../../platform-specs/SKILL.md).
 
 - Story captions: the Instagram sticker help page lists a Captions
-  sticker in the tray; it does not say how the caption displays or
-  what it reads from, and the publishing API has no caption field for
-  a Story. For a Story from the app use the sticker; for a scheduled
-  Story burn the words into the frame. Story alt text is not described
-  on a page read today [unverified]. [S38003]
+  sticker in the tray; it does not say how the caption displays
+  [S38003]. The publishing reference (updated 28 Sep 2026) lists
+  `caption` for "image, video, or carousel" and gives the Story
+  request only media, `media_type` and `user_tags`; it does not say
+  what the API does with a Story caption [S39600]. For a Story from
+  the app use the sticker; for a scheduled Story burn the words into
+  the frame and test first. Detail and checks:
+  [vertical cutdowns](../frameworks/vertical-cutdowns.md). Story alt
+  text is not described on a page read today [unverified].
 
 ## Steps
 

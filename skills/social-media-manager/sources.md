@@ -2943,3 +2943,65 @@ page was opened.
 - supports: not re-opened in this unit; relies on figures re-read
   2026-12-14 in platform-instagram.md (30 fps minimum) and S84
   (TikTok 23 to 60 fps); native rate kept is a method rule [judgment]
+
+## S39600
+- title: Instagram Platform, IG User media (content publishing)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: 2026-09-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: Story containers take no listed caption; caption for
+  image, video or carousel; Reel and Story video limits
+  Verbatim: "A caption for the image, video, or carousel."; "Frame rate: 23-60
+  FPS."; "Container: MOV or MP4 (MPEG-4 Part 14), no edit lists, moov atom at
+  the front of the file."; "Duration: 60 seconds maximum, 3 seconds minimum"
+  (Story video); "Duration: 15 mins maximum, 3 seconds minimum" (Reel)
+
+## S39601
+- title: Reel size and aspect ratios on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1038071743007909
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 30 FPS minimum on the help page; "Upload at highest
+  quality" label and its menu path
+  Verbatim: "Reels should have a minimum frame rate of 30 FPS (frames per
+  second) and minimum resolution of 720 pixels."; "Next to Upload at highest
+  quality, tap Toggle to turn on."
+
+## S39602
+- title: FFmpeg mov muxer options, as printed by the installed build
+- publisher: FFmpeg (ffmpeg -h muxer=mov)
+- url: https://ffmpeg.org/ffmpeg-formats.html#mov_002c-mp4_002c-ismv
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: `-use_editlist` and `-movflags faststart`; bench of
+  re-mux, `-bf 0` and `fps` runs in vertical-cutdowns.md
+  Verbatim: "-use_editlist <boolean> use edit list (default auto)"; "faststart:
+  Run a second pass to put the index (moov atom) at the beginning of the file"
+
+## S39603
+- title: Manage content-level permissions for partnership ads
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/606568693172555/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: toggle labels and the rename to partnership ads
+  Verbatim: "when the Allow brand partner to boost toggle is turned on and they
+  are tagged in the paid partnership label"; "Branded content ads are now called
+  partnership ads."; "If you turn on the Get partnership ad code toggle"
+
+## S39604
+- title: Disclosing use of altered or synthetic content
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/14328491
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the "AI use" field in YouTube Studio
+  Verbatim: "In the Attributes section, under “AI use,” select Yes if your
+  content meets the disclosure requirements or No if not."

@@ -43,6 +43,10 @@ Community Manager's, with `community-rules`). Media:
 - [Child data](../compliance/stop-rules.md): read when a club, contest or
   form takes a child's photo, name or birthday; then compliance
   [data protection](../compliance/data-protection.md).
+- [Vertical cutdowns](frameworks/vertical-cutdowns.md): read for 'how
+  long can the reel be', 'safe area', 'story caption', 'frame rate
+  rejected', 'remux or repeat frames', 'convert 24 fps'.
+- [Setting labels](frameworks/setting-labels.md): 'turn on', 'switch on'.
 - [Rival watch](playbooks/competitor-and-benchmark-watch.md): read when
   a rival changed price or launched; what changed at a competitor.
 - [Social metrics](frameworks/social-metrics.md): read when a client
@@ -195,15 +199,13 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Best time to post](frameworks/best-time-to-post.md): read to pick slots.
 - [Engagement](frameworks/engagement-tactics.md): read to lift comments.
 - [Hashtags and keywords](frameworks/hashtags-and-keywords.md): read for tags.
-- [Social metrics](frameworks/social-metrics.md): read to choose metrics.
 - [API limits](frameworks/api-limits.md): read before automating anything.
 - [Brand safety](frameworks/brand-safety.md): read for disclosure, AI labels.
 - [Repurposing](frameworks/repurposing.md): read to fit one post to each size.
 - [Response matrix](frameworks/response-matrix.md): read to route a reply
   and for the illness or product-safety minutes.
 - [Creator scoring](frameworks/creator-scoring.md): read to rank creators.
-- [Crisis severity](frameworks/crisis-severity.md): read to rate an
-  incident, including an illness cluster.
+- [Crisis severity](frameworks/crisis-severity.md): read to rate an incident.
 - [Ranking signals](frameworks/ranking-signals.md): read on "algorithm" claims.
 - [Bilingual](frameworks/bilingual-posting.md): read for Arabic, English.
 - [Full funnel](frameworks/funnel-content.md): read to set the post mix.
@@ -211,9 +213,8 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Trend forecasting](frameworks/trend-forecasting.md): read before a trend.
 - [Retention](frameworks/retention-engineering.md): read to build watch time.
 - [Retention analytics](frameworks/retention-analytics.md): read past likes.
-- [Sonic branding](frameworks/sonic-branding.md): read for music, voice, rights.
+- [Sonic branding](frameworks/sonic-branding.md): read for music, voice.
 - [AI production](frameworks/ai-production.md): read before using AI tools.
-- [Localisation](frameworks/localisation.md): read to adapt, not translate.
 - [assessment-social](templates/assessment-social.md): read to assess one.
 - [Assessment, Sahaab](examples/assessment-social-sahaab.md): read for one.
 - [content-calendar](templates/content-calendar.md): read for the calendar.
@@ -236,11 +237,10 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Pre-publish](checklists/pre-publish.md): read before every post.
 - [Calendar review](checklists/calendar-review.md): read before sign-off.
 - [Brief review](checklists/video-brief-review.md): read before it goes.
-- [Report review](checklists/report-review.md): read before the report goes.
+- [Report review](checklists/report-review.md): read before it goes.
 - [Permits](checklists/creator-and-shoot-permits.md): read before a shoot.
 - [UAE](uae.md): read for what the UAE changes.
-- [Owner terms](owner-terms.md): read when money or cancellation arises.
-- [Tools](tools.md), [depth](library/m6/index.md): schedulers, insights, lives.
+- [Tools](tools.md), [depth](library/m6/index.md): schedulers, lives.
 - [Sources](sources.md): read to check where a fact came from.
 - [Depth and craft](library/f3/index.md), [strategy](library/j2/index.md):
   read for Groups, captions, KPIs, deals.
