@@ -1,6 +1,6 @@
 # Email client rendering: what each client will draw
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 HTML email is not web HTML. Each client strips, rewrites or ignores part
 of what you send. A senior builds to the weakest client the audience
@@ -14,9 +14,10 @@ client promise: support moves. Re-run the check below at each build.
 
 ## The support table (run here)
 
-Source: the caniemail data file, last updated 2026-09-16 [S6104],
-read through a short script that takes the newest test value per
-client. y = supported, a = partly, n = not, u = unknown, - = untested.
+Source: the caniemail data file, last_update_date 2026-09-16, read
+2026-12-14 [S6104][S41000], through a short script that takes the newest
+test value per client, letters as caniemail spells them. y = supported,
+a = partly, n = not, u = unknown, - = untested.
 GW Gmail web, Gi Gmail iOS, Ga Gmail Android, Ow Outlook for Windows
 (desktop), Om Windows Mail, Oc Outlook.com, Ox Outlook macOS,
 Ai Apple Mail iOS, Sa Samsung Email.
@@ -25,30 +26,31 @@ Ai Apple Mail iOS, Sa Samsung Email.
 |---|---|---|---|---|---|---|---|---|---|
 | display:flex | y | a | a | n | n | y | y | y | y |
 | display:grid | y | a | a | n | n | y | y | y | y |
-| position | n | n | n | n | n | a | y | a | a |
+| position | n | n | n | n | n | a | a | a | a |
 | background-image | y | y | y | n | n | y | y | y | y |
 | border-radius | y | y | y | n | n | y | y | y | y |
-| max-width | y | y | y | a | a | y | y | a | y |
+| max-width | y | y | y | a | a | y | y | y | y |
 | padding | y | y | y | a | a | y | y | y | y |
 | rem units | y | y | y | n | n | y | y | y | y |
-| CSS variables | n | n | n | n | n | n | y | y | y |
-| gap | a | a | a | n | n | a | y | y | y |
+| CSS variables | n | n | n | n | n | n | n | y | y |
+| gap | a | a | a | n | n | a | a | y | y |
 | linear-gradient | y | y | a | n | n | n | n | y | a |
 | dir attribute | y | y | y | a | a | y | y | y | y |
 | lang attribute | y | y | y | y | y | y | y | y | y |
 | role attribute | y | y | y | y | n | y | y | y | y |
 | aria-label | y | y | y | y | n | y | y | y | y |
 | video | n | n | n | n | n | n | y | a | a |
-| srcset | n | n | n | n | n | n | y | y | y |
+| srcset | n | n | n | n | n | n | n | y | y |
 | GIF | y | y | y | a | y | y | y | y | y |
-| WebP | a | a | a | n | y | y | n | y | y |
-| SVG image | a | a | a | y | y | y | n | y | y |
+| WebP | a | a | a | n | y | y | y | y | y |
+| SVG image | a | a | a | y | y | y | y | y | y |
 | dark-mode media query | n | n | n | n | n | y | y | y | y |
 
 Read it as a rule set: Outlook for Windows draws with a word-processor
 engine, so it ignores flex, grid, rounded corners and CSS background
 images. Gmail does not take media-query dark mode. Video and srcset
-work in almost nothing but Apple's clients.
+work in almost nothing but Apple's clients and Samsung Email (video also
+in Outlook macOS).
 
 ## Rules: rule, start, depart, trap
 

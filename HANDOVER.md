@@ -1,60 +1,215 @@
 # Handover
 
-## START HERE (from 13 December evening: the exams move accounts)
+## START HERE (14 December 2026: the work moves to another account, 4gz)
 
-You are the new **lead** (`CLAUDE.md`, "Lead"). The owner runs the
-exams on this account from now on (`LEDGER.md` 4fw). Do not ask the
-owner anything this section or `LEDGER.md` already answers. Read
-this section in full, then `CLAUDE.md`, then `LEDGER.md` from 4ex to
-the end (4ex to 4fw govern the work now; later entries override
-earlier ones). Everything below this section is history.
+You are the new **lead** (`CLAUDE.md`, "Lead"). The owner started
+you; there is no `ROLE: WORKER` line. Read, in this order:
 
-### The goal and the order of work (4fj, 4fp, 4fv)
+1. this section in full (it is the current state; everything below
+   "Progress since hand-over" is history);
+2. `CLAUDE.md` (roles, commands, rules for everyone);
+3. `LEDGER.md` from 4ex to 4gz (later entries override earlier
+   ones; 4gs to 4gz govern the work now).
 
-The agents must be proven good enough to run the best marketing
-agency in the UAE before anything else. The order, fixed by the
-owner:
+Do not ask the owner anything these three answer. Report to the
+owner only when a whole step is done, in short plain text: what
+changed, what it means for the business, what is next, and which
+decision, if any, is theirs (4fo).
 
-0. First, one pack unit: put 4fy (lead clients who are not
-   marketers) and 4fz (real-world work: shoots and other services on
-   the quotation) into the packs of client-onboarding,
-   account-manager, costing-analyst, managing-director and
-   marketing-strategist, with evals. Merge it before the re-sit.
-1. Exam 1 re-sit of the 15 agents that failed sitting e1-r2.
-2. Exam 2 (technical): sit all 31, mark, fix every cause, re-sit.
-3. Exam 3 (the organisation): sit all 31, mark, fix, re-sit.
-4. The gate: all three pass with their gaps closed; the owner
-   confirms (4fj). No paid generation before then.
-5. Only then the app features (4fs, 4ft, 4fu) and the visuals; the
-   owner calls that the easy part. Do not build them early.
+### 1. The goal and the order of work (4fj, 4fp, 4fv, 4gy)
 
-A step starts only when the one before it is fixed and merged (4fp).
-Tell the owner before exam 2 starts and before exam 3 starts, with
-the result of the step before; otherwise report only when a whole
-step is done (4fo).
+The 31 agents must be proven good enough to run the best marketing
+agency in the UAE before anything else is built. The owner's order:
 
-### Where things are
+| Step | What | State on 14 Dec, 06:30 UTC |
+|---|---|---|
+| 0 | Pack unit for 4fy and 4fz | done, merged |
+| 1 | Exam 1 re-sit and fixes | done (13 Dec); no more sittings (4gp) |
+| 2 | Exam 2 (technical): sit, mark, fix | done: 31 of 31 pass |
+| 3 | Exam 3 (organisation): sit, mark, fix | next, on the new account (4ha) |
+| 4 | The gate: all exams pass, gaps closed, owner confirms | after step 3 |
+| 5 | App features (4fs, 4ft, 4fu) and visuals | only after the gate |
 
-- **Public repo** `ahmadmhdnabilalzain-bot/MubinFlow-Marketing-`
-  (packs, agents, org, product code). `main` is at the merge of pull
-  request #11 (13 December): every exam 1 fix is on it.
-  Make your own integration branch from `main`; merge workers into
-  it; open a pull request to `main` and merge it on green (4bb).
-- **Private repo** `ahmadmhdnabilalzain-bot/mubinflow-exams`
-  (papers, keys, marks, results). Never copy anything from it into
-  the public repo, a pack, a public brief or a commit message.
-  Workers that build fixes never see it.
-- **Both repos must be connected** to this account (GitHub app and
-  session sources). If the private one is missing, stop and tell the
-  owner: nothing below can run without it.
-- Commands: `CLAUDE.md`, "Commands". On the public repo,
-  `npm run check` runs everything; it needs memory, so run the
-  package tests one package at a time
-  (`pnpm -r --workspace-concurrency=1 --if-present test`), and run
-  `pnpm --filter @payroll/marketing-studio assets` first in a fresh
-  container (it rebuilds stale stand-in media).
+No app features and no paid generation before the gate. A step
+starts only when the one before is fixed and merged (4fp). Under
+4gy, re-sits and fix waves inside a step run without asking.
+
+### 2. Where things are
+
+- **Public repo** `ahmadmhdnabilalzain-bot/MubinFlow-Marketing-`:
+  packs (`skills/`), agents (`agents/`), org (`org/`), evals,
+  briefs (`docs/briefs/`), checkers (`tools/`), product code.
+  - `main`: the merge of PR #23 (fourth fix wave follow-up, this
+    hand-over). Every exam 2 fix is on it.
+  - The old lead's integration branch was
+    `claude/adoring-franklin-htqrwx`; it is fully merged. Make your
+    own integration branch from `main`.
+- **Private repo** `ahmadmhdnabilalzain-bot/mubinflow-exams`:
+  papers (`exam2/`, `exam3/`), keys, marking briefs (`marking/`),
+  results per sitting (`results-e2rN/<agent>/`, each with
+  `marks.md`, `causes.json`, `key-corrections.md`, and an
+  `INDEX.md` per sitting with the lead's rulings).
+  - **Never copy anything from it** (keys, papers, item text, marks)
+    into the public repo, a pack, a public brief or a commit
+    message. Fix workers never see the exam; fixes are stated as
+    generic topics.
+- **Both repos must be connected** to the new account (GitHub app
+  installed on both, and both added as session sources). If the
+  private one is missing, stop and tell the owner: nothing in steps
+  2 to 4 can run without it.
+
+### 3. Exam 2 state (counts; details in the private repo)
+
+| Sitting | Who sat | Passed | Fix wave after it (public briefs) |
+|---|---|---|---|
+| e2 | 31 | 6 | `u-fix-e2.md`, `u-fix-e2-agents.md`, `u-fix-e2-followup.md` |
+| e2-r2 | 25 | 8 | `u-fix-e2r2.md`, `u-fix-e2r2-agents.md` |
+| e2-r3 | 17 | 10 | `u-fix-e2r3.md`, `u-fix-e2r3-agents.md` |
+| e2-r4 | 7 | 5 | `u-fix-e2r4.md` (W1 to W5, follow-up F1 and F2) |
+| e2-r5 | 2 | 2 | none needed |
+
+- **Exam 2 is complete: 31 of 31 agents pass** (results and the
+  lead's rulings in the private repo, `results-e2r5/INDEX.md`). The
+  last 2 re-sat the practical round only on public main `44ad02d3`;
+  their written rounds passed in e2-r4 and carry over.
+- Next is exam 3 (step 3), on the new account, without further
+  notice to the owner (4ha). Start with its preparation (6, last
+  bullet).
+
+### 4. How a sitting, a marking and a fix wave run
+
+Reuse these; change only the round id, the pin and the agents.
+
+**Sitting** (private repo):
+- Make branch `sit/e2-rN` from the previous sit branch: keep only
+  the agents re-sitting, update `SITTING-BRIEF.md` (round ids,
+  practical only or both rounds) and pin the public `main` SHA.
+- One sitter session per group of agents (Sonnet; tags
+  `exam2`, `e2-rN`). Source: the exams repo at `sit/e2-rN`;
+  outcome branch `sit/e2-rN-rK`. Prompt:
+  `ROLE: WORKER` / "You are sitter rK of re-sit e2-rN. Your agents:
+  X. Follow SITTING-BRIEF.md at the root of this branch exactly.
+  Push only to sit/e2-rN-rK. Open no pull request. Start no
+  sub-sessions (in-session subagents for candidates are required by
+  the brief). Report to the lead session <your session id> with
+  send_message when done."
+- The candidate is a Sonnet subagent set up as the agent, reading
+  only its agent folder, `skills/` and its paper; no web. The audit
+  in the brief voids a sitting that read outside its bounds.
+
+**Marking** (private repo):
+- Write `marking/BRIEF-E2RN.md` from `BRIEF-E2R5.md` (it chains
+  `BRIEF.md`, E2, E2R2 to E2R4).
+- One marker session per agent (Sonnet; tags `exam2`, `e2-rN`,
+  `marking`). Source: exams `main`; outcome branch
+  `marks-e2rN/<agent>`. Prompt: `ROLE: WORKER` / "You are the marker
+  for agent X, group rK, of re-sit e2-rN. Follow
+  marking/BRIEF-E2RN.md on main exactly, with the briefs it names.
+  Hand-in branch: sit/e2-rN-rK. Push only to marks-e2rN/X. Open no
+  pull request. Start no sub-sessions. Report to the lead session
+  <your session id> with send_message when done."
+- Verify each: `git fetch origin marks-e2rN/<a>`, merge into exams
+  main, `python3 marking/check.py results-e2rN` must say "ok". Rule
+  every point the marker raises; write the ruling into `marks.md`
+  and `causes.json` (the item `mark`, then the part mean and the
+  pass flags; check.py recomputes them). Then write
+  `results-e2rN/INDEX.md` and run `bash exam2/run-checks-w4.sh`
+  (must end "exit 0", leak check 0 hits). Push main.
+- Pass rule (4fc): no part below 2.0; weighted mean at least 2.5;
+  the written and practical rounds pass separately. Task marks round
+  down to the nearest 0.5.
+
+**Fix wave** (public repo):
+- One brief per wave in `docs/briefs/` (copy `u-fix-e2r4.md`):
+  `ROLE: WORKER` at the top, units with non-overlapping files,
+  each cause as a generic topic, the source to read, the evals
+  files, a time limit (120 minutes), the branch, the report.
+- One worker session per unit (Sonnet; never Opus, never fast mode;
+  up to 20 at once). Check every worker every 5 minutes with a
+  scheduled wake-up.
+- Accept a unit only after you read it and the checks below pass.
+  Merge: `git fetch origin <branch>; git merge --no-edit FETCH_HEAD`.
+
+**Lead checks** (public repo, after every merge):
+- `bash tools/lead-checks.sh`: line length (80 max), org, every pack
+  validated (57, 0 failed), tool tests and pack-script tests (0
+  fail), sources (`tools/check-sources.py`), agent files up to date.
+  Run `npm run -s gen:agents` after merging any pack change.
+- In a fresh container run `npm install --no-package-lock` first
+  (tsx and the test tools).
+
+**Pull request to main** (4bb): open as draft with `gh api
+repos/<owner>/<repo>/pulls`, mark ready with `.../pulls/N/ccr/
+ready_for_review`, subscribe to its activity, and merge with `gh api
+-X PUT .../pulls/N/merge -f merge_method=merge -f sha=<head>` once
+the "quick" check passes (about 11 minutes).
+
+### 5. Lessons that cost time
+
+- `SKILL.md` files must be **at most 249 lines by `wc -l`**: the
+  tests count `split('\n')`, so a trailing newline adds one.
+- Google Help, Meta and other script-rendered pages: read them with
+  `node tools/render-text.mjs <url> --wait 4000`. Plain pages:
+  `node tools/web.mjs read <url>`; if it fails on a missing package,
+  curl the page.
+- Firecrawl may be out of credits; the two tools above suffice.
+- A marker's "fail" is a claim too: read the hand-in against the key
+  before accepting it. Two of the last rulings turned on whether the
+  key's wording, read as written, was met.
+- Exam check scripts can be wrong; when one is, fix the script in
+  the private repo and record it in the sitting's `INDEX.md`.
+- The safety check blocks `rm -rf $var`; write the path out.
+- Keep `HANDOVER.md` entries public-safe: counts, no weaknesses, no
+  exam content.
+- `npm run check` needs memory: run the package tests one package at
+  a time (`pnpm -r --workspace-concurrency=1 --if-present test`), and
+  in a fresh container run
+  `pnpm --filter @payroll/marketing-studio assets` first.
+
+### 6. Open follow-ups (small; fold into the next wave)
+
+- Some `SKILL.md` files sit at 250 lines (tests pass); trim them to
+  249 when next touched.
+- One print-standard claim (latest version of a media wedge) is
+  marked unverified; confirm it at the issuer.
+- The business-kit designer's pack lacks five email-client feature
+  rows and the Gmail send-as API names: add them from the source
+  data (one small unit).
+- Two dates and one governance rule in the operations packs need a
+  primary-source re-read; the next unit touching them carries it.
+- Before exam 3 sits: re-check every exam 3 key and its validator
+  (`exam3/checks/`) against the current `org/`, `protocol/` and
+  `agents/` on `main`, and fix the paper where an org rule changed
+  since it was written; check its client-onboarding, account-manager,
+  costing-analyst and managing-director items cover 4fy, 4fz and
+  4gg to 4gy.
+
+### 7. Next steps, in order
+
+1. Exam 3 preparation (6, last bullet): a worker unit in the private
+   repo re-checks keys and the validator against `main`, and adds
+   items where 4fy, 4fz or 4gg to 4gy are not tested. Fold the small
+   follow-ups in 6 into a public fix unit at the same time.
+2. Sit exam 3 for all 31 (branch `sit/e3`, sitters as in 4, with
+   `exam3/` papers and its own sitting and marking briefs), mark,
+   fix every cause, re-sit until all pass. Report to the owner when
+   exam 3 is done.
+3. The gate: report to the owner for confirmation (4fj).
 
 ### Progress since hand-over (newest first)
+
+- **14 December, 06:45 UTC (hand-over, 4gz, 4ha).** Exam 2
+  complete: the last 2 agents passed re-sit e2-r5 (practical only;
+  one with a lead ruling recorded in the private repo). 31 of 31
+  agents now pass exam 2. Exam 3 starts on the new account (4ha).
+
+- **14 December, 06:30 UTC (hand-over, 4gz).** Fourth fix wave
+  (W1 to W5) merged to main by PR #22 (44ad02d3); its follow-up (F1,
+  F2) merged on the integration branch. Exam 2 re-sit e2-r5 of the
+  last 2 agents, practical only, on 44ad02d3: one marked, pass after
+  a lead ruling; the other then sitting. "START HERE" rewritten in full
+  for the next lead on another account; the lead's check script is
+  now in the repo (`tools/lead-checks.sh`, `tools/check-sources.py`).
 
 - **14 December, 05:55 UTC (overnight, 4gy).** PR #21 (third fix
   wave) merged to main at b89b8011. Exam 2 re-sit e2-r4 of the 7
@@ -334,7 +489,7 @@ step is done (4fo).
   4fs to 4gc (`e1r3/REPAIR-E23-BRIEF.md`, branches `exam3/rekey-e1`,
   `exam2/rules-4fy`).
 
-### The state at hand-over
+### The state at the 13 December hand-over (history)
 
 - **Exam 1, sitting e1-r2** (written screen, practical, panel; sat on
   public `5fc2514`): 16 of 31 pass, 15 fail. Index:
@@ -383,7 +538,7 @@ step is done (4fo).
   rules too: if a pack lacks one, that is a fix unit before the
   sitting, not after.
 
-### How to run each exam step
+### How exam 1 steps ran (history; see START HERE 4)
 
 The procedures exist; reuse them, changing only the pin and ids.
 
@@ -412,8 +567,9 @@ The procedures exist; reuse them, changing only the pin and ids.
 
 ### Workers and models (4fn, 4fr, 4fl)
 
-- Every task goes to a worker. Exam writers and paper fixers run on
-  Opus; candidates, sitters, markers and fix builders on Sonnet 5.5;
+- Every task goes to a worker. No sub-session runs Opus (4ge): only
+  the lead does. Exam writers, paper fixers, candidates, sitters,
+  markers and fix builders run on Sonnet 5.5;
   Haiku for mechanical work. Never fast mode. Up to 20 sessions at
   once; keep the sessions, cut the waste.
 - Prove the path with one unit, then fan out. File sets of parallel

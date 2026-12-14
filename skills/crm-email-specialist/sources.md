@@ -2581,3 +2581,15 @@
 - tier: P
 - supports: Content-ID header field is a msg-id
   Verbatim: "id := "Content-ID" ":" msg-id"
+## S41000
+- title: Can I email: support data re-read for the rendering table
+- publisher: caniemail.com
+- url: https://www.caniemail.com/api/data.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: every cell of the support table in email-client-rendering.md;
+  last_update_date 2026-09-16 13:05:00 +0000
+  Verbatim: css-position, outlook macos: "16.80":"a #2"
+  Verbatim: css-gap, outlook macos: "16.80":"a #1"
+  Verbatim: css-variables, outlook macos: "16.80":"n"

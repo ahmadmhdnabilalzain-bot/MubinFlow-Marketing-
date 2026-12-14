@@ -1452,3 +1452,31 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: wording of 1.2.6; techniques G54 and G81
+## S41001
+- title: UAE Design System: Colour guidelines
+- publisher: TDRA, designsystem.gov.ae
+- url: https://designsystem.gov.ae/guidelines/colour
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: background pattern, component colour and gradient rules
+  Verbatim: "It is prudent to use a background repeating pattern that is 8%
+  darker than the background of the section it is placed on."
+  Verbatim: "You may not use a background on the homepage of your website
+  unless it is for a section that is before the footer of the website."
+  Verbatim: "if the background colour is white (#FFFFFF) then it would be
+  ideal to have a background repeating pattern that is not darker than
+  #EBEBEB"
+  Verbatim: "the brand colour is not to be used as the background colour for
+  components. Instead, the primary colour for components must be #90702a"
+  Verbatim: "you must not create a gradient between UAE Green and UAE Gold."
+## S41002
+- title: UAE Design System: Typography guidelines
+- publisher: TDRA, designsystem.gov.ae
+- url: https://designsystem.gov.ae/guidelines/typography
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Roboto weights font-light 300 to font-bold 700; 600 not loaded
+  Verbatim: "Roboto is not loaded in a 600 weight, so use font-medium or
+  font-bold instead on English content."

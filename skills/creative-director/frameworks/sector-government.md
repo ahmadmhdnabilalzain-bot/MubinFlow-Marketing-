@@ -33,11 +33,16 @@ layout and colour defaults a creative director checks (design system
 - Ministries: core palette fixed, no exceptions
 - Authorities: core palette recommended; may swap the primary colour
 - Own palette: add as a new colour, ramp 50 to 950, never replace one
-- AE Gold `#B68A35`: not a component background; use `#90702a`
+- Component background: `#90702a`, not the brand gold `#B68A35` [S41001]
 - Contrast: 4.5:1 text, 3:1 large text and graphics (WCAG 2.2 AA)
-- Gradient: same tonality (950 to 50); never UAE Green to UAE Gold
-- Background pattern: not on the home page above the footer section; inner pages
-  only above 4.5:1; about 8% darker than the ground
+- Gradient: same tonality (950 to 50); none between UAE Green and UAE Gold
+  [S41001]
+- Background pattern: 8% darker than its section's background; on white
+  (#FFFFFF) not darker than #EBEBEB. Not on the home page, except a section
+  before the footer. Inner pages only above 4.5:1 [S41001]
+- Roboto (English body): 300, 400, 500, 700; 600 is not loaded, use
+  `font-medium` or `font-bold` [S41002]
+- Full facts: design-foundations `interface/uae-design-system.md`
 
 - Full-width sections only for a hero or a campaign site; keep text in
   a container. Lines get too long from 2 500 px [S38910].

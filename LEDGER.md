@@ -4552,3 +4552,26 @@ The owner's words are in
     (4gs) and selection questions (4gx).
   - HANDOVER entries are kept public-safe: no exam content or marks
     detail beyond what earlier entries hold.
+
+### 4gz. Hand over to the owner's other account (owner, 14 Dec, 10:10 UAE)
+
+- **Owner**: once the tasks now running are green and merged, save
+  the handover and give the owner a prompt to continue the work from
+  another account.
+- **Lead's reading (technical)**:
+  - "Running tasks" are the exam 2 re-sit e2-r5 (the last two
+    agents) and the fourth fix wave's follow-up unit. Their results
+    are merged in both repositories before the handover is written.
+  - `HANDOVER.md` "START HERE" is rewritten for a fresh lead: state,
+    next step, where everything is. The prompt names the repositories,
+    the branch to start from and the first actions.
+
+### 4ha. Exam 3 starts on the other account (owner, 14 Dec, 10:20 UAE)
+
+- **Owner**: exam 3 starts directly on the other account.
+- **Lead's reading (technical)**: this lead finishes exam 2 here. If
+  the last re-sit passes, the new lead starts exam 3 without telling
+  the owner first: this entry is that notice. If it fails, the new
+  lead runs fix wave 5 and re-sit e2-r6 first, then starts exam 3.
+  Exam 3 starts with its preparation: keys and validator re-checked
+  against the current org files, items for 4fy, 4fz and 4gg to 4gy.
