@@ -70,3 +70,14 @@ Verified: 2026-12-10
 Exact URL, endpoint, region, sort, cursor and the response; whether
 the item opens in a logged-out browser and in which country. No key.
 [S8]
+
+## Choosing
+
+- A post missing from a profile feed: keep the last known record and
+  look it up by URL; do not mark it deleted [S17452].
+- A page of results that looks short: retry within a small budget and
+  deduplicate; retries can cost credits, even empty ones [S17452].
+- A region-blocked post: the lookup may still work by id; the
+  browser block is a separate fact [S17452].
+- Not suited: erasing a campaign post from the report because one
+  feed response lacked it [S17452].

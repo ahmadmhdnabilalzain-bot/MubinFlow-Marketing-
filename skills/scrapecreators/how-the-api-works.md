@@ -120,3 +120,12 @@ Every success carries `success`, `credits_remaining` and
   rules in [terms and privacy](terms-and-privacy.md) allow it.
 - Not suited: using the API for anything private, logged-in or
   personal beyond the task; it returns the public view only.
+
+## Traps
+
+- A different `region` or `sort_by` in the middle of a cursor chain
+  breaks it; restart from page one [S17452].
+- Never mix cursors from different responses [S17452].
+- Video Info passes `region` only to its primary source; its fallback
+  does not receive it [S17452].
+- `language` on YouTube is a preference, not a guarantee [S17454].

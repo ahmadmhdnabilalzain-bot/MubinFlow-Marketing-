@@ -9,8 +9,8 @@ Format: path, score now (was), gap.
 
 - `adapter.md` (read): 3 (was 2);
   none found; settings re-read 2026-12-14
-- `api-lifecycle.md` (read): 2 (was 1);
-  no traps
+- `api-lifecycle.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `apps-genjutsu-and-studios.md`: 0 (was 0);
   connector reading 2026-12-11; not re-read
 - `apps-marketing-studio-presets.md`: 0 (was 0);
@@ -19,10 +19,10 @@ Format: path, score now (was), gap.
   connector reading 2026-12-11; not re-read
 - `apps-viral-presets.md`: 0 (was 0);
   connector reading 2026-12-11; not re-read
-- `catalogue-picture.md`: 2 (was 2);
-  no traps; advanced methods thin
-- `catalogue-video.md`: 2 (was 2);
-  no traps
+- `catalogue-picture.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `catalogue-video.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
 - `choosing-a-model.md`: 3 (was 3);
   none found on skim
 - `cinema-studio.md` (read): 3 (was 1);
@@ -35,40 +35,40 @@ Format: path, score now (was), gap.
   none found; settings re-read 2026-12-14
 - `judging-output.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
-- `kling.md`: 2 (was 2);
-  no Choosing
+- `kling.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
 - `limits-and-queueing.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
-- `marketing-and-ads-studio.md`: 2 (was 2);
-  no Choosing
-- `mcp-and-console.md` (read): 2 (was 1);
-  no traps
-- `operations-and-changes.md` (read): 2 (was 1);
-  no traps
-- `other-picture-models.md`: 2 (was 2);
-  no Choosing
-- `other-video-models.md`: 2 (was 2);
-  no Choosing
+- `marketing-and-ads-studio.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `mcp-and-console.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
+- `operations-and-changes.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
+- `other-picture-models.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `other-video-models.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
 - `pricing-and-estimates.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
-- `print-size.md` (read): 2 (was 0);
-  unsourced; no traps
-- `prompting-picture.md` (read): 2 (was 1);
-  no traps
+- `print-size.md` (read): 3 (was 0);
+  none found; settings re-read 2026-12-14
+- `prompting-picture.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `prompting-video.md` (read): 2 (was 1);
   no traps
-- `recipes-picture.md` (read): 2 (was 1);
-  no traps
-- `recipes-video.md` (read): 2 (was 1);
-  no traps
-- `references-and-consistency.md`: 2 (was 2);
-  no Choosing
-- `seedance-2-0.md`: 2 (was 2);
-  no Choosing; advanced methods thin
-- `seedance-2-5.md`: 2 (was 2);
-  no Choosing
-- `soul-models.md`: 2 (was 2);
-  no Choosing
+- `recipes-picture.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
+- `recipes-video.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
+- `references-and-consistency.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `seedance-2-0.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `seedance-2-5.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `soul-models.md`: 3 (was 2);
+  none found; settings re-read 2026-12-14
 - `terms-and-ownership.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
 - `uae-use.md` (read): 3 (was 1);
@@ -77,3 +77,7 @@ Format: path, score now (was), gap.
   none found on skim
 - `webhooks-and-sdk.md` (read): 3 (was 2);
   none found; settings re-read 2026-12-14
+
+D55 (2026-12-14): the files above marked 3 were raised from 2:
+vendor pages re-read and dated, with a Choosing or Traps part.
+The four apps files of higgsfield stay at 0.

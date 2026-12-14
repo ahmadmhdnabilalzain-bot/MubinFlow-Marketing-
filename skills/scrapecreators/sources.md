@@ -339,3 +339,57 @@ its coverage with [unverified].
 - retrieved: 2026-12-14
 - tier: P
 - supports: key credit limit, two 402 cases, balance call, storage controls
+
+## S17450
+- title: Data storage controls (re-read)
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/data-storage.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings, limits, terms
+
+## S17451
+- title: Caching (re-read)
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/caching
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings, limits, terms
+
+## S17452
+- title: Missing TikTok posts and country restrictions (re-read)
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/tiktok-post-availability.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings, limits, terms
+
+## S17453
+- title: Why Instagram view counts do not match (re-read)
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/instagram-view-counts.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings, limits, terms
+
+## S17454
+- title: YouTube video details (re-read)
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/v1/youtube/video.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings, limits, terms
+
+## S17455
+- title: Terms of service, 15 November 2026 (re-read)
+- publisher: Scrape Creators
+- url: https://scrapecreators.com/terms
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings, limits, terms

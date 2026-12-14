@@ -125,3 +125,13 @@ read beside the figures port, by the same key path and bounds:
   live proof stays opt-in.
 - Records: no key, relay address or client fact in any file (this
   repository is public).
+
+## Traps
+
+- A loop over a handle list multiplies the credit cost, so budget
+  before looping [S17451][judgment].
+- A cache hit costs 0 credits and a miss is charged at the endpoint's
+  rate; `credits_charged` in every response shows which happened
+  [S17451].
+- Storing full responses is a team setting; the adapter cannot assume
+  it is on or off [S17450].
