@@ -65,3 +65,14 @@ meeting.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Place and photography first: a venue or hotel selling to planners.
+  Misfit: a guest brochure, which is a different piece.
+- Packages with a QR to the live menu: menus change. Misfit: printing
+  a live menu in the profile.
+- Capacities table in both languages: a planner fact sheet. Misfit: a
+  restaurant with no hall.
+- Own or licensed photography only. Misfit: web images or unconsented
+  photographs of people.

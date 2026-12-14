@@ -75,3 +75,12 @@ marked until then.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- The hand-off words: every note, in both languages after the Arabic
+  check. Misfit: a note that claims a person checked the Arabic.
+- Ask the named confirmer: licence, tax, bank, stamp, signage wording.
+  Misfit: copying from a web page, which is never confirmation.
+- Route to compliance: emblem, flag, a ruler's image, religious text or
+  a regulated claim. Misfit: deciding it ourselves.

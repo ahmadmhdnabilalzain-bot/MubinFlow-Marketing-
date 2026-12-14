@@ -66,3 +66,15 @@ in plain words.
 
 A client who already has an InDesign designer may prefer SVG masters and
 PDF placed in their templates. Ask who edits before packing.
+
+## Choosing
+
+- PDF with PDF/X marked for print: a printer's file. Misfit: a client
+  who edits; give DOCX or PPTX too.
+- DOCX or PPTX: a client in Office. Misfit: a client on Google only;
+  upload to their own Drive and check the Arabic.
+- SVG: marks, signs and QR. Misfit: photographs.
+- IDML or INDD: refused. Misfit: a client who owns a DTP seat; offer
+  PDF, SVG, DOCX, PPTX, fonts and licences.
+- MIT, ISC, BSD or Apache-2.0 libraries only. Misfit: any other
+  licence, which waits for an owner decision.

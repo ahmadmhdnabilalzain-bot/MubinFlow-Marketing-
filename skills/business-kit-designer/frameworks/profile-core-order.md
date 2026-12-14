@@ -75,3 +75,15 @@ pages with every figure sourced.
 
 A client with almost no proof yet should not pad pages 6 and 7. Run a
 shorter band and say so; adjectives are not proof.
+
+## Choosing
+
+- The ten-block order: a standard company profile. Misfit: a campaign
+  brochure or a guest piece, which have their own order.
+- Short, 6 to 8 pages: a small firm. Misfit: a firm with proof to
+  show, which takes 12 to 20.
+- Tender, 24 to 40 pages with appendices: contracting. Misfit: a firm
+  without that many projects; do not pad.
+- Sector move: trade, contracting, services, hospitality or health.
+  Misfit: reordering the whole profile; move only what the sector file
+  names.

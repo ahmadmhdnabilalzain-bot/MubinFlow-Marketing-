@@ -72,3 +72,13 @@ bigger; show the work and the people.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Capability and capacity first, projects before method: a contractor
+  or subcontractor. Misfit: a developer who sells property.
+- Value bands: any project without the other party's consent to exact
+  figures. Misfit: confirmed exact values, which may be shown.
+- Project sheets in an appendix: more than six projects. Misfit: a
+  short list, which stays in the body as a table.
+- Arabic edition complete, not a summary: tender offices. Misfit: none.
