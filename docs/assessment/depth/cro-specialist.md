@@ -5,18 +5,19 @@ sources, read date, traps) then a hand read of changed files; the
 script under-reads files with few citations.
 Format: path, score, what is missing.
 
-- frameworks/behaviour-models-and-evidence.md: 0: no Choosing, undated
-- frameworks/calls-to-action.md: 0: no Choosing, undated, thin traps
+- 0>2 frameworks/behaviour-models-and-evidence.md - replication record not re-
+  read
+- 0>2 frameworks/calls-to-action.md - Arabic button studies absent
 - frameworks/chat-attribution-and-answered-rate.md:
   0: no Choosing, few sources, undated
 - frameworks/claims-cross-check.md: 0: no Choosing, few sources, undated
 - 0>2 frameworks/conversion-counting.md - Meta reporting detail unread
 - frameworks/form-design-evidence.md: 1 -> 2 (deepened in D16)
-- frameworks/friction-and-anxiety.md: 0: no Choosing, undated, thin traps
-- frameworks/message-match-and-first-screen.md:
-  0: no Choosing, undated, thin traps
-- frameworks/offers-and-dark-patterns.md: 0: no Choosing, undated, thin traps
-- frameworks/survey-design.md: 0: no Choosing, undated, thin traps
+- 0>2 frameworks/friction-and-anxiety.md - no UAE exit data
+- 0>1 frameworks/message-match-and-first-screen.md - Google landing page help
+  unread
+- 0>1 frameworks/offers-and-dark-patterns.md - UAE consumer law pages unread
+- 0>1 frameworks/survey-design.md - methods are judgment only
 - 0>2 frameworks/trust-and-social-proof.md - NN/g pages refused reads
 - library/examples/cro-tooling-gym.md: 0: no Choosing, few sources, thin traps
 - library/f5/page-craft-brief.md:
@@ -62,11 +63,11 @@ Format: path, score, what is missing.
 - frameworks/benchmarks-and-lead-quality.md: 1: no Choosing, thin traps
 - frameworks/business-models-compared.md: 1: few sources, undated
 - frameworks/gated-content-decisions.md: 1: no Choosing, thin traps
-- frameworks/microcopy-and-ux-writing.md: 1: no Choosing, thin traps
+- 1>2 frameworks/microcopy-and-ux-writing.md - Arabic evidence thin
 - 1>2 frameworks/prompts-and-overlays.md - no UAE overlay evidence
 - 1>2 frameworks/seo-split-tests.md - no page-group tool settings
 - 1>2 frameworks/session-replay-and-privacy.md - retention limits unread
-- frameworks/wallet-and-bnpl-tests.md: 1: no Choosing, thin traps
+- 1>2 frameworks/wallet-and-bnpl-tests.md - Apple and Tamara pages unread
 - library/examples/cro-tooling-clinic.md: 1: no Choosing, thin traps
 - library/examples/cro-tooling-shop.md: 1: no Choosing, thin traps
 - library/f5/channel-scent.md: 1: undated

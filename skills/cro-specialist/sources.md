@@ -2378,3 +2378,21 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: BNPL in UAE and KSA; online, in-store, pay-next-month
+
+## S15725
+- title: Error message
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/components/error-message/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: say what and how to fix; summary; keep answers; not-eligible pages
+
+## S15726
+- title: Fogg Behavior Model
+- publisher: BJ Fogg
+- url: https://behaviormodel.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: behaviour needs motivation, ability and a prompt together

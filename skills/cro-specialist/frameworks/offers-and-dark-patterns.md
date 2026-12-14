@@ -135,6 +135,26 @@ specialist's upgrade-flow playbook. [judgment]
 - Primary metric must be margin or qualified leads, not clicks.
 - Watch refunds, cancellations and complaints as guardrails.
 
+## Choosing
+
+- Scarcity: only a true stock count or end date the client can show;
+  otherwise state a plain closing date. Does not fit: a timer that resets.
+- Discount: a real before price held for a stated time; otherwise lead with
+  the value and omit "was" prices.
+- Guarantee: only terms the client will honour in writing, with the claim
+  signer named; the replacement phrase if they will not.
+- Opt-out and subscriptions: a clear price, term and how to cancel on the
+  page before the pay step; equal-weight accept and decline buttons.
+- A request to hide a refusal or fee: decline and offer the honest upgrade
+  pattern above.
+
+## More traps
+
+- Pre-ticked boxes and add-ons.
+- Confirm-shaming wording on the decline button.
+- A "free" trial that asks for a card with the terms in small print.
+- Testing a fake countdown "to see if it works".
+
 ## Failure modes
 
 - Discounts that train customers to wait.

@@ -12,6 +12,11 @@ const FILES = {
     'frameworks/accessibility-for-conversion',
     'frameworks/page-speed-and-mobile', 'frameworks/arabic-rtl-evidence',
     'playbooks/clarity-settings', 'playbooks/test-platform-statistics',
+    'frameworks/calls-to-action', 'frameworks/friction-and-anxiety',
+    'frameworks/wallet-and-bnpl-tests', 'frameworks/microcopy-and-ux-writing',
+    'frameworks/survey-design', 'frameworks/message-match-and-first-screen',
+    'frameworks/offers-and-dark-patterns',
+    'frameworks/behaviour-models-and-evidence',
   ],
   'performance-lead': [
     'frameworks/incrementality-and-holdouts', 'frameworks/unit-economics',
@@ -26,7 +31,7 @@ const FILES = {
   ],
 };
 const IDS = {
-  'cro-specialist': [15700, 15720],
+  'cro-specialist': [15700, 15726],
   'performance-lead': [15708, 15716],
   'marketing-strategist': [15700, 15703],
 };

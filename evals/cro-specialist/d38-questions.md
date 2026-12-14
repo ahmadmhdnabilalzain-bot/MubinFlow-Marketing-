@@ -224,3 +224,116 @@ A question about whether visitors reach the form: which map?
 
 Expected answer: Scroll map on the page group, by device.
 File: `playbooks/clarity-settings.md`
+
+### D38-Q31 (core)
+What does the GOV.UK button guidance say about several main buttons on a page?
+
+Expected answer: Avoid more than one default button; extra main actions reduce
+impact and blur the next step.
+File: `frameworks/calls-to-action.md`
+
+### D38-Q32 (expert)
+Which button text fits "Continue" and "Save and continue", and when?
+
+Expected answer: Continue when nothing is saved; Save and continue when
+information is saved.
+File: `frameworks/calls-to-action.md`
+
+### D38-Q33 (selection)
+After-hours visit to a service page: what happens to the phone button?
+
+Expected answer: Swap it for WhatsApp or a callback form and state when someone
+answers.
+File: `frameworks/calls-to-action.md`
+
+### D38-Q34 (core)
+What is Baymard's average documented cart abandonment rate and what share was
+just browsing?
+
+Expected answer: 70.22 per cent over 50 studies; 42 per cent of US shoppers had
+abandoned for just browsing.
+File: `frameworks/friction-and-anxiety.md`
+
+### D38-Q35 (expert)
+Top reason for abandonment excluding browsing, and its share?
+
+Expected answer: Extra costs too high (shipping, tax, fees), 40 per cent.
+File: `frameworks/friction-and-anxiety.md`
+
+### D38-Q36 (selection)
+Drop at account creation: which fix?
+
+Expected answer: Guest checkout; or create the account after the order.
+File: `frameworks/friction-and-anxiety.md`
+
+### D38-Q37 (core)
+What do Google's Pay brand guidelines ask of the button and name?
+
+Expected answer: Official asset with clear space; exact name, no abbreviation or
+translation; primary option; guest checkout.
+File: `frameworks/wallet-and-bnpl-tests.md`
+
+### D38-Q38 (selection)
+Thin-margin shop considering BNPL: what do you test?
+
+Expected answer: Only the message, not a fee-bearing method promoted everywhere.
+File: `frameworks/wallet-and-bnpl-tests.md`
+
+### D38-Q39 (expert)
+Why can a conversion claim from a BNPL provider not be used as a forecast?
+
+Expected answer: It has no method shown; it is only a reason to test.
+File: `frameworks/wallet-and-bnpl-tests.md`
+
+### D38-Q40 (core)
+Where should an error message appear per GOV.UK guidance?
+
+Expected answer: Next to the field and in a summary at the top, with the same
+wording.
+File: `frameworks/microcopy-and-ux-writing.md`
+
+### D38-Q41 (expert)
+A user is not eligible: error message or page?
+
+Expected answer: A page that explains why and what to do next, not an error.
+File: `frameworks/microcopy-and-ux-writing.md`
+
+### D38-Q42 (selection)
+A phone field rejecting a valid UAE number: first fix?
+
+Expected answer: Loosen the rule to accept +971 and 05 forms before rewriting
+words.
+File: `frameworks/microcopy-and-ux-writing.md`
+
+### D38-Q43 (core)
+State the Fogg model in one line.
+
+Expected answer: Behaviour happens when motivation, ability and a prompt come
+together; at least one is missing when it does not.
+File: `frameworks/behaviour-models-and-evidence.md`
+
+### D38-Q44 (selection)
+Client wants "biases" applied to a page: how are they treated?
+
+Expected answer: As hypotheses with a grade, never a reason to ship.
+File: `frameworks/behaviour-models-and-evidence.md`
+
+### D38-Q45 (selection)
+Paid search landing: home page or intent page?
+
+Expected answer: An intent page repeating the searcher's words; not the home
+page.
+File: `frameworks/message-match-and-first-screen.md`
+
+### D38-Q46 (selection)
+Client asks for a countdown that resets: answer?
+
+Expected answer: Decline; use a real end date or none.
+File: `frameworks/offers-and-dark-patterns.md`
+
+### D38-Q47 (expert)
+How do you read open survey answers rigorously?
+
+Expected answer: Code to fixed themes with a second coder on a tenth; report
+counts and a quote per theme.
+File: `frameworks/survey-design.md`

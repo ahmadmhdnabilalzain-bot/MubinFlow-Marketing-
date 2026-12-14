@@ -63,6 +63,26 @@ professional practice [judgment].
 4. If it fails, change the headline and re-run on five other people.
 It is qualitative: it finds unclear pages, not winning variants.
 
+## Choosing
+
+- Paid search landing: the page repeats the searcher's words in the
+  headline and the offer in the ad; one landing page per intent group,
+  not one for all keywords. Does not fit: the home page.
+- Social ad landing: continue the visual and the promise from the ad; the
+  ad's first line is the page's first line. Near alternative: an
+  instant form, when the ask is small.
+- Organic landing: match the title and snippet; the first screen answers
+  "am I in the right place".
+- Arabic and English ads: separate Arabic pages or a clear switch; never
+  send an Arabic ad to an English page without a link.
+- Weak page, strong ad: fix the page before buying more traffic.
+
+## More traps
+
+- Ad promises a price or offer the page cannot show above the fold.
+- Headline written for the brand, not the searcher.
+- First screen filled by a slider or video that hides the call to action.
+
 ## Failure modes
 
 - A hero slider or video that pushes the call to action below the

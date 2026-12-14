@@ -63,6 +63,24 @@ Write: "Hypothesis (C): visitors who cannot see the total price
 hesitate; Baymard reports 12% of surveyed abandoners could not see the
 total [S6]". Then say how this client's data would confirm it.
 
+## Choosing
+
+- Finding why people do not act: Fogg's model (motivation, ability, prompt
+  meet in the same moment; if the behaviour does not occur, at least one
+  is missing [S15726]). Use it to name what is missing, then test the
+  fix. Does not fit: predicting a lift in percent.
+- A list of "biases" to apply: treat each as a hypothesis with a grade, per
+  the table above; never a reason to ship.
+- Nudges and defaults: only where the choice is plainly in the visitor's
+  interest and can be reversed in one click.
+- Client quoting a famous study: ask for the sample and the setting; use
+  the replication record where it exists.
+
+## More traps
+
+- Using a model as proof that a change worked.
+- Applying lab results to a high-stakes UAE purchase without a test.
+
 ## When the standard move is wrong
 
 - The "fewer choices" move fails when the visitor must compare, such

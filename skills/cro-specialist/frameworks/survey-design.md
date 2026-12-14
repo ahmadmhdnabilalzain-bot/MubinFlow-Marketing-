@@ -61,6 +61,39 @@ groups need their own users, and it holds only for finding issues
 qualitative samples to find problems and surveys or tests to size
 them.
 
+## Advanced methods [judgment]
+
+- **Coding.** Code open answers into a fixed list of themes (price, trust,
+  delivery, fit, unclear) with a second coder on a tenth of them; report
+  counts and one quote per theme, not a quote chosen for effect.
+- **Response bias.** Exit surveys capture those who stay to answer; compare
+  the answering group's device and source with all visitors and say so.
+- **Sample.** For themes, stop at the point where new answers add no new
+  theme; for a number ("share who say price"), you need a random sample and
+  an interval (see the measurement pack's intervals file).
+- **Sequence.** Run the survey for a full cycle (at least two weeks, with
+  weekdays and weekend) before reading, and freeze the wording while it runs.
+- **Consent and data.** Do not ask for a phone or email unless follow-up
+  needs it; in the UAE explain why and how it is used (see compliance).
+
+## Choosing
+
+- Post-purchase or post-enquiry: the "almost stopped you" question;
+  best signal, fewest bias problems.
+- Key page exit on desktop: one open question. Mobile: scroll or time
+  trigger instead of exit intent.
+- Existing customers list: a short email survey in the language each
+  customer uses.
+- Few responses (under 30): treat as leads for a test, not findings.
+- Need for a number: a proper sample or a test; not a survey of
+  convenience.
+
+## More traps
+
+- Asking about future intent.
+- Leading wording ("how easy was...").
+- One long survey that nobody finishes.
+
 ## Failure modes
 
 - Reading five answers as a trend.
