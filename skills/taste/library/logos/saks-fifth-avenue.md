@@ -56,3 +56,12 @@ that discards the history.
 - Write the generating rule so others can make new pieces.
 - Design the bag as the main medium for a retailer.
 - Keep one complete logo in view for legibility.
+
+## Suits and does not suit
+
+- Suits: a retailer with no signature colour or pattern that cuts its script
+  logo into a pattern for bags
+- Does not suit: a brand with its own ownable colour; the cut-up logo would
+  blur it
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

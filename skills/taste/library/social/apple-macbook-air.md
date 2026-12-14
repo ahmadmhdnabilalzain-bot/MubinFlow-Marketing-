@@ -65,3 +65,12 @@ discount.
 - Take text colour from the product when a gradient is used.
 - Turn one proof number into the whole visual of a post.
 - Put the offer in a quiet line; let the hero stay clean.
+
+## Suits and does not suit
+
+- Suits: a product with one physical truth (thin, light) that pose, colour and
+  headline all express
+- Does not suit: a product with no single truth; text colour from the product
+  only works with a gradient
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -56,3 +56,12 @@ contact form with eight fields.
 - A two-colour site can carry one rich 3D object.
 - Space imagery is a cliché in tech: it works here only because everything
   else is so restrained.
+
+## Suits and does not suit
+
+- Suits: a solo consultant writing in the first person with an open question
+  field as the action
+- Does not suit: a team brand; the prompt field needs someone to answer
+  enquiries fast
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

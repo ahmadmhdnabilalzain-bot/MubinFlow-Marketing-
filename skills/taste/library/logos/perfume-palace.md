@@ -63,3 +63,12 @@ script font and a different colour per scent.
 - For a range, design the row on the shelf, not the single box.
 - A premium Gulf brand does not need pattern or a crest to feel
   rooted; material and proportion do it.
+
+## Suits and does not suit
+
+- Suits: a premium Gulf perfume or retail house letting a carved wordmark
+  stand alone with material doing the rooting
+- Does not suit: a brand that needs a crest or pattern; the study argues
+  against both
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

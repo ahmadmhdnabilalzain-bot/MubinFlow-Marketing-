@@ -59,3 +59,12 @@ and no hierarchy, which is what it replaced.
 - Take brand colours from the real scene of use.
 - Make the wordmark move with the symbol (slant, weight, ends).
 - Plan the large-scale crop of the mark as a design element.
+
+## Suits and does not suit
+
+- Suits: an event or sports brand whose concept is right and the drawing is
+  wrong, reduced to the fewest flat shapes
+- Does not suit: an event whose concept is weak; reducing a poor drawing does
+  not fix it
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

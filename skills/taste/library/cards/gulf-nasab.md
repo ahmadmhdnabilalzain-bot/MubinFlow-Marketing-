@@ -47,3 +47,12 @@ A gold crest and a line of script lettering on black.
 - Place the name on the pattern's own lines.
 - English only here; plan where the Arabic name would sit before the
   die is cut, since relief cannot be added later.
+
+## Suits and does not suit
+
+- Suits: a brand whose name carries a meaning (connection) and a blind crease
+  can be cut once with one die
+- Does not suit: a short-run job on thin stock; relief cannot be added after
+  the die, so Arabic must be planned first
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

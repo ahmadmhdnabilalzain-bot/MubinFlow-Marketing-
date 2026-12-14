@@ -60,3 +60,12 @@ quote form.
 - Offer search in the customer's own words, with examples to tap.
 - Show the messy middle of the work, not only the finish.
 - Use material colours for trades that work with materials.
+
+## Suits and does not suit
+
+- Suits: a builder or maker explaining services by building one example in
+  stages, with place and duration on each case
+- Does not suit: a catalogue of finished products; the messy middle needs real
+  project records
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

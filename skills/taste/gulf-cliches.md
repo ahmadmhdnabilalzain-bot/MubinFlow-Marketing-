@@ -49,5 +49,21 @@ reader signs it. Record the reasons. [judgment]
 - Over-correcting into "anti-local" work that misses the audience.
 - A Gulf reader asked after the work is made: ask at route stage.
 
+## Choosing
+
+- A tourism or property brief: avoid the skyline and the desert
+  unless the product is the place; use a street, a shop, a ritual.
+- A Ramadan campaign: lanterns and crescents are the season and can
+  be right when the idea is the season; check them against the
+  three-part test above.
+- A youth brand: the dialect the brief names; formal voice-over only
+  if the idea is the contrast.
+- A heritage brand with a real tie to dhows or coffee: the cliché
+  image earns its place; show the real craft, not a prop.
+
+Traps: replacing a cliché by its twin; erasing the audience's real
+symbols in the name of freshness. A reference suits ideas for what to
+avoid; it does not tell you what a given audience loves.
+
 Guidance for marketers, not legal advice; confirm with counsel and the
 regulator before acting.

@@ -59,3 +59,12 @@ before any content.
 - Open the caption with one figure, its period and a benchmark.
 - Design documents for clients in a calmer register than their
   adverts.
+
+## Suits and does not suit
+
+- Suits: a broker or adviser promoting research with its real first page
+  before asking for anything
+- Does not suit: a firm with no real research; a fake first page would break
+  trust
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

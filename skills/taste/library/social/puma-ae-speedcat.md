@@ -54,3 +54,12 @@ items first.
   signature.
 - Order a carousel from most desirable to most affordable.
 - Keep the origin story to a sentence at the end.
+
+## Suits and does not suit
+
+- Suits: a product series holding one angle so the outline becomes the
+  signature
+- Does not suit: a range with different silhouettes; the origin story goes
+  last, in one sentence
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

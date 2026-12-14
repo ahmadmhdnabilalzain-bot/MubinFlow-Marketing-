@@ -63,3 +63,12 @@ flats with "price on request" and a long form.
 - Give cookie refusal the same weight as acceptance.
 - Gulf use: the sun slider suits towers where orientation and glare decide
   value.
+
+## Suits and does not suit
+
+- Suits: a property site where 3D answers floor, view, light or availability,
+  with stock as a small number
+- Does not suit: a project with no unit data; the sun slider suits towers
+  where glare and orientation matter
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

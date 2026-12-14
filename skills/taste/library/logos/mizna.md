@@ -61,3 +61,12 @@ calligraphic flourish, and a separate logo for the festival.
 - Use that device to solve a layout problem, such as variable
   width.
 - Let a sub-brand vary colour and imagery, never the lettering.
+
+## Suits and does not suit
+
+- Suits: an Arabic-led brand using the lengthened joining stroke as a device
+  for variable widths
+- Does not suit: a Latin-first brand; the stroke belongs to Arabic joins and
+  cannot be fabricated for Latin
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

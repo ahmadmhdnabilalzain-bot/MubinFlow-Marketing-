@@ -60,3 +60,11 @@ and a pipeline table nobody reads.
 - Follow emotion with evidence in the very next screen.
 - Point clouds are a light way to show changing forms.
 - Change the ground colour to mark the move from story to facts.
+
+## Suits and does not suit
+
+- Suits: a science firm opening with one moving number about scale or time,
+  with a skip control and evidence next
+- Does not suit: a firm with no strong number; a long intro costs visitors
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

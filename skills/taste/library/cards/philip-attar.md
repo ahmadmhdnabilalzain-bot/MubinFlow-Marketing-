@@ -60,3 +60,12 @@ stretched to fit, plus a gold swoosh.
 - An emblem with no ink is a dignified way to carry a second language or a
   family name.
 - Pair a traditional process with one modern colour.
+
+## Suits and does not suit
+
+- Suits: a personal brand with two heritages, a Latin name in colour and an
+  Arabic name in relief, with commissioned lettering
+- Does not suit: a team card set where staff names must match; one script per
+  side suits a single name
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

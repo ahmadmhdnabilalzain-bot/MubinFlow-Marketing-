@@ -57,3 +57,11 @@ glasses, and one cover for every reader.
 - Replace stock lifestyle scenes with one consistent hand-made
   illustration style.
 - Offer cover variants when the print run allows it.
+
+## Suits and does not suit
+
+- Suits: a brand with a loved object (a bottle) whose report cover variants
+  take its form, with hand-made illustration
+- Does not suit: a run too small for cover variants
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

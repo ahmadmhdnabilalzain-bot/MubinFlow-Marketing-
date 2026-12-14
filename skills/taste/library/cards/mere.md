@@ -50,3 +50,12 @@ contrast behind the address so neither can be read.
 - If one side is rich, make the other side almost bare.
 - Use foil over a large area with fine detail for a soft shimmer.
 - Shoot cards on the client's real surfaces.
+
+## Suits and does not suit
+
+- Suits: a fine-dining venue whose card takes its pattern from the room, one
+  side rich and one almost bare
+- Does not suit: a brand with no distinctive room or material; foil over a
+  large area is costly
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

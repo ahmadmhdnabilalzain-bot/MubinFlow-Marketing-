@@ -43,3 +43,12 @@ and travels.
 - Write the small pieces: bill, receipt, wifi card.
 - One typeface with strong contrast is enough for a café.
 - No business card was shown, and the set is English only.
+
+## Suits and does not suit
+
+- Suits: a cafe or small venue with a dry voice that writes the bill, receipt
+  and wifi card as brand pieces
+- Does not suit: a brand that must show a business card or a bilingual set;
+  none was shown and the set is English only
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

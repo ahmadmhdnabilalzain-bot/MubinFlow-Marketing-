@@ -55,3 +55,11 @@ families under umbrellas and a theme dropped after page three.
 - Try a question as the cover line.
 - Pick one object from this year's news as the theme carrier.
 - Keep people illustrations faceless and in brand tints.
+
+## Suits and does not suit
+
+- Suits: an insurer or risk firm with a question as the cover line and
+  faceless people in brand tints
+- Does not suit: a client with no news object to carry the theme
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

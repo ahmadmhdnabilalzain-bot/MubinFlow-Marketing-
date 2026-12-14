@@ -60,3 +60,12 @@ promotion strip and festive band fight the dark luxury look.
 - Name the person who helps.
 - Seasonal promotions should borrow the site palette, not arrive in their own.
 - Use a gradient on one line only.
+
+## Suits and does not suit
+
+- Suits: a high-risk or high-value shop staging small products on plinths with
+  the buyer's four fears answered
+- Does not suit: a low-risk, low-price shop; 3D weight and a guarded stage
+  would be heavy
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

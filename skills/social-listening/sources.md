@@ -306,3 +306,66 @@
 - tier: X
 - supports: method for extracting jobs, pains and wording from reviews (read for
   coverage; sampling rules ours)
+
+## S14700
+- title: sklearn.metrics.cohen_kappa_score
+- publisher: scikit-learn 1.10.0 documentation
+- url: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: kappa = (po - pe) / (1 - pe); weights none, linear or
+  quadratic; undefined when one annotator uses a single label
+
+## S14701
+- title: Krippendorff's alpha
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Krippendorff%27s_alpha
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: alpha takes any number of coders, missing data, nominal
+  to ratio metrics, small samples; use when more than two readers
+
+## S14702
+- title: Meta Content Library and API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/content-library-and-api/
+- published: 2026-12-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: controlled-access research tool for public Facebook and
+  Instagram content; approval and contract terms; download only in
+  the web interface after approval
+
+## S14703
+- title: X API pay-per-usage pricing and credits
+- publisher: X Developer documentation
+- url: https://docs.x.com/x-api/getting-started/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: credit-based pricing per resource read (posts 0.005 USD),
+  3 million post reads cap a month on pay-per-usage
+
+## S14704
+- title: YouTube Data API quota calculator
+- publisher: Google for Developers
+- url: https://developers.google.com/youtube/v3/determine_quota_cost
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default 10,000 units a day, search.list own bucket of 100
+  a day, list calls cost 1, comment writes 50, daily reset at
+  midnight Pacific time
+
+## S14705
+- title: Data protection laws
+- publisher: u.ae, the UAE Government portal
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree Law 45 of 2021 in force 2 January 2022;
+  consent default with exceptions; rights to correct and restrict;
+  cross-border transfer rules; the text is in Arabic only

@@ -70,3 +70,20 @@ the "common look, tone and sound" in step 3 for any Gulf social brief.
 Published skill lists and humanisers [S7] clean text or pictures
 after the fact; none asks what the category already ships. This
 step is written for this agency and is judgement. [judgment]
+
+## Choosing
+
+- A new category or client: the full method with 5 to 8 pieces.
+- A repeat category inside 90 days: reuse the paragraph, add one new
+  piece, re-date it. Not a fresh benchmark every brief.
+- A Gulf social brief: start from the 25-account norms above for the
+  common look, then add category pieces.
+- A category with no Gulf work: the nearest category, said so.
+- A tiny job (reply, resize): one sentence for step 3 only.
+
+Traps: collecting only the winners (they are the best, not the
+common); a benchmark that scores your own agency's older work as the
+floor; taking the 25-account counts as audience truth (they are
+keyword counts on viewer records, not an audit). The target "beat by
+one point on the gap line" is a judgement, so write what the extra
+point looks like in the piece, not only the number.

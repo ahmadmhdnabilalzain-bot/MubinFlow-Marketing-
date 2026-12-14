@@ -61,3 +61,12 @@ this is a procedure, not care.
 - Tone-on-tone only works on thick uncoated board with short words; keep
   contact lines large enough to read in low contrast.
 - Repeat one shape from the client's room on the card.
+
+## Suits and does not suit
+
+- Suits: a skin or aesthetic clinic that wants a gentle tone-on-tone card that
+  doubles as an appointment card
+- Does not suit: a clinic that needs high-contrast legibility for older
+  patients; low contrast contact lines fail there
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

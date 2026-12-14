@@ -85,6 +85,23 @@ Brand timing: [distinctive assets][da]. Hero story, five parts:
 Read it as a stranger who is half listening. Mark the first place
 you would stop reading. That place is the real opening.
 
+## Choosing
+
+- A headline or slogan: the rival test and the one-sentence test
+  first. Not a word-by-word edit.
+- Body copy: sign 2 (facts, rhythm, one reader). Not the idea test.
+- Arabic: who writes it decides. A line written in English then
+  translated fails sign 1 whatever the polish; send it back to be
+  written in Arabic, with the register named in the brief.
+- A social post: the stranger test on the first line. Not a
+  campaign-level idea test; a post carries one idea.
+- A fictional-brand example shown to a client: say it is fictional.
+
+Traps: scoring a line "strong" because it rhymes; mistaking a tagline
+that is a list of virtues for an idea; counting a dialect word as
+Gulf voice without the attested-usage check; praising specificity that
+is invented (a claim with no proof breaks the claims rules).
+
 Guidance for marketers, not legal advice; confirm claims with
 [compliance](../compliance/SKILL.md) before publishing.
 

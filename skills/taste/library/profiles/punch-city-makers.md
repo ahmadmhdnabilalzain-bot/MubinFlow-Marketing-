@@ -56,3 +56,11 @@ and five colours on every page.
   one thing only.
 - Draw illustration in one line weight, tone on tone.
 - Rebuild process diagrams with hairlines and tinted bands.
+
+## Suits and does not suit
+
+- Suits: a government or institution set of briefing books with one template
+  and one colour per topic
+- Does not suit: a single document; the colour per topic needs a series
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

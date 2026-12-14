@@ -58,3 +58,12 @@ of text with a figure buried in each.
 - Reduce a profile's structure to three words up front.
 - Put one figure on one tile.
 - Choose one playful element and keep the ground plain.
+
+## Suits and does not suit
+
+- Suits: a design or creative agency showing proof as a noticeboard with three
+  values up front
+- Does not suit: a regulated firm; a sticker-covered page undermines a formal
+  report
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

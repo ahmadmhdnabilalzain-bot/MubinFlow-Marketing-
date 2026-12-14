@@ -60,3 +60,12 @@ with "Attorney at Law" in a default serif.
 - Make the single most used detail (here the phone) the hero of one side.
 - Brief ornament as custom drawing tied to the name; never as borrowed clip
   art.
+
+## Suits and does not suit
+
+- Suits: a law or advisory firm wanting heritage with one modern move on a
+  two-colour budget
+- Does not suit: a modern tech firm; letterpress character reads as pastiche
+  without that one modern move
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

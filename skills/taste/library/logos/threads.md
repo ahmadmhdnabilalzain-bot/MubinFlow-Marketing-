@@ -59,3 +59,12 @@ glyph.
 - Ground lettering details in a tool or gesture.
 - Keep the part users already recognise; redraw around it.
 - Where film did not load, describe only the stills.
+
+## Suits and does not suit
+
+- Suits: a sub-brand of a larger family needing one visible trait the parent
+  lacks, from a gesture or tool
+- Does not suit: a standalone brand; the glyph is built around what users
+  already recognise
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

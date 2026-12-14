@@ -58,3 +58,12 @@ dentistry" in a script face. Printed colour on white board with a white edge.
 - One mark, small, in one corner, in foil: size is not what makes a mark seen.
 - Build the set as a family of stocks that look good stacked, and photograph
   it stacked.
+
+## Suits and does not suit
+
+- Suits: a clinic in a one-colour category (dental blue) that adds a colour no
+  rival uses via dyed stock and one foil mark
+- Does not suit: a clinic wanting authority at once; mint and chat feel
+  friendly before they feel clinical
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

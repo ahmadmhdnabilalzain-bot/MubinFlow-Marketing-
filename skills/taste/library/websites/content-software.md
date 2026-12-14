@@ -61,3 +61,11 @@ logos of frameworks.
 - Footnote bold claims.
 - For developer audiences, put the first command before the pitch.
 - Check contrast: black on hot pink passes, lilac on pink does not.
+
+## Suits and does not suit
+
+- Suits: a developer tool whose page behaves like the product, first command
+  before the pitch
+- Does not suit: a consumer or regulated brand; lilac on pink fails contrast
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

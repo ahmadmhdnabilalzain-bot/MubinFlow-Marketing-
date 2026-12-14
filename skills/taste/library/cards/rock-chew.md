@@ -52,3 +52,12 @@ the size of the card.
 - Hand-drawn names need professional lettering, not a font called
   "handwriting".
 - Leave one side nearly empty.
+
+## Suits and does not suit
+
+- Suits: a fresh-food or casual brand using coloured foil on grey board with
+  one small drawing
+- Does not suit: a brand with a font called "handwriting" in place of real
+  lettering
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

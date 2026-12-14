@@ -69,3 +69,18 @@ Done when the log has no open item.
 - Over-retouching into a plastic look: restore texture last.
 - Treating "it passes a detector" as the test: it is not; judges
   and viewers matter, and detectors err. [S1]
+
+## Choosing
+
+- A generated still for a client: the full review method at 100%.
+  A logo or text-heavy image: read every word first; text is where
+  models fail most.
+- A film with a person speaking: lip sync and hands first, then
+  grade. Not the grade first.
+- A quick social frame: steps 1 to 3 of the review method at phone
+  size, plus a muted watch. Not a full scrub.
+- A tool or model that changes: re-read the list; tells move with
+  models, so a clean pass last quarter proves nothing today [S9].
+
+Traps: using a detector as the test; retouching into plastic; hiding
+or trimming a required AI label (never done here).

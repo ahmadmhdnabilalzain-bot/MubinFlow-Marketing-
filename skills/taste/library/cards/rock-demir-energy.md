@@ -50,3 +50,12 @@ the idea is not.
 - Avoid tiny pictures inside a symbol; they fill in at card size.
 - Use this piece as the benchmark of "well printed but ordinary" when judging
   our own drafts.
+
+## Suits and does not suit
+
+- Suits: use as the benchmark of "well printed but ordinary" for energy and
+  corporate clients on foil and white board
+- Does not suit: an example of an idea; finish cannot rescue a generic drop
+  mark, and tiny pictures in a symbol fill in at card size
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

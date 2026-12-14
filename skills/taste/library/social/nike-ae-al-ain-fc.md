@@ -57,3 +57,12 @@ and a stadium stock photo.
 - Use local wall textures, plants and light as the backdrop.
 - Compose a separate vertical crop for phones.
 - Let subjects look into the lens when the message is pride.
+
+## Suits and does not suit
+
+- Suits: a club or team kit launch on people in one frame, local walls and
+  light, separate vertical crop
+- Does not suit: a brand with no team or people to shoot; pride needs lens-
+  facing subjects
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

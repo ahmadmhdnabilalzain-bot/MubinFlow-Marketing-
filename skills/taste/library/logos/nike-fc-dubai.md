@@ -62,3 +62,12 @@ a "local" pattern pasted from stock arabesque.
 - When users will customise, design the limits: few parts, all
   compatible.
 - Specify numerals and photography style as part of an identity.
+
+## Suits and does not suit
+
+- Suits: a campaign or community kit where users remix four patterns, a
+  palette and two alphabets, with equal Arabic area
+- Does not suit: a one-off print job; the kit only pays when many pieces are
+  made
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

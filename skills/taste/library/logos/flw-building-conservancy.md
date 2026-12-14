@@ -57,3 +57,12 @@ drawing of his most famous house.
 - Removal can be the idea.
 - Make the symbol's module the building block of illustration.
 - Take palette from real materials.
+
+## Suits and does not suit
+
+- Suits: a body serving a famous name, transforming its sign into a community
+  of marks with a deliberate gap
+- Does not suit: a body with no famous sign; borrowing the sign whole would be
+  a legal and taste risk
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

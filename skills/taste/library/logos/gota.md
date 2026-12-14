@@ -55,3 +55,12 @@ A "handwritten" font with a watercolour stain from a stock pack.
   scan it; say how it was made.
 - Balance an expressive mark with strict, small typography.
 - Vary one illustrated element per product, keep all else fixed.
+
+## Suits and does not suit
+
+- Suits: a wine, spirits or craft label whose mark is physically made and
+  scanned, with strict small type
+- Does not suit: a brand needing a precise vector at all sizes; a drip mark
+  needs a clean small-size version
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

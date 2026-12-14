@@ -61,3 +61,12 @@ start-ups.
 - Show work for ordinary businesses proudly.
 - Small paper-tag labels are a cheap way to add facts (place, year, service)
   round a mark.
+
+## Suits and does not suit
+
+- Suits: an agency serving trades that styles itself to the sector's visual
+  world with paper-tag facts
+- Does not suit: a corporate or luxury agency; the heritage styling would
+  clash
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

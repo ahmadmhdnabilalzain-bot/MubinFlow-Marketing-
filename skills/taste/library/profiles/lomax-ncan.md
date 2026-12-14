@@ -57,3 +57,12 @@ pasted as pictures, chapters that start mid-page.
 - Enlarge and crop the client's logo to make cover shapes.
 - Start every chapter on a full-bleed coloured page.
 - Rebuild every chart; size it to a social format as well.
+
+## Suits and does not suit
+
+- Suits: a research body that makes cover shapes from its enlarged logo with
+  chapter openers and rebuilt charts
+- Does not suit: a brand with a weak logo; a zoomed crop of a poor mark is
+  still poor
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

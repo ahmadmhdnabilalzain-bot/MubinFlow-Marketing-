@@ -60,3 +60,12 @@ look friendly.
 - A custom or adjusted typeface can carry tone (a bounce, a
   smile) better than illustration.
 - Plan how the system ages up with the customer.
+
+## Suits and does not suit
+
+- Suits: a long-established consumer brand refreshing an old emblem with
+  custom type and a pattern kit
+- Does not suit: a new brand with no old shape to rescue; the aim relies on
+  heritage the client may not have
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

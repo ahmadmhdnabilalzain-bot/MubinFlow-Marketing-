@@ -52,3 +52,12 @@ thing a hungry person meets.
   slide.
 - Include a hand or a personal object in food photographs.
 - Use a brand-colour fade under text on photos.
+
+## Suits and does not suit
+
+- Suits: a first post or slide offering two choices (drink or eat), with a
+  hand or personal object in food shots
+- Does not suit: a deep menu that needs navigation; two doors leave out the
+  catalogue
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

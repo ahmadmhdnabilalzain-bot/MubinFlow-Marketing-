@@ -55,3 +55,12 @@ in different styles printed at different times.
 - Ask how the piece is used in the room before designing it.
 - Separate the fixed shell from the changeable contents.
 - Use duotone in a brand colour to unify mixed photography.
+
+## Suits and does not suit
+
+- Suits: a sales or fundraising team that needs one engineered shell with
+  changeable inserts
+- Does not suit: a one-meeting leave-behind; the die-cut shell only pays when
+  reused
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

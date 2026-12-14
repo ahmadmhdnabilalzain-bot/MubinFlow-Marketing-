@@ -115,3 +115,36 @@ Licences matter: nothing is copied; ideas are restated.
 - supports: sentence shape over word lists, tells cost trust in the
   claims beside them, swap test on a rival's page, patterns to leave
   alone; method only, no text copied
+
+## S14710
+- title: Visual Hierarchy in UX: Definition
+- publisher: Nielsen Norman Group (Kelley Gordon)
+- url: https://www.nngroup.com/articles/visual-hierarchy-ux-definition/
+- published: 2021-01-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: hierarchy built by colour and contrast, scale, grouping
+  (proximity, common region); the squint test; text in all caps and
+  equal-weight blocks leave nothing to start from
+
+## S14711
+- title: The Aesthetic-Usability Effect
+- publisher: Nielsen Norman Group (Kate Moran)
+- url: https://www.nngroup.com/articles/aesthetic-usability-effect/
+- published: 2024-02-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: attractive design is forgiven for minor usability
+  faults, not large ones; it can mask problems in user tests
+  (page last reviewed 2026-09-01)
+
+## S14712
+- title: Loudness normalization on Spotify
+- publisher: Spotify
+- url: https://support.spotify.com/us/artists/article/loudness-normalization/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: playback normalised to -14 LUFS per ITU 1770; 1 dB
+  headroom left for lossy; web player and third-party devices do not
+  normalise

@@ -60,3 +60,11 @@ a price in a red circle.
 - Add one tactile texture to flat brand colour.
 - Write headings for people; keep search phrasing out of display
   type.
+
+## Suits and does not suit
+
+- Suits: a quick-service brand with the deal as two stacked lines, food
+  cropping in, one loud order colour
+- Does not suit: a premium restaurant; an offer-led hero would cheapen it
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

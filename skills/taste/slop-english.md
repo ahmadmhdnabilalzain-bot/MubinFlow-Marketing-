@@ -91,3 +91,17 @@ number stays as supplied. Flag, do not "improve". [S2]
 - Over-editing into flat prose: keep one risky line per piece.
 - Using a detector score as proof: detectors err and so do human
   judges; use the checklist and a cold reader. [S1]
+
+## Choosing
+
+- A founder's or client's own text, a quote, legal wording, a name or
+  a price: flag only. Not an edit.
+- A draft written by a model: the full pass, then the voice check.
+- Copy by a strong human writer: read, flag two lines, leave the rest;
+  the list is for slop, not for style.
+- A short caption: remove the tells, keep one risky line.
+
+Traps: banned-phrase lists become a new template; a draft that passes
+every list and says nothing; trusting a detector score [S1].
+Reference lists suit editing drafts, not generating them: writing to
+avoid a list produces its own tells.

@@ -56,3 +56,12 @@ between history, ceremony and results.
   frame for pictures, not as background decoration.
 - Plan the pacing of a long document before designing a page.
 - Give tables the same type care as headlines.
+
+## Suits and does not suit
+
+- Suits: an event or charity whose emblem pattern is a lens for photographs in
+  a hardback book
+- Does not suit: a plain annual report; the pattern needs an emblem with burst
+  energy
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

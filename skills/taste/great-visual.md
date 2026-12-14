@@ -77,4 +77,23 @@ Signs:
 Mute the film and watch it; then close your eyes and listen. Each
 half should still carry the idea.
 
+## Choosing
+
+- A poster, page or key visual: check hierarchy first (one largest
+  thing, then the squint test [S14710]). Not a colour debate.
+- A product film or social clip: the muted-first test, then the
+  sound idea. Not a moodboard review.
+- A brand with a strong existing identity: judge fit to that system,
+  then freshness. Not novelty against the category alone.
+- A very polished piece: look harder for faults. An attractive
+  design is forgiven small faults and can hide big ones in review
+  [S14711]; score the task it must do (read the price, find the
+  button), not the first impression.
+
+Traps: scoring beauty instead of the job; approving a render with
+legible-looking but wrong text; accepting a grade because it is the
+category's teal-and-orange; "clean" as an excuse for no idea.
+Quick tests: squint at the file at one-eighth size and name the first
+three things seen; the order must match the intended order.
+
 Guidance for marketers, not legal advice.

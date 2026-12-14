@@ -58,3 +58,11 @@ A stock recycling symbol, a drone shot of a plant, a headline about
 - Inset the hero as a rounded panel to modernise an industrial brand.
 - Split buttons (label plus arrow box) add finish at no cost.
 - Pair a soft sans with mono labels for a technical voice.
+
+## Suits and does not suit
+
+- Suits: an industrial or recycling technology firm with one macro image of
+  its transformation and an inset hero
+- Does not suit: a service firm with no transformation to photograph
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

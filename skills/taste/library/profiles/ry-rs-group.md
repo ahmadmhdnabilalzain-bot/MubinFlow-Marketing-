@@ -57,3 +57,12 @@ in six colours, and a separate look for the ESG report.
 - Derive a dark shade of the brand colour for data pages.
 - Design charts as stand-alone tiles that can be reused.
 - When a client needs several documents, design the suite.
+
+## Suits and does not suit
+
+- Suits: a catalogue or parts business whose report looks like its catalogue
+  and vans, charts as reusable tiles
+- Does not suit: a firm with no catalogue; the dark data-page shade needs a
+  brand colour that darkens well
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

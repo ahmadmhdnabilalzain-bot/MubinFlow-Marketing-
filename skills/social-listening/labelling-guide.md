@@ -68,6 +68,50 @@ sarcasm, mixed, dialect, arabizi, code-switch, religious-phrase.
 9. "🙄" alone: unclear.
 10. "الله يهديكم" alone: unclear.
 
+## Traps
+
+- Labelling from the tool's guess first: anchoring. Readers label
+  blind to the tool's class, and to each other's, until both are done.
+- Drifting rules: a rule changed mid-test without a log entry makes
+  the first half and the second half different tests.
+- Using the writer's mood: an angry post about the weather is not
+  negative towards the clinic. Label towards the query subject.
+- Treating "mixed" as a dumping ground: if over 15 percent of posts
+  carry it, the query is too broad or the classes too coarse; split
+  by topic instead of adding a class.
+- Letting the class mix hide a weak stratum: report agreement per
+  stratum (dialect, MSA, Arabizi, English, short), not only overall.
+
+## Decision rules
+
+- Two readers: Cohen's kappa [S14700]. It is undefined or near zero
+  when one reader uses a single class, so check the class counts
+  before trusting the figure. Use the weighted form only for ordered
+  scores (a five-point scale), never for the four classes here.
+- Three or more readers, or missing labels: Krippendorff's alpha
+  [S14701].
+- A kappa that is low while raw agreement is high usually means one
+  class dominates (mostly neutral). Draw the 200 across strata so
+  that no class passes about 50 percent, or report per-class
+  agreement.
+- A disputed post that stays disputed after one round: label
+  unclear. Do not vote it in; a forced label adds noise to the
+  accuracy figure.
+
+## Choosing
+
+- A first test for a new client: two readers, four classes, kappa.
+  Not a five-point scale: the extra grades cost agreement and the
+  report does not use them.
+- A test with an Arabic reader and an English reader on their own
+  strata: label each stratum by its reader, then cross-check 20
+  posts each way. Not one reader for everything.
+- A re-test after a tool update: keep the old rules and the old
+  post set, add 50 fresh posts. Not a new guide: it breaks the
+  comparison.
+- A client who wants emotion classes (anger, joy): a separate task
+  with its own guide and kappa. Not a flag on this one.
+
 ## Agreement and disputes
 
 Two readers label all 200; compute Cohen's kappa [S20]. Under 0.60 the

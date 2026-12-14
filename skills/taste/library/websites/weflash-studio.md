@@ -60,3 +60,12 @@ a contact form.
 - Add one plain result line to every case; state only results the client can
   evidence.
 - This is close to our own trade: note the two-path call to action.
+
+## Suits and does not suit
+
+- Suits: an agency turning its name into a verb or stamp, with a timed tour
+  and real work in the hero
+- Does not suit: an agency with no results to state; state only results the
+  client can evidence
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

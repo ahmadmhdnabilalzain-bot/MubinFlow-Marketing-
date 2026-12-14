@@ -66,3 +66,12 @@ loyalty scheme tucked in the footer.
   between pictures.
 - Root a global look with one true local place.
 - Build an illustration kit for offers that change often.
+
+## Suits and does not suit
+
+- Suits: a loyalty or app-led brand where every card ends in a habit, with an
+  illustration kit for changing offers
+- Does not suit: a business with no app or habit; one local place roots a
+  global look
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

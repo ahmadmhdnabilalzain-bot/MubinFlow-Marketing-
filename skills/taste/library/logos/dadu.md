@@ -58,3 +58,12 @@ comic font.
 - For children's brands, aim for shapes a child can redraw.
 - Build one shape family and reuse it as mask, tile and bubble.
 - Many colours are fine when paired and flat.
+
+## Suits and does not suit
+
+- Suits: a children's or family brand with an Arabic name whose second sense
+  gives a mark a child can redraw
+- Does not suit: a serious corporate name; many flat colours and play shapes
+  would undermine it
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

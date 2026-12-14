@@ -59,3 +59,12 @@ brand colour.
   and a light, then generate every image from that kit.
 - Carry the brand colour in the image mass.
 - Keep one human form in technical imagery.
+
+## Suits and does not suit
+
+- Suits: a science or technology firm with an abstract subject and a kit of
+  objects, material and light for 3D images
+- Does not suit: a firm needing documentary photos; particles drawn as matter
+  hide real people
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

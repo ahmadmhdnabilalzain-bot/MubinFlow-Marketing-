@@ -47,5 +47,22 @@ Advertising rules, consent for marketing and sector rules sit in the
 compliance pack. This pack makes no claim that following it makes a
 collection compliant.
 
+## Choosing
+
+- Read before collecting from a platform: the access page, today's
+  date in the log. Not last quarter's note.
+- A client asking for a platform you cannot reach: say what cannot be
+  seen and offer owned data or a vendor that holds a written
+  agreement. Not a borrowed account.
+- A request to paste posts into a general chat model: only where the
+  client has approved that service for this data.
+- Data about private people in a test sheet: replace names, drop
+  handles. Public figures and brands stay.
+
+Traps: treating Federal Decree Law 45 of 2021 as not applying because
+the posts are public; the law's reach depends on facts, and the
+official text is in Arabic only [S14705]. Ask counsel through the
+account manager. This pack never says a collection is compliant.
+
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

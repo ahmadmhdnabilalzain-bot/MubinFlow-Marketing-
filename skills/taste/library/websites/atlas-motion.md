@@ -63,3 +63,12 @@ A 3D render of a drone over a city, a spec table, ISO-style badges and a
 - Show a hand with the product for scale and care.
 - Make no claim of certification in imagery or text unless the client supplies
   proof.
+
+## Suits and does not suit
+
+- Suits: an engineering or manufacturing maker pairing monochrome process
+  photos with one emotional image family
+- Does not suit: a firm that cannot show proof; make no certification claim
+  without the client's evidence
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

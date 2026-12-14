@@ -53,3 +53,12 @@ A glossy card with a photograph of a bottle and ten coffee-cup icons.
 - A shaped edge is a cheap die and a strong memory.
 - English only; a ruled form is an easy place to add Arabic field
   labels, which this set does not do.
+
+## Suits and does not suit
+
+- Suits: a cafe or drinks brand that can design the loyalty card first, as a
+  travel document with a shaped edge
+- Does not suit: a brand with no travel or place idea; the ruled form here
+  also lacks Arabic labels
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

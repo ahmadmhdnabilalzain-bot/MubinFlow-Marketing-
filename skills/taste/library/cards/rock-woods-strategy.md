@@ -54,3 +54,12 @@ name with the same care as the rings.
 - Printer galleries show finish well but type often lags; bring our own type
   standards.
 - Keep the information side as carefully spaced as the showpiece side.
+
+## Suits and does not suit
+
+- Suits: an advisory or consultancy firm using raised clear gloss on matt dark
+  stock for a rings mark
+- Does not suit: a firm whose type needs care; printer galleries show finish
+  well and type poorly
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -56,3 +56,11 @@ grid of project thumbnails and a client logo wall.
   small.
 - Translate the client's craft into one cover finish.
 - Convert mixed-quality project photos to one monochrome look.
+
+## Suits and does not suit
+
+- Suits: a model-making or craft firm profile, large work and small words, one
+  cover finish, monochrome photos
+- Does not suit: a service firm with no objects to show
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

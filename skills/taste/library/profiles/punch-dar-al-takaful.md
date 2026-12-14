@@ -64,3 +64,11 @@ font, and a different layout for every section.
 - Turn all photography to one treatment before layout starts.
 - Draw the charts in the book's own shapes and colour.
 - Set Arabic titles as their own design, same scale as English.
+
+## Suits and does not suit
+
+- Suits: a conservative insurer or bank with one accent that has every
+  structural job, bilingual with matching Arabic titles
+- Does not suit: a challenger brand; one calm accent gives no energy
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

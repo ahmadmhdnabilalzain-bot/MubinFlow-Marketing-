@@ -69,3 +69,12 @@ couples clinking glasses and offers in red.
 - Translate every band or remove it from the Arabic page; a half-English
   page reads as an afterthought.
 - Check sentence punctuation in right-to-left headings on the rendered page.
+
+## Suits and does not suit
+
+- Suits: a known hospitality name trying a hero with no headline, then one
+  button
+- Does not suit: an unknown hotel; a headline-free hero needs a brand people
+  already recognise
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

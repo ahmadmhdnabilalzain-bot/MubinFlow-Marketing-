@@ -62,3 +62,12 @@ no numbers and "get a free audit".
 - Render the client's mark as a 3D object for an ownable hero.
 - Show a starting price where the client agrees.
 - This is the nearest piece to our own trade: study its order of proof.
+
+## Suits and does not suit
+
+- Suits: a B2B marketing or advisory firm leading every screen with a figure,
+  four proof figures under the hero
+- Does not suit: a firm with no proof; a starting price only where the client
+  agrees
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -64,3 +64,12 @@ caption explaining which is which.
 - Label products inside the artwork with light hand-drawn marks.
 - Use one contrasting item as the focal point.
 - Put the end date and conditions where people can see them.
+
+## Suits and does not suit
+
+- Suits: a seasonal range with one dominant colour per campaign and conditions
+  visible
+- Does not suit: a year-round range; the colour dip only works for a limited
+  run
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

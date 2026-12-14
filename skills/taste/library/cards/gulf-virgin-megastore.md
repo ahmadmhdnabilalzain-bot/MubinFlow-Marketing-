@@ -44,3 +44,12 @@ set shown is English only and could be from any country.
   the card it hands out here.
 - Short spoken lines ("Hello!") are a cheap way to add voice.
 - Use this piece as the benchmark of "tidy but anywhere".
+
+## Suits and does not suit
+
+- Suits: use only as the benchmark of "tidy but anywhere" when judging a
+  global brand's local set
+- Does not suit: a model to copy; it has no Arabic name and no local idea,
+  which is the floor not the aim
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

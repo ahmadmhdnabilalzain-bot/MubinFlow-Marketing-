@@ -49,3 +49,12 @@ on the card.
 - Vary one free element across cards; fix everything else.
 - A black edge frames a white card like a photograph mount.
 - Keep the brand neutral when the client's product is images.
+
+## Suits and does not suit
+
+- Suits: a model, make-up or image agency with a neutral brand and a free
+  variable gesture per card
+- Does not suit: a business whose product is not images; varying the stroke
+  per card would look careless
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

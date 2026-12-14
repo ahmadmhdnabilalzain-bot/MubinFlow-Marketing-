@@ -52,3 +52,12 @@ Japanese cuisine" in a fake brush font.
 - Add one layer to open; the act of opening is part of the brand.
 - Commission real calligraphy for non-Latin scripts.
 - Keep text tiny only when contrast and paper are good enough to read it.
+
+## Suits and does not suit
+
+- Suits: a counter or high-end venue where a vellum sleeve and tiny text suit
+  the quiet service
+- Does not suit: a high-volume venue; the layer slows hand-out, and tiny text
+  fails on weak paper
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

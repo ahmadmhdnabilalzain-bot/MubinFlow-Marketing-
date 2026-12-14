@@ -51,3 +51,12 @@ full-colour collage of past jobs at stamp size.
 - Plan a gang sheet of pattern and cut it so each card differs.
 - Choose a print method and design for its flaws.
 - Limit to two inks and plan the overlap colour.
+
+## Suits and does not suit
+
+- Suits: a maker or illustrator whose card is a small original print, two
+  inks, gang-cut so each differs
+- Does not suit: a firm needing uniform brand cards for many staff; no two
+  cards match
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

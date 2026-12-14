@@ -50,3 +50,12 @@ Two puzzle pieces, a handshake, blue and orange, and the word "solutions".
 - Show the service as a relationship between shapes.
 - Variants within a strict system invite play.
 - Black and white is a serious option for people businesses.
+
+## Suits and does not suit
+
+- Suits: a recruitment or matching service whose two-part name becomes two
+  interacting forms
+- Does not suit: a one-word name; black and white suits people businesses and
+  fails for playful ones
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

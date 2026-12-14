@@ -64,3 +64,12 @@ locked under the name. The mark gets busier and worse at small sizes.
   geometry instead of adding new ornaments.
 - Show the old-to-new strip when presenting a refresh: it sells the
   change as continuity.
+
+## Suits and does not suit
+
+- Suits: a brand with a strongly remembered shape that does mark, pattern and
+  motion
+- Does not suit: a brand with nothing remembered yet; nothing to protect means
+  nothing to simplify to
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

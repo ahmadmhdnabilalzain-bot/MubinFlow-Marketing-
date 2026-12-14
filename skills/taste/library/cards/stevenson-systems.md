@@ -51,3 +51,11 @@ letters throughout.
 - A small strict grid makes contact details look engineered.
 - Choose a dark, unusual colour to refresh an old technical firm.
 - Include licence or registration numbers as a quiet line; they add trust.
+
+## Suits and does not suit
+
+- Suits: a technical firm (measurement, engineering) with a strict grid, a
+  dark colour and a quiet registration line
+- Does not suit: a lifestyle brand; engineered layout feels cold
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

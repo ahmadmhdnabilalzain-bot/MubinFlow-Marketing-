@@ -55,3 +55,12 @@ only lowers contrast.
 - Give glass a one-pixel light edge and keep text on it large.
 - Consider a small price calculator where packages are modular.
 - Glassmorphism dates quickly: use it as an accent on one object.
+
+## Suits and does not suit
+
+- Suits: an accent on one object over a rich layer, with a one-pixel light
+  edge and large text
+- Does not suit: a whole site; glass dates quickly and fails over plain
+  grounds
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

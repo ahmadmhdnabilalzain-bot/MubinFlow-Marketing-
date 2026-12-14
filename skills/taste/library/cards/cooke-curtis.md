@@ -55,3 +55,12 @@ copy of this idea without the rule, where letters are scattered at random.
 - Plan one object for the handing-over moment of the trade (a key fob, a
   folder).
 - Check that a broken-up name still reads at card size from arm's length.
+
+## Suits and does not suit
+
+- Suits: a new trade firm that wants a cheap, sharp monochrome system from one
+  typographic rule
+- Does not suit: a firm whose name is long or Arabic, where a name taken apart
+  will not read at card size
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

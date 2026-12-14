@@ -56,3 +56,12 @@ brands or Gulf audiences.
 - Vary colourways, not drawings, to keep a system cheap.
 - Add a small personal generator (date, name, initials) to earn shares.
 - Check humour and modesty against the audience before borrowing a tone.
+
+## Suits and does not suit
+
+- Suits: an entertainment or character brand whose mascot works on one flat
+  colour with a small generator
+- Does not suit: a serious brand; check humour and modesty for the audience
+  before borrowing the tone
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -57,3 +57,12 @@ range maps first, and a plastic folder.
 - Name the piece with the feeling, in one word if possible.
 - Echo the product's materials in the finishes.
 - Alternate drawing, monochrome and colour to pace long books.
+
+## Suits and does not suit
+
+- Suits: a luxury product handover book named for a feeling, with finishes
+  echoing the product
+- Does not suit: a mid-market product; a 180-page box would be unaffordable
+  and unneeded
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

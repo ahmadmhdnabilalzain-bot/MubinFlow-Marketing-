@@ -56,3 +56,12 @@ image anyone remembers.
 - Build the cover from one image with a local human detail.
 - Let the brand colour run the tables and the charts.
 - Use one change of background to flag the key spread.
+
+## Suits and does not suit
+
+- Suits: a Gulf bank or utility wanting one image with a local human detail
+  and brand colour on tables
+- Does not suit: a firm with no local detail to show; the city image would be
+  generic
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

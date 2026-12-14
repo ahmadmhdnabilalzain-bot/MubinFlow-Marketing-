@@ -48,3 +48,12 @@ A bean, a cup or a steam curl in brown on kraft.
 - The numbers are written with the country code and a bracketed zero;
   choose one form of a phone number and keep it on every piece.
 - English only, though the staff named are from both language groups.
+
+## Suits and does not suit
+
+- Suits: a coffee range where card colour codes the products and one raised
+  detail marks the facts side
+- Does not suit: a one-product business; the three-way idea needs a range to
+  sort
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

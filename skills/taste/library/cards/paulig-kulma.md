@@ -53,3 +53,12 @@ corporate logo at full size.
 - Keep the parent brand small on a sub-brand's card.
 - These cards are small in the picture; this study covers the system more than
   the layout of one card.
+
+## Suits and does not suit
+
+- Suits: a multi-purpose venue (cafe, roastery, school) whose cards are tiles
+  of one icon set
+- Does not suit: a single-service business; the system matters more than any
+  card, so the study gives little layout help
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

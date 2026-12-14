@@ -49,3 +49,10 @@ A hamburger menu and nothing to suggest what lies behind it.
 - Limit an experimental piece to one line weight and two tones.
 - Do not ship navigation that hides every destination behind unlabelled boxes:
   label the ends.
+
+## Suits and does not suit
+
+- Suits: a self-drawing line diagram that explains a process or service map
+- Does not suit: working navigation; unlabelled boxes hide every destination
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

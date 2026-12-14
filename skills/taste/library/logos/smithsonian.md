@@ -59,3 +59,12 @@ A logo per museum with a tiny "part of" line that nobody reads.
   purpose.
 - On signage, let content lead and keep the brand in a fixed
   place.
+
+## Suits and does not suit
+
+- Suits: a group of institutions where naming order is fixed before artwork
+  and one broad symbol covers them all
+- Does not suit: a single institution; the family naming system has nothing to
+  unite
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.
