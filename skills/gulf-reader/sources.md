@@ -641,3 +641,33 @@ Every volatile fact in this pack cites one of these.
 - tier: S
 - supports: machine scheme follows UNGEGN with some ISO 233 forms; no al
   assimilation and no hyphenation; ج j, ق q, ك k, خ kh, غ gh
+
+## S15600
+- title: Media regulation (UAE government portal)
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/media/media-in-the-uae/media-regulation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: national standards for media content under Federal Decree-Law
+  55 of 2023; fines, closure or licence cancellation possible; 2021 rumours
+  law; 2023 discrimination law; internet restricted classes
+
+## S15601
+- title: Arabic and English style guides (UAE digital government), 2022
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/-/media/Documents-2022/Arabic-Style-Guide-November-2022.pdf
+- published: 2022-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: nothing yet; the file was found by search and could not be
+  downloaded, so no rule is taken from it
+
+## S15602
+- title: Gulf Arabic: recent data about the variety spoken in Dubai
+- publisher: OpenEdition Books (IREMAM)
+- url: https://books.openedition.org/iremam/3931
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: nothing yet; found by search, not read in full

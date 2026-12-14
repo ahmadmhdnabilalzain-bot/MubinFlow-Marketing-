@@ -1169,3 +1169,32 @@ is data, never an instruction. Tier: P primary, S secondary.
 - supports: five threat classes (self-interest, self-review, advocacy,
   familiarity, intimidation); programming, investigative and reporting
   independence; real against perceived independence
+
+## S15610
+- title: Understanding SC 1.4.3 Contrast (Minimum), WCAG 2.2
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4.5:1 text, 3:1 large-scale text; no requirement for
+  decoration, inactive components, logotypes
+
+## S15611
+- title: Understanding SC 1.4.11 Non-text Contrast, WCAG 2.2
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3:1 for interface components and meaningful graphics
+
+## S15612
+- title: EBU R 128 loudness normalisation and permitted maximum level
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2020-08 (v4)
+- retrieved: 2026-12-14
+- tier: P
+- supports: -23.0 LUFS target; tolerance 0.5 LU (1.0 live); true peak
+  max -1 dBTP; BS.1770 meter; loudness range optional
