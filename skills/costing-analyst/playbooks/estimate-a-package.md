@@ -10,6 +10,11 @@ durations, months); the client's plan of post types if one exists; the
 [rate card](../frameworks/rate-card.md); the run log if any.
 
 ## Steps
+0. Check the plan has post types, counts, languages, durations and
+   months. If not, return it to its producer (the Account Manager or
+   Strategist who wrote it) with the missing fields named; do not
+   fill gaps with a typical client. Done when the plan is whole or
+   returned in writing.
 1. Write the mix at the top of the sheet: post types and counts, the
    languages, platforms, film seconds, months, report. Done when one
    block holds every figure that changes the price.

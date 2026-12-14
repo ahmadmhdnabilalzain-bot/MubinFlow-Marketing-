@@ -26,11 +26,13 @@ generated seconds, not 40, and its shots are only the generated ones.
   the licence is a third-party line.
 - Nothing for the shoot: it is not the agency's API cost.
 
-## What is apart, at cost
-The production house, the permits, location and marine access,
-talent and releases, the licence and the client's ad spend are each
-a line at its supplier's quote, outside the total, never multiplied
-([apart](pass-through-lines.md)). Each line carries:
+## What is apart, outside the total
+Permits, the licence and the client's ad spend are lines at the
+issuer's figure ([apart](pass-through-lines.md)). The production
+house, location and marine access, and talent are real-world services:
+each is the higher end of three dated UAE sources, the supplier's
+quote being one of them ([field-work card](field-work-card.md)). All
+sit outside the total, never multiplied. Each line carries:
 - the supplier, the figure and what it covers;
 - the date of the quote and its validity (14 days is common);
 - the date it lapses, and a request to the Account Manager to

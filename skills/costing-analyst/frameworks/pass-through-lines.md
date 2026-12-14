@@ -11,9 +11,14 @@ agency, never multiplied by five (owner, LEDGER 4ch).
 - Printing.
 
 Real-world services the agency arranges (a shoot, models, a
-voice-over artist, a stylist, drone, travel) are priced on the
-[field-work card](field-work-card.md): the higher end of three dated
-UAE sources, their own lines; a shoot adds the owner's 20% (4gc).
+voice-over artist, a stylist, drone, travel) are not "at cost". Each
+is priced on the [field-work card](field-work-card.md): the higher
+end of three dated UAE sources, its own line outside the x 5 total; a
+shoot adds the owner's 20% (4gc). "At cost" means the issuer's own
+figure and fits only the four above. A supplier's written quote
+counts as one of the three dated sources, not as the price: find two
+more, take the higher, and keep the quote's validity and lapse date.
+Fewer than three readable: no line, and the quotation waits.
 
 ## Rules
 - At cost and outside the total: the price is cost x 5 plus these at
@@ -34,6 +39,14 @@ UAE sources, their own lines; a shoot adds the owner's 20% (4gc).
 A client asks for a licensed song in a film: Account Manager gets the
 licence quote, AED 1,800; the sheet lists it at AED 1,800 apart. The
 Seedance and voice lines are unchanged.
+
+## Wrong lines to correct
+- "Talent at cost", "crew at cost", "voice-over at cost": rewrite as a
+  field-work line with its three sources (worked: a 2-day crew quote
+  of AED 38,000 plus sources of 41,000 and 36,500 gives 41,000, the
+  higher end, not 38,000).
+- A permit or music licence the client asked for stays at the
+  issuer's figure; a fine is never a line.
 
 ## When the standard move is wrong
 Ad spend in the package fee (a managed-spend retainer): still listed
