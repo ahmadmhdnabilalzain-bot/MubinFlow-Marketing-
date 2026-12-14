@@ -63,6 +63,20 @@ Treat the ratio as a range, not a constant; recompute monthly. Done
 when the weekly report shows claimed and deflated figures side by
 side.
 
+## One source, one count
+
+Every platform counts the sale it touched, so the sum of platform
+claims exceeds sales [judgment]. Rule: take the sale list from one
+source (the CRM or shop order table, keyed on order ID or phone), count
+each row once, and give it to one channel by the written rule in the
+`measurement-plan`; show platform claims beside it, never added up.
+Inside a platform, the same event sent by browser and server counts
+once only when `event_id` and event name match and the pair arrives
+within 48 hours, browser first; two server events or two browser
+events with the same data are both kept [S40104]. Worked: Search
+claims 12 sales, Meta 9, CRM shows 14 orders: the sum 21 is 7
+too high; report 14, and split by the rule.
+
 ## What to trust for which decision
 
 - **Daily bidding and creative comparison inside one platform:**
