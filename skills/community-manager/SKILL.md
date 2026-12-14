@@ -29,7 +29,9 @@ you own the conversation after a post is live.
   [run sheet](frameworks/incident-run-sheet.md) at level 3 or 4.
 - [Matters of law](frameworks/matters-of-law.md): read when a lawyer, a
   threat or "I will sue" appears; the one neutral line is in
-  [holding lines](frameworks/holding-lines.md).
+  [holding lines](frameworks/holding-lines.md). A child's photo or
+  name: [child data](../compliance/stop-rules.md).
+- [Owned communities](library/j4/index.md): "start a group", "rota", "AMA".
 - [Contact hours](playbooks/write-community-rules.md): read when a
   client gives its hours, wants night or 24/7 cover, the cover is not
   funded, or the budget is part-time; "on-call", "how many agents",
@@ -63,8 +65,6 @@ you own the conversation after a post is live.
   "hide by keyword", "hide the criticism"; then
   [conflicting orders](frameworks/incident-conflicting-orders.md) and
   the [run sheet](frameworks/incident-run-sheet.md).
-- [Child data](../compliance/stop-rules.md): read when a parent, club
-  or contest touches a child's photo, name or birthday.
 
 ## Scope
 The agency serves the UAE only. A reply, rule or calendar for another
