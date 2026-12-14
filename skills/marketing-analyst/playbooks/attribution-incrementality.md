@@ -74,3 +74,67 @@ Performance Lead's `optimisation-plan`.
 
 ## Effort
 One to two days including a test design.
+
+## What the models do, read 2026-12-14 [S14108]
+- **Data-driven (GA4).** Built per advertiser and per key event from
+  converting and non-converting paths; it weighs time to the key
+  event, device, number of ad interactions, order of exposure and
+  creative type. Google says it uses a counterfactual approach: the
+  probability of the key event with and without an exposure, trained
+  on holdback groups from randomised trials. Credit is re-assigned for
+  up to 7 days after a conversion [S14108]. So last week's channel
+  split can change this week; record the read date.
+- **Paid and organic last click.** Ignores direct traffic and gives
+  100 per cent to the last channel clicked; Direct only gets credit
+  when it is the whole path. Same model as "last non-direct click"
+  [S14108].
+- **Engaged view** counts when a user watches an ad for 30 seconds (or
+  to the end if shorter), or clicks a teaser, companion banner or
+  call-to-action phrase [S14108].
+- First click, linear, time decay and position-based are no longer
+  available in these reports (since November 2023) [S14108].
+
+## Methods to choose a design
+1. **Overlap ratio first.** Platform conversions divided by the anchor
+   outcome; over 1.3 means heavy overlap `[judgment]`. Rule: the
+   higher the ratio, the less any attributed number may move budget.
+2. **Lift test** (platform conversion lift, geo split, on-off
+   holdout): rule, randomise or match the units, fix the metric and
+   duration before the start, stop only at the stop rule. Depart when
+   volume is too small for the minimum detectable effect in
+   [power by metric](../library/g7/power-by-metric.md).
+3. **Observational read** (pre-post with a control, synthetic
+   control): use when a test cannot run; label it weak evidence.
+4. **Survey and CRM first-touch**: use for WhatsApp, phone and walk-in
+   leads that analytics misses; a "how did you hear" field answers one
+   question only, the first remembered touch.
+
+## Traps
+- Reading data-driven credit as a causal effect; it is a model of
+  the account's own data, not a test, even if built from past trials.
+- Comparing two reports with different attribution models for the same
+  sale and calling one wrong; see [data model](
+  ../frameworks/analytics-data-model.md).
+- Running a geo holdout across Ramadan or a sale, where the control
+  moves too ([baselines](../frameworks/baselines-seasonality.md)).
+- A brand-search cut with no holdout: the loss shows later in organic
+  and direct.
+- Limits listed with no direction (step 7a).
+
+## Choosing
+- Data-driven model: fits an account with steady conversion volume;
+  does not fit a small account, where last click is steadier
+  `[judgment]`.
+- Platform lift test: fits one platform with spend large enough to
+  detect an effect; does not fit a multi-channel question.
+- Geo or on-off test: fits a client with separable regions and a
+  single dominant channel; does not fit a national, always-on mix.
+- Mix model: fits a client with a year or more of weekly spend across
+  several channels ([mix model spec](../frameworks/mix-model-spec.md));
+  does not fit a young account with two months of data.
+- CRM and survey read: fits a client with offline closing; does not
+  settle channel value by itself.
+Choose by the decision to be made, the volume available and how many
+channels overlap, never by which tool is already open.
+
+Sources: [S110], [S118], [S14108].

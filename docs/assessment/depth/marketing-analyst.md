@@ -115,14 +115,14 @@ deepened. Examples, checklists and templates are not scored.
   lacks traps,dated src,depth
 - 1 playbooks/anomaly-alerts.md
   lacks Choosing,dated src
-- 0 playbooks/attribution-incrementality.md
-  lacks Choosing,traps,dated src,rules
-- 0 playbooks/dashboard-build.md
-  lacks Choosing,traps,dated src,rules
+- 2 playbooks/attribution-incrementality.md
+  left: no platform lift page read, no mix-model page read
+- 2 playbooks/dashboard-build.md
+  left: other BI tools unread
 - 1 playbooks/data-collection.md
   lacks Choosing,traps,rules
-- 0 playbooks/deep-dive.md
-  lacks Choosing,traps,dated src,rules
+- 2 playbooks/deep-dive.md
+  left: no cohort or LTV method page read
 - 1 playbooks/effectiveness-case.md
   lacks Choosing,traps,rules
 - 1 playbooks/experiment-analysis.md
@@ -133,8 +133,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,dated src,rules
 - 1 playbooks/measurement-plan.md
   lacks Choosing,traps,dated src
-- 0 playbooks/monthly-client-report.md
-  lacks Choosing,traps,dated src,rules
+- 2 playbooks/monthly-client-report.md
+  left: Arabic report reading studies unread
 - 0 playbooks/monthly-learning-log.md
   lacks Choosing,traps,dated src,rules
 - 1 playbooks/report-automation.md
@@ -177,3 +177,11 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: other vendors' limits not re-read
 - frameworks/consent-and-privacy.md: 1 to 2
   left: Safari and Apple pages not re-read
+- playbooks/attribution-incrementality.md: 0 to 2
+  left: no platform lift page read, no mix-model page read
+- playbooks/dashboard-build.md: 0 to 2
+  left: other BI tools unread
+- playbooks/monthly-client-report.md: 0 to 2
+  left: Arabic report reading studies unread
+- playbooks/deep-dive.md: 0 to 2
+  left: no cohort or LTV method page read

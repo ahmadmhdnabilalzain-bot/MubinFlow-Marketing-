@@ -1538,3 +1538,60 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: Federal Decree-Law 45 of 2021 in force 2 January 2022, consent as
   the general basis, rights to correct and restrict, cross-border transfer
   rules, UAE Data Office
+## S14108
+- title: Attribution models and data-driven attribution (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10596866
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: data-driven attribution uses converting and non-converting paths,
+  counterfactual from holdback trials, reattribution up to 7 days, paid and
+  organic last click ignores direct, engaged view definition
+## S14109
+- title: Manage data freshness (Data Studio, formerly Looker Studio)
+- publisher: Google Data Studio Help
+- url: https://support.google.com/looker-studio/answer/7020039
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Google marketing connectors refresh every 12 hours and cannot
+  change, database connectors 1 to 50 minutes or 1 to 12 hours, product now
+  called Data Studio
+## S14110
+- title: Blend data (Data Studio, formerly Looker Studio)
+- publisher: Google Data Studio Help
+- url: https://support.google.com/looker-studio/answer/9061420
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to five sources and five tables per blend, left outer join,
+  five join operators and union, date range and filters on blend tables
+## S14111
+- title: Inverted Pyramid: Writing for Comprehension
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/inverted-pyramid/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: most important point first, rank secondary information, front-load
+  headings and first sentences, summary or highlights list
+## S14112
+- title: Dashboards: Making Charts and Graphs Easier to Understand
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/dashboards-preattentive/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: operational versus analytical dashboards, at-a-glance single view,
+  length and 2D position as the accurate quantitative encodings, preattentive
+  attributes
+## S14113
+- title: Sample sizes required (e-Handbook of Statistical Methods)
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc222.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sample size depends on alpha, beta and the standard deviation; no
+  correct answer without assumptions

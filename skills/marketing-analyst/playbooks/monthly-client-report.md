@@ -83,3 +83,71 @@ Account Manager has the cover note.
 
 ## Effort
 Half a day per client per month once weekly work is in place.
+
+## Methods from the reading record (read 2026-12-14)
+1. **Executive summary as an inverted pyramid.** NN/G's rule: put the
+   most important point first so a reader who stops after one
+   sentence still has the main point, rank the rest by interest to the
+   broadest reader, and front-load every heading and the first
+   sentence of each paragraph [S14111]. Start point for the summary:
+   line one is the headline against goal; line two the cause; line
+   three the decision the client must make; four and five the risk
+   and the next date. Depart when the client's board expects a fixed
+   format; then keep the order inside it.
+2. **Report is analytical, not operational.** NN/G separates
+   dashboards for time-sensitive action from analytical ones for
+   decision and thought, and says both must work at a glance on one
+   screen [S14112]. A monthly report page is analytical: one question,
+   one chart, one sentence. Trap: a page that mixes a live-monitoring
+   tile with a month verdict.
+3. **Encode with length and position.** People judge length and 2D
+   position accurately and area poorly [S14112].
+   Use sorted bars and lines for the numbers the client must compare;
+   keep pies and bubbles out of the headline page ([chart choice](
+   ../frameworks/chart-choice.md)).
+4. **One bridge for any restated figure** (step 5a), as the first
+   table of the cause section, not an appendix.
+5. **Three hardest questions** in the cover note are written from the
+   client's last three messages, not guessed.
+
+## Decision rules
+1. **Lock before writing.** No text is written until step 1 passes;
+   a figure changed after drafting restarts the bridge.
+2. **Length rule.** The summary stands alone; the body is eight to ten
+   pages `[judgment]`; the appendix holds method, definitions and
+   cuts that did not change a decision.
+3. **Miss before win.** Where a goal is missed, the miss opens the
+   summary, with the cause and the date of the fix.
+4. **Name the unknown.** Every unexplained move is a line "not known,
+   next check on <date>", never a story.
+5. **Arabic summary** is written from the English facts by a writer,
+   then read by a native reader; numbers are checked once in each
+   language ([digits and bidi](../../uae-market/digits-and-bidi.md)).
+
+## Traps
+- A summary that opens with spend and impressions; open with the
+  outcome and the goal.
+- Comparing a Ramadan month with a non-Ramadan month unadjusted.
+- Changing a metric definition between months without the diff.
+- Promising next month's result in the recommendations; give a range
+  and a decision date.
+- Sending the report on, which is the Account Manager's step, not the
+  analyst's (step 10).
+
+## Choosing
+- Written report with a summary: fits a monthly review with a story to
+  tell; does not fit a client who only checks numbers daily, where a
+  dashboard fits.
+- Slide deck: fits a meeting where the client will decide live; a
+  written report fits a client who forwards it; do not send both with
+  different numbers.
+- Short note and scorecard: fits a quiet month with no decision;
+  a full report fits a month with a miss, a test result or a budget
+  decision.
+- Arabic and English twin summary: fits a client whose decision makers
+  read Arabic; one language with a glossary fits a purely English
+  team.
+Choose by what the client must decide and how they read, not by the
+template length.
+
+Sources: [S14111], [S14112].

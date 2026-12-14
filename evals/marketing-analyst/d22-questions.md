@@ -178,3 +178,102 @@ Expected: basic; costs modelled data and observed data; assume no
   modelling; lean on CRM outcomes.
 
 File: frameworks/consent-and-privacy.md Choosing
+
+### Q19
+How long can GA4 data-driven attribution re-assign credit after a
+conversion, and what does that mean for last week's channel split?
+
+Expected: up to 7 days; last week's split can change, so record the
+  read date [S14108].
+
+File: playbooks/attribution-incrementality.md What the models do
+
+### Q20 (expert)
+A client says data-driven attribution proves search drives sales. Reply.
+
+Expected: it is a model of the account's own paths (with a
+  counterfactual from holdback trials), not a test of this campaign;
+  with overlap above 1.3 do not move budget on it; run a lift or geo
+  test.
+
+File: playbooks/attribution-incrementality.md Traps
+
+### Q21 (selection)
+Two regions, one dominant channel, steady weekly spend, 14 months of
+data: lift test, geo test or mix model, and why not the others?
+
+Expected: geo or on-off test if regions can be separated; a mix model
+  fits several channels and a year of data; platform lift does not
+  answer a multi-channel question.
+
+File: playbooks/attribution-incrementality.md Choosing
+
+### Q22
+How often do Google marketing connectors refresh in Data Studio
+(Looker Studio), and can it be changed?
+
+Expected: every 12 hours, and it cannot be changed [S14109].
+
+File: playbooks/dashboard-build.md Settings read
+
+### Q23 (expert)
+A blend of Ads and GA4 breaks after a client renames a campaign. What
+is the fix and the rule?
+
+Expected: join on campaign id plus date from a prepared view, not a
+  free-text name; at most one blend per chart; move joins to a
+  warehouse view.
+
+File: playbooks/dashboard-build.md Decision rules 1
+
+### Q24 (selection)
+Eight clients, each with a GA4, an Ads account and a CRM sheet: direct
+connectors or a prepared warehouse view?
+
+Expected: prepared view; direct connectors fit a small account with a
+  few charts; with many clients the joins and quotas bite.
+
+File: playbooks/dashboard-build.md Choosing
+
+### Q25
+Which line of the monthly summary comes first, and what comes last?
+
+Expected: headline against goal first; risk and next date last.
+  Inverted pyramid [S14111].
+
+File: playbooks/monthly-client-report.md Methods 1
+
+### Q26 (expert, selection)
+A board wants a deck; the client also forwards PDFs. How many versions
+of the numbers do you produce?
+
+Expected: one set of numbers, one bridge; the deck and the report both
+  draw from it; never two versions with different figures.
+
+File: playbooks/monthly-client-report.md Choosing
+
+### Q27
+A rate is 3.0 per cent from 30 outcomes in 1,000. What is its 95 per
+cent interval and what follows?
+
+Expected: about 2.1 to 4.3 per cent; a difference of a few tenths of a
+  point is unproven [S14113].
+
+File: playbooks/deep-dive.md Minimum counts
+
+### Q28 (expert)
+How many per group are needed to see 3.0 to 3.6 per cent at 80 per
+cent power?
+
+Expected: about 13,900 per group; so a small account cannot read it in
+  a month.
+
+File: playbooks/deep-dive.md Minimum counts
+
+### Q29 (selection)
+"Which audience is worth more" and "where do leads drop": which cuts?
+
+Expected: segment cut for the first, funnel cut for the second; cohort
+  only for repeat value.
+
+File: playbooks/deep-dive.md Choosing

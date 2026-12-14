@@ -64,3 +64,68 @@ A one-page deep dive attached to the next `performance-report`
 
 ## Effort
 Two to six hours.
+
+## Minimum counts, worked and run 2026-12-14
+NIST's handbook says there is no right sample size without assumptions
+about the risk of a false alarm (alpha), the risk of a miss (beta) and
+the spread [S14113]. So the "about 30 outcomes" line above is a floor,
+not a test. Below, a Wilson 95 per cent interval for a rate, computed
+here with a short script (`node`, run today):
+
+| Outcomes | Base | Rate | 95% interval |
+| --- | --- | --- | --- |
+| 30 | 1,000 | 3.0% | 2.1% to 4.3% |
+| 30 | 3,000 | 1.0% | 0.7% to 1.4% |
+| 100 | 5,000 | 2.0% | 1.6% to 2.4% |
+| 10 | 300 | 3.3% | 1.8% to 6.0% |
+| 8 | 200 | 4.0% | 2.0% to 7.7% |
+
+And the base needed per group to see a rise at 80% power and 5% alpha
+(normal approximation, same script): 3.0% to 3.6% needs about 13,900
+per group; 3.0% to 4.5% about 2,500; 10% to 12% about 3,800.
+Read: a difference of 0.6 points on a 3% rate cannot be seen in a
+UAE small-business account in one month; do not claim it.
+
+## Decision rules
+1. **Interval before story.** Print the interval beside every rate that
+   drives a recommendation; if two intervals overlap widely, call the
+   difference unproven.
+2. **Size the prize first** ([opportunity sizing](
+   ../frameworks/opportunity-sizing.md)); if the largest plausible
+   gain is below the cost of the dive, stop.
+3. **Hypotheses written before the pull**, with what would disprove
+   them; a cut not named in advance is a hypothesis for next time.
+4. **Window.** At least two cycles; when the window must cross a
+   holiday, run a second window outside it and compare.
+5. **Pool, do not split, below the floor.** Merge small segments into
+   one "other" and say so.
+6. **One recommendation**, with an AED range and the check that would
+   change it.
+
+## Traps
+- Ranking creatives by rate with 5 outcomes each.
+- A funnel step drop read as a fault when the base is a mix of traffic
+  types; split by source first.
+- Per-capita place comparisons using platform geography that is
+  delivery, not residence.
+- Reading a falling rate on rising frequency as fatigue when the
+  audience also widened.
+- Writing "significant" for an interval that excludes zero but is wider
+  than the effect that matters.
+
+## Choosing
+- Funnel cut: fits "where do leads drop"; does not fit a question about
+  who converts better.
+- Cohort cut: fits retention and repeat value over time; needs at
+  least a full cycle of history ([cohort, LTV and funnel](
+  ../frameworks/cohort-ltv-funnel.md)).
+- Segment cut: fits "which audience is worth more"; mind the minimum
+  counts.
+- Creative cut: fits wear-out; read rate against frequency for one
+  creative while peers hold.
+- Place and daypart: fit a delivery or staffing decision; do not fit
+  small samples, where pooled weeks are the near alternative.
+Choose the cut from the decision it must change, then check counts
+before running it.
+
+Sources: [S14113].
