@@ -1436,7 +1436,8 @@ Every volatile fact in this pack carries a tag from this list.
 - retrieved: 2026-12-14
 - tier: P
 - supports: ads that click to WhatsApp expose a click ID (ctwa_clid) that must
-  be sent back with the event; dataset set up first
+  be sent back with the event; dataset set up first; Meta does not help
+  deduplicate messaging events, so deduplicate before sending
 
 ## S18222
 - title: Connect your CRM to Meta using Conversions API for CRM
@@ -1511,3 +1512,33 @@ Every volatile fact in this pack carries a tag from this list.
 - tier: P
 - supports: randomised test and control groups of accounts; Conversion Lift
   Measurement currently limited, contact the Meta representative for access
+
+## S18229
+- title: Time zone database, Asia/Dubai zone
+- publisher: IANA
+- url: https://data.iana.org/time-zones/tzdb/asia
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Asia/Dubai standard offset 4:00 from 1920, with no daylight-saving
+  rule lines
+
+## S18230
+- title: Dubai Shopping Festival 2027
+- publisher: Visit Dubai
+- url: https://www.visitdubai.com/en/dubai-shopping-festival-2027
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: festival from 4 December 2026 to 17 January 2027
+
+## S18231
+- title: Ramadan 2027 is likely to start on this date in the UAE
+- publisher: Time Out Dubai
+- url: https://www.timeoutdubai.com/news/when-is-ramadan-2027
+- published: 2026-12-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: expected start Monday 8 February 2027, ending around Monday 8
+  March; Eid Al Fitr holiday expected Wednesday 10 to Friday 12 March;
+  tentative until moon sighting; read with the TinyFish fetch tool

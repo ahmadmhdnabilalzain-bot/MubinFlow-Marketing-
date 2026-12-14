@@ -1,5 +1,7 @@
 # Playbook: plan a peak or seasonal window
 
+Verified: 2026-12-14 (dates re-read: [S18230], [S18231]).
+
 **Trigger.** Eight weeks before Ramadan, Eid, summer, White Friday,
 the Dubai Shopping Festival or a client's own sale.
 **Inputs.** `research-dossier`, `performance-report`, last year's channel
@@ -11,8 +13,10 @@ checklist in the `optimisation-plan`.
 
 1. **Fix the window dates** and mark which ones depend on moon
    sighting. Ramadan 2027 is forecast to start about Mon
-   8 February 2027 and Eid al-Fitr on Tue 9 or Wed 10 March [S18]; the Dubai
-   Shopping Festival runs 4 December 2026 to 17 January 2027 [S17]. Done when
+   8 February 2027 and Eid al-Fitr holiday expected Wed 10 to Fri 12 March
+   [S18231]; the
+   Dubai Shopping Festival runs 4 December 2026 to 17 January 2027
+   [S18230]. Done when
    each date has a source or a "to be confirmed" mark.
 1a. **List the demand inputs and tag each fast or slow.** Fast:
    stock, weather, pay-day, rival promotions, ad cost. Slow:
@@ -61,13 +65,29 @@ checklist in the `optimisation-plan`.
 - Keep brand and top intent terms funded through the surge; they are
   the cheapest conversions and competitors attack them.
 - Do not launch new automated campaigns inside the window; learning
-  costs peak-price clicks. Launch four weeks earlier or after.
+  costs peak-price clicks. Launch four weeks earlier or after. A Google
+  strategy shows Learning for up to 7 days after a new strategy,
+  composition or goal change [S18203]; a Meta ad set needs about 50
+  results in the week after a significant edit [S18201]; budget edits
+  alone do not trigger Google's status, but Meta says frequent budget
+  changes can send an ad set back into learning [S18201].
+
+## Choosing
+
+- Stock and capacity are deep: capture budgets up, burst funded from the
+  reserve first.
+- Stock or staff are short: list building and retargeting, not volume.
+- The window date is an estimate (moon sighting): plan on the range and
+  keep the burst a step that can move a day either way.
+- A client's own sale with no search spike: creation channels lead; hold
+  the capture target.
 
 ## Worked example: Rimal Roastery, Ramadan 2027
 
 Gifting and evening orders rise. Ten days before Eid, lift prospecting
-and shopping budgets 25 per cent (AED 35,000 base: a lift of
-about AED 3,250, funded by the AED 1,750 reserve and AED 1,500 moved
+and shopping budgets 25 per cent (those two lines are AED 13,000 of the
+AED 35,000 base: a lift of AED 3,250, funded by the AED 1,750 reserve and AED
+1,500 moved
 from the test budget); schedule
 ads for 9 pm to 1 am; enforce the roast-to-door five-day promise by
 setting delivery cut-off banners on Tuesday for Friday dispatch;
