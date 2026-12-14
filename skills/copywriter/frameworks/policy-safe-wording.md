@@ -37,10 +37,10 @@ aesthetics clients (Sahaab) need all three.
   fat or claim results solely through wearable products; no clickbait
   promising specific outcomes within a set timeframe without disclaimers
   or qualifiers [S13]. Weight-loss and cosmetic ads must target
-  people 18 or older, and a weight-loss product that needs a prescription falls under the drugs
-  policy, not this one; a dietary product ad may show the product's
-  effect if it states the time taken to see a result, so a disclosed
-  timeframe is allowed and an undisclosed one is the clickbait case
+  people 18 or older, and a weight-loss product that needs a
+  prescription falls under the drugs policy, not this one; a dietary
+  product ad may show the product's effect if it states the time taken
+  to see a result, so a disclosed timeframe is allowed and an undisclosed one is the clickbait case
   [S13] (re-read 2026-12-14). For people 18 or older, ads may
   promote cosmetic
   products, procedures and surgeries (the page lists dermal fillers,
