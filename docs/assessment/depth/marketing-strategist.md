@@ -74,7 +74,8 @@ Format: path, score, what is missing.
 - frameworks/behavioural-science.md: 1: no Choosing, thin traps
 - frameworks/creative-testing.md: 1: no Choosing, thin traps
 - frameworks/funnel-conversion-diagnosis.md: 1: no Choosing, thin traps
-- frameworks/incrementality-and-budget-cuts.md: 1: no Choosing, thin traps
+- 1>3 frameworks/incrementality-and-budget-cuts.md - Meta and Google lift pages
+  read 2026-12-14
 - frameworks/offline-and-earned-media.md: 1: few sources, thin traps
 - frameworks/playbook-shapes.md: 1: no Choosing, few sources, undated
 - frameworks/test-and-learn.md: 1: no Choosing, few sources
@@ -89,13 +90,13 @@ Format: path, score, what is missing.
 - library/g9/claims-and-cause.md: 1: undated
 - library/g9/customer-value-segments.md: 1: undated
 - library/g9/distinctive-assets.md: 1: few sources, undated
-- library/g9/interview-method.md: 1: undated
-- library/g9/mmm-scoping.md: 1: undated
+- 1>3 library/g9/interview-method.md - NN/g interviews read 2026-12-14
+- 1>3 library/g9/mmm-scoping.md - Robyn guide read; Meridian unread
 - library/g9/new-offer-stage-gate.md: 1: few sources, undated
-- library/g9/okrs.md: 1: few sources, undated
-- library/g9/questionnaire-design.md: 1: undated
+- 1>3 library/g9/okrs.md - Google re:Work read 2026-12-14
+- 1>3 library/g9/questionnaire-design.md - Pew survey-writing read 2026-12-14
 - library/g9/research-plan.md: 1: few sources, undated
-- library/g9/sampling.md: 1: few sources
+- 1>3 library/g9/sampling.md - Pew margin note read 2026-12-14
 - library/g9/strategy-tools.md: 1: undated
 - library/g9/voice-strategy.md: 1: few sources, undated
 - library/l3/abm.md: 1: few sources, undated
