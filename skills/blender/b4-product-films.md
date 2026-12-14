@@ -119,7 +119,9 @@ small and far is hard [S817].
   noise at a somewhat longer time per sample; it does not account
   for custom falloff, ray visibility or complex textured shaders,
   so a studio of emissive gradient panels can be noisier than the
-  tree suggests [S810][S40]. Time one frame with it on and off.
+  tree suggests [S810][S40]. Time one frame with it on and off. Blog
+  write-ups call it a speed-up for many lights [S818][S819]; the
+  manual's own limits above are the better guide.
 - **Trap**: real objects have no sharp edges. Add a small bevel
   (modifier width 0.2 to 1 mm at real scale) so edges catch light;
   without it the model reads as CG [judgment].
