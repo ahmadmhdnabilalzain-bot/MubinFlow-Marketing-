@@ -155,9 +155,12 @@ The question is which tool isolates the thing, from the brief.
   because a key cannot follow a smooth gradient without chatter.
 - A shot with a person who crosses the area (a hand over the cup): a
   qualifier combined with a tracked window, or the shot goes back.
-- Magic Mask (neural) when the object is a person, a face or a clear
-  shape and the edition has it [S13000]; check the matte on three
-  frames. Not when the shot has smoke, glass or fine hair: say so.
+- Magic Mask when a key cannot isolate the thing and the edition has
+  it [S13000]: Person mode for a human, Object mode for a car, a pet or
+  food (the manual's own examples). Draw positive and negative strokes
+  on a frame where the subject is fully in view; stroke position
+  matters more than length. Check the matte on three frames. Not for
+  smoke, glass or fine hair: say so.
 - No Resolve: do not fake it; send the area as a separate pass (see
   step 4). A global grade that moves skin is not a secondary.
 

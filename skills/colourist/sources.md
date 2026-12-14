@@ -791,8 +791,9 @@ and loudness are in the shared packs and are not repeated here.
   device, working and look spaces; matrix shaper and cLUT profiles
 
 ## S13000
-- title: DaVinci Resolve 20 Reference Manual, Color chapters 127, 129, 137,
-  138 and 140 (scopes, Shot Match, qualifiers, windows, window tracking)
+- title: DaVinci Resolve 20 Reference Manual, Color chapters 109, 127, 129,
+  137, 138 and 140 (Magic Mask, scopes, Shot Match, qualifiers, windows,
+  window tracking)
 - publisher: Blackmagic Design
 - url: https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_20_Reference_Manual.pdf
 - published: 2025-07

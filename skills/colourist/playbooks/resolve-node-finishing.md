@@ -137,3 +137,21 @@ points), `skin` (none: no face), `look` (CDL plus one `.cube`,
 strength 0.8). The HLG clip is converted once at input. The pass
 names "free edition; no noise reduction used". Render probed:
 BT.709 on all three tags, range `tv`.
+
+## Choosing
+
+- The host passes Resolve: build the tree below. Not a spec only.
+- No Resolve: write the tree as a spec and judge the numbers sent back.
+  Not a claim of a node you did not press.
+- A look that fits a CDL: CDL. A look needing a curve or hue rotation:
+  an extra move and a LUT with the space named. Not a CDL pretending.
+- Noise reduction needed on the free edition: refuse the promise or
+  ask for Studio. Not a heavy blur.
+- A key that flickers after tracking: widen softness, narrow only the
+  hue range, then retake the shot. Not a hand-keyframed hide.
+  Settings are in secondary-grading.md.
+
+Traps: menu names read from memory; a tree with the look under the
+corrections.
+
+Reopen if: the Resolve version changes (read the installed manual).
