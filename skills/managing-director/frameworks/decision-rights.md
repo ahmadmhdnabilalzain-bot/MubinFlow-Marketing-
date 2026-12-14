@@ -1,5 +1,8 @@
 # Decision rights
 
+Verified: 2026-12-14. Naming one owner per decision and writing the
+record at once follows [S15503]; limits are house rules [judgment].
+
 Use when you are unsure whether to decide, delegate or only be told.
 Do not use it to override a role's own pack: a specialist's craft
 decisions stay with the specialist.

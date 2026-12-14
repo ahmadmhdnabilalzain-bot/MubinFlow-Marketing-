@@ -85,3 +85,29 @@ the ending only.
 - Over-length: cut the appendix into the leave-behind.
 - Defending against objections: ask what is behind the objection.
 - Unapproved case studies shown "just for this room".
+
+## Choosing
+
+Verified: 2026-12-14. The structure is a house method [judgment];
+the habit of rehearsing the hardest question follows the practice of
+writing the update before the incident [S15501].
+
+- Signer present, short slot (under 30 minutes): lead with the
+  decision, price by minute 12, leave half for questions.
+- Signer absent: do not present; agree a follow-up with them first.
+- Large mixed room: assign one slide of proof per concern, not one
+  deck for everyone.
+- Online meeting: shorten to 15 minutes, send the one-page summary
+  first, and share the price page before the call.
+- A tender with fixed format: follow the format; add the room-reading
+  work to the Q and A.
+- A stage or event: one message, no price, no selling.
+
+## Traps
+
+- Opening with credentials when the room wants their goal.
+- Answering a price question with a discount. Offer a smaller scope.
+- No dated next step on the last slide.
+- Running past time: the decision is made in the last five minutes;
+  protect them.
+- Showing a case study not yet approved for that room.

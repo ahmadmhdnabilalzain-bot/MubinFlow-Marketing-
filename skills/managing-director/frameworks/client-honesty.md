@@ -100,3 +100,32 @@ it runs [unverified]. We claim no compliance; your lawyer confirms."
   in the template.
 - Silent rebates: found by the client's audit; the cost is the
   relationship. Disclose first.
+
+## Choosing
+
+Verified: 2026-12-14. Disclosure routine follows the published-target
+idea in [S15504] (state what is promised, so it can be held to);
+rules on money are house rules [judgment].
+
+- Mark-up on a third-party cost. Do: Show rate or "margin exists" before
+  signing. Why not the other: Hiding it breaks trust when found.
+- Rebate tied to client spend. Do: Credit it to the client. Why not the other:
+  Keeping it, even with consent, breaks at-cost.
+- Result under target. Do: "Target X, result Y, cause Z, action W by date".
+  Why not the other: Softening to a trend line.
+- Platform fault hurt a month. Do: Quantify, show the platform notice. Why not
+  the other: Silence, or blaming without proof.
+- Client wants better-looking numbers. Do: Decline; offer the real plan. Why
+  not the other: Re-cutting the window.
+- Case study wanted. Do: Ask permission; state period and method. Why not the
+  other: Using it because the contract is silent.
+
+## Traps
+
+- A lapsed partner badge or award line still on the site or a pitch.
+  Check the page before every pitch, not once a year.
+- Reporting a result from a window that suits the story. Fix the
+  window in the template and change it only by a recorded decision.
+- Counting a sale the client's own price cut caused as ours.
+- "Estimate" left off a modelled number; once rounded it reads as fact.
+- Telling the client "AI wrote it" in the proposal but not the report.

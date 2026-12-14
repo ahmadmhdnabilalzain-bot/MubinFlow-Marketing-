@@ -61,3 +61,27 @@ object) with Open items rows for each change.
 ## Effort
 
 15 to 20 minutes per account.
+
+## Choosing
+
+Verified: 2026-12-14. Review depth by risk follows reporting against
+stated indicators [S15502]; the thresholds are house rules [judgment].
+
+- Top five by revenue, above 15% of revenue, red two months or renewal
+  within 90 days: full review (all seven steps) and join the call.
+- Other accounts: one report in four, steps 1, 2 and 5 only.
+- A report with a missed target: read the diagnosis first; if it
+  names no cause, return it.
+- A report with a win: ask what the client did that helped before
+  accepting the claim.
+- Short on time (under 10 minutes): trace three numbers, check the
+  ask is on page one, then stop.
+
+## Traps
+
+- Tracing numbers from the same dashboard the report used; use the
+  platform or the client's own record.
+- Approving a window that changed since last month.
+- Missing a rebate or mark-up on a money line.
+- Reviewing after release; the review is a gate, not an audit.
+- Editing the wording and calling it a review.

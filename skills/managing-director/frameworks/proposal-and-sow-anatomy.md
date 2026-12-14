@@ -1,5 +1,9 @@
 # Proposal and scope-of-work anatomy
 
+Verified: 2026-12-14. Stating counts, rounds and what "approved" means
+follows the published-expectation rule in [S15504]; terms are house
+rules [judgment].
+
 Use when writing or checking a `proposal`, a scope of work (SOW) or a
 change request. Template: [proposal](../templates/proposal.md). Do not
 use it for informal quotes under AED 5,000; those use the one-page
