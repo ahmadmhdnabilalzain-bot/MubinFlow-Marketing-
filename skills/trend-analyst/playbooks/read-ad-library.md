@@ -19,7 +19,7 @@ fit for `trend-watch` or a creative brief.
   shown to people who are underage or logged out [S22]. Log in as an
   adult account, and say so in the note.
 - The report and the API cover social-issue, election and political ads
-  and ads that deliver to the UK and EU [S22]. A UAE commercial ad has
+  ads [S22]; a UAE commercial ad has
   no reach or spend figure there. State this at the top of every note:
   "ads seen running, not ads that won".
 
