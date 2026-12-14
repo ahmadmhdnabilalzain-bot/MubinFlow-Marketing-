@@ -1542,3 +1542,38 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: expected start Monday 8 February 2027, ending around Monday 8
   March; Eid Al Fitr holiday expected Wednesday 10 to Friday 12 March;
   tentative until moon sighting; read with the TinyFish fetch tool
+
+## S18232
+- title: About Performance Max campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10724817
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one campaign serves across Search, YouTube, Display, Discover,
+  Gmail and Maps; exact-match Search keywords take priority; controls are
+  brand exclusions, negative keywords, search themes, channel prioritisation
+  tiers
+
+## S18233
+- title: Tips to improve your local ranking on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7091
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verify the business; complete and accurate information makes a
+  profile more likely to show in local results; category, hours, photos and
+  videos
+
+## S18234
+- title: About Optimization score
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9061546
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: score is an estimate of how well an account is set to perform, 0
+  to 100%; each recommendation shows its effect on the score; shown for active
+  Search, Display, Video Action, App, Performance Max, Demand Gen and Shopping
+  campaigns

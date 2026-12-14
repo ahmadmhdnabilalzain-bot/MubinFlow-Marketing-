@@ -1,6 +1,6 @@
 # Playbook: plan a very small account
 
-Verified: 2026-12-11
+Verified: 2026-12-14 (Google pages re-read: [S18232], [S18233]).
 
 **Trigger.** A single-site business with a monthly media budget under
 about AED 10,000, a capacity limit and no call tracking, whose owner
@@ -40,10 +40,13 @@ what the business cannot serve.
    cap near break-even per click = contribution x the click-to-paid-
    order rate. Automated bidding needs conversion volume the shop will
    not reach, and a format that serves across all of Google's inventory
-   from one campaign takes away the radius and term control this
-   budget depends on [S52].
+   from one campaign spreads the budget over Search, YouTube, Display,
+   Discover, Gmail and
+   Maps, with only brand exclusions, negative keywords and search
+   themes as term controls [S18232]; the shop's radius and per-click
+   cap are easier to hold in a Search campaign.
 6. **Free first.** Complete the free business profile before paid
-   money: address, hours, category, photos [S53].
+   money: address, hours, category, photos [S18233].
 7. **Measure what the shop counts.** Track WhatsApp clicks and a
    call-tracking number, keep an enquiry log with a stage, and ask
    for a code word at the shop. Done when each paid order maps to a

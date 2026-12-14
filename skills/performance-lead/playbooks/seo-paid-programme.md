@@ -1,5 +1,8 @@
 # Playbook: run SEO and paid search as one programme
 
+Verified: 2026-12-14 (Quality Score page re-read [S18226]; the
+programme method is the agency's own judgment).
+
 **Trigger.** Onboarding, a quarterly review, or when organic and paid
 search report on the same queries without talking to each other.
 **Inputs.** `keyword-map` and `seo-audit` (SEO specialist),
@@ -9,6 +12,16 @@ search report on the same queries without talking to each other.
 **Output.** A programme section inside the `optimisation-plan`: shared
 query list, bid-or-rely decision per term, landing-page ownership and
 the message tests queue. No separate artifact.
+
+## Choosing
+
+- Both strong on a query, no rival on the brand: pause paid with a
+  rollback date ([overlap read](paid-organic-overlap-read.md)).
+- Paid only: ask the SEO specialist whether a page can be built; keep
+  paid meanwhile.
+- Organic only: leave it; paid adds nothing until a test says so.
+- A decision that rests on a score: use the query's money, since
+  Quality Score is a diagnostic and not an auction input [S18226].
 
 ## Steps
 
@@ -40,7 +53,7 @@ the message tests queue. No separate artifact.
    rows use each page. Keep a separate paid-only page when an offer
    or claim cannot live on an indexed page. Google's Quality Score
    is a diagnostic, not a KPI, so judge page quality on conversion,
-   not on the score [S21].
+   not on the score [S18226].
 5. **Test messages in ads before using them in titles.** Paid ads
    give a faster read on which promise earns clicks and conversions.
    Run two or three message angles in search ads for 2 to 4 weeks;
