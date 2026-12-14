@@ -4654,3 +4654,19 @@ The owner's words are in
   each step with a time budget, the parallel steps run together, and
   the top-five list per category stored and refreshed, not researched
   per client. The deeper documents come after the client accepts.
+
+### 4hf. The agents reason; no fixed script, no timers (owner, 14 Dec)
+
+- **Owner**: nothing in the agents' work is fixed in code; that is
+  why the agency uses AI: reasoning, logic and the knowledge packs.
+  No time limit either: the question is why the work would need that
+  time at all.
+- **Lead's reading (technical)**: replaces the lead's reading in 4he
+  ("a fixed pipeline in code, each step with a time budget") and the
+  lead's earlier proposal to move hard rules into code. The agents
+  decide what the business is, who competes, what the packages are
+  and what to ask. Code stays only as plumbing: starting agents
+  together, fetching pages and posts through the connectors, showing
+  the client progress, storing work, and the price arithmetic of 4ch.
+  Speed comes from the agents doing only the work a quotation needs,
+  in parallel, as their packs describe 4he.
