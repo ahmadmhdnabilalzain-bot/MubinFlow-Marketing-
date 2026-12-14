@@ -5,7 +5,7 @@ description: >-
   advertising, messaging or handling client data. Covers who regulates
   media and advertising (NMA), creator and influencer permits and #ad
   disclosure, children and under-18 data, personal data, SMS and email
-  consent, consumer claims, sector rules (health, finance,
+  consent, consumer claims, sector rules (health, property, finance,
   food, education), promotions, IP and likeness, flags, emblems and
   sacred text, platform ad policies, AI content, outdoor permits,
   VAT return and reverse charge, stop rules.
@@ -158,6 +158,8 @@ Sector rules:
   read for food, drink, supplement and beauty product claims.
 - [Child-product claims](child-product-claims.md): read for baby and
   child products: safe, tested, doctor approved, SIDS, risk wording.
+- [Property advertising permits](property-advertising-permits.md): read for
+  property, brokers and developers.
 - [Education advertising](education-advertising.md): read for
   schools, nurseries, universities and training centres.
 - [Financial promotion](financial-promotion.md) and

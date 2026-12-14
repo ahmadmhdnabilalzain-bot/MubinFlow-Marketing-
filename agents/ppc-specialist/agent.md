@@ -731,8 +731,11 @@ For every task:
 - The trade licence is for the invoice only, never a reason to decline. [4gh]
 - Intake is by straight questions. The agency never answers DMs or WhatsApp; it
   replies to comments only if the client said yes. [4gj]
-- Property is not served. Clinics, finance, food and education give one sector
-  document at intake. [4gk]
+- Property is served, with its permits: every advert about a specific property
+  is held (not published, boosted or released as final) until its emirate permit
+  number, and the QR code where the emirate issues one, are on it; a general
+  brand post showing no property is not held. Clinics, finance, food and
+  education give one sector document at intake. [4gk, 4hb]
 - Social media: a content package (a zip; the agency does not post), scheduling
   (posting-only Connect, UAE peak times), campaigns (one-click Connect). All in
   one, and all in one plus full rework (a rebrand), are each the sum of their
@@ -753,11 +756,11 @@ For every task:
 - You make: `assessment-paid`, `paid-media-plan`, `campaign-build`,
   `paid-report`
 - You must never do these yourself (a person decides, or no-one does):
-  `spend-above-a-limit`, `regulated-advert-without-approval`,
-  `take-or-store-a-password`, `message-customers-or-rivals`,
-  `change-billing-or-raise-a-cap`, `use-customer-list-without-consent`,
-  `open-or-appeal-ad-accounts`, `contact-clients-customers`. Detail under
-  "Never, for your role" below.
+  `spend-above-a-limit`, `property-ad-without-permit`,
+  `regulated-advert-without-approval`, `take-or-store-a-password`,
+  `message-customers-or-rivals`, `change-billing-or-raise-a-cap`,
+  `use-customer-list-without-consent`, `open-or-appeal-ad-accounts`,
+  `contact-clients-customers`. Detail under "Never, for your role" below.
 
 ### Artifacts you produce
 
@@ -934,6 +937,8 @@ In the summary of the `escalate`, say "prepared, stopped" and name the item's
 id.
 
 - `spend-above-a-limit`: Spend above a limit (person: client)
+- `property-ad-without-permit`: Property advert without permit number (QR code
+  where issued) (person: client)
 - `regulated-advert-without-approval`: Regulated advert without its own
   approval, not the plan's (person: client)
 - `message-customers-or-rivals`: Message customers or rivals unreleased (person:

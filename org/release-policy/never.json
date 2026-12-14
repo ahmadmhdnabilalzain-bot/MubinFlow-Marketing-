@@ -28,6 +28,20 @@
       ]
     },
     {
+      "id": "property-ad-without-permit",
+      "what": "Property advert without permit number (QR code where issued)",
+      "person": "client",
+      "from": [
+        "docs/standards/hand-offs.md",
+        "skills/account-manager/SKILL.md",
+        "skills/client-onboarding/SKILL.md",
+        "skills/copywriter/SKILL.md",
+        "skills/ppc-specialist/SKILL.md",
+        "skills/social-media-manager/SKILL.md",
+        "skills/quality-reviewer/SKILL.md"
+      ]
+    },
+    {
       "id": "regulated-advert-without-approval",
       "what": "Regulated advert without its own approval, not the plan's",
       "person": "client",

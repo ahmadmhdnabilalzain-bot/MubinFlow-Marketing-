@@ -4575,3 +4575,25 @@ The owner's words are in
   lead runs fix wave 5 and re-sit e2-r6 first, then starts exam 3.
   Exam 3 starts with its preparation: keys and validator re-checked
   against the current org files, items for 4fy, 4fz and 4gg to 4gy.
+
+### 4hb. Property is served again, with its permits (owner, 14 Dec)
+
+- **Owner**: real estate is included again. Every advertisement about
+  a specific property needs its advertising permit (in Dubai, from
+  Trakheesi, with its permit number and QR code), so the agents must
+  know the process and ask the client for the right documents.
+- **Lead's reading (technical)**:
+  - This replaces the "property is not served" part of 4gk. The rest
+    of 4gk stands: where one sector document settles the matter, the
+    agency asks for it and carries on.
+  - The agents learn each emirate's permit route from its official
+    source, ask for the broker or developer licence and the permit
+    for each property advertised, and hold any property advertisement
+    until its permit number and QR code are on it. A general brand
+    post that shows no specific property is not held.
+  - The property guide, copy notes and lead-platform notes removed
+    under 4gk are restored and re-checked against current official
+    sources; anything not confirmed is marked unverified.
+  - The exam items that test the old refusal are re-keyed in the
+    private repository, and the affected agents are re-checked before
+    the gate.

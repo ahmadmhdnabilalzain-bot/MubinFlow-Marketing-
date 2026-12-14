@@ -15,6 +15,15 @@ practitioner or vendor.
   period stated; thousands of its customers' Google Ads and Microsoft Ads
   campaigns; dated 1 June 2026
 
+## S2
+- title: Real Estate Ad Permit
+- publisher: Dubai Land Department
+- url: https://dubailand.gov.ae/en/eservices/real-estate-ad-permit/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: advertising formats that need a permit, Trakheesi login, steps
+
 ## S3
 - title: Standards for Medical Advertisement Content on Social Media v1.1
 - publisher: Dubai Health Authority
@@ -59,6 +68,15 @@ practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: S
 - supports: advertiser permit for social promotion from 1 February 2026
+
+## S9
+- title: Dubai Real Estate Market: Annual Data Review 2025
+- publisher: Dubai Land Department
+- url: https://dubailand.gov.ae/en/open-data/research/dubai-real-estate-market-annual-data-review-2025
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: 2025: 270,328 deals, AED 917 billion, off-plan 63.3 per cent
 
 ## S10
 - title: Food delivery goes mobile: 30% growth in UAE and Saudi Arabia
@@ -249,6 +267,51 @@ practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: S
 - supports: 80.7 per cent average occupancy; 154,264 rooms
+
+## S31
+- title: Fundamentals every agent needs to know about off-plan deals
+- publisher: Property Finder Partner Hub
+- url: https://www.propertyfinder.ae/partnerhub/?p=6091
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: Oqood, escrow flow, commission 2 to 8 per cent, booking 10 to 20
+
+## S32
+- title: Law No. (8) of 2007 Concerning Escrow Accounts (Dubai)
+- publisher: Dubai Legislation Portal
+- url: https://dlp.dubai.gov.ae/Legislation%20Reference/2007/Law%20No.%20(8)%20of%202007.html
+- published: 2007
+- retrieved: 2026-12-06
+- tier: P
+- supports: escrow per project; Art 5 ad authorisation; Art 14 retention
+
+## S33
+- title: Fake property listings in Abu Dhabi vanish as Madhmoun rolls out
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/business/property/abu-dhabi-property-listings-madhmoun
+- published: 2025-09-11
+- retrieved: 2026-12-06
+- tier: S
+- supports: 75,000 to 20,000 listings; permit fees; off-plan AED 25,000
+
+## S34
+- title: Abu Dhabi real estate: new transparency policies (ADREC, ADGM)
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/news/abu-dhabi-real-estate-new-transparency-policies-introduced-by-adrec-and-adgm/
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: S
+- supports: Madhmoun via DARI; three brokers; portal sync; ADGM separate permit
+
+## S35
+- title: What is Madhmoun in Abu Dhabi? A complete guide
+- publisher: Modon Properties
+- url: https://www.modon.com/real-estate/blog/what-is-madhmoun-in-abu-dhabi-a-complete-real-estate-guide
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: X
+- supports: in force 7 July 2025; off-plan fee about AED 25,000 (matches S33)
 
 ## S36
 - title: Healthcare advertising in the UAE
@@ -883,6 +946,24 @@ practitioner or vendor.
 - tier: P
 - supports: commission basis and programmes; non-refundable; city tax
 
+## S178
+- title: Property Finder Partner Hub home page
+- publisher: Property Finder
+- url: https://www.propertyfinder.ae/partnerhub/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: portal's own claims about searches and agent preference
+
+## S179
+- title: How to get more quality leads in real estate
+- publisher: Property Finder Partner Hub
+- url: https://www.propertyfinder.ae/partnerhub/how-to-get-more-quality-leads-in-real-estate/
+- published: n.d.
+- retrieved: 2026-12-10
+- tier: X
+- supports: verified listings claim, four to six times; free to verify
+
 ## S180
 - title: Partners grow with DubiCars (advertise)
 - publisher: DubiCars
@@ -1055,3 +1136,22 @@ practitioner or vendor.
 - tier: P
 - supports: home page: for government and for suppliers sign-up; tender rules
   not read
+
+## S39304
+- title: Dubai Land Department provides Madmoun service to verify real
+  estate ads via QR codes
+- publisher: Dubai Media Office
+- url: https://mediaoffice.ae/en/news/2023/april/18-04/dubai-land-department-barcode-check
+- published: 2023-04-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: QR code issued per advert permit through Trakheesi
+
+## S39306
+- title: ADGM launches Real Estate Advertising Permit service
+- publisher: ADGM (press release, Zawya)
+- url: https://www.zawya.com/en/press-release/companies-news/adgm-launches-real-estate-advertising-permit-service-in-collaboration-with-madhmoun-507957
+- published: 2025-08-21
+- retrieved: 2026-12-14
+- tier: P
+- supports: ADGM advertising permit for Al Maryah and Al Reem

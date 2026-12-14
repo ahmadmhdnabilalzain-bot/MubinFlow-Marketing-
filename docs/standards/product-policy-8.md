@@ -2,6 +2,13 @@
 
 Part 8 of 8.
 
+#### `content-calendar`
+Service: organic-social. Cadence: monthly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
+(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
+
 #### `video-brief`
 Service: organic-social. Cadence: per-campaign.
 Client approval: none. Release: no.

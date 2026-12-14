@@ -2,6 +2,10 @@
 
 Part 5 of 8.
 
+#### `contact-client-or-regulator-by-ops`
+Contact a client or regulator
+Person: client.
+
 #### `switch-off-a-safeguard`
 Switch off a safeguard
 Person: no-one (the product never does it, whoever asks).
@@ -279,9 +283,4 @@ Holds when in scope: the producing agent only.
 #### `email-carries-copy`
 Row: email-campaign needs copy-deliverable (signed-off).
 When: the email carries a piece's copy.
-Holds when in scope: the producing agent only.
-
-#### `email-carries-designs`
-Row: email-campaign needs design-deliverable (signed-off).
-When: the email carries designed assets.
 Holds when in scope: the producing agent only.

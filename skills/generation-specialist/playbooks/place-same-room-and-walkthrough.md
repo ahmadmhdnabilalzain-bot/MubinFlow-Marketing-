@@ -5,9 +5,9 @@ Verified: 2026-12-10
 ## Trigger
 
 A piece shows one room, flat, villa, shop or lobby in more than one
-shot or angle, or a walk-through of a venue (hotel, showroom, shop). Property
-businesses are not served (4gk); decline a listing in one line with
-the nearest route, a venue film.
+shot or angle, or a walk-through of a venue (hotel, showroom, shop). A
+property listing is served (4hb) but held until its advertising permit number
+and QR code are on the piece; label a render an artist's impression.
 Gap G12; route file `docs/benchmarks/routes/g12-*.md`. Built on
 [make a full film](make-a-full-film.md) and
 [product and place fidelity](product-and-place-fidelity.md).
@@ -26,7 +26,7 @@ characters ([AI characters](ai-characters-across-shots.md)).
   default for a repeated room.
 - Client 3D model or architect renders: a plan with no photographs.
 - Near alternative: a generated room from words; never for a named
-  venue; and a property listing is declined in a line (4gk).
+  venue; and a property listing is held until its permit is on file (4hb).
 
 ## Steps
 

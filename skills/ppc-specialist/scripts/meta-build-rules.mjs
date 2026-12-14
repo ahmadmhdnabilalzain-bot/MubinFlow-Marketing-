@@ -1,7 +1,6 @@
 // Rules for check-meta-build.mjs. Each returns a list of flags:
 // { setting, severity: 'error' | 'warn', reason, fix }.
-const flag = (setting, severity, reason, fix) =>
-  ({ setting, severity, reason, fix });
+import { flag, permitFlags } from './platform-flag.mjs';
 
 const FITS = {
   whatsapp: ['Leads', 'Engagement', 'Sales'],
@@ -14,13 +13,13 @@ const FITS = {
 const SPECIAL = ['employment', 'credit', 'finance', 'housing'];
 
 export function sectorFlags(b) {
-  const out = [];
-  if ((b.client || {}).sector === 'property') {
-    out.push(flag('sector', 'error',
-      'Property clients are not served.',
-      'Stop; hand the request to the account manager.'));
-  }
+  const out = [...permitFlags(b)];
   const cat = String(b.specialCategory || 'NONE').toUpperCase();
+  if ((b.client || {}).sector === 'property' && cat !== 'HOUSING') {
+    out.push(flag('special ad category', 'error',
+      'A property advert must be declared in the housing category.',
+      'Set the housing special ad category, then rebuild the audience.'));
+  }
   if (SPECIAL.includes(b.offerType) && cat === 'NONE') {
     out.push(flag('special ad category', 'error',
       `A ${b.offerType} offer must be declared with its category.`,

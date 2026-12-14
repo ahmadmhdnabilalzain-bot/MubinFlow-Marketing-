@@ -116,7 +116,7 @@ Destination and advertiser rules that bite UAE work [S127]
    government or drug-related, stop: OpenAI bars it [S127]. Google
    and Microsoft apply their normal policies to these placements
    [S18406][S18407], so use the Google and Bing category rules.
-2. If it is health, finance, legal or jobs, hold the item and ask
+2. If it is health, finance, legal, real estate or jobs, hold the item and ask
    the client in writing. OpenAI bars these for UAE advertisers
    today [S8900], and the UAE sector approvals still apply (see the
    sector files).

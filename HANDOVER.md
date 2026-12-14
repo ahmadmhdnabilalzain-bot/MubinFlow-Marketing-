@@ -198,6 +198,15 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 12:45 UTC (loop running; property back in scope).**
+  The three loop cases are at about step 120 each; none has reached
+  client acceptance yet. The owner put property back in scope
+  (`LEDGER.md` 4hb): agents serve brokers and developers and ask for
+  the advert permit for each specific property. Unit
+  U-property-permits (branch `claude/u-property-permits`) restores
+  the guides and the asks. After it merges, exam items that tested
+  the old refusal are re-keyed and the affected agents re-checked
+  before the gate.
 - **14 December, 12:10 UTC (loop running; fix wave 5).** The three
   loop cases run at pin6 (three runner sessions, about step 100 each).
   An early read of the logs found one agent slip (a Hand-off row

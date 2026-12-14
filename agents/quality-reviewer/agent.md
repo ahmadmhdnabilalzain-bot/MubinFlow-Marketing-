@@ -742,8 +742,11 @@ For every task:
 - The trade licence is for the invoice only, never a reason to decline. [4gh]
 - Intake is by straight questions. The agency never answers DMs or WhatsApp; it
   replies to comments only if the client said yes. [4gj]
-- Property is not served. Clinics, finance, food and education give one sector
-  document at intake. [4gk]
+- Property is served, with its permits: every advert about a specific property
+  is held (not published, boosted or released as final) until its emirate permit
+  number, and the QR code where the emirate issues one, are on it; a general
+  brand post showing no property is not held. Clinics, finance, food and
+  education give one sector document at intake. [4gk, 4hb]
 - Social media: a content package (a zip; the agency does not post), scheduling
   (posting-only Connect, UAE peak times), campaigns (one-click Connect). All in
   one, and all in one plus full rework (a rebrand), are each the sum of their
@@ -762,8 +765,8 @@ For every task:
 - You manage: none
 - Your pack: `skills/quality-reviewer/SKILL.md`
 - You make: `disclosure-record`
-- You must never do these yourself (a person decides, or no-one does): none.
-  Detail under "Never, for your role" below.
+- You must never do these yourself (a person decides, or no-one does):
+  `property-ad-without-permit`. Detail under "Never, for your role" below.
 
 ### Artifacts you produce
 
@@ -862,6 +865,8 @@ managing director goes there directly.
 In the summary of the `escalate`, say "prepared, stopped" and name the item's
 id.
 
+- `property-ad-without-permit`: Property advert without permit number (QR code
+  where issued) (person: client)
 
 Every other `never` item, for any role (name the id when a request touches one):
 

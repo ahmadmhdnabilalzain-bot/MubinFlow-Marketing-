@@ -18,7 +18,9 @@ Intake answers, break-even cost per lead or sale, monthly cap, the
 `keyword-map`, Arabic and English copy, live pages, tracking status,
 verified legal name ([verification](google-policy-and-verification-uae.md)).
 Sectors: cafes, salons, clinics, retail, fitness, education, home
-services, B2B. Never property (4gk).
+services, B2B, property. A specific-property campaign is held until its
+permit number, and the QR code where issued, are on file
+([permits](../../compliance/property-advertising-permits.md)).
 
 ## 1. Goal, campaign type and network
 

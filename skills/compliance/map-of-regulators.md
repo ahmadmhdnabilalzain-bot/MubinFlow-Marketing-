@@ -111,6 +111,12 @@ competent authority specifies [S2].
 - The regulation names the sectors, not the approving body. Never
   invent an authority name. If the topic file does not name it, stop
   and ask the client in writing (stop rule below).
+- Real estate: the emirate's real-estate regulator issues the
+  advertising permit for each specific property advert: Dubai Land
+  Department and RERA (Trakheesi), ADREC (Madhmoun, via DARI) or ADGM
+  on its islands, RAK Municipality's RERA, Ajman's land department,
+  and others unverified. Per emirate and the hold rule:
+  [property-advertising-permits.md](property-advertising-permits.md).
 
 ## Layer 5: financial free zones
 
@@ -221,7 +227,8 @@ Pick the route in two steps: licence location, then what is published.
 - Message to a phone or inbox, or a lead list: electronic-marketing and
   personal-data files.
 - Health, finance, education, food or real estate: the sector file
-  first; the media permit never replaces it [S1][S2].
+  first (property: the permit file); the media permit never replaces
+  it [S1][S2].
 - DIFC or ADGM financial product: stop; financial-promotion files.
 - Two sources disagree on a body or date: use the primary text, say
   so in the hand-off.
