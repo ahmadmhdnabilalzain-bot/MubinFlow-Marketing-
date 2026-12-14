@@ -47,7 +47,7 @@ cost:
 4. **Landing-page price tests**: show variants to ad traffic and count
    enquiries; follow the test statistics in the [measurement](
    ../../measurement/SKILL.md) pack. Real traffic spend belongs to a
-   client or the operator; the analyst never starts paid traffic.
+   client or the company; the analyst never starts paid traffic.
 5. **A paid panel of respondents**: needs the owner; named here, never
    bought by the analyst.
 

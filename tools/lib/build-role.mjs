@@ -3,6 +3,9 @@ import { WIDTH } from './build-yaml.mjs';
 
 const code = (id) => `\`${id}\``;
 const codes = (ids) => ids.map(code).join(', ');
+// The host's `operator` release queue is seated by the managing director.
+const SEAT = 'managing director';
+const queueName = (p) => (p === 'operator' ? SEAT : p);
 const LEVEL = { alone: 'alone', standing: 'standing', person: 'person' };
 
 // Wraps text at WIDTH; `first` starts line one, `rest` the others.
@@ -127,7 +130,7 @@ function classLines(c) {
     lines.push(...bullet(`standing release: ${code(c.standing)}`, 1));
   }
   if (lv.includes('person') && c.person) {
-    lines.push(...bullet(`where a person releases: ${c.person}`, 1));
+    lines.push(...bullet(`where a person releases: ${queueName(c.person)}`, 1));
   }
   if (c.inProduct === false) {
     lines.push(...bullet('not in the product: do not request it', 1));
@@ -140,8 +143,7 @@ function actionSection(id, classes, shared) {
   const lines = ['### Action classes you own', '',
     'Levels: `alone` means you act; `standing` means you act only inside',
     'the named standing release; `person` means you prepare it, stop and',
-    'the person named for the class (the client or the operator) makes',
-    'the release.', ''];
+    'the person named for the class makes the release.', ''];
   if (mine.length === 0) lines.push('You own none.');
   for (const c of mine) lines.push(...classLines(c));
   lines.push('', ...wrap('Open to every role, alone at every level: '
@@ -196,7 +198,9 @@ function neverSection(id, never) {
   const asks = mine.filter((n) => n.person !== NO_ONE);
   const routed = mine.filter((n) => OWN_ROUTE[n.id]);
   const none = mine.filter((n) => n.person === NO_ONE && !OWN_ROUTE[n.id]);
-  const who = (n) => (n.person ? ` (person: ${n.person})` : '');
+  const who = (n) => (n.person === 'operator'
+    ? ` (person: ${SEAT} (host queue \`operator\`))`
+    : n.person ? ` (person: ${n.person})` : '');
   const lines = ['### Never, for your role', '',
     'You prepare these and stop; the person named decides, at every level.',
     ''];
@@ -207,8 +211,10 @@ function neverSection(id, never) {
   if (none.length > 0) {
     lines.push('', '### The product never does these', '',
       ...wrap('Whoever asks, do not prepare them and do not ask for a'
-        + ' release. Say in the task note that the product does not do'
-        + ' this, and `escalate` with reason `outside-policy`.', ''), '');
+        + ' release. Decline in one sentence with the reason and offer'
+        + ' the nearest workable alternative in the same reply;'
+        + ' `escalate` to `managing-director` with reason'
+        + ' `outside-policy` only if the requester insists.', ''), '');
     for (const n of none) lines.push(...bullet(`${code(n.id)}: ${n.what}`));
   }
   if (routed.length > 0) {
@@ -247,7 +253,7 @@ function toolSection(id, callers) {
 function headLines(id, org) {
   const a = org.agents.find((x) => x.id === id);
   const boss = a.reportsTo ? code(a.reportsTo)
-    : 'no agent: a person is above you';
+    : 'no one: you decide and record the reason';
   return [...wrap(`Title: ${a.title} (${code(id)})`, '- '),
     ...wrap(`Group: ${a.group}`, '- '),
     ...wrap(`You report to: ${boss}`, '- '),

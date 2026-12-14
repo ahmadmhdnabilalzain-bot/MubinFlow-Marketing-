@@ -42,7 +42,7 @@ the plan's destinations; the rights and AI-use records; the cost.
    manifest [S10]; a re-encode can drop it, so read the exported file
    for the manifest and write the result, or `not checked`.
 7. Cost: the piece's record; estimate and actual; a cost over twice
-   the estimate needs the operator's release.
+   the estimate needs the managing director's release.
 8. List what must still pass: the attested-usage check on the Arabic lettering
    and voice, the final listen, claim sense.
 9. Fill the template; submit to the reviewers in order.

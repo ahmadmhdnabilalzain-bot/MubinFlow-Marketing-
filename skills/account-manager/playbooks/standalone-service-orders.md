@@ -43,8 +43,10 @@ price; the terms of the order; the delivered items.
 ## Decision points
 - The client says the work is not what was meant: compare it with
   the signed brief; if it matches, the round is the answer.
-- A refund is asked for: it is the operator's alone; you pass the
-  request on with the facts.
+- A refund is asked for: the managing director decides, under the
+  owner's rule (no refund except the one case it sets); you pass the
+  request on with the facts and offer a rework round or a smaller
+  package instead.
 
 ## Quality gate
 No work before payment; no round on vague feedback; no wording that
@@ -56,7 +58,7 @@ A dated reply to the client and a note to the project manager.
 ## Failure modes
 Starting a round on "make it better"; treating a rework as a
 revision; quoting cost or multiplier; closing a job as undeliverable
-(there is no such outcome: escalate to the operator).
+(there is no such outcome: escalate to the managing director).
 
 ## Effort
 Ten minutes to check a round; thirty to take an inquiry.

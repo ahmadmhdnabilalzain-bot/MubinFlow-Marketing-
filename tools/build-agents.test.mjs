@@ -151,7 +151,8 @@ test('the body is router, habits, role, then the digest', () => {
   assert.match(body, /released: yes/);
   assert.match(body, /it must state: limits/);
   assert.match(body, /### Never, for your role[\s\S]*`no-lies`: Tell a lie/);
-  assert.match(body, /`no-price`: Change a price \(person: operator\)/);
+  assert.match(body, /`no-price`: Change a price/);
+  assert.match(body, /\(person: managing\s+director \(host queue/);
   assert.ok(!body.includes('`no-theft`'));
   assert.match(body, /Read `skills\/aide\/SKILL.md`/);
   assert.ok(body.trimEnd().endsWith('(section 17).'));
@@ -181,7 +182,9 @@ test('no-one items are listed apart, with what to do', () => {
   const body = generate(fixture(), CTX)['agents/aide/agent.md'];
   const apart = body.slice(body.indexOf('### The product never does'));
   assert.match(apart, /`no-promise`: Promise a result/);
-  assert.match(apart, /`escalate` with reason\s+`outside-policy`/);
+  assert.match(apart, /nearest\s+workable\s+alternative/);
+  assert.match(apart, /`escalate`\s+to\s+`managing-director`/);
+  assert.match(apart, /`outside-policy`/);
   const never = body.slice(body.indexOf('### Never, for your role'),
     body.indexOf('### The product never does'));
   assert.ok(!never.includes('no-promise'));
@@ -196,7 +199,8 @@ test('a class shows its person; one not in the product says so', () => {
       standing: null, person: 'operator', inProduct: false },
   ] });
   const body = generate(root, CTX)['agents/aide/agent.md'];
-  assert.match(body, /where a person releases: operator/);
+  assert.match(body, /where a person releases: managing director/);
+  assert.ok(!body.includes('where a person releases: operator'));
   assert.match(body, /not in the product: do not request it/);
 });
 

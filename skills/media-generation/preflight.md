@@ -18,7 +18,8 @@ rule exists to prevent. Never "submit to see".
 3. This is attempt 1 or 2 of a step that the header lists, never 3;
    the spend so far is written; a retry would not pass twice the
    estimate. No estimate in the brief: stop and ask the host. Two
-   failed or refused calls on the step: stop and tell the operator.
+   failed or refused calls on the step: stop and `escalate` to your
+   manager (the managing director decides).
 
 ## A2. The route and the references
 
@@ -79,7 +80,7 @@ rule exists to prevent. Never "submit to see".
     wording or none (never-in-a-request.md).
 19. One moment, one camera move, slow action (video).
 20. No exact colours, no exact counts.
-21. Nothing the provider refuses; edge topics asked of the operator.
+21. Nothing the provider refuses; edge topics asked of your manager.
 22. Speech: figures as words, normalisation set, names in a
     dictionary or IPA, length checked against the slot
     (voice-arabic.md).

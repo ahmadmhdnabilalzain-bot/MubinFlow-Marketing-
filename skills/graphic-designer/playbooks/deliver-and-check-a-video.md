@@ -37,7 +37,7 @@ report among them; the claims log of the `copy-deliverable`. Template:
    disclosure each destination needs (the rules are in
    [licensing](../frameworks/licensing.md) and the compliance pack).
 6. Point to the piece's record for the cost against the estimate. A
-   cost past twice the estimate needs the operator's release.
+   cost past twice the estimate needs the managing director's release.
 7. List what still has to pass: Arabic lettering on screen (the attested-usage
    check) and a paid broadcast spot's script read-back always; the rest by the
    rule in the inputs file.

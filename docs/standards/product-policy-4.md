@@ -190,7 +190,7 @@ Creates reply-rules on the plan screen only when the setting is "agents".
 #### `arabicCheck`
 Options: on, off. Default: on.
 On: a piece with Arabic is shown to the client before it goes public, even at
-level 2. No one at the operator reads it.
+level 2. No human at the company reads it.
 
 ## Screens
 

@@ -20,8 +20,8 @@ The failing step, what was tried, the job record.
    small form, a stacked lockup, the nearest master file for a format
    the kit cannot write. Done when the second route passes or is
    recorded as failed.
-4. If both fail, escalate to the operator through the Creative
-   Director: what was tried, the evidence, the two next options and
+4. If both fail, escalate to the managing director through the
+   Creative Director: what was tried, the evidence, the two next options and
    the cost of each. Done when the message is sent.
 5. Keep the client informed through the Account Manager with a plain
    line and a new date. Never promise what the escalation has not

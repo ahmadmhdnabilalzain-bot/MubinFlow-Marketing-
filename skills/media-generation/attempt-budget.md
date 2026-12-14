@@ -12,8 +12,8 @@ strictly in this pack:
 
 Each step may be attempted twice at most, and a piece's total actual
 cost may not pass twice its estimate, whichever bites first. The
-engine refuses a third attempt. Only the operator may allow one,
-with the reason written down. The agent never asks a provider for a
+engine refuses a third attempt. Only the managing director may allow
+one, with the reason written down. The agent never asks a provider for a
 third, never splits a piece to reset a count, and never uses another
 tool to hide a retry. Why the cap exists, and the cost rule, are in
 the product, not here.
@@ -77,7 +77,8 @@ What does not count:
 
 Record every failed or refused call on the sheet. After two calls
 that end `failed` or refused on one step (not charged), stop and
-tell the operator; do not submit a third time. Never reword to slip
+`escalate` to your manager, who passes it to the managing director;
+do not submit a third time. Never reword to slip
 past moderation: circumventing filters breaks the provider's terms
 [S29].
 

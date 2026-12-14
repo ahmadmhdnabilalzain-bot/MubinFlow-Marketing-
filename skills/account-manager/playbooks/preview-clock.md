@@ -84,7 +84,7 @@ change order for a new piece (paid first), and the piece goes out as
 it stands.
 
 ## Refunds and credits
-- A refund goes to the client that paid, on the operator's word,
+- A refund goes to the client that paid, on the managing director's word,
   through the payment provider; never to a person (a contact, a
   creator, a manager) and never as cash or a favour [S37601].
 - No refund exists for a final "no", cancelled work or a lost slot.

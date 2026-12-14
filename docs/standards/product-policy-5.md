@@ -11,7 +11,7 @@ Charges: top-up.
 Performed by: the client.
 undefined
 On is level 1, off is level 2; default on.
-Level 0: No approved plan, or paused by the client or the operator.
+Level 0: No approved plan, or paused by the client or the company.
 
 #### `order`
 Performed by: the client.
