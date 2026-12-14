@@ -5444,3 +5444,13 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: Delegated; insecure delegation not secured using DNSSEC; last
   updated 2021-10-19; sponsor aeda.ae
+## S18922
+- title: Baseline Requirements for TLS server certificates
+- publisher: CA/Browser Forum
+- url: https://cabforum.org/working-groups/server/baseline-requirements/requirements/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Subscriber certificate maximum validity 200 days from 2026-03-15,
+  100 from 2027-03-15, 47 from 2029-03-15; domain validation reuse 200,
+  100 and 10 days on the same dates
