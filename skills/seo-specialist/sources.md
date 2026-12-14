@@ -19,7 +19,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: canonical signals and mistakes
 ## S5
@@ -27,7 +27,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/http-network-errors
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: status code handling, redirect hops, soft 404
 ## S6
@@ -75,7 +75,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: migration redirects, change of address, redirect duration
 ## S15
@@ -91,7 +91,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: indexing and snippet directives
 ## S17
@@ -139,7 +139,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/essentials/spam-policies
 - published: 2026-11-23
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: link spam, scaled content, doorways, site reputation policies
 ## S27
@@ -187,7 +187,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/updates/core-updates
 - published: 2026-12-01
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: core update analysis guidance and recovery
 ## S33
@@ -307,7 +307,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/site-move-no-url-changes
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: host and CDN moves, DNS TTL
 ## S49
@@ -1009,7 +1009,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/remove-information
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: Removals tool lasts about 6 months; permanent removal by
   deleting, login or noindex

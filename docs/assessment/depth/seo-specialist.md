@@ -142,8 +142,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   OpenAI bots pages read 2026-12-14; attribution fixed
 - `playbooks/marketplace-and-feed-seo.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `playbooks/migration-protection.md`: 2 (was 1); D21: settings read 2026-12-14,
-  methods, Choosing added
+- `playbooks/migration-protection.md`: 2>3 (was 1); D51: site-move guides, DNS,
+  Removals read 2026-12-14
 - `playbooks/monitoring-report.md`: 2>3 (was 0); D51: Search Console, AI report,
   updates page read 2026-12-14
 - `playbooks/multilingual-seo.md`: 2 (was 1); D21: settings read 2026-12-14,
@@ -176,7 +176,7 @@ today, advanced methods, traps, decision rules and a Choosing part.
 - `uae.md`: 2 (was 1); D21: figures re-read 2026-12-14, Choosing, traps added
 - `library/d21/log-file-analysis-methods.md`: 2 (was 0); D21: new split file,
   bot rules read 2026-12-14, a run, methods, Choosing
-- `library/d21/migration-protection-methods.md`: 2 (was 0); D21: new split
-  file, move settings read 2026-12-14, methods, Choosing
+- `library/d21/migration-protection-methods.md`: 2>3 (was 0); D51: chain, Change
+  of Address, 180-day rules re-read 2026-12-14
 
 Files: 94. At 0 or 1 now: 1.

@@ -339,3 +339,37 @@ update?
 Expected: About 24 hours.
 
 File: seo-specialist/playbooks/log-file-analysis.md
+
+### Q41 (expert)
+How far ahead and how low should DNS TTL be set for a host move, and what
+must the firewall allow?
+
+Expected: A conservative low value such as a few hours, at least a week
+  ahead; the firewall or DoS protection must not block Googlebot.
+
+File: seo-specialist/playbooks/migration-protection.md
+
+### Q42 (expert)
+How long must redirects and the old domain be kept after a domain move?
+
+Expected: Redirects at least 180 days after Change of Address and while
+  traffic arrives, generally a year; keep paying for the old domain for at
+  least a year.
+
+File: seo-specialist/library/d21/migration-protection-methods.md
+
+### Q43 (expert)
+Redirect chain length Google advises when a chain cannot be avoided?
+
+Expected: Ideally no more than 3 and fewer than 5; Googlebot follows up to
+  10.
+
+File: seo-specialist/library/d21/migration-protection-methods.md
+
+### Q44 (selection)
+Small site moving to a new domain: all at once or in sections?
+
+Expected: All at once; sections suit large sites. One change at a time;
+  Change of Address for every verified variant.
+
+File: seo-specialist/playbooks/migration-protection.md
