@@ -240,7 +240,6 @@ Templates, examples, checklists:
 Pack files:
 - [UAE angle](uae.md): how the UAE changes the craft;
   [tools](tools.md): design tools; [sources](sources.md): tags.
-
 Shared packs: [uae-market](../uae-market/SKILL.md) (dirham sign),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
