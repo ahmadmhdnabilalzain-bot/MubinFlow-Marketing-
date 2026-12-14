@@ -71,7 +71,10 @@ def _script(raw):
 
 def _safe_arg(x):
     """No absolute path, no .. segment; {work} only as a leading
-    folder, so the script writes and reads inside the work folder."""
+    folder, so the script writes and reads inside the work folder.
+    The value of `--opt=value` is held to the same rule."""
+    if x.startswith("-") and "=" in x:
+        x = x.split("=", 1)[1]
     if "{work}" in x and not (x.startswith("{work}/")
                               and "{work}" not in x[7:]):
         return False
