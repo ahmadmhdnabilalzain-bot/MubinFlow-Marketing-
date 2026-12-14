@@ -8,8 +8,8 @@ setting, and none of the 29 library files was re-read in full.
 
 | File | Before | After | Missing now |
 |---|---|---|---|
-| checklists/pre-handoff.md | 0 | 2 | read in full; checklist has no Choosing by design |
-| checklists/review-check.md | 0 | 2 | read in full; checklist has no Choosing by design |
+| checklists/pre-handoff.md | 0 | 2 | checklist: no Choosing |
+| checklists/review-check.md | 0 | 2 | checklist: no Choosing |
 | frameworks/arabic-and-bilingual.md | 1 | 3 | none by marks |
 | frameworks/cdl-and-lut-discipline.md | 2 | 3 | none by marks |
 | frameworks/cinema-and-hdr-finishing.md | 1 | 3 | none by marks |
