@@ -1274,7 +1274,7 @@
 - title: Content Posting API, Direct Post reference
 - publisher: TikTok for Developers
 - url: https://developers.tiktok.com/doc/content-posting-api-reference-direct-post
-- published: not shown on the page
+- published: n.d.
 - retrieved: 2026-12-14
 - tier: P
 - supports: caption 2,200 UTF-16 runes; unaudited clients post private
@@ -1284,7 +1284,7 @@
 - title: Content Posting API, photo post reference
 - publisher: TikTok for Developers
 - url: https://developers.tiktok.com/doc/content-posting-api-reference-photo-post
-- published: not shown on the page
+- published: n.d.
 - retrieved: 2026-12-14
 - tier: P
 - supports: photo title 90 and description 4,000 UTF-16 runes; up to 35
@@ -1314,7 +1314,7 @@
 - title: Chunked Media Upload and size limits (X API)
 - publisher: X Developer Platform
 - url: https://docs.x.com/x-api/media/quickstart/media-upload-chunked
-- published: not shown on the page
+- published: n.d.
 - retrieved: 2026-12-14
 - tier: P
 - supports: video 20 minutes and 512 MB by default, 6 hours and 16 GB
@@ -1325,7 +1325,7 @@
 - title: Create or Edit Post (X API)
 - publisher: X Developer Platform
 - url: https://docs.x.com/x-api/posts/create-post
-- published: not shown on the page
+- published: n.d.
 - retrieved: 2026-12-14
 - tier: P
 - supports: 280 characters unless Premium; quote posts need an
@@ -1335,7 +1335,7 @@
 - title: Photo and video guidelines (Business Profile)
 - publisher: Google Business Profile Help
 - url: https://support.google.com/business/answer/6103862
-- published: not shown on the page
+- published: n.d.
 - retrieved: 2026-12-14
 - tier: P
 - supports: photo 10 KB to 5 MB, 720 px recommended, 250 px minimum;
@@ -1345,7 +1345,7 @@
 - title: Business Profile posts
 - publisher: Google Business Profile Help
 - url: https://support.google.com/business/answer/7662907
-- published: not shown on the page
+- published: n.d.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Update, Offer, Event; scheduling and repeat; post statuses;
@@ -1355,7 +1355,7 @@
 - title: Pin specs, LinkedIn photo, document and Page image pages
 - publisher: Pinterest Help; LinkedIn Help
 - url: https://help.pinterest.com/en/article/review-pin-specs
-- published: not shown on the page
+- published: n.d.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Pinterest image and video Pin figures; LinkedIn pages
@@ -1366,7 +1366,7 @@
 - title: Snapchat ad formats and specifications
 - publisher: Snap Inc.
 - url: https://forbusiness.snapchat.com/en-US/resources/advertising-guides/ad-specs
-- published: not shown on the page
+- published: n.d.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Sponsored Snaps 720 x 1280, 180 s, brand 25 chars, headline
