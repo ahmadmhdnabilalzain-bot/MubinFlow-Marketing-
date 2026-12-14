@@ -27,7 +27,8 @@ a significant edit [S4004].
 
 1. Fewer, larger ad sets. Each ad set needs about 50 results a week
    to leave learning [S4004]. Divide the weekly budget by the cost
-   per result; if the answer is under 50, merge ad sets until it is
+   per result and write which cost it is (goal, estimate or last
+   month's actual); if the answer is under 50, merge ad sets until it is
    not (use `../../scripts/learning-feasibility.mjs`).
 2. Separate by money, not by mood: prospecting and existing-customer
    work are separate where the definitions are given (custom

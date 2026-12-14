@@ -16,7 +16,8 @@ Figures are invented for teaching, not benchmarks. Method:
 - Objective: Sales, website destination, Smart+ off (placement control
   for a beach-facing brand) [S4205][S4271].
 - Structure: 1 campaign, budget No Limit, 1 ad group at AED 100 a day
-  [S4204]. 100 x 7 / 10 = 70 results a week; 100 >= 10 x 10 [S4202].
+  [S4204]. 100 x 7 / 10 = 70 results a week on
+  the AED 10 cost goal; 100 >= 10 x 10 [S4202].
 - Event: booking request; pixel plus Events API, one event_id [S4208].
 - Bid: Maximum Results for 7 days, then Target Cost per Result at the
   3-day CPA [S4203].

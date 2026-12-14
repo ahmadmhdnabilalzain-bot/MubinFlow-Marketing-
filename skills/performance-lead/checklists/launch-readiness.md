@@ -4,11 +4,20 @@ Use with the [launch-readiness gate](../playbooks/launch-readiness-gate.md).
 Mark each item pass, fail or waived (name, reason, date). Tracking,
 policy and follow-up items cannot be waived.
 
-Which lines block launch: every line under "Tracking", "Account and
-signal hygiene" (Meta), "Policy and claims" and every Budgets and
-limits line on the envelope, stop-loss and safe stop (blocks). Advice
-only, noted and not holding launch: alerts, first-week budget share,
-angles, formats and language checks (note, owner and date).
+Rank every fail by what it breaks, and flag as blocking only what
+stops a safe launch. Order of rank:
+
+1. Money: who pays (the client's own account and card), the bid or
+   cost control (goal not above allowable CPA), the envelope, the
+   stop-loss and safe stop.
+2. Measurement: each conversion fires once, and the server-side
+   conversion feed with its event ID is live.
+3. Policy and claims, and follow-up (a named person replies).
+4. Budget split and audience exclusions: notes, owner and date.
+5. Alerts, first-week budget share, angles, formats and language
+   checks: notes, owner and date.
+
+Blocking: ranks 1 to 3. Ranks 4 and 5 are notes and never hold launch.
 
 ## Tracking (must pass)
 

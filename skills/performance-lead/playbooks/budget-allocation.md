@@ -48,11 +48,24 @@ Managing Director.
    [holdouts](../frameworks/incrementality-and-holdouts.md) and
    [geo test power](../frameworks/geo-test-power.md) first.
    Done when both are separate lines.
+4a. **Compare the options in numbers.** Where the note weighs two or
+   more ways to spend (move budget, hold, add a channel, split an ad
+   set), write for each: expected results x contribution per result,
+   minus its spend, and that figure per dirham, with the cost basis
+   (see step 5a). Rank by the number, then add the words. Done when
+   every option carries a figure and the note names the one it picks
+   by that figure, not by wording alone.
 5. **Set channel and campaign budgets** (Meta: one campaign budget
    spreads spend by opportunity; where one ad set must keep a floor or
    a cap, set its minimum or maximum spend limit [S20905]; where audiences
    or goals differ widely use ad set budgets) with a low, base and high
    outcome for each ([forecasting](../frameworks/forecasting-ranges.md)).
+5a. **State the cost basis of every projection.** A figure such as
+   results a week per ad set is weekly budget divided by one cost per
+   result. Write which cost it is: the cost goal, an estimate, or last
+   month's actual. Give the figure on that basis, and on the other
+   bases that exist, e.g. AED 700 a week: 700 / 100 goal = 7; 700 /
+   140 actual = 5. Done when no projection is left without its basis.
 6. **Shape the month.** Build daily or weekly planned spend with
    calendar weights; compute the pacing ratios to act on
    (below 0.85, above 1.10).

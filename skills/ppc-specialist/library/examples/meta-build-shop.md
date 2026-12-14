@@ -13,8 +13,8 @@ benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 
 ## Every setting chosen
 
-- Objective: Sales, event: begin checkout first (400 x 7 / 35 = 80 a week;
-  purchases at AED 80 give 35).
+- Objective: Sales, event: begin checkout first (400 x 7 / 35 = 80 a week on
+  the AED 35 cost goal for this event; purchases at AED 80 give 35).
 - Structure: prospecting and retargeting campaigns (apart
   ([structure](../../frameworks/structure.md))).
 - Budget: prospecting AED 300, retargeting AED 100 (pool of retargeting is

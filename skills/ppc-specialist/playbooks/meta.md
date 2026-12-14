@@ -134,9 +134,9 @@ risk flagged; spend cap set.
 
 ## Spend guardrail
 
-Daily cap from the plan; account spending limit set to the monthly cap
-plus 10%, diarised for its manual reset because at the limit every ad
-pauses while Ads Manager still shows it active [S156]; no budget change
+Daily cap from the plan; account spending limit set to the agreed cap
+itself, diarised for its manual reset because at the limit every ad
+pauses while Ads Manager still shows it active [S156][S40500]; no budget change
 above 20% in 7 days.
 
 ## Effort

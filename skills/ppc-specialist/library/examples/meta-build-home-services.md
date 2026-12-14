@@ -13,7 +13,8 @@ benchmarks. Method: [build playbook](../../playbooks/meta-campaign-build.md).
 
 ## Every setting chosen
 
-- Objective: Leads, goal: conversations (200 x 7 / 22 = 63 a week [S110]).
+- Objective: Leads, goal: conversations (200 x 7 / 22 = 63 a week on the AED 22
+  cost goal [S110]).
 - Structure: 1 campaign, 1 ad set (one budget).
 - Location: Dubai and Sharjah, districts the vans reach (a service area).
 - Audience: Advantage+, suggestion: past customers.
