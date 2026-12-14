@@ -84,9 +84,9 @@ Format: path, score, what is missing.
 - library/g9/brand-audit.md: 1: few sources, undated
 - library/g9/brand-platform.md: 1: few sources, undated
 - library/g9/brand-tracking.md: 1: few sources, undated
-- library/g9/brand-valuation.md: 1: few sources, undated
+- 1>3 library/g9/brand-valuation.md - ISO catalogue page read; text paid, unread
 - library/g9/budgeting-method.md: 1: few sources, undated
-- library/g9/category-design.md: 1: undated
+- 1>3 library/g9/category-design.md - authors tool pages read 2026-12-14
 - library/g9/claims-and-cause.md: 1: undated
 - library/g9/customer-value-segments.md: 1: undated
 - library/g9/distinctive-assets.md: 1: few sources, undated

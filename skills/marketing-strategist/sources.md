@@ -1239,3 +1239,24 @@
 - tier: P
 - supports: margin for a difference is about double; subgroup margins; design
   effect; non-sampling error
+
+## S18307
+- title: Brand valuation: requirements for monetary brand valuation (ISO
+  10668:2010)
+- publisher: ISO
+- url: https://www.iso.org/standard/46032.html
+- published: 2010-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: scope: objectives, bases, approaches, methods, data sourcing,
+  reporting; confirmed 2023; to be revised; ISO/AWI 10668 in development
+
+## S18308
+- title: Four Actions Framework and Strategy Canvas
+- publisher: Blue Ocean Strategy (Kim and Mauborgne)
+- url: https://www.blueoceanstrategy.com/tools/four-actions-framework/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four questions eliminate, reduce, raise, create; canvas axes:
+  factors and offering level

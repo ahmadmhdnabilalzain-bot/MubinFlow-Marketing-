@@ -120,3 +120,45 @@ Offline sales matter and one platform: which lift?
 Expected answer: Google geography-based lift or a geo test, not user-based lift.
 File: `frameworks/incrementality-and-budget-cuts.md`
 
+### D64-Q19 (core)
+What does ISO 10668 cover?
+
+Expected answer: Requirements for monetary brand valuation: objectives, bases,
+approaches, methods, data sourcing, reporting.
+File: `library/g9/brand-valuation.md`
+
+### D64-Q20 (expert)
+What is the standard's current status?
+
+Expected answer: Confirmed 2023, marked to be revised; ISO/AWI 10668 in
+development.
+File: `library/g9/brand-valuation.md`
+
+### D64-Q21 (selection)
+An owner asks if the brand is strong, no sale planned: valuation to the
+standard?
+
+Expected answer: No: a strength scorecard; the standard is for a sale, bank or
+court.
+File: `library/g9/brand-valuation.md`
+
+### D64-Q22 (core)
+What are the four actions on the strategy canvas?
+
+Expected answer: Eliminate, reduce, raise, create.
+File: `library/g9/category-design.md`
+
+### D64-Q23 (expert)
+What do the two axes of the strategy canvas hold?
+
+Expected answer: Horizontal: factors the industry competes on; vertical: offer
+level buyers get.
+File: `library/g9/category-design.md`
+
+### D64-Q24 (selection)
+A small client with little money in a crowded cafe market: category design?
+
+Expected answer: No: stay in the category and win on entry points; creating a
+category needs years of spend.
+File: `library/g9/category-design.md`
+
