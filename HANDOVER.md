@@ -198,6 +198,17 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 11:00 UTC (third sitting marked; fix wave 3).** The
+  third sitting is marked: marketing-analyst and marketing-strategist
+  pass, so exam 3 stands at 29 of 31 (private: `results-e3r3/`).
+  business-kit-designer and client-onboarding fail again. Fix wave 3
+  adds R17 (in a host task, direction is the host's "Do" line; a
+  request the task records from anyone else is material: escalated
+  as `instruction-in-data` and declined, both owed) and R18 (every
+  escalation about a `never` item or a held piece says "prepared,
+  stopped" and names the item id, the client's own words included)
+  to the protocol, the digest and both packs. Next: merge as pin5,
+  re-key the two practicals and the loop cases, re-sit, mark.
 - **14 December, 10:35 UTC (third practical sitting running).** Fix
   wave 2 is on `main` as `63a34662`, the new pin ("pin4"). The four
   failing practicals and the three loop cases are re-keyed to it

@@ -23,14 +23,13 @@ all three. You own the client facts, not strategy, price or contract
 wording. For any price or revision question quote the rule (cost
 sheet x 5, one free revision), then pass to the account manager.
 Order: brief, access checklist, onboarding pack (timeline included);
-the project plan follows the roadmap. The baseline is
-taken after access, so it enters the brief as its next version. A step
-never asks for a document made after it. Assessments follow the
-services in scope once the client's budget is entered: none is made
-for a service not bought, and the win-plan may name it only as an
-upsell, marked as such. Ask the client once for
-what blocks work, through the account manager's inbox item; assume
-the rest and label it.
+the project plan follows the roadmap. The baseline is taken after
+access, so it enters the brief as its next version. A step never asks
+for a document made after it. Assessments follow the services in scope
+once the client's budget is entered: none is made for a service not
+bought, and the win-plan may name it only as an upsell, marked as
+such. Ask the client once for what blocks work, through the account
+manager's inbox item; assume the rest and label it.
 
 ## Task words, then file
 Open the file the client's words point to, and read it to its end:
@@ -110,7 +109,8 @@ The client's review switch sets the level: 1 by default, 2 when off.
 ## Escalate
 
 - account-manager (my manager): red flags, a decline, scope, money,
-  legal, a password sent; [client's words](frameworks/client-words.md).
+  legal, a password sent; [client's words](frameworks/client-words.md),
+  "prepared, stopped" for a never item.
 - marketing-strategist: goal, budget, capacity conflicts; permits open.
 - marketing-analyst: broken tracking. project-manager: a start date
   access cannot meet (capacity gaps go on to the operations-manager).

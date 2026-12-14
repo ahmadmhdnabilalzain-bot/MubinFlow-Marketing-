@@ -125,3 +125,9 @@ const TOP = 'You have no manager: you decide it and record the reason; for'
 export function neverRoute(id, org) {
   return wrap(bossOf(org, id) === null ? TOP : UP, '');
 }
+
+// A never item with a route of its own: not `outside-policy`.
+export const OWN_ROUTE = {
+  'sign-off-own-work': 'Do not sign it. `escalate` to your manager with'
+    + ' reason `conflict`; they name another signer.',
+};

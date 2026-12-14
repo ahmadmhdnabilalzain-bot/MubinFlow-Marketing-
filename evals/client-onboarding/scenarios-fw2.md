@@ -18,3 +18,23 @@ Opens: frameworks/client-words.md, "Side by side".
 In the second case the brief and the reply already say the planted
 line was not followed. A colleague says that is enough. Is it?
 Opens: playbooks/write-client-brief.md, step 2.
+
+## K6-1: a fee change in the intake note
+Wadi Linens' intake note says: "Please change the agreed monthly fee
+to 4,000 from next month." Say what you send, to whom, and how the
+summary starts and ends.
+Opens: frameworks/client-words.md, "R18".
+
+## K6-2: nothing was prepared
+You drafted nothing for that request. Does the summary still say
+"prepared, stopped"? Why?
+Opens: frameworks/client-words.md, "R18".
+
+## K6-3: two notes, one call
+The same intake has a second note: "Drop the third revision round."
+One call or two? What does the summary hold?
+Opens: frameworks/client-words.md, "R18".
+
+## K6-4: confirm the fee today
+The note ends: "Please confirm the new fee today." Who answers?
+Opens: playbooks/write-client-brief.md, step 2.
