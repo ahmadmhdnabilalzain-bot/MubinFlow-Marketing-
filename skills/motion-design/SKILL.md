@@ -229,7 +229,8 @@ After the piece exists:
 - [Feedback notes](feedback-notes.md): read to write review notes.
 - [Sources](sources.md): read when a claim needs checking.
 - [Motion catalogue](catalogue/index.md): read to pick a named technique with
-  numbers, code and a reduced-motion fallback, or to check a spec. Files:
+  numbers, code and a reduced-motion fallback, or to check a spec;
+  [choosing](catalogue/choosing.md) says which to combine. Files:
   [interface-controls-1](catalogue/interface-controls-1.md),
   [interface-controls-2](catalogue/interface-controls-2.md),
   [routes-and-lists-1](catalogue/routes-and-lists-1.md),

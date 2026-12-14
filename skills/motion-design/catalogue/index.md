@@ -248,8 +248,21 @@ easing outside the technique's family, a duration on a scroll-linked
 move, an exit over 80 per cent of its entrance and a missing reduced
 variant.
 
+## Not in the catalogue, and why
+
+- Rive: needs a `.riv` file authored in the Rive editor; none could be
+  made here, so no Rive code was run. Choose it over Lottie only when the
+  piece needs a state machine driven by the page; see
+  [Lottie and Rive](../tool-lottie-rive.md).
+- GSAP SplitText: part of the free plugin set under the no-charge terms
+  [S907], but not run here; the catalogue splits with `Intl.Segmenter`
+  [S916]. Test any splitter on joined Arabic before use.
+- Spline, Babylon.js and PlayCanvas scenes belong to the web developer's
+  3D files, not to this catalogue.
+
 ## Related files
 
+- [Choosing and combining techniques](choosing.md)
 - [Reduced motion and Lottie weight](../reduced-motion-and-lottie-weight.md)
 - [Easing and springs](../easing-and-springs.md)
 - [Principles as numbers](../principles-as-numbers.md)

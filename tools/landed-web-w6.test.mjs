@@ -6,19 +6,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { checkSpec } from '../skills/motion-design/scripts/check-motion-spec.mjs';
-import RANGES from '../skills/motion-design/scripts/catalogue-ranges.mjs';
+import { checkSpec }
+  from '../skills/motion-design/scripts/check-motion-spec.mjs';
+import RANGES
+  from '../skills/motion-design/scripts/catalogue-ranges.mjs';
 
 const PACK = 'skills/motion-design';
 const DIR = path.join(PACK, 'catalogue');
 const read = (p) => fs.readFileSync(p, 'utf8');
 const files = fs.readdirSync(DIR).filter((f) => f.endsWith('.md')
-  && f !== 'index.md').sort();
+  && !['index.md', 'choosing.md'].includes(f)).sort();
 const FIELDS = ['Looks', 'Fits', 'Not for', 'Numbers', 'Reduced motion',
   'Phone cost', 'RTL', 'Checked'];
 const techniques = [];
+const byNumber = {};
 for (const f of files) {
   const text = read(path.join(DIR, f));
+  for (const m of text.matchAll(/^## (\d+)\. (.*)$/gm)) {
+    byNumber[Number(m[1])] = { name: m[2] };
+  }
   for (const part of text.split(/^## \d+\. /m).slice(1)) {
     techniques.push({ file: f, name: part.split('\n')[0], body: part });
   }
@@ -106,4 +112,18 @@ test('ranges cover every technique and the checker accepts defaults', () => {
   const bad = checkSpec([{ technique: 'hover-lift', durationMs: 900,
     easing: 'ease-in', reduced: '' }], RANGES);
   assert.equal(bad.findings.length, 3);
+});
+
+test('the choosing guide names real techniques by number', () => {
+  const text = read(path.join(DIR, 'choosing.md'));
+  const want = { 63: 'tilt', 71: 'turntable', 17: 'shared element',
+    34: 'image sequence', 76: 'logo', 27: 'reveal on enter' };
+  for (const [n, word] of Object.entries(want)) {
+    const t = byNumber[Number(n)];
+    assert.ok(t.name.toLowerCase().includes(word.split(' ')[0]),
+      `${n} is ${t.name}`);
+    assert.match(text, new RegExp(`\\(${n}\\)`));
+  }
+  assert.match(read(path.join(DIR, 'index.md')), /\(choosing\.md\)/);
+  assert.match(read(path.join(PACK, 'SKILL.md')), /catalogue\/choosing\.md/);
 });
