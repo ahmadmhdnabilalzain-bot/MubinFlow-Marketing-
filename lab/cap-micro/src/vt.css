@@ -1,0 +1,56 @@
+/* View transition styling. Names: top (header, stays put),
+   panel (tab body), tile (class for filter items), hero (shared). */
+.top { view-transition-name: top; }
+::view-transition-group(top) { animation: none; }
+
+::view-transition-group(*) {
+  animation-duration: var(--t-route);
+  animation-timing-function: var(--ease-out);
+}
+::view-transition-group(*.tile) {
+  animation-duration: var(--t-enter);
+  animation-timing-function: var(--spring-soft);
+}
+::view-transition-group(hero) {
+  animation-duration: var(--t-route);
+  animation-timing-function: var(--spring-soft);
+}
+::view-transition-old(*.tile), ::view-transition-new(*.tile) {
+  animation-duration: var(--t-state);
+}
+
+/* Directional slide for the tab panel and route body. */
+@keyframes out-left { to { opacity: 0;
+  transform: translateX(calc(var(--move) * -28px)); } }
+@keyframes in-right { from { opacity: 0;
+  transform: translateX(calc(var(--move) * 28px)); } }
+@keyframes out-right { to { opacity: 0;
+  transform: translateX(calc(var(--move) * 28px)); } }
+@keyframes in-left { from { opacity: 0;
+  transform: translateX(calc(var(--move) * -28px)); } }
+::view-transition-old(panel), ::view-transition-old(body) {
+  animation: out-left var(--t-state) var(--ease-io) both; }
+::view-transition-new(panel), ::view-transition-new(body) {
+  animation: in-right var(--t-enter) var(--ease-out) both; }
+html:active-view-transition-type(back)::view-transition-old(panel),
+html:active-view-transition-type(back)::view-transition-old(body) {
+  animation-name: out-right; }
+html:active-view-transition-type(back)::view-transition-new(panel),
+html:active-view-transition-type(back)::view-transition-new(body) {
+  animation-name: in-left; }
+
+/* Reduced motion: shared elements stop travelling and cross-fade;
+   the change is still announced by the fade. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) { animation-duration: 0.001s; }
+}
+:root[data-motion='reduced']::view-transition-group(*) {
+  animation-duration: 0.001s; }
+:root[data-motion='reduced']::view-transition-old(*),
+:root[data-motion='reduced']::view-transition-new(*) {
+  animation-duration: var(--t-hover); }
+
+/* Slow-motion switch for screenshots only (?slow=1). */
+:root[data-slow]::view-transition-group(*),
+:root[data-slow]::view-transition-old(*),
+:root[data-slow]::view-transition-new(*) { animation-duration: 6s; }

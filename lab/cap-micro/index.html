@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Controls that answer back</title>
+<script type="module" src="/src/page1.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <span class="brand">Harbour Ledger</span>
+  <nav class="nav" aria-label="Demos">
+    <a href="/index.html" aria-current="page">Controls</a>
+    <a href="/transitions.html">Transitions</a>
+    <a href="/timing.html">Timing</a>
+  </nav>
+</div></header>
+
+<main class="wrap">
+<section class="hero">
+  <p class="eyebrow">Demo 1 &middot; component set</p>
+  <h1>Every control answers back.</h1>
+  <p class="lede">Hover light follows the pointer, press has depth,
+  success and error change shape and colour. Nothing waits on a
+  script to feel instant.</p>
+  <div class="stack">
+    <button class="switch" id="reduce" role="switch" aria-checked="false"
+      aria-label="Preview reduced motion"><span class="switch__thumb">
+      </span></button>
+    <span class="lede" style="font-size:14px">Preview reduced motion</span>
+  </div>
+</section>
+
+<div class="grid">
+  <section class="card span-6" data-light>
+    <h2>Buttons</h2>
+    <p>Light under the pointer, depth on press, ring on focus.</p>
+    <div class="stack">
+      <button class="btn">Create invoice</button>
+      <button class="btn btn--accent">Share link</button>
+      <button class="btn btn--ghost">Preview</button>
+      <button class="btn" disabled>Locked</button>
+    </div>
+  </section>
+
+  <section class="card span-6" data-light>
+    <h2>Loading to done, and failing well</h2>
+    <p>The width morphs; colour and icon carry the result.</p>
+    <div class="stack">
+      <button class="btn btn--accent" id="send" data-light
+        data-label-idle="Send invoice" data-label-loading="Sending"
+        data-label-done="Sent" data-label-error="Try again"><span
+        class="btn__label" aria-live="polite">Send invoice</span></button>
+      <button class="btn" id="pay" data-light
+        data-label-idle="Pay AED 1,250.00" data-label-loading="Paying"
+        data-label-done="Paid" data-label-error="Card declined. Retry"><span
+        class="btn__label" aria-live="polite">Pay AED 1,250.00</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="card span-6" data-light>
+    <h2>Field with live validation</h2>
+    <p>Border colour, icon and hint change together.</p>
+    <label class="field" id="trn">
+      <span class="field__label">Tax registration number</span>
+      <span class="field__box"><input inputmode="numeric"
+        autocomplete="off" placeholder="100000000000003"
+        aria-describedby="trn-hint"><span class="field__icon"></span></span>
+      <span class="field__hint" id="trn-hint" aria-live="polite">
+      15 digits, numbers only.</span>
+    </label>
+  </section>
+
+  <section class="card span-6" data-light>
+    <h2>Switches and segments</h2>
+    <p>Springs for travel; colour for state.</p>
+    <div class="row"><div><strong>Auto reminders</strong>
+      <p>Chase unpaid invoices after 7 days.</p></div>
+      <button class="switch" id="remind" role="switch"
+        aria-checked="true" aria-label="Auto reminders"><span
+        class="switch__thumb"></span></button></div>
+    <div class="row"><div><strong>Late fee</strong>
+      <p>Add 2% a month after the due date.</p></div>
+      <button class="switch" id="late" role="switch"
+        aria-checked="false" aria-label="Late fee"><span
+        class="switch__thumb"></span></button></div>
+    <div class="row"><div class="seg" id="period" role="tablist"
+      aria-label="Period"><span class="seg__pill"></span>
+      <button role="tab" aria-selected="true" data-total="AED 18,400">
+      Week</button><button role="tab" aria-selected="false"
+      data-total="AED 74,950">Month</button><button role="tab"
+      aria-selected="false" data-total="AED 212,300">Quarter</button>
+      </div><strong id="total" aria-live="polite">AED 18,400</strong></div>
+  </section>
+
+  <a class="card span-4" data-light href="#" style="text-decoration:none;
+    color:inherit"><h2>Starter</h2><p>For one trader. Light follows you
+    across the card edge.</p><span class="link">See plan</span></a>
+  <a class="card span-4" data-light href="#" style="text-decoration:none;
+    color:inherit"><h2>Studio</h2><p>For small teams. Lifts 3 px, never
+    jumps.</p><span class="link">See plan</span></a>
+  <a class="card span-4" data-light href="#" style="text-decoration:none;
+    color:inherit"><h2>Group</h2><p>For several entities. Press settles it
+    back.</p><span class="link">See plan</span></a>
+</div>
+</main>
+</body>
+</html>

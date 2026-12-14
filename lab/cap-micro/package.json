@@ -1,0 +1,20 @@
+{
+  "name": "cap-micro-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Purposeful microinteractions for the web-developer pack",
+  "scripts": {
+    "dev": "vite --port 4711",
+    "build": "vite build",
+    "preview": "vite preview --port 4712",
+    "shots": "node tools/shoot.mjs",
+    "inp": "node tools/inp.mjs"
+  },
+  "dependencies": {
+    "motion": "12.23.24"
+  },
+  "devDependencies": {
+    "vite": "8.4.3"
+  }
+}

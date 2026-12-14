@@ -1,0 +1,60 @@
+/* Motion and colour tokens. Every duration and curve used by the
+   demos is declared here and nowhere else. */
+
+/* Registered properties: the browser can interpolate these, so a
+   plain `transition` animates a number, a colour or an angle. */
+@property --glow { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --press { syntax: '<number>'; inherits: false; initial-value: 0; }
+@property --mx { syntax: '<length>'; inherits: false; initial-value: 50px; }
+@property --my { syntax: '<length>'; inherits: false; initial-value: 50px; }
+@property --fill { syntax: '<color>'; inherits: true; initial-value: #0e1a2b; }
+@property --edge { syntax: '<color>'; inherits: true; initial-value: #d8d3c7; }
+@property --sweep { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+
+:root {
+  /* Colour */
+  --paper: #f6f3ec;
+  --card: #fffdf8;
+  --ink: #0e1a2b;
+  --ink-2: #4a5568;
+  --line: #d8d3c7;
+  --accent: #3b3fd8;
+  --ok: #0b7a5a;
+  --bad: #b3261e;
+  --ring: #3b3fd8;
+
+  /* Durations: see cap-micro.md for when to use each. */
+  --t-press: 90ms;
+  --t-hover: 200ms;
+  --t-state: 280ms;
+  --t-enter: 400ms;
+  --t-route: 480ms;
+
+  /* Curves measured on the references (0.3s and 0.32s). */
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-io: cubic-bezier(0.4, 0, 0.6, 1);
+
+  /* Springs from tools/spring-linear.mjs. snap = 520/34 (350ms),
+     soft = 260/26 (530ms), pop = 700/22 (580ms, overshoots 1.23). */
+  --spring-snap: linear(0, 0.065, 0.212, 0.386, 0.555, 0.701, 0.817,
+    0.902, 0.961, 0.998, 1.019, 1.028, 1.03, 1.027, 1.023, 1.017,
+    1.012, 1.008, 1.005, 1.003, 1);
+  --spring-soft: linear(0, 0.039, 0.134, 0.255, 0.383, 0.506, 0.618,
+    0.714, 0.794, 0.857, 0.907, 0.944, 0.97, 0.989, 1.001, 1.008,
+    1.012, 1.014, 1.014, 1.013, 1.011, 1.009, 1.007, 1.006, 1.004,
+    1.003, 1.002, 1.002, 1);
+  --spring-pop: linear(0, 0.168, 0.523, 0.878, 1.124, 1.23, 1.221,
+    1.148, 1.059, 0.989, 0.951, 0.944, 0.957, 0.978, 0.997, 1.009,
+    1.013, 1.012, 1.007, 1.002, 0.999, 0.997, 0.997, 0.998, 1);
+
+  /* Movement scale: 1 normally, 0 when the user asks for less
+     motion. Distances multiply by it; colour and opacity do not. */
+  --move: 1;
+}
+
+/* Reduced motion keeps feedback and removes travel. */
+@media (prefers-reduced-motion: reduce) {
+  :root { --move: 0; }
+}
+:root[data-motion='reduced'] { --move: 0; }
+:root[data-motion='full'] { --move: 1; }
