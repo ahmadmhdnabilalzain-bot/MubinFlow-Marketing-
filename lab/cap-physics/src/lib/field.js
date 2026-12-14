@@ -53,12 +53,12 @@ export class Field {
 
 // Pointer to world position on the z = 0 plane, plus smoothed velocity.
 export class PointerWorld {
-  constructor(camera, canvas, field, wake) {
+  constructor(camera, canvas, getField, wake) {
     this.ray = new Raycaster();
     this.plane = new Plane(new Vector3(0, 0, 1), 0);
     this.hit = new Vector3();
-    const f = field;
     const set = (e) => {
+      const f = getField();
       const r = canvas.getBoundingClientRect();
       this.ray.setFromCamera(new Vector2(
         ((e.clientX - r.left) / r.width) * 2 - 1,
@@ -72,7 +72,11 @@ export class PointerWorld {
     };
     canvas.addEventListener('pointermove', set);
     canvas.addEventListener('pointerdown', set);
-    const off = () => { f.ptr.on = false; f.ptr.vx = 0; f.ptr.vy = 0; wake(); };
+    const off = () => {
+      const f = getField();
+      f.ptr.on = false; f.ptr.vx = 0; f.ptr.vy = 0;
+      wake();
+    };
     canvas.addEventListener('pointerleave', off);
     canvas.addEventListener('pointerup', (e) => {
       if (e.pointerType !== 'mouse') off();

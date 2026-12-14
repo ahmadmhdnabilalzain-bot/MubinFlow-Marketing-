@@ -29,58 +29,73 @@ if (tier.name === 'poster') {
 async function boot() {
   const R = await loadRapier();
   const stage = makeStage(canvas, tier);
-  const { renderer, scene, camera, view } = stage;
-  await loadEnvironment(renderer, scene, '/hdr/studio_small_09_1k.hdr');
-  const key = addLights(scene, tier);
-  const mats = materials();
-  let sim, meshes = [], grab = null;
-
-  const render = () => {
-    renderer.shadowMap.needsUpdate = true;
-    renderer.render(scene, camera);
-  };
-  const wake = demandLoop((dt) => {
-    sim.sync(sim.update(dt));
-    render();
-    note(`${tier.name} | ${sim.items.length} bodies | awake ${sim.awake}`
-      + ` | step ${sim.stats.ms.toFixed(2)} ms`);
-    return sim.awake > 0 || !!grab?.held;
-  });
-
-  const build = () => {
-    sim?.dispose();
-    for (const m of meshes) scene.remove(m);
-    stage.fit();
-    fitShadow(key, view);
-    const u = view.w > 700 ? view.hw * 2 / 18 : view.hw * 2 / 8;
-    sim = new Sim({ gravity: -24 });
-    restDamping(sim);
-    addBounds(sim, R, view, u);
-    meshes = spawn(sim, R, mats, scene, view, u, q);
-    grab = tier.reduce ? null
-      : new Grab(sim, camera, canvas, () => meshes, wake);
-    if (tier.reduce) { sim.advance(7); render(); }
-  };
-
-  scene.add(makeCatcher(-1.5));
-  build();
-  window.addEventListener('resize', debounce(() => { build(); wake(); }));
+  await loadEnvironment(stage.renderer, stage.scene,
+    '/hdr/studio_small_09_1k.hdr');
+  const app = { R, stage, sim: null, meshes: [], grab: null,
+    key: addLights(stage.scene, tier), mats: materials() };
+  app.render = () => render(app);
+  app.wake = demandLoop((dt) => frame(app, dt));
+  stage.scene.add(makeCatcher(-1.5));
+  build(app);
+  window.addEventListener('resize', debounce(() => {
+    build(app); app.wake();
+  }));
   document.getElementById('shake').addEventListener('click', () => {
-    shake(sim); wake();
+    shake(app.sim); app.wake();
   });
   if (tier.reduce) hideInteraction();
-  else if (!isStill) wake();
+  else if (!isStill) app.wake();
+  exposeTestHooks(app);
+  window.__ready = true;
+}
+
+function render({ stage }) {
+  stage.renderer.shadowMap.needsUpdate = true;
+  stage.renderer.render(stage.scene, stage.camera);
+}
+
+// One drawn frame; returning false lets the loop go idle.
+function frame(app, dt) {
+  const { sim } = app;
+  sim.sync(sim.update(dt));
+  render(app);
+  note(`${tier.name} | ${sim.items.length} bodies | awake ${sim.awake}`
+    + ` | step ${sim.stats.ms.toFixed(2)} ms`);
+  return sim.awake > 0 || !!app.grab?.held;
+}
+
+// (Re)build the world: first load and every resize.
+function build(app) {
+  const { stage, R } = app;
+  const { scene, camera, view } = stage;
+  app.sim?.dispose();
+  for (const m of app.meshes) scene.remove(m);
+  stage.fit();
+  fitShadow(app.key, view);
+  const u = view.w > 700 ? view.hw * 2 / 18 : view.hw * 2 / 8;
+  app.sim = new Sim({ gravity: -24 });
+  restDamping(app.sim);
+  addBounds(app.sim, R, view, u);
+  app.meshes = spawn(app.sim, R, app.mats, scene, view, u, q);
+  app.grab = tier.reduce ? null : new Grab(app.sim, camera, canvas,
+    () => app.meshes, app.wake);
+  if (tier.reduce) { app.sim.advance(7); render(app); }
+}
+
+function exposeTestHooks(app) {
+  const { camera, view } = app.stage;
   window.__phys = {
-    advance: (s) => { sim.advance(s); render(); },
-    awake: () => sim.awake, bodies: () => sim.items.length,
-    stats: () => sim.stats, grab: () => grab, wake, sim: () => sim,
+    advance: (s) => { app.sim.advance(s); render(app); },
+    awake: () => app.sim.awake, bodies: () => app.sim.items.length,
+    stats: () => app.sim.stats, grab: () => app.grab, wake: app.wake,
+    sim: () => app.sim,
     topItem: () => {
-      const top = [...meshes].sort((a, b) => b.position.y - a.position.y)[0];
+      const top = [...app.meshes]
+        .sort((a, b) => b.position.y - a.position.y)[0];
       const v = top.position.clone().project(camera);
       return [(v.x + 1) / 2 * view.w, (1 - v.y) / 2 * view.h];
     },
   };
-  window.__ready = true;
 }
 
 function hideInteraction() {

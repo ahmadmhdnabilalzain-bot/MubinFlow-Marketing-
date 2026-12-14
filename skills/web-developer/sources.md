@@ -7036,3 +7036,34 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39380
+- title: Observed live: lusion.co home pile physics
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Custom (not Rapier) sphere physics class in the home bundle:
+  mouse radius 0.025, influence 0.1, push force 0.12; pull towards the
+  origin; restitution 0.8; glossy white, blue and black jack shapes in
+  a rounded panel
+## S39381
+- title: Observed live: endlesstools.io scatter of asset cards
+- publisher: Endless Tools (observed, not copied)
+- url: https://endlesstools.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: No physics library in the page scripts (no Rapier, Cannon
+  or Matter strings, zero canvases on load); hand-placed cards and
+  drawn annotations on black; the tactile feel is DOM and springs
+## S39382
+- title: @dimforge/rapier3d-compat 0.19.3 type definitions
+- publisher: Dimforge (npm package)
+- url: https://www.npmjs.com/package/@dimforge/rapier3d-compat
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: World.step, timestep, numSolverIterations, rigid-body sleep
+  and wakeUp, enabledTranslations and enabledRotations, roundCuboid,
+  roundCylinder, convexHull, applyImpulseAtPoint

@@ -5,19 +5,40 @@ import { loadRapier, Sim } from './physics.js';
 
 const PX = 100;
 
-export async function dropCards(grid, cards, { onDone, seed = 1 } = {}) {
-  const R = await loadRapier();
-  const sim = new Sim({ gravity: -26, iterations: 8 });
+function measure(grid, cards) {
   const g = grid.getBoundingClientRect();
-  const slots = cards.map((c) => {
+  return cards.map((c) => {
     const r = c.getBoundingClientRect();
     return { x: (r.left + r.width / 2 - g.left) / PX,
       y: -(r.top + r.height / 2 - g.top) / PX,
       w: r.width / PX, h: r.height / PX };
   });
+}
+
+function makeSpawner(sim, R, gp) {
+  return (st) => {
+    const { s } = st;
+    const body = sim.world.createRigidBody(R.RigidBodyDesc.dynamic()
+      .setTranslation(s.x + st.jx, s.y + s.h * 0.6 + 2.6, 0)
+      .setRotation({ x: 0, y: 0, z: Math.sin(st.jx * 1.5),
+        w: Math.cos(st.jx * 1.5) })
+      .enabledTranslations(true, true, false)
+      .enabledRotations(false, false, true).setAngularDamping(2));
+    // No x padding: a tilted card must not wedge between lane walls.
+    sim.world.createCollider(R.ColliderDesc.roundCuboid(
+      s.w / 2 - 0.1, s.h / 2 + gp - 0.1, 0.2, 0.1)
+      .setRestitution(0.25).setFriction(0.6), body);
+    st.item = sim.add(body, null);
+    st.el.classList.add('live');
+  };
+}
+
+export async function dropCards(grid, cards, { seed = 1 } = {}) {
+  const R = await loadRapier();
+  const sim = new Sim({ gravity: -26, iterations: 8 });
+  const slots = measure(grid, cards);
   const bottom = Math.min(...slots.map((s) => s.y - s.h / 2));
-  // Pad each card by half the CSS gap so stacks land on the grid. In x
-  // the padding is smaller than the lane so a tilted card cannot wedge.
+  // Pad each card by half the CSS gap so stacks land on the grid.
   const gap = parseFloat(getComputedStyle(grid).rowGap) || 16;
   const gp = gap / 2 / PX;
   addFloorAndLanes(sim, R, slots, bottom, gp);
@@ -27,21 +48,7 @@ export async function dropCards(grid, cards, { onDone, seed = 1 } = {}) {
     el, s: slots[i], t: 0.08 * order.indexOf(i), item: null, done: false,
     jx: ((i * 37 + seed * 11) % 9 - 4) * 0.012,
   }));
-  const spawn = (st) => {
-    const { s } = st;
-    const body = sim.world.createRigidBody(R.RigidBodyDesc.dynamic()
-      .setTranslation(s.x + st.jx, s.y + s.h * 0.6 + 2.6, 0)
-      .setRotation({ x: 0, y: 0, z: Math.sin(st.jx * 1.5),
-        w: Math.cos(st.jx * 1.5) })
-      .enabledTranslations(true, true, false)
-      .enabledRotations(false, false, true).setAngularDamping(2));
-    sim.world.createCollider(R.ColliderDesc.roundCuboid(
-      s.w / 2 - 0.1, s.h / 2 + gp - 0.1, 0.2, 0.1)
-      .setRestitution(0.25).setFriction(0.6), body);
-    st.item = sim.add(body, null);
-    st.el.classList.add('live');
-  };
-  return { sim, state, spawn, slots, PX };
+  return { sim, state, spawn: makeSpawner(sim, R, gp), slots, PX };
 }
 
 function addFloorAndLanes(sim, R, slots, bottom, gp) {
