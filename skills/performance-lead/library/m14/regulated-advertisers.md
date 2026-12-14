@@ -40,7 +40,7 @@ the platform decide.
 5. Targeting limits: age, location and exclusion rules the platform
    sets for the category.
 6. Build in a draft, submit, wait; schedule the launch after the
-   expected review time, not on the deadline day.
+   expected review time, not on the deadline day [judgment].
 7. Keep a record: policy page URL and date, the licence copy,
    submission dates, rejections and fixes.
 

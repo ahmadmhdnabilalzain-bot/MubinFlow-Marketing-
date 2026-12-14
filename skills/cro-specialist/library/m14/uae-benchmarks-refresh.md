@@ -40,9 +40,9 @@ change that moves the base; compare the new median with the old and
 write the reason for any move above the noise you measured. Retire a
 cell that falls below the floor. Date every figure.
 
-## Using it
+## Using it, and the trap
 
-A benchmark is a smell test and a planning range, never a target.
+Trap: a benchmark is a smell test and a planning range, never a target.
 Set a target from the client's own last two quarters, the unit
 economics and the test plan. When the client's rate sits outside
 the range, check tracking and traffic mix before the page.

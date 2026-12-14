@@ -10,7 +10,7 @@ the written why-not.
 ## Rule
 
 Automation is a tool with an entry price in data, budget and
-tracking quality. Choose it when the price is paid and the risk is
+tracking quality [judgment]. Choose it when the price is paid and the risk is
 bounded; choose manual control where the platform cannot learn or
 the client cannot bear a wrong spend. Write the why-not for the
 nearest alternative in every brief; "the platform recommends it" is

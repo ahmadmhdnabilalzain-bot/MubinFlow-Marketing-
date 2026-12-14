@@ -44,7 +44,7 @@ campaign when a rival buys it and your brand impression share drops.
 
 ## What to do with the read
 
-Three decisions only: raise rank (quality, landing page, bid), move
+Three decisions only [judgment]: raise rank (quality, landing page, bid), move
 budget (to a channel where rivals are absent), or leave the query
 (a loss-making fight). Write which, and why not the others.
 

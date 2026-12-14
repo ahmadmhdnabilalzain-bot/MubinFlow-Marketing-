@@ -9,7 +9,7 @@ older name Looker Studio is still used by clients [S11347].
 1. One question per page. A board page answers "are we on plan";
    a channel page answers "where is money working"; a diagnosis page
    serves the specialist. Do not mix audiences on one page.
-2. Top row: the three numbers the client signed (for example
+2. Top row [judgment]: the three numbers the client signed (for example
    qualified leads, cost per qualified lead, share of budget used),
    each with target and change on the prior period.
 3. Charts by question: change over time is a line; compare channels
