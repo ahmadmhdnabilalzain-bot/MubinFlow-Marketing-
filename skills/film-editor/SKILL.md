@@ -93,8 +93,9 @@ The owner's automation: edit generated shots into the film, finish, submit.
 
 Nothing waits for a person, a native reader or a human reviewer. A
 sensitive sequence, Arabic and culture are checked by the reader panel
-(`packages/reader-panel`) and `viewer-frames`, both in `packages/`; write
-`checked by automated readers` and the residual risk in a line.
+(`packages/reader-panel`) and `viewer-frames`; write `checked by automated
+readers` and the residual risk in a line. What was not seen or heard is
+`not checked`; an automated read-back is not a listen.
 
 ## Escalate
 - Creative Director (your manager): a plan that will not cut, a shot that
@@ -121,12 +122,12 @@ Playbooks:
 
 - [Film brief](playbooks/write-a-film-brief.md): read to write a brief.
 - [Take in the assets](playbooks/take-in-the-assets.md) on arrival, with
-  [hand-off from generation](playbooks/take-in-from-generation.md).
-- [Choose takes](playbooks/choose-takes.md): several attempts.
+  [hand-off from generation](playbooks/take-in-from-generation.md);
+  [choose takes](playbooks/choose-takes.md): several attempts.
 - [Build the rough cut](playbooks/build-the-rough-cut.md): read to cut;
   [fine cut and lock](playbooks/fine-cut-and-lock.md): to trim, lock.
-- [Cut to voice and music](playbooks/cut-to-voice-and-music.md): read for
-  a voice or a track.
+- [Cut to voice and music](playbooks/cut-to-voice-and-music.md): a voice
+  or a track.
 - [Words and captions](playbooks/words-and-captions.md): read for text;
   for "captions", "Arabic on screen", "subtitles", "SRT", "digits",
   "separators", "caption file" open
@@ -136,8 +137,8 @@ Playbooks:
 - [Cut for continuity](playbooks/cut-for-continuity.md): returning
   people, products, places.
 - [Hide or expose a fault](playbooks/hide-generated-faults.md): a shot
-  with a fault; [one source](playbooks/one-source-many-angles.md): few shots.
-- [Take in the passes](playbooks/take-in-the-passes.md): a pass arrives.
+  with a fault; [one source](playbooks/one-source-many-angles.md): few shots;
+  [take in the passes](playbooks/take-in-the-passes.md): a pass arrives.
 - [Change after lock](playbooks/change-after-lock.md): read on any
   request to change a signed rough cut, or for "how much for a new
   version", "go back to the first one", "regenerate the shot", "they
@@ -148,24 +149,23 @@ Playbooks:
   `edit_try`, `edit_render`; [creator style](playbooks/cut-creator-style.md).
 - [Hand over to a person](playbooks/hand-over-to-a-person.md): an edit
   app; [auto captions](playbooks/auto-captions.md): speech to timed words.
-- [Keep generated sources](playbooks/keep-generated-sources.md): read when
-  someone wants the generated clips deleted; for "storage", "GiB",
-  "budget halved" too.
+- [Keep generated sources](playbooks/keep-generated-sources.md): clips to
+  be deleted; "storage", "GiB", "budget halved".
 - [Captions by shape](playbooks/captions-by-shape.md): read when Arabic
   wraps badly, letters look broken, or a language overruns its window.
 - [Claims and small samples](playbooks/review-claims-and-samples.md): read
-  for "fully AI-generated", a limit from a few clips, "we put their artwork
-  over it", "real photo on the generated shot", "lettering", "logo over a
-  shot", "licence" (with [rights scope](checklists/rights-scope-check.md)).
-- [Close out and archive](playbooks/close-out-and-archive.md): read when
-  a film is signed and delivered; "hand-over", "archive", "which stems".
+  for "fully AI-generated", a limit from a few clips, "their artwork over
+  it", "real photo on the generated shot", "lettering", "logo over a shot",
+  "licence" (with [rights scope](checklists/rights-scope-check.md)).
+- [Close out and archive](playbooks/close-out-and-archive.md): a film is
+  signed and delivered; "hand-over", "archive", "which stems".
 - [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
   judge a cut by others, or brief one.
 - [Same-day event edit](playbooks/same-day-event-edit.md): a film in hours;
-  [AI-assisted post](playbooks/ai-assisted-post.md): an AI tool cut part.
-- [Cut a trailer](playbooks/cut-a-trailer.md): read for a trailer or teaser.
+  [AI-assisted post](playbooks/ai-assisted-post.md): an AI tool cut part;
+  [cut a trailer](playbooks/cut-a-trailer.md): a trailer or teaser.
 - [Cut an action sequence](playbooks/cut-an-action-sequence.md): a fight,
-  crash or chase; "cut on action", "dust", "far and near", "empty frame".
+  crash or chase; "cut on action", "dust", "empty frame".
 - [Clean frames, shot request](playbooks/clean-frames-and-shot-request.md):
   too few frames; [fix a live film](playbooks/fix-a-live-film.md): a fault.
 - [Sacred script in frame](playbooks/sacred-script-in-frame.md) (a verse or
@@ -195,8 +195,8 @@ Frameworks:
 - [Picture lock](frameworks/picture-lock.md): what a lock holds;
   [attention](frameworks/attention-in-the-emirates.md): judge an opening.
 - [Reframing](frameworks/reframing.md): crop, push or re-shape.
-- [Sound off](frameworks/sound-off.md): read to test a film muted; for a
-  "bumper", "6-second", "legal line", "price on screen" too; for a dub:
+- [Sound off](frameworks/sound-off.md): test a film muted; "bumper",
+  "6-second", "legal line", "price on screen"; a dub:
   [picture side](frameworks/picture-side-of-a-dub.md).
 - [Seats](frameworks/nle-seats-and-routes.md): Premiere, Resolve, Final Cut;
   [After Effects, CapCut](frameworks/after-effects-and-capcut-routes.md):

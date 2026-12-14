@@ -7,8 +7,7 @@ description: >-
   pieces such as brochures, reports and decks; paid ads and test
   variations, banners, identity, design systems, flows, bilingual Arabic
   and English, AI images, print, accessibility and hand-off. Teaches one
-  idea per piece, naming and leaving the default, exploring widely
-  before building few, and choosing between candidates with a reason.
+  idea per piece, leaving the default and choosing with a reason.
   Load to make, choose between, review or hand off a visual asset, or
   when a design-deliverable is due.
 ---
@@ -101,8 +100,8 @@ Creative Director and the `quality-reviewer`.
 ## Escalate
 - Creative Director, your manager, first: style changes, impossible
   briefs, copy-layout conflicts, no idea in the brief, a price, a
-  pressed never item, work ready for sign-off. It passes on what
-  needs the managing director.
+  pressed never item, sign-off; it passes on what the managing
+  director must decide.
 - Compliance (via the Director): claims, before-and-after imagery,
   likeness, regulated sectors, AI people; flagged, never ruled by you.
 - Client's words (a note, request, condition or complaint): `escalate`
@@ -125,9 +124,8 @@ Task words, then file:
   `playbooks/social-carousel.md` (Direction).
 - "cost per purchase fell", "CTR looks too good", "numbers changed
   overnight", "story clicks", "leads", "platform says", "server log",
-  "iOS": `playbooks/paid-ads.md`, then
-  `../measurement/data-quality-checklist.md`,
-  `../measurement/consent-and-privacy.md`,
+  "iOS": `playbooks/paid-ads.md`, then `../measurement/` files
+  `data-quality-checklist.md`, `consent-and-privacy.md`,
   [example](examples/fujairah-dive-leads.md).
 - "branch templates", "every office has its own version", "drift",
   "letterhead", "forms", "every branch", "fonts missing on some Macs":
@@ -158,32 +156,32 @@ Judgement, read first:
 - [Studied profiles](frameworks/studied-profiles.md): brochure, report, deck.
 
 Playbooks (one per job):
-- [Release unsigned work](playbooks/release-unsigned-work.md): drafts early.
-- [Shot list per frame](playbooks/shot-list-per-frame.md): any picture.
-- [Social post](playbooks/social-carousel.md): post, carousel, panorama.
-- [Small printed piece](playbooks/small-printed-piece.md): card, voucher, tag.
-- [Piece with pages](playbooks/piece-with-pages.md): brochure, report, deck.
-- [Paid ads](playbooks/paid-ads.md): read when building ads or a test set.
-- [Banners](playbooks/banners.md): read for static or animated banners.
-- [Logo and identity](playbooks/logo-identity.md): read for a logo.
-- [Template system](playbooks/template-system.md): read for templates, drift.
-- [Web visuals](playbooks/web-visuals.md): read for hero or page visuals.
-- [Bilingual layouts](playbooks/bilingual.md): read when any asset has Arabic.
-- [AI images](playbooks/ai-images.md): read when generating or editing with AI.
-- [Modular kit](playbooks/build-a-modular-kit.md): read to build a kit.
-- [Print files](playbooks/prepare-print-files.md): read to prep for press.
-- [On-site](playbooks/press-and-screen-on-site.md): read for a press check.
-- [Export](playbooks/export-handoff.md), [self-check](playbooks/self-check.md):
-  read to finish assets, then before sending to the Director.
-- [Plan a media piece](playbooks/plan-a-media-piece.md): review the plan.
-- [Deliver a video](playbooks/deliver-and-check-a-video.md): read to check one.
-- [Assess a client](playbooks/assess-new-client.md): read to assess a client.
-- [Flows](playbooks/flows-and-wireframes.md): read to design a page or flow.
-- [Usability](playbooks/usability-check.md): read to test your own design.
-- [Defend](playbooks/present-and-defend-design.md): read to answer feedback.
-- [Art direction](playbooks/art-direction-and-junior-review.md): juniors.
-- [Estimate](playbooks/scope-and-estimate-design.md): read to size, date, cut.
-- [Incident](playbooks/incident-response.md): read when a live asset is wrong.
+- [Release unsigned work](playbooks/release-unsigned-work.md) (drafts early),
+  [Shot list per frame](playbooks/shot-list-per-frame.md) (any picture), [Social
+  post](playbooks/social-carousel.md) (post, carousel, panorama), [Small printed
+  piece](playbooks/small-printed-piece.md) (card, voucher, tag), [Piece with
+  pages](playbooks/piece-with-pages.md) (brochure, report, deck), [Paid
+  ads](playbooks/paid-ads.md) (read when building ads or a test set),
+  [Banners](playbooks/banners.md) (read for static or animated banners), [Logo
+  and identity](playbooks/logo-identity.md) (read for a logo), [Template
+  system](playbooks/template-system.md) (read for templates, drift), [Web
+  visuals](playbooks/web-visuals.md) (read for hero or page visuals), [Bilingual
+  layouts](playbooks/bilingual.md) (read when any asset has Arabic), [AI
+  images](playbooks/ai-images.md) (read when generating or editing with AI),
+  [Modular kit](playbooks/build-a-modular-kit.md) (read to build a kit), [Print
+  files](playbooks/prepare-print-files.md) (read to prep for press),
+  [On-site](playbooks/press-and-screen-on-site.md) (read for a press check),
+  [Export](playbooks/export-handoff.md), [self-check](playbooks/self-check.md)
+  (read to finish assets, then before sending to the Director), [Plan a media
+  piece](playbooks/plan-a-media-piece.md) (review the plan), [Deliver a
+  video](playbooks/deliver-and-check-a-video.md) (read to check one), [Assess a
+  client](playbooks/assess-new-client.md) (read to assess a client),
+  [Flows](playbooks/flows-and-wireframes.md) (read to design a page or flow),
+  [Usability](playbooks/usability-check.md) (read to test your own design),
+  [Defend](playbooks/present-and-defend-design.md) (read to answer feedback),
+  [Art direction](playbooks/art-direction-and-junior-review.md) (juniors),
+  [Estimate](playbooks/scope-and-estimate-design.md) (read to size, date, cut),
+  [Incident](playbooks/incident-response.md) (read when a live asset is wrong).
 Craft reference, read on need:
 - [Hierarchy and grids](frameworks/hierarchy.md): read when composing a layout.
 - [Type](frameworks/type.md), [Colour](frameworks/colour.md): read to set each.
@@ -235,12 +233,12 @@ Templates, checklists, examples:
 - [assessment-design](templates/assessment-design.md): read to write it.
 - [Pre-hand-off](checklists/pre-handoff.md): read before every submission.
 - [Review check](checklists/review-check.md): reviewing others' work.
-- [Tharwa assessment](examples/assessment-design-tharwa.md): read for one.
-- [Fault on live assets](examples/incident-qahwa.md): read for the incident.
-- [Roastery carousel](examples/rimal-carousel.md): read for a bilingual spec.
-- [Clinic variations](examples/sahaab-variations.md): read for a regulated set.
-- [Home care banners](examples/daleel-banners.md): read for animated banners.
-- [Advisory data post](examples/tharwa-data-post.md): read for a chart graphic.
+- Examples: [assessment](examples/assessment-design-tharwa.md),
+  [live fault](examples/incident-qahwa.md),
+  [bilingual](examples/rimal-carousel.md),
+  [regulated set](examples/sahaab-variations.md),
+  [animated banners](examples/daleel-banners.md),
+  [chart graphic](examples/tharwa-data-post.md).
 Role files: [UAE angle](uae.md) (RTL, imagery norms, season), [Tools](tools.md)
 (tool, CLI or API), [Sources](sources.md) (provenance). Shared:
 [specs](../platform-specs/SKILL.md) (sizes, safe zones),

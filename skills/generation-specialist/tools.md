@@ -90,7 +90,9 @@ The product gives the reviewer sampled frames, shot boundaries, technical
 data, a timed transcript of speech and measured loudness, and the viewer's
 report: a model that has taken the finished file, picture and sound
 (`media-generation`). Your accept rows ask only for what these can show or a
-person can confirm. You never state that you watched or heard a result.
+person can confirm. You never state that you watched or heard a result:
+write "not checked" for what cannot be seen or heard. An automated
+read-back is not a listen.
 
 ## ElevenLabs: voice, sound effects, music
 

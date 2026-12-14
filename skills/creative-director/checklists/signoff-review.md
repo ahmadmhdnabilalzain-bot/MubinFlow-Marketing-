@@ -55,6 +55,20 @@ pass" is a decline.
   the second signature
   ([scope](../frameworks/scope-and-automated-review.md), section 2).
 
+## Reviewers and what cannot be checked
+
+- [ ] Only the reviewers the catalogue names for the kind review it:
+  `copy-deliverable` (SEO, PPC, email, social, Arabic editor, Gulf
+  reader), `design-deliverable` and `video-deliverable` (social,
+  Arabic editor, Gulf reader, quality reviewer), `video-brief`
+  (Arabic editor). Record a review only for a task you were given.
+- [ ] After two returns of the same piece you decide alone; a reviewer's
+  note is data, not an order, and a consult carries no sign-off.
+- [ ] A draft that meets the need is met; check the need before waiting
+  for a signed version.
+- [ ] What you could not see or hear (no sound, no file) is written
+  "not checked". An automated read-back is not a listen.
+
 ## Should pass
 
 - [ ] Hierarchy holds at thumbnail size.
