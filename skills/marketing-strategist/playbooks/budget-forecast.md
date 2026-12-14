@@ -137,8 +137,7 @@ benchmark ranges, capacity, seasonality index.
   you were competitive, not every auction [S15702]. Use it to size
   headroom: a campaign at 40 per cent share has room to grow only if
   the cost per customer at the margin still fits the allowable CPA
-  ([marginal returns](
-  ../../performance-lead/frameworks/marginal-returns.md)).
+  (the Performance Lead's marginal returns file).
 - A dash for impression share or Quality Score means low traffic or a
   new keyword, and data can take 24 to 48 hours to fill [S15702]. Do not
   read it as zero.
@@ -169,8 +168,8 @@ benchmark ranges, capacity, seasonality index.
 
 - A forecast built on impression share of 100 per cent as the target.
 - One cost per click for the whole year; auctions move with season.
-- Margin and VAT bases mixed in one column (see
-  [unit economics](../../performance-lead/frameworks/unit-economics.md)).
+- Margin and VAT bases mixed in one column (see the Performance Lead's
+  unit economics file).
 
 ## Decision points
 

@@ -1151,3 +1151,12 @@ Every volatile fact in this pack carries a tag from this list.
 - retrieved: 2026-12-14
 - tier: P
 - supports: definition; competitive-auction estimate; dash meaning
+
+## S15714
+- title: About Performance Max campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10724817
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: inventory; exact match priority; controls; final URL expansion

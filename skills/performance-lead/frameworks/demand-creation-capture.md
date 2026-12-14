@@ -1,5 +1,7 @@
 # Demand creation and demand capture
 
+Verified: 2026-12-14 (Performance Max help read that day [S15714]).
+
 Use this when setting channel roles, judging a channel's report, or
 deciding whether to cut brand or retargeting spend.
 
@@ -76,6 +78,53 @@ AED 2,000 for one extra request is far above the AED 260 ceiling.
 Decision: cut brand to a AED 600 cap, keep it on the two doctor names
 where a competitor also bids, and move AED 1,400 to treatment-intent
 search. Record the test in the change log.
+
+## Performance Max: capture and creation in one budget, read today
+
+- It serves across Search, YouTube, Display, Discover, Gmail and Maps from
+  one campaign [S15714]. So one report line mixes capture (search, brand
+  queries) with creation (video, display); never assign it a single role
+  without splitting the channel report.
+- Priority: an exact match keyword in a Search campaign is served ahead of
+  Performance Max when the query matches it; search themes rank with
+  phrase and broad keywords [S15714]. Keep the brand campaign on exact
+  match, or the brand traffic moves into the cheaper-looking campaign.
+- Controls named by Google: brand exclusions, negative keywords, search
+  themes, keywordless targeting, final URL expansion, text customisation,
+  auto-generated video, placement exclusions [S15714]. Final URL
+  expansion lets Google replace your landing page and write dynamic
+  headlines; the advertiser stays responsible for accuracy and
+  compliance [S15714]. For a regulated or claims-heavy client, leave it
+  off and approve every generated text [judgment].
+- Channel prioritisation sets tiers across inventory; Google surfaces are
+  grouped as "Google channels", with Search partners and the Display
+  network set apart with optional daily budgets [S15714].
+- Audience signals guide learning; they do not restrict who sees the ad
+  [S15714].
+- Reporting: asset-level metrics, asset group, channel performance and
+  placement reports exist [S15714]; read channel performance before any
+  verdict on role.
+- The budget panel offers Low, Medium and High suggestions to prevent low
+  starts [S15714]; treat the Low figure as a floor, not a target.
+
+## Choosing
+
+- Early brand, no search demand: creation first (short video, creators);
+  Performance Max only after at least 30 conversions a month and with
+  brand exclusions on [judgment].
+- Mature brand with strong search: brand search on exact match, non-brand
+  search, then Performance Max with brand exclusions to find new buyers.
+  Near alternative: shopping-only for a feed-led shop.
+- Lead-gen service with tiny volume: Search and Maps only. Does not fit:
+  Performance Max, which needs conversion volume to learn.
+- Client wants to cut brand ads: run the holdout above first.
+
+## More traps
+
+- Reading Performance Max return as prospecting return when brand search
+  inside it is a large share.
+- Final URL expansion sending traffic to an unfinished page.
+- Judging creation channels on last-click return in the same week.
 
 ## When the standard move is wrong
 
