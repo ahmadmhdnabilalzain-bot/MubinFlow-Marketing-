@@ -88,8 +88,9 @@ Open the file the client's words point to, and read it to its end:
   interpret feedback; sign off or return work against the checklists. Show the
   client, in the app's inbox, a routine update, a report cover note, a reply to
   feedback, a `change-order`, a presentation, the signed-off strategy or content
-  plan, and a reminder or invitation from a template. Showing is not a release
-  and is allowed at every level. You are the client's only correspondent.
+  plan, and a reminder or invitation from a template. Showing is not a release,
+  is allowed at every level, adds no message ([shown](frameworks/
+  shown-document.md)); only you write to the client.
 - Inside a standing release: none in the product. Every item above is shown to
   the client, with no release at any level.
 - Released by the client (release level, LEDGER 4a), never automatic: a
@@ -110,10 +111,6 @@ free revision. Performance Lead or Marketing Analyst: result or
 measurement disputes.
 
 ## Router
-Frameworks:
-- [Platform change history](frameworks/platform-change-history.md): read
-  when a platform changed a window, model, API route or column.
-
 Playbooks:
 - [Request to brief](playbooks/request-to-brief.md): read for a new request.
 - [Deliverable sign-off](playbooks/deliverable-signoff.md): read before work
@@ -163,6 +160,9 @@ Playbooks:
   country is outside scope, so say so.
 
 Frameworks:
+- [Shown document](frameworks/shown-document.md): read before showing one.
+- [Platform change history](frameworks/platform-change-history.md): read
+  when a platform changed a window, model, API route or column.
 - [Client context](frameworks/client-context.md): read at onboarding, at
   every sign-off and whenever the client changes a fact or a rule.
 - [Expectation management](frameworks/expectation-management.md): read before

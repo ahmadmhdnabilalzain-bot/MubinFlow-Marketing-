@@ -12,3 +12,7 @@ node --test skills/*/scripts/*.test.mjs 2>&1 |
   grep -E "^# (pass|fail)|^not ok"
 npm run -s gen:check | tail -1
 python3 tools/check-sources.py
+# CI "quick" job runs the same typecheck (check.yml: npm run typecheck).
+echo "typecheck (packages, as CI)"
+npm run typecheck 2>&1 | tail -15
+[ "${PIPESTATUS[0]}" -eq 0 ] || exit 1

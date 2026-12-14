@@ -18,10 +18,12 @@ anything.
 - Piece 4, a team-anniversary post: no property, no price, no unit.
   Not held; it follows the normal review.
 
-## The ask (once, through the account manager)
+## The ask (once, in the onboarding flow)
 
-Method: one message, in the client's words, no invented document
-names. If the client uses another term, record theirs.
+Method: you send it, as one message, in the client's words, with no
+invented document names; it waits on no one. The three pieces stay in
+the goal and the plan, marked held until the permit is on them. If the
+client uses another term, record theirs.
 
 "To publish the three property pieces we need: your trade licence;
 your RERA registration numbers (company ORN and each broker's BRN);
