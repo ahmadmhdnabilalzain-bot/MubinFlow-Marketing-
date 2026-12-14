@@ -417,3 +417,24 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - tier: P
 - supports: Ads manager with GCC region choice; audio ads, adaptive video,
   display, playlist sponsorship on 500M+ monthly streams, Studios
+
+## S19908
+- title: Khaleej Times Media Kit 2026
+- publisher: Khaleej Times
+- url: https://fea.assettype.com/khaleejtimes/files/Khaleej-Times-Media-Kit-2026.pdf
+- published: 2026-04-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: 80K+ printed copies; 3.2 readers per issue; 100K+ e-paper
+  subscribers; 11M+ unique web users, 130M+ page views, 85 per cent in
+  the UAE; household income split cites NRS 2024 (publisher figures)
+
+## S19909
+- title: Why Gulf News will stop printing on weekends
+- publisher: Gulf News (editorial)
+- url: https://gulfnews.com/opinion/editorials/why-gulf-news-will-stop-printing-on-weekends-1.1685634754142
+- published: 2023-06-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gulf News stopped printing on Saturdays and Sundays from 3 June
+  2023; Khaleej Times made the same move (trade press, Dubai News Week)
