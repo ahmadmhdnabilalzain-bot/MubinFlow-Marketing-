@@ -3,6 +3,7 @@ import { Box3, SRGBColorSpace, TextureLoader, Vector3 } from 'three';
 import { GLTFLoader } from '@add/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from '@add/libs/meshopt_decoder.module.js';
 import { DRACOLoader } from '@add/loaders/DRACOLoader.js';
+import { KTX2Loader } from '@add/loaders/KTX2Loader.js';
 
 export const HEIGHT = { bottle: 2.0, lantern: 1.9, phone: 2.2 };
 
@@ -11,6 +12,8 @@ export function makeLoader(renderer) {
   loader.setMeshoptDecoder(MeshoptDecoder);
   const draco = new DRACOLoader().setDecoderPath('/draco/');
   loader.setDRACOLoader(draco);
+  const ktx2 = new KTX2Loader().setTranscoderPath('/basis/');
+  loader.setKTX2Loader(ktx2.detectSupport(renderer));
   return loader;
 }
 
@@ -18,7 +21,8 @@ export async function loadProduct(loader, name, file, renderer) {
   const gltf = await loader.loadAsync(`/models/${name}.${file}.glb`);
   const model = gltf.scene;
   const size = new Box3().setFromObject(model).getSize(new Vector3());
-  model.scale.setScalar(HEIGHT[name] / size.y);
+  model.userData.base = HEIGHT[name] / size.y;
+  model.scale.setScalar(model.userData.base);
   model.updateMatrixWorld(true);
   const b = new Box3().setFromObject(model);
   model.position.set(-(b.max.x + b.min.x) / 2, -b.min.y,
@@ -56,7 +60,7 @@ export async function applyBake(model, name, { ao = 1, light = 0.6 } = {}) {
 // Per-material tuning applied after load: the glTF values are physical,
 // the web tone map needs the glow and the screen glare pulled back.
 export const TUNE = {
-  LanternShade: { emissiveIntensity: 0.45 },
+  LanternShade: { emissiveIntensity: 0.9 },
   PhoneScreen: { envMapIntensity: 0.25 },
   PhoneFront: { envMapIntensity: 0.5 },
 };

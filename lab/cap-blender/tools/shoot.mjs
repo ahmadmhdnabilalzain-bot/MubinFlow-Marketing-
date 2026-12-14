@@ -13,6 +13,9 @@ const SIZES = [
   { w: 1440, h: 900, dpr: 1, tier: 'high', mobile: false },
   { w: 375, h: 812, dpr: 2, tier: 'low', mobile: true },
   { w: 1440, h: 900, dpr: 1, tier: 'poster', mobile: false, tag: 'poster' },
+  // reduced motion, tier not forced: must fall back to the poster
+  { w: 375, h: 812, dpr: 2, tier: '', mobile: true, tag: 'reduced',
+    reduce: true },
 ];
 const only = process.argv.slice(2);
 const browser = await chromium.launch({ args: [
@@ -24,12 +27,14 @@ for (const [page, extra] of JOBS) {
   for (const s of SIZES) {
     const ctx = await browser.newContext({
       viewport: { width: s.w, height: s.h }, deviceScaleFactor: s.dpr,
-      isMobile: s.mobile, hasTouch: s.mobile });
+      isMobile: s.mobile, hasTouch: s.mobile,
+      reducedMotion: s.reduce ? 'reduce' : 'no-preference' });
     const pg = await ctx.newPage();
     pg.on('pageerror', (e) => console.log(page, 'ERR', e.message));
     pg.on('console', (m) => m.type() === 'error'
       && console.log(page, 'console', m.text().slice(0, 160)));
-    const url = `${BASE}/${page}.html?tier=${s.tier}&still=1&${extra}`;
+    const t = s.tier ? `tier=${s.tier}&` : '';
+    const url = `${BASE}/${page}.html?${t}still=1&${extra}`;
     await pg.goto(url);
     await pg.waitForFunction('window.__ready === true', null,
       { timeout: +(process.env.WAIT || 90000) })

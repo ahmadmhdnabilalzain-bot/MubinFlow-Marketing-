@@ -48,13 +48,14 @@ def _planar_uv(obj, w, h):
 
 
 def titanium():
-    return c.material("TitaniumFrame", (0.36, 0.37, 0.40, 1), rough=0.30,
+    return c.material("TitaniumFrame", (0.20, 0.21, 0.23, 1), rough=0.34,
                       metal=1.0)
 
 
 def build_screen():
-    mat = c.material("ScreenEmissive", (0, 0, 0, 1), rough=0.08,
-                     Emission_Strength=1.0)
+    # anti-reflective coating: a weak specular keeps the screen readable
+    mat = c.material("ScreenEmissive", (0, 0, 0, 1), rough=0.12,
+                     Specular_IOR_Level=0.05, Emission_Strength=1.0)
     tex = c.image_node(mat, os.path.join(c.TEX, "screen.png"),
                        "Emission Color")
     tex.interpolation = "Linear"
@@ -70,7 +71,8 @@ def build_body():
 
 
 def build_glass():
-    front = c.material("BezelGlass", (0.01, 0.01, 0.012, 1), rough=0.06)
+    front = c.material("BezelGlass", (0.01, 0.01, 0.012, 1), rough=0.1,
+                       Specular_IOR_Level=0.3)
     back = c.material("BackGlass", (0.16, 0.20, 0.30, 1), rough=0.55)
     f = slab("PhoneFront", W - 0.0012, L - 0.0012, 0.0097, 0.0001,
              T / 2 - 0.00002, front)

@@ -33,4 +33,9 @@ for (const n of names) {
   rows.push(row);
   console.log(JSON.stringify(row));
 }
-fs.writeFileSync('public/sizes.json', JSON.stringify(rows, null, 1));
+// merge: a run for one product keeps the other rows (and ktx2 sizes)
+const file = 'public/sizes.json';
+const old = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file)) : [];
+const merged = [...old.filter((o) => !rows.some((r) => r.name === o.name)),
+  ...rows].sort((a, b) => a.name.localeCompare(b.name));
+fs.writeFileSync(file, JSON.stringify(merged, null, 1));

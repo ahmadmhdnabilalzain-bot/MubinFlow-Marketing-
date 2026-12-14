@@ -1,12 +1,13 @@
 // The three products in one studio. Poster tier gets the Cycles still.
-import { Group } from 'three';
+import { Box3, Group } from 'three';
 import { studio } from '../lib/scene-kit.js';
 import { run, note } from '../lib/run.js';
-import { makeLoader, loadProduct, applyBake, tune }
+import { makeLoader, loadProduct, applyBake, tune, frame }
   from '../lib/viewer.js';
 
 const s = await studio({ bg: '#e9edf4' });
-const { renderer, scene, camera, shadows, tier } = s;
+const { renderer, scene, camera, shadows, tier, floor } = s;
+floor.visible = false; // contact shadows alone read cleaner here
 if (tier.name === 'poster') {
   const img = document.getElementById('poster');
   img.src = '/posters/gallery.jpg';
@@ -29,23 +30,17 @@ async function start() {
   }
   scene.add(rig);
   const layout = () => {
-    const wide = innerWidth / innerHeight > 1.05;
+    const portrait = innerWidth / innerHeight < 0.9;
     const p = parts;
-    if (wide) {
-      p.bottle.position.x = -2.9; p.lantern.position.x = 0;
-      p.phone.position.x = 2.9;
-      p.bottle.position.z = p.phone.position.z = 0.2;
-      p.lantern.position.z = -0.2;
-    } else { // phone: a tight triangle under the copy block
-      p.bottle.position.x = -1.5; p.phone.position.x = 1.5;
-      p.lantern.position.x = 0;
-      p.bottle.position.z = p.phone.position.z = 0.9;
-      p.lantern.position.z = -0.9;
+    p.bottle.position.set(portrait ? -1.05 : -2.7, 0, portrait ? 1.1 : 0.2);
+    p.phone.position.set(portrait ? 1.05 : 2.7, 0, portrait ? 1.1 : 0.2);
+    p.lantern.position.set(0, 0, portrait ? -0.9 : -0.2);
+    for (const m of [p.bottle, p.phone]) {
+      m.scale.setScalar(m.userData.base * (portrait ? 0.82 : 1));
     }
-    const aspect = innerWidth / innerHeight;
-    const dist = wide ? 12.5 : Math.max(11, 9.2 / aspect);
-    camera.position.set(0, wide ? 2.2 : 3.4, dist);
-    camera.lookAt(0, wide ? 1.0 : 0.2, 0);
+    rig.updateMatrixWorld(true);
+    frame(camera, new Box3().setFromObject(rig), {
+      pad: portrait ? 1.3 : 1.15, lift: portrait ? 0.2 : 0.14 });
   };
   layout();
   addEventListener('resize', layout);

@@ -7,6 +7,9 @@
     --bg: #101218; --ink: #eef1f7; --mute: #9aa1b2;
   }
 }
+:root[data-theme="dark"] {
+  --bg: #0b0d12; --ink: #eef1f7; --mute: #9aa1b2;
+}
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--bg); color: var(--ink); }
 body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }

@@ -14,3 +14,9 @@ Third party (CC0 1.0):
   Retrieved 2026-12-14 (copied from lab/craft-3d/public/hdr).
 - public/draco/*: Draco decoder files from three.js r187 examples
   (MIT / Apache-2.0 notices apply to the decoder source).
+
+Build tools (not shipped, not committed as code of ours):
+- bpy 5.3.1 (Blender as a Python module), GPL-3.0. Used only to build
+  assets; its output (.blend, .glb, renders) is ours.
+- @gltf-transform/*, ktx2-encoder (MIT), meshoptimizer (MIT), sharp
+  (Apache-2.0), three 0.187.0 (MIT), vite (MIT).

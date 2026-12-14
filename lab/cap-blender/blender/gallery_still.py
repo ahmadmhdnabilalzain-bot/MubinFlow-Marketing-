@@ -13,7 +13,8 @@ import bpy
 import common as c
 import stills
 
-X = {"bottle": -0.20, "lantern": 0.0, "phone": 0.20}
+X = {"bottle": -0.17, "lantern": 0.0, "phone": 0.17}
+Y = {"bottle": -0.05, "lantern": 0.06, "phone": -0.05}
 ROT = {"bottle": 0, "lantern": -20, "phone": 25}
 
 
@@ -32,7 +33,15 @@ def place(name, objs):
     for o in roots:
         o.location.x += X[name]
         o.rotation_euler[2] += stills.math.radians(ROT[name])
-        o.location.y += 0.03 if name != "lantern" else -0.07
+        o.location.y += Y[name]
+
+
+def dim_glow():
+    """Daylight set: the lantern glow would blow out beside the others."""
+    for m in bpy.data.materials:
+        if m.name.startswith("LinenShade"):
+            m.node_tree.nodes["Principled BSDF"].inputs[
+                "Emission Strength"].default_value = 0.3
 
 
 def main():
@@ -45,7 +54,8 @@ def main():
     c.reset()
     for name in X:
         place(name, append(name))
-    stills.VIEW["gallery"] = (0.3, 0.92, 7, 0)
+    dim_glow()
+    stills.VIEW["gallery"] = (0.3, 0.78, 7, 0)
     stills.MOOD["gallery"] = stills.MOOD["bottle"]
     stills.world("gallery")
     stills.floor("gallery")
@@ -54,6 +64,7 @@ def main():
     stills.setup(a.size, a.samples, a.aspect)
     sc = bpy.context.scene
     sc.camera.data.lens = 70
+    sc.view_settings.exposure = -0.6  # the lantern glow blows out else
     out = a.out or os.path.join(c.LAB, "shots", "gallery-cycles.jpg")
     sc.render.filepath = out
     t0 = time.time()

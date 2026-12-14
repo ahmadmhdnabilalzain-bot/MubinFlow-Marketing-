@@ -1,18 +1,23 @@
 // Raw vs baked: same product, same camera, split by a draggable line.
-import { Scene, Color } from 'three';
+import { Box3, Color, Scene } from 'three';
 import { makeStage, loadEnvironment, addLights } from '../lib/stage.js';
 import { ContactShadows } from '../lib/contact-shadows.js';
 import { detectTier } from '../lib/tier.js';
 import { run, note } from '../lib/run.js';
 import { makeLoader, loadProduct, applyBake, tune, frame }
   from '../lib/viewer.js';
-import { Box3 } from 'three';
 
 const q = new URLSearchParams(location.search);
 const name = q.get('p') || 'lantern';
 const tier = detectTier();
+// The lantern is an evening scene: dark backdrop, low environment light.
+const MOOD = { lantern: { bg: '#0b0d12', env: 0.3, dark: true } };
+const mood = MOOD[name] || { bg: '#e9edf4', env: 0.9 };
+if (mood.dark) document.documentElement.dataset.theme = 'dark';
+
 const SIZES = await (await fetch('/sizes.json')).json();
 const info = SIZES.find((s) => s.name === name);
+const fmt = q.get('fmt') || 'meshopt'; // meshopt | draco | ktx2
 const kb = (n) => `${Math.round(n / 1024)} KB`;
 
 if (tier.name === 'poster') {
@@ -26,10 +31,13 @@ if (tier.name === 'poster') {
 
 async function sceneFor(stage, file, bake) {
   const scene = new Scene();
-  scene.background = new Color('#e9edf4');
+  scene.background = new Color(mood.bg);
   scene.environment = stage.scene.environment;
-  scene.environmentIntensity = stage.scene.environmentIntensity;
-  addLights(scene, tier);
+  scene.environmentIntensity = mood.env;
+  const lamps = addLights(scene, tier);
+  if (mood.dark) {
+    for (const l of Object.values(lamps)) l.intensity *= 0.25;
+  }
   const model = await loadProduct(stage.loader, name, file, stage.renderer);
   tune(model);
   if (bake) await applyBake(model, name, bake);
@@ -46,12 +54,12 @@ async function start() {
   stage.loader = makeLoader(stage.renderer);
   const light = +(q.get('light') || 0.6);
   const left = await sceneFor(stage, 'raw', null);
-  const right = await sceneFor(stage, 'meshopt', { ao: 1, light });
+  const right = await sceneFor(stage, fmt, { ao: 1, light });
   const { renderer, camera } = stage;
   const refit = () => {
     const portrait = innerWidth / innerHeight < 0.8;
     frame(camera, new Box3().setFromObject(right.model), {
-      pad: portrait ? 1.35 : 1.7, lift: portrait ? -0.16 : 0 });
+      pad: portrait ? 1.9 : 1.25, lift: portrait ? 0.2 : 0.02 });
   };
   refit();
   addEventListener('resize', refit);
@@ -68,7 +76,7 @@ async function start() {
   document.getElementById('lab-l').textContent =
     `Raw ${kb(info.raw)}`;
   document.getElementById('lab-r').textContent =
-    `Baked + meshopt ${kb(info.meshopt + info.light.webp)}`;
+    `Baked + ${fmt} ${kb(info[fmt] + info.light.webp)}`;
   run(renderer, (t) => {
     const yaw = Number(q.get('yaw') ?? -0.5) + Math.sin(t * 0.4) * 0.25 *
       (tier.reduce ? 0 : 1);

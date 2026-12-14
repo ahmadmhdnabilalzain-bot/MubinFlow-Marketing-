@@ -28,7 +28,7 @@ def build_shade():
     mat = c.material("LinenShade", (0.5, 0.3, 0.12, 1), rough=0.9,
                      Sheen_Weight=0.6,
                      Sheen_Roughness=0.4,
-                     Emission_Strength=2.4)
+                     Emission_Strength=1.1)
     cc = os.path.join(c.TEX, "weave_c.png")
     c.image_node(mat, cc, "Base Color")
     c.image_node(mat, cc, "Emission Color")

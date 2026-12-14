@@ -77,10 +77,28 @@ def save(img, path, gray=False):
     img.save()
 
 
-def new_image(name, size, color):
-    return bpy.data.images.new(name, size, size, alpha=False,
-                               float_buffer=False, is_data=True) \
-        if color is None else bpy.data.images.new(name, size, size)
+def studio():
+    """Bake under the neutral studio, whatever the poster mood is."""
+    stills.world("bottle")
+    stills.floor("bottle")
+    stills.lights("bottle")
+
+
+def select_only(objs):
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+
+
+def bake_pass(objs, name, kind, tag, size, samples, **kw):
+    img = bpy.data.images.new(tag, size, size)
+    metals = matte(objs) if kind == "DIFFUSE" else None
+    bake_target(objs, img)
+    run_bake(kind, img, samples, **kw)
+    save(img, os.path.join(c.OUT, f"{name}.{tag}.png"))
+    if metals:
+        matte(objs, restore=metals)
 
 
 def main():
@@ -89,36 +107,21 @@ def main():
     ap.add_argument("--size", type=int, default=1024)
     ap.add_argument("--samples", type=int, default=96)
     a = ap.parse_args()
-    bpy.ops.wm.open_mainfile(filepath=os.path.join(c.HERE, "sources",
-                                                   f"{a.name}.blend"))
+    src = os.path.join(c.HERE, "sources")
+    bpy.ops.wm.open_mainfile(filepath=os.path.join(src, f"{a.name}.blend"))
     objs = targets()
     unwrap_atlas(objs)
-    # bake under the neutral studio, whatever the poster mood is
-    stills.world("bottle")
-    stills.floor("bottle")
-    stills.lights("bottle")
+    studio()
     stills.setup(a.size, a.samples)
-    bpy.context.scene.cycles.device = "CPU"
-    bpy.ops.object.select_all(action="DESELECT")
-    for o in objs:
-        o.select_set(True)
-    bpy.context.view_layer.objects.active = objs[0]
-    out = c.OUT
+    select_only(objs)
     t0 = time.time()
-    for kind, tag, kw in (("AO", "ao", {}),
-                          ("DIFFUSE", "light",
-                           {"pass_filter": {"DIRECT", "INDIRECT"}})):
-        img = bpy.data.images.new(tag, a.size, a.size)
-        metals = matte(objs) if kind == "DIFFUSE" else None
-        bake_target(objs, img)
-        run_bake(kind, img, a.samples, **kw)
-        save(img, os.path.join(out, f"{a.name}.{tag}.png"))
-        if metals:
-            matte(objs, restore=metals)
+    bake_pass(objs, a.name, "AO", "ao", a.size, a.samples)
+    bake_pass(objs, a.name, "DIFFUSE", "light", a.size, a.samples,
+              pass_filter={"DIRECT", "INDIRECT"})
     print(f"[bake] {a.name}: {len(objs)} parts, {a.size}px, "
           f"{round(time.time() - t0, 1)}s")
     bpy.ops.wm.save_as_mainfile(filepath=os.path.join(
-        c.HERE, "sources", f"{a.name}.baked.blend"))
+        src, f"{a.name}.baked.blend"))
 
 
 if __name__ == "__main__":

@@ -13,3 +13,14 @@
   border: 1px solid var(--mute); border-radius: 999px; }
 .side.left { left: var(--gutter); }
 .side.right { right: var(--gutter); }
+
+/* Portrait: the poster fills the lower part, fading into the page, so the
+   copy above never sits on the object. Wide stills fit whole instead. */
+@media (max-aspect-ratio: 4/5) {
+  .poster { top: auto; height: 68%; bottom: 0;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%);
+    mask-image: linear-gradient(to bottom, transparent, #000 28%); }
+  .poster.wide { height: auto; bottom: 10%; object-fit: contain;
+    -webkit-mask-image: radial-gradient(ellipse, #000 55%, transparent 75%);
+    mask-image: radial-gradient(ellipse, #000 55%, transparent 75%); }
+}

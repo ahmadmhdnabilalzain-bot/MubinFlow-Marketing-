@@ -7036,3 +7036,42 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39340
+- title: Observed live: apple.com/siri hero device images
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/siri/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases and 65 img tags (41 jpg, 6 png, 1 mp4); the
+  hero phone is separate pre-rendered layers (hardware png 10 KB,
+  screen jpg 34 KB, card jpgs 20 to 39 KB each, "large" variants)
+## S39341
+- title: Observed live: press.stripe.com 3D book assets
+- publisher: Stripe Press (observed, not copied)
+- url: https://press.stripe.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: One canvas; a lit book from /3d/book.glb with a Draco
+  decoder, and KTX2 textures (bump_paper.ktx2 378,690 bytes,
+  glitter.ktx2 3,613 bytes, 695-byte placeholders for unused slots)
+## S39342
+- title: bpy (Blender as a Python module) 5.3.1 on PyPI
+- publisher: Blender Foundation, PyPI
+- url: https://pypi.org/project/bpy/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Version 5.3.1, licence GPL-3.0; pip install runs Blender
+  headless (build, Cycles bake and render, glTF export)
+## S39343
+- title: glTF-Transform CLI optimize options (4.3.0)
+- publisher: Don McCurdy, glTF-Transform
+- url: https://gltf-transform.dev/cli
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: optimize flags read from the installed CLI help:
+  --compress meshopt or draco, --texture-compress ktx2, webp, avif,
+  --texture-size; ktx2 needs the toktx binary
