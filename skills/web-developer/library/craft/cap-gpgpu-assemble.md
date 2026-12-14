@@ -93,7 +93,8 @@ Phone: `<picture>` serves a portrait screen (1170 x 2532) and the code
 reads `img.currentSrc`, so targets match what is shown; 16,384 points,
 half-float state; hint paragraph hidden under 700 px to clear the
 screen. Reduced motion and no-GL: no canvas at all; `data-poster`
-shows the real image at once in normal flow. Nothing is lost: the image is the content.
+shows the real image at once in normal flow. Nothing is lost: the
+image is the content.
 
 ## Pitfalls hit
 

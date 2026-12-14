@@ -142,8 +142,8 @@ phone: frame times are unmeasured.
 - `prefers-reduced-motion`: sim noise 0, chip clicks snap (mix = 1),
   150 settle steps, one render, no loop. Still a designed frame.
 - No GL or software GL: a `<picture>` poster (canvas only, 118 KB
-  desktop, 59 KB phone) stays visible; chips hidden. The poster is the LCP element and the
-  canvas fades in over it (0.8 s).
+  desktop, 59 KB phone) stays visible; chips hidden. The poster is the
+  LCP element and the canvas fades in over it (0.8 s).
 
 ## Pitfalls hit
 
