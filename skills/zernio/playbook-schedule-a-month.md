@@ -1,6 +1,6 @@
 # Playbook: from brief to hand-in, scheduling a client's month
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -75,7 +75,26 @@ analytics; the workspace's account count (for cost).
 - The client's file fails the check: send back with reason and date;
   never post an unchecked file.
 - A comment, message or boost request: not this service; comments go
-  to the client unless it said yes (4gj); boosts belong to campaigns.
+  to the client unless it said yes (4gj), and then only through the
+  comments route within the client's confirmed details
+  ([comments](comments-api.md)); boosts belong to campaigns.
+
+## Choosing
+
+- Queue or explicit times: explicit `scheduledFor` for dated, approved
+  pieces (the usual month); a queue only for evergreen pieces with no
+  date or price in the copy ([scheduling](scheduling-and-queues.md)).
+- One caption or a caption per platform: per platform when a limit
+  differs or a link must move ([captions](captions-and-first-comment.md)).
+- Draft the whole month or the first post: the first post per
+  platform as a draft; the rest created once the client has seen it.
+- Webhook or poll for the log: webhooks per target, with the daily
+  reconciliation ([webhooks](webhooks.md)).
+- Add analytics scope now or later: only on the client's yes, and by
+  a new connect; best hours need 20 posts anyway
+  ([analytics](analytics.md)).
+- Not suited: a client who wants replies, boosts or stickers handled;
+  those are other services or the app.
 
 ## Safe-stop
 
