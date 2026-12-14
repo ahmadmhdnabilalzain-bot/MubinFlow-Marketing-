@@ -43,7 +43,7 @@ Hypotheses to test, not facts:
 
 Starting point: portraits 1 to 4 as the first interview guide.
 When to depart: a B2B brief: use the buying committee, not a
-generation. Trap: copying a US or UK "Gen Z" deck; slang, humour and
+generation. Trap: copying a foreign "Gen Z" deck; slang, humour and
 the family role differ [judgment].
 
 ## Reading youth culture without chasing it

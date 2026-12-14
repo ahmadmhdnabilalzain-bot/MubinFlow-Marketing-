@@ -29,7 +29,7 @@ UAE one; the UAE rows are often a small sample [judgment].
 
 - The UAE ranks first of 147 economies measured for generative AI
   use: 73.3% of the working-age population in June 2026 (70.1% in
-  Q1; world 18.8%) [S6607]. Read: AI is normal; "we use AI" is no
+  Q1) [S6607]. Read: AI is normal; "we use AI" is no
   longer news; trust, quality and Arabic quality are the angles.
 - Method note: the figure is a usage estimate from telemetry and
   surveys; the vendor publishes it, so cite it as "per Microsoft's
@@ -47,8 +47,8 @@ UAE one; the UAE rows are often a small sample [judgment].
   through Instagram, 57% through TikTok and 41% through YouTube
   [S6606]. Read: shoppers use several networks; choose by the
   client's category and by where its own buyers already click.
-- Gen Z leans to TikTok and Instagram in that survey's global
-  reading [S6606]; do not assume it for the UAE without client data.
+- Do not assume which network a given age group prefers; read it
+  from the client's own buyers [judgment].
 - Discovery is the job of social; checkout may sit on a store, a
   marketplace or WhatsApp. Map the path before choosing a format.
 - Live shopping and creator sales: test small, with a tracked code.

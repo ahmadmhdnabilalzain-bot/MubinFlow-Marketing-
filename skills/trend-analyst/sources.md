@@ -293,7 +293,7 @@ author. A tag in the pack points to a block here.
 - retrieved: 2026-12-13
 - tier: P
 - supports: UAE first of 147 economies: 73.3% of the working-age population
-  used generative AI in June 2026, up from 70.1% in Q1; world 18.8% (excerpt
+  used generative AI in June 2026, up from 70.1% in Q1 (excerpt
   read)
 
 ## S6608
