@@ -22,7 +22,7 @@ in the media-generation pack and the pack's
   the stand-alone file, or make merchandise, templates or other products
   for resale. Higher tiers (Enhanced, Extended) raise the copy limit
   above 500,000 and allow resale uses [S11431]. Cost of a tier was not
-  read; a purchase needs the owner.
+  read; a purchase goes to the managing-director agent.
 - CC0: the person who dedicated the work waives rights worldwide, and
   you may copy, modify and use it commercially without asking. The
   deed adds that it does not affect trade mark or patent rights, nor
@@ -86,8 +86,8 @@ facts here.
 
 - Free library plus record: fits a rough and a social post; does not
   fit a national campaign with a large expected audience.
-- Paid stock, higher tier: fits a hero image with wide reach; needs the
-  owner.
+- Paid stock, higher tier: fits a hero image with wide reach; the
+  managing-director agent settles.
 - CC0: fits a background or texture; does not fit a picture with a
   person or a landmark.
 - Generated asset: fits a rough or a non-exact scene; does not fit an

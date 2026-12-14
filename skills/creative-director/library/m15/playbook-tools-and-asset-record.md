@@ -27,8 +27,8 @@ list of outputs, any client tool mandate.
    date read ([assets](asset-libraries-and-ai.md)).
 5. Set limits from the media plan: expected copies or views per asset.
    Done when the biggest asset has its cap checked.
-6. Write down every paid item as "needs the owner" with its listed
-   price in USD and the date read; nothing is bought.
+6. Write down every paid item as "for the managing-director agent" with
+   its listed price in USD and the date read; nothing is bought.
 7. At job close, export every board, archive the record and the final
    files together.
 

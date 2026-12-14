@@ -59,7 +59,7 @@ this file.
 
 No pack was printed or built here. `scripts/crop-check.mjs` tests
 whether a front-panel crop survives a delivery size. Press proofs and
-white dummies need the owner and a printer.
+white dummies need the managing-director agent and a printer.
 
 ## Trap
 

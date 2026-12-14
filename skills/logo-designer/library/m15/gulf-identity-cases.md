@@ -95,7 +95,7 @@ the guideline yourself as their first one.
 - Building-scale test: fits an event or a venue; does not fit an
   online-only product.
 Why not the nearest alternative (4gx): a gallery of "Gulf marks" shows
-looks; the card forces the owner, version and partner-slot facts that
+looks; the card forces the file owner, version and partner-slot facts that
 the look hides.
 
 Nothing here is legal advice.

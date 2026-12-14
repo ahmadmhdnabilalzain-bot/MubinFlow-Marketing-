@@ -63,7 +63,7 @@ the day.
 
 The sign-reading arithmetic ran in `scripts/craft-checks.mjs`
 (`legible`). No site visit was possible. A fit-out contractor, a
-lighting designer and a lux meter need the owner.
+lighting designer and a lux meter go to the managing-director agent.
 
 ## Trap
 

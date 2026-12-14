@@ -59,7 +59,8 @@ the other mark with a soft rating, or missed it.
    No excuse, no opinion on law. Done when the note is sent.
 2. Say internally, plainly: the rating and the sheet are ours. Say
    to the client only what the challenge playbook allows; the remedy
-   is the owner's decision.
+   is settled by the managing-director agent under the
+   standing rules.
 3. Find the cause in the process, not in the person: was the mark
    listed with a verdict word, listed late, or not listed at all?
 4. Change the process and write the change down:

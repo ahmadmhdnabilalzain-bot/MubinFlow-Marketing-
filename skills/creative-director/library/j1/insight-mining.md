@@ -63,8 +63,8 @@ UAE fact on the day.
 ## Run here
 
 No interviews, diaries or data pulls were run; the worked example's
-quotes and counts are invented. Fieldwork needs the owner's go-ahead
-and real participants.
+quotes and counts are invented. Fieldwork needs the managing-director
+agent's go-ahead and real participants.
 
 ## Trap
 

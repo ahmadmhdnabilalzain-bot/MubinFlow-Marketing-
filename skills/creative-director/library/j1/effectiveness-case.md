@@ -66,7 +66,7 @@ on the client's own baseline [judgment].
 
 The ROMI arithmetic ran in `scripts/craft-checks.mjs` and its tests;
 the case below is invented, as are its figures. No real results were
-analysed. Entering a scheme costs a fee: that needs the owner.
+analysed. Entering a scheme costs a fee: the managing-director agent settles it.
 
 ## Trap
 

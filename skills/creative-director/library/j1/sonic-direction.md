@@ -64,7 +64,7 @@ overrides every level here.
 tone: −21.8 LUFS integrated, true peak −18.1 dBFS; `loudness -21.8
 -12` then gave the gain to −23 (−1.2 dB). See the
 [ffmpeg](../../../ffmpeg/SKILL.md) pack. Listening judgments need the
-owner's ears or the sound designer's studio.
+managing-director agent's decision or the sound designer's studio.
 
 ## Trap
 

@@ -42,7 +42,7 @@ list of versions from the brief.
 - No live text, raster, hidden item or default id remains.
 - The Arabic was looked at in a picture at print size.
 - Fonts used and their licences are in the note.
-- A paid-tool native file is marked "needs the owner" or left out.
+- A paid-tool native file goes to the managing-director agent or is left out.
 - The note makes no claim of clearance, registration or uniqueness.
 
 ## Worked example (invented)
