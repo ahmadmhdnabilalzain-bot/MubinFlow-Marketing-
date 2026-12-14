@@ -94,27 +94,24 @@ missing is stated.
   `frameworks/incident-note-format.md`
 - Learning logs and knowledge base: **held**.
   `marketing-analyst/playbooks/monthly-learning-log.md`
-- Arabic and bilingual summaries: **thin**.
-`marketing-analyst/examples/arabic-summary-wajeeh.md` is one example; no Arabic
-  reporting rules (numerals, chart direction)
+- Arabic and bilingual summaries: **held**.
+  `marketing-analyst/library/g7/arabic-reporting.md`
 ### Analysis
 
 **Statistics**
 
-- Descriptive statistics and distributions: **thin**.
-  `marketing-analyst/frameworks/analysis-traps.md`; no distributions, outliers,
-  medians and skew method
+- Descriptive statistics and distributions: **held**.
+  `marketing-analyst/library/g7/descriptive-statistics.md`
 - Confidence intervals and significance: **held**. `measurement/intervals.md`,
   `measurement/test-statistics.md`
 - Sample size and power: **held**. `measurement/test-statistics.md`,
   `measurement/small-sample-decisions.md`
-- Regression and modelling basics: **thin**.
-  `marketing-analyst/frameworks/mix-model-spec.md`; regression itself is not
-  taught
-- Bayesian methods and priors: **thin**. `measurement/test-statistics.md`;
-  priors, credible intervals and decision loss not worked
-- Multiple comparisons and peeking: **thin**.
-  `marketing-analyst/frameworks/analysis-traps.md`; no correction method
+- Regression and modelling basics: **held**.
+  `marketing-analyst/library/g7/regression.md`
+- Bayesian methods and priors: **held**.
+  `marketing-analyst/library/g7/bayesian-reading.md`
+- Multiple comparisons and peeking: **held**.
+  `marketing-analyst/library/g7/multiple-comparisons.md`
 - Simpson's paradox and analysis traps: **held**.
   `marketing-analyst/frameworks/analysis-traps.md`
 - Signal versus noise: **held**.
@@ -123,12 +120,10 @@ missing is stated.
   `marketing-analyst/frameworks/baselines-seasonality.md`
 - Time series forecasting: **held**.
   `marketing-analyst/playbooks/forecast-and-pacing.md`
-- Anomaly detection methods: **thin**.
-`marketing-analyst/playbooks/anomaly-alerts.md` sets thresholds; no statistical
-  detection method (control charts, seasonal residuals)
-- Causal inference (diff-in-diff, synthetic control): **thin**.
-  `marketing-analyst/frameworks/media-mix-incrementality.md`;
-  difference-in-differences and synthetic control not worked
+- Anomaly detection methods: **held**.
+  `marketing-analyst/library/g7/anomaly-detection.md`
+- Causal inference (diff-in-diff, synthetic control): **held**.
+  `marketing-analyst/library/g7/causal-methods.md`
 
 **Marketing science**
 
@@ -146,39 +141,35 @@ missing is stated.
 - Brand measurement and tracking: **held**.
   `marketing-analyst/frameworks/brand-measurement.md`,
   `brand-perception-tracking.md`
-- Share of search and brand metrics: **thin**. Named in
-  `marketing-analyst/frameworks/brand-measurement.md`; no method (query set,
-  ratio, lag)
+- Share of search and brand metrics: **held**.
+  `marketing-analyst/library/g7/share-of-search.md`
 - Cohorts, LTV and retention: **held**.
   `marketing-analyst/frameworks/cohort-ltv-funnel.md`
 - Funnel analysis and drop-offs: **held**.
   `marketing-analyst/frameworks/cohort-ltv-funnel.md`
-- Customer segmentation (RFM, clustering): **missing**. No RFM, clustering and
-  segment-profile method
-- Propensity and churn models: **missing**. No propensity, churn and uplift
-  modelling
+- Customer segmentation (RFM, clustering): **held**.
+  `marketing-analyst/library/g7/segmentation-rfm.md`
+- Propensity and churn models: **held**.
+  `marketing-analyst/library/g7/propensity-churn.md`
 - Customer lifetime value modelling: **held**.
   `marketing-analyst/frameworks/cohort-ltv-funnel.md`,
   `measurement/ltv-and-cac-uncertainty.md`
 - Opportunity sizing and forecasting: **held**.
   `marketing-analyst/frameworks/opportunity-sizing.md`
-- Budget allocation and marginal returns: **thin**.
-  `marketing-analyst/frameworks/media-mix-incrementality.md`; no response-curve
-  and marginal-return method
-- Pricing and promotion analysis: **missing**. No price elasticity or
-  promotion-lift analysis
-- SEO and organic analysis: **thin**. `measurement/kpi-traffic-conversion.md`;
-  organic reporting sits in the SEO pack
+- Budget allocation and marginal returns: **held**.
+  `marketing-analyst/library/g7/response-curves.md`
+- Pricing and promotion analysis: **held**.
+  `marketing-analyst/library/g7/promotion-lift.md`
+- SEO and organic analysis: **held**.
+  `marketing-analyst/library/g7/organic-analytics.md`
 - Email and CRM analytics: **held**.
   `marketing-analyst/frameworks/list-health-and-deliverability.md`
-- Social and influencer analytics: **thin**.
-  `measurement/kpi-reach-engagement.md`; no influencer-lift and social-listening
-  analytics method
-- App analytics and mobile measurement: **thin**.
-  `app-marketing/attribution-partners.md`, `skan-adattributionkit.md`; no app
-  cohort and retention analytics in the analyst pack
-- Ecommerce analytics: **thin**. `ecommerce/unit-economics.md`; no basket, AOV,
-  repeat and category analysis method
+- Social and influencer analytics: **held**.
+  `marketing-analyst/library/g7/social-influencer-lift.md`
+- App analytics and mobile measurement: **held**.
+  `marketing-analyst/library/g7/app-cohorts.md`
+- Ecommerce analytics: **held**.
+  `marketing-analyst/library/g7/basket-analysis.md`
 - Marketplace and retail media analytics: **held**.
   `ecommerce/retail-media-measurement.md`
 - Clean rooms and first-party data: **held**.
@@ -196,9 +187,8 @@ missing is stated.
 - WhatsApp leads and offline closing: **held**. `marketing-analyst/uae.md`,
   `marketing-analyst/frameworks/personal-data-reports.md`
 - Gulf time zone and working week: **held**. `marketing-analyst/uae.md`
-- Arabic data and name matching: **thin**.
-  `marketing-analyst/frameworks/data-quality-checks.md`; no Arabic name and
-  address matching rules
+- Arabic data and name matching: **held**.
+  `marketing-analyst/library/g7/arabic-name-matching.md`
 - Benchmarks for UAE sectors: **held**. `measurement/benchmarks.md`,
   `industry-playbooks/sector-benchmarks.md`
 - UAE data protection in analytics: **thin**.
