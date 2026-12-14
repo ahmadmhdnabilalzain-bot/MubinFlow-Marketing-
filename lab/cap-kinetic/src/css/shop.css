@@ -41,3 +41,10 @@
   .detail .art { height: 62svh; position: static; }
   .detail .name { font-size: 15vw; }
 }
+
+.art {
+  display: block;
+  width: 100%;
+  object-fit: cover;
+  background: var(--ink);
+}

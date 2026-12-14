@@ -179,8 +179,10 @@ addEventListener('pagereveal', async (e) => {    // arriving page
   inline script in `<head>` sets `data-id` on `<html>` and CSS shows the
   right article; a module script would paint an empty page and the
   card would morph into nothing.
-- The art is pure CSS sized in container units (`cqmin`), so the same
-  tile works at two aspect ratios without distortion.
+- The tile is a real photograph (`<img>`, `object-fit: cover`, set
+  `width` and `height`), so the same file serves two aspect ratios.
+  Product images come from `jobs.json` (generated, art-directed);
+  never draw placeholder shapes.
 - Make the title match across pages (same case and weight): the browser
   cross-fades two snapshots, and mixed case against caps looks like a
   smear.
