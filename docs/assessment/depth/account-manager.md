@@ -7,7 +7,7 @@ dated read, sources, length); the scan can miss weak content in a long
 file and flatter a short one, so treat 2 and 3 as "not yet looked at".
 The files marked "deepened" were read in full and re-scored.
 
-Totals: 6 at 0, 30 at 1, 41 at 2, 0 at 3.
+Totals: 6 at 0, 30 at 1, 38 at 2, 0 at 3.
 
 - frameworks/account-financials.md
   score 2: no Choosing section
@@ -38,8 +38,8 @@ Totals: 6 at 0, 30 at 1, 41 at 2, 0 at 3.
 - frameworks/stakeholder-mapping.md
   score 1: no Choosing section, no dated vendor read, few cited sources
 - frameworks/working-with-pm.md
-  score 2: was 0; deepened; still missing: no PM tool settings; method partly
-    [judgment]
+  score 2: was 1 (read); deepened. Missing: no PM-tool settings; method
+    partly judgment
 - library/g8/ai-talk-tracks.md
   score 2: short
 - library/g8/chase-payment.md
@@ -47,8 +47,8 @@ Totals: 6 at 0, 30 at 1, 41 at 2, 0 at 3.
 - library/g8/clause-reading.md
   score 2: short
 - library/g8/client-satisfaction.md
-  score 2: was 1; deepened; still missing: CSAT and effort-score methods
-    unread (HBR blocked)
+  score 2: was 1 (read); deepened. Missing: CSAT and effort-score methods
+    unread
 - library/g8/creative-brief-craft.md
   score 2: few cited sources, short
 - library/g8/crm-log.md
@@ -103,8 +103,8 @@ Totals: 6 at 0, 30 at 1, 41 at 2, 0 at 3.
 - library/g8/remote-meetings.md
   score 2: few cited sources, short
 - library/g8/renewal.md
-  score 2: was 1; deepened; still missing: notice-clause law unread;
-    probabilities [judgment]
+  score 2: was 1 (read); deepened. Missing: notice-clause law unread;
+    probabilities judgment
 - library/g8/upsell-method.md
   score 2: few cited sources, short
 - library/g8/vague-ask-hypothesis.md

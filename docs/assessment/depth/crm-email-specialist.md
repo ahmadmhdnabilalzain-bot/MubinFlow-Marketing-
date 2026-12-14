@@ -7,7 +7,7 @@ dated read, sources, length); the scan can miss weak content in a long
 file and flatter a short one, so treat 2 and 3 as "not yet looked at".
 The files marked "deepened" were read in full and re-scored.
 
-Totals: 1 at 0, 35 at 1, 48 at 2, 2 at 3.
+Totals: 1 at 0, 34 at 1, 45 at 2, 2 at 3.
 
 - frameworks/b2b-long-cycle-nurture.md
   score 1: no Choosing section, no dated vendor read, few cited sources, short
@@ -25,8 +25,8 @@ Totals: 1 at 0, 35 at 1, 48 at 2, 2 at 3.
   score 1: no Choosing section, no traps or failure modes, no dated vendor
     read
 - frameworks/dynamic-content.md
-  score 2: was 1; deepened; still missing: HubSpot, Braze default-value syntax
-    unread
+  score 2: was 1 (read); deepened. Missing: HubSpot and Braze default-value
+    syntax unread
 - frameworks/email-design.md
   score 2: no Choosing section
 - frameworks/engagement-merges-and-rule-checks.md
@@ -34,8 +34,8 @@ Totals: 1 at 0, 35 at 1, 48 at 2, 2 at 3.
 - frameworks/flow-timing.md
   score 1: no Choosing section, no dated vendor read, few cited sources, short
 - frameworks/frequency-sunset.md
-  score 2: was 0; deepened; still missing: Braze and HubSpot caps unread; no
-    UAE
+  score 2: was 1 (read); deepened. Missing: Braze and HubSpot caps unread;
+    no UAE cap benchmark
 - frameworks/health-reminders-recycled-numbers.md
   score 2: no Choosing section, no traps or failure modes
 - frameworks/lead-source-taxonomy.md
@@ -43,8 +43,8 @@ Totals: 1 at 0, 35 at 1, 48 at 2, 2 at 3.
 - frameworks/lifecycle-models.md
   score 2: no dated vendor read, few cited sources, short
 - frameworks/list-growth-optin.md
-  score 2: was 1; deepened; still missing: Mailchimp, HubSpot opt-in settings
-    unread
+  score 2: was 1 (read); deepened. Missing: Mailchimp and HubSpot opt-in
+    settings unread
 - frameworks/message-queue-and-stale-rules.md
   score 1: no Choosing section, few cited sources
 - frameworks/metrics-after-mpp.md
@@ -65,7 +65,8 @@ Totals: 1 at 0, 35 at 1, 48 at 2, 2 at 3.
 - frameworks/subject-lines.md
   score 1: no Choosing section, no dated vendor read
 - frameworks/testing-small-lists.md
-  score 1: no Choosing section, no dated vendor read, few cited sources, short
+  score 2: was 1 (read); deepened. Missing: HubSpot and Mailchimp test
+    thresholds unread
 - frameworks/volume-ramp.md
   score 1: no Choosing section, no traps or failure modes, no dated vendor
     read

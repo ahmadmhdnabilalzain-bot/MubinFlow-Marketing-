@@ -1424,3 +1424,45 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: Liquid up to version 5; not all of Shopify Liquid; test before send
+
+## S12120
+- title: Understanding statistical significance in Klaviyo campaigns
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360052793012
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign labels: over 50 delivered and win probability over 90 is
+  significant; 75 to 90 promising; over 1,800 per variation for not
+  significant; retest advice
+
+## S12121
+- title: Understanding statistical significance in flows
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/11233978755611
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: flow test: over 500 delivered per variation, 10 recipients
+  converted, win probability over 90, under 10 per cent range overlap
+
+## S12122
+- title: Best practices for A/B testing reference
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360045012632
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one variable, large enough audience, at most 4 variations, do not
+  edit a live test
+
+## S12123
+- title: How to A/B test an email campaign
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115005228148
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: test size and duration; send-time test goes to 100 per cent;
+  personalized variations need 400,000 profiles; MPP opens counted in open
+  tests

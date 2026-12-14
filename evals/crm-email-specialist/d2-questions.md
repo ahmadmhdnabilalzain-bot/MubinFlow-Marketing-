@@ -112,3 +112,42 @@ Expected: Klaviyo content repeat over the order's items. A fixed table
   breaks on a one-item or a seven-item order.
 
 File: frameworks/dynamic-content.md
+
+### D2-Q13 (basic)
+On Klaviyo, what makes a campaign A/B result "statistically significant"?
+
+Expected: More than 50 delivered per variation and a win probability above
+  90 per cent. 75 to 90 is "promising".
+
+File: frameworks/testing-small-lists.md
+
+### D2-Q14 (expert)
+Why is a ">90 per cent win probability" label weak evidence on a list of
+2,000 and how often does it fire with no real difference?
+
+Expected: It fires on about 1 test in 5 with no difference at all (18.5 per
+  cent at 1,000 per arm, simulated), and a real 40 per cent lift crosses
+  it only about 45 per cent of the time at 1,000 per arm. Treat the label
+  as a prompt to repeat the test.
+
+File: frameworks/testing-small-lists.md
+
+### D2-Q15 (expert)
+What are the flow-test conditions on Klaviyo and which one a small branch
+rarely meets?
+
+Expected: Over 500 delivered per variation, at least 10 who did the winning
+  action, win probability above 90 per cent, range overlap under 10 per
+  cent. A small branch rarely reaches 500 per variation.
+
+File: frameworks/testing-small-lists.md
+
+### D2-Q16 (selection)
+A store has 2,400 sendable contacts and wants to know whether a free-gift
+subject beats a discount subject. Split test or not, and why?
+
+Expected: No split: the list cannot supply the sample. Send the change to
+  everyone and read the click trend, or run the same test on the next two
+  sends and pool.
+
+File: frameworks/testing-small-lists.md
