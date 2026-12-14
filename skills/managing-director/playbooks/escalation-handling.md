@@ -261,3 +261,27 @@ root-cause note exist and are filed.
 ## Effort
 
 One to three hours the first day; a short call weekly until closed.
+
+## Choosing
+
+Pick the level of response by what is at stake, not by the client's
+tone [judgment].
+
+- **A service slip, no money or claim involved**: Account Manager fixes, you
+  hear. Why not the others: Joining makes the client think it is graver.
+- **A concession beyond a limit, a contract term, a price**: You decide, one
+  reply. Why not the others: Waiting loses the day the client set.
+- **A public error, a claim, a cultural slip**: The public incident sequence.
+  Why not the others: A private fix leaves the public post up.
+- **A client threat to leave**: You call, with an alternative ready. Why not
+  the others: A written reply alone reads as a shutter.
+
+- Step in fits a limit breach, a request for you by name, or a top
+  three account. It does not fit a first complaint the Account Manager
+  can settle: take it only if a limit is breached.
+- Decline only the one thing a rule forbids, say why in a sentence,
+  and name the nearest workable alternative (4gi).
+- Near alternative: refer it to counsel at once. Why not: counsel reads
+  whether a message binds; you still reply the same day.
+- Trap: replying to the tone. Answer the facts, in the order the client
+  raised them, and say what happens next and when.

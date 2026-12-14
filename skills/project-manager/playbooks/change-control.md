@@ -150,3 +150,26 @@ changed" line at the top. Worked case:
 
 20 to 40 minutes per normal change; major changes may need a one-hour
 re-plan with owners.
+
+## Choosing
+
+Pick the response to a change by what the client's reason needs
+[judgment].
+
+- **Inside one task, under half a day**: Accept and record. Why not the
+  others: A change order costs more than the change.
+- **Moves a date inside the buffer**: Normal change, Operations decides. Why
+  not the others: Telling the client early alarms them for nothing.
+- **Moves a committed date or spend**: Major: costed options to the client.
+  Why not the others: Absorbing it silently spends the buffer.
+- **New direction on an approved asset**: Change order at sheet x 5, paid
+  first. Why not the others: Free rework teaches the client the price is soft.
+
+- Compress fits a client with an event date. It does not fit a client
+  who only wants it sooner: ask for the reason first.
+- Stage the launch fits a campaign that can start with organic and add
+  paid later. It does not fit a regulated claim awaiting a permit.
+- Decline only the one thing a rule forbids, and give the nearest
+  workable option in the same reply (4gi).
+- Trap: three small changes in a week. They count as one normal
+  change.

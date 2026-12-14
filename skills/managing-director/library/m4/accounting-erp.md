@@ -34,17 +34,25 @@ made that either product meets a UAE requirement.
 - Licence: LGPL v3 [S10300]. The README lists apps (CRM, project,
   invoicing and accounting, HR and others) [S10312]. Which apps are in
   the free Community edition and which are paid Enterprise is a product
-  line that changes: read the app list and the edition comparison on the
-  day [unverified]. Do not plan on a feature until you saw it in the
-  Community install.
+  line that changes: the edition comparison page was not read here, so
+  read it on the day [unverified]. Do not plan on a feature until you
+  saw it in the Community install.
 - UAE: a module "United Arab Emirates - Accounting" under LGPL-3
   activates a chart of accounts, taxes, a tax report and fiscal
   positions, and depends on a shared invoice-layout module [S10302].
   That is a starting chart, not an advisor's set-up.
 - Arabic: a base Arabic translation file exists [S10313]. RTL layout not
   read; test.
-- Self-host needs: a Python app server and a PostgreSQL database
-  [unverified]; follow the "Setup instructions" the README links.
+- Self-host needs: read 2026-12-14 from the source-install page of
+  the `master` documentation: Python 3.12 or later and PostgreSQL 16
+  or later; the page marks both minimums as raised in version 20
+  (Python from 3.10, PostgreSQL from 13) [S13600]. Odoo needs a
+  current host, so an older server image fails the install. Read the
+  version of the page that matches the release you pick.
+- Upgrade path: Enterprise is added over a Community database by
+  installing the `web_enterprise` module and entering a subscription
+  code; back the database up first [S13601]. Moving up is therefore a
+  paid step, not a migration, and needs the owner.
 
 ## Settings that matter in either
 

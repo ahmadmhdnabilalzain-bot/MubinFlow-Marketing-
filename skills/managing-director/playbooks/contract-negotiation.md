@@ -101,3 +101,26 @@ stays the commercial source ([proposal template](
 A small client on agency paper: 1 hour of agent time and one review. A
 mark-up from a buyer: half a day, two to four rounds. An enterprise
 paper with a security questionnaire: up to two working days.
+
+## Choosing
+
+Pick the route by what the client's paper does to the agency
+[judgment]. Counsel confirms any legal reading; no claim is made here
+about what binds.
+
+- **Matches the template on the terms that carry risk**: Sign with small
+  edits. Why not the others: Re-papering spends days for nothing.
+- **Differs on payment, liability, IP or termination**: Mark up, give a reason
+  for each change. Why not the others: Silent edits break trust.
+- **Wholly their form, many clauses off**: Offer the template as the base. Why
+  not the others: Line-by-line fights on their form lose time.
+- **One clause an agency rule forbids**: Decline that clause, offer the
+  nearest wording. Why not the others: A plain refusal loses the client (4gi).
+
+- Mark-up fits a client who will read reasons. It does not fit a
+  procurement team with a fixed form: there, answer through the
+  clarification route and keep your changes few.
+- Trade, never discount: a longer term or a smaller scope, by a new
+  sheet, for a softer clause.
+- Trap: agreeing a payment term of the client's choice without costing
+  the cash gap. Run the cash model first.

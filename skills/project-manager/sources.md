@@ -590,3 +590,19 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: hardware table; PostgreSQL 16; extensions; workers
+## S13610
+- title: Plane community Docker Compose file
+- publisher: Plane (GitHub)
+- url: https://raw.githubusercontent.com/makeplane/plane/preview/deployments/cli/community/docker-compose.yml
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: service list and database versions of a self-host install
+## S13630
+- title: Kimai documentation, rates
+- publisher: Kimai
+- url: https://www.kimai.org/documentation/rates.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rate places, fixed over hourly, stored per record

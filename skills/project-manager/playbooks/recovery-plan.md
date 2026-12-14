@@ -54,3 +54,25 @@ and capacity: the Operations Manager.
 ## Worked example
 
 [Bahar recovery](../examples/bahar-recovery.md).
+
+## Choosing
+
+A red project has four levers; pick by what is fixed [judgment].
+
+- **The date is fixed by an event**: Cut scope, stage the launch. Why not the
+  others: Adding people to a late task adds hand-offs.
+- **The scope is fixed by a signed brief**: Move the date, show the new
+  critical path. Why not the others: Cutting scope breaks the signed brief.
+- **Both fixed, float remains**: Compress the chain and spend the buffer in
+  writing. Why not the others: Silence spends it without a decision.
+- **The baseline was wrong from the start**: Re-baseline through change
+  control. Why not the others: Chasing a false plan burns the team.
+
+- Compress fits parallel tasks with float. It does not fit approvals,
+  platform review or permits: they cannot be shortened.
+- Add capacity fits tasks that split. It does not fit a task one
+  expert holds.
+- Near alternative: working extra hours. Why not: agents have no
+  overtime to spend; the hours are the capacity table.
+- Trap: a recovery plan with no new date. Name the date, the owner of
+  each action, and the check day.

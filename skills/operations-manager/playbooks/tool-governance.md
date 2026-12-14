@@ -59,3 +59,15 @@ without a decision.
   inventory (see tools.md).
 
 **Effort:** monthly, one hour; per request, thirty minutes.
+
+## Choosing
+
+Pick the control by the tool's data [judgment].
+
+- A tool holding client records or credentials gets role access, a
+  named owner and an export test. A tool holding only public drafts
+  gets a lighter review.
+- Review access quarterly where data is client-held, yearly otherwise.
+- Near alternative: block new tools. Why not: staff then hide them;
+  offer a one-page request instead (see tool selection).
+- Trap: a shared login. Give each person their own.

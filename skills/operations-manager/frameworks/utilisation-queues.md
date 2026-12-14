@@ -101,3 +101,17 @@ the load to 21 hours, 70 per cent, and the queue shrinks accordingly.
   with elastic capacity. The limit is the human queue behind it.
 - Do not report "capacity left" from a calendar without a measured
   queue; low load with long waits means a policy or hand-off problem.
+
+## Choosing
+
+Pick the loading target by the kind of work [judgment].
+
+- Plan 70 to 80 per cent of production hours for work that arrives
+  unevenly, such as client requests and reviews. It does not fit a
+  fixed production line with steady arrivals, which can run higher.
+- Keep signers lower still: their review time is the bottleneck.
+- Near alternative: aim at 100 per cent to show full use. Why not:
+  waiting time rises steeply as load nears 100 per cent; full use
+  means late work.
+- Trap: measuring utilisation on all hours rather than production
+  hours; the method above fixes the denominator first.

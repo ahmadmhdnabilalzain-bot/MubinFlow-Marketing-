@@ -39,8 +39,17 @@ is adopted; any hosting cost needs the owner.
 - Customer, project and activity tree: one customer per client, one
   project per engagement, activities per service line (matching the
   [work breakdown](../../frameworks/work-breakdown.md)).
-- Rates: customer, project and user rates; the most specific wins
-  [unverified: confirm the order in the version's docs].
+- Rates, read on 2026-12-14 from Kimai's rates page [S13630]: prices
+  are set in four places (user preference, customer, project,
+  activity). The user-level rate is the last place Kimai looks, so
+  always fill it. A customer, project or activity may hold one global
+  rate and, beside it, a rate for a named user, which wins for that
+  user. A fixed price always beats an hourly price; a zero turns the
+  record price to zero. The internal price (what staff cost the
+  agency) is separate from the price that goes on the invoice. The
+  rate is stored on each timesheet record and a rate change applies
+  to future records only, so to fix past records use the batch change
+  under "All times" and then check the invoice.
 - Budgets: money and time budget per project, with an alert threshold
   at 80 percent [judgment], so a change request is raised before the
   overrun.

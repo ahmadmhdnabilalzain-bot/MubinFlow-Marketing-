@@ -154,3 +154,21 @@ four-week paid diagnostic and a phased target of 30 consultations first.
   with a press release.
 - Silent clients: after two unanswered follow-ups, close the pitch and
   say so; do not chase for a month.
+
+## Choosing
+
+Three outcomes: pitch, reshape, decline with an alternative
+[judgment].
+
+- Pitch fits a brief where all eight gates pass and capacity exists.
+  It does not fit one that passes seven gates but fails capacity:
+  the bid hurts clients you hold.
+- Reshape fits a good buyer with a wrong scope: change the scope,
+  cost it on a new sheet, and say why. It does not fit a buyer who
+  insists on free strategy: that is a decline.
+- Decline with an alternative fits a failed gate: name the later
+  date, the smaller lot or a partner (4gi). Near alternative: a
+  low-effort bid to stay on the list. Why not: a weak bid costs the
+  same days as a strong one and teaches the buyer to expect less.
+- Trap: qualifying by the size of the logo. Score the gates; a
+  famous buyer with no budget fails.
