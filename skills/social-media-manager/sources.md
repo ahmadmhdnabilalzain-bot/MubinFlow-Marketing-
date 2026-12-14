@@ -2886,3 +2886,60 @@ page was opened.
 - supports: up to 5 tags on a post; more than 5 and the comment will
   not post; tags in caption or comments; private profiles do not show
   on hashtag pages
+
+## S38000
+- title: How to use the paid partnership label to tag organic branded
+  content on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1109894795810258
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: label tags the brand per post, story, reel, live; first
+  tag sends a request; label shows without the brand name until
+  approved; refusal removes the label; brand needs a professional
+  account
+
+## S38001
+- title: Manage content-level permissions for partnership ads
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/606568693172555/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "Allow brand partner to boost" toggle with the label;
+  partnership ad code lets an advertiser run any post; code usable by
+  up to 2 advertisers at a time; creator chooses which posts
+
+## S38002
+- title: How to turn on the Commercial Content Disclosure setting in
+  TikTok
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/resources/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok
+- published: 2026-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: set per post; Your brand or Branded content; Brand
+  partnership tag; authorisation 60 days by default; label "Paid
+  partnership"; TikTok One projects set it automatically
+
+## S38003
+- title: Using stickers on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/151273688993748
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Captions sticker listed in the sticker tray; page gives no
+  display rules; no page found on Story alt text
+
+## S38004
+- title: Reel upload specification (as re-read in S18503 and S84)
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1038071743007909
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: not re-opened in this unit; relies on figures re-read
+  2026-12-14 in platform-instagram.md (30 fps minimum) and S84
+  (TikTok 23 to 60 fps); native rate kept is a method rule [judgment]

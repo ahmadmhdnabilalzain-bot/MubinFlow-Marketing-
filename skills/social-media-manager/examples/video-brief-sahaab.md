@@ -44,7 +44,12 @@ The case is in the `creative-brief`; this document adds its own part.
   frames of 5 seconds.
 - Language: ar voice with en subtitles; second master en voice with
   ar subtitles.
-- Resolution and frame rate: 1080 x 1920 pixels, 24 fps.
+- Resolution and frame rate: 1080 x 1920 pixels, shot at 30 fps
+  native (Instagram reels need 30 fps minimum); every cut-down keeps
+  30 fps.
+- Cut-down derivation: TikTok 15 seconds lifts beats 1, 3 and 6 of
+  the master, re-cut with a new end card; story frames are stills
+  from beats 2, 4 and 5.
 - Deliverables: master, TikTok cut, three story frames, cover frame,
   caption in each language, alt text.
 - Dates: shoot 2027-02-03, first cut 2027-02-05, review (Dr Reem)

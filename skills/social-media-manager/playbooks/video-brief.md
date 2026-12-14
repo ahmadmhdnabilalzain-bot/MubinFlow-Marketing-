@@ -40,7 +40,15 @@ location, client approver for claims.
 7. List risks: claims and their approvers, talent releases, minors,
    disclosure, AI use, sensitive content in the UAE (religion, dress,
    alcohol, gambling, medical outcomes).
-8. Add a cut-down plan: 8 to 15 second versions and a still.
+8. Add a cut-down plan: 8 to 15 second versions and a still. For each
+   cut-down state how it derives from the main film: the beats or
+   timecodes lifted, what is re-cut, what is re-recorded, and that it
+   keeps the master's frame rate. Done when no cut-down needs a shoot
+   the master did not plan.
+   Frame rate: keep the source's native rate through every cut-down
+   and export. Change it only where the platform needs it: Instagram
+   reels list 30 fps minimum on the help page, TikTok accepts 23 to
+   60 fps. [S38004][S84]
 9. Run the [brief review checklist](../checklists/video-brief-review.md);
    send to the Creative Director. Done when sign-off is logged.
 
