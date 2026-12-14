@@ -1,5 +1,9 @@
 # Tool stack governance
 
+Verified: 2026-12-14. Seats, data terms and exit routes are checked from
+the vendor's own terms on the day; the personal data basis is
+[S15515]. Limits and scores are house rules [judgment].
+
 **Trigger:** a tool request; a renewal in 60 days; a monthly access
 review; an unexpected charge; someone leaves; a vendor changes terms
 or has an incident.

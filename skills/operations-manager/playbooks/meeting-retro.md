@@ -146,3 +146,26 @@ rounds, one task per attendee per round.
   psychological safety and learning in teams.
 - At most three changes: the Project Manager's retrospective
   playbook in this pack set. [judgment]
+
+## Choosing
+
+Verified: 2026-12-14. A time-boxed review [S15505] that is blameless
+in form, with triggers fixed beforehand and actions tracked [S15513].
+The attendee rule is a house rule [judgment].
+
+- Project or phase closed: the full retro, three to six seats.
+- Incident closed: retro within five working days, seats from the
+  incident record [S15516].
+- Repeat cause in three items: retro on the cause, not the items.
+- Client left: run it before the record is archived.
+- Work still in trouble: do not call it; unblock first.
+- Seat the people closest to the cause, not the most senior.
+
+## Traps
+
+- A search for who erred; people stop reporting.
+- More than three changes; none happen.
+- Opinions in `refs`; the facts come first.
+- A change that needs the platform or another pack, with no owner
+  to send it to.
+- Closing with no measure for each change.

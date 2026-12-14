@@ -101,3 +101,26 @@ and queue numbers.
 Auto-reassigning work during a person's leave, a public holiday or
 a medical constraint is a people decision, not a queue decision:
 check the calendar first and ask the project manager.
+
+## Choosing
+
+Verified: 2026-12-14. Act alone only where undo is cheap and the log
+shows who was told [S15516]; the rungs are house rules [judgment].
+
+- Reversible within a day, internal, no spend: rung 1, log.
+- Inside a rule set the owner or client signed: rung 2, report in a
+  working day.
+- Changes a promise, a price or a client date: not yours to adjust;
+  send it to its owner.
+- Unsure of the rung: take the higher one.
+- A channel another role owns: ask the owner to stop it; starting
+  again is a release.
+- A failed automation twice: stop, do not loop; read the error.
+
+## Traps
+
+- Moving a client-facing date as an "internal" change.
+- A log line with no way to undo.
+- Re-running an automation until it works.
+- Treating a past release as a licence for a new kind of change.
+- Pausing another role's channel yourself.

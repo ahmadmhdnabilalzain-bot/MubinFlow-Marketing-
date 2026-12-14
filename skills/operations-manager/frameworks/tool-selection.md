@@ -1,5 +1,9 @@
 # Tool selection and renewal calendar
 
+Verified: 2026-12-14. Seats, data terms and exit routes are checked from
+the vendor's own terms on the day; the personal data basis is
+[S15515]. Limits and scores are house rules [judgment].
+
 Use when someone asks for a new tool, a renewal is near, or the stack
 feels bloated. Do not use it to evaluate a client's tools.
 
