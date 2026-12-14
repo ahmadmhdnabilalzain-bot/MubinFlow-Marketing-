@@ -98,3 +98,16 @@ Findings: logo too small (page 6, 96 px against 120 px); wrong lockup;
 Arabic face wrong. Verdict `return`, owner graphic designer; the
 Arabic editor confirms the face. Tone passes against two approved
 lines.
+
+## Choosing
+
+- Guideline on file at a version: check the five things against its
+  pages; none on file: `brand not checked: no guidelines`, hold.
+- Colour: sample the flat colour; tolerance stated and tagged
+  `[judgment]`; a different hue returns, a re-encode shift does not.
+  Contrast outranks a brand pairing: text needs 4.5 to 1, large text
+  3 to 1, logotypes none [S15610].
+- Print spec on a feed export: note it, do not fail it.
+- Guideline versus a law or platform rule: name both, hold, send to
+  the creative director; never choose.
+- Logo too small or wrong lockup: `return`; a spacing note is a note.

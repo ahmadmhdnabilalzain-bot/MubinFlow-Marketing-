@@ -110,3 +110,24 @@ refreshes and the stock the calibration draws on.
 - Pieces stored "for later": the set becomes a copy library. Delete
   the capture at the end of each session.
 - Scores set once and never rechecked: refresh and anchor rules above.
+
+## Checked 2026-12-14
+
+The draw counts in the table were recomputed: choosing 4 references
+from 10 gives 210 lineups, from 12 gives 495, from 20 gives 4,845 and
+from 30 gives 27,405. A film set of 10 therefore repeats sooner than a
+logo set of 20, which is why a film lineup uses craft leaders from
+any sector and why the retire-at-12-draws rule bites film first.
+
+## Choosing
+
+- New client, thin sector: build the sector half first, then the
+  craft half from any field; why: a set of only famous marks fails
+  every piece. Not a set smaller than the table.
+- Piece with Arabic: a quarter of the set must carry Arabic set with
+  care, or the result is `provisional`.
+- Licensed collection: record licence id and end date; public page:
+  read it as technique and store nothing.
+- A page behind a login or a bot check: record it and move on.
+- Refresh: oldest fifth first, never over a third at once; re-score
+  two anchors after.

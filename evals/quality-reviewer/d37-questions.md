@@ -177,3 +177,59 @@ Expected: `not checked`; hold that platform, release the others; never
   write an action from memory.
 
 File: playbooks/label-the-piece.md Choosing
+
+### Q22 (expert)
+7 assets, AED 52 an attempt, first-attempt share 0.7, budget AED 700.
+Ceiling, expected, near-worst, and the verdict?
+
+Expected: Ceiling 728, expected about 473, near-worst about 624 (5
+  redos). Ceiling is over the money: return the plan.
+
+File: frameworks/expected-spend.md Checked
+
+### Q23 (selection)
+Plan of three assets with one hard asset. Price by average share?
+
+Expected: No; price the hard asset on its own share; under five assets
+  give counts, not a rate.
+
+File: frameworks/expected-spend.md Choosing
+
+### Q24 (expert)
+A clean, fault-free attempt has flat light. Accept?
+
+Expected: Refuse naming the quality against an accept row; free of
+  faults is not the bar.
+
+File: frameworks/the-bar-at-the-reviewers-desk.md Choosing
+
+### Q25 (expert)
+How many different lineups of four references does a set of 10 give, 20?
+
+Expected: 210 and 4,845; so film sets repeat sooner and retire sooner.
+
+File: frameworks/reference-sets.md Checked
+
+### Q26 (selection)
+Thin sector, new client. Build the set from which half first?
+
+Expected: The sector half, then craft leaders from any field; never
+  below the table's count, or the result is provisional.
+
+File: frameworks/reference-sets.md Choosing
+
+### Q27
+A team says a film "will place". What does the reviewer write?
+
+Expected: "At the level", "below" or "not judged" for idea, craft and
+  case; never a prediction.
+
+File: frameworks/award-entry-hold.md Choosing
+
+### Q28 (expert)
+A brand pairing fails 4.5 to 1 body-text contrast. Which wins?
+
+Expected: Accessibility outranks the pairing for text; logotypes are
+  exempt; a guideline-versus-law conflict is routed, not chosen.
+
+File: frameworks/brand-conformance.md Choosing
