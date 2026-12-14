@@ -1,5 +1,7 @@
 # Playbook: brand template system
 
+Verified: 2026-12-14
+
 ## Trigger
 
 A client posts or advertises regularly (more than about ten assets a
@@ -75,3 +77,25 @@ Any person with no design training can make an on-brand asset in under
 ## Effort
 
 Eight to twelve templates in two languages: three to five days.
+
+## Choosing
+
+- More than ten assets a month or several people producing: build the
+  system. Fewer: a single master file and a one-page guide; a full
+  system costs more than it saves.
+- Client works in Canva: brand templates with data fields. Client
+  works in Adobe: smart-object masters. Not a tool the client's staff
+  have never opened.
+- Seasonal change: a token swap on the same masters. Not new masters.
+- Low adoption: lock what drifted, free only image and copy. Not a
+  training session alone.
+- Several offices: one owner and a quarterly sample; no owner means no
+  update when the brand changes.
+
+## More traps
+
+- Fields sized from placeholder copy; the longest Arabic line breaks
+  the box. Test with real maximums (step 7).
+- Fonts missing on some machines; embed or ship the font pack (see
+  font governance).
+- A template library with no changelog; two versions circulate.

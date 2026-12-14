@@ -1,5 +1,7 @@
 # Playbook: logo and identity execution
 
+Verified: 2026-12-14
+
 ## Trigger
 
 A client needs a logo built, cleaned up or applied: new brand, a
@@ -119,3 +121,27 @@ versions balanced; files named per convention; rights recorded.
 
 Clean-up and variants: one day; new identity: handled with the
 Creative Director in rounds.
+
+## Choosing
+
+- New brand, no mark: build from the idea sentence in vector on a grid,
+  Arabic wordmark in the same pass. Not a Latin mark with Arabic
+  typed beside it.
+- Existing poor file: rebuild the mark in vector from the client's
+  best artwork. Near alternative: auto-trace, only for a rough mark; it
+  leaves wobble and node clutter that fails at 16 px.
+- Printed on one colour or stamped: a one-colour variant drawn on
+  purpose. Not a greyscale conversion.
+- A client who prints spot colour: record the Pantone match against
+  the printer's proof. Not on-screen matches (see print basics).
+- Registrability worry: the client's adviser checks; the file claims
+  nothing.
+
+## More traps
+
+- A hairline stroke in the master disappears at 16 px and in
+  embroidery; thicken for the small cut.
+- A gradient in the primary mark that the one-colour version cannot
+  hold; test the fallback before signing off.
+- Clear space measured from a letter that changes in the Arabic
+  lockup; take the unit from a shape both share.
