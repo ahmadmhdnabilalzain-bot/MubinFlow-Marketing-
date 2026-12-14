@@ -185,10 +185,9 @@ Specialist.
 - [Building a community](frameworks/building-a-brand-community.md):
   read when a client wants its own group or channel, or one has gone
   quiet.
-- [WhatsApp economics](frameworks/whatsapp-economics-and-policy.md): read
-  for what a WhatsApp reply costs, AI rules and billing lapse.
-- [Message count](frameworks/whatsapp-message-count-design.md): read to
-  design a cheap fast bilingual WhatsApp flow and cost two numbers.
+- [WhatsApp economics](frameworks/whatsapp-economics-and-policy.md),
+  [message count](frameworks/whatsapp-message-count-design.md): read for
+  cost, AI rules, a cheap flow.
 - [Incident run sheet](frameworks/incident-run-sheet.md): read at the
   start of a level 3 or 4 incident, minute by minute.
 - [Conflicting orders](frameworks/incident-conflicting-orders.md): read
@@ -201,14 +200,15 @@ Specialist.
   write to people who fear for a relative.
 - [Religion and our own error](frameworks/religion-and-our-own-error.md):
   read when a post uses scripture or a scholar is named, at any hour.
-- [Clinic review replies](frameworks/clinic-review-replies.md): read for
-  health and clinic reviews, in Arabic and English.
-- [Patient enquiries](frameworks/patient-enquiries-and-privacy.md): read
-  when anyone asks whether a person is a patient.
+- [Clinic review replies](frameworks/clinic-review-replies.md),
+  [patient enquiries](frameworks/patient-enquiries-and-privacy.md): read
+  for clinic reviews and any "is X a patient" question.
 - [Review attacks and extortion](frameworks/review-attacks-and-extortion.md):
   read for a wave of reviews or a demand for money.
 - [Cover budget](frameworks/cover-budget-and-honest-figure.md): read to
   split a few hours of cover and report the honest figure.
+- [Channels, tools, insight](library/j5/index.md): read for Discord,
+  Telegram, Slack, bots, tickets, coding, rumours, dialect, seasons.
 
 ## Templates
 - [engagement-log](templates/engagement-log.md): read to log a week.
