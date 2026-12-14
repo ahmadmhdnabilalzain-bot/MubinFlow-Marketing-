@@ -8,6 +8,12 @@ sender IDs and send windows are in the compliance pack's
 electronic marketing file; this file only counts.
 
 ## Which standard says what
+Both standards were opened as PDF and read with pdftotext on
+2026-12-14, version 18.0.0 of May 2024, the latest on ETSI's server
+([S16618], [S16619]); the 3GPP directory listing in [S826] cannot be read by a
+tool. The 140 octet text message, the concatenated message with 8-bit
+or 16-bit reference numbers, the 7-bit extension table and UCS2 all
+appear as the file states.
 
 - 3GPP TS 23.040 defines the message: a text message carries up to
   140 octets, and defines joined (concatenated) messages [S825].

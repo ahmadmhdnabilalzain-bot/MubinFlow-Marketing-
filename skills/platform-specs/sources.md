@@ -1783,3 +1783,23 @@
 - tier: P
 - supports: locale list that includes UAE; supply source availability varies by
   locale
+
+## S16618
+- title: 3GPP TS 23.040 V18.0.0 (2024-05) technical realization of SMS
+- publisher: ETSI
+- url: https://www.etsi.org/deliver/etsi_ts/123000_123099/123040/18.00.00_60/ts_123040v180000p.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 140 octet limit; concatenated short messages with 8-bit and 16-bit
+  reference numbers; user data header
+
+## S16619
+- title: 3GPP TS 23.038 V18.0.0 (2024-05) alphabets and language-specific
+  information
+- publisher: ETSI
+- url: https://www.etsi.org/deliver/etsi_ts/123000_123099/123038/18.00.00_60/ts_123038v180000p.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GSM 7-bit default alphabet and extension table; UCS2 16-bit
