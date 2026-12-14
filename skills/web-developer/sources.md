@@ -7036,3 +7036,54 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39320
+- title: Observed live: lusion.co home hero, desktop and phone capture
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Hero is a lit, glossy 3D cluster of repeated connector
+  pieces in blue, black and white inside a rounded frame about 1295 x
+  650 px at 1440 x 900; objects overlap and cross the frame edge
+## S39321
+- title: Observed live: lusion.co bundle, about-hero particle simulation
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/_astro/hoisted.CUO_IjfL.js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Position state in float render targets, 128 x 192 texels on
+  desktop and 128 x 128 on mobile; seeded in a spherical shell; life
+  in w fades size in and out; curl noise uniforms; each particle is an
+  instanced mesh read from the state texture, size 0.06 to 0.175
+  scaled by life; custom full-screen-triangle FBO helper
+## S39322
+- title: Observed live: activetheory.net capture
+- publisher: Active Theory (observed, not copied)
+- url: https://activetheory.net/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Headless capture returned only a loader and an unsupported
+  browser notice, so no particle effect could be studied there
+## S39323
+- title: three.js r187 GPUComputationRenderer addon source
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js/blob/r187/examples/jsm/misc/GPUComputationRenderer.js
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: addVariable and setVariableDependencies; resolution defined
+  as a macro in every compute shader; setDataType for half float;
+  init() returns an error string, for example when vertex shader
+  textures are not supported
+## S39324
+- title: three.js r187 MeshSurfaceSampler addon source
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js/blob/r187/examples/jsm/math/MeshSurfaceSampler.js
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: build() then sample(); setRandomGenerator for seeded,
+  repeatable surface samples; area weighted triangle choice
