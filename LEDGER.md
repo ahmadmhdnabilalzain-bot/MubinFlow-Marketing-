@@ -5424,3 +5424,19 @@ The owner's words are in
   them. Mastery is judged only on what the agent produces with that
   kit. The network-volume question (about 4.20 USD a month) is still
   the owner's; the kit works with or without it.
+
+### 4je. Everything is for the agent, in the repo (owner, 14 Dec)
+
+- **Owner**: anything built, any rule set, is for the agent, not for
+  the lead; it must be in the repo. "When later customers are using
+  the website, doing the service, then you won't be there to help
+  them. So the agent will do it on his own."
+- **Decided**: a capability counts only when the production agent can
+  use it through the platform runner (`packages/runner`): its packs
+  and the tools in its agent file. Skills or plugins the lead loads in
+  a session, CLIs the agent cannot call, and samples the lead makes
+  do not count. The GPU studio becomes a Runpod Serverless backend
+  behind the agent's existing `media_make` and `media_render` tools.
+  Every trained capability is audited for a production path; any gap
+  is built into the platform, not worked around by the lead. The
+  proof of mastery is a build the agent runs itself on that path.
