@@ -562,3 +562,33 @@
 - supports: subscription period at least seven days; ongoing value; all
   devices; free trials via App Store Connect; upgrade and downgrade
   rule; describe what the user gets before asking
+
+## S16620
+- title: Understanding subscriptions (Play Console Help)
+- publisher: Google Play
+- url: https://support.google.com/googleplay/android-developer/answer/12154973?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: base plans, offers, free trial and introductory phases, grace
+  period, account hold, price-change notice of 30 or 60 days
+
+## S16621
+- title: Understand promotional content (Play Console Help)
+- publisher: Google Play
+- url: https://support.google.com/googleplay/android-developer/answer/12929029?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: promotional content types, eligibility, Events tab regions list
+
+## S16622
+- title: Track and fix submissions that do not meet content guidelines (Play
+  Console Help)
+- publisher: Google Play
+- url: https://support.google.com/googleplay/android-developer/answer/12932123?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: review in under 24 hours; submit at least four days before the
+  start date

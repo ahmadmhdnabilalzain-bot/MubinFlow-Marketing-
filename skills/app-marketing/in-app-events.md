@@ -37,11 +37,25 @@ can be edited.
 
 ## Google Play
 
-The pack did not read a Play Console page on its promotional events
-feature (the page opened held no usable text). Treat Play offers as
-[unverified] and check the Play Console help page "promotional
-content" before planning. Custom store listings and Google Ads
-campaigns give a Play-side way to show an offer. [S28]
+Read 2026-12-14 [S16621][S16622]:
+- Promotional content is a self-service Play tool for offers, events
+  and major updates. It is open to all games and to apps that meet
+  Google's Premium growth tools criteria, so a non-game app may not
+  have it.
+- It shows on the store listing page, and on the Apps, Games, Events
+  and search surfaces when it meets the content quality guidelines;
+  content that misses them shows on the listing page only.
+- The Events tab is limited to games in 17 named markets (Australia,
+  Brazil, Canada, France, Germany, Hong Kong, India, Indonesia, Italy,
+  Japan, Korea, Mexico, Russia, Taiwan, Turkiye, the UK and the US).
+  The UAE is not on the list, so plan no Events tab reach there.
+- Every submission is reviewed in several languages, usually inside 24
+  hours; submit at least four days before the start date.
+- Custom store listings and Google Ads campaigns remain the other
+  Play-side ways to show an offer [S28].
+- Method: write the tagline to state what, why and how, the three
+  things the quality page asks for, and ship the Arabic and English
+  text together [judgment on the Arabic pairing].
 
 ## Calendar rules for the UAE
 

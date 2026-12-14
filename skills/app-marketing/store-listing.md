@@ -123,8 +123,14 @@ date read before acting.
   description: "#1", "App of the year", "Free", "No Ads". Capitals
   only if the brand is capitalised; no emoji or stray symbols.
 - The asset sizes (icon 512, feature graphic 1024 x 500, screenshots)
-  sit behind folded sections that did not render today; the 2026-12-10
-  reading stands [S26].
+  sit behind folded sections that did not render again on 2026-12-14;
+  the 2026-12-10 reading stands [S26]. A search of Google's own page
+  the same day returned the same figures as page text: icon 512 x 512,
+  32-bit PNG up to 1,024 KB; feature graphic 1024 x 500, JPEG or
+  24-bit PNG without alpha, required to publish; phone screenshots 2
+  to 8, PNG or JPEG, each side 320 to 3,840 px, up to 8 MB. The
+  snippets disagreed on the alpha and ratio rules, so keep the
+  files inside both readings [unverified until the folds render].
 - By publishing, the developer licenses Google to reuse icon,
   screenshots and video in promotion; the "External marketing" box
   in Store settings restricts that.
