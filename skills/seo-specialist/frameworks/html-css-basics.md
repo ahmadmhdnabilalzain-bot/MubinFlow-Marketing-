@@ -1,6 +1,6 @@
 # Framework: the HTML and CSS a specialist reads and writes
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 Use when: reading a template, writing exact change instructions for the
 web-developer, or checking rendered output. Not for: editing a live site; every
@@ -67,6 +67,54 @@ it in the rendered HTML.
 Browser inspector (elements, network, performance), view-source, a
 crawler's raw and rendered modes, the URL inspection tool for the
 rendered page. Never paste untested code into a live theme.
+
+
+## Settings read from Google, 2026-12-14
+
+- Robots meta and `X-Robots-Tag` rules are case-insensitive, may be
+  combined in one comma list or several tags, and other engines may
+  not treat them the same: `noindex`, `nofollow`, `none` (both),
+  `nosnippet`, `max-snippet:n`, `max-image-preview`,
+  `max-video-preview`, `unavailable_after`, `indexifembedded` (only
+  with `noindex`) [S14026].
+- `nosnippet` and `max-snippet` apply to web search, Images, Discover,
+  AI Overviews and AI Mode, and limit direct use of the content as
+  input for the AI features; `data-nosnippet` hides one section; if
+  `max-snippet:50` and `nosnippet` both appear, `nosnippet` applies
+  [S14026].
+- Canonical via JavaScript: HTML is the best place. If you must use
+  script, set it to the same value as the HTML, never a different URL;
+  where no HTML canonical exists, script may add it [S14027].
+
+## Advanced methods
+
+1. Head diff. Save the raw and rendered `<head>` for each template and
+   diff them; any change to title, canonical, robots or hreflang
+   after rendering is a defect.
+2. Header audit. Fetch five URLs per template with `curl -I` and read
+   `X-Robots-Tag`, `Link`, cache and content type; PDFs and images are
+   controlled only by headers.
+3. Rule stack check. List every robots rule on a URL (robots.txt, meta,
+   header); the most restrictive path wins, so a stray header can undo
+   a clean page.
+4. Instruction format. Each change request lists file, selector,
+   before, after, the verify command and the expected output.
+5. Logical CSS for RTL. Ask for `margin-inline-*` and `text-align:
+   start` so one stylesheet serves both directions.
+6. Print the check. For each change keep a before and after of the
+   rendered snippet in the ticket.
+
+## Choosing
+
+- Brief: a CMS where you cannot edit templates. Ask for the CMS
+  setting, not code; why not a hand edit that the next update
+  overwrites.
+- Brief: SPA that sets titles by script. Ask for server-rendered head
+  tags; compare raw and rendered. Why not trusting the browser tab.
+- Brief: a PDF to keep out of results. Use an `X-Robots-Tag` header;
+  a meta tag cannot be put in a PDF.
+- Brief: a premium page that should not feed AI answers. `nosnippet`
+  or `max-snippet`, knowing it also removes the snippet in Search.
 
 ## Failure modes
 

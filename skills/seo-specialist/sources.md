@@ -2183,3 +2183,79 @@
 - supports: use only with many spammy links and a manual action or
   likely one; file limits 100,000 lines and 2 MB, UTF-8 or ASCII,
   domain: lines, a few weeks to take effect, new list replaces old
+
+## S14024
+- title: Organization structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/organization
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no required properties, add recommended ones that apply;
+  validate with Rich Results Test, inspect, request recrawl; logo and
+  knowledge panel effects
+
+## S14025
+- title: General structured data guidelines
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/sd-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: manual action removes rich result eligibility only; no
+  guarantee of display; markup must match main content and not be
+  hidden; JSON-LD recommended; do not block marked-up pages
+
+## S14026
+- title: Robots meta tag, data-nosnippet and X-Robots-Tag specifications
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: valid rules; combined in lists or tags; nosnippet and
+  max-snippet apply to AI Overviews and AI Mode; nosnippet wins over
+  max-snippet; indexifembedded needs noindex
+
+## S14027
+- title: JavaScript SEO basics
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: canonical by script allowed only if equal to the HTML one;
+  HTML is best; script may set it if none in HTML
+
+## S14028
+- title: How Google crawls locale-adaptive pages
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/locale-adaptive-pages
+- published: 2025-12-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: default Googlebot IPs appear US-based, no Accept-Language;
+  separate locale URLs with hreflang recommended; geo-distributed
+  crawling treated as visitors from that country; same robots rules in
+  each locale; verify by reverse DNS
+
+## S14029
+- title: Search Engine Market Share in United Arab Emirates
+- publisher: StatCounter Global Stats
+- url: https://gs.statcounter.com/search-engine-market-share/all/united-arab-emirates
+- published: 2026-11
+- retrieved: 2026-12-14
+- tier: X
+- supports: November 2026 shares: Google 96.26, Bing 2.35, Yandex 0.93,
+  Yahoo 0.19, DuckDuckGo 0.15 per cent, all platforms
+
+## S14030
+- title: IndexNow documentation and FAQ
+- publisher: IndexNow.org
+- url: https://www.indexnow.org/documentation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 10,000 URLs per POST; key 8 to 128 characters; 200 on
+  success; submission shared across participating engines (Bing, Naver,
+  Seznam.cz, Yandex, Yep)
