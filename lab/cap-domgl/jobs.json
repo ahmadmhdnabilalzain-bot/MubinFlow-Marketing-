@@ -1,0 +1,62 @@
+{
+ "model": "Z-Image-Turbo",
+ "outdir": "lab/cap-domgl/assets/generated",
+ "jobs": [
+  {
+   "id": "dune-01",
+   "prompt": "Aerial photograph of wind-carved red sand dunes at low golden sun, long crisp shadows, fine ripple texture, Rub al Khali, medium format, no people",
+   "width": 960,
+   "height": 1200,
+   "seed": 3900
+  },
+  {
+   "id": "dune-02",
+   "prompt": "Blue hour over Arabian desert dunes, cool teal shadows, last warm light on ridge crests, sharp sand grain, cinematic photograph, no people",
+   "width": 960,
+   "height": 1200,
+   "seed": 3901
+  },
+  {
+   "id": "dune-03",
+   "prompt": "Close macro photograph of pale sand and salt crust on a desert flat, raking light, brown shadows, hyper detailed texture",
+   "width": 960,
+   "height": 1200,
+   "seed": 3902
+  },
+  {
+   "id": "dune-04",
+   "prompt": "Dusk haze over violet-pink desert dunes, soft atmospheric depth, a single camel track line in the sand, fine art photograph",
+   "width": 960,
+   "height": 1200,
+   "seed": 3903
+  },
+  {
+   "id": "dune-05",
+   "prompt": "Edge of a green oasis with date palms meeting dark orange dunes, late afternoon, aerial photograph, rich colour",
+   "width": 960,
+   "height": 1200,
+   "seed": 3904
+  },
+  {
+   "id": "dune-06",
+   "prompt": "Ember coloured dune ridges at sunset, strong rim light, wind-blown sand plume off a crest, telephoto photograph",
+   "width": 960,
+   "height": 1200,
+   "seed": 3905
+  },
+  {
+   "id": "dune-07",
+   "prompt": "Desert dunes under a starry night sky, long exposure, indigo tones, faint milky way, ridge silhouettes",
+   "width": 960,
+   "height": 1200,
+   "seed": 3906
+  },
+  {
+   "id": "dune-08",
+   "prompt": "Pale grey salt basin with distant low dunes in soft overcast light, minimal composition, aerial photograph",
+   "width": 960,
+   "height": 1200,
+   "seed": 3907
+  }
+ ]
+}

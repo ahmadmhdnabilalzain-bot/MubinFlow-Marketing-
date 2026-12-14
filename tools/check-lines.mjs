@@ -24,9 +24,13 @@ const SKIP_FILES = new Set(['pnpm-lock.yaml', 'package-lock.json',
   'yarn.lock', 'next-env.d.ts',
   'AGENTS.md']);
 
+// Generated font data (three.js typeface files) is one long line.
+const DATA_SUFFIX = /\.typeface\.json$/;
+
 export function isChecked(name) {
   const base = path.basename(name);
-  return EXTS.has(path.extname(base)) && !SKIP_FILES.has(base);
+  return EXTS.has(path.extname(base)) && !SKIP_FILES.has(base)
+    && !DATA_SUFFIX.test(base);
 }
 
 export function listFiles(dir, skip = () => false) {

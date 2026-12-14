@@ -5452,3 +5452,46 @@ The owner's words are in
   owner's call. EUR-IS-2 cannot hold network volumes. GPU time stays
   inside the 8 USD cap. The volume id lives in platform config, not
   in this public file.
+
+### 4jg. The master web guide binds the agent (owner, 14 Dec)
+
+- **Owner**: sent a master guide for websites: 3D and motion
+  techniques, colour (60-30-10, no pure black or white, tinted
+  neutrals, WCAG contrast, three text tones, semantic colours, oklch),
+  spacing (4/8 grid, proximity, clamp, 65ch measure, 30-40 per cent
+  negative space), editorial type scale, cursors and audio, preloaders
+  and pacing, performance and mobile, and a five-part avoid list.
+- **Decided**: under 4ja every rule in it binds the web-developer
+  agent, in its pack and agent file, as rules it follows and checks
+  on its own builds. Where the guide names a tool the agent may not
+  use, the ruling that bans it stands and the guide's aim is met
+  another way: GSAP stays banned (4dx, 4iz), so pinning and scrubbing
+  use CSS sticky, scroll-driven animation and Lenis; Barba and Taxi
+  give way to the View Transitions API and client routing; OGL and
+  Curtains give way to three; Howler gives way to the Web Audio API;
+  Spline scenes are not used. Pure black and white are banned in CSS
+  and in WebGL clear colours alike. A preloader may not hold first
+  paint past the largest-contentful-paint budget, and a custom cursor
+  never replaces the native one on touch or under reduced motion.
+
+### 4jh. Copy, light, wayfinding and media join the guide (owner, 14 Dec)
+
+- **Owner**: added four parts to the master web guide: copy written
+  like an editorial director (2-4 word headlines, concrete subtext,
+  bespoke microcopy, never "Learn more" or "Click here"); light and
+  glass (top edges catch light, bottom edges fall to shadow, layered
+  blur with an inner highlight); wayfinding (a clean floating header
+  of 3-4 links and one action, scroll progress or chapter index on
+  long pages, a full-screen choreographed menu); media direction (one
+  grade and mood across every image, loop and model; seamless muted
+  looping video where real-time 3D is too heavy).
+- **Decided**: binding under 4ja, folded into the 4jg checklist.
+  Settled points: a highlight such as a top edge at 15 per cent white
+  is a translucent light, not a pure white fill, so it is allowed and
+  the pure black or white check flags opaque fills only. Chapter
+  numbers are allowed as wayfinding, never as labels for a technique
+  (never-list C1). Copy is written in English and Arabic alike. Text
+  on glass, and a header in difference blend, still meet the contrast
+  ratios. The full-screen menu traps focus, closes on Escape and
+  returns focus. Looping video plays muted and inline, shows a poster
+  and pauses under reduced motion, and has a pause control.
