@@ -168,8 +168,8 @@ Frameworks:
   read for a scheduling sheet, x 5, VAT and the owner's range check.
 - [Service route lines](frameworks/service-route-lines.md): read for
   the lines of a logo, website, profile or scheduling order.
-- [Token counts](frameworks/token-budgets.md): read to count Claude
-  and Gemini tokens per run, and tool and server-tool overhead.
+- [Token counts](frameworks/token-budgets.md): Claude and Gemini tokens
+  per run, tool overhead.
 - [Pass rate](frameworks/retries-and-rejects.md): 90% allowance, rounds.
 - [Currency](frameworks/currency-and-rounding.md): dirham rate, rounding.
 - [Shared and fixed costs](frameworks/shared-and-fixed-costs.md): relays,
@@ -182,8 +182,8 @@ Frameworks:
   read for cost x 5, the refusal of every discount, and margin.
 - [Client price and VAT](frameworks/client-price-and-vat.md): read for
   tiers, the month, 5% VAT and a client's ask for one figure.
-- [Media rates](frameworks/media-rates.md): plan reach from a rate.
-- [UAE benchmarks](frameworks/uae-benchmarks.md): UAE agency ranges.
+- [Media rates](frameworks/media-rates.md): reach from a rate;
+  [UAE benchmarks](frameworks/uae-benchmarks.md): agency ranges.
 - [Coverage and film seconds](frameworks/coverage-and-film-seconds.md):
   read for takes, seconds generated and the rival reads.
 - [Resolution, 4K and resizes](frameworks/resolution-and-resizes.md):
