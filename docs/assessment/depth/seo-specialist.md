@@ -10,8 +10,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   Choosing added; advanced methods thin
 - `frameworks/clusters-eeat.md`: 2 (was 1); D21: settings read 2026-12-14,
   methods, Choosing added
-- `frameworks/core-web-vitals.md`: 2 (was 1); D3: settings read 2026-12-14,
-  Choosing added; no traps; advanced methods thin
+- `frameworks/core-web-vitals.md`: 2>3 (was 1); D51: web.dev, Search Console,
+  CrUX, FID pages read 2026-12-14
 - `frameworks/duplicates-facets.md`: 2 (was 1); D21: settings read 2026-12-14,
   methods, Choosing added
 - `frameworks/executive-seo-communication.md`: 2 (was 1); D21: settings read
@@ -50,10 +50,10 @@ today, advanced methods, traps, decision rules and a Choosing part.
   methods, Choosing added
 - `frameworks/structured-data-entity-graph.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `frameworks/structured-data.md`: 2 (was 1); D3: settings read 2026-12-14,
-  Choosing added; advanced methods thin
-- `frameworks/titles-media.md`: 2 (was 1); D3: settings read 2026-12-14,
-  Choosing added; advanced methods thin
+- `frameworks/structured-data.md`: 2>3 (was 1); D51: policies, product, local,
+  breadcrumb, article, changelog read 2026-12-14
+- `frameworks/titles-media.md`: 2>3 (was 1); D51: title, snippet, image, video
+  pages read 2026-12-14
 - `frameworks/youtube-and-video-seo.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
 - `frameworks/zero-click-ai.md`: 2 (was 1); D21: settings read 2026-12-14,

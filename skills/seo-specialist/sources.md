@@ -358,14 +358,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: rowLimit and dataState parameters
-## S54
-- title: Understanding page experience in Google Search results
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/page-experience
-- published: 2026-09-22
-- retrieved: 2026-12-06
-- tier: P
-- supports: no single page experience signal
 ## S55
 - title: Google image SEO best practices
 - publisher: Google Search Central
@@ -374,30 +366,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: image markup, formats, alt text
-## S56
-- title: Video SEO best practices
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/video
-- published: 2025-12-18
-- retrieved: 2026-12-06
-- tier: P
-- supports: video indexing requirements, watch pages
-## S57
-- title: Video sitemaps and alternatives
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps
-- published: 2026-05-20
-- retrieved: 2026-12-06
-- tier: P
-- supports: video sitemap required tags
-## S58
-- title: Video (VideoObject) structured data
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/video
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: VideoObject required properties
 ## S59
 - title: General structured data guidelines
 - publisher: Google Search Central
@@ -422,14 +390,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: product snippets versus merchant listings
-## S62
-- title: Product snippet structured data
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/product-snippet
-- published: 2026-09-08
-- retrieved: 2026-12-06
-- tier: P
-- supports: product snippet required properties
 ## S63
 - title: Local business structured data
 - publisher: Google Search Central
@@ -446,54 +406,6 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Organization markup properties
-## S65
-- title: Breadcrumb structured data
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: BreadcrumbList required properties
-## S66
-- title: Article structured data
-- publisher: Google Search Central
-- url: https://developers.google.com/search/docs/appearance/structured-data/article
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Article recommended properties
-## S67
-- title: Interaction to Next Paint (INP)
-- publisher: web.dev
-- url: https://web.dev/articles/inp
-- published: 2025-09-02
-- retrieved: 2026-12-06
-- tier: P
-- supports: INP thresholds
-## S68
-- title: First Input Delay (FID)
-- publisher: web.dev
-- url: https://web.dev/articles/fid
-- published: 2024-10-06
-- retrieved: 2026-12-06
-- tier: P
-- supports: FID retired and replaced by INP
-## S69
-- title: Cumulative Layout Shift (CLS)
-- publisher: web.dev
-- url: https://web.dev/articles/cls
-- published: 2023-04-12
-- retrieved: 2026-12-06
-- tier: P
-- supports: CLS thresholds
-## S70
-- title: Largest Contentful Paint (LCP)
-- publisher: web.dev
-- url: https://web.dev/articles/lcp
-- published: 2025-09-04
-- retrieved: 2026-12-06
-- tier: P
-- supports: LCP good threshold
 ## S71
 - title: Basic setup, Business Profile APIs
 - publisher: Google for Developers
@@ -2700,3 +2612,148 @@
 - tier: P
 - supports: default 15 MB file limit for Google crawlers; projects may
   set smaller or larger limits
+
+## S17023
+- title: Video sitemaps and alternatives
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/video-sitemaps
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video:thumbnail_loc required; description at most 2,048
+  characters; duration 1 to 28,800 seconds; uploader name at most
+  255
+
+## S17024
+- title: Video structured data (VideoObject)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VideoObject required properties include thumbnailUrl and
+  uploadDate; SeekToAction and clip markup optional
+
+## S17025
+- title: Web Vitals
+- publisher: web.dev
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: good targets LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th
+  percentile; a page passes when all three meet them
+
+## S17026
+- title: Core Web Vitals report
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9205520
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: status per URL group and device by worst metric; LCP 2.5 s and 4
+  s, INP and CLS bands; 28-day validation monitoring
+
+## S17027
+- title: Chrome UX Report API
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/crux/api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CrUX API returns histogram of three bins and p75 for LCP, INP, CLS
+
+## S17028
+- title: Understanding page experience in Google Search results
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/page-experience
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no single page experience signal; core ranking systems use many
+  signals aligned with page experience
+
+## S17029
+- title: Interaction to Next Paint (INP)
+- publisher: web.dev
+- url: https://web.dev/articles/inp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: INP good at 200 ms or less, poor above 500 ms; lab tools cannot
+  measure INP, total blocking time is a proxy
+
+## S17030
+- title: First Input Delay (FID)
+- publisher: web.dev
+- url: https://web.dev/articles/fid
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: FID no longer a Core Web Vital; support ended 9 September 2024
+
+## S17031
+- title: Cumulative Layout Shift (CLS)
+- publisher: web.dev
+- url: https://web.dev/articles/cls
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CLS good at 0.1 or less, poor above 0.25
+
+## S17032
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev
+- url: https://web.dev/articles/lcp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP good at 2.5 seconds or less
+
+## S17033
+- title: Merchant listing structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: required name and image plus offers; images crawlable, minimum 50K
+  pixels; overlaps product snippets
+
+## S17034
+- title: Product snippet structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/product-snippet
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: product snippet properties for review and rating display
+
+## S17035
+- title: Local business structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/local-business
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: address required; recommended hours, geo, telephone; can sit on
+  any page
+
+## S17036
+- title: Breadcrumb structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/breadcrumb
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BreadcrumbList with at least two ListItems; typical user path;
+  data-vocabulary.org no longer eligible
+
+## S17037
+- title: Article structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/article
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no required properties; add recommended properties that apply
