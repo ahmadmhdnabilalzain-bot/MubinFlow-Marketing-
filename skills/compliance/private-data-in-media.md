@@ -1,6 +1,6 @@
 # Private information in footage and screen recordings
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read before filming, screen-recording, editing or publishing any
 footage that shows a screen, a workplace, a vehicle, a home or a
@@ -121,6 +121,33 @@ below is recorded in the frame-check record in section 7.
    5) and re-open the exported file, not the project.
 7. **Check what was published or sent for review.** A review link, a
    preview GIF or a poster frame is a publication.
+
+## 4b. Metadata strip, run 2026-12-14
+
+Run here with FFmpeg 6.1.1 on a test clip carrying a title, a GPS
+location and a comment naming a camera operator. Before the strip,
+`ffprobe -show_entries format_tags` printed the title, `comment`,
+`location` and an `encoder` tag. After
+`ffmpeg -i in.mp4 -map 0 -map_metadata -1 -c copy -fflags +bitexact
+-flags:v +bitexact out.mp4` the title, comment, location and encoder
+were gone; only container tags remained (brand, handler name,
+language), which hold no personal data. Done when `ffprobe` on the
+final export shows no title, comment, location or encoder.
+Traps: `-c copy` keeps the picture exactly, so a burned-in name stays;
+metadata in a separate sidecar or caption file needs its own check;
+photographs need their own tool for EXIF, which was not run here.
+
+## Choosing the redaction method
+
+- Opaque fill or crop: fits any frame holding a name, plate, ID or
+  number; the default, because it cannot be reversed.
+- Replace with a dummy value (demo account): fits screen recordings of a
+  product, redone on invented data; the cheapest and cleanest.
+- Blur or mosaic: fits a bystander's face at the edge of a street shot
+  only when strong enough that no feature or text survives; never for
+  text, plates or documents, where a blur can be sharpened.
+- Re-shoot: fits a frame where redaction would hide the point of the
+  shot; cheaper than a failed review.
 
 ## 5. How to redact so it holds
 

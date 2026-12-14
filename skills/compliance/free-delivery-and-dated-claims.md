@@ -1,6 +1,6 @@
 # "Free", delivery promises and dated stamps
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read before writing "free delivery", "free gift", "free trial" or any
 "free" line; any promise of when goods arrive ("at your door Tuesday",
@@ -40,7 +40,10 @@ the consumer protection file [S11].
   how long a dated stamp may run. The rules below come from the
   misleading-advertising test applied to these claims, and are tagged
   [judgment]. The 2026 amendment to Decision 66/2023 was not readable
-  [S13]; hold article numbers until the client's lawyer confirms in writing.
+  [S13]; press coverage read 2026-12-14 says it touches Articles 9, 40
+  and 41 only (temporary price measures, platform responsibility,
+  penalties), none on "free" or delivery wording [S14200]. Hold article
+  numbers until the client's lawyer confirms in writing.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
@@ -242,3 +245,19 @@ Rimal Roastery's TikTok ad: a bag stamped "Roasted 12 Dec", the line
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Choosing the wording of a delivery or free claim
+
+- "Free delivery over AED 150, UAE-wide": fits a client with one rate
+  and full-emirate cover; threshold in the headline.
+- "Free delivery in Dubai and Abu Dhabi": fits a client whose courier
+  cover or cost differs by emirate; name the areas, never "UAE-wide".
+- "Delivered in 2 to 4 days": fits a client whose last 90 days meet the
+  promise for at least 95 per cent of orders; otherwise state the slowest
+  honest time.
+- "Same day": fits a named zone, an order cut-off time and stock held in
+  that zone; never a country-wide line.
+- "Free gift": fits a gift whose cost and stock are on file and a price
+  that was not raised; not a fit for a repriced main item.
+- Dated stamp ("made today", roast date): fits a product with a real
+  production record per batch; skip it where batches are not dated.

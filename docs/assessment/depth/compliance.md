@@ -34,8 +34,8 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
   2026-12-06
 - `financial-promotion.md`: 2 (was 2); no Choosing; read 2026-12-06
 - `food-supplements-cosmetics.md`: 2 (was 2); no Choosing; 10 unverified items
-- `free-delivery-and-dated-claims.md`: 1 (was 1); three sources only; no
-  Choosing
+- `free-delivery-and-dated-claims.md`: 2 (was 1); read against the regulation;
+  Choosing added; press-only 2026 amendment
 - `healthcare-advertising.md`: 2 (was 2); no Choosing; read 2026-12-06
 - `ip-and-likeness-more.md`: 2 (was 2); no Choosing; read 2026-12-06
 - `ip-and-likeness.md`: 2 (was 2); no Choosing; read 2026-12-06
