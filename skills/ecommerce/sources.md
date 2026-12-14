@@ -633,3 +633,14 @@
 - supports: festival and sale dates; Ramadan expected 2027-02-08 subject
   to the moon sighting; Eid Al Fitr forecast 2027-03-10 (page
   when-does-ramadan-2027-begin)
+
+## S16625
+- title: Reference - Catalog (feed fields and formats)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/catalog/reference.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: feed formats CSV, TSV, RSS and Atom XML; id 100, title 200,
+  description 9,999 characters; image 500 x 500 minimum under 8 MB; price
+  format
