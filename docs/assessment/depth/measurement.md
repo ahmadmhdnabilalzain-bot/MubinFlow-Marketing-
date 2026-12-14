@@ -6,13 +6,15 @@ today, advanced methods, traps, decision rules and a Choosing part.
 
 - `attribution.md`: 3 (was 2); D46: Snapchat, TikTok, Google Ads windows
   read 2026-12-14
-- `benchmarks.md`: 2 (was 2); no Choosing; few dated vendor figures
-- `choosing-a-method.md`: 2 (was 2); no dated sources; tools not read today
+- `benchmarks.md`: 3 (was 2); D61: DataReportal figures re-read, Choosing added
+- `choosing-a-method.md`: 3 (was 2); D61: vendor data minimums re-read, tool
+  floor stated
 - `clean-rooms-and-tag-gateway.md`: 3 (was 1); D24: re-read, Choosing and
   traps added
 - `consent-and-privacy.md`: 2 (was 2); D46: Choosing added; Mozilla page
   blocked, Chrome after April 2025 unread
-- `data-quality-checklist.md`: 2 (was 2); no Choosing; tolerances unsourced
+- `data-quality-checklist.md`: 3 (was 2); D61: vendor figures re-read, Choosing
+  added; tolerances stay agency rules
 - `event-limits.md`: 3 (was 2); D24: limits re-read, Choosing and traps added
 - `event-taxonomy.md`: 3 (was 2); D46: Meta standard events read,
   Choosing and traps added
@@ -34,8 +36,10 @@ today, advanced methods, traps, decision rules and a Choosing part.
   today
 - `gtm-web-container.md`: 3 (was 2); D46: workspaces, size advice read;
   Choosing and traps added
-- `incrementality.md`: 2 (was 2); no Choosing; methods unsourced beyond tools
-- `intervals.md`: 2 (was 2); no Choosing; one textbook method unsourced
+- `incrementality.md`: 3 (was 2); D61: Google, Meridian, Robyn re-read; two
+  lines marked unverified
+- `intervals.md`: 3 (was 2); D61: NIST Wilson, Chapman read, tables re-run,
+  Choosing
 - `kpi-cost-revenue-retention.md`: 2 (was 2); D46: WhatsApp statuses and
   pricing types read; email sender rules not re-read
 - `kpi-reach-engagement.md`: 2 (was 1); D24: Instagram read; TikTok organic
@@ -67,15 +71,17 @@ today, advanced methods, traps, decision rules and a Choosing part.
   not vendor
 - `reconciling-reports.md`: 3 (was 2); D46: Meta reach read, Choosing and
   traps added
-- `reading-test-data.md`: 2 (was 2); no Choosing; thresholds unsourced
+- `reading-test-data.md`: 3 (was 2); D61: Meta A/B page read, figures re-run,
+  Choosing; 10 percent impression gap stays a rule
 - `replay-and-heatmap-consent.md`: 3 (was 1); D24: Clarity consent and masking
   read today
-- `reporting-cadence.md`: 2 (was 1); D24: freshness timeline read; no vendor
-  setting
+- `reporting-cadence.md`: 3 (was 2); D61: freshness page re-read; thresholds
+  stay agency rules
 - `server-side-and-dedup.md`: 3 (was 3); D46: TikTok dedup read
-- `small-sample-decisions.md`: 2 (was 2); no Choosing; methods from textbooks
+- `small-sample-decisions.md`: 3 (was 2); D61: figures re-run, Choosing added
 - `spend-for-target.md`: 3 (was 2); D24: Robyn and Meridian methods added
-- `test-statistics.md`: 2 (was 2); no Choosing; one threshold unsourced
+- `test-statistics.md`: 3 (was 2); D61: SRM threshold read, BH and Bonferroni
+  sources, Choosing
 - `tracking-stack.md`: 3 (was 2); D46: LinkedIn, TikTok click ids read,
   Choosing and traps added; call-tracking setup varies by provider
 - `unit-economics.md`: 3 (was 2); D46: Tabby pricing read, no list

@@ -1,6 +1,7 @@
 # Intervals for the numbers clients ask about
 
-Verified: 2026-12-13. Formulas are textbook; sources are tagged.
+Verified: 2026-12-14. Formulas read from NIST and the package
+documentation, each run once today; sources are tagged.
 
 Use when a client needs a range, not a point: the effect of a
 promotion by branch, a lift against break-even, a survey of a small
@@ -114,7 +115,9 @@ category [judgment].
 
 Under about 30 people, the normal interval fails: it can run below 0
 or above 100 percent. Use the Wilson interval, which NIST gives with
-its formula [S310]:
+its formula and recommends for virtually all n and p; its lower limit
+cannot be negative [S310][S18000]. Run today on 8 of 12: 39.1 to 86.2
+percent:
 
 centre = (p + z^2 / 2n) / (1 + z^2 / n); half-width = z x square root
 of (p(1 - p)/n + z^2 / 4n^2) / (1 + z^2 / n); z = 1.96.
@@ -133,8 +136,8 @@ count, not the percentage.
 ## Exact small-n intervals and detection sample size
 
 Exact (Clopper-Pearson) 95 percent intervals, in percent, for k
-events of n; author's computation from the binomial, recompute to
-verify [judgment]:
+events of n; computed from the beta quantiles on 2026-12-14 and every
+cell matched [S323]:
 
 | n | 0 events | 1 | 2 | 3 | half (n/2) |
 |---|---|---|---|---|---|
@@ -158,9 +161,10 @@ gives 59 [judgment]. Use it to say how many cases a check needs before
 Question: two lists or two samples each caught part of a group; how
 big is the group? Count a, the first list; b, the second; m, found on
 both. Plain form (Lincoln-Petersen): total = a x b / m. Small-sample
-form (Chapman): total = (a + 1)(b + 1) / (m + 1) - 1, which is
-defined when m is 0 and is less biased when m is small
-[unverified: textbook method, no primary source read for this pack].
+form (Chapman 1951): total = (a + 1)(b + 1) / (m + 1) - 1, which is
+defined when m is 0 and is less biased when m is small. The package
+documentation names Petersen, Chapman and the Ricker variant (Chapman
+without the final minus 1) and cites Krebs (1989) [S18005].
 
 Worked case (fictional): 40 customers in the CRM export, 30 in the
 loyalty list, 12 in both. Plain: 40 x 30 / 12 = 100. Chapman: 41 x 31
@@ -171,6 +175,22 @@ It holds only if the two catches are independent and each person is
 equally likely to be caught. If people on one list tend to be on the
 other, the total is understated; say so and give the seen count as the
 floor [judgment]. With m under 5 give a range, not one figure.
+
+## Choosing
+
+- Counts before and after, treated against comparison, parallel
+  history: difference of differences. A single changed branch with no
+  comparison: do not use it; say "not measurable".
+- A decision against a break-even: the lift interval in AED. A plain
+  "is it up?" question: the interval alone.
+- A survey of a known small population drawn at random: the finite
+  correction. Self-selected answers: the worst-case range, never the
+  correction.
+- Under 30 people or 0 to 3 events: the exact table. Otherwise Wilson,
+  not the plain normal form, which can fall below 0 percent [S18000].
+- Two lists that overlap: Chapman. It does not suit lists that share a
+  source (both from one CRM): the total is understated, so give the
+  seen count as the floor.
 
 ## Failure modes
 

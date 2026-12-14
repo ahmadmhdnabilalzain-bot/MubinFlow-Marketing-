@@ -1,6 +1,7 @@
 # Incrementality
 
-Verified: 2026-12-06. Minimums and access rules are set by the
+Verified: 2026-12-14 (vendor pages re-read; two lines unconfirmed,
+marked). Minimums and access rules are set by the
 platforms and change; re-check before promising a study.
 
 Use when asked whether a channel truly adds sales beyond what would
@@ -40,17 +41,19 @@ to existing buyers, where many people were already going to buy.
    audience is withheld from the ads; compare conversion rates.
    - Platform lift studies run this for you. Meta's Lift Study splits
      accounts into test (sees ads) and control (does not) to estimate
-     incremental conversions; access is limited and breakdowns need at
-     least 100 conversions across test and control [S9]. TikTok's
+     incremental conversions; a random test group sees the ads and a
+     control group does not [S18011]. Access is limited, and breakdowns
+     needing at least 100 conversions across both groups [S9] is not on
+     the page read today [unverified, 2026-12-06 reading]. TikTok's
      Conversion Lift Study is a managed test against control, set up
      through TikTok representatives, with minimum spend and a run
      length that the page leaves unstated [S16]. Google's Conversion
      Lift based on users (home for these minimums: the paid specialist
      pack, bidding file) is not available to all accounts, needs a
      campaign budget of at least USD 5,000 and at least 1,000 observed
-     conversions a month, runs at least 7 days (over 14 days
-     recommended), and needs consistent conversions in a 7 to 14 day
-     pre-period [S93].
+     conversions a month [S18008]. A run of at least 7 days (over 14
+     recommended) and a 7 to 14 day pre-period were read on 2026-12-06
+     [S93] and are absent from the page today [unverified].
    - Owned channels: hold out a random 10 to 20 percent of an email or
      messaging list from a campaign; compare purchases in the window.
 2. **Geographic experiment**: non-overlapping regions are assigned at
@@ -70,13 +73,13 @@ to existing buyers, where many people were already going to buy.
    delayed effects; run at least two full on/off cycles and treat the
    result as directional [judgment].
 6. **Marketing mix modelling**: statistical model of spend against
-   outcomes over time. Meridian's documentation asks for at least two
-   years of weekly data for geo-level models and three years for
-   national or monthly data, and calls its sizing guidance "rough and
-   directional" [S94][S96]. Meta's Robyn asks for at least two years of
-   weekly data, four to five years if only monthly, and about one
-   variable per ten observations [S117]. Robyn is open source under an
-   MIT licence [S10]. Not for a client with under two years of data.
+   outcomes over time. Meridian calls its sizing guidance "rough and
+   directional": a national model with 26 parameters and two years of
+   weekly data (104 points) has four points per parameter, too few;
+   three years (156) gives about 15 [S18009][S94][S96]. Meta's Robyn
+   asks for at least two years of weekly data and one variable per ten
+   observations [S18010][S117]. Robyn is open source under an MIT
+   licence [S10]. Not for a client with under two years of data.
 
 ## Can a small advertiser use them?
 
@@ -124,6 +127,24 @@ window is about 2.5 percent for both groups.
   pool them, enlarge the holdout, or accept a directional answer.
   Measure the holdout on orders, not opens: 62 percent of the list's
   opens come from Apple Mail (fixture), so opens are inflated.
+
+## Choosing
+
+- Owned list of several thousand with consent: a randomised holdout,
+  sized first. Not a platform lift study.
+- Spend above the platform minimums (USD 5,000 budget, 1,000
+  conversions a month for Google) and a request through the account
+  representative: a platform lift study [S18008]. Below them it does
+  not suit the brief.
+- National brand across emirates with daily geo data: a geo test or
+  matched markets. A one-site business does not suit it.
+- A year or less of data and no test possible: a pulse test on one
+  channel and the three-number method. Marketing mix modelling does
+  not suit under two years of weekly data [S18010].
+- Two or more years of weekly data, several channels, budget to
+  re-allocate: a mix model, checked against any holdout result.
+- Decision size: a cheap reversible budget move needs a directional
+  answer; a move of most of a budget needs a randomised result.
 
 ## Designing any test (checklist)
 
