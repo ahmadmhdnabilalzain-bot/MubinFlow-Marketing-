@@ -5328,3 +5328,9 @@ The owner's words are in
   reduced motion gets a designed still version; running text keeps a
   readable measure; the fixed light mubinflow.ae palette (4if) stays,
   made rich with texture and depth.
+- **Runpod go (owner, 14 Dec, 21:13)**: "Runpod is fine." One RTX
+  4090 community pod (0.34 USD/h, 40 GB volume) started at 21:13 for
+  Blender Cycles renders, open-licence image models and GPU WebGL
+  benchmarks. Stopped when idle; total spend capped at 8 USD of the
+  9.33 USD prepaid balance. A larger machine or more spend goes back
+  to the owner.
