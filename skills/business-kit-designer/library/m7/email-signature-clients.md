@@ -6,6 +6,9 @@ ran). Per-client CSS support tables on caniemail.com load by script
 and were not readable here, so no support claim below is taken from
 them.
 
+Per-client support tables, dark mode and the right-to-left markup are in
+[support tables](email-client-support-tables.md).
+
 Use when: a client's staff paste a signature into Gmail, Outlook or
 Apple Mail and it breaks, or a template must work in all three. Not
 for: the build steps (see [email signature](

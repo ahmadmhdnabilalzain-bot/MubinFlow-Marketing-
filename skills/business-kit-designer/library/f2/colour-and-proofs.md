@@ -26,6 +26,8 @@ FOGRA49 and FOGRA50 describe sheet-fed offset with matt or gloss
 laminate [S5204]. A web or newsprint job has its own profile.
 Trap: converting twice. Convert once, in one place, with the named
 profile, and keep the brand values beside the converted ones.
+Laminated, uncoated, unknown stock and the FOGRA rows: see [print
+condition data sets](print-condition-data-sets.md).
 
 ## Total ink (TAC) and rich black
 

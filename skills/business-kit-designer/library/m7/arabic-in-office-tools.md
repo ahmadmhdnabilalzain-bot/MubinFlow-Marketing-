@@ -10,6 +10,10 @@ DTP (see [Arabic setting](
 ../../frameworks/arabic-setting-and-kashida.md)); the template build
 (see [office templates](../j3/office-templates.md)).
 
+The file-format elements behind these traps are in [Word direction
+elements](word-direction-elements.md); font download and embedding are
+in [Office cloud fonts](office-cloud-fonts.md).
+
 Map: the rules from "How the program decides"; the traps from
 "Traps"; the test from "The test paragraph"; the choice from
 "Choosing".
