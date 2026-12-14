@@ -11,13 +11,13 @@ Format: path, score now (was), gap.
   none found; settings re-read 2026-12-14
 - `api-lifecycle.md` (read): 2 (was 1);
   no traps
-- `apps-genjutsu-and-studios.md`: 1 (was 0);
+- `apps-genjutsu-and-studios.md`: 0 (was 0);
   connector reading 2026-12-11; not re-read
-- `apps-marketing-studio-presets.md`: 1 (was 0);
+- `apps-marketing-studio-presets.md`: 0 (was 0);
   connector reading 2026-12-11; not re-read
-- `apps-match-cut-tracelab.md`: 1 (was 0);
+- `apps-match-cut-tracelab.md`: 0 (was 0);
   connector reading 2026-12-11; not re-read
-- `apps-viral-presets.md`: 1 (was 0);
+- `apps-viral-presets.md`: 0 (was 0);
   connector reading 2026-12-11; not re-read
 - `catalogue-picture.md`: 2 (was 2);
   no traps; advanced methods thin
