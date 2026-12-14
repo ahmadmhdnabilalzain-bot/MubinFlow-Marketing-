@@ -1830,3 +1830,26 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: automatic opt-in, no opt-out, no guarantee; eligible ad
   types; restricted categories that serve on Bing can serve in Copilot,
   prescription ads need disclaimers; no market list on the page
+
+## S18410
+- title: Advertiser Permit for Individuals (NMA service page, re-read)
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/services/permit-for-an-individual-to-provide-advertising-or-media-content-on-social-media-and-other-digital
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: requirements (trade licence, Digital ID, passport, photo);
+  conditions; Article 5 three-year fee exemption for natural persons;
+  age 18 or Article 7 exemptions; under-18s may use a guardian's
+  licence; no dues owed to the Authority
+
+## S18411
+- title: Cabinet Resolutions 41 and 42 of 2025, portal annex pages
+- publisher: UAE Legislation portal (UAE Government)
+- url: https://uaelegislation.gov.ae/en/legislations/2868/regulations
+- published: 2025-04-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: both resolutions issued 16 Apr 2025, effective 29 May 2025,
+  Gazette 798, state Active; annex table text not served and the
+  download links returned 403 (Cloudflare)
