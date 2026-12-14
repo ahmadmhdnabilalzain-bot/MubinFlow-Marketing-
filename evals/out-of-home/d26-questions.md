@@ -3,7 +3,7 @@
 Source of every key: Dubai OOH Advertising Manual, Edition No. 2, 2024,
 S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 
-### Q1. A brief asks for a three-frame story on a Dubai roadside digital face. What is the answer?
+### Q1. A brief wants a three-frame story on a Dubai roadside face. Answer?
 - answer: Not as a story. The manual bars story-boarding: consecutive
   frames may not build a story or anticipation. Buy frames that each stand
   alone, or confirm in writing with the owner that the rule does not apply.
@@ -11,7 +11,7 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - level: expert
 - kind: selection
 
-### Q2. The manual gives 1 second for transitions in one table and instantaneous in another. What do you do?
+### Q2. One table says 1-second transitions, another instantaneous. Action?
 - answer: Say the two differ, design for a clean cut that also works as a
   1-second change, and have the owner state which applies.
 - file: skills/out-of-home/loops-and-motion.md
@@ -23,7 +23,7 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - file: skills/out-of-home/loops-and-motion.md
 - level: basic
 
-### Q4. What is the minimum hold for a static digital message and what is forbidden in the colour sequence?
+### Q4. Minimum hold for a static digital message; forbidden colour sequence?
 - answer: 10 seconds. Bright-dark-bright is not allowed; only dark-dark-dark
   or bright-bright-bright.
 - file: skills/out-of-home/loops-and-motion.md
