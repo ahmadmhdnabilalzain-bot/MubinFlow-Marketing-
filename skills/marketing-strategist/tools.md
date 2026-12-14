@@ -45,6 +45,8 @@ Re-read today: 2026-12-14 [S15700]-[S15703][S15709].
   impressions or targeting [S4]. Use the country selector; the page does not
   name the UAE, so what the UAE shows is an inference to check on the day [S4].
   Pitfall: absence of ads is not proof a rival does not advertise.
+  Re-read 2026-12-14 [S19610]: includes active paid-partnership
+  branded content; age-restricted ads are hidden when logged out.
 - **Google Ads Transparency Center**: advertisers and their ads on
   Google surfaces, filterable by date and location; use alongside
   the Meta library [S5].

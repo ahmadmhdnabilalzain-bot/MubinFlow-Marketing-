@@ -130,3 +130,24 @@ Format: path, score, what is missing.
 - library/l3/loyalty-design.md: 2: none
 - library/m14/free-strategy-tools.md: 2: none
 - frameworks/market-sizing.md: 0 -> 2 (deepened in D16)
+
+## D77 (read 2026-12-14)
+
+- 1>3 library/l3/behaviour-change-campaigns.md - Michie paper read
+- 1>3 library/l3/pr-and-comms.md - AMEC Barcelona 3.0 read
+- 1>2 library/l3/pr-plan.md - links AMEC reading; steps are judgment
+- 1>2 library/g9/strategy-tools.md - five forces read; SWOT, PESTLE kept
+- 1>3 frameworks/funnel-conversion-diagnosis.md - GA4 funnel help read
+- 1>3 frameworks/test-and-learn.md - Kohavi guide read, formula run
+- 1>3 library/g9/new-offer-stage-gate.md - Stage-Gate overview read
+- 2>3 library/g9/price-research.md - Sawtooth meter page read
+- 1>2 frameworks/behavioural-science.md - EAST, COM-B read; nudges old
+- 1>2 library/g9/budgeting-method.md - ESOV rule still unread
+- 1>3 frameworks/decide-under-uncertainty.md - FPP3 chapter 6 read
+- 1>3 frameworks/one-forecast-and-reserve.md - FPP3 principles read
+- 1>3 frameworks/forecast-peak-budget.md - sums rerun; FPP3 for rules
+- 1>3 playbooks/launch-with-uncertain-date.md - Flyvbjerg paper read
+- 1>2 frameworks/seasonality-planning.md - FPP3 read; UAE dates old
+- 1>3 playbooks/roadmap-90d.md - Scrum Guide 2020 read
+- 1>3 playbooks/competitor-watch.md - Meta Ad Library help read
+- tools.md: Meta Ad Library line re-read; stays 2

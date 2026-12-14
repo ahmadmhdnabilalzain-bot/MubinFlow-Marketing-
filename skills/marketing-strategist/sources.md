@@ -1378,3 +1378,15 @@
   and adapt at least every calendar month; no change that endangers
   the sprint goal; only the product owner may cancel a sprint;
   forecasts do not replace empiricism
+
+## S19610
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ad Library holds all active ads and active paid-partnership
+  branded content; anyone may search; age-restricted ads hidden from
+  minors and logged-out users; report and API cover political ads and
+  EU and UK delivery; downloads need a login
