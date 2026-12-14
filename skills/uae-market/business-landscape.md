@@ -1,6 +1,6 @@
 # Business landscape
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read when the client is a business, the audience is B2B, or a licence
 type shapes the offer. Licensing law belongs to the `compliance` pack:
@@ -51,11 +51,37 @@ promising a service in another emirate or on the mainland
   AED 187,500 [S48]; the rate is in [money](money.md).
 - Corporate tax is 9% on taxable income above AED 375,000 [S49].
 
+## Corporate tax: small business relief (read 2026-12-14)
+
+- The Ministry of Finance extended Small Business Relief: a taxable
+  person with annual revenue up to AED 3 million may use simplified
+  compliance for tax periods ending on or before 31 December 2029
+  (Ministerial Decision 131, amending Decision 73 of 2023) [S14209].
+  The earlier sunset of 31 December 2026 no longer applies.
+- The FTA's own worked example says a business whose revenue passed
+  AED 3 million in the prior period is not eligible for the next one
+  [S14210]. Whether a return is still due is for the accountant; the
+  FTA's August 2026 statement was reported to say yes [unverified].
+- Consequence for a pitch: a small client may owe nothing, but must
+  still file. Do not sell "tax-free" in copy; ask the accountant.
+
 ## Selling to this market [judgment]
 
 - Lead with referrals and named proof, then price.
 - Offer Arabic and English proposals.
 - Quote validity and invoice terms in the first proposal.
 
-Guidance for marketers, not legal advice; check the primary source and note the
+## Choosing
+
+- Pitch a mainland client: ask the licence type and the emirate first;
+  it sets the permit route and who approves outdoor media.
+- Pitch a free-zone client: confirm the licence lets it trade on the
+  mainland before promising a mainland activation.
+- Sell to government or government-linked buyers: plan for registration
+  on the buyer's procurement portal before any proposal; the lead time
+  is the client's, not the agency's.
+- Invoice terms: offer 30 days for SMEs and 60 for large buyers only
+  if the buyer asks; the data above says terms to one month are the
+  norm [S46].
+ advice; check the primary source and note the
 date read before acting.

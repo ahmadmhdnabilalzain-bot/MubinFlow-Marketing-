@@ -852,3 +852,24 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - supports: CBUAE Circular 3 of 2023, effective 27 December 2023: short-term
   credit including BNPL needs a Restricted Licence or a licensed
   partner; interest-free instalments over under 12 months
+
+## S14209
+- title: MoF announces extension of Small Business Relief until 31 December 2029
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/
+- published: 2026-08-07
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ministerial Decision 131 extends Small Business Relief (revenue up
+  to AED 3 million) to tax periods ending on or before 31 December
+  2029
+
+## S14210
+- title: Corporate Tax: Small Business Relief
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/corporate.tax/corporate.tax.topics/small.business.relief.23.aspx
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: FTA worked example: revenue above AED 3 million in the prior
+  period removes eligibility
