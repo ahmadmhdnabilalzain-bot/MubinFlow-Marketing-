@@ -40,3 +40,49 @@ two takes, not a scene.
 June: the sun is near overhead, giving top light on the eyes. January
 at 44 degrees is a workable side light.
 `film-producer/frameworks/light-design.md`
+
+### D8 What exposure time is a 180 degree shutter at 25 fps, and why does
+  it suit a 50 Hz grid?
+1/50 s, a whole multiple of 1/100 s, so mains-lit flicker does not band.
+`film-producer/frameworks/format-and-look.md`
+
+### D9 (expert) At 30 fps, which shutter angles are flicker-safe under 50
+  Hz light?
+108 degrees (1/100 s) and 216 degrees (1/50 s); 180 degrees is 1/60 s
+and bands.
+`film-producer/frameworks/format-and-look.md`
+
+### D10 (expert) Does a 9:16 crop from a 3840 x 2160 master need an
+  upscale? From 1920 x 1080?
+No: 1215 x 2160 holds 1080 x 1920 (downscale 0.89). From 1080p the crop
+is 608 x 1080 and needs 1.78x.
+`film-producer/frameworks/format-and-look.md`
+
+### D11 (selection) A UAE television spot and a vertical-only social
+  job. Which format line each?
+TV: 16:9 at 25 fps. Social: shot vertical at 30 fps, 4K only if
+reframed.
+`film-producer/frameworks/format-and-look.md`
+
+### D12 A plan has 12 generated steps and a 10 per cent second-attempt
+  chance each. How many second attempts do you reserve?
+Two (P80 of the binomial); the mean is 1.2.
+`film-producer/frameworks/takes-and-attempt-budget.md`
+
+### D13 (expert) Why treat a scene with a shared risk as one step in
+  that sum?
+Steps in one scene fail together (same face, same light), so
+independence is generous.
+`film-producer/frameworks/takes-and-attempt-budget.md`
+
+### D14 What ask length is safe for non-skippable YouTube under both
+  vendor readings, and why check the placement for 20?
+15 seconds; Google Ads Help gives 15 to 60, YouTube Help 15 or 20 by
+region, 30 on TV only; the UAE figure is not shown.
+`film-producer/frameworks/durations-and-versions.md` [S12711] [S12712]
+
+### D15 (selection) A 6 s bumper and a 60 s trust story for one client.
+  One master or two pieces?
+Two pieces: different jobs. Nested cut-downs fit one idea in many
+placements.
+`film-producer/frameworks/durations-and-versions.md`

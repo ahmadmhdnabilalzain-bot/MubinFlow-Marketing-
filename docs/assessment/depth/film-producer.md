@@ -10,11 +10,11 @@ examples/rimal-production-plan.md 1 no Choosing, no dated settings
 examples/tharwa-production-plan.md 1 no Choosing, no dated settings
 frameworks/angle-and-meaning.md 1 no Choosing, no dated settings
 frameworks/camera-and-lens-language.md 1->2 settings, traps, Choosing added
-frameworks/durations-and-versions.md 1 no Choosing, no dated settings
-frameworks/format-and-look.md 1 no Choosing, no dated settings
+frameworks/durations-and-versions.md 1->2 settings, traps, Choosing added
+frameworks/format-and-look.md 1->2 settings, traps, Choosing added
 frameworks/light-design.md 1->2 settings, traps, Choosing added
 frameworks/studio-standards.md 1 no Choosing, no dated settings
-frameworks/takes-and-attempt-budget.md 1 no Choosing, no dated settings
+frameworks/takes-and-attempt-budget.md 1->2 settings, traps, Choosing added
 library/m10/animation-planning.md 2 settings not reread
 library/m10/chain-of-title.md 2 settings not reread
 library/m10/clearance-log.md 2 settings not reread

@@ -71,3 +71,38 @@ version.
 No. A one-frame change moves every sound after it and the grade's
 frame lists; make a new version and say the cost first.
 `film-editor/frameworks/picture-lock.md`
+
+### D13 What happened when `Spacing=8` was set on an Arabic caption style
+  in the `subtitles` burn-in run?
+Letters detached and the word order was lost in the spread; never set
+spacing on an Arabic style.
+`film-editor/playbooks/captions-by-shape.md`
+
+### D14 (expert) Why check `ffmpeg -h filter=subtitles` before using the
+  `shaping` option?
+The documented `shaping` option (`complex` for Arabic) was not accepted
+by the FFmpeg 6.1.1 build tested; options differ by release.
+`film-editor/playbooks/captions-by-shape.md` [S12700]
+
+### D15 (selection) A film for TikTok and for a site with a language
+  menu. Burn in or sidecar for each, and why not one for both?
+TikTok: burn in, as sidecars are not used there. Site: sidecar per
+language so the viewer chooses; burned text cannot be switched off.
+`film-editor/playbooks/captions-by-shape.md`
+
+### D16 What did the unwrapped mixed Arabic and Latin line do in the
+  render, and what fixed it?
+The sentence rendered in the wrong order; wrapping it in U+202B and
+U+202C restored right-to-left order with number and Latin name in place.
+`film-editor/playbooks/words-and-captions.md`
+
+### D17 (expert) Does the digit script replace the render check?
+No. It checks digit and sign families in the file; the render, OCR
+round trip and attested-usage check read what is drawn.
+`film-editor/playbooks/words-and-captions.md`
+
+### D18 (selection) A player applies its own bidirectional rules. Do
+  you still wrap every mixed line?
+Wrap for a render you control and test the delivery build; the wrap is
+not a substitute for looking at the render.
+`film-editor/playbooks/words-and-captions.md`
