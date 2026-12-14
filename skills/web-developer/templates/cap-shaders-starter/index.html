@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="preload" as="image" href="/posters/hero-desktop.jpg"
+  media="(min-width: 700px)">
+<link rel="preload" as="image" href="/posters/hero-phone.jpg"
+  media="(max-width: 699px)">
+</head>
+<body>
+<picture class="poster">
+  <source media="(max-width: 699px)" srcset="/posters/hero-phone.jpg">
+  <img src="/posters/hero-desktop.jpg" alt="" width="1600" height="1000">
+</picture>
+<canvas class="stage" id="c" aria-hidden="true"></canvas>
+<div class="copy">
+  <div class="tag">Brand and growth studio</div>
+  <h1>Make the first second count.</h1>
+  <p>Replace this line with one sentence about what the business does.</p>
+  <a class="cta" href="#contact">Start a project</a>
+</div>
+<section class="beats">
+  <article class="beat"><span class="num">1</span>
+    <h2>First proof point.</h2>
+    <p>One claim, backed by a real number or a real customer.</p></article>
+  <article class="beat"><span class="num">2</span>
+    <h2>Second proof point.</h2>
+    <p>Say it once, in plain words, and move on.</p></article>
+</section>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

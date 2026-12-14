@@ -5,8 +5,10 @@ Verified: 2026-12-14
 ## Technique
 
 One fullscreen triangle, one `ShaderMaterial`, no textures unless the
-effect needs a real image. Four demos in `lab/cap-shaders/` (Vite,
-three r187, nothing else): `01-gradient`, `02-liquid`, `03-flow`,
+effect needs a real image. Starter code for the first pattern is in
+`templates/cap-shaders-starter/`: copy it with `site_workspace` act
+`seed`, then `install`, `build`, `preview`. It uses Vite, three r187
+and Lenis, nothing else. Four patterns below: `01-gradient`, `02-liquid`, `03-flow`,
 `04-glass`. Each has a phone tier and a poster for reduced motion.
 Finish every shader with the same two lines: film grain, then
 triangular dither (`src/glsl/finish.glsl`).
@@ -38,7 +40,8 @@ loop(stage, (t, dt) => { u.uTime.value = t; renderer.render(...); });
   px), `high`. `renderSize()` caps DPR and a 2560x1440 pixel budget,
   the same numbers Lusion ships [S39216].
 - Loop skips frames when off screen (`IntersectionObserver`) or the
-  tab is hidden. `?still=1&t=3` pins the clock for captures.
+  tab is hidden. A `t` query value pins the clock so a capture
+  is repeatable.
 - `window.__ready` flips after 3 frames; Playwright waits on it.
 
 ## 01 Gradient mesh
@@ -65,8 +68,8 @@ phone). Grain is luminance weighted so shadows stay clean.
 
 ## 02 Hover lens and liquid transition
 
-Two screenshots of real pages (`tools/make-screens.mjs`: 1280x800 and
-390x844, 1.5x and 2.5x), mipmapped, anisotropic. Card drawn with a
+Two screenshots of real pages (grab the real page with `site_look` or
+`web_capture` at 1280x800 and 390x844, 1.5x and 2.5x), mipmapped, anisotropic. Card drawn with a
 rounded-box SDF and a soft shadow, so nothing is a DOM overlay.
 
 - Front: `edge = p*1.9 - 0.45 - diag + fbm*0.55`; `mix = smoothstep(
@@ -160,13 +163,14 @@ owner's rule bans blob and primitive-sphere subjects.
 Palette: ink `#0a0c0d`, deep teal `#0e3b40`, turquoise `#2fb3a8`,
 coral `#ff6b4a`, peach `#ffb08a`, sand `#f6e9d6`. The first navy and
 electric blue palette read as the banned neon blue-purple; fluid dye
-also went lilac. Teal, coral and sand fixed demo 1 and 2.
+also went lilac. Teal, coral and sand fixed patterns 01 and 02.
 
 ## Reduced motion, no GL, software GL
 
 `html.poster` hides the canvas and shows a `<picture>` poster (own
-phone source). Posters are shots of the live scene: `node tools/
-shoot.mjs --poster` writes 1600x1000 and 780x1688 jpgs of 33 to 80 KB.
+phone source). Posters are captures of the live scene: take them with `web_capture`
+at 1600x1000 and 780x1688 (jpg, 33 to 80 KB each), with the copy
+hidden.
 Demo 2 swaps screens by changing the image on the button, no motion.
 Under SwiftShader the tier is `poster`; the lab forces `tier=high`
 only for captures.
@@ -178,8 +182,8 @@ only for captures.
 - A wrong script path in the page hid the canvas and the wait ran 6
   minutes. Wait for `__ready` with a short timeout while iterating.
 - Lines over 80 characters crept into long uniform lists; split them.
-- `lab/` is not in `tools/check-lines.mjs` roots; check it by hand.
-- Root has no lockfile: `npm ci` fails; use the lab's own install.
+- Check the page at eight widths with `site_check`; the canvas must
+  fill the viewport with no horizontal scroll at 375.
 
 ## Honest side by side
 
@@ -201,11 +205,11 @@ palette change), no stock or blob visuals, grain ground, scroll-linked
 uniforms, staged entrances, magnetic hover, transform-only motion.
 Known gaps: the chrome is one headline plus two beats, so the pages
 are technique labs, not finished landing pages; 03 is only partly
-teal. No placeholder art: demos 2 and 4 show real interface screens.
+teal. No placeholder art: patterns 02 and 04 show real interface screens.
 
 Not measured: frame rate on a real GPU or phone (SwiftShader only),
 dither effect in numbers. WebGPU/TSL: not built, no adapter here. A
-TSL `Fn` port of demo 1 should map one to one (`mx_noise_float` for
+TSL `Fn` port of pattern 01 should map one to one (`mx_noise_float` for
 simplex), but this is unverified. Use WebGPU only when compute is
 needed (particles above 100k, fluid at 512+ grid); for fullscreen
 fragment work WebGL2 is enough and ships everywhere. R3F: wrap the same
