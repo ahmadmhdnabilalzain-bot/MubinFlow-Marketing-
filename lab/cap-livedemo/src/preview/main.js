@@ -21,13 +21,12 @@ function text(key, tag = 'span', cls = '') {
   return out[key];
 }
 
-/** A drawn mark: monogram, stripes, ring, dots and solid tiles on a
- * 4x4 grid. Colours and radius come from the brand variables. */
-function tiles(key) {
-  const cell = (cls, ...kids) => h('i', { class: `tile ${cls}` }, ...kids);
-  return h('div', { class: 'tiles', 'aria-hidden': 'true' },
-    cell('mono', text(key)), cell('stripes'), cell('solid'), cell('ring'),
-    cell('dots'), cell('deep'), cell('grad'));
+/** Product card for the hero: real rows, one selected, one action. */
+function uiCard() {
+  out.uiList = h('ul', { class: 'ui-list' });
+  return h('div', { class: 'hero-art uicard',
+    'aria-label': 'Sample booking card' },
+  text('uiTitle', 'h4'), out.uiList, text('uiBtn', 'span', 'btn'));
 }
 
 function socialPost() {
@@ -35,9 +34,12 @@ function socialPost() {
     h('div', { class: 'post-head' },
       h('div', { class: 'avatar' }, text('m1')), h('div', {},
         text('h1', 'strong'), h('small', {}, 'Sponsored · Dubai'))),
-    h('div', { class: 'art' }, tiles('m3'),
-      h('div', { class: 'art-copy' }, text('artName', 'b'),
-        text('artTag', 'span'))),
+    h('div', { class: 'art' },
+      h('div', { class: 'art-top' }, text('artName', 'b'),
+        text('artSector', 'small')),
+      text('artHead', 'h3'),
+      h('div', { class: 'art-foot' }, text('artOffer', 'span'),
+        text('artCta', 'span', 'btn small'))),
     h('figcaption', {}, text('caption', 'p'), text('tags', 'small')));
 }
 
@@ -56,7 +58,7 @@ function landing() {
         text('sub', 'p'), h('div', { class: 'row' },
           text('cta', 'span', 'btn'), h('span', { class: 'btn ghost' },
             'Talk to us'))),
-      h('div', { class: 'hero-art' }, tiles('m4')))));
+      uiCard())));
 }
 
 function update() {
@@ -71,18 +73,28 @@ function update() {
     '--wt': kit.st.weight };
   for (const [k, v] of Object.entries(css)) stage.style.setProperty(k, v);
   const set = (k, v) => { out[k].textContent = v; };
-  ['m1', 'm2', 'm3', 'm4'].forEach((k) => set(k, mono));
+  ['m1', 'm2'].forEach((k) => set(k, mono));
   isolate('h1', '@', handle(name).slice(1));
-  set('artName', name); set('artTag', sector.tag);
+  set('artName', name); set('artHead', sector.head);
+  set('artSector', sector.label); set('artOffer', sector.offer);
+  set('artCta', sector.cta);
   isolate('caption', '', name, `: ${sector.post}`);
   set('tags', sector.tags.join(' '));
   set('n2', name); set('navCta', sector.cta); set('cta', sector.cta);
   isolate('kicker', '', name, ` · ${sector.label.toUpperCase()}`);
-  set('headline', sector.tag);
-  set('sub', `Everything you need from a ${sector.label.toLowerCase()}`
-    + ', in one friendly place.');
+  set('headline', sector.head);
+  fillUi(sector);
+  set('sub', sector.sub);
   readout.textContent = `${kit.main} · contrast ${kit.ratio.toFixed(1)}:1`;
 }
+
+function fillUi(sector) {
+  set0('uiTitle', sector.ui[0]); set0('uiBtn', sector.btn);
+  out.uiList.replaceChildren(...sector.ui[1].map(([a, b], i) =>
+    h('li', { class: i === 1 ? 'sel' : '' }, h('span', {}, a),
+      h('b', {}, b))));
+}
+const set0 = (k, v) => { out[k].textContent = v; };
 
 function choice(map, key, name) {
   const group = h('div', { role: 'radiogroup', 'aria-label': name,

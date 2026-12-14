@@ -2,6 +2,7 @@ import '../shared.css';
 import './board.css';
 import { h, announce } from '../lib/dom.js';
 import { initLight, stagger } from '../lib/light.js';
+import { mountShell } from '../lib/shell.js';
 import { flip, isLite } from '../lib/motion.js';
 import { DAYS, FULL, CHANNELS, CARDS, START } from './data.js';
 import { startDrag } from './drag.js';
@@ -84,8 +85,11 @@ function cardNode(id) {
     onkeydown: (e) => keyDown(e, id) },
   h('span', { class: 'bar', style: `--dot:${ch.color}` }),
   h('strong', {}, c.title),
-  h('span', { class: 'meta' }, h('i', { class: 'dot',
-    style: `--dot:${ch.color}` }), `${ch.name} · ${c.time}`));
+  h('span', { class: 'meta' }, h('span', { class: 'glyph',
+    style: `--dot:${ch.color}` }, ch.mark), `${c.time} · ${c.fmt}`),
+  h('span', { class: 'foot' }, h('span', { class: 'tag', 'data-s': c.s },
+    c.s[0].toUpperCase() + c.s.slice(1)),
+  h('span', { class: 'who' }, c.who)));
   const sel = h('select', { 'aria-label': `Move ${c.title} to day`,
     onchange: (e) => { move(id, Number(e.target.value), 99);
       announce(live, describe(id)); } },
@@ -119,9 +123,11 @@ function column(d) {
 const resetBtn = h('button', { class: 'chip sweep', onclick: () => {
   plan = START.map((c) => [...c]); paint(true);
   announce(live, 'Schedule reset'); } }, 'Reset');
-const app = document.getElementById('app');
+const app = mountShell(document.getElementById('app'),
+  { crumb: 'Content calendar', active: 'Calendar' });
 app.append(
-  h('div', { class: 'bar-top enter' }, count, resetBtn),
+  h('div', { class: 'bar-top enter' }, h('div', { class: 'week' },
+    h('b', {}, '14 to 20 Dec'), count), resetBtn),
   h('div', { class: 'board' }, ...DAYS.map((_, d) => column(d))), live);
 Object.keys(CARDS).forEach((id) => { els[id] = cardNode(id); });
 if (isLite()) document.documentElement.dataset.lite = '';

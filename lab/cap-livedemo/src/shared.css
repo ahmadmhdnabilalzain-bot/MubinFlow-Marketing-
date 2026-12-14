@@ -120,3 +120,45 @@ button { font: inherit; color: inherit; cursor: pointer; }
   * { transition: none !important; animation: none !important; }
 }
 [data-lite] * { transition: none !important; animation: none !important; }
+/* Product shell */
+.appwin { border-radius: 20px; overflow: hidden; position: relative;
+  background: #15120f; border: 1px solid #ffffff14;
+  box-shadow: var(--shadow-2); }
+.appbar { display: flex; align-items: center; gap: 12px; padding: 10px 14px;
+  background: #0d0b09aa; border-bottom: 1px solid var(--line); }
+.dots { display: flex; gap: 6px; }
+.dots i { width: 10px; height: 10px; border-radius: 50%; background: #4a4136; }
+.crumb { font: 12px var(--mono); color: var(--muted); margin-right: auto;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.crumb b { color: #6b6050; font-weight: 400; }
+.team { display: flex; }
+.team i { width: 26px; height: 26px; border-radius: 50%; display: grid;
+  place-items: center; font: 700 10px var(--font); font-style: normal;
+  color: var(--accent-ink); background: var(--accent);
+  border: 2px solid #15120f; margin-left: -6px; }
+.team i:nth-child(2) { background: var(--c2); }
+.team i:nth-child(3) { background: var(--c3); }
+.appshell { display: grid; grid-template-columns: minmax(0, 1fr); }
+.appnav { display: none; padding: 16px 10px; gap: 2px;
+  border-right: 1px solid var(--line); align-content: start;
+  background: #0f0d0a66; }
+.navitem { padding: 8px 12px; border-radius: 8px; font-size: 13px;
+  color: var(--muted); position: relative; }
+.navitem[aria-current="page"] { color: var(--text); background: #ffffff0d; }
+.navitem[aria-current="page"]::before { content: ""; position: absolute;
+  left: -10px; top: 8px; bottom: 8px; width: 3px; background: var(--accent);
+  border-radius: 0 3px 3px 0; }
+.appbody { padding: clamp(12px, 2vw, 20px); min-width: 0; }
+@media (min-width: 1000px) {
+  .appshell { grid-template-columns: 160px minmax(0, 1fr); }
+  .appnav { display: grid; }
+}
+.tag { display: inline-flex; align-items: center; min-height: 20px;
+  padding: 0 8px; border-radius: 999px; font: 600 10.5px var(--font);
+  letter-spacing: .02em; background: #ffffff10; color: var(--muted); }
+.tag[data-s="approved"] { background: #3fc1a526; color: #7ee0c8; }
+.tag[data-s="review"] { background: #f2b84b26; color: #f6cd78; }
+.tag[data-s="draft"] { background: #ffffff10; color: var(--muted); }
+.glyph { display: inline-grid; place-items: center; width: 20px; height: 20px;
+  border-radius: 6px; font: 800 9px var(--font); background: var(--dot);
+  color: #1a1308; }

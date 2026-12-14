@@ -63,3 +63,10 @@ body.is-dragging, body.is-dragging * { cursor: grabbing !important; }
     flex: none; }
   .hint { min-height: 44px; }
 }
+
+.week { display: grid; gap: 2px; }
+.week b { font: 800 22px/1 var(--font); letter-spacing: -.02em; }
+.foot { display: flex; justify-content: space-between; align-items: center; }
+.who { width: 22px; height: 22px; border-radius: 50%; display: grid;
+  place-items: center; font: 700 9px var(--font); background: #ffffff16;
+  color: var(--text); }

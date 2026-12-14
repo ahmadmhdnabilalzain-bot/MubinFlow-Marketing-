@@ -1,4 +1,4 @@
-#app { display: grid; gap: 16px; }
+.appbody { display: grid; gap: 16px; align-content: start; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 12px; }
 .seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: 999px;
   background: #0e0c0a99; border: 1px solid var(--line);
@@ -8,7 +8,8 @@
   transition: background .2s, color .2s; }
 .seg-btn[aria-checked="true"] { background: var(--accent);
   color: var(--accent-ink); font-weight: 600; }
-.grid2 { display: grid; gap: 16px; grid-template-columns: 1fr; }
+.grid2 { display: grid; gap: 16px; grid-template-columns: 1fr;
+  align-items: start; }
 @media (min-width: 900px) { .grid2 { grid-template-columns: 1fr 300px; } }
 .plot { padding: 16px 16px 12px; }
 .plot-head { display: flex; flex-wrap: wrap; gap: 10px;
@@ -65,4 +66,32 @@ input[type="range"] { width: 100%; accent-color: var(--accent);
     grid-template-columns: 1fr 1fr; min-width: 0; }
   .tip strong, .tip em { grid-column: 1 / -1; }
   .chips { gap: 6px; }
+}
+
+.spark { width: 100%; height: 28px; margin-top: 6px; display: block; }
+.posts h2 { margin: 6px 0 8px; font-size: 14px; color: var(--muted);
+  font-weight: 600; }
+.posts table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.posts th { text-align: left; font: 600 11px var(--mono); color: var(--muted);
+  padding: 6px 8px; letter-spacing: .06em; text-transform: uppercase; }
+.posts td { padding: 9px 8px; border-top: 1px solid var(--line); }
+.posts td:first-child { display: flex; gap: 10px; align-items: center; }
+.posts .r { text-align: right; font-variant-numeric: tabular-nums;
+  font-weight: 600; width: 90px; }
+.posts tr { transition: opacity .3s; }
+.bar-cell { width: 34%; }
+.bar-cell div { height: 6px; border-radius: 3px; background: #ffffff10;
+  overflow: hidden; }
+.bar-cell i { display: block; height: 100%; width: 100%;
+  background: var(--accent); transform-origin: left;
+  transition: transform .6s var(--ease); }
+@media (max-width: 599px) { .bar-cell { display: none; } }
+
+.side, .side > *, .kpi, .posts { min-width: 0; }
+@media (max-width: 599px) {
+  .num { font-size: 20px; }
+  .kpi span { font-size: 11px; }
+  .posts table { table-layout: fixed; }
+  .posts .r { width: 74px; }
+  .split li { grid-template-columns: 78px 1fr 62px; }
 }

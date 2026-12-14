@@ -135,8 +135,16 @@ the lab now follows, each with the code that does it:
 - Colour: fixed ramp of gold, coral, teal, sage on warm charcoal. Brand
   hues come from `RAMP` (8 to 178 degrees), so no name can reach
   purple-blue.
-- No blobs: the brand mark is a 4x4 tile composition (monogram, stripes,
-  ring, dots, solid, gradient) driven by the same CSS variables.
+- No placeholder art (LEDGER 4iy): the demos are the visual, so they
+  are built at shipped-SaaS fidelity. First version used tile and
+  orb marks; both read as filler and were removed. Now: an app shell
+  (`lib/shell.js`: window bar, workspace nav, team avatars), sparkline,
+  top-posts table, status tags and channel marks on board cards, a
+  typographic post (huge headline, offer line, action) and a sector
+  product card in the hero (menu, slots, listing specs, class times).
+  Every label is sample text; no shape stands in for a picture.
+- Check: put the 1440 and 375 shots beside the nearest atlas entry and
+  ask whether the page would sit on that site; if not, keep going.
 
 ## Tuned values
 

@@ -1,7 +1,8 @@
 import '../shared.css';
 import './analytics.css';
-import { h, announce, clamp } from '../lib/dom.js';
+import { h, s, announce, clamp } from '../lib/dom.js';
 import { initLight, stagger } from '../lib/light.js';
+import { mountShell } from '../lib/shell.js';
 import { tween, isLite } from '../lib/motion.js';
 import { CHANNELS, METRICS, SERIES, DAYS, dayLabel, fmt } from './data.js';
 import { POINTS, resample, createChart, draw, moveCursor } from './chart.js';
@@ -12,7 +13,8 @@ const state = {
 };
 let shown = null; // stacks currently on screen (resampled)
 let stopTween = () => {};
-const root = document.getElementById('app');
+const root = mountShell(document.getElementById('app'),
+  { crumb: 'Campaign report', active: 'Reports' });
 const live = h('p', { class: 'sr-only', 'aria-live': 'polite' });
 const chart = createChart((col) => setProbe(colToDay(col)));
 
@@ -48,6 +50,8 @@ function render(animate = true) {
   shown = next;
   renderKpis();
   renderBars();
+  renderSpark();
+  renderPosts();
   setProbe(state.probe, false);
 }
 
@@ -119,6 +123,47 @@ function setProbe(day, say = true) {
 }
 const label = (id) => METRICS.find((m) => m.id === id).label;
 
+// ---- Sparkline and top posts ----------------------------------------
+const spark = s('svg', { class: 'spark', viewBox: '0 0 100 28',
+  'aria-hidden': 'true', preserveAspectRatio: 'none' });
+function renderSpark() {
+  const days = [];
+  for (let d = start(); d <= state.end; d++) {
+    days.push(activeChannels().reduce((a, c) =>
+      a + SERIES[state.metric][c.id][d], 0));
+  }
+  const max = Math.max(...days);
+  const min = Math.min(...days);
+  const pts = days.map((v, i) => `${(i / (days.length - 1)) * 100},`
+    + `${26 - ((v - min) / Math.max(1, max - min)) * 24}`).join(' ');
+  spark.replaceChildren(s('polyline', { points: pts, fill: 'none',
+    stroke: 'var(--accent)', 'stroke-width': '1.6',
+    'vector-effect': 'non-scaling-stroke' }));
+}
+const POSTS = [['Ramadan menu teaser reel', 'tt', 0.2],
+  ['Meet the chef: story', 'ig', 0.16], ['Brunch carousel', 'ig', 0.13],
+  ['Spring offer, 15s ad', 'ga', 0.11], ['Hiring: front of house', 'li', 0.07]];
+const postRows = POSTS.map(([title, ch]) => {
+  const c = CHANNELS.find((x) => x.id === ch);
+  const num = h('td', { class: 'r' });
+  const bar = h('i', {});
+  return { ch, num, bar, tr: h('tr', {},
+    h('td', {}, h('span', { class: 'glyph', style: `--dot:${c.color}` },
+      c.name.slice(0, 2)), title),
+    h('td', { class: 'bar-cell' }, h('div', {}, bar)), num) };
+});
+function renderPosts() {
+  const t = total(start(), state.end);
+  const vals = POSTS.map(([, ch, share]) => (state.on.has(ch) ? share * t
+    * (0.6 + CHANNELS.findIndex((c) => c.id === ch) * 0.1) : 0));
+  const max = Math.max(1, ...vals);
+  postRows.forEach((r, i) => {
+    r.num.textContent = vals[i] ? fmt(vals[i]) : '-';
+    r.bar.style.transform = `scaleX(${vals[i] / max})`;
+    r.tr.style.opacity = vals[i] ? 1 : 0.35;
+  });
+}
+
 // ---- Controls ------------------------------------------------------
 function radio(items, key, name) {
   const group = h('div', { role: 'radiogroup', 'aria-label': name,
@@ -176,9 +221,10 @@ const bars = Object.fromEntries(CHANNELS.map((c) => [c.id,
   h('li', { style: `--dot:${c.color}` }, h('span', {}, c.name),
     h('div', {}, h('i', {})), h('b', {}))]));
 
-function kpi(key, name) {
+function kpi(key, name, extra) {
   kpiNodes[key] = h('strong', { class: 'num' }, '0');
-  return h('div', { class: 'kpi' }, h('span', {}, name), kpiNodes[key]);
+  return h('div', { class: 'kpi' }, h('span', {}, name), kpiNodes[key],
+    extra);
 }
 kpiNodes.range = h('span', { class: 'range' });
 
@@ -194,12 +240,16 @@ root.append(
       h('label', { class: 'scrub' }, h('span', {}, 'Scrub window'),
         endInput)),
     h('aside', { class: 'side' },
-      h('div', { class: 'ruled enter kpis' }, kpi('total', 'Total'),
+      h('div', { class: 'ruled enter kpis' }, kpi('total', 'Total', spark),
         kpi('avg', 'Per day'), kpi('delta', 'Vs previous window')),
       h('div', { class: 'inset enter split' }, h('h2', {}, 'By channel'),
         h('ul', {}, ...Object.values(bars))))),
+  h('section', { class: 'posts enter' }, h('h2', {}, 'Top posts in window'),
+    h('table', {}, h('thead', {}, h('tr', {}, h('th', {}, 'Post'),
+      h('th', { class: 'bar-cell' }, ''), h('th', { class: 'r' }, 'Reach'))),
+    h('tbody', {}, ...postRows.map((r) => r.tr)))),
   live);
 if (isLite()) document.documentElement.dataset.lite = '';
-stagger(root);
+stagger(document);
 initLight();
 render(false);
