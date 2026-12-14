@@ -185,6 +185,17 @@ Each value below was read again on the Help page named; the figures in
 
 ## Automation (Graph API)
 
+- Caption add-ons (a poll of 2 to 4 options or a comment prompt, one
+  per media, set at publish, 3 days by default) and the cover rule:
+  [Instagram specs](../../platform-specs/organic/instagram.md). A
+  caption poll is not a Story sticker: never answer "no polls".
+- Reel and delivery encode (closed GOP, 2 seconds):
+  [delivery ceilings](../../platform-specs/delivery-ceilings.md),
+  [encoding settings](../../platform-specs/encoding-settings.md).
+- Edit lists, a start offset and loudness before upload:
+  [cutting](../../ffmpeg/cutting-and-stream-copy.md),
+  [loudnorm](../../ffmpeg/audio-loudness.md).
+
 - Publishing needs a professional account linked to a Page; media must
   be on a public URL; containers expire after 24 hours. [S54]
 - The page gives both 100 and 50 posts per 24 hours; read the live
@@ -208,8 +219,8 @@ Each value below was read again on the Help page named; the figures in
 
 - Recommended reach drops after reposting aggregated content: check
   Account Status. [S60]
-- Containers fail silently: poll status once a minute for up to five
-  minutes. [S54]
+- Containers fail silently: check `status_code` once a minute for up
+  to five minutes. [S54]
 
 ## Effort
 

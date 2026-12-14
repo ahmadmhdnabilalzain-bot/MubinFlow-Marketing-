@@ -19,7 +19,7 @@ X, Pinterest, Snapchat, Google Business. Then the route-wide limits.
 - No text-only posts; every post needs media [S19].
 - Stories: no link sticker, no caption, one media item per entry
   [S20]. The page names only the missing link sticker; music,
-  poll, question and countdown stickers are not offered anywhere on
+  poll, question and countdown Story stickers are not offered anywhere on
   it, so promise none [S20][judgment].
 - Catalogue audio, the paid-partnership label and ads scopes need
   Facebook Login; an Instagram Login account cannot use them [S19].
@@ -97,7 +97,8 @@ format that this file lists as missing.
 - Through Zernio or in the native app: through Zernio for feed posts,
   carousels, reels, plain video and text posts the client approved;
   the native app (by the client's own hand) for Stories that need a
-  sticker, a link sticker or music, polls and live features.
+  sticker, a link sticker or music, Story poll stickers and live
+  features (a caption poll on a feed post is a separate add-on).
 - A Story with a link: not through this route; put the link in the
   first comment or the bio and say so before the client expects it.
 - A change to a published post: not an edit on Instagram or a cover
