@@ -2692,3 +2692,77 @@ page was opened.
   the general and red flash thresholds; general flash is a 10 percent
   luminance swing with the darker state below 0.80; looped GIFs are
   tested while looping
+## S20300
+- title: Lens Studio Submission Guidelines
+- publisher: Snap
+- url: https://docs.lensstudio.com/publish/submit-and-review/submission-guidelines
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: read by the render tool: 27 FPS iPhone 6 and up, 15 FPS
+  Galaxy S6 and up, 150 MB RAM, 8 MB zipped, ML models 10 MB apart,
+  textures to 2048 x 2048, meshes 100,000 triangles (60,000 skinned),
+  growth hacks and QR codes refused, music rights are the maker's,
+  ChatGPT integration limits, regulated products only as Sponsored
+  Lenses; no Specs figures on the page
+## S20301
+- title: TikTok Shop UAE discover page; TikTok help pages for LIVE
+- publisher: TikTok
+- url: https://www.tiktok.com/discover/tiktok-shop-uae
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: the page is a feed of user videos, not a help article; the
+  LIVE help pages (support.tiktok.com what-is-tiktok-live and how-to-
+  go-live) returned an error page on the render tool and fetch_content
+## S20302
+- title: Requirements for Facebook Live videos
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/162540111070395
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: keyframe 2 to 4 s; RTMPS; H.264 Level 4.1 and 4.2; CBR;
+  16:9; AAC-LC 128 to 256 kbps; 15 Mbps cap; 8 hours maximum; the
+  bitrate table came back without figures
+## S20303
+- title: How to go live on Facebook with streaming software
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/165076674943644
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: account 60 days old; 100 followers; stream key valid for
+  the current stream, 5 hours to go live after the encoder starts;
+  Page lives are Public; computer only
+## S20304
+- title: Create and host LinkedIn Live: Access criteria
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a568503
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: more than 150 followers or connections; good standing;
+  not mainland China; account 30 days old; no application, a review
+  is triggered through an event; a streaming tool is needed
+## S20305
+- title: LinkedIn Live Overview
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a554240
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: from 22 June 2026 no spontaneous live, events scheduled
+  first; partner tools or custom RTMP ingest; lives are public and
+  recorded; two-factor authentication advised
+## S20306
+- title: Apply for LIVE access, LIVE Studio Help Center
+- publisher: TikTok
+- url: https://www.tiktok.com/live/studio/help/article/Before-you-go-LIVE/Apply-for-LIVE-access?lang=en
+- published: 2026-11-26
+- retrieved: 2026-12-14
+- tier: P
+- supports: LIVE access needed in LIVE Studio; criteria by account
+  age, recent live time, followers, no suspension; numbers vary by
+  country and change without notice; other-platform streamers apply
+  by form
