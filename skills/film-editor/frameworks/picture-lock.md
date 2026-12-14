@@ -1,6 +1,6 @@
 # Picture lock
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read to know what the signature on a `rough-cut` holds, what the
 three passes can rely on, and what a change costs. The general stages of
@@ -64,3 +64,22 @@ reserved, how long. See [change after lock](../playbooks/change-after-lock.md).
 - Locking before the voice and music assets are accepted: the cut then
   has to move to them.
 - A lock with no frame list: the passes cannot find the shots.
+
+## Choosing
+
+- **Lock at the rough cut's signature** fits any film that has a grade,
+  a mix or a composite pass to run beside it. It does not fit a
+  one-person, same-day social edit with no pass to protect: the
+  `same-day-event-edit` playbook fixes its own end.
+- **Lock before the voice and music are accepted** never fits: the cut
+  moves to them. Wait, or lock a version that says which assets are
+  still open and re-open it only through a new version.
+- **Replace a shot at equal length** fits a faulty generated shot found
+  late. It does not fit a shot with a different join or a different
+  speed: that is a new version.
+- **A new version row** fits a change of length, order or speed. Say the
+  cost first (what moves, which pass re-runs, the added time); the near
+  alternative, a quiet trim in the sound pass, is rejected because it
+  moves every sound after it.
+- **A shorter platform cut as its own row** fits a 15 or 30 second
+  version of a locked master; it is not a change of the master.

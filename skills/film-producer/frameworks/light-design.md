@@ -51,8 +51,8 @@ temperature; mixing sources of different temperature shifts colour.
 - Sodium street light: 2,000 K, an orange cast that no filter fully
   removes.
 - Dawn and dusk "golden hour" shifts from 3,500 to 5,000 K; it lasts
-  about 40 minutes at the UAE's latitude, and the light is lower
-  and quicker than at higher latitudes. [judgment]
+  about 30 minutes at the UAE's latitude (computed below), and the light
+  is lower and quicker than at higher latitudes. [judgment]
 
 Rule: one colour on the face. Warm or cool on the world around it is
 a mood, but a warm lamp against a cool window on one face is a flaw.
@@ -140,6 +140,59 @@ sets where light sits in a prompt. Write:
 3. Skin lost in shadow on a deep skin tone: more light on the face, not a
    brighter room.
 4. In a model: shadows disagree; cut to one source and say so.
+
+## The sun over Dubai, computed (run 2026-12-14)
+
+Method: the NOAA general solar-position formulae [S12720] for 25.2 N,
+55.27 E, UTC+4, run as a short script on one day a season. Sun height
+is the angle above the horizon; the figures are to the nearest degree
+and the minute, and are a plan, not a forecast. A site elsewhere in the
+UAE shifts the times by minutes; the call sheet takes the day's own
+sunrise and sunset from the authority.
+
+Day: noon height, rise, set, height at 10:00 and 16:00, last-light
+minutes (sun between 6 degrees and the horizon).
+
+- 15 Jan: 44, 07:06, 17:49, 31, 21, 29 min.
+- 20 Mar: 64, 06:25, 18:30, 46, 33, 27 min.
+- 21 Jun: 88, 05:29, 19:11, 58, 40, 29 min.
+- 22 Sep: 65, 06:07, 18:16, 50, 30, 26 min.
+- 21 Dec: 41, 07:00, 17:33, 31, 17, 30 min.
+
+Reading it:
+
+- In June the sun is almost overhead at noon (88 degrees): faces get
+  eye-socket shadow and a top-lit look. Shoot before 08:00 or after
+  17:00, or flag with diffusion.
+- A winter day is the kind one: 41 to 44 degrees at noon, and 10:00 is
+  already 31 degrees, a workable side light from 09:30 to 15:00.
+- The low warm light (6 degrees to the horizon) lasts about 26 to 30
+  minutes, not an hour: plan one set-up and two takes, not a scene.
+- A shadow's length is height divided by the tangent of the sun's
+  height: at 31 degrees a 1.8 m person casts about 3 m; at 88 degrees,
+  about 6 cm.
+- Weather (dust, haze) and the call sheet's own times override this
+  table; check the authority's sunrise and sunset for the shoot date.
+
+## Traps
+
+- Planning "golden hour" as an hour of light; it is half of that.
+- Matching a morning shot to an afternoon one: sun height differs
+  and the shadows disagree; shoot a scene in one window.
+- Gelling a face for one colour and letting a window add a second.
+- Exposing for a bright window and losing the face.
+
+## Choosing
+
+- **A soft window key at 3:1** fits dialogue, premium and service
+  briefs. It does not fit food, which wants 2:1 and a warm key.
+- **Hard side light at 8:1** fits a luxury close-up or a story of
+  weight. It does not fit a friendly or family brand.
+- **Winter midday sun** fits an outdoor scene with a fixed date in
+  December to February. Summer midday does not fit a face: move the
+  call or diffuse.
+- **One source per shot in a model** fits every generated shot; two
+  sources fit only a filmed or composite shot.
 
 ## Sources used in this file
 
