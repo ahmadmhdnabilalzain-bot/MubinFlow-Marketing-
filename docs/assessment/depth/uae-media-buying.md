@@ -34,3 +34,8 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
   re-read
 - 2>2 worked-examples.md - Choosing and traps added from the file; vendor
   settings not re-read
+
+## D65 (2026-12-14): Dubai content rules
+
+- 2>2 ooh-dubai.md - OOH manual Table 42 and digital sign rules read;
+  2026 guideline text not public (call centre 800900)

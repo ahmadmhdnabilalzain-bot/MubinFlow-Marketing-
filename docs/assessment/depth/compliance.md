@@ -140,3 +140,16 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
   settings not re-read
 - 2>2 third-party-services-and-ai-tools.md - Choosing and traps added from the
   file; vendor settings not re-read
+
+## D65 (2026-12-14): vendor and regulator pages read
+
+- 2>3 ads-in-ai-answers.md - Google AI Overviews and Microsoft Copilot
+  pages read; UAE not on Google's list
+- 2>3 map-of-regulators.md - regulator name settled from the NMA site,
+  portal record and decree news
+- 2>2 platform-ad-policies-other.md - TikTok finance, health and Snap
+  re-read; TikTok alcohol, gambling, branded-content pages not
+- 2>2 platform-ad-policies-meta-google-more.md - Google gambling,
+  alcohol, tobacco, health re-read; alcohol list, vapes, adult unread
+- 2>2 advertiser-and-creator-permits.md - NMA permit page re-read;
+  Cabinet 41/42 annex tables unreadable (403), kept [unverified]

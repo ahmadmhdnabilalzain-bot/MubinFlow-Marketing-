@@ -1733,3 +1733,165 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: taxable and exempt persons keep corporate tax records at least
   seven years after the end of the tax period
+
+## S18400
+- title: National Media Authority home page
+- publisher: National Media Authority (UAE)
+- url: https://nma.gov.ae/en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the regulator's own site names itself the National Media
+  Authority; its news items from October 2026 name its head as head of
+  the National Media Authority; no page names the Media Council as
+  current
+
+## S18401
+- title: UAE Government issues Federal Decree-Law establishing NMA
+- publisher: National Media Authority (WAM)
+- url: https://www.nma.gov.ae/en/office-news/uae-government-issues-federal-decree-law-establishing-organising-national-media-authority
+- published: 2025-12-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: the Authority replaces the UAE Media Council, the National
+  Media Office and WAM in functions, rights and obligations; sets
+  content standards; observes content in free zones; licensing and
+  regulations proposed to Cabinet
+
+## S18402
+- title: Federal Decree by Law Establishing the NMA (record, re-read)
+- publisher: UAE Legislation portal (UAE Government)
+- url: https://uaelegislation.gov.ae/en/legislations/3943
+- published: 2025-09-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: issued 30 Sep 2025, effective 1 Jan 2026, Official Gazette
+  No 808, state Active; Arabic text prevails over the English
+
+## S18403
+- title: Financial Services (TikTok Advertising Policies), re-read
+- publisher: TikTok
+- url: https://ads.tiktok.com/help/article/tiktok-ads-policy-financial-services?lang=en
+- published: 2026-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: page dated September 2026; UAE group (with Bangladesh, Oman,
+  Qatar, Saudi Arabia, South Africa) allows most financial services if
+  lawful, licensed locally or regionally and limited to 18 and over;
+  crypto needs a trade licence permitting financial virtual business
+  and 18+
+
+## S18404
+- title: Healthcare and Pharmaceuticals (TikTok Advertising Policies), full
+- publisher: TikTok
+- url: https://ads.tiktok.com/help/article/tiktok-ads-policy-healthcare-pharmaceuticals
+- published: 2026-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: page dated September 2026, read in full; UAE group table:
+  prescription medicines and contraceptives not allowed; OTC, devices,
+  supplements, cosmetic clinics, institutions, pharmacies may be allowed
+  with local approval and 18+; before-and-after for OTC medicines,
+  devices and supplements barred; cosmetics may not claim to cure acne
+  or hair loss
+
+## S18405
+- title: Snap Advertising Policies, re-read
+- publisher: Snap Inc.
+- url: https://snap.com/ad-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no date on the page; UAE listed where alcohol, dating and
+  hormonal contraceptive targeting is not permitted and where
+  prescription medicine targeting is permitted after pre-approval; UAE
+  absent from gambling and lottery lists; gambling form must come from
+  the advertiser, not an agency
+
+## S18406
+- title: About ads in AI-powered experiences in Google Search
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/18826097?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads within AI Overviews and AI Mode: 12 countries, English
+  only, UAE absent, list may not be exhaustive; ads above or below AI
+  Overviews in every country with AI Overviews; Search, Shopping and
+  Performance Max eligible; no opt-out; all Google Ads policies apply
+
+## S18407
+- title: About ads in Copilot
+- publisher: Microsoft Advertising
+- url: https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_conc_adsforcopilot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: automatic opt-in, no opt-out, no guarantee; eligible ad
+  types; restricted categories that serve on Bing can serve in Copilot,
+  prescription ads need disclaimers; no market list on the page
+
+## S18410
+- title: Advertiser Permit for Individuals (NMA service page, re-read)
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/services/permit-for-an-individual-to-provide-advertising-or-media-content-on-social-media-and-other-digital
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: requirements (trade licence, Digital ID, passport, photo);
+  conditions; Article 5 three-year fee exemption for natural persons;
+  age 18 or Article 7 exemptions; under-18s may use a guardian's
+  licence; no dues owed to the Authority
+
+## S18411
+- title: Cabinet Resolutions 41 and 42 of 2025, portal annex pages
+- publisher: UAE Legislation portal (UAE Government)
+- url: https://uaelegislation.gov.ae/en/legislations/2868/regulations
+- published: 2025-04-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: both resolutions issued 16 Apr 2025, effective 29 May 2025,
+  Gazette 798, state Active; annex table text not served and the
+  download links returned 403 (Cloudflare)
+
+## S18412
+- title: Gambling and games (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6018017?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE online gaming (lotteries, internet gaming, sports
+  wagering) needs a GCGRA licensed operator; offline gambling promotion
+  prohibited where illegal, UAE in that list
+
+## S18413
+- title: Alcohol (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6012382?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: alcohol runs only in listed locations; a campaign targeting
+  only unlisted locations is disapproved; mixed targeting is "Eligible
+  (limited)"; the location list is a separate page
+
+## S18414
+- title: Dangerous products or services (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6014299?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tobacco and tobacco components not allowed; warning at least
+  7 days before suspension for this policy
+
+## S18415
+- title: Healthcare and medicines (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/176031?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no UAE entry; prescription drug terms and manufacturers
+  depend on location; unauthorised pharmacies egregious

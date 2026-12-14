@@ -14,7 +14,11 @@ Verified: 2026-12-13. Use these lines in briefs, memos and drafts.
   UAE Media Council". The NMA's own site says it was established under
   Federal Decree-Law No. (11) of 2025 as a federal authority under the
   Cabinet [S185]. It took over the Council's functions on 1 January
-  2026 [S10].
+  2026 [S10]. Re-read 2026-12-14: the NMA's own site names the
+  Authority and no page names the Council as current [S18400]; the
+  decree-law replaces the Council, the National Media Office and WAM
+  [S18401]; the portal record is Active, effective 1 January 2026,
+  Gazette 808 [S18402]. The old roles page [S5] no longer loads.
 - Media law: Federal Decree-Law No. 55 of 2023 on media regulation
   [S1]. Executive regulation: Cabinet Resolution No. 68 of 2024, with
   Article 33 on advertising [S2]. Fees and violations: Cabinet

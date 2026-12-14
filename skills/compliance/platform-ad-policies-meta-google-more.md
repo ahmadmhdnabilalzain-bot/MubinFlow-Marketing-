@@ -1,6 +1,7 @@
 # Platform ad policies: Google Ads, Merchant Center, YouTube
 
-Verified: 2026-12-14
+Verified: 2026-12-14; gambling, alcohol, tobacco and healthcare pages re-read
+2026-12-14.
 
 Meta (Facebook, Instagram, WhatsApp) is in
 `platform-ad-policies-meta-google.md`. Source [S99] stands for
@@ -73,7 +74,9 @@ Pages carry no "last updated" date unless stated.
 
 - Country-specific rules are listed for 40 locations; the UAE is
   not among them [S99] (answer 176031). Do not read that as
-  permission.
+  permission. Re-read 2026-12-14: the page names no UAE entry and
+  says prescription drug terms may be used "depending on location"
+  only where a location's rules allow it [S18415].
 - Certification and third-party verification (often LegitScript or
   NABP) apply to online pharmacies, telemedicine and prescription
   drug services [S99].
@@ -96,7 +99,8 @@ Pages carry no "last updated" date unless stated.
 - Google lists the UAE for lotteries, internet gaming and sports
   wagering, and states the operator must be a GCGRA licensed
   entity [S99]. Offline gambling promotion in the UAE is
-  prohibited [S99].
+  prohibited [S99]. Re-read 2026-12-14: both lines stand; the UAE
+  is in the page's offline-prohibited list [S18412].
 - Certification is applied for per country, with local licence
   evidence; landing pages need age warnings, addiction resources,
   terms and licence details; ads never target minors [S99].
@@ -106,7 +110,10 @@ Pages carry no "last updated" date unless stated.
 
 ### Alcohol (answer 6012382)
 - Alcohol ads may only target listed countries; the UAE is not
-  listed, so a UAE-only campaign is disapproved [S99].
+  listed, so a UAE-only campaign is disapproved [S99]. Re-read
+  2026-12-14: the rule is stated on the policy page, and the country
+  list sits on a separate location page that was not opened
+  [S18413][unverified].
 - Mixed campaigns run "Eligible (limited)" only in listed places
   [S99]. Do not exploit this to reach UAE residents abroad.
 - 0% drinks: certified ads only in listed places [S99];
@@ -114,8 +121,10 @@ Pages carry no "last updated" date unless stated.
   review [judgment].
 
 ### Tobacco, vapes, weapons, adult content
-- Not opened on Google's side [unverified]. Assume prohibited or
-  tightly restricted and escalate.
+- Tobacco: read 2026-12-14, ads for tobacco, its components and
+  services that facilitate its use are "not allowed" [S18414]. The
+  vape and weapon rows were not read for the UAE [unverified]; assume
+  prohibited and escalate. Adult content was not opened [unverified].
 
 ### Children and teens (answer 15416897)
 - Personalisation is disabled for under-18s. Teens (digital age of
