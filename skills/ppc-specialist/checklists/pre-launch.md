@@ -5,6 +5,9 @@ attach the evidence to the `campaign-build`. One fail means no launch.
 
 ## Commercial
 
+- [ ] The [brief's facts at the edge](brief-edge-checks.md) are done:
+      limit sum, client's figure, marginal cost, match-type ban.
+
 - [ ] Break-even cost and return are written on contribution, with
       the source of the client's costs.
 - [ ] Target CPA is at or under break-even CPA.
