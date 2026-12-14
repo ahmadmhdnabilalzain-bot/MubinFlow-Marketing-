@@ -1,6 +1,6 @@
 # Set-up: domain, DNS, email authentication, CMS and store roles
 
-Verified: 2026-12-13; SPF, DMARC and WordPress rows re-read
+Verified: 2026-12-13 (DMARC 2026-12-14); SPF, DMARC and WordPress rows re-read
 against the standards on 2026-12-14 [S12150 to S12152]. Read when a
 client's domain, site login or email must be set up or repaired
 before ads or newsletters go out. The hosting build is in the
@@ -97,13 +97,15 @@ one the platform shows.
 
 Rule: publish a DMARC record at `_dmarc.<domain>` only after SPF and
 DKIM have been working for 48 hours [S5620]. Example shape: version,
-policy `p=`, a report address `rua=mailto:`, optional `pct=` and
-alignment tags [S5620].
+policy `p=`, a report address `rua=mailto:`, optional `t=` and
+alignment tags [S5620][S31200]. There is no `pct` in the current
+specification, RFC 9989 (May 2026) [S31200].
 - Report mailbox: a group or a dedicated mailbox, because reports
   arrive daily and can be many [S5620].
 - Ramp [judgment]: `p=none` with reports for two to four weeks; fix
-  every legitimate sender that fails; `p=quarantine` at `pct=25`, then
-  50 and 100; then `p=reject` for the domain that is never forged.
+  every legitimate sender that fails; `p=quarantine; t=y` (receivers
+  treat failures one level lower), then `p=quarantine`; then
+  `p=reject; t=y` and `p=reject` for the domain that is never forged.
 - Alignment: the domain in the visible From must match the SPF domain
   or the DKIM domain; a platform sending as its own domain does not
   align and fails DMARC [S5617]. `adkim` and `aspf` default to `r`
@@ -112,15 +114,18 @@ alignment tags [S5620].
   fails strict alignment against `client.ae` [S12151].
 - Tags and defaults [S12151]: `p` is required (none, quarantine,
   reject); the policy covers subdomains unless `sp` says otherwise;
-  `pct` defaults to 100 and is the slow-roll lever; `fo` defaults to 0
-  and is ignored without `ruf`.
+  `t` is `n` by default and is the slow-roll lever (`pct` is gone);
+  `np` sets the policy for subdomains that do not exist; `fo` defaults
+  to 0 and is ignored without `ruf` [S31200].
 - Reports sent to an address outside the domain need the receiving
   domain to publish a `client.ae._report._dmarc.thirdparty` TXT record
   with `v=DMARC1`, or the reports are not sent [S12151]. A report
   service therefore asks the client's administrator for one more TXT.
-- The standard (RFC 7489) is an Informational RFC, not a Standards
-  Track one; the big mailbox providers' sender rules are what make it
-  binding in practice [S12151] [S5617].
+- The standard is now RFC 9989, a Standards Track RFC that replaces
+  RFC 7489; the big mailbox providers' sender rules are what make it
+  binding in practice [S31200] [S5617]. Full rules, strict alignment
+  and the lookup limit: the CRM email pack's `email-authentication`
+  framework.
 Depart: a client with a shared sending system you do not control
 stays at `p=none` and logs why; do not jump to reject and lose a
 legitimate sender.
@@ -139,6 +144,10 @@ newsletter tool all send as the domain; any one not signed vanishes.
   tag recommended, a working List-Unsubscribe header with one-click
   (RFC 8058 recommended), a visible link, DKIM at 1024 bits or more
   [S5621].
+- Outlook.com: over 5,000 a day, SPF and DKIM pass and DMARC at least
+  `p=none`, aligned; non-compliant mail goes to Junk from 5 May 2025,
+  with rejection (550 5.7.515) announced [S31207]. Codes for all three
+  providers: the CRM email pack's `email-authentication` framework.
 Choosing a sending domain: a subdomain (for example news.client.ae)
 fits a client that sends marketing in volume, so a spam problem cannot
 touch invoice and staff mail. The root domain fits a small business
@@ -176,7 +185,7 @@ a developer sub-account fits code changes. Never share the owner login.
 
 DMARC policy by brief [judgment]:
 - Small shop, one mailbox host and one newsletter tool: `p=none` with
-  reports, then `quarantine` at `pct=25` once reports are clean for a
+  reports, then `quarantine; t=y` once reports are clean for a
   month. Not `reject`: a missed sender costs invoices.
 - Clinic or bank-adjacent brand that is spoofed: go to `reject`
   after the ramp; spoofing harms patients and customers.

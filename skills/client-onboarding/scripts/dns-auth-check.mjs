@@ -67,13 +67,25 @@ export function checkDmarc(text) {
   else if (!/^mailto:/i.test(t.rua.split(',')[0].trim())) {
     out.push({ level: 'ERROR', msg: 'rua must start with mailto:' });
   }
+  out.push(...checkStaging(t, p));
+  return out;
+}
+
+// RFC 9989 removed pct; t=y asks receivers for one level lower.
+function checkStaging(t, p) {
+  const out = [];
   if (t.pct !== undefined) {
-    const n = Number(t.pct);
-    if (!Number.isInteger(n) || n < 0 || n > 100) {
-      out.push({ level: 'ERROR', msg: `pct=${t.pct} is not 0 to 100` });
-    } else if (n < 100 && p !== 'none') {
-      out.push({ level: 'INFO', msg: `pct=${n}: only that share is enforced` });
-    }
+    out.push({ level: 'WARN', msg: `pct=${t.pct} is not in RFC 9989; ` +
+      'use t=y to stage; some receivers still read pct' });
+  }
+  if (t.t !== undefined && !['y', 'n'].includes(t.t.toLowerCase())) {
+    out.push({ level: 'ERROR', msg: `t=${t.t} must be y or n` });
+  } else if (t.t?.toLowerCase() === 'y' && p === 'none') {
+    out.push({ level: 'INFO', msg: 't=y has no effect with p=none' });
+  }
+  if (t.sp?.toLowerCase() === 'none' && p !== 'none') {
+    out.push({ level: 'WARN', msg: 'sp=none: subdomains are not enforced' +
+      ' and BIMI will not show' });
   }
   return out;
 }

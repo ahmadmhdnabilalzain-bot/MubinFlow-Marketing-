@@ -2259,3 +2259,209 @@
 - supports: Subject limit 255 characters; with an active auto-response rule
   SuppliedEmail is required when creating a case by API; assignment rules
   apply only when the call sets the header option
+## S31200
+- title: RFC 9989 Domain-based Message Authentication, Reporting, and
+  Conformance (DMARC)
+- publisher: IETF (RFC Editor)
+- url: https://www.rfc-editor.org/rfc/rfc9989.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: DMARC tags and defaults, t tag replacing pct (Appendix A.6),
+  np and psd, alignment, DNS tree walk with eight-query limit, 550 5.7.1
+## S31201
+- title: RFC 9990 and RFC 9991 (DMARC aggregate and failure reports)
+- publisher: IETF (RFC Editor)
+- url: https://www.rfc-editor.org/rfc/rfc9990.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: both obsolete RFC 7489 (headers read; report formats not read
+  in full); rfc9991.txt is the failure-report companion
+## S31202
+- title: Email sender guidelines
+- publisher: Google Gmail Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: all-sender and 5,000-a-day requirements, one-click, spam rate
+  0.10 and 0.30, DKIM 1024 bits, 5.7.26, 4.7.28, 421 4.7.0, 550 5.7.1
+## S31203
+- title: Email sender guidelines FAQ
+- publisher: Google Gmail Help
+- url: https://support.google.com/a/answer/14229414
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: permanent bulk status, enforcement from November 2025, error
+  codes 4.7.23 to 4.7.32 and 5.7.25 to 5.7.30, 48-hour unsubscribe, one
+  aligned identifier is enough
+## S31204
+- title: Sender requirements and recommendations
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Yahoo bulk rules, DMARC p=none minimum, two-day unsubscribe,
+  0.3 per cent complaints, DKIM 1024 bits
+## S31205
+- title: Yahoo Sender Hub FAQs
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/faqs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no published bulk volume threshold; CFL enrolment
+## S31206
+- title: SMTP error codes
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/smtp-error-codes/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 421 and 451 temporary, 553 and 554 permanent, do not retry 5xx
+## S31207
+- title: Strengthening email ecosystem: Outlook's new requirements for
+  high-volume senders
+- publisher: Microsoft Defender for Office 365 blog
+- url: https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730
+- published: 2025-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: over 5,000 a day; SPF, DKIM, DMARC p=none; 5 May 2025 Junk;
+  550 5.7.515; rejection start date not announced in the post. The
+  Microsoft Learn page could not be read today.
+## S31208
+- title: Brand Indicators for Message Identification (BIMI), draft 15
+- publisher: IETF Datatracker
+- url: https://datatracker.ietf.org/doc/draft-brand-indicators-for-message-identification/
+- published: 2026-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: record tags l, a, lps, avp; DMARC enforcement, pct and sp
+  rules; empty-tag declination; still a draft
+## S31209
+- title: Creating BIMI SVG Logo Files
+- publisher: BIMI Group
+- url: https://bimigroup.org/creating-bimi-svg-logo-files/
+- published: 2020-08-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: SVG P/S (tiny-ps, version 1.2), square, solid, 32 kilobytes
+## S31210
+- title: Add your logo to email messages with BIMI
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/10911320
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VMC or CMC, PEM file, p quarantine or reject, pct 100, 96 pixel
+  minimum, 32 KB, trade mark 6 to 12 months
+## S31211
+- title: Add a BIMI TXT record to your domain
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/10911321
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gmail shows BIMI only via PEM; host default._bimi; TTL 3600;
+  up to 48 hours
+## S31212
+- title: CRM contacts guide (batch read, upsert, limits)
+- publisher: HubSpot Developers
+- url: https://developers.hubspot.com/docs/api-reference/crm-contacts-v3/batch/post-crm-v3-objects-contacts-batch-upsert
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: batch upsert idProperty email or custom unique property; no
+  partial upsert with email; batch operations at most 100 records
+## S31213
+- title: Bulk Import Profiles
+- publisher: Klaviyo Developers
+- url: https://developers.klaviyo.com/en/reference/bulk_import_profiles
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 10,000 profiles, 5 MB payload, 100 KB a profile, burst
+  10 a second, steady 150 a minute
+## S31214
+- title: How to import subscribers to a list
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115005251128
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: turn off list flows before import; import takes up to a
+  couple of hours, wait a few more hours; no double opt-in on upload;
+  no backdated consent when resubscribing
+## S31215
+- title: How to create a segment- or list-triggered flow
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360003040052
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: list trigger on joining; imports trigger; re-entry defaults;
+  manual adds, merges and manual segment edits do not re-trigger
+## S31216
+- title: Flow behaviour and message statuses
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360017706091
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one scheduled step at a time; waiting state; delay edits;
+  day-of-week delay hides expected days
+## S31217
+- title: Manage workflow settings
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/workflows/manage-your-workflow-settings
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: run actions at specific times only; reschedule to next
+  available day; 15-minute window; pause dates
+## S31218
+- title: API limits and credit system (Zoho CRM API v8)
+- publisher: Zoho CRM Developer Docs
+- url: https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: credits per call; insert, update, upsert 1 credit per 10
+  records; rounding for a part group not stated
+## S31219
+- title: Dots don't matter in Gmail addresses
+- publisher: Google Gmail Help
+- url: https://support.google.com/mail/answer/7436150
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dots ignored for personal Gmail; change the address on work
+  or school domains
+## S31220
+- title: Add member to list
+- publisher: Mailchimp Marketing API
+- url: https://mailchimp.com/developer/marketing/api/list-members/add-member-to-list/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: member status values including pending
+## S31221
+- title: About double opt-in
+- publisher: Mailchimp Help
+- url: https://mailchimp.com/help/about-double-opt-in/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: confirmation email, link click, then added as subscribed
+## S31222
+- title: Choose your workflow actions
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/workflows/choose-your-workflow-actions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: delay action types, including day of week and time of day

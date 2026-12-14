@@ -711,3 +711,21 @@
 - tier: P
 - supports: what verification needs; features that may require it; eligibility
   shown in Security Center; not the paid badge
+## S31200
+- title: RFC 9989 Domain-based Message Authentication, Reporting, and
+  Conformance (DMARC)
+- publisher: IETF (RFC Editor)
+- url: https://www.rfc-editor.org/rfc/rfc9989.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: tags and defaults, t replaces pct, np, alignment, tree walk
+## S31207
+- title: Strengthening email ecosystem: Outlook's new requirements for
+  high-volume senders
+- publisher: Microsoft Defender for Office 365 blog
+- url: https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730
+- published: 2025-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: over 5,000 a day; 5 May 2025 Junk; 550 5.7.515

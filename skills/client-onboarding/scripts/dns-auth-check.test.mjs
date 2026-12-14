@@ -26,8 +26,12 @@ test('edge: two SPF records, eleven includes, and +all are errors', () => {
 
 test('DMARC: missing record, bad pct and missing rua', () => {
   assert.equal(checkDmarc('')[0].level, 'ERROR');
-  const bad = checkDmarc('v=DMARC1; p=quarantine; pct=150; rua=mailto:a@b.ae');
-  assert.ok(bad.some((r) => r.msg.includes('pct=150')));
+  const bad = checkDmarc('v=DMARC1; p=quarantine; pct=25; rua=mailto:a@b.ae');
+  assert.ok(bad.some((r) => r.level === 'WARN' && r.msg.includes('pct=25')));
+  const t = checkDmarc(
+    'v=DMARC1; p=quarantine; t=x; sp=none; rua=mailto:a@b.ae');
+  assert.ok(t.some((r) => r.level === 'ERROR' && r.msg.includes('t=x')));
+  assert.ok(t.some((r) => r.msg.includes('sp=none')));
   const noRua = checkDmarc('v=DMARC1; p=reject');
   assert.ok(noRua.some((r) => r.level === 'WARN'));
 });
