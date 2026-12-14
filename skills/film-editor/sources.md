@@ -686,3 +686,95 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: event duration 5/6 s minimum and 7 s maximum, two lines at
   most, line-break rules, positioning, currency and brand-name rules
+
+## S14900
+- title: Adapters (OpenTimelineIO documentation)
+- publisher: OpenTimelineIO project
+- url: https://opentimelineio.readthedocs.io/en/latest/tutorials/adapters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: built-in adapters (otio_json, otiod, otioz); batteries-included
+  list (AAF, ale, burnins, cmx_3600, fcp_xml, maya_sequencer, svg, xges);
+  fcpx_xml listed as an additional adapter
+
+## S14901
+- title: OpenTimelineIO AAF adapter, README and feature matrix
+- publisher: OpenTimelineIO project (GitHub)
+- url: https://github.com/OpenTimelineIO/otio-aaf-adapter
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AAF read and write of tracks, gaps, markers, nesting,
+  transitions; linear speed read only; effects, CDL, image sequences not
+  supported; needs pyaaf2
+
+## S14902
+- title: OpenTimelineIO FCP X XML adapter, README and feature matrix
+- publisher: OpenTimelineIO project (GitHub)
+- url: https://github.com/OpenTimelineIO/otio-fcpx-xml-adapter
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: FCPXML tracks, audio, gaps, markers, nesting supported;
+  transitions, effects and speed effects not supported
+
+## S14903
+- title: Text to Speech, Create speech (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-speech/convert
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: output_format default mp3_44100_128 (codec_rate_bitrate);
+  192 kbps MP3 needs Creator tier and 44.1 kHz PCM/WAV needs Pro tier;
+  default model eleven_multilingual_v2; seed is best effort, not
+  guaranteed; previous_text and next_text for continuity;
+  apply_text_normalization auto, on or off; up to 3 pronunciation
+  dictionaries per request; language_code not supported by multilingual v2
+
+## S14904
+- title: Voice changer, Speech to speech (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/speech-to-speech/convert
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: voice changer keeps the performance's emotion and timing in
+  another voice; remove_background_noise option; model
+  eleven_multilingual_sts_v2 in the example; enable_logging false gives
+  zero retention
+
+## S14905
+- title: Models (ElevenLabs documentation)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/models
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: eleven_v4 and eleven_multilingual_v2 for video narration;
+  flash and v4_turbo for real time; Arabic listed for multilingual v2
+  and flash v2.5; the voice changer model list
+
+## S14906
+- title: HyperFrames README
+- publisher: HeyGen (GitHub)
+- url: https://github.com/heygen-com/hyperframes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apache 2.0 open source; HTML, CSS and seekable animation to
+  deterministic MP4; renderer seeks each frame in headless Chrome and
+  encodes with FFmpeg; Node.js 22.19 or later and FFmpeg required;
+  compares itself with Remotion (React, source-available licence)
+
+## S14907
+- title: Remotion documentation, creating a project and rendering
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: videos built as React code; server-side, client-side and
+  Lambda rendering; an OpenTimelineIO section; a separate commercial
+  licence page (terms not read here)

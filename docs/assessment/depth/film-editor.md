@@ -53,7 +53,7 @@ library/h4/resolve-edit-page.md 2 settings not reread
 library/h4/series-edit.md 2 settings not reread
 library/h9/ffprobe-reports.md 2 settings not reread
 library/h9/index.md 1 no Choosing, no dated settings
-library/h9/interchange-reference.md 2 settings not reread
+2>3 library/h9/interchange-reference.md - AAF run (write fails on path media), matrices, seat losses added
 library/h9/open-desktop-editors.md 2 settings not reread
 library/h9/otio-scripting.md 2 settings not reread
 library/h9/playbook-auto-assembly.md 2 settings not reread
@@ -111,3 +111,5 @@ templates/rough-cut.md 1 no Choosing, no dated settings
 templates/video-deliverable.md 1 no Choosing, no dated settings
 tools.md 1 no Choosing, no dated settings
 uae.md 1 no Choosing, no dated settings
+0>2 frameworks/voice-handover-elevenlabs.md - new file; settings from API reference, Choosing, traps
+0>2 frameworks/code-rendered-video.md - new file; licence terms of Remotion not read
