@@ -49,3 +49,13 @@ and the checker script. melt came from the Ubuntu package archive, not
 PyPI. Not run: AAF and FCPXML, and any editor window (Kdenlive, Shotcut,
 Olive); those are marked in the files. Paid tools: none used; Resolve,
 Premiere and Final Cut stay hand-over routes (4bv) and need the owner.
+
+## Choosing
+
+- **A cut leaves the tool**: interchange reference first (it holds the
+  measured losses), then conform by OTIO.
+- **A cut is built by code**: scripted editing and OTIO scripting; for
+  many versions of a fixed layout, [code-rendered
+  video](../../frameworks/code-rendered-video.md).
+- **Shots must be found or counted**: scene detection and ffprobe
+  reports.

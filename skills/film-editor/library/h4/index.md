@@ -57,3 +57,12 @@ to manual depth for a hand-over.
 - Not read: Adobe's help pages (403), Resolve Studio comparison page,
   the books by the editors named in the montage file. Nothing was
   bought.
+
+## Choosing
+
+- **Cut to sound or parallel scenes**: montage and match. **Many cameras
+  of one event**: multicam. **A pile of footage**: bins and selects.
+- **A hand-over to a seat**: the seat file for the application named by
+  the client; the pack holds no Resolve Studio or Adobe seat (4bv).
+- **An interview or a series**: the documentary or series playbook, not a
+  feed-film rule.

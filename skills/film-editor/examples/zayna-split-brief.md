@@ -61,3 +61,12 @@ and V2 now, the price end ready as a swap), the missing licence number and the
 view question. Nothing goes to either stakeholder from the editor. Every
 Arabic line is `automated check`, then the `arabic-editor` and the
 `gulf-reader` routes. The client's authorised user releases.
+
+## Choosing: why two versions
+
+- **Two named versions** over a merge: the briefs disagree on length,
+  voice, text and price at once, so each version has its own timing.
+- **A price-free master with a price version ready**: the end card has
+  two separable ends, so the decision costs one swap.
+- **One note to the Director with a recommendation**; nothing goes to
+  either stakeholder from the editor.

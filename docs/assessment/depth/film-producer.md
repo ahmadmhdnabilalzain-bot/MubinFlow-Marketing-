@@ -21,7 +21,7 @@ library/m10/clearance-log.md 2 settings not reread
 library/m10/dcp-delivery.md 2 settings not reread
 library/m10/event-and-documentary-plan.md 2 settings not reread
 library/m10/hybrid-plan.md 2 settings not reread
-library/m10/index.md 1 no Choosing, no dated settings
+1>2 library/m10/index.md - Choosing added
 library/m10/playbook-event-and-animation-brief.md 2 settings not reread
 library/m10/playbook-plan-a-hybrid-film.md 2 settings not reread
 library/m10/sector-plans.md 2 settings not reread
@@ -32,7 +32,7 @@ library/money-development/concept-pitch-and-test.md 2 settings not reread
 library/money-development/contingency-and-insurance.md 2 settings not reread
 library/money-development/crew-and-vendors.md 2 settings not reread
 library/money-development/drone-and-permit-lead-times.md 2 settings not reread
-library/money-development/index.md 1 no Choosing, no dated settings
+1>2 library/money-development/index.md - Choosing added
 library/money-development/look-book.md 2 settings not reread
 library/money-development/playbook-develop-a-concept.md 2 settings not reread
 library/money-development/playbook-quote-a-shoot.md 2 settings not reread
@@ -58,6 +58,6 @@ library/money-development/uae-shoot-windows.md 2 settings not reread
 playbooks/review-gates.md 2 settings not reread
 1>2 playbooks/scope-a-brief-to-the-estimate.md - Choosing, traps added; no dated
 1>2 playbooks/write-the-production-plan.md - Choosing, traps added; no dated ven
-templates/production-plan.md 1 no Choosing, no dated settings
+1>2 templates/production-plan.md - Choosing the depth added
 1>2 tools.md - Choosing, traps added; model snapshot owned by generation pack
 1>2 uae.md - Choosing added; no UAE permit time readable

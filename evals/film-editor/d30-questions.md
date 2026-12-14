@@ -207,3 +207,21 @@ No: send it back to the Creative Director with the missing item named.
 All "Do these first (Arabic)", timing, text, shaping, and the sidecar and
 sign-off items; a burned-in-only film skips the sidecar items.
 `film-editor/checklists/caption-check.md`
+
+### D37 (expert) Why does a worked-example file still carry a "Choosing"
+  note when its numbers are one film's?
+It says which near alternative was rejected and why, so the method
+transfers and the numbers do not.
+`film-editor/examples/reference-the-fall-cut.md`
+
+### D38 (selection) A recitation film: the social lead asks for 1 second cuts.
+  Answer?
+Refuse with the reason; the film is judged by its lines and the voice is
+never altered. Offer a separate short film that is not the poem.
+`film-editor/examples/sidr-recitation-cut.md`
+
+### D39 (expert) A sheet row says 40 per cent saving; price and was-price
+  compute 25. What does the batch do?
+Use the computed 25 per cent and hold the row for the client's
+reference-price evidence through compliance.
+`film-editor/examples/wahat-batch-plan.md`

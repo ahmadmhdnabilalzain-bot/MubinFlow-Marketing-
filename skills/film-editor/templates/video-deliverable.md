@@ -118,3 +118,13 @@ One row per consumer: `social-media-manager`, `ppc-specialist`,
 `crm-email-specialist`, `web-developer`; give the file location; by is
 YYYY-MM-DD or a dash.
 ```
+
+## Choosing the depth of a deliverable
+
+- **One row per version** (destination, language, shape, file, frames,
+  hash) fits every film with more than one destination; one row fits a
+  single destination.
+- **A hash only from a render made in this session**; otherwise the cell
+  reads `not computed: no render in this session`.
+- **A draft is never the delivered file**: mark `draft: true` and keep it
+  out of the hand-off to real people.

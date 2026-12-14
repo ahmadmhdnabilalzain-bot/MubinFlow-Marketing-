@@ -10,15 +10,15 @@ SKILL.md 1 no Choosing, no dated settings
 1>2 checklists/rights-scope-check.md - Choosing added
 1>2 checklists/rough-cut-check.md - Choosing added
 examples/daleel-rough-cut.md 1 no Choosing, no dated settings
-examples/najd-trailer-cut.md 1 no Choosing, no dated settings
-examples/rahaal-live-fix.md 1 no Choosing, no dated settings
-examples/reference-the-fall-cut.md 1 no Choosing, no dated settings
+1>2 examples/najd-trailer-cut.md - Choosing note added
+1>2 examples/rahaal-live-fix.md - Choosing note added
+1>2 examples/reference-the-fall-cut.md - Choosing note added
 examples/rimal-rough-cut.md 1 no Choosing, no dated settings
 examples/rimal-video-deliverable.md 1 no Choosing, no dated settings
 examples/sahaab-video-deliverable.md 1 no Choosing, no dated settings
-examples/sidr-recitation-cut.md 1 no Choosing, no dated settings
-examples/wahat-batch-plan.md 1 no Choosing, no dated settings
-examples/zayna-split-brief.md 1 no Choosing, no dated settings
+1>2 examples/sidr-recitation-cut.md - Choosing note added
+1>2 examples/wahat-batch-plan.md - Choosing note added
+1>2 examples/zayna-split-brief.md - Choosing note added
 1>2 frameworks/action-cut-rules.md - Choosing, traps added; one film's numbers o
 1>2 frameworks/after-effects-and-capcut-routes.md - Choosing added; vendor and v
 1>2 frameworks/attention-in-the-emirates.md - Choosing added; vendor and venue f
@@ -45,14 +45,14 @@ library/h4/bins-and-selects.md 2 settings not reread
 library/h4/documentary-edit.md 2 settings not reread
 library/h4/final-cut-reference.md 2 settings not reread
 library/h4/grade-in-the-edit.md 2 settings not reread
-library/h4/index.md 1 no Choosing, no dated settings
+1>2 library/h4/index.md - Choosing added
 library/h4/montage-and-match.md 2 settings not reread
 library/h4/multicam-method.md 2 settings not reread
 library/h4/premiere-and-ae-reference.md 2 settings not reread
 library/h4/resolve-edit-page.md 2 settings not reread
 library/h4/series-edit.md 2 settings not reread
 library/h9/ffprobe-reports.md 2 settings not reread
-library/h9/index.md 1 no Choosing, no dated settings
+1>2 library/h9/index.md - Choosing added
 2>3 library/h9/interchange-reference.md - AAF run (write fails on path media), m
 library/h9/open-desktop-editors.md 2 settings not reread
 library/h9/otio-scripting.md 2 settings not reread
@@ -65,7 +65,7 @@ library/m10/alternatives-rejected.md 2 settings not reread
 library/m10/content-credentials-handoff.md 2 settings not reread
 library/m10/dialogue-premix.md 2 settings not reread
 library/m10/ffmpeg-for-the-edit.md 2 settings not reread
-library/m10/index.md 1 no Choosing, no dated settings
+1>2 library/m10/index.md - Choosing added
 library/m10/music-fitting.md 2 settings not reread
 library/m10/photosensitivity-check.md 2 settings not reread
 library/m10/playbook-premix-dialogue-and-music.md 2 settings not reread
@@ -107,8 +107,8 @@ playbooks/captions-by-shape.md 1->2 settings, traps, Choosing added
 1>2 playbooks/versions-and-cover.md - Choosing added; settings not vendor-dated
 playbooks/words-and-captions.md 1->2 settings, traps, Choosing added
 1>2 playbooks/write-a-film-brief.md - Choosing added; settings not vendor-dated
-templates/rough-cut.md 1 no Choosing, no dated settings
-templates/video-deliverable.md 1 no Choosing, no dated settings
+1>2 templates/rough-cut.md - Choosing the depth added
+1>2 templates/video-deliverable.md - Choosing the depth added
 1>2 tools.md - Choosing, traps; suite README not re-read
 1>2 uae.md - Choosing added; Ramadan dates in uae-market
 0>2 frameworks/voice-handover-elevenlabs.md - new file; settings from API refere

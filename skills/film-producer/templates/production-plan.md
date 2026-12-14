@@ -117,3 +117,12 @@ One row per consumer: `social-media-manager`, `creative-director`,
 `account-manager`, `compositor`, `colourist`, `generation-specialist`,
 `film-editor`, `sound-designer`; by is YYYY-MM-DD or a dash.
 ```
+
+## Choosing the depth of a plan
+
+- **Full plan** fits a hero film, a trailer or any piece with a paid call;
+  a **short plan** (piece, routes, steps, rights) fits a single bumper
+  that reads existing lines, with the rest written "Not applicable:".
+- **Every paid step is in the plan before the first call**; a step added
+  after is a change of scope, priced first.
+- **The score is the `creative-director`'s**, never the producer's.
