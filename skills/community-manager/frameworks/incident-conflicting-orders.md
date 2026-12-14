@@ -62,3 +62,50 @@ thread; may I post it at 22:30?" (3) To the manager: comments stay
 insults, each by the written rule. (4) A pinned update replaces
 replies. (5) A comment asking "where is my parcel" gets the private
 route, nothing else. Both answers go in the ledger.
+
+## Platform facts that bear on an order (read 2026-12-14)
+
+- "Delete everything": deleted comments cannot be restored by the page
+  and the author is not told when a comment is hidden [S37]; hiding
+  keeps the count and is reversible, so offer hide by written rule
+  before delete, and save evidence first.
+- "Turn off replies": on YouTube blocked words and held comments sit in
+  the Held tab for 60 days [S6], so a hold keeps the comments for
+  review; on TikTok up to 100 comments can be deleted in one action
+  [S12022], which is why a bulk delete is a written decision with a
+  time, not a reflex.
+- A private reply is one message within seven days [S3]; an order to
+  "message every complainer" cannot be carried out beyond one message
+  each.
+
+## Advanced method: the instruction ledger
+
+One table: who gave the instruction, time, channel, the exact words,
+who wrote it back, the client's yes and the time acted. An instruction
+without a written yes is not acted on. After the incident read the
+ledger with the client: where two orders collided, which one stood and
+why. The ledger is also the record the managing director settles
+from.
+
+## Traps
+
+- Acting on a spoken order from a manager who is not the named
+  approver.
+- Deleting evidence while following "delete everything".
+- A cause stated from one team member's remark.
+- Silence with no end time.
+- Escalating to the agency owner: nothing goes there; the managing
+  director settles.
+
+## Choosing
+
+- Two authorities disagree on content: the client's written instruction
+  stands, except concealing criticism, an unconfirmed cause or
+  anything unsafe. Not the louder voice.
+- "Say nothing": cost it in comments, offer the holding line and a
+  pinned update, and get the client's written decision with an end
+  time. Not silent compliance.
+- "Delete everything": hide by rule and keep evidence. Not delete.
+- A cause stated by one person: "we are looking into it" with a time.
+  Not the cause.
+

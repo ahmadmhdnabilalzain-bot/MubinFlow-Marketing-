@@ -19,7 +19,7 @@ Scores of the other files, lowest first:
 
 - 0>2 frameworks/affected-families-script.md - no regulator guidance read
 - 0>2 frameworks/holding-statement.md - pin behaviour per platform from older
-- frameworks/incident-conflicting-orders.md: 0: no source, no Choosing, thin tra
+- 0>2 frameworks/incident-conflicting-orders.md - no vendor source for the rule
 - 0>2 frameworks/patient-enquiries-and-privacy.md - health regulator pages
 - 0>2 frameworks/reply-faults.md - Facebook scope facts unread
 - 0>2 frameworks/voice-by-brand.md - no vendor voice guidance exists
