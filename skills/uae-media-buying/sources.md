@@ -438,3 +438,14 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - tier: P
 - supports: Gulf News stopped printing on Saturdays and Sundays from 3 June
   2023; Khaleej Times made the same move (trade press, Dubai News Week)
+
+## S19910
+- title: DOOH Advertising in Dubai, 2026 guide
+- publisher: AdQuick (programmatic DOOH reseller)
+- url: https://www.adquick.com/dooh-advertising/dubai-ae
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: X
+- supports: reseller CPM ranges by venue type in AED; programmatic test
+  from AED 5,500; page gives two programmatic ranges (AED 20-55 in the
+  body, AED 35-220 in the header)
