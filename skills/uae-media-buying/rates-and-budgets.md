@@ -34,8 +34,8 @@ client a figure marked `[unverified]`.
 - Lift-study minimum budgets: see [measurement](measurement.md) [S12].
 
 No verified published rate card was found for: roadside faces, Metro,
-airport (only the reseller CPMs above), MBC Shahid, YouTube in the UAE, press, delivery apps or
-marketplaces. Treat these as quote-only. Ask for a written quote
+airport (only the reseller CPMs above), MBC Shahid, YouTube in the
+UAE, press, delivery apps or marketplaces. Treat these as quote-only. Ask for a written quote
 valid for 30 days with the season stated.
 
 ## Build your own dated price book
