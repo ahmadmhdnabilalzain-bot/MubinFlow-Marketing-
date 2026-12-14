@@ -1895,3 +1895,47 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: no UAE entry; prescription drug terms and manufacturers
   depend on location; unauthorised pharmacies egregious
+
+## S19912
+- title: Promoting a brand, product, or service (content disclosure)
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/promoting-a-brand-product-or-service
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: disclosure setting required; labels "Promotional content" (own
+  brand) and "Paid partnership" (third party); label cannot be changed
+  after publishing; available for LIVE; no effect on feed distribution
+
+## S19913
+- title: Add branded content restrictions and disclosure labels
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/154235
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid promotion button adds a label at the start of the video;
+  custom age and country restrictions for branded content, set in
+  YouTube Studio on a computer
+
+## S19914
+- title: How to use the paid partnership label to tag organic branded
+  content on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1109894795810258/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: label required by Meta policy in Feed, Stories, Live, Reels,
+  videos, broadcast channels; brand approves first tag; denial removes
+  the label; brand partner needs a professional account
+
+## S19915
+- title: What is considered branded content
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/616901995832907
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: label needed for payment, gifted or loaned product and
+  affiliate links
