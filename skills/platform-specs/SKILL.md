@@ -97,6 +97,16 @@ Paid formats
   Instagram ad placement.
 - [Google ads](ads/google-ads.md): read when writing search ads or
   building Performance Max, Demand Gen, YouTube or display assets.
+- [Meta placement sizes](ads/meta-placement-sizes.md): read when
+  choosing 1080 x 1920 or 1440 x 2560, safe zones or copy lengths for
+  Stories, Reels and Feed ads.
+- [Meta delivery limits](ads/meta-delivery-limits.md): read when a Meta
+  budget, spending limit or Marketing API rate limit is in question.
+- [Google bidding edges](ads/google-bidding-edges.md): read when pinning
+  RSA text, setting target ROAS or CPA, or planning an experiment.
+- [LinkedIn and TikTok forms](ads/linkedin-tiktok-forms-audiences.md): read
+  when sizing a lead form or audience, tagging URLs, raising a TikTok
+  budget or boosting with Spark Ads.
 - [LinkedIn ads](ads/linkedin-ads.md): read when building LinkedIn
   sponsored content, message or text ads.
 - [TikTok and Snapchat ads](ads/tiktok-snap-ads.md): read when

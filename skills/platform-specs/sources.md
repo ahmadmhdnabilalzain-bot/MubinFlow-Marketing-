@@ -1839,3 +1839,375 @@
 - tier: P
 - supports: post up to 3,000 characters; drafts; scheduling; who can see
   and comment settings; brand partnership toggle; posting limits
+
+## S30200
+- title: Ads Guide: video ad specs by placement
+- publisher: Meta Ads Guide
+- url: https://www.facebook.com/business/ads-guide/update/video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1440 x 2560 and 1080 x 1920 per placement; video length, file size
+  and minimum width; primary text and headline lengths; safe zone percentages
+  and the Messenger 250 px figure
+
+## S30201
+- title: Ads Guide: image ad specs by placement
+- publisher: Meta Ads Guide
+- url: https://www.facebook.com/business/ads-guide/update/image
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 9:16 image size 1440 x 2560; 30 MB; minimum width; Facebook Reels
+  1:1 overlay image; copy lengths
+
+## S30202
+- title: Design requirements for Instagram Stories ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2222978001316177
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Help Center names 1080 x 1920 recommended and 600 x 1067 minimum
+  for Instagram Stories ads; images show 5 seconds
+
+## S30203
+- title: Best practices for minimum budgets
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/203183363050448
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily budget at least 5 times a cost per result goal; lifetime
+  budget lowering rule; late-day cuts; minimums vary by objective
+
+## S30204
+- title: About performance goals
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/355670007911605
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily budget at least 10 times the average cost of the performance
+  goal; bid cap and cost per result goal defined
+
+## S30205
+- title: About ad account spending limits
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/141820733085330
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: lifetime cap across campaigns; ads pause at the limit; not for
+  available-funds accounts; Meta daily limit; automatic monthly reset option
+
+## S30206
+- title: About campaign spending limits
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/481733105308636
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign limit stops ad sets and ads; Advantage+ campaign budget
+  lifetime budget replaces it
+
+## S30207
+- title: Set an ad account spending limit
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/203321833042958
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: admin only; 15 minutes to apply; limit cannot be below amount
+  spent
+
+## S30208
+- title: Change your ad account spending limit
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/764293677236889
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: change in Payment settings; wait about an hour after too many
+  changes; daily limit resets daily
+
+## S30209
+- title: Reset the amount spent toward your account spending limit
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1892523930869907
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reset to 0 in about 15 minutes; not offered at 0 spent; monthly
+  automatic reset option
+
+## S30210
+- title: Create a campaign spending limit in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2381321701940434
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign limit not compatible with campaign lifetime budgets;
+  saves in about 15 minutes
+
+## S30211
+- title: Marketing API Rate Limiting (updated 19 Aug 2026)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/overview/rate-limiting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: call scores and tiers; 100 QPS on mutations; one edit per object
+  per 30 seconds; 4 budget changes per hour; 10 spend-limit changes per day;
+  hourly quotas; access tier thresholds
+
+## S30212
+- title: Insights API: limits and best practices (updated 5 May 2026)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/insights/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 28-day data settling; 13-month reach rule from 10 June 2025; 10
+  async reach requests per day; data per call limit; report run id 30 days
+
+## S30213
+- title: Ad account insights reference
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/reference/ad-account/insights
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: date_preset maximum returns at most 37 months; start date cannot
+  be beyond 37 months
+
+## S30220
+- title: About responsive search ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7684791
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pinned positions that always show; Headline 2 on Display; several
+  assets per position; all-positions pinned rule; hybrid pinning advice
+
+## S30221
+- title: Responsive search ads (API guide)
+- publisher: Google for Developers
+- url: https://developers.google.com/google-ads/api/docs/responsive-search-ads/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pinned_field values; rotation among assets pinned to one position;
+  NOT_ENOUGH_AVAILABLE_ASSET_LINKS error
+
+## S30222
+- title: About Target ROAS bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268637
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: conversion requirements per campaign type including Display;
+  device -100% only adjustment; 2 times daily budget; June 2026 label change
+
+## S30223
+- title: About Target CPA bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268632
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: device adjustments change the CPA target; average target CPA;
+  evaluate 30 days with 30 conversions
+
+## S30224
+- title: About bid adjustments
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2732132
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Smart Bidding ignores manual adjustments except device; combined
+  limits +900% and -90%; ad schedule respected
+
+## S30225
+- title: Set up a custom experiment
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6261395
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign types; 5 scheduled and one running; 100 campaigns; 10,000
+  users for cookie split with audience lists; eligibility; even budget split
+
+## S30230
+- title: Lead Gen Form specifications
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a423364
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: headline 60, details 160, form image 552 x 200, 12 fields, 3
+  custom questions of 100, privacy text 2,000, 5 checkboxes of 500, thank-you
+  300
+
+## S30231
+- title: Lead Gen Form fields
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a425337
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: preselected fields count; work email validation; custom question
+  rules; checkboxes outside the 12; field renaming
+
+## S30232
+- title: Target audience size best practices
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a423690
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 300 member minimum; 50,000 suggested; 300,000 for Sponsored
+  Content and Messaging; text ads 60,000 to 400,000; Matched Audiences under
+  300
+
+## S30233
+- title: Company list targeting in Campaign Manager
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a423102
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 300 rows minimum; 300,000 companies or 20 MB; 300 matched
+  accounts; 1,000 recommended; 90-day expiry
+
+## S30234
+- title: URL tracking parameters in Campaign Manager
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a5968064
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dynamic parameter names before and after October 2025; static and
+  dynamic placement levels; double curly bracket syntax
+
+## S30235
+- title: Get started with third-party tracking for LinkedIn Ads
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a424684
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: accepted tag types; UTM tracked only in Destination URL;
+  placeholders ignored
+
+## S30240
+- title: About budgets for ads in TikTok Ads Manager (July 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/budget
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: minimum campaign and ad group budgets in US dollars; budget
+  increase limits of 40 and 30 percent every two days
+
+## S30241
+- title: Learning Phase (June 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/learning-phase
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 results or 7 days volatility; actions that disturb learning
+
+## S30242
+- title: About Spark Ads (June 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/spark-ads
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: objectives; no specification limits; 10 minute maximum; caption
+  and privacy behaviour
+
+## S30243
+- title: Create Spark Ads for Manual and Search campaigns (June 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/spark-ads-creation-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10,000 Spark Ads per account; 20 codes per batch; caption locked
+  after authorisation; private video becomes public
+
+## S30244
+- title: About Custom Audiences (November 2025)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/custom-audiences
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1,000 matched users needed to use a Custom Audience in an ad group
+
+## S30245
+- title: How to create a lead generation Custom Audience
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/lead-generation-audience
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: audience size minimum 1,000; up to 400 custom audiences per
+  account
+
+## S30246
+- title: About the Form Layout for Instant Form (April 2025)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/about-the-blank-form-template
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: display name under 60; company name under 50; component headline
+  and description lengths
+
+## S30247
+- title: Add URL parameters in TikTok Ads Manager (December 2025)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/how-to-add-url-parameters-to-your-website-url-in-tiktok-ads-manager
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: auto-attach values; Build URL parameters; Autodetect; no macro
+  list on the page
+
+## S30248
+- title: Bidding and budget solutions for TikTok auction ads (Aug 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/bidding-budget-solutions-drive-tiktok-auction-ad-performance
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ad group daily budget as target CPA times 10; page also names 10
+  and 50 conversions
+
+## S30249
+- title: Achieve CPA stability while scaling on TikTok (August 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/how-to-achieve-cpa-stability-while-scaling-spending-on-tiktok
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scale with Target Cost per Result; add ad groups on Maximum
+  Results; Hybrid Bidding
+
+## S30250
+- title: About Safe Budget Increase (September 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/about-safe-budget-boost
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: extra daily budget with its own target; objectives and bidding
+  eligible; may be unavailable

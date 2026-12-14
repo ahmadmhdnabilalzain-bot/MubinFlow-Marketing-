@@ -80,8 +80,9 @@ December 2026:
 - **Google responsive search ads** take up to 15 headlines and 4
   descriptions, of 30 and 90 characters, plus two path fields of 15
   [S17500]. Any text may show in any order, so each must read alone.
-  Pinning a line to headline 1, headline 2 or description 1 makes it
-  show in every ad; headline 3 and description 2 are not guaranteed.
+  Pinning a line to headline 1 or description 1 makes it show in every
+  ad; headline 2 may not show on Display; headline 3 and description 2
+  are not guaranteed.
   Google does not recommend pinning for most advertisers and says to
   pin two or three variants to a slot, not one [S17500]. Use pinning
   for the lock (legal line, brand) and nothing else.
