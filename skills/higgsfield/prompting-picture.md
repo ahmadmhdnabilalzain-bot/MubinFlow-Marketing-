@@ -1,6 +1,6 @@
 # Prompting pictures
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this to write or fix a picture prompt. Field limits come from
 the schemas; the craft is judgment [judgment].
@@ -62,3 +62,18 @@ text" once; if they come back wrong twice, overlay.
 - Wrong hands: crop out, or pose them in pockets or out of frame.
 - Label wrong: reference too small; supply a flat, front view.
 - Muddy colours: say the palette; remove contradictory mood words.
+
+## Choosing
+
+- Which model for the picture: the picture catalogue and
+  [choosing a model](choosing-a-model.md) decide; this file only
+  shapes the prompt once the model is chosen.
+- A long brief or a short one: the photo-brief structure for a hero
+  image; one line for a moodboard frame.
+- Text on the picture: a headline of a few Latin words on a model
+  built for it ([other picture models](other-picture-models.md));
+  Arabic or small print in the edit, not in the model.
+- A style by name or by reference: a reference image for a brand
+  look; style words only for exploration.
+- Not suited: reusing a prompt across models; each model's limits
+  and dialect differ.

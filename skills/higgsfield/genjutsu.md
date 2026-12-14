@@ -1,6 +1,6 @@
 # Genjutsu
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (API pages re-read)
 
 Read this to move motion from one clip onto a new subject, swap an
 object in footage, or restyle a clip. Genjutsu is Higgsfield's house
@@ -80,6 +80,40 @@ tables; quote with `/estimate`).
 - Re-using one good performance across product variants.
 It does not make speech: no lip movement from audio. Lipsync is a
 separate connector tool [S23].
+
+## Choosing
+
+- A presenter's gesture onto an approved mascot: motion transfer, 1 to
+  8 subject pictures, 720p to check, 1080p only for the keeper.
+- One prop in a finished shot changed (a can for a bottle): object
+  swap; make sure the source frame is at least 409,600 pixels, which
+  vertical 480 by 854 clips meet and a 360 by 640 clip does not.
+- A whole clip in another look (watercolour, poster): restyle with a
+  preset id fetched the same day; trim the source to the beat you
+  need, since it is billed by the whole second at the highest rate
+  read here.
+- New motion from text or a still: not Genjutsu; use an image-to-video
+  model (see [choosing a model](choosing-a-model.md)); another route
+  for a camera move on a still is the Kling motion-control family
+  ([kling.md](kling.md)).
+- A talking head where lips must match a new voice: not Genjutsu; it
+  makes no speech.
+- Not suited: a clip with fast cuts, heavy occlusion or two people
+  crossing; the transfer assumes one clean subject.
+
+## Traps
+
+- A preset id copied from an old page or a docs example: the example
+  id is only illustrative; hidden or removed presets fail and nothing
+  is substituted. Fetch the catalogue first, same day.
+- Sending `null` for an empty optional list or string: send `[]` or
+  an empty string.
+- Resolution as `720` or `"HD"`: strings are case-sensitive and must
+  be a tier such as `"720p"`; it sets the price tier, not the ratio.
+- A source over 200 MiB that would be trimmed anyway: the size limit
+  counts before trimming; cut and compress first.
+- Using the legacy misspelt path because it still answers: it is
+  hidden from discovery and may go; use `higgsfield/`.
 
 ## Rights
 

@@ -1,6 +1,6 @@
 # Omni: faults, tells and the measurement log
 
-Verified: 2026-12-10. Platform statements are tagged [S1]. The tells
+Verified: 2026-12-14. Platform statements are tagged [S1]. The tells
 below are `[judgment]` from general practice with generated film: Google
 publishes no list of faults, so the first real briefs must supply the
 measurements (the log at the end).
@@ -78,3 +78,18 @@ Open questions to close, each with a dated answer:
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- First check on a fresh film: the free measurements, then first and
+  last frame, before any listening; most rejects fail on those.
+- A fault that repeats across takes (a label, a hand): change the
+  prompt or the reference, not the seed; seeds do not fix a pattern.
+- A fault in one region of a good film: edit turn with "keep
+  everything else the same" if the film is still in its thread;
+  otherwise cut around it.
+- A fault in Arabic text or speech: do not retry; lay real Arabic on
+  in the edit (`arabic-and-gulf.md`), since Google has not evaluated
+  other languages [S1].
+- Stop and escalate after two named-cause takes (4dt): a third blind
+  take is the habit, not the method [judgment].

@@ -1,6 +1,6 @@
 # How the API works
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this to submit, track, cancel, delete and read a request. The
 shape is the same for every model; only the body differs (read the
@@ -95,6 +95,22 @@ A replay with the same key returns the original `request_id` and a
 `queued` receipt even if the job has finished; read `status_url` for
 the truth [S11]. A new key is a new generation and a new charge, even
 with an identical body [S11].
+
+## Choosing
+
+- One clip or a batch: submit with a key per job and store the
+  request id; a batch runs through the pool in
+  [limits and queueing](limits-and-queueing.md).
+- Poll or webhook: poll (2 s growing to 10 s, jitter) for one test;
+  webhook plus slow poll for anything long ([webhooks and
+  SDK](webhooks-and-sdk.md)).
+- Cancel or delete: cancel only a queued request (refunded); delete a
+  finished one when the client asks that nothing be kept; billing
+  records stay either way.
+- Retry or resubmit: same key for a lost reply; a new key only for a
+  changed body (see [errors and recovery](errors-and-recovery.md)).
+- Not suited: downloading late; the files die at `expires_at`, so the
+  download is part of the job, not a later task.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

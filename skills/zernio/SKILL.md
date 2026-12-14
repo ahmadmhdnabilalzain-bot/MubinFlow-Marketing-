@@ -92,6 +92,8 @@ nothing goes to the owner, the managing director settles (4gi).
   catch-up or a held post.
 - [Errors and retries](errors-and-retries.md): read when a call or a
   post fails or a retry might double-post.
+- [Comments](comments-api.md): read when a client approved comment
+  replies, or a `comment.received` event is missing or doubled.
 - [Webhooks](webhooks.md): read when the product must learn an outcome
   or a delivery is missing.
 - [Analytics](analytics.md): read for the monthly check, best hours or

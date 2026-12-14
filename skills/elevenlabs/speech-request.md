@@ -1,6 +1,6 @@
 # The speech request
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 `POST /v1/text-to-speech/{voice_id}` returns audio bytes [S2]. The key
 travels in the `xi-api-key` header (the adapter does this; no key
@@ -97,3 +97,34 @@ forced alignment on the finished file, see
   [terms-and-rights.md](terms-and-rights.md)).
 - The line has been read aloud by the agent as a person would say it:
   numbers spelled, names marked, no stage directions left as speech.
+
+## Choosing
+
+- Captions for a spot made here: `.../with-timestamps` returns
+  `alignment` (per character of the original text) and
+  `normalized_alignment` (of the normalised text) with the audio, so
+  no second pass; use forced alignment only on audio made elsewhere
+  [S14617].
+- One call or pieces: one call when the script is under the model's
+  limit and a re-take of the whole costs less than the stitching;
+  pieces of 500 to 1,500 characters when a client will revise by
+  paragraph.
+- Neighbour text or request ids: `previous_text` and `next_text` when
+  the pieces are made in one sitting; request ids when re-taking a
+  middle piece after the neighbours are approved. If both are sent the
+  text is ignored, so send one kind per call.
+- Seed: fix it for any A/B between settings; change it only to get
+  alternatives, never to chase determinism.
+- Format: mp3 44.1 kHz 128 kbps for social and web; wav or pcm only
+  for an edit that will be re-encoded (Pro tier); `ulaw_8000` only for
+  telephony.
+- Not suited: streaming, which is for live callers.
+
+## Traps
+
+- Naming no `model_id`: the default is Multilingual v2, which lacks
+  tags and `language_code`.
+- Sending `previous_request_ids` from a different model: continuity
+  suffers; keep one model across clips.
+- Logging the key or the voice id with a client name: keep ids and
+  request ids, never the name.

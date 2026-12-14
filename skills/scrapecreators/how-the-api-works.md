@@ -1,6 +1,6 @@
 # How the API works
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this first. It holds what is true of every endpoint; the platform
 files hold what is true of one.
@@ -105,3 +105,18 @@ Every success carries `success`, `credits_remaining` and
   login. The vendor uses public logged-out sources only. [S3]
 - A post count shown inside an app after login can differ from the
   public one (reading-the-data.md).
+
+## Choosing
+
+- Cache window: `cache_max_age` 7 days or more for slow-moving
+  profiles; none (or a short window) for a post tracked this week;
+  never serve the live proof from cache.
+- Trimmed or full responses: `trim=true` for lists and counts; the full
+  body only when a field the trimmed one drops is needed.
+- Retry on a 5xx: yes, up to a few times with a 30-second client
+  timeout; no retry on 4xx, which cost nothing and will not change.
+- Store the answer or the figures: figures with the day read and the
+  endpoint; store full bodies only where the data-storage and privacy
+  rules in [terms and privacy](terms-and-privacy.md) allow it.
+- Not suited: using the API for anything private, logged-in or
+  personal beyond the task; it returns the public view only.

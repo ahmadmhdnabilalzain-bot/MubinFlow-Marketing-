@@ -1,6 +1,6 @@
 # Worked examples: a café and a clinic (invented clients)
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Both clients are invented. Times are Gulf Standard Time (UTC plus 4).
 Prices use cost x 5 (4gr); the ladder is [S5].
@@ -101,3 +101,46 @@ range assumes five platforms [judgment].
 **Trap caught.** A "before and after" smile photo was in the files;
 the pre-publish check returns it to the client with the reason (the
 compliance pack's rule) and a date. The post is not queued [judgment].
+
+## Example 3: Sidra Roastery says yes to replies (added 2026-12-14)
+
+Same café, one month later. The owner answers the straight question:
+"reply to comments about opening hours and the Dubai address only; no
+prices, no bookings in comments". The client confirmed two details:
+hours 7 am to 11 pm daily, and the address.
+
+- Access: a new connect for Instagram with `scopes=posting,comments`;
+  the other platforms stay posting only. Nothing else is asked for
+  ([scopes](scopes-and-access.md)).
+- Meta cannot split read from write on comments, so the consent screen
+  asks for the write scope; tell the owner the screen reads wider than
+  the access the agency uses.
+- Event: `comment.received` on the existing webhook; Instagram is real
+  time. The product skips events where `author.isOwnAccount` is true
+  and dedupes on the event `id` ([comments](comments-api.md)).
+- Rule: a comment that asks hours or location gets a one-line reply
+  from the confirmed text, with an `Idempotency-Key` built from the
+  comment id. "Great video" gets nothing (4gj). A price question gets
+  the client's WhatsApp link, once, and no more.
+- Not done: no private reply (it is a DM, outside 4gj); no hide or
+  delete without the owner's say; no reply to a complaint, which goes
+  to the owner's queue the same day.
+- Why not a queue of replies for the agency to approve each day: the
+  owner asked for answers inside the hour; a rule on two confirmed
+  details is safer than free text.
+- Check at month end: replies sent, each against the confirmed text;
+  zero outside it.
+
+## Choosing, as the examples show
+
+- Café or clinic as the pattern: the café (Example 1) for a consumer
+  month with reels, offers and several platforms; the clinic for a
+  sober, regulated month where captions come from the client's
+  approved text only.
+- Replies on or off: off by default; on only after the client's yes
+  to named details (Example 3), by a new connect that adds the comments
+  scope.
+- Draft first or queue at once: the first post as a draft, read back
+  against the artwork, then the rest.
+- What not to copy: the counts, prices and times, which are the
+  invented clients' and the ladder's on the day.

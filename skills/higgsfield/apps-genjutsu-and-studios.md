@@ -74,7 +74,7 @@ workflows see genjutsu.md.
 - Faceless, Shorts Studio, What If, Short Drama, Musical Cards,
   Katana: inputs not read.
 
-## Use it for / avoid it for
+## Choosing: use it for, avoid it for
 
 - Use Genjutsu styles to restyle a clip we already own; use Reframe
   and Outpaint for sizes only after one master piece exists.

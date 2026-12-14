@@ -1,6 +1,6 @@
 # Film recipes
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this to make a known kind of film piece. Each recipe is tested
 reasoning, not a promised outcome: bench each on the client's product
@@ -113,3 +113,17 @@ measure twice, change route, not wording.
 Resolution and ratio as ordered; no garbled text; no extra fingers;
 label legible; audio as intended; file hash and request id logged;
 copied to client storage (files-and-retention.md).
+
+## Choosing a recipe
+
+- Hero product loop for social: recipe 1 (5 s, 9:16), the cheapest
+  and the one a client reviews in a minute.
+- A story with a beginning and an end: recipe 4 (multi-shot) only
+  after recipe 1 passes, since errors multiply across shots.
+- Existing footage to change: recipe 6 (edit) or 7 (extend) on
+  Seedance 2.5; never regenerate footage the client filmed.
+- A presenter's gesture on a mascot: recipe 8 and the Genjutsu file.
+- A seasonal mood: recipe 10 (Ramadan) with the calendar and sector
+  limits checked first.
+- Not suited: any recipe with a person's likeness without a release;
+  the recipes name fictional clients and none uses a real face.

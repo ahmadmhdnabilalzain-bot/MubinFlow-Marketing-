@@ -1,6 +1,6 @@
 # Errors and recovery
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (errors page re-read; unchanged)
 
 Read this when a call fails or a request ends in a bad state. Errors
 arrive in two places: the synchronous answer to a call, and the
@@ -68,6 +68,33 @@ lasting decision [S7].
 7. Report failures in plain words: what was asked, which model,
    what the platform said, what was changed and what it cost (zero
    for failed and nsfw) [S7].
+
+## Choosing
+
+- Retry, change, or stop, by code: retry unchanged only on 423, 429,
+  409, 5xx and a lost reply (same key); change the body on 400 and 422;
+  stop on 401, 403 and 404 and report.
+- A second `failed` on the same body: do not make a third try; shorten
+  the prompt, lower the resolution tier or drop a reference, and log
+  which. A fresh key for a changed body is right; a fresh key for the
+  same body is how a double charge starts.
+- `nsfw` on a clean brief: swap the reference picture first, reword
+  second; never loop. If the brief truly needs the image, tell the
+  account manager the model will not take it.
+- 403 with a balance message: stop and tell the managing director's
+  queue; the agent never tops up (owner decision).
+- 423 near a deadline: switch model only if
+  [choosing a model](choosing-a-model.md) names an equal; otherwise
+  wait and say so.
+
+## Traps
+
+- Treating 422 on a retry as a server fault: it usually means the key
+  was reused with a changed body, or `Hf-Expires-After` differs from
+  the first call.
+- Parsing the error message to decide: the vendor says not to.
+- Counting a `failed` as spend: failed and `nsfw` requests are not
+  charged and any reserve is refunded; a cost line for them is wrong.
 
 ## What the pages do not say
 

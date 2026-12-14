@@ -418,3 +418,48 @@ aistudio.google.com.
 - retrieved: 2026-12-10
 - tier: S
 - supports: SynthID Text limits on rewriting, translation, factual text
+
+## S14611
+- title: Generate and edit videos with Gemini Omni Flash
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/omni
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: omni durations, references, edit, extend, uri delivery, limits
+
+## S14615
+- title: Audio transcription (Gemini Transcribe 1)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/transcribe
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: modes, diarisation, word times, vocabulary, voice editing
+
+## S14621
+- title: API troubleshooting guide
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/troubleshooting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sampling parameters ignored, free-tier checks, retry advice
+
+## S14622
+- title: Gemini API pricing
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Omni, Carbon, Transcribe prices, Argon routing, free tier
+
+## S14623
+- title: Image generation (Nano Banana 3)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/image-generation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: best-performance languages, sizes, thinking, references

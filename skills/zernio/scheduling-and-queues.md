@@ -87,8 +87,12 @@ failure) in the publishing log.
 
 For a news stop ([crisis](playbook-schedule-a-month.md#safe-stop)):
 list scheduled posts, then move them to `draft` with `PUT` and
-`isDraft: true` [unverified]; delete removes the Zernio record with
-no webhook [S9]. Never delete a
+`isDraft: true`. The lifecycle page says update accepts `scheduled`
+posts and that `isDraft` wins over `publishNow` and `scheduledFor`,
+but shows no example of this exact call: run it on one test post
+first [S14620][judgment]. A post whose copies are unpublished becomes
+`cancelled`, editable and reschedulable like a draft [S14620]. Delete
+removes the Zernio record with no webhook [S9]. Never delete a
 published post's record to take it down; unpublish where supported.
 
 ## Failure modes

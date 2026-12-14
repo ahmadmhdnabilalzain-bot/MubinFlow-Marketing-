@@ -1,6 +1,6 @@
 # Omni: prompting
 
-Verified: 2026-12-10. Google's prompt guide is [S1]; recipes marked
+Verified: 2026-12-14. Google's prompt guide is [S1]; recipes marked
 `[judgment]` are this pack's reading of it and are untested on a live
 key until the first real brief (`omni-faults.md` says how to record).
 
@@ -82,6 +82,48 @@ from the closed box to the opened box, same camera angle" [S1].
 "Make a rapid fire video that shows a different [item] every 1s, upbeat
 music, include text to label the item" [S1]. Fix item list and labels
 in the prompt.
+
+## More from the guide, read again 2026-12-14 [S14611]
+
+- Text edits are allowed as short instructions: "Change the text on
+  the sign to say ..." with the exact words in quotes.
+- Kinetic text: "One word on the screen at a time: ... Each word
+  appears for 1s ... No dialogue." Give the whole word list; a
+  missing list invites invented words.
+- For incidental text (a sign, a storefront, a number plate) write
+  what each says, even if it is background.
+- There is no negative-prompt field, no system instruction, no
+  temperature and no stop sequence: negatives are sentences in the
+  prompt,.
+- A prompt for an extension should say if the audio changes and
+  whether the next beat is the same scene or a cut.
+
+## Traps
+
+- A long, polite, many-clause prompt: the guide's own advice for
+  edits is short; for generation, one paragraph in time order beats
+  a list of adjectives.
+- Asking for a "mix of styles" in one film: the model defaults to a
+  montage; fix the single scene first, then the style.
+- Giving a time and a duration that disagree: the `response_format`
+  duration wins.
+- Words in Arabic inside quotes: unevaluated; render them in the
+  edit.
+
+## Choosing
+
+- Plain natural-language timing or timecode form: natural timing for
+  one or two beats; timecode lines for three or more beats or when a
+  client has approved a storyboard by seconds.
+- Meta prompts ("be extremely detailed ... costume design"): use when
+  the first take is generic; skip when the brief names every detail,
+  or the model embroiders what the client did not ask for.
+- Negatives as sentences: use for sound and text ("No dialogue. No
+  text."); do not use for shapes you cannot afford to show, because
+  naming a thing can bring it in. Pass a reference image of what you
+  want instead [judgment].
+- Text in the film: only for a word or two the client approved,
+  else add it in the edit with the real font.
 
 ## Iteration
 

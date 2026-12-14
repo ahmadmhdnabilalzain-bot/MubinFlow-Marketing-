@@ -1,6 +1,6 @@
 # Sound effects
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (reference re-read)
 
 `POST /v1/sound-generation` turns text into a sound effect, an ambience
 or a short musical element [S7].
@@ -85,3 +85,27 @@ without masking speech.
 - Exact counts ignored: generate single hits and place them in the edit.
 - Looping 30 s clip repeats an obvious event: remove sparse events from
   the prompt ("steady", "constant").
+- `enable_logging: false` (zero retention) is enterprise only, as on
+  the speech route; the reference lists regional servers (US, EU,
+  India, Singapore) and none in the UAE [S14616].
+- `prompt_influence` high to force a literal result also removes
+  variety: three takes at 0.3 give a choice, three at 0.9 give nearly
+  one sound.
+
+## Choosing
+
+- A sound that must repeat in a loop (a café bed): `loop: true` and a
+  steady prompt; test the seam. For a bed longer than 30 s, loop it in
+  the edit instead of asking for more.
+- A one-shot with timing against picture (a tap, a whoosh): fix
+  `duration_seconds` to the frame count and place it in the edit;
+  never rely on the guessed length.
+- Music or vocals inside the effect: v3 (it follows several
+  instructions); otherwise v2 is deprecated and goes on 2027-03-01, so
+  name v3 from now on.
+- A real recorded foley on hand: use it; generated sound is for what
+  the client cannot record, not a swap for a library the agency
+  already holds.
+- Counted events ("four hits"): generate single hits and place them.
+- A melody or a jingle: not this route; see
+  [music craft](music-craft.md) and the music API.

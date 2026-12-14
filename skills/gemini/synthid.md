@@ -1,6 +1,6 @@
 # SynthID and watermarking
 
-Verified: 2026-12-10. Pages: [S43][S44][S45][S46][S1][S13][S39][S38].
+Verified: 2026-12-14. Pages: [S43][S44][S45][S46][S1][S13][S39][S38].
 What SynthID is, which Gemini outputs carry it, who can check for it,
 and what it cannot prove. Rules on labelling and client records are in
 `terms-and-rights.md`; this file is the technical picture.
@@ -91,6 +91,31 @@ A marked file may have been edited; the mark stays [S43].
   product's own pipeline: trim, grade, scale to 1080p, re-encode H.264 at
   the delivery bitrate, upload to a social platform and download.
 - Whether text from the API is marked.
+
+## Traps
+
+- Telling a client "it is marked, so it is labelled": the mark is
+  invisible; a visible label is a separate duty.
+- Promising a detector result in the sheet: nothing here can run the
+  portal, so the sheet says "not checkable by machine".
+- Running a "found" on a mixed film and calling the whole film AI:
+  the mark may sit only in generated shots.
+- Re-using generated speech as a voice sample: replication refuses
+  input that already carries a mark.
+
+## Choosing
+
+- The client asks "was this made with AI": answer from the interaction
+  record, kept with the original; offer the portal check as theirs to
+  run, with the caveat above.
+- The client asks "prove it is real": the shoot records and raw files;
+  a detector cannot prove that.
+- A platform asks for an AI label: apply the platform's own label and
+  the compliance pack's rule; the invisible mark does not satisfy it.
+- Whether to keep the original: always, with the interaction id; it is
+  stronger than any later check.
+- Not suited: using a mark as proof of compliance, certification or
+  regulator acceptance; no such claim is ever made.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

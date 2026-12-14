@@ -1,6 +1,6 @@
 # Competitor recipes
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 For the marketing analyst. Each recipe lists the calls, the cost, the
 output and the caution. Credits are vendor credits (credits-and-costs.md).
@@ -90,3 +90,30 @@ post (about 5.5k median against A's 9k); the cause is a hypothesis
 - Under it, "not read": private accounts, hidden counts, missing
   shares and saves.
 - Never write "outperforms" without the denominator and the window.
+
+## Traps
+
+- A rival's median over 9 posts after a viral one: the median holds,
+  the mean does not; always the median, and say n.
+- Comparing plays across platforms: a TikTok play and an Instagram
+  reel play are different counts; compare within a platform only.
+- Reading "ads active" as spend: a library shows presence and dates,
+  not budget; never turn it into a number of dirhams.
+- Quoting a creator's follower count from the feed's `user` object
+  instead of a profile call.
+
+## Choosing
+
+- A first meeting with a new client: recipe 1 (about 3 credits a rival,
+  three rivals); do not open with the others.
+- A monthly report: recipe 2 for the same peer set and window each
+  month, so changes are comparable; add recipe 6 weekly only for a
+  client running paid campaigns.
+- "Why did their post work": recipe 3, written as hypotheses with the
+  evidence beside them; never a cause.
+- A partnership plan: recipe 4, then the client's own release before
+  any contact; the agency does not contact creators on its own.
+- "Are we winning": recipe 5's honest version, with the peer set and
+  window named; refuse the word "share of voice" without them.
+- Not suited: private or deleted content, follower lists of
+  individuals, and any attempt to identify a person from public data.

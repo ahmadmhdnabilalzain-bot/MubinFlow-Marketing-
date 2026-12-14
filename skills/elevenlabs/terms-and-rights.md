@@ -5,6 +5,8 @@ Verified: 2026-12-10
 What the terms say about training, ownership, commercial use, consent
 and disclosure. The terms pages were last updated 2026-10-09 [S13][S14]
 [S12]. Re-read them before any client contract relies on this file.
+Checked again on 2026-12-14: the terms of use and the music terms still
+show "Last Updated 09 October 2026", so this file stands.
 
 ## Ownership of what you make
 
@@ -104,6 +106,34 @@ that misleads [S12].
 - For UAE advertising rules, consent for voices and platform labelling,
   see [compliance](../compliance/SKILL.md) and
   [uae-market](../uae-market/SKILL.md) [judgment].
+
+## Traps
+
+- A free-plan trial that becomes a client deliverable: the free plan is
+  non-commercial; regenerate on a paid plan before any release.
+- Assuming the opt-out covers the past: it does not undo earlier use.
+- Putting a client's recording or private details into a request
+  because zero retention "exists": it is enterprise and may be refused
+  for high-risk use; it excludes cloning, finetunes and dubbing.
+- Naming an artist in a music prompt for a "similar feel": forbidden;
+  describe the sound.
+- A radio spot with generated music on a standard plan: radio is
+  excluded; Enterprise music terms or a different source.
+- A clone made for one campaign reused on the next: the consent file
+  names the uses and the term; a new use needs a new signature.
+
+## Choosing
+
+- Voice of a real person for a client: a signed consent file first;
+  without it, a designed or library voice with a plain role description.
+- Sensitive client text: a workspace with the training opt-out set and
+  a note in the job; without a written yes, do not send it.
+- Music for online ads: any paid plan within Exhibit A; for broadcast,
+  radio or a game: check the rights row before making it, since remaking
+  is a paid cost.
+- A disclosure question on an AI voice: the platform's marking is not
+  the agency's duty; the compliance and UAE market packs decide it.
+- Not suited: any use the terms are silent on; say so and refuse it.
 
 ## Operating rules
 

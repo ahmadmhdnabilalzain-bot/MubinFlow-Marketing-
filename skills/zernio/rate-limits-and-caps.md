@@ -1,6 +1,6 @@
 # Rate limits and posting caps
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## When to read
 
@@ -90,3 +90,25 @@ Zernio retries a platform `429` or `5xx` up to 3 times; a reset under
   rise with accounts [S12].
 - Treating a held post as failed and re-creating it; it posts by
   itself, and the duplicate posts twice [S12][S10].
+
+## Where the comment limits sit
+
+No comment-only limit is published. Replies and reads draw on the
+request budget above; Reddit's 1,000 requests per 10 minutes per user,
+Instagram's own private-reply refusal and the one-private-reply rule
+are in [comments](comments-api.md) [S14603].
+
+## Choosing
+
+- Which limit to design for: the per-minute budget never binds at four
+  posts a week; design for the per-account hourly cap of 25 posts and
+  the platform's daily cap only in a catch-up.
+- Wait or reroute on a 429: wait `Retry-After` and keep the same
+  idempotency key; reroute (a different slot, a different platform)
+  only if the wait passes the post's value window.
+- A held post: leave it; it posts when the slot frees. Do not
+  recreate it (a duplicate) and log it as late.
+- Many clients in one workspace: the budget is shared, so stagger the
+  nightly jobs by client rather than firing them together.
+- Not suited: raising the plan for headroom the agency does not use;
+  cost decisions go to the owner.

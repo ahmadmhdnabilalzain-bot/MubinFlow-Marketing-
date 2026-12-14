@@ -1,6 +1,6 @@
 # Console, MCP and API
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this to choose the door into Higgsfield and to know what each
 door can do. The three differ; do not assume a field exists in all.
@@ -59,3 +59,17 @@ product's adapter.
    not used on client work (4db). Leave `resolution` at the delivery
    tier (choosing-a-model.md).
 4. The owner, not the agent, adds connectors and tops up credit.
+
+## Choosing
+
+- Which door for a job: REST for anything the agency repeats and must
+  cost; the console for keys, balance, the webhook secret and the
+  training opt-out; the read-only connector only to read a model's
+  parameters or a balance.
+- A parameter seen in the connector: read it in the REST page before
+  use; if the REST page lacks it, the API cannot take it.
+- A connector-only feature (Recreate, Kling 4.0): a quoted one-off the
+  managing director approves, run by the owner's own connector, not an
+  adapter.
+- Not suited: copying a connector id into an API body, or buying
+  through any door the agent holds; the agent never tops up.

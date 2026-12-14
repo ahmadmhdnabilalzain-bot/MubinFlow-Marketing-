@@ -1,6 +1,6 @@
 # Prompting film
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this to write or repair a film prompt. The pages give no prompt
 guide; everything here is practice from video models in general,
@@ -99,3 +99,22 @@ text in the template stage (uae-use.md).
 5. Jitter at the cut: asked for two shots in 4 s.
 6. Weird audio: set audio false or re-describe sound.
 Change one thing per re-run, and log which.
+
+## Choosing
+
+- A short prompt or a long one: short and concrete where the model has
+  a low ceiling (Kling 3.0 at 2,500 characters, shot prompts 512 each);
+  longer only on LTX, PixVerse or MiniMax H3, whose ceilings are
+  5,000 to 7,000, and even there one paragraph beats a list.
+- Say what you want or what you do not: where no negative field exists
+  (Seedance 2.5, Kling 3.0, LTX, MiniMax H3, Wan 3.0 reference,
+  HappyHorse 1.1) state the wanted thing; a negative field only on
+  PixVerse V6 and Wan 2.7.
+- Words or references to hold a product: a reference picture of the
+  real product plus one sentence, not a paragraph of adjectives;
+  add the label in the edit.
+- One shot or several in one prompt: one per generation for client
+  work; multi-shot only where the model's own page offers it
+  (see [Kling](kling.md)) and the cut points are checked.
+- Not suited: prompting for exact text, counts or timings; words do not
+  set the output (section above), so test and cut around it.

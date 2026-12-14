@@ -1,6 +1,7 @@
 # Terms and rights
 
-Verified: 2026-12-10. Pages: [S12][S3][S6][S1][S10].
+Verified: 2026-12-14 (terms page effective 23 March 2026).
+Pages: [S12][S3][S6][S1][S10].
 
 ## Which tier, which rule
 
@@ -96,6 +97,34 @@ Results of Grounding with Google Search or Maps may not be cached,
 resold, analysed or used to train; displayed text may be kept up to two
 years for display evaluation and chat history; Maps data may not be
 used for training [S12]. Do not use grounding to build a data set.
+
+## Traps
+
+- A key on the free tier because "it is only a test": the free tier
+  uses content to improve products and human reviewers may read it;
+  no client material, ever.
+- Promising a client that a generated face, mascot or scene is theirs
+  alone: Google may produce the same or similar for others.
+- Sending client footage to a service whose data may be stored in any
+  country where Google has facilities, without the client's leave
+  setting allowing it.
+- Treating "Google does not claim ownership" as "the client owns the
+  copyright": a legal question, for counsel.
+
+## Choosing
+
+- Which tier for client work: paid, project billed, checked before the
+  first call; free only for the agency's own non-sensitive tests.
+- Whether the client's picture or footage may be sent: only if the
+  client's record allows it (`mayLeave`); with no record, nothing
+  leaves.
+- A client in the EEA, UK or Switzerland: paid-service terms apply to
+  all services, and some editing features are unavailable for uploads
+  (see [Omni edit and extend](omni-edit-extend.md)).
+- A copyright or exclusivity question: counsel; the pack states what
+  Google's terms say and no more.
+- Not suited: any statement that using the tool makes a piece compliant
+  or approved.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

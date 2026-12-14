@@ -1,6 +1,7 @@
 # Prices and quotas
 
-Verified: 2026-12-10. Pages: [S3][S7][S8][S13]. Prices are USD, paid
+Verified: 2026-12-14 (pricing page re-read; Omni, Carbon, Transcribe
+figures unchanged). Pages: [S3][S7][S8][S13]. Prices are USD, paid
 tier, standard rate, per million tokens unless stated. AED figures use
 the pegged rate 3.6725 per USD (Central Bank of the UAE, updated 10
 Dec 2026).
@@ -97,6 +98,41 @@ Worked example (Rimal Roastery, fictional): three 10 s 9:16 clips of
 beans pouring, 720p, with two edits each: 3 x USD 0.70 + 6 edits x USD
 0.70 = USD 6.30 (AED 23.14), 9 calls against a Tier 1 limit of 8 a
 minute and 40 a day [S3][S7].
+
+## Re-read 2026-12-14 [S14622]
+
+- Omni 1.2 Flash: input USD 1.50; output USD 9.00 text, 12.00 video;
+  5,792 video tokens a second at 720p, 1,931 at 360p, 8,688 at 1080p
+  with upsampling, 17,376 at 4K with upsampling; the page's own
+  worked figures are USD 0.07 a second, 0.70 for 10 s, 1.04 for 15 s.
+- Gemini 4 Carbon input USD 4.00, output USD 20.00 with thinking,
+  cache USD 0.20; not on the free tier; search grounding after 5,000
+  free requests a month is USD 14 per 1,000.
+- Transcribe 1: about USD 0.0032 a minute (25 audio tokens a second in,
+  175 text tokens a minute out); Live variant about 0.0064; the
+  previous 3.5 model about 0.005.
+- Gemini 4 Argon is deprecated; from 15 December 2026 requests route
+  to Carbon at Carbon rates, so any plan that costed Argon is
+  re-costed at USD 4.00 and 20.00.
+
+## Choosing
+
+- Resolution of a film: 720p for approval and for most client
+  deliverables; 1080p or 4K only if the brief names it in writing,
+  because the extra tokens buy no detail.
+- Which model reads a client's film: Hydrogen for a first pass and
+  captions-style questions; Carbon only where a wrong answer is
+  costly (a claims check); cost per 60 s film runs from about USD
+  0.03 to 0.07 on the file's own arithmetic.
+- Free or paid tier: paid for anything of a client's; the free tier
+  uses prompts to improve products, and this pack's rule is never to
+  use a free-tier key for client material (see
+  [terms and rights](terms-and-rights.md)).
+- A budget that nears the Tier 1 spend limit (USD 10 in a rolling 10
+  minutes): space the generations; do not buy a higher tier for a
+  burst the schedule can absorb. A tier purchase is the owner's
+  decision.
+
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

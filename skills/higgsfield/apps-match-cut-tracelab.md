@@ -65,7 +65,7 @@ schema before filling one, as ranges differ.
 - glitch (flavour digital, analog, datamosh), vhs (tape wear), nokia
   (mono LCD video): one image each.
 
-## Use it for / avoid it for
+## Choosing: use it for, avoid it for
 
 - Use it for a short kinetic-word clip for a social cut, a brand sting
   (logocut), a product beat (productcut) or a styled image loop. These
