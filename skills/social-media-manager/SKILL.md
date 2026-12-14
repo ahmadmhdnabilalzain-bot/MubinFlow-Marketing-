@@ -131,6 +131,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Inbox and DMs](playbooks/inbox-and-dms.md): read for messages.
 - [Trend monitoring](playbooks/trend-monitoring.md): read to use a trend.
 - [Creators](playbooks/creator-collaboration.md): read for creators.
+- [Creator programme](playbooks/creator-and-ugc-programme.md): read to scale.
 - [UGC and advocacy](playbooks/ugc-and-advocacy.md): read for UGC, staff posts.
 - [Crisis and negative feedback](playbooks/crisis.md): read in a crisis.
 - [Weekly report](playbooks/weekly-report.md): read to write the report.
@@ -143,7 +144,6 @@ Creative Director. Paid amplification: PPC Specialist.
   five rivals post by post before a package plan.
 - [On camera](playbooks/on-camera-direction.md): read to direct a face.
 - [Flywheel](playbooks/repurposing-flywheel.md): read for one asset, 20 pieces.
-- [Creator programme](playbooks/creator-and-ugc-programme.md): read to scale.
 - [Listening to ideas](playbooks/listening-to-ideas.md): read to plan from talk.
 - [Paid creative](playbooks/paid-social-creative.md): read for Spark, ads.
 - [Commerce](playbooks/social-commerce-and-dm-funnels.md): read for shops, DMs.
@@ -160,10 +160,9 @@ Creative Director. Paid amplification: PPC Specialist.
 - [TikTok](playbooks/platform-tiktok.md): read for TikTok.
 - [Facebook](playbooks/platform-facebook.md): read for Facebook Pages.
 - [LinkedIn](playbooks/platform-linkedin.md): read for LinkedIn.
-- [X](playbooks/platform-x.md): read for X.
+- [X](playbooks/platform-x.md), [Threads](playbooks/platform-threads.md): read.
 - [YouTube](playbooks/platform-youtube.md): read for YouTube and Shorts.
 - [Snapchat](playbooks/platform-snapchat.md): read for Snapchat.
-- [Threads](playbooks/platform-threads.md): read for Threads.
 - [Pinterest](playbooks/platform-pinterest.md): read for Pinterest.
 - [WhatsApp Channels](playbooks/platform-whatsapp.md): read for Channels.
 - [Google Business Profile](playbooks/platform-gbp.md): read for GBP posts.
@@ -244,6 +243,7 @@ Creative Director. Paid amplification: PPC Specialist.
 - [Tools](tools.md): read for schedulers, listening, inbox tools.
 - [Sources](sources.md): read to check where a fact came from.
 - [Depth and craft](library/f3/index.md): read for Groups, Lenses, captions.
+- [Strategy and creator money](library/j2/index.md): read for KPIs, deals.
 
 Load [taste](../taste/SKILL.md) when making or checking work: the
 studied library, defaults, slop lists, Gulf clichés, benchmark and

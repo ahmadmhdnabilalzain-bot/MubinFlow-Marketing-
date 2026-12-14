@@ -39,20 +39,25 @@ searches, not from every line.
 - Content pillars and matrix: held (frameworks/content-matrix.md,
   document-shapes/content-pillars.json)
 - Platform selection and channel roles: held (playbooks/platform-strategy.md)
-- Annual and quarterly planning, always-on versus burst: thin
+- Annual and quarterly planning, always-on versus burst: held
+  (library/j2/yearly-arc.md); was thin
   (playbooks/monthly-calendar.md, launch-sequence.md). Nothing above a month: no
   yearly arc, no burst-versus-always-on rule
-- Social goals and KPI trees: thin (frameworks/social-metrics.md,
+- Social goals and KPI trees: held (library/j2/kpi-tree.md); was thin
+  (frameworks/social-metrics.md,
   format-by-kpi.md). No goal-to-metric tree from business outcome down to
   platform metric
-- Budget split across organic, paid and creators: missing. No allocation rule or
+- Budget split across organic, paid and creators: held
+  (library/j2/budget-split.md); was missing. No allocation rule or
   worked split
 **Brand**
-- Brand voice and tone by platform: thin (community-manager voice-by-brand is
+- Brand voice and tone by platform: held (library/j2/voice-chart.md); was
+  thin (community-manager voice-by-brand is
   not loaded here). Only localisation.md and bilingual-posting.md; no voice
   chart per platform
 - Brand safety and suitability: held (frameworks/brand-safety.md)
-- Distinctive assets and brand-building reach: thin (frameworks/hooks.md,
+- Distinctive assets and brand-building reach: held
+  (library/j2/distinctive-assets.md); was thin (frameworks/hooks.md,
   retention-engineering.md). No mental-availability or distinctive-asset method
   for feed work
 
@@ -89,7 +94,8 @@ searches, not from every line.
 - Google Business Profile posts, Q and A, reviews: held
   (playbooks/platform-gbp.md)
 **Emerging**
-- Evaluating a new platform: missing. No entry criteria for a new app
+- Evaluating a new platform: held (library/j2/new-platform-test.md); was
+  missing. No entry criteria for a new app
 
 ### Content
 **Formats**
@@ -124,7 +130,9 @@ searches, not from every line.
 ### Creators
 **Creators**
 - Creator selection and fraud checks: held (frameworks/creator-scoring.md)
-- Briefs, contracts, usage rights and whitelisting: thin
+- Briefs, contracts, usage rights and whitelisting: held
+  (library/j2/creator-contracts.md,
+  library/j2/rate-cards.md); was thin
   (playbooks/creator-collaboration.md, brand-collaborations.md). No contract
   clause set or rate card method
 - UGC and advocacy programmes: held (playbooks/ugc-and-advocacy.md,
@@ -132,7 +140,9 @@ searches, not from every line.
 - UAE advertiser permit and creator licence: held
   (checklists/creator-and-shoot-permits.md,
   compliance/advertiser-and-creator-permits.md)
-- Affiliate and ambassador models: thin (ecommerce/referral-and-affiliate.md).
+- Affiliate and ambassador models: held
+  (library/j2/ambassador-programmes.md); was thin
+  (ecommerce/referral-and-affiliate.md).
   No ambassador programme design in this pack
 
 ### Community
@@ -160,7 +170,8 @@ searches, not from every line.
 **Paid**
 - Paid social creative and boosting: held (playbooks/paid-social-creative.md,
   boost-handoff.md)
-- Partnership ads, whitelisting, Spark Ads: thin (playbooks/boost-handoff.md).
+- Partnership ads, whitelisting, Spark Ads: held
+  (library/j2/partnership-ads-steps.md); was thin (playbooks/boost-handoff.md).
   Spark Ads and Partnership ad set-up steps thin
 **Search**
 - Social SEO and platform search: held (frameworks/social-seo.md)
@@ -183,7 +194,8 @@ searches, not from every line.
   playbooks/competitor-and-benchmark-watch.md)
 - Executive and client reporting: held (playbooks/weekly-report.md,
   templates/social-report.md)
-- Creator and campaign return on spend: thin (frameworks/proof-and-holdout.md).
+- Creator and campaign return on spend: held (library/j2/creator-roi.md);
+  was thin (frameworks/proof-and-holdout.md).
   No creator ROI model (cost per engaged view, earned media value caveats)
 
 ### Craft
