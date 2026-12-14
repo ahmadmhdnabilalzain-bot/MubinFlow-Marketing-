@@ -144,3 +144,45 @@ colour-tags-and-range.md are the repair.
 - Depart when: the client provides an SDR grade; the colourist's LUT.
 - Trap: tone mapping an SDR file; the chain brightens nothing and
   desaturates.
+
+## Advanced: tone-map operators measured (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5` with libzimg. Input: the 2 s
+`testsrc2` pattern tagged BT.2020 PQ from the section above, mapped
+by the chain shown there with only the operator changed. Reading:
+average luma (`YAVG`) of the first frame from `signalstats`, 8-bit
+SDR output [S13901]. A pattern, not footage: use the numbers to see
+how operators differ, not to pick one.
+
+| Operator | YAVG | Operator | YAVG |
+|---|---|---|---|
+| hable | 79.1 | linear | 110.9 |
+| mobius | 74.3 | gamma | 100.8 |
+| reinhard | 75.3 | clip | 73.1 |
+
+- `npl` (nominal peak, the white the source is graded to) changed
+  the result: `npl=100` gave 79.1, `203` gave 77.9, `1000` gave
+  71.2. A wrong `npl` darkens or brightens the whole picture; HDR10
+  mastering metadata, when present, is the source of the true value
+  (read it with `ffprobe -show_frames` side data).
+- `desat`: the default (2.0) took average saturation (`SATAVG`) to
+  23.3; `desat=0` kept 144.8 on the same frame. For brand colours
+  keep `desat=0`, then check the highlights for colour clipping.
+- `linear` and `gamma` are not tone maps in the grader's sense; do
+  not ship them.
+
+Trap: choosing an operator from one frame. Judge on a clip with
+skin, sky and a bright logo, side by side with the client's SDR
+grade if one exists.
+
+## Choosing
+
+- HDR10 or HLG film that must also play on SDR phones: `hable`
+  with `desat=0`, `npl` from the metadata; not `clip`, which burns
+  highlights.
+- Soft, filmic highlights for a lifestyle film: `mobius`; not
+  `reinhard`, which lifts mid-tones less predictably.
+- A client SDR grade exists: use it; not an automatic map.
+- Many clips on a rented GPU: `libplacebo` is the faster path where
+  Vulkan exists; not on this CPU build, where `zscale` runs.
+- SD material in an HD cut: matrix convert; not a retag.

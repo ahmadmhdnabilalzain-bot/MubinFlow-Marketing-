@@ -152,3 +152,38 @@ copy (colour-conversion-and-tonemap.md).
   spec that states its own colour space.
 - Trap: "it looks right on my screen". A colour-managed desktop
   hides a missing tag that a phone shows.
+
+## Advanced: finding and repairing tags (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`; options per the filters and
+codecs manuals [S13901][S13902].
+
+- Probe all five fields at once and log them; the bench `in.mp4`
+  printed `unknown` for four of them, which is normal for generated
+  files and common for screen recordings.
+- Range from pixels, not tags: `signalstats` `YMIN` below 16 or
+  `YMAX` above 235 on a file tagged `tv` means over-range pixels,
+  not necessarily a wrong tag (the test pattern reaches 8).
+- An HDR file with no tags plays dark and flat; HDR is identified
+  only by `color_trc` of `smpte2084` or `arib-std-b67` and the
+  primaries `bt2020`.
+- `-color_range` set on an output only labels it. To convert, use
+  `scale=in_range=..:out_range=..` first, then label.
+- The H.273 numbers (1 BT.709, 9 BT.2020, 16 PQ, 18 HLG) are used by
+  the `h264_metadata` and `hevc_metadata` bitstream filters; a
+  retag by stream copy keeps the pixels as they were [S13902].
+
+Trap: mixing a tagged phone clip and an untagged render in one
+`concat`: the output gets one tag set, and one of them is wrong.
+Convert each input to the working space first.
+
+## Choosing
+
+- A deliverable of unknown origin: probe, then tag; not guessing
+  from how it looks on your screen.
+- Known 709 pixels with missing tags: retag by stream copy
+  (`h264_metadata`); not a re-encode.
+- Pixels in another space: convert with `zscale` or `colorspace`,
+  then tag; not a bare `-colorspace`.
+- Full-range source into a limited-range delivery: convert range
+  once, at the end; not at each step.

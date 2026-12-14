@@ -127,3 +127,39 @@ explicit length.
   stem mix; FFmpeg sums, it does not mix.
 - Trap: judging the mix by the numbers alone: loudness shows level,
   not intelligibility; a listener checks that the voice is clear.
+
+## Advanced: mixing traps that tests exposed (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`; filter options from the
+filters manual [S13901].
+
+- A mono file mixed into a stereo bus lands on one side unless you
+  `pan` it; test with `astats` per channel before delivering.
+- `amix` reduces by input count unless `normalize=0`; after
+  setting `normalize=0` add `alimiter` so a sum above 0 dBFS does
+  not clip: `alimiter=limit=0.89` held the pink-noise test at
+  -1.1 dBTP (ran).
+- `dropout_transition` (default 2 s) makes `amix` ramp the others
+  up when an input ends: a voice that ends early raises the music.
+  Set `duration=first` and extend the voice with `apad` instead.
+- Sidechain ducking needs the key at a level the threshold can
+  see: a quiet voice (-30 dBFS and below) never crosses 0.03;
+  normalise the key copy only, not the voice in the mix.
+- Check the result as a duck depth in dB, measured from the music
+  with the voice and without; compare to the sound designer's
+  number, not to "it sounds right" on laptop speakers.
+
+Trap: a duck that works on a script's loud lines and fails on a
+whisper line. Test the quietest and loudest lines, not the average.
+
+## Choosing
+
+- A voice-over with a music bed, lines of varying level:
+  `sidechaincompress` keyed from the voice; not a fixed `volume`
+  dip, which ducks silence and misses loud lines.
+- A scripted film with exact line times: a `volume` envelope;
+  not a compressor, which reacts a few hundred ms late.
+- Dialogue-heavy film with effects: a stem mix from the sound
+  designer; not `amix`, which only sums.
+- Two mono tracks that belong on two sides: `amerge`; not `amix`,
+  which sums them to the same centre.

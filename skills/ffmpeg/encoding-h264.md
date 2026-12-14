@@ -130,3 +130,53 @@ layouts-rates.md).
 - Trap: delivering 4:4:4 or 10-bit H.264 by accident, because the
   source was; many phones show green or refuse the file
   (pixel-formats-profiles-faststart.md).
+
+## Advanced: measured on one source (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5` (libx264). Source: 6 s of the
+`mandelbrot` generator at 1280x720, 25 fps, a hard picture with
+fine detail. Quality is SSIM against the source, from the `ssim`
+filter [S13901]. Every figure belongs to that source only.
+
+| Setting | Size | SSIM |
+|---|---|---|
+| medium, CRF 23 (base) | 3.17 MB | 0.9906 |
+| `-tune film` | 3.32 MB | 0.9909 |
+| `-tune animation` | 3.43 MB | 0.9914 |
+| `-tune grain` | 5.13 MB | 0.9933 |
+| `aq-mode=0` | 4.60 MB | 0.9926 |
+| capped, `-maxrate 1500k` | 1.26 MB | 0.9796 |
+
+- Presets at CRF 23 (size, seconds, PSNR): ultrafast 8.06 MB, 0.7 s,
+  44.6 dB; veryfast 2.71 MB, 1.2 s, 39.3 dB; medium 3.17 MB, 2.2 s,
+  41.0 dB; slow 3.10 MB, 3.1 s, 41.0 dB; veryslow 2.94 MB, 9.7 s,
+  40.9 dB. Size alone misleads: veryfast was smaller than medium
+  and also 1.7 dB worse. Judge a preset by size and quality
+  together, never by size.
+- Slow to veryslow bought 5% in size for 3 times the time; on a
+  bulk render stay on `medium` or `slow`.
+- `aq-mode` (adaptive quantisation) moves bits into flat areas;
+  setting 0 raised both size and SSIM, so it is a trade, not a
+  fix [measured].
+  Leave the default unless banding shows in dark gradients, then
+  try `aq-mode=3` with `-x264-params` and look.
+- `-tune grain` costs 60% more bytes: use it only when grain is
+  part of the look.
+
+Trap: tuning from a size table. A smaller file at the same CRF is
+often a worse picture; run `ssim` or `psnr` (and look) before
+changing a house default.
+
+## Choosing
+
+- Social, web or ad file for a phone: CRF 20 to 23, `slow` if
+  time allows; not `veryslow` (3 times the time for 5%) and not
+  `ultrafast` (2.5 times the size).
+- Motion graphics and flat type: add `-tune animation`; not
+  `grain`, which spends bytes on noise that is not there.
+- Film-look footage with real grain the client wants kept:
+  `-tune grain` at a higher CRF; not the default, which smooths it.
+- A platform with a stated ceiling: capped CRF; not a bare CRF
+  that can spike over the limit.
+- Near alternative: HEVC (encoding-h265.md) saves bytes but not
+  compatibility; H.264 stays the delivery default.

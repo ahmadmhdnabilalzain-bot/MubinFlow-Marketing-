@@ -113,3 +113,45 @@ See alpha-and-sequences.md for how to check and use it.
 - Depart when: a platform states the codec.
 - Trap: believing the smaller file is the better delivery: playback
   support decides.
+
+## Advanced: SVT-AV1 presets measured (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5` with SVT-AV1 1.7.0. Source: 6 s
+of `mandelbrot`, 1280x720, `-crf 34`, four cores. SSIM against the
+source [S13901].
+
+| Preset | Seconds | Size | SSIM |
+|---|---|---|---|
+| 4 | 34 | 2.79 MB | 0.9928 |
+| 6 | 15 | 2.80 MB | 0.9924 |
+| 8 | 6 | 2.88 MB | 0.9919 |
+| 10 | 3 | 3.04 MB | 0.9914 |
+
+- Preset 6 matched preset 4 within 0.0004 SSIM and 1% in size, in
+  44% of the time: the bulk default stays 6; preset 8 serves
+  drafts. SVT-AV1's own default is 8 and its range is -1 to 13
+  [S13906].
+- For comparison, `libx264 -preset medium -crf 23` made 3.17 MB
+  at SSIM 0.9906 in 2.2 s, and x265 CRF 24 made 2.96 MB at
+  0.9891. AV1 at preset 6 was smaller and higher in SSIM, at 7
+  times the time of x264 on this source.
+- SVT-AV1 prints its configuration to stderr whatever
+  `-loglevel` says; redirect `2>/dev/null` in job scripts and keep
+  the exit code.
+- AV1 in MP4 needs `-movflags +faststart` like H.264; WebM needs
+  none.
+
+Trap: encoding AV1 for a client's own site without a fallback.
+Serve `<source>` lines in order AV1, VP9, H.264 so every browser
+finds a file it can play.
+
+## Choosing
+
+- Web page background video: AV1 or VP9 in WebM plus an H.264
+  fallback; not a single AV1 file.
+- A transparent overlay: VP9 `yuva420p` WebM; not AV1 (this pack
+  has not tested AV1 alpha).
+- Any file for social upload: H.264; not AV1, which the platform
+  re-encodes.
+- A draft of a long film for approval: SVT-AV1 preset 8 or H.264
+  `veryfast`; not preset 4, whose time buys nothing a client sees.
