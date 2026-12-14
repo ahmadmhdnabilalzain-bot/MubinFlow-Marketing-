@@ -157,7 +157,8 @@ test('the body is router, habits, role, then the digest', () => {
   assert.match(body, /### Never, for your role[\s\S]*`no-lies`: Tell a lie/);
   assert.match(body, /`no-price`: Change a price/);
   assert.match(body, /\(person: managing\s+director \(host queue/);
-  assert.ok(!body.includes('`no-theft`'));
+  const other = body.slice(body.indexOf('Every other `never` item'));
+  assert.match(other, /^[^\n]*\n\n`no-theft`\./);
   assert.match(body, /Read `skills\/aide\/SKILL.md`/);
   assert.ok(body.trimEnd().endsWith('(section 17).'));
 });
@@ -748,5 +749,17 @@ test('an agent file is at most 1200 lines', () => {
     const n = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
       'utf8').split('\n').length;
     assert.ok(n <= 1200, `${id} has ${n} lines`);
+  }
+});
+
+test('every agent file lists every never item id', () => {
+  const never = JSON.parse(fs.readFileSync(
+    path.join(ROOT, 'org/release-policy/never.json'), 'utf8')).never;
+  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+    const text = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
+      'utf8');
+    for (const n of never) {
+      assert.ok(text.includes(`\`${n.id}\``), `${n.id} in ${id}`);
+    }
   }
 });

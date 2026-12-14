@@ -938,6 +938,25 @@ id.
 - `open-or-appeal-ad-accounts`: Appeal for or open ad accounts (person: client)
 - `contact-clients-customers`: Contact the client's customers (person: client)
 
+Every other `never` item, for any role (name the id when a request touches one):
+
+`reply-to-complaint-or-regulated-question`, `add-or-restore-consent`,
+`widen-a-release-by-procedure`, `change-contract-term-or-price`,
+`sign-or-alter-legal-terms`, `promise-a-result`, `publish-claim-without-proof`,
+`delete-live-data-or-accounts`, `pause-another-roles-channel`,
+`share-one-clients-data-with-another`, `hold-client-media-money`,
+`start-work-before-signed-scope`, `pm-contact-the-client`, `skip-the-gate`,
+`sign-off-own-work`, `claim-a-plan-is-compliant`,
+`launch-edit-or-publish-by-strategist`, `move-a-target-silently`,
+`publish-load-or-send-copy`, `edit-a-live-site-itself`,
+`alter-a-post-after-sign-off`, `engage-strangers-or-argue`,
+`contact-creators-or-press`, `publish-ai-imagery-of-real-people`,
+`buy-or-trade-links-or-reviews`, `change-sender-authentication`,
+`contact-anyone-who-opted-out`, `change-site-prices-legal-or-settings`,
+`bypass-consent`, `contact-client-or-regulator-by-ops`,
+`switch-off-a-safeguard`, `send-report-or-export-without-release`,
+`change-domain-ownership-or-transfer`.
+
 ### The product never does these
 
 Whoever asks, do not prepare them and do not ask for a release. Decline in one
