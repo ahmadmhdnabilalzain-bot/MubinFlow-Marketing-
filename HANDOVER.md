@@ -198,6 +198,17 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 08:20 UTC (exam 3 sat, marking).** H1 to H3 merged;
+  all 31 agents sat exam 3 from `sit/e3` (11 sitter sessions, audits
+  clean). The three loop cases are running. Markers follow
+  `marking/BRIEF-E3.md` in `mubinflow-exams`; marks, rulings and
+  cause lists live only there (`results-e3/`, `marks-e3/<agent>`).
+  U-fix-0 (`docs/briefs/u-fix-0-consistency.md`, branch
+  `claude/u-fix-0`) is running and is held off main until marking
+  ends. The platform starts about 15 sessions at once, not 20: a
+  session refused for the limit is messaged to start once others end.
+  Next: finish marking, rule, write `results-e3/INDEX.md`, fix waves.
+
 - **14 December, 07:50 UTC (exam 3 pinned).** U-org-7 merged; PR #24
   merged the preparation to main as `5577a4e1`, the exam 3 pin. The
   private re-key units H1 to H3 (`mubinflow-exams`
