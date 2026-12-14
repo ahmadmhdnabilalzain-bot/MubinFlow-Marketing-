@@ -18,10 +18,10 @@ tone against the occasion, and states both in the finding.
 
 ## Map
 
-- The dates (read today), line 26; Hajj season and Arafah Day, 46; Eid Al
-  Adha, 76; Hijri New Year and the Prophet's birthday, 89; Fridays and
-  prayer, 101; Greeting table, 126; Choosing: post, stay silent or go quiet,
-  138; Fixes, 160.
+- The dates (read today), line 26; Hajj season and Arafah Day, 48; Eid Al
+  Adha, 78; Hijri New Year and the Prophet's birthday, 91; Fridays and
+  prayer, 103; Greeting table, 128; Choosing: post, stay silent or go quiet,
+  140; Fixes, 162.
 
 ## The dates (read today)
 
