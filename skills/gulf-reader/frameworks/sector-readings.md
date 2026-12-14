@@ -105,3 +105,22 @@ takes or leaves it.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+
+- Reading only cell 1: the author's meaning; the harm sits in cells
+  2, 4 and 5.
+- Clearing a regulated word as a "general" word: in health, finance
+  or property a harmless word can become a claim.
+- Missing a sound reading: the text hides it; write the line as it
+  is said.
+
+## Choosing
+
+- Regulated sector (health, finance, property, legal): fill all six
+  cells and route any yes in 2 or 4 to compliance; no pass from
+  memory.
+- Retail or food line: cells 1, 3, 5 and 6 are the likely breaks.
+- Voice-over or reel: cell 6 first.
+- "Cannot say from text" in any cell: `unsure` with the named check;
+  never a pass.

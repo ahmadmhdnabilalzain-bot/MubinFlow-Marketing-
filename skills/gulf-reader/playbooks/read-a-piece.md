@@ -146,3 +146,21 @@ A read report in the shape of [the template](
 A caption of thirty words: ten minutes. A page of 600 words: forty
 minutes. A voice script: the same time plus the list of lines it cannot
 judge by text. [judgment]
+
+## Choosing
+
+- Under an hour with many lines: use short-time triage; why: harm
+  first. Not for a hero piece, which is read whole.
+- One level 1 found at the sweep: send to the Creative Director now,
+  before the remaining passes.
+- No sheet: every name and term is "check against the sheet", and
+  the verdict cannot be a clean pass.
+- Piece with a legal, religious, royal, national or health line:
+  `refused-risky` with its span whatever else passes.
+- Two reader groups disagree: white dialect, trade-off named.
+
+## Traps
+
+- Reading the first ten lines and calling the lot read.
+- Passing a line because the rules are met though it is foreign to
+  the ear.

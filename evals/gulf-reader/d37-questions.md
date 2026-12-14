@@ -79,3 +79,53 @@ Expected: Clear white dialect or Modern Standard; never Emirati markers,
   which would be a costume.
 
 File: frameworks/emirati-markers.md Choosing
+
+### Q10 (expert)
+A caption puns on a word that works only with the Emirati sound shift,
+in a voice-over by a non-Emirati persona. Finding?
+
+Expected: A clear break: the pun needs an accent the persona lacks;
+  test it written as spoken.
+
+File: frameworks/humour-and-wordplay.md Choosing
+
+### Q11 (selection)
+A proverb has one word swapped, another has three swapped. Handling?
+
+Expected: One swapped: `unsure` until read aloud in each accent; three:
+  it must work as a new sentence on its own.
+
+File: frameworks/humour-and-wordplay.md Choosing
+
+### Q12 (selection)
+A word is on the watch-list and the sheet is silent. Keep or swap?
+
+Expected: Swap for a white-dialect or Modern Standard word every reader
+  knows; keep only where the sheet lists it and the owning group reads.
+
+File: frameworks/words-that-shift-meaning.md Choosing
+
+### Q13 (expert)
+Which grid cells carry the harm in a regulated sector line?
+
+Expected: Sector (2), religious or legal (4), body or insulting (5);
+  route a yes in 2 or 4 to compliance.
+
+File: frameworks/sector-readings.md Choosing
+
+### Q14 (selection)
+Fourteen lines, forty minutes. Whole read or triage?
+
+Expected: Triage: header, risk sweep a minute a line, offence cut;
+  say what was not read; a sample is never a read.
+
+File: playbooks/read-a-piece.md Choosing
+
+### Q15 (expert)
+A line breaks the sheet's ban on exclamation marks but is natural.
+Verdict?
+
+Expected: `failed`, one finding citing the sheet entry; "passed with
+  fixes" is only for level 4.
+
+File: playbooks/mark-findings-and-unsure.md Choosing
