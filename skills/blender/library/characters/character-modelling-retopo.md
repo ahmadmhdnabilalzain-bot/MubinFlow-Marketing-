@@ -1,8 +1,12 @@
 # Characters: getting a body that can deform
 
-Read: 2026-12-13 from the Blender 5.3 manual and Blender Studio write-ups.
-Steps marked [S755] were run with the bpy 5.3.1 module on that day; steps
-marked [unverified] were not run.
+Read: 2026-12-13 from the Blender 5.3 manual and Blender Studio write-ups;
+read again in full 2026-12-14 (manual pages S701, S706, S708, S712, S713,
+the MPFB licence file S730 and the Rex page S736 re-read; the script below
+re-run on bpy 5.3.1 and reproduced 960 triangles). Steps marked [S755]
+were run with the bpy 5.3.1 module; steps marked [unverified] were not
+run. S735 and S759 are Blender Studio blog pages (production habits, not
+settings).
 
 Read for: making or sourcing an invented character (mascot, guide,
 crowd member) whose mesh will bend cleanly under a rig. Rigging is in
@@ -50,7 +54,9 @@ Decision rule: choose by how much the character must act, not by how
 it looks in a still.
 
 - Realistic adult, many variants: MPFB base human with its CC0
-  assets [S730]. Starting point for human extras and crowds.
+  assets; the licence file splits the code (GPLv3) from the bundled
+  assets (CC0 1.0) and says the output, renderings included, is the
+  user's own [S730]. Starting point for human extras and crowds.
 - Stylised hero or mascot: sculpt, then retopologise on the sculpt
   [S735]. Starting point for any hero.
 - Blockout in minutes: Skin modifier on an edge skeleton, then
@@ -63,9 +69,11 @@ it looks in a still.
 - Depart from the default when the shot never moves the body: a
   static hero in a packshot needs no retopology; sculpt, remesh and
   render (see [three-d-modelling.md](../../three-d-modelling.md)).
-- Trap: a rig built for an older Blender. The Rex rig is CC-BY and was
-  made for 3.1; a user reports its rig UI fails in 4.0 [S736]. Open it
-  headless on 5.3 and test every control before it goes in a brief.
+- Trap: a rig built for an older Blender. The Rex rig is CC-BY, was
+  published 12 November 2021 for Blender 3.1, and its page now says it
+  "currently requires Blender 3.3-3.6, and may break on lower or higher
+  versions" (read 2026-12-14) [S736]. Open it headless on 5.3 and test
+  every control before it goes in a brief.
 
 ## Concept in 3D, then fix the line-up
 
@@ -128,7 +136,13 @@ Rules the best riggers ask for [judgment]:
   [S701].
 - Apply scale and rotation on every body part; unit scale 1.0.
 - Check for loose vertices, doubles and non-manifold edges before
-  skinning; automatic weights fail on them [S706].
+  skinning. The manual says automatic weights, which use the bone-heat
+  method, can often lead to armatures that do not deform the child
+  well [S706]; it does not name these causes, so they are [judgment].
+  Run 2026-12-14 on 5.3.1: a closed box and a box with an inner copy
+  and a deleted face both took automatic weights without an error
+  (16 weighted vertices per bone on the copy), so the check is a
+  habit, not a proven failure.
 
 ```python
 # Run on bpy 5.3.1. Report the facts a rigger needs.

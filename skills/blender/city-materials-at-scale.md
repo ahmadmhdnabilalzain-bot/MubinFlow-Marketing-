@@ -1,6 +1,9 @@
 # Materials at city scale
 
-Verified: 2026-12-13 (bpy 5.3.1, run headless; manual 5.3).
+Verified: 2026-12-14 (read in full; bpy 5.3.1 run headless; manual 5.3).
+Pages re-read 2026-12-14: S429, S403, S409, S428, S25, S417 (CC0, any
+use), S20200; S425 (ambientCG home) shows no licence text, so its CC0
+claim rests on S616, read the same day (CC0 1.0, commercial use).
 
 Read for: giving thousands of buildings, a street and a skyline
 believable surfaces without a texture per object: trim sheets,
@@ -17,7 +20,9 @@ general PBR rules are in three-d-materials.md.
   object instance, between 0 and 1, for material shading only [S429].
   The Attribute node with type Instancer reads Geometry Nodes
   instance attributes, searching from the innermost instancing layer
-  outward [S429]. Store a tint or a seed with Store Named
+  outward [S429]; only up to 4 layers of Geometry Nodes instancing are
+  searched, so a tower of floors of windows (three layers) is safe
+  and a deeper tree is not [S429]. Store a tint or a seed with Store Named
   Attribute on the instances, read it in the shader.
 - **Default**: base colour in a narrow band (a few concrete, glass and
   stone tints), a per-tower roughness offset of plus or minus 0.1,
@@ -51,7 +56,9 @@ general PBR rules are in three-d-materials.md.
 ## 3. Texture memory
 
 - Out of memory on the GPU: first lower texture resolution; each step
-  from 8K to 4K to 2K to 1K cuts pixels by four times [S409].
+  from 8K to 4K to 2K to 1K cuts pixels by four times; the manual's figures are
+  256 MB, 64 MB,
+  16 MB and 4 MB per image [S409].
 - The Texture Cache stores images as tiled, mipmapped `.tx` files in
   a `blender_tx/` folder beside the image, so only the tiles and
   resolutions needed are loaded; it reduces memory and start time on
@@ -60,7 +67,9 @@ general PBR rules are in three-d-materials.md.
   `blender scene.blend --command maketx` for every image in the
   file [S403].
 - Cycles limits texture size from a setting: `texture_limit_render`
-  and `texture_resolution_render` exist on 5.3.1 [S40]. Use them to
+  and `texture_resolution_render` exist on 5.3.1; the limit is off by
+  default, takes 128 to 8192 and the resolution scale defaults to 1.0
+  (read 2026-12-14) [S40]. Use them to
   test how a scene looks at half size before committing the art.
 - **Decision rule**: texture memory budget is a number in the job
   note, not a feeling: sum of image width times height times four
@@ -140,9 +149,15 @@ general PBR rules are in three-d-materials.md.
 ## 7. Clean EEVEE or Cycles for materials
 
 A material that relies on a ray-traced reflection of other towers is a
-Cycles material (render-engines-and-cost.md). EEVEE's screen-space
-reflections only see what is in view [S25]; a tower reflecting a
-building behind the camera shows nothing.
+Cycles material (render-engines-and-cost.md). EEVEE's ray tracing is off by
+default on 5.3.1 (`use_raytracing` False, method SCREEN when switched on;
+the other value is PROBE) [S40]. Screen-Trace traces against the screen depth
+buffer and falls back to light probes when the ray leaves the view [S20200];
+the limits page adds that screen-space effects disappear at the screen
+border and lack the thickness of objects [S25]. So a tower reflecting a
+building behind the camera shows the probe's blur, not the building:
+place light-probe spheres (up to 128 are active, the page says) or use
+Cycles [S25].
 
 ## Which approach fits
 

@@ -1,6 +1,12 @@
 # Vehicles: driving, chases, camera cars and drones
 
-Verified: 2026-12-13 (Blender 5.3.1 manual; script run headless).
+Verified: 2026-12-14 (read in full; manual pages S605 to S608 and S612
+re-read; the car proofs in `scripts/b2-proofs.py` re-run on bpy 5.3.1:
+car rig, ffmpeg, rigid drop, breakable constraint, mass and materials
+all printed ok. The gas proof in that script crashes on the PyPI bpy
+build, as every Mantaflow bake does there; see
+`../../b4-liquids-and-sims.md`. S618 is a vendor blog, so the
+camera-car habit it backs is [judgment]).
 
 Read for: moving a car along a road or by physics, building a chase,
 and placing a camera car, rail or drone camera. Speed cues are in
@@ -72,7 +78,9 @@ camera that rides or flies, read from "Camera cars and drones".
   anything else; keep bodies at least about 20 cm across; small or fast
   bodies tunnel, and mesh collision shapes have no thickness, so use
   convex hulls or add collision margin [S606]. Past roughly 1,000
-  substeps look for another fix [S606].
+  substeps look for another fix [S606]. Defaults read on 5.3.1: 10
+  substeps per frame, 10 solver iterations, a new body's shape Convex
+  Hull with margin 0.04 m, mass 1, friction 0.5, bounce 0 [S40].
 - Bake to keyframes (Object, Rigid Body, Bake To Keyframes) to edit the
   result or move it between files [S606]. Save the file first; an
   unsaved cache lives in memory [S607].

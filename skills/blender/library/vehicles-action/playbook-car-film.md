@@ -1,6 +1,8 @@
 # Playbook: car and vehicle film, brief to FFmpeg
 
-Verified: 2026-12-13 (Blender 5.3.1; FFmpeg 6.1.1 flags run here).
+Verified: 2026-12-14 (read in full; arithmetic re-done: 12 s of 3D at
+25 fps is 300 frames, 6,600 s is 1.83 h, USD 2.00 at 1.09, USD 2.40
+with 20 per cent, AED 8.8; the encode flags run on FFmpeg 6.1.1).
 
 Read for: a car, van, bus or bike film for a client: a rental or
 dealer reel, a launch teaser, a chase, a road-trip ad. All vehicles
@@ -63,7 +65,9 @@ coast or city road); audio plan; budget in AED; compliance notes
   reflections [S615]; built sky for Dubai-style sunset hero shots.
 - 24 or 25 fps: follow the brief; take the rate from the
   broadcaster's own delivery sheet, which this pack has not read
-  (UAE TV masters are commonly 25 fps [judgment]); social 24 to 30.
+  (UAE TV masters are commonly 25 fps [judgment]; a broadcaster's own
+  delivery page could not be read on 2026-12-14, so this stays
+  [unverified]); social 24 to 30.
 
 ## FFmpeg finish
 

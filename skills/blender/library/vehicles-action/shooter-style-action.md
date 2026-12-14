@@ -1,6 +1,7 @@
 # Shooter-style action: flashes, tracers, sparks, impacts, cameras
 
-Verified: 2026-12-13 (Blender 5.3.1; node types checked in bpy 5.3.1).
+Verified: 2026-12-14 (read in full; node types and camera maths run on
+bpy 5.3.1 the same day; no weapon, brand or real person is used).
 
 Read for: a game-style action look made of invented props: muzzle
 flash, tracers, sparks, impacts, game cameras and slow motion. No real
@@ -79,6 +80,12 @@ third-person views, read from "Game cameras". For bullet time, read from
   games. With Blender's default 36 mm sensor width, focal length =
   18 / tan(FOV / 2): 75 degrees is 23.5 mm, 90 is 18.0 mm, 100 is 15.1
   mm, 110 is 12.6 mm [S620][S613]. Starting point: 90 degrees (18 mm).
+  Portrait trap, run on 5.3.1 with an 18 mm lens: on a 1920 x 1080
+  frame the horizontal angle is 90.0 degrees, but on 1080 x 1920 with
+  the default Auto sensor fit it is 58.7 degrees (the 36 mm sensor
+  width is laid along the longer side, so 90 is the vertical angle).
+  For 90 degrees horizontal on a vertical frame set the sensor fit to
+  Horizontal; the vertical angle is then 121.3 [S40].
 - The weapon in view: render the weapon with a narrower lens (about 54
   to 70 degrees) in a second camera layer and composite it over the
   world, as games do, or the weapon distorts. [judgment]

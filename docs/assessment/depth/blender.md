@@ -152,3 +152,49 @@ read line by line. Format: `before>after path - what is missing`.
   the five `playbook-char-*`, `repos-b3.md` (headless unverified for
   most add-ons; third-party code is not run) - scan
 - indexes (`b4-index.md`, `library/*/index.md`) hold no settings; 2
+
+## D83 (2026-12-14): the files D71 only scanned, read in full
+
+Every file below was read line by line. The vendor pages each cites were
+fetched again and dated 2026-12-14 in `sources.md`; Blender 5.3.1 ran
+headless (PyPI `bpy` and the official Linux build, SHA-256 checked) and
+FFmpeg 6.1.1 ran the commands. Format: `before>after path - what is
+missing`.
+
+- 2>3 `city-buildings-procedural.md` - none; two node-name errors fixed
+- 2>3 `city-materials-at-scale.md` - none; instancer depth, EEVEE method
+- 2>3 `city-scatter-and-instancing.md` - none; culling and view layers
+- 2>3 `b4-generated-hybrid.md` - none; frame-rate conform measured
+- 2>3 `b4-product-films.md` - none; defaults and light-tree limits read
+- 2>3 `b4-liquids-and-sims.md` - none; official-binary bakes at 64, 128
+- 2>3 `b4-daily-production-line.md` - none; placeholder run, defaults
+- 2>3 `b4-playbook-liquid.md`, `b4-playbook-logo.md`,
+  `b4-playbook-loop.md` - none; arithmetic and commands re-run
+- 2>3 `library/vehicles-action/vehicle-motion-paths.md` - none
+- 2>3 `library/vehicles-action/vehicle-modelling-rigs.md` - none; add-on
+  headless runs stay [unverified]
+- 2>3 `library/vehicles-action/vehicle-materials-lighting.md` - none
+- 2>3 `library/vehicles-action/speed-cues-and-camera.md` - none; tmix fix
+- 2>3 `library/vehicles-action/fire-smoke-explosions.md`,
+  `sim-caches-and-cost.md` - none; gas bakes re-run on two scenes
+- 2>3 `library/vehicles-action/destruction.md` - none; H-Style not run
+- 2>3 `library/vehicles-action/shooter-style-action.md`,
+  `playbook-shooter-style.md` - none; portrait lens trap, sums fixed
+- 2>3 `library/vehicles-action/playbook-destruction-explosion.md` - none;
+  EXR claim corrected, domain divisions corrected
+- 2>2 `library/vehicles-action/playbook-car-film.md` - UAE broadcaster
+  delivery sheet still unread
+- 2>2 `library/vehicles-action/repos-vehicles-action.md` - last-push dates
+  unreadable (GitHub API refused); licences and versions re-read
+- 2>3 `library/characters/character-modelling-retopo.md`,
+  `character-rigging-skinning.md`, `character-hair-cloth-crowds.md`,
+  `character-lipsync.md`, `character-looks-photoreal.md`,
+  `character-grease-pencil-2d.md` - none; runs repeated
+- 2>3 `library/characters/character-looks-toon-npr.md` - EEVEE back-face
+  culling still not rendered here
+- 2>3 `library/characters/character-mocap-retarget.md` - third-party
+  tools read, not run, by rule
+- 2>2 `library/characters/repos-b3.md` - last-push dates, Mixamo terms,
+  MotionBERT weights terms unread
+- 2>2 the five `library/characters/playbook-char-*.md` - not run end to
+  end; arithmetic and commands re-run

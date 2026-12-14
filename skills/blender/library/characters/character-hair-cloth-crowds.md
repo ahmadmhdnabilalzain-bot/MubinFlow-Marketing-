@@ -1,8 +1,22 @@
 # Characters: hair, fur, cloth and crowds
 
-Read: 2026-12-13 from the Blender 5.3 manual. Steps marked [S755] were run
-with the bpy 5.3.1 module on that day; steps marked [unverified] were not
-run. Numbers marked [judgment] are examples to measure on the render
+Read: 2026-12-13 from the Blender 5.3 manual; read again in full 2026-12-14.
+Re-run on bpy 5.3.1 that day: the hair asset file and its 31 node groups, the
+recipe below (inputs Hair Length 1.0, Control Points 12, Density 10, Viewport
+Amount 1.0, Seed 0; default 132 curves; Density 1000 gave 12,484 curves on a
+12.6 m2 sphere, against 12,483 first time, the scatter being random), the
+Principled Hair `parametrization` and `model` enums, and the cloth defaults
+(quality 5, collision quality 2, ANGULAR, self collision off, mass 0.3,
+tension 15, distance 0.015, disk cache off). The cloth pages (S714 to S717) and
+hair pages (S719 to S721) were re-read
+the same day and match: smooth after cloth, self collision recommended,
+one cache per subdivision level, Surface UV Map and equal transforms, hair
+physics experimental, Principled Hair Cycles only. The cloth bake timing and
+the crowd test were not repeated. S756 to S759 are Blender Studio blog pages,
+so their habits are study only. Steps marked [S755] were run with the bpy
+5.3.1 module on 2026-12-13; steps marked [unverified] were not run. Numbers
+marked [judgment] are examples to measure on the render machine. Numbers marked
+[judgment] are examples to measure on the render
 machine.
 
 Read for: grooming hair and fur, dressing a character in simulated

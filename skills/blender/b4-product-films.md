@@ -1,6 +1,8 @@
 # Product films: turntables, exploded views, studio light, macro
 
-Verified: 2026-12-13 (Blender 5.3 manual read the same day). Run:
+Verified: 2026-12-14 (read in full; manual pages S809, S810, S811 re-read
+and 5.3.1 defaults read headless the same day; S817 to S819 are blogs,
+not vendor pages, and carry the lighting habits only). Run:
 `scripts/turntable-loop.mjs` in Blender 5.3.1 headless, Cycles CPU,
 24 frames, 360 degrees, seam check passed ("turntable ok"). The other
 methods here were not run; their claims rest on the manual.
@@ -95,19 +97,31 @@ small and far is hard [S817].
 
 - **Rule**: transmission bounces 12 or more for a bottle with liquid;
   lower for a plain jar. Total bounces at least the transmission
-  count [S809].
+  count [S809]. On 5.3.1 the defaults are total 12 in the panel,
+  transmission 12, glossy 4, diffuse 4, volume 0 (read 2026-12-14
+  [S40]); a lower minimum than the maximum stops long paths at
+  random: same image, faster, noisier [S809].
 - **Caustics**: path tracing finds them badly [S811]. Starting point: turn
   reflective and refractive caustics off; the studio panels give the
   highlights instead [S809][S818]. Depart: a hero frame where a
   caustic on the backdrop sells the glass; then render that shot at
   a lower threshold and accept the cost.
 - **Fireflies**: clamp indirect light and filter glossy at 1.0 rather
-  than raise samples; both trade accuracy for noise [S809].
+  than raise samples; both trade accuracy for noise [S809]. Defaults
+  on 5.3.1: Clamp Indirect 10.0, Clamp Direct 0.0 (off), Filter Glossy
+  1.0, reflective and refractive caustics both on [S40]. Clamping
+  dims other bright highlights too, so a chrome hero needs the clamp
+  raised or the glints checked at 100 per cent [S809].
 - **Sharp highlight seen through rough gloss** is the hard case:
   raise the roughness slightly; the highlight gets bigger and easier
   to find [S811].
-- **Many lights**: the light tree is on by default for many-light
-  scenes and helps them [S818][S819]; confirm in the settings panel.
+- **Many lights**: the light tree is on by default on 5.3.1 and cuts
+  noise at a somewhat longer time per sample; it does not account
+  for custom falloff, ray visibility or complex textured shaders,
+  so a studio of emissive gradient panels can be noisier than the
+  tree suggests [S810][S40]. Time one frame with it on and off. Blog
+  write-ups call it a speed-up for many lights [S818][S819]; the
+  manual's own limits above are the better guide.
 - **Trap**: real objects have no sharp edges. Add a small bevel
   (modifier width 0.2 to 1 mm at real scale) so edges catch light;
   without it the model reads as CG [judgment].

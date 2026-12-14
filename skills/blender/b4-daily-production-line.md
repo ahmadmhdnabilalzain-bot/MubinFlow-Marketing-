@@ -1,8 +1,11 @@
 # The daily production line: a new Blender film every day
 
-Verified: 2026-12-13 (Blender 5.3 manual, public repositories and
-practitioner write-ups read the same day; the line is a design, to be
-timed on first use, not a measured result).
+Verified: 2026-12-14 (read in full; Blender 5.3 manual pages S809, S810
+and the Poly Haven pages S814, S815 re-read; the overwrite and placeholder
+behaviour and the sampling
+defaults run on bpy 5.3.1 the same day; the line is a design, to be
+timed on first use, not a measured result. Third-party code was read,
+not run).
 
 Read for: how creators who post a new Blender film daily work so fast,
 and how the agents run the same line with FFmpeg: templates, node
@@ -95,8 +98,9 @@ All ordered by effect per cost [judgment unless cited]:
   kill fireflies [S809].
 - **Fewer bounces** for abstract and graphic scenes; raise only the
   transmission bounces for glass [S809].
-- **Caustics off** unless the shot is about them [S809][S818]; light
-  tree on for many lights [S818][S819].
+- **Caustics off** unless the shot is about them [S809]; both are on
+  by default on 5.3.1. Light tree is on by default and helps many
+  lights, with the limits in `b4-product-films.md` section 4 [S810].
 - **EEVEE for anything flat-lit or stylised**; Cycles for glass,
   liquid and gloss (`render-engines-and-cost.md`).
 - **Persistent data** keeps scene data between frames in an animation:
@@ -107,7 +111,12 @@ All ordered by effect per cost [judgment unless cited]:
 - **Render at delivery size**; never render large to scale down
   (`render-engines-and-cost.md`).
 - **A time limit** on Cycles stops a runaway frame (Sampling, Time
-  Limit [S810]); set it at three times the timed frame.
+  Limit [S810]); set it at three times the timed frame. It is off at 0 by
+  default and
+  counts render time only, not scene preparation [S810]. Defaults on
+  5.3.1: adaptive sampling on, noise threshold 0.01, min samples 0,
+  OpenImageDenoise [S40]; the manual's usual range is 0.1 to 0.001, so
+  the 0.05 above is a looser draft value, not a default.
 
 ## 5. Variation without sameness
 
@@ -136,7 +145,8 @@ All ordered by effect per cost [judgment unless cited]:
   ten times) and stop the machine when done
   (`render-engines-and-cost.md`).
 - Cost cap: a daily film has a budget in the job note; the usual cap is
-  AED 10 of compute [judgment, set by the owner for real jobs].
+  AED 10 of compute [judgment, set by the managing-director agent for real
+  jobs].
 
 ## 7. Quality gate (every film, every day)
 

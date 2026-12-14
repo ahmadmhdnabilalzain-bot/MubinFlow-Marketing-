@@ -1,7 +1,10 @@
 # Playbook: logo sting and 3D type
 
-Verified: 2026-12-13 (a design from the manual and the B4 files; the
-worked example is a calculation, not a render).
+Verified: 2026-12-14 (read in full; the worked example is a calculation,
+not a render; arithmetic re-done: 96 frames x 1.5 s x 2 lock-ups =
+288 s, 0.08 h, USD 0.087 at 1.09, 0.105 with 20 per cent, AED 0.39,
+so AED 1 is a ceiling; alpha encodes were run in `b4-logo-and-type-3d.md`
+[S19011]).
 
 Read for: a 3 to 5 second logo or wordmark animation with an alpha
 channel, from brief to FFmpeg finish. Methods:
@@ -69,7 +72,8 @@ with English and Arabic lock-ups, as alpha clips.
 
 ## Choosing
 
-Deepened 2026-12-14.
+Deepened 2026-12-14, read in full; no setting here beyond those the
+linked method file reads.
 
 - A flat brand mark that must stay exact: extrude the client's
   vector and check the overlap in front view; not a re-drawn

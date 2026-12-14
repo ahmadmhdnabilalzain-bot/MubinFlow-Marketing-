@@ -1,7 +1,9 @@
 # Simulation caches, headless baking and cost
 
-Verified: 2026-12-13 (bpy 5.3.1 properties read; bakes timed in the
-official Blender 5.3.1 Linux build, 4 CPU cores, no graphics card).
+Verified: 2026-12-14 (read in full; bpy 5.3.1 properties read; bakes timed
+in the official Blender 5.3.1 Linux build, 4 CPU cores, no graphics card,
+and re-run 2026-12-14; the Runpod price USD 1.09 for the L40S re-read the
+same day [S23]; arithmetic re-done).
 
 Read for: baking fire, smoke and rigid bodies from a script, sizing
 the disk, and pricing a physics shot before promising it. The formula
@@ -75,7 +77,16 @@ Fire plus smoke, one 0.5 m source, 24 frames, 4 CPU cores [S621]:
 - Divisions 64 with noise (Upres 2): 55.7 s, 253 MB.
 Rigid bodies: 200 boxes falling on a plane, 120 frames, 10 substeps and
 10 iterations: 1.6 s on the same processor [S620].
-Rule of thumb from these: one doubling of divisions is about 10 times
+Re-run 2026-12-14 in the same official binary, 4 cores, 24 frames, two
+other fire scenes [S621]: Quick Smoke fire (sphere 0.25 m, domain 2.5 x 2.5
+x 4.5 m): 64 divisions 1.2 s and 2.8 MB, with noise 4.5 s and 5.6 MB, 128
+divisions 8.9 s and 6.2 MB; a hand-built scene (a 0.25 m flow in a 4 m
+cube): 64 divisions 5.1 s and 3.2 MB, with noise 16.1 s and 7.5 MB, 128
+divisions 57.1 s and 7.4 MB. The absolute figures are 4 to 12 times lower
+than the 15.3 s and 91 MB above, because each scene burns less fuel, so no
+number here transfers to another scene; the ratios do: a doubling of
+divisions cost 7.4 and 11.2 times the time, and noise cost 3.2 to 3.7
+times. Rule of thumb from these: one doubling of divisions is about 10 times
 the bake time and about 4 to 5 times the disk; noise is 3 to 4 times
 the time at the same base. [judgment] The figures are one scene each:
 time your own three frames.

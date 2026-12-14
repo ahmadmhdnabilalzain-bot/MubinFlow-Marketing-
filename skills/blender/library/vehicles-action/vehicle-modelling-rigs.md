@@ -1,7 +1,9 @@
 # Vehicles: modelling, kitbash and rigs
 
-Verified: 2026-12-13 (Blender 5.3.1; extension list read from the
-Blender Extensions API the same day).
+Verified: 2026-12-14 (read in full; the Extensions API list of 1,749
+extensions re-read the same day; the car proofs re-run on bpy 5.3.1; the Poly
+Haven and ambientCG licence
+pages S615, S616 re-read: CC0, commercial use allowed).
 
 Read for: building or choosing an invented car or truck, rigging
 wheels, steering and body motion, and which add-ons are safe to use.
@@ -107,12 +109,16 @@ Blender they declare come from the Blender Extensions API [S614] or
 the repository's own LICENSE file. Details are in repos-vehicles-action.md.
 
 - Rigacar (digicreatures): generates a car rig in seconds, wheel
-  automation, bakes for export; GPL-3.0 [S622]. Last push April 2024;
-  not tested on 5.3 here. [unverified]
-- Wheel-O-Matic: automatic wheel rotation in any direction; GPL-3.0,
-  declared for Blender 4.2 and later [S614].
-- SPEEDZONE: car path animation with variable speed; its manifest
-  allows Blender 4.3 to 5.1 only, so skip it on 5.3 [S614].
+  automation, bakes for export; GPL-3.0 [S622]. LICENSE read again
+  2026-12-14 (GPL-3.0); the repository's last-push date could not be
+  re-read, since GitHub's API refused this session. Not tested on 5.3
+  here. [unverified]
+- Wheel-O-Matic 1.0.2: automatic wheel rotation in any direction;
+  GPL-3.0-or-later, Blender 4.2 and later, no upper limit, re-read
+  2026-12-14 [S614].
+- SPEEDZONE 2.0.14: car path animation with variable speed; its
+  manifest allows Blender 4.3 to 5.1 only, so skip it on 5.3
+  (re-read 2026-12-14) [S614].
 - Rule: an add-on's own code keeps its licence; the render you make
   with it is the client's work (LEDGER 4gu). Where an add-on cannot be
   run headless, rebuild its idea with the script, as here.

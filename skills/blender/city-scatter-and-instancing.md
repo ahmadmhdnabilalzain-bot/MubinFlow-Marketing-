@@ -1,6 +1,8 @@
 # Scattering at city scale: instances, collections, memory
 
-Verified: 2026-12-13 (bpy 5.3.1, run headless; manual 5.3).
+Verified: 2026-12-14 (read in full; bpy 5.3.1 run headless; manual 5.3).
+Pages re-read 2026-12-14: S406, S411, S409, S403, S408 (all match; two
+additions below).
 
 Read for: putting hundreds of thousands of buildings, trees, lamp
 posts, cars and clutter into one scene without running out of memory,
@@ -51,8 +53,9 @@ three-d-geometry-nodes.md; buildings in city-buildings-procedural.md.
 ## 3. Collections and variants
 
 - Hold each variant (five tower types, eight tree types) in one
-  collection and instance the collection, picking by index with
-  **Pick Instance** and a random index [S40].
+  collection and instance the collection, picking by index: Instance on
+  Points with its **Pick Instance**
+  switch on and a random **Instance Index** [S40].
 - A scatter that places all variants equally looks mechanical. Weight
   the choices (60 per cent common, 5 per cent rare) with a Random
   Value mapped through thresholds. [judgment]
@@ -99,7 +102,8 @@ three-d-geometry-nodes.md; buildings in city-buildings-procedural.md.
 - **Persistent Data** keeps render data in memory between frames for
   faster animation, at the cost of memory [S403]. For a city
   flythrough the geometry build is large, so turn it on and check
-  the memory margin on the first three frames.
+  the memory margin on the first three frames. With several view
+  layers only one layer's data is kept [S403].
 - **Decision rule**: if the scene does not fit the 24 GB card, cut
   textures and instance counts first, then rent the 48 GB card
   (render-engines-and-cost.md). Do not tune the BVH first. [judgment]
@@ -114,6 +118,12 @@ three-d-geometry-nodes.md; buildings in city-buildings-procedural.md.
   [S408].
 - Far buildings behind the camera still cast shadows into the view
   and bounce light: hide them from the camera, not from shadows.
+- The Simplify panel's **Use Camera Cull** and **Use Distance Cull**
+  make objects outside the frustum, or beyond a set distance,
+  invisible to rays; they are off until switched on there [S408].
+  Culling an object also removes the light and shadow it would
+  throw into the frame, so cull only what is far from the frame
+  edge. [judgment]
 - Delete geometry outside the frame for a single-shot frame, never
   for a flythrough. [judgment]
 
