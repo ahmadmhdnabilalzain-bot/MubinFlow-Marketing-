@@ -26,6 +26,12 @@ comment with more than 5 does not post, numbers allowed, no spaces or
 special characters such as $ or %, private profiles do not appear on
 hashtag pages. X's pages stayed behind a bot check, so the Arabic rules
 stay [unverified].
+Read again 2026-12-14 with two more pages: the Instagram Help Center
+(5 tags, [S16602]) and the Ads Guide and Graph API caption rows (30,
+[S16603][S16604]). Settled in [Instagram](instagram.md): 5 is the limit
+in the app, 30 a validation ceiling; work to 5. The X developer
+documentation has no hashtag character rule, and the help pages stay
+behind a bot check.
 
 ## Test before the campaign tag is fixed
 

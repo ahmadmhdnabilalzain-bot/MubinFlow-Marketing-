@@ -110,8 +110,9 @@ Carousel: each image follows Feed image above [S74][S38].
   AAC-LC at 128 kbps or more, mono or stereo [S81].
 - X says every upload is processed for optimisation and may have its
   resolution and bit rate changed on playback [S81][S30].
-- Help-page caps: 1920 x 1200, 40 fps, 25 Mbps [S29]. The API page
-  gives 1280 x 1024 and 60 fps. Use the lower pixel figure [S81].
+- Help-page caps: 1920 x 1200, 40 fps, 25 Mbps [S29], not readable
+  today (bot check). The API page, read 2026-12-14, gives 32 x 32 to
+  1280 x 1024, 60 fps and 1:3 to 3:1 [S16601]. Use the lower figures.
 - Photo: no delivered size on a page read [unverified]; a single
   photo from 2:1 to 3:4 shows in full (see the accepts file) [S28].
 

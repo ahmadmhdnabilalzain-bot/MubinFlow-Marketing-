@@ -126,7 +126,8 @@ tags come from the ceilings files; sources are cited there.
 - LinkedIn file: the master; its limits sit above this [S82].
 
 ### 4. Carousel: Instagram and LinkedIn
-- Master: 1080 x 1350 per slide, 4:5, up to 10 slides [S74].
+- Master: 1080 x 1350 per slide, 4:5, up to 20 slides in the API and
+  the app [S16604]; the older 10 [S74] is superseded.
 - Instagram files: each slide as a JPEG, sRGB, 1080 wide [S74].
 - LinkedIn file: the same slides in one PDF, 4:5 pages [judgment].
   A LinkedIn ad carousel needs 1:1 cards; reframe, do not enlarge.

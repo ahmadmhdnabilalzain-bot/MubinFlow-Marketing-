@@ -8,7 +8,8 @@ the file that holds the source.
 ## Re-read 2026-12-14
 Checked against the platform files updated today; no figure on this page
 changed. The Instagram Feed video Ads Guide page lists 30 hashtags, the
-app accepts 5; use 5.
+app accepts 5; use 5. The Graph API caption field also says 30; the
+Help Center is the limit a person meets [S16602][S16604].
 
 ## Master exports
 - Vertical video: 1080 x 1920, 9:16, H.264 MP4, AAC stereo 48 kHz.
@@ -51,7 +52,8 @@ app accepts 5; use 5.
 ## Weights and lengths
 - Meta ad image 30 MB, video 4 GB [S11][S13].
 - Instagram Reel via API: 300 MB, 15 minutes [S38].
-- X photo 5 MB; video 140 s or 512 MB for free accounts [S28][S29].
+- X photo 5 MB; Post video 20 min and 512 MB for a free account, 6 h and
+  16 GB Premium; 140 s is the DM cap [S16600][S16601].
 - LinkedIn video ad 500 MB, 3 s to 30 min [S26]. Photo 5 MB [S22].
 - TikTok ad video 500 MB, up to 10 minutes [S35].
 - Google display image 150 KB; HTML5 600 KB [S20].

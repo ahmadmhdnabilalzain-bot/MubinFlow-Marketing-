@@ -28,7 +28,7 @@ above a cap, so treat a cap as a refusal risk [judgment].
 |---|---|---|
 | Instagram API video 25 Mbps | cap | [S38] |
 | Instagram API audio 128 kbps | target | [S38] |
-| X help page 25 Mbps | cap | [S29] |
+| X help page 25 Mbps (not re-read; bot check) | cap | [S29] |
 | X API 5 Mbps (min, 720p) | target | [S81] |
 | X table 2 Mbps at 720p | target | [S81] |
 | LinkedIn 192 kbps to 30 Mbps | floor, cap | [S82] |
