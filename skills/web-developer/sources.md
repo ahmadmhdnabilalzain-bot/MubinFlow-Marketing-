@@ -7036,3 +7036,43 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39560
+- title: Observed live: perplexity.ai home composer
+- publisher: Perplexity (observed, not copied)
+- url: https://www.perplexity.ai/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Phone: one centred question, composer pinned bottom as a
+  rounded pill with attach, mode toggle, dictation and a submit button
+  that stays disabled until text exists; labelled controls in the
+  accessibility tree (Dictation, Submit, Add files)
+## S39561
+- title: Observed live: claude.com product overview
+- publisher: Anthropic (observed, not copied)
+- url: https://claude.com/product/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Calm warm ground, serif display headline, one dark primary
+  button, a dismissible card docked bottom on phone; copy frames the
+  assistant as handing off tasks, not answering questions
+## S39562
+- title: AI SDK UI: stream protocol
+- publisher: Vercel
+- url: https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Custom backends set header x-vercel-ai-ui-message-stream
+  to v1; parts text-start, text-delta, finish, tool-input-start and
+  data-* custom parts, sent as server-sent events
+## S39563
+- title: Using the Web Speech API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SpeechRecognition with the webkit prefix fallback; set
+  lang explicitly; interimResults; on-device language packs

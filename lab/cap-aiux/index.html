@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Assistant panel lab</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<main id="page" class="page">
+  <header class="top">
+    <span class="mark" aria-hidden="true"></span>
+    <span class="brand">Sample studio</span>
+    <button id="lang-page" class="ghost" type="button">عربي</button>
+  </header>
+  <section class="hero">
+    <p id="eyebrow" class="eyebrow"></p>
+    <h1 id="h1"></h1>
+    <p id="lede" class="lede"></p>
+    <button id="open" class="cta" type="button"
+      aria-controls="panel" aria-expanded="false"></button>
+  </section>
+</main>
+<aside id="panel" class="panel" role="dialog" aria-labelledby="p-title"
+  hidden>
+  <header class="p-head">
+    <div class="p-titles">
+      <h2 id="p-title"></h2>
+      <p id="p-badge" class="badge"></p>
+    </div>
+    <button id="lang" class="ghost" type="button"></button>
+    <button id="close" class="icon" type="button"></button>
+  </header>
+  <div id="log" class="log" role="log" aria-live="off" tabindex="0"></div>
+  <p id="status" class="sr" role="status" aria-live="polite"></p>
+  <p id="hint" class="hint" aria-live="polite"></p>
+  <form id="composer" class="composer">
+    <textarea id="input" rows="1" enterkeyhint="send"></textarea>
+    <button id="mic" class="icon mic" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 0 0
+      3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0
+      6 6.9V22h2v-3.1A7 7 0 0 0 19 12h-2Z"/></svg>
+    </button>
+    <button id="send" class="send" type="submit"></button>
+  </form>
+</aside>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
