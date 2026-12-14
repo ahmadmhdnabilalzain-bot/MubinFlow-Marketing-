@@ -15,7 +15,7 @@ verdicts: [repos-w3](repos-w3.md).
 
 ## The rule behind all of it
 
-Choose the lightest tool that carries the idea. The teardown found one
+**Rule**: choose the lightest tool that carries the idea. The teardown found one
 award recipe (Three.js, a scroll tool, Lenis, and Draco, KTX2 and
 Meshopt in the build) on 5 of 41 sites, a DOM-first page with CSS scroll
 timelines on a much larger group, and the lightest rich pages (1.0 and

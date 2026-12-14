@@ -47,7 +47,8 @@ So 3D is a choice that must beat a photograph and a button.
 ## 3. One stage, many dishes
 
 Build one canvas and one renderer; swap the model and free the old one.
-Built and run (three.js 0.170, software graphics): 30 swaps among three
+Built and run (three.js 0.170, Playwright 1.63 with Chromium, software
+graphics): 30 swaps among three
 stand-in dishes kept at most 4 geometries alive and 1 at the end, with
 1 shader program; no leak.
 
@@ -94,12 +95,11 @@ export function makeStage(canvas) {
 
 ## 4. Image with depth, written and run
 
-An original shader: the photograph's brightness stands in for depth, so
-brighter pixels move more as the pointer pulls. Built and run: pulled
-by a vector it changed 158,826 bytes of a 320 by 240 frame; with the
-strength back at zero the frame was identical to the first (0 bytes
-changed); the graphics error flag stayed 0. The technique is described
-in [S704]; this code is our own.
+An original shader: the photograph's brightness stands in for depth, so brighter
+pixels move more as the pointer pulls. Built and run: pulled by a vector (same
+setup) it changed 158,826 bytes of a 320 by 240 frame; with the strength back at
+zero the frame was identical to the first (0 bytes changed); the graphics error
+flag stayed 0. The technique is described in [S704]; this code is our own.
 
 ```js
 const vertexShader = `
