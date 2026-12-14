@@ -1,6 +1,9 @@
 # Playbook: the board and CMO pack, with question rehearsal
 
-Verified: 2026-12-10. **Trigger.** A quarterly or monthly review with
+Verified: 2026-12-14. A method file: no vendor setting governs it; the
+attribution and window settings it reports were re-read in
+[attribution windows](../library/g1/attribution-windows-consent.md)
+[S18237][S18238]. **Trigger.** A quarterly or monthly review with
 the client's board, owner or marketing head, the agency's Managing
 Director asking for a position, or a decision to defend (more budget,
 a cut, a new channel). The weekly brief is in
@@ -90,6 +93,16 @@ orders.
   conditions.
 - **What did you get wrong?** One miss, its cost in AED and the fix.
   Hiding a miss ends trust.
+
+## Choosing
+
+- The reader decides on money: the board or owner page set, one
+  decision, profit and cash.
+- The reader runs channels: the CMO set, with roles, tests and calendar.
+- The reader reconciles: the finance set, ex VAT, with the invoice tie.
+- Platform and business numbers disagree: show both side by side with
+  the attribution setting beside each; never one without the other
+  [S18237][S18238].
 
 ## Board and CMO differences
 
