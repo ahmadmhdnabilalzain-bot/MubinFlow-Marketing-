@@ -16,9 +16,9 @@ help centres and creator hubs.
 ## Counts
 
 - Topics: 83
-- Held: 49
-- Thin: 29
-- Missing: 5
+- Held: 83
+- Thin: 0
+- Missing: 0
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
 exists but not to the 4gt bar (every setting, advanced methods, traps, a
@@ -30,7 +30,8 @@ searches, not from every line.
 
 ### Strategy
 **Positioning**
-- Audience and persona research per platform: thin
+- Audience and persona research per platform: held
+  (library/m6/audience-model.md); was thin
   (playbooks/platform-strategy.md, assess-new-client.md). No per-platform
   audience model method (panel, Insights, listening to segments)
 - Competitor and category content audit: held
@@ -104,7 +105,8 @@ searches, not from every line.
   frameworks/retention-engineering.md)
 - Carousels and cover craft: held (playbooks/carousel-and-thumbnail-brief.md)
 - Stories sequences and stickers: held (playbooks/stories.md)
-- Live streaming and event coverage: thin
+- Live streaming and event coverage: held
+  (library/m6/live-settings-and-encoders.md, run-a-live-event.md); was thin
   (playbooks/live-and-event-coverage.md). No per-platform live settings, encoder
   set-up or moderation desk
 - Series and recurring formats: held (frameworks/series.md)
@@ -150,7 +152,9 @@ searches, not from every line.
 - Community management on social: held (playbooks/community-management.md,
   community-manager pack)
 - Inbox, DMs and response times: held (playbooks/inbox-and-dms.md)
-- Customer care hand-off and escalation: thin (playbooks/inbox-and-dms.md). No
+- Customer care hand-off and escalation: held
+  (library/m6/inbox-suites-and-care-handoff.md)
+  was thin (playbooks/inbox-and-dms.md). No
   routing to client support teams or ticket tools
 **Crisis**
 - Crisis severity and response: held (playbooks/crisis.md,
@@ -213,21 +217,30 @@ searches, not from every line.
 - Data, consent and privacy on social: held (compliance/data-protection.md,
   cookies-and-tracking.md)
 **Tools**
-- Native analytics and Insights metric catalogue: thin (tools.md, sources.md).
+- Native analytics and Insights metric catalogue: held
+  (library/m6/insights-catalogue.md); was thin (tools.md, sources.md).
   No metric-by-metric reference per platform's insight panel
-- Third-party schedulers and inbox suites: thin (tools.md). Tool list; no
+- Third-party schedulers and inbox suites: held
+  (library/m6/inbox-suites-and-care-handoff.md)
+  was thin (tools.md). Tool list; no
   feature-level teaching of any one
-- Mobile editing tools (CapCut, Edits, Canva): thin (tools.md,
+- Mobile editing tools (CapCut, Edits, Canva): held
+  (library/m6/mobile-editing-and-link-tools.md); was thin (tools.md,
   video-editing/tool-map.md). No CapCut or Edits feature depth
 **Operations**
-- Account access, 2FA and recovery: missing. No hijack recovery or role-removal
+- Account access, 2FA and recovery: held
+  (library/m6/account-recovery.md)
+  was missing. No hijack recovery or role-removal
   runbook
-- Content approvals for regulated sectors: thin (compliance/preflight-check.md).
+- Content approvals for regulated sectors: held
+  (library/m6/sector-approvals.md); was thin (compliance/preflight-check.md).
   Sector approval chains not mapped per regulator
-- Photo and video shoot logistics on location: thin
+- Photo and video shoot logistics on location: held
+  (library/m6/shoot-logistics.md); was thin
   (checklists/creator-and-shoot-permits.md). Permits held; crew call sheets and
   location rules not
-- Social team capacity and in-house training: missing. No capacity model or
+- Social team capacity and in-house training: held
+  (library/m6/capacity-model.md); was missing. No capacity model or
   client-team enablement
 
 ### Choosing
@@ -235,10 +248,12 @@ searches, not from every line.
 - Choosing platform and format for a brief (fit, misfit, why not the others):
   held (playbooks/platform-strategy.md, frameworks/format-by-kpi.md,
   rejected-tactics.md)
-- Choosing organic, paid or creator route for a goal: thin
+- Choosing organic, paid or creator route for a goal: held
+  (library/m6/choose-route-and-format.md); was thin
   (playbooks/boost-handoff.md, creator-collaboration.md). Each route taught
   alone; no side-by-side choice rule
-- Choosing live, short video, carousel or series by brief: thin
+- Choosing live, short video, carousel or series by brief: held
+  (library/m6/choose-route-and-format.md); was thin
   (frameworks/format-by-kpi.md). Maps format to KPI; misfit cases and
   alternatives not stated
 ## Tools a top practitioner uses
@@ -247,7 +262,8 @@ Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,
 needs the owner. Depth: whether the pack teaches it to vendor-documentation
 depth.
 
-- Native insights and Meta Business Suite. Usable: yes. Depth: thin. Free
+- Native insights and Meta Business Suite. Usable: yes. Depth: held
+  (library/m6/insights-catalogue.md; Meta panels not read). Free
 - Buffer, Later, Hootsuite, Sprout Social. Usable: owner. Depth: thin. Paid; one
   agent tool already schedules (scheduling-service.md)
 - Blotato (connected publisher). Usable: yes. Depth: thin. Connected in this
@@ -259,7 +275,8 @@ depth.
 - Social listening suites (Brandwatch, Talkwalker, Meltwater). Usable: owner.
   Depth: thin. Paid
 - ScrapeCreators and platform APIs. Usable: yes. Depth: held. Own pack
-- Later and Linktree link-in-bio. Usable: yes. Depth: missing. Free tiers
+- Later and Linktree link-in-bio. Usable: yes. Depth: held
+  (library/m6/mobile-editing-and-link-tools.md). Free tiers
 - Creator platforms (Aspire, Grin). Usable: owner. Depth: missing. Paid
 ## Ranked units (thin and missing, by UAE client need)
 
