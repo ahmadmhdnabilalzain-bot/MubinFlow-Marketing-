@@ -135,8 +135,8 @@ but ordinary"; `rock-demir-energy.md` says so plainly.
   copy (`northzone`) or pattern (`echo-capital`), never in clutter.
 - **Clinics:** warmth through stock colour and soft shapes; the card
   doubles as an appointment card (`doctors-studio`, `partick-dental`).
-- **Property:** one owned colour or one line of wit, carried from sign
-  to card (`henshaw-fox`, `fox-real-estate`, `stow-brothers`,
+- **Interiors and fit-out:** one owned colour or one line of wit, carried
+  from sign to card (`henshaw-fox`, `fox-real-estate`, `stow-brothers`,
   `cooke-curtis`).
 - **Cafés, restaurants, hospitality:** the card is a piece of the room
   or the food (`mere`, `on-rye`, `nota-bene`, `golden-hour`); formats

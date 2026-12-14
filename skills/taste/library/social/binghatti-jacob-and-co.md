@@ -66,8 +66,8 @@ the tower.
 
 ## Suits and does not suit
 
-- Suits: a property launch borrowing another craft (watchmaking), shown in
-  macro first, with limited units named and diagrammed
+- Suits: a hotel or interiors launch borrowing another craft (watchmaking),
+  shown in macro first, with limited pieces named and diagrammed
 - Does not suit: a mid-market project; the partner's craft must be real, not a
   metaphor only
 - Use it as an idea to adapt, not a standard to copy; the look came from one

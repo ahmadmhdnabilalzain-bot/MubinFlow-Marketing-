@@ -65,13 +65,13 @@ gold gradients on every button and a form as the first screen.
 - On dark luxury work keep type small, tracked and two-weight.
 - Use the bold word plus light word title device sparingly; it
   gives hierarchy without size.
-- End every property piece with the three contact routes.
+- End every launch piece with the three contact routes.
 
 ## Suits and does not suit
 
-- Suits: a developer partnering with a prestige object (watch, car) that
-  carries more prestige than the client
-- Does not suit: a developer with no partner; borrowed prestige needs a real
+- Suits: a hotel or luxury brand partnering with a prestige object (watch,
+  car) that carries more prestige than the client
+- Does not suit: a brand with no partner; borrowed prestige needs a real
   partnership
 - Use it as an idea to adapt, not a standard to copy; the look came from one
   client, one budget and one market.

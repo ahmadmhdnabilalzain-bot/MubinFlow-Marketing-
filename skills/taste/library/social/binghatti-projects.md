@@ -58,9 +58,9 @@ every card, and facts in a table under the picture.
 
 ## Suits and does not suit
 
-- Suits: a listings series with portrait pictures, three facts and a fixed
-  caption zone in the same order each time
-- Does not suit: a brand with few projects; answer the common buyer worry in
+- Suits: a series of fit-out or hotel projects with portrait pictures, three
+  facts and a fixed caption zone in the same order each time
+- Does not suit: a brand with few projects; answer the common client worry in
   the caption
 - Use it as an idea to adapt, not a standard to copy; the look came from one
   client, one budget and one market.

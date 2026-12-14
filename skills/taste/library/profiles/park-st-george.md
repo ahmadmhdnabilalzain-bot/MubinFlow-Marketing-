@@ -60,8 +60,8 @@ a price table in a spreadsheet grid.
 
 ## Suits and does not suit
 
-- Suits: a property sales book where plans get the best paper, with print
-  needs in the hand-off
+- Suits: an interior-design or fit-out portfolio book where plans get the
+  best paper, with print needs in the hand-off
 - Does not suit: a digital-only brochure; the uncoated tint plans are a print
   decision
 - Use it as an idea to adapt, not a standard to copy; the look came from one

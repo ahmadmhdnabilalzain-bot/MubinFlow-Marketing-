@@ -51,7 +51,7 @@ reader signs it. Record the reasons. [judgment]
 
 ## Choosing
 
-- A tourism or property brief: avoid the skyline and the desert
+- A tourism or hospitality brief: avoid the skyline and the desert
   unless the product is the place; use a street, a shop, a ritual.
 - A Ramadan campaign: lanterns and crescents are the season and can
   be right when the idea is the season; check them against the

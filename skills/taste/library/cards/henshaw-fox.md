@@ -54,8 +54,8 @@ photographs of properties on the back of the card.
 
 ## Suits and does not suit
 
-- Suits: an agent moving upmarket by removing things and holding one colour no
-  local rival uses
+- Suits: an interior-design studio moving upmarket by removing things and
+  holding one colour no local rival uses
 - Does not suit: a market where every rival already uses green; the colour
   must be checked against the local set
 - Use it as an idea to adapt, not a standard to copy; the look came from one

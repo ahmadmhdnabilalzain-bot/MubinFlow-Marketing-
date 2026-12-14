@@ -132,8 +132,8 @@ the design.
 - A Gulf or bilingual report: the Punch studies, which brief the
   Arabic edition as its own job. Not a studio gallery that tidies
   English only (Top Shelf, used as a floor).
-- A property or luxury book: SO Creative and Formulate, where finish
-  carries value. Not a budget run.
+- A hospitality, interiors or luxury book: SO Creative and Formulate,
+  where finish carries value. Not a budget run.
 - A set of documents: City Makers, RS Group, Schroders: template
   first.
 

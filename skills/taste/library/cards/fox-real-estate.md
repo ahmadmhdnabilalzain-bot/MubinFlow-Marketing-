@@ -57,9 +57,9 @@ numbers, and "Your dream home awaits" in italics.
 
 ## Suits and does not suit
 
-- Suits: an agent or broker whose name hides a line, with foil put on the
-  words
-- Does not suit: an agency with a long name or no pun; foil on decoration, not
+- Suits: a studio or hospitality firm whose name hides a line, with foil
+  put on the words
+- Does not suit: a firm with a long name or no pun; foil on decoration, not
   on the idea, wastes the budget
 - Use it as an idea to adapt, not a standard to copy; the look came from one
   client, one budget and one market.

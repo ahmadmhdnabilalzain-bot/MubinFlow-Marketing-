@@ -166,8 +166,8 @@ No study was written for any page in this list.
 
 - A premium product post series: the Apple studies. Not a small
   brand without great photography.
-- A property launch: Binghatti, Driven. A partner's prestige or real
-  figures are needed first.
+- A hotel or luxury launch: Binghatti, Driven. A partner's prestige or
+  real figures are needed first.
 - A loyalty, menu or offers post: Costa, Papa Johns, Starbucks.
 - A listing or calendar: Etihad Arena, Puma Speedcat: fixed caption
   zone and one angle.

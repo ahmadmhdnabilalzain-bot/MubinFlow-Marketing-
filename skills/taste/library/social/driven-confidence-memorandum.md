@@ -62,8 +62,8 @@ before any content.
 
 ## Suits and does not suit
 
-- Suits: a broker or adviser promoting research with its real first page
-  before asking for anything
+- Suits: an adviser or hospitality group promoting research with its real
+  first page before asking for anything
 - Does not suit: a firm with no real research; a fake first page would break
   trust
 - Use it as an idea to adapt, not a standard to copy; the look came from one

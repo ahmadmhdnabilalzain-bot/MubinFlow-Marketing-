@@ -42,8 +42,8 @@ The museum at night: nothing but the frame, the dark and you.
 ## Why it sells
 
 It sells reverence. For any business with a few very fine things to show (art,
-jewellery, watches, property), the dark room with one lit object raises the
-perceived value of each.
+jewellery, watches, bespoke furniture), the dark room with one lit object
+raises the perceived value of each.
 
 ## What a weak version does instead
 

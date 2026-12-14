@@ -57,7 +57,7 @@ flats with "price on request" and a long form.
 
 ## Lessons for our agent
 
-- In property, make 3D answer a question: floor, view, light, availability.
+- In hospitality, make 3D answer a question: room, view, light, availability.
 - Show remaining stock as a small number, not a shouting badge.
 - Offer light and dark themes when buyers browse in the evening.
 - Give cookie refusal the same weight as acceptance.
@@ -66,9 +66,9 @@ flats with "price on request" and a long form.
 
 ## Suits and does not suit
 
-- Suits: a property site where 3D answers floor, view, light or availability,
-  with stock as a small number
-- Does not suit: a project with no unit data; the sun slider suits towers
+- Suits: a hotel or fit-out site where 3D answers room, view, light or
+  availability, with stock as a small number
+- Does not suit: a project with no room data; the sun slider suits venues
   where glare and orientation matter
 - Use it as an idea to adapt, not a standard to copy; the look came from one
   client, one budget and one market.

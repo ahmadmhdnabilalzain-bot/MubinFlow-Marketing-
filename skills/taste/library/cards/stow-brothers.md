@@ -52,9 +52,9 @@ the directors.
 
 ## Suits and does not suit
 
-- Suits: an agent in an up-and-coming area using stencil and hazard yellow
+- Suits: a fit-out firm in an up-and-coming area using stencil and hazard yellow
   with edge paint
-- Does not suit: a prime-area luxury agent; building-site honesty would look
+- Does not suit: a luxury interiors studio; building-site honesty would look
   cheap there
 - Use it as an idea to adapt, not a standard to copy; the look came from one
   client, one budget and one market.
