@@ -178,3 +178,32 @@ lines differ in optical weight. Log both. Round 3: the same weight
 fault; climb to rung 3 and add an exemplar pair from the Rimal
 guidelines with the x-height match marked. Round 4: clears. The page
 gains named fault 2: "weight match across scripts".
+
+## Choosing
+
+- Lightest rung that works: fits a first fault (a note in the
+  decision). Near alternative, a brief change straight away: why not
+  when the maker did nothing wrong, but yes when the brief gap caused
+  it.
+- Principle with the note: fits a second occurrence.
+- Exemplar pair: fits a taste fault or a third occurrence; put the
+  failing frame beside a passing one.
+- Redirect the work: fits a fault that survives rung 3 twice; log why.
+- Fault log: fits a team with more than three makers; track repeats by
+  maker, criterion and cause.
+- One-to-one coaching session: fits a new maker; a written note fits a
+  senior maker with a one-off fault.
+
+## What the sources add, read 14 Dec 2026
+
+- Nielsen Norman Group's guidance on design critique: keep the focus
+  on the work's goals, give the reason with each note and keep a
+  positive culture so critique improves products [S13405].
+- A decision framework with one driver and one approver (DACI) keeps
+  roles clear when many give notes [S13406].
+
+## More traps
+
+- Coaching by volume of notes, not by the one that matters.
+- Counting a fault as the maker's when the brief hid the rule.
+- A fault log used as a blame sheet.
