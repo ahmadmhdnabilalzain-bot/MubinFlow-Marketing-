@@ -232,8 +232,7 @@ Template, checklist, examples:
 Reference:
 - [UAE](uae.md): what the UAE changes; [Tools](tools.md): figure limits.
 - [Production and licences](library/g5/index.md): shoots, usage, fees.
-- [Ranges, vendor rules, control](library/m5/index.md): read for
-  classes, simulation, price mechanics, forecasts, margin bridge.
+- [Ranges, vendor rules, control](library/m5/index.md): simulation, forecasts.
 - [Sources](sources.md): read when tracing a tagged fact.
 - [G3 index](g3-index.md): read for price research, discounts and cost:
   [price research](frameworks/price-research.md),
