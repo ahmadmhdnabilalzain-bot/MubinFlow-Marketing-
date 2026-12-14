@@ -116,8 +116,8 @@ Totals: 6 at 0, 30 at 1, 38 at 2, 0 at 3.
   score 2: no dated vendor read, few cited sources
 - library/m11/client-workspace.md
   score 2: no dated vendor read
-- library/m11/playbook-run-a-client-crisis-desk.md
-  score 1: no traps or failure modes, few cited sources, short
+- 1>2 library/m11/playbook-run-a-client-crisis-desk.md - no fresh
+  vendor read; Choosing and traps added
 - 0>2 library/m11/worked-examples.md - no fresh vendor read; Choosing and traps
   added
 - 1>2 playbooks/account-health.md - no fresh vendor read; Choosing and traps
