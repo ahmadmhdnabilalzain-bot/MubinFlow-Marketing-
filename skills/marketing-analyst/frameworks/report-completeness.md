@@ -63,3 +63,50 @@ with the tie-out checklist of the [performance lead](
 
 The brief's KPIs, the promised test, pacing and sample rules are each
 answered in the report, or marked "Not known" with an owner.
+
+## Methods (sourced and run 2026-12-14)
+1. **Coverage check in code.** Put the brief's KPI list in one file and
+   the report's table rows in another; a short `node` script lists KPIs
+   with no row and rows with no KPI. Run today on an invented list of
+   six KPIs against five rows it printed the one missing KPI. Done when
+   both lists are empty. Trap: matching by words instead of by the
+   brief's own KPI names.
+2. **Pacing sentence from a rule.** Compute the gap in AED and per cent
+   and fill one sentence form: "behind plan by AED x (y per cent)",
+   "ahead of plan by AED x (y per cent)" or "on plan within z per cent";
+   the word "on track" is allowed only inside the tolerance the plan
+   states. Trap: grading the report by the model that produced it.
+3. **Headline first.** The first lines give the result against the
+   brief's goal; NN/G's inverted pyramid puts the most important point
+   first so a reader who stops early still has it [S14111].
+4. **One page per question,** with length and position as the encodings
+   so the reader can compare [S14112].
+5. **Rebuild test.** Pick three totals at random and rebuild each from
+   the sheet; any that fails stops the report.
+
+## Decision rules
+1. A KPI is never dropped; it is "Not known: asked" with an owner and
+   date.
+2. A modelled figure carries the word modelled and the model's date.
+3. The same figure on two pages comes from one cell.
+4. A learning is "Adopt" only above the sample floor; below it, "Not
+   learnt".
+5. Currency, tax basis and clock stated once at the top.
+
+## Traps
+- A report that answers the questions the analyst liked.
+- Blended return shown without each platform's own figure beside it.
+- "On track" for a spend gap beyond the tolerance.
+- Two markets or emirates blended with no split.
+- A footnote that cannot be rebuilt.
+
+## Choosing
+- KPI-by-line table: fits a brief with several emirates or lines; a
+  single KPI strip fits one line.
+- Arithmetic appendix: fits a client who audits; a rebuild test is the
+  minimum for all.
+- Full pacing section: fits a plan with a budget and phases; a one-line
+  status fits a retainer with a flat spend.
+Choose by how the brief was written and who will check the numbers.
+
+Sources: [S14111], [S14112].

@@ -15,8 +15,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks traps,rules
 - 2 frameworks/brand-measurement.md
   lacks Choosing,rules
-- 0 frameworks/brand-perception-tracking.md
-  lacks Choosing,traps,dated src,rules
+- 2 frameworks/brand-perception-tracking.md
+  left: no Arabic lexicon source read
 - 0 frameworks/chart-choice.md
   lacks Choosing,traps,dated src,rules,depth
 - 0 frameworks/cohort-ltv-funnel.md
@@ -31,8 +31,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,dated src,rules
 - 2 frameworks/data-quality-checks.md
   left: tolerance table lives in measurement pack
-- 0 frameworks/incident-note-format.md
-  lacks Choosing,traps,dated src,rules,depth
+- 2 frameworks/incident-note-format.md
+  left: no client incident-comms study read
 - 2 frameworks/insight-writing.md
   left: no client-reading study found
 - 2 frameworks/list-health-and-deliverability.md
@@ -49,8 +49,8 @@ deepened. Examples, checklists and templates are not scored.
   left: ADGM and DIFC regimes not re-read
 - 2 frameworks/platform-vs-analytics.md
   lacks Choosing,traps
-- 0 frameworks/report-completeness.md
-  lacks Choosing,traps,dated src,rules
+- 2 frameworks/report-completeness.md
+  left: no standard for report content read
 - 2 frameworks/reporting-apis.md
   left: other vendors' limits not re-read
 - 2 frameworks/retired-metrics.md
@@ -61,8 +61,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,traps,rules
 - 0 frameworks/sql-and-bigquery.md
   lacks Choosing,traps,dated src,rules (before this pass)
-- 0 frameworks/staged-budget-format.md
-  lacks Choosing,traps,dated src,rules,depth
+- 2 frameworks/staged-budget-format.md
+  left: no platform learning-phase page read
 - 1 frameworks/stakeholder-challenge.md
   lacks Choosing,dated src,rules
 - 3 library/g7/anomaly-detection.md
@@ -211,3 +211,11 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: ADGM and DIFC regimes not re-read
 - frameworks/data-quality-checks.md: 1 to 2
   left: tolerance table lives in measurement pack
+- frameworks/incident-note-format.md: 0 to 2
+  left: no client incident-comms study read
+- frameworks/staged-budget-format.md: 0 to 2
+  left: no platform learning-phase page read
+- frameworks/report-completeness.md: 0 to 2
+  left: no standard for report content read
+- frameworks/brand-perception-tracking.md: 0 to 2
+  left: no Arabic lexicon source read

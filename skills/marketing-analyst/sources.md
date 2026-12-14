@@ -1732,3 +1732,33 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: transaction ID deduplicates purchases, must be unique per order,
   empty string deduplicates all, static value undercounts, no personal data in
   the ID
+## S14128
+- title: Postmortem Culture: Learning from Failure (Site Reliability
+  Engineering)
+- publisher: Google SRE
+- url: https://sre.google/sre-book/postmortem-culture/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: postmortem as record of incident, impact, mitigation, root causes
+  and follow-up; define criteria beforehand; blameless; review for
+  completeness of impact and depth of root cause
+## S14129
+- title: Confidence intervals for a proportion (e-Handbook of Statistical
+  Methods)
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Wilson method for proportions, recommended by Brown Cai and
+  DasGupta and Agresti and Coull, from inverting the hypothesis test
+## S14130
+- title: Cohen's kappa
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Cohen%27s_kappa
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: agreement corrected for chance, Landis and Koch bands, magnitude
+  guidelines contested, prevalence and number of codes affect kappa
