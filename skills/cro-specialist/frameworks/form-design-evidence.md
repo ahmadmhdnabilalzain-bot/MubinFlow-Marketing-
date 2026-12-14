@@ -78,6 +78,29 @@ test candidate if traffic allows, a fix otherwise.
 - A date picker that does not work with Arabic numerals or RTL.
 - Autofill broken by unusual field names.
 
+## When to depart from the rules
+
+- Regulated or high-value enquiries (clinic, advisory): more fields
+  can raise lead quality; judge by qualified-lead rate, not completions.
+- A returning customer base on WhatsApp: replace the form with a
+  pre-filled WhatsApp message and count taps as the conversion.
+- A form under five fields: do not split into steps.
+
+## Choosing
+
+- Home-service quote form on mobile, 14 fields. Fits: cut to the
+  fields the first call uses; the rest move to the reply. Does not
+  fit: a multi-step wizard (the length is the fault). Near
+  alternative: a two-step form: only if branching logic is real.
+- Long B2B demo request of nine fields. Fits: a multi-step form with
+  an easy first step and phone or email last [S80]. Does not fit: one
+  long page. Near alternative: fewer fields and enrichment after.
+- Checkout with account creation forced. Fits: guest checkout and
+  postponed account creation [S11]. Does not fit: field-count
+  trimming alone. Near alternative: wallet pay on the first screen.
+- Evidence level: an A/B test on the client's traffic outranks the
+  vendor roundups above (grade D); run it when traffic allows.
+
 ## Check first when results are bad
 
 Field-level drop-off, error counts per field, time to complete, device,

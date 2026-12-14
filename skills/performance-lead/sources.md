@@ -1074,7 +1074,7 @@ Every volatile fact in this pack carries a tag from this list.
   backfill for reporting after 5 days; not for Hotel and Travel
 
 ## S13534
-- title: Forecasting: Principles and Practice, 3rd ed., chapter 5 The forecaster's toolbox
+- title: Forecasting: Principles and Practice, 3rd ed., chapter 5
 - publisher: Hyndman and Athanasopoulos (OTexts)
 - url: https://otexts.com/fpp3/toolbox.html
 - published: n.d.
