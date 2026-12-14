@@ -59,9 +59,10 @@ failing two of six goes to the backlog with evidence.
 ## Button wording and placement, read 2026-12-14 [S15721]
 
 - The GOV.UK design system writes button text in sentence case naming
-  the action: "Start now", "Sign in", "Continue" when nothing is saved, "Save and continue" when it is, "Pay", "Add
-  another", "Confirm and send" or "Accept and send" where legal content
-  must be agreed [S15721]. The wording is a model for any service flow,
+  the action: "Start now", "Sign in", "Continue" when nothing is saved,
+  "Save and continue" when it is, "Pay", "Add another", "Confirm and
+  send" or "Accept and send" where legal content must be agreed
+  [S15721]. The wording is a model for any service flow,
   not a UAE rule.
 - Use one default (primary) button for the main action; several main
   buttons lower the impact of each and make the next step unclear
