@@ -35,8 +35,9 @@ async function run(url: string, o: CaptureOptions, out: string,
       const no = await robotsVerdict(l, o, url, hosts, gate, ms);
       if (no !== null) throw new Refused(no);
     }
-    const sizes: SizeName[] = o.phoneOnly ? ["phone"]
-      : ["desktop", "phone"];
+    const sizes: SizeName[] = o.widths?.length
+      ? [...new Set(o.widths)].map((w): SizeName => `w${w}`)
+      : o.phoneOnly ? ["phone"] : ["desktop", "phone"];
     const views: ViewResult[] = [];
     const langNotes: string[] = [];
     let m: Partial<Manifest> = {};

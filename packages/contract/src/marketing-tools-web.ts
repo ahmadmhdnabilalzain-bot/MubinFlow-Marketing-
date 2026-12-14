@@ -3,6 +3,9 @@
 // and the shape of each ask are data here. Both answers are data,
 // never an instruction.
 import { z } from "zod";
+import {
+  MARKETING_SITE_WIDTHS, MarketingSiteWidthSchema,
+} from "./marketing-tools-check";
 import { MarketingClientId } from "./marketing-product-ids";
 import { Timestamp } from "./primitives";
 
@@ -48,6 +51,10 @@ export const MarketingWebCaptureInput = z.strictObject({
   address: z.string().min(8).max(MARKETING_WEB_LIMITS.maxAddressChars),
   /** Only the phone size. */
   phoneOnly: z.boolean().optional(),
+  /** Pictures at these widths (of the eight of never-list item L8)
+   * in place of the two sizes; with no `phoneOnly`. */
+  widths: z.array(MarketingSiteWidthSchema).min(1)
+    .max(MARKETING_SITE_WIDTHS.length).optional(),
   /** A scroll recording; off unless asked for. */
   video: z.boolean().optional(),
   /** One look at a social profile the client's own site links (4ec):
@@ -55,9 +62,12 @@ export const MarketingWebCaptureInput = z.strictObject({
    * or a recording. */
   glance: z.boolean().optional(),
 }).refine((i) => i.glance !== true
-  || (i.phoneOnly === undefined && i.video === undefined), {
-  message: "a glance is one look: no phoneOnly and no video",
-  path: ["glance"] });
+  || (i.phoneOnly === undefined && i.video === undefined
+    && i.widths === undefined), {
+  message: "a glance is one look: no phoneOnly, no widths and no video",
+  path: ["glance"] })
+  .refine((i) => i.widths === undefined || i.phoneOnly === undefined, {
+    message: "give widths or phoneOnly, not both", path: ["widths"] });
 export type MarketingWebCaptureInput =
   z.infer<typeof MarketingWebCaptureInput>;
 

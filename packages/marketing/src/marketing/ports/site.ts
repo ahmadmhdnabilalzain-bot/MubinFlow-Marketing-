@@ -3,6 +3,7 @@
 // refuses with `not-connected`.
 import type {
   MarketingPageReadResult, MarketingSiteOutput, MarketingSiteView,
+  MarketingSiteWidth,
 } from "@payroll/contract";
 import type { MarketingAnswer } from "./common";
 
@@ -17,6 +18,8 @@ export type MarketingSiteRequest = {
   address: string; view: MarketingSiteView;
   /** Hosts a redirect or a request may reach: the own site's. */
   allowed: readonly string[];
+  /** If given, also the top of the page at each of these widths. */
+  widths?: readonly MarketingSiteWidth[];
 };
 
 /** A cheap read of pages: no picture. At most `batch` addresses. */

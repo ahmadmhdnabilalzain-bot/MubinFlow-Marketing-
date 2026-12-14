@@ -4,7 +4,7 @@
 // connection made through the door of the look (`proxy.ts`).
 import {
   MARKETING_SITE_LIMITS, marketingSiteAddressCheck, type MarketingSiteOutput,
-  type MarketingSiteView,
+  type MarketingSiteView, type MarketingSiteWidth,
 } from "@payroll/contract";
 import {
   marketingOk, marketingRefuse, type MarketingFiles, type MarketingSite,
@@ -19,7 +19,7 @@ import { createRead } from "./read";
 import { watch } from "./net";
 import { startDoor, type Door } from "./proxy";
 import { signInWall, WALL_WORDS } from "./wall";
-import { takeShots } from "./shots";
+import { takeShots, widthShots } from "./shots";
 
 /** A file of the site (sitemap or robots), read by the page itself,
  * so that it goes through the browser and the door like every other
@@ -47,7 +47,8 @@ type Live = { stop?: () => void };
 
 async function run(o: SiteLookOptions, client: string,
   url: string, view: MarketingSiteView, allowed: readonly string[],
-  live: Live): Promise<MarketingSiteOutput> {
+  live: Live, widths?: readonly MarketingSiteWidth[]):
+  Promise<MarketingSiteOutput> {
   const guard = makeGuard(allowed, o);
   const refused = new Map<string, string>();
   const door = await startDoor({ ...(o.allowLocal ? { allowLocal: true }
@@ -78,9 +79,13 @@ async function run(o: SiteLookOptions, client: string,
     if ("failed" in shots) throw new Failed(shots.failed);
     const facts = await readFacts(page, { status, address: page.url(),
       net, file: (p, k) => fileOf(page, allowed, end.origin, p, k) });
+    const wide = widths?.length ? await widthShots(page, o.files, client,
+      widths, VIEWS[view].viewport.height) : null;
+    if (wide !== null && "failed" in wide) throw new Failed(wide.failed);
     if (net.stop !== null) throw new Refused(net.stop);
     return { view, pictures: shots.pictures,
-      pageHeightPx: shots.pageHeightPx, facts,
+      pageHeightPx: shots.pageHeightPx,
+      ...(wide !== null ? { widthPictures: wide } : {}), facts,
       ...(door.outer ? { resolvedBy: "outer-proxy" as const } : {}) };
   } finally {
     door.stop();
@@ -104,7 +109,7 @@ export function createSiteLook(o: SiteLookOptions): MarketingSite {
     });
     try {
       const looked = await Promise.race([run(o, client, a.url, r.view,
-        r.allowed, live), late]);
+        r.allowed, live, r.widths), late]);
       return marketingOk({ looked });
     } catch (e) {
       return e instanceof Refused ? marketingRefuse("site-refused",

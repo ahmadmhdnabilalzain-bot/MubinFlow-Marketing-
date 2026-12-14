@@ -9,7 +9,7 @@ import { mainColours } from "./palette";
 import { waitReady } from "./ready";
 import { imagesLanded, readHeight, slowScroll, toTop, walkInner }
   from "./scroll";
-import { SIZES, type Locked, type Scene, type SizeName } from "./scene";
+import { sizeOf, type Locked, type Scene, type SizeName } from "./scene";
 import type { Section, ViewResult } from "./types";
 
 /** The tallest picture one page may give, in pixels. */
@@ -34,7 +34,7 @@ async function bringIn(sc: Scene, vh: number) {
 /** Takes every picture of a size; `out` is the capture's folder. */
 export async function captureView(l: Locked, sc: Scene, size: SizeName,
   out: string): Promise<ViewResult> {
-  const s = SIZES[size], page = sc.page;
+  const s = sizeOf(size), page = sc.page;
   const { consent, state } = await bringIn(sc, s.h);
   const first = await page.screenshot({ type: "png" });
   writeFileSync(join(out, `${size}-first.png`), first);

@@ -30,9 +30,9 @@ const NOTICE = "This is what the page showed and what was measured in "
 /** The purpose under which the pictures of a look are kept. */
 const PICTURE_PURPOSE = "evidence";
 
-type Given = { website: string | null; links: string[] };
+export type Given = { website: string | null; links: string[] };
 
-async function given(env: MarketingToolEnv): Promise<Given | null> {
+export async function given(env: MarketingToolEnv): Promise<Given | null> {
   const { run, ports } = env;
   const t = await ports.store.get(run.client, "intake", run.client);
   if (!t.ok) return null;
@@ -47,7 +47,7 @@ async function given(env: MarketingToolEnv): Promise<Given | null> {
 
 /** The hosts a navigation may reach: those of the own site and the
  * links, each with and without a leading `www.`. */
-function hostsOf(g: Given): string[] {
+export function hostsOf(g: Given): string[] {
   const all = [g.website, ...g.links].flatMap((u) => {
     try { return u ? [new URL(u).hostname.toLowerCase()] : []; } catch {
       return [];
@@ -202,7 +202,7 @@ async function look(env: MarketingToolEnv, i: MarketingSiteLookInput,
   let r;
   try {
     r = await ports.site.look(run.client, { address: url, view: i.view,
-      allowed: who.allowed });
+      allowed: who.allowed, ...(i.widths ? { widths: i.widths } : {}) });
   } catch {
     return marketingToolNo("internal", "the viewer failed", "unavailable");
   }
@@ -213,7 +213,9 @@ async function look(env: MarketingToolEnv, i: MarketingSiteLookInput,
         "unavailable");
   }
   const o = MarketingSiteOutput.safeParse(mend(r.looked));
-  if (!o.success || !(await held(env, o.data.pictures.map((p) => p.ref)))) {
+  const refs = [...o.success ? o.data.pictures : [],
+    ...o.success ? o.data.widthPictures ?? [] : []].map((p) => p.ref);
+  if (!o.success || !(await held(env, refs))) {
     return marketingToolNo("internal", "the viewer's answer was not "
       + "whole; nothing was kept", "unavailable");
   }

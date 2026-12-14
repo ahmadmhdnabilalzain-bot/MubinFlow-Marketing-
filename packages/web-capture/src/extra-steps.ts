@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { allowed, parseRobots } from "../../site-look/src/audit-robots";
 import type { Gate } from "./gate";
 import { dismissConsent } from "./inpage-layout";
-import { SIZES, openScene, type Locked, type SizeName } from "./scene";
+import { sizeOf, openScene, type Locked, type SizeName } from "./scene";
 import { slowScroll } from "./scroll";
 import type { CaptureOptions, Manifest, ViewResult } from "./types";
 
@@ -41,7 +41,7 @@ export async function recordScroll(l: Locked, o: CaptureOptions,
   try {
     await sc.page.evaluate(dismissConsent);
     await sc.page.waitForTimeout(600);
-    await slowScroll(sc.page, { stepPx: Math.round(SIZES[size].h * 0.3),
+    await slowScroll(sc.page, { stepPx: Math.round(sizeOf(size).h * 0.3),
       pauseMs: 200, maxMs: 25000, maxHeight: 12000 });
     await sc.page.waitForTimeout(600);
     const v = sc.page.video();

@@ -6,6 +6,9 @@ import { z } from "zod";
 import {
   MarketingClientId, MarketingFileRef, marketingData,
 } from "./marketing-product-ids";
+import {
+  MARKETING_SITE_WIDTHS, MarketingSiteWidthSchema,
+} from "./marketing-tools-check";
 import { Timestamp } from "./primitives";
 
 /** What one look may do, and how many one task may make. */
@@ -31,10 +34,13 @@ export const MARKETING_SITE_LIMITS = {
 export const MarketingSiteView = z.enum(["desktop", "mobile"]);
 export type MarketingSiteView = z.infer<typeof MarketingSiteView>;
 
-/** `site_look`: an address and a view, nothing else. */
+/** `site_look`: an address and a view, and, if asked, the widths of
+ * the eight (never-list item L8) to see the top of the page at. */
 export const MarketingSiteLookInput = z.strictObject({
   address: z.string().min(8).max(MARKETING_SITE_LIMITS.maxAddressChars),
   view: MarketingSiteView,
+  widths: z.array(MarketingSiteWidthSchema).min(1)
+    .max(MARKETING_SITE_WIDTHS.length).optional(),
 });
 export type MarketingSiteLookInput = z.infer<typeof MarketingSiteLookInput>;
 
@@ -107,6 +113,11 @@ export const MarketingSiteOutput = z.strictObject({
   pictures: z.array(MarketingSitePicture).min(1)
     .max(MARKETING_SITE_LIMITS.maxPictures),
   pageHeightPx: count,
+  /** Only when `widths` was asked: the top of the page at each. */
+  widthPictures: z.array(z.strictObject({
+    width: MarketingSiteWidthSchema, ref: MarketingFileRef,
+    overflowX: z.boolean() })).max(MARKETING_SITE_WIDTHS.length)
+    .optional(),
   facts: MarketingSiteFacts,
   /** Set when the host's outer proxy resolved the names, so the door
    * could judge the name but not the address it resolved to. */

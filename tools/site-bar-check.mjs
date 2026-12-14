@@ -1,8 +1,9 @@
-// Mechanical checks for the web-developer minimum bar.
+// Mechanical checks for the web-developer minimum bar: a thin CLI over
+// `packages/site-check`, which the production agent calls as `site_check`.
 // Usage: node tools/site-bar-check.mjs <url> [--lang en|ar] [--json]
-import { parseArgs, formatText, formatJson, exitCode } from
-  './lib/bar-check/report.mjs';
-import { runChecks } from './lib/bar-check/run.mjs';
+import {
+  parseArgs, formatText, formatJson, exitCode, runChecks,
+} from '../packages/site-check/src/bar/index.mjs';
 
 async function main() {
   let opts;

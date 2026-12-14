@@ -20,7 +20,16 @@ export const SIZES = {
   desktop: { w: 1440, h: 900, phone: false },
   phone: { w: 390, h: 844, phone: true },
 } as const;
-export type SizeName = keyof typeof SIZES;
+/** A named size, or `w` and a width: 320 to 1920 for the eight of
+ * never-list item L8 (a phone below 768, a desktop from it). */
+export type SizeName = keyof typeof SIZES | `w${number}`;
+export type SizeSpec = { w: number; h: number; phone: boolean };
+
+export function sizeOf(name: SizeName): SizeSpec {
+  if (name === "desktop" || name === "phone") return SIZES[name];
+  const w = Number(name.slice(1));
+  return { w, h: w < 768 ? 844 : 900, phone: w < 768 };
+}
 const PHONE_UA = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) "
   + `AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 `
   + `Safari/604.1 ${AGENT}`;
@@ -66,7 +75,7 @@ function keepBodies(page: Page, kept: Kept) {
 export async function openPage(l: Locked, o: CaptureOptions, url: string,
   size: SizeName, hosts: string[], gate: Gate, ms: number,
   video?: { dir: string }): Promise<Scene> {
-  const s = SIZES[size];
+  const s = sizeOf(size);
   const context = await l.browser.newContext({
     viewport: { width: s.w, height: s.h }, isMobile: s.phone,
     hasTouch: s.phone, deviceScaleFactor: 1, serviceWorkers: "block",
