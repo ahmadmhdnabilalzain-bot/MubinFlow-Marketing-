@@ -1,6 +1,6 @@
 # Framework: duplicates, pagination and faceted navigation
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 Use when: two or more URLs show the same or near-same content; a store
 or directory filters by attribute; lists run over several pages.
@@ -78,6 +78,64 @@ Decide per facet with this rule [judgment]:
 
 Wrong move: blocking filter URLs in robots.txt and also adding noindex
 to them: the noindex is never read. [S16]
+
+
+## Settings read from Google, 2026-12-14
+
+- Canonical signals, strongest first: a redirect and `rel="canonical"`
+  are strong; sitemap inclusion is weak; methods stack, and none is
+  required, since Google picks a canonical itself [S14020].
+- Do not use robots.txt for canonicalisation (disallowed URLs can
+  still be indexed without content); do not use the Removals tool for
+  it (it hides every version); do not give different canonicals by
+  different methods for one page; fragments are not supported;
+  put a self-referencing canonical on the canonical page [S14020].
+- Facets: to keep them out, disallow with robots.txt and allow only
+  the item pages and one unfiltered listing; fragments have no
+  effect on crawling; `rel="canonical"` to the unfiltered URL may cut
+  crawl of the variants over time; `nofollow` only works if every
+  anchor to that URL has it [S14021].
+- Facets you want indexed need clean URLs, a consistent filter order,
+  `&` separators, and 404 for empty combinations [S14021].
+
+## Advanced methods
+
+1. Cluster by hash. Crawl, hash the main text, group URLs; clusters
+   of 3 or more with different URLs are the duplicate work list.
+2. Signal conflict test. For 20 URLs per template, list redirect,
+   canonical, sitemap, internal links and hreflang; a canonical that
+   disagrees with the sitemap or internal links explains
+   "Google chose different canonical".
+3. Parameter inventory. Count URLs per parameter from logs and the
+   crawl; rank parameters by Googlebot hits; block the top wasteful
+   ones first.
+4. Landing-page gate for facets: demand check, unique copy,
+   product count of at least a few items, stable inventory; a facet
+   that fails stays blocked.
+5. Faceted rollout order: block the sprawl, build the three to five
+   landing pages, fix internal links, then re-crawl; never the
+   reverse.
+6. Self-check after a change: sample 50 variant URLs and confirm the
+   canonical, status and robots rule match the design.
+
+## Choosing
+
+- Brief: shop with 38,000 parameter URLs. Disallow patterns, a few
+  landing pages, clean internal links. Why not canonicals alone: crawl
+  still wasted [S14021].
+- Brief: duplicate across http, https, www. One redirect rule. Why not
+  canonicals alone: a redirect is the stronger signal.
+- Brief: print or tracking variants. Canonical to main; strip from
+  internal links.
+- Brief: a directory with sort orders. Canonical to the default sort;
+  block sort parameters.
+- Brief: multilingual twins. Hreflang, not canonical to one language.
+
+## More traps
+
+- A canonical to a URL that redirects or is noindexed.
+- Disallow plus noindex on the same URL: the noindex is never read.
+- Using fragment filters and expecting indexable landing pages.
 
 ## Worked mini-example
 

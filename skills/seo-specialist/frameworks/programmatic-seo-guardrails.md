@@ -1,6 +1,6 @@
 # Framework: programmatic SEO guardrails
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when: a client wants many pages built from a template and a data set
 (a page per city, per product variant, per listing, per question), by
@@ -169,3 +169,55 @@ The client asks for 90 pages: 6 services times 15 emirate areas.
 Escalate to the performance-lead any request that fails the value test
 but is wanted anyway; do not build it. Guidance for marketers, not legal
 advice; check the primary source and note the date read before acting.
+
+## Spam policy page re-read, 2026-12-14
+
+- Scaled content abuse: examples include scraping feeds or search
+  results to build many pages, including through synonymising or
+  translating; stitching content from pages without adding value;
+  several sites built to hide the scale; keyword pages that make no
+  sense. Host such content on your site and Google says exclude it
+  from Search [S14057].
+- Doorway abuse: multiple domains or pages aimed at cities or
+  regions that funnel to one page; pages built to funnel visitors;
+  substantially similar pages closer to search results than a
+  browseable hierarchy [S14057].
+- Site reputation policy: third-party content is a problem only when
+  it is published mainly because of the host's established ranking
+  signals. Not inconsistent: wire services, syndicated news, user
+  content on forums, editorial columns, and advertorials meant for
+  the publication's own readers; affiliate links with proper
+  qualifiers are fine [S14057].
+- Expired domain abuse: buying an expired domain to host low-value
+  content for ranking [S14057].
+
+## Advanced methods
+
+1. Uniqueness floor. After stripping template text, require at least
+   a stated number of distinct facts per page (for example 5 facts
+   from the client's own data); pages below it do not publish.
+2. Pilot gate. Publish 20 pages, wait for indexing, read the Page
+   indexing report for that sitemap; scale only if most are indexed
+   and earn impressions.
+3. Data lineage. Each page field maps to a source table with an
+   owner and a refresh date; a field with no owner is removed.
+4. Kill switch. A noindex flag by template that the developer can set
+   in one release if the set turns out to be thin.
+5. Human sample. A named reviewer reads 5 per cent of pages each
+   release, in the language of the page.
+6. Folder isolation. Put the set in its own folder with its own
+   sitemap so it can be measured and withdrawn without touching the
+   rest.
+
+## Choosing
+
+- Brief: 200 branch or product pages with real data. Build, with the
+  uniqueness floor and the pilot. Why not hand-written pages: slower
+  with no better result.
+- Brief: city pages for cities not served. Do not build; doorway.
+- Brief: a vendor-run subfolder. Check the site reputation policy;
+  keep editorial control or move it off the host.
+- Brief: AI-written location text. Fact-check each page against the
+  client's data; do not publish untouched output.
+- Brief: client wants 5,000 question pages. Refuse; build the 30
+  that match real queries and expand on evidence.

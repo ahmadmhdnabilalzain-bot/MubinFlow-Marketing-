@@ -1,6 +1,6 @@
 # Framework: link quality and the spam policies
 
-Verified: 2026-12-13.
+Verified: 2026-12-14.
 
 Map: for a paid listing or sponsored post, read from "Paid listings and
 sponsored posts"; for the policy list, read from the top.
@@ -120,6 +120,57 @@ most spammy links without any action from you. [judgment]
 
 Google's link analysis and PageRank remain active ranking systems.
 [S31] Do not buy link-rich pages; earn links through assets people cite.
+
+
+## Settings read from Google, 2026-12-14
+
+- Disavow: use it only with a considerable number of spammy or
+  artificial links AND a manual action, or a likely one; most sites
+  do not need it [S14023].
+- File rules: plain text in UTF-8 or 7-bit ASCII, name ends in .txt,
+  one URL or `domain:` line each, `#` for comments, URLs up to 2,048
+  characters, at most 100,000 lines and 2 MB; it takes a few weeks to
+  take effect after Google recrawls; uploading a new list replaces
+  the old one [S14023].
+- Qualifiers: `sponsored` for paid placements, `ugc` for user content,
+  `nofollow` otherwise [S14058]. Link spam examples read today are
+  listed in [S14057].
+
+## Advanced methods
+
+1. Link audit grid. For each referring domain record type (editorial,
+   directory, forum, partner, spam), topic fit, language, anchor class,
+   first seen, and the page it points to.
+2. Anchor distribution. Count brand, URL, generic, partial and exact
+   anchors; a profile where exact-match commercial anchors dominate
+   needs review.
+3. Velocity chart. Referring domains gained per week; a spike with one
+   anchor or one country is a lead for a purchased batch.
+4. Removal log. For each bad link, who was asked to remove it, when,
+   the reply; the log is the evidence a disavow file needs.
+5. Reclaim. Convert unlinked brand mentions and lost links first;
+   they are cheaper and cleaner than any new campaign.
+6. Vendor test. Ask a vendor for ten past placements with URLs; check
+   each one's traffic, topic and `rel` tag before signing.
+
+## Choosing
+
+- Brief: no manual action, some junk links. Do nothing with disavow;
+  ignore the junk and build real assets [S14023].
+- Brief: manual action for unnatural links. Remove what you can, log
+  attempts, disavow the rest, then request reconsideration.
+- Brief: inherited agency profile with a purchased batch. Audit,
+  stop the vendor, disavow only if the manual-action test is met.
+- Brief: client wants a link package. Decline price-per-link
+  offers; offer data assets and partner pages.
+- Brief: client sells listings. Template sets `sponsored` on every
+  paid link; contract promises no ranking.
+
+## More traps
+
+- Disavowing a good domain because a tool scored it low.
+- Submitting a disavow list with relative URLs or the wrong file type.
+- Counting a nofollow-only profile as weak: it still sends readers.
 
 ## Failure modes
 

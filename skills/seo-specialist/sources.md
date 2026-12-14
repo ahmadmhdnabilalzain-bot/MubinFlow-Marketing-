@@ -2106,3 +2106,80 @@
   impressions and CTR for AI Overviews and AI Mode; by page, device,
   country; absent if excluded or too few impressions; Labs experiments
   and the Gemini app not included
+
+## S14020
+- title: How to specify a canonical URL with rel="canonical" and other methods
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: redirect and rel canonical strong signals, sitemap weak;
+  methods stack; no robots.txt or Removals tool for canonicalisation;
+  fragments unsupported; self-referencing canonical
+
+## S14021
+- title: Managing crawling of faceted navigation URLs
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: disallow facet URLs in robots.txt; fragments do not affect
+  crawling; canonical may reduce crawl over time; nofollow must be on
+  every anchor; best practices for indexable facets
+
+## S14022
+- title: Creating helpful, reliable, people-first content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: E-E-A-T as a mix of factors; self-check questions on
+  sourcing, author background, first-hand expertise, automation and
+  summarising others; no preferred word count
+
+## S14056
+- title: Optimizing your website for generative AI features on Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/ai-features
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AI features rooted in core ranking; AEO and GEO are SEO;
+  eligibility needs indexed, snippet-eligible and inclusion setting;
+  separate pages per fan-out query can breach scaled content abuse
+
+## S14057
+- title: Spam policies for Google web search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link spam examples (buying or selling links, products for
+  links, advertorials with optimised anchors, low-quality directories,
+  widget and footer links, forum signatures, required links);
+  sponsored and nofollow qualify paid links
+
+## S14058
+- title: Qualify your outbound links to Google
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rel sponsored for paid placements, rel ugc for user content,
+  nofollow when others do not apply
+
+## S14023
+- title: Disavow links to your site
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/2648487
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: use only with many spammy links and a manual action or
+  likely one; file limits 100,000 lines and 2 MB, UTF-8 or ASCII,
+  domain: lines, a few weeks to take effect, new list replaces old
