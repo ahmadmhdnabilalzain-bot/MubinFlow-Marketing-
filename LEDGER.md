@@ -4952,3 +4952,11 @@ The owner's words are in
   licence number and the emirate from it, then asks the shape. No
   licence, no stamp. Each deliverable's playbook carries a "what
   the client must give" list, checked against a cited source.
+
+### 4hx. Three names on the cards (owner, 14 Dec)
+
+- **Owner**: the logo package covers business cards for three
+  names.
+- **Decided**: each extra name is quoted by the account manager
+  before it is drafted; its price is open (lead recommends AED 50
+  a name).
