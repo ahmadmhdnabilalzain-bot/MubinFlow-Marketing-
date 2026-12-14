@@ -198,6 +198,22 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 15:05 UTC (loops paused; quote flow redesign).**
+  The three loop runs are paused (not closed) on cost: about USD 525
+  between them, mostly review circling (one document: 8 versions,
+  45 reviews). Cause: the loop runner did not apply the engine's own
+  review limits; it now calls the engine (exams repo main, 151 tests
+  pass; a clinic replay would have gone signer-only at v3). Owner
+  decisions 4hd to 4hg: a quotation within minutes, the flow to it
+  restated (chat, scan, top five in Dubai, three packages, costing),
+  agents reason with no fixed script or timers, costing in two parts,
+  Sonnet for agents and Opus for final generation prompts. Merged:
+  the onboarding fix (PR #37). In flight: lighter recommendation
+  review (`claude/lighter-reco-review`), contract drift
+  (`claude/u-contract-drift`), costing two-part
+  (`claude/costing-two-part`). Next: the quote-flow pack rewrite
+  (4he, 4hf), then the onboarding re-sit and a lean clinic run, timed.
+
 - **14 December, 14:30 UTC (finish everything first).** The owner
   wants every open issue fixed, then one final confirmation
   (`LEDGER.md` 4hc). The loop runs, stopped in error at 14:24, were

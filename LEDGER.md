@@ -4654,6 +4654,11 @@ The owner's words are in
   each step with a time budget, the parallel steps run together, and
   the top-five list per category stored and refreshed, not researched
   per client. The deeper documents come after the client accepts.
+- **Owner, same day**: every agent the service needs takes part before
+  the proposal. Nothing is generated, but everything is planned: the
+  content, the scripts and the final generation prompts. At the
+  proposal the agency knows everything; after acceptance it only
+  presses generate. (Replaces "the deeper documents come after".)
 
 ### 4hf. The agents reason; no fixed script, no timers (owner, 14 Dec)
 
@@ -4671,7 +4676,7 @@ The owner's words are in
   Speed comes from the agents doing only the work a quotation needs,
   in parallel, as their packs describe 4he.
 
-### 4hg. Costing in two parts; Sonnet for agents, Opus for prompts (owner, 14 Dec)
+### 4hg. Costing in two parts; Sonnet agents, Opus prompts (owner, 14 Dec)
 
 - **Owner**: costing is the simplest part and an agent does it
   faster than a person. Two parts, then times five (4ch):
@@ -4687,6 +4692,9 @@ The owner's words are in
 - **Owner**: every agent runs Sonnet; only the agents that write the
   final prompt sent to a generation model run Opus. This replaces the
   lead's "highest model for every role" (4be, runtime.json).
+- **Owner, same day**: the top senior (the managing director) runs
+  Opus too. So Opus: the managing director and the agents that write
+  the final generation prompt; every other agent Sonnet.
 - **Lead's reading (technical)**: the agents' average is measured
   from run logs of the lean flow (4he), not from the exam-3 loop runs,
   whose extra rounds would inflate it; it is stored, dated and
