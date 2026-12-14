@@ -45,9 +45,9 @@ test('D2 evals: at least 3 questions per deepened file', () => {
   }
 });
 
-test('D2 sources S12100 to S12124 and S12150 to S12172 are cited', () => {
+test('D2 sources S12100 to S12125 and S12150 to S12172 are cited', () => {
   const crm = read('skills/crm-email-specialist/sources.md');
-  for (let i = 12100; i <= 12124; i++) {
+  for (let i = 12100; i <= 12125; i++) {
     if (i >= 12113 && i <= 12119) continue;
     assert.ok(crm.includes(`## S${i}\n`), `S${i} missing`);
   }

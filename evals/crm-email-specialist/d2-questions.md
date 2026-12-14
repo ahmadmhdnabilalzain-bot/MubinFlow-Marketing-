@@ -188,3 +188,14 @@ Expected: Clicks or revenue per recipient. Opens are inflated by automatic
   loads; use them only as a tie-breaker on the non-Apple segment.
 
 File: frameworks/metrics-after-mpp.md
+
+### D2-Q21 (expert)
+When does HubSpot's default graymail suppression exclude a contact, and what
+does it need to turn it off by default?
+
+Expected: Never engaged and skipped the last 11 marketing emails, or engaged
+  before but skipped the last 16 (open or click). Marketing Hub Starter,
+  Professional or Enterprise. To resend, clone the email, turn it off, and
+  send to a segment of them.
+
+File: frameworks/frequency-sunset.md

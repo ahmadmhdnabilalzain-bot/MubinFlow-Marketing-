@@ -1476,3 +1476,13 @@
 - tier: P
 - supports: Apple Privacy Open flag from 2021-11-20; segment conditions for
   engaged and unengaged; two-inbox note
+
+## S12125
+- title: Understand graymail and avoid sending email to unengaged contacts
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/marketing-email/what-is-graymail-and-how-can-i-avoid-sending-my-email-to-unengaged-contacts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default graymail suppression; 11 and 16 email thresholds;
+  subscription needed to change default; clone to resend

@@ -24,9 +24,21 @@ Where the cap lives (check each on the client's platform):
   rescheduled, and transactional messages are never skipped nor start
   a window [S12104]. It is a collision guard, not a weekly cap: 16
   hours still allows a daily send.
-- Braze and HubSpot: frequency capping exists on both but was not
-  readable on the day [unverified]. Open the workspace's own rules
-  and write down the numbers before promising a cap.
+- HubSpot: no frequency cap was read. Its own rule is graymail
+  suppression: the email setting "Don't send to unengaged contacts" is
+  on by default and can be switched off per email. A contact counts as
+  unengaged if they never engaged and skipped the last 11 marketing
+  emails, or engaged once but skipped the last 16; engagement is an
+  open or click, counted in the "Sends since last engagement"
+  property. Turning it off by default for new emails needs a
+  Marketing Hub Starter, Professional or Enterprise subscription. To
+  email excluded contacts, clone the email, switch it off and send the
+  clone to a segment of them [S12125]. Opens count, so Apple's
+  automatic opens can hold a dead contact in; add a click-based
+  segment as a second guard [judgment].
+- Braze: frequency capping exists but its page was not readable on the
+  day [unverified]; open the workspace's own rules and write down the
+  numbers before promising a cap.
 - A hand-kept cap: a suppression segment "received marketing in the
   last 3 days", excluded from every promotion, works on any platform.
 
