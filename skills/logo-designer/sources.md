@@ -964,3 +964,62 @@ thin the sentence also carries `[unverified]`.
 - tier: S
 - supports: pure decoration is implemented so assistive technology can ignore
   it; content images need a text alternative
+## S13400
+- title: OFL-FAQ 1.1-update8, Open Font Licence frequently asked questions
+- publisher: SIL International
+- url: https://openfontlicense.org/ofl-faq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: logos and graphics made with an OFL font need no extra licence; the
+  artwork stays the author's; fonts cannot be sold alone; WOFF and
+  rebuilds are modifications; reserved font names
+## S13401
+- title: Understanding Success Criterion 1.4.11 Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 3:1 against adjacent colours for graphics needed to understand
+  content; logos exempt, but a logo acting as a control is a problem;
+  not rounded
+## S13402
+- title: Understanding Success Criterion 2.2.2 Pause, Stop, Hide
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: moving content that starts automatically, lasts over five
+  seconds and sits beside other content needs a pause, stop or hide
+  control
+## S13403
+- title: Understanding Success Criterion 2.3.3 Animation from Interactions
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: non-essential motion from interaction can be disabled; honour the
+  reduce-motion setting; vestibular harm
+## S13404
+- title: icons, Web app manifest
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest/Reference/icons
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: only src is required; sizes any for SVG; purpose any, maskable,
+  monochrome; monochrome uses only the alpha channel; maskable needs a
+  safe zone
+## S13405
+- title: DACI: A Decision-Making Framework
+- publisher: Atlassian Team Playbook
+- url: https://www.atlassian.com/team-playbook/plays/daci
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one approver decides; driver gathers and keeps the date;
+  contributors advise without a vote; informed are told after; the
+  25 per cent figure is the vendor's own claim

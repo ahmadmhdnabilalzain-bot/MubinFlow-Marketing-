@@ -1,5 +1,7 @@
 # Critique method for design and copy
 
+Verified: 2026-12-14
+
 ## When to use it
 
 Use it every time you judge a `design-deliverable`, a
@@ -53,6 +55,42 @@ decision. A beautiful asset that fails step 1 is declined.
 - Read it aloud in the brand's voice. Stumbles mean rewrite.
 - Arabic copy is written in Arabic, not translated; read it through the
   attested-usage sheet, not by your own ear. Gloss it in English in your note.
+
+## Running a critique with a team
+
+A critique is a talk to improve the work; a design review is an
+evaluation to gain approval. Keep the two apart [S13405].
+
+- Three conditions: a scope (what may be criticised), agreed
+  objectives (the brief), and conversation, not command [S13405].
+  Without agreed objectives every note is taste.
+- Facilitation, two ways [S13405]. Round robin: each person speaks in
+  turn, so all contribute. Quotas: each gives, say, two things that
+  work and one to improve; use it only to start talk. Rotate the
+  facilitator so one voice does not steer.
+- Reframe opinion as goal. "This is too red" becomes "if the goal is
+  a quick sign-up, the red button hides the offer" [S13405].
+- Pitfalls named by the source: no agreed objectives, sessions too
+  long, taking it personally, solving in the room, only negatives
+  [S13405]. A session that runs past about 30 minutes loses focus
+  [judgment].
+- Here there may be no room: the agents critique by note. The same
+  rules hold in writing: scope line, brief quoted, one reframed
+  note per criterion.
+
+## Choosing
+
+- Written note by criterion (the order above): fits one maker and one
+  piece with a clear brief. Does not fit a split team with no shared
+  objective. Near alternative, a round robin: it gathers views but
+  buries the ranking; why not for a single asset.
+- Round robin: fits an early idea round with 3 to 6 people. Does not
+  fit a late round with a deadline; why not: it reopens settled
+  points.
+- Quotas: fits a quiet or new team that will not speak. Does not fit
+  an expert panel; the count becomes the goal.
+- Design review for approval: fits the last gate before signature.
+  Why not earlier: a pass or fail ends the talk the work still needs.
 
 ## How to phrase a decline
 
