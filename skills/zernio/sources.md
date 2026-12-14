@@ -380,3 +380,12 @@ date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: scheduledFor reading, past times, queue slots, DST, errors
+
+## S14620
+- title: Post lifecycle
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/guides/post-lifecycle
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: statuses, update rules, isDraft precedence, cancelled, review
