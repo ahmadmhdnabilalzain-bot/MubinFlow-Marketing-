@@ -5,7 +5,8 @@ October 2026; a draft, not yet an RFC) and Google's BIMI page,
 updated 2026-12-10 [S37508][S37509]. Companion to
 [email authentication](email-authentication.md). The logo file
 itself belongs to the logo designer pack (`skills/logo-designer`;
-its check plan has the BIMI row); this file holds what the sender must have in place.
+its check plan has the BIMI row); this file holds what the
+sender must have in place.
 
 ## The record [S37508]
 
