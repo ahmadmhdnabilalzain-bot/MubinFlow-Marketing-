@@ -2368,3 +2368,100 @@
 - tier: P
 - supports: Gmail shows BIMI only via PEM; host default._bimi; TTL 3600;
   up to 48 hours
+## S31212
+- title: CRM contacts guide (batch read, upsert, limits)
+- publisher: HubSpot Developers
+- url: https://developers.hubspot.com/docs/api-reference/crm-contacts-v3/batch/post-crm-v3-objects-contacts-batch-upsert
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: batch upsert idProperty email or custom unique property; no
+  partial upsert with email; batch operations at most 100 records
+## S31213
+- title: Bulk Import Profiles
+- publisher: Klaviyo Developers
+- url: https://developers.klaviyo.com/en/reference/bulk_import_profiles
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 10,000 profiles, 5 MB payload, 100 KB a profile, burst
+  10 a second, steady 150 a minute
+## S31214
+- title: How to import subscribers to a list
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115005251128
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: turn off list flows before import; import takes up to a
+  couple of hours, wait a few more hours; no double opt-in on upload;
+  no backdated consent when resubscribing
+## S31215
+- title: How to create a segment- or list-triggered flow
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360003040052
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: list trigger on joining; imports trigger; re-entry defaults;
+  manual adds, merges and manual segment edits do not re-trigger
+## S31216
+- title: Flow behaviour and message statuses
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360017706091
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one scheduled step at a time; waiting state; delay edits;
+  day-of-week delay hides expected days
+## S31217
+- title: Manage workflow settings
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/workflows/manage-your-workflow-settings
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: run actions at specific times only; reschedule to next
+  available day; 15-minute window; pause dates
+## S31218
+- title: API limits and credit system (Zoho CRM API v8)
+- publisher: Zoho CRM Developer Docs
+- url: https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: credits per call; insert, update, upsert 1 credit per 10
+  records; rounding for a part group not stated
+## S31219
+- title: Dots don't matter in Gmail addresses
+- publisher: Google Gmail Help
+- url: https://support.google.com/mail/answer/7436150
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dots ignored for personal Gmail; change the address on work
+  or school domains
+## S31220
+- title: Add member to list
+- publisher: Mailchimp Marketing API
+- url: https://mailchimp.com/developer/marketing/api/list-members/add-member-to-list/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: member status values including pending
+## S31221
+- title: About double opt-in
+- publisher: Mailchimp Help
+- url: https://mailchimp.com/help/about-double-opt-in/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: confirmation email, link click, then added as subscribed
+## S31222
+- title: Choose your workflow actions
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/workflows/choose-your-workflow-actions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: delay action types, including day of week and time of day

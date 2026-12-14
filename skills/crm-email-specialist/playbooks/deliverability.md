@@ -71,7 +71,7 @@ access).
     columns, and a residual is a finding. Read
     [send-log reconciliation](send-log-reconciliation.md).
 11. Consider BIMI only after DMARC is at quarantine or reject (no
-    `pct` below 100) and a logo certificate is in hand [S31210]. It is
+    `pct` below 100) and a logo certificate is in hand [S31210][S42]. It is
     a trust cue, not a placement fix. Rules, record and SVG:
     [email authentication](../frameworks/email-authentication.md).
 
