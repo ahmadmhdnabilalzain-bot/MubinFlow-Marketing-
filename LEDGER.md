@@ -5210,3 +5210,20 @@ The owner's words are in
   pack's minimum-bar checklist, and every cold review scores a
   candidate against named showcase sites. A candidate that does not
   beat them does not ship, whatever its other checks say.
+
+### 4ir. Eight products in the MubinFlow family (owner, 14 Dec)
+
+- **Owner**: mubinflow.ae is the brand site for "mubinflow" and must
+  cover all its products: MubinFlow - Marketing; MubinFlow - Insurance
+  Brokers (book a demo); and, coming soon, MubinFlow - Projects
+  Management, Legal, F & B, Event Management, Facilities Management
+  and Factories.
+- **Decided**: extends 4ih and 4ij to eight products; the two new
+  ones are Facilities Management and Factories, and "Projects" is
+  named "Projects Management". Card links follow 4il: Marketing goes
+  into the product; Insurance Brokers and every coming-soon product
+  go to the contact form with that product chosen (early access for
+  coming soon). Each new product gets a sector description written
+  the same way as the others: Facilities Management covers
+  maintenance, work orders, assets and service contracts; Factories
+  covers production planning, stock, quality and purchasing.
