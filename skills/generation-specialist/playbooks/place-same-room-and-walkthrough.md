@@ -20,6 +20,14 @@ photographs, a 3D model or the architect's renders. The continuity sheet
 place block, the signed `production-plan`. People in the tour are AI
 characters ([AI characters](ai-characters-across-shots.md)).
 
+## Choosing
+
+- Locked wide photograph per room, a still per angle before motion: the
+  default for a repeated room.
+- Client 3D model or architect renders: a plan with no photographs.
+- Near alternative: a generated room from words; never for a named
+  venue; and a property listing is declined in a line (4gk).
+
 ## Steps
 
 1. Audit the photographs room by room: count windows, doors, fixed

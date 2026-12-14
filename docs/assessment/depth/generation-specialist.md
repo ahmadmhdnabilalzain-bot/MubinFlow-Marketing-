@@ -132,8 +132,8 @@ playbooks/audit-first-attempt.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/bulk-programme.md | 2 (read, was 1)
   deepened D12: Choosing added
-playbooks/client-in-the-room.md | 1
-  needs: Choosing, decision rule, source ids
+playbooks/client-in-the-room.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/composite-or-generate.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
 playbooks/crowd-people-and-contact.md | 2 (read, was 1)
@@ -148,32 +148,32 @@ playbooks/layered-poster.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/mascot-held-across-clips.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
-playbooks/match-generated-to-live.md | 1
-  needs: Choosing, decision rule
-playbooks/match-reencoded-delivery.md | 1
-  needs: Choosing, decision rule
+playbooks/match-generated-to-live.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/match-reencoded-delivery.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/people-and-consent.md | 2 (read, was 1)
   deepened D12: Choosing added
-playbooks/photo-request-and-clock.md | 1
-  needs: Choosing, decision rule, source ids
+playbooks/photo-request-and-clock.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/picture-prompt.md | 2 (read, was 1)
   deepened D12: Choosing added
-playbooks/place-same-room-and-walkthrough.md | 1
-  needs: Choosing, decision rule, source ids
+playbooks/place-same-room-and-walkthrough.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/product-and-place-fidelity.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
 playbooks/queues-and-limits.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/series-identity-drift.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
-playbooks/shot-plan-from-reports.md | 1
-  needs: Choosing, decision rule, source ids
+playbooks/shot-plan-from-reports.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/small-budget-film.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/speech-to-camera.md | 2 (read, was 1)
   deepened D12: Choosing added
-playbooks/stall-plan-no-photographs.md | 1
-  needs: Choosing, decision rule
+playbooks/stall-plan-no-photographs.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/talking-head-lip-sync.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/trailer-plates.md | 2 (read, was 1)
