@@ -49,10 +49,13 @@ export function findCommands(text) {
   return hits;
 }
 
+// scripts/ holds code; templates/ holds starter files the agent copies.
+const SKIP_DIRS = new Set(['scripts', 'templates']);
+
 function* walk(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
-    if (e.isDirectory()) { if (e.name !== 'scripts') yield* walk(p); }
+    if (e.isDirectory()) { if (!SKIP_DIRS.has(e.name)) yield* walk(p); }
     else if (e.name.endsWith('.md')) yield p;
   }
 }
