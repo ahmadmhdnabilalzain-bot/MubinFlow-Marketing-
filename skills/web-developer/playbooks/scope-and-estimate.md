@@ -1,12 +1,22 @@
 # Playbook: scope, estimate and prioritise a web project
 
 Decision rule: estimate in hours as a range, show the base and each
-overhead. Price is cost sheet x 5, no discount; hours are only a
-delivery plan.
+overhead. Price is the fixed AED 2,000 (4ho), else cost sheet x 5, no
+discount; hours are only a delivery plan.
 
 Map: sizing from "A sizing scale"; overheads and contingency from step
 5 and "Contingency base and price against cost"; a fixed launch date
 from "A flagship build calendar"; changes from "Change requests".
+
+**Fixed price and full scope (LEDGER 4ho)**: a website sells at AED 2,000,
+before VAT, replacing x 5 for this service. The estimate lists, in both
+languages: every page written well, terms and privacy pages (the client's
+adviser reads them; no claim of compliance), at least three client rounds
+of changes, configuration (DNS, redirects, caching and proxy on
+Cloudflare), security (headers, forms, bot protection), protected logins if
+any, phone testing, launch checks and hand-over. **Hosting is the client's
+choice**: the client hosts, or the agency hosts on Cloudflare for AED 500
+(period open in 4ho). Ask it at the scope step and record the answer.
 
 Verified: 2026-12-13
 

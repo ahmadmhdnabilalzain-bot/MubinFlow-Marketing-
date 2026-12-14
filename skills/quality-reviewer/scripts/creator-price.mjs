@@ -1,18 +1,14 @@
-// Creator client price (LEDGER 4ga) and shoot price (4gc). Usage:
+// Outside talent client price (LEDGER 4hp, replacing the 4ga bands)
+// and shoot price (4gc). Usage:
 //   node creator-price.mjs <creator_price_aed>
 //   node creator-price.mjs --shoot <line_aed> [<line_aed> ...]
-// Creator: under 500 margin = price; 500 to 2,500 margin 500;
-// 2,500 to 5,000 20 per cent; 5,000 to 10,000 margin 1,000; over
-// 10,000 10 per cent. Never x 5. Shoot: lines + 20 per cent.
+// Creator, photographer, videographer: their price x 1.2, flat; the
+// margin is price x 0.2. Never x 5. Shoot: lines + 20 per cent.
 import { pathToFileURL } from "node:url";
 
 export function creatorMargin(price) {
   if (!(price > 0)) throw new Error("price must be positive");
-  if (price < 500) return price;
-  if (price <= 2500) return 500;
-  if (price <= 5000) return price * 0.2;
-  if (price <= 10000) return 1000;
-  return price * 0.1;
+  return price * 0.2;
 }
 
 export function creatorPrice(price) {

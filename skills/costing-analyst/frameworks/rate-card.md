@@ -142,7 +142,9 @@ Sheets cost each kind on its dearest model.
 - Resend Pro USD 20 a month, 50,000 emails [S35498]; Zernio Inbox
   10,000 outbound messages a month included, then USD 1 per 10,000
   [S23]; WhatsApp UAE per message, 1 Oct 2026: marketing 0.0576,
-  utility 0.0157, authentication 0.0157, service 0.0157 [S35499].
+  utility 0.0157, authentication 0.0157, service 0.0157 [S35499]:
+  reference only, WhatsApp marketing is not offered (LEDGER 4ho).
+- Cloudflare Pro USD 20 a month annual, 25 monthly, 2026-12-14 [S35500].
 
 ## Rivals' films read once
 - A read is Gemini 4 Carbon on the film at 100 tokens a second plus

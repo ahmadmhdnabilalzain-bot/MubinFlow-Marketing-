@@ -122,8 +122,15 @@
   programme. Leaves out: nothing in the programme; it leaves out
   influencers and a challenge, which we advise against for now.
 - Search optimisation is its own line in the standard and ambitious
-  tiers, with its own monthly price from the product's cost times five;
-  it is not inside the content sum.
+  tiers, at AED 1,500 a month (LEDGER 4ho); it is not inside the content
+  sum.
+- Services and fixed prices (LEDGER 4ho, 4hq), AED before VAT: search
+  and AI-answer visibility 1,500 a month; scheduling 800 a month; paid
+  ads management 3,000 a month, with the daily comment and DM replies
+  included (ad spend apart); logo and full identity 1,500 once; website
+  2,000 once. Hosting is the client's choice: they host, or we host on
+  Cloudflare for AED 500 (period to be confirmed). Ask which. WhatsApp
+  and email marketing are not offered now.
 - Work that makes no piece (set up, a claims sheet) is
   priced by the operator's price screen, in each tier. The sums are
   not forced to equal pieces.
