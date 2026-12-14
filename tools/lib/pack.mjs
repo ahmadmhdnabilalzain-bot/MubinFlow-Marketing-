@@ -6,6 +6,7 @@ import { loadContext } from './context.mjs';
 import { problem } from './util.mjs';
 import { checkFrontmatter } from './frontmatter.mjs';
 import { checkFiles, checkLength } from './files.mjs';
+import { checkStarters } from './starters.mjs';
 import { checkRouter, checkLinks } from './links.mjs';
 import { checkStructure } from './structure.mjs';
 import { loadSources, tierCounts } from './sources.mjs';
@@ -73,6 +74,7 @@ export function validatePack({ root, packDir, packs }) {
     ...checkFrontmatter(ctx),
     ...checkFiles(ctx),
     ...checkLength(ctx),
+    ...checkStarters(ctx),
     ...checkRouter(ctx),
     ...links.problems,
     ...checkStructure(ctx),

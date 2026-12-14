@@ -10,6 +10,9 @@ and lets a build overrule its reflex rules on the record. [S239]
 Studied pieces are named by file in
 [websites index](../../taste/library/websites/index.md).
 
+The never-ship items below are folded into the single [web never
+list](../checklists/anti-patterns.md); if the two differ, that list wins.
+
 ## Why two lists
 
 One long list of rules produces safe, identical pages, because every
