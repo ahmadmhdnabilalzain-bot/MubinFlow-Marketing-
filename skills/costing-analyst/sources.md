@@ -384,3 +384,150 @@ Every volatile fact in this pack cites one of these.
 - tier: X
 - supports: set-up, file preparation and make-ready are fixed, so unit
   cost falls as the run grows. Excerpt only
+
+## S10400
+- title: Cost Estimate Classification System, AACE Recommended Practice 18R-97
+  (rev. 7 Aug 2020)
+- publisher: AACE International
+- url: https://web.aacei.org/docs/default-source/toc/toc_18r-97.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: five estimate classes; expected accuracy ranges at an 80%
+  interval: Class 5 low -20% to -50%, high +30% to +100%; Class 4 -15% to -30%,
+  +20% to +50%; Class 3 -10% to -20%, +10% to +30%; Class 2 -5% to -15%, +5% to
+  +20%; Class 1 -3% to -10%, +3% to +15%. Written for process industries: used
+  here by analogy and tagged [judgment] for agency work
+
+## S10401
+- title: Pricing
+- publisher: Anthropic
+- url: https://platform.claude.com/docs/en/about-claude/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Fable 5.2 USD 8 in, 40 out per million tokens; cache write 1.25x
+  (5 min) or 2x (1 h), hit 0.025x on Fable 5.2 (USD 0.20); batch 50% off; US-
+  only inference 1.1x; fast mode premium; 1M context at standard price except
+  Haiku 5.5 over 100,000 tokens; new tokenizer about 30% more tokens; no free
+  tier
+
+## S10402
+- title: Higgsfield pricing, Markdown
+- publisher: Higgsfield
+- url: https://higgsfield.ai/pricing.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: plan prices and credits a month, monthly and annual billing, seats
+  on business plans, unlimited and free-generation rules, prices shown for the
+  United States and may differ by region
+
+## S10403
+- title: Gemini Developer API pricing
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gemini 4 Carbon USD 4.00 in, 20.00 out standard; batch 2.00 /
+  10.00; flex 2.00 / 10.00; priority 7.20 / 36.00; implicit cache 0.20; cache
+  writes 1.25x from 12 January 2027; search grounding USD 14 per 1,000 after
+  5,000 free a month
+
+## S10404
+- title: ElevenAPI pricing
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/pricing/api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: v4 speech USD 0.08 per 1,000 characters; plans USD 6, 22, 99, 299,
+  990 a month; realtime speech USD 0.08 a minute plus model tokens; calls above
+  the concurrency limit USD 0.16 a minute
+
+## S10405
+- title: GPU cloud pricing
+- publisher: Runpod
+- url: https://www.runpod.io/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: H100 PCIe community cloud USD 1.99 an hour, H100 NVL 2.59
+  community and 3.19 secure, A100 PCIe 1.19, L40S 0.79, RTX 4090 0.34; per-
+  second billing
+
+## S10406
+- title: Three-point estimation
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Three-point_estimation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: E = (a + 4m + b) / 6 and SD = (b - a) / 6; the three values fit a
+  PERT distribution for Monte Carlo runs; triangular alternative
+
+## S10407
+- title: Experience curve effects
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Experience_curve_effects
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Wright 1936: each doubling of total aircraft output cut labour
+  time by 20%; the curve is an effect of repeated production, not a law of
+  prices
+
+## S10408
+- title: Reference class forecasting
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Reference_class_forecasting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Kahneman and Tversky: judgement is optimistic and ignores
+  distributional information; the outside view uses outcomes of similar past
+  ventures
+
+## S10409
+- title: FinOps Framework
+- publisher: FinOps Foundation
+- url: https://www.finops.org/framework/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: capabilities named Allocation, Anomaly Management, Unit Economics,
+  Reporting and Analytics; phases Inform, Optimize, Operate; Crawl, Walk, Run
+  maturity
+
+## S10410
+- title: OpenCost
+- publisher: OpenCost project (CNCF)
+- url: https://opencost.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: open-source, vendor-neutral cost allocation for cloud and
+  Kubernetes: showback and chargeback by container, custom pricing for on-
+  premises clusters
+
+## S10411
+- title: Value Added Tax
+- publisher: Federal Tax Authority, UAE
+- url: https://tax.gov.ae/en/taxes/value.added.tax.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: the VAT page and its 5% calculator; the page read did not show a
+  reverse-charge text, so the foreign-vendor treatment is method only
+
+## S10412
+- title: Median absolute deviation
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Median_absolute_deviation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: MAD is the median of absolute deviations from the median;
+  for normal data MAD / sigma = 0.6745, so sigma is about 1.4826 x
+  MAD. The cutoff of 3.5 on the scaled score is [judgment]
