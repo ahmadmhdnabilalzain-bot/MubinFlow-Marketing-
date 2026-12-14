@@ -32,7 +32,8 @@ decision. Fail any item and the result is not accepted.
 
 ## Decision
 
-- [ ] Ship, do not ship or iterate is stated with the reason.
+- [ ] `Decision:` is exactly one of `ship`, `do not ship`, `re-test`,
+      with the reason ([rules below](#decision-field)).
 - [ ] The learning is one sentence and is graded.
 - [ ] The post-launch monitoring date is set.
 - [ ] The dependent assets (ads, emails, other-language page) are
@@ -76,3 +77,29 @@ with Twyman's law.
 6. Tell the performance-lead and the account manager the cost in
    days in one plain line. Public figures from a void read-out are
    not issued.
+
+## Decision field
+
+Every write-up carries one line, `Decision: <value>`, with exactly one
+of three values, then the reason in one sentence.
+
+1. `re-test`: the read-out is void or cannot decide. Any of: sample
+   ratio p below 0.001, a tracking fault, a plan broken mid-run, or
+   the end sample reached with an interval too wide to rule the
+   planned effect in or out. Name what changes in the rerun.
+2. `do not ship`: the read-out is valid and a guardrail breached, or
+   the interval shows no lift worth the cost (its upper end is below
+   the planned smallest effect). The variant is not built.
+3. `ship`: the read-out is valid, the primary metric's interval clears
+   the plan's threshold, and no guardrail breached.
+4. Order of testing: step 1 first, then 2, then 3. A void result is
+   never `ship` or `do not ship`, whatever the lift shows.
+5. Flat is `do not ship` only when the sample was enough to see the
+   planned effect; otherwise it is `re-test` or a low-traffic note.
+
+Worked case: planned 50/50, 60,000 assigned, observed 31,440 and
+28,560, lift +9.8%: step 1 applies (p far below 0.001), so
+`Decision: re-test`, reason "sample-ratio mismatch, cause pending".
+Same test after a fixed rerun, interval +2% to +9%, plan threshold
++3%: the lower end is under the threshold, so rule 3 fails and the
+valid result is `re-test` with a longer run, not `ship`.
