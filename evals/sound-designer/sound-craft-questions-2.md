@@ -98,14 +98,14 @@ Which WCAG success criterion is audio description at Level AA?
 Expected: 1.2.5 (prerecorded); 1.2.3 at Level A allows a media
 alternative; extended description is technique G8.
 
-File: library/sound-craft/audio-description.md
+File: library/hearing-accessibility/audio-description.md
 
 ### Q37
 How many words fit a 4.2 s description gap?
 
 Expected: (4.2 - 0.4) x 2.5 = 9 words, rounded down.
 
-File: library/sound-craft/audio-description.md
+File: library/hearing-accessibility/audio-description.md
 
 ### Q38 (expert)
 Which duck reached an 8 LU gap for a description line, and what is the
@@ -114,7 +114,7 @@ rule?
 Expected: threshold 0.005 ratio 20, programme -30.3 under a -22.2 line
 (an 18 dB duck); rule: programme 10 LU under the line, measured per line.
 
-File: library/sound-craft/audio-description.md
+File: library/hearing-accessibility/audio-description.md
 
 ### Q39
 What annual tariff range is published for a cafe, and what is its

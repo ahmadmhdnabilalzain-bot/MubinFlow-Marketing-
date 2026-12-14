@@ -39,8 +39,8 @@ a hand-in with a gate. Examples use invented UAE businesses.
   loudness fields, iXML, and which edits drop them.
 - [Podcast and audiobook chain](podcast-and-audiobook-chain.md):
   mono against dual-mono, per-speaker levels, the encode check.
-- [Audio description](audio-description.md): gaps, words that
-  fit, the programme duck measured per line.
+- [Audio description](../hearing-accessibility/audio-description.md):
+  gaps, words that fit, the programme duck measured per line.
 
 ## Sources, tools and rights
 

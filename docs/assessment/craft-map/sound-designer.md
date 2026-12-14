@@ -55,7 +55,7 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
   Filled in unit H7:
   skills/sound-designer/library/hearing-accessibility/audio-description.md
   (gap fit script run; no real voice or player).
-  Also: sound-designer/library/sound-craft/audio-description.md (unit H2).
+  Unit H2's second page was merged into it (unit M19); one page remains.
 **Signal**
 
 - T06 Gain staging, headroom, true peak: HELD.
