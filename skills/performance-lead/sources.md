@@ -1196,3 +1196,190 @@ Every volatile fact in this pack carries a tag from this list.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Smart Bidding strategies; label change June 2026
+
+## S18200
+- title: About daily budgets
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/190490051321426
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: day spend up to 75% over budget, 175% cap; ad set budget sharing
+  up to 20% more (210%); weekly cap 7 times daily budget, week Sunday to
+  Saturday; mid-week change prorated with 25% flexibility
+
+## S18201
+- title: About the learning phase for ad sets in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/112167992830700
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: exit after about 50 results in the week after the last significant
+  edit; Shops ads need 17 website and 5 Meta purchases; Learning limited
+  status; budget changes can re-enter learning
+
+## S18202
+- title: About Smart Bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7065882
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: evaluate over periods with at least 30 conversions, a month or
+  longer; 50 conversions for Target ROAS
+
+## S18203
+- title: About bid strategy statuses
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6263057
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Learning never lasts more than 7 days; triggers are new strategy,
+  composition change, goal change; budget, target, creative and targeting
+  changes do not trigger it
+
+## S18204
+- title: About Conversion Lift
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/221353413010930
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: guide: a campaign in the past year with 5,000 USD spend and 500
+  conversions (1-day click, 7-day click or 1-day view), prorated beyond 90
+  days; self-serve needs CAPI with EMQ above 5 or a low-funnel source; test
+  and control groups; intent-to-treat
+
+## S18205
+- title: CausalImpact: an R package for causal inference using Bayesian
+  structural time-series models
+- publisher: Google (open-source package documentation)
+- url: https://google.github.io/CausalImpact/CausalImpact.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: controls must not be affected by the intervention; covariate
+  relation assumed stable from pre-period; 95% posterior interval; response
+  may hold NA, covariates may not
+
+## S18206
+- title: Autocorrelation plot, NIST/SEMATECH e-Handbook of Statistical Methods
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/eda/section3/autocopl.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: autocorrelated data is not random; the independence assumption
+  fails when autocorrelations are not near zero; AR models
+
+## S18207
+- title: An introduction to Meridian GeoX
+- publisher: Google Developers (Meridian)
+- url: https://developers.google.com/meridian/geox/intro-to-geox
+- published: 2026-09-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: GeoX designs and analyses geo experiments to calibrate an MMM;
+  design stage returns budget and minimum detectable effect; FAQ headings
+  read, answers collapsed [unverified]
+
+## S18208
+- title: About overdelivery and your average daily budget
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1704443
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a day may spend up to twice the average daily budget; the month no
+  more than 30.4 times; billed cost against served cost report
+
+## S18209
+- title: AI Max for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/15910366
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AI Max available only for Search campaigns, not Display, Video or
+  Shopping; search term matching, text customisation, final URL expansion; the
+  page read carries no beta label
+
+## S18210
+- title: About the Google Partners programme
+- publisher: Google Partners
+- url: https://partners.google.com/about
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three tiers (Member, Partner, Premier Partner); Partner
+  requirements are performance, spend and certifications; promotional offers
+  give new clients Google Ads credits; badge
+
+## S18211
+- title: About the incentive program for new advertisers
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/about-the-incentive-program-for-new-advertisers
+- published: 2026-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated June 2026; read with the TinyFish fetch tool; new
+  advertisers only; AE listed for advertisers without a TikTok Shop; ladder
+  coupon and discount coupon; not guaranteed, may change without notice;
+  redeemed once per advertiser
+
+## S18212
+- title: Terms and conditions of new advertiser campaign rebates
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/terms-of-use-website-conversions-campaign-rebate
+- published: 2025-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated October 2025; ad credits equal shortfall in target results
+  times base spend per result; base spend is the lower of actual cost and
+  minimum spend; editing the campaign cancels eligibility; credits within 2
+  weeks, one use, no cash value; TikTok may amend or cancel
+
+## S18213
+- title: Learning Phase
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/learning-phase
+- published: 2026-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated June 2026; volatility typically starts to decline after
+  about 25 results or 7 days; avoid pausing, retriggering edits and
+  unreasonable budgets or creative volumes
+
+## S18214
+- title: Meta Platforms second quarter 2026 earnings call transcript
+- publisher: Meta Investor Relations
+- url: https://s21.q4cdn.com/399680738/files/doc_financials/2026/q2/META-Q2-2026-Earnings-Call-Transcript.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Advantage+ end-to-end solutions run-rate over 75 billion USD;
+  Advantage+ sales campaigns with Advantage+ Audience, Placements and Budget;
+  read with pdftotext 2026-12-14
+
+## S18215
+- title: About A/B testing for Meta Ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1738164643098669
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: A/B test splits audience so nobody sees both versions; use the
+  same budget for both; informal on-off testing not recommended; choose a
+  hypothesis first; create in Ads Manager or Experiments
+
+## S18216
+- title: About invalid traffic
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/11182074
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: invalid traffic found before the end of the billing month is
+  removed from billing; credits for traffic found later; MRC accreditation
