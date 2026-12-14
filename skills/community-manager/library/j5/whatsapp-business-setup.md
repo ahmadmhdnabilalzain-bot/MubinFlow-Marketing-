@@ -24,10 +24,11 @@ Map: app from "Business app"; API from "Cloud API"; opt-in from
 ## Cloud API
 
 An API number serves several agents and a bot through a provider or
-own build [S8109]. Needs the owner: provider fees, message fees and
-a technical owner. Each user message or call starts a 24-hour window
-that each new message resets; inside it any service message is free of
-templates; outside it only approved templates go out [S8110]. Keep
+own build [S8109]. The managing-director agent settles provider
+fees, message fees and a technical owner. Each user message or call
+starts a 24-hour window that each new message resets; inside it a
+service message needs no template; outside it only approved
+templates go out [S8110]. Keep
 the template list short and each one reviewed as a release.
 
 ## Opt-in

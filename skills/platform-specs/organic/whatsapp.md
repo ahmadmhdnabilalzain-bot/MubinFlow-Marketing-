@@ -70,14 +70,17 @@ Status and Channels have no developer spec; see the end.
   Utility, authentication and service stay on Cloud API [S87].
 - Service messages (after 1,000 a month per number) and utility
   messages inside the window are charged from 1 October 2026 [S86].
-- This pack prints no per-message rate. Read Meta's pricing page and
-  the UAE rate card on the day you quote, and write down the date
-  read; a rate seen earlier is a snapshot, not a current price.
+- UAE rates read 2026-12-14, AED per delivered message: marketing
+  0.2115; utility, authentication and service 0.0576; the 1 January
+  2027 card is the same [S16901][S16902]. A rate seen earlier is a
+  snapshot: read the card and write the date on the day you quote.
+  The consumer pricing site still shows four categories, free service
+  and a 72-hour window; it lags the developer page [S16903].
   On 2026-12-14 the pricing page states it plainly: service messages
   are charged from 1 October 2026 after the first 1,000 a month per
   business phone number (no roll-over), a fifth category (Meta Business
   Agent) exists from 1 July 2026, and rate updates take effect on 1
-  January 2027 [S14462]. The 10 December disagreement is resolved.
+  January 2027 [S14462][S16900]. The 10 December disagreement is resolved.
 - Meta changes prices only on 1 January, 1 April, 1 July and
   1 October [S86]; re-read the card after each date.
 The cost model sits in the CRM and email pack's WhatsApp cost-model

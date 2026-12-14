@@ -71,7 +71,7 @@ Method, one table per business number, each line stated:
 4. Messages = conversations x messages per conversation.
 5. Chargeable = messages less 1,000 for that number (never below zero).
 6. Cost = chargeable x `s` (rate card read that day
-   [S19]; see the unresolved price point in
+   [S19]; AED 0.0576 on 14 Dec 2026, see
    [economics](whatsapp-economics-and-policy.md)).
 7. Total the numbers; the saving is current less redesigned.
 
@@ -93,9 +93,10 @@ business messages a conversation, redesigned 3.
 | Total new | | | | | 55,000 s |
 
 Saving 38,000 s a month. Assumption: the ad-origin conversations do
-not use up Number A's 1,000. If the price point turns out to be "service
-messages are not charged", the whole table is 0 and the design still
-saves the customer time; re-check on the first of the next quarter.
+not use up Number A's 1,000. At AED 0.0576 the saving is 38,000 x
+0.0576 = AED 2,188.80 a month; the table was 0 only under the old
+free-service rule, which ended on 1 October 2026 [S16900][S16901].
+Re-check on the first of the next quarter.
 
 Redesigned flow, three messages: (1) one bilingual first message that
 answers or names a person and a time, Arabic and English in two

@@ -1,14 +1,15 @@
 # Framework: WhatsApp cost model
 
-Verified: 2026-12-13 (rules; no rate is printed). Meta changes
+Verified: 2026-12-14 (rules; UAE rates read that day are in section 2).
 prices only on 1 January, 1 April, 1 July and 1 October, with at least
 one month's notice for a rate change [S10][S4010]. Re-read the rate
 card on each of those dates.
 
-Owner rule: no messaging rate is printed in this pack. Read the rate
-card on the day, write the rate and the date on the build sheet, and
-quote nothing from memory. The rules, categories and the pricing model
-below hold between card changes; rates do not.
+The sums below keep the rates as symbols (`m`, `u`, `s`) so they hold
+between card changes; section 2 gives the UAE values read on 14 Dec
+2026 and the sheet must carry the date read beside them. The rules,
+categories and the pricing model hold between card changes; rates do
+not.
 
 Use it to price a campaign or a month before the client agrees a
 budget, and to check an invoice. Do not use it for provider fees (the
@@ -32,8 +33,7 @@ own quote and are added as a separate line.
 
 ## 2. Where the rates come from
 
-No rate is quoted from this file. On the day you price, open the
-provider's current rate card, the UAE row, in AED [S10], and:
+Open the provider's current rate card, the UAE row, in AED [S10], and:
 
 - read the marketing rate `m`, the utility rate `u`, the
   authentication rate and the service rate `s`;
@@ -42,24 +42,32 @@ provider's current rate card, the UAE row, in AED [S10], and:
 - if the card cannot be opened, say so and give the sum in symbols
   only. Never fill a gap from memory.
 
-Every sum below uses `m`, `u` and `s`, so it shows its structure and
-no figure. Ratio: marketing costs several times utility; read both
-rates before saying how many [S79][judgment].
+UAE row read on 14 Dec 2026 (card effective 1 October 2026, repeated
+on the 1 January 2027 card), AED per delivered message [S16901][S16902]:
+`m` 0.2115, `u` 0.0576, authentication 0.0576, `s` 0.0576,
+authentication-international 0.1872. So marketing costs about 3.7 times
+`u` or `s`. The costing analyst's rate card keeps the same line dated.
 
 Other lines on the card, in words:
 
 - The international authentication rate applies only to businesses
   based outside the UAE that send very large volumes to such markets;
   a UAE SME never meets it [S79][S81].
-- Service: the website and the developer pricing page have disagreed
-  on whether service messages are charged after the free tier
-  [S4010]; trust the developer page and the card, and check before
-  relying on either.
+- Service: the developer pricing page, dated 11 Dec 2026, and the AED
+  workbook agree that service messages are charged from the 1,001st a
+  month per number. The marketing site still shows the old four
+  categories, free service and 72 hours; it lags, so quote the
+  developer page [S16900][S16903].
 - Meta Business Agent has no per-message rate; it is charged by
-  tokens, input and output only [S10]. Read the token price that day.
+  tokens, input and output only: USD 2.00 per million, about 20,000 to
+  25,000 tokens a message [S16900].
 - Volume tiers (a lower rate above a monthly volume) exist only for
-  utility and authentication, and the UAE file shows no lower-rate
-  band, so assume no discount [S79].
+  utility and authentication. The UAE rows have them: utility keeps `u`
+  to 100,000 charged messages a month across the business portfolio,
+  then 0.0547, 0.0518, 0.049, 0.0461, 0.0432 at 100,001, 1,000,001,
+  4,500,001, 40,000,001 and 80,000,001. Authentication starts its tiers
+  at 300,001 [S16902]. A UAE SME stays on the list rate; price at it.
+  Messages inside free windows do not count towards tiers [S16900].
 
 ## 3. What changed on 1 October 2026
 
@@ -72,10 +80,10 @@ Other lines on the card, in words:
 - A Messaging account without a payment method gets service messages
   delivered inside the free tier only; after that they stop
   delivering [S10]. Check the payment method on every client account.
-- Meta updated 40 rates on that date, in some markets; the pricing page
-  does not list the UAE among them, and the
-  1 January 2027 card repeats the UAE rates above [S10][S80]. Quote the
-  card, not a remembered figure.
+- Meta updated rates on that date in some markets; the page does not
+  list the UAE among them, and the 1 January 2027 card repeats the UAE
+  rates in section 2 [S10][S80][S16902]. Quote the card, not a
+  remembered figure.
 
 ## 4. Free entry-point windows
 

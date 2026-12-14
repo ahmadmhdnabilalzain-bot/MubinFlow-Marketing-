@@ -1,6 +1,7 @@
 # WhatsApp economics and policy: what a reply costs and what is allowed
 
-Verified: 2026-12-10. Read on Meta's own pages (sources S18 to S23).
+Verified: 2026-12-14. Read on Meta's own pages (sources S18 to S23,
+S16900 to S16903).
 Prices change on the first day of a quarter, so re-read the rate card
 before a client sees a number.
 
@@ -15,9 +16,9 @@ Facebook direct messages: they have no per-message price.
 
 - Each business phone number gets 1,000 free service messages a month;
   the allowance does not roll over, and the 1,001st is charged. Since
-  1 October 2026. [S18] Unresolved (pricing page read 11 Dec 2026):
-  the site says service messages are not charged, yet the card lists
-  a rate; check before relying on either.
+  1 October 2026. [S16900] The earlier doubt is closed: the developer
+  page and the card agree, and the consumer site (free service, 72
+  hours) lags. [S16903]
 - A service message is a free-form reply sent inside the 24-hour window
   that opens when the customer writes. It is charged by the message the
   business sends, whether a person, a bot or a third-party AI wrote it.
@@ -27,9 +28,9 @@ Facebook direct messages: they have no per-message price.
   cost model (crm-email-specialist frameworks/whatsapp-cost-model.md);
   this file prices service replies only. Meta may change
   prices only on 1 January, 1 April, 1 July or 1 October. [S18]
-- Service rate for the UAE on Meta's rate calculator: write it as `s`
-  dirhams a message, rate read that day. [S19] Any figure printed
-  here would be a dated snapshot; read the rate card that day.
+- Service rate for the UAE, read 14 Dec 2026: `s` = AED 0.0576 a
+  delivered message, unchanged on the 1 January 2027 card. [S16901]
+  [S16902] Keep `s` as a symbol in a quote and write the date read.
 
 ## Re-read 2026-12-14 (developer pricing page)
 
@@ -37,6 +38,7 @@ Facebook direct messages: they have no per-message price.
   number, no roll-over, reset at midnight in the Messaging account's
   time zone, charged from the 1,001st since 1 October 2026. The
   earlier "unresolved" note is closed: charging resumed. [S18]
+  Re-read again 14 Dec 2026: same. [S16900]
 - New trap: a Messaging account with no payment method still gets its
   service messages delivered inside the free tier and not after it. Add
   a payment method before the free tier runs out. [S18]

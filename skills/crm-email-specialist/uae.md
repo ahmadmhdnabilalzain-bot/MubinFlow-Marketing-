@@ -100,9 +100,10 @@ for this craft.
 ## WhatsApp specifics
 
 - The UAE is a named market on Meta's rate card and AED is a billing
-  currency [S10]; read the rate card that day, every quarter, and
-  quote no remembered rate [S79]; marketing costs several times
-  utility, so read both. The full model and the rule are in the
+  currency [S10]; read the rate card that day, every quarter. On 14 Dec 2026
+  the UAE row was AED 0.2115 marketing and 0.0576 utility, service and
+  authentication, unchanged on 1 Jan 2027 [S16901][S16902]; the full
+  model and the rule are in the
   [cost model](frameworks/whatsapp-cost-model.md).
 - Click-to-WhatsApp ads are common; a first reply opens a free entry
   window of up to seven days (not for Meta Business Agent messages)
@@ -110,11 +111,10 @@ for this craft.
 - Service replies were free for two years and are charged again from
   1 October 2026, after 1,000 a month per number [S10][S4010]; tell
   clients who budgeted on the old rule. The developer pricing page read
-  on 13 Dec 2026 states both the charge after 1,000 and a free entry
-  window of up to seven days [S4010]. An earlier read of the consumer
-  site (11 Dec 2026) gave different wording (service not charged, 72
-  hours); where pages differ, the developer page and the card file
-  govern, and the quote says which page and which date.
+  on 14 Dec 2026 states the charge after 1,000 and a free entry window
+  of up to seven days [S16900]. The consumer site says service is free
+  and the window is 72 hours; it lags, so the developer page and the
+  card govern, and the quote says which page and which date [S16903].
 
 ## Etiquette
 
