@@ -62,6 +62,18 @@ One block per asset with a risk: what may fail the first time, the
 trigger, the fall-back (another model, a changed shot, a composite, a cheaper
 test) and the cost of it.
 
+## Alternatives rejected
+One block per asset, named with the asset id. Fields, in order:
+- Chosen: the model or route and the one fact that chose it.
+- Rejected 1: the nearest model or route not taken; Why: a fact (a
+  price, a limit, a licence line, a test score, a shutdown date); Tried:
+  yes (score) or no.
+- Rejected 2: the same.
+- Reopen when: what would change the choice (a price, a date, a test).
+Where only one route exists (a client-named model), write "Not
+applicable:" and say so. Method: [alternatives in the
+plan](../library/m9/alternatives-in-the-plan.md).
+
 ## Total
 - Total: USD micros, the sum of the estimates; at or under the reserve.
 - Over the reserve: the assets to drop or lower, with their costs, for the
