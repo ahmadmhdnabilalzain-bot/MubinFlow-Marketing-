@@ -307,7 +307,7 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - published: 2025-06-24
 - retrieved: 2026-12-14
 - tier: P
-- supports: display minimum spend USD 1,500 in UAE, KSA or Egypt; brand ads
+- supports: display minimum spend USD 1,500 in the UAE; brand ads
   only by the brand or its representative; who may run ads
 
 ## S14202

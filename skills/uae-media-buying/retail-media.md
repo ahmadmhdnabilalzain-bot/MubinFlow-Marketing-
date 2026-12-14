@@ -38,8 +38,8 @@ delivery apps. For product feeds and store practice see
   placements, high intent), Brand Ads (logo, headline, several
   products; banner and video) and Display Ads (static banners on
   high-visibility spots) [S14200].
-- Display needs a minimum spend of USD 1,500 in the UAE, KSA or
-  Egypt, and the page calls it branding rather than performance
+- Display needs a minimum spend of USD 1,500 in the UAE,
+  and the page calls it branding rather than performance
   [S14201]. Quote that in AED at the client's own rate and confirm it
   again: the page is dated 24 June 2025 and may have moved.
 - Brand Ads may be run only by the brand or its authorised

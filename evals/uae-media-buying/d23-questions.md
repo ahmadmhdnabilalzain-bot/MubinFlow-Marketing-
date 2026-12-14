@@ -23,7 +23,7 @@ File: retail-media.md
 ### Q3
 What is the display minimum spend on noon?
 
-Expected: USD 1,500 in the UAE, KSA or Egypt, read from a June 2025 page;
+Expected: USD 1,500 in the UAE, read from a June 2025 page;
   confirm again.
 
 File: retail-media.md
