@@ -1,0 +1,24 @@
+{
+  "name": "marketing-hero-b",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "prebuild": "node scripts/gen-pages.mjs",
+    "dev": "node scripts/gen-pages.mjs && vite",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4291",
+    "lines": "node scripts/check-lines.mjs"
+  },
+  "dependencies": {
+    "lenis": "^1.3.4",
+    "postprocessing": "^6.39.6",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-sans": "^5.2.5",
+    "@fontsource/ibm-plex-sans-arabic": "^5.2.5",
+    "playwright-core": "^1.52.0",
+    "vite": "^6.3.5"
+  }
+}
