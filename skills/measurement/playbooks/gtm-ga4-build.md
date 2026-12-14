@@ -69,7 +69,11 @@ services, B2B firm. Event names: [taxonomy](../event-taxonomy.md).
 13. **Watch seven days.** Compare event counts with the order, booking
     or call system; tolerance in the [data-quality checklist](
     ../data-quality-checklist.md). Done when the gap is inside it or
-    explained in writing.
+    explained in writing. If CRM sales are imported: read the upload
+    job ([errors and job status](../google-ads-upload-errors.md),
+    "Job status"; GA4 [after an upload](../ga4-import-and-dedup.md),
+    "After an upload") and wrong or refunded sales go through
+    [adjustments](../google-ads-adjustments.md), "When an import was wrong".
 14. **Hand in** the pack in "Hand-in" below.
 
 ## Hand-in

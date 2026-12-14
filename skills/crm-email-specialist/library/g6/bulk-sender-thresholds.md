@@ -21,7 +21,9 @@ bind at 5,000 a day, but good practice applies to every volume.
   one From domain [S16203]; Yahoo "bulk senders", no number on the
   page [S16202].
 - **SPF and DKIM**: Gmail, Yahoo and Outlook all ask both of bulk
-  senders; Yahoo and Gmail ask at least one of every sender.
+  senders; Yahoo and Gmail ask at least one of every sender. SPF is
+  checked, and aligned, on the Return-Path domain (client-onboarding
+  `setup-domain-email.md` section 3, S40303).
 - **DMARC**: published, p=none or stricter, and passing, at all three
   [S16200][S16202][S16203]. Yahoo accepts relaxed alignment.
 - **Alignment**: the From domain aligns to the SPF or the DKIM

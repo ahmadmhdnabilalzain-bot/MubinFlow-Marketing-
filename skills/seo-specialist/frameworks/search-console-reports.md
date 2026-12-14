@@ -30,14 +30,16 @@ fixed set of terms.
 
 ## AI features in Search Console
 
-Earlier reading (2026-12-06): AI Overview and AI Mode clicks and
-impressions were counted inside the standard Performance data with no
-separate filter [S93]. Reading on 2026-12-14: Google now has a
+Google has a
 Generative AI performance report, rolled out to all properties on 31
 August 2026. It shows clicks, impressions and CTR for AI Overviews
 and AI Mode by page, device and country; it is empty if the property
 is excluded from the features or has too few impressions; it leaves
-out Search Labs experiments and the Gemini app [S14061]. Report these
+out Search Labs experiments and the Gemini app [S14061]. The start
+dates of each AI-feature report and filter are in
+[Search Console API](../../google-data/search-console-api.md) (the
+`scope=generativeAi` data starts 18 May 2026; the report reached all
+properties on 31 August 2026). Report these
 figures as "in Google's AI features" and keep them apart from classic
 Performance; do not call them total AI traffic (see
 [zero-click and AI answers](zero-click-ai.md)).

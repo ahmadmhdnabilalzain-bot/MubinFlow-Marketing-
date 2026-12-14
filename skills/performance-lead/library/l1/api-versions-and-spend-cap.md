@@ -4,6 +4,12 @@ Verified: 2026-12-14. Read when a plan, report build or data pipeline
 names an API version, when a client's tooling stops returning data, or
 when a Meta account stops spending with budget left.
 
+Shared facts (the limit's overspend rule, both Meta version tables
+with their own expiry dates) are kept in the platform-specs pack: [Meta
+delivery limits](../../../platform-specs/ads/meta-delivery-limits.md).
+Open it before you state either to a client; the lines below are the
+lead's working summary.
+
 ## Google Ads API (read 2026-12-14) [S39007]
 
 Latest: v26 (released 14 October 2026); minor release v26.3 on 9
@@ -41,7 +47,10 @@ placement from new ad sets [S39008].
 
 Where the Graph API table and the Marketing API table disagree (v25.0
 expires 29 July 2028 in the Graph table, 23 February 2027 in the
-Marketing table), the Marketing table governs a Marketing API call,
+Marketing table; v24.0 18 February 2028 and 10 November 2026), state
+both and the full table in [Meta delivery limits](
+../../../platform-specs/ads/meta-delivery-limits.md); the Marketing
+table governs a Marketing API call,
 since both pages were read on the same day and the ads page is the one
 for ad endpoints [S39008].
 
@@ -71,7 +80,12 @@ Rules:
    optimisation plan.
 4. A zero-spend alert with budget left: read `spend_cap` and
    `amount_spent` first, before touching bids or creative.
-5. Never set the cap lower than the remaining plan; a cap is a
+5. How far spend can run past the limit before the pause is not
+   published: say so, quote no figure, and set the limit below the
+   client's true ceiling ([Meta delivery limits](
+   ../../../platform-specs/ads/meta-delivery-limits.md), "Spending
+   limits", S39408) [unverified].
+6. Never set the cap lower than the remaining plan; a cap is a
    safety ceiling, not a pacing tool ([risk controls](
    ../../frameworks/risk-controls.md)).
 

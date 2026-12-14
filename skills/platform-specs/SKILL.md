@@ -72,13 +72,16 @@ them; test in the live tool.
 Organic formats
 - [Instagram](organic/instagram.md): read when sizing or writing a
   feed post, carousel, Reel, Story or profile on Instagram, or adding
-  a caption poll or comment prompt.
+  a caption poll or comment prompt. Also: can a Story take a caption by
+  API (yes, since 20 October 2026), and what frame rate a Reel file may
+  have (23 to 60 FPS).
 - [Facebook](organic/facebook.md): read when sizing or writing a
   Facebook feed post, Reel, Story, cover or event.
 - [TikTok](organic/tiktok.md): read when preparing TikTok video,
   photo mode or profile assets.
 - [LinkedIn](organic/linkedin.md): read when preparing a LinkedIn
-  post, document, video, article or company page.
+  post, document, video, article or company page, or when asked who
+  can post, boost or see analytics (Page admin and paid media roles).
 - [Hashtags and handles](organic/hashtags-and-handles.md): read when a
   hashtag, handle or caption carries Arabic or must work as search text.
 - [X](organic/x.md): read when preparing an X post, media or profile,
@@ -112,14 +115,17 @@ Paid formats
   choosing 1080 x 1920 or 1440 x 2560, safe zones or copy lengths for
   Stories, Reels and Feed ads.
 - [Meta insights breakdowns](ads/meta-insights-breakdowns.md): read
-  when pulling Meta reports by API: breakdown mixes, async jobs, headers.
+  when pulling Meta reports by API: breakdown mixes, async jobs and
+  their daily quota, attribution windows returned, headers.
 - [Meta delivery limits](ads/meta-delivery-limits.md): read when a Meta
-  budget, spending limit or Marketing API rate limit is in question.
+  budget, spending limit (and what runs past it), Marketing API rate
+  limit, or the API version expiry dates is in question.
 - [Google bidding edges](ads/google-bidding-edges.md): read when pinning
   RSA text, setting target ROAS or CPA, or planning an experiment.
 - [LinkedIn and TikTok forms](ads/linkedin-tiktok-forms-audiences.md): read
-  when sizing a lead form or audience, tagging URLs, raising a TikTok
-  budget or boosting with Spark Ads.
+  when sizing a lead form or audience (LinkedIn Lead Gen Form fields,
+  matched-audience minimums, TikTok instant form and custom audience
+  limits), tagging URLs, raising a TikTok budget or using Spark Ads.
 - [LinkedIn ads](ads/linkedin-ads.md): read when building LinkedIn
   sponsored content, message or text ads.
 - [TikTok and Snapchat ads](ads/tiktok-snap-ads.md): read when
@@ -139,7 +145,8 @@ Paid formats
 - [AI answer-surface ads](ads/ai-search-ads.md): read when planning
   ChatGPT ads or Google ads in AI Overviews and AI Mode.
 - [Meta Advantage+ creative](ads/meta-advantage-creative.md): read
-  when a client asks what Meta may change in a finished ad.
+  when a client asks what Meta may change in a finished ad, or how to
+  switch a creative enhancement on or off by API.
 - [TV, cinema and Anghami masters](ads/broadcast-cinema-and-anghami.md):
   read when mastering a spot for a Gulf channel, cinema or Anghami.
 - [DOOH](ads/dooh.md): read when sizing or exporting a digital
@@ -151,7 +158,7 @@ Delivery ceilings
   more destinations, or when generating an image or clip.
 - [Encoding settings](encoding-settings.md): read when setting bit
   rate, keyframe interval or frame rate for an export, including a
-  piece drawn in code.
+  piece drawn in code, or fixing a variable or odd frame rate (2c).
 - [Organic ceilings](organic/ceilings-organic.md): read when you need
   what an organic placement delivers.
 - [Paid ceilings](ads/ceilings-ads.md): read when you need what a

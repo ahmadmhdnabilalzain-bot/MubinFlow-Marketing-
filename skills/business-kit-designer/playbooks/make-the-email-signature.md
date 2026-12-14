@@ -16,6 +16,13 @@ client or its lawyer, the mail apps the client uses.
 
 ## Steps
 
+0. Client check: for every mail app the client names, read its row in
+   [email client feature data](../library/m7/email-client-feature-data.md)
+   for each feature the layout uses (table, img, dir, text-align,
+   max-width, background, colour scheme, SVG, base64) and write its
+   letter and test date on the sheet [S40000]. A client the file
+   does not name, or "no data", is tested, not assumed. Done when
+   every app has a row.
 1. Choose the layout: a table layout with inline CSS, 600 px maximum
    width, text for every contact line [judgment]. Never one image of the
    whole signature. Done when each contact is selectable text.

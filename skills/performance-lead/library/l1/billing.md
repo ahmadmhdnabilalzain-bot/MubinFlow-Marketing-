@@ -70,6 +70,19 @@ dispute a platform charge with the bank before writing to the
 platform; do not use a promo code on an account the client does not
 own.
 
+## Billed-cost report (Google Ads, monthly invoicing only)
+
+- The Campaigns page shows served cost; the invoice shows billed
+  cost, "after adjustments ... like overdelivery, invalid activity"
+  [S40105]. Adjustments appear on Billing summary and Transactions,
+  not on the Campaigns tab [S40105].
+- Steps: Billing, Transactions, Summary view, "Costs" row, "Campaign
+  activity" opens the billed cost report by day; per campaign use
+  Detailed transaction view [S40105].
+- Check each month: client finance pays the billed figure, so
+  reconcile reports to billed, not served, cost; note the credits.
+  Without monthly invoicing the report does not exist [S40105].
+
 ## Choosing
 
 - Single clinic, AED 4,000 a month. Fits: Client card, threshold billing, two

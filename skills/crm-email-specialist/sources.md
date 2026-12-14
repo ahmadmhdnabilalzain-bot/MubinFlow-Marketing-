@@ -2554,3 +2554,30 @@
 - tier: P
 - supports: Gmail BIMI needs VMC or CMC PEM; p quarantine or reject, pct=100;
   SVG Tiny PS, 96 pixels, 32 KB
+## S40300
+- title: RFC 2392 Content-ID and Message-ID Uniform Resource Locators
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc2392.txt
+- published: 1998-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: cid URL syntax, uniqueness, conversion to a Content-ID header
+  Verbatim: "content-id    = url-addr-spec" and "url-addr-spec = addr-spec"
+## S40301
+- title: RFC 5322 Internet Message Format
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc5322.txt
+- published: 2008-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: msg-id and addr-spec grammar behind a Content-ID value
+  Verbatim: "msg-id          =   [CFWS] "<" id-left "@" id-right ">" [CFWS]"
+## S40302
+- title: RFC 2045 MIME Part One
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc2045.txt
+- published: 1996-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: Content-ID header field is a msg-id
+  Verbatim: "id := "Content-ID" ":" msg-id"

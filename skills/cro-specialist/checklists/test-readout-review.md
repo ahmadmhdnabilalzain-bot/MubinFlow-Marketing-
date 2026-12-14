@@ -1,12 +1,20 @@
 # Checklist: review a test read-out
 
 Use when reviewing your own or another agent's result before a ship
-decision. Fail any item and the result is not accepted.
+decision. Fail any item and the result is not accepted. If the test
+changed a form, also open [form design evidence](
+../frameworks/form-design-evidence.md#design-system-form-rules-and-wcag-338)
+(design-system form rules) and the [forms playbook](
+../playbooks/forms-and-lead-flows.md) before reading the result.
 
 ## Validity
 
 - [ ] The plan was written before launch and the test followed it:
       same metric, split, end rule.
+- [ ] Tool default known: GrowthBook "We only show this warning if
+      the p-value is less than 0.001 (customizable in your Organization
+      Settings)" [S39900]. The tool shows no banner from 0.001 to 0.01;
+      this pack still flags that band.
 - [ ] Sample-ratio check done with a chi-square test; p is 0.01 or
       above, or flagged and rechecked (0.001 to 0.01, provisional);
       never read below 0.001.
@@ -32,8 +40,9 @@ decision. Fail any item and the result is not accepted.
 
 ## Decision
 
-- [ ] `Decision:` is exactly one of `ship`, `do not ship`, `re-test`,
-      with the reason ([rules below](#decision-field)).
+- [ ] `Decision:` is exactly one of `adopt`, `repeat`, `drop`, `park`
+      (the schema's values), with the reason ([rules below](
+      #decision-field)).
 - [ ] The learning is one sentence and is graded.
 - [ ] The post-launch monitoring date is set.
 - [ ] The dependent assets (ads, emails, other-language page) are
@@ -80,26 +89,56 @@ with Twyman's law.
 
 ## Decision field
 
-Every write-up carries one line, `Decision: <value>`, with exactly one
-of three values, then the reason in one sentence.
+The schema is the `learning-log` artifact (`decision` and `result`
+fields) [S39901]. Write its value exactly, never a paraphrase.
 
-1. `re-test`: the read-out is void or cannot decide. Any of: sample
+| Field | Exact values |
+|---|---|
+| `decision` | `adopt`, `repeat`, `drop`, `park` |
+| `result` | `winner`, `no-difference`, `inconclusive` |
+
+Every write-up carries one line, `Decision: <value>`, with exactly one
+of the four `decision` values, then the reason in one sentence. The
+older words map one to one: ship is `adopt`, re-test is `repeat`,
+do not ship is `drop`. Never write the old words or "roll out",
+"iterate", "kill" or "hold" in the field.
+
+When the task, a client form or the hand-in file names its own
+decision field and allowed values, copy those values exactly instead
+of this table, choosing by the meaning of the checks below (keep the
+control, ship the variant, rerun, set aside). Never write a value
+the given list does not hold, and never "other".
+
+Numbered checks, in this order:
+
+1. `repeat`: the read-out is void or cannot decide. Any of: sample
    ratio p below 0.001, a tracking fault, a plan broken mid-run, or
    the end sample reached with an interval too wide to rule the
-   planned effect in or out. Name what changes in the rerun.
-2. `do not ship`: the read-out is valid and a guardrail breached, or
-   the interval shows no lift worth the cost (its upper end is below
-   the planned smallest effect). The variant is not built.
-3. `ship`: the read-out is valid, the primary metric's interval clears
-   the plan's threshold, and no guardrail breached.
-4. Order of testing: step 1 first, then 2, then 3. A void result is
-   never `ship` or `do not ship`, whatever the lift shows.
-5. Flat is `do not ship` only when the sample was enough to see the
-   planned effect; otherwise it is `re-test` or a low-traffic note.
+   planned effect in or out. `result` is `inconclusive`. Name what
+   changes in the rerun.
+2. `drop`: the read-out is valid and a guardrail breached, or the
+   interval shows no lift worth the cost (its upper end is below the
+   planned smallest effect). `result` is `no-difference`. The variant
+   is not built.
+3. `adopt`: the read-out is valid, the primary metric's interval
+   clears the plan's threshold, no guardrail breached, and `result`
+   is `winner` with the sample enough. The schema refuses `adopt`
+   for any other result.
+4. `park`: the idea is valid but set aside for a named reason that is
+   not statistics (a freeze, a season, build capacity); give the
+   re-check date. It is never used to hide a void read-out.
+5. Order of testing: step 1 first, then 2, 3, 4. A void result is
+   never `adopt` or `drop`, whatever the lift shows.
+6. Flat is `drop` only when the sample was enough to see the planned
+   effect; otherwise it is `repeat` or a low-traffic note.
+7. Before sending, read the line back against the table: the word
+   after `Decision:` is one of the four, spelled as shown.
 
 Worked case: planned 50/50, 60,000 assigned, observed 31,440 and
-28,560, lift +9.8%: step 1 applies (p far below 0.001), so
-`Decision: re-test`, reason "sample-ratio mismatch, cause pending".
-Same test after a fixed rerun, interval +2% to +9%, plan threshold
-+3%: the lower end is under the threshold, so rule 3 fails and the
-valid result is `re-test` with a longer run, not `ship`.
+28,560, lift +9.8%: check 1 applies (p far below 0.001), so
+`Decision: repeat`, reason "sample-ratio mismatch, cause pending",
+`result` `inconclusive`. Wrong: `Decision: re-test` or "run it
+again". Same test after a fixed rerun, interval +2% to +9%, plan
+threshold +3%: the lower end is under the threshold, so check 3
+fails and the valid result is `Decision: repeat` with a longer run,
+not `adopt`.

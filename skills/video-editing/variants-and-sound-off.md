@@ -87,8 +87,10 @@ A variant changes only the opening so a test can say which opening works.
   per file, recorded in the version log (media-management.md).
 - **Delivery**: each variant exported to the same delivery sheet line as the
   control, with its own file, the same encode, loudness within 0.5 LU of
-  the control, and one row in a variant table: variant id, what changed,
-  timecodes of the change, the line of text or the shot id. Hand over the
+  the control (A/B level matching, not QC; QC is in
+  loudness-standards.md), and one row in a variant table: variant id,
+  what changed, timecodes of the change, the line of text or the shot
+  id. Hand over the
   control and the variants together with that table.
 - **Test**: how many viewers, what metric and how to read it are the
   measurement pack's; say which variant is the control and that only one

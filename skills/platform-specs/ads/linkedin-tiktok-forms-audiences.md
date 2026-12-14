@@ -27,11 +27,20 @@ specs stay in [linkedin-ads.md](linkedin-ads.md) and
 - Privacy policy URL required (http:// or https://); privacy text up
   to 2,000 characters; up to 5 disclosure checkboxes of 500 characters,
   which do not count toward the 12.
+- Confirmation (re-read 2026-12-14 [S39412]): thank-you message up to
+  300 characters; landing page URL up to 2,000 characters, starting
+  http:// or https://; a confirmation call to action is chosen from a
+  list and links to that URL; optional appointment booking through
+  Calendly or Chili Piper. Hidden fields: "Add up to 20 additional
+  fields to your form for tracking purposes"; members never see them.
+  LinkedIn does not send an asset to members: give an ungated link.
 - Work email can be validated to block free-mail domains (Hotmail,
   Yahoo, Gmail); quality may rise and submissions fall. Gender is never
   pre-filled. Field names can be remapped per form for CRM sync.
 
 ## Audience minimums
+
+Re-read 2026-12-14: LinkedIn [S39413][S39414], TikTok [S39415][S39416].
 
 LinkedIn [S30232][S30233]:
 - Minimum audience for an ad set: 300 member accounts; location is a
@@ -49,8 +58,11 @@ LinkedIn [S30232][S30233]:
 
 TikTok [S30244][S30245]:
 - A Custom Audience needs 1,000 matched users in total to be used in
-  an ad group. Up to 400 custom audiences per account (stated on the
-  lead generation audience page).
+  an ad group: "There is a requirement to have 1,000 total matched
+  users in a Custom Audience to use it in an ad group" [S39415]. Up to
+  400 custom audiences at one time per account, stated on the lead
+  generation audience page, which also says a lead generation audience
+  supports TikTok placement only [S39416].
 - "Available Audience" in campaign set-up shows a more realistic reach
   after opt-in status, age and location.
 
@@ -126,7 +138,7 @@ TikTok [S30247]:
   organic posts are rejected.
 - The authorisation period options (7, 30, 60, 365 days) are widely
   reported but were not on the official pages read today [unverified].
-- TikTok Instant Form (the TikTok lead form) carries a display name
+- TikTok Instant Form (re-read 2026-12-14 [S39417]): carries a display name
   under 60 characters, a company name under 50 for the privacy line,
   and custom components with headlines under 30 and descriptions under
   50 characters [S30246].

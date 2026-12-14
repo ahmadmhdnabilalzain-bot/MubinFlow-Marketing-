@@ -6,7 +6,10 @@ rest is method.)
 Trigger: low form completion, poor lead quality, slow response, or a
 phone-first business. Output: findings and a spec section in a
 `cro-audit` or `landing-page-spec`. Effort: 2 to 4 hours.
-Evidence and rules: [form design](../frameworks/form-design-evidence.md).
+Evidence and rules: [form design](../frameworks/form-design-evidence.md);
+design-system field rules (labels, markers, autocomplete, country
+code) [S39902] are in its section [design-system form rules](
+../frameworks/form-design-evidence.md#design-system-form-rules-and-wcag-338).
 
 Before building a form for an asset, decide whether the asset should
 be gated at all: [gated or open](../frameworks/gated-content-decisions.md).

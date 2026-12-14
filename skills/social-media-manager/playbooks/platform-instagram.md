@@ -153,7 +153,8 @@ Each value below was read again on the Help page named; the figures in
 
 - New or under 1,000 followers, or past 1,000: see
   [account stages](instagram-account-stages.md).
-- Stories and Highlights: [stories](stories.md).
+- Stories and Highlights: [stories](stories.md). Story caption by
+  API: [Instagram specs, Stories](../../platform-specs/organic/instagram.md).
 - Reels diagnosis: [scorecard](../frameworks/reels-scorecard.md).
 - Brand partners: [collaborations](brand-collaborations.md).
 - Growth shortcuts we refuse:

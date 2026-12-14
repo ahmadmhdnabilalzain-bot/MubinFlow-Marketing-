@@ -3410,3 +3410,268 @@
 - tier: P
 - supports: Every and One counting; applies to future conversions only; repeat
   rate
+
+## S39200
+- title: Manage offline conversions (Google Ads API, last updated 2026-12-02)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/docs/conversions/upload-offline
+- published: 2026-12-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: "Since June 15, 2026, new offline conversion and enhanced
+  conversions for leads implementations must use the Data Manager API";
+  "When several identifiers are present, Google Ads uses gclid, then wbraid,
+  then gbraid"; "It takes up to three hours for imported conversion
+  statistics to appear"; "Must be after the click time and include a
+  timezone offset: yyyy-mm-dd HH:mm:ss+|-HH:mm"; "Positive int32 (1 to
+  2^31 - 1)"; "One to five UserIdentifier objects per conversion"; error
+  rows CLICK_NOT_FOUND "Treat this error as a warning unless it occurs with
+  the majority of your conversions"; offline_conversion_upload_client_summary
+
+## S39201
+- title: Upload click conversions, legacy guide (Google Ads API)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/docs/conversions/legacy_oci_guide
+- published: 2026-12-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: TOO_RECENT_CONVERSION_ACTION "Wait at least 6 hours after the
+  action is created"; EXPIRED_EVENT "The imported click occurred before the
+  timeframe specified in the click_through_lookback_window_days field";
+  CLICK_CONVERSION_ALREADY_EXISTS; DUPLICATE_CLICK_CONVERSION_IN_REQUEST;
+  CONVERSION_PRECEDES_EVENT; VALUE_MUST_BE_UNSET; INVALID_CUSTOMER_FOR_CLICK
+
+## S39202
+- title: ConversionUploadError enum (Google Ads API reference)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/reference/rpc/latest/ConversionUploadErrorEnum.ConversionUploadError
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "Upload fewer than 2001 events in a single request" (TOO_MANY_
+  CONVERSIONS_IN_REQUEST); "Can't import events to a conversion action that
+  was just created. Try importing again in 6 hours"; TOO_RECENT_EVENT "The
+  click ... occurred less than 6 hours ago"; EVENT_NOT_FOUND "could not be
+  attributed to a click"; ORDER_ID_ALREADY_IN_USE; DUPLICATE_ORDER_ID
+
+## S39203
+- title: ConversionAdjustmentUploadError enum (Google Ads API reference)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/reference/rpc/latest/ConversionAdjustmentUploadErrorEnum.ConversionAdjustmentUploadError
+- published: 2026-11-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: CONVERSION_EXPIRED "Adjustment can't be made to a conversion that
+  occurred more than 54 days ago"; TOO_RECENT_CONVERSION "Try adjusting a
+  conversion that occurred at least 24 hours ago"; CONVERSION_ALREADY_
+  RETRACTED "This adjustment was not processed"; TOO_MANY_ADJUSTMENTS "has
+  already been adjusted the maximum number of times"; TOO_MANY_ADJUSTMENTS_IN_
+  REQUEST "fewer than 2001 adjustments"; RESTATEMENT_ALREADY_EXISTS;
+  MORE_RECENT_RESTATEMENT_FOUND; CONVERSION_NOT_FOUND
+
+## S39204
+- title: ConversionAdjustmentType enum (Google Ads API reference)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/reference/rpc/latest/ConversionAdjustmentTypeEnum.ConversionAdjustmentType
+- published: 2026-11-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: RETRACTION "Negates a conversion so that its total value and
+  count are both zero"; RESTATEMENT "Changes the value of a conversion";
+  ENHANCEMENT "Supplements an existing conversion with provided user
+  identifiers"
+
+## S39205
+- title: How to adjust your conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7686280
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "Retracting removes a conversion completely from your reports";
+  "Trying to adjust a retracted conversion won't work (no error message will
+  appear)"; "Website conversions cannot be added back to reports after
+  removal"; "there's no way to undo this specific action"; undo workaround
+  "re-upload the same conversion data with slightly different timestamps"
+  for the "every conversion" setting; "up to 7 days after they're first
+  recorded for autobidding readability"; "conversion adjustments can be made
+  within 54 days"; "upload conversion adjustments at least 24 hours after the
+  original conversion"; "the adjustment with the earlier adjustment time will
+  be processed first"; "new conversions and conversion adjustments can't be
+  uploaded in the same file"
+
+## S39206
+- title: About conversion adjustments
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7686447
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "Provide a new, unique Order ID (for example, by appending a
+  suffix such as -1 or -reupload) in addition to slightly adjusting the
+  conversion timestamp"; "Re-uploading with the same Order ID will be
+  rejected as a duplicate"; "conversion adjustments for Hotel Ads can be made
+  within 55 days"
+
+## S39207
+- title: Offline conversion imports FAQs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10029210
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "You can upload any conversion with GCLID so long as it's no
+  longer than 90 days"; "personally identifiable information for enhanced
+  conversions so long as it's no longer than 63 days"; "adjust conversions
+  ... up to 55 days from when the conversion was first recorded"; "if you
+  'retract' a conversion, it can no longer be adjusted"; "We retain the GCLID
+  for only 90 days"; "wait 6 hours if using scheduled upload"
+
+## S39208
+- title: Import conversions from ad clicks into Google Ads using files (legacy)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7014069
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "wait for 4-6 hours before uploading conversions"; "It can take
+  24-48 hours for data to fully process"; "upload an extra day's worth of
+  data with each import"; "Parameters:TimeZone=America/Chicago"; GMT offset
+  "+ or - and then the 4 digit time difference"; "removed 30-60 days after
+  your initial upload"; Diagnostics tab "No user-provided data matches"
+
+## S39209
+- title: Check request status and diagnostics (Data Manager API)
+- publisher: Google Data Manager API
+- url: https://developers.google.com/data-manager/api/devguides/diagnostics
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: "Wait for 30 minutes, then send a RetrieveRequestStatus
+  request"; "This may take up to 24 hours, although the Data Manager API may
+  finish processing some requests in as little as 30 minutes"; backoff
+  multiplier 1.3, maximum backoff 60 minutes, maximum total 1440 minutes;
+  request_status PROCESSING, SUCCESS, FAILED, PARTIAL_SUCCESS; "You can only
+  check status and retrieve diagnostics for requests that succeed and don't
+  have validate_only set to true"; PROCESSING_ERROR_REASON_DUPLICATE_
+  TRANSACTION_ID
+
+## S39210
+- title: Conversion adjustments (Data Manager API, last updated 2026-11-17)
+- publisher: Google Data Manager API
+- url: https://developers.google.com/data-manager/api/devguides/events/google-ads/conversion-adjustments
+- published: 2026-11-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: "You don't need to specify an adjustment type"; "Overwritten.
+  The new value replaces the recorded value"; "Supplemented if the original
+  event had no user data, otherwise ignored"; "doesn't support adjustments
+  for store sales conversions or call conversions"; "fails with an error such
+  as NO_IDENTIFIERS_PROVIDED"; "uploading supplemental offline data within
+  24 hours of the original event"
+
+## S39211
+- title: Upgrade from the Google Ads API (Data Manager API)
+- publisher: Google Data Manager API
+- url: https://developers.google.com/data-manager/api/devguides/events/google-ads/offline/upgrade
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: "Unlike the Google Ads API, the Data Manager API doesn't support
+  conversion retractions"; "You can restate the value of a conversion, but
+  the conversion count will remain the same"; "Uses a fast-fail model";
+  "the operating_account of the destination must be the Google Ads
+  conversion customer"
+
+## S39212
+- title: Limits and quotas (Data Manager API)
+- publisher: Google Data Manager API
+- url: https://developers.google.com/data-manager/api/limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "limits of 100,000 requests per day and 300 requests per
+  minute"; "2,000 Event resources in the events list"; "10 user identifiers
+  in the UserData for an Event"; "Pause requests until the daily quota
+  resets at midnight Pacific Time"
+
+## S39213
+- title: Send offline conversions and the Event reference (Data Manager API)
+- publisher: Google Data Manager API
+- url: https://developers.google.com/data-manager/api/reference/rest/v1/events/ingest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: eventTimestamp "Required. The time the event occurred" in RFC
+  3339 with "Offsets other than Z are also accepted"; transactionId
+  "Optional. The unique identifier for this event"; send-events guide "events
+  that only include leadId or matchId won't be attributed"; "uses the first
+  event received and treats subsequent events as conversion adjustments"
+
+## S39214
+- title: About Data Import (Google Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10071301
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "% imported: The number of rows successfully imported divided by
+  the number of rows in the import file"; "Match rate: ... For item & custom
+  event data import: The ratio of keys in the import file that can be found
+  in your property within the last 90 days"; cost data "only considers the
+  most recent two years"; "% imported and match rate are relevant to cost,
+  item, and custom event data import, but are not applicable to user data
+  import or event data import"; "120 uploads per property per day"
+
+## S39215
+- title: Import events (Google Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10325025
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "Unattributable offline or server-to-server events imported into
+  Google Analytics are reported as '(unassigned imported)'"; causes "No
+  associated session_id or session_start event" and "can't be matched to an
+  existing online user profile"; "up to 24 hours for Analytics to make that
+  data available"; "up to 4 hours before it's ready to recognize the data";
+  timestamp_micros "event must be within previous 2 calendar days, plus
+  today"
+
+## S39216
+- title: Get started with Explorations (Google Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7579450
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "An exploration can contain up to 10 visualizations"; "up to 200
+  individual explorations per user per property"; "up to 500 shared
+  explorations per property"; "up to 10 segments per exploration"; "up to 10
+  filters per tab"; "up to 20 dimensions and 20 metrics"; sampling above "10
+  million events"
+
+## S39217
+- title: About conversion windows (Google Ads Help)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3123169
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "You can set the conversion window anywhere from 1 to 90 days,
+  depending on the source of conversions"; "the default window is 30 days"
+  for click-through conversions
+
+## S39221
+- title: Import campaign data and its validation report (Google Analytics)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10071305
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: "You can find this data in Reports > Data import > Campaign
+  data import validation"; "Match rate: The percentage of imported rows
+  successfully joined with Analytics data"; "Imported campaign dates must be
+  newer than 2013 and not include dates in the future"; "The values you use
+  for utm_source, utm_medium, utm_campaign, and date in your imported file
+  must exactly match the values your users have logged"

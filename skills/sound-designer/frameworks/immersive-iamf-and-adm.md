@@ -90,7 +90,11 @@ without bit 0 no `true_peak` field is stored. [S35010]
   each. [S38701]
 - Objects `cartesian` is 0 (spherical azimuth, elevation, distance)
   by default; 1 means X, Y, Z. DirectSpeakers state it explicitly.
-  Do not read X, Y, Z as angles. [S38701]
+  Do not read X, Y, Z as angles. [S38701] Verbatim, BS.2076-3 Table
+  A1-19: "Shall be set to 0 to indicate that spherical coordinates are
+  used. Shall be set to 1 to indicate that Cartesian coordinates are
+  used." (1/0 flag, default 0). Current revision: BS.2076-3 (02/2025),
+  "In force" [S40206].
 - `chna` layout: chunk id `chna`, size, `numTracks`, `numUIDs`, then
   one 40-byte record per ID: track index (starts at 1), audioTrackUID
   (`ATU_` plus 8 hex), audioTrackFormatID (`AT_` plus 8 hex, `_` and

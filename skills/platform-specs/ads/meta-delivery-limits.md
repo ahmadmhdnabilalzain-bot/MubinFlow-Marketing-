@@ -67,6 +67,14 @@ Three different caps exist; do not mix them up.
      takes its place; the two are not compatible.
    - Changes save in about 15 minutes.
 
+Overshoot: Meta's help page says that "when spending reaches the limit,
+your ads pause, and the account stops spending" and says nothing on how
+far spend can run past the limit before the pause [S39408]. No figure
+for that is written on the help page or the Marketing API pages read on
+2026-12-14; treat "how much can run over" as [unverified]. Do not quote
+a percentage or amount from a blog. Set the limit below the client's
+true ceiling and read `amount_spent` against `spend_cap` daily.
+
 Rule: the strictest cap wins. A campaign that stops early with budget
 left has hit a campaign limit, an account limit or Meta's daily limit;
 check them in that order.
@@ -97,6 +105,30 @@ an error rate under 15% on the last 500 calls [S30211].
 - Ad creation depends on the daily spend limit (subcode 1487225).
 - Read the headers X-Ad-Account-Usage, X-Business-Use-Case and
   X-FB-Ads-Insights-Throttle; back off before 100% use [S30211].
+
+## API versions and their expiry dates (read 2026-12-14)
+
+Two tables exist and they differ. State both when a client or tool is
+on an old version [S39402][S39403][S39404].
+
+| Version | Graph API table: expires | Marketing API table: expires |
+|---------|--------------------------|------------------------------|
+| v27.0 | not in the table | not set (released 4 Nov 2026) |
+| v26.0 | not set (29 Jul 2026) | not set (29 Jul 2026) |
+| v25.0 | 29 Jul 2028 | 23 Feb 2027 |
+| v24.0 | 18 Feb 2028 | 10 Nov 2026 |
+| v23.0 | 8 Oct 2027 | 9 Jun 2026 (past) |
+
+- The Graph table read today lists v26.0 as its newest row, while the
+  versioning guide says "The latest Graph API version is v27.0"; the
+  Graph table is behind its own guide [S39404].
+- Graph rule: "A version will no longer be usable two years after the
+  date that the subsequent version is released." The Marketing API
+  table gives shorter dates (v25.0: 23 Feb 2027). For an ads call the
+  Marketing API table governs [S39403].
+- Today (14 Dec 2026) a tool on Marketing API v24.0 is past its
+  Marketing table expiry (10 Nov 2026). What an expired call returns is
+  not stated: test it [unverified].
 
 ## Reporting limits
 

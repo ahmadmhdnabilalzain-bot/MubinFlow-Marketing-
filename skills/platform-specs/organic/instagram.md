@@ -29,7 +29,8 @@ does the posting.
   supported (field added 24 March 2025) [S37210]. In the app, alt text
   is a feed-image setting; no Instagram page read today offers it on a
   Story, so put the meaning in the picture's visible text and the
-  caption of the feed post [judgment]. See the story caption rule below.
+  caption of the feed post [judgment]. See the Story caption rule in
+  "Stories" [S40400].
 - Paid partnership, creator codes and AI labels:
   [creator partnerships](creator-partnerships.md) and
   [AI labels](ai-content-labels.md). API fields: `is_paid_partnership`,
@@ -110,15 +111,21 @@ prompt (invites answers in the comments).
   without a sticker [S30001]. This is about the Story sticker only;
   caption polls on feed posts, carousels and Reels are covered
   above.
-- Caption on a Story: the publishing call takes no caption field for
-  a Story container; the Story request lists only media, `media_type`
-  and `user_tags` [S30001][S37210]. A feed `caption` of 2,200
-  characters, 30 hashtags and 20 @ tags does not apply to a Story.
-  Words on a Story are text laid on the
-  media by hand, so burn them into the 9:16 file inside the safe
-  zone. Reading Stories back returns one caption per Story even when
-  several exist [S30002]. How the app displays a Story caption is
-  not on a page readable today [unverified].
+- Caption on a Story: valid by API. Changelog 20 October 2026,
+  "Captions on stories published through the Content Publishing API":
+  "A caption set when creating a story container now appears on the
+  published story as a caption from your app user's account." Applies
+  to all versions [S40400]. Send `caption` on the Story container
+  (`media_type=STORIES`) [S39401] when a caption is wanted; the shown caption
+  comes from the app user's account. The `caption` parameter is "A
+  caption for the image, video, or carousel" [S39400]. Words that are
+  part of the design still go in the 9:16 file inside the safe zone.
+  Reading Stories back returns one caption per Story even when several
+  exist [S30002]. `alt_text` is for image posts only: "Reels and
+  stories are not supported" [S39400].
+- Reels and Story video frame rate by API: "Frame rate: 23-60 FPS."
+  [S39400]. For a file outside it, conform it before upload:
+  [encoding settings, section 2c](../encoding-settings.md).
 - Stories expire after 24 hours.
 
 ## Insights, links and Highlights

@@ -71,6 +71,11 @@ text: see [mixed lines](../frameworks/mixed-direction-lines.md).
    row has a figure.
 3. Check line length and breaks against the list above. Done when
    each two-line event is ticked.
+   Where the article "ال" stands before a quotation mark or bracket,
+   apply [punctuation rule 5a](../frameworks/punctuation-and-marks.md)
+   (kashida on the article, article outside the marks), and say
+   which rule you applied. Done when no article stands bare before a
+   mark.
 4. Check every mixed line: base direction, number class, final
    punctuation. Done when each is read in the rendered view.
 5. Check that the format carries its direction (rule per format).

@@ -85,6 +85,11 @@ notice and no-objection steps first: read
 [bank and insurer clients](
 ../../compliance/central-bank-outsourcing-and-op-risk.md)
 and tell the account manager; operations never contacts the regulator.
+Exact clauses are in [Central Bank exact clauses](
+../../compliance/central-bank-exact-clauses.md): section 2, the steps
+before a material change to a critical system (parallel run where one
+system replaces another); section 3, what the no-objection request for
+material outsourcing must contain.
 
 ## By type
 

@@ -218,6 +218,13 @@ claim, offer or figure that they do not hold is "not known", with who is
 asked. A figure from one task stays in that task. Date a ranking or a
 named version you use in a method answer, or leave it out.
 
+**Exact values.** Before you state an exact value (a number, limit, date,
+version, code, clause number, field or role name, file format detail),
+search your own pack and the shared packs you load for that value. Use
+the pack's value and name the file it came from. Where the pack has none,
+write "not in the pack" and mark the value unverified, or check it with a
+tool you have.
+
 **Check before you send.** Recompute each figure from its stated inputs.
 Test each recommendation against the rules your answer states and
 against your pack. Tag a figure or threshold that has no source

@@ -17,8 +17,8 @@ confirmed, the item the code sits on.
 1. Write the vCard as version 4.0 [S2]. Fields: `FN`, `ORG`, `TITLE`,
    `TEL`, `EMAIL`, `URL`, `ADR`, optional `PHOTO`. Done when the file
    opens in a reader and each field matches the sheet.
-2. Carry the Arabic name as a second `FN` with a `LANGUAGE` parameter,
-   tied to the first by one `ALTID` value, because `FN` may repeat and
+2. Carry the Arabic name as a second `FN`; both name lines take `ALTID`
+   and `LANGUAGE` (see "Bilingual names" below), because `FN` may repeat and
    those two parameters mark alternative representations [S2]. Phones
    may drop the second `FN`; also put the Arabic form in `NICKNAME`, and
    test on iOS and Android [judgment]. Done when both phones show a
@@ -65,6 +65,42 @@ confirmed, the item the code sits on.
    [S34402]; it became the `LABEL` parameter on `ADR` [S34401], and
    the street component kept the combined line. Done when each line
    maps to a registry row.
+
+## Bilingual names: ALTID and LANGUAGE on each line
+
+Rule [S40001]: the parameter pair goes on every line of the name in
+every language, the first line too, not only the second.
+1. Each language form is its own line of the same property: `FN`,
+   `N` and `TITLE`, `ORG` where shown in both. RFC 6350 5.4: "translations
+   of a property in multiple languages generates multiple property
+   instances having different LANGUAGE (Section 5.1) parameter that
+   are tagged with the same ALTID value."
+2. Both lines carry the same `ALTID` and their own `LANGUAGE`
+   (a tag of RFC 5646: `en`, `ar`). "Property instances without the
+   ALTID parameter MUST NOT be considered an alternative
+   representation of any other property instance."
+3. `N` has "Cardinality:  *1" and `FN` "Cardinality:  1*": a second `N`
+   is legal only with the same `ALTID`, because "Property instances
+   having the same ALTID parameter value count as 1 toward cardinality."
+   Without it the card has two `N` lines and is invalid.
+4. The value is an opaque string compared for equality, and ALTID values
+   are not unique across property names: `FN` and `N` may both use `1`.
+   A different job title in each language is not an alternative: give
+   it a new `ALTID`.
+Worked case (invented): Fulan Al-Example, in English and Arabic.
+
+    FN;ALTID=1;LANGUAGE=en:Fulan Al-Example
+    FN;ALTID=1;LANGUAGE=ar:فلان المثال
+    N;ALTID=1;LANGUAGE=en:Al-Example;Fulan;;;
+    N;ALTID=1;LANGUAGE=ar:المثال;فلان;;;
+    TITLE;ALTID=2;LANGUAGE=en:Director
+    TITLE;ALTID=2;LANGUAGE=ar:مدير
+
+Wrong, three ways: no `ALTID` on the Arabic `N` (two `N`, illegal); the
+English line untagged (RFC: "Second line should probably have
+ALTID=1"); `ALTID=1` and `ALTID=2` on the two `TITLE` lines (two
+different titles). Done when each language pair shares one ALTID and
+each line has its LANGUAGE.
 
 ## Sorting and the three name forms
 

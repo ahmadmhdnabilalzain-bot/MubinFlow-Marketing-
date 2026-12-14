@@ -8,17 +8,20 @@ Help page on importing conversions [S31413]. The routes changed in
 
 Read when a CRM sale, call or lead stage must reach Google Ads, a
 value must be corrected after the fact, an upload fails, or someone
-asks which API to use. GA4 and Meta uploads are in [offline events
-to GA4](offline-events-to-ga4.md); consent fields in [consent and
-privacy](consent-and-privacy.md).
+asks which API to use. For how old a click may be, error names and
+how often to check a job read [windows, errors and job status](
+google-ads-upload-errors.md); to retract or restate read [adjusting
+a recorded conversion](google-ads-adjustments.md). GA4 and Meta
+uploads are in [offline events to GA4](offline-events-to-ga4.md);
+consent fields in [consent and privacy](consent-and-privacy.md).
 
 ## Map
 
-- Lines 22-52: which route to build on, and the dates.
-- Lines 53-96: identifiers, precedence, hashing, time stamps.
-- Lines 97-137: adjusting, retracting and restating.
-- Lines 138-174: limits, delays, errors and a worked case.
-- Lines 175-212: dated history of ad API conversion changes.
+- Lines 26-56: which route to build on, and the dates.
+- Lines 57-100: identifiers, precedence, hashing, time stamps.
+- Lines 101-120: adjusting (moved; see the adjustments file).
+- Lines 121-159: limits, delays, errors and a worked case.
+- Lines 160-195: dated history of ad API conversion changes.
 
 ## Which route, and the dates
 
@@ -97,39 +100,18 @@ imported conversion in the conversion action's diagnostics.
 
 ## Adjusting, retracting and restating
 
-Ads API route (legacy) [S31408]:
-1. Adjustments work for `gclid` and `gbraid` conversions, not
-   `wbraid`, and not for conversion actions of type UNKNOWN.
-2. Identify the conversion by `order_id`. A `gclid` and conversion
-   time pair also works but the page calls it less durable.
-3. The adjustment has a type (retraction or restatement; the code
-   names it `ConversionAdjustmentType`), an adjustment time, and for
-   a restatement the adjusted value.
-4. Set `partial_failure` to true on every request.
-5. The page gives no time limit for adjusting. Do not state one; the
-   time window was not read from a primary page [unverified].
-
-Data Manager API route (new builds) [S31412]:
-1. Send an `IngestEvents` request with the same transaction id, the
-   same destination and conversion action, and the new fields. No
-   adjustment type is set: the API infers it.
-2. The request must still pass full validation, including at least
-   one identifier; otherwise it fails with `NO_IDENTIFIERS_PROVIDED`.
-3. `conversionValue` and `currency` are overwritten: the new value
-   replaces the old in reporting and bidding without adding to the
-   conversion count. During the 14-day multi-source trial, value
-   updates are disabled.
-4. `userData` is added only if the original event had none;
-   otherwise it is ignored, never merged. Upload supplemental user
-   data within 24 hours of the original event.
-5. All other fields (the `gclid` for example) are not updated.
-6. A transaction id that matches nothing is treated as a new
-   conversion, attributed from the identifiers sent.
-7. Store sales and call conversions cannot be adjusted.
-8. The pages read describe overwriting a value on this route; none
-   describes a retraction type or says that a zero value cancels a
-   sale [unverified]. Check the page before promising a client a
-   clean retraction.
+The full rules moved to [adjusting a recorded conversion](
+google-ads-adjustments.md): types, the 24-hour wait and 54-day age
+limit, the Data Manager route, error names, and the order of steps
+when an import was wrong. Three facts to hold here:
+- A retraction cannot be undone, and the Data Manager API has no
+  retraction type [S39205][S39211]. Both were [unverified] before
+  2026-12-14 and are now read on Google's pages.
+- Adjustments need an order id (transaction id); identify the
+  conversion by it, send `partial_failure` true [S39205].
+- Value restated on the Data Manager route overwrites the value and
+  leaves the count; user data is added only if the original had none
+  [S39210].
 
 Multi-source conversions (allowlist only for some types): events
 sent through the Data Manager API as an extra source to the Google
@@ -146,10 +128,11 @@ become biddable [S31410][S31412].
 - Upload an extra day of data each run, because conversions within a
   day of the click may not be recordable yet; Google does not count
   duplicates [S31413].
-- The conversion action's click-through window (1 to 90 days) bounds
-  how old a click may be; an older click returns `EXPIRED_EVENT`
-  "click occurred before this conversion's click-through window"
-  [S31407][S4005].
+- The conversion action's click-through window (1 to 90 days, default
+  30) bounds how old a click may be; an older click returns
+  `EXPIRED_EVENT` "click occurred before this conversion's
+  click-through window" [S31407][S39217]. A `gclid` is kept 90 days
+  and user data alone only 63 days [S39207].
 - Data Manager API project limits: 100,000 ingestion requests a day
   and 300 a minute; 50,000 a day for other services. A request holds
   up to 2,000 events and 10 destinations. Send up to 10 concurrent

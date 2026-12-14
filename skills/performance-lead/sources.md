@@ -2022,3 +2022,80 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: exclusions apply to clicks; range must allow for conversion
   delay; account time zone; not for Hotel and Travel; backfill only for
   reporting after waiting
+
+## S40100
+- title: Adjust your conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7686280
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no undo of a retraction; re-upload workaround
+  Verbatim: "there's no way to undo this specific action. However, a
+  workaround is available if you utilize the \"every conversion\"
+  setting"; "re-upload the same conversion data with slightly
+  different timestamps"; "up to 7 days after they're first recorded
+  for autobidding readability"; "within 54 days"
+
+## S40101
+- title: About conversion adjustments
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7686447
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: new unique order ID plus shifted timestamp
+  Verbatim: "Provide a new, unique Order ID (for example, by appending a
+  suffix such as -1 or -reupload)"; "Re-uploading with the same Order
+  ID will be rejected as a duplicate, even if the timestamp is
+  changed"; "within 55 days" (Hotel Ads only)
+
+## S40102
+- title: About significant edits and the learning phase for Meta ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/316478108955072
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: edits that restart Meta learning
+  Verbatim: "Only a significant edit causes an ad set to reenter the
+  learning phase"; "An ad set paused for 7 days or longer"; "if you
+  change your budget from $100 to $1000, one or more ad sets may
+  reenter the learning phase"
+
+## S40103
+- title: About bid strategy statuses
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6263057
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Google causes of Learning
+  Verbatim: "New strategy"; "Composition change"; "Goal Change";
+  "never remove your historical data or trigger \"Learning\" status";
+  "never lasts more than 7 days"
+
+## S40104
+- title: Deduplicate Pixel and Conversions API events
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_id and name match; 48 hours; browser-first only
+  Verbatim: "events are only deduplicated if they are received within 48
+  hours"; "If you send us two consecutive server events with the same
+  information, we do not discard either"
+
+## S40105
+- title: How to view daily costs (billed cost report); cost differences
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9237921
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: billed cost report, monthly invoicing only
+  Verbatim: "The billed cost is the actual amount you're responsible
+  for paying, after adjustments"; "Any adjustments that your account
+  receives are reflected on your Billing summary or Transactions page
+  but not on your Campaign tab"

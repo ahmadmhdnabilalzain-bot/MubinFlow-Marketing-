@@ -40,7 +40,10 @@ notes on what changed in campaigns, invoice and media-spend status.
    window had closed ([platform change history](
    ../frameworks/platform-change-history.md), Method). Worked case: a
    lead count that fell on the day a platform dropped a window is
-   restated on one basis before the headline is written.
+   restated on one basis before the headline is written. A month's
+   figure is interim until month end plus the window days; work the
+   date out in [platform change history](
+   ../frameworks/platform-change-history.md), "Reporting calendar".
 5. **Brief the Managing Director** for high-value accounts (see the reporting
    stage in `org/org.json`) and for any red status. Done when they have seen the
    draft 24 hours before the client.

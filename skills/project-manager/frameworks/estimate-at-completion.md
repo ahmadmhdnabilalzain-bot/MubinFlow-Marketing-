@@ -20,6 +20,8 @@ progress-and-earned-value.md) first for EV, PV, AC and the credits.
    (section below), marked "provisional" in the report.
 5. VAT on held supplier invoices is part of the cost
    forecast: see "Supplier invoices held" below.
+6. The guide states LOE and cost thresholds in two places each; see
+   "Two sets of thresholds" below for which governs [S40207].
 
 ## Which forecast to trust at which stage
 
@@ -123,6 +125,34 @@ LOE EV 10,000 = PV 10,000. Combined EV 38,000 / PV 50,000 = SPI 0.76:
 the clock-earned LOE lifts the figure by 0.06 and the job looks less
 late. Fix: split into two accounts; report discrete SPI 0.70 and the
 LOE line separately (SV 0).
+
+## Two sets of thresholds: which governs [S40207]
+
+The one DOE guide (V2.0, 2016) [S34800] [S37900] words each limit twice.
+
+LOE share:
+
+- Set A, Guideline 7: "the LOE work should not exceed 10 percent" of a
+  predominantly discrete control account, at activity level.
+- Set B, Guideline 12.A.2: "should not exceed 10 percent of the CA
+  BAC"; 12.A.1: "rather than setting a threshold".
+- Governs: 12.A.2 for the account test (budget); Guideline 7 for LOE
+  activities inside one work package.
+
+TCPI gap:
+
+- Set A, Guideline 27: "within +/-.1 of the CPI".
+- Set B, 27.A: "a .05 and .1 difference is statistically
+  significant"; elsewhere "within 10% of the CPI".
+- Governs: .05 review, .1 act, absolute (the table above).
+
+Why: the guideline's own discussion (12.A.2, 27.A) is the specific
+rule; the summary line (7, 27) is the short form. 12.A.1 says the
+nature of the work decides, so 10% is a general rule, never a pass mark.
+Worked case. Account BAC 100,000: LOE budget 8,000 (8%, passes 12.A.2).
+Inside one 40,000 work package, LOE activities of 6,000 are 15% of that
+package: Set A fails there; split the LOE out. CPI 0.80, TCPI 0.86: gap
+0.06 (review, .05); 10% of CPI would be 0.08 and pass. Report 0.06.
 
 ## Limits of a fixed formula
 

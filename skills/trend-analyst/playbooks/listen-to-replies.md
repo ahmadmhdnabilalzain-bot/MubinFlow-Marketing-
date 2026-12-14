@@ -17,10 +17,13 @@ queries, tools and limits.
 
 ## Steps
 
-1. Test the source before counting: run the query or open the post
-   and confirm that what comes back is the subject, in each language.
-   The query test is in the social-listening pack, file `query-testing`.
-   Done when the test is recorded.
+1. Test the source before counting: run the query as it stands (the
+   draft, unedited) or open the post and confirm that what comes back
+   is the subject, in each language. Replay it first
+   ([replay a query](replay-a-query.md)); the repost rule is in
+   [query testing, Step 0](../../social-listening/query-testing.md):
+   a repost matches only on its shortened text, so run it again with
+   `-is:retweet` and note the gap. Done when both counts are recorded.
 2. Take a sample, not the top: the latest 50 replies, and 20 from the
    top, kept apart. Done when each sample has a count.
 3. Tag each reply with one theme: question, praise, objection, request,

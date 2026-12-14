@@ -19,6 +19,12 @@ OPT_IN or OPT_OUT. The feature list is unchanged.
 - From Marketing API v22.0 the opt-in bundle called standard
   enhancements is deprecated. Features are set one by one in
   `creative_features_spec`, each `OPT_IN` or `OPT_OUT`.
+- There is no account-level feature-settings edge for creative
+  enhancements on the pages read 2026-12-14: the feature-settings edge
+  holds insights breakdowns only [S39409]. Enrolment is per ad or
+  creative: "Opt-in to the feature only applies to the ad or creative
+  created in the current request" and is written as
+  `"enroll_status": "OPT_IN"` [S39410].
 - An opt-in the ad cannot use is dropped silently; read the ad back
   with a GET to see what applies.
 - Ads Manager labels differ from field names; the table lists both.

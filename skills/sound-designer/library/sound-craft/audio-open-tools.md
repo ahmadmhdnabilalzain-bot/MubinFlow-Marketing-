@@ -75,8 +75,9 @@ all installed on the build host.
 - soundfile (read and write WAV, FLAC, with `subtype='PCM_24'`)
   [S6928]; no chunk writing for bext.
 - pyloudnorm: `Meter(rate).integrated_loudness(data)` implements
-  BS.1770-4 [S6926]; `normalize.loudness` applies the gain; clipping
-  after gain is the caller's job.
+  BS.1770-4 [S6926] (superseded by BS.1770-5, 11/2023 [S40204]);
+  `normalize.loudness` applies the gain; clipping after gain is the
+  caller's job.
 - librosa: `stft`/`istft` (a time-frequency mask), `pyin` pitch
   tracker, onset strength [S6927]. `pyin` read a set of pure tones
   within +5 cents of the true pitch here

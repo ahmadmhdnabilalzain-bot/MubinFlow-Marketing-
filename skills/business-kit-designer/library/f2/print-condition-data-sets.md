@@ -15,6 +15,24 @@ Map: the table from "The sets"; the choice from "Pick the set"; an
 open stock from "When the stock is unknown"; the trap list from
 "Traps".
 
+## Laminated stock: its own set, apart from the base set
+
+Rule: laminated work has its own characterisation data, separate from
+the base set the sheet was printed to [S40002]. Table:
+- Base, unlaminated, coated: FOGRA39 (ISO Coated v2) or FOGRA51 (PSO
+  Coated v3).
+- Laminated, matt OPP film: FOGRA49, built on FOGRA39.
+- Laminated, gloss OPP film: FOGRA50, built on FOGRA39.
+- PSO Coated v3 with film: "ECI Offset Profiles - Supplement 2020 -
+  Surface Finishing" (30 October 2020).
+ECI, 2012: "FOGRA49 and FOGRA50 cover standardized offset printing
+based on FOGRA39 with additional surface finishing namely matt and
+glossy laminated sheet-fed offset prints using OPP films." The
+printer still aims at the unlaminated base: "it is not meaningful to
+use measurements on laminated prints for process control." The job
+sheet names both: the base set for the press, the laminated set for
+the proof [S40002]. Varnish has no set of its own (see below).
+
 ## The sets
 
 A characterisation data set is the measured colour of a printing

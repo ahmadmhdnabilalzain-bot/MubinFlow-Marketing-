@@ -35,12 +35,15 @@ account's story insights.
   stickered stories go out from the app, released by the client. See
   [platform specs](../../platform-specs/SKILL.md).
 
-- Story captions: the Instagram sticker help page lists a Captions
-  sticker in the tray; it does not say how the caption displays or
-  what it reads from, and the publishing API has no caption field for
-  a Story. For a Story from the app use the sticker; for a scheduled
-  Story burn the words into the frame. Story alt text is not described
-  on a page read today [unverified]. [S38003]
+- Story captions: a caption set when creating a Story container by
+  API now appears on the published Story (changelog 20 October 2026,
+  all versions) [S40400]; it is valid, not a fault. The Captions
+  sticker is the in-app route [S38003]. Words that belong to the
+  design are burned into the frame. The API facts are in
+  [Instagram specs, Stories](../../platform-specs/organic/instagram.md).
+  Detail: [vertical cutdowns](../frameworks/vertical-cutdowns.md).
+  Story alt
+  text is not described on a page read today [unverified].
 
 ## Steps
 

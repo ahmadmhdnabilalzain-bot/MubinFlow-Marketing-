@@ -1,14 +1,18 @@
 # Conversion adjustments: restate, retract and the Data Manager route
 
-Verified: 2026-12-14. Read for any job that changes a conversion
+Verified: 2026-12-14 (undo re-read [S40100][S40101]).
+Read for any job that changes a conversion
 already recorded in Google Ads: a refund, a cancelled booking, a
 corrected order value, a lead that turned out to be spam, or user data
 added later. Method rules come after the table.
 
 ## Exact values (Google Ads)
 
-- Adjustment types: `RESTATE` (change the value) and `RETRACT`
-  (remove the conversion) [S39000].
+- Adjustment types: in a file `RESTATE` (change the value) and
+  `RETRACT` (remove the conversion) [S39000]; in the Google Ads API
+  the enum names are `RESTATEMENT` and `RETRACTION` (and
+  `ENHANCEMENT`) (measurement pack, `google-ads-adjustments.md`,
+  S39204, S39205).
 - Age limit for reports: 54 days from the first record in the
   adjustments article [S39000]; 55 days in the offline-import FAQ
   [S39002].
@@ -20,6 +24,9 @@ added later. Method rules come after the table.
   Restating to 0 is the same as a retraction [S39001].
 - After a retraction: further adjustments are ignored, with no error
   message [S39001].
+- Undo: Google says "there's no way to undo this specific action" (a
+  retraction, or a restate to 0). A workaround exists: re-upload the
+  conversion as a new event [S40100][S40101]. See check 7.
 - Two adjustments to one conversion: the earlier adjustment time is
   processed first [S39000].
 - Match key: order ID (transaction ID) plus conversion action [S39001].
@@ -78,17 +85,38 @@ says 10,000; batch at 2,000 [S39005].
    `transactionId`.
 4. **Retraction.** On the Data Manager route you cannot retract. Use
    the Google Ads route (a sheet or API) for a full retraction, or
-   restate to 0, which Google treats as a retraction [S39001][S39003].
-5. **Before you retract.** A retraction cannot be repeated or edited:
+   restate to 0 there, which Google treats as a retraction
+   [S39001]. A restate to 0 sent through Data Manager changes the
+   value but not the count: do not promise it cancels a sale
+   (measurement S39211).
+5. **Before you retract.** Restate first and retract last; never send
+   a restatement after a retraction (measurement S39205). A
+   retraction cannot be repeated or edited:
    later adjustments vanish without an error [S39001]. Check the
    order ID and the conversion action name before upload.
 6. **Silent failure.** An adjustment sent after a retraction returns
    no error. After the upload, read the Conversions column for the
    action 24 hours later; a value that did not move is a failure.
-7. **Undo for imports.** There is no undo. Re-upload the conversion
-   as a new event: a new unique order ID (a suffix such as `-1`) and a
-   timestamp a few seconds different. The same order ID is rejected as
-   a duplicate [S39001].
+7. **Undo a retraction.** The retraction itself cannot be reversed
+   [S40100]. The workaround is a new event, and the two Google pages
+   word it differently, so do both parts [S40100][S40101]:
+   a. Conversion has an order ID: give a new unique order ID (suffix
+      such as `-1` or `-reupload`) and shift the conversion timestamp
+      by a few seconds. The same order ID is rejected as a duplicate,
+      even with a changed timestamp [S40101].
+   b. No order ID: shift the timestamp by a few seconds [S40101].
+   c. The adjustments article ties the workaround to the "every
+      conversion" counting setting [S40100]; with "one" the new event
+      may not add a second count [judgment]. Read the setting first.
+   c2. Limits: the new-event workaround is for offline imports.
+      Website conversions cannot be added back (measurement
+      `google-ads-adjustments.md`, step 8, S39205, S39206).
+   d. Order when a retraction was wrong: stop all other adjustments to
+      that order, re-upload the new event, wait 24 hours, read the
+      Conversions column, then record the old ID as retracted in the
+      finance sheet. The re-upload is a new conversion: its age, the
+      7-day bidding limit and the 54-day limit count from its own
+      timestamp, not the original [judgment].
 8. **Check status.** On Data Manager, wait 30 minutes, then call
    `RetrieveRequestStatus`; do not treat `200 OK` as success [S39006].
 

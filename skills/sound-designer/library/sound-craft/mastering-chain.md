@@ -21,7 +21,8 @@ in [plugin chains](plugin-chains.md).
   on 2026-12-14 allows plus or minus 1.0 LU only where the target is
   not practically reachable (live), and 0.2 LU for meter error
   [S12800]; the earlier 0.5 LU reading is not in that text.
-  BS.1770-5, in force since November 2023, defines the measure [S6901].
+  BS.1770-5 (11/2023), "In force", defines the measure; BS.1770-4 is
+  superseded [S6901] [S40204].
 - Loudness range is the spread of short-term loudness: the 10th to the
   95th percentile with a -20 LU relative gate [S6903]. A spot of 30 s
   has little range to measure; a film has plenty.

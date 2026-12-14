@@ -1,7 +1,8 @@
 # GA4 data import and purchase de-duplication
 
 Verified: 2026-12-14 on Google Analytics Help [S37000][S37001]
-[S37002][S37003][S37004]. Method rules are the agency's [judgment].
+[S37002][S37003][S37004][S39214][S39215][S39221]. Method rules are the
+agency's [judgment].
 
 Read when a client uploads data into GA4 (a CRM file, a transaction
 log, ad cost) or sends the same purchase from the browser and a
@@ -41,6 +42,37 @@ and dedup](server-side-and-dedup.md).
   reports, so tagged channels stay clean [S37001][S37004].
 - Deleting a data source does not delete data; a data-deletion
   request does [S37001].
+
+## After an upload: the numbers GA4 shows [S39214]
+
+Open Admin, Data collection and modification, Data import, then the
+row of the import source; it lists the history of each upload.
+
+- **% imported**: rows imported divided by rows in the file. Shown
+  for cost, item and custom event data import.
+- **Match rate**: for item and custom event data, the share of keys
+  in the file found in the property in the last 90 days; for cost
+  data, the share of rows joined to Analytics data, over the most
+  recent 2 years of the file.
+
+- 100% imported means every row was read. 100% match rate means every
+  key was found or joined.
+- **User data import and event data import show neither number.**
+  "% imported and match rate are relevant to cost, item, and custom
+  event data import, but are not applicable to user data import or
+  event data import" [S39214]. For events, check the report: a row
+  of events that cannot be attributed shows the value
+  `(unassigned imported)` [S39215].
+- Campaign data has its own report: Reports, Data import, Campaign
+  data import validation, to compare cost, clicks and impressions
+  with the other platform [S39221]. Cost, impressions and clicks are
+  reported on the imported dimensions even with a low match rate.
+- Quota: 120 uploads a property a day, 1 GB per source [S39214].
+- Event rows may take up to 24 hours to appear in reports; a new
+  custom dimension needs up to 4 hours first [S39215].
+- A low match rate on campaign data usually means the `utm_source`,
+  `utm_medium`, `utm_campaign` or date in the file does not equal
+  what the site logged, character for character [S39221].
 
 ## Purchase de-duplication [S37003][S37002]
 

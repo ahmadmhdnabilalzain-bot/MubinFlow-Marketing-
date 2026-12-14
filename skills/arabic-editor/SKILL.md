@@ -147,7 +147,7 @@ Playbooks:
 - [Titles](playbooks/review-titles-and-graphics.md): read Arabic is on
   screen; a layout asks for stretched names (step 5a, then Marks).
 - [Lettering in motion](playbooks/review-lettering-and-subtitles-in-motion.md):
-  Arabic moves; [timed text](playbooks/review-timed-text.md): files.
+  Arabic moves; [timed text](playbooks/review-timed-text.md): files, step 3.
 - [Voice script](playbooks/review-voice-script.md): read before speech;
   then the [lexicon](playbooks/voice-lexicon-and-normalisation.md).
 - [Generated speech](playbooks/review-generated-speech.md):
@@ -239,7 +239,8 @@ Reference:
   health, property, retail, tech or a notice; lists, claim ladders, a review
   playbook and a claims scan.
 - [Editor depth](library/m1/index.md): grammar, scoring, tools, speech, titles,
-  slang, names; [strings, dir, print](library/m1/ui-strings-and-print-proof.md).
+  slang, names; [strings, dir, print](library/m1/ui-strings-and-print-proof.md)
+  ("CSS also says direction": remove it, step 3 of the strings play).
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),
 [platform specs](../platform-specs/SKILL.md),

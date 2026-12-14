@@ -75,6 +75,19 @@ One `searchanalytics.query` call takes [S31429]:
   [S31429]. So AI-feature share is `generativeAi` clicks over
   `overall` clicks for the same filters, and nothing before 18 May
   2026 can be split this way.
+- Start dates of every AI-feature report and filter (read 2026-12-14):
+  `scope=generativeAi`: data from 18 May 2026 [S39218]; the
+  Generative AI performance report (Search: AI Overviews, AI Mode) and
+  its Discover version: "As of August 31, 2026, we've rolled out these
+  insights to all properties worldwide" [S39219][S39220]; the
+  Discover help page adds that not every property has it yet; the
+  `brandedClassification` filter: data from 21 February 2026 [S39218].
+  Interface filters on the Search report: "Web: text-based" and "Web:
+  multimodal" [S39219]. Two dates are not a conflict: 18 May is when
+  the API data starts, 31 August is when the interface report reached
+  all properties. Write each with its own date. Whether a property
+  without the interface report still returns `generativeAi` rows
+  before 31 August is not stated [unverified].
 - `dimensionFilterGroups[]`: groups combine with "and" only (`or` is
   not yet supported); each filter is a dimension, an operator and an
   expression of up to 4,096 characters.

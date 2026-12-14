@@ -30,10 +30,13 @@ location, client approver for claims.
    is shown, and state the first frame in a line.
 4. Write the script in beats with timecodes, one idea per beat; read it
    aloud against the target runtime. Done when it fits with 2 seconds
-   to spare.
+   to spare. Any toggle or setting the script names is written as the
+   platform labels it ([setting labels](../frameworks/setting-labels.md)).
 5. Build the shot list: one row per shot with framing, action,
    location, talent, duration. Include a vertical-safe-area note for
-   captions and platform interface.
+   captions and platform interface: run the numbered shot-plan checks
+   in [vertical cutdowns](../frameworks/vertical-cutdowns.md) (lengths
+   and the safe box per placement, with a worked case).
 6. Plan sound: voice, location sound, music from a library cleared for
    business use (TikTok business accounts use the Commercial Music
    Library [S88]); plan captions in each language.
@@ -45,6 +48,11 @@ location, client approver for claims.
    timecodes lifted, what is re-cut, what is re-recorded, and that it
    keeps the master's frame rate. Done when no cut-down needs a shoot
    the master did not plan.
+   Cut-down lengths: state each in seconds and check it against the
+   placement table in vertical cutdowns. Reels conform: probe first;
+   re-mux (`-c copy`) only when the rate is already 23 to 60 and
+   constant and the container is wrong; repeat or drop frames
+   (re-encode) when the rate is variable or outside 23 to 60.
    Frame rate: keep the source's native rate through every cut-down
    and export. Change it only where the platform needs it: Instagram
    reels list 30 fps minimum on the help page, TikTok accepts 23 to

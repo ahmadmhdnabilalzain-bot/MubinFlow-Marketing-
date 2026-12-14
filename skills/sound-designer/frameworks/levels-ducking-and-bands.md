@@ -127,15 +127,26 @@ is not published, say "not confirmed". [judgment]
 Each line is the owner of the number, read from its own page today.
 
 - Broadcast programme (EBU R 128, 2023 edition, V5, recommends h to
-  j): programme loudness -23.0 LUFS; tolerance for pre-recorded
-  material plus or minus 0.5 LU (since V3, June 2014); plus or minus
-  1.0 LU only where the target is not practical, such as live; a QC
-  tool adds plus or minus 0.2 LU for measurement error, so a
-  pre-recorded file passes QC from -23.7 to -22.3 LUFS; true peak
-  never above -1 dBTP, with plus or minus 0.3 dB of meter tolerance.
-  A lower target on purpose must be flagged. [S12800] [S38702]
-  Worked case: a spot measured -22.6 LUFS passes (0.4 LU off); -22.2
-  is 0.8 LU off and fails QC: apply -0.8 dB to land on -23.0.
+  m): programme loudness -23.0 LUFS. Verbatim h: "Where attaining the
+  Target Level is not achievable practically (for example, live
+  programmes), a tolerance of ±1.0 LU is permitted." Verbatim i: "for
+  the implementation of Loudness workflows (for example, in Quality
+  Control environments) a tolerance of ±0.2 LU is allowed in order to
+  take account of measurement errors". The ±0.5 LU of the history
+  table ("V3; Target level (−23 LUFS) tolerance changed to ± 0.5 LU
+  (except Live-programmes)", June 2014) is not in the V5 text of h;
+  use it only if the broadcaster's own sheet states it. True peak:
+  verbatim m: "shall not exceed −1 dBTP ... The measurement tolerance
+  is ±0.3 dB". A lower target on purpose must be flagged. [S40203]
+  Worked case: with R 128 alone, QC passes a pre-recorded file from
+  -23.2 to -22.8 LUFS; a spot at -22.6 is 0.4 LU off and fails: apply
+  -0.4 dB. Under a sheet that states ±0.5 LU, -22.6 passes.
+- Meter settings (verbatim, Tech 3341 2.10): "ITU-R BS.1770 does not
+  include the LFE channel in the measurement." and "it shall not be
+  included in an 'EBU Mode' loudness meter". Measure full-range
+  channels only; if a meter counts LFE, the reading is not 'EBU
+  Mode'. Meter: ITU-R BS.1770-5 (11/2023, "In force"; BS.1770-4
+  superseded) [S40204] [S40205].
 - Short form for broadcast (R 128 s1: commercials, promos): same -23.0
   LUFS and -1 dBTP, and the short-term maximum may not pass -18.0 LUFS
   (+5 LU on the relative scale). No loudness-range limit is set,
