@@ -6,7 +6,7 @@ const TIMES = [300, 900, 1700, 3200]; // ms after open: thinking .. cards
 
 const browser = await chromium.launch();
 const { ctx, page } = await open(browser, 'phone', { speed: 1 });
-await page.click('#open');
+await page.click('#begin');
 const frames = [];
 let at = 0;
 for (const t of TIMES) {

@@ -4,7 +4,7 @@ import { UI } from './i18n.js';
 import { canDictate, createDictation } from './voice.js';
 
 export function createComposer({ form, input, mic, send, hint, getLocale,
-  onSubmit, onStop, isBusy }) {
+  onSubmit, onStop, isBusy, onHeard, onVoice }) {
   const t = () => UI[getLocale()];
   let dict = null;
 
@@ -34,6 +34,9 @@ export function createComposer({ form, input, mic, send, hint, getLocale,
     idle: () => {} };
   function onState(s) {
     mic.setAttribute('aria-pressed', String(s === 'listening'));
+    mic.textContent = s === 'listening' ? t().micOn : t().mic;
+    onVoice(s === 'listening' ? 'listening' : 'idle');
+    if (s !== 'listening') onHeard('');
     states[s]?.();
     if (s === 'idle' || s === 'denied' || s === 'error') input.focus();
   }
@@ -41,7 +44,7 @@ export function createComposer({ form, input, mic, send, hint, getLocale,
   mic.addEventListener('click', () => {
     if (!canDictate()) return hint(t().noMic);
     dict ||= createDictation({ lang: t().speech, onState,
-      onText: (v) => { input.value = v; grow(); } });
+      onText: (v) => { input.value = v; grow(); onHeard(v); } });
     if (mic.getAttribute('aria-pressed') === 'true') return dict.stop();
     dict.setLang(t().speech);
     dict.start();
@@ -54,6 +57,7 @@ export function createComposer({ form, input, mic, send, hint, getLocale,
       send.classList.toggle('is-stop', b);
       form.classList.toggle('is-busy', b);
     },
+    refresh() { mic.textContent = t().mic; },
     focus: () => input.focus(),
   };
 }

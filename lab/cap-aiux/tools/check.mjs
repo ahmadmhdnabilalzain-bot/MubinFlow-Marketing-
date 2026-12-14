@@ -10,7 +10,7 @@ const ok = (name, cond, extra = '') => {
 async function transport(browser) {
   const { ctx, page } = await open(browser, 'desk', { speed: 8 });
   const wait = page.waitForResponse((r) => r.url().endsWith('/api/chat'));
-  await page.click('#open');
+  await page.click('#begin');
   const res = await wait;
   ok('SSE content type',
     (res.headers()['content-type'] || '').includes('text/event-stream'));
@@ -23,23 +23,23 @@ async function transport(browser) {
     () => !document.querySelector('[aria-busy]')));
   ok('status announces full reply', (await page.textContent('#status'))
     .startsWith('The planner replied: Hello.'));
-  await page.keyboard.press('Escape');
-  ok('Esc closes and returns focus', await page.evaluate(
-    () => document.activeElement.id === 'open'
-      && document.getElementById('panel').hidden));
+  ok('ruled options, no pills or cards', await page.evaluate(() =>
+    !document.querySelector('.chip, .card, .panel')
+    && [...document.querySelectorAll('.opt')].every((b) =>
+      getComputedStyle(b).borderRadius === '0px')));
   await ctx.close();
 }
 
 async function freeText(browser) {
   const { ctx, page } = await open(browser, 'desk', { speed: 8 });
-  await page.click('#open');
+  await page.click('#begin');
   await settle(page, 100);
   await page.fill('#input', 'tell me a joke');
   await page.press('#input', 'Enter');
   await settle(page, 100);
   ok('unknown text is refused, not faked', (await page.textContent('#log'))
     .includes('I only follow a fixed script'));
-  ok('flow did not advance', (await page.locator('.chip').count()) >= 8);
+  ok('flow did not advance', (await page.locator('.opt').count()) === 8);
   await page.fill('#input', 'Restaurant or cafe');
   await page.press('#input', 'Enter');
   await settle(page, 100);
@@ -50,11 +50,11 @@ async function freeText(browser) {
 
 async function stopAndLang(browser) {
   const { ctx, page } = await open(browser, 'desk', { speed: 0.5 });
-  await page.click('#open');
-  await page.waitForSelector('.bot-text');
+  await page.click('#begin');
+  await page.waitForSelector('.say');
   await page.click('#send');
-  await page.waitForSelector('.bot-note');
-  ok('Stop aborts with a visible note', (await page.textContent('.bot-note'))
+  await page.waitForSelector('.bot .label');
+  ok('Stop aborts with a visible note', (await page.textContent('.bot .label'))
     === 'Stopped.');
   await page.click('#lang');
   ok('language switch sets rtl and lang', await page.evaluate(
@@ -65,19 +65,17 @@ async function stopAndLang(browser) {
 
 async function phoneAndFallback(browser) {
   const { ctx, page } = await open(browser, 'phone', { speed: 8 });
-  await page.click('#open');
-  ok('page inert behind phone sheet', await page.evaluate(
-    () => document.getElementById('page').inert));
-  await page.click('#close');
-  ok('inert removed on close', await page.evaluate(
-    () => !document.getElementById('page').inert));
+  await page.click('#begin');
+  await settle(page, 100);
+  ok('no horizontal scroll at 375', await page.evaluate(
+    () => document.documentElement.scrollWidth <= innerWidth));
   await ctx.close();
   const b = await browser.newContext();
   const p2 = await b.newPage();
   await p2.route('**/api/chat', (r) => r.abort());
   await p2.goto(`${BASE}/?speed=8`);
-  await p2.click('#open');
-  await p2.waitForSelector('.chip');
+  await p2.click('#begin');
+  await p2.waitForSelector('.opt');
   ok('falls back to in-browser replay when no route', true);
   await b.close();
 }

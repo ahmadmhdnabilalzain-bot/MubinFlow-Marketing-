@@ -1,5 +1,5 @@
-// Generative UI: each `data-*` part maps to a small DOM renderer.
-// Renderers return an element; they never call the model themselves.
+// Generative UI as editorial type: ruled lists, big numerals, hairlines.
+// Each renderer returns an element. No boxes, no pills, no model calls.
 import { UI } from './i18n.js';
 
 const el = (tag, cls, text) => {
@@ -8,77 +8,82 @@ const el = (tag, cls, text) => {
   if (text != null) n.textContent = text;
   return n;
 };
-
 const nf = (loc) => new Intl.NumberFormat(UI[loc].tag);
 
+function lock(scope, chosen) {
+  scope.querySelectorAll('button').forEach((x) => {
+    x.disabled = true;
+    x.classList.toggle('is-picked', x === chosen);
+  });
+}
+
+function option(label, i, onClick) {
+  const b = el('button', 'opt');
+  b.type = 'button';
+  b.append(el('span', 'opt-n', String(i + 1).padStart(2, '0')),
+    el('span', 'opt-t', label));
+  b.addEventListener('click', onClick);
+  return b;
+}
+
 export function choices(part, onPick) {
-  const wrap = el('div', 'chips');
-  wrap.setAttribute('role', 'group');
-  for (const o of part.data.options) {
-    const b = el('button', 'chip', o.label);
-    b.type = 'button';
-    b.addEventListener('click', () => {
-      wrap.querySelectorAll('button').forEach((x) => {
-        x.disabled = true;
-        x.classList.toggle('is-picked', x === b);
-      });
+  const list = el('div', 'opts');
+  list.setAttribute('role', 'group');
+  part.data.options.forEach((o, i) => {
+    const b = option(o.label, i, () => {
+      lock(list, b);
       onPick(o.label, o.id);
     });
-    wrap.append(b);
-  }
-  return wrap;
+    list.append(b);
+  });
+  return list;
 }
 
 export function planCard(part, loc) {
   const t = UI[loc], d = part.data, n = nf(loc);
-  const card = el('article', 'card plan');
-  card.setAttribute('aria-label', t.planTitle);
-  card.append(el('p', 'card-eyebrow', `${t.planTitle} · ${d.business}`),
-    el('h3', 'card-title', d.title));
-  const rows = el('ul', 'mix');
+  const sec = el('section', 'plan');
+  sec.setAttribute('aria-label', t.planTitle);
+  sec.append(el('p', 'label', `${t.planTitle} / ${d.business}`),
+    el('h3', 'plan-title', d.title));
   for (const c of d.channels) {
-    const li = el('li', 'mix-row');
-    li.style.setProperty('--w', c.pct + '%');
-    li.append(el('span', 'mix-label', c.label),
-      el('span', 'mix-val', `${n.format(c.aed)} · ${n.format(c.pct)}%`),
-      el('span', 'mix-bar'));
-    rows.append(li);
+    const row = el('div', 'plan-row');
+    row.style.setProperty('--p', c.pct / 100);
+    row.append(el('span', 'plan-name', c.label),
+      el('span', 'plan-aed', n.format(c.aed)),
+      el('span', 'plan-pct', `${n.format(c.pct)}%`));
+    sec.append(row);
   }
-  card.append(rows, el('p', 'card-foot',
-    `${n.format(d.budget)} ${t.month} · ${n.format(d.perWeek)} ${t.perWeek}`));
-  return card;
+  sec.append(el('p', 'label foot',
+    `${n.format(d.budget)} ${t.month} / ${n.format(d.perWeek)} ${t.perWeek}`));
+  return sec;
 }
 
 export function slotPicker(part, loc, onPick) {
   const t = UI[loc];
-  const card = el('section', 'card slots');
-  card.setAttribute('aria-label', t.pick);
-  card.append(el('h3', 'card-title', t.pick));
-  const day = new Intl.DateTimeFormat(t.tag, { weekday: 'short',
+  const sec = el('section', 'days');
+  sec.setAttribute('aria-label', t.pick);
+  const day = new Intl.DateTimeFormat(t.tag, { weekday: 'long',
     day: 'numeric', month: 'short', timeZone: 'UTC' });
   for (const s of part.data.slots) {
-    const row = el('div', 'slot-day');
-    row.setAttribute('role', 'group');
+    const col = el('div', 'day');
+    col.setAttribute('role', 'group');
     const label = day.format(new Date(s.date + 'T00:00:00Z'));
-    row.setAttribute('aria-label', label);
-    row.append(el('span', 'slot-label', label));
-    for (const time of s.times) {
-      row.append(slotButton(s, time, label, onPick));
-    }
-    card.append(row);
+    col.setAttribute('aria-label', label);
+    col.append(el('p', 'label', label));
+    for (const time of s.times) col.append(slotButton(sec, s, time, label,
+      onPick));
+    sec.append(col);
   }
-  card.append(el('p', 'card-foot', `${t.gulf} · ${t.demoNote}`));
-  return card;
+  sec.append(el('p', 'label foot', `${t.gulf} / ${t.demoNote}`));
+  return sec;
 }
 
-function slotButton(s, time, label, onPick) {
-  const b = el('button', 'slot', time);
+function slotButton(scope, s, time, label, onPick) {
+  const b = el('button', 'opt slot');
   b.type = 'button';
+  b.append(el('span', 'opt-t', time));
   b.addEventListener('click', () => {
-    b.closest('.slots').querySelectorAll('.slot').forEach((x) => {
-      x.disabled = true;
-      x.classList.toggle('is-picked', x === b);
-    });
+    lock(scope, b);
     onPick(`${label}, ${time}`, `${s.date} ${time}`);
   });
   return b;
@@ -89,10 +94,10 @@ export function bookingCard(part, loc) {
   const [date, time] = part.data.slot.split(' ');
   const fmt = new Intl.DateTimeFormat(t.tag, { dateStyle: 'full',
     timeZone: 'UTC' }).format(new Date(date + 'T00:00:00Z'));
-  const card = el('article', 'card booking');
-  card.setAttribute('role', 'status');
-  card.append(el('p', 'card-eyebrow', t.held),
-    el('h3', 'card-title', `${fmt}, ${time}`),
-    el('p', 'card-foot', `${t.gulf} · ${t.demoNote}`));
-  return card;
+  const sec = el('section', 'booking');
+  sec.setAttribute('role', 'status');
+  sec.append(el('p', 'label', t.held), el('h3', 'booking-date', fmt),
+    el('p', 'booking-time', time),
+    el('p', 'label foot', `${t.gulf} / ${t.demoNote}`));
+  return sec;
 }

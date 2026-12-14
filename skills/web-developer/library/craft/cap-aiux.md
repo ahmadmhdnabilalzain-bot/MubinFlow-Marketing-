@@ -2,9 +2,12 @@
 
 Verified: 2026-12-14
 
-Build a conversational touchpoint that works offline, never pretends
-to be a model it is not, and swaps to a real model by changing one
-server route. Lab: `lab/cap-aiux/` (Vite, no runtime dependencies).
+Build a conversational touchpoint that is a page, not a widget: no
+chat box, no cards, no pills (owner rule, LEDGER 4jb). The streamed
+answer is set as large editorial type, choices are ruled lines of text,
+and voice state lives on a live canvas and in kinetic type. It works
+offline, never pretends to be a model, and swaps to a real model by
+changing one server route. Lab: `lab/cap-aiux/` (Vite, no runtime dependencies).
 Demo shots: `lab/cap-aiux/shots/`.
 
 ## What the references do
@@ -15,9 +18,11 @@ Demo shots: `lab/cap-aiux/shots/`.
 - Claude product page: warm neutral ground, one dark primary button,
   copy that frames the assistant as taking a task, not answering a
   question; a dismissible card docked bottom on phone [S39561].
-- Common to both, and the choice made here: one accent, little chrome,
-  the input is the centre of gravity. Assistant text without a bubble
-  and without an avatar is my own call, not something I measured.
+- Common to both: one accent, little chrome, the input is the centre of
+  gravity. Both still sit inside a rounded composer; this recipe
+  deliberately goes further: the page itself is the conversation, the
+  newest answer is display type, a ruled line is the input, and past
+  turns shrink above it. That is my own design call, not measured.
 - Wire format for the real thing: AI SDK UI message stream, server-sent
   events with a `x-vercel-ai-ui-message-stream: v1` header and parts
   `text-start`, `text-delta`, `finish`, `tool-input-start`, `data-*`
@@ -31,7 +36,8 @@ mock/stream.js events -> events with timing    (token replay)
 sse-plugin.js  POST /api/chat -> text/event-stream
 adapter.js     stream({messages, locale, signal}) -> AsyncIterable
 chat.js        store, one stream at a time, abort (no DOM)
-view.js        DOM, live regions;  cards.js  data-* -> element
+view.js        DOM, live regions;  cards.js  data-* -> typography
+field.js       live canvas; kinetic.js  transcript words
 ```
 
 Keep `chat.js` free of DOM and `view.js` free of transport. The
@@ -68,8 +74,8 @@ whole and needs no segmenter.
 
 ### Honest labelling (rule, not style)
 
-The mock is never presented as an AI. A permanent badge sits under the
-panel title: "Demo: scripted replies, not a real AI" (Arabic
+The mock is never presented as an AI. A permanent badge sits in the top bar:
+"Demo: scripted replies, not a real AI" (Arabic
 equivalent). The greeting says "scripted". Text the script cannot match
 gets "I only follow a fixed script, so I cannot read that. Please pick
 one of the options" and the flow does not advance. Nothing is booked and
@@ -94,20 +100,33 @@ const make = {
 if (make) h.body.append(make());
 ```
 
-Rules that made the cards work:
+Each renderer is a piece of typography, never a box:
 
-- A card is data in, element out. It never calls the model; a click
-  calls `onPick(label, value)`, which sends a normal user message. The
-  chat transcript therefore stays the only source of truth.
-- After a pick, disable the siblings and mark the chosen one
-  (`.is-picked`). Never remove the options: the history must still read.
-- The user bubble shows the human label ("Tue 15 Dec, 14:00"), the wire
-  carries the machine value (`2026-12-15 14:00`).
-- Plan numbers are arithmetic on the chosen budget (AED share per
-  channel). No invented results, no forecasts.
-- Slots: next three working days Monday to Friday in `Asia/Dubai`, three
-  times a day, labelled GST. Format dates with `Intl.DateTimeFormat`
-  using `ar-AE` or `en-GB`.
+- `data-choices`: a ruled list, mono index `01` and the label in 2.25rem
+  serif. Hover draws a 2 px rule with `scaleX` and nudges the label with
+  `translateX` (mirrored in RTL). Picked: rule stays, accent colour;
+  siblings drop to 32% and are disabled, never removed.
+- `data-plan`: the goal as a 5.5rem headline, then one row per channel:
+  name, AED figure in 2.75rem tabular numerals, share in mono. A hairline
+  per row fills to the share with `scaleX(var(--p))`.
+- `data-slots`: three open columns (one per day) of big times between
+  hairlines; on phone one column, times inline.
+- `data-booking`: the held date, then the time at up to 10rem in accent.
+
+Rules that made them work:
+
+- Data in, element out. A click calls `onPick(label, value)`, which
+  sends a normal user message, so the transcript stays the source of
+  truth. The user line shows the human label ("Tuesday 15 Dec, 14:00"),
+  the wire carries the machine value.
+- Newest turn large, older turns small: `beginAssistant` adds `.past`
+  to earlier turns (1.25rem, 50% opacity). Nothing is removed.
+- After choices or slots arrive, scroll just far enough that their end
+  clears the fixed composer (`revealEnd`); for plan and booking scroll
+  to their top. Without this the options hide under the input.
+- Plan numbers are arithmetic on the chosen budget. No invented results.
+- Slots: next three working days, Monday to Friday, in `Asia/Dubai`,
+  labelled GST; format with `Intl.DateTimeFormat` (`ar-AE`, `en-GB`).
 
 Real model: expose each card as a tool (`showPlan`, `showSlots`) and map
 the `tool-showPlan` part to the same renderer. See
@@ -115,7 +134,23 @@ the `tool-showPlan` part to the same renderer. See
 against a live provider in this lab; it shows the shape only. Keys are
 read from server env, never from `src/`, never committed.
 
-## 3. Voice
+## 3. Voice on a live canvas
+
+`field.js` is one fixed full-viewport canvas behind the page: nine
+hairline sine lines, one in the accent. Its amplitude follows state:
+idle 0.22, streaming 0.55, listening 0.85, speaking 0.75, eased at 5%
+per frame, plus a kick on every event (a token, a recognised result, a
+spoken-word boundary) that decays by 8% per frame. Cost is one 2D path
+per frame at 8 px steps; capped at device pixel ratio 2. Under reduced
+motion it draws one still frame per state change, amplitude still tied
+to state.
+Listening also shows the transcript as kinetic type: `kinetic.js` keeps
+existing word spans and animates only new words (translateY .5em and
+opacity, 380 ms), so a growing interim result does not replay itself.
+The textarea still holds the real text; the kinetic line is
+`aria-hidden`. Speaking pulses the canvas on each `boundary` event. No
+`getUserMedia`: a second permission prompt is not worth a real level
+meter.
 
 Dictation (`voice.js`): `SpeechRecognition || webkitSpeechRecognition`,
 `lang` set explicitly (`en-GB`, `ar-AE`) [S39563], `interimResults`
@@ -142,51 +177,46 @@ cannot be focused, so a keyboard user would never learn why.
 
 ## Accessibility
 
-- Panel: `role="dialog"` with `aria-labelledby`, non-modal on desktop
-  (the page stays usable), `inert` on the page behind it at phone width
-  where the sheet covers everything.
-- Focus: opening moves focus to the input; Esc closes and returns focus
-  to the opener (or the open button if the opener is gone). Choosing a
-  chip leaves focus where it was, so the next question never steals it.
+- No dialog: the conversation is the page. `Begin` shows the composer,
+  starts the first turn and moves focus to the input with
+  `preventScroll`. Nothing traps focus and nothing needs `inert`.
 - Live regions: do not stream tokens into an `aria-live` region; a
   screen reader reads every fragment. Keep the log `aria-live="off"`
-  with `role="log"` and `tabindex="0"` for browsing, mark the message
-  `aria-busy="true"` while streaming, and write one sentence to a
-  separate visually hidden `role="status"`: "The planner is replying",
-  then, when done, "The planner replied: <full text>". Cards carry their
-  own `aria-label`; the booking card is `role="status"`.
-- Targets 40 px or more; the composer font is 16 px on phone so iOS does
-  not zoom on focus.
-- Send turns into Stop while a stream runs (same button, label and style
-  change). Stop ends with a visible "Stopped." note.
-- Scroll follows the stream only while the person is within 48 px of the
-  bottom; scrolling up releases it, sending re-attaches it.
+  with `role="log"`, mark the message `aria-busy="true"` while
+  streaming, and write one sentence to a separate visually hidden
+  `role="status"`: "The planner is replying", then "The planner
+  replied: <full text>". Groups of options and the plan carry
+  `aria-label`; the booking is `role="status"`.
+- The canvas and kinetic transcript are `aria-hidden`; all information
+  they show is also in text.
+- Targets 32 px or more high, full-row for options; the composer font
+  is at least 20 px so iOS does not zoom on focus.
+- Send turns into Stop while a stream runs. Stop ends with a visible
+  "Stopped." label.
+- Scroll is driven by the content (see reveal rules above), smooth
+  unless reduced motion asks otherwise.
 
 ## Right to left
 
 Set `dir` and `lang` on `<html>` from one locale value and use logical
-properties throughout (`inset-inline-end`, `margin-inline-end`,
-`border-inline-start`, `inset-inline-start` for bars). The panel docks to
-the left in Arabic by itself; the slide animation needs its own RTL
-keyframe. Fill bars use `transform-origin: right` in RTL. Drop negative
-letter spacing and raise display line height to about 1.25 for Arabic.
-Keep digits Latin in both languages so the plan and the times agree.
-Re-running the language switch resets the conversation: mixing
-languages in one transcript reads as broken.
+properties throughout (`inset-inline`, `margin-inline-start`,
+`text-align: start`). Mirror every directional motion: `translateX`
+sign on option hover, `transform-origin` on rule fills, the `→`
+marker before user lines becomes `←`. Drop negative letter spacing and
+raise display line height to about 1.25 for Arabic, and switch the mono
+labels to the sans face with no tracking. Keep digits Latin in both
+languages so the plan and the times agree. Switching language resets
+the conversation: mixed-language transcripts read as broken.
 
-## Phone
+## Phone and reduced motion
 
-Under 640 px the panel is a full-height sheet (`inset: 0`) with a short
-rise animation, the page behind is `inert`, and the composer respects
-`env(safe-area-inset-bottom)`. Chips wrap to a column naturally; slot
-buttons stay three per row at 375.
-
-## Reduced motion
-
-`prefers-reduced-motion: reduce` removes the panel slide, card rise, bar
-fill, mic pulse, dot bob and caret blink. Tokens still arrive over time,
-which is information, not decoration. The caret becomes a static bar and
-the three dots become a static fade so "working" still reads.
+Phone: the same page, one column. Slot columns stack with times inline,
+the headline drops to 2.75rem, the badge hides, the composer is a
+ruled line with `Speak` and `Send` as text, and it respects
+`env(safe-area-inset-bottom)`. Reduced motion: no entrance, blink, bob,
+fill or hover nudge; the canvas becomes a still frame per state; the
+caret is a static bar. Tokens still arrive over time because that is
+information.
 
 ## Pitfalls hit in the lab
 
@@ -201,14 +231,18 @@ the three dots become a static fade so "working" still reads.
    changed.
 4. Only the last text part lost its caret. Un-mark the previous text node
    whenever a new one starts.
-5. Shots taken the moment streaming ended caught cards half faded in.
-   Wait about 650 ms after the stream before a still.
+5. Shots taken the moment streaming ended caught entrances and smooth
+   scrolling half done. Wait about 1.1 s after the stream before a still.
+   A resting pointer also triggers hover states in shots.
 6. Playwright refuses to click `aria-disabled` buttons; use
    `click({ force: true })` to test the fallback message.
 7. This sandbox has no Arabic font but DejaVu Sans, which shapes Arabic
    correctly yet looks plain. Judge Arabic type on a device with Noto
    Naskh or Noto Sans Arabic.
-8. The 16 px textarea rule matters: at 14 px an iPhone zooms the page.
+8. A composer fixed to the foot hides the options of the newest turn
+   unless the scroll accounts for its height.
+9. The first design (side panel, rounded cards, pills) broke the owner's
+   rules: a chat widget in a box is the pattern to avoid.
 
 ## Not covered
 

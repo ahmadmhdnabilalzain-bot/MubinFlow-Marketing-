@@ -8,19 +8,22 @@ async function journey(browser, size, lang, opts = {}) {
   const tag = `${size}-${lang}${opts.reduced ? '-reduced' : ''}`;
   const { ctx, page } = await open(browser, size, { lang, ...opts });
   await shot(page, `${tag}-1-closed`);
-  await page.click('#open');
+  await page.click('#begin');
   await idle(page);
   await shot(page, `${tag}-2-q1`);
-  await answer(page, '#log .chip', 0);
+  await answer(page, '.opt:not(.slot)', 0);
   await idle(page);
-  await answer(page, '#log .chip', 0);
+  await answer(page, '.opt:not(.slot)', 0);
   await idle(page);
   await shot(page, `${tag}-3-q3`);
-  await answer(page, '#log .chip', 1);
+  await answer(page, '.opt:not(.slot)', 1);
   await idle(page);
-  await page.locator('#log .slots').scrollIntoViewIfNeeded();
+  await page.locator('.plan').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(900);
+  await shot(page, `${tag}-4a-plan`);
+  await page.locator('.days').scrollIntoViewIfNeeded();
   await shot(page, `${tag}-4-plan-slots`);
-  await answer(page, '#log .slot', 1);
+  await answer(page, '.slot', 1);
   await idle(page);
   await shot(page, `${tag}-5-booked`);
   await ctx.close();
@@ -28,7 +31,7 @@ async function journey(browser, size, lang, opts = {}) {
 
 async function midStream(browser, size, lang) {
   const { ctx, page } = await open(browser, size, { lang, speed: 1 });
-  await page.click('#open');
+  await page.click('#begin');
   await page.waitForTimeout(1500);
   await shot(page, `${size}-${lang}-0-streaming`);
   await ctx.close();

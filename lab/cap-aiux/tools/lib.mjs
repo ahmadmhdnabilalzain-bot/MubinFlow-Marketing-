@@ -28,11 +28,11 @@ export async function answer(page, selector, nth = 0) {
 
 export async function idle(page) {
   await page.waitForFunction(() =>
-    !document.querySelector('.msg.bot[aria-busy]'), null, { timeout: 15000 });
+    !document.querySelector('.bot[aria-busy]'), null, { timeout: 15000 });
 }
 
 // Wait for streaming to end and card entrance animations to settle.
-export async function settle(page, ms = 650) {
+export async function settle(page, ms = 1100) {
   await idle(page);
   await page.waitForTimeout(ms);
 }

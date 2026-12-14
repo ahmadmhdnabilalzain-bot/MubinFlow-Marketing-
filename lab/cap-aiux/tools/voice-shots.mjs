@@ -15,7 +15,7 @@ async function run(browser, name, init, size, lang, act) {
   const { ctx, page } = await open(browser, size, { lang });
   await page.addInitScript(init);
   await page.goto(page.url());
-  await page.click('#open');
+  await page.click('#begin');
   await settle(page);
   await act(page);
   await page.waitForTimeout(500);

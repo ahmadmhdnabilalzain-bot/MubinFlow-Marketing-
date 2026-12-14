@@ -50,7 +50,7 @@ export async function pickVoice(lang) {
 }
 
 // Returns 'ok', 'no-voice' or 'unsupported'. Cancels any prior speech.
-export async function speak(text, lang, { onEnd } = {}) {
+export async function speak(text, lang, { onEnd, onBoundary } = {}) {
   if (!canSpeak()) return 'unsupported';
   const voice = await pickVoice(lang);
   if (!voice) return 'no-voice';
@@ -59,6 +59,7 @@ export async function speak(text, lang, { onEnd } = {}) {
   u.voice = voice;
   u.lang = voice.lang;
   u.onend = u.onerror = () => onEnd?.();
+  u.onboundary = () => onBoundary?.();
   speechSynthesis.speak(u);
   return 'ok';
 }
