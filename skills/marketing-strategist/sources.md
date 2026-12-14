@@ -1260,3 +1260,25 @@
 - tier: P
 - supports: four questions eliminate, reduce, raise, create; canvas axes:
   factors and offering level
+
+## S19600
+- title: Barcelona Principles 3.0
+- publisher: AMEC (International Association for the Measurement and
+  Evaluation of Communication)
+- url: https://amecorg.com/2020/07/barcelona-principles-3-0/
+- published: 2020-07-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: seven principles; SMART goals as prerequisite; outputs,
+  outcomes and impact; AVEs are not the value of communication
+
+## S19601
+- title: The Five Forces
+- publisher: Institute for Strategy and Competitiveness, Harvard
+  Business School
+- url: https://www.isc.hbs.edu/strategy/business-strategy/pages/the-five-forces.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five forces named; framework describes an industry and how
+  value is divided; first described by Porter in 1979 HBR article
