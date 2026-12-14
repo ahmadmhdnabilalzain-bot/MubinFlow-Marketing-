@@ -63,9 +63,12 @@ const Route = z.strictObject({
   }
 });
 
-/** A check of these routes, with the result beside it ("not run"
- * until the check can run). */
-const CheckRow = MarketingCheckRow.extend({ result: text(1, 200) });
+/** A check of these routes, with the result beside it once it has run
+ * ("not run" until it can). The pack example lists checks without one,
+ * and the patch records must stay empty, so the field is optional. */
+const CheckRow = MarketingCheckRow.extend({
+  result: text(1, 200).optional(),
+});
 
 /** Three marks are built; two are shown. */
 const Built = marketingSection({

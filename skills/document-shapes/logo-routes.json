@@ -595,7 +595,7 @@
           "when": {"type": "string", "minLength": 1, "maxLength": 200},
           "result": {"type": "string", "minLength": 1, "maxLength": 200}
         },
-        "required": ["check", "how", "file", "passLine", "when", "result"],
+        "required": ["check", "how", "file", "passLine", "when"],
         "additionalProperties": false
       },
       "__schema41": {
