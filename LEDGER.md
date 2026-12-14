@@ -5130,3 +5130,16 @@ The owner's words are in
   agency's own review chain and reports outcomes, not options. The
   owner is asked only for what 4hw and the owner section of CLAUDE.md
   reserve (money, real people, live data, legal facts).
+
+### 4il. Where each product card leads (owner, 14 Dec)
+
+- **Owner**: on mubinflow.ae, every product shows its description
+  under it. Pressing Marketing takes the visitor straight into the
+  Marketing product: its services and the sign-up. Pressing any
+  other product, live or coming soon, takes the visitor to the
+  contact page to book a demo.
+- **Decided**: the Marketing card links to the Marketing site's home
+  (services, prices, Start leading to sign-up), the one exception.
+  Every other card opens the contact page with that product already
+  chosen, and its action reads "Book a demo" (for coming-soon
+  products, the request is for early access, no date promised).
