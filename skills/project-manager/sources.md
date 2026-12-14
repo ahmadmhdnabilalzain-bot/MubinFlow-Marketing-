@@ -678,3 +678,20 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: named roles, a living record, explicit handoff
+
+## S34800
+- title: DOE Earned Value Management System Implementation Guide (V2.0),
+  Guideline 27 (maintain estimate at completion) and Guideline 7 (earned
+  value techniques)
+- publisher: US Department of Energy
+- url: https://www.energy.gov/sites/prod/files/2016/08/f33/DOE%20EVMSIH%20V2%200_08302016_FINAL.pdf
+- published: 2016-08-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: TCPI on the EAC within 0.1 of cumulative CPI, review at 0.05,
+  valid above 15% complete; CPI method reliable to 50% complete, CPI x SPI
+  between 35% and 75%, no formula below 15%; trend EACs within 10% of each
+  other; 0/100 up to 21 working days, 50/50 up to 42; a technical milestone
+  every other month; level of effort earns by time, no schedule variance,
+  keep under 10% of a control account. A technical standard, not a UAE
+  rule: used as a method. Not read: the PMI Practice Standard.
