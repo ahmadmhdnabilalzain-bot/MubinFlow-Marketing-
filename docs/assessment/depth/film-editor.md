@@ -23,21 +23,21 @@ examples/zayna-split-brief.md 1 no Choosing, no dated settings
 frameworks/after-effects-and-capcut-routes.md 1 no Choosing, no dated settings
 frameworks/attention-in-the-emirates.md 1 no Choosing, no dated settings
 frameworks/cinema-master-route.md 1 no Choosing, no dated settings
-frameworks/cover-frame.md 1 no Choosing, no dated settings
+1>2 frameworks/cover-frame.md - Choosing, traps, methods added; vendor settings
 1>2 frameworks/cut-point-rule.md - rule of six, traps, Choosing added; Murch boo
 1>2 frameworks/cuts-and-joins.md - Choosing, traps added; seat defaults not re-r
 frameworks/effects-request.md 1 no Choosing, no dated settings
 frameworks/film-brief-structure.md 1 no Choosing, no dated settings
-frameworks/generated-faults.md 1 no Choosing, no dated settings
+1>2 frameworks/generated-faults.md - Choosing, traps, methods added; vendor sett
 frameworks/nle-seats-and-routes.md 2 settings not reread
 1>2 frameworks/pace-by-platform.md - Choosing, traps; platform ceilings live in
 frameworks/picture-lock.md 1->2 settings, traps, Choosing added
 frameworks/picture-side-of-a-dub.md 1 no Choosing, no dated settings
 1>2 frameworks/reading-time.md - Netflix limits re-dated; Choosing added; Arabic
-frameworks/reframing.md 1 no Choosing, no dated settings
-frameworks/short-film-structure.md 1 no Choosing, no dated settings
+1>2 frameworks/reframing.md - Choosing, traps, methods added; vendor settings no
+1>2 frameworks/short-film-structure.md - Choosing, traps, methods added; vendor
 frameworks/shot-request.md 1 no Choosing, no dated settings
-frameworks/sound-off.md 1 no Choosing, no dated settings
+1>2 frameworks/sound-off.md - Choosing, traps, methods added; vendor settings no
 frameworks/speed-and-time.md 1->2 settings, traps, Choosing added
 frameworks/trailer-sound-request.md 1 no Choosing, no dated settings
 frameworks/trailer-structure.md 1->2 settings, traps, Choosing added
@@ -76,10 +76,10 @@ library/m10/upscale-and-interpolate.md 2 settings not reread
 playbooks/ai-assisted-post.md 1 no Choosing, no dated settings
 playbooks/auto-captions.md 1->2 settings, traps, Choosing added
 playbooks/batch-from-a-template.md 1 no Choosing, no dated settings
-playbooks/build-the-rough-cut.md 1 no Choosing, no dated settings
+1>2 playbooks/build-the-rough-cut.md - Choosing added; settings not vendor-dated
 playbooks/captions-by-shape.md 1->2 settings, traps, Choosing added
 playbooks/change-after-lock.md 1 no Choosing, no dated settings
-playbooks/choose-takes.md 1 no Choosing, no dated settings
+1>2 playbooks/choose-takes.md - Choosing added; settings not vendor-dated
 playbooks/clean-frames-and-shot-request.md 1 no Choosing, no dated settings
 playbooks/close-out-and-archive.md 1 no Choosing, no dated settings
 playbooks/cut-a-recitation.md 1 no Choosing, no dated settings
@@ -87,10 +87,10 @@ playbooks/cut-a-trailer.md 1 no Choosing, no dated settings
 playbooks/cut-an-action-sequence.md 1 no Choosing, no dated settings
 playbooks/cut-creator-style.md 1 no Choosing, no dated settings
 playbooks/cut-for-continuity.md 1 no Choosing, no dated settings
-playbooks/cut-to-voice-and-music.md 1 no Choosing, no dated settings
-playbooks/deliver-the-film.md 1 no Choosing, no dated settings
-playbooks/drive-the-edit-suite.md 1 no Choosing, no dated settings
-playbooks/fine-cut-and-lock.md 1 no Choosing, no dated settings
+1>2 playbooks/cut-to-voice-and-music.md - Choosing added; settings not vendor-da
+1>2 playbooks/deliver-the-film.md - Choosing added; settings not vendor-dated
+1>2 playbooks/drive-the-edit-suite.md - Choosing added; settings not vendor-date
+1>2 playbooks/fine-cut-and-lock.md - Choosing added; settings not vendor-dated
 playbooks/fix-a-live-film.md 1 no Choosing, no dated settings
 playbooks/hand-over-to-a-person.md 1 no Choosing, no dated settings
 playbooks/hide-generated-faults.md 1 no Choosing, no dated settings
@@ -102,7 +102,7 @@ playbooks/sacred-script-in-frame.md 1 no Choosing, no dated settings
 playbooks/same-day-event-edit.md 1 no Choosing, no dated settings
 playbooks/split-a-two-language-brief.md 1 no Choosing, no dated settings
 playbooks/take-in-from-generation.md 1 no Choosing, no dated settings
-playbooks/take-in-the-assets.md 1 no Choosing, no dated settings
+1>2 playbooks/take-in-the-assets.md - Choosing added; settings not vendor-dated
 playbooks/take-in-the-passes.md 1 no Choosing, no dated settings
 playbooks/versions-and-cover.md 1 no Choosing, no dated settings
 playbooks/words-and-captions.md 1->2 settings, traps, Choosing added

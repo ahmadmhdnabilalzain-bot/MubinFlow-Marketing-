@@ -1,6 +1,6 @@
 # Reframing
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read to change a shot's shape or size inside the edit: a punch-in, a
 crop for another ratio, a push, a re-frame to hide a fault. It is the
@@ -83,3 +83,43 @@ fewer shots, larger subjects, one idea in the first two seconds, titles
 placed again; a pillar of the wide edit is not a version. The lower
 safe zone and the right-hand buttons come from
 [platform-specs](../../platform-specs/SKILL.md).
+
+## Methods an expert adds
+
+- **Tracked punch-in**: key the crop to the subject, not a fixed centre,
+  so a walking subject stays inside the safe area; set the keyframes at
+  the start and end of the move and ease both, never a linear ramp on a
+  face.
+- **Scale from the largest crop, once**: set the biggest crop first and
+  derive the others from it, so two shots of one subject do not differ by
+  an odd 108 per cent.
+- **Crop before effects**: do the reframe in the first node or the
+  innermost sequence, so a grade or a blur is not enlarged afterwards.
+- **Two crops from one shot** (a wide and a close) only change the size
+  by one grade if they differ by 1.25 times or more; closer than that is
+  a jump cut ([cuts and joins](cuts-and-joins.md)).
+- **Auto-reframe tools** (the editors' own smart reframe) follow a
+  subject and pick a crop; use them for a first pass and check every
+  shot, since they do not know a product or Arabic lettering that must
+  stay whole. Their settings were not re-read from the vendors today
+  [unverified].
+
+## Traps
+
+- A crop that cuts Arabic lettering at the edge in the new ratio.
+- Enlarging a clip that was already enlarged by the generation service.
+- Judging sharpness on a small preview, not at 100 per cent.
+- A 9:16 crop from a 16:9 source with the subject at the edge: the
+  subject leaves the frame mid-shot.
+
+## Choosing
+
+- **Crop in the edit** fits a source at or above the delivery size
+  (ratio 1.0 or more); a generated source smaller than delivery needs a
+  new request at the right size, not a crop.
+- **A tracked move** fits a moving subject; a **fixed crop** fits a
+  still subject and a clean frame.
+- **Auto reframe** fits a talking head; it does not fit product shots.
+- **A new generation** fits any shot whose crop would cost more than a
+  fifth of its measured sharpness; the near alternative, enlargement,
+  is not connected [S19].

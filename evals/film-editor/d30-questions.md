@@ -60,3 +60,72 @@ animation from the frame so the same input gives the same video.
 ### D10 What does HyperFrames need to render, and what is its licence?
 Node.js 22.19 or later and FFmpeg; Apache 2.0.
 `film-editor/frameworks/code-rendered-video.md` [S14906]
+
+### D11 (selection) A sequence has speech to camera with music under it.
+  Which driver, and what moves with the music?
+Speech drives; the music moves in the mix, not by cuts. Beat as driver
+would split a spoken claim.
+`film-editor/frameworks/cut-point-rule.md`
+
+### D12 (expert) Three cuts of ten land 3 to 6 frames off the beat. What do
+  you do?
+Move each to the beat or to the action; never leave between. Close enough
+to look like a mistake, far enough to miss.
+`film-editor/frameworks/cut-point-rule.md`
+
+### D13 (expert) Name the order of tests for a cut and what drops out on
+  generated shots with no shared space.
+Emotion, story, rhythm, eye trace, plane of the screen, space. Space drops
+out and eye trace carries it. Judgment; the book is not in sources.
+`film-editor/frameworks/cut-point-rule.md`
+
+### D14 (selection) A generated shot pair of two scenes: dissolve, hard cut
+  or match cut?
+Match cut or hard cut. A dissolve holds two frames at once and doubles a
+morph or ghosting.
+`film-editor/frameworks/cuts-and-joins.md`
+
+### D15 A 16-frame dissolve joins a 62-frame and a 78-frame window. How long
+  is the result?
+124 frames: the overlap is paid for twice.
+`film-editor/frameworks/cuts-and-joins.md`
+
+### D16 What are the Netflix limits for characters a line, reading speed and
+  event length?
+42 characters a line, two lines, 20 characters a second adults and 17
+children, 5/6 s minimum and 7 s maximum.
+`film-editor/frameworks/reading-time.md` [S12701][S12702]
+
+### D17 (selection) A short vertical Arabic film: use the 20 characters a
+  second ceiling?
+No: it is a television ceiling. Hold at 14 characters a second or less
+for a phone with sound off.
+`film-editor/frameworks/reading-time.md` [S12701]
+
+### D18 (expert) A crop of a generated clip made at 720 pixels, delivered at
+  1080. What is the ratio and the right move?
+0.67 before any crop: an upscale. Ask for the shot at the right size;
+enlargement is not connected.
+`film-editor/frameworks/reframing.md`
+
+### D19 (selection) A shot has a fault in the middle of its only usable
+  window. Hide, expose or return?
+Return it. Hiding fits small faults at the ends; exposing needs the
+director's sign-off for a stylised film.
+`film-editor/frameworks/generated-faults.md`
+
+### D20 (selection) Two takes tie; one has a better look, one has the longer
+  window and matches the grade. Which?
+The one that matches the grade and has the longer window; ask the
+colourist before spending an attempt.
+`film-editor/playbooks/choose-takes.md`
+
+### D21 Why is thinning every shot by a few frames rejected when a cut is 20
+  frames long?
+All shots become rushed and the grid moves; drop the weakest shot.
+`film-editor/playbooks/build-the-rough-cut.md`
+
+### D22 (expert) The final from the finishing engine differs from the draft.
+  Which wins and what do you do?
+The final is the truth; look at the joins again.
+`film-editor/playbooks/drive-the-edit-suite.md`

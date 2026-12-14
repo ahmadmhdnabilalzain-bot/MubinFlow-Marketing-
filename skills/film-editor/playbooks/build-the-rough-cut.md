@@ -1,6 +1,6 @@
 # Playbook: build the rough cut
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -76,3 +76,20 @@ the frame list for the three passes.
 ## Effort
 
 Two hours for a 22-second film of six shots.
+
+## Choosing
+
+- **Drop the weakest shot** fits a cut over length by 12 frames or more;
+  thinning every shot by a few frames is the near alternative and is
+  rejected: all shots become rushed and the grid moves.
+- **A held still with a push (24 to 36 frames)** fits a beat with no
+  usable shot and a calm film; it does not fit an action beat, where the
+  shot is asked for again, naming its fault.
+- **Fix before submission** fits an open issue that touches picture;
+  **leave in `openIssues`** fits wording that a later pass can change.
+- **Build in the suite** fits a film of up to about 16 shots with a
+  plain join; a finishing engine or a person's NLE fits a film that
+  needs layers, retimes with ramps or colour work (see
+  [nle seats](../frameworks/nle-seats-and-routes.md)).
+- **Show a draft to the client** fits a film still before lock, labelled
+  draft; their change is then a new version.
