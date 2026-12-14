@@ -13,9 +13,21 @@ sequence; the compliance pack holds the rules and is not restated.
 At intake the client attaches the one document that settles the
 sector (the advertising approval, the permit or the regulator
 licence the compliance pack names for it). The path starts once it is
-attached; nothing else is invented. A property business is not
-served and never reaches this path (see [triage](triage-qualify-enquiry.md),
-step 1).
+attached; nothing else is invented. A property business is served
+(LEDGER 4hb): a specific-property advert is held until its emirate
+permit number, and the QR code where one is issued, are on it (see
+[property advertising permits](
+../../compliance/property-advertising-permits.md) and
+[triage](triage-qualify-enquiry.md), step 1).
+
+**The document is missing at intake.** A missing sector document is a
+missing input, not an escalation. Ask the client for it once, in the
+onboarding flow's own message, and carry on with every step that does
+not need it: brief, access list, baseline, tracking, set-up. Date the
+ask and name its owner in Open items. Escalate with
+`regulated-question` only when a regulated question must be settled
+now and no settling document exists or can be waited for (protocol
+section 9).
 
 ## The rule that governs everything
 

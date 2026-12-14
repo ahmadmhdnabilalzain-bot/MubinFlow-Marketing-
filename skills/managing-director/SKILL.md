@@ -31,6 +31,8 @@ links. Open the file the client's words point to, and read it to its end:
   cannot honour": [escalation handling](playbooks/escalation-handling.md)
   (sections on a cultural error and an agent's wrong offer), then the
   [holding statement](frameworks/holding-statement.md)
+- "consult", "a colleague's question", "quick question": [consult answer](
+  frameworks/consult-answer.md), counted to 600 before sending
 - "you decide", "no photos", "shoot", "voice-over", "no set price":
   [plan and field-work checks](checklists/plan-and-field-work-checks.md)
 - "the plan adds up to more than it says", "approve this strategy":
@@ -175,6 +177,8 @@ Manager.
 - [Rooms and representation](playbooks/rooms-and-representation.md)
 ### Frameworks
 - [Senior method](frameworks/senior-method.md): ending on a next step.
+- [Consult answer](frameworks/consult-answer.md): a colleague asks you a
+  question; the answer is at most 600 characters.
 - [Pricing under pressure](frameworks/pricing-under-pressure.md)
 - [Margin and risk budgets](frameworks/margin-and-risk-budgets.md)
 - [Agency economics](frameworks/agency-economics.md)

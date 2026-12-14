@@ -17,14 +17,16 @@ footprint of the client (site, profiles, reviews); the service list.
    holiday-home operator), the agency serves it with its permits
    (LEDGER 4hb): note "property client" in the task note and carry on.
    Every advert about a specific property is held until its permit
-   number, and the QR code where issued, are on it; the account manager asks for
-   the trade licence, the broker or developer registration and each property's
-   permit (property questions in
-   [question banks](../frameworks/question-banks.md)). Ask once; never
-   invent a document name. Interior design, fit-out, home services,
-   construction suppliers and hospitality are not property and carry
-   on as usual. Done when the business is cleared, with the property
-   flag noted if it applies.
+   number, and the QR code where issued, are on it. You ask the client,
+   once, in the onboarding flow, for the trade licence, the broker or
+   developer registration and each property's permit (property
+   questions in [question banks](../frameworks/question-banks.md)),
+   and you state the hold; neither waits on anyone. Specific-property
+   adverts stay in the goal and the plan, marked held until the permit
+   is on them. Never invent a document name. Interior design, fit-out,
+   home services, construction suppliers and hospitality are not
+   property and carry on as usual. Done when the business is cleared,
+   with the property flag noted if it applies.
 1a. Log the intake: date, contact, company, what they asked for in
    their words (the notes box). Done when the record has no empty field you
    could fill by looking.
