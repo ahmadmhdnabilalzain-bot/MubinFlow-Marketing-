@@ -8,6 +8,9 @@ import { ROUTES, BRAND, routeForPath } from '../../shared/routes.js';
 import { wireSound } from '../../shared/audio.js';
 import { startHud } from '../../shared/hud.js';
 import { resetFocus } from '../../shared/a11y.js';
+import { magnetise } from '../../shared/magnet.js';
+import { jump, smooth } from '../../shared/smooth.js';
+import { INTENT } from '../lib/route-intent';
 import TransitionLink from './TransitionLink';
 
 type Scene = ReturnType<typeof createScene>;
@@ -27,7 +30,16 @@ export default function Stage({ children }: { children: React.ReactNode }) {
     wireSound(document.querySelector('.snd') as HTMLElement, audio);
     const timer = startHud(document.getElementById('hud')!, s, audio);
     document.body.classList.toggle('no-gl', s.tier === 'none');
-    return () => { clearInterval(timer); s.dispose(); };
+    document.documentElement.classList.add('js');
+    magnetise(document.querySelectorAll('nav.menu a, .snd'));
+    smooth();
+    const onIntent = (e: Event) => s.setRoute(
+      routeForPath(String((e as CustomEvent).detail)));
+    addEventListener(INTENT, onIntent);
+    return () => {
+      removeEventListener(INTENT, onIntent);
+      clearInterval(timer); s.dispose();
+    };
   }, []);
 
   useEffect(() => {
@@ -35,6 +47,7 @@ export default function Stage({ children }: { children: React.ReactNode }) {
     if (first.current) { first.current = false; return; }
     // Next ships its own route announcer: only move focus here.
     resetFocus();
+    jump(0);
   }, [route]);
 
   return (
@@ -48,7 +61,7 @@ export default function Stage({ children }: { children: React.ReactNode }) {
           {ROUTES.map((r) => (
             <TransitionLink key={r.key} href={href(r.slug)} data-nav={r.key}
               aria-current={r.key === route.key ? 'page' : undefined}>
-              {r.label}
+              {r.no} {r.label}
             </TransitionLink>
           ))}
         </nav>
@@ -60,7 +73,6 @@ export default function Stage({ children }: { children: React.ReactNode }) {
         {children}
       </main>
       <div className="hud" id="hud" aria-hidden="true" />
-      <div className="curtain" id="curtain" aria-hidden="true" />
     </>
   );
 }

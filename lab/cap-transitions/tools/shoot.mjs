@@ -1,7 +1,9 @@
 // node tools/shoot.mjs <variant> <baseUrl> [--slow]
 // Runs the same checks on every variant and writes shots + evidence.
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { launch, open, SIZES, OUT, wait } from './lib.mjs';
+import {
+  launch, open, settleCamera, SIZES, OUT, wait,
+} from './lib.mjs';
 
 const [variant, base] = process.argv.slice(2);
 const slow = process.argv.includes('--slow');
@@ -53,14 +55,14 @@ async function run(name, size, o = {}) {
     await wait(m - at); at = m;
     await page.screenshot({ path: `${tag}-2-go-${i}.png` });
   }
-  await wait(slow ? 1200 : 1000);
+  await settleCamera(page);
   log.work = await probe(page);
   await page.screenshot({ path: `${tag}-3-work.png` });
   await page.evaluate(() => scrollTo(0, 380));
   await wait(300);
   log.workScrolled = await probe(page);
   await page.click('a[data-nav=contact]');
-  await wait(slow ? 4000 : 1800);
+  await settleCamera(page);
   log.contact = await probe(page);
   await page.screenshot({ path: `${tag}-4-contact.png` });
   await page.goBack();

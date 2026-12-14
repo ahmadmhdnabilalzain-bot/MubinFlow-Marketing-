@@ -13,6 +13,7 @@ const href = (r) => (r.slug ? `/${r.slug}` : '/');
     <title>{route.title} · {BRAND}</title>
     <meta name="description" content={route.lede} />
     <!-- Astro adds its own route announcer and scroll restoration. -->
+    <script is:inline>document.documentElement.classList.add('js')</script>
     <ClientRouter />
   </head>
   <body>
@@ -25,7 +26,7 @@ const href = (r) => (r.slug ? `/${r.slug}` : '/');
       <a class="brand" href="/">{BRAND}</a>
       <nav class="menu" aria-label="Main">
         {ROUTES.map((r) => (
-          <a data-nav={r.key} href={href(r)}>{r.label}</a>
+          <a data-nav={r.key} href={href(r)}>{r.no} {r.label}</a>
         ))}
       </nav>
       <button class="snd" type="button" aria-pressed="false">

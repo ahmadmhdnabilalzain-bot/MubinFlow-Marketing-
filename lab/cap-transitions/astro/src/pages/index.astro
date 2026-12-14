@@ -3,6 +3,6 @@ import Base from '../layouts/Base.astro';
 import { ROUTES } from '../../../shared/routes.js';
 import { mainHtml } from '../../../shared/content.js';
 const route = ROUTES[0];
-const html = mainHtml(route.key, (s) => (s === 'home' ? '/' : `/${s}`));
+const html = mainHtml(route.key, (k) => (k === 'home' ? '/' : `/${k}`));
 ---
 <Base route={route}><Fragment set:html={html} /></Base>

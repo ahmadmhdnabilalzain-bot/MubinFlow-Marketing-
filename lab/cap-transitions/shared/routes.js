@@ -1,23 +1,24 @@
-// One table drives the scene, the nav, the titles and the generator.
-// Neutral demo content: a fictional studio in Dubai.
+// One table drives the world, the nav, the titles and the generator.
+// `station` is where in the 3D world the camera flies to. Neutral demo
+// content: a fictional studio in Dubai.
 export const ROUTES = [
   {
-    key: 'home', slug: '', title: 'Home', label: 'Studio',
-    palette: ['#2f4bff', '#e9ecff', '#14161c'], cam: [0, 0.4, 9],
-    h1: 'Motion that never restarts',
-    lede: 'One canvas, one sound bed, three pages. Navigate and watch '
-      + 'the scene carry on: the clock below never resets.',
+    key: 'home', slug: '', title: 'Home', label: 'Studio', no: '01',
+    bg: '#d8ccb5', station: 0,
+    h1: 'Held in one scene',
+    lede: 'One canvas, one sound bed, three pages. Change page and the '
+      + 'camera travels to the next room of the same world.',
   },
   {
-    key: 'work', slug: 'work', title: 'Work', label: 'Work', tall: true,
-    palette: ['#ff5a36', '#ffe7d6', '#1a1412'], cam: [3.2, 1.4, 7.4],
-    h1: 'Selected work',
-    lede: 'Three demo projects, shown as shapes. The banner above '
-      + 'morphs from the card you left behind.',
+    key: 'work', slug: 'work', title: 'Work', label: 'Work', no: '02',
+    bg: '#cdb392', station: 1, tall: true,
+    h1: 'Work',
+    lede: 'Three demo projects, set as an index. The world behind '
+      + 'does not reload between them.',
   },
   {
     key: 'contact', slug: 'contact', title: 'Contact', label: 'Contact',
-    palette: ['#18c29c', '#dcfff4', '#0f1a17'], cam: [-3.4, -0.6, 7.8],
+    no: '03', bg: '#bfc3b1', station: 2,
     h1: 'Say hello',
     lede: 'Office hours run Sunday to Thursday, 9:00 to 18:00, '
       + 'Gulf Standard Time.',

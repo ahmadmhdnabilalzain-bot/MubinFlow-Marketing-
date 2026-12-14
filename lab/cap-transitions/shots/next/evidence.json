@@ -6,7 +6,7 @@
    "home": {
     "url": "/",
     "mark": "orig",
-    "hud": "scene 0.1 s · full",
+    "hud": "scene 0.3 s · full",
     "focus": "body#",
     "live": null,
     "scrollY": 0,
@@ -17,7 +17,7 @@
    "work": {
     "url": "/work",
     "mark": "orig",
-    "hud": "scene 2.6 s · full",
+    "hud": "scene 4.3 s · full",
     "focus": "main#main",
     "live": null,
     "scrollY": 0,
@@ -28,7 +28,7 @@
    "workScrolled": {
     "url": "/work",
     "mark": "orig",
-    "hud": "scene 3.2 s · full",
+    "hud": "scene 4.6 s · full",
     "focus": "main#main",
     "live": null,
     "scrollY": 380,
@@ -39,7 +39,7 @@
    "contact": {
     "url": "/contact",
     "mark": "orig",
-    "hud": "scene 4.7 s · full",
+    "hud": "scene 8.3 s · full",
     "focus": "main#main",
     "live": null,
     "scrollY": 0,
@@ -50,7 +50,7 @@
    "back": {
     "url": "/work",
     "mark": "orig",
-    "hud": "scene 5.7 s · full",
+    "hud": "scene 8.7 s · full",
     "focus": "main#main",
     "live": null,
     "scrollY": 380,
@@ -61,7 +61,7 @@
    "forward": {
     "url": "/contact",
     "mark": "orig",
-    "hud": "scene 6.7 s · full",
+    "hud": "scene 9.2 s · full",
     "focus": "main#main",
     "live": null,
     "scrollY": 0,
@@ -85,7 +85,7 @@
    "work": {
     "url": "/work",
     "mark": "orig",
-    "hud": "scene 2.4 s · lite",
+    "hud": "scene 4.9 s · lite",
     "focus": "main#main",
     "live": null,
     "scrollY": 0,
@@ -96,7 +96,7 @@
    "workScrolled": {
     "url": "/work",
     "mark": "orig",
-    "hud": "scene 2.9 s · lite",
+    "hud": "scene 5.6 s · lite",
     "focus": "main#main",
     "live": null,
     "scrollY": 380,
@@ -107,7 +107,7 @@
    "contact": {
     "url": "/contact",
     "mark": "orig",
-    "hud": "scene 5.1 s · lite",
+    "hud": "scene 9.7 s · lite",
     "focus": "main#main",
     "live": null,
     "scrollY": 0,
@@ -118,7 +118,7 @@
    "back": {
     "url": "/work",
     "mark": "orig",
-    "hud": "scene 7.1 s · lite",
+    "hud": "scene 11.6 s · lite",
     "focus": "main#main",
     "live": null,
     "scrollY": 380,
@@ -129,7 +129,7 @@
    "forward": {
     "url": "/contact",
     "mark": "orig",
-    "hud": "scene 9.1 s · lite",
+    "hud": "scene 13.4 s · lite",
     "focus": "main#main",
     "live": null,
     "scrollY": 0,

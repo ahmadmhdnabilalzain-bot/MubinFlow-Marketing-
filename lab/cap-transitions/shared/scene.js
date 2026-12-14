@@ -1,74 +1,79 @@
 import {
-  AmbientLight, CapsuleGeometry, Color, DirectionalLight, InstancedMesh,
-  MeshPhysicalMaterial, Object3D, PMREMGenerator, PerspectiveCamera,
-  Scene, Vector3, WebGLRenderer,
+  ACESFilmicToneMapping, CatmullRomCurve3, Color, PerspectiveCamera, Scene,
+  Vector3, WebGLRenderer,
 } from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ROUTES } from './routes.js';
 import { pickTier } from './tier.js';
+import {
+  STATIONS, lightRig, loadHdri, loadStations, makeFloor,
+} from './world.js';
 
-const COUNT = { full: 40, lite: 22, still: 30, none: 0 };
 const damp = (a, b, k, dt) => a + (b - a) * (1 - Math.exp(-k * dt));
 
-/** Persistent scene. Create it once; call setRoute on every page. */
+// Camera pose per station: where it stands and what it looks at.
+const EYE = [new Vector3(2.6, 1.8, 8.4), new Vector3(-2.2, 1.5, 7.4),
+  new Vector3(3.2, 1.0, 7.6)];
+const AIM = [new Vector3(0, 1.1, 0), new Vector3(0, 1.3, 0),
+  new Vector3(0, 1.1, 0)];
+const eyes = STATIONS.map((s, i) => s.at.clone().add(EYE[i]));
+const aims = STATIONS.map((s, i) => s.at.clone().add(AIM[i]));
+const pathEye = new CatmullRomCurve3(eyes, false, 'centripetal');
+const pathAim = new CatmullRomCurve3(aims, false, 'centripetal');
+
+/** Persistent world. Create once; call setRoute on every page. */
 export function createScene(canvas, opts = {}) {
   const tier = opts.tier ?? pickTier();
   if (tier === 'none') return stub(canvas);
-  const r = new WebGLRenderer({ canvas, antialias: tier === 'full' });
+  const r = new WebGLRenderer({ canvas, antialias: tier !== 'lite' });
   r.setPixelRatio(Math.min(devicePixelRatio, tier === 'full' ? 2 : 1.5));
+  r.toneMapping = ACESFilmicToneMapping;
   const scene = new Scene();
-  const cam = new PerspectiveCamera(38, 1, 0.1, 60);
-  const env = new PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.04);
-  scene.environment = env.texture;
-  scene.add(new AmbientLight('#ffffff', 0.35));
-  const key = new DirectionalLight('#ffffff', 2.2);
-  key.position.set(4, 6, 5);
-  scene.add(key);
-  const { mesh, seeds } = makeField(tier, scene);
-  const look = { bg: new Color(), cols: [new Color(), new Color()] };
-  const aim = { cam: new Vector3(0, 0.4, 9), bg: new Color(), c0: new Color(),
-    c1: new Color() };
-  const state = { route: ROUTES[0], t: opts.resumeAt ?? 0, raf: 0 };
-  const tmp = new Object3D();
+  const cam = new PerspectiveCamera(32, 1, 0.1, 80);
+  const sun = lightRig(scene, r);
+  const ground = makeFloor(scene);
+  const models = [];
+  const mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+  const aim = { u: 0, bg: new Color(), focus: new Vector3() };
+  const state = { u: 0, t: opts.resumeAt ?? 0, raf: 0, ready: false };
+  canvas.__dbg = { cam, models, scene };  // for the shoot scripts
 
   function resize() {
     const w = innerWidth, h = innerHeight;
     r.setSize(w, h, false);
     cam.aspect = w / h;
-    cam.fov = w < h ? 52 : 38;
+    cam.fov = w < h ? 46 : 32;
+    // Shift the picture so the model sits clear of the headline.
+    if (w >= h) cam.setViewOffset(w, h, -w * 0.2, 0, w, h);
+    else cam.setViewOffset(w, h, 0, h * 0.2, w, h);
     cam.updateProjectionMatrix();
   }
 
   function setRoute(route, { instant = tier === 'still' } = {}) {
-    state.route = route;
-    aim.cam.set(...route.cam);
-    aim.c0.set(route.palette[0]);
-    aim.c1.set(route.palette[1]);
-    aim.bg.set(route.palette[2]);
-    if (instant) { cam.position.copy(aim.cam); snapColours(); }
+    aim.u = route.station / (STATIONS.length - 1);
+    aim.bg.set(route.bg);
+    document.body.dataset.route = route.key;
+    if (instant) { state.u = aim.u; ground.fogColor.copy(aim.bg); }
     if (tier === 'still') frame(0);
-  }
-
-  function snapColours() {
-    look.bg.copy(aim.bg);
-    look.cols[0].copy(aim.c0);
-    look.cols[1].copy(aim.c1);
   }
 
   function frame(dt) {
     state.t += dt;
-    const k = 2.4;
-    cam.position.set(damp(cam.position.x, aim.cam.x, k, dt),
-      damp(cam.position.y, aim.cam.y, k, dt),
-      damp(cam.position.z, aim.cam.z, k, dt));
-    cam.lookAt(0, 0, 0);
-    for (const [i, c] of [look.bg, ...look.cols].entries()) {
-      const to = [aim.bg, aim.c0, aim.c1][i];
-      c.r = damp(c.r, to.r, k, dt); c.g = damp(c.g, to.g, k, dt);
-      c.b = damp(c.b, to.b, k, dt);
-    }
-    r.setClearColor(look.bg);
-    place(mesh, seeds, state.t, tmp, look.cols, cam.aspect > 1 ? 2.6 : 0);
+    state.u = damp(state.u, aim.u, 1.5, dt);
+    const u = Math.min(Math.max(state.u, 0), 1);
+    pathEye.getPoint(u, cam.position);
+    mouse.sx = damp(mouse.sx, mouse.x, 3, dt);
+    mouse.sy = damp(mouse.sy, mouse.y, 3, dt);
+    cam.position.x += mouse.sx * 0.35;
+    cam.position.y += mouse.sy * 0.2;
+    pathAim.getPoint(u, aim.focus);
+    cam.lookAt(aim.focus);
+    ground.fogColor.lerp(aim.bg, 1 - Math.exp(-2 * dt));
+    ground.floorColor.copy(ground.fogColor);
+    r.setClearColor(ground.fogColor);
+    sun.target.position.copy(aim.focus).setY(0);
+    sun.position.copy(sun.target.position).add(new Vector3(4, 7, 5));
+    models.forEach((m, i) => spin(m, i, state.t, dt));
+    canvas.dataset.settled = String(Math.abs(state.u - aim.u) < 0.004);
     r.render(scene, cam);
   }
 
@@ -84,49 +89,33 @@ export function createScene(canvas, opts = {}) {
     resize();
     if (tier === 'still') frame(0);
   });
+  if (tier === 'full') {
+    addEventListener('pointermove', (e) => {
+      mouse.x = (e.clientX / innerWidth - 0.5) * 2;
+      mouse.y = -(e.clientY / innerHeight - 0.5) * 2;
+    });
+  }
   setRoute(opts.route ?? ROUTES[0], { instant: true });
-  if (tier === 'still') frame(0); else state.raf = requestAnimationFrame(loop);
+  const ready = Promise.all([
+    loadHdri(scene, r, '/hdr/studio_small_09_1k.hdr'),
+    loadStations(scene, (g) => { g.scale.setScalar(0.001); models.push(g); }),
+  ]).then(() => { state.ready = true; if (tier === 'still') frame(0); });
+  if (tier !== 'still') state.raf = requestAnimationFrame(loop);
   return {
-    tier, setRoute, canvas,
-    time: () => state.t,
+    tier, setRoute, canvas, ready, time: () => state.t,
     dispose() { cancelAnimationFrame(state.raf); r.dispose(); },
   };
 }
 
-function makeField(tier, scene) {
-  const n = COUNT[tier];
-  const geo = new CapsuleGeometry(0.2, 0.6, 10, 24);
-  const mat = new MeshPhysicalMaterial({
-    roughness: 0.28, metalness: 0.05, clearcoat: 1, clearcoatRoughness: 0.12,
-  });
-  const mesh = new InstancedMesh(geo, mat, n);
-  const seeds = Array.from({ length: n }, (_, i) => ({
-    a: (i * 2.399) % (Math.PI * 2), rad: 1.2 + ((i * 0.618) % 1) * 3.6,
-    y: (((i * 0.37) % 1) - 0.5) * 4.4, s: 0.6 + ((i * 0.29) % 1) * 0.9,
-    sp: 0.08 + ((i * 0.13) % 1) * 0.16, tint: i % 4 === 0 ? 1 : 0,
-  }));
-  scene.add(mesh);
-  return { mesh, seeds };
-}
-
-function place(mesh, seeds, t, tmp, cols, dx) {
-  const c = new Color();
-  seeds.forEach((s, i) => {
-    const a = s.a + t * s.sp;
-    const bob = Math.sin(t * s.sp * 3 + i) * 0.3;
-    tmp.position.set(Math.cos(a) * s.rad + dx, s.y + bob,
-      Math.sin(a) * s.rad - 1);
-    tmp.rotation.set(t * s.sp * 2 + i, t * s.sp + s.a, i * 0.5);
-    tmp.scale.setScalar(s.s);
-    tmp.updateMatrix();
-    mesh.setMatrixAt(i, tmp.matrix);
-    mesh.setColorAt(i, c.copy(cols[s.tint]));
-  });
-  mesh.instanceMatrix.needsUpdate = true;
-  mesh.instanceColor.needsUpdate = true;
+/** Slow turntable plus a grow-in once the model has loaded. */
+function spin(g, i, t, dt) {
+  const k = damp(g.scale.x, 1, 2.2, dt);
+  g.scale.setScalar(k);
+  g.rotation.y = -0.5 + Math.sin(t * 0.25 + i * 2) * 0.5;
 }
 
 function stub(canvas) {
   canvas.hidden = true;
-  return { tier: 'none', setRoute() {}, canvas, time: () => 0, dispose() {} };
+  return { tier: 'none', setRoute(r) { document.body.dataset.route = r.key; },
+    canvas, ready: Promise.resolve(), time: () => 0, dispose() {} };
 }

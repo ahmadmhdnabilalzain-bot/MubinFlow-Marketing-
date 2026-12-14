@@ -1,13 +1,15 @@
-# Page transitions with a scene that never restarts
+# Page transitions: one world, the camera travels
 
 Verified: 2026-12-14
 
-Read this when a site has a 3D background, a sound bed or a morphing
-hero and every page change makes it blink, restart or go silent. Code
-for each router is in [cap-transitions-routers.md](
-cap-transitions-routers.md). The same three-page site was built four
-ways in `lab/cap-transitions/` and checked with one script
-(`tools/shoot.mjs`), so the numbers below compare like with like.
+Read this when a site has a 3D background, a sound bed or a hero scene
+and every page change makes it blink, restart or go silent. A page
+change should be a camera move between stations of one world, with the
+page text rising out and in on top. Code for each router is in
+[cap-transitions-routers.md](cap-transitions-routers.md). The same
+three-page site was built four ways in `lab/cap-transitions/` and
+checked by one script (`tools/shoot.mjs`), so results compare like
+with like.
 
 ## What the reference does
 
@@ -18,107 +20,136 @@ time was unchanged and the page held three canvases [S39620]. So the
 scene is a long-lived object and the router only swaps the content
 above it. Technique only: no code, design or asset was taken.
 
-Honest gap: the capture shows persistence, not the page-to-page
-choreography. At 2.5 s after our click the frame still showed the home
-scene, so we cannot quote Lusion's timings; ours are our own.
+Honest gap: the capture proves persistence, not the choreography. Our
+frame at 2.5 s after the click still showed the home scene, so we
+cannot quote its timings; ours are our own.
 
-## Which one to use
+## The design that passes the owner's rules
+
+- Real material, not drawn shapes: three CC0 Poly Haven models (a
+  camera, a brass lantern, a field radio) lit by a CC0 HDRI, on a sand
+  floor that takes real shadows. Licences: `public/models/LICENCE.txt`.
+- Typography is the page: a 17vw italic serif headline over the
+  canvas, mono captions, an index of projects set as ruled lines.
+- No cards, pills, thumbnails or boxed panels. The nav is a hairline
+  rule with text links that lean toward the pointer. The sound control
+  is a text link too.
+- Grain over everything (an SVG noise tile whose transform steps),
+  fog that dissolves distant stations, a ground colour per page.
+- Entrance choreography: words rise out of a clip, one by one; rules
+  draw in; small print follows. The exit reverses it, faster.
+- Only transform, opacity and clip are animated. Lenis smooths scroll
+  and is off for reduced motion. No GSAP.
+
+## Which router
 
 - Content site, no framework, 3D optional: **cross-document VT**. The
-  canvas restarts (clock and pose carried over); the morph is native.
+  canvas restarts; the clock and camera pose are carried over so the
+  flight continues; sound resumes with a gap.
 - Persistent canvas or audio on an Astro site: **Astro ClientRouter**.
-  Same node persists; the same CSS names give the morph.
 - Persistent canvas on plain HTML pages: **Taxi.js on a Vite MPA**.
-  Same node persists; morph via Motion or `enableViewTransitions`.
-- React app on the App Router: **layout plus `template.tsx`**. Same
-  node persists; a morph is not built in, add View Transitions by hand.
+- React app on the App Router: **layout plus `template.tsx`**.
 
 Rules of thumb:
 
 - If sound must not stop, a cross-document site cannot do it. Pick a
   router.
-- If the site is mostly text and images and the scene is decoration,
-  cross-document VT is the least code and the most robust; Firefox and
-  old Safari just navigate normally.
-- Astro gives the most for the least: persistence, announcer, scroll
-  restore and View Transitions in one component [S39622].
-- Taxi suits agency-style hand-written pages and custom leave and enter
-  choreography [S39623]. You own scroll restore.
-- In Next, put the persistent parts in the layout and the enter in
+- If the scene is decoration, cross-document VT is the least code and
+  the most robust; Firefox and old Safari just navigate normally.
+- Astro gives persistence, announcer, scroll restore and View
+  Transitions in one component [S39622].
+- Taxi suits hand-written pages and custom choreography [S39623]. You
+  own scroll restore.
+- In Next, put persistent parts in the layout and the enter in
   `template.tsx` [S39624]; the exit has to be played from the click.
 
-## The persistent scene contract
+## The persistent world contract
 
-One module (`shared/scene.js`) serves all four variants:
+`shared/scene.js` and `shared/world.js` serve all four variants:
 
-- `createScene(canvas, { route, resumeAt })` builds the renderer once.
-- `setRoute(route)` sets targets only. The loop damps camera and colours
-  towards them (`1 - exp(-2.4 dt)`), so a page change is a glide, never
-  a rebuild. Route data (`palette`, `cam`) lives in one table.
-- `time()` feeds an on-screen readout. If it resets in a screenshot,
-  the canvas restarted: use this as the test.
-- A tier switch picks the quality (`shared/tier.js`): `full` animates,
-  `lite` is a phone (22 shapes, pixel ratio 1.5), `still` renders one
-  frame and one more per route, `none` hides the canvas and shows a CSS
-  gradient. `still` is chosen for reduced motion or two or fewer cores.
+- `createScene(canvas, { route, resumeAt })` builds the renderer, the
+  HDRI, the floor, the sun and the three stations once.
+- `setRoute(route)` only sets targets. A damped value `u` runs along
+  two Catmull-Rom paths (eye and aim) through the stations, so the
+  camera flies a curve, never cuts. Page colour and fog follow.
+- Call `setRoute` when the click happens, not after the swap: the
+  flight and the text exit then overlap, which makes it one move.
+- `time()` feeds a clock readout. If it resets in a screenshot the
+  canvas restarted. `canvas.dataset.settled` says when a flight ends;
+  the shoot scripts wait on it.
+- A view offset shifts the picture 20% right (desktop) or up (phone) so
+  the model never sits under the headline.
+- Tiers (`shared/tier.js`): `full` animates with pointer parallax;
+  `lite` is the phone (pixel ratio 1.5, no antialias); `still` draws a
+  frame per route for reduced motion or two cores; `none` shows a real
+  render of the world as a poster (`public/posters/*.jpg`, made by
+  `tools/poster.mjs`).
+- The world is vanilla three.js shared by all four variants. The brief
+  asked for R3F: we did not port it, so the Next variant mounts the
+  same canvas from a client component rather than a `<Canvas>`.
 
 ## Checks every variant must pass
 
 Run `node tools/shoot.mjs <variant> <url>`; it writes shots and
-`evidence.json`. We read these fields:
+`evidence.json`:
 
-- Canvas mark survives the navigation (`mark: orig`), except in the
-  cross-document variant where a new document is expected.
+- Canvas mark survives the navigation (not in cross-document).
 - Focus lands on `main` or its heading after a router navigation.
-- A live region reads "Work · Atelier Demo" (title plus site name).
+- A live region reads the new title.
 - Scroll: scroll to 380, go forward, press back, expect 380.
-- Reduced motion: no slide, no curtain, no morph; the swap is instant
-  and the scene draws one frame per route.
-- Sound: press the button, navigate, read `audio.currentTime`
-  (`tools/audio-check.mjs`). It must keep rising.
+- Reduced motion: no flight, no word animation; one frame per route.
+- Sound: `tools/audio-check.mjs` presses Sound, navigates and reads
+  `audio.currentTime`; it must keep rising.
 
 ## Measured results
 
-See the shot folders under `lab/cap-transitions/shots/<variant>/`.
-
-Order below: VT, Astro, Taxi, Next.
+Order below: VT, Astro, Taxi, Next. Source: `evidence.json` per
+variant in `lab/cap-transitions/shots/`.
 
 - Same canvas node: no (new page), yes, yes, yes.
-- Scene clock continues: yes (carried), yes, yes, yes.
-- Back restores scroll 380: yes (browser), yes, yes after fix, yes.
-- Focus after nav: none needed; main (our code); heading (Taxi);
-  main (our code).
-- Announcement: browser; Astro; Taxi; Next.
+- Scene clock continues: yes in all four (home 0.2 s to 9 s after
+  three navigations and back and forward).
+- Back restores scroll 380: yes (browser), yes, yes, yes. On the phone
+  Astro and Taxi land at 388, 8 px over, cause not found.
+- Focus after nav: none needed; `main` (our code); the h1 (Taxi);
+  `main` (our code).
+- Announcement: browser; Astro, reads the page title; Taxi, reads it;
+  Next, its own announcer (not read by our probe).
 - Audio after nav: resumes with a gap; continuous; continuous;
   continuous.
-- Shared morph seen: yes, yes, no (curtain), no (curtain).
+- Camera flight seen in a filmstrip: yes, in all four (sheets in
+  `shots/sheets/`). The shared-element morph of the first draft was
+  dropped: the camera move replaces it.
 
 ## Phone and reduced motion
 
-- Phone (375 wide): `lite` tier, morph 0.5 s, page-in delay 60 ms, the
-  scene offset to the right is dropped so shapes sit behind the text,
-  and a dark scrim keeps copy readable.
-- Reduced motion: every transition rule is neutralised in CSS
-  (`animation: none`) and the routers skip their tweens
-  (`if (reduce) return done()`); the camera snaps and `still` redraws.
-- No WebGL: the canvas is hidden and `body.no-gl` paints a gradient; the
-  transitions still work because they never needed the canvas.
+- Phone (375 wide): `lite` tier, picture shifted up so the model sits
+  above the headline, nav drops to a second row, the year column goes.
+- Reduced motion: transitions are neutralised in CSS and in
+  `shared/motion.js` (`enter` and `leave` return at once); Lenis is not
+  started; the scene draws one frame per route and snaps its camera.
+- No WebGL: the poster render sits behind the page; text and
+  transitions work unchanged.
 
 ## Pitfalls
 
-- Unique names: two elements with one `view-transition-name` on a page
-  cancel the whole transition.
-- Do not name large text blocks: they snapshot as images and soften.
-- Route data in one table. Our first draft held colours in three files.
+- A body background paints above a negative z-index canvas. We lost
+  two stations to `body[data-route] { background }`; use the html
+  element or a fixed pseudo-element behind the canvas.
+- Models load after first paint: start them at scale 0.001 and let a
+  damped value grow them in, or they pop.
+- Unique `view-transition-name` per page; do not name big text blocks.
+- Headless software GL runs a few frames a second, so mid-flight shots
+  show timing only roughly; wait for `data-settled` before a still.
 - Audio needs a press. Never autoplay; show state with `aria-pressed`.
-- Headless GPUs are slow: swiftshader ran the scene at a few frames a
-  second, so mid-transition shots show timing only roughly. Use the
-  3 s slow mode for cross-document filmstrips.
 
 ## Side by side with the reference
 
-We reach the behaviour: persistent scene, no restart, morph, back and
-forward, focus, announcements, reduced motion. We do not reach the
-look: Lusion's scene has authored models and lighting inside a framed
-panel; ours is 40 capsules with a room environment. The recipe teaches
-the router and persistence layer, not the art.
+Lusion's scene is authored for the brand and fills the frame; ours is
+three stock CC0 objects on sand. We match the structure (one world,
+camera between scenes, type over canvas, grain) and not the art
+direction or the depth of its materials and post effects. Against the
+atlas leaders (library/bar/atlas-findings.md) these pages would sit in
+tier 2: strong type and real models, no custom object. The recipe
+teaches the persistence and travel layer; the art needs a
+project-specific model.

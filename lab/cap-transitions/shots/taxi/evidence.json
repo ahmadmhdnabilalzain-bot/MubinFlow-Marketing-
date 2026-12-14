@@ -6,7 +6,7 @@
    "home": {
     "url": "/taxi/index.html",
     "mark": "orig",
-    "hud": "scene 0.1 s · full",
+    "hud": "scene 0.3 s · full",
     "focus": "body#",
     "live": "",
     "scrollY": 0,
@@ -17,7 +17,7 @@
    "work": {
     "url": "/taxi/work.html",
     "mark": "orig",
-    "hud": "scene 2.9 s · full",
+    "hud": "scene 4.1 s · full",
     "focus": "h1#",
     "live": "Work · Atelier Demo",
     "scrollY": 0,
@@ -28,7 +28,7 @@
    "workScrolled": {
     "url": "/taxi/work.html",
     "mark": "orig",
-    "hud": "scene 3.5 s · full",
+    "hud": "scene 4.4 s · full",
     "focus": "h1#",
     "live": "Work · Atelier Demo",
     "scrollY": 380,
@@ -39,7 +39,7 @@
    "contact": {
     "url": "/taxi/contact.html",
     "mark": "orig",
-    "hud": "scene 4.6 s · full",
+    "hud": "scene 8.1 s · full",
     "focus": "h1#",
     "live": "Contact · Atelier Demo",
     "scrollY": 0,
@@ -50,7 +50,7 @@
    "back": {
     "url": "/taxi/work.html",
     "mark": "orig",
-    "hud": "scene 5.8 s · full",
+    "hud": "scene 8.7 s · full",
     "focus": "h1#",
     "live": "Work · Atelier Demo",
     "scrollY": 380,
@@ -61,7 +61,7 @@
    "forward": {
     "url": "/taxi/contact.html",
     "mark": "orig",
-    "hud": "scene 6.6 s · full",
+    "hud": "scene 9.8 s · full",
     "focus": "h1#",
     "live": "Contact · Atelier Demo",
     "scrollY": 0,
@@ -74,7 +74,7 @@
    "home": {
     "url": "/taxi/index.html",
     "mark": "orig",
-    "hud": "scene 0.0 s · lite",
+    "hud": "scene 0.4 s · lite",
     "focus": "body#",
     "live": "",
     "scrollY": 0,
@@ -85,7 +85,7 @@
    "work": {
     "url": "/taxi/work.html",
     "mark": "orig",
-    "hud": "scene 2.4 s · lite",
+    "hud": "scene 5.0 s · lite",
     "focus": "h1#",
     "live": "Work · Atelier Demo",
     "scrollY": 0,
@@ -96,7 +96,7 @@
    "workScrolled": {
     "url": "/taxi/work.html",
     "mark": "orig",
-    "hud": "scene 3.2 s · lite",
+    "hud": "scene 5.7 s · lite",
     "focus": "h1#",
     "live": "Work · Atelier Demo",
     "scrollY": 380,
@@ -107,7 +107,7 @@
    "contact": {
     "url": "/taxi/contact.html",
     "mark": "orig",
-    "hud": "scene 5.1 s · lite",
+    "hud": "scene 10.0 s · lite",
     "focus": "h1#",
     "live": "Contact · Atelier Demo",
     "scrollY": 0,
@@ -118,10 +118,10 @@
    "back": {
     "url": "/taxi/work.html",
     "mark": "orig",
-    "hud": "scene 7.2 s · lite",
+    "hud": "scene 12.0 s · lite",
     "focus": "h1#",
     "live": "Work · Atelier Demo",
-    "scrollY": 380,
+    "scrollY": 388,
     "title": "Work · Atelier Demo",
     "vt": false,
     "audio": true
@@ -129,7 +129,7 @@
    "forward": {
     "url": "/taxi/contact.html",
     "mark": "orig",
-    "hud": "scene 9.2 s · lite",
+    "hud": "scene 13.9 s · lite",
     "focus": "h1#",
     "live": "Contact · Atelier Demo",
     "scrollY": 0,
@@ -257,7 +257,7 @@
     "hud": "scene 0.0 s · still",
     "focus": "h1#",
     "live": "Work · Atelier Demo",
-    "scrollY": 380,
+    "scrollY": 388,
     "title": "Work · Atelier Demo",
     "vt": false,
     "audio": true

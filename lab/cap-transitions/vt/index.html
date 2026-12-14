@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <title>Home · Atelier Demo</title>
-<meta name="description" content="One canvas, one sound bed, three pages.
-Navigate and watch the scene carry on: the clock below never resets.">
+<meta name="description" content="One canvas, one sound bed, three pages. Change
+page and the camera travels to the next room of the same world.">
 <link rel="stylesheet" href="../shared/styles.css">
 <link rel="stylesheet" href="./vt.css">
 </head>
@@ -18,23 +19,22 @@ Navigate and watch the scene carry on: the clock below never resets.">
 <header class="bar">
 <a class="brand" href="./index.html">Atelier Demo</a>
 <nav class="menu" aria-label="Main">
-<a data-nav="home" href="./index.html" aria-current="page">Studio</a>
-<a data-nav="work" href="./work.html">Work</a>
-<a data-nav="contact" href="./contact.html">Contact</a>
+<a data-nav="home" href="./index.html" aria-current="page">01 Studio</a>
+<a data-nav="work" href="./work.html">02 Work</a>
+<a data-nav="contact" href="./contact.html">03 Contact</a>
 </nav>
 <button class="snd" type="button" aria-pressed="false">
 <span data-label>Sound off</span>
 </button>
 </header>
 <main id="main" tabindex="-1">
-<h1>Motion that never restarts</h1>
-<p class="lede">One canvas, one sound bed, three pages. Navigate and watch the
-scene carry on: the clock below never resets.</p>
-<a class="card" href="./work.html" data-feature>
-<div class="thumb" data-morph style="--c0:#ff5a36;--c1:#ffe7d6">
-</div>
-<h2>Featured: Souq Notes</h2>
-<span>Open the work page</span>
+<p class="kicker fade">01 / Studio</p>
+<h1 data-split>Held in one scene</h1>
+<p class="lede fade">One canvas, one sound bed, three pages. Change page and the
+camera travels to the next room of the same world.</p>
+<a class="more fade" href="./work.html">
+<span>See the work</span>
+<i class="arrow" aria-hidden="true">→</i>
 </a>
 </main>
 <div class="hud" id="hud" aria-hidden="true">

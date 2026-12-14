@@ -3,9 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <title>Work · Atelier Demo</title>
-<meta name="description" content="Three demo projects, shown as shapes. The
-banner above morphs from the card you left behind.">
+<meta name="description" content="Three demo projects, set as an index. The
+world behind does not reload between them.">
 <link rel="stylesheet" href="../shared/styles.css">
 <link rel="stylesheet" href="./taxi.css">
 </head>
@@ -18,9 +19,9 @@ banner above morphs from the card you left behind.">
 <header class="bar">
 <a class="brand" href="./index.html">Atelier Demo</a>
 <nav class="menu" aria-label="Main">
-<a data-nav="home" href="./index.html">Studio</a>
-<a data-nav="work" href="./work.html" aria-current="page">Work</a>
-<a data-nav="contact" href="./contact.html">Contact</a>
+<a data-nav="home" href="./index.html">01 Studio</a>
+<a data-nav="work" href="./work.html" aria-current="page">02 Work</a>
+<a data-nav="contact" href="./contact.html">03 Contact</a>
 </nav>
 <button class="snd" type="button" aria-pressed="false">
 <span data-label>Sound off</span>
@@ -28,31 +29,36 @@ banner above morphs from the card you left behind.">
 </header>
 <div data-taxi>
 <main id="main" tabindex="-1" class="tall" data-taxi-view>
-<div class="thumb banner" data-morph style="--c0:#ff5a36;--c1:#ffe7d6">
-</div>
-<h1>Selected work</h1>
-<p class="lede">Three demo projects, shown as shapes. The banner above morphs
-from the card you left behind.</p>
-<div class="grid">
-<div class="card">
-<div class="thumb" style="--c0:#2f4bff;--c1:#e9ecff">
-</div>
-<h2>Gulf Lines</h2>
-<span>Brand film</span>
-</div>
-<div class="card">
-<div class="thumb" style="--c0:#ff5a36;--c1:#ffe7d6">
-</div>
-<h2>Souq Notes</h2>
-<span>Product site</span>
-</div>
-<div class="card">
-<div class="thumb" style="--c0:#18c29c;--c1:#dcfff4">
-</div>
-<h2>Majlis Audio</h2>
-<span>Sound identity</span>
-</div>
-</div>
+<p class="kicker fade">02 / Work</p>
+<h1 data-split>Work</h1>
+<p class="lede fade">Three demo projects, set as an index. The world behind does
+not reload between them.</p>
+<ol class="index">
+<li class="row">
+<span class="rule">
+</span>
+<span class="no fade">01</span>
+<span class="ttl fade">Gulf Lines</span>
+<span class="kind fade">Brand film</span>
+<span class="yr fade">2025</span>
+</li>
+<li class="row">
+<span class="rule">
+</span>
+<span class="no fade">02</span>
+<span class="ttl fade">Souq Notes</span>
+<span class="kind fade">Product site</span>
+<span class="yr fade">2025</span>
+</li>
+<li class="row">
+<span class="rule">
+</span>
+<span class="no fade">03</span>
+<span class="ttl fade">Majlis Audio</span>
+<span class="kind fade">Sound identity</span>
+<span class="yr fade">2024</span>
+</li>
+</ol>
 </main>
 </div>
 <div class="hud" id="hud" aria-hidden="true">

@@ -1,30 +1,34 @@
 import { ROUTES } from './routes.js';
 
 const byKey = Object.fromEntries(ROUTES.map((r) => [r.key, r]));
-const style = (r) => `--c0:${r.palette[0]};--c1:${r.palette[1]}`;
 
-const CARDS = [
-  ['Gulf Lines', 'Brand film', 'home'],
-  ['Souq Notes', 'Product site', 'work'],
-  ['Majlis Audio', 'Sound identity', 'contact'],
+const PROJECTS = [
+  ['01', 'Gulf Lines', 'Brand film', '2025'],
+  ['02', 'Souq Notes', 'Product site', '2025'],
+  ['03', 'Majlis Audio', 'Sound identity', '2024'],
 ];
 
-/** Inner HTML of <main>. `href(slug)` lets each variant set its URLs. */
+/** Inner HTML of <main>. `href(key)` lets each variant set its URLs. */
 export function mainHtml(key, href) {
   const r = byKey[key];
-  const head = `<h1>${r.h1}</h1><p class="lede">${r.lede}</p>`;
+  const top = `<p class="kicker fade">${r.no} / ${r.label}</p>
+<h1 data-split>${r.h1}</h1>
+<p class="lede fade">${r.lede}</p>`;
   if (key === 'home') {
-    return `${head}<a class="card" href="${href('work')}" data-feature>
-  <div class="thumb" data-morph style="${style(byKey.work)}"></div>
-  <h2>Featured: Souq Notes</h2><span>Open the work page</span></a>`;
+    return `${top}
+<a class="more fade" href="${href('work')}"><span>See the work</span>
+<i class="arrow" aria-hidden="true">→</i></a>`;
   }
   if (key === 'work') {
-    return `<div class="thumb banner" data-morph style="${style(r)}"></div>
-${head}<div class="grid">${CARDS.map(([t, k, p]) => `<div class="card">
-  <div class="thumb" style="${style(byKey[p])}"></div>
-  <h2>${t}</h2><span>${k}</span></div>`).join('')}</div>`;
+    return `${top}
+<ol class="index">${PROJECTS.map(([n, t, k, y]) => `<li class="row">
+<span class="rule"></span><span class="no fade">${n}</span>
+<span class="ttl fade">${t}</span><span class="kind fade">${k}</span>
+<span class="yr fade">${y}</span></li>`).join('')}</ol>`;
   }
-  return `${head}<dl class="facts"><dt>Studio</dt><dd>Atelier Demo, Dubai</dd>
-<dt>Email</dt><dd><a href="mailto:hello@example.com">hello@example.com</a></dd>
+  return `${top}
+<a class="mail fade" href="mailto:hello@example.com"><span>
+hello@example.com</span></a>
+<dl class="facts fade"><dt>Studio</dt><dd>Atelier Demo, Dubai</dd>
 <dt>Hours</dt><dd>Sun to Thu, 9:00 to 18:00 GST</dd></dl>`;
 }

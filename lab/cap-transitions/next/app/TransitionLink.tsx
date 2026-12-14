@@ -2,10 +2,8 @@
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { ComponentProps, MouseEvent } from 'react';
-import { routeForPath } from '../../shared/routes.js';
-import { cover } from '../lib/curtain';
-
-const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { leave } from '../../shared/motion.js';
+import { announceIntent } from '../lib/route-intent';
 
 /** A Link that plays the exit before the router swaps the page. */
 export default function TransitionLink(props: ComponentProps<typeof Link>) {
@@ -13,11 +11,12 @@ export default function TransitionLink(props: ComponentProps<typeof Link>) {
   async function onClick(e: MouseEvent<HTMLAnchorElement>) {
     props.onClick?.(e);
     const modified = e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0;
-    if (e.defaultPrevented || modified || reduce()) return;
+    if (e.defaultPrevented || modified) return;
     e.preventDefault();
     const href = String(props.href);
-    await cover(routeForPath(href).palette[0]);
-    router.push(href);
+    announceIntent(href);                 // camera starts flying now
+    await leave(document.getElementById('main') ?? document);
+    router.push(href);                    // then the swap
   }
   return <Link {...props} onClick={onClick} />;
 }

@@ -1,6 +1,2 @@
 /* Taxi swaps only [data-taxi]; canvas, audio and header stay put. */
-[data-taxi-view] { will-change: transform, opacity; }
-.curtain { background: #f4f5fa; }
-@media (prefers-reduced-motion: reduce) {
-  .curtain { display: none; }
-}
+[data-taxi-view] { will-change: opacity; }

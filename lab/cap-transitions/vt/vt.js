@@ -5,6 +5,9 @@ import { createScene } from '../shared/scene.js';
 import { ROUTES, routeForPath } from '../shared/routes.js';
 import { wireSound } from '../shared/audio.js';
 import { startHud } from '../shared/hud.js';
+import { enter } from '../shared/motion.js';
+import { magnetise } from '../shared/magnet.js';
+import { smooth } from '../shared/smooth.js';
 
 const KEY = 'cap-vt';
 const read = () => {
@@ -23,6 +26,9 @@ scene.setRoute(route);
 wireSound(document.querySelector('.snd'), audio);
 startHud(document.getElementById('hud'), scene, audio);
 document.body.classList.toggle('no-gl', scene.tier === 'none');
+magnetise(document.querySelectorAll('nav.menu a, .snd'));
+smooth();
+enter(document);
 
 // Audio cannot survive a document swap: resume it where it stopped.
 if (prev.playing) {

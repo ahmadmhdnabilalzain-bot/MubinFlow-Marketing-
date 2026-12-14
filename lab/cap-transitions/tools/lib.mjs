@@ -42,3 +42,13 @@ export async function open(browser, size, opts = {}) {
 }
 
 export const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Wait for the camera flight: it must start (settled false) and end. */
+export async function settleCamera(page) {
+  const flag = (v) => page.waitForFunction(
+    (x) => document.querySelector('canvas')?.dataset.settled === x,
+    v, { timeout: 45000, polling: 100 }).catch(() => {});
+  await flag('false');
+  await flag('true');
+  await wait(700);
+}

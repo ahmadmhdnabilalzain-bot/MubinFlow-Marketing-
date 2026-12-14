@@ -22,8 +22,8 @@ function wrap(html) {
 function chrome(variant, r) {
   const cur = (x) => (x.key === r.key ? ' aria-current="page"' : '');
   const nav = ROUTES.map((x) => `<a data-nav="${x.key}" `
-    + `href="./${file(x.slug)}"${cur(x)}>${x.label}</a>`).join('');
-  const body = mainHtml(r.key, (s) => `./${file(s === 'home' ? '' : s)}`);
+    + `href="./${file(x.slug)}"${cur(x)}>${x.no} ${x.label}</a>`).join('');
+  const body = mainHtml(r.key, (k) => `./${file(k === 'home' ? '' : k)}`);
   const cls = r.tall ? ' class="tall"' : '';
   const open = `<main id="main" tabindex="-1"${cls}`;
   const main = variant === 'taxi'
@@ -47,6 +47,7 @@ function page(variant, r) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
 <title>${r.title} · ${BRAND}</title>
 <meta name="description" content="${r.lede}">
 <link rel="stylesheet" href="../shared/styles.css">

@@ -6,7 +6,7 @@
    "home": {
     "url": "/vt/index.html",
     "mark": "orig",
-    "hud": "scene 1.0 s · full",
+    "hud": "scene 0.2 s · full",
     "focus": "body#",
     "live": null,
     "scrollY": 0,
@@ -17,12 +17,12 @@
    "work": {
     "url": "/vt/work.html",
     "mark": null,
-    "hud": "scene 4.1 s · full",
+    "hud": "scene 4.4 s · full",
     "focus": "body#",
     "live": null,
     "scrollY": 0,
     "title": "Work · Atelier Demo",
-    "vt": true,
+    "vt": false,
     "audio": true
    },
    "workScrolled": {
@@ -33,13 +33,13 @@
     "live": null,
     "scrollY": 380,
     "title": "Work · Atelier Demo",
-    "vt": true,
+    "vt": false,
     "audio": true
    },
    "contact": {
     "url": "/vt/contact.html",
     "mark": null,
-    "hud": "scene 5.6 s · full",
+    "hud": "scene 8.5 s · full",
     "focus": "body#",
     "live": null,
     "scrollY": 0,
@@ -50,23 +50,23 @@
    "back": {
     "url": "/vt/work.html",
     "mark": null,
-    "hud": "scene 7.7 s · full",
+    "hud": "scene 9.0 s · full",
     "focus": "body#",
     "live": null,
     "scrollY": 380,
     "title": "Work · Atelier Demo",
-    "vt": true,
+    "vt": false,
     "audio": true
    },
    "forward": {
     "url": "/vt/contact.html",
     "mark": null,
-    "hud": "scene 10.2 s · full",
+    "hud": "scene 9.9 s · full",
     "focus": "body#",
     "live": null,
     "scrollY": 0,
     "title": "Contact · Atelier Demo",
-    "vt": true,
+    "vt": false,
     "audio": true
    }
   },
@@ -74,7 +74,7 @@
    "home": {
     "url": "/vt/index.html",
     "mark": "orig",
-    "hud": "scene 1.7 s · lite",
+    "hud": "scene 0.2 s · lite",
     "focus": "body#",
     "live": null,
     "scrollY": 0,
@@ -85,7 +85,7 @@
    "work": {
     "url": "/vt/work.html",
     "mark": null,
-    "hud": "scene 5.5 s · lite",
+    "hud": "scene 5.0 s · lite",
     "focus": "body#",
     "live": null,
     "scrollY": 0,
@@ -96,7 +96,7 @@
    "workScrolled": {
     "url": "/vt/work.html",
     "mark": null,
-    "hud": "scene 6.0 s · lite",
+    "hud": "scene 5.5 s · lite",
     "focus": "body#",
     "live": null,
     "scrollY": 380,
@@ -107,7 +107,7 @@
    "contact": {
     "url": "/vt/contact.html",
     "mark": null,
-    "hud": "scene 8.9 s · lite",
+    "hud": "scene 10.0 s · lite",
     "focus": "body#",
     "live": null,
     "scrollY": 0,
@@ -118,23 +118,23 @@
    "back": {
     "url": "/vt/work.html",
     "mark": null,
-    "hud": "scene 13.1 s · lite",
+    "hud": "scene 13.0 s · lite",
     "focus": "body#",
     "live": null,
     "scrollY": 380,
     "title": "Work · Atelier Demo",
-    "vt": true,
+    "vt": false,
     "audio": true
    },
    "forward": {
     "url": "/vt/contact.html",
     "mark": null,
-    "hud": "scene 17.2 s · lite",
+    "hud": "scene 16.2 s · lite",
     "focus": "body#",
     "live": null,
     "scrollY": 0,
     "title": "Contact · Atelier Demo",
-    "vt": true,
+    "vt": false,
     "audio": true
    }
   },
@@ -248,7 +248,7 @@
     "live": null,
     "scrollY": 0,
     "title": "Contact · Atelier Demo",
-    "vt": true,
+    "vt": false,
     "audio": true
    },
    "back": {
@@ -259,7 +259,7 @@
     "live": null,
     "scrollY": 380,
     "title": "Work · Atelier Demo",
-    "vt": true,
+    "vt": false,
     "audio": true
    },
    "forward": {
@@ -270,7 +270,7 @@
     "live": null,
     "scrollY": 0,
     "title": "Contact · Atelier Demo",
-    "vt": true,
+    "vt": false,
     "audio": true
    }
   }

@@ -2,54 +2,65 @@
 
 Verified: 2026-12-14
 
-Read [cap-transitions.md](cap-transitions.md) first for the choice
-table and the checks. This file holds the working code, one section per
-variant, all run in `lab/cap-transitions/`. Shared scene, tier switch,
-focus and sound code live in `lab/cap-transitions/shared/`.
+Read [cap-transitions.md](cap-transitions.md) first for the design and
+the checks. This file holds the working code, one section per variant,
+all run in `lab/cap-transitions/`. Shared world, tier switch, motion,
+magnet, smooth scroll, focus and sound code live in
+`lab/cap-transitions/shared/`.
+
+## Shared pieces every variant calls
+
+```js
+const scene = createScene(canvas, { route });  // once per visit
+scene.setRoute(route);        // on click: the camera starts to fly
+await leave(oldMain);         // words rise out of their clips
+enter(newMain);               // words rise in, rules draw, small print
+jump(0);                      // Lenis: reset or restore scroll
+magnetise(document.querySelectorAll('nav.menu a, .snd'));
+```
+
+`enter` and `leave` (`shared/motion.js`) split `[data-split]` text into
+word clips and animate `.wi`, `.rule` and `.fade` with Motion `animate`
+and `stagger` [S39626]. They return at once under reduced motion.
+Hide text until `enter` runs with `.js:not(.ready) [data-split]`, and
+set `js` from an inline script so no-JS visitors still read the page.
 
 ## 1. Cross-document View Transitions (plain MPA)
 
-No router. Each page opts in and names what should move [S39621].
+No router. Each page opts in and names what should persist [S39621].
 
 ```css
 @view-transition { navigation: auto; }
 header.bar { view-transition-name: site-header; }
+canvas#scene { view-transition-name: scene; }
 main { view-transition-name: page; }
-[data-morph] { view-transition-name: morph; } /* one per page */
-::view-transition-group(morph) {
-  animation-duration: 650ms; animation-timing-function: var(--ease);
-}
-::view-transition-old(page) { animation: 280ms var(--ease) both out; }
-::view-transition-new(page) { animation: 520ms 120ms var(--ease) both in; }
+::view-transition-old(page) { animation: 220ms ease-in both out; }
+::view-transition-new(page) { animation: none; }  /* JS enters */
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*), ::view-transition-old(*),
   ::view-transition-new(*) { animation: none !important; }
 }
 ```
 
-A name must be unique per page. The thumb on the home page and the
-banner on the work page share `morph`, so the browser grows one into
-the other. The canvas is a new element on every page, so carry the
-scene across with `pageswap` [S39625] and read it back on boot
-(`vt/vt.js`):
+The canvas is a new element on every page. Carry the world across with
+`pageswap` [S39625] and read it back on boot (`vt/vt.js`):
 
 ```js
 addEventListener('pageswap', () => sessionStorage.setItem('cap-vt',
   JSON.stringify({ t: scene.time(), route: route.key,
     playing: !audio.paused, at: audio.currentTime })));
 // next page: createScene(canvas, { route: from, resumeAt: t });
-// then scene.setRoute(route) so the camera glides from the old pose.
+// then scene.setRoute(route): the camera flies on from the old pose.
 ```
 
-Audio resumes from `at` with a gap (we measured about 0.7 s lost on a
-fast machine) and only if the browser allows `play()` without a press.
-Firefox and older Safari ignore the rule: the site simply navigates.
+Audio resumes from `at` with a gap (about 0.7 s lost on a fast machine)
+and only if the browser allows `play()` without a press. Firefox and
+older Safari ignore the rule: the site simply navigates.
 
 ## 2. Astro ClientRouter with `transition:persist`
 
-`<ClientRouter />` in the layout head turns the site into a client
-router built on `document.startViewTransition` [S39622]. Persist the
-nodes that must never restart:
+`<ClientRouter />` in the layout head makes a client router on
+`document.startViewTransition` [S39622]. Persist what must not restart:
 
 ```astro
 <canvas id="scene" aria-hidden="true" transition:persist></canvas>
@@ -57,30 +68,28 @@ nodes that must never restart:
 <header class="bar" transition:persist>...</header>
 ```
 
-Module scripts run once per visit, so create the scene at the top level
-and hang per-page work on the router events (`astro/src/scripts/boot.js`):
+Module scripts run once per visit, so build the world at the top level
+and hang the rest on router events (`astro/src/scripts/boot.js`):
 
 ```js
-const scene = createScene(canvas, { route: here() });
-let first = true;
+document.addEventListener('astro:before-preparation', (e) =>
+  scene.setRoute(routeForPath(e.to.pathname)));   // fly at once
+document.addEventListener('astro:after-swap', () =>
+  document.documentElement.classList.add('js'));  // swap drops classes
 document.addEventListener('astro:page-load', () => {
-  scene.setRoute(here());            // camera and palette glide
-  markCurrent(location.pathname, routeForPath);
-  if (!first) resetFocus();          // Astro does not move focus
-  first = false;
+  enter(document); markCurrent(location.pathname, routeForPath);
+  if (!first) resetFocus();   // Astro does not move focus
 });
 ```
 
-Because the router already calls the View Transitions API, the same
-CSS names (`morph`, `page`, `site-header`) work unchanged; leave out
-the `@view-transition` rule. Astro announces the new title and restores
-scroll on back and forward by itself.
+Astro announces the new title and restores scroll on back and forward
+by itself. The same CSS names work (`site-header`, `page`); leave out
+the `@view-transition` rule.
 
 ## 3. Taxi.js on a Vite MPA
 
-Pages stay real HTML files. Taxi fetches the next file and swaps only
-the `[data-taxi]` wrapper [S39623]; canvas, audio and header sit
-outside it:
+Pages stay real HTML. Taxi fetches the next file and swaps only the
+`[data-taxi]` wrapper [S39623]; canvas, audio and header sit outside:
 
 ```html
 <canvas id="scene"></canvas><audio id="bed" src="..."></audio>
@@ -89,86 +98,77 @@ outside it:
 ```
 
 ```js
-class Curtain extends Transition {
-  async onLeave({ from, trigger, done }) {
-    await Promise.all([
-      animate(from, { opacity: 0, y: -30 }, { duration: 0.3, ease }).finished,
-      animate(curtain, { y: ['101%', '0%'] }, { duration: 0.5, ease }).finished,
-    ]);
-    done();
-  }
-  async onEnter({ to, done }) {
-    animate(to, { opacity: [0, 1], y: [40, 0] }, { duration: 0.6, ease });
-    await animate(curtain, { y: ['0%', '-101%'] },
-      { duration: 0.55, ease }).finished;
-    done();
-  }
+class Words extends Transition {
+  async onLeave({ from, done }) { await leave(from); done(); }
+  onEnter({ to, done }) { enter(to); setTimeout(done, 350); }
 }
-const taxi = new Core({ transitions: { default: Curtain },
+const taxi = new Core({ transitions: { default: Words },
   enableAccessibility: true, enablePrefetch: 'hover' });
+taxi.on('NAVIGATE_OUT', ({ to }) => {      // fly while words leave
+  offsets.set(here, scrollY);
+  scene.setRoute(routeForPath(new URL(to.finalUrl, location).pathname));
+});
 ```
 
-`enableAccessibility: true` adds the live region and moves focus; it is
-off by default. Taxi leaves scroll alone: set
+`enableAccessibility: true` adds the live region and moves focus; it
+is off by default. Taxi leaves scroll alone: set
 `history.scrollRestoration = 'manual'`, save `scrollY` on
-`NAVIGATE_OUT` under the page on screen and restore it on `NAVIGATE_IN`
-when `taxi.isPopping` is true (`taxi/taxi.js`). Do not key the save by
-`location.href`: during a back press it already names the target page.
-Taxi also has `enableViewTransitions` for morphs; we used Motion for
-the curtain instead [S39626].
+`NAVIGATE_OUT` under the page on screen and restore it on
+`NAVIGATE_IN` when `taxi.isPopping` (`taxi/taxi.js`). Do not key the
+save by `location.href`: on a back press it already names the target.
 
 ## 4. Next.js App Router
 
 The layout holds the persistent parts in one client component, so they
-mount once. A `template.tsx` remounts on every navigation, which makes
-it the place for the enter animation [S39624]:
+mount once. A `template.tsx` remounts on every navigation, so it is the
+enter hook [S39624]:
 
 ```tsx
 // app/template.tsx
 'use client';
 export default function Template({ children }) {
-  useEffect(() => { void reveal(); }, []);        // curtain lifts
-  return <motion.div initial={{ opacity: 0, y: 40 }}
-    animate={{ opacity: 1, y: 0 }}
-    transition={{ duration: 0.6, ease: [0.2, 0.7, 0.1, 1] }}>
+  useEffect(() => { void enter(document); }, []);
+  return <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}
+    transition={{ duration: 0.2 }} style={{ display: 'contents' }}>
     {children}</motion.div>;
 }
 ```
 
 The App Router has no supported exit animation: a template is gone
-before it can play one. Play the exit from the click instead:
+before it could play one. Play the exit from the click, and tell the
+world where we are going before the router swaps:
 
 ```tsx
-async function onClick(e) {
-  if (e.defaultPrevented || modified(e) || reduce()) return;
-  e.preventDefault();
-  await cover(routeForPath(href).palette[0]);     // curtain rises
-  router.push(href);                              // then the swap
-}
+e.preventDefault();
+announceIntent(href);             // Stage listens: scene.setRoute(...)
+await leave(document.getElementById('main'));
+router.push(href);
 ```
 
 Needs `experimental.externalDir: true` to import shared code from a
 folder above the app. Next ships its own route announcer, so only move
-focus yourself (`resetFocus()` in an effect keyed on the route).
-Back and forward restore scroll natively here.
+focus yourself (an effect keyed on the route). Back and forward restore
+scroll natively; call `jump(0)` on a forward navigation so Lenis
+agrees. Share `public/` assets with `tools/sync-assets.sh`.
 
 ## Tuned values (all four)
 
-- Exit 0.28 to 0.3 s ease-in; enter 0.5 to 0.6 s at `[.2,.7,.1,1]`;
-  curtain 0.5 s up, 0.55 s away; morph 0.65 s (0.5 s on a phone).
-- Camera and palette damp at `1 - exp(-2.4 dt)`, about 0.9 s to settle:
-  a little longer than the page change, so the 3D finishes after the
-  copy has landed.
-- A clock readout (`scene 12.4 s`) on screen proves persistence in a
-  screenshot: if it resets, the canvas restarted.
+- Words: 1.0 s rise, 0.07 s stagger, `[.16, .8, .1, 1]`; exit 0.45 s
+  with 0.03 s stagger. Rules draw in 1.1 s; small print 0.8 s.
+- Camera: `u` damped at `1 - exp(-1.5 dt)`, about 2 s to settle, so the
+  flight is longer than the text exit and the new words arrive as it
+  lands. Pointer parallax 0.35 units, damped at 3.
+- Sand grain: opacity 0.16, multiply, six steps per 1.2 s.
+- Fog 11 to 34 units: stations dissolve into the page colour.
 
 ## Pitfalls we hit
 
 - The first Taxi scroll fix used `location.href` and saved the wrong
   page on a back press (offset came back 0). Track the page on screen.
-- The wav was missing from `public/` in one variant: the Sound button
-  silently stayed off. Check `audio.error` and the 404 in the console.
+- A missing asset made the Sound button silently stay off. Check
+  `audio.error` and the 404 in the console.
+- `body { background }` hid the canvas on two pages (see main recipe).
 - A navigation started during a running cross-document transition logs
   "Transition was aborted"; the navigation still completes.
-- `view-transition-name` on an element inside a named parent lifts it
-  out of the parent snapshot; that is wanted for `morph`, not for text.
+- Astro's swap drops classes set on `<html>`: re-add `js` in
+  `astro:after-swap` or the old text flashes before `enter`.

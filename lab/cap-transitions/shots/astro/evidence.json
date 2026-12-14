@@ -6,7 +6,7 @@
    "home": {
     "url": "/",
     "mark": "orig",
-    "hud": "scene 0.1 s · full",
+    "hud": "scene 0.3 s · full",
     "focus": "body#",
     "live": null,
     "scrollY": 0,
@@ -17,7 +17,7 @@
    "work": {
     "url": "/work",
     "mark": "orig",
-    "hud": "scene 2.3 s · full",
+    "hud": "scene 4.4 s · full",
     "focus": "main#main",
     "live": "Work · Atelier Demo",
     "scrollY": 0,
@@ -28,7 +28,7 @@
    "workScrolled": {
     "url": "/work",
     "mark": "orig",
-    "hud": "scene 2.8 s · full",
+    "hud": "scene 4.6 s · full",
     "focus": "main#main",
     "live": "Work · Atelier Demo",
     "scrollY": 380,
@@ -39,7 +39,7 @@
    "contact": {
     "url": "/contact",
     "mark": "orig",
-    "hud": "scene 3.9 s · full",
+    "hud": "scene 8.2 s · full",
     "focus": "main#main",
     "live": "Contact · Atelier Demo",
     "scrollY": 0,
@@ -50,7 +50,7 @@
    "back": {
     "url": "/work",
     "mark": "orig",
-    "hud": "scene 5.0 s · full",
+    "hud": "scene 8.6 s · full",
     "focus": "main#main",
     "live": "Work · Atelier Demo",
     "scrollY": 380,
@@ -61,7 +61,7 @@
    "forward": {
     "url": "/contact",
     "mark": "orig",
-    "hud": "scene 5.8 s · full",
+    "hud": "scene 9.0 s · full",
     "focus": "main#main",
     "live": "Contact · Atelier Demo",
     "scrollY": 0,
@@ -74,7 +74,7 @@
    "home": {
     "url": "/",
     "mark": "orig",
-    "hud": "scene 0.1 s · lite",
+    "hud": "scene 0.2 s · lite",
     "focus": "body#",
     "live": null,
     "scrollY": 0,
@@ -85,7 +85,7 @@
    "work": {
     "url": "/work",
     "mark": "orig",
-    "hud": "scene 2.8 s · lite",
+    "hud": "scene 4.7 s · lite",
     "focus": "main#main",
     "live": "Work · Atelier Demo",
     "scrollY": 0,
@@ -96,7 +96,7 @@
    "workScrolled": {
     "url": "/work",
     "mark": "orig",
-    "hud": "scene 3.3 s · lite",
+    "hud": "scene 5.1 s · lite",
     "focus": "main#main",
     "live": "Work · Atelier Demo",
     "scrollY": 380,
@@ -107,7 +107,7 @@
    "contact": {
     "url": "/contact",
     "mark": "orig",
-    "hud": "scene 5.2 s · lite",
+    "hud": "scene 9.3 s · lite",
     "focus": "main#main",
     "live": "Contact · Atelier Demo",
     "scrollY": 0,
@@ -118,10 +118,10 @@
    "back": {
     "url": "/work",
     "mark": "orig",
-    "hud": "scene 7.1 s · lite",
+    "hud": "scene 11.4 s · lite",
     "focus": "main#main",
     "live": "Work · Atelier Demo",
-    "scrollY": 380,
+    "scrollY": 388,
     "title": "Work · Atelier Demo",
     "vt": false,
     "audio": true
@@ -129,7 +129,7 @@
    "forward": {
     "url": "/contact",
     "mark": "orig",
-    "hud": "scene 9.0 s · lite",
+    "hud": "scene 13.4 s · lite",
     "focus": "main#main",
     "live": "Contact · Atelier Demo",
     "scrollY": 0,
@@ -257,7 +257,7 @@
     "hud": "scene 0.0 s · still",
     "focus": "main#main",
     "live": "Work · Atelier Demo",
-    "scrollY": 380,
+    "scrollY": 388,
     "title": "Work · Atelier Demo",
     "vt": false,
     "audio": true

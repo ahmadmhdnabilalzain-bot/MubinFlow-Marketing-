@@ -11,3 +11,11 @@ shots/*/*.png
 !shots/*/phone-3-work.png
 !shots/*/desk-reduced-3-work.png
 !shots/*/phone-lite-3-work.png
+astro/public/models/
+astro/public/hdr/
+astro/public/posters/
+next/public/models/
+next/public/hdr/
+next/public/posters/
+astro/public/grain.svg
+next/public/grain.svg

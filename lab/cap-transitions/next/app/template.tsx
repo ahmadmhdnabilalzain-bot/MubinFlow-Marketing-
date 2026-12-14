@@ -1,20 +1,19 @@
 'use client';
 // A template remounts on every navigation (a layout does not): that is
-// the hook for the enter animation. Exit lives in TransitionLink.
+// the hook for the enter. The words rise in from shared/motion.js; the
+// container only fades so nothing flashes between the two.
 import { motion } from 'motion/react';
 import { useEffect } from 'react';
-import { reveal } from '../lib/curtain';
+import { enter } from '../../shared/motion.js';
 
 export default function Template({ children }: { children: React.ReactNode }) {
-  useEffect(() => { void reveal(); }, []);
-  const reduce = typeof matchMedia !== 'undefined'
-    && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  useEffect(() => { void enter(document); }, []);
   return (
     <motion.div
-      initial={reduce ? false : { opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease: [0.2, 0.7, 0.1, 1] }}
-      style={{ display: 'grid', gap: 24 }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.2 }}
+      style={{ display: 'contents' }}
     >
       {children}
     </motion.div>
