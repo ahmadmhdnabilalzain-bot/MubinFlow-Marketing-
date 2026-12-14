@@ -18,8 +18,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   2026-12-14, methods, Choosing added
 - `frameworks/forecasting-testing.md`: 2 (was 1); D21: settings read 2026-12-14,
   methods, Choosing added
-- `frameworks/geo-aeo-strategy.md`: 2 (was 1); D21: settings read 2026-12-14,
-  methods, Choosing added
+- `frameworks/geo-aeo-strategy.md`: 2>3 (was 1); D51: AI report, Pew, Ahrefs,
+  bot pages read 2026-12-14
 - `frameworks/google-updates-december-2026.md`: 2 (was 1); D21: dashboard
   re-read 2026-12-14, durations, methods, Choosing
 - `frameworks/html-css-basics.md`: 2 (was 1); D21: settings read 2026-12-14,
@@ -36,8 +36,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   2026-12-14, methods, Choosing added
 - `frameworks/other-engines.md`: 2 (was 1); D21: settings read 2026-12-14,
   methods, Choosing added
-- `frameworks/programmatic-seo-guardrails.md`: 2 (was 1); D21: settings read
-  2026-12-14, methods, Choosing added
+- `frameworks/programmatic-seo-guardrails.md`: 2>3 (was 1); D51: spam policies,
+  gen-AI guidance read 2026-12-14; error fixed
 - `frameworks/pruning-consolidation.md`: 2>3 (was 1); D51: core update, site
   move, error-code, helpful content pages read 2026-12-14
 - `frameworks/scope-under-a-cut.md`: 2 (was 0); D21: floor sum, timing, Choosing
@@ -48,14 +48,14 @@ today, advanced methods, traps, decision rules and a Choosing part.
   methods, Choosing added
 - `frameworks/seo-test-designs.md`: 2 (was 1); D21: settings read 2026-12-14,
   methods, Choosing added
-- `frameworks/structured-data-entity-graph.md`: 2 (was 1); D21: settings read
-  2026-12-14, methods, Choosing added
+- `frameworks/structured-data-entity-graph.md`: 2>3 (was 1); D51: schema.org
+  validator opened 2026-12-14
 - `frameworks/structured-data.md`: 2>3 (was 1); D51: policies, product, local,
   breadcrumb, article, changelog read 2026-12-14
 - `frameworks/titles-media.md`: 2>3 (was 1); D51: title, snippet, image, video
   pages read 2026-12-14
-- `frameworks/youtube-and-video-seo.md`: 2 (was 1); D21: settings read
-  2026-12-14, methods, Choosing added
+- `frameworks/youtube-and-video-seo.md`: 2>3 (was 1); D51: video, Clip, YouTube
+  help pages read 2026-12-14
 - `frameworks/zero-click-ai.md`: 2 (was 1); D21: settings read 2026-12-14,
   methods, Choosing added
 - `library/examples/seo-tooling-cafe.md`: 2 (was 0); D21: profile and sitemap
@@ -112,8 +112,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   2026-12-14, methods, Choosing added
 - `playbooks/content-gap-brief.md`: 2 (was 0); D21: settings read 2026-12-14,
   methods, Choosing added
-- `playbooks/content-refresh-decay.md`: 2 (was 1); D21: settings read
-  2026-12-14, methods, Choosing added
+- `playbooks/content-refresh-decay.md`: 2>3 (was 1); D51: index request limit
+  read 2026-12-14
 - `playbooks/crawl-audit-settings.md`: 2 (was 1); D21: Google crawl rules read;
   Screaming Frog page blocked, old reading kept
 - `playbooks/cross-functional-alignment.md`: 2 (was 1); D21: settings read
@@ -126,8 +126,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   2026-12-14, methods, Choosing added
 - `playbooks/hreflang-pairs.md`: 2>3 (was 1); D51: localized-versions, multi-
   regional read 2026-12-14; Verified line added
-- `playbooks/javascript-rendering-diagnostics.md`: 2 (was 1); D21: settings read
-  2026-12-14, methods, Choosing added
+- `playbooks/javascript-rendering-diagnostics.md`: 2>3 (was 1); D51: lazy-
+  loading page read 2026-12-14
 - `playbooks/keyword-competitor-data.md`: 2>3 (was 0); D51: Planner help read
   from page source 2026-12-14
 - `playbooks/keyword-research.md`: 2>3 (was 1); D51: Planner help read in
@@ -156,8 +156,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   read 2026-12-14
 - `playbooks/revenue-attribution-forecast.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `playbooks/search-console-settings.md`: 2 (was 1); D21: settings read
-  2026-12-14, methods, Choosing added
+- `playbooks/search-console-settings.md`: 2>3 (was 1); D51: Indexing API and
+  inspection pages read 2026-12-14
 - `playbooks/seo-audit-run.md`: 2>3 (was 0); D51: indexing, redirect, robots,
   sitemap pages read 2026-12-14
 - `playbooks/seo-tool-build.md`: 2 (was 0); D21: robots, sitemap, property

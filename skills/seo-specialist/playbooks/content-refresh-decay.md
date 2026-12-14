@@ -75,8 +75,9 @@ The worked example's figures belong to that example only.
    (Arabic and English separately).
 7. Keep the URL. Update the visible date and `dateModified` only for a
    real change, in the same session. [S128]
-8. Ask for indexing through URL Inspection for the few money pages (the
-   request quota is small [unverified]); the rest wait for the sitemap.
+8. Ask for indexing through URL Inspection for the few money pages (there is a
+   daily limit of index requests per property; Google says to submit a sitemap
+   for many pages [S17053]); the rest wait for the sitemap.
 9. Log date, URL, what changed.
 
 ## Step 4: measure

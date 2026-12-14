@@ -275,7 +275,7 @@
 - publisher: Pew Research Center
 - url: https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
 - published: 2025-07-22
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: S
 - supports: click rates with and without AI summaries
 ## S45
@@ -563,7 +563,7 @@
 - publisher: Ahrefs
 - url: https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/
 - published: 2026-02-04
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: S
 - supports: AI Overview click-through change
 ## S92
@@ -579,7 +579,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/7042828
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: how AI Overview and AI Mode clicks are counted
 ## S94
@@ -715,7 +715,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/essentials/spam-policies
 - published: 2026-11-23
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: scaled content abuse, doorway abuse, site reputation abuse, scraping
 ## S112
@@ -723,7 +723,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/appearance/video
 - published: 2025-12-18
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: watch page, thumbnail, file fetch, key moments, removal
 ## S113
@@ -731,7 +731,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/appearance/structured-data/video
 - published: 2026-09-24
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: Clip and SeekToAction language support, VideoObject properties
 ## S114
@@ -771,7 +771,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 - published: 2026-12-01
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: generative AI at scale and the scaled content abuse policy
 ## S119
@@ -779,7 +779,7 @@
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/9884579
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: chapter timestamp rules, automatic chapters
 ## S120
@@ -787,7 +787,7 @@
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/2734796
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: caption upload methods, automatic captions in default language
 ## S121
@@ -795,7 +795,7 @@
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/12340300
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: title and thumbnail guidance, first-24-hour click-through reading
 ## S122
@@ -803,7 +803,7 @@
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/12948449
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: description length limit, keyword guidance
 ## S123
@@ -1164,7 +1164,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/apis/indexing-api/v3/quota-pricing
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: 200 publish requests a day per project, 180 metadata requests a
   minute, 380 requests a minute, free
@@ -2833,3 +2833,46 @@
 - supports: LocalBusiness and Organization review markup only for sites that
   capture reviews about other businesses; see self-serving review
   guidelines
+
+## S17050
+- title: Translate your own video titles & descriptions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/6289575
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Studio, Subtitles, Add language, Title and description, Publish;
+  translated titles and descriptions help viewers find videos in
+  their language
+
+## S17051
+- title: Fix lazy-loaded content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/lazy-loading
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: load all relevant content when visible in the viewport;
+  IntersectionObserver or library; paginated loading for infinite
+  scroll
+
+## S17052
+- title: Using the Indexing API
+- publisher: Google Search Central
+- url: https://developers.google.com/search/apis/indexing-api/v3/using-api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: only for job posting and livestream event pages; one URL per
+  request or 100 in a batch; do not circumvent limits with
+  multiple accounts
+
+## S17053
+- title: Request indexing for a URL: the URL Inspection tool
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9012289
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily limit on index requests per property; submit a sitemap when
+  many pages need indexing
