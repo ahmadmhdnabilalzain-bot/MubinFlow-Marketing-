@@ -20,6 +20,11 @@ and text contrast; its tests are `../../scripts/colour-check.test.mjs`.
   Resolve's four modes, presets, DRT options, SDR and HDR rules.
 - [container-tags](container-tags.md): read for tag sets, code points,
   FFmpeg and x265 tag options, and the tag check.
+- [aces-2-output-ids-and-gamut](aces-2-output-ids-and-gamut.md): read
+  for ACES 2.0 output transform IDs, gamut compression for VFX pulls
+  and returns, and replacing legacy looks.
+- [video-metadata-messages](video-metadata-messages.md): read for the
+  H.265 and H.274 AI usage and digitally signed content messages.
 - [dolby-vision-and-hdr-trims](dolby-vision-and-hdr-trims.md): read for
   HDR formats, Dolby Vision metadata levels, the trim pass, what is paid.
 - [tonemap-operators](tonemap-operators.md): read for HDR to SDR with

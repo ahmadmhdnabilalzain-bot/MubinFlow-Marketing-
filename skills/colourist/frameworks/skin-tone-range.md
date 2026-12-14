@@ -16,6 +16,9 @@ preset cannot serve it.
 - Neither scale is a target to hit with a number; each is a way to say
   who was on screen and to sample them.
 
+HDR skin levels by type (HLG and PQ) are in
+`hdr-reference-levels.md`; read them for any HDR master.
+
 ## Three measures per person
 
 1. **Hue**: the average of the skin sample sits within 10 degrees of
