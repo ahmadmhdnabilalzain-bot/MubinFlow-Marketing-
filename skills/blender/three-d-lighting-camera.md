@@ -192,7 +192,8 @@ print('interior mean, clipped %, left/right:', stats(sc.render.filepath))
 - Cycles light portals: on an area light, `cycles.is_portal` marks
   it as a portal over the window [S40]; a portal is a sampling aid
   that helps the world light find the opening and cuts noise; it adds
-  no light. Place it in the window opening. [unverified]
+  no light. Place it in the window opening. Measured: see
+  three-d-lighting-camera-choosing.md.
 - Heavy noise in an interior: raise samples last; first add the
   portal, shrink bright small lights, clamp indirect light
   (render-engines-and-cost.md).

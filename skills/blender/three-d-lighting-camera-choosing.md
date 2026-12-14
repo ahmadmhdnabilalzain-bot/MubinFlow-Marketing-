@@ -20,3 +20,12 @@ Deepened 2026-12-14.
   not by eye.
 - Near alternative: an HDRI for a quick, soft studio look when the
   reflections need not be designed.
+
+## Light portal, measured (2026-12-14)
+
+Run on `bpy` 5.3.1 (CPU, 320 x 180, 64 samples, a 6 x 6 m room with one
+window) against the same frame at 2,048 samples [S13921]. A portal over
+the window cut the error from 0.0181 to 0.0163 (10%), left the mean
+brightness unchanged (0.0580 and 0.0581) and cost 2.8 times the time
+(1.6 s to 4.5 s). In a simple room the gain is small: add a portal when
+the interior is noisy and the window is the main source, then compare.
