@@ -823,3 +823,15 @@ bot wall), so the law's articles were not read there.
 - tier: P
 - supports: paid partnership label required on branded content; brand
   must approve the first tag; denial removes the label
+
+## S15054
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-message charging by category since 1 July 2025;
+  business-to-user messages only; non-template replies only inside the
+  24-hour window; rate cards effective 1 October 2026; free entry-point
+  window and free monthly service tier

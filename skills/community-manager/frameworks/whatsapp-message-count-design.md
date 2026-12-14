@@ -114,3 +114,37 @@ is dropped; a complaint keeps its closing line with the next step.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Re-read on 2026-12-14
+
+Meta's pricing page still charges by category and only for messages
+from businesses; non-template replies only inside an open 24-hour
+window; rate cards effective 1 October 2026; free entry-point
+windows and a free monthly service tier exist [S15054]. The rates are
+read on the day of each quote; none is printed here.
+
+## Advanced method: the conversation trace
+
+For one month take 30 real conversations and count business messages
+sent per resolved conversation, split by class (booking, price,
+complaint). A class with more than three business messages per
+conversation has a design problem (the first reply did not ask for
+everything, or the answer sat in a link not sent). Fix the class with
+the six moves, then trace again next month.
+
+## Traps
+
+- A saved message that costs a second conversation.
+- Marketing templates sent to people with no opt-in [S4].
+- Reminders sent per scan, not per stage.
+- An acknowledgement alone as the first reply.
+- Assuming the free allowance carries over: it does not.
+
+## Choosing
+
+- A client under the free monthly tier: design for speed and clarity.
+  Not cost.
+- A client above it: the six moves, then a trace. Not shorter
+  answers.
+- A long answer: a link the client owns. Not three text messages.
+- A booking: one message with a list or buttons. Not four questions.

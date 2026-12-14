@@ -104,3 +104,38 @@ will call you by 09:00. If your child is unwell, please contact a
 doctor or emergency services." It is a wake-up class (level 2 at
 least; Rimal's rules wake Layla for an allergy report): you call Layla
 and the Account Manager now; no cause given. Log both with the time.
+
+## Platform facts for the night route (read 2026-12-14)
+
+- An automatic line on WhatsApp must sit inside the 24-hour window or
+  be an approved template [S5][S15054]; outside it, nothing is sent.
+- A private reply to a comment is one message within seven days [S3];
+  use it for the holding line only if the person is a commenter and
+  the line names the morning time.
+- Automation needs a route to a human [S4]: a holding line says a
+  person will reply by a named time.
+
+## Advanced method: the night log
+
+Each night record every wake-up call: time, class, who was called,
+time answered, and what was done. Review monthly: how many calls were
+true wake-up classes, how many were not. False alarms teach the tree
+which signals are over-sensitive; missed ones teach what is not.
+
+## Traps
+
+- A holding line that promises an answer.
+- Night cover using an unreviewed Arabic line.
+- A wake-up call for a normal complaint.
+- No cover on a holiday that moves with the moon.
+- Queue read in the morning with no record of the night's holding
+  lines.
+
+## Choosing
+
+- A safety or allergy report: call. Not queue.
+- A routine complaint at 22:00: holding line, morning queue. Not a
+  call.
+- A client with no night person: holding lines and a clear wake-up
+  list. Not a promise of overnight replies.
+- A moving holiday: re-set the hours the day before. Not last year's.

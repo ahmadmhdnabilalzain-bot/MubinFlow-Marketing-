@@ -148,3 +148,29 @@ name and a time; re-rated every 30 minutes; every hold confirmed.
   ([conflicting orders](incident-conflicting-orders.md)).
 
 Worked sheet: [airline diversion](../examples/incident-run-sheet-rihla.md).
+
+## Advanced method: the drill
+
+Once a quarter run the sheet on an invented incident for 30 minutes,
+with every named person, and time each line (safe-stop, rating,
+phone, hold posts, pause paid, ledger, first line). A line that took
+twice its clock is moved or reassigned. A run sheet never drilled is a
+document nobody has read. Keep the drill record with the log.
+
+## Traps
+
+- T0 set to the event time, not the first sign.
+- Ledger rows without a confirmer.
+- A public line with a fact not in the ledger.
+- Posting the statement at night in unreviewed Arabic.
+- Nobody says "mine".
+
+## Choosing
+
+- A level 3 with facts confirmed: the four-sentence statement. Not
+  silence.
+- A level 4 with press: counsel's wording through the Account Manager.
+  Not the template.
+- An incident with no confirmed fact: the aware-and-checking line.
+  Not a guess.
+- A shared owner: name one. Not two.
