@@ -13,8 +13,9 @@ screen as that document. You add no message to it.
    document that declines something carries the decline in its own
    text, and nothing beside it.
 3. If the client must be told something else, send it as a separate
-   message through your own client-message tool (`client_send`), or it
-   waits for the next message. The two never share a send.
+   message, a routine client update (`send-client-update`; the
+   protocol calls the send `client_send`), or it waits for the next
+   update. The two never share a send.
 4. Take no reply to the shown document in the document. Whatever the
    client says back is passed on as protocol section 11 says.
 
