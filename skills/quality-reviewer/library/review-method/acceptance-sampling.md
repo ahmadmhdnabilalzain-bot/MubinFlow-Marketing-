@@ -21,12 +21,17 @@ Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
   reduced plans plus switching rules, an inspection level and a code
   letter; ISO 2859 is its 1974 adoption [S21000]. The page gives no
   switching counts.
-- Not read: ISO 2859-1 (the paid standard; its page refused this reader)
-  and the MIL-STD-105D tables. No table of them is copied here. The tables
-  fix the plan from lot size, level and AQL; the script below finds the
-  same kind of plan from the two risks instead [S7501]. A reviewer who
-  must say "ISO 2859-1 level II" in a client paper needs the standard:
-  needs the owner.
+- Read 2026-12-14: MIL-STD-105E Tables I, II-A, II-B, II-C and VIII from
+  the 1989 scan [S37700]. The plans for every lot size at AQL 0.010 to
+  6.5, normal, tightened and reduced, are in
+  [inspection tables](../../frameworks/inspection-tables.md); the
+  switching rules and Table VIII are in [switching](
+  ../../frameworks/inspection-switching.md).
+- Not read: ISO 2859-1 (the paid standard; its page refused this reader).
+  A reviewer who must say "ISO 2859-1 level II" in a client paper needs
+  the standard: needs the owner. Say "MIL-STD-105E" or "the published
+  scheme" instead. The script below finds a plan from the two risks
+  instead of the table [S7501].
 
 ## 1. The words
 
@@ -101,8 +106,9 @@ check.
 - Switching rules (the normal, tightened and reduced plans of the
   published scheme [S21000]; the trigger counts and the reduced-inspection
   limit table are in [switching](../../frameworks/inspection-switching.md)
-  [S36000]): after two rejects in a short run, tighten
-  (larger n or smaller c) until the supplier shows a run of passes
+  [S36000][S37700], the plans in [tables](
+  ../../frameworks/inspection-tables.md)): after two rejects in a short
+  run, tighten (larger n or smaller c) until the supplier shows a run of passes
   [judgment]. For an agency: a maker with two returns in a month is
   sampled harder the next month.
 - Double sampling gives a doubtful lot a second look: accept at once when

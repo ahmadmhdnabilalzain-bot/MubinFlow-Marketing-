@@ -80,6 +80,8 @@ Rule: find, validate, record, and never over-read.
    verifier; write the validator, its version, the date and its state
    (well-formed, valid, trusted, or failed with the reason). Without a
    validator: `held: manifest present, not validated`.
+   The clauses, the status codes as spelled and the run-time check list
+   are in [C2PA validation](c2pa-validation.md).
 5. **Check a watermark** only through its owner's route, by a person, and
    write the date, the file hash and what came back. Not checkable by
    machine here.
