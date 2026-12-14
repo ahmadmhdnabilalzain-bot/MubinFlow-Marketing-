@@ -85,7 +85,8 @@ A launch is a ramp inside one day. Rules [judgment]:
    more than 5 per cent of attempts [judgment].
 4. Amber (complaints 0.1 to 0.3, or deferrals up) holds the
    rest until the next morning's Postmaster read. Red (0.3 or
-   more) is a safe stop: pause, log, tell the performance lead.
+   more) is a safe stop: pause, log, two urgent `stop-rule`
+   escalations (performance lead, account manager).
 5. The launch total is at most 1.5 times the largest green day
    before it, or each extra batch counts as its own step.
 6. Leave the lowest tier for the day after, on the next green read.

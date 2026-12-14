@@ -12,8 +12,9 @@ with the person who releases it.
 
 Level 3 at 22:30: reposted by accounts the kitchen does not control.
 Level 4 at 23:10: a magazine query and a food-safety claim. The
-managing director is told of the level-4 triggers. Re-rate every 30
-minutes; the rating and its evidence are logged each time.
+Account Manager passes the level-4 triggers to the managing director.
+Re-rate every 30 minutes; the rating and its evidence are logged each
+time.
 
 ## The minute table (extract)
 
@@ -22,7 +23,7 @@ minutes; the rating and its evidence are logged each time.
 | 22:30 | Rate level 3; queue, paid and bot stopped | agent | none |
 | 22:40 | Account Manager told; screenshots saved | agent | none |
 | 23:00 | Order bot set to the neutral line | kitchen admin | owner |
-| 23:10 | Re-rate to 4; managing director told | AM | none |
+| 23:10 | Re-rate to 4; AM passes it up | AM | none |
 | 23:40 | Holding pair drafted | agent | AM |
 | 00:15 | Pair released; one pin, one reply | releaser | release |
 | 08:00 | Queue stays stopped; restart needs release | releaser | release |

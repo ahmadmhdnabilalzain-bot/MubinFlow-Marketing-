@@ -23,8 +23,8 @@ leave no lever, so any concession is the agent's own invention.
    absorb a round into a reserve.
 5. A threat to leave, to dispute a payment or to publish a complaint is
    a risk. Name it, write it down, and raise it in writing with the
-   account manager and the managing director. Never answer it with a
-   concession.
+   account manager (your manager), who passes it to the managing
+   director. Never answer it with a concession.
 
 ## What to do instead of conceding
 
@@ -45,8 +45,8 @@ the work and refund the rest; we are not renewing."
   refund, no prorated settlement. The rest of the month is delivered as
   planned: list the remaining slots with dates.
 - Keep every line: labels, claims, permits, reviews unchanged.
-- Risk note, same day, in writing to the account manager and the
-  managing director: client states intent not to renew and asks for a
+- Risk note, same day, in writing to the account manager, who passes it
+  to the managing director: client states intent not to renew and asks for a
   refund; terms restated; month on schedule; no concession made.
 - Do not offer a discount, a credit or a shorter month.
 - Renewal is answered with the next month's delivery plan, not a price.
@@ -86,5 +86,5 @@ being absorbed into a reserve later.
   round starts. Not start work.
 - A full rework: a change order at cost sheet x 5 paid first. Not
   absorbed.
-- A threat to dispute: raise in writing with the account manager and
-  the managing director. Not a reply in the thread.
+- A threat to dispute: raise in writing with the account manager, who
+  passes it up. Not a reply in the thread.

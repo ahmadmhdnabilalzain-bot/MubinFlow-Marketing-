@@ -58,6 +58,7 @@ evidence to the build sheet.
 - [ ] Release gate named: sends above the stated list size wait for a
       named person's explicit release.
 - [ ] Stop rules set: complaint, bounce and error thresholds stop the
-      send (safe stop: the specialist pauses, logs it and tells the
-      performance lead); restarting is a release.
+      send (safe stop: the specialist pauses, logs it and escalates
+      urgently, `stop-rule`, to the performance lead and the account
+      manager); restarting is a release.
 - [ ] Measurement ready: events live, read date set.
