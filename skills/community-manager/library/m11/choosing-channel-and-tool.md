@@ -79,3 +79,38 @@ node scripts/channel-chooser.mjs --who many --search yes \
 - A forum opened with nobody to answer. Detect: unanswered threads
   older than a day.
 - WhatsApp used for broadcast without opt-in.
+
+## Facts that decide in practice (read 2026-12-14)
+
+- WhatsApp Channels are one-way: admins post, followers react and
+  cannot message [S42]. A need for questions is not met by a Channel.
+- On WhatsApp's business platform free text is limited to the 24-hour
+  window [S5][S15054]; a need for follow-ups outside it needs
+  templates.
+- Telegram polls can close on a timer [S15057]; Discord has scheduled
+  events with types [S15058]; a forum with trust levels suits a
+  support archive [S8000].
+
+## Advanced method: the need sheet
+
+Fill one sheet per need: who talks, searchable later or not, private
+or public, reply speed and who staffs it, who owns the member list.
+Choose the lightest channel that meets all five; write the nearest
+alternative and why it is not chosen. The sheet is the record that the
+choice followed the need, not the platform the agency likes.
+
+## Traps
+
+- A group created before the need is stated.
+- A private channel for health or children with no staff.
+- A platform account where the client must own the list.
+- A Channel when members need to ask.
+- A second channel opened before the first is staffed.
+
+## Choosing (additional)
+
+- Support with search: a forum or a help centre with a Q and A. Not a
+  chat group.
+- Broadcast news: a Channel. Not a group.
+- A members' club that must own its list: an owned space. Not a
+  platform account alone.

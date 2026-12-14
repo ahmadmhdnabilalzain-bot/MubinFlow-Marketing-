@@ -43,3 +43,34 @@ The bank also feeds the [chatbot](chatbot-handoff.md) and the
 
 Trap: an old price served to a hundred people. Failure modes: no owner;
 no review date; one language; answers copied from another client.
+
+## Platform limits on use (read 2026-12-14)
+
+- A bank entry is sent only where the channel allows it: free text on
+  WhatsApp inside the 24-hour window, templates outside [S5][S15054];
+  one private reply per comment within seven days [S3]. Mark each
+  entry with the channels it may travel on.
+- Prices and stock change on the client's side, not the platform's:
+  review dates are the control.
+
+## Advanced method: the use audit
+
+Every month count uses per entry from the log. Retire entries with no
+use in 90 days; promote the top five to a pinned comment or highlight;
+list questions asked with no entry. An entry used often and edited each
+time is a bad entry: rewrite it. An entry past its review date is
+removed from green until re-approved.
+
+## Traps
+
+- A green entry for a price that moved yesterday.
+- One language only in the bank.
+- No owner.
+- An answer pasted to a complaint.
+- Arabizi forms missing from the question list.
+
+## Choosing (additional)
+
+- A plain fact: green. Not amber.
+- A fact with a condition (delivery area): amber, adjusted per person.
+- Health, money or law: red, a person only.

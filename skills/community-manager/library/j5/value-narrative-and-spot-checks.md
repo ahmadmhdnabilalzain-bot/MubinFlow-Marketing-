@@ -39,3 +39,27 @@ mixed lines are the usual failures; sarcasm too.
 
 Failure modes: a score as proof; counts without sample; value claimed
 from one thread; no date range.
+
+## Advanced method: the value-moment tally
+
+Each week tally value moments with a counted tag: lead from a message,
+refund avoided, a question answered once for many, a content idea used.
+Next to each count write how the link was established (a tracked
+booking, a client's note, a guess marked judgment). The report states
+counts and the guesses beside them. A value story with no counts is a
+mood.
+
+## Traps
+
+- A sentiment score reported unchecked.
+- A sale credited to a reply with no evidence.
+- Counting items closed, not resolved in one reply.
+- A sample of 12 reported as a percentage.
+- Quoting a customer without permission.
+
+## Choosing (additional)
+
+- A client asking for worth: the four lines with counts. Not a score.
+- A sentiment tool in the report: a 50-item hand check first. Not
+  trust.
+- A thin month: say so. Not pad with adjectives.

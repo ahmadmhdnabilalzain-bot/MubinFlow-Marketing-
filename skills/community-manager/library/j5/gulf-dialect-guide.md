@@ -57,3 +57,34 @@ personal data. See [digits and bidi](../../../uae-market/digits-and-bidi.md).
 
 Failure modes: hiding warm slang; flagging digits as a phone number;
 guessing a person's background; one spelling per word in a list.
+
+## What was read (2026-12-14)
+
+No dictionary or authority page was opened for this file; the forms are
+tagged judgment and each is confirmed on the day with the Arabic
+Editor and the reader pack. A form the reader pack does not attest is
+not used in a reply.
+
+## Advanced method: the variant list
+
+For each moderation keyword list keep every spelling variant seen in
+the client's own comments: Arabic script with and without hamza, with
+and without diacritics, Arabizi forms with numerals, and English
+transliterations. Add a variant only after seeing it in a real
+comment. The list is the client's evidence; it grows from the log.
+
+## Traps
+
+- Hiding a warm phrase because one word looks rude.
+- Guessing a person's origin from a word.
+- Flagging digits inside Arabizi as phone numbers.
+- Replying in a dialect the brand voice does not use.
+- A keyword list with one spelling.
+
+## Choosing (additional)
+
+- An unclear word: pass to the Arabic Editor. Not hide.
+- Arabizi comment: reply in the language the person used if released.
+  Not in the other.
+- A moderation list: variants from real comments. Not a downloaded
+  list.
