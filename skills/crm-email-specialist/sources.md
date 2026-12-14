@@ -976,3 +976,242 @@
 - supports: warning first; then 1 or 3 day blocks on template messages; then 5,
   7 or 30 day blocks on all messages; account lock; permanent disablement;
   excessive negative user feedback can limit or offboard a business
+## S6100
+- title: Email sender guidelines
+- publisher: Google Gmail Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: bulk senders are over 5,000 messages a day to Gmail; SPF, DKIM,
+  DMARC (p=none allowed) with From alignment; marketing mail needs one-click
+  unsubscribe (List-Unsubscribe-Post) plus a visible link; spam rate under
+  0.10 per cent and never 0.30 or above; DKIM key 1024 bits or longer, 2048
+  advised; rejection 5.7.26 for unauthenticated mail; quota error 4.7.28; ramp
+  volume slowly, one IP per message type, same From per category
+## S6101
+- title: Strengthening email ecosystem: Outlook's new requirements for
+  high-volume senders
+- publisher: Microsoft Tech Community, Defender for Office 365 blog
+- url: https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high-volume-senders/4399730
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: domains over 5,000 emails a day need SPF, DKIM and DMARC to pass;
+  non-compliant mail goes to Junk first, then may be rejected with 550
+  5.7.515; a functional unsubscribe link is expected
+## S6102
+- title: Sender requirements and recommendations
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: all senders SPF or DKIM, spam rate under 0.3 per cent, valid
+  forward and reverse DNS, RFC 5321 and 5322; bulk senders SPF and DKIM and
+  DMARC at least p=none, one-click unsubscribe (RFC 8058 Post method advised),
+  unsubscribes honoured within 2 days; DKIM 1024 bits or more; ARC for
+  forwarders
+## S6103
+- title: RFC 8058: Signaling one-click functionality for list email headers
+- publisher: IETF
+- url: https://www.rfc-editor.org/rfc/rfc8058.txt
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: List-Unsubscribe-Post: List-Unsubscribe=One-Click with an HTTPS
+  List-Unsubscribe URI; the message must be DKIM-signed over those headers;
+  the POST must not need cookies or login
+## S6104
+- title: Can I email: support data (API data.json, last update 2026-09-16)
+- publisher: caniemail.com
+- url: https://www.caniemail.com/api/data.json
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: feature by client support values (y, a, n, u with notes) for 308
+  HTML and CSS features across Gmail, Outlook, Apple Mail, Samsung Email,
+  Yahoo and others; community tests on Email on Acid; each feature carries its
+  last test date
+## S6105
+- title: MJML documentation and npm package
+- publisher: Mailjet, MJML project
+- url: https://documentation.mjml.io/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: mjml tags, mj-attributes, mj-preview, mj-include, CLI and Node
+  API; npm lists the licence as MIT; run here with version 5.4.1 (version
+  4.18.0 also run)
+## S6106
+- title: Understanding SC 1.4.3 Contrast (Minimum)
+- publisher: W3C WAI, WCAG 2.2
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: text contrast at least 4.5 to 1; large text at least 3 to 1
+## S6107
+- title: Understanding SC 2.5.8 Target Size (Minimum)
+- publisher: W3C WAI, WCAG 2.2
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: pointer targets at least 24 by 24 CSS pixels, with spacing
+  exceptions
+## S6108
+- title: Template components
+- publisher: Meta for Developers, WhatsApp Business Platform
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/components.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: header (text, image, video, gif, document, location), body up to
+  1,024 characters, footer up to 60, buttons up to 10 in total, 10 quick
+  replies, 2 URL buttons (label 25 characters), 1 phone button; quick replies
+  grouped apart from other buttons; named or positional parameters with sample
+  values
+## S6109
+- title: Template fundamentals
+- publisher: Meta for Developers, WhatsApp Business Platform
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/overview.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: name lowercase letters, digits and underscores; category
+  authentication, marketing or utility; 100 templates created per account per
+  hour; review up to 24 hours; 250 templates while the business portfolio is
+  unverified; archival after 12 months unused
+## S6110
+- title: Understanding the CRM APIs (objects and objectTypeId)
+- publisher: HubSpot Developers
+- url: https://developers.hubspot.com/docs/api/crm/understanding-the-crm
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: contacts 0-1, companies 0-2, deals 0-3, leads 0-136,
+  communications 0-18, custom objects 2-XXX; records, properties,
+  associations; imports name the object by type id
+## S6111
+- title: API usage guidelines and limits
+- publisher: HubSpot Developers
+- url: https://developers.hubspot.com/docs/developer-tooling/platform/usage-guidelines
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: free and starter 100 requests per 10 seconds per app and 250,000 a
+  day per account; professional 190 and 625,000; enterprise 190 and 1,000,000;
+  limit increases add 250 and 1,000,000; errors under 5 per cent of requests;
+  429 on breach
+## S6112
+- title: API limits and credits, Zoho CRM API v8
+- publisher: Zoho CRM Developer docs
+- url: https://www.zoho.com/crm/developer/docs/api/v8/api-limits.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 24-hour credits: free 5,000; standard 50,000 plus users times 250,
+  cap 100,000; professional 50,000 plus users times 500, cap 3,000,000;
+  enterprise 50,000 plus users times 1,000, cap 5,000,000; ultimate unlimited
+  cap; one credit a call, five for lead conversion; concurrency limits instead
+  of per-minute limits
+## S6113
+- title: Modules API, Zoho CRM API v8
+- publisher: Zoho CRM Developer docs
+- url: https://www.zoho.com/crm/developer/docs/api/v8/modules-api.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: standard modules Leads, Accounts, Contacts, Deals, Forecasts,
+  Activities plus custom; api_name rules (letters, digits, underscores, starts
+  with a letter); OAuth scopes ZohoCRM.settings.modules
+## S6114
+- title: API request limits and allocations
+- publisher: Salesforce Developers, Limits Quick Reference
+- url: https://developer.salesforce.com/docs/atlas.en-us.salesforce_app_limits_cheatsheet.meta/salesforce_app_limits_cheatsheet/salesforce_app_limits_platform_api.htm
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: per 24 hours: 100,000 plus licences times 1,000 (Enterprise and
+  Professional with API) or times 5,000 (Unlimited and Performance); developer
+  edition 15,000; 25 concurrent long requests in production; 10-minute
+  timeout; composite resources cut round trips; managed package calls count
+## S6115
+- title: Sustainable Use License
+- publisher: n8n documentation
+- url: https://docs.n8n.io/sustainable-use-license/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: fair-code, not open source in the OSI sense: free for own internal
+  business use or non-commercial use; redistribution only free and non-
+  commercial; selling n8n as a service needs a commercial agreement; files
+  marked .ee are separate
+## S6116
+- title: Trigger Zaps from webhooks
+- publisher: Zapier Help Center
+- url: https://help.zapier.com/hc/en-us/articles/8496288690317-Trigger-Zaps-from-webhooks
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Catch Hook parses the body; Catch Raw Hook keeps headers and the
+  unparsed body up to 2 MB; the trigger gives a unique URL that takes the POST
+## S6117
+- title: Warming up dedicated IP addresses (standard)
+- publisher: Amazon SES Developer Guide
+- url: https://docs.aws.amazon.com/ses/latest/dg/dedicated-ip-warming.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: warm-up takes about two to six weeks by mailbox provider; send
+  first to the most active users; cut volume on blocks or throttling; SES
+  warms standard dedicated IPs automatically
+## S6118
+- title: Mail::SpamAssassin::Conf
+- publisher: Apache SpamAssassin
+- url: https://spamassassin.apache.org/doc/Mail_SpamAssassin_Conf.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: rule scores add up; required_score defaults to 5; not run here (no
+  package reachable)
+## S6119
+- title: Set up Postmaster Tools
+- publisher: Google Gmail Help
+- url: https://support.google.com/mail/answer/9981691
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: dashboards for spam rate, reputation, authentication and delivery
+  errors; data only for personal Gmail recipients; add the DKIM or SPF domain
+  and verify by DNS; subdomains added apart
+## S6120
+- title: Push notifications overview
+- publisher: web.dev, Google
+- url: https://web.dev/articles/push-notifications-overview
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: web push needs a service worker, a permission request in the page,
+  a push subscription stored on the server and a server send; the browser or
+  system shows the permission prompt
+## S6121
+- title: RCS for Business
+- publisher: Google for Developers
+- url: https://developers.google.com/business-communications/rcs-business-messaging
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: branded sender with a verified mark, rich cards and carousels,
+  agents managed by carrier administration; UAE carrier coverage not stated on
+  the pages read
+## S6122
+- title: rudder-server licence
+- publisher: RudderStack, GitHub
+- url: https://raw.githubusercontent.com/rudderlabs/rudder-server/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Elastic License 2.0: free to use and modify, not to offer as a
+  hosted service to others, not to remove licence-key functions
