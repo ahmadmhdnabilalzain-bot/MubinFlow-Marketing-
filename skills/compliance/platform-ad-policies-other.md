@@ -62,7 +62,7 @@ Healthcare, pharmaceuticals, cosmetics
 - Cosmetics may not make medical claims without a medical licence, nor
   promise permanent changes to the body [S104].
 - Read in full 2026-12-14 (page dated September 2026) [S18404]: the
-  UAE group (with Qatar and South Africa) bars prescription medicine,
+  UAE rules bar prescription medicine,
   contraceptives and "medical claims", and the medical-claims row
   names before-and-after comparisons for OTC medicines, devices and
   food supplements. So that comparison is not allowed for the UAE.
