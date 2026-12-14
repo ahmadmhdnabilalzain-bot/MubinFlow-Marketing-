@@ -1,24 +1,22 @@
-// A starter from the agent's packs, copied into the workspace. The
-// packs are read through the same read-only access the runner gives
-// the agent; only text files are taken, and all fit or none is made.
-import path from "node:path";
-import { WorkspaceRefusal } from "./confine";
+// A starter from the agent's packs, copied into the workspace byte for
+// byte: text, models, images and fonts alike, with its `package.json`
+// and lockfile. All fit or none is made, within the starter's caps.
+import { WorkspaceRefusal, segmentsOf } from "./confine";
+import { WORKSPACE_LIMITS } from "./limits";
+import type { PackSource } from "./pack-source";
 import type { WorkspaceTree } from "./tree";
 
-/** What `PackAccess` of the runner gives, and nothing more. */
-export type PackSource = {
-  glob(pattern: string): string[];
-  read(virtual: string, offset?: number, limit?: number): string;
-};
+export type { PackSource } from "./pack-source";
 
-const TEXT_EXT = new Set([".html", ".css", ".js", ".jsx", ".mjs", ".cjs",
-  ".ts", ".tsx", ".json", ".md", ".svg", ".txt", ".glsl", ".vert", ".frag",
-  ".wgsl", ".yml", ".yaml", ".xml"]);
 const FROM = /^[a-z0-9][a-z0-9-]*(\/[A-Za-z0-9._@()[\]-]+)+$/;
-/** The most lines of one starter file read (a whole file, in effect). */
-const WHOLE = 1_000_000;
 
 export type Seeded = { copied: string[]; skipped: string[] };
+
+/** Whether a starter's file may be copied under this name. */
+function usable(rel: string): boolean {
+  try { segmentsOf(rel); } catch { return false; }
+  return !/(^|\/)(node_modules|dist)(\/|$)/.test(rel);
+}
 
 /** Copies the files under `from` (`<skill>/<dir>`) into `to`. */
 export function seed(tree: WorkspaceTree, packs: PackSource, from: string,
@@ -27,26 +25,24 @@ export function seed(tree: WorkspaceTree, packs: PackSource, from: string,
     throw new WorkspaceRefusal("bad-input", "from is `<skill>/<dir>`, "
       + "such as web-developer/templates/spatial-starter");
   }
-  const found = packs.glob(`${from}/**/*`);
-  if (found.length === 0) {
+  const found = packs.files(from);
+  if (found === null || found.length === 0) {
     throw new WorkspaceRefusal("not-found", `no files at ${from}: look `
       + "for the starter with glob");
   }
-  if (found.length >= 500) {
-    throw new WorkspaceRefusal("over-size", "that starter is too large");
+  const take = found.filter((f) => usable(f.rel));
+  const skipped = found.filter((f) => !usable(f.rel)).map((f) => f.rel);
+  const L = WORKSPACE_LIMITS;
+  const big = take.find((f) => f.bytes > L.maxSeedFileBytes);
+  const sum = take.reduce((n, f) => n + f.bytes, 0);
+  if (big || sum > L.maxSeedBytes) {
+    throw new WorkspaceRefusal("over-size", big
+      ? `${big.rel} is over ${L.maxSeedFileBytes} bytes`
+      : `the starter is over ${L.maxSeedBytes} bytes`);
   }
-  const rows: { path: string; content: string }[] = [];
-  const skipped: string[] = [];
-  for (const v of found) {
-    const rel = v.slice(from.length + 1);
-    const ext = path.extname(rel).toLowerCase();
-    if (!TEXT_EXT.has(ext) && rel !== ".gitignore") {
-      skipped.push(rel);
-      continue;
-    }
-    rows.push({ path: to ? `${to.replace(/\/+$/, "")}/${rel}` : rel,
-      content: packs.read(v, 1, WHOLE) });
-  }
-  tree.writeAll(rows);
-  return { copied: rows.map((r) => r.path), skipped };
+  const dest = (rel: string) => to ? `${to.replace(/\/+$/, "")}/${rel}`
+    : rel;
+  tree.writeSeed(take.map((f) => ({ path: dest(f.rel),
+    data: packs.read(from, f.rel) })));
+  return { copied: take.map((f) => dest(f.rel)), skipped };
 }

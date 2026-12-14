@@ -1,9 +1,12 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { PackAccess } from "@payroll/marketing-runner";
-import { FakeRunner, plainSite } from "@payroll/marketing-site-workspace";
+import {
+  FakeRunner, packSource, plainSite,
+} from "@payroll/marketing-site-workspace";
 import { parseWorkspaceConfig } from "../src/workspace-config";
 import { workspacePart } from "../src/workspace-part";
 
@@ -14,7 +17,8 @@ beforeEach(() => {
   mkdirSync(path.join(pack, "templates/s/src"), { recursive: true });
   writeFileSync(path.join(pack, "templates/s/index.html"), "<p>x</p>");
   writeFileSync(path.join(pack, "templates/s/src/a.ts"), "export {}");
-  writeFileSync(path.join(pack, "templates/s/logo.png"), "PNG");
+  writeFileSync(path.join(pack, "templates/s/logo.png"),
+    Buffer.from([137, 80, 0, 255]));
 });
 afterEach(() => rmSync(dir, { recursive: true, force: true }));
 
@@ -42,17 +46,18 @@ describe("the workspace part", () => {
   it("is nothing when off", () => {
     expect(workspacePart(parseWorkspaceConfig({}), {})).toBeNull();
   });
-  it("seeds from the real pack access, builds and serves a preview",
+  it("seeds from the real packs, builds and serves a preview",
     async () => {
       const part = workspacePart(cfg(), { runner: new FakeRunner(plainSite()),
-        packs: new PackAccess([{ id: "web-developer",
+        packs: packSource([{ id: "web-developer",
           dir: path.join(dir, "packs/web-developer") }]) });
       const ctx = { client: "c1", task: "t1" };
       const h = part!.host;
       const s = await h.act(ctx, { act: "seed",
         from: "web-developer/templates/s" });
-      expect(s).toMatchObject({ ok: true, data: {
-        skipped: ["logo.png"] } });
+      expect(s).toMatchObject({ ok: true, data: { skipped: [] } });
+      expect(readFileSync(path.join(dir, "ws/c1/t1/files/logo.png")))
+        .toEqual(Buffer.from([137, 80, 0, 255]));
       await h.act(ctx, { act: "write", path: "package.json",
         content: "{}" });
       await h.act(ctx, { act: "install", packages: [] });

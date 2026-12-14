@@ -5,7 +5,7 @@
 // npm registry only, through a docker network the operator made for
 // that. No secret of the platform is in the container's environment:
 // it is given the few variables written here, and nothing else.
-import { chownSync, readdirSync, lstatSync } from "node:fs";
+import { lchownSync, readdirSync, lstatSync } from "node:fs";
 import { spawn } from "node:child_process";
 import path from "node:path";
 import {
@@ -47,7 +47,7 @@ export function dockerArgs(c: DockerConfig, job: BuildJob,
   if (/^0(:|$)/.test(c.user) || c.user === "root") {
     throw new Error("the build never runs as root");
   }
-  const install = job.phase === "install";
+  const install = job.phase !== "build";
   return ["run", "--rm", "--name", name, "--user", c.user, "--read-only",
     "--tmpfs", "/tmp:rw,nosuid,nodev,size=512m", "--cap-drop", "ALL",
     "--security-opt", "no-new-privileges", "--cpus", String(c.cpus),
@@ -84,11 +84,14 @@ export const spawnExec: Exec = (cmd, args, ms) => new Promise((resolve) => {
 function handOver(dir: string, user: string): void {
   if (process.getuid?.() !== 0) return;
   const [uid, gid] = user.split(":").map(Number) as [number, number];
+  // Links are handed over as links and never followed: a build may
+  // have left one that points at a file of the host.
   const walk = (d: string) => {
-    chownSync(d, uid, gid);
+    lchownSync(d, uid, gid);
     for (const e of readdirSync(d)) {
       const p = path.join(d, e);
-      if (lstatSync(p).isDirectory()) walk(p); else chownSync(p, uid, gid);
+      const st = lstatSync(p);
+      if (st.isDirectory()) walk(p); else lchownSync(p, uid, gid);
     }
   };
   walk(dir);

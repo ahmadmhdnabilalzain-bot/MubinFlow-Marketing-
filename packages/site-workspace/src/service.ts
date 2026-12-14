@@ -8,9 +8,11 @@ import {
 import path from "node:path";
 import type { MarketingWorkspaceInput } from "@payroll/contract";
 import {
-  checkManifest, checkPackage, withPackages, type Pkg,
+  checkLockfile, checkManifest, checkPackage, withPackages, type Pkg,
 } from "./allowlist";
-import { folderName, WorkspaceRefusal, type RefusalCode } from "./confine";
+import {
+  folderName, resolveIn, WorkspaceRefusal, type RefusalCode,
+} from "./confine";
 import { JOB_SECONDS, WORKSPACE_LIMITS, type TaskLimits } from "./limits";
 import type { PreviewStore } from "./previews";
 import { tail, type BuildRunner } from "./runner";
@@ -119,24 +121,37 @@ export class SiteWorkspace {
     }
   }
 
-  private async job(c: Ctx, tree: WorkspaceTree, phase: "install" | "build") {
+  private async job(c: Ctx, tree: WorkspaceTree,
+    phase: "install" | "ci" | "build") {
     const r = await this.d.runner.run({ phase, dir: tree.root,
       timeoutSec: JOB_SECONDS[phase], label: `${c.client}-${c.task}` });
     return { ...r, log: tail(r.output, WORKSPACE_LIMITS.maxLogChars) };
   }
 
+  /** From the starter's lockfile (`npm ci`) when there is one and
+   * nothing is added; otherwise `npm install`, which keeps to it. */
   private async install(c: Ctx, tree: WorkspaceTree, add: Pkg[]) {
     add.forEach(checkPackage);
-    if (!existsSync(path.join(tree.root, "package.json")) && add.length === 0) {
+    const has = (f: string) => existsSync(path.join(tree.root, f));
+    if (!has("package.json") && add.length === 0) {
       throw new WorkspaceRefusal("not-ready", "there is no package.json: "
         + "seed a starter or name the packages to install");
     }
-    const had = existsSync(path.join(tree.root, "package.json"))
+    const lock = has("package-lock.json");
+    if (lock) {
+      checkLockfile(readFileSync(path.join(tree.root,
+        "package-lock.json"), "utf8"));
+    }
+    const had = has("package.json")
       ? checkManifest(tree.read("package.json")) : {};
-    const next = withPackages(had, add);
-    tree.write("package.json", `${JSON.stringify(next, null, 2)}\n`);
-    const r = await this.job(c, tree, "install");
-    return { status: r.ok ? "installed" : "failed", exitCode: r.exitCode,
+    const ci = lock && add.length === 0;
+    const next = ci ? had : withPackages(had, add);
+    if (!ci) {
+      tree.write("package.json", `${JSON.stringify(next, null, 2)}\n`);
+    }
+    const r = await this.job(c, tree, ci ? "ci" : "install");
+    return { status: r.ok ? "installed" : "failed", from: ci ? "lockfile"
+        : "registry", exitCode: r.exitCode,
       timedOut: r.timedOut, log: r.log, packages: { ...next.dependencies,
         ...next.devDependencies } };
   }
@@ -155,7 +170,7 @@ export class SiteWorkspace {
 
   private preview(c: Ctx, tree: WorkspaceTree) {
     const id = this.d.previews.register(c.client, c.task,
-      path.join(tree.root, "dist"));
+      resolveIn(tree.root, "dist"));
     return { preview: id, use: "give this id as the address of site_look, "
       + "web_capture, site_check or site_speed" };
   }

@@ -5,9 +5,9 @@
 // the process that runs the tools (`start`).
 import path from "node:path";
 import { MARKETING_WORKSPACE_LIMITS } from "@payroll/contract";
-import { PackAccess, readAgentFile } from "@payroll/marketing-runner";
+import { readAgentFile } from "@payroll/marketing-runner";
 import {
-  DockerRunner, PreviewStore, SiteWorkspace, previewServer,
+  DockerRunner, PreviewStore, SiteWorkspace, packSource, previewServer,
   type BuildRunner, type PackSource,
 } from "@payroll/marketing-site-workspace";
 import type { MarketingWorkspaceHost } from "@payroll/marketing/marketing";
@@ -28,9 +28,10 @@ export type WorkspaceDeps = {
   runner?: BuildRunner;
 };
 
-/** The packs of the web developer, read-only, as the runner gives. */
+/** The packs of the web developer, read-only and confined, bytes as
+ * they are. */
 export function webDeveloperPacks(root: string): PackSource {
-  return new PackAccess(readAgentFile(root, "web-developer").packs);
+  return packSource(readAgentFile(root, "web-developer").packs);
 }
 
 /** The part, or null when it is off. */

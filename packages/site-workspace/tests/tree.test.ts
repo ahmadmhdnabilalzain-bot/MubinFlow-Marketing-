@@ -91,7 +91,7 @@ describe("files", () => {
   });
   it("holds a file count and a byte limit", () => {
     const t = new WorkspaceTree(path.join(dir, "small"),
-      { maxBytes: 20, maxFiles: 2, maxFileBytes: 12, maxDepth: 12,
+      { maxBytes: 20, maxFiles: 2, maxFileBytes: 12,
         maxSegmentChars: 100, maxDistFiles: 1, maxDistBytes: 1,
         maxLogChars: 1, maxListed: 1 });
     t.write("a", "12345678");

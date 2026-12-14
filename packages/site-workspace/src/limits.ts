@@ -4,9 +4,13 @@
 /** Limits on the files of one workspace (without `node_modules` and
  * `dist`, which the build makes). */
 export const WORKSPACE_LIMITS = {
-  maxBytes: 8_000_000,
-  maxFiles: 400,
+  maxBytes: 40_000_000,
+  maxFiles: 1000,
+  /** One text file written or read by the agent. */
   maxFileBytes: 400_000,
+  /** A starter's caps, as the pack validator holds them. */
+  maxSeedFileBytes: 8_000_000,
+  maxSeedBytes: 20_000_000,
   maxDepth: 12,
   maxSegmentChars: 100,
   /** Files and bytes of one built `dist/` kept as a preview. */
@@ -26,4 +30,4 @@ export type TaskLimits = { calls: number; builds: number;
   installs: number; previews: number };
 
 /** Seconds a job may run, by phase. */
-export const JOB_SECONDS = { install: 300, build: 240 } as const;
+export const JOB_SECONDS = { install: 300, ci: 300, build: 240 } as const;

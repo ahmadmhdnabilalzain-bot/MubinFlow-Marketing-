@@ -45,6 +45,12 @@ export class PreviewStore {
   /** Copies a built folder; its files are counted and its links are
    * refused. Returns the id, `pv_` and 24 hex. */
   register(client: string, task: string, dist: string): string {
+    let top;
+    try { top = lstatSync(dist); } catch { top = null; }
+    if (top === null || !top.isDirectory()) {
+      throw new WorkspaceRefusal("not-ready", "there is no built "
+        + "folder: build first");
+    }
     if (!existsSync(path.join(dist, "index.html"))) {
       throw new WorkspaceRefusal("not-ready", "the build made no "
         + "index.html: build first");

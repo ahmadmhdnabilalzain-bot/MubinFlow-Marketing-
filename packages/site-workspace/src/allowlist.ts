@@ -60,6 +60,35 @@ export function checkManifest(text: string): Manifest {
   return m;
 }
 
+const REGISTRY = "https://registry.npmjs.org/";
+
+/** Judges a lockfile that came with a starter: its own packages are
+ * the allowed ones, and everything it names is fetched from the npm
+ * registry and nowhere else (no link, no git, no other address). */
+export function checkLockfile(text: string): void {
+  let l: { lockfileVersion?: unknown; packages?: Record<string,
+    { link?: boolean; resolved?: string; dependencies?: Record<string,
+      string>; devDependencies?: Record<string, string> }> };
+  try { l = JSON.parse(text); } catch {
+    throw new WorkspaceRefusal("bad-input", "package-lock.json is not "
+      + "JSON");
+  }
+  if (![2, 3].includes(l.lockfileVersion as number) || !l.packages) {
+    throw new WorkspaceRefusal("bad-input", "package-lock.json is not "
+      + "a version 2 or 3 lockfile");
+  }
+  for (const [k, p] of Object.entries(l.packages)) {
+    if (k === "") {
+      checkManifest(JSON.stringify({ dependencies: p.dependencies,
+        devDependencies: p.devDependencies }));
+    } else if (p.link === true || (p.resolved !== undefined
+      && !p.resolved.startsWith(REGISTRY))) {
+      throw new WorkspaceRefusal("refused", "the lockfile names "
+        + `${k.slice(0, 80)} from outside the npm registry`);
+    }
+  }
+}
+
 /** The manifest with the packages added, exact, each in its place. */
 export function withPackages(m: Manifest, add: Pkg[]): Manifest {
   const dependencies = { ...(m.dependencies ?? {}) };

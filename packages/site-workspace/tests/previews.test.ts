@@ -96,3 +96,14 @@ describe("the preview server", () => {
     } finally { await s.close(); }
   });
 });
+
+describe("a built folder that is a link", () => {
+  it("is refused, so no other folder is shown", () => {
+    const other = path.join(dir, "other");
+    mkdirSync(other);
+    writeFileSync(path.join(other, "index.html"), "<p>not yours</p>");
+    const link = path.join(dir, "linked");
+    symlinkSync(other, link);
+    expect(() => store.register("c1", "t1", link)).toThrow(/build first/);
+  });
+});

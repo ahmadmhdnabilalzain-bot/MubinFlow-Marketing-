@@ -18,8 +18,11 @@ export type FileRow = { path: string; bytes: number };
 const hasNul = (s: string) => s.includes("\0");
 
 export class WorkspaceTree {
+  private readonly limits: WorkspaceLimits;
+
   constructor(readonly root: string,
-    private readonly limits: WorkspaceLimits = { ...WORKSPACE_LIMITS }) {
+    limits: Partial<WorkspaceLimits> = {}) {
+    this.limits = { ...WORKSPACE_LIMITS, ...limits };
     mkdirSync(root, { recursive: true });
   }
 
@@ -100,6 +103,39 @@ export class WorkspaceTree {
         + `${this.limits.maxFiles} files, ${this.limits.maxBytes} bytes`);
     }
     for (const r of rows) this.write(r.path, r.content);
+  }
+
+  /** Writes a starter's files, bytes as they are, all or none. The
+   * lockfile may come this way; nothing in `node_modules` or `dist`. */
+  writeSeed(rows: { path: string; data: Buffer }[]): void {
+    const old = new Map(this.files().map((f) => [f.path, f.bytes]));
+    let bytes = 0;
+    let files = 0;
+    for (const r of rows) {
+      const [top] = segmentsOf(r.path);
+      if (BUILD_OWNED.has(top as string)) {
+        throw new WorkspaceRefusal("refused", `${top} is not seeded`);
+      }
+      if (r.data.length > this.limits.maxSeedFileBytes) {
+        throw new WorkspaceRefusal("over-size", `${r.path} is over `
+          + `${this.limits.maxSeedFileBytes} bytes`);
+      }
+      bytes += r.data.length - (old.get(r.path) ?? 0);
+      files += old.has(r.path) ? 0 : 1;
+    }
+    const held = this.usage();
+    if (held.files + files > this.limits.maxFiles
+      || held.bytes + bytes > this.limits.maxBytes) {
+      throw new WorkspaceRefusal("over-size", "the starter would not "
+        + `fit: ${this.limits.maxFiles} files, ${this.limits.maxBytes} `
+        + "bytes");
+    }
+    for (const r of rows) {
+      const abs = resolveIn(this.root, r.path);
+      mkdirSync(path.dirname(abs), { recursive: true });
+      resolveIn(this.root, r.path);
+      writeFileSync(abs, r.data);
+    }
   }
 
   /** Reads one text file (a built file of `dist/` too). */

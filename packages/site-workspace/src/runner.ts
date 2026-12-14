@@ -3,13 +3,16 @@
 // reach and how it is held in is the runner's. `DockerRunner` is the
 // production one; `FakeRunner` is for tests.
 
-/** The two things a runner does. */
-export type JobPhase = "install" | "build";
+/** The things a runner does. */
+export type JobPhase = "install" | "ci" | "build";
 
 /** The commands of the phases. Fixed here; the agent names none. */
 export const COMMANDS: Record<JobPhase, readonly string[]> = {
   install: ["npm", "install", "--ignore-scripts", "--no-audit",
     "--no-fund", "--no-update-notifier", "--save-exact"],
+  /** From the lockfile that came with a starter, exactly. */
+  ci: ["npm", "ci", "--ignore-scripts", "--no-audit", "--no-fund",
+    "--no-update-notifier"],
   build: ["./node_modules/.bin/vite", "build", "--base", "./",
     "--outDir", "dist", "--emptyOutDir"],
 };

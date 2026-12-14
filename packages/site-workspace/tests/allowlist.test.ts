@@ -12,11 +12,12 @@ const refused = (f: () => unknown) => {
 };
 
 describe("the allowlist", () => {
-  it("starts with the thirteen named, each at an exact version", () => {
+  it("starts with the fourteen named, each at an exact version", () => {
     expect(Object.keys(ALLOWED).sort()).toEqual(["@react-three/drei",
       "@react-three/fiber", "@react-three/postprocessing",
       "@theatre/core", "@theatre/studio", "@vitejs/plugin-react", "lenis",
-      "motion", "react", "react-dom", "three", "typescript", "vite"]);
+      "motion", "opentype.js", "react", "react-dom", "three", "typescript",
+      "vite"]);
     for (const v of Object.values(ALLOWED)) {
       expect(v).toMatch(/^\d+\.\d+\.\d+$/);
     }

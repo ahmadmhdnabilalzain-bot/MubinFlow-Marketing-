@@ -1,5 +1,8 @@
-export { ALLOWED, checkManifest, checkPackage, withPackages, type Pkg }
-  from "./allowlist";
+export {
+  ALLOWED, checkLockfile, checkManifest, checkPackage, withPackages,
+  type Pkg,
+} from "./allowlist";
+export { packSource, type PackDir } from "./pack-source";
 export { WorkspaceRefusal, type RefusalCode } from "./confine";
 export {
   DOCKER_DEFAULTS, DockerRunner, dockerArgs, spawnExec,
@@ -14,7 +17,7 @@ export { PreviewStore, type PreviewStoreConfig } from "./previews";
 export {
   COMMANDS, type BuildJob, type BuildResult, type BuildRunner,
 } from "./runner";
-export type { PackSource } from "./seed";
+export type { PackSource } from "./pack-source";
 export {
   SiteWorkspace, type Ctx, type Reply, type ServiceDeps,
 } from "./service";

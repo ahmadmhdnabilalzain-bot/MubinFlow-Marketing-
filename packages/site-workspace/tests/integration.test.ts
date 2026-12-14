@@ -26,8 +26,9 @@ export default { plugins: [react()] };`,
     type: "module" }),
 };
 const packs: PackSource = {
-  glob: () => Object.keys(FILES).map((f) => `${V}/${f}`),
-  read: (v) => FILES[v.slice(V.length + 1)] as string,
+  files: () => Object.entries(FILES).map(([rel, t]) => ({ rel,
+    bytes: Buffer.byteLength(t) })),
+  read: (_from, rel) => Buffer.from(FILES[rel] as string),
 };
 
 const dir = mkdtempSync(path.join(tmpdir(), "sw-it-"));

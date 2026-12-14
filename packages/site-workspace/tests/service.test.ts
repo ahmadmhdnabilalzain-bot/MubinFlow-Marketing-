@@ -19,10 +19,16 @@ const STARTER: Record<string, string> = {
     name: "s", dependencies: { react: ALLOWED.react } }),
   "web-developer/templates/starter/hero.png": "PNG",
 };
+const BIN = Buffer.from([0, 255, 1, 2, 0, 128, 10, 13]);
 const packs: PackSource = {
-  glob: (g) => Object.keys(STARTER).filter((k) =>
-    k.startsWith(g.replace("**/*", ""))),
-  read: (v) => STARTER[v] as string,
+  files: (from) => {
+    const rows = Object.keys(STARTER).filter((k) =>
+      k.startsWith(`${from}/`)).map((k) => ({ rel: k.slice(from.length + 1),
+      bytes: Buffer.byteLength(STARTER[k] as string) }));
+    return rows.length ? rows : null;
+  },
+  read: (from, rel) => rel === "hero.png" ? BIN
+    : Buffer.from(STARTER[`${from}/${rel}`] as string),
 };
 const ctx = { client: "c1", task: "t1" };
 
@@ -62,13 +68,14 @@ describe("the acts", () => {
         .toMatchObject({ ok: false, code: "bad-input" });
     }
   });
-  it("seed a starter, skipping what is not text", async () => {
+  it("seed a starter byte for byte, binaries too", async () => {
     const r = await act({ act: "seed",
       from: "web-developer/templates/starter" });
-    expect(r).toMatchObject({ ok: true, data: {
-      skipped: ["hero.png"] } });
+    expect(r).toMatchObject({ ok: true, data: { skipped: [] } });
     expect(r.ok && (r.data.copied as string[]).sort()).toEqual(
-      ["index.html", "package.json", "src/main.tsx"]);
+      ["hero.png", "index.html", "package.json", "src/main.tsx"]);
+    expect(readFileSync(path.join(dir, "ws/c1/t1/files/hero.png")))
+      .toEqual(BIN);
     expect(await act({ act: "seed", from: "web-developer/nothing" }))
       .toMatchObject({ ok: false, code: "not-found" });
     expect(await act({ act: "seed", from: "../etc" })).toMatchObject({
@@ -223,5 +230,65 @@ describe("isolation", () => {
       { act: "install", packages: [{ name: "vite",
         version: ALLOWED.vite as string }] })));
     expect(most).toBe(1);
+  });
+});
+
+describe("a starter with a lockfile", () => {
+  const LOCK = (resolved = "https://registry.npmjs.org/react/-/r.tgz",
+    deps: object = { react: ALLOWED.react }) => JSON.stringify({
+    lockfileVersion: 3, packages: { "": { dependencies: deps },
+      "node_modules/react": { version: ALLOWED.react, resolved } } });
+  const put = (lock: string) => act({ act: "seed", from: "x/y" });
+  const withLock = (lock: string) => {
+    STARTER["x/y/package.json"] = STARTER[
+      "web-developer/templates/starter/package.json"] as string;
+    STARTER["x/y/package-lock.json"] = lock;
+  };
+  it("is installed from the lock, exactly (npm ci)", async () => {
+    withLock(LOCK());
+    await put(LOCK());
+    expect(await act({ act: "install", packages: [] })).toMatchObject({
+      ok: true, data: { status: "installed", from: "lockfile" } });
+    expect(runner.jobs[0]?.phase).toBe("ci");
+  });
+  it("is installed with npm install when a package is added", async () => {
+    withLock(LOCK());
+    await put(LOCK());
+    await act({ act: "install", packages: [{ name: "vite",
+      version: ALLOWED.vite as string }] });
+    expect(runner.jobs[0]?.phase).toBe("install");
+  });
+  it("is refused if it names a package from outside the registry",
+    async () => {
+      for (const bad of ["git+https://evil.example/x.git",
+        "https://evil.example/x.tgz", "file:../x"]) {
+        withLock(LOCK(bad));
+        await put(LOCK(bad));
+        expect(await act({ act: "install", packages: [] })).toMatchObject({
+          ok: false, code: "refused" });
+      }
+      expect(runner.jobs).toHaveLength(0);
+    });
+  it("is refused if its own packages are not allowed", async () => {
+    withLock(LOCK(undefined, { "left-pad": "1.3.0" }));
+    await put("");
+    expect(await act({ act: "install", packages: [] })).toMatchObject({
+      ok: false, code: "refused" });
+  });
+});
+
+describe("the size of a starter", () => {
+  it("refuses a file over 8 MB and a starter over 20 MB", async () => {
+    const big = (n: number, count: number): PackSource => ({
+      files: () => Array.from({ length: count }, (_, i) => ({
+        rel: `m${i}.glb`, bytes: n })),
+      read: () => Buffer.alloc(1) });
+    for (const [n, count] of [[8_000_001, 1], [7_000_000, 3]] as const) {
+      const w = new SiteWorkspace({ root: path.join(dir, `w${n}`), runner,
+        packs: big(n, count), limits: LIMITS, previews: new PreviewStore({
+          root: path.join(dir, "p"), baseUrl: "http://x" }) });
+      expect(await w.act(ctx, { act: "seed", from: "a/b" })).toMatchObject({
+        ok: false, code: "over-size" });
+    }
   });
 });
