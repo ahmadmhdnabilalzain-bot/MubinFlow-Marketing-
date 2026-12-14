@@ -1,0 +1,65 @@
+.grain { position: fixed; inset: -50%; z-index: 9; pointer-events: none;
+  background-size: 128px; mix-blend-mode: soft-light; opacity: 0.55;
+  animation: grain 0.8s steps(5) infinite; }
+@keyframes grain {
+  0% { transform: translate3d(0, 0, 0); }
+  20% { transform: translate3d(-4%, 3%, 0); }
+  40% { transform: translate3d(3%, -5%, 0); }
+  60% { transform: translate3d(-6%, -2%, 0); }
+  80% { transform: translate3d(5%, 4%, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.curtain { position: fixed; inset: 0; z-index: 8; background: var(--bg);
+  transform-origin: top; pointer-events: none;
+  transition: transform 1.1s cubic-bezier(0.7, 0, 0.1, 1); }
+.in .curtain { transform: scaleY(0); }
+
+.mega { position: fixed; left: 0; bottom: -0.06em; z-index: 4;
+  font: 800 21vw/0.8 system-ui, -apple-system, "Segoe UI", sans-serif;
+  letter-spacing: -0.06em; color: #fff; mix-blend-mode: difference;
+  pointer-events: none; white-space: nowrap; overflow: hidden;
+  padding: 0 2vw; width: 100%;
+  transform: translate3d(calc((var(--p, 0) - 0.5) * -10vw), 0, 0); }
+.mega span { display: inline-block; transform: translateY(105%);
+  transition: transform 1s cubic-bezier(0.2, 0.7, 0.1, 1)
+    calc(0.5s + var(--i) * 70ms); }
+.in .mega span { transform: none; }
+
+.nav { position: fixed; z-index: 5; right: 16px; bottom: 21vw;
+  display: flex; gap: 8px; mix-blend-mode: difference; }
+@media (min-width: 900px) { .nav { top: 28px; bottom: auto; right: 40px; } }
+.nav a { position: relative; display: block; padding: 15px 20px;
+  min-height: 46px; color: #fff; text-decoration: none; overflow: hidden;
+  border: 1.5px solid #fff; font: 700 15px/1.1 system-ui, sans-serif;
+  clip-path: inset(0 0 100% 0);
+  transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.1, 1),
+    clip-path 0.8s cubic-bezier(0.2, 0.7, 0.1, 1)
+    calc(0.9s + var(--i) * 90ms); }
+.in .nav a { clip-path: inset(0 0 0 0); }
+.nav a span { position: relative; z-index: 1; }
+.nav a::before { content: ""; position: absolute; inset: 0;
+  background: #fff; transform: scaleY(0); transform-origin: bottom;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.nav a:hover::before, .nav a:focus-visible::before,
+.nav a[aria-current]::before { transform: scaleY(1); }
+.nav a:hover span, .nav a:focus-visible span,
+.nav a[aria-current] span { color: #000; }
+.nav a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+html.has-cursor, html.has-cursor * { cursor: none; }
+.cursor { position: fixed; left: -6px; top: -6px; width: 12px;
+  height: 12px; border-radius: 50%; background: #fff; z-index: 10;
+  mix-blend-mode: difference; pointer-events: none;
+  transition: scale 0.3s cubic-bezier(0.2, 0.7, 0.1, 1); }
+.cursor.big { scale: 3.6; }
+
+@media (prefers-reduced-motion: reduce) {
+  .grain { animation: none; }
+  .curtain { display: none; }
+  .mega span, .nav a { transition: none; transform: none;
+    clip-path: none; }
+}
+.bare .grain, .bare .curtain, .bare .mega, .bare .nav, .bare .cursor {
+  display: none; }
+.instant *, .instant *::before, .instant *::after {
+  transition: none !important; animation: none !important; }

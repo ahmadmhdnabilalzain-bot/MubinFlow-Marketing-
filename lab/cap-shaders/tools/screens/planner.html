@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor planner (fictional)</title>
+<style>
+:root { --bg:#0e1220; --card:#171d30; --line:#262e47; --ink:#eef1fa;
+  --mute:#8d97b5; --acc:#ff6b4a; --blue:#3d52ff; }
+* { box-sizing: border-box; }
+body { margin:0; font:15px/1.45 system-ui, sans-serif; color:var(--ink);
+  background:var(--bg); min-height:100vh; padding:28px 36px; }
+header { display:flex; justify-content:space-between; align-items:end;
+  margin-bottom:22px; }
+h1 { font-size:28px; margin:0; letter-spacing:-.02em; }
+.sub { color:var(--mute); }
+.tabs span { padding:8px 14px; border-radius:99px; color:var(--mute);
+  font-weight:600; margin-left:6px; }
+.tabs .on { background:var(--blue); color:#fff; }
+.grid { display:grid; grid-template-columns:repeat(5,1fr); gap:14px; }
+.day { background:var(--card); border:1px solid var(--line);
+  border-radius:16px; padding:14px; min-height:430px; }
+.day h3 { margin:0 0 12px; font-size:13px; color:var(--mute);
+  letter-spacing:.08em; text-transform:uppercase; }
+.post { border-radius:12px; padding:12px; margin-bottom:10px;
+  background:#1f2742; border-left:4px solid var(--blue); }
+.post.hot { border-color:var(--acc); }
+.post b { display:block; margin-bottom:2px; }
+.post small { color:var(--mute); }
+.bar { height:6px; border-radius:9px; background:#2b3452; margin-top:10px; }
+.bar i { display:block; height:100%; border-radius:9px;
+  background:var(--blue); }
+@media (max-width:700px) { .grid { grid-template-columns:1fr; }
+  .day:nth-child(n+3) { display:none; } .day { min-height:0; }
+  body { padding:56px 18px 24px; } .tabs { display:none; } }
+</style></head><body>
+<header><div><h1>Content planner</h1>
+<div class="sub">Week 24, Dubai time</div></div>
+<div class="tabs"><span class="on">Week</span><span>Month</span>
+<span>Queue</span></div></header>
+<div class="grid">
+<div class="day"><h3>Mon</h3>
+<div class="post"><b>Launch teaser</b><small>Reel, 09:00</small>
+<div class="bar"><i style="width:80%"></i></div></div>
+<div class="post hot"><b>Offer carousel</b><small>Post, 14:00</small>
+<div class="bar"><i style="width:55%"></i></div></div></div>
+<div class="day"><h3>Tue</h3>
+<div class="post"><b>Founder story</b><small>Video, 11:30</small>
+<div class="bar"><i style="width:35%"></i></div></div></div>
+<div class="day"><h3>Wed</h3>
+<div class="post hot"><b>Customer quote</b><small>Post, 10:00</small>
+<div class="bar"><i style="width:90%"></i></div></div>
+<div class="post"><b>Behind the scenes</b><small>Story, 16:00</small>
+<div class="bar"><i style="width:20%"></i></div></div></div>
+<div class="day"><h3>Thu</h3>
+<div class="post"><b>How-to short</b><small>Reel, 12:00</small>
+<div class="bar"><i style="width:65%"></i></div></div></div>
+<div class="day"><h3>Fri</h3>
+<div class="post hot"><b>Weekend offer</b><small>Post, 08:30</small>
+<div class="bar"><i style="width:75%"></i></div></div>
+<div class="post"><b>Poll</b><small>Story, 18:00</small>
+<div class="bar"><i style="width:40%"></i></div></div></div>
+</div></body></html>
