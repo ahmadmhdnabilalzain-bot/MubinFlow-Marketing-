@@ -2225,3 +2225,48 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: Strict, Balanced, Relaxed; mask by element and by attribute; admin
   only; new recordings only; CSS not masked
+
+## S15708
+- title: How Users Perceive Security During the Checkout Flow
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/perceived-security-of-payment-form
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2023 seal study; visual encapsulation; 19% abandon; layout bugs
+
+## S15709
+- title: Tips to get more reviews
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3474122
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no incentives; QR code request; reply guidance; sign-in needed
+
+## S15710
+- title: [GA4] About data thresholds
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9383630
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: system defined; demographics and search queries withheld
+
+## S15711
+- title: Consent mode on websites and mobile apps
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9976101
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cookieless pings; basic versus advanced; modelling
+
+## S15712
+- title: Data retention
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2 or 14 months for event data; explorations limited to it
