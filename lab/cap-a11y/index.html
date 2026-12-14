@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfaf7"
+  media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1015"
+  media="(prefers-color-scheme: dark)">
+<title>Lantern Demo Studio: accessible foundations</title>
+<meta name="description" content="Demo page: 3D hero, motion and imagery
+  on semantic, accessible, low-weight foundations. Demo content only.">
+<link rel="preload" as="image" fetchpriority="high" type="image/avif"
+  imagesrcset="/media/hero-sq-480.avif 480w, /media/hero-sq-750.avif 750w"
+  imagesizes="100vw" media="(max-width: 699px)">
+<link rel="preload" as="image" fetchpriority="high" type="image/avif"
+  imagesrcset="/media/hero-800.avif 800w, /media/hero-1200.avif 1200w"
+  imagesizes="(min-width: 1100px) 720px, 52vw"
+  media="(min-width: 700px)">
+<script>
+/* Runs before first paint: sets theme and motion state so nothing
+   flashes. src/lib/prefs.js owns the same logic for live changes. */
+(function () {
+  var d = document.documentElement, m = window.matchMedia, t = null, v = null;
+  try { t = localStorage.getItem('theme'); v = localStorage.getItem('motion');
+  } catch (e) { /* storage blocked: defaults apply */ }
+  if (t === 'light' || t === 'dark') d.dataset.theme = t;
+  d.dataset.motion = v === 'reduced'
+    || m('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full';
+})();
+</script>
+<script type="module" src="/src/main.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="#top">Lantern Demo Studio</a>
+    <button class="menu-btn" type="button" aria-expanded="false"
+      aria-controls="menu-panel">Menu</button>
+    <div id="menu-panel">
+    <nav id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#faq">Questions</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="prefs" role="group" aria-label="Display preferences">
+      <label class="field-inline">Theme
+        <select id="theme">
+          <option value="auto">Match device</option>
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+        </select>
+      </label>
+      <button id="motion" type="button" aria-pressed="false"
+        aria-describedby="motion-note">Reduce motion</button>
+      <span id="motion-note" class="sr-only"></span>
+    </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" tabindex="-1">
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Demo content, Dubai</p>
+      <h1 id="hero-title">Rich visuals on a foundation that holds</h1>
+      <p class="lead">A 3D hero, motion and photography, built so a
+        keyboard, a screen reader, a bright street and a slow
+        connection all get the whole story.</p>
+      <p class="cta"><a class="btn" href="#contact">Start a
+        project</a> <a class="link" href="#work">See the work</a></p>
+      <p class="note" lang="ar" dir="rtl">استوديو تجريبي للمحتوى
+        التوضيحي</p>
+    </div>
+    <div class="stage" id="stage" data-stage>
+      <picture>
+        <source media="(prefers-reduced-data: reduce)" type="image/avif"
+          srcset="/media/hero-sq-480.avif">
+        <source media="(max-width: 699px)" type="image/avif"
+          srcset="/media/hero-sq-480.avif 480w, /media/hero-sq-750.avif 750w"
+          sizes="100vw" data-lite-sizes="60vw">
+        <source media="(max-width: 699px)" type="image/webp"
+          srcset="/media/hero-sq-480.webp 480w, /media/hero-sq-750.webp 750w"
+          sizes="100vw" data-lite-sizes="60vw">
+        <source type="image/avif" sizes="(min-width: 1100px) 720px, 52vw"
+          srcset="/media/hero-800.avif 800w, /media/hero-1200.avif 1200w">
+        <source type="image/webp" sizes="(min-width: 1100px) 720px, 52vw"
+          srcset="/media/hero-800.webp 800w, /media/hero-1200.webp 1200w">
+        <img src="/media/hero-1200.jpg" width="1200" height="960"
+          fetchpriority="high" decoding="async"
+          alt="A brass lantern with a warm glow stands beside a copper
+            ring and a cream sphere on a deep teal studio floor.">
+      </picture>
+      <canvas id="hero-canvas" aria-hidden="true" tabindex="-1"></canvas>
+    </div>
+  </section>
+
+  <section id="work" class="band" aria-labelledby="work-title">
+    <h2 id="work-title">Selected work</h2>
+    <p class="lead">Three invented projects. Each image ships as AVIF,
+      WebP and JPEG at four widths, lazy-loaded below the fold.</p>
+    <ul class="cards" role="list">
+      <li class="card reveal">
+        <figure>
+          <picture>
+            <source media="(prefers-reduced-data: reduce)"
+              type="image/avif" srcset="/media/work-a-480.avif">
+            <source type="image/avif" sizes="(min-width: 900px) 30vw,
+              100vw" data-lite-sizes="(min-width: 900px) 22vw, 60vw"
+              srcset="/media/work-a-480.avif 480w, /media/work-a-800.avif
+                800w, /media/work-a-1200.avif 1200w">
+            <source type="image/webp" sizes="(min-width: 900px) 30vw,
+              100vw" data-lite-sizes="(min-width: 900px) 22vw, 60vw"
+              srcset="/media/work-a-480.webp 480w, /media/work-a-800.webp
+                800w, /media/work-a-1200.webp 1200w">
+            <img src="/media/work-a-800.jpg" width="1200" height="900"
+              loading="lazy" decoding="async"
+              alt="Layered copper and teal arcs on a cream ground.">
+          </picture>
+          <figcaption><strong>Souk wayfinding</strong> Signage system
+            for a market district.</figcaption>
+        </figure>
+      </li>
+      <li class="card reveal">
+        <figure>
+          <picture>
+            <source media="(prefers-reduced-data: reduce)"
+              type="image/avif" srcset="/media/work-b-480.avif">
+            <source type="image/avif" sizes="(min-width: 900px) 30vw,
+              100vw" data-lite-sizes="(min-width: 900px) 22vw, 60vw"
+              srcset="/media/work-b-480.avif 480w, /media/work-b-800.avif
+                800w, /media/work-b-1200.avif 1200w">
+            <source type="image/webp" sizes="(min-width: 900px) 30vw,
+              100vw" data-lite-sizes="(min-width: 900px) 22vw, 60vw"
+              srcset="/media/work-b-480.webp 480w, /media/work-b-800.webp
+                800w, /media/work-b-1200.webp 1200w">
+            <img src="/media/work-b-800.jpg" width="1200" height="900"
+              loading="lazy" decoding="async"
+              alt="Concentric rings in sand and ink with one amber dot.">
+          </picture>
+          <figcaption><strong>Harbour timetable</strong> Live boards
+            for a ferry operator.</figcaption>
+        </figure>
+      </li>
+      <li class="card reveal">
+        <figure>
+          <picture>
+            <source media="(prefers-reduced-data: reduce)"
+              type="image/avif" srcset="/media/work-c-480.avif">
+            <source type="image/avif" sizes="(min-width: 900px) 30vw,
+              100vw" data-lite-sizes="(min-width: 900px) 22vw, 60vw"
+              srcset="/media/work-c-480.avif 480w, /media/work-c-800.avif
+                800w, /media/work-c-1200.avif 1200w">
+            <source type="image/webp" sizes="(min-width: 900px) 30vw,
+              100vw" data-lite-sizes="(min-width: 900px) 22vw, 60vw"
+              srcset="/media/work-c-480.webp 480w, /media/work-c-800.webp
+                800w, /media/work-c-1200.webp 1200w">
+            <img src="/media/work-c-800.jpg" width="1200" height="900"
+              loading="lazy" decoding="async"
+              alt="Diagonal bands of teal, sand and rust in a grid.">
+          </picture>
+          <figcaption><strong>Atrium sessions</strong> Booking app for a
+            shared workspace.</figcaption>
+        </figure>
+      </li>
+    </ul>
+  </section>
+
+  <section id="approach" class="band alt" aria-labelledby="approach-title">
+    <h2 id="approach-title">How we build</h2>
+    <ol class="steps">
+      <li class="reveal"><h3>Semantics first</h3><p>Landmarks, real
+        headings, native controls. ARIA only where HTML has no
+        answer.</p></li>
+      <li class="reveal"><h3>Tokens for every mode</h3><p>Light, dark and
+        more-contrast pairs are checked in a build step. Forced
+        colours get system colours.</p></li>
+      <li class="reveal"><h3>Two weights of page</h3><p>The full page
+        and a lighter page, both designed. Reduced motion or data is
+        a different layout, not a broken one.</p></li>
+    </ol>
+  </section>
+
+  <section id="faq" class="band" aria-labelledby="faq-title">
+    <h2 id="faq-title">Questions</h2>
+    <div class="faq">
+      <details><summary>Does the 3D scene load for everyone?</summary>
+        <p>No. It loads after the first paint, only when motion and
+        data settings allow it. Everyone else keeps the still.</p>
+      </details>
+      <details><summary>Can I pause the motion myself?</summary>
+        <p>Yes. The Reduce motion button in the header overrides the
+        page and is remembered on this device.</p></details>
+      <details><summary>Is this a real studio?</summary>
+        <p>No. Names, projects and images are invented demo
+        content.</p></details>
+    </div>
+  </section>
+
+  <section id="contact" class="band alt" aria-labelledby="contact-title">
+    <h2 id="contact-title">Start a project</h2>
+    <form id="contact-form" novalidate aria-describedby="form-note">
+      <p id="form-note" class="note">Demo form: nothing is sent.
+        Fields marked * are required.</p>
+      <div id="form-errors" class="errors" role="alert" tabindex="-1"
+        hidden></div>
+      <div class="field">
+        <label for="name">Name *</label>
+        <input id="name" name="name" autocomplete="name" required>
+        <p class="err" id="name-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="email">Email *</label>
+        <input id="email" name="email" type="email" required
+          autocomplete="email" inputmode="email">
+        <p class="err" id="email-err" hidden></p>
+      </div>
+      <div class="field">
+        <label for="msg">What are you building?</label>
+        <textarea id="msg" name="msg" rows="4"></textarea>
+      </div>
+      <button class="btn" type="submit">Send enquiry</button>
+      <p id="form-status" role="status" class="note"></p>
+    </form>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <p>Lantern Demo Studio. Demo content for a build recipe.</p>
+  <p><a href="mailto:hello@example.com">hello@example.com</a></p>
+</footer>
+<script>
+/* Save-Data / 2G: ask for smaller candidates before lazy images start.
+   Same job as liteSizes() in src/lib/reveal.js, which handles changes. */
+(function () {
+  var c = navigator.connection;
+  if (!c || !(c.saveData || /2g$/.test(c.effectiveType || ''))) return;
+  document.querySelectorAll('[data-lite-sizes]').forEach(function (s) {
+    s.sizes = s.dataset.liteSizes;
+  });
+})();
+</script>
+</body>
+</html>

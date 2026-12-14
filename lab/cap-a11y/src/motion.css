@@ -1,0 +1,34 @@
+/* Motion lives behind one switch: html[data-motion]. JS sets it from
+   the OS preference plus the visitor's own button; with no JS nothing
+   moves and everything is visible. Three designed states:
+   full    - entrance travel, live 3D, hover lift
+   reduced - opacity-only 150 ms fades, still hero, no travel
+   (no attribute) - static, instantly visible */
+html[data-motion="full"] .reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1);
+  transition-delay: calc(var(--i, 0) * 90ms);
+}
+html[data-motion="full"] .reveal.in { opacity: 1; transform: none; }
+html[data-motion="full"] .card { transition: transform .3s ease; }
+html[data-motion="full"] .card:hover { transform: translateY(-4px); }
+
+html[data-motion="reduced"] .reveal {
+  opacity: 0; transition: opacity .15s linear;
+}
+html[data-motion="reduced"] .reveal.in { opacity: 1; }
+
+/* Content stays reachable if the observer never fires. */
+html[data-motion] .reveal:focus-within { opacity: 1; transform: none; }
+
+/* Light data mode: the still is the hero, art is smaller, no filters. */
+html[data-data="lite"] .stage canvas { display: none; }
+html[data-data="lite"] .card figcaption { padding-block: 10px; }
+
+/* Anything that animates by default is stopped for the signal itself,
+   as a backstop if the script is slow to run. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important; }
+}

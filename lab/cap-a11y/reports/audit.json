@@ -1,0 +1,563 @@
+{
+ "axe": {
+  "full/desktop": {
+   "violations": [],
+   "passes": 50,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "full/phone": {
+   "violations": [],
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "dark/desktop": {
+   "violations": [],
+   "passes": 50,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "dark/phone": {
+   "violations": [],
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "more/desktop": {
+   "violations": [],
+   "passes": 50,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "more/phone": {
+   "violations": [],
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "forced/desktop": {
+   "violations": [],
+   "passes": 50,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "forced/phone": {
+   "violations": [],
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "reduced/desktop": {
+   "violations": [],
+   "passes": 50,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "reduced/phone": {
+   "violations": [],
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "lite/desktop": {
+   "violations": [],
+   "passes": 50,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "lite/phone": {
+   "violations": [],
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "rdata/desktop": {
+   "violations": [],
+   "passes": 50,
+   "incomplete": [
+    "color-contrast"
+   ]
+  },
+  "rdata/phone": {
+   "violations": [],
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ]
+  }
+ },
+ "keys": {
+  "full": [
+   {
+    "tag": "a",
+    "id": "Skip to content",
+    "ring": true,
+    "w": 159,
+    "h": 53,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "Lantern Demo Studio",
+    "ring": true,
+    "w": 174,
+    "h": 43,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "Work",
+    "ring": true,
+    "w": 66,
+    "h": 47,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "Approach",
+    "ring": true,
+    "w": 102,
+    "h": 47,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "Questions",
+    "ring": true,
+    "w": 105,
+    "h": 47,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "Contact",
+    "ring": true,
+    "w": 87,
+    "h": 47,
+    "hidden": false
+   },
+   {
+    "tag": "select",
+    "id": "theme",
+    "ring": true,
+    "w": 145,
+    "h": 45,
+    "hidden": false
+   },
+   {
+    "tag": "button",
+    "id": "motion",
+    "ring": true,
+    "w": 152,
+    "h": 44,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "Start a\n        project",
+    "ring": true,
+    "w": 157,
+    "h": 54,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "See the work",
+    "ring": true,
+    "w": 114,
+    "h": 51,
+    "hidden": false
+   },
+   {
+    "tag": "summary",
+    "id": "Does the 3D scene load f",
+    "ring": true,
+    "w": 1200,
+    "h": 48,
+    "hidden": false
+   },
+   {
+    "tag": "summary",
+    "id": "Can I pause the motion m",
+    "ring": true,
+    "w": 1200,
+    "h": 48,
+    "hidden": false
+   },
+   {
+    "tag": "summary",
+    "id": "Is this a real studio?",
+    "ring": true,
+    "w": 1200,
+    "h": 48,
+    "hidden": false
+   },
+   {
+    "tag": "input",
+    "id": "name",
+    "ring": true,
+    "w": 560,
+    "h": 51,
+    "hidden": false
+   },
+   {
+    "tag": "input",
+    "id": "email",
+    "ring": true,
+    "w": 560,
+    "h": 51,
+    "hidden": false
+   },
+   {
+    "tag": "textarea",
+    "id": "msg",
+    "ring": true,
+    "w": 560,
+    "h": 133,
+    "hidden": false
+   },
+   {
+    "tag": "button",
+    "id": "Send enquiry",
+    "ring": true,
+    "w": 149,
+    "h": 48,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "hello@example.com",
+    "ring": true,
+    "w": 162,
+    "h": 20,
+    "hidden": false
+   }
+  ],
+  "reduced": [
+   {
+    "tag": "a",
+    "id": "Skip to content",
+    "ring": true,
+    "w": 159,
+    "h": 53,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "Lantern Demo Studio",
+    "ring": true,
+    "w": 174,
+    "h": 43,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "Work",
+    "ring": true,
+    "w": 66,
+    "h": 47,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "Approach",
+    "ring": true,
+    "w": 102,
+    "h": 47,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "Questions",
+    "ring": true,
+    "w": 105,
+    "h": 47,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "Contact",
+    "ring": true,
+    "w": 87,
+    "h": 47,
+    "hidden": false
+   },
+   {
+    "tag": "select",
+    "id": "theme",
+    "ring": true,
+    "w": 145,
+    "h": 45,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "Start a\n        project",
+    "ring": true,
+    "w": 157,
+    "h": 54,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "See the work",
+    "ring": true,
+    "w": 114,
+    "h": 51,
+    "hidden": false
+   },
+   {
+    "tag": "summary",
+    "id": "Does the 3D scene load f",
+    "ring": true,
+    "w": 1200,
+    "h": 48,
+    "hidden": false
+   },
+   {
+    "tag": "summary",
+    "id": "Can I pause the motion m",
+    "ring": true,
+    "w": 1200,
+    "h": 48,
+    "hidden": false
+   },
+   {
+    "tag": "summary",
+    "id": "Is this a real studio?",
+    "ring": true,
+    "w": 1200,
+    "h": 48,
+    "hidden": false
+   },
+   {
+    "tag": "input",
+    "id": "name",
+    "ring": true,
+    "w": 560,
+    "h": 51,
+    "hidden": false
+   },
+   {
+    "tag": "input",
+    "id": "email",
+    "ring": true,
+    "w": 560,
+    "h": 51,
+    "hidden": false
+   },
+   {
+    "tag": "textarea",
+    "id": "msg",
+    "ring": true,
+    "w": 560,
+    "h": 133,
+    "hidden": false
+   },
+   {
+    "tag": "button",
+    "id": "Send enquiry",
+    "ring": true,
+    "w": 149,
+    "h": 48,
+    "hidden": false
+   },
+   {
+    "tag": "a",
+    "id": "hello@example.com",
+    "ring": true,
+    "w": 162,
+    "h": 20,
+    "hidden": false
+   }
+  ]
+ },
+ "weights": {
+  "full/desktop": {
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
+   "img": 25962,
+   "other": 0,
+   "total": 144233,
+   "live": true,
+   "mgCO2e": 21.27
+  },
+  "full/phone": {
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
+   "img": 47043,
+   "other": 0,
+   "total": 165314,
+   "live": true,
+   "mgCO2e": 24.38
+  },
+  "dark/desktop": {
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
+   "img": 25962,
+   "other": 0,
+   "total": 144233,
+   "live": true,
+   "mgCO2e": 21.27
+  },
+  "dark/phone": {
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
+   "img": 47043,
+   "other": 0,
+   "total": 165314,
+   "live": true,
+   "mgCO2e": 24.38
+  },
+  "more/desktop": {
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
+   "img": 25962,
+   "other": 0,
+   "total": 144233,
+   "live": true,
+   "mgCO2e": 21.27
+  },
+  "more/phone": {
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
+   "img": 47043,
+   "other": 0,
+   "total": 165314,
+   "live": true,
+   "mgCO2e": 24.38
+  },
+  "forced/desktop": {
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
+   "img": 25962,
+   "other": 0,
+   "total": 144233,
+   "live": true,
+   "mgCO2e": 21.27
+  },
+  "forced/phone": {
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
+   "img": 47043,
+   "other": 0,
+   "total": 165314,
+   "live": true,
+   "mgCO2e": 24.38
+  },
+  "reduced/desktop": {
+   "html": 2769,
+   "css": 2131,
+   "js": 2816,
+   "img": 25962,
+   "other": 0,
+   "total": 33678,
+   "live": false,
+   "mgCO2e": 4.97
+  },
+  "reduced/phone": {
+   "html": 2769,
+   "css": 2131,
+   "js": 2816,
+   "img": 47043,
+   "other": 0,
+   "total": 54759,
+   "live": false,
+   "mgCO2e": 8.07
+  },
+  "lite/desktop": {
+   "html": 2769,
+   "css": 2131,
+   "js": 2816,
+   "img": 25962,
+   "other": 0,
+   "total": 33678,
+   "live": false,
+   "mgCO2e": 4.97
+  },
+  "lite/phone": {
+   "html": 2769,
+   "css": 2131,
+   "js": 2816,
+   "img": 25279,
+   "other": 0,
+   "total": 32995,
+   "live": false,
+   "mgCO2e": 4.87
+  },
+  "rdata/desktop": {
+   "html": 2769,
+   "css": 2131,
+   "js": 2816,
+   "img": 29059,
+   "other": 0,
+   "total": 36775,
+   "live": false,
+   "mgCO2e": 5.42
+  },
+  "rdata/phone": {
+   "html": 2769,
+   "css": 2131,
+   "js": 2816,
+   "img": 28376,
+   "other": 0,
+   "total": 36092,
+   "live": false,
+   "mgCO2e": 5.32
+  }
+ },
+ "dom": {
+  "desktop": {
+   "lang": "en-GB",
+   "h1": 1,
+   "headings": 8,
+   "header": 1,
+   "nav": 1,
+   "main": 1,
+   "footer": 1,
+   "sections": 5,
+   "ariaAttrs": 17,
+   "imgs": 4,
+   "noAlt": 0,
+   "picture": 4,
+   "canvas": 1
+  },
+  "phone": {
+   "lang": "en-GB",
+   "h1": 1,
+   "headings": 8,
+   "header": 1,
+   "nav": 1,
+   "main": 1,
+   "footer": 1,
+   "sections": 5,
+   "ariaAttrs": 17,
+   "imgs": 4,
+   "noAlt": 0,
+   "picture": 4,
+   "canvas": 1
+  }
+ },
+ "budget": []
+}

@@ -7650,3 +7650,61 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: SpeechRecognition with the webkit prefix fallback; set
   lang explicitly; interimResults; on-device language packs
+## S39580
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2023-10-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: Target Size Minimum 24 by 24 px (2.5.8), Focus Not Obscured
+  (2.4.11), Focus Appearance (2.4.13), Pause Stop Hide (2.2.2),
+  Animation from Interactions (2.3.3), Contrast Enhanced 7:1 (1.4.6)
+## S39581
+- title: Sustainable Web Design Model, version 4
+- publisher: Sustainable Web Design
+- url: https://sustainablewebdesign.org/estimating-digital-emissions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: kWh per GB by segment (data centre 0.055, network 0.059,
+  device 0.080 operational; 0.012, 0.013, 0.081 embodied), grid 494
+  gCO2e/kWh, new and return visitor and cache ratios
+## S39582
+- title: prefers-reduced-data CSS media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Feature is marked experimental; check support before use
+## S39583
+- title: Measured live: apple.com/siri accessibility and weight
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/siri/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: lang en-US, 8 headers, 4 navs, one main, 244 aria
+  attributes, 224 roles, 65 picture elements, 3.4 MB decoded; axe
+  found 16 link-name and 2 critical ARIA issues; no skip link
+## S39584
+- title: Measured live: umbrel.com accessibility and weight
+- publisher: Umbrel (observed, not copied)
+- url: https://umbrel.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Landmarks present, no skip link, 2 reduced-motion rules,
+  video dropped under reduced motion (6.0 MB to 5.0 MB decoded), no
+  forced-colors or reduced-data rules, 227 lazy images
+## S39585
+- title: Measured live: endlesstools.io accessibility and weight
+- publisher: Endless Tools (observed, not copied)
+- url: https://endlesstools.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: No header or nav landmark, no skip link, zero
+  reduced-motion rules, 14 videos loaded unchanged under reduced
+  motion, 7.1 MB decoded
