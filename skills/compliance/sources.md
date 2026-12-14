@@ -1775,8 +1775,8 @@ Every source used in this pack. Tags such as [S12] point here.
 - published: 2026-09
 - retrieved: 2026-12-14
 - tier: P
-- supports: page dated September 2026; UAE group (with Bangladesh, Oman,
-  Qatar, Saudi Arabia, South Africa) allows most financial services if
+- supports: page dated September 2026; the UAE allows most financial
+  services if
   lawful, licensed locally or regionally and limited to 18 and over;
   crypto needs a trade licence permitting financial virtual business
   and 18+
