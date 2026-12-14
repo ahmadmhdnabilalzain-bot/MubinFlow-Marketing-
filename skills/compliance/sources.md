@@ -1678,3 +1678,25 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: Cabinet Decision 149 of 2026: apportionment, single composite
   supply, cash payment input-tax restriction, capital assets scheme
+
+## S14209
+- title: Children's digital safety
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/social-affairs/Priority-groups/children/Childrens-digital-safety
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: under-15 social media accounts barred; platform risk classes;
+  under-13 data conditions: parent consent, easy withdrawal, purpose
+  explained, no targeted advertising or commercial use
+
+## S14210
+- title: UAE issues Child Digital Safety Law (Decree-Law 26 of 2025)
+- publisher: Clyde and Co
+- url: https://www.clydeco.com/en/insights/2026/01/uae-issues-landmark-child-digital-safety-law
+- published: 2026-01-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: law restricts commercial use of under-13 data and targeted
+  electronic advertising to children; penalties set by implementing
+  regulations

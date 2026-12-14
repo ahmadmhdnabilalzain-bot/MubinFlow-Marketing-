@@ -58,6 +58,19 @@ endorsement or risk-reduction), source, who checked, and expiry.
    by a native reader; it runs the 4er Arabic checks (OCR read-back,
    shaping check, three-reader panel); use plain Modern Standard Arabic.
 
+## Choosing the wording
+
+- A named test report exists: write "Tested to [standard] by [body],
+  [date]" and attach the report; fits a cot, car seat or bottle
+  where the maker holds a certificate.
+- Only the maker's own test: write what was tested and by whom, and
+  say it is the maker's test; not "certified".
+- A professional is willing to be named: record written consent for
+  the exact line first; a quote with no name is held.
+- The client wants "safe" or "non-toxic": hold the copy until the
+  record exists; replace by a checkable fact (materials, size,
+  finish) while waiting.
+
 ## 4. When none of it is on file
 
 Write what is true and checkable (materials, size, what the maker
