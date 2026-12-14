@@ -139,8 +139,7 @@ Playbooks:
 - [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): read for the season.
 - [Creator](playbooks/brief-a-creator.md): read to brief a creator.
 - [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
-- [Ideas session](playbooks/meeting-ideas.md): read to chair an ideas
-  session.
+- [Ideas session](playbooks/meeting-ideas.md): read to chair a session.
 - [Creative review](playbooks/meeting-creative-review.md): read to chair
   a creative review meeting.
 Frameworks:
@@ -244,7 +243,8 @@ Pack files:
 Shared packs: [uae-market](../uae-market/SKILL.md),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
-[design-foundations](../design-foundations/SKILL.md).
+[design-foundations](../design-foundations/SKILL.md),
+[ffmpeg](../ffmpeg/SKILL.md).
 Outdoor or screen creative: read [out-of-home](../out-of-home/SKILL.md) first.
 
 Load [taste](../taste/SKILL.md) before routes, kill steps and sign-off.

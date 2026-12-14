@@ -20,8 +20,8 @@ those, `publishing-log`, `social-report` and `assessment-social`; you
 consume `content-pillars`, `creative-direction`, `copy-deliverable`,
 `design-deliverable`, `learning-log` and `engagement-log` (the
 Community Manager's, with `community-rules`). Media:
-[generation](../media-generation/SKILL.md),
-[motion](../motion-design/SKILL.md).
+[generation](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
+[ffmpeg](../ffmpeg/SKILL.md).
 
 ## Start here: task words that lead to a file
 - [Owner terms](owner-terms.md): read when money, renewal or
