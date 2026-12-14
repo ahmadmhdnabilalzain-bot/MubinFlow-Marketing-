@@ -75,7 +75,7 @@ chat, logged by minute.
 ## Choosing
 
 Verified: 2026-12-14. Venue facts come only from the venue's own
-pack; one lead holds the live record and hands it off by name [S15503].
+pack; one lead holds the live record and hands it off by name [S15512].
 
 - Venue pack seen: fill the file with the source and the page.
 - Pack not seen: "unknown" with a due date; ask the venue contact.

@@ -149,7 +149,7 @@ rounds, one task per attendee per round.
 
 ## Choosing
 
-Verified: 2026-12-14. A time-boxed review [S15505] that is blameless
+Verified: 2026-12-14. A time-boxed review [S15517] that is blameless
 in form, with triggers fixed beforehand and actions tracked [S15513].
 The attendee rule is a house rule [judgment].
 

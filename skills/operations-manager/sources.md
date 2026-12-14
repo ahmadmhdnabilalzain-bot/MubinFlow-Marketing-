@@ -1109,3 +1109,12 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: named roles, a living record, explicit handoff
+
+## S15517
+- title: The Scrum Guide (2020)
+- publisher: Schwaber and Sutherland
+- url: https://scrumguides.org/scrum-guide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: retrospective is time-boxed; four hours at most for a month

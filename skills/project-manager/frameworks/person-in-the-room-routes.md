@@ -146,7 +146,7 @@ risk. Nothing about the venue is assumed.
 
 Verified: 2026-12-14. The Project Manager is an agent; routes follow
 the roster in `org/org.json` and the venue's own documents. A named
-person on site holds one run-sheet [S15503].
+person on site holds one run-sheet [S15512].
 
 - On-site event, install, shoot: the client's or fabricator's named
   on-site lead; you write the run-sheet and venue file.
