@@ -10,17 +10,29 @@ the film uses, in English or Arabic, in 3D or 2D. The voice itself
 (choice, settings, Arabic delivery, rights) is in
 [elevenlabs](../../../elevenlabs/SKILL.md); only the mouth is here.
 
+## Choosing
+
+- A short English line for a mascot: fits Rhubarb pocketSphinx; does not fit
+  alignment cues, because the English recogniser is better.
+- A hero Arabic line: fits alignment cues then edit; does not fit Rhubarb
+  pocketSphinx, because it is English only.
+- A 2D mouth: fits the same cues driving drawing swaps; does not fit shape
+  keys, because there is no mesh to key.
+
+In the job note say why the chosen method fits this brief and why
+the near alternatives do not (LEDGER 4gx). Where none fits, say so.
+
 ## Methods at a glance
 
-- **Rhubarb cues.** Decision rule: pick it for short lines. Default:
+- **Rhubarb cues.** Decision rule: pick it for short lines. Starting point:
   `pocketSphinx` for English, `phonetic` otherwise [S728]. Depart when: a hero
   Arabic line. Trap: the English recogniser on Arabic [S728].
-- **Alignment cues.** Decision rule: pick them for hero Arabic lines. Default:
-  `alignment-cues.mjs`, then edit. Depart when: English, where Rhubarb is
-  better. Trap: trusting the table without a native reader [judgment].
-- **Shape-key keys.** Decision rule: pick them for any 3D mouth. Default:
-  `viseme-keys.mjs` with an 80 ms lead. Depart when: a 2D mouth. Trap: a scene
-  rate that differs from the key rate.
+- **Alignment cues.** Decision rule: pick them for hero Arabic lines. Starting
+  point: `alignment-cues.mjs`, then edit. Depart when: English, where Rhubarb
+  is better. Trap: trusting the table without a native reader [judgment].
+- **Shape-key keys.** Decision rule: pick them for any 3D mouth. Starting
+  point: `viseme-keys.mjs` with an 80 ms lead. Depart when: a 2D mouth. Trap:
+  a scene rate that differs from the key rate.
 
 ## The chain
 
@@ -127,7 +139,7 @@ every line [judgment]. Decision rule:
 
 ## FFmpeg finish
 
-Default: mux the approved voice file onto the PNG sequence as above,
+Starting point: mux the approved voice file onto the PNG sequence as above,
 never a re-encoded copy of it. Depart for a film with music and
 effects: mix first, then mux the mix, and keep the voice at the level
 set by the sound designer. Captions, Arabic shaping and the end card

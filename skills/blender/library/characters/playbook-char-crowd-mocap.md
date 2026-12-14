@@ -9,6 +9,15 @@ performer. Files used: [mocap](character-mocap-retarget.md),
 [crowds](character-hair-cloth-crowds.md),
 [modelling](character-modelling-retopo.md).
 
+## Fits and does not fit
+
+- Fits: a scene with several hero people and many extras.
+- Does not fit: a single mascot (use the mascot playbook), or a scene with no
+  people.
+
+Say in the job note why this playbook fits the brief and why the others
+do not (LEDGER 4gx).
+
 ## Trigger
 
 A scene description, a count of people, the camera plan, and a

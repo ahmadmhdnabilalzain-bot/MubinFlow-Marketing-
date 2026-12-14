@@ -12,22 +12,37 @@ and [character-looks-toon-npr.md](character-looks-toon-npr.md). Only
 invented characters: no real person's likeness, no real brand's
 character (4fq).
 
+## Choosing
+
+- A hero or mascot that bends on screen: fits sculpt then retopologise; does
+  not fit MPFB, because it is generic and not ours; a Skin blockout, because
+  it is rough.
+- Many ordinary adults in a scene: fits the MPFB base human; does not fit a
+  sculpt per person, because the cost multiplies.
+- A character that only stands in a still: fits sculpt and remesh, no
+  retopology; does not fit a full retopology, because nothing bends.
+- A layout or pose test: fits a Skin-modifier blockout; does not fit any final
+  route, because it is slower than the test needs.
+
+In the job note say why the chosen method fits this brief and why
+the near alternatives do not (LEDGER 4gx). Where none fits, say so.
+
 ## Methods at a glance
 
 - **Sculpt, then retopologise.** Decision rule: pick it for any body that
-  bends on screen. Default: sculpt, then retopologise on the sculpt, subdivide
-  at render. Depart when: the body never moves, so remesh and render. Trap: a
-  voxel remesh used as the final mesh [S712].
+  bends on screen. Starting point: sculpt, then retopologise on the sculpt,
+  subdivide at render. Depart when: the body never moves, so remesh and
+  render. Trap: a voxel remesh used as the final mesh [S712].
 - **MPFB base human.** Decision rule: pick it when many different people are
-  needed. Default: the CC0 base mesh with its clothes and rig [S730]. Depart
-  when: a hero that must be unique. Trap: topology edited after rigging breaks
-  shape keys [S708].
+  needed. Starting point: the CC0 base mesh with its clothes and rig [S730].
+  Depart when: a hero that must be unique. Trap: topology edited after rigging
+  breaks shape keys [S708].
 - **Skin-modifier blockout.** Decision rule: pick it to test a pose or a
-  layout fast. Default: layout only. Depart when: never for a final body.
-  Trap: a blockout slipping into the film.
+  layout fast. Starting point: layout only. Depart when: never for a final
+  body. Trap: a blockout slipping into the film.
 - **Borrowed studio rig.** Decision rule: pick it to study or to start fast.
-  Default: test it on 5.3 first [S736]. Depart when: the rig UI fails or the
-  credit cannot be given. Trap: a rig made for an older Blender [S736].
+  Starting point: test it on 5.3 first [S736]. Depart when: the rig UI fails
+  or the credit cannot be given. Trap: a rig made for an older Blender [S736].
 
 ## Pick the route
 
@@ -35,13 +50,13 @@ Decision rule: choose by how much the character must act, not by how
 it looks in a still.
 
 - Realistic adult, many variants: MPFB base human with its CC0
-  assets [S730]. Default for human extras and crowds.
+  assets [S730]. Starting point for human extras and crowds.
 - Stylised hero or mascot: sculpt, then retopologise on the sculpt
-  [S735]. Default for any hero.
+  [S735]. Starting point for any hero.
 - Blockout in minutes: Skin modifier on an edge skeleton, then
   subdivide [judgment]. Layout only.
 - Talking head, no body: head and shoulders with shape keys only.
-  Default for presenter shots.
+  Starting point for presenter shots.
 - Free ready rig: a CC-BY studio rig [S736], with credit. Study it
   first.
 
@@ -79,7 +94,7 @@ it looks in a still.
   with Multires or at render time.
 - The studio does not usually bake high to low. The subdivided
   retopology captures the sculpted shapes; detail comes from
-  textures and procedural shaders [S735]. Default: no normal bake
+  textures and procedural shaders [S735]. Starting point: no normal bake
   for stylised work. Depart when a game-style real-time export is
   asked for.
 

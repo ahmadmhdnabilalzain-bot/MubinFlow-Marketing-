@@ -10,6 +10,14 @@ used: [lip sync](character-lipsync.md),
 [elevenlabs](../../../elevenlabs/SKILL.md) pack,
 [viseme-keys.mjs](../../scripts/viseme-keys.mjs).
 
+## Fits and does not fit
+
+- Fits: a speech-led film under 45 seconds with one voice.
+- Does not fit: a silent film, a long film, or a film with several speakers.
+
+Say in the job note why this playbook fits the brief and why the others
+do not (LEDGER 4gx).
+
 ## Trigger
 
 An approved script (one voice, under 45 seconds), the language, a

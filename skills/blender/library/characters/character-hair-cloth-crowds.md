@@ -11,21 +11,37 @@ people. Generic cloth and particle cost and the bake-before-sending
 rule are in [three-d-simulations.md](../../three-d-simulations.md); render
 cost in [render-engines-and-cost.md](../../render-engines-and-cost.md).
 
+## Choosing
+
+- A stylised or wide shot with hair: fits hair cards or clumps; does not fit
+  strands, because nobody sees them.
+- A hero closeup with hair: fits strand curves with Principled Hair; does not
+  fit cards, because they show at 100 per cent.
+- A flowing kandura or abaya hem: fits cloth simulation on the lower half;
+  does not fit a rig alone, because it will not swing.
+- A tight uniform: fits body weights; does not fit cloth, because it adds cost
+  and no motion.
+- A crowd of sixty: fits distance tiers; does not fit one method for all,
+  because cost or look breaks.
+
+In the job note say why the chosen method fits this brief and why
+the near alternatives do not (LEDGER 4gx). Where none fits, say so.
+
 ## Methods at a glance
 
 - **Hair curves.** Decision rule: pick them when hair shows closer than a
-  medium shot. Default: Generate Hair Curves, then clump and smooth [S719].
-  Depart when: a wide shot, where cards are enough. Trap: a surface without a
-  UV map or with different transforms [S719].
+  medium shot. Starting point: Generate Hair Curves, then clump and smooth
+  [S719]. Depart when: a wide shot, where cards are enough. Trap: a surface
+  without a UV map or with different transforms [S719].
 - **Hair dynamics.** Decision rule: pick it only for long hair that must
-  swing. Default: Animation mode, rigged sway [S720]. Depart when: a shot
-  needs real physics. Trap: Physics mode is experimental [S720].
+  swing. Starting point: Animation mode, rigged sway [S720]. Depart when: a
+  shot needs real physics. Trap: Physics mode is experimental [S720].
 - **Cloth simulation.** Decision rule: pick it for garments that must swing.
-  Default: simulate the lower half, pin the shoulders, bake [S717]. Depart
-  when: tight clothing or a mascot, where a rig does it. Trap: a cache left
-  behind on the artist machine [S717].
-- **Crowd tiers.** Decision rule: pick by distance from the camera. Default:
-  foreground rigged, mid linked duplicates, far baked. Depart when: the
+  Starting point: simulate the lower half, pin the shoulders, bake [S717].
+  Depart when: tight clothing or a mascot, where a rig does it. Trap: a cache
+  left behind on the artist machine [S717].
+- **Crowd tiers.** Decision rule: pick by distance from the camera. Starting
+  point: foreground rigged, mid linked duplicates, far baked. Depart when: the
   crowd is out of focus. Trap: instances move in step [S755].
 
 ## Hair and fur
@@ -80,7 +96,7 @@ shot.
   scales, a little Noise, Smooth last, Trim the tips.
 - Hair Dynamics has two modes: Animation (follows the surface) and
   Physics (XPBD thin rods with collision); Physics is marked
-  experimental [S720]. Default: Animation mode plus bone-driven
+  experimental [S720]. Starting point: Animation mode plus bone-driven
   sway. Depart for a long fall of hair that must swing, and bake it.
 - **Principled Hair BSDF** is Cycles only; colour by melanin and
   redness, or by direct colour; Random Color and Random Roughness
@@ -111,7 +127,7 @@ Blender Studio's rules for Sprite Fright show where not to spend
   [S759].
 - Minimal noisy surfaces and no glossy surfaces; even the eyes had one
   animated highlight [S756].
-Default for a marketing mascot: copy them. Simulate only what the shot
+Starting point for a marketing mascot: copy them. Simulate only what the shot
 needs to swing, and only when the rigged version cannot do it
 [judgment].
 

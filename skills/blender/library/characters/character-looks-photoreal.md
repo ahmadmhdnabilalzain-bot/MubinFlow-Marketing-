@@ -11,20 +11,32 @@ a closeup, and deciding when not to try. Hair is in
 generic materials in [three-d-materials.md](../../three-d-materials.md);
 light in [three-d-lighting-camera.md](../../three-d-lighting-camera.md).
 
+## Choosing
+
+- A calm closeup where skin sells the brand: fits photoreal skin; does not fit
+  toon, because the promise is realism.
+- A speaking character: fits a stylised look; does not fit photoreal, because
+  lip sync errors show on a real face.
+- A far shot or an EEVEE film: fits Burley or a plain shader; does not fit
+  Random Walk Skin, because the cost shows nowhere.
+
+In the job note say why the chosen method fits this brief and why
+the near alternatives do not (LEDGER 4gx). Where none fits, say so.
+
 ## Methods at a glance
 
 - **Photoreal skin.** Decision rule: pick it only when the film needs it.
-  Default: Random Walk (Skin) at weight 1 [S723]. Depart when: a far shot or
-  EEVEE. Trap: open meshes break Random Walk [S723].
-- **Eyes.** Decision rule: pick separate cornea, iris and sclera. Default: a
-  catchlight from the key light. Depart when: a stylised character. Trap: no
-  catchlight, so dead eyes.
-- **Face light.** Decision rule: pick a large soft key. Default: key, one
-  quarter fill, rim. Depart when: a graphic, flat look. Trap: judging on one
-  skin tone.
-- **Denoise.** Decision rule: pick it for every final. Default: Open Image
-  Denoise with albedo and normal [S32]. Depart when: a still where grain is
-  wanted. Trap: smeared pores.
+  Starting point: Random Walk (Skin) at weight 1 [S723]. Depart when: a far
+  shot or EEVEE. Trap: open meshes break Random Walk [S723].
+- **Eyes.** Decision rule: pick separate cornea, iris and sclera. Starting
+  point: a catchlight from the key light. Depart when: a stylised character.
+  Trap: no catchlight, so dead eyes.
+- **Face light.** Decision rule: pick a large soft key. Starting point: key,
+  one quarter fill, rim. Depart when: a graphic, flat look. Trap: judging on
+  one skin tone.
+- **Denoise.** Decision rule: pick it for every final. Starting point: Open
+  Image Denoise with albedo and normal [S32]. Depart when: a still where grain
+  is wanted. Trap: smeared pores.
 
 ## First decide whether to go photoreal
 
@@ -46,7 +58,7 @@ that is nearly right looks wrong [judgment].
   (volumetric, closed meshes), Random Walk (Skin), and a Legacy one
   that will be deleted [S723]. Random Walk and Skin are Cycles only
   [S723].
-- Default for a human: **Random Walk (Skin)**, weight 1.0. It adjusts
+- Starting point for a human: **Random Walk (Skin)**, weight 1.0. It adjusts
   the radius from the colour texture, mixes diffuse and specular
   transmission, keeps more surface detail and matches measured skin
   more closely [S723]. Depart to Burley for EEVEE or a far shot

@@ -10,28 +10,43 @@ by hand, from a library, or from a plain video of a performer (open
 tools only); then cleaning, looping and stitching it. The rig is in
 [character-rigging-skinning.md](character-rigging-skinning.md).
 
+## Choosing
+
+- A 2 second wave or hop: fits hand keys; does not fit capture, because setup
+  costs more than the move.
+- A 20 second human gesture or dance: fits markerless capture; does not fit
+  hand keys, because they cost days and look stiff.
+- A walk already made, for a new rig: fits constraint retarget; does not fit a
+  new capture, because the motion exists.
+- Background walkers: fits a few cycles with offsets; does not fit capture per
+  person, because the extras are never studied.
+
+In the job note say why the chosen method fits this brief and why
+the near alternatives do not (LEDGER 4gx). Where none fits, say so.
+
 ## Methods at a glance
 
 - **Hand keys.** Decision rule: pick them for stylised or short moves.
-  Default: pose to pose, then overlap. Depart when: a long human performance.
-  Trap: too little overlap.
+  Starting point: pose to pose, then overlap. Depart when: a long human
+  performance. Trap: too little overlap.
 - **Markerless capture.** Decision rule: pick it for human walks, gestures and
-  dance. Default: MediaPipe pose from one static camera [S733]. Depart when:
-  the character is not humanoid. Trap: a tool with a non-commercial or AGPL
-  licence inside the product [S744][S732].
+  dance. Starting point: MediaPipe pose from one static camera [S733]. Depart
+  when: the character is not humanoid. Trap: a tool with a non-commercial or
+  AGPL licence inside the product [S744][S732].
 - **Constraint retarget.** Decision rule: pick it when no add-on suits.
-  Default: Copy Rotation then bake [S755]. Depart when: a retarget add-on is
-  already tested. Trap: `only_selected` left on bakes nothing [S755].
+  Starting point: Copy Rotation then bake [S755]. Depart when: a retarget add-
+  on is already tested. Trap: `only_selected` left on bakes nothing [S755].
 - **Cycles and the NLA.** Decision rule: pick them for walks, runs and idles
-  that repeat. Default: a Cycles curve modifier and NLA repeat [S727]. Depart
-  when: the action is one-off. Trap: scaling a cycle too far slides the feet.
+  that repeat. Starting point: a Cycles curve modifier and NLA repeat [S727].
+  Depart when: the action is one-off. Trap: scaling a cycle too far slides the
+  feet.
 
 ## Choose the source of motion
 
 Decision rule: hand-key what is stylised or short; capture what is
 human and long; loop what repeats.
 
-| Motion | Source | Default |
+| Motion | Source | Starting point |
 |--------|--------|---------|
 | Mascot hop, wave, point (under 3 s) | Hand keys on pose bones | Yes |
 | Walk, run, idle of a human type | Cycle by hand, or capture | Cycle |

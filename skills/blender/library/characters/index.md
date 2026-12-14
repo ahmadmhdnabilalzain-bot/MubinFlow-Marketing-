@@ -46,7 +46,8 @@ Only invented characters; no real person's likeness (4fq).
   `scripts/viseme-keys.test.mjs`. `scripts/alignment-cues.mjs` turns
   ElevenLabs character timings into those cues (its test is
   `scripts/alignment-cues.test.mjs`).
-- Questions with keys: `evals/blender/b3-questions.md`.
+- Questions with keys: `evals/blender/b3-questions.md` and the
+  selection questions in `evals/blender/b3-questions-2.md`.
 - Landing test: `tools/landed-blender-b3.test.mjs`.
 - Sources S700 to S761: [sources](../../sources.md).
 

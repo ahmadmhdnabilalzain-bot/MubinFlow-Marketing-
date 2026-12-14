@@ -12,26 +12,40 @@ build-on effects is in
 Toon looks on 3D bodies are in
 [character-looks-toon-npr.md](character-looks-toon-npr.md).
 
+## Choosing
+
+- One expressive moment: fits frame by frame; does not fit cut-out, because
+  the drawing is the performance.
+- A mascot that speaks in many shots: fits cut-out; does not fit frame by
+  frame, because 12 drawings a second sinks the schedule.
+- A turning 3D body that must look inked: fits Line Art on 3D; does not fit
+  cut-out, because it cannot turn.
+- A moving camera over a drawn character: fits 2D in a 3D set; does not fit
+  flat compositing, because it has no parallax.
+
+In the job note say why the chosen method fits this brief and why
+the near alternatives do not (LEDGER 4gx). Where none fits, say so.
+
 ## Methods at a glance
 
 - **Frame by frame.** Decision rule: pick it for one expressive moment.
-  Default: on twos. Depart when: the character returns in many shots. Trap: 12
-  drawings a second sinks a daily schedule.
-- **Cut-out.** Decision rule: pick it for a speaking mascot. Default: parts
-  parented to bones [S753]. Depart when: a turn in 3D is needed. Trap: pivots
-  away from the joints.
+  Starting point: on twos. Depart when: the character returns in many shots.
+  Trap: 12 drawings a second sinks a daily schedule.
+- **Cut-out.** Decision rule: pick it for a speaking mascot. Starting point:
+  parts parented to bones [S753]. Depart when: a turn in 3D is needed. Trap:
+  pivots away from the joints.
 - **Line Art on 3D.** Decision rule: pick it for an inked look on a turning
-  body. Default: one modifier per group [S724]. Depart when: the body does not
-  turn. Trap: default radius too thin [S755].
-- **2.5D set.** Decision rule: pick it when the camera moves. Default: a 2D
-  object in a 3D set. Depart when: the camera is locked. Trap: light that
+  body. Starting point: one modifier per group [S724]. Depart when: the body
+  does not turn. Trap: default radius too thin [S755].
+- **2.5D set.** Decision rule: pick it when the camera moves. Starting point:
+  a 2D object in a 3D set. Depart when: the camera is locked. Trap: light that
   disagrees with drawn shadows.
 
 ## Choose the 2D route
 
 Decision rule: pick by how much the character will be reused.
 
-| Need | Route | Default |
+| Need | Route | Starting point |
 |------|-------|---------|
 | One expressive moment, 2 to 6 s | Frame by frame | Yes |
 | Mascot that speaks and moves for many scenes | Cut-out rig | Yes |
