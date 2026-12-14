@@ -77,6 +77,21 @@ The [read report](../../templates/review-read-report.md) with the trade
 line, the grid results, the culture results, the dated facts and the
 why-not. Example: [sector and culture reads](sector-and-culture-reads.md).
 
+## Choosing
+
+- **Full read** (grid, culture pass, pair): a regulated trade (property,
+  finance, health, schools) or a line with a claim; does not fit a plain
+  caption.
+- **List only**: a short line with no claim; does not fit a blessing or a
+  date beside a price.
+- **Spot read**: a re-run of a line already read, only a word changed;
+  does not fit a new image.
+- **Rule:** the riskier of the trade and the culture cue sets the depth.
+- **Trap:** reading the language and missing the claim; a list hit is a
+  prompt to route, never a pass.
+- **Near alternative and why not:** the editor's sector review alone; it
+  is the maker's check, so it cannot be the reader's.
+
 ## Failure modes
 
 - Reading language when the line is a claim.

@@ -71,3 +71,14 @@ and a fail".
 Why-not: majority vote rejected (a taste-and-evidence split); a fourth
 reader rejected (same blind spots); leaving out rejected (the line
 carries the offer; the plainer line comes first).
+
+## Choosing
+
+- **Use a worked read** to see how a method is applied; the method file
+  decides, not the example.
+- **Rule:** a voice-over, a hashtag or a split verdict is read by its own
+  method file first, then compared with the example nearest to it.
+- **Trap:** copying a verdict. The invented clients differ from yours in
+  reader, medium and claim; a different reader changes the level.
+- **Near alternative and why not:** reading an example in place of the
+  method; the example shows one path and hides the two not taken.

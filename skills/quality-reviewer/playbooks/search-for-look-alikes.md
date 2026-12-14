@@ -58,6 +58,19 @@ search sources below.
 7. **Date the result.** A search is true on its date; any change to
    the mark restarts it. A clean search is not clearance.
 
+## Choosing
+
+- **Record the search and its sources**: always; a feeling of
+  "seen it" is a prompt to search, not a finding.
+- **Image or mark search**: a logo, layout or picture; does not fit
+  copy, which is searched by exact phrase.
+- **Phrase search**: copy and slogans; does not fit a coined word until
+  second meanings are read.
+- **Rule:** write `no near hit found in these sources on this date` or
+  `near hit: return`; never "clear" [judgment].
+- **Trap:** naming a brand in the report as if it were a charge; the
+  report states the hit and routes it.
+
 ## Decision points
 - A founder's or relative's recollection starts a search; it is not
   evidence of copying and not proof of safety.

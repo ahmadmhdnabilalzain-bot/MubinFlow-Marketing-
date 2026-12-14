@@ -126,8 +126,10 @@ Numbers a row may carry, from the standards' own pages:
   neighbours [S15611]. A row that says "contrast 4.5" for an icon asks
   too much; one that says 3 for body text asks too little.
 - Broadcast loudness: the European broadcasters' recommendation sets
-  -23.0 LUFS, a tolerance of 0.5 LU for a finished programme (1.0 LU
-  where live), true peak not above -1 dBTP, measured to BS.1770; the
+  -23.0 LUFS, a tolerance of 1.0 LU where the target is not
+  practical, 0.2 LU for QC meter error (R 128 of 2023, [S17110]; the
+  0.5 LU of 2014 survives only in its revision log), true peak not
+  above -1 dBTP, measured to BS.1770; the
   meter reads true peak within 0.3 dB [S15612]. This is a broadcast
   practice, not a platform figure, as the loudness section says.
 - Position bias of a model judge is documented, along with length and
