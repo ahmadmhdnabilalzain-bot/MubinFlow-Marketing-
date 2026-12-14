@@ -19,8 +19,9 @@ mandate: prepare it and wait. [judgment]
 **Protective action.** Taking down a broken page or form only reduces
 what goes out, so it needs no release at any level and is never
 delayed (a maintenance page with status 503, or the form switched
-off). Log it and tell the operations-manager and the account-manager
-at once. Putting it back is a release, made by the client.
+off). Log it, then two urgent `stop-rule` escalations (operations-manager,
+account-manager), even when no rule tripped. Putting it back is a release,
+made by the client.
 
 ## Tiers
 

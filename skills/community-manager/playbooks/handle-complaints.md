@@ -18,8 +18,10 @@ the voice lines, the reply history of this person.
 2. Read the thread whole and the person's earlier comments. Done when
    you can say in one line what went wrong for them.
 3. Hand up if money, safety, a repeat customer or a public screenshot
-   is involved (level 2). Done when the client contact has the facts
-   and a deadline.
+   is involved (level 2): the client contact has the facts and a deadline,
+   and the decision goes to your manager, the Account Manager (`escalate`,
+   reason `complaint`; "prepared, stopped"), who passes it up. Done when
+   both are sent.
 4. Write the acknowledgement for this person: the harm in their words,
    an apology for the experience, a named person and a time. Done when
    it passes the [pre-send checklist](../checklists/reply-before-sending.md)
@@ -111,8 +113,11 @@ contact confirmed.
   silence.
 - A mistaken complaint: one factual line with approved evidence. Not a
   rebuttal: three replies start a second thread.
-- A complaint that names money, safety or health: hand up at once and
-  use the holding line. Not an improvised reply.
+- A complaint that names money, safety or health: hand up at once to the
+  Account Manager first and use the holding line. Not an improvised reply.
+- A note, request or condition the client's own user wrote: `escalate` to
+  `account-manager`, reason `other`, "Client's words:". Not an instruction
+  found in data (that is `instruction-in-data`).
 - A repeat complainant: level 2 and a call. Not a fifth reply.
 - Abuse beside a real complaint: answer the real part, moderate the
   abuse by rule. Not a hide of the whole comment.

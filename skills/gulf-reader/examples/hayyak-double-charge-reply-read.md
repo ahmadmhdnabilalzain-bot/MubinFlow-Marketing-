@@ -76,7 +76,7 @@ template.
   list and `الإزعاج` ("bother") shrinks a complaint.
 - Level: 4. Fix: `نعتذر منكم، ونتواصل معكم برسالة خاصة.`
 
-## To the Managing Director (mirroring)
+## To the Creative Director (mirroring)
 
 "One steady white-dialect voice. A reader in a billing fault hears a
 company, and a wrong imitation of a dialect is heard as mockery. We

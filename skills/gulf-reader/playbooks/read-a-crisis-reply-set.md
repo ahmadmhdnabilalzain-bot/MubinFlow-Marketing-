@@ -70,7 +70,8 @@ the legal position is not yet settled.
    the plain apologies that carry no claim, then the replies that
    needed a small fix, applied by the editor and read by a different
    reader. Done when every reply is `release`, `hold` or `leave out`.
-8. **Send the same-day messages**: level 1 to the Creative Director;
+8. **Send the same-day messages**: level 1 to the Creative Director
+   (manager first, who passes it up);
    each unapproved claim, with its line and gloss, to the Account
    Manager for the client's counsel. Done when each is sent.
 

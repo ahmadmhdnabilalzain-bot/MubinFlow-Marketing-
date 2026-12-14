@@ -56,7 +56,7 @@ plan. Other controls, none of them a guarantee [judgment]:
 - monitor new registrations of near-matches to the brand;
 - file a takedown request with the registrar or host for one that
   sends mail as the brand;
-- send a brand-protection note to the Managing Director: which
+- send a brand-protection note to the performance lead (your manager): which
   domains the client should consider registering defensively.
 
 ## Forwarding and mailing lists

@@ -17,7 +17,8 @@ Build it with [the playbook](../playbooks/assess-new-client.md).
 - Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
   superseded
-- Built from: `client-brief` v<n>; other material in plain words
+- Built from (only sources used): `client-brief` v<n>; other material in
+  plain words
 - Sign-off: `account-manager`, <YYYY-MM-DD> or Not known: when
 
 ## Looked at

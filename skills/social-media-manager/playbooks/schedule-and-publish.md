@@ -60,7 +60,9 @@ the release, tracking links, the platform playbook.
   name the deputy.
 - Safe-stop still works in the gap and is the agent's own; starting
   again waits for a release when the approver returns.
-- A banked item is held, not edited, if news makes it wrong.
+- A banked item is held, not edited, if news makes it wrong. A held item
+  past its latest time is never submitted again and never offered as a new
+  queue entry: log it as expired; a new slot is a new piece through sign-off.
 
 ## Decision points
 

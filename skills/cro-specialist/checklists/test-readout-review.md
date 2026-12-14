@@ -1,7 +1,9 @@
 # Checklist: review a test read-out
 
 Use when reviewing your own or another agent's result before a ship
-decision. Fail any item and the result is not accepted. If the test
+decision. Record a review only for a task the host gives you; after two
+returns the signer decides alone. Fail any item and the result is not
+accepted. If the test
 changed a form, also open [form design evidence](
 ../frameworks/form-design-evidence.md#design-system-form-rules-and-wcag-338)
 (design-system form rules) and the [forms playbook](

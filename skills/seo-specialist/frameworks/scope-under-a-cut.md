@@ -29,8 +29,8 @@ the client must still be told what happened. Name that sum first.
    plan runs smaller, with the order above. Below it: say in writing
    which scopes become unviable (for example "growth targets cannot be
    met; only holding position is possible") and raise it with the
-   performance-lead and the managing director. Write it as a note in
-   Open items; nothing waits for a call.
+   performance-lead, who passes it to the managing director. Write it as
+   a note in Open items; nothing waits for a call.
 4. **No discount and no re-pricing.** Price stays cost sheet x 5. The
    scope shrinks; the rate does not. Offer no retention deal, no
    margin cut and no free extras to keep the work.
@@ -54,7 +54,7 @@ another 15, so the floor is 55 per cent, above the new 50. Cut new
 pages and outreach (loses perhaps a few new rankings a quarter), keep
 revenue refreshes. Because 50 sits below the floor, the note says
 growth targets are unviable at this budget, goes to the
-performance-lead and the managing director, keeps the price rule, and
+performance-lead (who passes it up), keeps the price rule, and
 sets a 60-day checkpoint with restore triggers.
 
 

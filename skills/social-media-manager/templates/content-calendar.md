@@ -18,7 +18,8 @@ assets; the Project Manager reads Post slots and Post assets.
 - Author: `social-media-manager`
 - Status: draft | in review | changes requested | signed off |
   released | superseded
-- Built from: `brand-guidelines` v<n>, `content-pillars` v<n>,
+- Built from (only sources used): `brand-guidelines` v<n>,
+  `content-pillars` v<n>,
   `marketing-strategy` v<n>, last month's `social-report` v<n>,
   `creative-direction` v<n> when a campaign runs, the angle log
   (version or date read, or "reconstructed")

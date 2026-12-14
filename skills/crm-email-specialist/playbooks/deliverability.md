@@ -49,7 +49,9 @@ access).
    rule is to act at once and within 24 hours at most [judgment]; see
    the electronic marketing file of the
    [compliance](../../compliance/SKILL.md) pack. Set the platform to act
-   at once; processing one is a protective action, never delayed.
+   at once; processing one is a protective action, never delayed, and
+   carries the two urgent `stop-rule` escalations (performance lead,
+   account manager) even when no stop rule tripped.
 6. Ramp any new domain or IP by the plan in
    [volume ramp](../frameworks/volume-ramp.md): most engaged first,
    500 to 1,000 a day, about 50 per cent more a day while complaints

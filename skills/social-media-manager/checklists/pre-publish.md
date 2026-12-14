@@ -55,7 +55,8 @@ Run before every post. Each item passes or fails on evidence.
       or live (made on the day); a live item has its approver and a
       time inside the approver's window.
 - [ ] A banked item posts only if the news check passes at its slot;
-      if not, it is held, not edited.
+      if not, it is held, not edited; past its latest time it is never
+      submitted again and never offered as a new queue entry.
 
 ## Context
 
