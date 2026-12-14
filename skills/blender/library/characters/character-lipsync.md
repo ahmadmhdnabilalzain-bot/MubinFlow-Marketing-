@@ -61,8 +61,11 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
   (English) [S728].
 - Dialog file: give the script text with `-d`; it makes results more
   reliable, even when the text is not exact [S728]. For Arabic, write
-  the dialog file in UTF-8, in the same order as spoken [unverified
-  whether the phonetic recognizer uses it].
+  the dialog file in UTF-8, which the README accepts (ASCII or
+  UTF-8); it says Rhubarb prefers words that occur in the file and
+  ignores the file where it audibly differs [S19012]. The README
+  does not say whether the phonetic recognizer uses it, which
+  recognises sounds and not words [S19012]; test one line [unverified].
 - Mouth shapes: six basic (A to F) and three extended (G, H, X)
   [S728]; all three extended shapes are on by default (`GHX`) [S728].
   A closed lips (P, B, M); B slightly open with teeth, most

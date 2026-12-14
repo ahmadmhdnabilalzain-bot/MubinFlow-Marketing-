@@ -103,3 +103,52 @@ Files not listed were not read in full this pass and are left unscored.
   sources unchanged
 - `vse-proxies-sync-framerates.md`: 2 (was 1); D20: Choosing added; advanced
   methods and sources unchanged
+
+## D71 (2026-12-14): city, vehicles, characters, b4, modelling
+
+Scored by reading the head, every [judgment] and [unverified] line and
+the settings each file names; the files below the first group were not
+read line by line. Format: `before>after path - what is missing`.
+
+- 1>3 `three-d-modelling.md` - none known; Choosing, manual re-read
+- 2>3 `b4-logo-and-type-3d.md` - none; alpha encodes run, outputs read
+- 2>3 `b4-abstract-loops.md` - none; F-curve modifier type read
+- 2>3 `b4-playbook-product.md` - none; xfade read and run
+- 2>2 `library/characters/character-mocap-retarget.md` - SMPL read;
+  BlendArMocap headless untested
+- 2>2 `library/characters/character-lipsync.md` - phonetic use of the
+  dialog file untested
+- 2>2 `library/characters/character-hair-cloth-crowds.md` - EEVEE hair
+  ramp look untested
+- 2>2 `library/characters/character-looks-photoreal.md` - shader
+  settings from the manual, not re-read
+- 2>2 `library/characters/character-looks-toon-npr.md` - EEVEE culling
+  not rendered
+- 2>2 `library/vehicles-action/destruction.md` - Cell Fracture read not
+  run; H-Style not run
+- 2>2 `library/vehicles-action/playbook-shooter-style.md` - flash rule
+  read; platform rules not
+- 2>2 `library/vehicles-action/playbook-car-film.md` - UAE TV rate
+  needs the broadcaster's sheet
+- 2>2 `library/vehicles-action/repos-vehicles-action.md` - headless runs
+- 2>2 `city-sky-light-atmosphere.md` - lamp wattage is [judgment]
+- 2>2 `city-streets-blocks-terrain.md` - lane and block sizes need a
+  UAE road standard
+- 2>2 `city-traffic-and-crowds.md` - colour mix needs a UAE count
+- 2>3 `city-render-cost.md`, `city-flythrough-camera.md`: defaults re-run
+  on bpy 5.3.1 on 2026-12-14 and match; marked 3 by scan, not full read
+- 2 `city-buildings-procedural.md`, `city-materials-at-scale.md`,
+  `city-scatter-and-instancing.md` - scan only; manual pages dated
+  2026-12-13
+- 2 b4: `b4-generated-hybrid.md`, `b4-product-films.md`,
+  `b4-liquids-and-sims.md`, `b4-daily-production-line.md`,
+  `b4-playbook-liquid.md`, `b4-playbook-logo.md`, `b4-playbook-loop.md`
+  - scan only; fluid and codec settings not re-run
+- 2 vehicles: `vehicle-*`, `speed-cues-and-camera.md`,
+  `fire-smoke-explosions.md`, `sim-caches-and-cost.md`,
+  `shooter-style-action.md`, `playbook-destruction-explosion.md` - scan
+- 2 characters: `character-modelling-retopo.md`,
+  `character-rigging-skinning.md`, `character-grease-pencil-2d.md`,
+  the five `playbook-char-*`, `repos-b3.md` (headless unverified for
+  most add-ons; third-party code is not run) - scan
+- indexes (`b4-index.md`, `library/*/index.md`) hold no settings; 2

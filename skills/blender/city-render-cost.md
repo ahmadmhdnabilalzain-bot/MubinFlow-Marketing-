@@ -2,6 +2,8 @@
 
 Verified: 2026-12-13 (bpy 5.3.1, run headless on 4 CPU cores, no GPU;
 manual 5.3; rented-GPU prices read 2026-12-10 [S23][S24]).
+Defaults (samples, bounces, clamp, camera, clip, motion blur) re-run on
+bpy 5.3.1 on 2026-12-14 and unchanged [S19006].
 
 Read for: the Cycles settings that decide a city frame, tiling and
 memory, denoising an animation, where EEVEE serves, and a costed

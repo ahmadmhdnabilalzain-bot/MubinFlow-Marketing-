@@ -2248,7 +2248,8 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: F-modifier types, String to Curves outputs, particle
-  physics types, material cull property, new light soft size
+  physics types, material cull property, new light soft size, Cycles
+  and EEVEE defaults, camera defaults, Ocean modifier defaults
 
 ## S19007
 - title: SMPL model licence
@@ -2296,3 +2297,12 @@
 - tier: P
 - supports: command lines run on a half-transparent test card; the
   probe results quoted in b4-logo-and-type-3d.md
+
+## S19012
+- title: Rhubarb Lip Sync README
+- publisher: Daniel Wolf, GitHub
+- url: https://github.com/DanielSWolf/rhubarb-lip-sync
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recognizers, dialog file formats, extended shapes option
