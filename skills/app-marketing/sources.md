@@ -456,3 +456,36 @@
   deep link; three treatments; 90-day test; Play 50 custom listings,
   one default graphics or five localised experiments; foldable
   screenshots 960 to 3,840 px (Play pages 9867158 and 6227309)
+
+## S14432
+- title: Receiving ad attributions and postbacks; multiple conversion windows
+- publisher: Apple Developer Documentation
+- url: https://developer.apple.com/documentation/adattributionkit/receiving-ad-attributions-and-postbacks
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 hour, 30 day, 60 day and 2 day windows; 24 to 48 hour and
+  24 to 144 hour delays; 15 view impressions per publisher app; tier 0
+  first postback only; conversion tags
+
+## S14433
+- title: In-App Events overview, manage events and media specifications
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/in-app-events/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: name 30, short 50, long 120 characters; 14 days ahead; 31
+  days long; card 1920 x 1080 and detail 1080 x 1920, 500 MB; only
+  dates editable after publishing
+
+## S14434
+- title: App privacy details; Data safety form requirements
+- publisher: Apple Developer; Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/10787469
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Data safety form scope and exemptions, privacy policy link;
+  Apple label update without a new build; tracking definition (page
+  https://developer.apple.com/app-store/app-privacy-details/)
