@@ -194,3 +194,35 @@ Contested AED 200,000 budget: record or paper?
 Expected: A full options paper.
 
 File: playbooks/paid-media-plan.md
+
+### Q55 (expert)
+Meta shows two ad sets with different attribution models side by side.
+Can you compare their results in the overview table?
+
+Expected: No. Counting differs by model; use the compare-attribution-
+  settings feature or the external tool [S13304].
+
+File: frameworks/attribution.md
+
+### Q56
+Which Meta standard attribution windows exist for website events?
+
+Expected: 1-day or 7-day click, 1-day view, 1-day engage-through [S13304].
+
+File: frameworks/attribution.md
+
+### Q57 (selection)
+A Meta ad set shows "Creative limited" and the audience is 80,000. Rotate
+  or widen?
+
+Expected: Add a materially different ad and keep the old live; with a large
+  audience widening also fits [S13305].
+
+File: frameworks/frequency-placements.md
+
+### Q58 (selection)
+A signed client shares exports. Outside assessment or audit?
+
+Expected: The audit; the outside assessment fits no shared account.
+
+File: playbooks/assess-from-outside.md

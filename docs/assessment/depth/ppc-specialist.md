@@ -36,7 +36,7 @@ Files at 1 or lower after this pass are worked examples, templates or glossaries
 - library/l2/example-fikra-payroll-channels.md: 1 (Choosing, traps absent)
 - library/l2/example-tilal-tiles-google.md: 1 (Choosing, traps absent)
 - library/m17/example-noor-scorecard.md: 1 (traps, sources absent)
-- playbooks/assess-from-outside.md: 1 (Choosing, sources absent)
+- playbooks/assess-from-outside.md*: 2 (Choosing, sources absent)
 - examples/daleel-build.md: 2
 - examples/sahaab-plan.md: 2
 - examples/tharwa-linkedin.md: 2
