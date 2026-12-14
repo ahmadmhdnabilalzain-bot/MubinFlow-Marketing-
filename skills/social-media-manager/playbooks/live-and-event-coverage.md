@@ -26,15 +26,19 @@ film; say so in the plan.
    real time is the point. Not for a message that a 30-second reel
    carries better. Platform eligibility, follower minimums and rules
    differ by account and country; check each platform's current help
-   page on the day [unverified for Instagram Live and TikTok LIVE:
-   the help pages could not be read here].
+   page on the day. Instagram: a public account with 1,000 followers
+   or more can start a Live, and Practice mode rehearses without
+   notifying anyone [S15008]. TikTok LIVE thresholds were not read
+   from TikTok's own page; third-party sources disagree on age, so
+   ask the host to show the Go LIVE option in the app first.
 2. Plan: goal and metric (peak concurrent viewers, minutes watched,
    questions answered, leads), run of show in minutes, three prompts
    to restart conversation, the call to action, the plan B.
 3. Announce: three posts in the five days before (feed post, story
    countdown, reminder); schedule the live where the platform offers it.
-4. Technical check 24 hours before: upload speed above what the
-   platform advises [unverified: no figure read]; a second network
+4. Technical check 24 hours before: run a speed test and
+   choose the stream quality the upload carries with headroom, not the
+   top setting [S15009]; a second network
    (mobile data); a tripod; a microphone; battery; do-not-disturb.
    YouTube streams in 16:9 and 9:16 at once by default and shows the
    metrics combined, vertical metrics after 24 hours. [S154]
@@ -182,3 +186,31 @@ Rimal Roastery's launch of a seasonal blend: a 25-minute Instagram Live
 with the head roaster at 8 pm (Gulf time), one moderator, a pinned
 order link, a recap reel next morning. Success: 150 live viewers (judge
 against the account's past lives), 40 questions, 60 link taps.
+
+## Settings for a camera-and-encoder stream (read 2026-12-14)
+
+YouTube takes RTMP or RTMPS, constant bitrate and AAC or MP3 audio; the
+bitrate range is set by codec, resolution and frame rate, from a table
+to be read on the day; 4K has no low-latency option [S15009]. A phone
+Live on Instagram needs no encoder; a camera feed needs a platform
+that accepts one.
+
+## Traps
+
+- A Live promised to a client whose account is under the follower
+  threshold: Instagram's Go Live is not offered [S15008]. Check the
+  option in the app a week ahead, not on the day.
+- Counting on the replay for comments or viewers: the saved video
+  holds only the video [S15008].
+- One network: mobile data is the second.
+
+## Choosing
+
+- Q and A with a face the audience knows: Live, with a moderator. Not
+  a reel.
+- A product demo with a link: a pre-recorded reel plus a pinned post.
+  Not a Live for 12 viewers.
+- A multi-day event with fixed approver hours: banked content plus a
+  few live cuts. Not a live-everything weekend.
+- An account under the Live threshold: a creator takeover or a YouTube
+  stream. Not a workaround.

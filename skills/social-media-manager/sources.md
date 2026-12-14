@@ -2388,3 +2388,26 @@ page was opened.
 - supports: realistic AI images, audio and video must be labelled;
   creator toggle or text; C2PA content credentials read from other
   platforms
+
+## S15008
+- title: Go live on Instagram
+- publisher: Instagram Help
+- url: https://help.instagram.com/292478487812558
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: public account with 1,000 followers or more can start a
+  Live; Practice mode does not notify anyone; replay and Live Archive;
+  saved video excludes comments, likes and viewers
+
+## S15009
+- title: Choose live encoder settings, bitrates, and resolutions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2853702?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: speed test of upload before choosing quality; RTMP or
+  RTMPS; constant bitrate; AAC or MP3 audio; bitrate ranges by codec,
+  resolution and frame rate in a table read on the day; no low-latency
+  option at 4K

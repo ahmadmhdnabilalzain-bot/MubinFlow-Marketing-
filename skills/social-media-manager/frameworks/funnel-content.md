@@ -77,9 +77,10 @@ booking target; move it to paid retargeting instead.
 
 ## Platform signals for each job (read 2026-12-14)
 
-- Reach is read from reach to non-followers; on Instagram the
-  insights split followers from non-followers per post [S157]. Use the
-  split, not total reach, to judge a reach slot.
+- Reach is read as reach to non-followers where the insight shows the
+  split; Instagram insights keep 90 days and audience figures need
+  reach over 100 [S157]. Export monthly, and judge a reach slot on
+  the non-follower share, not total reach.
 - Instagram stops recommending accounts whose posts are mostly not
   original; eligibility returns when most of 30 days of posts are
   original [S15003]. A funnel built on reposted reach content is

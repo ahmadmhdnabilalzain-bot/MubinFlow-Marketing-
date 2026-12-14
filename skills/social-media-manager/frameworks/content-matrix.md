@@ -71,9 +71,9 @@ stories and the carousel slot goes to a reach format.
   what shows: Instagram's recommendation eligibility looks at 30 days
   of originality [S15003], so a month made mostly of reshares fails
   the matrix whatever the pillars say.
-- Read every cell with the platform's own insights: reach split by
-  followers and non-followers [S157]. A reach cell that reaches only
-  followers is a trust cell.
+- Read every cell with the platform's own insights, kept to 90 days
+  [S157], so audit monthly. A reach cell that reaches only followers
+  is a trust cell.
 
 ## Advanced method: the cell audit
 
