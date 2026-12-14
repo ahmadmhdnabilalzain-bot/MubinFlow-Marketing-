@@ -101,8 +101,10 @@ date read before acting.
   and a true-peak ceiling of -1 dBTP [S7700];
   Spotify normalises playback near -14 LUFS and asks for 1 dB headroom
   for lossy encodes [S7701]; both measure to the ITU BS.1770
-  algorithm [S7702]. A quiet reflective film mixed hot to match a
-  trailer will be turned down; mix to the target of the slot.
+  algorithm [S7702]. A spot also has a short-term limit
+  ([short-form loudness](short-form-loudness.md)). A quiet reflective
+  film mixed hot to match a trailer will be turned down; mix to the
+  target of the slot.
 - Music needs a licence for commercial use; Meta's sound collection
   licenses use on Meta products only, and TikTok's general library is
   not for business use [S19][S46][S20]. A trending sound is not cleared

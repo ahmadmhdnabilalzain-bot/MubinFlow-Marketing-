@@ -1361,3 +1361,50 @@
 - supports: FMCGs are low-cost, high-volume products that sell quickly,
   bought often, consumed rapidly, low engagement; part of consumer
   packaged goods; a trade article, not a standard
+
+## S32000
+- title: EBU R 128 s1, Loudness parameters for short-form content
+  (adverts, promos etc.), version 3, August 2020
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128s1.pdf
+- published: 2020-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: programme loudness -23.0 LUFS plus or minus 0.2 LU in QC;
+  maximum short-term loudness -18.0 LUFS (+5.0 LU relative) plus 0.2
+  LU; true peak -1 dBTP, meter tolerance plus or minus 0.3 dB;
+  loudness range not applicable; short-form means up to about 2
+  minutes, typically under 30 seconds; whole mix measured; a lower
+  target must be indicated
+## S32001
+- title: WCAG Evaluation Methodology (WCAG-EM) 2.0, W3C Group Note
+- publisher: W3C
+- url: https://www.w3.org/TR/wcag-em-2/
+- published: 2026-07-23
+- retrieved: 2026-12-14
+- tier: P
+- supports: five steps and sub-steps; random sample is 10 per cent of
+  the structured set; complete processes in full; compare sets;
+  factors in sample size; sample evaluation alone does not support a
+  conformance claim; AA the recommended target
+## S32002
+- title: npx remotion render (command line reference)
+- publisher: Remotion AG
+- url: https://www.remotion.dev/docs/cli/render
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: render flags, defaults and version of introduction:
+  codec, crf, video-bitrate, prores-profile, x264-preset, gop,
+  image-format, pixel-format, color-space, scale, frames, muted,
+  enforce-audio-track, audio-bitrate, sample-rate, concurrency,
+  timeout, hardware-acceleration
+## S32003
+- title: Encoding guide (codecs, CRF, audio codec and extension maps)
+- publisher: Remotion AG
+- url: https://www.remotion.dev/docs/encoding
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CRF range and default per codec; default codec by file
+  extension; audio codec and container combinations; AV1 limits

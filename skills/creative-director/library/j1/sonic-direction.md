@@ -37,6 +37,9 @@ overrides every level here.
   for meter error in QC, and true peak no higher than −1 dBTP [S7700], measured
   with an algorithm like ITU-R BS.1770 [S7702]. Use it as the method
   for a TV or cinema delivery; the channel's own sheet wins.
+- Spots, promos and stingers (up to about 2 minutes) also carry a
+  maximum short-term limit of -18.0 LUFS: read
+  [short-form loudness](../../frameworks/short-form-loudness.md).
 - Streaming normalisation: one large music service sets tracks to
   −14 LUFS, and leaves 1 dB headroom for lossy encodings [S7701]. A
   louder master is turned down, not rewarded.

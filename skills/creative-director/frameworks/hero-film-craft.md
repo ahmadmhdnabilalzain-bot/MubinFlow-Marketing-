@@ -194,7 +194,8 @@ Claim no award and no ranking before one is announced.
 
 - Loudness for a film that runs on broadcast or a streaming platform:
   -23.0 LUFS and -1 dBTP in EBU R 128 [S7700]; Spotify normalises near
-  -14 LUFS [S7701]; the measure is BS.1770 [S7702].
+  -14 LUFS [S7701]; the measure is BS.1770 [S7702]. A cut-down
+  spot has its own limits: [short-form loudness](short-form-loudness.md).
 - Captions are required for prerecorded audio in synchronised media
   [S7707]; leave a safe area on the frame for them.
 - Cannes Lions publishes an entry kit and integrity standards [S72];
