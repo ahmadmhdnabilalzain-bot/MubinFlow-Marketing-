@@ -4615,3 +4615,21 @@ The owner's words are in
     resumed in the same run directories. The stop is a harness fault
     and is not counted against the agents.
   - No design work starts before the confirmation.
+
+### 4hd. A quotation within minutes, work in parallel (owner, 14 Dec)
+
+- **Owner**: an enquiry (for example a Dubai clinic) gets its
+  quotation in 5 to 10 minutes, and 10 is already too long. The work
+  runs in parallel: one agent reads the client's website and social
+  accounts while others prepare; the team agrees and the quote goes
+  out. With 50 clinics the agency cannot answer a week later.
+- **Lead's reading (technical)**:
+  - Two stages. Stage 1, the quotation: a parallel quick scan of the
+    public site and accounts, the few intake questions, a package
+    priced by the costing rule (API cost times five, 4ch; no minimum,
+    4cl) and one sign-off. No multi-reviewer review before the quote.
+  - Stage 2, after the client accepts: the deeper assessments,
+    recommendation, strategy and plans, with review capped by the
+    engine's rules (two returns, then the signer decides).
+  - The exam-3 loop runs are re-run against this design, and their
+    time to quotation is measured and reported.
