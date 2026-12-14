@@ -25,6 +25,15 @@ or an element must sit in 3D. Read `clean-plates-and-beauty.md` and
 7. Beauty: the least that passes; pores stay.
 8. Play at speed, half speed and on a phone.
 
+## Choosing
+
+- Plane track: a flat screen or sign. 3D solve: a travelling camera
+  with parallax. Tripod solve: a pan from a fixed point.
+- Temporal fill: a moving object that leaves the area; a mean leaves a
+  ghost. Inpaint: a small spot only; on a brick wall it turns to mush.
+- Near alternative: ask the shoot for a clean plate; always cheaper if
+  asked before the wrap.
+
 ## Quality gate
 
 - Solve RMS at most 0.5 px up to HD, 1 px at 4K, and the cube does not

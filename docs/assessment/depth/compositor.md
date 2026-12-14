@@ -4,36 +4,36 @@ Score 0 to 3 against LEDGER 4gt, first pass from the file's
 structure (Choosing, dated read, traps, rule, source ids); files
 re-scored by reading are marked "read".
 
-library/h5/clean-and-screen-job.md | 0
-  needs: Choosing, traps, decision rule, source ids
-library/h5/integration-match-job.md | 0
-  needs: Choosing, traps, decision rule, source ids
+library/h5/clean-and-screen-job.md | 2 (read, was 1)
+  deepened D12: Choosing added
+library/h5/integration-match-job.md | 2 (read, was 1)
+  deepened D12: Choosing added
 library/h5/nakhil-screen-and-solve.md | 0
   needs: Choosing, traps, decision rule, source ids
-library/h5/set-and-elements-job.md | 0
-  needs: Choosing, traps, decision rule, source ids
-library/m9/playbook-finish-pass.md | 0
-  needs: Choosing, traps, decision rule, source ids
-playbooks/client-in-the-room.md | 0
-  needs: Choosing, traps, decision rule, source ids
+library/h5/set-and-elements-job.md | 2 (read, was 1)
+  deepened D12: Choosing added
+library/m9/playbook-finish-pass.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/client-in-the-room.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/relight-a-shot.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
-frameworks/crop-arithmetic-phone-footage.md | 1
-  needs: Choosing, source ids
-frameworks/licensed-element-log.md | 1
-  needs: Choosing, source ids
-frameworks/vendor-package-form.md | 1
-  needs: Choosing, source ids
+frameworks/crop-arithmetic-phone-footage.md | 2 (read, was 1)
+  deepened D12: Choosing added
+frameworks/licensed-element-log.md | 2 (read, was 1)
+  deepened D12: Choosing added
+frameworks/vendor-package-form.md | 2 (read, was 1)
+  deepened D12: Choosing added
 library/h5/marsa-sky-and-extension.md | 1
   needs: Choosing, traps, decision rule
-library/h5/matte-job.md | 1
-  needs: Choosing, decision rule, source ids
+library/h5/matte-job.md | 2 (read, was 1)
+  deepened D12: Choosing added
 library/h5/qamar-matte-and-clean.md | 1
   needs: Choosing, traps, decision rule
 playbooks/accept-returned-work.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
-playbooks/brief-enlarge-and-repair.md | 1
-  needs: Choosing, decision rule, source ids
+playbooks/brief-enlarge-and-repair.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/brief-the-desk.md | 1
   needs: Choosing, decision rule
 playbooks/clean-up-and-remove.md | 1

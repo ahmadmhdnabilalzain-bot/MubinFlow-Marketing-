@@ -26,6 +26,15 @@ an answer script, and then you turn the notes into changes.
 5. Order: the strongest shot first, the hardest second, the open
    questions last.
 
+## Choosing
+
+- Review at the desk with the Creative Director: finish and look
+  decisions; the sheet and the script carry the agent's voice.
+- Written review only: when the client wants frame-level notes, or a
+  claim is in question; slower, but each row is traceable.
+- Near alternative: show only finished stills; not for motion faults,
+  which need the clip at speed and on a phone.
+
 ## Note sheet (the person fills it in the room)
 
 | Frame or time | Say | Kind | Owner | Done when |

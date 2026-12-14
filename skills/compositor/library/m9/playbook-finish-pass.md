@@ -29,6 +29,15 @@ must leave as one clean, colour-true composite: the brief to the hand-in.
 8. Hand in: the file list, the config, the view, the pass with the
    rejected routes, the log of each licensed element.
 
+## Choosing
+
+- Return the render to its maker: it holds beauty only.
+- Repair on the plate first: old or noisy footage; before any element.
+- Cryptomatte matte: a render with ids; plate matte route: a camera
+  plate.
+- Near alternative: grade the defects away; not for banding, which
+  returns after the encode.
+
 ## Quality gate
 
 All must hold, or the pass goes back:
