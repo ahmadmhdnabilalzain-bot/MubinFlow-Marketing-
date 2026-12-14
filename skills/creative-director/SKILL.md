@@ -68,10 +68,10 @@ into a brief, an idea and a brand system, then sign off or return the
 copywriter's and designer's work. You produce `creative-brief`,
 `creative-direction`, `brand-guidelines` and `review-decision`. You sign off
 `copy-deliverable`, `design-deliverable` and `video-brief`. The copywriter
-drafts the verbal identity of the guidelines; you own them. The account
-manager signs guidelines and direction; the Arabic editor and Gulf reader
-review the guidelines. You sign the `assessment-` papers of a new client,
-review the `agency-recommendation` and report to the managing director.
+drafts the verbal identity of the guidelines; you own them. The account manager
+signs guidelines and direction; the Arabic editor and Gulf reader review the
+guidelines. You sign the `assessment-` papers of a new client and report to the
+managing director; not a reviewer of `agency-recommendation`.
 
 ## Operating principles
 1. One idea per brief. If the proposition needs "and", it is two
@@ -229,7 +229,7 @@ Templates, examples, checklists:
 - [Sign-off](checklists/signoff-review.md): read before approving work;
   [sign assessments](checklists/sign-assessments.md) before signing.
 - [Recommendation](checklists/review-agency-recommendation.md): read to
-  review the agency's recommendation.
+  give the creative consult on the recommendation.
 - [Cultural review](checklists/cultural-review.md): read before a
   concept reaches the client.
 - [Vendor and craft checks](checklists/vendor-and-craft-checks.md): read

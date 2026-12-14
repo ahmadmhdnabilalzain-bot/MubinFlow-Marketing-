@@ -9,11 +9,7 @@
   `assessment-arabic` v1; `assessment-search` v1; `assessment-paid` v1;
   `assessment-conversion` v1; `assessment-lifecycle` v1;
   `assessment-website` v1
-- Reviews: `marketing-strategist`: agree, 2026-12-06;
-  `marketing-analyst`: change, 2026-12-06; `project-manager`: agree,
-  2026-12-06; `creative-director`: agree, 2026-12-06;
-  `performance-lead`: agree, 2026-12-06; `operations-manager`: agree,
-  2026-12-06
+- Reviews: `marketing-strategist`: agree, 2026-12-06
 - Sign-off: `managing-director`, 2026-12-06
 
 ## Summary

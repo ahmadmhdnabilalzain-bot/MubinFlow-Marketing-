@@ -1,8 +1,7 @@
 # Checklist: sign off an agency-recommendation
 
-You are the signer, after six reviewers (marketing-strategist,
-marketing-analyst, project-manager, creative-director,
-performance-lead, operations-manager). After you sign, the client
+You are the signer, after one reviewer
+(marketing-strategist). After you sign, the client
 reads it and chooses; nothing starts before then. Each item passes or
 fails on evidence. A fail is a row under Open items with owner and due
 date, and the recommendation is returned to the account manager.
@@ -17,7 +16,7 @@ date, and the recommendation is returned to the account manager.
       lifecycle, website). Each digest says what was
       found and what could not be judged. The host refuses a gap; you
       refuse one too.
-- [ ] Six review notes are on the file, each opening with `agree`,
+- [ ] The strategist's review note is on the file, opening with `agree`,
       `change` or `object`. An `object` is answered in the document or
       recorded as declined, with your reason.
 

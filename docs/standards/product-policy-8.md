@@ -2,33 +2,6 @@
 
 Part 8 of 8.
 
-#### `content-calendar`
-Service: organic-social. Cadence: monthly.
-Client approval: always. Release: yes, by person.
-Screen: plan.
-Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
-(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
-
-#### `video-brief`
-Service: organic-social. Cadence: per-campaign.
-Client approval: none. Release: no.
-Screen: none.
-Needs: content-calendar, content-pillars, brand-guidelines, creative-brief,
-copy-deliverable, arabic-brand-sheet (piece-carries-arabic).
-
-#### `trend-watch`
-Service: organic-social. Cadence: weekly.
-Client approval: none. Release: no.
-Screen: none.
-Needs: research-dossier.
-
-#### `community-rules`
-Service: organic-social. Cadence: quarterly.
-Client approval: always. Release: yes, by person.
-Screen: plan.
-Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
-(piece-carries-arabic).
-
 #### `publishing-log`
 Service: organic-social. Cadence: on-event.
 Client approval: none. Release: no.
@@ -47,6 +20,12 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: publishing-log, measurement-plan, engagement-log
 (agency-handles-replies).
+
+#### `assessment-paid`
+Service: paid. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
 
 #### `paid-media-plan`
 Service: paid. Cadence: quarterly.
@@ -67,6 +46,12 @@ Service: paid. Cadence: weekly.
 Client approval: none. Release: yes, by show.
 Screen: shown to the client.
 Needs: measurement-plan.
+
+#### `assessment-search`
+Service: search-optimisation. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
 
 #### `seo-audit`
 Service: search-optimisation. Cadence: quarterly.
@@ -92,6 +77,12 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: research-dossier, marketing-strategy.
 
+#### `assessment-lifecycle`
+Service: email-and-messaging. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
 #### `lifecycle-map`
 Service: email-and-messaging. Cadence: quarterly.
 Client approval: always. Release: yes, by person.
@@ -113,6 +104,12 @@ Client approval: none. Release: no.
 Screen: none.
 Needs: lifecycle-map, email-campaign.
 
+#### `assessment-conversion`
+Service: conversion. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
 #### `cro-audit`
 Service: conversion. Cadence: quarterly.
 Client approval: none. Release: no.
@@ -132,6 +129,12 @@ Screen: queue, with the action it feeds.
 Needs: marketing-strategy, measurement-plan, optimisation-plan
 (page-from-optimisation), cro-audit (page-changes-existing), arabic-brand-sheet
 (piece-carries-arabic).
+
+#### `assessment-website`
+Service: website. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
 
 #### `landing-page-build`
 Service: website. Cadence: per-campaign.

@@ -813,7 +813,7 @@ For every task:
   `onboarding-pack`, `project-plan`, `status-report`, `task-log`,
   `change-order`, `landing-page-spec`, `sop`, `agency-scorecard`,
   `service-plan`, `meeting-notes`.
-- You review: `agency-recommendation`, `cost-model`, `service-plan`.
+- You review: `cost-model`, `service-plan`.
 - You sign off: `assessment-website`, `project-plan`, `landing-page-build`,
   `qa-report`.
 - You approve: none.
@@ -901,8 +901,6 @@ Not in the product, so never request them: `freelancer-roster`.
 
 - `assessment-website` (you sign): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`
-- `agency-recommendation` (you review): maker `account-manager`; signer
-  `managing-director`; signer's manager none
 - `cost-model` (you review): maker `costing-analyst`; signer
   `managing-director`; signer's manager none
 - `project-plan` (you sign): maker `project-manager`; signer

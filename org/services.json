@@ -14,11 +14,6 @@
         "assessment-copy",
         "assessment-design",
         "assessment-arabic",
-        "assessment-search",
-        "assessment-paid",
-        "assessment-conversion",
-        "assessment-lifecycle",
-        "assessment-website",
         "agency-recommendation",
         "win-plan",
         "research-dossier",
@@ -77,6 +72,7 @@
       "name": "Paid media",
       "available": true,
       "artifacts": [
+        "assessment-paid",
         "paid-media-plan",
         "campaign-build",
         "paid-report"
@@ -101,6 +97,7 @@
       "name": "Search optimisation",
       "available": false,
       "artifacts": [
+        "assessment-search",
         "seo-audit",
         "seo-change-set",
         "ranking-report"
@@ -123,6 +120,7 @@
       "name": "Email and messaging",
       "available": false,
       "artifacts": [
+        "assessment-lifecycle",
         "lifecycle-map",
         "email-campaign",
         "lifecycle-report"
@@ -133,6 +131,7 @@
       "name": "Conversion",
       "available": false,
       "artifacts": [
+        "assessment-conversion",
         "cro-audit",
         "experiment-plan",
         "landing-page-spec"
@@ -143,6 +142,7 @@
       "name": "Website",
       "available": false,
       "artifacts": [
+        "assessment-website",
         "landing-page-build",
         "qa-report"
       ]
@@ -224,11 +224,6 @@
         "onboarding-pack",
         "assessment-social",
         "assessment-copy",
-        "assessment-search",
-        "assessment-paid",
-        "assessment-conversion",
-        "assessment-lifecycle",
-        "assessment-website",
         "agency-recommendation",
         "win-plan",
         "research-dossier",
@@ -291,10 +286,6 @@
         "assessment-copy",
         "assessment-design",
         "assessment-arabic",
-        "assessment-search",
-        "assessment-paid",
-        "assessment-conversion",
-        "assessment-lifecycle",
         "agency-recommendation",
         "win-plan",
         "research-dossier",
@@ -318,7 +309,6 @@
         "sop"
       ],
       "conditional": [
-        "assessment-website",
         "disclosure-record",
         "production-plan",
         "generation-plan",
@@ -348,11 +338,6 @@
         "access-checklist",
         "onboarding-pack",
         "assessment-social",
-        "assessment-search",
-        "assessment-paid",
-        "assessment-conversion",
-        "assessment-lifecycle",
-        "assessment-website",
         "agency-recommendation",
         "win-plan",
         "research-dossier",

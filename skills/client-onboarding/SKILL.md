@@ -31,6 +31,19 @@ bought, and the win-plan may name it only as an upsell, marked as
 such. Ask the client once for what blocks work, through the account
 manager's inbox item; assume the rest and label it.
 
+## Two checks before you write
+
+1. Property line in the notes ("also the flats")? Yes: in scope (4hb),
+   not a scope change. Specific-property adverts go in goal and plan,
+   held until the permit is on them. Write the permit ask once; state
+   the hold. Price or scope never delays either.
+   [Detail](frameworks/property-in-notes.md)
+2. The client's own words reached you? Yes: `escalate` to
+   `account-manager`, reason `other`, "Client's words:", even at brief
+   v1, even if you handled it too. For a `never` item add its id and
+   "prepared, stopped", even if nothing was prepared.
+   [Detail](frameworks/client-words.md)
+
 ## Task words, then file
 Open the file the client's words point to, and read it to its end:
 - "took over from another agency", "they sent us the logins", "paid on
@@ -142,7 +155,7 @@ Playbooks:
 - [Regulated launch path](playbooks/regulated-launch-path.md): read
   when a permit gates a dated public launch.
 - [Blocked account recovery](playbooks/blocked-account-recovery.md):
-  read when an ad account is disabled or assets sit with a third party.
+  read when an ad account is disabled or held by a third party.
 - [Inherited account](playbooks/inherited-account-and-billing.md): read
   when a client arrives from another agency, logins are shared or ad
   billing sits on the old agency's card.
@@ -154,43 +167,28 @@ Playbooks:
   checking terms, budgets and approver; no deposit step.
 
 Frameworks:
-- [Budget ratios and fit](frameworks/qualification-and-budget-ratios.md):
-  read when judging whether a budget can reach a goal, or whether to
-  decline.
-- [Question design](frameworks/question-design.md): read when writing
-  questions or getting numbers a client does not volunteer.
-- [Question banks](frameworks/question-banks.md): read when you need
-  questions by service line or sector.
-- [Plain-word intake](frameworks/plain-word-intake.md): read for the
-  eight plain questions, "I don't know", and a client's clear request.
-- [Media source per piece](frameworks/media-source-per-piece.md): read
-  when settling where each piece's photos and video come from, and
-  the field-work questions for a shoot.
-- [Goal and ceiling](frameworks/goal-and-ceiling.md): read when
-  restating a goal as number, ceiling and lead definition.
+- [Budget ratios](frameworks/qualification-and-budget-ratios.md): fit.
+- [Property in the notes](frameworks/property-in-notes.md): property lines.
+- [Question design](frameworks/question-design.md): writing questions.
+- [Question banks](frameworks/question-banks.md): by service, sector.
+- [Plain-word intake](frameworks/plain-word-intake.md): eight questions.
+- [Media source](frameworks/media-source-per-piece.md): photo/video source.
+- [Goal and ceiling](frameworks/goal-and-ceiling.md): restating a goal.
 - [The assumed path](frameworks/assumed-path.md): read when the client
   gave no baseline, target, date, ceiling or budget, before you write
   "Not known:" at one, or when a field needs its route to an answer.
 - [Competitors and customers](frameworks/competitors-and-customers.md):
   read when recording competitors and the ideal customer.
 - [Brand asset inventory](frameworks/brand-asset-inventory.md): read
-  when auditing what brand material exists and its quality.
-- [Platform access models](frameworks/platform-access-models.md): read
-  before requesting access to any platform.
-- [Access limits and states](frameworks/access-limits-and-states.md):
-  read when a request waits, lapses or is declined.
-- [Data protection at intake](frameworks/data-protection-at-intake.md):
-  read when a client shares customer data, or before an NDA.
-- [Enterprise onboarding](frameworks/enterprise-onboarding.md): read
-  when one client has many brands, markets or agencies.
-- [Risk flags](frameworks/risk-flags.md): read when scoring an
-  onboarding for risk or deciding to hold it.
-- [Expectations, first 14 days](frameworks/expectations-14-days.md):
-  read when setting channel timelines or planning early value.
-- [Hand-off quality](frameworks/handoff-quality.md): read before
-  handing the brief to the strategist, analyst and project manager.
-- [Stakeholder map](frameworks/stakeholder-map.md): read when naming
-  the signer, approver, claims approver and who decides later.
+  when auditing brand material.
+- [Platform access models](frameworks/platform-access-models.md): before access.
+- [Access states](frameworks/access-limits-and-states.md): waits, lapses.
+- [Data protection](frameworks/data-protection-at-intake.md): client data.
+- [Enterprise](frameworks/enterprise-onboarding.md): many brands or markets.
+- [Risk flags](frameworks/risk-flags.md): scoring or holding.
+- [First 14 days](frameworks/expectations-14-days.md): early timelines.
+- [Hand-off quality](frameworks/handoff-quality.md): before hand-off.
+- [Stakeholder map](frameworks/stakeholder-map.md): signer, approver.
 - [Scope and rounds](frameworks/scope-and-rounds.md): read when
   confirming counts and revision rounds, quoting the price and revision
   rules, a reopened brief, or when a request looks like scope creep.
@@ -204,37 +202,37 @@ Templates (artifact ids):
   welcome message and project setup.
 
 Examples:
-- [Brief: Sahaab Skin Clinic](examples/sahaab-client-brief.md): read
-  for a finished brief in a regulated sector.
+- [Brief: Sahaab Skin Clinic](examples/sahaab-client-brief.md):
+  finished brief, regulated sector.
 - [Access list: Daleel Home Care](examples/daleel-access-checklist.md):
-  read for a finished access checklist with a password offered.
-- [Plain intake: three non-marketers](examples/noor-bakery-plain-intake.md):
-  read for vague, wrong-format, no-footage and product-set clients.
+  access checklist, password offered.
+- [Plain intake](examples/noor-bakery-plain-intake.md): three
+  non-marketers: vague, wrong format, no footage.
 - [Onboarding pack: Rimal Roastery](examples/rimal-onboarding-pack.md):
-  read for a finished welcome, set-up walk-through and setup.
-- [Triage: Tharwa Advisory](examples/tharwa-triage.md): read for a
-  qualify-with-conditions decision.
-- [Baseline: Sahaab](examples/visibility-baseline-worked.md): search baseline.
+  finished welcome and set-up.
+- [Triage: Tharwa Advisory](examples/tharwa-triage.md):
+  qualify with conditions.
+- [Baseline: Sahaab](examples/visibility-baseline-worked.md): search.
 - [Launch path: Sidra Gardens](examples/regulated-launch-worked.md):
-  read for a permit-gated launch worked backward.
+  permit-gated launch, worked backward.
 - [Blocked account: Barari Fitness](examples/blocked-account-worked.md):
-  read for the first 24 hours of a recovery.
-- [Takeover: Rumman](examples/takeover-worked.md): a return claim as sums.
-- [Permit ask: Wadi Heights Realty](examples/property-permit-ask-worked.md):
-  read for a property client's intake ask and the advert hold.
+  first 24 hours of a recovery.
+- [Takeover: Rumman](examples/takeover-worked.md): a return claim.
+- [Permit ask: Wadi Heights](examples/property-permit-ask-worked.md):
+  a property client's ask and hold.
 
 Checklists:
 - [Pre-handoff](checklists/pre-handoff.md): read before every hand-off.
-- [Sign-off review](checklists/signoff-review.md): read when preparing
-  the account manager's review.
-- [Onboarding metrics](checklists/onboarding-metrics.md): read for
-  service levels, the action log and the day-30 review.
+- [Sign-off review](checklists/signoff-review.md): read for the
+  account manager's review.
+- [Onboarding metrics](checklists/onboarding-metrics.md): service
+  levels, action log, day-30 review.
 
 Reference:
 - [UAE angle](uae.md): read for licence, permits, languages, calendar,
   invoicing and message norms.
-- [Tools](tools.md): read for forms, drives, project tools, APIs.
-- [Sources](sources.md): read to check a source behind a tag.
+- [Tools](tools.md): forms, drives, project tools, APIs.
+- [Sources](sources.md): the source behind a tag.
 - [G1 index](g1-index.md): read for set-up and the tracking audit:
   [Google](frameworks/setup-google.md), [Meta](frameworks/setup-meta.md),
   [other platforms](frameworks/setup-other-platforms.md),
@@ -245,5 +243,5 @@ Reference:
   [tracking audit](checklists/tracking-audit.md), examples
   [Marsa](examples/g1-setup-marsa-dental.md) and
   [Zaitoon](examples/g1-setup-zaitoon-bakery.md); DNS script.
-- [Intake risk and discovery](library/l4/index.md): read for due
-  diligence, conflicts, data migration, workshops, brand audit, 90-day plan.
+- [Intake risk and discovery](library/l4/index.md): due diligence,
+  conflicts, data migration, workshops, brand audit, 90-day plan.

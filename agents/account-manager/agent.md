@@ -767,8 +767,7 @@ For every task:
 
 - `agency-recommendation`: The agency's recommendation
   - stage onboarding; cadence once
-  - reviewed by: `marketing-strategist`, `marketing-analyst`, `project-manager`,
-    `creative-director`, `performance-lead`, `operations-manager`
+  - reviewed by: `marketing-strategist`
   - signed off by: `managing-director`
   - client approval: always
   - needs first: `client-brief` (signed-off); `assessment-social` (signed-off);
