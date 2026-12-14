@@ -77,3 +77,13 @@ PNG sets, template sources and draft texts in `design-deliverable`.
 ## Effort
 
 One to two days for three platforms in two languages.
+
+## Choosing
+
+- Profile and cover templates, both languages: a client posting on
+  their own accounts. Misfit: a client who wants weekly posts made;
+  that is the social service.
+- QR to a link the client owns: a printed WhatsApp code. Misfit: a QR
+  to a personal number that may change.
+- Generated pictures: only with a disclosure record, a compliance check
+  for people and the client's yes. Misfit: a regulated sector claim.

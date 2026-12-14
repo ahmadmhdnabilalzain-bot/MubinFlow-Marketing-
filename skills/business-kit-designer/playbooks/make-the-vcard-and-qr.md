@@ -125,3 +125,12 @@ SVG code, `.vcf` file, and the scan log, delivered with the item.
 ## Effort
 
 An hour per person set; the scan test is the slow part.
+
+## Choosing
+
+- vCard 4.0 file on the QR: a card where the person's contact is the
+  point. Misfit: a long payload on a small card; use a short link.
+- Short link to a contact page: a card or roll-up needing a large
+  margin of error. Misfit: a page that does not exist yet; never a
+  placeholder.
+- Size by viewing distance: a roll-up. Misfit: the card rule of 20 mm.

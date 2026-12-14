@@ -63,3 +63,14 @@ route and the client's consent are in place.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Doctors and care first: a clinic or practice. Misfit: a pharmacy or
+  lab, where services and hours lead.
+- Plain services list, no outcome promises: always. Misfit: a gallery
+  of results, which waits for an approval on file.
+- Hold for compliance and the facility manager: titles, photographs,
+  claims, licence wording. Misfit: deciding them ourselves.
+- Booking QR to the client's page: confirm who answers. Misfit: a
+  placeholder link.

@@ -53,3 +53,14 @@ states, and the row becomes `confirmed by client`.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Halal wording from the certificate as it states: a client who holds
+  one. Misfit: a client with no certificate; the slot stays empty.
+- Both documents for the national mark: certificate and licence for
+  the mark. Misfit: a certificate alone, which is not a mark licence.
+- Authority's name in a sentence: never written by us. Misfit: a
+  licence line as the licence states it, which is allowed.
+- Route to compliance: food and health claims. Misfit: a plain trade
+  name, which needs the landlord and authority instead.

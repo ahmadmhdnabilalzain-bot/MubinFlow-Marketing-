@@ -44,3 +44,14 @@ read right to left; the numbers keep their order.
 - A pie of 4 slices at 25 mm with 5 pt labels.
 - A timeline copied unmirrored into the Arabic edition.
 - A client figure nobody has confirmed.
+
+## Choosing
+
+- Print the number and drop the chart: one figure carries the point.
+  Misfit: a comparison of several figures.
+- One stacked bar with direct labels: four parts or fewer in a corner.
+  Misfit: more than five parts, which take sorted bars.
+- Sorted bars from zero: more than five categories. Misfit: a part of
+  a whole that must sum to 100.
+- Time axis right to left in the Arabic edition: a timeline. Misfit: a
+  map, a clock or plain values, which do not mirror.

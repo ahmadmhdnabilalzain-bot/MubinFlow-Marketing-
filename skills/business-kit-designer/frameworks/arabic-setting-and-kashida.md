@@ -192,3 +192,17 @@ the source text holds no tatweel.
   has them: that is a lettering job for the identity, routed to the
   Creative Director.
 - Text set in a display or calligraphic face: do not justify it.
+
+## Choosing
+
+- Ragged right, no justification: cards, letterheads, captions, quotes,
+  tables, headings and any column under about eight words a line.
+  Misfit: a wide report column facing a justified English column.
+- Justify with kashida at chosen joins: running body text of three or
+  more lines, nine words or more a line, a font with a clean baseline
+  join. Misfit: names, titles and short columns, which are never
+  stretched.
+- Narrow the measure or go ragged: when the report shows more than one
+  line in four short. Misfit: fixing line by line.
+- Read-back by `packages/arabic-check`: every Arabic line. Misfit: none;
+  a line that only looks right in the source is not finished.

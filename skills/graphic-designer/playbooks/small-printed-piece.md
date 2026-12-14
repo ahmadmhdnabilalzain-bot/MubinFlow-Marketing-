@@ -97,3 +97,15 @@ the print-files playbook.
 
 Routes and three dummies: 2 to 3 hours. Final artwork in two
 scripts: a further 1 to 2 hours, plus the printer's proof.
+
+## Choosing
+
+- Eight to twelve routes then three paper dummies: a card, voucher or
+  tag where the idea carries the piece. Misfit: a form-led item such
+  as a menu card of fixed content, which is a layout job.
+- One finish on one place: a tight budget. Misfit: a piece whose idea
+  needs stock or a die; cost it first.
+- One script per side: a card read by two audiences. Misfit: a slip
+  with one face, which takes an equal-weight lock-up.
+- Hand to the business-kit pack: a full kit from a signed data sheet.
+  Misfit: one campaign piece; keep it here.

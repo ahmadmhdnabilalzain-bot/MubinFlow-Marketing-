@@ -142,3 +142,14 @@ after the medical director has cleared the claims.
 
 A flat piece: half a day with the printer's sheet in hand. A pack with
 finishing: one to two days plus proof time [judgment].
+
+## Choosing
+
+- Build to the printer's own spec sheet: every job. Misfit: none; with
+  no sheet the job waits for one, since bleed and profile differ.
+- Outline Arabic: only after the text is final and shaped; keep a live
+  copy. Misfit: a job still taking edits, which ships live fonts.
+- X-1a flattened by you: the printer is silent. Misfit: a printer that
+  asks for X-4 (see print depth in `library/d13`).
+- Foil as its own spot layer: any foil or emboss. Misfit: a finish the
+  printer builds by hand; send the artwork and a note, not a layer.

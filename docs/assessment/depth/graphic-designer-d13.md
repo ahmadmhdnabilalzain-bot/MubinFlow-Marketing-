@@ -180,3 +180,16 @@ settings were not re-read for the other files.
   cited, no verified date
 - frameworks/wcag-22-design.md: 1 to 1; no Choosing section
 
+
+## Scored by reading (files read in full)
+
+Replaces the structural score above for these files. Before to after.
+- frameworks/print.md: 2 to 3 (inks, PDF/X, dot gain now linked).
+- library/d13/print-inks-and-pdfx.md: new, 2 (no vendor press settings).
+- frameworks/large-format-and-objects.md: 2 to 2 (legibility source weak).
+- playbooks/prepare-print-files.md: 2 to 3.
+- playbooks/small-printed-piece.md: 2 to 2 (no sourced figures).
+- frameworks/formats.md: 2 to 3.
+- playbooks/export-handoff.md: 2 to 2 (no sourced figures).
+Not read in full, so still unscored: packaging-and-finishing, colour,
+the sector files, brand-presence, wayfinding follow-ups.

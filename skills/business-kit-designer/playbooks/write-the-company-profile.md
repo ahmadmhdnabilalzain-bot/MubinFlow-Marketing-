@@ -120,3 +120,12 @@ the direction sheet.
 
 Short profile: three to four days; standard: one to two weeks;
 tender: longer, priced by page.
+
+## Choosing
+
+- Four questions in order (who, can you, trusted by, how to reach):
+  every profile. Misfit: a tender that fixes the order; follow it.
+- Appendix of project sheets on one template: more than six projects.
+  Misfit: a young firm with little proof, which uses fewer pages.
+- Owner message: only if the words and photograph are approved.
+  Misfit: a loud spread; otherwise cut the page.

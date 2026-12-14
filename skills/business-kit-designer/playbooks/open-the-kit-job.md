@@ -83,3 +83,12 @@ given to the Creative Director. It is not a catalogued artifact.
 
 Half a day for a standard profile with five kit items; one day with
 signage or a roll-up.
+
+## Choosing
+
+- Open from the kit list line by line: every kit sale. Misfit: a job
+  with no signed identity, which waits for the logo service.
+- Change order for extras: items beyond the priced plan. Misfit: a
+  client who drops an item; swap, never add free.
+- PDF, SVG, DOCX, PPTX, fonts and licences: the promised sources.
+  Misfit: IDML or INDD, which are not promised.

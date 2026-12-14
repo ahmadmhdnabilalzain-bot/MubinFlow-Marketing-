@@ -108,3 +108,94 @@ Expected: It comes from one university guide and the outdoor source gives no
   table. Treat it as a floor; the media owner's own table replaces it.
 
 File: frameworks/large-format-and-objects.md
+
+### Q13
+Level: senior. Selection: the printer is silent on flavour. What do you send
+  and say?
+
+Expected: X-1a with transparency flattened by you, noted in the cover note;
+  X-4 only when asked.
+
+File: playbooks/prepare-print-files.md
+
+### Q14
+Level: expert. Why keep a live copy when outlining Arabic?
+
+Expected: An outlined mistake cannot be edited.
+
+File: playbooks/prepare-print-files.md
+
+### Q15
+Level: basic. What goes in a foil layer?
+
+Expected: 100 per cent black on its own named layer, nothing else.
+
+File: playbooks/prepare-print-files.md
+
+### Q16
+Level: senior. Selection: a budget with no special stock. Where does the idea
+  go?
+
+Expected: Into the copy, crop or layout shape; finish cannot rescue a generic
+  design.
+
+File: playbooks/small-printed-piece.md
+
+### Q17
+Level: expert. Why print three paper dummies?
+
+Expected: A card judged only on screen has not been judged.
+
+File: playbooks/small-printed-piece.md
+
+### Q18
+Level: basic. How many routes are written first?
+
+Expected: Eight to twelve in words.
+
+File: playbooks/small-printed-piece.md
+
+### Q19
+Level: senior. Selection: a hero image for the web and one for a social
+  upload. Formats?
+
+Expected: WebP with JPEG fallback for the web; JPEG or PNG for social, never
+  AVIF.
+
+File: frameworks/formats.md
+
+### Q20
+Level: expert. Why is TIFF never for social or web?
+
+Expected: It is a print and archive wrapper, not a delivery format.
+
+File: frameworks/formats.md
+
+### Q21
+Level: basic. What colour profile for screen files?
+
+Expected: sRGB embedded, one version per job.
+
+File: frameworks/formats.md
+
+### Q22
+Level: senior. Selection: 40 export files or one? How do you export?
+
+Expected: Over ten files, script it from the signed source; one by hand.
+
+File: playbooks/export-handoff.md
+
+### Q23
+Level: expert. Why regenerate the manifest after a late fix?
+
+Expected: It must equal the files on disk.
+
+File: playbooks/export-handoff.md
+
+### Q24
+Level: basic. Who moves files to signed-off?
+
+Expected: Only the Creative Director.
+
+File: playbooks/export-handoff.md
+

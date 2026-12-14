@@ -88,3 +88,14 @@ themselves in `design-deliverable`.
 ## Effort
 
 Setting up: half a day; each page then costs a second layout.
+
+## Choosing
+
+- Two complete editions: the default, a profile or brochure read in one
+  language. Misfit: a one-sheet item, where both fit on one face.
+- Parallel columns: a short profile up to 12 pages. Misfit: long text,
+  where the blocks differ in length and break the columns.
+- Back-to-back binding: a printed book with both languages complete.
+  Misfit: a digital piece, which takes one PDF per language.
+- Mixed lines on one page: signs and cards. Misfit: running text,
+  which reads badly in two directions.

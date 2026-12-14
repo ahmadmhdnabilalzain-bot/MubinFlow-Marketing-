@@ -64,3 +64,13 @@ shown at all. Ask; show nothing rather than guess.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Product groups and reach first: import, export, wholesale. Misfit: a
+  retailer selling to consumers.
+- A price-list request route: always. Misfit: a printed price list.
+- Customer types: no customer consent. Misfit: named customers who
+  consent.
+- Brand logos: only with the brand owner's permission. Misfit: logos
+  taken from a web page.

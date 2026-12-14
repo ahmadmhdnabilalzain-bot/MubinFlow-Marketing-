@@ -68,3 +68,12 @@ The change log and the rebuilt items in `design-deliverable`.
 ## Effort
 
 An hour per change of fact; half a day per revision round.
+
+## Choosing
+
+- New version of the sheet: a change of fact. Misfit: counting it as
+  the free revision.
+- One free revision for clear, workable feedback: a style change.
+  Misfit: contradictory feedback, which goes back for a choice.
+- Ask the client's authorised person to stop the run: a file already at
+  the printer. Misfit: contacting the printer ourselves.

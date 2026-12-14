@@ -127,3 +127,15 @@ catalogued artifact of its own.
 
 Reading and lines: an hour. Two builds with pictures: half a day.
 The time comes back when thirty pages follow one sheet.
+
+## Choosing
+
+- Three written directions then two built faces: a profile or a full
+  kit. Misfit: a card alone, which builds two faces per direction and
+  skips the spread.
+- Idea from the trade or the reader: a thin identity (wordmark and one
+  colour). Misfit: a rich identity, where the direction extends it.
+- Technique from the nearest study: a "like this one" request.
+  Misfit: copying a real company's profile, which is never rebuilt.
+- One finish where the hand lands first: a small budget. Misfit: a
+  luxury brief that needs the whole stock to carry the feeling.
