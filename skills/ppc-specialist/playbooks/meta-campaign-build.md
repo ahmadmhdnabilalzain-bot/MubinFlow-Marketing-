@@ -18,7 +18,9 @@ Intake answers (offer this month, WhatsApp or booking link, comment
 rules), the plan's break-even cost per result, the monthly cap, the
 post or reel chosen, the client's customer list if consented, the
 site and its pixel status. Sectors: cafes, salons, clinics, retail,
-fitness, education, home services, events. Never property (4gk).
+fitness, education, home services, events, property (held until its
+permit number, and the QR code where issued, are on file;
+[permits](../../compliance/property-advertising-permits.md)).
 
 ## 1. Goal, objective and performance goal
 
@@ -198,7 +200,11 @@ fitness, education, home services, events. Never property (4gk).
 - Special ad category: housing, employment, financial products and
   services need their category, which strips lookalikes and fixes
   age to 18 to 65+ [S177]. Served sectors seldom need one; a
-  vacancy ad or an instalment-finance offer does. No property.
+  vacancy ad, an instalment-finance offer or a property ad does:
+  declare housing for property. Meta lists the audience limits for
+  the US, Canada and some European countries; the UAE is not named
+  on its help page read 2026-12-14 [S39310]. The check script flags a
+  property build without the housing category.
 - Clinics: approved wording, no outcome claim
   ([regulated ads](../frameworks/regulated-ads-routing.md)).
 - Trap: switching every enhancement on; a clinic's claim is rewritten.

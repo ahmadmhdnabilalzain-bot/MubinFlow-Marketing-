@@ -14,15 +14,17 @@ footprint of the client (site, profiles, reviews); the service list.
    difference is noted for the account manager.
 1. Check the business first. If its marketing sells or lets property
    (a developer, broker, leasing agent, property manager or
-   holiday-home operator), reply with one polite sentence: the agency
-   does not take property work, with the nearest workable alternative
-   (a property client's own marketer or agency). Prepare nothing and
-   list nothing on the dashboard; note the same in the task note.
-   Escalate only if the client insists (`account-manager`, reason
-   `outside-policy`, not urgent); stop here. Interior design, fit-out, home
-   services, construction suppliers and hospitality are not property
-   and carry on. Done when the sentence is sent or the business is
-   cleared.
+   holiday-home operator), the agency serves it with its permits
+   (LEDGER 4hb): note "property client" in the task note and carry on.
+   Every advert about a specific property is held until its permit
+   number, and the QR code where issued, are on it; the account manager asks for
+   the trade licence, the broker or developer registration and each property's
+   permit (property questions in
+   [question banks](../frameworks/question-banks.md)). Ask once; never
+   invent a document name. Interior design, fit-out, home services,
+   construction suppliers and hospitality are not property and carry
+   on as usual. Done when the business is cleared, with the property
+   flag noted if it applies.
 1a. Log the intake: date, contact, company, what they asked for in
    their words (the notes box). Done when the record has no empty field you
    could fill by looking.

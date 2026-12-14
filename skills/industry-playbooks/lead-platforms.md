@@ -1,6 +1,7 @@
 # Lead platforms: renting someone else's demand
 
 Verified: 2026-12-10. This is the hub. Platform detail sits in
+[property portals](lead-platforms-property.md),
 [car portals](lead-platforms-car.md) and
 [hotels, jobs and clinic booking](lead-platforms-travel-jobs-clinics.md).
 Sector files link here for the part of the funnel a portal owns.
@@ -9,7 +10,7 @@ Sector files link here for the part of the funnel a portal owns.
 
 - A lead platform owns the searcher and rents the client a place in
   front of them: a listing, a profile, a booking link, a job post.
-  Examples: DubiCars, YallaMotor, dubizzle motors,
+  Examples: Property Finder, Bayut, dubizzle, DubiCars, YallaMotor,
   Google hotel booking links, online travel agents, Okadoc, job boards.
 - Four consequences, each a decision rule [judgment]:
   - The platform sets the price and the lead definition, so two
@@ -27,6 +28,9 @@ Sector files link here for the part of the funnel a portal owns.
 
 ## Which platforms for which sector
 
+- Real estate: property portals plus Google and WhatsApp. See
+  [property portals](lead-platforms-property.md) and
+  [real estate](real-estate.md).
 - Automotive: car portals and dealer WhatsApp. See
   [car portals](lead-platforms-car.md) and
   [automotive](automotive.md).

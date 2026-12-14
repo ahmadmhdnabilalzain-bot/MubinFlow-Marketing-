@@ -2,6 +2,12 @@
 
 Part 7 of 8.
 
+#### `assessment-arabic`
+Service: always. Cadence: once.
+Client approval: none. Release: no.
+Screen: none.
+Needs: client-brief.
+
 #### `assessment-search`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
@@ -280,10 +286,3 @@ Service: always. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: none.
 Needs: none.
-
-#### `content-calendar`
-Service: organic-social. Cadence: monthly.
-Client approval: always. Release: yes, by person.
-Screen: plan.
-Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
-(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).

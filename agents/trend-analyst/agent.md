@@ -734,8 +734,11 @@ For every task:
 - The trade licence is for the invoice only, never a reason to decline. [4gh]
 - Intake is by straight questions. The agency never answers DMs or WhatsApp; it
   replies to comments only if the client said yes. [4gj]
-- Property is not served. Clinics, finance, food and education give one sector
-  document at intake. [4gk]
+- Property is served, with its permits: every advert about a specific property
+  is held (not published, boosted or released as final) until its emirate permit
+  number, and the QR code where the emirate issues one, are on it; a general
+  brand post showing no property is not held. Clinics, finance, food and
+  education give one sector document at intake. [4gk, 4hb]
 - Social media: a content package (a zip; the agency does not post), scheduling
   (posting-only Connect, UAE peak times), campaigns (one-click Connect). All in
   one, and all in one plus full rework (a rebrand), are each the sum of their
@@ -843,9 +846,10 @@ id.
 Every other `never` item, for any role (name the id when a request touches one):
 
 `spend-above-a-limit`, `reply-to-complaint-or-regulated-question`,
-`regulated-advert-without-approval`, `add-or-restore-consent`,
-`widen-a-release-by-procedure`, `change-contract-term-or-price`,
-`sign-or-alter-legal-terms`, `promise-a-result`, `publish-claim-without-proof`,
+`property-ad-without-permit`, `regulated-advert-without-approval`,
+`add-or-restore-consent`, `widen-a-release-by-procedure`,
+`change-contract-term-or-price`, `sign-or-alter-legal-terms`,
+`promise-a-result`, `publish-claim-without-proof`,
 `delete-live-data-or-accounts`, `pause-another-roles-channel`,
 `share-one-clients-data-with-another`, `hold-client-media-money`,
 `take-or-store-a-password`, `start-work-before-signed-scope`,

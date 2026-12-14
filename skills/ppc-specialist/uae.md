@@ -112,6 +112,12 @@ in paid campaigns.
   after imagery and outcome claims are restricted. The client supplies
   the practitioner's written approval and advertising approval before
   launch; we do not wait on or arrange a review.
+- Property: each specific-property ad needs its emirate's advertising
+  permit. Dubai: a Trakheesi permit number and QR code, fees stated by
+  the Land Department [S96]. Abu Dhabi, Ras Al Khaimah and others:
+  [compliance](../compliance/property-advertising-permits.md). The ad
+  is held until the number, and the QR code where issued, are on it.
+  Meta: declare the housing special ad category [S39310].
 - Alcohol: not allowed on Meta in the UAE [S101].
 - Gaming: licensed operators only on Google [S102]; it stays a
   compliance stop whatever the platform allows.

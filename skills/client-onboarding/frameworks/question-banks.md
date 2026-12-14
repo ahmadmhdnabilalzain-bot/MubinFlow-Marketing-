@@ -56,8 +56,19 @@ limits; cash-on-delivery share and returns; marketplace listings.
 Regulated sectors (clinic, finance, food, education): one question
 first: "Please attach the one document that shows you may advertise
 (the advertising approval, permit or regulator licence)." Work carries
-on once it is attached. Property is not served; see
-[triage](../playbooks/triage-qualify-enquiry.md), step 1.
+on once it is attached.
+
+Property (developer, broker, leasing, property management, holiday
+homes): ask once, through the account manager, for: the trade licence;
+the broker or developer registration (in Dubai the RERA ORN or BRN; in
+other emirates whatever the local registry issues, named by the
+client); and for each property to be advertised, its advertising
+permit (number, and QR code where issued) or a written statement that the client
+will obtain it. Say that adverts about a specific property are held
+until the permit number, and the QR code where issued, are on
+them, and that a general
+brand post is not. Holiday homes: which registration they hold.
+Details per emirate: compliance `property-advertising-permits.md`.
 
 Healthcare (Sahaab Skin Clinic): who approves medical claims; permit
 numbers; doctors' hours; consent for images; popular treatments by
