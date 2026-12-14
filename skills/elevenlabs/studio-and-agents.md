@@ -80,3 +80,14 @@ Only enough depth to say what the product would and would not use.
   with a callback URL and `auto_convert` off until the script is
   approved.
 - A phone assistant: not this pack; it is a separate engagement.
+
+## Traps
+
+- `auto_assign_voices` is alpha and changes who speaks [S17406].
+- Normalisation `auto` can misread Arabic and mixed copy; set `off`
+  and normalise in the script [S17406].
+- A download before `can_be_downloaded` is true returns nothing
+  usable [S17406].
+- `quality_preset` left out takes the top the tier allows, so a cost
+  and size surprise; set it.
+- Studio is not eligible for zero retention [S29].

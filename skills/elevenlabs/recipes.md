@@ -98,3 +98,14 @@ route is stated where it limits the recipe (see
    with minimal tags; an automated check covers every word [judgment].
 4. Under a tight budget: Flash for scratch tracks only, never for the
    delivered file [S11][judgment].
+
+## Traps
+
+- Recipe 3 (phone prompt): sample rate and format must match the
+  telephone system; check before rendering.
+- Recipe 7 and 8: set the length; unset, the model picks it and the
+  bill follows [S5][S7].
+- Recipe 5: a dialogue script with too many tags drifts; see
+  [dialogue](dialogue.md).
+- Recipe 10: a voice change keeps the source's timing and faults; a
+  weak recording stays weak.

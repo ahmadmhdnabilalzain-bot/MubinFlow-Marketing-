@@ -128,3 +128,12 @@ content rules (accurate and dated) apply to anything longer than this clip.
   to the fixture clients; a real client's script uses only that
   client's approved facts.
 - Not suited: using an example's voice id; the client supplies the id.
+
+## Traps
+
+- Copying an example's settings to a different voice or language;
+  they were set for that voice and need a fresh two-take check.
+- Treating the invented businesses' figures as prices; the prices
+  are in [pricing and quotas](pricing-and-quotas.md) and change.
+- Skipping the dictionary on a brand name because the example read
+  it well once.

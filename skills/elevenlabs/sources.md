@@ -488,3 +488,84 @@ date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: character alignment returned with the audio
+
+## S17400
+- title: ElevenAPI pricing (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/pricing/api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: list prices, Dubbing v1 and v2, music limit, model limits
+
+## S17401
+- title: API errors (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/eleven-api/resources/errors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: error types, codes, 429 handling, request_id
+
+## S17402
+- title: Music best practices (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/music/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five questions, loops, arrangement, timing cues
+
+## S17403
+- title: Music composition plans (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/eleven-api/guides/how-to/music/composition-plans
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: plan fields, section durations
+
+## S17404
+- title: Arabic text to speech (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/text-to-speech/arabic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic claims, languages, outputs
+
+## S17405
+- title: Create pronunciation dictionary from rules (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/pronunciation-dictionaries/create-from-rules
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: alias and phoneme rules, workspace access
+
+## S17406
+- title: Create Studio project (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/studio/add-project
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: project fields, quality presets, normalisation
+
+## S17407
+- title: Text to speech best practices (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pace, tags, normalisation, long text
+
+## S17408
+- title: Models (re-read)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/models
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model ids, limits, languages
