@@ -59,6 +59,17 @@ open a video on a logo, a greeting or "In this video" unless the
 speaker's own audience expects the greeting. A page or ad headline
 is a separate job and is written here.
 
+## Ad headline fields
+
+Limits per platform are in [tools](../tools.md) (Google RSA 30 and 90,
+Meta Facebook feed headline 27, Instagram 40, LinkedIn 70, read
+2026-12-14 [S17500][S20120][S17518][S20121]). Write the headline to the
+shortest field it must fit, then the longer ones: a line cut at 27
+characters must still make sense, and Arabic needs the rendered check.
+Choose by field: where only the headline shows (LinkedIn off-feed
+description, Meta link below an image), it carries the offer; never rely
+on a description to finish the claim.
+
 ## Subject lines and preheaders
 
 - Front-load the specific. Most mail apps show the first 30 to 40
@@ -196,4 +207,5 @@ praised and the single action.
 Choose by where the line is read (alone or in context), the stage, and
 whether the proof exists, not by the form that won last time.
 
-Sources: [S14100], [S14101], [S122], [S123].
+Sources: [S14100], [S14101], [S122], [S123], [S17500], [S17518],
+[S20120], [S20121].

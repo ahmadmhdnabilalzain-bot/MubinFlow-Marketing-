@@ -1,6 +1,6 @@
 # Policy-safe wording
 
-Verified: 2026-12-06
+Verified: 2026-12-06; Meta pages [S12][S13][S14] re-read 2026-12-14
 
 Use whenever copy touches health, aesthetics, finance, tax, comparisons,
 superlatives, guarantees, prices or personal attributes. The rules
@@ -25,13 +25,24 @@ aesthetics clients (Sahaab) need all three.
   person's health, religion, finances or similar traits, or imply the
   advertiser knows them. Broad references and a plain "you" are fine
   [S12]. Write "Laser hair removal, Jumeirah", not "Embarrassed by your
-  hair?".
+  hair?". The page's own pairs, read 2026-12-14: allowed "Depression
+  counselling", "New diabetes treatment available", "Meet seniors";
+  refused "Do you have diabetes?", "Meet other seniors", "Ready to
+  upgrade your skin to look younger?". The test is whether the line
+  names the service or points at the reader's trait; "other" and a
+  question that starts "Are you" both point at the reader [S12].
 - **Health and wellness (Meta, page dated 23 July 2026)**: ads cannot
   contain statements of inferiority about physical appearance; weight
   loss or gain ads cannot depict a close-up on a body area by pinching
   fat or claim results solely through wearable products; no clickbait
   promising specific outcomes within a set timeframe without disclaimers
-  or qualifiers [S13]. For people 18 or older, ads may promote cosmetic
+  or qualifiers [S13]. Weight-loss and cosmetic ads must target
+  people 18 or older, and a weight-loss product that needs a prescription falls under the drugs
+  policy, not this one; a dietary product ad may show the product's
+  effect if it states the time taken to see a result, so a disclosed
+  timeframe is allowed and an undisclosed one is the clickbait case
+  [S13] (re-read 2026-12-14). For people 18 or older, ads may
+  promote cosmetic
   products, procedures and surgeries (the page lists dermal fillers,
   injectables, laser and light treatments among others), and general
   cosmetic products and procedures may depict before-and-after

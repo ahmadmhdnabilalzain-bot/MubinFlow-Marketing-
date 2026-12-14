@@ -55,7 +55,15 @@ field list; this pack does not restate limits.
   apply to every asset [S7].
 - **Meta ads**: primary text, headline and description fields, with
   truncation that varies by placement; read the preview; policy rules
-  on attributes and health apply [S12][S13].
+  on attributes and health apply [S12][S13]. Read 14 December 2026:
+  Facebook feed image ad, primary text 50 to 150 characters, headline
+  27 [S20120]; Instagram feed, primary text 125, headline 40
+  [S17518]. These are Meta's recommended lengths, not hard stops.
+- **LinkedIn single image ads**: introductory text 150 characters to
+  avoid truncation (3,000 maximum, 10 emojis), headline 70 (200
+  maximum), description 100 (300 maximum); the description shows only
+  on small images or off the feed, so never put the offer there
+  [S20121]. A figure is set in a pack file only here; other files link.
 - **TikTok and LinkedIn ads**: policy-specific; claims need support
   [S18][S20].
 - **Google Business Profile posts and product text**: short, factual;

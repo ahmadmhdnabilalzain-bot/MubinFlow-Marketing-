@@ -96,7 +96,7 @@
 - publisher: Meta Transparency Center
 - url: https://transparency.meta.com/policies/ad-standards/objectionable-content/privacy-violations-personal-attributes/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: personal attribute rule for ads
 ## S13
@@ -104,7 +104,7 @@
 - publisher: Meta Transparency Center
 - url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/
 - published: 2026-07-23
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: appearance, outcome claims, cosmetic before-and-after
 ## S14
@@ -112,7 +112,7 @@
 - publisher: Meta Transparency Center
 - url: https://transparency.meta.com/policies/ad-standards/deceptive-content/prohibited-commercial-practices/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: deceptive pricing, unauthorised endorsements
 ## S15
@@ -1756,3 +1756,23 @@
   phrases; no !, $, ?, _, {, }, ^ characters; no all capitals; the page's
   own applies-to line read United States, so confirm the category on the
   live form
+## S20120
+- title: Facebook feed image ad specifications (Meta Ads Guide)
+- publisher: Meta
+- url: https://www.facebook.com/business/ads-guide/image/facebook-feed/traffic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: primary text 50 to 150 characters recommended; headline 27
+  characters; 4:5 image 1440 x 1800
+## S20121
+- title: Single image ads specifications (LinkedIn Marketing Help)
+- publisher: LinkedIn
+- url: https://www.linkedin.com/help/lms/answer/a426534
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: introductory text 150 characters to avoid truncation, 3,000
+  maximum, up to 10 emojis; headline 70 to avoid truncation, 200 maximum;
+  description 100, 300 maximum; description shows only for images under 200
+  pixels wide or off-feed
