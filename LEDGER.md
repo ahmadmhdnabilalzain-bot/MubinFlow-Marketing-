@@ -5068,3 +5068,20 @@ The owner's words are in
   upgrades it in later commits, so the change can be ported back to
   the platform repository. Porting back and deploying wait for the
   owner's yes on the design.
+
+### 4ih. mubinflow.ae is a full rework: the product family (owner, 14 Dec)
+
+- **Owner**: mubinflow.ae is reworked as a whole, not upgraded. The
+  brand started as one CRM and ERP app; it is now a family of
+  dedicated systems, one per UAE sector. A visitor to mubinflow.ae
+  sees every product under the brand.
+- **Live**: MubinFlow - Insurance Broker, a full system for any UAE
+  insurance broker, to be sold (features from the platform repo and
+  its deployment); MubinFlow - Marketing, live and used by us to run
+  our agency, not sold as software.
+- **Coming soon**: MubinFlow - Projects, MubinFlow - Legal, MubinFlow
+  - Event Management, MubinFlow - F&B. Shown as coming soon, with no
+  features promised.
+- **Decided**: replaces 4ig's "upgrade in place" with a full rework;
+  the import stays as the reference and the port-back route. Logo
+  and palette still fixed (4if).
