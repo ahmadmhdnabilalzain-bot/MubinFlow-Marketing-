@@ -56,6 +56,32 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 02:00 UTC (overnight, 4gy).** Merged since 01:30:
+  depth units D20-D22, D26, D27, D31, D33, D38, D39, D41-D44, D46-D79,
+  D81, D85, D88, D89; every merge passed lines, org, 57 packs, 1683
+  tool tests, 604 pack-script tests, gen and sources. D45's copied
+  vendor block (90 files) was not merged; its facts sit once per
+  pack in a dated vendor-read file, and brief rule "one fact, one
+  place" now bars copies. EBU R 128 tolerance re-read from the text:
+  ±0.2 LU measurement, ±1.0 LU live; the craft check defaults to
+  0.2. Regulator settled: National Media Authority (in force 1 Jan
+  2026); "UAE Media Council" is its former name. WhatsApp UAE rates
+  (AED, developer page): marketing 0.2115, utility, authentication
+  and service 0.0576, service charged after 1,000 free a month from
+  1 Oct 2026; the limit is per business portfolio. Other corrections
+  from vendor reads: Quality Score has three parts and is
+  diagnostic; Meta names no default attribution window; Google
+  offline import moved to the Data Manager API; Apple keyword field
+  is 100 bytes; X post video is 20 min (140 s is DMs); TikTok's ad
+  library does not cover the UAE; WCAG 2.5.8 AA is 24 by 24 px;
+  Carbon type runs 12 to 92; Cairo slant is -11 to 11. UAE-only
+  sweeps removed EEA, UK and other-country lines from gemini,
+  zernio, ppc, compliance and CRO. Running: D51, D80, D82-D84, D86,
+  D87, D90-D92. Files left below 3 are mostly method notes with no
+  open primary text, or pages that refuse every reader here.
+  Exams (private repo): R3 merged to main; checks pass, leak 0.
+  Next: merge the running units, then exam 2 for all 31 agents.
+
 - **14 December, 01:30 UTC (overnight, 4gy).** PR #16 merged to
   `main` at `aa11f1614`; PR #17 open (depth waves, continued).
   Merged since 01:00: depth units D1, D2, D4, D6, D8, D11-D13,
