@@ -35,8 +35,8 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);
   font:400 1rem/var(--lh) var(--font);min-height:100dvh;
   -webkit-font-smoothing:antialiased;overflow-wrap:anywhere}
-h1,h2,h3,p,ul{margin:0}
-ul{padding:0;list-style:none}
+h1,h2,h3,p,ul,ol{margin:0}
+ol,ul{padding:0;list-style:none}
 a{color:inherit}
 img,svg{max-width:100%}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;
@@ -87,3 +87,8 @@ p,li{text-wrap:pretty}
 @media (min-width:600px){:root{--gut:24px}}
 @media (min-width:900px){:root{--gut:32px}}
 .band-ink .btn.sec{box-shadow:inset 0 0 0 1.5px #c9ccd1}
+[dir=rtl] .btn{font-size:1.0625rem}
+.link{display:inline-flex;align-items:center;min-height:44px;
+  padding:0 8px;font-weight:600;color:inherit}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap}

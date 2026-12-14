@@ -30,7 +30,8 @@ for (const lang of ["en", "ar"]) for (const [w, h] of SIZES) {
     // Crop to the hero when it ends above the fold (no other section).
     const end = await page.evaluate(() => Math.ceil(document
       .querySelector(".hero").getBoundingClientRect().bottom));
-    await page.screenshot({ path: `${OUT}/hero-${lang}-${w}${tag}.png`,
+    await page.screenshot({ path: `${OUT}/hero-${lang}-${w}${tag}.jpg`,
+      type: "jpeg", quality: 62,
       clip: { x: 0, y: 0, width: w, height: Math.min(h, end) } });
     await ctx.close();
   }

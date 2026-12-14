@@ -36,7 +36,7 @@ No colour was added.
    the product's strict content-security rules (no inline script or
    style). Cost: edits go through the script, not an editor.
 2. **A URL per language** (`/en/`, `/ar/`), `lang` and `dir` in the
-   HTML, hreflang pairs, logical CSS, `bdi`-style isolation for prices.
+   HTML, hreflang in the sitemap, logical CSS, `bdi`-style isolation for prices.
    Arabic is its own composition: tilt mirrors, wordmark does not.
 3. **Depth is CSS perspective, not WebGL.** The scene ladder says take
    the lightest route that carries the idea. The owner's wish for 3D was
@@ -64,13 +64,14 @@ No colour was added.
    see before it goes live" is true and is carried by the hero line
    instead. Digits are Western throughout.
 8. **UAE visual cue: content, not ornament.** The example card is a
-   Ramadan offer; prices are AED with the 5% VAT beside them; the Arabic
-   is written for the Gulf reader. No skyline, falcon, dunes or
+   neutral weekend offer (no seasonal hook); prices are plain AED; the
+   Arabic is written for the Gulf reader. No skyline, falcon, dunes or
    pattern was added: the palette is fixed, ornament would add weight, and
    a motif without a reason is the cliche the pack warns about.
 9. **Prices** follow the latest LEDGER entries (4hi, 4hj, 4hn to 4hz,
-   4ii): before VAT with "+5% VAT" beside each figure, Package 1 and 2,
-   ads at AED 3,000 with replies, hosting AED 500 a year, the logo
+   4ii, 4io): plain AED with no VAT line, two weekly content packages
+   named by what they are, ads at AED 3,000 with replies, hosting AED
+   500 a year, the logo
    package with cards and stamp, outside talent at their price plus 20%.
    Email and WhatsApp are listed as not offered.
 10. **Family bar.** "All MubinFlow products" opens a list: Insurance
@@ -123,8 +124,7 @@ Measured:
 - Static checks (`check.mjs`): 15 pages; one h1, title, description,
   hreflang pairs, internal links, no script, no inline style, no
   third-party reference. All pass.
-- Lighthouse SEO shows 0.4 only because of the deliberate noindex and
-  relative hreflang (set `SITE_URL` to make them absolute).
+- Lighthouse SEO is reported in the second round below.
 
 website-standard, ten lines (score out of 5, my own):
 - Concept 4: one idea, "you only press approve", carried by the hero.
@@ -151,7 +151,7 @@ pre-launch-qa, row by row:
 - 7 Search basics: titles, descriptions, one h1; noindex on purpose.
 - 8 Security and privacy: no cookies, no script, no third party,
   fonts self-hosted, CSP-clean (no inline script or style).
-- 9 Content against LEDGER: prices, VAT, family statuses, footer line
+- 9 Content against LEDGER: prices, family statuses, footer line
   match 4hi to 4il. Arabic checks: hygiene clean, no dialect marker
   to avoid, sector scan 0 hits.
 - 10 Links: all internal links resolve; product links are placeholders.
@@ -165,3 +165,47 @@ pre-launch-qa, row by row:
 Prices follow the latest LEDGER entries (4hi, 4hj, 4hq, 4hs, 4ht to
 4hz). The agent's own instruction file still carries older owner
 rules for pricing and replies; the LEDGER was followed.
+
+## Second round (content, conversion, Arabic, search plumbing)
+
+The 3D hero and the below-hero composition were taken out of this
+round and move to the winning 3D concept. Each section is now one
+mount point, so a script can replace it; the build can include a
+bundled script and the content-security policy allows `'self'` scripts.
+
+Judgement per group:
+- **Bugs.** Steps list reset (no indent, no marker), numbers only from
+  the counter, Arabic sector label on its own line with room, Arabic
+  Start 44 px and larger type than the Latin one. The hero scaling and
+  the Arabic hero move with the 3D hero.
+- **Conversion and trust.** Header is sticky so Start is reachable at
+  any depth; on phones Start sits beside Menu and again in the menu.
+  A sticky bottom bar was not added: it would cover content on small
+  screens and the header already does the job. Rows put name and price
+  first, unit under, then the description and its own Start. Packages
+  are named by pieces; posting needs Scheduling; one worked total.
+  The hero carries "From AED 800 a month" and the three steps after
+  Start (email and code, business name and terms, first month, connect),
+  which follow the app's sign-up page. "Your rights and ours" sits on
+  home and how-it-works and states only what the terms say. The terms
+  do not say how to stop, so the page says that the full terms shown at
+  sign-up do, before paying; no cancellation promise is invented.
+  Accountability is the company and licence line beside the final Start,
+  from the same source as the footer, with no claim about people.
+  Contact has three routes: the mubinflow.ae form (one `CONTACT_URL`
+  setting), Start, and Sign in; `CONTACT_EMAIL` stays a slot.
+- **Arabic.** All the editor's replacements applied; prose says
+  "1,500 درهم" style figures; hygiene clean, dialect markers none.
+  SEO and GEO keep their Latin letters with a short Arabic gloss.
+- **VAT.** The owner confirmed no VAT: every VAT line is gone, in both
+  languages, and prices read "AED 800 a month" and "800 درهم شهرياً".
+- **Search plumbing.** One hreflang method: the sitemap alternates (no
+  head tags). Self-referencing absolute canonical per language. One
+  `INDEXABLE` flag and `PRODUCTION` mode: a production build needs
+  `SITE_URL` and `check.mjs` fails on any noindex. Pre-launch pages are
+  `noindex,follow`. Titles and 70 to 155 character descriptions are
+  distinct per page. Organisation JSON-LD lists mubinflow.ae and the
+  company's own accounts from the mubinflow.ae source (the Facebook
+  share address is left out: it is not a profile). No Offer, Review or
+  Rating markup. Share tags carry en_AE and ar_AE and a drawn image.
+  A noindex 404 page exists.

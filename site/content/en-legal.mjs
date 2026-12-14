@@ -4,10 +4,13 @@ const sum = "This page explains in plain words how the service "
 export const enLegal = {
   terms: {
     title: "Terms", kicker: "Terms", h1: "Terms, in plain words.",
+    desc: "The terms of MubinFlow - Marketing in plain words: prices, "
+      + "payment, previews and approval, revisions and what we do not "
+      + "offer.",
     lead: sum,
     blocks: [
       { h: "Prices and payment", l: [
-        "Prices are in AED and before VAT. 5% VAT is added.",
+        "Prices are in AED, as shown on each row of the price list.",
         "You pay a month in advance, before any access.",
         "Ad spend is your own budget, paid to the platform. We "
           + "never spend above the figure you give us.",
@@ -20,6 +23,8 @@ export const enLegal = {
           + "on the final preview.",
         "A final no takes the piece off the schedule, with no "
           + "refund."] },
+      { h: "Stopping", l: ["How to stop is set out in the full terms "
+        + "shown at sign-up, before you pay."] },
       { h: "Changes", l: [
         "One revision is included.",
         "A rework or a new direction is a change order, agreed and "
@@ -32,6 +37,9 @@ export const enLegal = {
         + "We report your own figures."] } ] },
   privacy: {
     title: "Privacy", kicker: "Privacy",
+    desc: "What MubinFlow - Marketing asks for and why, how payments "
+      + "are handled, and that this website sets no cookies and runs "
+      + "no tracking.",
     h1: "Privacy, in plain words.", lead: sum,
     blocks: [
       { h: "What we ask for", l: [

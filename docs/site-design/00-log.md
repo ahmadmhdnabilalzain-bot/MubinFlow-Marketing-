@@ -56,3 +56,8 @@ approximate. Format: time, step, pack file that told me to, judgement.
   home phone run. Sign-up and sign-in now one setting each (4il).
 - 20:20 Captured all pages at eight widths in both languages
   (JPEG to keep the folder small). Pushed; stopped for review.
+- 21:10 Round two after review: content, conversion, Arabic and search
+  plumbing done; 3D hero and below-hero composition left to the winning
+  concept; sections are mount points. VAT removed (4io); SEO and GEO
+  naming (4ip). Re-ran the checks and recaptured all pages.
+- 21:40 Screens: 1280 saved at 1024 wide, 1440 and 1920 at 960 wide, to keep the folder under 10 MB.

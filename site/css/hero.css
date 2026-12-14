@@ -5,12 +5,14 @@
 .hero .lead{font-size:1.0625rem;color:#c9ccd1}
 .hero .kicker{color:#c9ccd1}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.hero-note{margin-top:16px;font-size:.9375rem;color:#c9ccd1}
+.hero-note{margin-top:16px;font-size:1.0625rem;color:#f4f6f8}
+.after{margin-top:8px;font-size:.9375rem;color:#c9ccd1;max-width:52ch}
+.after b{color:#f4f6f8}
 .copy{display:contents}
 .copy>.kicker{order:1}.copy>h1{order:2}.copy>.cta-row{order:3}
 .desk{order:4;perspective:1200px;width:100%;max-width:460px;
   justify-self:center;padding-block:4px}
-.copy>.lead{order:5}.copy>.hero-note{order:6}
+.copy>.lead{order:5}.copy>.hero-note{order:6}.copy>.after{order:7}
 .stack{position:relative;height:262px;transform-style:preserve-3d;
   transform:rotateY(calc(var(--tilt) * -10deg)) rotateX(5deg)}
 .card{position:absolute;inset-inline:0;background:var(--paper);

@@ -29,7 +29,7 @@ for (const lang of ["en", "ar"]) for (const w of W) {
       fs.mkdirSync(`${OUT}/${lang}`, { recursive: true });
       await page.screenshot({ path:
         `${OUT}/${lang}/${name(p)}-${w}.jpg`, fullPage: true,
-        type: "jpeg", quality: 72 });
+        type: "jpeg", quality: 58 });
     }
   }
   await ctx.close();

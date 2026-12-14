@@ -1,4 +1,4 @@
-import { esc, SIGN_UP, url, arrow } from "./html.mjs";
+import { esc, tx, SIGN_UP, url, arrow } from "./html.mjs";
 
 const CHECK = '<svg width="16" height="16" viewBox="0 0 16 16" '
   + 'aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.8" fill="none" '
@@ -21,12 +21,14 @@ const back = (i, d) => `<div class="card c${i}"><div class="meta">`
 /** The first screen: the idea and the stack of work to approve. */
 export function hero(c) {
   const h = c.hero;
-  return `<section class="hero band-ink"><div class="wrap"><div class="copy">`
+  return `<section id="hero" data-mount="hero" class="hero band-ink">`
+    + `<div class="wrap"><div class="copy">`
     + `<p class="kicker">${esc(h.kicker)}</p><h1>${esc(h.h1)}</h1>`
     + `<p class="lead">${esc(h.lead)}</p><div class="cta-row">`
     + `<a class="btn" href="${SIGN_UP}">${esc(h.start)} ${arrow}</a>`
-    + `<a class="btn sec" href="${url(c.lang, "services")}">`
-    + `${esc(h.prices)}</a></div><p class="hero-note">${esc(h.note)}`
+    + `<a class="link" href="${url(c.lang, "services")}">`
+    + `${esc(h.prices)}</a></div><p class="hero-note">${tx(c, h.note)}`
+    + `</p><p class="after"><b>${esc(h.after.h)}.</b> ${esc(h.after.p)}`
     + `</p></div><div class="desk" role="img" aria-label="${esc(h.eg)}">`
     + `<div class="stack" aria-hidden="true">`
     + back(3, h.cards[0]) + back(2, h.cards[1]) + front(c, h.cards[2])
