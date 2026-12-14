@@ -1517,3 +1517,182 @@
 - tier: P
 - supports: contacts deduplicated by email, companies by domain;
   import updates mapped properties only; secondary email caveat
+
+## S16200
+- title: Email sender guidelines
+- publisher: Google Gmail Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bulk threshold 5,000 a day; SPF or DKIM all senders; SPF, DKIM,
+  DMARC bulk; DKIM 1024-bit minimum, 2048 advised; PTR and A match;
+  TLS; one-click headers; spam rate 0.10 and 0.30; ramp advice
+  (consistent rate, no sudden doubling, new format ramped apart)
+
+## S16201
+- title: Email sender guidelines FAQ
+- publisher: Google Gmail Help
+- url: https://support.google.com/a/answer/14229414
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: enforcement ramp from November 2025 with temporary and permanent
+  rejections; error codes 4.7.32, 5.7.25, 5.7.26, 5.7.27, 5.7.29,
+  5.7.30; spam rate calculated daily; above 0.3 per cent no
+  mitigation until 7 consecutive days below; honour unsubscribes
+  within 48 hours; mailto does not meet one-click; one HTTPS URL in
+  the header; transactional excluded
+
+## S16202
+- title: Sender Requirements and Recommendations
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: all senders SPF or DKIM, complaint rate under 0.3 per cent,
+  forward and reverse DNS; bulk senders SPF and DKIM, DMARC at least
+  p=none and passing, relaxed alignment accepted, one-click list-
+  unsubscribe (RFC 8058 Post method recommended, mailto accepted),
+  honour unsubscribes within 2 days; complaint rate counted on inbox
+  delivery; DKIM at least 1024 bits; Complaint Feedback Loop per
+  DKIM domain; segregate streams by IP or DKIM domain
+
+## S16203
+- title: Fix NDR error 550 5.7.515 in Outlook.com
+- publisher: Microsoft Support
+- url: https://support.microsoft.com/en-us/outlook/fix-ndr-error-550-5-7-515-in-outlook-com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: high-volume sender is 5,000 or more messages to Microsoft consumer
+  services from one 5322.From domain; SPF and DKIM must pass; DMARC
+  record published (p=none minimum) and passing by SPF or DKIM
+  alignment; rejection text 550 5.7.515. The announcement blog
+  (techcommunity 4399730) returned a block page on 2026-12-14: its
+  enforcement date stays [unverified]
+
+## S16204
+- title: Setting Assignment Rules
+- publisher: Zoho CRM Help
+- url: https://help.zoho.com/portal/en/kb/crm/automate-business-processes/assignment-rules/articles/set-assignment-rules
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 criteria per rule entry; applies to import, web form and API
+  records, not manual creation; entries reorderable; several users
+  selected means round robin; availability check by online status
+  and shift timing, up to 5 minutes delay; default user when
+  selected user unavailable, deactivated or deleted; unconfirmed
+  users get no ownership; Setup > Automation > Assignment
+
+## S16205
+- title: Merging Duplicate Records
+- publisher: Zoho CRM Help
+- url: https://help.zoho.com/portal/en/kb/crm/manage-crm-data/duplication-management/articles/merge-duplicate-record
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unique fields block duplicates on create; Find and Merge from a
+  record (six criteria fields, three records at a time); De-
+  duplicate from the list view (up to three fields, three records at
+  a time); exact copies merge automatically, conflicts resolved by
+  hand with a master record; permissions
+
+## S16206
+- title: DuplicateRule (Metadata API)
+- publisher: Salesforce Developers
+- url: https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_duplicaterule.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: actionOnInsert and actionOnUpdate Allow or Block; alertText only
+  with Allow; operationsOnInsert and operationsOnUpdate alert and
+  report; securityOption EnforceSharingRules or BypassSharingRules;
+  sortOrder; matching rule links and cross-object mapping. The
+  help.salesforce.com lead assignment and duplicate rule articles
+  rendered empty on 2026-12-14: lead assignment settings stay
+  [unverified]
+
+## S16207
+- title: How to create a sunset flow
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/360017518492
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated 2026-10-29; recommended sunset segment (created 180 days
+  ago, 5 emails in 72 weeks, no open, click, site, product, checkout
+  or order ever); Suppressed profiles page stricter (365 days, no
+  suppression in 90 days); property update Unengaged = True;
+  suppress current members only; email suppression leaves SMS and
+  push; add past profiles at the beginning
+
+## S16208
+- title: Frequency capping
+- publisher: Braze Docs
+- url: https://braze.com/docs/user_guide/messaging/messaging_fundamentals/frequency_capping
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rules by channel, tag or prioritisation category; up to 15 rules
+  per workspace, 100 messages per rule, window up to 30 days; rate
+  limit applies before cap with no backfill; checked before quiet
+  hours; calendar day in user time zone; per dispatch; in-app,
+  Content Cards and Banners not capped; global cap does not exit a
+  Canvas; override_frequency_capping on API campaigns
+
+## S16209
+- title: Re-eligibility for campaigns and Canvas
+- publisher: Braze Docs
+- url: https://www.braze.com/docs/user_guide/messaging/messaging_fundamentals/re_eligibility
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: off by default; campaign maximum 720 days; campaign window starts
+  at receipt, Canvas window at entry; measured in seconds (day
+  86,400, month 2,592,000); shared email or phone can mark a profile
+  as received
+
+## S16210
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated 2026-12-11; per delivered message by category and market;
+  five categories incl. Meta Business Agent; free entry point window
+  up to 7 days from a click-to-WhatsApp ad; 1,000 free service
+  messages a month per business phone number, no roll-over; utility
+  and authentication volume tiers; marketing has none; rate cards by
+  currency effective 2026-10-01 and 2027-01-01; UAE is a named
+  market (971). UAE rate figures sit in CSV and PDF files not read
+  here
+
+## S16211
+- title: Template fundamentals
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated 2026-12-11; 100 template creations an hour per account;
+  names lowercase, digits, underscore, up to 512 characters; same
+  name in two languages counts twice; review up to 24 hours;
+  statuses Active quality pending, high, medium, low, Paused,
+  Disabled; 250 templates unverified, 6,000 verified; messaging
+  limits, pacing, per-user marketing limits
+
+## S16212
+- title: WhatsApp Business Platform pricing
+- publisher: WhatsApp Business
+- url: https://business.whatsapp.com/products/platform-pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: read 2026-12-14; states free entry point as 72 hours and service
+  messages free; the developer page S16210 is newer and says 7 days
+  and a free tier of 1,000: treat the two as in conflict and plan on
+  S16210

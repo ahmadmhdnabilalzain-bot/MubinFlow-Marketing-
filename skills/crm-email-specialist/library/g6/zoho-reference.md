@@ -1,6 +1,6 @@
 # Zoho CRM reference: modules, API credits, workflows
 
-Verified: 2026-12-13
+Verified: 2026-12-13; assignment and duplicate settings 2026-12-14
 
 Zoho CRM is common with UAE firms that already use Zoho One. This file
 holds what a builder checks inside it. Paid editions "need the managing-director
@@ -46,8 +46,14 @@ prices or feature lists on the day: read Zoho's page then.
    "proposal"). Depart: a small team with no process: workflow rules
    only. Trap: Blueprint on every stage, which stalls users.
 3. **Lead assignment rules** by region, language and product; write the
-   round-robin and the fallback owner. Trap: no fallback, so a lead
-   sits unowned.
+   round-robin and the fallback owner. Start: users in one entry for
+   round robin, availability on online status and shift, a named
+   default user. They run for import, web form and API only, up to 25
+   criteria an entry [S16204]. Trap: no fallback, or a hand-typed lead
+   that no rule sees.
+3a. **Duplicates.** Unique field on email first; De-duplicate scans
+   take up to three fields and merge three records at a time
+   [S16205]. Trap: scanning on one field.
 4. **Use bulk and composite calls.** A composite request costs one
    credit [S6112]. Trap: one call per record on a 20,000 import.
 5. **Zoho Campaigns and CRM sync** map consent and unsubscribes

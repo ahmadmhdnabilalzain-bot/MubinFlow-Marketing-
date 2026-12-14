@@ -15,7 +15,8 @@ Totals: 1 at 0, 33 at 1, 50 at 2, 2 at 3.
   score 2: no Choosing section
 - frameworks/conversions-to-ad-platforms.md
   score 2: settings and methods spot-checked only
-- 1>2 frameworks/crm-data-model.md - Zoho and Salesforce dedup rules unread
+- 2>2 frameworks/crm-data-model.md - Zoho and Salesforce dedup read; match
+  rules unread
 - frameworks/crm-platforms-uae.md
   score 2: no Choosing section
 - frameworks/dm-platform-limits.md
@@ -28,11 +29,10 @@ Totals: 1 at 0, 33 at 1, 50 at 2, 2 at 3.
   score 2: no Choosing section
 - 1>2 frameworks/engagement-merges-and-rule-checks.md - no fresh vendor read;
   Choosing and traps added
-- 1>2 frameworks/flow-timing.md - platform delay settings stated neutrally, not
+- 2>2 frameworks/flow-timing.md - Braze and Klaviyo timing read; others neutral
   read
 - frameworks/frequency-sunset.md
-  score 2: was 1 (read); deepened. Missing: Braze and HubSpot caps unread;
-    no UAE cap benchmark
+  2>3 - Klaviyo and Braze read 2026-12-14; HubSpot cap not read
 - frameworks/health-reminders-recycled-numbers.md
   score 2: no Choosing section, no traps or failure modes
 - 1>2 frameworks/lead-source-taxonomy.md - no fresh vendor read; Choosing and
@@ -46,24 +46,26 @@ Totals: 1 at 0, 33 at 1, 50 at 2, 2 at 3.
   Choosing and traps added
 - frameworks/metrics-after-mpp.md
   score 2: was 1 (read); deepened. Missing: HubSpot, Mailchimp fields unread
-- frameworks/platform-braze-moengage.md
-  score 2: no Choosing section
+- 2>2 frameworks/platform-braze-moengage.md - Braze cap, re-eligibility read;
+  MoEngage unread
 - frameworks/platform-klaviyo-mailchimp.md
   score 2: no Choosing section
 - 1>2 frameworks/privacy-duties.md - no fresh vendor read; Choosing and traps
   added
 - frameworks/refused-practices.md
   score 2: no Choosing section
-- 0>2 frameworks/sales-marketing-sla.md - Salesforce and Zoho rotation settings
+- 2>2 frameworks/sales-marketing-sla.md - Zoho read; Salesforce lead
+  assignment page empty
   unread
-- 1>2 frameworks/stop-rules.md - Yahoo and Microsoft complaint lines unread
+- 2>3 frameworks/stop-rules.md - Google, Yahoo read; Outlook complaint line is
+  ours
 - 1>2 frameworks/subject-lines.md - no fresh vendor read
 - frameworks/testing-small-lists.md
   score 2: was 1 (read); deepened. Missing: HubSpot and Mailchimp test
     thresholds unread
-- 1>2 frameworks/volume-ramp.md - Microsoft and Yahoo sender rules unread
-- frameworks/whatsapp-cost-model.md
-  score 2: no Choosing section
+- 2>2 frameworks/volume-ramp.md - Google, Yahoo, Microsoft read 2026-12-14;
+  WhatsApp tier steps unread
+- 2>3 frameworks/whatsapp-cost-model.md - UAE rate files unread, by design
 - library/e3/arabic-merge-fields.md
   score 3: settings and methods spot-checked only
 - library/e3/chatbot-voice-callback.md
@@ -84,8 +86,8 @@ Totals: 1 at 0, 33 at 1, 50 at 2, 2 at 3.
   traps added
 - 1>2 library/g6/build-najd-dates-eid-email.md - no fresh vendor read; Choosing
   and traps added
-- library/g6/bulk-sender-thresholds.md
-  score 2: settings and methods spot-checked only
+- 2>3 library/g6/bulk-sender-thresholds.md - Outlook blog blocked; its dates
+  [unverified]
 - library/g6/email-attribution.md
   score 2: few cited sources, short
 - library/g6/email-client-rendering.md
@@ -112,22 +114,22 @@ Totals: 1 at 0, 33 at 1, 50 at 2, 2 at 3.
   score 2: few cited sources, short
 - library/g6/rtl-email-build.md
   score 2: few cited sources
-- library/g6/salesforce-reference.md
-  score 2: few cited sources, short
+- 2>2 library/g6/salesforce-reference.md - duplicate rules read; lead
+  assignment page empty
 - library/g6/send-time-method.md
   score 2: few cited sources
 - library/g6/spam-filter-model.md
   score 2: settings and methods spot-checked only
 - library/g6/transactional-and-newsletter.md
   score 2: short
-- library/g6/whatsapp-template-api.md
-  score 2: few cited sources
+- 2>2 library/g6/whatsapp-template-api.md - limits read; pacing, per-user cap
+  unread
 - 1>2 library/g6/wire-a-crm-flow.md - no fresh vendor read; Choosing and traps
   added
 - 1>2 library/g6/wire-baraka-studio-leads.md - no fresh vendor read; Choosing
   and traps added
-- library/g6/zoho-reference.md
-  score 2: settings and methods spot-checked only
+- 2>2 library/g6/zoho-reference.md - assignment and dedup read; credits, data
+  centre unread
 - 1>2 playbooks/assess-from-outside.md - no fresh vendor read; Choosing and
   traps added
 - playbooks/consent-and-preferences.md

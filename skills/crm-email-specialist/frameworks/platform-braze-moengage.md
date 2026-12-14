@@ -55,8 +55,17 @@ Journeys and sending
   Email / SMS / Push / Any Message", which keep a person out of a
   generic campaign that other segments just reached [S105].
 - Order of work: Braze applies the rate limit first, then the
-  frequency cap [S105]. Do not expect a cap to protect a person from a
-  badly sized send.
+  frequency cap [S105][S16208], and does not backfill: a limit of 500
+  with 200 capped sends 300. Raise the limit to cover the capped
+  share.
+- Re-eligibility is off by default, so a person enters a campaign or
+  Canvas once [S16209]. Turn it on with a window (campaign up to 720
+  days). Campaign windows start at receipt, Canvas windows at entry;
+  both count in seconds (a day 86,400, a month 2,592,000), not
+  calendar days. A shared email or phone can mark a second profile
+  as received. A zero window lets a person re-enter at once: set the
+  Canvas duration for a one-time welcome.
+- Do not expect a cap to protect a person from a badly sized send.
 - Limit send volume sets a maximum audience; aborted messages count
   against it, so a send can go out smaller [S105].
 - Delivery-speed limit: messages per minute. A send estimated to run
