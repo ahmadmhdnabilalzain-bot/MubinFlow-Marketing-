@@ -1,7 +1,7 @@
 # Playbook: allocate budget and set pacing
 
-Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+Verified: 2026-12-14 (Meta budget pages read [S20904], [S20905]; the
+shares, steps and reserve are the agency's own judgment.)
 
 **Trigger.** Start of a month, a budget change, a new channel, or the
 monthly review.
@@ -32,7 +32,10 @@ Managing Director.
    [holdouts](../frameworks/incrementality-and-holdouts.md) and
    [geo test power](../frameworks/geo-test-power.md) first.
    Done when both are separate lines.
-5. **Set channel and campaign budgets** with a low, base and high
+5. **Set channel and campaign budgets** (Meta: one campaign budget
+   spreads spend by opportunity; where one ad set must keep a floor or
+   a cap, set its minimum or maximum spend limit [S20905]; where audiences
+   or goals differ widely use ad set budgets) with a low, base and high
    outcome for each ([forecasting](../frameworks/forecasting-ranges.md)).
 6. **Shape the month.** Build daily or weekly planned spend with
    calendar weights; compute the pacing ratios to act on

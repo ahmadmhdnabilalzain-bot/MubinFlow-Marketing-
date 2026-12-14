@@ -1,6 +1,7 @@
 # The performance team and the commercial model
 
-Verified: 2026-12-14. Read when hiring or training a specialist,
+Verified: 2026-12-14 (training pages read [S20907], [S20908]; fees and
+terms stay [judgment]). Read when hiring or training a specialist,
 when pricing a performance retainer, or when a client asks for
 "pay on results". All figures are [judgment]; no UAE market survey
 of agency fees was read today, so the agent gets the going rate from
@@ -23,7 +24,11 @@ Score each 0 to 3 on evidence, order, plain language, honesty about
 what is unknown. A candidate who gives a plan without a risk fails.
 
 Training plan: 4 weeks on the platform manuals and certifications
-the platforms offer (free); 4 weeks shadowing the weekly review;
+the platforms offer: Skillshop courses and Google Ads certification
+are free [S20907]; Meta offers free courses and practice tests, then
+an online exam, with media buying, media planning, creative strategy
+and marketing science certifications [S20908]; 4 weeks shadowing the weekly
+review;
 then a small account with a senior reading every change. Review
 with the [specialist review notes][notes].
 
