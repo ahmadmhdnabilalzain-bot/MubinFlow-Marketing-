@@ -14,7 +14,8 @@ craft, and we have no calligrapher on staff. Never say a route is
 
 Naskh. A small, round script, among the earliest styles, used for
 administrative documents and for copying books because it reads
-easily [S20]. It is the style behind most screen text [S20]; the W3C layout
+easily [S20][S19119]. It is the style behind most screen text [S20][S19119];
+the W3C layout
 requirements call it the default form of Arabic and the model for
 most text type, from the end of the 10th century [S17305]. Traits:
 even stroke, open counters, clear dots. Suits advisory, legal, health,
@@ -23,7 +24,7 @@ the best of the five; keep dots round and spaced.
 
 Kufic. An angular style, the oldest of the formal hands, used in early
 manuscripts and for architectural decoration, with square, floriated
-and knotted variants [S21]. The W3C note warns that "Kufic" is
+and knotted variants [S21][judgment]. The W3C note warns that "Kufic" is
 an umbrella for widely different hands, so name the variant
 [S17305]. Traits: straight strokes, right angles,
 wide horizontals. Suits technology, finance, construction, modern
@@ -33,26 +34,27 @@ fails at 24 px [judgment]. A modern Kufic drawn for a mark is a
 design, not the historical style: say so.
 
 Thuluth. A curved, oblique, elegant cursive; one reading of the name
-is that about a third of each letter slopes [S22]; the W3C note
+is that about a third of each letter slopes [S22][judgment]; the W3C note
 gives a different one, a pen a third the width of the older Tumar
 pen, and dates it to the late 10th century [S17305]. Used for chapter
-headings and for inscriptions in mosques [S22]. Traits: large curves,
+headings and for inscriptions in mosques [S22][judgment]. Traits: large curves,
 long stems, rich overlaps. Suits heritage, institutions, awards,
 display lockups [judgment]. Small size: weak; the overlaps close. Use
 at display size or draw a simplified small form.
 
 Diwani. A cursive from the early Ottoman court, used for decrees, in two forms:
-the plain riqʿa Diwani and the dense, decorated jeli Diwani [S23]. The W3C note
+the plain riqʿa Diwani and the dense, decorated jeli Diwani
+[S23][judgment]. The W3C note
 adds that its complexity was meant to stop forgery of court documents [S17305].
 Its tightly joined letters make it hard to read and hard to forge, and small
-samples are often judged more beautiful than large ones [S23]. Suits
+samples are often judged more beautiful than large ones [S23][judgment]. Suits
 hospitality, gifting, occasion, ceremony [judgment]. Small size: poor for the
 jeli form; use it for display and never for body wording. On an advisory firm it
 reads as a restaurant [judgment, from the pairing framework].
 
 Ruqʿah. A plain, quick handwriting style of short straight strokes and
 simple curves, written on even lines, in everyday use and often on
-signs [S24]. Suits delivery, creators, casual retail, services with a
+signs [S24][judgment]. Suits delivery, creators, casual retail, services with a
 friendly tone [judgment]. The W3C note says it grew out of Diwani
 in the 18th century as a quick hand, compact and dark, simple when
 enlarged, and not the older Riqa' [S17305]. Small size: good, because it is
@@ -116,13 +118,13 @@ enlarged by about a fifth [judgment].
 
 - Calligraphy ("khatt", from line, design, construction) is tied to
   religion, architecture, art and craft; Kufic is the oldest form
-  [S15207]. Choosing a hand therefore carries meaning: ask what the
+  [S15207][S19119]. Choosing a hand therefore carries meaning: ask what the
   audience reads in it.
 - The hands are written with a reed pen cut for the size: fine pens
-  for small script, broad pens for large writing [S15207]. A hand
+  for small script, broad pens for large writing [S15207][S19119]. A hand
   designed for large writing does not simply scale down.
 - Nastaliq is used mainly for Persian and leans down to the left
-  [S15207]; it is not a UAE Arabic brand hand. Keep it out of routes
+  [S15207][S19119]; it is not a UAE Arabic brand hand. Keep it out of routes
   for UAE clients unless the brief names a Persian-language audience.
 - The W3C text describes the Kufic tradition as angular with small
   or closed counters and uniform spacing [S13409]: that is why a

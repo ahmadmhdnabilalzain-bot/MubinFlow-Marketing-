@@ -14,7 +14,7 @@ choose a mark, and says where it was assumed.
 Reduce the position to one sentence a drawing can test:
 "For [audience], [brand] is the [category] that [difference], unlike
 [the usual]." Positioning is a way of finding a window in the
-audience's mind [S8212]; the mark must sit in that window and not in
+audience's mind [S8212][S19108]; the mark must sit in that window and not in
 the rival's. Mark the sentence "from strategy" or "assumed by the
 designer".
 
@@ -31,7 +31,7 @@ designer".
    cute; exact, not cold". An archetype may be a shorthand: twelve
    are used in branding (Sage, Innocent, Explorer, Ruler, Creator,
    Caregiver, Magician, Hero, Outlaw, Lover, Jester, Regular Person)
-   [S8211]. Use it to name one and its opposite, not to fix a style.
+   [S8211][S19107]. Use it to name one and its opposite, not to fix a style.
 5. Write the three words on the brief and judge routes by them
    ([judging a mark](../../frameworks/judging-a-mark.md)).
 
@@ -46,7 +46,7 @@ designer".
 
 Archetypes carry the culture they came from; the critique is that
 they universalise myths and cut them from the history of their
-creation [S8211]. A "Hero" or "Outlaw" read for a Gulf family
+creation [S8211][S19107]. A "Hero" or "Outlaw" read for a Gulf family
 business is a stretch; test it against the actual reader. Another
 trap: "premium" and "innovative" as positions: they are in every
 brief. Ask for the proof: what is true of the product that justifies

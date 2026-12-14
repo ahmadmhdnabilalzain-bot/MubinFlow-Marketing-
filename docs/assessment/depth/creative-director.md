@@ -183,3 +183,8 @@ are parsed hand-off shapes and were left as they are.
 ## D54 (14 Dec 2026)
 
 - 2>2 playbooks/creative-testing.md - Meta A/B page read [S17300]
+
+## D72 (14 Dec 2026)
+
+- 2>3 library/j9/studio-capacity.md - Little's law from INFORMS [S19150]
+- 2>2 frameworks/brand-architecture-naming.md - AMA read, types [judgment]

@@ -82,7 +82,7 @@ relying on a limit.
 - Material 2 icon metrics: 24 dp icon, 20 dp live area, 2 dp stroke,
   keylines of 18 and 20 dp [S15200]. Templates are Apache 2.0 [S15200].
 - Favicon: SVG favicons work in all modern browsers and can follow a
-  dark-mode rule [S15210].
+  dark-mode rule [S15210][S17300].
 
 ## Choosing a tool, by the job
 

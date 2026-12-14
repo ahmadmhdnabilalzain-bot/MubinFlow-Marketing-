@@ -100,7 +100,8 @@ matching step.
 - Ink traps are cut where strokes join, for small sizes [S15205]; use
   only on a print-small cut.
 - Kerning is spacing between particular pairs; it needs pair-by-pair
-  work in a logotype, not an automatic setting [S15211]. Font makers
+  work in a logotype, not an automatic setting [S15211][S17301][S17304].
+  Font makers
   ship hundreds or thousands of pairs, which suits text, and fixing
   pairs by hand is a professional skill [S17301]; fonts kern by
   class and CSS `font-kerning` takes auto, normal or none

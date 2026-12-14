@@ -19,9 +19,9 @@ this page is judgment and says so.
 
 - Kufic is angular and rectilinear with a horizontal emphasis, with
   square, floriated and knotted variants; the plain and decorated
-  forms differ [S31]. Naskh is a small, round script valued for its
-  easy legibility [S32]. The classical scripts were codified as
-  "proportioned" [S32]; the proportion method itself was not read, so
+  forms differ [S31][judgment]. Naskh is a small, round script valued for its
+  easy legibility [S32][S19119]. The classical scripts were codified as
+  "proportioned" [S32][S19119]; the proportion method itself was not read, so
   the dot module below is judgment.
 - Letters take up to four forms (isolated, initial, medial, final);
   right-joining letters have two; some letters never join [S29].
@@ -29,7 +29,7 @@ this page is judgment and says so.
   has them [S29].
 - Kashida stretches the join between letters; too much, or too long,
   gives uneven colour; typographers choose the joins and avoid
-  several in one word [S29][S30]. Tatweel is a character of fixed
+  several in one word [S29][S30][S19119]. Tatweel is a character of fixed
   width inserted between joined letters [S29].
 
 ## How
@@ -76,7 +76,7 @@ this page is judgment and says so.
    two letters keeps one stroke thickness. Let the stroke rise or fall
    only where the style does. Do not let a join thin below the
    smallest stroke the small-size check allows.
-7. Use kashida with limits [S29][S30]. At most one lengthened join in
+7. Use kashida with limits [S29][S30][S19119]. At most one lengthened join in
    a word; choose a join where the letters could not form a ligature;
    keep it flat in Kufic and geometric styles; in a mark it is a
    design choice to balance width against the Latin, never a stretch
@@ -117,15 +117,15 @@ an offset near 0.
 
 - The Kufic style is the oldest hand, first used for inscription on
   stone and metal, with floriated, square and knotted variants
-  [S15207]. A knotted or floriated variant is ornament; a drawn mark
+  [S15207][S19119]. A knotted or floriated variant is ornament; a drawn mark
   for a modern brand uses the plain or square form [judgment].
 - Naskh came to be used for copying books and for the text of the
-  Quran [S15207]; it keeps the most open counters of the common hands
+  Quran [S15207][S19119]; it keeps the most open counters of the common hands
   [judgment].
-- Diwani letters intertwine and are hard to read [S15207].
+- Diwani letters intertwine and are hard to read [S15207][S19119].
 - Monolinear lettering holds one stroke thickness at the joins
   [S15204]; the way to hold a mark at 16 px is to draw it that way.
-- Arabic type is drawn from the hands [S15207]; naming the hand in the
+- Arabic type is drawn from the hands [S15207][S19119]; naming the hand in the
   route keeps the drawing honest.
 
 ## Method the best specialists use

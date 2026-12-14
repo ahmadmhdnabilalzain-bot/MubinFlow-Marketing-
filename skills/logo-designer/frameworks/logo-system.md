@@ -39,7 +39,7 @@ that never bends so the others can.
    strokes, wider spaces, fewer details, larger dots. The relation of
    the big and small forms is a step list on the sheet (what thickened,
    what dropped, what opened), so a reviewer can repeat it. A related
-   idea is ink traps for printed small text [S19]; here the small form
+   idea is ink traps for printed small text [S19][S19100]; here the small form
    is a design choice, not a trap.
 3. Set sizes from use, not from taste. For each use write the smallest
    size, and the form: favicon 16 and 32 px (symbol only), avatar

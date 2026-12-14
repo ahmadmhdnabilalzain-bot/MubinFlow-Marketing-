@@ -8,7 +8,7 @@ Use it when two or more marks must sit together: a joint venture, a
 sponsor line, a partner shop-in-shop, a supplier shown on pack, a
 merger. Parallel co-branding combines brands into a joint offer;
 ingredient co-branding shows a supplier's brand inside another's
-[S8215]; a joint venture can create a composite brand [S8215].
+[S8215][S19105]; a joint venture can create a composite brand [S8215][S19105].
 
 ## Rule
 

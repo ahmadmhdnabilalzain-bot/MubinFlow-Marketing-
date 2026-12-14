@@ -30,7 +30,7 @@ sees afterwards). An idea that works at one scale only is a stunt.
 
 - Rule: dwell time x visitors per hour decides footprint. Visitors in
   the space = arrivals per hour x minutes inside / 60 (Little's law,
-  see [studio-capacity](studio-capacity.md) [S8503]).
+  see [studio-capacity](studio-capacity.md) [S8503][S19150]).
 - Starting point: 200 visitors an hour and 6 minutes inside holds 20
   people at once; add 30 per cent for peaks [judgment].
 - Depart when: a timed ticket or booking slot replaces free flow.

@@ -7,7 +7,7 @@ Verified: 2026-12-14
 Use it after the brief and the field scan and before the concept
 one-liners: it fixes which type of mark the routes explore, so two
 routes differ in idea and not only in decoration. A logo may be
-abstract or figurative, or may hold the name as a wordmark [S8209].
+abstract or figurative, or may hold the name as a wordmark [S8209][S19101].
 The names below are the working vocabulary of the trade [judgment].
 
 ## The types, one rule each

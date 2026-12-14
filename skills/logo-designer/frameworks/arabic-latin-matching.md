@@ -20,7 +20,7 @@ one does the matching.
   Arabic on its joining line [S25].
 - Stroke logic: the pen that drew the strokes. Monolinear Arabic suits
   a monoline Latin sans; calligraphic Arabic suits a Latin with
-  contrast [S26].
+  contrast [S26][judgment].
 
 ## How
 
@@ -41,7 +41,7 @@ one does the matching.
    if the Latin is square; terminals flat with flat, round with round.
 6. Match the contrast: a high-contrast Latin serif wants a Naskh with
    visible thick and thin; a monoline Latin wants a monolinear Arabic
-   [S26].
+   [S26][judgment].
 7. Check vertical extents: Arabic ascenders (alif, lam) and descenders
    often run past Latin ones; set the clear space from the larger of
    the two so the lockup does not crowd.
