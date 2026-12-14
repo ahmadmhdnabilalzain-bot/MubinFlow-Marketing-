@@ -1,164 +1,133 @@
-# Multi-plane depth and parallax: CSS first, WebGL when blur is needed
+# Real depth: layered plates, a camera in Z, and light that moves
 
 Verified: 2026-12-14
 
-When you need X, read from the line of Y. Lab: `lab/cap-depth/`
-(Astro 5, three r187, R3F 9, drei 10, postprocessing 6.39). Pages:
-`/css-depth`, `/r3f-depth`, `/relight`. Shots in `lab/cap-depth/shots/`.
+When you need X, read from the line of Y. Start code: seed
+`templates/cap-depth-starter/` with `site_workspace` (act `seed`).
+It holds both scenes below, a phone path and a reduced-motion path.
 
-## Choose: CSS or WebGL
+## Choose the technique
 
-- CSS is enough when planes only move and scale: layered art, text at
-  different depths. Zero script for the base layout.
-- WebGL is needed when depth must change the picture: blur by
-  distance (depth of field), real lighting, 3D objects, shaders.
-  Lusion's first frame is lit 3D objects overlapping at several
-  depths [S39500]; no CSS stack can do that. Layered landscape
-  parallax, the demo here, is the CSS case that WebGL only improves
-  with focus blur.
-- Rule: start in CSS. Move to WebGL only for a named effect CSS
-  cannot draw, and keep the CSS stack as the poster.
+- Layers that only slide and scale: CSS perspective is enough, and
+  works with no script (scroll-driven animation timelines [S39501]).
+  Use it as the fallback when WebGL is absent.
+- Blur that depends on distance, a camera that moves through space,
+  light that moves over a surface: WebGL. This is the headline
+  effect; a stack of divs is not depth a visitor believes.
+- Tier-1 sites do this with rendered plates or depth maps, not
+  vector art: Lusion ships a depth map per project tile and a single
+  fixed canvas [S39216], and its first frame is lit objects at several
+  depths [S39500]. Plan on made imagery, never drawn shapes.
 
-## Make the art real first: Blender depth plates
+## 1. Make the plates (do this before any code)
 
-Hand-drawn SVG shapes were tried first and rejected as placeholder
-art. The plates are now Blender (bpy, `pip install bpy`) renders:
+Use `media_render` (Blender). The aim is one image per depth band,
+all from the same camera so they line up when stacked.
 
-- `tools/blender/terrain.py`: numpy height fields (sharp-crested
-  dunes, ridged range). `scene.py`: one mesh per depth band (mount,
-  far, mid, near, fore), sky from the Sky Texture node (multiple
-  scattering), sand with a wave-ripple bump, Cycles on CPU.
-- Plates [S39504]: for each band only that mesh is visible to the camera
-  (`visible_camera=False` on the rest keeps their shadows), film
-  transparent. Each plate therefore holds real content and real
-  light, and stacking them leaves no holes when the camera moves.
-  A huge floor plane rides with the deepest plate so gaps show sand,
-  never sky.
-- `tools/compose.py` grades (warm) and adds depth haze per plate
-  (mount 62 percent to fore 0), writes WebP: six plates 14-114 KB
-  each at 1920x1080. Total render time on 4 CPUs: about 6 minutes at
-  64 samples with the denoiser.
-- Tuned: sun 8.5 degrees up, backlit from the left (rotation -25),
-  exposure -0.55, AgX Punchy. A sun near 6 degrees flattened the
-  sand to one tone: raking shadows need about 8-12 degrees.
+- Build the scene in bands by distance (mountains, far, mid, near,
+  foreground). Terrain from height fields: sharp-crested dunes, a
+  ridged far range, ripples as a bump texture on the sand.
+- Sky from the Sky Texture node. Sun 8 to 12 degrees up and low on
+  one side: a sun nearer 6 degrees flattened the sand to one tone;
+  raking shadows need 8 to 12. AgX view transform, a little negative
+  exposure.
+- One render per band. In each, only that band is visible to the
+  camera (turn camera visibility off on the others, so their shadows
+  still fall), film transparent. Each plate then holds real content
+  with real light, and stacking leaves no holes when the camera
+  moves [S39504]. Add one huge low floor to the deepest plate so
+  gaps show ground, never bright sky.
+- Grade afterwards: warm grade, then haze by depth (about 60 percent
+  toward the horizon colour for the far range, 40, 20, 8, 0 for the
+  nearer plates). Export WebP, 1920x1080, 15 to 115 KB each.
+- Second pass for light: the same camera, an emission shader that
+  writes the camera-space normal (colour = n * 0.5 + 0.5), Standard
+  view transform. Keep bump on ripples to a tenth of the dune
+  normal, or the sand turns to noise.
+- Real surface, not drawn shapes: sun discs, arches, waves and
+  blobs are placeholder art and fail review.
 
-## Technique 1: CSS-only multi-plane (`/css-depth`)
+## 2. Camera through Z (`stage.js` in the starter)
 
-One sticky stage with `perspective: 900px`. Each layer sits at
-`translateZ(-d * 100px)` and is scaled by `1 + d * 100/900` so it
-still fills the frame. Scrolling dollies the whole `.world` toward
-the camera with a scroll-driven animation, so near planes travel
-further than far ones with no per-layer maths [S39501].
+Planes at distinct depths in one three.js scene, one perspective
+camera. Scroll moves the camera along Z, the pointer orbits it a
+little, both damped.
 
-```css
-.layer { --d: 0; position: absolute; inset: -10% -10% -4%;
-  transform: translateZ(calc(var(--d) * -100px))
-    scale(calc(1 + var(--d) * 0.1112)); }
-.world { transform-style: preserve-3d; }
-@supports (animation-timeline: scroll()) {
-  .world { animation: dolly linear both;
-    animation-timeline: scroll(root block); }
-  @keyframes dolly { to { transform: translate3d(0, -4%, 430px); } }
-}
+```js
+const p = smooth(progress(section));          // 0..1 through section
+const z = restZ + (endZ - restZ) * p;          // 8 -> 4.2
+cam.position.z = MathUtils.damp(cam.position.z, z, 5, dt);
+cam.position.x = MathUtils.damp(cam.position.x, mouse.x * 0.55, 4, dt);
+cam.lookAt(0, 0, -20);
 ```
 
-Pointer: a 12-line script writes `--px`, `--py` (-1..1) on the rig;
-CSS turns them into `rotateY(calc(var(--px) * 3deg))`. Real
-perspective then separates the planes. Optional layer: the page is
-complete without it. Text at its own `translateZ` (title +140px,
-tags -380..+60px) gives type depth against the art.
+- Size each plane from the camera, not by eye: height at distance d
+  is `2 * d * tan(fov / 2)`; make the plate 22 percent larger than the
+  frame and bottom-align it. Depths used: sky -42, range -32, far -23,
+  mid -14, near -6.5, foreground -2.
+- Section 320svh tall with a sticky 100svh stage. Use `svh`.
+- Cut-out plates use `alphaTest 0.5` so they write depth.
+- Camera near 1, far 70. A wide range wrecks depth precision.
+- Pointer parallax is a camera move of 0.55 units: small by design.
 
-Tuned: 6 planes, step 100px, perspective 900px, dolly 430px, pointer
-3deg and 2.2deg, ease 0.35s, layers oversized 120% so edges never
-show. Baked haze per plate (see above) is the cheapest depth cue.
+### Depth of field that follows the scroll
 
-## Technique 2: R3F in an Astro island (`/r3f-depth`)
+Use the postprocessing library's `DepthOfFieldEffect` [S39502]:
+world focus range 9, bokeh scale 3.2, half-resolution. Each frame
+set `circleOfConfusionMaterial.worldFocusDistance = cam.z - focusZ`
+with focusZ sliding from -23 (the far range) to -9 (the dunes) as
+the page scrolls: the eye is pulled in as the camera walks forward.
+Heavy blur turns tiny far points into large discs: keep bokeh low.
 
-Same plates, same table of depths (`components/layers.ts`). Mount with
-`client:only="react"` (no server render for WebGL) [S39503]. The page
-draws a flat poster of the same layers underneath, so first paint is
-never empty; the canvas fades in on `onCreated`.
+## 3. A lamp over a finished render (`light.js`)
 
-- Planes: each fills the frame at the rest camera, bottom aligned
-  (`Plane.tsx`), 22 percent margin. Size from the camera fov, not
-  magic numbers.
-- Rig (`Rig.tsx`): scroll progress of the tall section drives camera z
-  8 -> 4.2 (smoothstep), pointer orbits x/y; `MathUtils.damp`, never
-  set raw.
-- Depth of field (`Focus.tsx`): `DepthOfField` with `bokehScale 3.2`,
-  focus range 9 world units; each frame set
-  `circleOfConfusionMaterial.worldFocusDistance = cam.z - focusZ`,
-  focusZ sliding -23 -> -9 (rack focus from range to dunes) [S39502].
-- Cut-out planes use `alphaTest 0.5` so they write depth (DoF reads
-  it); glow planes are `transparent`, `depthWrite=false`. Without
-  depth writes the blur treats them as empty sky.
-- Textures: WebP drawn to a canvas at 2048 px (desktop) or 1024 px
-  (phone), `generateMipmaps=false`: 6 layers cost about 55 MB at
-  2048, so pick the width by tier.
-- Camera near 1, far 70: a wide near/far range wrecks depth precision
-  and the blur steps.
+One full-screen quad, two textures (the lit render and its normal
+image), a fragment shader that lights the render again: ambient
+0.42, diffuse `max(dot(n, l), 0)`, Blinn specular (power 48, warm),
+falloff `1 / (1 + d * d * 5)`, lamp height 0.35 over the surface.
+The lamp follows the pointer, damped at rate 6. Ripples flare under
+the light and shadows stay. Cost: two textures, no geometry.
 
-## Technique 3: pointer-lit render with a normal map (`/relight`)
+## Phone and low tier
 
-Owner rule 4jb bans rounded content cards, so the "dynamic light"
-demo is a lit scene, not a card. Blender renders a second image from
-the same camera: the camera-space normal of every pixel
-(`scene.py normal`: emission shader, rgb = n * 0.5 + 0.5, Standard
-view transform, bump at strength 0.1 so the dune shape dominates).
-A 40-line fragment shader (`relightShader.ts`) lights the beauty
-render again: ambient 0.42, diffuse `max(n . l, 0)`, Blinn specular
-(power 48, warm), falloff `1 / (1 + d^2 * 5)`, lamp height 0.35.
-The lamp follows the pointer, damped (rate 6). The result is
-visibly dynamic: ripples flare under the lamp and dune shadows stay.
+- No gyroscope. Depth comes from scroll alone; the lamp follows the
+  scroll position instead of a pointer.
+- No depth-of-field pass, device pixel ratio 1, plate textures at
+  1024 px instead of 2048 (six plates at 2048 cost about 55 MB).
+- Without a multisample pass the cut-out edges are ragged: set
+  antialias on for the phone renderer.
+- Keep the poster (the flat stack of plates) under the canvas and
+  fade the canvas in when ready, so first paint is never empty.
 
-- Phone (`hover: none`): no pointer; scroll progress carries the lamp
-  across the frame. Reduced motion: no canvas, the lit render stays
-  as a poster and the text switches to the dark ink.
-- Cost: one quad, two textures (143 KB and 99 KB), no geometry.
-- Pitfall: a ripple bump at full strength turned the whole sand
-  normal into noise: keep ripples at a tenth of the dune normal.
+## Reduced motion
 
-## Phone and reduced motion
+Do not start WebGL at all. Show the flat plates as a poster, a
+single 100svh frame, with the headline in the dark ink. It must still
+look designed.
 
-- Phone (`hover: none`): no gyroscope, no pointer. Depth is scroll
-  only: CSS dolly works as is; R3F skips DoF, uses dpr 1, 1024 px
-  textures and `antialias: true` (no composer means no MSAA).
-  The lamp is driven by scroll progress.
-- Reduced motion: CSS stack flattens (`transform: none`, 100svh, no
-  animation) and stays designed; R3F does not mount the canvas at
-  all, the poster remains. 
-- No `animation-timeline` support: the stage stays at its rest pose.
+## Text over the art
+
+Pale sand under cream type is unreadable. Pick an ink per scene: dark
+brown over the bright plates, cream over the lamp-lit dark one.
+Headline 9vw and up, body 16px.
 
 ## Pitfalls hit
 
-- Dark text on pale sand: the first cream title was unreadable on
-  the render. Text over art takes an ink token (`--on-art`).
-- Gaps between Blender bands showed bright sky: add a deep floor.
-- Title at 12vw was cut at the left once `translateZ(140px)` scaled
-  it 1.18x: size type for its scaled width.
-- `alphaToCoverage` helps edges only with MSAA (composer
-  `multisampling`); on the phone path it leaves a pale fringe.
-- Heavy blur turns small far stars into large bokeh discs: lower
-  `bokehScale` or keep point lights out of the far planes.
-- `mix-blend-mode` inside `preserve-3d` is unreliable: use plain alpha
-  for the sheen.
-- Headless SwiftShader renders R3F slowly: allow 30 s per shot.
-
-## Never-list notes
-
-Grain overlay on every ground; no cards, pills or dashboards; motion
-is transform and opacity only; hover is a moving light, not a fade.
-Rule 4jb: only `/r3f-depth` and `/relight` are real spatial depth.
-`/css-depth` is layered divs under a perspective camera: use it as
-the no-WebGL fallback, not as the headline effect.
+- Plates drawn in a vector tool read as placeholder: render them.
+- Bands that do not overlap show bright gaps: add a deep floor.
+- A cut-out plate without depth writes is invisible to the focus
+  blur, which then treats it as empty sky.
+- A wide camera depth range makes the blur step visibly.
+- Cream headline on the bright plate fails contrast.
+- Software rendering in a headless browser is slow: wait up to
+  30 seconds for a still.
 
 ## Evidence and honest gap
 
-Reference [S39500] shows lit 3D objects, a different class of image
-from this layered landscape. What matches: overlapping planes at
-distinct depths, a focal plane that changes, pointer response. What
-is missing: modelled 3D objects, real-time lighting and material
-variety, scene transitions. The renders are real but plain: smooth
-procedural terrain, no vegetation or props, plasticky rock.
-Tier-1 realism needs the
-3D recipes (`3d-*.md`) on top of this rig.
+Reference: a lit-object first frame at several depths with a moving
+camera [S39500][S39216]. What this reaches: real parallax, a focal
+plane that moves, and light that follows the pointer, all from real
+renders. What it does not reach: modelled products or props, material
+variety, scene changes. The terrain here is smooth and procedural,
+with plasticky rock; for a client, build the plates around the
+client's own subject.

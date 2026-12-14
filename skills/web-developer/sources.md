@@ -7061,14 +7061,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: world focus distance and range, bokeh scale
-## S39503
-- title: React Three Fiber and Astro islands
-- publisher: pmndrs and Astro
-- url: https://docs.astro.build/en/guides/framework-components/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: client:only for WebGL components (no server render)
 ## S39504
 - title: Blender Python API (bpy) and Cycles
 - publisher: Blender Foundation
