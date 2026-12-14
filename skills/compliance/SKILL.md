@@ -35,6 +35,9 @@ Find the client's words, open that file first, then the pre-flight check.
   regulators](map-of-regulators.md) (settled wording at its top).
 - "VAT return", "due date", "invoice from Meta or Google",
   "reverse charge": [VAT filing](vat-filing-and-reverse-charge.md).
+- "register for VAT", "threshold", "date of supply", "simplified
+  invoice", "credit note", "zero-rated export": [VAT core
+  rules](vat-core-rules.md).
 - "is this claim allowed", "who signs off the claim", "regulator
   wording", "disputed element": [who decides a
   claim](media-content-standards.md#who-decides).
@@ -127,6 +130,9 @@ The legal map:
 - [VAT filing and reverse charge](vat-filing-and-reverse-charge.md):
   read for the return period, the 28-day rule and VAT on foreign
   services.
+- [VAT core rules](vat-core-rules.md): read for registration
+  thresholds, date of supply, zero-rating of services to foreign
+  clients, tax invoice contents, and credit note timing.
 
 Sector rules:
 
