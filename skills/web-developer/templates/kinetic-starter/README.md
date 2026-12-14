@@ -18,7 +18,8 @@ change only the content and brand tokens:
   Give each band its own ground; do not leave one flat colour.
 - Images: create `public/assets/generated/` if missing. The two slots
   in `index.html` read `assets/generated/work-lead` and `work-two`.
-  Fill them with `media_make` from the prompts in `jobs.json` (rewrite each `REPLACE:` prompt for the client, same
+  Fill them with `media_make` from the prompts in `jobs.json`
+  (rewrite each `REPLACE:` prompt for the client, same
   `{id, prompt, width, height, seed}` shape). Output goes in
   `public/assets/generated/` and stays out of git. Never draw shapes as
   stand-ins; an empty slot is a dark box until the real image exists.
