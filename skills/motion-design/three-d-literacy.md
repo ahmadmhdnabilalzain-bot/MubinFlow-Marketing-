@@ -1,5 +1,7 @@
 # Three-dimensional literacy: camera, light, materials, a product turn
 
+Verified: 2026-12-14
+
 Read when a shot has a virtual camera, light or an object in depth:
 a product turn, a floating device, a 2.5D parallax of a still. It is
 the minimum a motion designer needs to specify a 3D shot and check
@@ -107,3 +109,27 @@ From sampled frames:
 - A model that is not the real product: wrong cap, wrong proportion.
 - Lighting that changes direction mid-turn because the light was
   parented to the camera by mistake.
+
+## Choosing
+
+Pick the depth of 3D by what the viewer must judge. [judgment]
+
+- No 3D, a layered still with parallax: fits a hero that is seen from
+  one side, and any page on a low phone. Cheapest and safest.
+- A turntable (one orbit of a lit model): fits a product whose form
+  sells it (a watch, a bottle, a pack). Does not fit a service.
+- An interactive viewer (drag to orbit): fits a configurator or a
+  high-ticket product. Does not fit a feed ad or a page where the
+  model is over about 2 MB on a UAE phone; use video.
+- A full scene with a camera move: fits a launch film. Costs
+  modelling, light and render time; use the client's own CAD or
+  scan, never a downloaded model of unknown licence.
+- Image-based light against hand-placed lights: image-based fits
+  glossy products and fast setup; hand lights fit a stylised or
+  controlled look.
+- In the browser against a rendered video: browser fits interaction;
+  video fits a fixed film and plays everywhere.
+
+Traps: a perspective lens at 12 mm that bends a product; light from
+two sides with no key; materials with no roughness variation; a model
+with no real proportions.
