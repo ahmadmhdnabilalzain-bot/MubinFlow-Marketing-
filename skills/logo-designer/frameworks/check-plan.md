@@ -85,10 +85,38 @@ Do not write these here. Link and read the owner's file:
   trade marks. Our note is in
   [trade mark hand-over](trade-mark-hand-over.md).
 - BIMI (the inbox logo: file format, what the sender must have in
-  place, subdomain policy): the `crm-email-specialist` pack, file
+  place, subdomain policy, `t=y` testing of the DMARC policy): the
+  `crm-email-specialist` pack, file
   `frameworks/email-authentication.md`. The mark's part is one row in
   the usage list and one row in this plan, checked against that
-  pack's file.
+  pack's file. The DNS step has its own check, next.
+
+## Before any DNS change (BIMI)
+
+BIMI and the DMARC policy it needs are published as DNS records.
+Our part is the mark; the change is the client's, and a record
+changed in a freeze can break their mail. Order:
+
+1. Ask the client, in writing, for their change-freeze calendar
+   (dates, start and end) and the exemption route (who approves a
+   change inside a freeze, how long it takes). Done when both are on
+   file, or "none" is written with the name of who said so.
+2. Compare the planned change date with the calendar. Done when the
+   plan row carries a date outside every freeze, or an exemption
+   reference.
+3. If the date is inside a freeze, hand the request to the owner of
+   the exemption route; never schedule the change around it.
+4. Name the record staging in the receiving pack's order (it uses
+   `t=y` to test a DMARC policy before enforcing it) and put the
+   test period before the BIMI record in the plan. Do not write
+   the tag's rules here; link them.
+5. Mark the BIMI row "open item: DNS change by client, date,
+   owner". We never edit DNS and never tick the row.
+
+Worked case: Najma Tea's calendar freezes 1 to 15 December. The
+planned record date is 10 December, so step 3 applies: the request
+goes to the client's IT contact named as the exemption route, and
+the row reads "BIMI not checked; date held for the freeze to end".
 
 ## Traps
 

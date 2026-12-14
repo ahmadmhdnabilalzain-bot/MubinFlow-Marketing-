@@ -1560,3 +1560,72 @@ thin the sentence also carries `[unverified]`.
   to Ibn Muqla (d. 940); the dot is drawn as square, rhomboid or circle
   with no agreed size; Alif given as five, seven or nine dots by script
   and the number was never agreed
+
+## S38200
+- title: Web Application Manifest, section "Icon masks and safe zone"
+- publisher: W3C (Working Draft)
+- url: https://www.w3.org/TR/appmanifest/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: safe zone of a maskable icon is a circle centred in the icon
+  with radius 2/5 (40 per cent) of the smaller of width and height; every
+  pixel inside it is seen under every mask; pixels outside it may or may
+  not show; the user agent may apply a mask of any size
+
+## S38201
+- title: Support maskable icons
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/maskable-icon
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: maskable icon must be an opaque image with padding; logo
+  inside a circle of radius 40 per cent of the icon width; the outer 10
+  per cent edge may be cropped; Chrome DevTools, Application panel, Icons
+  section, "Show only the minimum safe area for maskable icons"
+
+## S38202
+- title: Adaptive icons, Android Developers (read again, current text)
+- publisher: Google
+- url: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
+- published: 2026-12-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: size all layers 108 x 108 dp; logo at least 48 x 48 dp and no
+  more than 66 x 66 dp; the 66 x 66 dp safe zone is never clipped by any
+  maker's mask; the outer 18 dp on each side is reserved for masking and
+  effects; a single monochrome layer supports themed icons. The page
+  gives no figure for the visible mask size
+
+## S38203
+- title: Federal Decree-Law No. (36) of 2021 on Trademarks (English text)
+- publisher: FAOLEX (FAO), copy of the federal text
+- url: http://faolex.fao.org/docs/pdf/uae241644E.pdf
+- published: 2021-09
+- retrieved: 2026-12-14
+- tier: S
+- supports: Art 17(1) legal effect of registration starts on the filing
+  date and the owner is given the certificate; Art 18(1) the registrant is
+  taken as owner and ownership cannot be disputed after five years of
+  registration and use without proceedings, unless bad faith; Art 18(2)
+  an earlier user may apply to deregister within five years of
+  registration; Art 43(2) a geographical indication cannot be registered
+  if it would confuse with a mark whose rights were acquired by bona fide
+  use in the State. No article read grants a certificate on use alone;
+  the Executive Regulation was not opened
+
+## S38204
+- title: Trademark Registration (service page)
+- publisher: Ministry of Economy and Tourism (MoET)
+- url: https://www.moet.gov.ae/en/w/trademark-registration-1
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fees AED 750 apply, 750 publication, 5,000 final registration,
+  total AED 6,500; late publication fee after 30 days from the acceptance
+  decision AED 100 a month, at most AED 1,000 a year, any part of a month
+  counted as a month; late registration fee after 30 days from the end of
+  the objection period AED 1,000 a month, at most AED 10,000 a year. The
+  page predates or ignores the 21 October 2025 Cabinet fee decision
+  (compliance pack, [S30807]): its figures are "the last published"

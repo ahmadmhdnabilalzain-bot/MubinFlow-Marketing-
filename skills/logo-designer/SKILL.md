@@ -145,8 +145,8 @@ Task words, then file (open it before you answer):
   [pre-hand-off](checklists/pre-handoff.md) (machine stranger test).
 - "fee", "the budget is half", "too cheap", "below cost" ->
   [open the job](playbooks/open-the-job.md) (Fee below cost).
-- "check plan", "against which file", "BIMI", "inbox logo" ->
-  [check plan](frameworks/check-plan.md).
+- "check plan", "against which file", "BIMI", "inbox logo", "DNS",
+  "change freeze" -> [check plan](frameworks/check-plan.md).
 
 The method (read in this order on a new job):
 - [The logo method](playbooks/logo-method.md): read first; the five
@@ -209,10 +209,10 @@ Craft (read when the drawing reaches that point):
   read to hold a stacked or side by side lockup at 80 px wide.
 - [Monograms and compact marks](frameworks/monograms.md): read when
   the name is too long for a small space.
-- [Marks that scale](frameworks/marks-that-scale.md): the set of marks,
-  optical and minimum sizes, livery, "favicon", "small master"; and
+- [Marks that scale](frameworks/marks-that-scale.md): sizes, "favicon";
+  [app icon spec](frameworks/app-icon-spec.md): "maskable", "safe zone";
   [marks for making](frameworks/marks-for-making.md): foil, emboss,
-  weave, metal, thread or thermal print, "keyline", "two tones".
+  weave, metal, "keyline".
 - [Motion hand-off](frameworks/motion-hand-off.md): read for motion.
 - [A logo system](frameworks/logo-system.md): the family of forms.
 
@@ -226,7 +226,7 @@ Commercial frame and delivery:
 - [Rights and fonts](frameworks/rights-and-fonts.md): before a face or
   any picture.
 - [Trade mark hand-over](frameworks/trade-mark-hand-over.md): the client's
-  step, "filing", "fees", "opposition" (compliance pack); not legal advice.
+  step, "filing", "fees", "late fees", "prior use" (compliance pack).
 - [Earlier marks](frameworks/earlier-marks-and-missed-sightings.md): rank
   marks of unknown status; a rival mark missed.
 Templates, checklists, examples:
