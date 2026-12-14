@@ -81,6 +81,26 @@ a nine-in-ten budget line beside the expected cost, and send a gap
 to the rule's line to the costing analyst by role. Before sending,
 run the hand-in checklist at the end of that file.
 
+## Choosing
+
+- A plan over the reserve in its worst case: return; name which assets
+  go single-attempt or are dropped.
+- A plan with a risky asset and a free fall-back: pass that asset.
+- A plan with a risky asset and no fall-back: return, one change.
+- A plan whose `why` cites no source or date: return; the route is a
+  guess [judgment].
+- A plan that asks a model for words on screen: return; lettering is set
+  by the renderer ([words](../frameworks/words-on-screen-and-captions.md)).
+
+## Traps
+
+- Adding the estimates and stopping: work the worst case too
+  (attempts times estimate).
+- Reading "attempts: 2" on every asset as safe: the host stops a piece
+  at twice its estimate.
+- Accepting an `accept` list the reviewer cannot check from the inputs.
+- Passing a likeness without consent on file.
+
 ## Decision points
 - Return, not pass, when any asset has fewer than three checkable
   rows, a `film-from-still` without its `after`, or a total over the

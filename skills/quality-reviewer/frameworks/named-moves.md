@@ -3,7 +3,9 @@
 Read when a critique must say what to change. "Make it pop" and
 "feels generic" leave the maker to guess, and a guessed change costs
 a round. A named move is one direction with a known meaning, pointed
-at one part of the piece. [S42]
+at one part of the piece. The method is the one a public design
+review tool uses: a steering move pointed at one target, with the
+review ranked before any fix (README read 2026-12-14) [S18613]. [S42]
 
 Studied pieces are named by file in
 the group indexes ([logos](../../taste/library/logos/index.md),
@@ -124,6 +126,23 @@ and comes from this client's world.
 - **Wrong when** the basics are not in place, or the surprise is
   decoration from outside the brand. Delight is the last move,
   never the first.
+
+## Choosing
+
+- Level 3 with one soft place: one move, aimed at it.
+- Level 2: no move; reroute and name the default it fell into.
+- Two weak parts: the move for the weaker, and say the other waits.
+- A fault from the mechanical pass: a refusal row, not a move.
+- A move that the brief already forbids (a bolder colour on a brand
+  that fixes its palette): do not offer it.
+
+## Traps
+
+- A move word with no target ("bolder"). Name the part.
+- Two moves that pull against each other (bolder and quieter on one
+  page): say which part each addresses.
+- Prescribing a move to repair a stop; the stop goes back first.
+- Copying a studied piece's look instead of its technique.
 
 ## The UAE and Arabic
 

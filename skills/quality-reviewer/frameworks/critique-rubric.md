@@ -4,8 +4,10 @@ Read to give the level in the design director's pass
 ([the critique](the-critique.md)). A number means little without
 words for every level and a real piece at every level. An evaluator
 model given a worded score rubric and a reference answer reached a
-correlation of 0.897 with human evaluators across 45 custom rubrics.
-[S43]
+correlation of 0.897 with human evaluators across 45 custom rubrics
+(Prometheus, GPT-4 0.882, read 2026-12-14) [S18606]; the same
+study's weaker model reached 0.392, so a rubric alone does not
+make a judge.
 
 The level answers one question: where would this sit on the shelf of
 the studied library for its kind? It is not the sum of the sheets.
@@ -164,11 +166,26 @@ record "no library level: no studied group".
 - 2: `return`, reroute: name the default it fell into.
 - 1: `return` on the stop alone.
 
+## Choosing
+
+- A pitch, flagship or award piece: level 5 or return; never pass on
+  a 4 [judgment].
+- Routine work on a fixed brief: a 4 passes with its soft place noted.
+- A model scoring the rubric: give it the level words and the two
+  neighbouring references, then check one answer by hand
+  [S18606] [S18605].
+- Film or sound with no studied group: no level; use the reference
+  sheet.
+
 ## Failure modes
 
 - Giving 3 to everything to be safe. Spread the levels; a week of
   work with no 2 and no 5 means the rubric is not being read.
 - Levelling from the checks. A clean size sheet does not make a 4.
 - Naming a reference you did not open. Open the file; cite it.
+- The earlier reading of the rubric study, [S43], is replaced by
+  [S18606].
+- Letting a model judge see its own output first: self-enhancement
+  bias [S18605].
 - Treating a studied piece as a template. The level is "as strong
   as", never "looks like".

@@ -5,7 +5,7 @@ refusal and the fix. The names matter: "blocking" goes back to the
 encoder, "banding" to the grade or the bit depth, "moire" to the scaler or
 the subject, and a refusal that names the wrong one wastes a round
 ([write a refusal](../../playbooks/write-a-refusal.md)). Verified:
-2026-12-13. Tags: [S#] source; [judgment] pack rule; [run here] executed
+2026-12-14. Tags: [S#] source; [judgment] pack rule; [run here] executed
 on this host (FFmpeg 6.1.1, Python 3 with numpy).
 
 Faults of generated pictures (morph, hands, drift) are in the
@@ -148,6 +148,18 @@ Not available here: a source called `colorbars` (use `smptebars`), and the
 `zoneplate` option `kxx` does not exist in this build; read the build's
 own `ffmpeg -h filter=zoneplate` before using an option from a page
 [run here].
+
+## Traps
+
+- Testing with a pattern the build lacks: `colorbars` does not exist,
+  `smptebars` does [S18614].
+- Judging at 100 per cent on a high-density screen: zoom to the pixel.
+- Naming the fault from a still: banding and blocking look alike in a
+  small frame; take the frame at 200 per cent.
+- A fix from the wrong owner: blocking goes to the encoder, banding to
+  the grade.
+- Reading the build's FFmpeg as current: 6.1.1 here, 9.1 latest
+  [S18614].
 
 ## Choosing
 

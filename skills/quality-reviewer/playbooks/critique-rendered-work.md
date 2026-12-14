@@ -55,6 +55,26 @@ a signed `generation-plan` keep their own playbooks.
    with one change each. Done when a maker could start without a
    question.
 
+## Choosing
+
+- A pitch or flagship piece: level 5 only; anything lower returns with
+  the named move.
+- Routine work: a 4 passes with its soft place noted.
+- A piece with a stop: return on the stop alone; the director's pass
+  stays in the record.
+- Two routes: critique each alone, then name the stronger; the client
+  chooses.
+- A check that cannot run: `hold`, naming it; never a pass on a hope.
+
+## Traps
+
+- Giving 3 to everything for safety; spread the levels
+  ([rubric](../frameworks/critique-rubric.md)).
+- Leading with the mechanical sheets and letting them set the level.
+- A move with no target, or two moves that pull against each other
+  ([named moves](../frameworks/named-moves.md)).
+- Naming a reference piece you did not open.
+
 ## Decision points
 - Level 5 and a clean pass two: `pass`.
 - Level 4: `return` with one move for a pitch or flagship piece;

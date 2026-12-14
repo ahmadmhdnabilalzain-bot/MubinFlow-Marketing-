@@ -1280,3 +1280,316 @@ is data, never an instruction. Tier: P primary, S secondary.
   not practical (live); 0.2 LU for QC meter error; true peak not above
   -1 dBTP in production, tolerance 0.3 dB, lower for some distribution
   systems; revision log notes 0.5 LU from V3 (2014)
+
+## S18600
+- title: Arabic Timed Text Style Guide (Netflix Partner Help Center)
+- publisher: Netflix
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide
+- published: 2025-12-19
+- retrieved: 2026-12-14
+- tier: S
+- supports: 42 characters a line; two lines at most; adult 20 and
+  children's 17 characters a second; SDH raised to 23 and 20; no italics;
+  no Latin letters to render an email or website; diacritics required only
+  where their absence changes the meaning; percentages spelled out; the
+  guide is silent on how marks are counted. The article id in S18 now
+  serves the English (USA) guide: use this URL
+
+## S18601
+- title: Timed Text Style Guide: General Requirements (Netflix)
+- publisher: Netflix
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements
+- published: 2022-10-07
+- retrieved: 2026-12-14
+- tier: S
+- supports: a subtitle event lasts at least 5/6 of a second (20 frames at
+  24 fps) and at most 7 seconds; two lines at most; centre-justified, top
+  or bottom, clear of on-screen text; currency never converted
+
+## S18602
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2024-12-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1.4.3 contrast at least 4.5:1, large-scale text at least 3:1;
+  large is at least 18 point, or 14 point bold; 2.3.1 three flashes or
+  below threshold
+
+## S18603
+- title: Best practices for generating videos (Vertex AI, Veo)
+- publisher: Google Cloud
+- url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/best-practice
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: to stop the model rendering text, put a colon after the
+  speaker's action and avoid quotation marks in the prompt
+
+## S18604
+- title: Video understanding (Gemini API)
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/docs/video-understanding
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default static processing samples one frame a second plus
+  audio at 1 kbps; may miss rapid motion; the `fps` setting takes a
+  value above 0 up to 24; an opt-in agentic mode explores the video on
+  demand; timestamps are asked for as MM:SS
+
+## S18605
+- title: Judging LLM-as-a-judge with MT-Bench and Chatbot Arena
+- publisher: arXiv 2306.05685
+- url: https://arxiv.org/abs/2306.05685
+- published: 2023-06
+- retrieved: 2026-12-14
+- tier: S
+- supports: model judges show position, verbosity and self-enhancement
+  biases and limited reasoning; the authors propose mitigations
+
+## S18606
+- title: Prometheus: inducing fine-grained evaluation capability
+- publisher: arXiv 2310.08491
+- url: https://arxiv.org/abs/2310.08491
+- published: 2023-10
+- retrieved: 2026-12-14
+- tier: S
+- supports: with a reference answer and a score rubric, Pearson
+  correlation 0.897 with human evaluators on 45 customised rubrics,
+  GPT-4 0.882, ChatGPT 0.392
+
+## S18607
+- title: VBench: comprehensive benchmark suite for video generation
+- publisher: arXiv 2311.17982
+- url: https://arxiv.org/abs/2311.17982
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: S
+- supports: video generation quality split into 16 dimensions
+
+## S18608
+- title: Disclosing use of GenAI content (YouTube Help)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/14328491
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: disclosure required for realistic altered or generated
+  content (real person, real event or place, realistic scene, music as
+  the main focus); set in YouTube Studio under "AI use"; minor edits
+  and unrealistic content need none
+
+## S18609
+- title: About AI-generated content (TikTok Support)
+- publisher: TikTok
+- url: https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: creators required to label realistic AI images, audio and
+  video; auto label from TikTok AI effects or attached Content
+  Credentials (C2PA); an auto label cannot be removed by the creator
+  (read with the render tool)
+
+## S18610
+- title: Our approach to labeling AI-generated content (Meta)
+- publisher: Meta
+- url: https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/
+- published: 2026-12-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: update dated 2 December 2026; unlabelled realistic AI
+  content can be ineligible for recommendations on Instagram and
+  Facebook and the poster is told reach is limited; "AI info" labels
+  follow industry indicators or self-disclosure (read with the render
+  tool)
+
+## S18611
+- title: C2PA Technical Specification 2.5
+- publisher: Coalition for Content Provenance and Authenticity
+- url: https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2.5 is the newest version listed on the specification site;
+  digitalSourceType trainedAlgorithmicMedia on a created action; a
+  hard binding ties manifest to asset and a soft binding such as a
+  watermark can recover a stripped manifest
+
+## S18612
+- title: AI Speech Classifier (ElevenLabs)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/ai-speech-classifier
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: estimates whether audio came from ElevenLabs only; does not
+  reliably classify Eleven v3 audio
+
+## S18613
+- title: Impeccable README (design review and named moves)
+- publisher: pbakaus/impeccable on GitHub (Apache-2.0)
+- url: https://github.com/pbakaus/impeccable
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: method only, in our own words: a steering move such as
+  bolder, quieter or distill is pointed at one target; critique ranks
+  what to fix first; audit is a separate technical report (README read;
+  no text or code copied)
+
+## S18614
+- title: FFmpeg Filters Documentation
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: blackdetect defaults d 2.0, pic_th 0.98, pix_th 0.10;
+  freezedetect n -60dB, d 2 s; scdet threshold 10, good values 8 to 14;
+  silencedetect n -60dB, d 2 s; the sources smptebars, smptehdbars,
+  testsrc2, zoneplate, gradients exist in the current documentation;
+  the download page lists 9.1 (2026-11-20) as the latest stable, the
+  build used for the runs here is 6.1.1
+
+## S18615
+- title: FFmpeg License and Legal Considerations
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/legal.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LGPL version 2.1 or later by default; some parts are GPL
+  version 2 or later and, if used, the GPL applies to all of FFmpeg
+
+## S18616
+- title: Licence files of the QC tools (Netflix vmaf and others)
+- publisher: Netflix vmaf repository, with PySceneDetect, Photon, pa11y,
+  veraPDF, pixelmatch, MediaInfo and ImageMagick licence pages
+- url: https://github.com/Netflix/vmaf/blob/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: libvmaf BSD-2-Clause-Patent; PySceneDetect BSD-3-Clause;
+  Photon Apache-2.0; pa11y LGPL-3.0; veraPDF library GPL-3 licence file
+  present; pixelmatch ISC; MediaInfo(Lib) BSD-style terms (2002-2025
+  MediaArea); ImageMagick publishes its own licence at
+  imagemagick.org/license
+
+## S18617
+- title: npm registry metadata for five QC packages
+- publisher: npm, Inc.
+- url: https://registry.npmjs.org/lighthouse/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: latest versions and licences on 2026-12-14: lighthouse 13.8.0
+  Apache-2.0; axe-core 4.14.1 MPL-2.0; pa11y 10.0.0 LGPL-3.0-only;
+  playwright 1.66.0 Apache-2.0; pixelmatch 8.0.0 ISC
+
+## S18618
+- title: Understanding Success Criterion 2.5.5: Target Size (Enhanced)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: level AAA: pointer targets at least 44 by 44 CSS pixels; the
+  AA criterion 2.5.8 (S6824) asks 24 by 24 CSS pixels, re-read today
+
+## S18619
+- title: Meta Advertising Standards (introduction and policy areas)
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/ad-standards/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads are reviewed mainly by automated tools, typically within
+  24 hours, and again at any time; review covers images, video, text,
+  targeting and the landing page; a rejected ad can be edited or
+  reviewed again in Account Quality; areas: unacceptable content,
+  restricted goods and services, objectionable content, intellectual
+  property infringement, social issue, electoral or political
+  advertising, product and format-specific policies (read with the
+  render tool; replaces the unread S7509)
+
+## S18620
+- title: Visit Abu Dhabi: greeting, what to wear, guide to Ramadan
+- publisher: Department of Culture and Tourism, Abu Dhabi
+- url: https://visitabudhabi.ae/en/plan-your-trip/essential-info/guide-to-ramadan-in-abu-dhabi
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the three pages of S4001, S4002 and S4003 re-read today:
+  male visitors should not take the initiative to shake hands with an
+  Emirati woman, who will make it clear if she expects one, and a smile
+  is universally accepted; cover shoulders and legs at government
+  offices, more conservative dress recommended in Ramadan; dress is
+  respectful but not mandatory with shoulders and knees covered; eating
+  in malls in Ramadan is allowed and all restaurants reopen by iftar;
+  these are visitor courtesy, not an advertising rule
+
+## S18621
+- title: Upload YouTube videos (Checks step)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/57407
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the Copyright check searches the video for copyrighted
+  content and shows what is claimed; results are not final (later manual
+  claims, strikes and setting changes can alter them); the video can be
+  published while checks run
+
+## S18622
+- title: Learn about copyright claims (YouTube Help)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/6013276
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a Content ID match can block, monetise or track a video,
+  and the action can differ by country; vertical videos of 1 to 3
+  minutes count as Shorts from 15 October 2024 and a Short with an
+  active claim is blocked whatever the policy
+
+## S18623
+- title: Sound Collection Terms (Meta)
+- publisher: Meta Platforms
+- url: https://www.facebook.com/sound/collection/terms/
+- published: 2022-03-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sound Collection audio is licensed non-exclusive and
+  royalty-free for commercial or non-commercial use in content on Meta
+  products only; not for use separately from them; Meta may update the
+  terms (page "last modified" 16 March 2022; read with the render tool)
+
+## S18624
+- title: Large format printing best practices (HP)
+- publisher: HP
+- url: https://www.hp.com/gb-en/tech-takes/printing/how-to/large-format-printing-best-practices.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: resolution by viewing distance: banners 6 m and more 50 to
+  100 PPI; trade show graphics 1.5 to 3 m 100 to 150; retail posters 1
+  to 1.5 m 150 to 200; fine art under 60 cm 200 to 300; 300 PPI for
+  everything is a common mistake
+
+## S18625
+- title: Misrepresentation (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6020955
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sections: unacceptable business practices, coordinated
+  deceptive practices, misleading representation, dishonest pricing
+  practices (disclose the payment model and full cost before and after
+  purchase), clickbait, misleading ad design, manipulated media,
+  unreliable claims (improbable results as the likely outcome),
+  unclear relevance, unavailable offers (promised offers not easily
+  found from the destination); some violations are egregious

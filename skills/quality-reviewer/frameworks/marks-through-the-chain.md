@@ -14,15 +14,16 @@ trip. Not for deciding whether a label is due: that rule lives in
   caption. We make it, we place it, we can test it.
 - **Content credentials**: a signed record inside the file, the C2PA
   standard. A model-made file carries the source type
-  `trainedAlgorithmicMedia` [S14]. It lives in the file, not the
-  pixels.
+  `trainedAlgorithmicMedia` (C2PA 2.5, the newest version the
+  specification site lists, read 2026-12-14) [S18611]. It lives in
+  the file, not the pixels.
 - **Invisible watermark**: a signal in the pixels or the audio, put
   there by the generator. Which generators add one is in the
   [video-production](../../video-production/SKILL.md) pack; ask the
   host before you assume it.
 - **Platform detection**: the platform reads industry-shared signals
-  or a self-disclosure and applies its own label [S20]. It says it
-  cannot label every item [S20].
+  or a self-disclosure and applies its own label [S18610]. It says it
+  cannot label every item [S18610].
 
 ## 2. What loses each mark
 
@@ -32,15 +33,17 @@ trip. Not for deciding whether a label is due: that rule lives in
 - Credentials: any tool that rewrites the file and does not write the
   credentials again; a re-encode on upload; a screenshot. The C2PA
   specification says a manifest can be stripped from an asset, and that
-  a soft binding such as a watermark can lead back to it. [S25] TikTok
-  and YouTube say they read Content Credentials on upload and label
-  from them [S23][S24]; whether another platform keeps them was not
+  a soft binding such as a watermark can lead back to it [S18611].
+  TikTok says it auto-labels uploads that carry Content Credentials
+  and the creator cannot remove that label [S18609]; YouTube may
+  label content that contains C2PA metadata, and that label cannot
+  be adjusted [S18608]; whether another platform keeps them was not
   read, so test it in the chain. [judgment]
 - Watermark: heavy re-grading, re-generation, some re-encodes. Treat
   it as fragile until tested. [judgment]
-- Detection: false negatives and false positives both exist [S20].
+- Detection: false negatives and false positives both exist [S18610].
   ElevenLabs says its own classifier does not reliably classify Eleven
-  v3 audio and cannot detect other providers' audio [S26].
+  v3 audio and covers only its own audio [S18612].
 
 ## 3. Three rules that follow
 
@@ -55,7 +58,31 @@ trip. Not for deciding whether a label is due: that rule lives in
    label and the native disclosure must say the same thing. On Meta,
    unlabelled realistic AI content that Meta detects can lose
    recommendations from 2 December 2026, and the account can be
-   notified that reach is limited [S20].
+   notified that reach is limited (Meta update of 2 December 2026,
+   read 2026-12-14) [S18610].
+
+## Choosing
+
+- Photoreal person or event, YouTube or TikTok: set the platform's own
+  disclosure and keep the credentials; the auto label cannot be
+  taken back [S18608][S18609].
+- Meta feed: a visible label plus the platform's self-disclosure, so
+  the post is not demoted as undisclosed [S18610].
+- Audio only: the classifier is no evidence for a voice from another
+  provider or for v3 [S18612]; the ledger is the record.
+- A chain with a re-encode hop: test credentials after each hop
+  before promising anyone they survive.
+
+## Traps
+
+- Reading "no label shown" as "no mark present": platforms read marks
+  the viewer never sees.
+- Treating a label that was applied automatically as the creator's
+  choice; it cannot be edited out, so check before posting [S18609].
+- The earlier readings of the same pages (2026-12-10) are [S23],
+  [S24], [S25] and [S26]; the 2026-12-14 readings above replace them.
+- Relying on an unread version number: the specification moves; check
+  the newest version before writing a rule [S18611].
 
 ## 4. The mark ledger
 

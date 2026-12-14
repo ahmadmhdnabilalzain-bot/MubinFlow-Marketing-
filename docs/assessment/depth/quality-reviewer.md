@@ -221,3 +221,34 @@ screen-and-captions}.md; library/measured-qc/{artefact-guide,design-
 print-qa,measured-qc,qc-tools-register}.md; library/review-method/*;
 playbooks/{critique-rendered-work,review-design-deliverable,review-
 generation-plan,accept-voice-effects-music}.md; uae.md.
+
+## Deepened in D67 (before>after path - what is missing)
+Sources S18600 to S18625, read 2026-12-14; evals d67-questions.md.
+- 1>3 frameworks/words-on-screen-and-captions.md - ITU BT.1702 404
+- 1>3 frameworks/critique-rubric.md - levels are ours [judgment]
+- 0>3 frameworks/reading-the-viewer.md - BS.1770 page unread
+- 0>3 frameworks/fault-catalogue.md - ITU BT.1702 404
+- 0>3 frameworks/marks-through-the-chain.md - Meta passage is a news post
+- 0>2 frameworks/named-moves.md - tool README is method only
+- 1>2 library/measured-qc/qc-tools-register.md - poppler licence recalled
+- 1>3 library/measured-qc/measured-qc.md - none
+- 1>3 library/measured-qc/artefact-guide.md - none
+- 1>2 library/measured-qc/design-print-qa.md - Fogra 404, 300% ink recalled
+- 1>3 library/review-method/platform-policy-rows.md - area pages unopened
+- 1>2 library/review-method/provenance-check.md - SynthID facts unread
+- 0>2 library/review-method/claim-substantiation.md - law not re-read
+- 0>2 uae.md - dress tells unverified against a page
+- 0>3 playbooks/accept-voice-effects-music.md - Meta pre-publish test none
+- 0>3 playbooks/review-design-deliverable.md - none
+- 0>2 playbooks/critique-rendered-work.md - process file
+- 0>2 playbooks/review-generation-plan.md - process file
+
+Still below 3 after D67: frameworks/named-moves.md; library/measured-qc/
+{qc-tools-register,design-print-qa}.md; library/review-method/{approach-
+fit,arabic-proof-rows,back-translation-panel,brief-traceability,claims-
+and-provenance-run,defect-root-cause,gulf-register-rubric,provenance-
+check,regression-review,review-method-run,test-case-design,claim-
+substantiation}.md (not re-read this pass except the four named); uae.md;
+playbooks/{critique-rendered-work,review-generation-plan}.md. Not read:
+ISPOR and WHO translation pages (404 or bot check), ITU BT.1702 and
+BS.1770 pages, Fogra39 (404).

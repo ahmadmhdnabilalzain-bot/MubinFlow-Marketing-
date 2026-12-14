@@ -56,7 +56,9 @@ pictures the signed `generation-plan` with its attempt reviews.
 
 Pixels per inch at final size is pixels along an edge divided by
 inches along the same edge, and the need falls as the viewing distance
-grows (posters and banners viewed from 1.5 to 3 m: 100 to 150 ppi) [S61].
+grows: outdoor banners from 6 m 50 to 100 ppi; trade-show graphics at
+1.5 to 3 m 100 to 150; retail posters at 1 to 1.5 m 150 to 200; close
+work under 60 cm 200 to 300 (read 2026-12-14) [S18624][S61].
 The printer's stated minimum governs; the table is for when none is
 given. Check:
 
@@ -104,6 +106,22 @@ differ, but so do four conditions: no comparison is made. Ask both
 for one reading at D50, gloss included, 2 mm, white backing, same
 patch; the signed pack is the reference; judge on one formula. The
 return names the graphic designer and the printers by role.
+
+## Choosing
+
+- A large banner seen from afar: 100 ppi can pass; do not demand 300.
+- A retail poster read at arm's length: 150 to 200 ppi at final size.
+- A printer who states a minimum: the printer's figure governs; the
+  table is for when none is given.
+- A screen deliverable: pixels per the platform's spec, not ppi.
+
+## Traps
+
+- Judging ppi from the file's own metadata, not the placed size.
+- Demanding 300 ppi everywhere: it slows the printer's RIP with no
+  visible gain at distance [S18624].
+- Leaving bleed out of the size before the division.
+- Passing contrast read by eye: compute it [S18602].
 
 ## Decision points
 - A layout that meets every measure and has no focus: return with
