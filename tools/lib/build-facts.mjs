@@ -114,3 +114,14 @@ export function directorLines(id, org) {
       + ' account manager escalates to `person`.', ''), '',
     ...ROUTES.flatMap((what) => bullet(`${what}: you decide it.`)), ''];
 }
+
+const UP = 'Escalate it to your own manager first (protocol section 9), who'
+  + ' passes it on; only the account manager escalates to `person`, and a'
+  + ' role whose manager is the managing director goes there directly.';
+const TOP = 'You have no manager: you decide it and record the reason; for'
+  + ' a `person` item, the account manager asks the client.';
+
+// The route line under "Never, for your role".
+export function neverRoute(id, org) {
+  return wrap(bossOf(org, id) === null ? TOP : UP, '');
+}

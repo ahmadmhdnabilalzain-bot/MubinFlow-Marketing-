@@ -3,7 +3,7 @@ import { wrap } from './build-wrap.mjs';
 import { routeLines, noteLines } from './build-notes.mjs';
 import {
   standingFact, spendFact, reviewLines, otherClassLines, callFormLines,
-  directorLines,
+  directorLines, neverRoute,
 } from './build-facts.mjs';
 
 export { wrap };
@@ -184,7 +184,7 @@ const OWN_ROUTE = {
     + ' reason `conflict`; they name another signer.',
 };
 
-function neverSection(id, never) {
+function neverSection(id, never, org) {
   const mine = never.filter((n) => n.from.includes(`skills/${id}/SKILL.md`));
   const asks = mine.filter((n) => n.person !== NO_ONE);
   const routed = mine.filter((n) => OWN_ROUTE[n.id]);
@@ -194,7 +194,7 @@ function neverSection(id, never) {
     : n.person ? ` (person: ${n.person})` : '');
   const lines = ['### Never, for your role', '',
     'You prepare these and stop; the person named decides, at every level.',
-    ''];
+    ...neverRoute(id, org), ''];
   if (mine.length === 0) lines.push('Your pack names none beyond the above.');
   for (const n of asks) {
     lines.push(...bullet(`${code(n.id)}: ${n.what}${who(n)}`));
@@ -375,5 +375,5 @@ export function roleLines(id, data) {
     ...otherClassLines(id, classes, arts, org), '',
     ...callFormLines(), '',
     ...directorLines(id, org),
-    ...neverSection(id, never), ...noteLines(id, data.notes)];
+    ...neverSection(id, never, org), ...noteLines(id, data.notes)];
 }

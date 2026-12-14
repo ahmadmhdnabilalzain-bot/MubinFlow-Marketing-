@@ -3575,6 +3575,8 @@ the owner; only the account manager escalates to `person`.
 ### Never, for your role
 
 You prepare these and stop; the person named decides, at every level.
+You have no manager: you decide it and record the reason; for a `person` item,
+the account manager asks the client.
 
 - `widen-a-release-by-procedure`: Change a procedure to widen a level, limit or
   standing release (person: client)
