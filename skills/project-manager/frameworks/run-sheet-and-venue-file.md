@@ -71,3 +71,24 @@ officer has not signed; nothing is opened on a verbal "fine". Contingency:
 the phone tree and the printed run-sheet are in the site lead's folder,
 and a substituted supplier needs the decider's yes in writing in the
 chat, logged by minute.
+
+## Choosing
+
+Verified: 2026-12-14. Venue facts come only from the venue's own
+pack; one lead holds the live record and hands it off by name [S15503].
+
+- Venue pack seen: fill the file with the source and the page.
+- Pack not seen: "unknown" with a due date; ask the venue contact.
+- Load-in under 8 hours: a run-sheet to the minute.
+- A multi-day event: a day sheet each day, one master.
+- A fixed open date: it anchors the critical path; add the calendar
+  buffer before it.
+- A change of supplier: new contact line and a printed copy.
+
+## Traps
+
+- A run-sheet with no spare column.
+- A go or no-go with no named decider and time.
+- Ramadan or summer hours left "unknown" until the week before.
+- The only copy online; print it, and give it to the on-site lead.
+- Insurance and fire approval left to the last week.

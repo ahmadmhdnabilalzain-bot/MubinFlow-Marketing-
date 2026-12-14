@@ -80,3 +80,24 @@ request; no figure lacks its source; page readable in two minutes.
 ## Effort
 
 Set-up 1 hour; daily refresh is automatic; weekly check 10 minutes.
+
+## Choosing
+
+Verified: 2026-12-14. Buffer consumption is the health signal, not
+task percentages [S15509]; a one-page, two-minute read is a house
+rule [judgment].
+
+- Fewer than 10 tasks: the status line and the next three milestones.
+- A plan with a buffer: show consumed against path done.
+- Client-facing view wanted: the Account Manager builds it from this;
+  never share the internal page.
+- Source disagrees with the tracker: the tracker wins; fix the source.
+- A red item more than a week old: put it at the top, with its age.
+
+## Traps
+
+- Hand-typed numbers; they drift from the tracker in a week.
+- A green overall colour with a red critical-path task.
+- Averages for on-time rate with a sample of three; show the count.
+- No stamp; nobody knows how old it is.
+- Hiding load above 90% as "temporary".

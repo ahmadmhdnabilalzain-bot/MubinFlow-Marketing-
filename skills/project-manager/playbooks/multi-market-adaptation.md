@@ -127,3 +127,30 @@ locked by 22 January. Rows: English and Arabic. Calendar: UAE Eid
 blocks (estimates). Review: English read by a person; the Arabic passes
 the gulf-reader's attested-usage check
 (`../../gulf-reader/frameworks/attested-usage.md`).
+
+## Choosing
+
+Verified: 2026-12-14. One locked master and derived versions is a
+house method [judgment]; Arabic and English are the two languages in
+scope. Any other country is out of scope (LEDGER 4fq).
+
+- Legal lines, specifications, prices: translate; the Arabic editor
+  reads.
+- Product pages, emails: adapt; layout and units change, claims do
+  not.
+- Headlines, slogans, scripts: transcreate; it is a copywriting task
+  with its own duration and a back-check against the master.
+- Master changed after versions started: restart every row; say so
+  to the client with the new dates.
+- The client asks for a plan outside the UAE: one line, pass to the
+  Account Manager, plan nothing.
+- Tight date: start the Arabic version first; its review chain is the
+  longest.
+
+## Traps
+
+- Starting versions before the claims are locked.
+- Counting transcreation as translation time.
+- Two glossaries; the versions drift in a month.
+- Arabic reviewed by a speaker the client's audience would not accept.
+- A date table with holidays shown as fixed; mark estimates.

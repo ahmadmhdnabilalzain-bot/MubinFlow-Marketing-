@@ -1,5 +1,9 @@
 # Build the project plan
 
+Verified: 2026-12-14. Updates are prepared and timed before the event
+[S15510]; the review after it is blameless, with tracked actions
+[S15511]. Dates and limits are house rules [judgment].
+
 ## Trigger
 
 The strategy is signed off, approved by the managing director when it

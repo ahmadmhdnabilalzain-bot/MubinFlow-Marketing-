@@ -1,5 +1,9 @@
 # Monitor, alert and unblock
 
+Verified: 2026-12-14. Updates are prepared and timed before the event
+[S15510]; the review after it is blameless, with tracked actions
+[S15511]. Dates and limits are house rules [judgment].
+
 ## Trigger
 
 A threshold in [status and alerts](../frameworks/status-and-alerts.md)
