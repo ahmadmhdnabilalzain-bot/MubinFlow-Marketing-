@@ -29,8 +29,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,rules
 - 1 frameworks/data-cleaning-decisions.md
   lacks Choosing,dated src,rules
-- 1 frameworks/data-quality-checks.md
-  lacks Choosing,dated src,rules
+- 2 frameworks/data-quality-checks.md
+  left: tolerance table lives in measurement pack
 - 0 frameworks/incident-note-format.md
   lacks Choosing,traps,dated src,rules,depth
 - 2 frameworks/insight-writing.md
@@ -41,12 +41,12 @@ deepened. Examples, checklists and templates are not scored.
   left: vendor data-handling terms unread
 - 2 frameworks/media-mix-incrementality.md
   lacks Choosing,traps
-- 1 frameworks/mix-model-spec.md
-  lacks Choosing,traps,rules
+- 2 frameworks/mix-model-spec.md
+  left: Robyn docs not read; GeoX unread
 - 2 frameworks/opportunity-sizing.md
   left: keyword planner page unread
-- 1 frameworks/personal-data-reports.md
-  lacks Choosing,traps,rules
+- 2 frameworks/personal-data-reports.md
+  left: ADGM and DIFC regimes not re-read
 - 2 frameworks/platform-vs-analytics.md
   lacks Choosing,traps
 - 0 frameworks/report-completeness.md
@@ -205,3 +205,9 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: Looker schedule limits not re-read
 - playbooks/monthly-learning-log.md: 0 to 2
   left: no knowledge-base tool page read
+- frameworks/mix-model-spec.md: 1 to 2
+  left: Robyn docs not read; GeoX unread
+- frameworks/personal-data-reports.md: 1 to 2
+  left: ADGM and DIFC regimes not re-read
+- frameworks/data-quality-checks.md: 1 to 2
+  left: tolerance table lives in measurement pack

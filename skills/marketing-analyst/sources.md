@@ -1693,3 +1693,42 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - supports: a theme emerges when related findings recur across sources; coding
   observations; risks of superficial analysis and ignoring conflicting data;
   set goals for the analysis
+## S14124
+- title: Configure the model (Meridian)
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian/docs/user-guide/configure-model
+- published: 2026-10-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: ModelSpec defaults: max_lag 8, geometric adstock, log_normal media
+  effects, ROI prior LogNormal(0.2, 0.9), roi calibration, holdout ratio,
+  knots, AKS
+## S14125
+- title: Set the max_lag parameter (Meridian)
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian/docs/advanced-modeling/set-max-lag-parameter
+- published: 2026-10-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: geometric 2 to 10 periods, binomial 4 to 20, mixed 4 to 20,
+  smaller max_lag improves convergence and lowers variance
+## S14126
+- title: Best practices to avoid sending PII (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/6366371
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: URL path and parameters free of PII, data redaction removes emails
+  best effort and chosen query parameters on web streams, user-entered search
+  and form text, data import
+## S14127
+- title: Minimize duplicate key events with transaction IDs (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12313109?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: transaction ID deduplicates purchases, must be unique per order,
+  empty string deduplicates all, static value undercounts, no personal data in
+  the ID

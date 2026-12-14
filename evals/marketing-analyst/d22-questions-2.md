@@ -218,3 +218,79 @@ Expected: adopt if the test is clean and the effect large; otherwise
   repeat; costly changes always repeat.
 
 File: playbooks/monthly-learning-log.md Choosing
+
+### Q55
+What is the Meridian default max_lag and the advised range for
+geometric decay?
+
+Expected: default 8; geometric 2 to 10 periods, binomial 4 to 20
+  [S14124][S14125].
+
+File: frameworks/mix-model-spec.md Meridian settings
+
+### Q56 (expert)
+Why not report "8 weeks of carry-over" as a fact about a channel?
+
+Expected: it is the default truncation; large lags are poorly
+  estimated and raise variance; compare 4 and 8 and report both.
+
+File: frameworks/mix-model-spec.md Decision rules 2
+
+### Q57 (selection)
+Two years of weekly national data, two channels: model or test?
+
+Expected: a test ladder (geo holdout); a model needs geo detail or
+  longer, richer data and test priors.
+
+File: frameworks/mix-model-spec.md Choosing
+
+### Q58
+What does GA4 data redaction do and not do?
+
+Expected: removes email addresses on a best-effort basis and listed
+  query parameters on web streams; it is a net, so fix the URLs
+  [S14126].
+
+File: frameworks/personal-data-reports.md Re-read
+
+### Q59 (expert)
+A breakdown by area, age band and job type has a cell of 3. Action?
+
+Expected: merge under 10 into "other" or drop a dimension; also check
+  the table behind the chart.
+
+File: frameworks/personal-data-reports.md Methods 1
+
+### Q60 (selection)
+Hashed key or screen share of names to join two systems?
+
+Expected: hashed or internal key joined in the warehouse; report holds
+  counts only; never names in a shared sheet.
+
+File: frameworks/personal-data-reports.md Choosing
+
+### Q61
+What happens in GA4 when purchases are sent with an empty transaction
+ID?
+
+Expected: all purchase events with the empty ID are deduplicated into
+  one, so counts and revenue are too low [S14127].
+
+File: frameworks/data-quality-checks.md Test 8
+
+### Q62 (expert)
+Distinct transaction IDs 3,980 against 4,310 store orders. Reading?
+
+Expected: over-removal or missing events (empty or static IDs, consent
+  loss); check empty-ID rows and the consent signature before blaming
+  tags.
+
+File: frameworks/data-quality-checks.md Test 8
+
+### Q63 (selection)
+Reconciliation within tolerance but daily pattern off: pass?
+
+Expected: not a clean pass; offsetting errors; check the daily pattern
+  before release.
+
+File: frameworks/data-quality-checks.md Traps
