@@ -52,6 +52,38 @@ choice from "Choosing".
 Trap: counting mentions as a score. Count the useful ones: a link, a
 corrected fact or a visit.
 
+
+## Rules read from Google, 2026-12-14
+
+- Buying or exchanging links or goods for links is link spam; sponsored
+  placements need `rel="sponsored"` or `nofollow`; forum signatures with
+  optimised links are listed [S14057][S14058].
+- Search Console shows the brand-query clicks and impressions you can
+  track through a stored brand regex [S14001].
+- AI answers cite readable public pages, so a correct mention on a
+  crawlable page can be used [S14056].
+
+## Advanced methods
+
+1. Mention log columns: source, language, date, sentiment, linked or not,
+   fact accuracy, action, result.
+2. Reclaim priority: pages where the facts are right and the audience
+   fits come first; wrong facts come before link requests.
+3. Alert setup: a saved search for the brand in both scripts and
+   misspellings, checked weekly.
+4. Link request wording: one line from a named staff member, with the
+   page and the reader benefit; no gift or payment.
+5. Brand-demand trend: monthly brand impressions and clicks with the
+   campaign calendar beside them.
+6. Ratio: share of mentions that carry a link; a rising share without
+   outreach is a good sign, a rising share after outreach is the
+   outreach result.
+
+## More traps
+
+- Asking for a link on a thread where the mention is critical.
+- Counting scraper-site mentions.
+
 ## Choosing
 
 - Mention monitoring by hand: fits a local brand; does not fit a large

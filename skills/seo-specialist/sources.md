@@ -2618,3 +2618,34 @@
 - supports: product snippets versus merchant listings; add as many
   properties as available; policies nested under the organisation;
   variants; display at each experience's discretion
+
+## S14072
+- title: Do you need an SEO professional?
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/do-i-need-seo
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no one can guarantee number one; read access first for an
+  audit; Google does not endorse third-party tools; you are responsible
+  for what a hired SEO does
+
+## S14073
+- title: Apple Business Connect User Guide
+- publisher: Apple Support
+- url: https://support.apple.com/guide/apple-business-connect/welcome/web
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apple Business Connect is now Apple Business, combining
+  Business Manager, Business Essentials and Business Connect
+
+## S14074
+- title: Search Analytics: query
+- publisher: Google Search Console API
+- url: https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: includingRegex and excludingRegex in RE2 syntax; rowLimit 1
+  to 25,000, default 1,000; startRow zero-based; final data by default

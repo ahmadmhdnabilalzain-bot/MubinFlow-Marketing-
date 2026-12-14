@@ -64,6 +64,41 @@ Trap: building 20 area pages for a business that has one office and
 calling it coverage; the profile guideline limits the real service
 area, so the page set should not claim more.
 
+
+## Rules read from Google, 2026-12-14
+
+- Profile rules: one profile per business location; a service-area
+  business hides its address and sets a service area; separate profiles
+  only for separate staffed locations; the service area should not
+  extend beyond about two hours' drive; virtual offices are not
+  eligible [S14041].
+- Doorway abuse includes pages for cities or regions that funnel users
+  to one page, and substantially similar pages closer to search results
+  than a browseable hierarchy [S14057].
+- Content must be helpful and based on first-hand evidence; writing for
+  traffic without expertise is a warning sign [S14022].
+
+## Advanced methods
+
+1. Fact table per area: response time, fee, staff covering, jobs done in
+   the last 90 days, access notes; a row with fewer than three real
+   facts becomes a line in a list.
+2. Uniqueness check: remove the place name and compare two pages; if
+   they match, merge.
+3. Service-area map: draw the real area on a map and give the same list
+   to the profile, the main page and the area pages.
+4. Branch page checklist: address, staffed hours, phone, team, parking,
+   reviews, profile link.
+5. Cannibalisation check: no two area pages rank for the same query.
+6. Review by pages: after 90 days, pages with under 10 clicks are
+   merged with a redirect.
+
+## More traps
+
+- A footer grid of area links.
+- Claiming areas beyond the profile's service area.
+- Building a page for an area with demand but no coverage.
+
 ## Choosing
 
 - One service page with an area list: fits areas within one travel-time

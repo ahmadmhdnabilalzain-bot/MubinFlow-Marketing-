@@ -73,6 +73,34 @@ The sheet wins; the listing is fixed.
 Starting point: re-audit every 6 months and at any move, rebrand or
 number change.
 
+
+## Platform facts read 2026-12-14
+
+- Google Business Profile: verify, keep details complete and accurate;
+  real-world name; one profile per location; virtual offices ineligible
+  [S14012][S14041].
+- Apple: Business Connect is now part of Apple Business; confirm UAE
+  availability on the day before promising a listing [S14073].
+- Maps policy: no incentives or gating for reviews [S14042].
+
+## Advanced methods
+
+1. Match-rate metric: listings matching the source sheet divided by
+   listings found; target above 90 per cent on the top 10 sources.
+2. Arabic form check: each listing has the same Arabic and Latin names
+   as the sheet.
+3. Phone search sweep: search the phone in three formats (+971, 04,
+   05) to find variants.
+4. Evidence per fix: screenshot before and after with date.
+5. Track which listings send visits (analytics referrals) and keep
+   only those and the map sources.
+6. Decay check: re-search every 6 months for new duplicates.
+
+## More traps
+
+- Using a call-tracking number as the main phone on listings.
+- Paying for a package without a list of sites.
+
 ## Choosing
 
 - Manual audit and fix: fits one to five locations; does not fit 40

@@ -59,6 +59,42 @@ hire, still with a 90-day review.
 
 Trap: choosing by price or by a smooth pitch; ask for the evidence line.
 
+
+## Google's own guidance on hiring, read 2026-12-14
+
+- No one can guarantee a number one ranking; beware claims of a
+  special relationship with Google or a "priority submit" [S14072].
+- For an audit grant read access to Search Console only at first; an
+  audit should give realistic estimates and the work involved
+  [S14072].
+- Google does not evaluate or endorse third-party SEO tools and they
+  have no access to its internal ranking data; be wary of "approved by
+  Google" claims [S14072].
+- You are responsible for what a hired SEO does on your site;
+  deceptive content could remove the site from the index [S14072].
+- Owners can add delegated owners without a token; the vendor can be
+  given Full user rather than Owner [S14040].
+
+## Advanced methods
+
+1. Reference call script: three questions to a past client (what changed,
+   what was reported, what happened when results dipped).
+2. Sample audit test: give every candidate the same 20-page sample and
+   score the findings against ground truth you already know.
+3. Contract clauses: client-owned accounts, 30-day notice, work product
+   handed over at exit, no link purchases, a named lead.
+4. Report test: ask for a redacted report; check it for clicks and
+   leads, not rank only.
+5. Access ladder: read-only first, Full user after the trial, never
+   Owner.
+6. Red-flag log across vendors so the pattern is learned.
+
+## More traps
+
+- Hiring on a case study with no source numbers.
+- Giving write access before a trial result.
+- Treating a tool badge as Google approval [S14072].
+
 ## Choosing
 
 - Scorecard with a trial: fits a new vendor; does not fit a quick

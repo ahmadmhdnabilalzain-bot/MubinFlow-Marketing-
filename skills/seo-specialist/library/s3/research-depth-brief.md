@@ -84,6 +84,31 @@ leading indicators that would show the plan is wrong.
 Two to three days for a client with data; a day more when the sources
 must be pulled.
 
+
+## Settings read 2026-12-14
+
+- Sources and their limits for the brief: Search Console (16 months,
+  50,000 rows a day by API, anonymised queries hidden) [S14001][S14002];
+  Keyword Planner (12-month averages, no data for tiny or sensitive
+  terms) [S14008][S14007]; Trends (sample, 0 to 100, noise at low
+  volume) [S14003]; Crawl Stats (large sites) [S14017].
+- Google's AI features have a separate Search Console report; use it,
+  not classic Performance, to state AI exposure [S14061].
+
+## Advanced methods
+
+1. Question tree: write the decision the research serves, then the
+   three facts that would change it, then the source for each.
+2. Source ladder: client data, Google first-party data, vendor data,
+   estimates; each claim states its rung.
+3. Disconfirmation step: for each finding write what would show it
+   wrong and check once.
+4. Range and sample size on every figure; no figure without both.
+5. Reproducibility: store queries, filters, dates and file names in a
+   run log.
+6. Decision note: the brief ends with the recommendation, what was not
+   measured and the next check date.
+
 ## Choosing
 
 - A client with 24 months of data and a season to hit: run the whole

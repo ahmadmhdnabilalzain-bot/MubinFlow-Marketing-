@@ -78,6 +78,34 @@ help; they were not run. ELK was not run.
   whether a crawl produced an index entry. Pair with Search Console
   ([indexing triage](../../frameworks/indexing-triage.md)).
 
+
+## Settings read 2026-12-14
+
+- Verify crawlers by reverse DNS (`crawl-...googlebot.com` or
+  `geo-crawl-...geo.googlebot.com`) then forward DNS, or by the
+  published range files [S14047].
+- Crawl Stats lists requested URLs, counts each redirect hop and is
+  aimed at sites of a thousand or more pages [S14017].
+- Google's crawl budget guide is for about a million pages weekly, ten
+  thousand daily, or many Discovered-not-indexed URLs; capacity falls
+  on 5xx and 429 [S14019].
+- AI bot IP lists are published as JSON by OpenAI and Perplexity
+  [S14050][S14052].
+
+## Advanced methods
+
+1. Template regex table with hits, unique URLs, status mix and bytes per
+   week.
+2. Bot class column from verified user agent and IP: search, user,
+   training, ads, unknown.
+3. Join to Search Console by URL to find pages crawled often and never
+   shown, and pages shown and never crawled recently.
+4. Sample storage rule: keep bot lines only, strip personal data, keep 90
+   days.
+5. Alert query: 5xx for bots above 2 per cent in an hour.
+6. Tool test: run the same 100,000-line file through two tools and compare
+   the counts; differences name the parsing rules.
+
 ## Choosing
 
 - A quick look at one site's 30-day file, no stack: GoAccess with
