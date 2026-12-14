@@ -137,3 +137,28 @@ date read before acting.
 - A rule row more than 7 days old at release.
 - Calling a noise or colour pass `edited` and over-labelling, or
   calling a face swap `minor` and under-labelling.
+
+## Platform rule pages read on 2026-12-14
+
+Read at step 4; the next re-read is due within 7 days of any release.
+
+- **YouTube** (`AI use` field, YouTube Studio, Attributes): required
+  when the piece shows a real person saying or doing what they did
+  not, alters a real event or place, shows a realistic scene that did
+  not occur, or has music as the main focus. Non-realistic or minor
+  edits need none. YouTube may add its own label for its GenAI tools,
+  C2PA metadata or detected content, so a stripped or kept C2PA mark
+  changes what the viewer sees. Disclosure alone does not limit
+  audience or earning. [S16310]
+- **TikTok** (creator label "creator labeled as AI-generated"):
+  labelling is required for realistic AI images, audio and video, and
+  encouraged for fully generated or significantly edited content
+  (a person made to do or say what they did not, a face swap).
+  Labelling an unaltered piece with it breaches the terms, so a
+  `minor` class piece is not labelled. Content made only with TikTok's
+  own AI effects is labelled by TikTok. [S16311]
+- **Meta** (Facebook, Instagram): the business help page tried
+  (`/business/help/320561735107187`) returned "page doesn't exist", so
+  no Meta action is stated here; the earlier reading stays and is
+  `[unverified]`. Re-read from the Meta ads help centre before a Meta
+  release.

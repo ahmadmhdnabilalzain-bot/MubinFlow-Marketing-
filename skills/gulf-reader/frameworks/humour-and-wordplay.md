@@ -52,7 +52,12 @@ skill is to find what can break it, and to say `unsure` honestly.
   proverbs are a risk: a Gulf reader knows the original and sees the
   twist as clever or as an error; mark `unsure`.
 - A line of poetry (Nabati verse is loved in the Gulf) needs a dated
-  source; never write one from memory. [judgment]
+  source; never write one from memory. The Abu Dhabi heritage register
+  (read 2026-12-14) describes Nabati as colloquial, simple and direct,
+  at least 14th-century in origin, with themes of advice, riddles,
+  praise of leaders, and love of family, country and tribe. A brand
+  line in this register therefore borrows a leader's or tribe's
+  voice; route it as a sensitivity, not a style note. [S16301]
 - A song lyric or a catchphrase from a show may be copyright; send
   it to the Account Manager.
 

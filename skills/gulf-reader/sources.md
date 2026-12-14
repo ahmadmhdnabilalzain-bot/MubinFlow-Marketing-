@@ -670,4 +670,45 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: nothing yet; found by search, not read in full
+- supports: Dubai speech field data (2015-16); negators ma, mub, mis, la;
+  question words; pronouns; possessive mal and hagg; read in full
+  2026-12-14
+
+## S16300
+- title: Media Law and Advertising Standards in the UAE: Key Rules and
+  Restrictions (law-firm update, edited 2025-12-10)
+- publisher: Al Tamimi and Company
+- url: https://www.tamimi.com/law-update/technology-edition/articles/media-law-and-advertising-standards-in-the-uae-key-rules-and-restrictions/
+- published: 2025-12-10
+- retrieved: 2026-12-14
+- tier: S
+- supports: Media Law (Federal Decree-Law 55 of 2023) in force 2023-12-01;
+  executive regulation in force 2024-10-31; 16 content standards;
+  advertisers may not promote alcohol, narcotics or tobacco; no
+  misleading claims, exclusivity claims or disparaging competitors;
+  influencers disclose paid content; fines AED 5,000 to 1 million.
+  Other press reports count the standards differently (19 or 20); the
+  official text was not readable, so this pack cites no count as law
+
+## S16301
+- title: Nabati Poetry (Heritage Register, Oral Expressions)
+- publisher: Abu Dhabi Department of Culture and Tourism
+- url: https://abudhabiculture.ae/en/cultural-heritage/intangible/heritage-register/oral-expressions/nabati-poetry
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Nabati verse is colloquial, simple and direct; dates to at
+  least the 14th century (Ibn Khaldun); themes include advice, riddles,
+  praise of leaders, love of family, country and tribe, the desert;
+  Poet of the Million on Abu Dhabi TV
+
+## S16302
+- title: Advertising content guidelines launched (Dubai outdoor)
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/advertising-content-guidelines-launched/
+- published: 2026-10-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: outdoor advertising content standards for Dubai cover text,
+  images, logos, animation, interactive elements, landmarks and
+  symbols; consumer protection, safety, respect for local identity
