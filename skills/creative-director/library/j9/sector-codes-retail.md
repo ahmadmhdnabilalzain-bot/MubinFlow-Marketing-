@@ -60,3 +60,25 @@ Dinar Mart (invented): three-day offer; frame shows a basket with one
 price (AED 49), end date in Arabic and English, terms line at 9 pt
 readable on phone; delivery promise checked with operations
 (60 minutes) before the claim ran.
+
+## What the sources add, read 14 Dec 2026
+
+- Meta's ad text guidance favours short, clear text with the offer
+  visible [S58]; Demand Gen and responsive ads have their own asset
+  specs [S59][S60][S8505].
+- Google's misrepresentation policy bars misleading offers and prices
+  [S13411]; a "was" price must be real.
+
+## Method: the one-price frame
+
+1. One price per frame, readable at glance size; end date and terms in
+   both languages.
+2. Check the "was" price against dated sales on file.
+3. Check the delivery or returns promise with operations.
+4. Record the check in the hand-in.
+
+## More traps
+
+- Two overlapping sale claims on one brand.
+- Free delivery claimed with a threshold in small print.
+- A product image that hides size or scale.

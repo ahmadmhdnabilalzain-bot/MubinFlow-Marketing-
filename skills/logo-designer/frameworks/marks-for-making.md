@@ -1,6 +1,6 @@
 # Framework: marks for foil, emboss, weave, metal and thermal
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -202,3 +202,31 @@ dots. The head prints black or nothing.
 - Numbers quoted to the client as the maker's when no proof exists.
 - A dithered or traced 1-bit mark.
 - Dots drawn finer than the maker's line.
+
+## Choosing
+
+- Hot foil, blind emboss, woven label, embroidery, metal punch and
+  thermal print each have a floor set by the maker; the table above
+  gives a start. Ask the maker for the figure and record it
+  [judgment]; the maker's number governs.
+- One master drawn for the finest process: fits a client with several
+  makers. Separate cuts per process: fits a client whose uses range
+  from foil to billboard. Near alternative, scale one master: why not,
+  a hairline that survives print fails in foil.
+- Ink traps and open counters: fit small print and embroidery cuts
+  [S15205]; not the screen master.
+
+## What the sources add, read 14 Dec 2026
+
+- An ink trap is negative space cut where strokes join, for ink that
+  pools; it is still found in cuts made for small sizes [S15205].
+- Monolinear lettering keeps one thickness at joins [S15204]: the
+  safest base for embroidery and metal.
+- Apple and Material give the same advice for icons: avoid thin lines
+  and sharp corners [S15206][S15200].
+
+## More traps
+
+- A one-colour version tested in black on white only; test it as the
+  maker will run it (foil on dark, thread on cloth).
+- A dotless reading test skipped: a missing dot is another word.

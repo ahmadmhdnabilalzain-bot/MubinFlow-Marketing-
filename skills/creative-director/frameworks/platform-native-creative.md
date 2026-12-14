@@ -140,3 +140,32 @@ one van asset, one shoot.
   safe-zone tool before sign-off.
 - Hook promises what the product cannot deliver. Detect: bounce and
   complaint rate after clicks.
+
+## Choosing
+
+- Native look (vertical, handheld, captioned): fits organic and
+  creator-style paid on short-video platforms. Near alternative, a
+  polished master cut down: why not, the crop and the first second fail.
+- Polished master: fits a brand film on broad reach and TV-style
+  placements; make platform cuts as separate edits.
+- Hook in the first three seconds [S77]: fits every video; first
+  second brand cue (see distinctive assets) [S14].
+- One idea, sized per placement: fits a campaign system; say what may
+  differ between sizes.
+- Sound-on versus sound-off plan: fits TikTok, where sound leads [S51];
+  Meta feeds are often muted; design for both.
+
+## What the sources add, read 14 Dec 2026
+
+- YouTube's ABCD framework (attract, brand, connect, direct) is the
+  platform's own checklist for effective video [S14].
+- TikTok's creative best practices page and the Spark Ads help pages
+  describe what a native creative and a boosted creator post are
+  [S15][S61][S62].
+- Meta's text rules for ads favour short, clear text [S58].
+
+## More traps
+
+- A hook that depends on sound on a muted placement.
+- A boosted creator post without the creator's permission code.
+- Captions that cover the brand cue in a safe zone.

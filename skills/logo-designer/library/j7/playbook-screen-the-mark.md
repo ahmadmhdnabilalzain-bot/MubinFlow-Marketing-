@@ -71,3 +71,17 @@ Why not the nearest alternative (4gx): a name search with no culture
 lens misses double readings; a lens review with no look-alike screen
 misses a rival.
 Guidance for marketers, not legal advice.
+
+## Traps and what the sources add, read 14 Dec 2026
+
+- A hit on name but not on picture is not a clear: the screen records
+  likeness kinds (V, P, C) and the agent decides [S8304].
+- Nice classes: the edition in force is on WIPO's page [S8302]; the
+  agent names the classes, the screen only writes the starting list.
+- The Arabic spelling variants are screened as separate strings; a
+  one-dot difference is the same sound written two ways.
+- A "no generative tool used" line is a claim; keep the record that
+  supports it, or write "not recorded".
+- The sheet is dated; a new application after the date is not covered.
+- A culture lens passed by a model's read is not a native check: say
+  "checked by automated readers" [judgment].

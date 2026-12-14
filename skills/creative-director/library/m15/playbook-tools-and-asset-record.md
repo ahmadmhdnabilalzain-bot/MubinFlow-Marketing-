@@ -59,3 +59,13 @@ release". Paid items: none.
   still runs.
 Why not the nearest alternative (4gx): choosing tools ad hoc during the
 job loses files and licence facts that are hard to recover at the end.
+
+## Traps and sources, read 14 Dec 2026
+
+- Free plans have terms; read pricing and licence pages before client
+  work [S11424][S11426][S11428][S11429].
+- Keep Content Credentials on generated assets and record tool,
+  version and date [S48].
+- An asset record with no licence line per asset (stock, font, music)
+  [S17][S18][S19].
+- One owner per tool account; a shared login is a risk.

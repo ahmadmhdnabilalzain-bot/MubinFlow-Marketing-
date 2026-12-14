@@ -60,3 +60,37 @@ match; Creative Director has signed.
 ## Effort
 
 One day, mostly checks.
+
+## Choosing
+
+- Build from signed decision data with the kit: fits any signed route.
+  Near alternative, hand-edit the SVGs: why not, the hashes no longer
+  match the data and the next change breaks the set.
+- Full file matrix: fits a client with print, web and an app. Short
+  matrix (vector master, PNG set, favicon set): fits a site-only
+  client; say what is left out.
+- Layered app icon files: fits a client who ships an app; Apple takes
+  a layered file or a bitmap and sizes 1024 by 1024 px for iOS, with
+  1088 for watchOS [S15206]. Not for a client with no app.
+- Pantone, RAL or CMYK builds: fits when a maker needs a named ink;
+  the licence for a colour library may change [S8], so record what was
+  used and when.
+
+## What the vendors add, read 14 Dec 2026
+
+- Favicon: one SVG with a dark-mode rule works in all modern browsers;
+  keep an ICO fallback [S15210][S3].
+- Icon masks and guides are the platform's, not ours: keep art inside
+  the stated safe zones and let the system add corners, shadows and
+  glows [S15206].
+- Apple asks for outlined artwork and text converted to outlines in
+  icon layers [S15206]; the kit refuses live text for the same reason
+  [judgment].
+
+## More traps
+
+- Building before the signed acceptance is stored: the first change
+  then arrives as "just adjust".
+- A favicon built from the full lockup: the small master is a separate
+  file ([marks that scale](../frameworks/marks-that-scale.md)).
+- Hashes computed before the last export, so they do not match.

@@ -55,3 +55,13 @@ generated pack image.
 - Ask the producer: fits a hero film; this note first still fits.
 Why not the nearest alternative (4gx): jumping to a quote with no route
 note makes the quote answer the wrong question.
+
+## Traps and sources, read 14 Dec 2026
+
+- A route chosen by tool fashion; choose by the brief, the budget and
+  the proof the client needs [S77][S14].
+- A route that needs a permit or approval (national symbols, AI
+  depictions) is flagged first [S30].
+- A route note with no cost range.
+- A native look for a platform whose creative page you have not read
+  [S15][S77].

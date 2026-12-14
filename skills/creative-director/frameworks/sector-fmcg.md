@@ -115,3 +115,36 @@ date read before acting.
 - ecommerce and platform-specs packs: marketplace tile and listing specs.
 - video-production: product, food and sampling film.
 - ppc-specialist and measurement: retail-media and brand-lift tests.
+
+## What the sources add, read 14 Dec 2026
+
+- FMCG buying is frequent, low in engagement and low in price, sold in
+  high volume through wide distribution [S15245]. It follows that a
+  pack must be recognised fast and that reach and availability beat a
+  clever argument; a regional flavour or season on a familiar pack is
+  the proven move in the cases above [S70].
+- Distinctive assets are sorted by fame and uniqueness, uniqueness
+  first [S10][S40]; for a pack, colour and shape are the first two
+  assets to protect.
+- Brand equity has no agreed measure [S15243]; judge a campaign on
+  sales and on asset recognition, not on an equity score.
+
+## Choosing
+
+- Limited-edition pack with one changed cue: fits a mature brand with a
+  famous pack and a season or a flavour insight. Near alternative, a
+  new identity for the season: why not, it breaks the asset that sells.
+- Retail-media creative first: fits a marketplace or quick-commerce
+  brand; the thumbnail is the ad. Not for a brand sold by sampling.
+- Sampling and in-store activation: fits a new variant with a clear
+  offer; count samples against sales.
+- Brand film: fits a category leader with a large budget; a challenger
+  with a small budget builds assets and availability first.
+- Many-language shelf talkers: fit categories where data shows the
+  community buys; not as a default.
+
+## More traps
+
+- A season idea that removes the pack colour.
+- A health or origin claim on pack that the ad adds to.
+- A pack read at arm's length on a desk and not at three metres.

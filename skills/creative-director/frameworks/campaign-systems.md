@@ -280,3 +280,16 @@ mechanic.
   saved.
 - A resized piece shipped unchecked. Detect: Arabic text clipped at a
   placement's edge.
+
+## Choosing
+
+- Master idea plus kit: fits a client with three or more assets and
+  several placements. Near alternative, a single key visual: why not,
+  one image cannot carry sizes, languages and seasons.
+- Fixed, flexible or free per module: write it per client; if all is
+  flexible there is no system.
+- Dynamic and feed-based variants: fit a catalogue; fix the grid and
+  the legal line, open the image and price.
+- One idea for several audiences: fits a brand with distinct buyers;
+  vary the proof, never the idea.
+

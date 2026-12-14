@@ -103,3 +103,79 @@ Scale 0 to 3 against LEDGER 4gt. Scored 2026-12-14 from structure
 - playbooks/strategy-brand-review.md: 0: no src, Choosing, traps
 - tools.md: 0: no src, Choosing, traps
 - uae.md: 0: no src, Choosing, traps
+
+## D33 continuation, 14 Dec 2026
+
+Before>after, path, what is still missing for a 3.
+
+- 0>2 frameworks/ad-format-library-2.md - format risk screens house method
+- 0>2 frameworks/ad-format-library.md - platform sizes read elsewhere
+- 1>2 frameworks/ai-asset-direction.md - UAE AI disclosure rule unconfirmed
+- 0>2 frameworks/brand-architecture-naming.md - naming tests are house method
+- 1>2 frameworks/campaign-systems.md - platform generated variants live pages
+- 1>2 frameworks/coaching-makers.md - method is house practice
+- 0>2 frameworks/craft-standards-awards.md - award criteria pages unreadable
+- 1>2 frameworks/creative-operations.md - health numbers judgment
+- 1>2 frameworks/cultural-sensitivity.md - no native reviewer source
+- 0>2 frameworks/distinctive-assets.md - pass marks agency policy
+- 0>2 frameworks/first-time-right.md - owner rule, no outside source
+- 0>2 frameworks/freelancers-studios-talent.md - no UAE rate source
+- 1>2 frameworks/handling-client-notes.md - house method
+- 1>2 frameworks/hero-film-craft.md - craft jury criteria unread
+- 0>2 frameworks/honest-picture.md - UAE disclosure rule unconfirmed
+- 0>2 frameworks/idea-evaluation.md - gate scoring is house method
+- 0>2 frameworks/imagery-motion.md - house method
+- 0>2 frameworks/logo-identity.md - calligrapher source absent
+- 0>2 frameworks/long-and-short.md - IPA figures not on page read
+- 0>2 frameworks/minimum-line-widths.md - print floors need maker source
+- 1>2 frameworks/ownable-idea-and-hero-story.md - house method
+- 1>2 frameworks/platform-native-creative.md - hook table is ours
+- 0>2 frameworks/pre-testing.md - vendor claims unverified
+- 1>2 frameworks/production-budgets.md - no UAE rate card read
+- 1>2 frameworks/production-quotes.md - clause text needs counsel
+- 0>2 frameworks/ramadan-copy.md - native review not possible
+- 0>2 frameworks/ramadan-image.md - custom not rule, judgment
+- 0>2 frameworks/ramadan-phases.md - phase names ours
+- 0>2 frameworks/ramadan-sound.md - music practice judgment
+- 0>2 frameworks/reference-analysis.md - house method
+- 0>2 frameworks/scope-and-automated-review.md - house rule
+- 0>2 frameworks/sector-fmcg.md - UAE retail source thin
+- 0>2 frameworks/sector-government.md - entity guideline pages unread
+- 0>2 frameworks/sector-hospitality.md - emirate rules unread
+- 0>2 frameworks/sector-luxury.md - trade press only
+- 1>2 frameworks/signoff-dates-and-fixed-slots.md - seller terms judgment
+- 0>2 frameworks/single-minded-proposition.md - house chain
+- 0>2 frameworks/small-budget-ideas.md - numbers judgment
+- 0>2 frameworks/story-structures.md - no ad-length evidence
+- 0>2 playbooks/brand-guidelines.md - house method
+- 0>2 playbooks/brand-voice-messaging.md - house method
+- 0>2 playbooks/brief-a-creator.md - permit pages summarised
+- 0>2 playbooks/client-presentation.md - house method
+- 0>2 playbooks/consistency-governance.md - house method
+- 1>2 playbooks/creative-brief.md - house method
+- 0>2 playbooks/creative-crisis.md - legal view with counsel
+- 0>2 playbooks/creative-direction.md - house method
+- 0>2 playbooks/creative-testing.md - platform stats pages live
+- 0>2 playbooks/meeting-creative-review.md - house method
+- 0>2 playbooks/meeting-ideas.md - house method
+- 0>2 playbooks/pitch-and-defend-an-idea.md - house method
+- 0>2 playbooks/production-direction.md - house method
+- 0>2 playbooks/ramadan-and-eid-creative.md - vendor guides vendor-made
+- 0>2 playbooks/rights-clearance.md - clause text needs counsel
+- 0>2 playbooks/strategy-brand-review.md - house method
+- 0>2 tools.md - prices not reread
+- 0>2 uae.md - emirate pages not read
+- 1>2 library/j1/brief-a-craft-direction.md - studio pipelines not read
+- 1>2 library/j1/effectiveness-case.md - entry rules not read
+- 1>2 library/j1/positioning-and-platform.md - house method
+- 1>2 library/j9/choosing.md - routing table is ours
+- 0>2 library/j9/playbook-platform-brief.md - house method
+- 1>2 library/j9/sector-codes-health-finance.md - regulator pages in compliance
+- 1>2 library/j9/sector-codes-retail.md - promotion windows in compliance
+- 1>2 library/j9/uae-season-codes.md - calendar in uae-market
+- 1>2 library/m15/playbook-line-review.md - house method
+- 1>2 library/m15/playbook-route-for-brief.md - house method
+- 1>2 library/m15/playbook-tools-and-asset-record.md - plan terms change
+
+Not scored (artifact shells, checklists, examples, scripts): templates
+are parsed hand-off shapes and were left as they are.

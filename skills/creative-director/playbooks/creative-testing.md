@@ -144,3 +144,34 @@ video-production `performance-creative.md`.
 ## Effort
 
 Half a day to plan; a short read-out each cycle.
+
+## Choosing
+
+- Platform split test (Meta A/B, Experiments): fits paid social with two
+  or more routes and enough budget for a result [S16][S43]. Near
+  alternative, a pre-test panel: why not for cheap reversible work;
+  see pre-testing for the large spend.
+- Meta's creative testing tool: fits many creatives in one campaign
+  [S44]; read the platform's own limits first.
+- Emotion-based testing (System1 style): fits a large film spend, as an
+  input to the director's call [S42][S52].
+- Testing with no baseline: fits a new client; the first test sets the
+  baseline and names the minimum run time.
+- Format-first ladder: test the format before the line; a format effect
+  is larger and cheaper to find.
+- No test: fits a signed idea in a short window.
+
+## What the sources add, read 14 Dec 2026
+
+- PACT principles say a test needs measures tied to the objective and an
+  agreement on how results will be used before the run [S15240].
+- Automated copy tests use a Z-test to decide whether a variant beats
+  the baseline [S15240]; check the platform's own significance rule.
+- Creative is the largest single driver of sales lift in the Nielsen
+  reading [S13][S41]; testing is worth its cost on big spends.
+
+## More traps
+
+- Stopping a test at the first lead.
+- Changing two variables at once.
+- A winner picked on clicks when the objective was sales.

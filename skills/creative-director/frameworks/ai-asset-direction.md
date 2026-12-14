@@ -202,3 +202,35 @@ real plate, cheaper and lower risk), and do not drop any shot unsaid.
 - Log missing at the claim. Detect: no prompt record on file.
 - Hard and easy by impression. Detect: a class with no log behind it.
 - A cap with no reserve. Detect: attempts planned, no AED line.
+
+## Choosing
+
+- Generate: fits ideas, moodboards, backgrounds, rough animatics and
+  assets with no real person or result. Near alternative, shoot: why not
+  is a budget or time answer; shoot when a real person, place or result
+  is shown or the product must be exact.
+- Composite and paint over: fits any generation the client must own
+  more of; human authorship you can document [judgment]. Raw
+  generation: fits an internal board only.
+- Higgsfield for picture and video, Gemini to watch a cut, ElevenLabs
+  for voice: pick by the job; the generation specialist runs them.
+- Label and keep Content Credentials: fits every realistic person,
+  place or event [S47][S23][S24][S48]; unrealistic and minor edits may
+  be exempt on YouTube [S24].
+- Rework policy: fix in the layer that failed; regenerate only the
+  part, not the whole film.
+
+## What the sources add, read 14 Dec 2026
+
+- Adobe's enterprise terms give IP indemnity for Firefly output only
+  under an enterprise entitlement [S22]; do not promise indemnity on
+  another plan.
+- UAE disclosure rules for AI in advertising were not confirmed from an
+  official page; approval for AI depictions of national symbols and
+  public figures is required [S30].
+
+## More traps
+
+- A generated testimonial or before-and-after.
+- Stripping metadata that carries Content Credentials.
+- A prompt log kept after, not during, the work.

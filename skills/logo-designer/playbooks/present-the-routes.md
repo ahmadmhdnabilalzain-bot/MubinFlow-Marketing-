@@ -90,3 +90,32 @@ The presentation pages and `logo-routes`, released to the client.
 ## Effort
 
 Two to three hours.
+
+## Choosing
+
+- Two routes, recommendation first: fits every logo sale (4ea).
+  Near alternative, three routes: why not, the client then picks by
+  taste and the weakest is never the one argued for.
+- Live walk-through: fits a client whose approver decides in the
+  meeting. Sent pack with a short voice note: fits an approver in
+  another city; the same sheets, the same single question.
+- Scenes in place (card, sign, app icon, avatar): fits a client who
+  cannot judge a mark on white. A plain-only sheet: fits a client who
+  will be misled by a pretty scene.
+- The single question: ask which route and nothing else; a list of
+  questions invites a redesign.
+
+## What the vendors add, read 14 Dec 2026
+
+- Show each route at the sizes Apple and Material actually render:
+  24 px and 1024 px layouts, a 48 dp touch target [S15200][S15206].
+- Show the dark and light variants if the mark is a home link: the WCAG
+  guidance asks for a variant with enough contrast for a logo that is
+  a control [S8201].
+
+## More traps
+
+- Scene mock-ups that hide a fault at 24 px; always show the plain
+  size row beside the scene.
+- A recommendation worded as a preference ("we love B"): give the
+  reason from this client's brief.

@@ -125,3 +125,23 @@ wait on a person of its own.
 ## Effort
 
 Thirty minutes for a standard social set; half a day for a shoot.
+
+## Choosing
+
+- Licence by use: fits any asset with stock, fonts, music, AI output, a
+  person or a third-party mark. Near alternative, a general permission
+  line: why not, stock and platform licences differ by use [S17][S45]
+  [S19][S20][S46].
+- Moral rights and written transfers: fit commissioned work [S35].
+- AI output: Adobe's indemnity is conditional on an enterprise
+  entitlement [S22]; record tool, version and date.
+- Third-party mark: filing and clearance runs through the ministry and
+  the agent [S25][S36][S26].
+- Staff and founders as talent: fits a client who stars in the film;
+  written consent, usage and a way out.
+
+## More traps
+
+- A trending sound in a paid ad [S19][S20][S46].
+- A free font with a licence that forbids logo use [S18].
+- Consent by a text message.

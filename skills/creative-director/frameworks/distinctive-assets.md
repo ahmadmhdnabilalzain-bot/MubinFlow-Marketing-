@@ -87,3 +87,37 @@ keep the wordmark simple until fame builds.
   appears in more than three campaigns.
 - Assets that disappear in vertical video. Detect: crop each to 9:16
   and check it is still visible.
+
+## Choosing
+
+- Cheap proxy (cover the logo on five assets, five outsiders): fits a
+  client with no research budget. Near alternative, a survey of the
+  target audience: why not, it costs more than most UAE SME briefs can
+  carry; use it for a client with a large and settled spend.
+- Fame and uniqueness grid [S10]: fits a brand with several candidate
+  assets; sort them into use, invest, avoid, test.
+- Build a new asset: fits a young brand with none that is unique; pick
+  one asset and use it on everything for a year before adding a second.
+- Retire an asset: fits one that is famous but shared with a bigger
+  rival (the avoid quadrant) [S10]. Do not retire a unique asset
+  because the team is tired of it.
+- Colour as the asset: fits categories where the rivals use other
+  colours; check the nearest three before claiming it.
+
+## What the sources add, read 14 Dec 2026
+
+- Uniqueness matters more than fame in the grid [S10]; prevalence and
+  uniqueness are the two measures in use [S40].
+- Brand equity has no agreed measure [S15243]; the proxy is a decision
+  aid, never a number to report as equity.
+- A pass mark is not found in a primary source; the 50 and 60 per cent
+  lines above are agency policy [judgment].
+
+## More traps
+
+- Putting the asset in the logo only; it must show in the image or the
+  sound from the first frame.
+- Changing an asset to follow a trend before testing what it holds.
+- Claiming a colour as ownable in the UAE without a trade mark filing;
+  the agent files and the registration route is in the rights playbook
+  [S25].

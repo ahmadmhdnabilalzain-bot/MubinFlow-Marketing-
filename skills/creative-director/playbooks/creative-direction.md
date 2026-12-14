@@ -90,3 +90,27 @@ the rights and cultural records, and a cost that fits the budget.
 ## Effort
 
 One to two days for a campaign.
+
+## Choosing
+
+- Three routes, one recommended: fits a campaign or a refresh. Near
+  alternative, one route: why not, no choice means no test of the
+  recommendation.
+- Platform idea (a device that travels): fits a long programme; a
+  one-off idea fits a launch.
+- Direction page for makers: fits any piece made by more than one
+  person; a template is the direction for repeat work.
+- Asset system first: fits a brand with consistency problems [S10].
+- Mood board and style frame before generation: fits all AI work.
+
+## What the sources add, read 14 Dec 2026
+
+- Meta advises a mix of formats and the most important message in the
+  first three seconds [S77]; YouTube's ABCD is the platform's own
+  checklist [S14].
+
+## More traps
+
+- A direction that is a look with no idea.
+- Routes that differ only in colour.
+- A direction not tied to the strategy line it serves.

@@ -1,6 +1,6 @@
 # Framework: Arabic and Latin marks together
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -111,3 +111,52 @@ stay open; a Diwani try closes them and is dropped.
 - Ornate Arabic beside a plain Latin sans: two brands.
 - Arabic that does not join in the vector export: the kit refuses it.
 - A custom route sold as "calligrapher approved": we have none.
+
+## What the sources add, read 14 Dec 2026
+
+- The W3C Arabic requirements describe Naskh as the simpler style
+  that typography has followed, and list inclined and two-level
+  baselines as features of some fonts [S13409]. A match with a
+  Latin sans on one baseline needs a flat-baseline Arabic [S13409].
+- Google's Fonts Knowledge calls a logotype custom lettering rather
+  than the name typed in a font, and a lockup a fixed arrangement
+  [S15203][S15202]. A pair is only a pair if the arrangement is fixed.
+- Monolinear type keeps one thickness, including at joins [S15204]. A
+  monolinear Arabic (modern Kufic, geometric) pairs with a monolinear
+  Latin by construction; a contrast Arabic does not.
+- Arabic type is drawn from the calligraphic hands [S15207]; a pair
+  should name the hand.
+
+## Decision rule by the brief
+
+1. Name the register (calm, modern, heritage, occasion, casual,
+   luxury) and the smallest size.
+2. If the smallest size is under 24 px: match, with a monolinear pair.
+3. If the Latin is already fixed and strong: pair the Arabic to its
+   stem and contrast; do not redraw the Latin.
+4. If both are new: draw both in one pass and match.
+5. If the client wants a hand-drawn Arabic only: say so and give the
+   Latin a quiet role.
+Write the rule used on the route.
+
+## Traps
+
+- A pair that matches at 1000 px and diverges at 24 px; test both.
+- Latin chosen from a favourite list and Arabic filled from the first
+  free font that "looks similar"; the brand then carries two voices.
+- Pairing by the same foundry name rather than by stem and body.
+- Different digit sets in the same lockup (a year in Western digits
+  beside an Arabic name with Eastern digits) [S13409].
+
+## Choosing
+
+- Match (monolinear pair): fits tech, retail, fintech and any mark
+  that must hold at 16 to 24 px. Near alternative, contrast: why not,
+  the cursive hand closes first.
+- Contrast (cursive Arabic, sans Latin): fits hospitality, heritage
+  and occasion marks that live at display size. Not for a favicon.
+- Custom Arabic drawn to a cleared Latin: fits a name that will last
+  years and a client with a fee for drawing. Not a one-week job; see
+  rights-and-fonts.
+- A cleared stock pair: fits a short job and a small budget; record
+  the licence and the stems measured.

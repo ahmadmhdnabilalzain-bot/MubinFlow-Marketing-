@@ -1,6 +1,6 @@
 # Framework: lettering and custom letterforms
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -83,3 +83,53 @@ matching step.
 - Arabic built from isolated letters: it does not join.
 - Live text left in the file: the kit refuses it.
 - Two ideas in one mark: the cut and the swash fight.
+
+## What the sources add, read 14 Dec 2026
+
+- A logotype can be a custom setting of a typeface (custom kerning),
+  an altered version that changes the outlines, or bespoke lettering
+  [S15203]. These are the three levels above, and the glossary's
+  warning is the point: it is not the name typed in a font [S15203].
+- A lockup is the fixed arrangement; for a typeset line, size, line
+  spacing and position make the lockup [S15202].
+- Overshoot aligns curved and pointed letters with flat ones [S15201]; a
+  drawn name needs it on round letters (o, c, e) and on the Arabic
+  bowls that sit on the joining line.
+- Monolinear letters keep one thickness, even at joins [S15204]. Use it
+  as the rule for a small master.
+- Ink traps are cut where strokes join, for small sizes [S15205]; use
+  only on a print-small cut.
+- Kerning is spacing between particular pairs; it needs pair-by-pair
+  work in a logotype, not an automatic setting [S15211].
+
+## Method the best specialists use
+
+1. Set the name in three licensed faces; print them; draw over the one
+   whose bones are right. Only then decide level 1, 2 or 3.
+2. Kern by pairs at 24 px, then at 400 px; fix the pairs that fail
+   at either, never the average.
+3. Draw the three most unusual letters first (the ones that carry the
+   idea), then the rest to match.
+4. Compare to the licensed face by overlay; a custom letter that is
+   within a few units of the stock letter is stock; say so.
+5. Convert to outlines; remove overlapping paths; check the node count.
+
+## Traps
+
+- A face whose licence forbids modification, adjusted anyway.
+- Kerning done on a screen at 100 per cent zoom, not at the size of use.
+- A custom letter with a gimmick on every letter: two ideas.
+- Spacing set on the Latin and copied to the Arabic: the Arabic
+  spaces by its joins and word shape.
+
+## Choosing
+
+- Set: fits a short job, a small fee, a name that reads well in a good
+  face. Near alternative, adjusted: why not, the licence may forbid it.
+- Adjusted: fits a name with one letter that carries the idea (a pair,
+  a counter, a cut), and a licence that allows modification.
+- Custom: fits a name that will live for years, a client who needs it
+  to be ownable, and a fee that pays for drawing. Not for a one-week
+  job.
+- Monoline custom: fits small sizes and embroidery. Not for a heritage
+  brand that wants thick and thin.

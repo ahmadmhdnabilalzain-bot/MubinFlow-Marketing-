@@ -186,3 +186,37 @@ Rules that follow, all [judgment] built on the evidence below:
 
 [vs]: ../../copywriter/playbooks/video-and-reel-scripts.md
 [cs]: ../../copywriter/frameworks/copy-structures.md
+
+## What the sources add, read 14 Dec 2026
+
+- The three-act form is setup, confrontation, resolution, with an
+  inciting incident that raises a dramatic question answered at the
+  climax [S15242]. Apply it from about 60 seconds; below that, take the
+  question and the answer and drop the acts.
+- The peak-end effect: how an episode ends weighs more than its length
+  [S87]. It is a lab finding on pain, not on ads; use it as a reason to
+  design the end first, not as a number.
+- Emotional arcs fall into six basic shapes in 1,327 fiction texts
+  [S88]; it is not ad evidence, so use the shapes as a vocabulary only.
+- Character, place, incident, humour and music hold attention in the
+  IPA reading of ads [S90]; Nielsen found recall and the 1.7 second
+  feed figure in 965 video ads [S91].
+
+## Choosing
+
+- One contrast (0 to 6 s): fits bumpers and recall. Near alternative, a
+  mini story: why not, six seconds has no room for the turn.
+- Setup, turn, payoff (7 to 15 s): fits a feed ad with one product
+  benefit. Want, obstacle, turn, payoff (16 to 45 s): fits a conversion
+  film with a call.
+- Fall and rise of one person (46 to 90 s): fits a brand film with a
+  cause; needs a real low point.
+- Series cut as one film: fits long form; each four to six minutes
+  stands alone.
+- Carousel: fits education; one claim per card, payoff last.
+
+## More traps
+
+- A story that works only with sound; check muted.
+- A turn that the brand did not cause.
+- An ending added after the cut; design it first.

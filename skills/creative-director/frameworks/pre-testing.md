@@ -120,3 +120,46 @@ asset to the first three seconds, retest the cheaper route.
 The effectiveness case itself is the analyst's template
 (`marketing-analyst`; see the [measurement](../../measurement/SKILL.md)
 pack).
+
+## Rules a test must meet, read 14 Dec 2026
+
+The PACT principles, agreed in 1982 by 21 agencies, still frame a sound
+copy test [S15240]. Check each test against them:
+
+1. Measures relevant to the objective of the advertising.
+2. Agreement, before the test, on how the results will be used.
+3. More than one measure; one number is not enough.
+4. A model of response: reception, comprehension, reaction.
+5. A view on whether the ad should be seen more than once.
+6. Alternatives tested in the same degree of finish.
+7. Controls for the bias of the exposure context.
+8. A defined sample.
+9. Reliability and validity shown.
+
+Day-after recall was found to have no link to sales in a Procter and
+Gamble review of 100 split-cable tests and in a Wharton review of test
+markets; attention and branding came to be measured separately
+[S15240]. An automated live test uses a Z-test to decide whether a
+variation beats the baseline [S15240]; run it for the platforms'
+own tests (see the testing playbook).
+
+## Choosing
+
+- Concept test on rough or animatic: fits cutting routes. Near
+  alternative, a finished-film test: why not, it is late and dear to
+  change.
+- Emotion and brand-link test (System1 style): fits a large film
+  spend. Not for a static post.
+- Live split test on the platform: fits small reversible work and
+  digital creative; see the testing playbook and the platform's own
+  split-test help [S16][S43].
+- Cultural read (gulf-reader) for tone: fits Ramadan and heritage work;
+  a panel does not replace it.
+- No test: fits a signed idea with no budget at risk; write why.
+
+## More traps
+
+- A rough tested against a finished rival (rule 6).
+- A single score used as a pass line for every format.
+- A test whose use was not agreed in advance, so the result is argued
+  after the fact.

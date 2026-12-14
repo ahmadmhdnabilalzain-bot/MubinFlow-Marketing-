@@ -81,3 +81,26 @@ approval on record before release
   suffix.
 - Verbal client approvals. Detect: no written approval in the folder.
 - Round creep. Detect: average rounds above three; fix the brief.
+
+## Choosing
+
+- One consolidated note per round from one client voice: fits any
+  client. Near alternative, notes from everyone: why not, the maker
+  then reconciles opposing notes and revisions climb.
+- Work-in-progress limit of three live concepts per maker: fits a small
+  team; Little's law says average lead time equals work in progress
+  divided by throughput [S8503], so a lower limit shortens waits.
+- Status in the header, not the file name: fits all; the file name
+  carries the asset id only.
+- Weekly 20-minute review: fits a team with several live assets; not a
+  single-asset job.
+- A decision framework (DACI) for contested notes: fits a client with
+  many stakeholders [S13406].
+- Time boxes: review in one working day, revisions in two.
+
+## More traps
+
+- Overwriting a version; keep one per round.
+- First-pass approval counted from the second round.
+- A change after round 1 treated as a note; it is a new round agreed
+  with the account manager.

@@ -112,3 +112,18 @@ Position: "Zahra Dates are the right-sized, hand-sorted gift for the
 guest who wants to honour a host without showing off."
 Swap test: a rival box would fail "right-sized, hand-sorted" unless it
 shows the grading. Reverse test passes. Platform line: "Just enough."
+
+## What the sources add, read 14 Dec 2026
+
+- Positioning statements and jobs to be done give two ways to author
+  the position: for whom, category, benefit, reason; or the job the
+  buyer hires the product for [S7712][S7713][S7711].
+- A distinctive asset grid says which parts of the platform are unique
+  and famous [S10][S40]; brand equity has no agreed measure
+  [S15243].
+
+## More traps
+
+- A platform that reads as a mission statement.
+- A position that a rival can claim tomorrow.
+- A test panel unlike the audience.

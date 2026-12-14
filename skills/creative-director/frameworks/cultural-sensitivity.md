@@ -138,3 +138,24 @@ wait on a person of its own.
 - Reviewing only the English. Detect: no attested-usage sheet.
 - "Respectful" symbol use that is still unauthorised. Detect: the
   flag or emblem appears anywhere in the asset.
+
+## Choosing
+
+- Cultural review by checklist: fits any asset; run it before the
+  client sees it. Near alternative, a gulf-reader read: why not alone,
+  it is an automated read; it adds, it does not replace.
+- Avoid religion in the idea: fits all ads; religious text, divine
+  names and prayer staging are off limits.
+- Show the nation only by the issued rules: flag, emblem and leaders
+  follow the entity's guidelines and the law [S27][S28][S29][S30].
+- Seasonal rules: fits Ramadan and National Day work; see the Ramadan
+  frameworks.
+- Representation in a multinational market: fits all casts; vary
+  nationality and age, and do not use one look as "the UAE".
+- When the standard move is wrong: record the reason and the approval.
+
+## More traps
+
+- A national colour palette used as a promotion hook.
+- A review that passes a symbol because a competitor used it.
+- Dress and setting briefed in English only; add the Arabic reading.

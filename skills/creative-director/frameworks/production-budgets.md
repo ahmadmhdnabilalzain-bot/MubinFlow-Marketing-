@@ -141,3 +141,34 @@ Outputs: 9:16 and 4:5 from one frame set.
 - No usage rights in the quote. Detect: no media or term line.
 - Cuts listed with costs but not ranked. Detect: no "returns if"
   column, or a check on the list of cuts.
+
+## Choosing
+
+- One camera, one day, shoot once and cut many: fits a client under a
+  hero budget; six to ten outputs from one day. Near alternative, two
+  locations over two days: why not, each added day multiplies crew,
+  kit and post.
+- Client premises and real staff: fits a service or food brand with a
+  real story; consent forms signed. Rented set and cast: fits a launch
+  that needs control.
+- Two scopes with what each loses: fits any client who asks to cut;
+  never cut the second pass of colour and sound before a location.
+- A line-item quote from two suppliers: fits any film or shoot; never
+  present a day rate from this pack.
+- Contingency as a cost-sheet line priced from open lines
+  ([quotes](production-quotes.md)): not a percentage.
+
+## What the sources add, read 14 Dec 2026
+
+- Usage is part of the price: talent and music buy-outs depend on media,
+  territory and duration [S35]; stock and platform music licences differ
+  by use [S17][S19][S20][S46].
+- UAE day rates and permit lead times are not quoted here; read the
+  issuing body's or supplier's page of the day, and mark any number
+  not read as [unverified].
+
+## More traps
+
+- A quote with talent usage left open.
+- A cut that removes the reserve first.
+- A budget split that spends 90 per cent on the shoot.

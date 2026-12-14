@@ -205,3 +205,33 @@ organic post; Instagram partnership ad permission for 60 days; no
 other use; no coffee-brand exclusivity beyond 30 days after posting.
 Review: pass one finds the hook at second 4; note: "open on the bag".
 Pass two finds the label hidden in the caption's fold; fix: overlay.
+
+## Choosing
+
+- Creator with their own audience: fits a brand that needs trust with
+  that audience. Near alternative, a brand-made film cast with a
+  creator: why not for trust, but yes for control.
+- Spark Ads or partnership ads (boost the creator's post): fits a
+  creator whose post performed; needs the creator's authorisation
+  [S61][S62].
+- Paid creator-to-camera brief: fits a script the brand controls; the
+  advertiser permit and labels apply [S50][S56].
+- Synthetic creator film: fits when the brand accepts it and discloses;
+  never as a real customer.
+- Usage and buy-out: fix media, territory and duration in the brief
+  [S35].
+- Review the delivery against the brief and the law, not against taste.
+
+## What the sources add, read 14 Dec 2026
+
+- Spark Ads boost organic creator posts after the creator authorises
+  them [S61][S62].
+- The advertiser permit covers promotional content on social media for
+  people and creators; read who needs it and the exemptions [S56][S50].
+
+## More traps
+
+- A creator brief with no hook, no first-second brand cue and no
+  Arabic reading.
+- A delivery accepted because the creator is famous.
+- Disclosure left to the creator's judgment.

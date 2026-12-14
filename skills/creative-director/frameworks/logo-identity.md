@@ -197,3 +197,41 @@ five veins to one.
   than Latin in the lockup.
 - Stock icon used as the mark. Detect: reverse image search; stock
   terms bar use in a logo [unverified].
+
+## What the vendors and glossaries add, read 14 Dec 2026
+
+- A logo is a logomark plus a logotype; the logotype is a custom setting
+  or bespoke lettering, not the name typed; the logomark is what serves
+  as an avatar [S15248]. Brief for both parts and for the lockup that
+  fixes their size, spacing and position [S15249].
+- Apple: layered app icons at 1024 by 1024 px for iOS and visionOS, 1088
+  for watchOS, 800 by 480 for tvOS; vector layers; text only when
+  essential; no thin lines or sharp corners that lose crispness; the
+  system adds highlights and shadows [S15247].
+- Material 2: a 24 dp icon on a 20 dp live area, keylines of 18 dp
+  (square) and 20 dp (circle), a 2 dp stroke and a 48 dp touch target
+  [S15246].
+- These are floors for the size ladder; the platform pages of the day
+  govern.
+
+## Choosing
+
+- Wordmark: fits a short, distinctive name and a client with one use.
+  Near alternative, symbol and wordmark: why not, a wordmark alone has
+  no avatar and fails the small ladder rungs.
+- Symbol and wordmark with a small master: fits a brand with an app, a
+  sign and an avatar; brief the small form from the start.
+- Monogram: fits a long name or a two-script name that needs a compact
+  mark (see the logo designer's monograms).
+- Calligraphic Arabic logotype: fits heritage and display; it needs a
+  calligrapher's commission and a small form; the pack has none to hire
+  and says "drawn in the manner of" otherwise.
+- Redesign vs refresh vs keep: keep a loved mark; refresh to fix files
+  and weights; redesign only for a legal conflict or a repositioning.
+
+## More traps
+
+- Judging a logo on a presentation board and not at 16 px.
+- A logo that is a link on the website and fails contrast in its only
+  variant; keep a variant that meets the ratio [S2].
+- A custom alphabet drawn when the name needed eight letters.

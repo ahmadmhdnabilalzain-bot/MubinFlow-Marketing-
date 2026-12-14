@@ -152,3 +152,28 @@ the audience and the next action after reading the brief once.
 ## Effort
 
 Thirty to sixty minutes for an asset; half a day for a campaign.
+
+## Choosing
+
+- Full brief (audience, tension, proposition, proof, mandatories,
+  format, schedule): fits a campaign or a new brand. Near alternative, a
+  one-page brief: why not for a hero; yes for a repeat asset in a signed
+  system.
+- Jobs to be done framing: fits a product with a clear job [S7711].
+  Positioning statement: fits a new offer; the proposition is its
+  output [S7712][S7713].
+- Seasonal block: fits Ramadan and Eid; see the Ramadan playbook.
+- Brief read-back signed by the client: fits all; silence is not a yes.
+- Mandatories only: fits utility assets.
+
+## What the sources add, read 14 Dec 2026
+
+- The ABCD framework (attract, brand, connect, direct) is a checklist
+  for video briefs [S14]; the long-and-short balance sets the split
+  between brand and activation briefs [S11][S12].
+
+## More traps
+
+- A brief that lists channels but no behaviour change.
+- A proposition that is a feature in disguise.
+- Mandatories discovered at the preview.

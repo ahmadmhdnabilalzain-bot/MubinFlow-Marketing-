@@ -139,3 +139,30 @@ logged. Rush is not a reason to skip.
 - "If anyone was offended". Detect: the word "if" in the apology.
 - Two voices. Detect: a second reply from a staff account.
 - A statement that argues. Detect: any sentence about the tool.
+
+## Choosing
+
+- Pull, fix, replace: fits an error that is false, offensive or illegal.
+  Near alternative, leave and correct in a comment: why not, a wrong
+  claim or symbol stays public.
+- Statement: fits a public error someone has noticed; the anatomy (what
+  happened, what is done, what changes) is in the section. Silence with
+  a quiet fix: fits a small private error.
+- Comment policy: fits a hostile thread; reply only to facts.
+- The process fix: fits every error; name the check that missed it.
+- Hand to the managing director agent: fits a legal or reputational
+  matter; that agent settles with the client's own team.
+
+## What the sources add, read 14 Dec 2026
+
+- UAE law on rumours, cybercrimes and data protection and the media
+  content standards can apply to a wrong or harmful post
+  [S33][S32][S31]; the studio gives no legal view.
+- Misuse of the flag or emblem and AI depictions of national symbols are
+  regulated [S27][S28][S30].
+
+## More traps
+
+- A statement that blames a tool.
+- Deleting a post with no record.
+- A fix that repeats the error in another asset.

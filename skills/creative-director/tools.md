@@ -90,3 +90,22 @@ every line of Arabic you wrote before sending. Zero flags to pass.
   the text.
 - RGB for screens and CMYK for print: export proofs for each.
 - Auto-generated captions: always check Arabic captions.
+
+## Choosing a tool, by the job
+
+- Canva: fits client-editable templates with a locked brand kit. Near
+  alternative, Figma: fits a design system and handoff [S11424][S11425].
+- Whiteboard (Miro, Excalidraw, Penpot): fit concept work; Penpot and
+  Excalidraw are open source [S11428][S11429]; Miro is paid [S11426].
+- Frame.io: fits video review with timecoded notes [S11427].
+- Are.na: fits reference collection [S11430].
+- Asset libraries: read the licence page before use [S17][S11432]
+  [S11433].
+- Paid tools are named and marked as needing the managing director
+  agent; nothing is bought.
+
+## More traps
+
+- A free plan used for client work whose terms forbid it.
+- Review notes kept in a chat, not in the tool.
+- An API used without the client's consent for the data.

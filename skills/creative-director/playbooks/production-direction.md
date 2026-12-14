@@ -104,3 +104,23 @@ designer or social team.
 ## Effort
 
 One day of prep per shoot day; the same again for post.
+
+## Choosing
+
+- Shoot: fits real people, places and product truth. Generate: fits
+  ideas and plates; see AI asset direction. CGI: fits impossible views
+  and product launches; read the pipeline pages for colour and file
+  formats [S7715][S7717].
+- Hero film spec for products that must be exact: fits watches,
+  jewellery and cars.
+- Ramadan and sensitive shoots: fit all seasonal work; brief the stylist
+  and the cultural reviewer.
+- Loudness and captions in the delivery spec: -23.0 LUFS and -1 dBTP for
+  broadcast [S7700]; captions on synchronised media [S7707].
+- Directing talent: fits a shoot with cast; see freelancers.
+
+## More traps
+
+- A hero product generated and then shown as the real one.
+- Delivery with no loudness figure.
+- A set built before the cultural read.

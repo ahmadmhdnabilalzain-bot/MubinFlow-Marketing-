@@ -1,6 +1,6 @@
 # Framework: earlier marks and missed sightings
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## When to use
 
@@ -76,3 +76,28 @@ the other mark with a soft rating, or missed it.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Rank by picture, then trade, then market: fits any result handed in.
+  Near alternative, rank by status: why not, status moves a mark up
+  only; a lapsed mark can still be the nearest picture.
+- Tier 1 to the Creative Director today: fits a shared main element in
+  the same or a neighbouring trade. Tier 3 record only: fits a
+  different picture in another trade elsewhere.
+- Owning a missed sighting in the day: fits any challenge where the
+  sheet had a soft rating. Not an admission of law; it is a record of
+  what the sheet said.
+
+## What the issuing bodies say, read 14 Dec 2026
+
+- The ministry's database is public [S15]; WIPO's brand database
+  covers participating registers [S8304]. Both are the agent's tools.
+- The Nice classes carry goods and services [S8302]; the agent names
+  them.
+
+## More traps
+
+- A status of "unknown" dropped from the table.
+- A sheet without the date each mark was seen.
+- Telling the client a mark is clear because the sheet found nothing.

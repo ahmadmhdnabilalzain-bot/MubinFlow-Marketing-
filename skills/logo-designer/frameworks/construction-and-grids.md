@@ -1,6 +1,6 @@
 # Framework: construction and grids
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -78,3 +78,48 @@ working start tagged judgment. Do not quote one to a client as a rule.
 - Three grids layered to excuse every curve.
 - Nodes off the extremes: curves wobble when the mark is scaled.
 - Construction guides left visible in the export.
+
+## Vendor grids, read 14 Dec 2026
+
+- Material Design 2 builds a 24 dp icon on a 20 dp live area with 2 dp
+  padding, and gives keyline shapes: square 18 dp, circle 20 dp,
+  portrait rectangle 16 by 20, landscape 20 by 16 [S15200]. It sets
+  stroke 2 dp, outer corner radius 2 dp, inner corners square, and
+  asks for icons on whole pixels [S15200]. A dense layout uses a 20 dp
+  icon with a 16 dp live area [S15200].
+- Apple sets the app icon layout at 1024 by 1024 px for iOS, iPadOS,
+  macOS and visionOS, 1088 by 1088 for watchOS and 800 by 480 for
+  tvOS, and masks the corners itself [S15206].
+- A lockup is a fixed arrangement: its size, spacing and position are
+  the lockup, so the grid belongs with it [S15202].
+- A logotype may be custom lettering, not the name typed in a font
+  [S15203]. Build the letters on the grid, not just place them.
+
+## Methods the best specialists use
+
+1. Build on a small unit, not on the golden ratio. Material's 2 dp
+   unit gives every measure a whole number; one unit change moves
+   everything together [S15200].
+2. Snap nodes to whole units at the master size and to whole pixels at
+   the smallest size; check by exporting at 16 px.
+3. Keep the keyline layer in the working file, hidden in the export.
+4. Test the grid by cropping the mark to a circle, a rounded square
+   and a square; if one crop cuts a feature, the safe square is wrong.
+5. Draw a second grid for the small form; do not scale the large one.
+
+## Traps
+
+- Grid fits the mark but the Arabic name sits off it; give the Arabic
+  its own baseline and stem on the same module.
+- A grid with a unit that no output can show (0.37 px).
+- Hand-nudged nodes after grid snap, so the record no longer matches.
+
+## Choosing
+
+- Modular unit grid: fits icons, monolinear and geometric Kufic marks.
+  Near alternative, circle set: why not, a square mark gets fussy arcs.
+- Circle set: fits round badges and seals. Not for a long wordmark.
+- Golden ratio: only as a source of varied proportions; no source here
+  shows it makes a mark better [judgment].
+- No grid, drawn by eye: fits hand lettering; then the check is optical
+  correction at 24 px, and the shape is drawn once, in outline.

@@ -190,3 +190,23 @@ Reem's claim review and the regulator's approval before the fine
 cut; payment 30/40/30; usage: organic and paid, UAE, 12 months, end
 date written. Result recorded: craft 4, reliability 5, cost honesty 4,
 fit 4.
+
+## Choosing
+
+- Freelancer: fits one skill and a short job; key-person risk. Studio:
+  fits a shoot with crew, talent and insurance, or motion over about ten
+  days; a studio carries the producer's risk.
+- Director or DOP: judge the reel, not the deck.
+- Talent: judge a recent showreel and a read of your own script.
+- Creator: see the creator brief; the advertiser permit applies to paid
+  social promotional content [S50][S56].
+- Hire or freelancer for the agency itself: your craft view, the
+  decision is the managing director agent's.
+- Terms a person signs: usage, buy-out, moral rights and transfers
+  [S35]; ask counsel.
+
+## More traps
+
+- A pitch deck taken for a reel.
+- Usage left open on talent.
+- A vendor rated by relationship, not by the job's record.

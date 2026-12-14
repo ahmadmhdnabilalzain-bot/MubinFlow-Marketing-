@@ -88,3 +88,28 @@ Each entry: what it is; why it works [judgment]; make your own.
     specs, one line per label.
 11. **Listicle, explainer, FAQ.** Lead with the number or the
     question, one line per point, product beside the answer.
+
+## Choosing
+
+Pick the format after the angle (the reason to buy) and before polish.
+
+- Screen recording or demo: fits a product with a visible step (an app,
+  a booking, a tool). Near alternative, a lifestyle film: why not, it
+  does not show the step that earns the click.
+- Split frame or comparison: fits a claim you can prove on file; not a
+  claim about a rival the law may restrict.
+- Founder note or maker story: fits a small brand with a real person
+  and a true reason; needs consent in writing.
+- Review card: fits a service with real reviews; never invented.
+- Carousel: fits education or a list; the first card carries the claim.
+- Static: fits a small budget, a catalogue or an offer; video fits a
+  story or a demo. Meta advises a mix of image, video, carousel and
+  collection [S77].
+- Six or more placements: fits a broad objective where the platform
+  chooses; a single placement fits a tested creative [S77].
+
+## More traps
+
+- A format picked because a rival ran it.
+- A format with no first-three-seconds idea [S77].
+- The same format for every funnel stage; see the funnel map.

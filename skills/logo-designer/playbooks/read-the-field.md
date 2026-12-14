@@ -103,3 +103,33 @@ The field sheet, attached to the `logo-brief`.
 ## Effort
 
 One to two hours.
+
+## Choosing
+
+- Full field sheet (12 to 15 marks, three look-alikes, openings and
+  handles): fits any mark for a business with local competitors. Near
+  alternative, a quick scan: why not, a look-alike is found only after
+  concepts exist.
+- Category scan plus UAE cliché list: fits a new brand. A rebrand adds
+  the old mark's equity and the customers' read of it.
+- Register search: the client's agent does it; the studio does not
+  [S15] [S8304]. The sheet is a design aid and says so on its last
+  line.
+- Studied library first: fits when the brief names a taste. A cold
+  search first: fits when the client has no reference.
+
+## What the sources add, read 14 Dec 2026
+
+- WIPO's brand database is a public search across participating
+  registers [S8304]; the Nice classes give the language for a goods
+  list [S8302]. Both belong to the client's agent, not to our sheet.
+- Use the same frame for every competitor: logo, script pairing, colour,
+  shape count, silhouette at 24 px; the table then shows where the
+  field converges.
+
+## More traps
+
+- A sheet of the client's favourite brands, not of the field.
+- A look-alike rated "different enough"; use the fixed words in
+  earlier marks and missed sightings.
+- A field sheet without dates; a mark seen last year may have changed.
