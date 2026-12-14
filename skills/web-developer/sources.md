@@ -5349,3 +5349,52 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: cacheComponents: true; use cache on functions, components, files;
   cacheLife pairing; use cache: private; in-memory entries do not persist
   across serverless requests; Next.js 16.5 current on the blog
+## S18912
+- title: Documents checklist
+- publisher: Telr
+- url: https://telr.com/documents-checklist
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sole proprietorship and partnership or corporation document lists:
+  trade licence, passports and visas, MOA, three months of bank statements or
+  bank letter with IBAN and SWIFT
+## S18913
+- title: Website checklist
+- publisher: Telr
+- url: https://telr.com/website-checklist
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Content, prices and currency, card logos, About page, terms (UAE
+  domicile, OFAC, under 18), refund and cancellation policies, contact block
+## S18914
+- title: Technical requirements and F.A.Q.
+- publisher: Tabby Docs
+- url: https://docs.tabby.ai/introduction/faq.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: One environment for test and live by key prefix; live keys after
+  QA; TLS 1.2 or higher; eight webhook IP addresses; close against capture;
+  disputes live only
+## S18915
+- title: Webhook registration and authorise an order
+- publisher: Tamara Docs
+- url: https://docs.tamara.co/docs/webhook-subscription.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 9 December 2026; Partner Portal webhook of type Order,
+  HTTPS URL up to 255 characters; approved orders are authorised, only
+  authorised orders can be cancelled
+## S18916
+- title: WhatsApp Cloud API: get started
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/cloud-api/get-started
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Create app with the WhatsApp use case, connect a messaging
+  account, generate a temporary access token, send a test message, set up a
+  test webhook
