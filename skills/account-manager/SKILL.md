@@ -53,6 +53,9 @@ Open the file the client's words point to, and read it to its end:
 - "you decide", "I don't know", "do the photos again", "reshoot",
   "why is the shoot extra": [present the plan and field work](
   playbooks/present-the-plan-and-field-work.md)
+- "why did the numbers change", "the platform dropped a window",
+  "offline upload failed", "conversion dated wrongly": [platform
+  change history](frameworks/platform-change-history.md)
 - "approvals are very quick", "all green": [account health](
   frameworks/account-health-metrics.md), "A signal that looks good"
 
@@ -107,6 +110,10 @@ free revision. Performance Lead or Marketing Analyst: result or
 measurement disputes.
 
 ## Router
+
+Frameworks:
+- [Platform change history](frameworks/platform-change-history.md): read
+  when a platform changed a window, model, API route or column.
 
 Playbooks:
 - [Request to brief](playbooks/request-to-brief.md): read for a new request.

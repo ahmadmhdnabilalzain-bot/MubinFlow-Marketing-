@@ -696,3 +696,101 @@ Every source used in this pack, retrieved on the date shown.
 - tier: X
 - supports: QBR elements and agenda sent ahead; quotes executive engagement
   2.5 times more likely to renew (software vendor research)
+
+## S36400
+- title: Limits and Best Practices (Ads Insights API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/insights/best-practices
+- published: 2026-05-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: reach with breakdowns over 13 months, 10 async requests per
+  ad account per day; async jobs up to an hour; split queries by date
+
+## S36401
+- title: Ads Insights API Metric Availability Updates
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/blog/post/2025/10/16/ads-insights-api-metric-availability-updates/
+- published: 2025-10-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2026-01-12 removal of 7d_view and 28d_view; breakdown history
+  limits of 13 and 6 months; totals kept 37 months
+
+## S36402
+- title: Manage offline conversions (Google Ads API)
+- publisher: Google for Developers
+- url: https://developers.google.com/google-ads/api/docs/conversions/upload-clicks
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2026-06-15 Data Manager API rule; allowlist test window
+  2025-12-17 to 2026-06-15; developer token sunset 2026-09-09; three
+  hours for imported statistics to appear
+
+## S36403
+- title: Google Ads API release notes
+- publisher: Google for Developers
+- url: https://developers.google.com/google-ads/api/docs/release-notes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unified enhanced conversions setting; CLICK attribution
+  event type; by-conversion-date metrics
+
+## S36404
+- title: About conversion tracking columns (time-lag and click-time rules)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6270625
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: primary columns by click time; All conv. (by conv. time)
+
+## S36405
+- title: About attribution models
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6259715
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first click, linear, time decay, position-based no longer
+  supported; moved to data-driven; last click remains; no date given
+
+## S36406
+- title: About conversion windows
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3123169
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: defaults 30, 3 and 1 days; up to 90 days; changes apply
+  going forward only
+
+## S36407
+- title: Best practices (Data Manager API)
+- publisher: Google for Developers
+- url: https://developers.google.com/data-manager/api/get-started/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: timestamps not future or beyond the look-back window; RFC 3339
+
+## S36408
+- title: Sending Offline Events Using the Conversions API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/offline-conversions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_time up to 7 days; whole request fails; store events
+  within 62 days; dataset needed; legacy offline API named legacy
+
+## S36409
+- title: 2025 Out-of-cycle changes
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/out-of-cycle-changes/occ-2025
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2025-06-10 parameters ignored; reach limit for old breakdowns
