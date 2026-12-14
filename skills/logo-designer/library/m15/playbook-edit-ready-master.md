@@ -43,7 +43,7 @@ list of versions from the brief.
 - The Arabic was looked at in a picture at print size.
 - Fonts used and their licences are in the note.
 - A paid-tool native file is marked "needs the owner" or left out.
-- Nothing in the note says the mark is cleared, registered or unique.
+- The note makes no claim of clearance, registration or uniqueness.
 
 ## Worked example (invented)
 

@@ -156,7 +156,8 @@ searches, not from every line.
 - Asset libraries and AI generators: held
   (library/m15/asset-libraries-and-ai.md). Unit M15; model depth sits in
   media-generation
-- Review, annotation and checkers: held (tools.md, scripts/*.mjs)
+- Review, annotation and checkers: held (tools.md, scripts/*.mjs,
+  library/m15/review-and-annotation.md). Unit M15
 - Machine Arabic check: held (tools.md)
 
 ### Choosing
