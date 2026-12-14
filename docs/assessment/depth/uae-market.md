@@ -30,3 +30,13 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
 - `scope.md`: 2 (was 2); rule file; no Choosing needed beyond decline test
 - `tone-imagery.md`: 2 (was 1); Choosing added; few sources
 - `working-week.md`: 2 (was 2); has Choosing the hour; Ramadan 2027 hours open
+
+## D49 (2026-12-14): Choosing added to files at 2 with none
+
+- 2>2 arabic-address-forms.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 calendar-fixed.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 calendar-sport-culture.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 digits-and-bidi.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 people.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 retail-and-delivery-platforms.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 scope.md - Choosing and traps added from the file; vendor settings not re-read

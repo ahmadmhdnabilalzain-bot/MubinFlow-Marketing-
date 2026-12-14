@@ -75,3 +75,38 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
   2026-12-06; no Choosing
 - `vat-filing-and-reverse-charge.md`: 3 (was 2); cash-payment rule read;
   effective date not given
+
+## D49 (2026-12-14): Choosing added to files at 2 with none
+
+- 2>2 ads-in-ai-answers.md - policy page re-read 2026-12-14; Google, Microsoft pages unread
+- 2>2 advertiser-and-creator-permits.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 ai-generated-content.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 change-watch.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 comparative-and-endorsements.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 consumer-protection.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 content-types-and-disclosure.md - Choosing and traps added from the file; vendor settings not re-read
+- ->2 data-protection-choosing.md - new split file
+- 2>2 data-protection.md - Choosing in data-protection-choosing.md; PDPL portal 403
+- 2>2 digital-accessibility.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 education-advertising.md - Choosing and traps added from the file; vendor settings not re-read
+- ->2 electronic-marketing-choosing.md - new split file
+- 2>2 electronic-marketing.md - Choosing in electronic-marketing-choosing.md; sender-ID fees unread
+- 2>2 financial-promotion-regimes.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 financial-promotion.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 food-supplements-cosmetics.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 healthcare-advertising.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 ip-and-likeness-more.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 ip-and-likeness.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 map-of-regulators.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 media-content-standards.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 music-and-broadcast-rights.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 online-content-cybercrime.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 outdoor-and-site-permits.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 people-consent-in-media.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 platform-ad-policies-meta-formats.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 platform-ad-policies-meta-google.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 platform-ad-policies-other.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 promotions-and-competitions.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 restricted-categories-more.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 restricted-categories.md - Choosing and traps added from the file; vendor settings not re-read
+- 2>2 third-party-services-and-ai-tools.md - Choosing and traps added from the file; vendor settings not re-read
