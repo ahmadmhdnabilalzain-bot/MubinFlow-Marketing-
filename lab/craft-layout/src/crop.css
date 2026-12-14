@@ -1,0 +1,14 @@
+/* Crop: show region (x y w h, source px) of a screen at a scale set by
+   the container width, so the framed text stays readable. */
+.crop { --sw: 780; --x: 0; --y: 0; --w: 780; --h: 520;
+  container-type: inline-size; position: relative; overflow: hidden;
+  aspect-ratio: var(--w) / var(--h); border-radius: 14px;
+  background: #fbfaf7; border: 1px solid var(--line); }
+.crop img { position: absolute; max-width: none; height: auto;
+  width: calc(100cqw * var(--sw) / var(--w));
+  left: calc(-100cqw * var(--x) / var(--w));
+  top: calc(-100cqw * var(--y) / var(--w)); }
+.frame { border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
+  background: #fbfaf7; box-shadow: 0 30px 60px -30px rgb(10 21 18 / 0.45),
+  0 2px 0 rgb(255 255 255 / 0.6) inset; }
+.frame img { width: 100%; }

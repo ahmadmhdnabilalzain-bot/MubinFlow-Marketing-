@@ -1,0 +1,52 @@
+@import './base.css';
+@import './states.css';
+@import './crop.css';
+@import './chrome.css';
+.sec-h { margin-bottom: clamp(24px, 3vw, 40px); display: grid; gap: 12px; }
+.sec-h > * { margin: 0; }
+
+/* A: large readable screen, wider than the text container */
+.big { width: min(100% - 24px, 1392px); margin-inline: auto; }
+
+/* B: zoom crop + annotation (HTML text, never baked into the bitmap) */
+.zoom { display: grid; gap: 20px; align-items: center; }
+@media (min-width: 900px) { .zoom { grid-template-columns: 5fr 7fr; } }
+.zoom .crop { box-shadow: 0 24px 50px -28px rgb(10 21 18 / 0.5); }
+.ann { position: relative; padding-inline-start: 20px; display: grid; gap: 6px; }
+.ann::before { content: ''; position: absolute; inset-inline-start: 0; top: 6px;
+  bottom: 6px; width: 3px; border-radius: 2px; background: var(--signal); }
+.ann b { font-size: var(--fs-h3); letter-spacing: -0.02em; }
+.ann span { color: var(--fg-2); }
+.ring { position: absolute; border: 2px solid var(--signal); border-radius: 12px;
+  box-shadow: 0 0 0 9999px rgb(10 21 18 / 0.18); pointer-events: none; }
+
+/* C: perspective frame. Flat at rest on phone; tilted from 720px. */
+.persp { perspective: 1600px; padding-block: 24px; }
+.persp .frame { transform: rotateY(calc(-14deg * var(--dir))) rotateX(6deg);
+  transform-origin: 50% 50%; transition: transform 0.6s var(--ease); }
+.persp:hover .frame { transform: none; }
+@media (max-width: 719px) { .persp .frame { transform: rotateX(4deg); } }
+
+/* D: scroll-scrubbed reveal across screens */
+.scrub { height: 360vh; position: relative; }
+.scrub-stage { position: sticky; top: 56px; height: calc(100vh - 56px);
+  display: grid; align-content: center; gap: 20px; overflow: hidden; }
+.deck { position: relative; width: min(100% - 2 * var(--margin), 980px);
+  margin-inline: auto; aspect-ratio: 900 / 560; }
+.deck .frame { position: absolute; inset: 0; }
+.deck .frame img { height: 100%; object-fit: contain; object-position: top; }
+.deck .frame { --p: 0; opacity: calc(var(--in, 1) * (1 - var(--gone, 0)));
+  transform: translateY(calc((1 - var(--in, 1)) * 40px))
+    scale(calc(0.94 + 0.06 * var(--in, 1))); }
+.caption { text-align: center; font: 400 13px var(--f-mono); height: 1.4em; }
+.caption span { display: none; }
+.caption span.on { display: inline; }
+.dots { display: flex; gap: 8px; justify-content: center; }
+.dots i { width: 28px; height: 3px; background: var(--line); border-radius: 2px;
+  transition: background 0.3s; }
+.dots i.on { background: var(--green); }
+@media (max-width: 719px) { .deck { aspect-ratio: 4 / 3; }
+  .scrub-stage { top: 52px; } }
+.scrub.flat .scrub-stage { position: static; height: auto; padding-block: 40px; }
+.scrub.flat .deck { aspect-ratio: auto; display: grid; gap: 16px; }
+.scrub.flat .deck .frame { position: static; opacity: 1; transform: none; }

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phone recomposition</title>
+<link rel="stylesheet" href="/src/phone.css">
+</head><body>
+<section class="beat"><div class="wrap">
+ <p class="eyebrow">Phone / each beat at 375, recomposed</p>
+ <h1 class="h2">Nine beats, <span class="accent-word">not stacked</span>.</h1>
+ <p class="lead">Each frame is the real beat at 375 px: hero swaps to a
+ mobile-shaped screen, bento becomes a 2-column mosaic, the rail turns
+ vertical, the comparison puts each label over two cells.</p>
+ <div class="phones" id="phones"></div>
+</div></section>
+<script type="module">
+ import { mount } from '/src/shell.js'; mount('6-phone');
+ const names = ['hero', 'number', 'sticky split', 'bento', 'rail',
+  'comparison', 'quote', 'type wall', 'closing'];
+ const box = document.getElementById('phones');
+ const lang = new URLSearchParams(location.search).get('lang');
+ names.forEach((n, i) => box.insertAdjacentHTML('beforeend',
+  `<div class="ph"><h3>${i + 1} ${n}</h3><div class="ph-frame">
+   <iframe src="/2-beats.html?only=${i + 1}${lang ? '&lang=' + lang : ''}"
+    title="${n}" loading="eager"></iframe></div></div>`));
+ const fit = () => document.querySelectorAll('.ph-frame').forEach((f) =>
+  f.style.setProperty('--k', (f.clientWidth / 375).toFixed(3)));
+ fit(); addEventListener('resize', fit);
+ // Fit each frame height to its beat so nothing is cut off.
+ document.querySelectorAll('iframe').forEach((fr) => fr.addEventListener(
+  'load', () => {
+   const d = fr.contentDocument;
+   const h = d.querySelector('[data-beat]').offsetHeight;
+   fr.style.height = h + 'px';
+   const f = fr.parentNode; f.style.aspectRatio = `375 / ${h}`; fit();
+  }));
+</script></body></html>
