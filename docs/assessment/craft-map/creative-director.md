@@ -31,12 +31,12 @@ searches, not from every line.
 **Brief**
 - Creative brief and single-minded proposition: held
   (playbooks/creative-brief.md, frameworks/single-minded-proposition.md)
-- Insight mining and strategy hand-over: thin
-  (playbooks/strategy-brand-review.md). Reviews strategy; no insight-finding
-  method
-- Brand platform, positioning and purpose: thin
-  (playbooks/strategy-brand-review.md). Review only; no positioning or platform
-  authoring
+- Insight mining and strategy hand-over: held
+  (library/j1/insight-mining.md). Review stays in
+  playbooks/strategy-brand-review.md
+- Brand platform, positioning and purpose: held
+  (library/j1/positioning-and-platform.md). Review in
+  playbooks/strategy-brand-review.md
 - Briefing creators and freelancers: held (playbooks/brief-a-creator.md)
 **Idea**
 - Concept routes and big-idea generation: held (frameworks/concept-routes.md,
@@ -63,8 +63,8 @@ searches, not from every line.
 - Brand voice and messaging: held (playbooks/brand-voice-messaging.md)
 - Naming and brand architecture: held (frameworks/brand-architecture-naming.md)
 **Image**
-- Art direction of photography: thin (frameworks/imagery-motion.md,
-  honest-picture.md). No lighting, casting, styling or retouch direction
+- Art direction of photography: held (library/j1/photo-direction.md,
+  frameworks/imagery-motion.md, honest-picture.md)
 - Typography across Arabic and Latin: held
   (frameworks/typography-arabic-latin.md, minimum-line-widths.md)
 - Colour and accessibility: held (frameworks/colour-accessibility.md)
@@ -72,23 +72,20 @@ searches, not from every line.
 - Distinctive assets: held (frameworks/distinctive-assets.md)
 - Brand guidelines authoring: held (playbooks/brand-guidelines.md,
   templates/brand-guidelines.md)
-- Packaging direction: thin (frameworks/sector-luxury.md). Sector mentions; no
-  pack-structure or shelf-impact method
-- Retail, in-store and environmental design direction: missing. Not taught
-- 3D, CGI and VFX direction: thin (frameworks/imagery-motion.md). Two mentions;
-  no direction method or cost model
+- Packaging direction: held (library/j1/packaging-direction.md)
+- Retail, in-store and environmental design direction: held
+  (library/j1/retail-environment-direction.md)
+- 3D, CGI and VFX direction: held (library/j1/cgi-vfx-direction.md)
 **Moving**
 - Hero film craft: held (frameworks/hero-film-craft.md)
 - Production direction and quotes: held (playbooks/production-direction.md,
   frameworks/production-quotes.md, production-budgets.md)
-- Sound, music and voice direction: thin (frameworks/ramadan-sound.md). Ramadan
-  sound only; no general sonic-direction method
-- Directors, shoots and post oversight: thin
-  (playbooks/production-direction.md). No on-set or edit-suite direction
-  practice
+- Sound, music and voice direction: held
+  (library/j1/sonic-direction.md, frameworks/ramadan-sound.md)
+- Directors, shoots and post oversight: held
+  (library/j1/set-and-suite-practice.md, playbooks/production-direction.md)
 - AI asset direction: held (frameworks/ai-asset-direction.md)
-- Motion and animation direction: thin (frameworks/imagery-motion.md). Not a
-  method; motion-design pack held but small mention
+- Motion and animation direction: held (library/j1/motion-direction.md)
 **Platform**
 - Platform-native creative: held (frameworks/platform-native-creative.md)
 - Ad format library: held (frameworks/ad-format-library.md,
@@ -122,9 +119,9 @@ searches, not from every line.
   model
 - Personal taste and critique vocabulary: held (taste pack)
 - Awards and craft standards: held (frameworks/craft-standards-awards.md)
-- Creative effectiveness (Effie, IPA) and pre-testing: thin
-  (frameworks/pre-testing.md, playbooks/creative-testing.md). Testing held; no
-  effectiveness case-building
+- Creative effectiveness (Effie, IPA) and pre-testing: held
+  (library/j1/effectiveness-case.md, frameworks/pre-testing.md,
+  playbooks/creative-testing.md)
 - Scope and automated review limits: held
   (frameworks/scope-and-automated-review.md)
 - Signoff dates and fixed slots: held
