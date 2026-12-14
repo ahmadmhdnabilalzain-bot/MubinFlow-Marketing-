@@ -1,10 +1,8 @@
 # Art-directed imagery: generated photographs, graded in the page
 
-Verified: 2026-12-14. Starter: [cap-imagery-starter.md](cap-imagery-starter.md)
-and [part 2](cap-imagery-starter-shader.md) (a Vite page, as
-code blocks to copy). Stills of the starter with
-test photographs are in `lab/cap-imagery/shots/` (lab is for the
-lead; the agent works from the starter templates and this note).
+Verified: 2026-12-14. Starter: `templates/imagery-starter/` in this
+pack (a Vite project; see its README.md). Stills of it with test
+photographs are in `lab/cap-imagery/shots/` (for the lead).
 
 ## Technique
 
@@ -67,8 +65,8 @@ page so the set reads as one shoot.
 
 ## Art direction in the page
 
-Copy the two starter templates into a Vite project. Put the finished files in
-`assets/generated/` and name each in `src/slots.json`:
+Copy `templates/imagery-starter/` into the project. Put the finished
+files in `assets/generated/` and name each in `src/slots.json`:
 
 ```json
 "hero": { "file": "hero.jpg", "look": "duotone",

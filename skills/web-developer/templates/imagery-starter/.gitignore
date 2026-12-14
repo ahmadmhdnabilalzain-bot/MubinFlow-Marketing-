@@ -1,4 +1,4 @@
 node_modules/
 dist/
 assets/generated/*
-!assets/generated/.gitkeep
+!assets/generated/README.md
