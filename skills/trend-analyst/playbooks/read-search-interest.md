@@ -71,6 +71,10 @@ Arabic and English; the season.
   setting was not shown there. Run the query with region UAE and
   record the region in the saved row.
 
+- Export a chart as CSV from the chart's Download button; credit
+  reused data "Data source: Google Trends" and never cite it with
+  Google Ads data [S12907].
+
 ## Traps
 
 - Arabic dialect spellings (for example one word written two ways)
