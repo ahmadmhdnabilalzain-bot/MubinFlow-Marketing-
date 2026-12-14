@@ -14,7 +14,7 @@ of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 81. Held: 43. Thin: 28. Missing: 10.
+- Topics: 81. Held: 70. Thin: 10. Missing: 1 (T77). After unit H5.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -61,20 +61,18 @@ of LEDGER 4gt.
 
 - T07 Chroma and luma keying, difference keys: HELD.
   blender/compositor-keying-masks.md, motion-design/keying-and-roto.md.
-- T08 Despill and edge colour: THIN. Mentioned in keying files; no despill
-  algorithm comparison or edge-extend recipe.
-- T09 Core and edge mattes, garbage mattes: THIN.
-  blender/compositor-keying-masks.md; no layered-matte method.
+- T08 Despill and edge colour: HELD. library/h5/matte-craft-2.md. (H5).
+- T09 Core and edge mattes, garbage mattes: HELD. library/h5/matte-craft-2.md.
+  (H5).
 **Roto**
 
-- T10 Rotoscoping and spline work: THIN. motion-design/keying-and-roto.md; no
-  shape-count, motion-blur-aware roto method.
-- T11 AI matting and segmentation (SAM, robust video matting): MISSING. No file;
-  only service cut-outs named.
+- T10 Rotoscoping and spline work: HELD. library/h5/matte-craft-2.md. (H5).
+- T11 AI matting and segmentation (SAM, robust video matting): HELD.
+  library/h5/ai-matting.md (code not run). (H5).
 - T12 Cut-out of a subject for compositing: HELD.
   playbooks/cut-out-a-subject.md, frameworks/matte-quality.md.
-- T13 Hair, glass, smoke and motion-blur edges: THIN.
-  playbooks/glass-caustics-and-hero-finish.md; hair and smoke edges not covered.
+- T13 Hair, glass, smoke and motion-blur edges: HELD.
+  library/h5/matte-craft-2.md. (H5).
 - T14 Matte quality tests (edge, flicker, chatter): HELD.
   frameworks/matte-quality.md.
 ### Integration
@@ -87,54 +85,52 @@ of LEDGER 4gt.
   frameworks/light-shadow-reflection.md.
 - T17 Reflections and glass caustics: HELD.
   playbooks/glass-caustics-and-hero-finish.md.
-- T18 Relighting a shot (normals, depth, 2.5D): THIN.
-  playbooks/relight-a-shot.md; no depth-map or normal-pass method.
-- T19 Light wrap and spill from environment: THIN. Named in matte-quality; no
-  method.
+- T18 Relighting a shot (normals, depth, 2.5D): HELD.
+  library/h5/relight-with-depth.md. (H5).
+- T19 Light wrap and spill from environment: HELD.
+  library/h5/relight-with-depth.md. (H5).
 **Camera**
 
 - T20 Perspective, scale and lens match: HELD.
   frameworks/perspective-scale-and-lens.md.
-- T21 Lens distortion, vignette, chromatic aberration: THIN.
-  blender/lens-and-finish-effects.md; no undistort-comp-redistort method.
-- T22 Depth of field, defocus, bokeh match: THIN.
-  blender/lens-and-finish-effects.md; no match-to-plate method.
-- T23 Motion blur and shutter match: THIN.
-  motion-design/principles-as-numbers.md; no shutter-angle matching.
+- T21 Lens distortion, vignette, chromatic aberration: HELD.
+  library/h5/camera-match.md. (H5).
+- T22 Depth of field, defocus, bokeh match: HELD. library/h5/camera-match.md.
+  (H5).
+- T23 Motion blur and shutter match: HELD. library/h5/camera-match.md. (H5).
 **Image**
 
 - T24 Grain, noise and sharpness match: HELD.
   frameworks/grain-sharpness-and-colour-match.md.
-- T25 Black-level, haze and atmosphere match: THIN.
-  grain-sharpness-and-colour-match.md; haze and Gulf dust not treated.
-- T26 Phone footage and rolling-shutter issues: THIN.
-  frameworks/crop-arithmetic-phone-footage.md; no rolling-shutter fix method.
+- T25 Black-level, haze and atmosphere match: HELD. library/h5/camera-match.md.
+  (H5).
+- T26 Phone footage and rolling-shutter issues: HELD.
+  library/h5/camera-match.md. (H5).
 ### Tracking
 
 **Track**
 
 - T27 2D point and planar tracking: HELD. playbooks/track-and-attach.md,
   blender/tracking-and-stabilisation.md.
-- T28 3D camera solve and match-move: THIN.
-  blender/tracking-and-stabilisation.md; no solve-quality or lens-calibration
-  method.
+- T28 3D camera solve and match-move: HELD.
+  library/h5/camera-solve-and-screens.md. (H5).
 - T29 Stabilise, smooth and re-apply motion: HELD.
   blender/tracking-and-stabilisation.md, motion-design/tracking-and-repair.md.
 - T30 Attaching graphics and screens to surfaces: HELD.
   playbooks/track-and-attach.md, playbooks/graphics-over-film.md.
-- T31 Screen replacement: THIN. track-and-attach.md; no reflection and bezel
-  recipe.
-- T32 Object and face tracking for beauty or masking: MISSING. No file.
+- T31 Screen replacement: HELD. library/h5/camera-solve-and-screens.md. (H5).
+- T32 Object and face tracking for beauty or masking: HELD.
+  library/h5/camera-solve-and-screens.md. (H5).
 ### Repair
 
 **Clean-up**
 
 - T33 Removal: wires, rigs, logos, people: HELD.
   playbooks/clean-up-and-remove.md.
-- T34 Clean plates and temporal fill: THIN. clean-up-and-remove.md; no
-  clean-plate capture brief or temporal-fill method.
-- T35 Inpainting and generative fill: THIN.
-  playbooks/repair-generated-faults.md; no model comparison, no licence list.
+- T34 Clean plates and temporal fill: HELD.
+  library/h5/clean-plates-and-beauty.md. (H5).
+- T35 Inpainting and generative fill: HELD.
+  library/h5/clean-plates-and-beauty.md. (H5).
 - T36 Dust, scratches, flicker, banding repair: THIN.
   playbooks/repair-generated-faults.md; flicker only.
 - T37 Repairing generated faults (hands, morphing, text): HELD.
@@ -160,24 +156,24 @@ of LEDGER 4gt.
   once; no capture-to-comp method.
 - T45 Landmarks, likeness and the dead: HELD.
   frameworks/landmarks-and-the-dead.md.
-- T46 Beauty work and face or body retouch on film: MISSING. No file.
+- T46 Beauty work and face or body retouch on film: HELD.
+  library/h5/clean-plates-and-beauty.md. (H5).
 ### Effects
 
 **Elements**
 
 - T47 Action effects and the hit frame: HELD.
   playbooks/action-effects-and-the-hit-frame.md.
-- T48 Smoke, fire, dust, water elements: THIN.
-  action-effects-and-the-hit-frame.md; no element-library method or licence
-  list.
-- T49 Particles, sparks, ambient dust: THIN.
-  motion-design/depth-and-richness.md; no particle-comp recipes.
-- T50 Volumetrics, god rays, haze: THIN. blender/lens-and-finish-effects.md;
-  thin.
-- T51 Sky replacement and set extension: MISSING. No file.
-- T52 Matte painting and 2.5D projection: MISSING. No file.
-- T53 Digital crowds and duplication: THIN. media-generation people-and-crowds
-  notes; no comp method.
+- T48 Smoke, fire, dust, water elements: HELD. library/h5/element-library.md.
+  (H5).
+- T49 Particles, sparks, ambient dust: HELD. library/h5/element-library.md.
+  (H5).
+- T50 Volumetrics, god rays, haze: HELD. library/h5/element-library.md. (H5).
+- T51 Sky replacement and set extension: HELD. library/h5/set-extension.md.
+  (H5).
+- T52 Matte painting and 2.5D projection: HELD. library/h5/set-extension.md.
+  (H5).
+- T53 Digital crowds and duplication: HELD. library/h5/element-library.md. (H5).
 - T54 Licensed element libraries and logs: HELD.
   frameworks/licensed-element-log.md.
 - T55 Glow, bloom, lens flare and screen effects: THIN.
@@ -214,19 +210,22 @@ of LEDGER 4gt.
 
 **Node**
 
-- T70 Nuke node graph, scripting, gizmos: MISSING. Hand-off only; no Nuke node
-  reference or Python.
-- T71 Fusion node tools in Resolve free: MISSING. Named; no tool reference.
+- T70 Nuke node graph, scripting, gizmos: THIN. library/h5/tools-nuke.md.
+  Reference only, not run (H5).
+- T71 Fusion node tools in Resolve free: THIN. library/h5/tools-fusion.md.
+  Reference only, not run (H5).
 - T72 Blender compositor (nodes, passes, Cryptomatte): HELD.
   blender/compositor-nodes-*.md (5 files), compositor-keying-masks.md.
 - T73 After Effects layers, precomps, expressions: THIN.
   motion-design/tool-lottie-rive.md side; hand-off playbook only.
-- T74 Natron and open node compositors: MISSING. No file.
+- T74 Natron and open node compositors: THIN. library/h5/tools-natron.md.
+  Reference only, not run (H5).
 **Open**
 
-- T75 FFmpeg filters for matte and overlay (alphamerge, blend): THIN.
-  compositor/tools.md "FFmpeg filters"; no option-level reference.
-- T76 OpenCV and Python for tracking, inpainting, measures: MISSING. No file.
+- T75 FFmpeg filters for matte and overlay (alphamerge, blend): HELD.
+  library/h5/tools-open-code.md. (H5).
+- T76 OpenCV and Python for tracking, inpainting, measures: HELD.
+  library/h5/tools-open-code.md. (H5).
 - T77 ComfyUI and open image models for repair: MISSING. Named in passing; no
   workflow.
 - T78 Frame measures: matte edge, flicker, colour distance: HELD.
@@ -237,8 +236,8 @@ of LEDGER 4gt.
 
 - T79 Composite, regenerate or reshoot decision: HELD.
   playbooks/when-not-to-composite.md, who-does-the-work framework.
-- T80 Matte method fit (key, roto, AI, regenerate): THIN.
-  frameworks/matte-quality.md; no choice rule by subject.
+- T80 Matte method fit (key, roto, AI, regenerate): HELD.
+  library/h5/matte-craft-2.md; library/h5/ai-matting.md. (H5).
 - T81 Alternatives rejected recorded in the pass: THIN.
   templates/composite-pass.md.
 ## Tools of a top practitioner
