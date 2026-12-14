@@ -22,8 +22,10 @@ export function makeTriangle() {
   return g;
 }
 
-export function createStage(canvas) {
+// opts.lowScale: extra resolution cut on the low tier (heavy shaders).
+export function createStage(canvas, opts = {}) {
   const tier = detectTier();
+  if (tier.name === 'low') tier.scale *= opts.lowScale ?? 1;
   const renderer = new THREE.WebGLRenderer({
     canvas, antialias: false, alpha: false, powerPreference: 'high-performance',
   });

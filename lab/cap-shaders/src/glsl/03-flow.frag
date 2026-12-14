@@ -21,8 +21,9 @@ void main() {
   vec3 bg = mix(uInk, uDeep * 0.55, smoothstep(1.0, 0.0, vUv.y) * 0.8);
   float vig = smoothstep(1.25, 0.25, length(vUv - 0.5) * 1.4);
   bg *= 0.6 + 0.4 * vig;
-  vec3 film = 1.0 - exp(-d * 1.5);
-  vec3 c = bg + film + uSand * (spec * 0.35 + rim * 0.5) * min(1.0, lum(vec2(0)) * 3.0);
+  vec3 film = 1.0 - exp(-d * 2.1);
+  float lit = min(1.0, lum(vec2(0)) * 3.0);
+  vec3 c = bg + film + uSand * (spec * 0.35 + rim * 0.5) * lit;
   c = grain(c, gl_FragCoord.xy, uTime, uGrain);
   gl_FragColor = vec4(dither(c, gl_FragCoord.xy, uTime), 1.0);
 }

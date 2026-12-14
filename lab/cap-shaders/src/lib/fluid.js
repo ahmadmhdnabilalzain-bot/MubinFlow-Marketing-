@@ -111,7 +111,8 @@ export class Fluid {
       this.pres.swap();
     }
     this.pass('GRADIENT', this.vel.write, (u) => {
-      u.uSrc.value = this.vel.read.texture; u.uPres.value = this.pres.read.texture;
+      u.uSrc.value = this.vel.read.texture;
+      u.uPres.value = this.pres.read.texture;
       u.uTexel.value = st; });
     this.vel.swap();
   }

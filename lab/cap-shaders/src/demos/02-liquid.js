@@ -47,13 +47,14 @@ async function start() {
   const { renderer, camera, size, tier } = stage;
   const aniso = renderer.capabilities.getMaxAnisotropy();
   const [ta, tb] = await Promise.all(names.map((n) => loadTex(n, aniso)));
+  const V2 = (x = 0, y = 0) => new THREE.Vector2(x, y);
   const u = {
-    uA: { value: ta }, uB: { value: tb }, uRes: { value: new THREE.Vector2() },
-    uCard: { value: new THREE.Vector2() }, uMouse: { value: new THREE.Vector2(.5, .5) },
-    uVel: { value: new THREE.Vector2() }, uTime: { value: 0 },
-    uP: { value: 0 }, uHover: { value: 0 }, uOct: { value: Math.min(tier.octaves, 3) },
-    uGrain: { value: 0.035 }, uShift: { value: phone ? 0.1 : 0.1 }, uInk: { value: colour('ink') },
-    uDeep: { value: colour('deep') },
+    uA: { value: ta }, uB: { value: tb }, uRes: { value: V2() },
+    uCard: { value: V2() }, uMouse: { value: V2(0.5, 0.5) },
+    uVel: { value: V2() }, uTime: { value: 0 }, uP: { value: 0 },
+    uHover: { value: 0 }, uOct: { value: Math.min(tier.octaves, 3) },
+    uGrain: { value: 0.035 }, uShift: { value: 0.1 },
+    uInk: { value: colour('ink') }, uDeep: { value: colour('deep') },
   };
   const scene = new THREE.Scene();
   const mesh = new THREE.Mesh(makeTriangle(), new THREE.ShaderMaterial({
@@ -61,13 +62,24 @@ async function start() {
     fragmentShader: noise + finish + frag }));
   mesh.frustumCulled = false;
   scene.add(mesh);
-  wire(u, renderer, camera, scene, size);
+  const input = pointerState(u);
+  loop(stage, (t, dt) => {
+    input.update(dt);
+    u.uTime.value = t;
+    u.uRes.value.set(size.w, size.h);
+    const [cw, ch] = cardSize(size.css[0], size.css[1]);
+    u.uCard.value.set(cw * size.k, ch * size.k);
+    renderer.render(scene, camera);
+  }, 4);
 }
 
-function wire(u, renderer, camera, scene, size) {
-  const aim = new THREE.Vector2(.5, .5), prev = new THREE.Vector2(.5, .5);
+// Pointer, hover and the click toggle; update() eases every uniform.
+function pointerState(u) {
+  const aim = new THREE.Vector2(0.5, 0.5), prev = aim.clone();
+  const forced = Q.has('hover');
   let target = Q.has('p') ? parseFloat(Q.get('p')) : 0, hover = 0;
-  if (Q.has('mx')) { aim.set(+Q.get('mx'), +Q.get('my')); u.uMouse.value.copy(aim); }
+  if (Q.has('mx')) aim.set(+Q.get('mx'), +Q.get('my'));
+  u.uMouse.value.copy(aim);
   addEventListener('pointermove', (e) => {
     aim.set(e.clientX / innerWidth, 1 - e.clientY / innerHeight);
     hover = 1;
@@ -78,21 +90,17 @@ function wire(u, renderer, camera, scene, size) {
     btn.setAttribute('aria-pressed', String(target === 1));
   };
   btn.addEventListener('click', flip);
-  renderer.domElement.addEventListener('click', flip);
-  const forced = Q.has('hover');
+  stage.renderer.domElement.addEventListener('click', flip);
   if (stage.still) u.uP.value = target;
-  loop(stage, (t, dt) => {
-    u.uMouse.value.lerp(aim, 1 - Math.exp(-dt * 9));
-    const v = u.uMouse.value.clone().sub(prev).multiplyScalar(1 / Math.max(dt, 1e-3));
+  const ease = (dt, k) => 1 - Math.exp(-dt * k);
+  return { update(dt) {
+    u.uMouse.value.lerp(aim, ease(dt, 9));
+    const v = u.uMouse.value.clone().sub(prev)
+      .multiplyScalar(0.25 / Math.max(dt, 1e-3));
     prev.copy(u.uMouse.value);
-    u.uVel.value.lerp(forced ? new THREE.Vector2(+Q.get('vx') || 0.12, +Q.get('vy') || 0)
-      : v.multiplyScalar(0.25), 1 - Math.exp(-dt * 10));
-    u.uHover.value += ((forced ? 1 : hover) - u.uHover.value) * (1 - Math.exp(-dt * 6));
-    if (!stage.still) u.uP.value += (target - u.uP.value) * (1 - Math.exp(-dt * 2.6));
-    u.uTime.value = t;
-    u.uRes.value.set(size.w, size.h);
-    const [cw, ch] = cardSize(size.css[0], size.css[1]);
-    u.uCard.value.set(cw * size.k, ch * size.k);
-    renderer.render(scene, camera);
-  }, 4);
+    const vel = forced ? new THREE.Vector2(+Q.get('vx') || 0.12, 0) : v;
+    u.uVel.value.lerp(vel, ease(dt, 10));
+    u.uHover.value += ((forced ? 1 : hover) - u.uHover.value) * ease(dt, 6);
+    if (!stage.still) u.uP.value += (target - u.uP.value) * ease(dt, 2.6);
+  } };
 }

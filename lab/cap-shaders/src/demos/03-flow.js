@@ -9,20 +9,17 @@ import frag from '../glsl/03-flow.frag?raw';
 // Demo 3: cursor-driven stable fluids, ping-pong half-float targets.
 const stage = createStage(document.getElementById('c'));
 const CFG = { curl: 24, pressure: 0.8, velDecay: 0.35, dyeDecay: 0.9 };
-const INKS = ['electric', 'coral', 'rose', 'sand'].map(colour);
-if (!usePoster(stage) && !Fluid.supported(stage.renderer)) {
-  document.documentElement.classList.add('poster');
-  window.__ready = true;
-} else if (!document.documentElement.classList.contains('poster')) start();
+const INKS = ['electric', 'rose', 'coral', 'sand'].map(colour);
 
-function dyeColour(t) {
-  const f = (t * 0.12) % INKS.length, i = Math.floor(f);
+function dyeColour(t, a) {
+  const f = (t * 0.3) % INKS.length, i = Math.floor(f);
   const c = INKS[i].clone().lerp(INKS[(i + 1) % INKS.length], f - i);
-  return [c.r * 0.34, c.g * 0.34, c.b * 0.34];
+  return [c.r * a, c.g * a, c.b * a];
 }
 
 // Idle "ghost" pointer: keeps the hero alive with no input.
-const ghost = (t) => [0.5 + 0.30 * Math.sin(t * 0.61 + 1.0) * Math.cos(t * 0.23),
+const ghost = (t) => [
+  0.5 + 0.30 * Math.sin(t * 0.61 + 1.0) * Math.cos(t * 0.23),
   0.5 + 0.24 * Math.sin(t * 0.83)];
 
 function start() {
@@ -72,7 +69,9 @@ function start() {
 function push(sim, x, y, nx, ny, t) {
   const dx = (nx - x) * 5200, dy = (ny - y) * 5200;
   if (Math.abs(dx) + Math.abs(dy) < 1) return;
-  sim.splat(nx, ny, dx, dy, dyeColour(t), 0.0016);
+  // Dye scales with speed: slow moves must not pile up into white.
+  const amount = 0.08 + 0.3 * Math.min(1, Math.hypot(dx, dy) / 2500);
+  sim.splat(nx, ny, dx, dy, dyeColour(t, amount), 0.0016);
 }
 
 // Deterministic capture: replay a fixed pointer path for 170 steps.
@@ -87,6 +86,17 @@ function scripted(sim, draw) {
   let n = 0;
   stage.renderer.setAnimationLoop(() => {
     draw(8);
-    if (++n === 3) { window.__ready = true; stage.renderer.setAnimationLoop(null); }
+    if (++n < 3) return;
+    window.__ready = true;
+    stage.renderer.setAnimationLoop(null);
   });
+}
+
+// Boot last: everything above must be initialised first.
+if (!usePoster(stage)) {
+  if (Fluid.supported(stage.renderer)) start();
+  else {
+    document.documentElement.classList.add('poster');
+    window.__ready = true;
+  }
 }
