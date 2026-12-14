@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from 'react';
 import { STOPS } from '../config';
 import { COPY } from '../copy';
 import { useReducedMotion } from '../motion/reduced';
-import { nearestStop } from '../scroll/useCameraRail';
+import { nearestStop } from '../scroll/stops';
 import { scrollStore } from '../scroll/scrollStore';
 import type { Locale } from '../types';
 import { Magnetic } from '../interaction/Magnetic';

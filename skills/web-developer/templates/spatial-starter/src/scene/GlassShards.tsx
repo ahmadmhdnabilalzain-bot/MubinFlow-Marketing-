@@ -10,11 +10,11 @@ export function GlassShards() {
   const b = useMemo(() => makeShard(9, 1), []);
   return (
     <>
-      <mesh geometry={a} position={[-2.3, 0.5, -19]} scale={1.5}
+      <mesh geometry={a} position={[-2.6, 0.6, -20]} scale={0.95}
         rotation={[0.4, 0.7, 0.35]}>
         <GlassMaterial preset="frosted" />
       </mesh>
-      <mesh geometry={b} position={[2.7, -0.9, -20]} scale={1.3}
+      <mesh geometry={b} position={[2.9, -0.7, -19]} scale={0.85}
         rotation={[-0.3, 0.2, -0.5]}>
         <GlassMaterial preset="tinted" />
       </mesh>

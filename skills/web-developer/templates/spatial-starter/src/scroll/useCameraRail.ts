@@ -22,15 +22,6 @@ export function portraitPullback(aspect: number): number {
   return Math.max(1, Math.pow(1.6 / aspect, 0.55));
 }
 
-/** Index of the stop nearest to progress p. */
-export function nearestStop(p: number, stops: DepthStop[] = STOPS): number {
-  let best = 0;
-  stops.forEach((s, i) => {
-    if (Math.abs(s.at - p) < Math.abs(stops[best].at - p)) best = i;
-  });
-  return best;
-}
-
 export function useCameraRail(damping = 4.5): void {
   const camera = useThree((s) => s.camera);
   const aspect = useThree((s) => s.size.width / s.size.height);

@@ -7,6 +7,17 @@ import { createStore } from '../store';
 export const scrollStore = createStore({ progress: 0, velocity: 0 });
 
 let lenis: Lenis | null = null;
+let rafId = 0;
+let external = false;
+
+/** The render loop takes over Lenis's clock: one clock, no drift. */
+export function setExternalClock(on: boolean): void {
+  external = on;
+}
+
+export function tickScroll(now: number): void {
+  lenis?.raf(now);
+}
 
 function publish(l: Lenis): void {
   const limit = l.limit || 1;
@@ -18,10 +29,17 @@ function publish(l: Lenis): void {
 
 /** Start smooth scroll. Returns a stop function (call in cleanup). */
 export function startScroll(): () => void {
-  lenis = new Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: true });
+  lenis = new Lenis({ lerp: 0.09, smoothWheel: true, autoRaf: false });
   lenis.on('scroll', publish);
   publish(lenis);
+  // Until the canvas mounts (or if it never does) Lenis ticks itself.
+  const loop = (t: number) => {
+    if (!external) lenis?.raf(t);
+    rafId = requestAnimationFrame(loop);
+  };
+  rafId = requestAnimationFrame(loop);
   return () => {
+    cancelAnimationFrame(rafId);
     lenis?.destroy();
     lenis = null;
   };

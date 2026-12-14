@@ -7036,3 +7036,91 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39600
+- title: npm registry: three 0.187.0 and @types/three
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/three
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Exact pin, peer ranges and typings checked by compiling the starter
+## S39601
+- title: npm registry: @react-three/fiber 9.8.2
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/@react-three/fiber
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; Canvas props dpr, frameloop and gl; React 19 peer range
+## S39602
+- title: npm registry: @react-three/drei 10.7.9
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/@react-three/drei
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; PerformanceMonitor, Environment, MeshTransmissionMaterial
+## S39603
+- title: npm registry: @react-three/postprocessing 3.2.2
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/@react-three/postprocessing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; EffectComposer, Bloom, Noise, Vignette; peer ranges
+## S39604
+- title: npm registry: lenis 1.3.30
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/lenis
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; autoRaf, scroll event, limit and velocity used by the store
+## S39605
+- title: npm registry: motion 12.23.24
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/motion
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; motion/react entry, useSpring and useMotionValue
+## S39606
+- title: npm registry: opentype.js 1.3.4 and @types/opentype.js
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/opentype.js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; parse of woff and ttf, getPath command shapes
+## S39607
+- title: npm registry: @fontsource/playfair-display 5.3.1
+- publisher: Fontsource
+- url: https://www.npmjs.com/package/@fontsource/playfair-display
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Display font files (woff, woff2) and the OFL 1.1 licence text
+## S39608
+- title: npm registry: @fontsource-variable/noto-kufi-arabic 5.3.1
+- publisher: Fontsource
+- url: https://www.npmjs.com/package/@fontsource-variable/noto-kufi-arabic
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic variable font slot file (woff2) and OFL 1.1 licence text
+## S39609
+- title: Poly Haven: studio_small_09 HDRI
+- publisher: Poly Haven
+- url: https://polyhaven.com/a/studio_small_09
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CC0 1k HDR reused from lab/craft-3d; licence in public/LICENCE.txt
+## S39610
+- title: Simplex noise 3D (Ashima Arts, Gustavson), MIT
+- publisher: Ashima Arts
+- url: https://github.com/ashima/webgl-noise
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Source of the GLSL snoise() in the vertex-displacement helper

@@ -10,6 +10,7 @@ import { GlassMaterial } from '../materials/glass';
 import { isReducedMotion } from '../motion/reduced';
 import { Post } from '../post/Post';
 import { useCameraRail } from '../scroll/useCameraRail';
+import { useScrollClock } from '../scroll/useScrollClock';
 import { FragmentField } from './FragmentField';
 import { GlassShards } from './GlassShards';
 import { GlyphSubject } from './GlyphSubject';
@@ -30,6 +31,7 @@ function StillFrames() {
 }
 
 export function Scene() {
+  useScrollClock();
   useCameraRail();
   return (
     <>
