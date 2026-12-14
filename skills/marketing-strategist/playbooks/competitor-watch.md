@@ -89,9 +89,9 @@ date read before acting. See [compliance](../../compliance/SKILL.md).
    What the libraries show, as verified on 2026-12-06:
    - Meta Ad Library: every active ad, with creative, Page and dates;
      inactive ads are not kept; spend, impressions, reach and targeting
-     appear only for political or EU ads [S4]. The page does not name
-     the UAE; reading it as the non-political, non-EU column is an
-     inference.
+     appear only for political ads and the places the page names [S4].
+     The page does not name the UAE; reading it as the non-political
+     column is an inference.
    - Google Ads Transparency Center: advertisers and the ads they served
      on Search, Display, Gmail and YouTube, filtered by date and place;
      extra targeting data is shown only in certain countries, and the
@@ -101,7 +101,8 @@ date read before acting. See [compliance](../../compliance/SKILL.md).
      describe the UAE [S46]
      [unverified for UAE].
    - LinkedIn Ad Library: advertiser, format and creative; dates,
-     impressions and targeting only for the EU and Brazil; ads from
+     impressions and targeting only for places the page names, none in
+     the UAE when read; ads from
      2023-06-01 [S45].
    - Snapchat: its library holds political and advocacy ads only, so
      rivals' commercial ads are not there [S47].
