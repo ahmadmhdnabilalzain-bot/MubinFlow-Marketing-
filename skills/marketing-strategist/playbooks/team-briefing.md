@@ -8,7 +8,7 @@ separate artifact exists.
 
 ## Trigger
 
-Draft strategy ready for review; after sign-off, before production and
+Strategy ready for review; after sign-off, before production and
 launch.
 
 ## Inputs
@@ -30,10 +30,9 @@ Artifacts consumed: `marketing-strategy`, `content-pillars`,
    tests, decision triggers, guardrails. Done when the Performance Lead
    has recorded a verdict in the header.
 3. **Rows for everyone else who consumes the artifact**, from
-   `org/artifacts.json`: the Marketing Analyst (KPI tree for
-   `measurement-plan` v2), the Project Manager (roadmap), the Social
-   Media Manager, Copywriter, SEO, PPC, CRO and CRM specialists. Done
-   when each consumer has a row with a date.
+   `org/artifacts.json`: one row for each consumer it lists, none
+   dropped and none merged ([submitting](../submitting.md)). Done when
+   each consumer has a row with a date.
 3b. **Arabic in a brief.** Any Arabic line carries its automated check:
    model-reader panel plus OCR round trip (and the attested-usage
    sheet from the `gulf-reader` pack); the brief names the risk they

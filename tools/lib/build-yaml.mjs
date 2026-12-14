@@ -35,7 +35,7 @@ function units(body) {
 // Folds a double-quoted scalar: each line but the last ends in `\`, and
 // the next line's leading spaces are dropped by YAML, so a break goes
 // after a space where one is near.
-function foldQuoted(s, first, rest) {
+export function foldQuoted(s, first, rest) {
   const body = JSON.stringify(s).slice(1, -1);
   const out = [];
   let line = '"';
@@ -77,7 +77,7 @@ const empty = (v) => (Array.isArray(v) ? v.length === 0
   : Object.keys(v).length === 0);
 
 const WORD = /^[A-Za-z][A-Za-z0-9_-]*$/;
-const isWord = (x) => typeof x === 'string' && WORD.test(x)
+export const isWord = (x) => typeof x === 'string' && WORD.test(x)
   && !RESERVED.test(x);
 
 // Words and numbers only: written as a wrapped flow sequence.
@@ -100,6 +100,7 @@ const flowable = (v) => Array.isArray(v) && v.length > 0
 function entryLines(key, v, indent) {
   const pad = ' '.repeat(indent);
   const head = `${pad}${keyText(key)}:`;
+  if (typeof v?.yamlLines === 'function') return v.yamlLines(head, indent);
   if (flowable(v)) return flowLines(head, v, indent);
   if (!isObj(v)) return scalarLines(v, `${head} `, indent + 2);
   if (empty(v)) return [`${head} ${Array.isArray(v) ? '[]' : '{}'}`];

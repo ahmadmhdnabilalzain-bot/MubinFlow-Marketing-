@@ -68,4 +68,5 @@ Illustrative figures for a fictional client; no real data.
 - None.
 
 ## Hand-off
-To `account-manager`.
+- To `account-manager` for the client; to `performance-lead` for the
+  channel facts.

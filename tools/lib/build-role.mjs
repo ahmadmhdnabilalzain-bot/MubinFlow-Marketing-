@@ -5,95 +5,15 @@ import {
   standingFact, spendFact, reviewLines, otherClassLines, callFormLines,
   directorLines, neverRoute,
 } from './build-facts.mjs';
-
+import {
+  code, list, bullet, artifactsSection,
+} from './build-artifact-lines.mjs';
 export { wrap };
-const code = (id) => `\`${id}\``;
 const codes = (ids) => ids.map(code).join(', ');
 // The host's `operator` release queue is seated by the managing director.
 const SEAT = 'managing director';
 const queueName = (p) => (p === 'operator' ? SEAT : p);
 const LEVEL = { alone: 'alone', standing: 'standing', person: 'person' };
-
-const bullet = (text, depth = 0) => wrap(text, `${'  '.repeat(depth)}- `);
-const list = (ids = []) => (ids.length ? codes(ids) : 'none');
-
-function need(n) {
-  const bits = [n.status];
-  if (n.version) bits.push(n.version);
-  if (n.clientApproved) bits.push('client approved');
-  return `${code(n.artifact)} (${bits.join(', ')})`;
-}
-
-function needs(e) {
-  const out = [];
-  const group = (label, rows) => rows?.length
-    && out.push(`${label}${rows.map(need).join('; ')}`);
-  group('needs first: ', e.needs);
-  group('needs first for v2: ', e.needsV2);
-  for (const n of e.needsWhen ?? []) {
-    out.push(`needs first when ${n.when}: ${need(n)}`);
-  }
-  if (out.length === 0) out.push('needs first: nothing');
-  return out;
-}
-
-const everyone = (c) => c === 'all' || (c ?? []).includes('all');
-
-// What follows from an artifact: who receives it, what it feeds.
-function afterLines(a, e) {
-  const to = everyone(a.consumers) ? 'every agent' : list(a.consumers);
-  const out = [`hands off to: ${to} (one Hand-off row for each)`,
-    `feeds: ${list(e.feeds)}`];
-  if (e.versions?.length) out.push(`versions: ${e.versions.join('; ')}`);
-  if (!e.release) {
-    out.push('released: no, this kind of document is never released');
-  } else if (e.releasedBy === 'show') {
-    out.push('released: yes, by being shown to the client; no person\'s'
-      + ' gesture is needed');
-  } else {
-    out.push('released: yes, a person releases this kind of document');
-  }
-  return out;
-}
-
-function producedLines(a, life) {
-  const e = life[a.id] ?? {};
-  const sign = a.signOff ? code(a.signOff) : 'none';
-  const lines = bullet(`${code(a.id)}: ${a.name}`);
-  const sub = [
-    `stage ${a.stage}; cadence ${e.cadence ?? 'unknown'}`,
-    `reviewed by: ${list(a.reviewers)}`,
-    `signed off by: ${sign}`,
-  ];
-  if (a.approval) {
-    sub.push(`approved by: ${code(a.approval.by)} when ${a.approval.when}`);
-  }
-  sub.push(`client approval: ${e.clientApproval ?? 'unknown'}`, ...needs(e));
-  sub.push(...afterLines(a, e));
-  for (const s of sub) lines.push(...bullet(s, 1));
-  return lines;
-}
-
-const names = (arts) => arts.map((a) => a.id);
-const has = (v, id) => everyone(v) || (v ?? []).includes(id);
-
-function artifactsSection(id, arts, life) {
-  const mine = arts.filter((a) => a.producer === id);
-  const lines = ['### Artifacts you produce', ''];
-  if (mine.length === 0) lines.push('You produce none.');
-  for (const a of mine) lines.push(...producedLines(a, life));
-  const rows = [
-    ['consume', arts.filter((a) => has(a.consumers, id))],
-    ['review', arts.filter((a) => (a.reviewers ?? []).includes(id))],
-    ['sign off', arts.filter((a) => a.signOff === id)],
-    ['approve', arts.filter((a) => a.approval?.by === id)],
-  ];
-  lines.push('', '### What else you handle', '');
-  for (const [verb, rs] of rows) {
-    lines.push(...bullet(`You ${verb}: ${list(names(rs))}.`));
-  }
-  return lines;
-}
 
 function stageSection(id, org, arts) {
   const mentions = (s) => new RegExp(`(^|[^a-z-])${id}($|[^a-z-])`).test(s);

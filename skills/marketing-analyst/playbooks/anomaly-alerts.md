@@ -79,6 +79,9 @@ about 9 true and 50 false alerts, so 85% are false; with 1 fault in
   may be lag.
 - **Who pauses spend.** The analyst never changes campaigns; the
   Performance Lead or channel specialist does.
+- **Already escalated?** Read the task history first; an alarm already
+  escalated is noted with its date, not repeated
+  ([escalation record](../frameworks/escalation-record.md)).
 
 ## Quality gate
 Each alert has class, size and owner; rules documented in the plan.

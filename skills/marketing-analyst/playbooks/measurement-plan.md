@@ -52,7 +52,9 @@ The plan is written twice (order of work in the hand-offs standard).
     estimate, even a range.
 11. **Write the build list and verify each item.** Done when each task
     has a scripted test case (see "Scripted QA" below).
-12. **Submit to the Account Manager** for sign-off. Done on sign-off.
+12. **Submit `for-review`** to the Account Manager for sign-off; body as
+    the task gives it ([record](../frameworks/escalation-record.md)).
+    Done on sign-off.
 
 ## Event coverage
 Walk the whole journey stage by stage, then every interaction the

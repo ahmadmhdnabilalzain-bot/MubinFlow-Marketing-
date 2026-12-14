@@ -109,8 +109,8 @@ The client's review switch sets the level: 1 by default, 2 when off.
 
 ## Escalate
 
-- account-manager (my manager): red flags, a decline, scope conflicts,
-  money or legal asks, a password already sent.
+- account-manager (my manager): red flags, a decline, scope, money,
+  legal, a password sent; [client's words](frameworks/client-words.md).
 - marketing-strategist: goal, budget, capacity conflicts; permits open.
 - marketing-analyst: broken tracking. project-manager: a start date
   access cannot meet (capacity gaps go on to the operations-manager).

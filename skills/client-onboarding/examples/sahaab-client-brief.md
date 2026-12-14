@@ -202,11 +202,11 @@ trusts.
 
 ## Hand-off
 | To | What they do next | By |
-| `marketing-strategist` | Source split, claims list | 2026-12-14 |
-| `marketing-analyst` | Booking tracking, call events | 2026-12-18 |
-| `project-manager` | GBP role waits 7 days; permit gates ads | 2026-12-14 |
-| `account-manager` | Chase client confirmations | 2026-12-09 |
-| `seo-specialist` | Goals, Dubai market, two languages | 2026-12-16 |
-| `operations-manager` | Arabic copy, doctor review hours | 2026-12-14 |
-| `managing-director` | Read: regulated sector, first strategy | 2026-12-14 |
-| `arabic-editor` | Arabic sheet, 4er panel; Dr Reem may read | 2026-12-10 |
+| `all` | Read the brief; each role starts at its own lines | 2026-12-09 |
+
+The catalogue lists every agent as a reader, so the table has one row.
+Start-here lines, in the brief and not in the table: strategist, source
+split and claims list; analyst, booking tracking and call events;
+project manager, the GBP role waits 7 days and the permit gates ads;
+SEO, goals, Dubai market and two languages; operations, Arabic copy
+and doctor review hours; Arabic editor, the Arabic sheet.

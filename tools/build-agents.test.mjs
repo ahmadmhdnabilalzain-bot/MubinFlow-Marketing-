@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 import {
   generate, checkAgents, writeAgents, linkedPacks, HOME_PACKS,
 } from './build-agents.mjs';
@@ -109,7 +110,8 @@ test('one file per agent, with the documented front matter keys', () => {
   assert.match(text, /\nmodel: m-small\n/);
   assert.match(text, /\ntools:\n {2}- type: agent_toolset_20260401\n/);
   assert.match(text, /\n {2}- type: custom\n {4}name: ping\n/);
-  assert.match(text, /\n {10}enum: \[a, b\]\n/);
+  assert.match(text, /\n {4}input_schema: \{type: object,/);
+  assert.match(text, /properties:\{to:\{type: string,enum:\s+\[a,b\]\}\}\}/);
 });
 
 test('skills: the own pack, then linked shared packs, sorted', () => {
@@ -411,7 +413,10 @@ test('every consumer of every produced artifact is in the file', () => {
     assert.ok(at > 0, `${a.id} in ${a.producer}`);
     const part = text.slice(at, text.indexOf('\n- ', at + 5));
     const all = [].concat(a.consumers).includes('all');
-    if (all) assert.match(part, /hands off to: every agent/);
+    if (all) {
+      assert.match(part, /hands off to: every agent \(one Hand-off row, /);
+      assert.match(part, /`to` "all"\)/);
+    }
     for (const c of all ? [] : a.consumers) {
       assert.ok(part.includes(`\`${c}\``), `${c} for ${a.id}`);
     }
@@ -666,5 +671,82 @@ test('line 3 says where the instructions start, and it is right', () => {
       + 'read from line \\1 to the end first\\.$').exec(lines[2]);
     assert.ok(m, `line 3 is not the start comment: ${lines[2]}`);
     assert.equal(lines[Number(m[1]) - 1], '## Pack router');
+  }
+});
+
+test('the hand-off row names each consumer, or "all" for every agent', () => {
+  const root = fixture();
+  const arts = JSON.parse(fs.readFileSync(
+    path.join(root, 'org/artifacts.json'), 'utf8'));
+  arts.artifacts[0].consumers = 'all';
+  fs.writeFileSync(path.join(root, 'org/artifacts.json'),
+    JSON.stringify(arts));
+  const body = generate(root, CTX)['agents/aide/agent.md'];
+  assert.match(body,
+    /hands off to: every agent \(one Hand-off row, `to` "all"\)/);
+  assert.ok(!body.includes('one Hand-off row for each'));
+});
+
+// The `yaml` package the runner reads agent files with.
+const { parse: parseYaml } = createRequire(
+  path.join(ROOT, 'packages/runner/package.json'))('yaml');
+
+const frontOf = (text) => {
+  const lines = text.split('\n');
+  return lines.slice(1, lines.indexOf('---', 1)).join('\n');
+};
+
+// What the generator builds for each agent's front matter, as JSON.
+const EXPECTED = `
+import { loadContext, loadData, frontObject } from './tools/build-agents.mjs';
+const root = process.cwd();
+const ctx = await loadContext(root);
+const data = loadData(root);
+const out = {};
+for (const a of data.org.agents) {
+  try { out[a.id] = frontObject(a.id, data, ctx, root); } catch { /* none */ }
+}
+console.log(JSON.stringify(out));
+`;
+
+test('every front matter parses to the object the generator builds', () => {
+  const run = spawnSync('node', ['--import', 'tsx', '--input-type=module',
+    '-e', EXPECTED], { encoding: 'utf8', cwd: ROOT,
+    maxBuffer: 1 << 28 });
+  assert.equal(run.status, 0, run.stderr);
+  const expected = JSON.parse(run.stdout);
+  let checked = 0;
+  for (const [id, want] of Object.entries(expected)) {
+    const file = path.join(ROOT, `agents/${id}/agent.md`);
+    if (!fs.existsSync(file)) continue;
+    const got = parseYaml(frontOf(fs.readFileSync(file, 'utf8')));
+    assert.deepStrictEqual(got, want, id);
+    checked += 1;
+  }
+  assert.ok(checked > 20);
+});
+
+test('line 3 names the line where the instructions start', () => {
+  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+    const lines = fs.readFileSync(
+      path.join(ROOT, `agents/${id}/agent.md`), 'utf8').split('\n');
+    const n = Number(/AT LINE (\d+):/.exec(lines[2])[1]);
+    assert.equal(lines[n - 1], '## Pack router', id);
+  }
+});
+
+test('flow style: input schemas are wrapped and indented under the key', () => {
+  const text = generate(fixture(), CTX)['agents/aide/agent.md'];
+  const at = text.indexOf('    input_schema: ');
+  assert.ok(at > 0);
+  assert.ok(text.slice(at).split('\n')[0].includes('{type: object'));
+  assert.ok(text.split('\n').every((l) => l.length <= 80));
+});
+
+test('an agent file is at most 1200 lines', () => {
+  for (const id of fs.readdirSync(path.join(ROOT, 'agents'))) {
+    const n = fs.readFileSync(path.join(ROOT, `agents/${id}/agent.md`),
+      'utf8').split('\n').length;
+    assert.ok(n <= 1200, `${id} has ${n} lines`);
   }
 });

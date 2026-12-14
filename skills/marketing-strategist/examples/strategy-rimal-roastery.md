@@ -275,3 +275,5 @@ Unit economics follow the [measurement](../../measurement/SKILL.md) pack
 | `ppc-specialist` | Meta, TikTok and search structure | 2026-12-21 |
 | `cro-specialist` | Gift-box landing page | 2026-12-21 |
 | `crm-email-specialist` | Four flows to consented contacts | 2026-12-21 |
+| `community-manager` | Voice and boundaries for replies | 2026-12-21 |
+| `arabic-editor` | Arabic brand sheet from the signed strategy | 2026-12-21 |

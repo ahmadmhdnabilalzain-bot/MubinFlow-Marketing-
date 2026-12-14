@@ -9,6 +9,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { nodeLines, WIDTH } from './lib/build-yaml.mjs';
+import { Flow, AnchorPool } from './lib/build-flow.mjs';
 import {
   habitLines, ownerLines, roleLines, routerLines,
 } from './lib/build-role.mjs';
@@ -75,7 +76,7 @@ export function linkedPacks(root, id, kinds) {
   return [...found].sort();
 }
 
-function loadData(root) {
+export function loadData(root) {
   const dir = path.join(root, 'org/release-policy');
   const files = fs.readdirSync(dir).filter((f) => f.endsWith('.json'));
   const classes = [];
@@ -115,6 +116,15 @@ function toolEntries(tools) {
   return [built, ...custom];
 }
 
+// The same tools with each input schema marked to be written in flow
+// style, repeated parts shared by anchors across the whole file.
+function flowTools(tools) {
+  const custom = tools.filter((t) => t.type === 'custom');
+  const pool = new AnchorPool(custom.map((t) => t.input_schema));
+  return tools.map((t) => (t.type === 'custom'
+    ? { ...t, input_schema: new Flow(t.input_schema, pool) } : t));
+}
+
 // The shared packs an agent holds: linked ones, the homes, the shapes.
 function sharedPacks(id, data, root) {
   const kinds = Object.fromEntries(Object.entries(data.packs)
@@ -134,7 +144,8 @@ function sharedPacks(id, data, root) {
   return { shared };
 }
 
-function frontMatter(id, data, ctx, root) {
+// The front matter of one agent file, as the object the platform reads.
+export function frontObject(id, data, ctx, root) {
   const { org, runtime } = data;
   const agent = org.agents.find((a) => a.id === id);
   if (!runtime[id]) throw new Error(`org/runtime.json: no model for ${id}`);
@@ -156,7 +167,13 @@ function frontMatter(id, data, ctx, root) {
   if (fm.description.length > 2048) {
     throw new Error(`${id}: description is over 2048 characters`);
   }
-  return ['---', MARK, ...nodeLines(fm, 0), '---'];
+  return fm;
+}
+
+function frontMatter(id, data, ctx, root) {
+  const fm = frontObject(id, data, ctx, root);
+  const flow = { ...fm, tools: flowTools(fm.tools) };
+  return ['---', MARK, ...nodeLines(flow, 0), '---'];
 }
 
 function fileText(id, data, ctx, root) {

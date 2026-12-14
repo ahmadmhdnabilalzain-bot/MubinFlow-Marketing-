@@ -71,6 +71,11 @@ client's mood and questions.
 - **Report length.** Eight to ten pages plus appendix `[judgment]`;
   the summary must stand alone.
 
+## Escalations
+A complaint or data matter in the task: read the task history first;
+one already escalated is noted with its date, not repeated. Submit
+`for-review` ([escalation record](../frameworks/escalation-record.md)).
+
 ## Quality gate
 [Report review checklist](../checklists/report-review.md) passes; the
 Account Manager has the cover note.
