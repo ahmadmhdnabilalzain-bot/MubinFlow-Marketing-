@@ -178,11 +178,13 @@ Playbooks, by job:
 - [Stationery](playbooks/make-the-stationery.md): letterhead, envelope,
   slip. [Email signature](playbooks/make-the-email-signature.md).
   [Stamp artwork](playbooks/make-the-stamp-artwork.md).
-- [Deck](playbooks/make-the-deck.md): a presentation or pitch.
-- [Print pieces](playbooks/make-brochures-and-folders.md): brochure, folder.
+- [Deck](playbooks/make-the-deck.md): pitch;
+  [print pieces](playbooks/make-brochures-and-folders.md): brochure, folder.
   [Social and WhatsApp](playbooks/make-social-and-whatsapp-kit.md): kit.
   [Invoice and quotation](playbooks/make-invoice-and-quotation.md).
-- [Signage](playbooks/make-signage-artwork.md): office and vehicle artwork.
+- [Signage](playbooks/make-signage-artwork.md): office and vehicle artwork;
+  [large format](playbooks/plan-large-format-and-fleet.md): vans, facades.
+  Example: [Wahat](examples/wahat-fleet-and-facade-sizing.md).
 - [Editable sources](playbooks/deliver-editable-sources.md): packing files.
 - [Print hand-off](playbooks/hand-off-to-print.md): before any file leaves.
 - [After sign-off](playbooks/take-changes-after-signoff.md): late changes.
@@ -192,8 +194,6 @@ Playbooks, by job:
   does not work", "wrong number printed", "what will it cost to fix",
   "costed options".
   Example: [Lamsa Vet](examples/lamsa-printed-error.md).
-- [Large format](playbooks/plan-large-format-and-fleet.md): vans, facades.
-  Example: [Wahat](examples/wahat-fleet-and-facade-sizing.md).
 - [Small budget](playbooks/triage-a-small-budget.md): a tiny budget;
   "budget halved", "can you do it cheaper", "take the revision out".
   Example: [Warda Bakes](examples/warda-small-budget-triage.md).
@@ -239,12 +239,12 @@ Templates, checklists, examples:
 - Examples: [clinic profile](examples/sahaab-profile-and-sheet.md),
   [stationery](examples/tharwa-card-and-letterhead.md),
   [signed kit](examples/tharwa-business-kit.md).
-Role files: [UAE angle](uae.md) (licence, emirate, language, signage),
-[Tools](tools.md) (code and apps), [Sources](sources.md) (provenance).
+Role files: [UAE angle](uae.md), [Tools](tools.md), [Sources](sources.md).
 Shared: [uae-market](../uae-market/SKILL.md) (business landscape,
 culture), [compliance](../compliance/SKILL.md) (claims, likeness,
 sector rules), [platform-specs](../platform-specs/SKILL.md) (social
 sizes), [media-generation](../media-generation/SKILL.md) (generated
 pictures, only where the client has none),
 [design-foundations](../design-foundations/SKILL.md) (type, fonts, space).
+- [Documents and sectors](library/j3/index.md): report, tender, menu, sector.
 - [Print and kit items](library/f2/index.md): paper, colour, IDs, bags.

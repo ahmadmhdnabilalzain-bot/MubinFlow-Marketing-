@@ -58,21 +58,16 @@ searches, not from every line.
 - Brochures and folders (library by sector): held
   (frameworks/brochure-library*.md, playbooks/make-brochures-and-folders.md)
 - Data sheets and spec sheets: held (playbooks/build-the-data-sheet.md)
-- Catalogues and lookbooks: thin (frameworks/brochure-library-commerce.md). Five
-  mentions; no product-catalogue structure or price-list method
+- Catalogues and lookbooks: held (library/j3/catalogue-structure.md)
 - Books and multi-page print planning: held (playbooks/plan-the-book-print.md,
   examples/hadaf-book-plan.md)
-- Annual and impact reports: thin (frameworks/studied-profiles.md). Two
-  mentions; no report structure
-- Proposals, tenders and bid documents: thin
-  (playbooks/write-the-company-profile.md). Profile held; no tender pack method
+- Annual and impact reports: held (library/j3/annual-report-structure.md)
+- Proposals, tenders and bid documents: held (library/j3/tender-pack.md)
 - Presentation decks: held (playbooks/make-the-deck.md)
-- Menus and price lists: thin (frameworks/sector-hospitality.md). Sector note
-  only; no menu layout method
+- Menus and price lists: held (library/j3/menu-layout.md)
 - Data charts and tables: held (frameworks/data-charts.md)
-- Word, Google Docs and slide templates for clients: thin
-  (playbooks/deliver-editable-sources.md). Delivery held; no template-building
-  method in Word
+- Word, Google Docs and slide templates for clients: held
+  (library/j3/office-templates.md)
 
 ### Large
 **Large format**
@@ -132,10 +127,8 @@ searches, not from every line.
   (playbooks/deliver-editable-sources.md, tools.md)
 - Brand-guideline application to a kit: thin (templates/business-kit.md). No
   guideline-to-kit mapping method
-- Photography and image use in documents: thin
-  (frameworks/profile-core-order.md). No image selection or treatment rules
-- Typography for documents: thin (frameworks/arabic-setting-and-kashida.md).
-  Arabic held; no document type-scale or table-style system
+- Photography and image use in documents: held (library/j3/image-rules.md)
+- Typography for documents: held (library/j3/document-typography.md)
 
 ### Claims
 **Claims**
@@ -149,12 +142,11 @@ searches, not from every line.
 **Sector**
 - Contracting, health, hospitality, trade, professional services: held
   (frameworks/sector-*.md)
-- Retail and e-commerce print: thin (frameworks/card-library-commerce.md). Cards
-  only
-- Real estate and developer kits: missing. Brochure-library built environment
-  only; no brochure-plus-model-flat set
-- Government and semi-government documents: missing. Not covered
-- Events and weddings printed set: missing. Not covered
+- Retail and e-commerce print: held (library/j3/sector-retail.md)
+- Real estate and developer kits: held (library/j3/sector-real-estate.md)
+- Government and semi-government documents: held
+  (library/j3/sector-government.md)
+- Events and weddings printed set: held (library/j3/sector-events.md)
 
 ### Tools
 **Tools**
