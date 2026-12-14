@@ -9,6 +9,39 @@ list below follows the shape of an information security standard
 certification: the agency is not certified and says so. Not legal
 advice; counsel confirms data protection duties [S6714].
 
+## Standards the questions point to
+
+- Identity assurance, NIST SP 800-63-4 (final, July 2025; four
+  volumes: 63, 63A proofing, 63B authentication, 63C federation)
+  [S33802]. A technical standard, not a market; no compliance claim.
+  - IAL1, IAL2, IAL3: proofing strength; IAL3 needs an attended
+    proofing agent and at least one biometric. IAL1 was repurposed
+    in revision 4, so a revision 3 reading of IAL1 is wrong [S33803].
+  - AAL1, AAL2, AAL3: AAL1 single or multi-factor; AAL2 two distinct
+    factors; AAL3 a non-exportable key, phishing resistant [S33803].
+  - FAL1, FAL2, FAL3: federation protection. By impact: low is
+    IAL1, AAL1, FAL1; moderate IAL2, AAL2, FAL2; high IAL3, AAL3,
+    FAL2 or FAL3 [S33803].
+  - Use: name the level a client asks for, say what we run (control 9),
+    never claim a level without the evidence folder.
+- Cloud security questionnaire: CSA CCM and CAIQ v4.1, released 27
+  January 2026: 207 controls in 17 domains. Submit the STAR Level 1
+  CAIQ file, not the CAIQ inside the CCM download, to the registry
+  [S33804]. Number of CAIQ questions: not read today; count the
+  downloaded file before quoting it.
+- Central bank rules for financial clients: read the
+  [compliance pack](../../../compliance/SKILL.md), financial promotion.
+
+## Log and re-run rules
+
+1. Preserve a log before scrubbing it: copy the original to the
+   evidence folder, hash it, then redact the working copy. Case: an
+   automation log holds a client token; copy, hash, rotate the token,
+   then redact; deleting first loses the evidence.
+2. Fix and test in a sandbox before re-running a job that reaches
+   outside (posts, emails, spend). Done when the sandbox run matches
+   the expected output; the real re-run needs its release.
+
 ## Rule
 
 Controls are a short list, each with an owner, a check, a frequency

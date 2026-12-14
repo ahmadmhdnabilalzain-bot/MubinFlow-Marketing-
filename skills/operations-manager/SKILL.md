@@ -116,6 +116,7 @@ continuous-improvement (root cause before fix);
 designer", "load looks fine but work is late": flow-metrics (dashboard
 section), playbooks/bottleneck.md (sign-off draw, step 4a) and
 utilisation-queues (which hours is the percentage of);
+"429", "413", "spend cap reached", "ramp limit": api-limits-and-errors;
 "agent that changes budgets", "auto-adjust bids", "let the agent move
 money": ai-agent-operations, before an agent may change spend, and
 automation-management, before activation;
@@ -177,6 +178,8 @@ read client assurance.
 - [Resource models](frameworks/resource-models.md): read to place work.
 - [AI agent operations](frameworks/ai-agent-operations.md): read for runs.
 - [Auto-adjust](frameworks/auto-adjust-ladder.md): read before auto-edits.
+- [API limits and errors](frameworks/api-limits-and-errors.md): read on a
+  400, 413 or 429 from an AI provider, spend cap, ramp, request size.
 - [Client assurance](frameworks/client-assurance.md): read for buyer
   security questionnaires and data processing agreements.
 - [Improvement](frameworks/continuous-improvement.md): read for PDCA, log.
@@ -221,6 +224,8 @@ read client assurance.
 - [UAE](uae.md): read for freelancers, data, working week, payment.
 - [Tools](tools.md): read for each ops tool and its API.
 - [Sources](sources.md): read to check a cited fact.
+- [Identity levels, CCM and CAIQ](library/g12/security-controls.md): read
+  for AAL, IAL, FAL and the cloud questionnaire release.
 - [Security, AI ops, admin](g12-index.md): [files](library/g12/index.md).
 - [Improvement and service](library/l5/index.md): lean, SPC, causes, KPIs.
 - [Open-source tools](library/m4/index.md): backup, status, workflow.
