@@ -163,8 +163,8 @@ data than the plan needs [judgment].
 For businesses where the sale happens off the site (clinic, advisory,
 home services).
 1. Capture the click id (`gclid` for Google, `fbclid` mapped to `fbc`
-   for Meta, `li_fat_id` for LinkedIn [unverified], `ttclid` for TikTok
-   [unverified]) in hidden form fields and store it with the lead in the
+   for Meta, `li_fat_id` for LinkedIn [S16505], `ttclid` for TikTok
+   [S16506]) in hidden form fields and store it with the lead in the
    CRM or spreadsheet. Case matters for `gclid` [S73].
 2. Keep auto-tagging on in Google Ads [S73].
 3. Create the conversion action for the import first, then upload; wait
@@ -177,6 +177,15 @@ home services).
 5. Import the stage, not just the lead: qualified, attended, won, with a
    value where there is one. LinkedIn's API accepts events within the
    past 90 days with a matched user identifier [S20].
+   Click-id details read 2026-12-14: LinkedIn's `li_fat_id` is added to
+   landing URLs when enhanced conversion tracking is on; with the
+   Insight Tag the first-party cookie lasts 30 days from the latest ad
+   click, and the id stored against a member profile lasts 365 days
+   for Conversions API matching [S16505]. TikTok's `ttclid` is appended
+   to the landing URL, can reach 1,000 characters (never truncate),
+   is stored by the pixel as a first-party cookie of the same name,
+   and TikTok advises a storage time of 28 days or more; a new
+   `ttclid` replaces the stored one [S16506].
 6. If no CRM exists (Sahaab, Daleel), start with a shared sheet that the
    reception fills: date, source, click id, outcome. A manual daily
    upload beats no signal.
@@ -231,3 +240,26 @@ code, and upload with matched customer data instead.
 - Platform shows conversions the analytics lacks: usually a longer
   window or view-through credit, not a fault (see
   [attribution](attribution.md)).
+
+## Choosing
+
+- Leads decided off the site (clinic, advisory, home services): store
+  the click id with the lead and import the stage; pick the id by
+  platform: `gclid`, `fbc` from `fbclid`, `li_fat_id` [S16505],
+  `ttclid` [S16506].
+- Shop on one platform with a pixel: add the server route only when
+  match quality or blocked browsers cost real orders; share one id
+  ([server-side and dedup](server-side-and-dedup.md)).
+- TikTok storage: keep the pixel's cookie, or store 28 days or more
+  yourself; a new `ttclid` replaces the old one [S16506].
+- Phone and WhatsApp leads with no click id: a call-tracking number or
+  a required source field, never a guess.
+
+## Traps
+
+- Truncating `ttclid` in a database column under 1,000 characters
+  [S16506].
+- Dropping `li_fat_id` at a form that rewrites the URL: capture on the
+  landing page, not the thank-you page [S16505].
+- Assuming a LinkedIn cookie outlives 30 days; the member-profile
+  copy lasts 365 days but is used only for API matching [S16505].

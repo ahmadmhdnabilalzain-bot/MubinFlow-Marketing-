@@ -145,8 +145,17 @@ differ by 5 percent.
 - **WhatsApp**: delivered and read are webhook statuses per message
   (status names, per message; the pricing page read on 2026-12-14
   states that businesses are charged only for delivered messages and
-  gives no definition of read) [S14348]; read depends on the
-  recipient's read-receipt setting [unverified]. Pricing is per
+  gives no definition of read) [S14348]; the status page read 2026-12-14
+  [S16520] defines `sent`, `delivered`, `read` (displayed in an open
+  chat thread), `failed` and `played` (voice); read counts only if
+  delivered, and when a message is read on arrival the delivered
+  webhook is not sent. Read rate therefore needs both statuses and
+  depends on recipients' read receipts, which the page does not
+  describe [unverified]. The same page lists the pricing type on each
+  delivery: `regular` (billable), `free_customer_service`,
+  `free_entry_point`; from 1 October 2026 utility messages inside an
+  open customer service window and service messages beyond the free
+  tier are `regular` [S16520]. Pricing is per
   delivered message, by category and recipient country; messages
   are free inside the free entry point window after a
   click-to-WhatsApp ad entry, up to 7 days [S37][S14348]. Cost per

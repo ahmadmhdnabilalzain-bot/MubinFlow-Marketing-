@@ -168,14 +168,20 @@ revenue and ROAS are overstated by the failed share.
 
 Map the analytics events to each platform's standard events so that
 optimisation works. Standard names (for example Lead, Purchase,
-AddToCart, InitiateCheckout, Schedule) are the platform's; confirm
-the current list in the platform's documentation before building
-[unverified]. Rules:
+AddToCart, InitiateCheckout, Schedule) are the platform's; Meta's
+list, read 2026-12-14 [S16519], holds AddPaymentInfo, AddToCart,
+AddToWishlist, CompleteRegistration, Contact, CustomizeProduct, Donate,
+FindLocation, InitiateCheckout, Lead, Purchase, Schedule, Search,
+StartTrial, SubmitApplication, Subscribe and ViewContent, with PageView
+in the base code; confirm other platforms' lists before building.
+Rules:
 - The browser and server version of one action share the same event name
   and the same event id (see [server-side events](server-side-and-dedup.md)).
 - A custom event is acceptable for a custom stage; the platform can
   still count it, but standard events carry more optimisation support
-  [unverified].
+  [judgment]; Meta's page says standard events are predefined for
+  logging conversions, optimising for them and building audiences
+  [S16519].
 
 ## Audit checks
 
@@ -187,3 +193,18 @@ the current list in the platform's documentation before building
   `transaction_id`, value of 0, or currency missing.
 - List all key events: more than five usually means micro-events were
   marked and polluted bidding.
+
+## Choosing
+
+- An action Meta lists (Lead, Purchase, Schedule, ViewContent): map to
+  the standard name, so optimisation and audiences work [S16519].
+- A stage no standard name fits (qualified, attended, quote sent): a
+  custom event, kept to a short snake_case name [judgment].
+- Two routes for one action: one name and one `event_id` on both.
+
+## Traps
+
+- Mapping a clinic booking to `Purchase`: it inflates value; use
+  `Schedule` [S16519].
+- Calling a newsletter sign-up `Lead` when sales will not follow it
+  up: the platform optimises toward the wrong buyer [judgment].

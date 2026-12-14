@@ -199,13 +199,27 @@ therefore do not appear under Paid Social in the default groups.
   own dimensions [S65]. Exception: if the gclid cannot be used and any
   UTM is present, all values come from the UTMs, and missing ones show
   as `(not set)` [S65]. So keep full UTMs on every Google link too.
-- **Meta**: use the ad's URL-parameters field. Dynamic macros for
-  campaign and ad names exist (written in double braces) so the UTM
-  follows the name in the platform [unverified: macro list not checked
-  on Meta's pages]. Test each macro in the preview URL.
+- **Meta**: use the ad's URL-parameters field. Read 2026-12-14
+  [S16509]: the dynamic parameters are `{{ad.id}}`, `{{adset.id}}`,
+  `{{campaign.id}}`, `{{ad.name}}`, `{{adset.name}}`,
+  `{{campaign.name}}`, `{{placement}}`, `{{site_source_name}}` and
+  `{{media_type}}` (Advantage+ catalog ads only). Name macros return
+  the name at first publish: later renames do not change them, and
+  changing the parameter text after publishing can send the ad set
+  back into the learning phase. Not supported on Instagram collection
+  format. Meta adds source, medium (paid) and ad, ad set and campaign
+  ids on its own in some cases, so check what lands before adding
+  your own [S16509]. Test each macro in the preview URL.
+- **TikTok**: macros read 2026-12-14 [S16510]: `__CAMPAIGN_NAME__`,
+  `__CAMPAIGN_ID__`, `__AID_NAME__` and `__AID__` (ad group),
+  `__CID_NAME__` and `__CID__` (creative), `__PLACEMENT__`, and for
+  upgraded Smart+ campaigns `__ADID_V2_NAME__` and `__ADID_V2__`.
+  An option adds `utm_source` and `utm_medium` automatically; turn it
+  on, then check nothing doubles [S16510].
 - **Email and messaging platforms**: many add UTMs automatically;
   check what yours adds so that nothing is overwritten or doubled
-  [unverified per platform].
+  [unverified per platform]. Meta and TikTok are read above; read
+  your email tool's own page before relying on it.
 - **Link shorteners and bio tools**: some drop parameters or add their
   own redirect. Click the live link, never trust the builder preview.
 
@@ -238,3 +252,24 @@ therefore do not appear under Paid Social in the default groups.
 - The campaign value equals the platform campaign name.
 - A sample of 20 live links per channel is clicked and verified each
   quarter ([data-quality checklist](data-quality-checklist.md), item 8).
+
+## Choosing
+
+- Platform with a macro list (Meta, TikTok): put macros in the
+  platform's own parameter field, so a renamed campaign cannot break
+  the link; keep `utm_campaign` from the naming convention where the
+  name must stay stable, because name macros freeze at first publish
+  [S16509].
+- Google Ads: keep auto-tagging on and still add full UTMs [S65].
+- Email and bio-link tools: tag by hand and click the live link.
+- Many ads, one landing page: use `utm_content` for the creative, not
+  a new campaign value.
+
+## Traps
+
+- Editing Meta URL parameters on a live ad set to fix a typo: it can
+  restart learning [S16509]. Fix in a new ad.
+- Trusting a renamed Meta campaign to rename the report row: the macro
+  still returns the first name [S16509].
+- Turning on TikTok's automatic UTMs and also typing your own: check
+  the final URL for doubles [S16510].

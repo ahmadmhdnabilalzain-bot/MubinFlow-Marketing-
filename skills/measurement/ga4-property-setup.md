@@ -53,8 +53,13 @@ under automatic event detection in the tag settings [S4103].
 - Video `video_start`, `video_progress`, `video_complete`: YouTube
   embeds with the JS API on; progress at 10, 25, 50, 75% [S4103].
 - File downloads `file_download`: link to a common file type [S4103].
-- Form interactions: Google lists these options too; read the help
-  page before enabling them [unverified: row not captured].
+- Form interactions `form_start` (first interaction with a form in a
+  session) and `form_submit` (form submitted); parameters `form_id`,
+  `form_name`, `form_destination`, plus `form_submit_text` on submit;
+  parameters reach reports only through custom dimensions [S16516].
+  Trap: a form-posting pixel or widget can fire these two events
+  almost together; do not count `form_submit` as a lead without
+  checking it against the thank-you event.
 
 - Page views: the advanced setting that listens for history changes
   (`pushState`, `popState`, `replaceState`) [S4103] is what makes a
@@ -135,3 +140,16 @@ under automatic event detection in the tag settings [S4103].
 4. Internal filter active before test; real data lost.
 5. Cross-domain list missing the booking or payment host.
 6. Property shared by two brands; filters and retention collide.
+
+## Choosing
+
+- Enhanced measurement on by default for a new web stream; switch off
+  the options a site does not need (site search without a search box,
+  video without YouTube embeds) so events do not mislead [S16516].
+- Lead forms: use `form_submit` only to find forms; count the lead on
+  a thank-you event or a custom event from the form's own success
+  state, and register the parameters you report on as custom
+  dimensions [S16516].
+- A site search that uses another query key: add it in the advanced
+  setting; the defaults are `q`, `s`, `search`, `query`, `keyword`
+  [S16516].

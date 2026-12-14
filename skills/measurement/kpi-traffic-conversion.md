@@ -66,8 +66,10 @@ reports are not sampled.
   and analytics sessions is normal: explain it when it exceeds 20
   percent [judgment].
 - **Click-through rate (CTR)** = clicks / impressions. Name the click
-  type: Meta reports "link click" CTR and "all clicks" CTR; the
-  definitions on Meta's help pages were not confirmable [unverified].
+  type. Meta's link CTR is link clicks divided by impressions
+  [S16514]; "clicks (all)" adds clicks on the Page name, likes,
+  comments, shares, profile visits and photo or video expansion, so
+  a CTR (all) is higher than link CTR for the same ad [S16515].
   Use link-click CTR for traffic and conversion work.
 - **Search Console CTR** = clicks / impressions for organic results; a
   click is a visit from Google to the site, an impression a result

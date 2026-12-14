@@ -2370,3 +2370,219 @@
 - tier: P
 - supports: 2.9 per cent plus AED 1.00 per domestic card transaction,
   subscription 0.7 per cent, invoicing 0.4 per cent
+
+## S16500
+- title: About the attribution window on TikTok Ads Manager
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/resources/help/article/about-the-attribution-window-on-tiktok-ads-manager
+- published: 2024-07-23
+- retrieved: 2026-12-14
+- tier: P
+- supports: app campaign windows, click 1 or 7, engaged view 1 or 7,
+  view off or 1 day; setting does not change partner reporting
+
+## S16501
+- title: How to Create Attribution Windows for your Ad Group
+- publisher: TikTok Ads Manager help
+- url: https://ads.tiktok.com/help/article/attribution-settings-at-the-ad-group-level
+- published: 2025-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: click 1, 7, 14, 28 days; view off, 1, 7 days; event count
+  every or once; locked after publish
+
+## S16502
+- title: Attribution Overview (TikTok Ads Manager)
+- publisher: TikTok Ads Manager help
+- url: https://ads.tiktok.com/resources/help/article/attribution-overview?lang=en
+- published: 2025-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: engaged view 6 seconds, one touch point per conversion
+
+## S16503
+- title: Attribution Window Settings
+- publisher: Snapchat Business Help Centre
+- url: https://businesshelp.snapchat.com/s/article/attribution-window?language=en_US
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 28-day click and 1-day view default, 5-second views sent
+  as clicks from November 2024, engaged view split from February 2025
+
+## S16504
+- title: Reporting Settings
+- publisher: Snapchat Business Help Centre
+- url: https://businesshelp.snapchat.com/s/article/reporting-settings?language=en_US
+- published: 2024-08-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: default reporting by impression time on 28-1 window
+
+## S16505
+- title: Enabling Click IDs (li_fat_id)
+- publisher: Microsoft Learn, LinkedIn Marketing API
+- url: https://learn.microsoft.com/en-us/linkedin/marketing/conversions/enabling-first-party-cookies?view=li-lms-2025-09
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: li_fat_id parsed from URL or cookie, cookie 30 days from
+  latest click, member-profile storage 365 days
+
+## S16506
+- title: Send TikTok Click ID (ttclid)
+- publisher: TikTok API for Business
+- url: https://business-api.tiktok.com/portal/docs/send-tiktok-click-id-ttclid/v1.3
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ttclid appended to landing URL, pixel cookie, 28-day
+  storage advice, up to 1,000 characters, user.ttclid field
+
+## S16507
+- title: Event Deduplication
+- publisher: TikTok API for Business
+- url: https://business-api.tiktok.com/portal/docs/event-deduplication/v1.3
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key of pixel code, event and event_id, 48 hours, 5-minute
+  merge, _ttp cookie fallback with 5-minute window
+
+## S16508
+- title: About event deduplication
+- publisher: TikTok Ads Manager help
+- url: https://ads.tiktok.com/resources/help/article/event-deduplication?lang=en/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_id must be on pixel and Events API; first event kept
+
+## S16509
+- title: Specifications for dynamic URL parameters in Meta Ads Manager
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/2360940870872492
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nine dynamic parameters, name macros fixed at first
+  publish, auto-added source and medium, placements list
+
+## S16510
+- title: About UTM parameters (TikTok Ads Manager)
+- publisher: TikTok Ads Manager help
+- url: https://ads.tiktok.com/help/article/track-offsite-web-events-with-utm-parameters
+- published: 2026-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: macro list, auto UTM option, Smart+ macros
+
+## S16511
+- title: Workspaces (Tag Manager Help)
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/7059647?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default plus 2 workspaces on regular accounts, unlimited
+  on 360, update and conflict steps, workspace removed after version
+
+## S16512
+- title: Organize your containers (Tag Manager Help)
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6261285?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: folders, naming pattern, descriptions, container size
+  advice, lookup and regex table consolidation
+
+## S16513
+- title: Set up conversions with a URL (conversion window options)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12676738?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: click window 1 to 90 days and view window 1 to 30 days
+  for Search, Shopping and Display, set per conversion action
+
+## S16514
+- title: CTR (link click-through rate)
+- publisher: Meta Business Help Centre
+- url: https://en-gb.facebook.com/business/help/877711998984611
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link CTR is link clicks divided by impressions
+
+## S16515
+- title: Know the difference between "Clicks (all)" and "Link clicks"
+- publisher: Meta Business Help Centre
+- url: https://en-gb.facebook.com/business/help/674769555983979
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link click examples, clicks (all) includes likes, shares,
+  profile and expand clicks
+
+## S16516
+- title: Enhanced measurement events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9216061?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: form_start and form_submit triggers and parameters, scroll
+  at 90 percent, site search query keys, file download regex
+
+## S16517
+- title: How does pricing work for Tabby?
+- publisher: Tabby help centre, UAE
+- url: https://tabby.ai/en-AE/help-business/about-tabby/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: variable commission set per merchant plus fixed fee per
+  order, both include gateway charges, contract states them
+
+## S16518
+- title: Set up BigQuery Export (limits, filtering, failures)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9823238?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 million daily events on standard properties, pause and
+  no reprocessing, email notice, stream and event exclusion, time zone
+  change effect, data appears within 24 hours
+
+## S16519
+- title: Specifications for Meta Pixel standard events
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/402791146561655
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: seventeen standard events and their codes, page view in
+  base code
+
+## S16520
+- title: Status messages webhook reference
+- publisher: Meta for Developers, WhatsApp Business Platform
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/webhooks/reference/messages/status
+- published: 2026-11-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: sent, delivered, read, failed and played statuses, read
+  implies delivered, pricing type values and 1 October 2026 change
+
+## S16521
+- title: About reach metrics
+- publisher: Meta Business Help Centre
+- url: https://en-gb.facebook.com/business/help/710746785663278
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reach is Meta accounts seeing ads at least once, estimated,
+  sampled data
