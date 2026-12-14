@@ -81,8 +81,14 @@ advertiser licence and content law sit in
   servicecatalog/services/3352).
 - Umm Al Quwain: a billboard permit page exists [unverified]
   (https://www.uaq.ae/en/business/permits/billboard-permit.html).
-- Fujairah: no permitting page found [unverified]. Ask the
-  municipality.
+- Fujairah: no billboard rule page found. A law-firm digest of an
+  Al Bayan report (October 2026) says the municipality's Rukhsati
+  portal, reached through UAE PASS, handles advertising approvals
+  [S19940]; it gives no size, fee or site rule. Ask the municipality
+  for the written rule before a site is booked [unverified].
+- Ajman and Umm Al Quwain pages above refused a re-read on
+  2026-12-14 (upstream failure), so their lines keep the earlier
+  reading [unverified].
 
 ## Procedure for a site
 

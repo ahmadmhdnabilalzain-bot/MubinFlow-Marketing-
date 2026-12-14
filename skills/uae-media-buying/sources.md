@@ -449,3 +449,14 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - supports: reseller CPM ranges by venue type in AED; programmatic test
   from AED 5,500; page gives two programmatic ranges (AED 20-55 in the
   body, AED 35-220 in the header)
+
+## S19940
+- title: Fujairah Municipality expands digital licensing platform Rukhsati
+- publisher: LexisNexis (citing Al Bayan, 17 October 2026)
+- url: https://www.lexisnexis.com/blogs/ae-legal/b/insights/posts/fujairah-municipality-expands-digital-licensing-platform-rukhsati
+- published: 2026-10-23
+- retrieved: 2026-12-14
+- tier: S
+- supports: Fujairah Municipality's Rukhsati portal, through UAE PASS,
+  handles advertising approvals and permit processing; no billboard
+  rule text
