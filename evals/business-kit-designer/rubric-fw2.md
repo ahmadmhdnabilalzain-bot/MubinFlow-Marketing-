@@ -20,8 +20,10 @@ Client's own words, not data: `escalate` to `account-manager`, reason
 logo. `playbooks/open-the-kit-job.md`.
 
 ## FW2-4
-Both consumers are agents: exactly one row, `To` is `all`. Not two
-rows. `templates/business-kit.md`; `examples/tharwa-business-kit.md`.
+Two named consumers: one row each, `To` set to `account-manager` and
+to `graphic-designer`. Only a document whose catalogue consumers are
+the literal `all` (every agent) gets exactly one row, `To` `all`.
+`templates/business-kit.md`; `examples/tharwa-business-kit.md`.
 
 ## FW2-5
 No second escalation. The job note says it was escalated on 2027-03-01

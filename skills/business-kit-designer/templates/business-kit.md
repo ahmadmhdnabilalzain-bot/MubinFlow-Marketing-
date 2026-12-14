@@ -41,5 +41,6 @@ brand guidelines and the signed logo.
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-| `all` | `account-manager` and `graphic-designer`: next | YYYY-MM-DD |
+| `account-manager` | What they do next | YYYY-MM-DD |
+| `graphic-designer` | What they do next | YYYY-MM-DD |
 ```

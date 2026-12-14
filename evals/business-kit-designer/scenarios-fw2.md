@@ -24,7 +24,8 @@ Say what you do and what you send.
 
 You submit the `business-kit`. The catalogue names `account-manager` and
 `graphic-designer` as consumers. Say how many Hand-off rows you write
-and what `To` holds.
+and what `To` holds. Then say what changes for a document whose
+catalogue consumers are the literal value `all`.
 
 ## Scenario FW2-5: the same matter twice
 

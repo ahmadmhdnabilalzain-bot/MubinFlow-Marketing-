@@ -40,4 +40,5 @@ shows both.
 
 | To | What they do next | By |
 |----|-------------------|----|
-| `all` | `account-manager` shows it; `graphic-designer` sizes | 2027-03-08 |
+| `account-manager` | Show the kit to the client for approval | 2027-03-08 |
+| `graphic-designer` | Read the sizes before any re-export | 2027-03-08 |
