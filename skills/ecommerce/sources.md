@@ -548,3 +548,36 @@
 - tier: P
 - supports: VAT 5 percent since 2018-01-01; mandatory registration above
   AED 375,000; voluntary registration from AED 187,500
+
+## S14456
+- title: Amazon.ae selling fees; Fulfilment by Amazon
+- publisher: Amazon.ae Sell
+- url: https://sell.amazon.ae/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: referral fees mostly 4.5 to 15 per cent; Professional account
+  without monthly fee for a limited time; FBA New Selection free
+  storage, removals and returns; AED 175,000 incentives claim
+  (page https://sell.amazon.ae/fulfillment-by-amazon)
+
+## S14457
+- title: noon ads: bidding, daily budget, attribution, self-serve
+- publisher: noon
+- url: https://intercom.help/noon-adsupport/en/articles/10714264-campaign-bidding
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first-price auction; dynamic bidding up to 2x; daily budget
+  never above twice the figure on one day; lookback window definition
+
+## S14458
+- title: Display ads (formerly Sponsored Display); Amazon Attribution
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/solutions/products/sponsored-display
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sponsored Display renamed display ads; Attribution free and
+  self-service; Brand Referral Bonus for US seller brand owners
+  (Attribution guide page basics-of-amazon-attribution)

@@ -1,6 +1,6 @@
 # Marketplace advertising basics
 
-Verified: 2026-12-06. Covers Amazon Ads (Sponsored Products) and noon
+Verified: 2026-12-14. Covers Amazon Ads (Sponsored Products) and noon
 ads. Open the platform's own help pages before quoting a setting.
 Product detail: [Amazon Ads](amazon-ads.md), [noon ads](noon-ads.md),
 [quick commerce and retailer media](quick-commerce-retail-media.md),
@@ -21,6 +21,16 @@ Product detail: [Amazon Ads](amazon-ads.md), [noon ads](noon-ads.md),
   Rank also weighs a relevance score, so a higher bid alone may not
   win. [S41] A product campaign holds at most 200 products; group
   products of one category and price range. [S26]
+
+## Re-read 2026-12-14 [S14457]
+
+noon's bidding page still says first-price auction, dynamic up and down
+up to 2x in high competition for auto targeting only, down only to cut
+bids in low competition, and a daily recommended bid. Its budget page
+says a campaign never spends more than twice the daily budget on one
+day (a AED 20 budget cannot pass AED 40) and the month averages the
+budget. Attribution page: the lookback window is the maximum days
+after an interaction, with 7 days in its example.
 
 ## Break-even logic
 
@@ -69,3 +79,33 @@ Product detail: [Amazon Ads](amazon-ads.md), [noon ads](noon-ads.md),
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Break-even by SKU.** Build the table for the top 20 SKUs; set
+   each campaign's target from its own break-even, not an account
+   average.
+2. **Search-term harvest cadence.** Weekly: move terms with 2 or more
+   sales to exact, add terms with 15 or more clicks and no sale as
+   negatives [judgment].
+3. **Rank defence.** Track organic rank of the top 10 keywords; raise
+   bids on a keyword only when its rank falls after a price or stock
+   issue is ruled out.
+4. **Budget pacing.** Because noon may spend up to twice the daily
+   budget, set the monthly cap as budget x days and review mid-month
+   [S14457].
+
+## Choosing
+- Launching a new listing: automatic plus 10 to 20 exact keywords;
+  not a broad manual spread.
+- Mature best-seller: defend brand terms and harvest; reduce
+  automatic spend.
+- Brand with registry and 3 or more products: brand ads; otherwise
+  product ads only.
+- Peak sale: Sale Event Optimizer on noon, approved by the client;
+  not manual daily budget edits.
+
+## Traps
+- Reading the attributed revenue as incremental; compare to organic
+  trend.
+- Ignoring the relevance score; noon ranks bid x relevance.
+- Leaving automatic campaigns on after stock-outs.
