@@ -3,9 +3,10 @@
 Verified: 2026-12-14
 
 Read this when a page needs images that bend, ripple or fly to full
-screen in 3D, but must keep working without WebGL. Lab:
-`lab/cap-domgl/` (Vite; OGL 1.0.11 and three r187 behind one adapter).
-Shots in `lab/cap-domgl/shots/` (placeholder art, mechanics only).
+screen in 3D, but must keep working without WebGL. Start from
+`skills/web-developer/templates/domgl-starter/` (Vite, three r187):
+copy it into the site workspace with `site_workspace`, fill the image
+slots with `media_make`, verify with `site_check`.
 
 ## Technique
 
@@ -59,7 +60,7 @@ by our own `requestAnimationFrame` before the rect read. Scroll is then
 set by JS in the same frame as the draw, so DOM captions and canvas move
 together.
 
-Adapter contract, identical for OGL and three.js:
+Adapter contract (`src/engine.js` in the starter):
 
 ```js
 engine = createEngine(canvas, { segments });
@@ -111,16 +112,10 @@ frame of the flight equals the resting hero, so there is no jump.
 
 ## OGL or three.js
 
-| | OGL | three.js |
-|---|---|---|
-| Size in the bundle | about 30 KB | about 170 KB min, tree-shaken |
-| Shader built-ins | none: declare `position`, `uv`, matrices | added for you |
-| Texture colour | raw sample | keep `NoColorSpace` |
-| Result on the demo | identical | identical |
-
-Pick OGL when the page only draws planes. Pick three when the same page
-later needs models, lights or postprocessing. The recipe cost the same
-either way because of the adapter.
+We built both behind one adapter and got identical results. OGL is
+about 30 KB against about 170 KB for three, but OGL is not on the
+agent's allowed library list, so the starter uses three only. OGL gotcha
+if it is ever added: it declares no `position`, `uv` or matrices.
 
 ## Phone and low tier
 
@@ -149,24 +144,19 @@ either way because of the adapter.
 - Lighting a 24-segment plane is not needed: displacement only.
 - A texture from a not-yet-decoded `<img>` is black. Await load first.
 
-## Test
+## Images
 
-`node tools/shoot.mjs` (needs the dev server) writes stills, a warp
-filmstrip, ripple, hero sequence and fallback shots for both engines,
-and runs the drift check: during 90 forced scroll jumps it compares the
-DOM rect with the rect last given to GL. Result for both engines:
-worst error 0 px over 225 samples per engine.
+Slots are `assets/generated/work-01.jpg` to `work-08.jpg` (960x1200),
+made with `media_make`; art-directed photography, no people, one
+palette per image. No placeholder art is committed.
 
-## Images the agent must generate
+## Check
 
-No art is committed (rule: no placeholders). Before shooting, run the
-8 jobs in `lab/cap-domgl/jobs.json` with `tools/gpu.mjs` (model
-Z-Image-Turbo, 960x1200, seeds 3900-3907, ids `dune-01`..`dune-08`)
-so the files land in `lab/cap-domgl/assets/generated/` (git-ignored;
-the page reads `/assets/generated/dune-0N.jpg`). Prompts: aerial dune
-photographs, one per palette (golden red, blue hour, salt flat, violet
-haze, oasis edge, ember ridge, night sky, pale basin), no people. Our
-earlier shots used procedural placeholders and prove mechanics only.
+`site_check` the finished site, then confirm by hand: rect drift is 0
+at fast scroll and after resize (compare each tile's DOM rect with the
+rect given to the mesh in the same frame; our run gave 0 px over 225
+samples per engine); with `?gl=off` and with reduced motion the
+images show and the click still opens the hero.
 
 ## Honest limits
 
