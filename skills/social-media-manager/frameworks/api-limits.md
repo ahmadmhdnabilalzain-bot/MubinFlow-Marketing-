@@ -19,7 +19,8 @@ Host rules for tools are in [tools](../tools.md).
   carousel limits, so plan with 50 and read `content_publishing_limit`
   for the live figure. A carousel holds up to 20 items and counts as
   one post; JPEG is the only image format; containers expire after
-  24 hours; poll `status_code` once a minute, five minutes at most.
+  24 hours; re-query `status_code` once a minute, five minutes at most (a
+  status check, not an audience poll).
   [S54]
 - Facebook Pages: schedule from 10 minutes to 30 days; the Pages API
   page read 2026-12-14 no longer mentions 75. [S71] The reels page
@@ -97,7 +98,7 @@ Host rules for tools are in [tools](../tools.md).
    platform above; engagement automation is where accounts get hurt.
 2. Never automate likes, follows, unsolicited mentions or mass DMs.
 3. Every auto-reply needs an opt-out path and a human handover.
-4. An API "accepted" response is not "published": poll status.
+4. An API "accepted" response is not "published": check status.
 5. Test with a spare account before the client's.
 6. When two pages of one platform give different limits, plan with the
    lower figure, read the live allowance through the API where one
@@ -114,7 +115,7 @@ profiles, fake engagement, post on a user's behalf without consent.
 ## Failure modes
 
 - Building on a limit that was cut: re-read before each build.
-- Silent 201s with a failed publish: poll. [S5]
+- Silent 201s with a failed publish: check status. [S5]
 
 ## Choosing
 
