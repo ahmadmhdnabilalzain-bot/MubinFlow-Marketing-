@@ -68,3 +68,43 @@ count: accepted at first attempt, refused, held.
 ## Effort
 Forty assets: critical list 40 to 60 minutes, rows on a sample of ten
 about 60 minutes.
+
+## What a sample sees (computed 2026-12-14)
+
+The chance a sample of n assets holds at least one fault, when a share
+p of the lot has it, is 1 minus (1 minus p) to the power n. Computed
+here for the sizes in step 3:
+
+| fault share | n 5 | n 10 | n 20 | n 29 |
+|---|---|---|---|---|
+| 10 per cent | 41 | 65 | 88 | 95 |
+| 20 per cent | 67 | 89 | 99 | 100 |
+| 30 per cent | 83 | 97 | 100 | 100 |
+
+(per cent chance of seeing the fault at least once). So a sample of
+five misses a one-in-ten fault more than half the time; that is why
+the critical list runs on every asset and the sample is only for the
+full rows. The NIST handbook's sequential plan gives the widen-on-
+fault idea [S6]; the sizes above are plain arithmetic.
+
+## Traps
+
+- Quoting "a quarter of the lot" for a lot of eight: two assets see a
+  10 per cent fault 19 times in 100. Use the 5-asset floor.
+- Drawing the sample by looking at thumbnails first: you pick the
+  clean-looking ones. Draw by position or a seed.
+- Counting refusals per batch rather than per code: the share hides
+  one cause.
+- Reading a clean sample as "the lot is below 10 per cent": it says
+  only that a fault above about 30 per cent is unlikely at n 10.
+
+## Choosing
+
+- Lot of 12 or fewer: review every asset on the full rows; why: the
+  sample would be most of it. A sample is for 20 or more.
+- Lot of 20 to 60: critical list on all, full rows on 5 or a quarter,
+  widen on any fault.
+- Same reference and wording behind the lot: one fault is likely
+  shared, so widen at once to the assets of that reference.
+- Booked media waiting: [review under a deadline](
+  review-under-deadline.md), never a shorter critical list.

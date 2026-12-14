@@ -64,3 +64,25 @@ so the first-attempt share can be read.
 
 ## Effort
 Five to ten minutes a picture; hero pictures longer.
+
+## Traps
+
+- Judging at full zoom a picture that ships as a thumbnail, then
+  refusing for a fault that never shows; but a critical fault
+  (drawn words, a wrong product) is critical at any size.
+- Accepting a picture whose text is "nearly right": any drawn word
+  fails the row.
+- Spending attempt 2 on a refused picture whose cause is the plan,
+  not the seed: return the plan.
+
+## Choosing
+
+- Clean and plain over vivid and wrong: pick clean; a critical fault
+  is never traded for life.
+- Product picture: judge against the reference file first, the
+  references second; why: the product is the client's.
+- Composited picture: judge light, space and perspective only.
+- Hero picture on a campaign: add the side-by-side check
+  ([beat the field](beat-the-field-side-by-side.md)); a catalogue tile
+  does not need it.
+- Attempt 2 refused: the plan's fall-back, not a third request.

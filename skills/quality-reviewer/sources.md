@@ -1198,3 +1198,13 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: -23.0 LUFS target; tolerance 0.5 LU (1.0 live); true peak
   max -1 dBTP; BS.1770 meter; loudness range optional
+
+## S15613
+- title: Lighthouse performance scoring
+- publisher: Google Chrome developers
+- url: https://developer.chrome.com/docs/lighthouse/performance/performance-scoring
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: weights FCP 10, SI 10, LCP 25, TBT 30, CLS 25 (v10);
+  90 to 100 good, 50 to 89 needs improvement

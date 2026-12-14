@@ -60,3 +60,62 @@ Expected: Second judge family or a human by role; the same judge adds
   no information.
 
 File: frameworks/blind-comparison.md Choosing
+
+### Q8 (expert)
+A fault is in one asset in ten. A sample of five assets: how likely is it
+to be seen, and what follows for the review?
+
+Expected: About 41 per cent. So the critical list runs on every asset;
+  the sample serves only the full rows.
+
+File: playbooks/sample-in-bulk.md What a sample sees
+
+### Q9 (selection)
+A lot of eleven assets. Sample, or review all?
+
+Expected: Review every asset on the full rows; a sample would be most of
+  the lot. Sampling is for 20 or more.
+
+File: playbooks/sample-in-bulk.md Choosing
+
+### Q10
+What are the Lighthouse performance weights, and what do they not prove?
+
+Expected: FCP 10, SI 10, LCP 25, TBT 30, CLS 25; one lab run is not a
+  pass; pass is the 75th percentile of field data.
+
+File: playbooks/review-a-website.md Numbers behind the lines
+
+### Q11 (selection)
+A booking page with no field data and a portfolio site with 3D arrive.
+What does each verdict weigh first?
+
+Expected: Booking page: speed, forms and keyboard walk, `held: no field
+  data`. 3D site: the idea and the fallback first, numbers second.
+
+File: playbooks/review-a-website.md Choosing
+
+### Q12 (expert)
+A picture ships as a thumbnail and has a drawn word the size of a grain.
+Refuse?
+
+Expected: Yes; drawn words are critical at any size, though other faults
+  are judged at the size used.
+
+File: playbooks/accept-a-picture.md Traps
+
+### Q13 (expert)
+A clip is clean for 2 seconds; the beat needs 4. Accept with a range?
+
+Expected: No; a range shorter than the beat cannot be used. Refuse with
+  one change or take the fall-back.
+
+File: playbooks/accept-a-shot.md Traps
+
+### Q14 (selection)
+Hero film release versus a routine post: how many judges and families?
+
+Expected: Routine: 3 model judges. Release: 5 judges from two families,
+  with a ringer in one lineup in ten.
+
+File: playbooks/run-a-blind-comparison.md Choosing

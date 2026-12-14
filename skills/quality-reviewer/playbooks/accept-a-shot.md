@@ -66,3 +66,25 @@ An attempt review with the clean range in seconds; the share record.
 
 ## Effort
 Ten to twenty minutes a shot, mostly reading measures.
+
+## Traps
+
+- Sampling three frames of a ten-second clip: a fault under a second
+  lies between them; read the difference scores first.
+- Accepting a "clean range" shorter than the beat it serves.
+- Treating a viewer's clean answer as proof for sound: a frames
+  viewer cannot hear; `held for machine check`.
+- Missing the join: a good clip whose last frame breaks the next
+  shot's `after` rule.
+
+## Choosing
+
+- Hands in the product moment: refuse; no range saves it.
+- Fast action with smear: take the fall-back; the cause is the shot,
+  not the prompt.
+- Clean middle, bad last second: accept with the range, and check the
+  last frame against the next shot.
+- Weightless but clean motion: refuse with the physics named; why:
+  a clean fault-free clip can still sit below the bar.
+- Speech shot: add the lips-and-sound row; a silent shot does not
+  need it.
