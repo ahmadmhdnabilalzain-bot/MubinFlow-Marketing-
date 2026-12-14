@@ -74,3 +74,19 @@ offer the terms do not sell: [terms](terms-and-over-budget-offers.md).
 ## Never
 A fourth route line, a cost or multiplier shown to the client, or a
 sheet with no revision round block.
+
+## Choosing
+- Website, logo, profile and kit: one block per route; the sold
+  revision round costed apart. Does not fit: a monthly social package
+  ([estimate a package](../playbooks/estimate-a-package.md)).
+- Provider fees (domain, host, gateway, shop): never a line.
+- Near alternative, a fixed price per route: ignores page count and
+  languages; not chosen.
+
+## Traps and decisions
+- Trap: adding a fourth route line or a provider fee to make a quote
+  look complete; the three lines of the route are the whole.
+- Trap: leaving out the review, Arabic or reader runs of a Gulf
+  client's route ([run counts](service-run-counts.md)).
+- Decision: a missing scope variable stops the pricing and goes back
+  to the Account Manager as exact questions, never a guess.

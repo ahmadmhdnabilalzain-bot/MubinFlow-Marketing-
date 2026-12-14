@@ -87,3 +87,10 @@ the multiplier, the sheet or a provider's name.
 - Rounding up to a "sensible minimum" or quoting the client's offer.
 - Promising a refund, unlimited changes or extra routes.
 - Putting the revision round inside the price total.
+
+## Choosing
+- An offer the terms sell: price it. An offer they do not (a budget,
+  unlimited changes, a refund, a rush): answer what is priced and hand
+  the rest up in the Account Manager's words.
+- A budget: [reverse costing](reverse-costing-and-vat.md), a smaller
+  scope. A rush: not sold; no rush multiplier is invented.
