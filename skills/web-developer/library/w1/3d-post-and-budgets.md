@@ -185,6 +185,21 @@ file side; the page side is `renderer.info`. [judgment]
 - A low tier exists with post and shadows off, and was opened.
 - Draw calls and triangles printed and inside budget.
 
+## Choosing
+
+- **Bloom and tone mapping only**: a hero product scene. The cheap pair
+  that changes the look most; near alternative, a baked glow in the
+  texture, which costs nothing at runtime and wins on weak phones.
+- **Depth of field or screen-space effects**: a laptop tier showpiece
+  only; wrong for a phone tier, where one extra pass can cost the
+  frame budget. Drop them first when the ladder drops a rung.
+- **Adaptive resolution**: every live scene; it lowers the render size
+  before the frame rate falls and keeps the look better than cutting
+  effects.
+- **Instancing**: many copies of one shape (dozens or more); for ten
+  objects or fewer it adds code and saves nothing.
+- Decide by the tier first, the effect second. [judgment]
+
 ## Fits and does not fit
 
 Fits: bloom and tone mapping on hero product scenes; adaptive

@@ -13,9 +13,14 @@ Map: images from "Images"; video from "Video"; web fonts from "Fonts";
 Arabic files and budget from "Arabic fonts"; size, loading, variable
 fonts and zoom for two scripts from "Bilingual type".
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Images
+
+0. **Ask first whether an image is needed.** A CSS gradient or shadow
+   stays sharp at every zoom for a fraction of the bytes, and text
+   never goes into an image: it cannot be selected, searched,
+   zoomed or read by a screen reader. Use a web font. [S12320]
 
 1. Give every `img` `width` and `height` attributes. Done when the
    browser reserves the space before load (no layout shift). [S6]
@@ -132,10 +137,32 @@ zoomed.
    and 200% screenshots show no clipped or overlapping text
    ([accessibility AA](accessibility-aa.md), check Zoom).
 
+## Choosing
+
+- **SVG**: logos, icons, simple shapes. Does not fit photographs;
+  a traced photo is larger than the JPEG.
+- **AVIF with JPEG fallback**: photographs and hero images where
+  bytes matter, which is every paid page. Does not fit a page built
+  for an old in-app browser list; check the client's analytics.
+- **WebP**: a middle choice when AVIF encoding is too slow for the
+  catalogue size; near alternative to AVIF, a little larger.
+- **Video loop**: motion that is real footage. Does not fit a diagram
+  or logo animation; use SVG, CSS or Lottie.
+- **Facade for embeds**: a single video on a page below the fold.
+- **Static fonts at two weights**: most client sites. **Variable
+  font**: four or more weights or a width axis, measured against the
+  font budget. **System font stack**: a dashboard or tool page with
+  no brand type in Arabic or Latin.
+- Decide by the brief's job and the byte line in the budget, not by the
+  newest format. [judgment]
+
 ## Failure modes
 
 - Text invisible for seconds on mobile: no `font-display`, large file.
 - Arabic text falling back to a system font on iOS or Android: the
   font file lacks the glyph subset you cut. Test with real Arabic copy
   and numerals, not Latin lorem text.
+- Assuming `@font-face` downloads a font: it loads only when styling
+  used on the page asks for it, so a preload for an unused face is
+  wasted bytes. [S12321]
 - Hero as CSS background: found late by the browser. Move to `img`.

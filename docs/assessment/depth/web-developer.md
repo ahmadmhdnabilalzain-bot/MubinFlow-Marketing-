@@ -44,7 +44,7 @@ Line format: `before>after path - what is missing`.
 - 1>1 frameworks/gulf-commerce.md - no Choosing; few sources
 - 2>2 frameworks/headless-and-spa.md - no Choosing
 - 0>2 frameworks/html-css-foundations.md - vendor table
-- 2>2 frameworks/media-and-fonts.md - no Choosing
+- 2>3 frameworks/media-and-fonts.md - read; Choosing added
 - 2>3 frameworks/motion-design.md - none
 - 1>1 frameworks/never-ship-may-bend.md - no Choosing; few sources
 - 1>1 frameworks/open-motion-stack.md - no Choosing; no traps
@@ -54,7 +54,7 @@ Line format: `before>after path - what is missing`.
 - 1>2 frameworks/responsive-layout.md - vendor settings table; more sources
 - 1>1 frameworks/scene-craft-techniques.md - no Choosing; few sources
 - 1>1 frameworks/scene-fallbacks-and-rtl.md - no Choosing; no traps
-- 2>2 frameworks/scroll-and-frame-budgets.md - no Choosing
+- 2>3 frameworks/scroll-and-frame-budgets.md - read; Choosing added
 - 2>2 frameworks/security-basics.md - no Choosing
 - 2>2 frameworks/server-side-and-dedup.md - no Choosing
 - 0>0 frameworks/staging-and-rollback.md - no Choosing; thin detail
@@ -108,15 +108,15 @@ Line format: `before>after path - what is missing`.
 - 1>1 library/rich/playbook-scroll-story.md - no Choosing; few sources
 - 2>2 library/rich/search-visibility.md - no Choosing
 - 2>2 library/rich/threads-and-budgets.md - no Choosing
-- 0>0 library/w1/3d-camera-and-picking.md - no Choosing; few sources; no traps
-- 0>0 library/w1/3d-configurator-site.md - no Choosing; few sources; no traps
+- 0>2 library/w1/3d-camera-and-picking.md - read; ran; Choosing added
+- 0>2 library/w1/3d-configurator-site.md - read; ran; Choosing added
 - 1>1 library/w1/3d-engine-choice.md - no Choosing; no traps
 - 2>2 library/w1/3d-gltf-pipeline.md - no Choosing
-- 0>0 library/w1/3d-menu-site.md - no Choosing; few sources; no traps
-- 0>0 library/w1/3d-post-and-budgets.md - no Choosing; few sources; no traps
+- 0>2 library/w1/3d-menu-site.md - read; ran; Choosing added
+- 0>2 library/w1/3d-post-and-budgets.md - read; ran; Choosing added
 - 2>2 library/w1/3d-r3f-patterns.md - no Choosing
-- 0>0 library/w1/3d-shaders-glsl-tsl.md - no Choosing; few sources; no traps
-- 1>1 library/w1/3d-three-core.md - no Choosing; no traps
+- 0>2 library/w1/3d-shaders-glsl-tsl.md - read; ran; Choosing added
+- 1>2 library/w1/3d-three-core.md - read; ran; Choosing added
 - 1>1 library/w1/repos-w1.md - no Choosing; no traps
 - 2>2 library/w2/css-scroll-vt.md - no Choosing
 - 2>2 library/w2/cursor-micro.md - no Choosing
@@ -129,19 +129,19 @@ Line format: `before>after path - what is missing`.
 - 1>1 library/w2/repos-w2.md - no Choosing; no traps
 - 2>2 library/w2/rive-lottie.md - no Choosing
 - 2>2 library/w2/scroll-recipes.md - no Choosing
-- 0>0 library/w2/scroll-sequence.md - no Choosing; few sources; no traps
+- 0>2 library/w2/scroll-sequence.md - read; ran; Choosing added
 - 2>2 library/w2/smooth-scroll.md - no Choosing
-- 1>1 library/w2/timing-easing.md - no Choosing; no traps
+- 1>2 library/w2/timing-easing.md - read; ran; Choosing added
 - 2>2 library/w2/type-and-arabic.md - no Choosing
 - 1>1 library/w3/bilingual-and-crawlable-rich-sites.md - no Choosing; no traps
 - 1>1 library/w3/first-frame-and-gates.md - no Choosing; no traps
 - 2>2 library/w3/food-and-hospitality-3d.md - no Choosing
 - 3>3 library/w3/idea-patterns-from-the-best.md - 
-- 0>0 library/w3/playbook-3d-launch-or-story-site.md - no Choosing; few sources;
-- 1>1 library/w3/playbook-restaurant-3d-menu-site.md - no Choosing; few sources
-- 1>1 library/w3/playbook-showroom-configurator-site.md - no Choosing; few sourc
-- 0>0 library/w3/playbook-studio-showcase-site.md - no Choosing; few sources
-- 0>0 library/w3/playbook-tech-product-page.md - no Choosing; few sources; thin 
+- 0>2 library/w3/playbook-3d-launch-or-story-site.md - read; Choosing added
+- 1>2 library/w3/playbook-restaurant-3d-menu-site.md - read; Choosing added
+- 1>2 library/w3/playbook-showroom-configurator-site.md - read; Choosing added
+- 0>2 library/w3/playbook-studio-showcase-site.md - read; Choosing added
+- 0>2 library/w3/playbook-tech-product-page.md - read; Choosing added
 - 1>1 library/w3/probe-a-site.md - no Choosing; no traps
 - 1>1 library/w3/recurring-stacks-by-site-kind.md - no Choosing; no traps
 - 1>1 library/w3/repos-w3.md - no Choosing; no traps
@@ -154,7 +154,7 @@ Line format: `before>after path - what is missing`.
 - 1>3 playbooks/core-web-vitals.md - none
 - 0>0 playbooks/design-to-dev-handoff.md - no Choosing; few sources; thin detail
 - 2>2 playbooks/domains-dns-hosting.md - no Choosing
-- 1>1 playbooks/eight-widths.md - no Choosing; few sources
+- 1>2 playbooks/eight-widths.md - read; Choosing added
 - 1>1 playbooks/forms-crm-whatsapp.md - no Choosing; few sources
 - 0>0 playbooks/handover-notes.md - no Choosing; few sources; thin detail
 - 1>1 playbooks/hero-first.md - no Choosing; few sources
@@ -189,4 +189,4 @@ Line format: `before>after path - what is missing`.
 - 1>1 tools.md - no Choosing; no traps
 - 1>1 uae.md - no Choosing; no traps
 
-Still at 0 or 1 after D4: 108 files (lines above ending 0 or 1).
+Still at 0 or 1 after D4: 94 files (lines above ending 0 or 1).

@@ -130,6 +130,20 @@ page, see the price change as they choose, and send you the exact build
 on WhatsApp. If their phone cannot run 3D, they pick from photos and
 still send the same message."
 
+## Choosing
+
+- **Configurator**: a priced option list and real CAD or drawings, so
+  every combination can be rendered. Beats a gallery plus enquiry only
+  when options change the price or the look the buyer cares about.
+- **Gallery plus enquiry form**: made-to-order work with no fixed
+  options. Near alternative: a configurator that fakes options, which
+  promises what the shop cannot deliver.
+- **Photographs of stock**: a dealer whose stock changes daily.
+- **Images route versus real-time**: fixed angles and few options use
+  images; many options or a free camera use real-time with stills on
+  phones (see the showroom playbook).
+- Decide by the option count and who answers the enquiry. [judgment]
+
 ## Fits and does not fit
 
 Fits: products with a priced option list and real CAD or drawings.
