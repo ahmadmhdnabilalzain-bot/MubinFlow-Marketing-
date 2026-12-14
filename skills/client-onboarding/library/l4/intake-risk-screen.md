@@ -48,7 +48,8 @@ the budget and goal, any list the client wants to use, named rivals.
 
 - Every check has a date, a source and a person (agent) who ran it.
 - No step marked done by assumption.
-- A decline or hold carries a one-line reason an adviser can read.
+- A decline or hold carries a one-line reason an adviser can read and
+  the nearest workable alternative (4gi).
 - Personal data in the record is limited to what the check needs.
 
 ## Hand-in
@@ -60,3 +61,11 @@ classification, flags, decision and conditions.
 
 Screening skipped for a warm lead; one name checked, not the owners;
 the budget matched to a package; a list loaded "to see what it does".
+
+## Choosing
+
+- Standard client: the ten steps.
+- Government or large buyer: add the vendor route first.
+- Repeat client at renewal: re-run only steps whose facts changed.
+- Hold versus decline: hold when a fact is missing; decline only for a
+  rule the agency cannot bend, with an alternative.

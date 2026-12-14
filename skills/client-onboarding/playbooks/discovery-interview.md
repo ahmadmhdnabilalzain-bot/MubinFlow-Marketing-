@@ -104,3 +104,10 @@ and at most one inbox item of questions.
   disagree with it, record the difference.
 
 Effort: 60 minutes reading, 30 minutes writing the inbox item.
+
+## Choosing
+
+- Intake complete: list the unanswered questions and proceed.
+- Intake thin: the plain-word route; ask five questions, not twenty.
+- Regulated sector: add the permit and claims questions.
+- No call exists: every question goes by the inbox, one at a time.

@@ -69,3 +69,12 @@ Attach it to the deliverability note.
 - Waiting for the codes before applying the stop rules.
 
 Guidance for marketers, not legal advice.
+
+## Choosing
+
+- Log adds up within rounding: record it and move on.
+- Gap under 1 per cent: ask the platform for codes before alarm.
+- Gap over 1 per cent or a missing day: a finding; stop growth until
+  it is explained.
+- Platform cannot give codes: the log is unreconciled; say so rather
+  than estimate.

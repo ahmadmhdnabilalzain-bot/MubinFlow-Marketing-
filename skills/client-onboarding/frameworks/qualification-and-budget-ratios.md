@@ -126,3 +126,16 @@ change that would make the enquiry viable, and a date to revisit.
 A budget, a goal or a baseline the client has not given is "Not known:"
 with who is asked. It is never 0 and never a placeholder, and no ratio
 is computed from it: the verdict says "Not known:" until it is known.
+
+## Choosing
+
+- Decision-maker not on the call: ask for a second call; do not size.
+- Budget below the ratio for the goal: show the gap and offer the
+  nearest scope; never refuse without an option.
+- Goal and budget match: qualify and move on.
+- Budget undisclosed: use the pilot route.
+
+## Traps
+
+- Matching the budget to a package instead of the goal.
+- Setting the agency fee here: the account manager owns pricing.

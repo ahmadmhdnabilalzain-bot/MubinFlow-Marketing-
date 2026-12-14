@@ -4,7 +4,8 @@ Verified: 2026-12-13
 
 Read when you set up or audit account notes in the agency's CRM. Free
 CRMs (HubSpot's free tier, Odoo, SuiteCRM) can hold this; paid plans
-need the owner. Logged activity (calls, meetings, emails, notes) on a
+need the managing-director agent. Logged activity (calls, meetings, emails,
+notes) on a
 record builds the timeline others rely on [S6320].
 
 ## Three logs

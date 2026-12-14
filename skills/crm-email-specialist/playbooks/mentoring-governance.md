@@ -129,3 +129,13 @@ review calendar set.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Choosing
+
+- New junior: the 90-day ramp. Not a tool course.
+- Client staff will send: training plus a locked template and a release
+  rule; they are not given list-building rights.
+- After a near-miss: governance fix first (a gate, a checklist item),
+  coaching second. Not a blame review.
+- Client with one person: a one-page rulebook and a weekly 15-minute
+  review; not a governance board.

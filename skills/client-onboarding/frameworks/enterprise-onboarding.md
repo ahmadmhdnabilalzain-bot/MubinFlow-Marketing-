@@ -159,3 +159,18 @@ distributor brands follow their consent.
 - Accepting a shared admin login "for speed".
 - A blended baseline that hides a broken brand.
 - Answering procurement with claims the agency cannot back.
+
+## Choosing
+
+- One brand: the standard path.
+- Several brands, one procurement team: waves with gates, one status
+  page per brand.
+- Other agencies present: a written split of channels and a single
+  shared calendar.
+- Board date fixed: promise access and status, not results.
+
+## Traps
+
+- Promising a result to a board before baselines exist.
+- One access request for all brands.
+- Procurement registration treated as a formality.

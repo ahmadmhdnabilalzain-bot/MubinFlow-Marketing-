@@ -117,3 +117,19 @@ line.
 
 ### Changes
 - Date, what changed, source, replaced text. Fill: newest first.
+
+## Choosing
+
+- Retainer client: the full file, reviewed every quarter.
+- One-off order: no file; the order record is enough.
+- Group client: one file per brand plus a group header.
+- Conflict between the file and a new instruction: the newer written
+  instruction wins and the file is changed the same day.
+- Many agents editing: one writer per section; others propose.
+
+## Traps
+
+- A "never say" list that is not dated, so nobody knows if it is
+  current.
+- Prices copied into the file and left to go stale.
+- Sensitive personal detail stored for convenience.

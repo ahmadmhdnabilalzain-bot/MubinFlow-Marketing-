@@ -107,3 +107,10 @@ and the plan's approval before any change.
 - Treating the welcome message as the terms.
 
 Effort: 30 minutes.
+
+## Choosing
+
+- Brief, terms and scope agree: pass on with a one-line confirmation.
+- A difference: one note to the account manager listing both wordings.
+- Client asks for a legal reading: refer to their adviser; we compare,
+  not interpret.

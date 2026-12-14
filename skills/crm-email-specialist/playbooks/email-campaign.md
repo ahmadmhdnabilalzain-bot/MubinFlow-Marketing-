@@ -75,3 +75,18 @@ sign-off from the performance lead before scheduling.
 ## Effort
 
 Half a day to two days per campaign.
+
+## Choosing
+
+- Fixed-date sale to a list over 20,000: waves (10 per cent, read,
+  rest). Not one blast: a wrong segment or price is then total.
+- Small list under 2,000: one send, no test; read across several
+  sends. Not an A/B test: the arms are noise.
+- Product launch, new domain or platform: use the
+  [launch send](launch-send.md). Not this playbook alone.
+- Same message on email and WhatsApp: build email first, WhatsApp as
+  a short template to the opted-in; not a copy of the email body.
+- Clinic or regulated offer: claims approved by the client's permit
+  holder before build; the release is the client's.
+- Newsletter on a schedule: use a locked template and the short
+  checklist; the full build is for one-offs.

@@ -60,5 +60,6 @@ records the date; this file gives none.
 - Fixed pilot: the client will not discuss money; sell a capped
   8-week pilot with a stop rule. Not for goals needing 6 months.
 - Decline: the minimum is over five times the budget [judgment] and
-  no organic route exists.
+  no organic route exists; name the nearest option (a smaller
+  standalone service, or a later start).
 Trap: matching the budget to the package instead of the goal.

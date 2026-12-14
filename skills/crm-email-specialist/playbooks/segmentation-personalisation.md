@@ -110,3 +110,14 @@ Segment section of the `lifecycle-map`.
 ## Effort
 
 One day for a first model; half a day per quarterly review.
+
+## Choosing
+
+- Under 2,000 contacts: language, stage, consent only.
+- 2,000 to 50,000: add value and engagement.
+- Over 50,000 with order data: RFM and product-affinity cuts, each
+  tied to a decision.
+- Personalisation needs a clean field: if fewer than 90 per cent of
+  records hold it, use a neutral fallback.
+- Sensitive attribute (health, religion, finances): do not segment on
+  it; keep it out of marketing tools.

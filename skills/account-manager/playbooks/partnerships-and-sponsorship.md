@@ -119,3 +119,12 @@ legal advice.
 - A sponsorship with no activation budget. Detect: right paid, no plan.
 - A ministry message sent for comment by chat. Detect: no named
   approver on record.
+
+## Choosing
+
+- Rights-holder sponsorship: read the activation clauses first; our
+  plan follows them.
+- Government programme: counsel reads the contract; we plan around the
+  stated procurement rules.
+- Multiple partners: a single calendar of obligations per partner.
+- A clause we cannot meet: state it early with the nearest option.

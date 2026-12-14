@@ -81,3 +81,27 @@ A flow map is complete when every contact lands somewhere.
 5. State the order of precedence in one line.
 Done when the worst-week total fits the cap or one rule is amended in
 writing.
+
+## Choosing
+
+- Retail with repeat buyers: engagement window is the longer of 90
+  days and twice the median repurchase gap. Not a flat 30 days.
+- Annual-service business (clinic recall, AC service): count the visit
+  or booking, with a 12-month window; opens say nothing.
+- B2B: replies and meetings count; a downloaded guide alone is warm,
+  not active.
+- Two records, same person, different consent per channel: keep both
+  histories, apply the later explicit action per channel. Not a single
+  blended flag.
+- A rule set from a client with no stated precedence: write the order
+  (consent, transactional, service recovery, sales, promotion) and
+  send it back for a signature.
+
+## Traps
+
+- Engagement defined once in the segment and again, differently, in
+  the report.
+- Merging by name and city.
+- Re-adding a person from an old import after a merge removed them;
+  keep the suppression hash and check imports against it.
+- Testing the flow map with live contacts instead of synthetic ones.

@@ -22,20 +22,21 @@ AED 237,600. VAT is added on top at the rate applying at the invoice.
 ## Options offered
 
 A: AED 19,800, full scope. B: AED 18,000, five fewer social posts a
-week. C: AED 19,000 on a 12-month commitment. Recommendation: A, backed
-by the 41-versus-30 result.
+week. C: AED 19,800, full scope, with the invoice date moved to the
+15th to suit the client's payment run. Recommendation: A, backed by the
+41-versus-30 result.
 
 ## Reply and walk-away
 
 The sponsor asks for 5%. The account manager asks "how would we make this
-work for the budget you have?" and offers C. The reservation point set
-with the managing director agent: no rate below AED 18,900. C at AED 19,000
-clears it; a 5% rise (AED 18,900) would sit exactly at the floor and is
-not offered first.
+work for the budget you have?" and offers B or C. The rate is the sheet
+price (cost x 5, 4ch) and is not traded, whatever the term: a longer term
+earns no lower fee. What moves is scope, timing or format. The
+managing-director agent settles any exception; none is offered first.
 
 ## What the example shows
 
-A fair reasoned rise, options with a recommendation, and a floor set
-before the call.
+A fair reasoned rise, options that trade scope and timing but never the
+rate, and the floor known before the call.
 
 Not legal advice; the signed contract governs notice and rate changes.

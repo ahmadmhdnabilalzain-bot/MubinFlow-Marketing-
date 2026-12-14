@@ -82,7 +82,8 @@ It lives in the project tool.
 
 ## Failure modes
 
-- Saying no without an option. Detect: the client escalates to the owner. Fix:
+- Saying no without an option. Detect: the client asks for the managing-director
+  agent. Fix:
   always bring a swap, a price or a date.
 - Silent absorption. Detect: hours burn above plan with no record.
 - Charging for a fix. Detect: the client cites the brief. Fix: step 1 must read
@@ -96,3 +97,12 @@ It lives in the project tool.
 ## Effort
 
 10 minutes for a small call, 45 minutes for a priced change order.
+
+## Choosing
+
+- Small, inside the spirit of scope: absorb once and log; two in a row
+  becomes a change order.
+- Larger or new channel: change order with price from the cost sheet.
+- Client says no to the price: the swap option, a later date, or a
+  smaller format; not a discount.
+- Urgent unpaid work: do not start until the order is signed.

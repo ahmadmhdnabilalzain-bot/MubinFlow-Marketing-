@@ -92,3 +92,16 @@ and the reply to each stakeholder. Worked case: [Raha Kids launch](
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Choosing
+
+- 100,000 or more, new platform or IP, fixed date: this playbook.
+- 100,000 or more on a warm, unchanged platform: ramp from the last
+  green day, clicked tier first; skip the IP steps.
+- Under 20,000, new platform: the short ramp in
+  [volume ramp](../frameworks/volume-ramp.md); not the rehearsal weeks.
+- Client holds a no-wording file and wants it included: refuse and offer
+  re-permission at checkout, on site and in store.
+- Stakeholder wants a second send to non-openers in 24 hours: only to
+  tier A and B who clicked nothing, at least 48 hours later; never a
+  repeat of the same message to the same inbox the same day.

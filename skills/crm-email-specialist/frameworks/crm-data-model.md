@@ -64,3 +64,40 @@ WhatsApp, not email. A repeat-job flow reads "last job date" and
 - Consent copied by import without proof: the list may be unsendable.
 - Deals created with no amount: pipeline value reads zero and nobody
   trusts the report. Make amount mandatory at the proposal stage.
+
+## Vendor behaviour, read 2026-12-14 [S15102]
+
+HubSpot deduplicates contacts by email address and companies by domain
+name on every create, import and form submission. An import with a
+matching email updates the existing contact, only for mapped columns,
+and deletes nothing. A secondary email used as the unique identifier
+can replace the primary on the existing contact: include the primary
+Email column to stop it. Contacts with no email (phone and WhatsApp
+only) are not de-duplicated by email; give them a custom unique-value
+property holding the E.164 mobile, or they will multiply [judgment].
+Companies can use a custom unique ID property instead of domain.
+
+## Choosing
+
+- Under 200 contacts, no team: spreadsheet and form. Not a CRM.
+- B2C home services on WhatsApp: contact keyed on mobile, a job
+  object, no company object.
+- B2B with long cycles: company, contact and deal, deal stages named by
+  buyer evidence.
+- Retail with an e-commerce store: the store is the source of order
+  data; sync orders, do not retype; contact keyed on email.
+- Group company with several brands: one parent company and brand as a
+  property or child company, so the group sees one customer.
+- Clinic: contact and appointment only; clinical notes stay in the
+  clinic's own system.
+
+## Traps
+
+- A second "subscribed" flag per tool: they drift. One consent record
+  per channel on the contact.
+- Currency left blank on deals when a client quotes in USD.
+- Mobile numbers stored as typed (050..., +971 50..., 0097150...):
+  normalise at the form.
+- Merging two contacts and losing the opt-out: the strictest state
+  wins.
+- Stage names changed mid-year with no mapping: reports break.

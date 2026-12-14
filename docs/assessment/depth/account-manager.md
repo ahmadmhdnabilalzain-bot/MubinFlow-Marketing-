@@ -11,32 +11,32 @@ Totals: 6 at 0, 30 at 1, 38 at 2, 0 at 3.
 
 - frameworks/account-financials.md
   score 2: no Choosing section
-- frameworks/account-health-metrics.md
-  score 1: no Choosing section, no dated vendor read
-- frameworks/approvals-trail.md
-  score 1: no Choosing section, no dated vendor read
-- frameworks/bad-news-recovery.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- frameworks/bilingual-memo.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- frameworks/client-context.md
-  score 1: no Choosing section, few cited sources
+- 1>2 frameworks/account-health-metrics.md - no fresh vendor read; Choosing and
+  traps added
+- 1>2 frameworks/approvals-trail.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 frameworks/bad-news-recovery.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 frameworks/bilingual-memo.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 frameworks/client-context.md - no fresh vendor read; Choosing and traps
+  added
 - frameworks/commercial-basics.md
   score 2: no Choosing section
 - frameworks/communication-cadence.md
   score 2: no Choosing section
-- frameworks/estimate-and-phase.md
-  score 1: no Choosing section, few cited sources
+- 1>2 frameworks/estimate-and-phase.md - no fresh vendor read; Choosing and
+  traps added
 - frameworks/expectation-management.md
   score 2: no Choosing section
-- frameworks/feedback-translation.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- frameworks/negotiation-scope.md
-  score 1: no Choosing section, no dated vendor read
-- frameworks/senior-method.md
-  score 1: no Choosing section, no traps or failure modes, few cited sources
-- frameworks/stakeholder-mapping.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
+- 1>2 frameworks/feedback-translation.md - no fresh vendor read; Choosing and
+  traps added
+- 1>2 frameworks/negotiation-scope.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 frameworks/senior-method.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 frameworks/stakeholder-mapping.md - no fresh vendor read; Choosing and
+  traps added
 - frameworks/working-with-pm.md
   score 2: was 1 (read); deepened. Missing: no PM-tool settings; method
     partly judgment
@@ -59,18 +59,14 @@ Totals: 6 at 0, 30 at 1, 38 at 2, 0 at 3.
   score 2: few cited sources, short
 - library/g8/executive-notes.md
   score 2: few cited sources, short
-- library/g8/g8-meeting-basma-family-group.md
-  score 0: no Choosing section, no traps or failure modes, no dated vendor
-    read,
-- library/g8/g8-overdue-chase-rimal.md
-  score 0: no Choosing section, no traps or failure modes, no dated vendor
-    read,
-- library/g8/g8-qbr-daleel.md
-  score 0: no Choosing section, no traps or failure modes, no dated vendor
-    read,
-- library/g8/g8-renewal-price-rise-tharwa.md
-  score 0: no Choosing section, no traps or failure modes, no dated vendor
-    read,
+- 0>2 library/g8/g8-meeting-basma-family-group.md - no fresh vendor read;
+  Choosing and traps added
+- 0>2 library/g8/g8-overdue-chase-rimal.md - no fresh vendor read; Choosing and
+  traps added
+- 0>2 library/g8/g8-qbr-daleel.md - no fresh vendor read; Choosing and traps
+  added
+- 0>2 library/g8/g8-renewal-price-rise-tharwa.md - no fresh vendor read;
+  Choosing and traps added
 - library/g8/gifts-and-hospitality.md
   score 2: few cited sources, short
 - library/g8/group-clients.md
@@ -95,9 +91,8 @@ Totals: 6 at 0, 30 at 1, 38 at 2, 0 at 3.
   score 2: few cited sources, short
 - library/g8/price-rise-talk.md
   score 2: few cited sources, short
-- library/g8/qbr-template.md
-  score 0: no Choosing section, no traps or failure modes, no dated vendor
-    read,
+- 0>2 library/g8/qbr-template.md - no fresh vendor read; Choosing and traps
+  added
 - library/g8/qbr.md
   score 2: few cited sources, short
 - library/g8/remote-meetings.md
@@ -121,52 +116,50 @@ Totals: 6 at 0, 30 at 1, 38 at 2, 0 at 3.
   score 2: no dated vendor read, few cited sources
 - library/m11/client-workspace.md
   score 2: no dated vendor read
-- library/m11/playbook-run-a-client-crisis-desk.md
-  score 1: no traps or failure modes, few cited sources, short
-- library/m11/worked-examples.md
-  score 0: no traps or failure modes, no dated vendor read, few cited sources,
-- playbooks/account-health.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- playbooks/deliverable-signoff.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- playbooks/escalation-talks.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- playbooks/feedback-rounds.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
+- 1>2 library/m11/playbook-run-a-client-crisis-desk.md - no fresh
+  vendor read; Choosing and traps added
+- 0>2 library/m11/worked-examples.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 playbooks/account-health.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 playbooks/deliverable-signoff.md - no fresh vendor read; Choosing and
+  traps added
+- 1>2 playbooks/escalation-talks.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 playbooks/feedback-rounds.md - no fresh vendor read; Choosing and traps
+  added
 - playbooks/inherited-account-and-billing.md
   score 2: no Choosing section, few cited sources
-- playbooks/integrated-campaign.md
-  score 1: no Choosing section, few cited sources
-- playbooks/monthly-report.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- playbooks/offboarding.md
-  score 1: no Choosing section, no dated vendor read
-- playbooks/partnerships-and-sponsorship.md
-  score 1: no Choosing section, few cited sources
-- playbooks/pitch-support.md
-  score 1: no Choosing section, few cited sources
-- playbooks/present-strategy.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- playbooks/present-the-plan-and-field-work.md
-  score 1: no Choosing section, no dated vendor read, few cited sources, short
-- playbooks/production-handover.md
-  score 1: no Choosing section, few cited sources
-- playbooks/recommend-after-assessment.md
-  score 1: no Choosing section, few cited sources
+- 1>2 playbooks/integrated-campaign.md - no fresh vendor read; Choosing and
+  traps added
+- 1>2 playbooks/monthly-report.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 playbooks/offboarding.md - no fresh vendor read; Choosing and traps added
+- 1>2 playbooks/partnerships-and-sponsorship.md - no fresh vendor read; Choosing
+  and traps added
+- 1>2 playbooks/pitch-support.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 playbooks/present-strategy.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 playbooks/present-the-plan-and-field-work.md - no fresh vendor read;
+  Choosing and traps added
+- 1>2 playbooks/production-handover.md - no fresh vendor read; Choosing and
+  traps added
+- 1>2 playbooks/recommend-after-assessment.md - no fresh vendor read; Choosing
+  and traps added
 - playbooks/regulated-launch.md
   score 2: no Choosing section, few cited sources
-- playbooks/request-to-brief.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- playbooks/roster-review.md
-  score 1: no Choosing section, few cited sources
-- playbooks/scope-change.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
-- playbooks/standalone-service-orders.md
-  score 1: no Choosing section, no dated vendor read, few cited sources, short
-- playbooks/team-leadership.md
-  score 1: no Choosing section, few cited sources
-- playbooks/weekly-meeting.md
-  score 1: no Choosing section, no dated vendor read, few cited sources
+- 1>2 playbooks/request-to-brief.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 playbooks/roster-review.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 playbooks/scope-change.md - no fresh vendor read; Choosing and traps added
+- 1>2 playbooks/standalone-service-orders.md - no fresh vendor read; Choosing
+  and traps added
+- 1>2 playbooks/team-leadership.md - no fresh vendor read; Choosing and traps
+  added
+- 1>2 playbooks/weekly-meeting.md - no fresh vendor read; Choosing and traps
+  added
 - tools.md
   score 2: no Choosing section, no traps or failure modes
 - uae.md

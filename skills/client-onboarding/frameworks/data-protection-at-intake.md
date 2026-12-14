@@ -78,3 +78,19 @@ connect for LinkedIn access.
   remove the field.
 - Treating a platform upload as a change in who is responsible. The
   client remains the party that owns the relationship.
+
+## Choosing
+
+- Client offers a customer list: ask for consent proof first; hold it
+  unopened until that is clear.
+- Form design: collect only what the next step needs.
+- NDA offered: the account manager sends it to the client's adviser; we
+  do not give a legal reading.
+- Health or ID data offered: decline it with the alternative (the
+  client's own system; a link, not a copy).
+
+## Traps
+
+- Receiving a spreadsheet by chat and leaving it in the thread.
+- A form with no purpose line.
+- Free-text fields that invite sensitive data.

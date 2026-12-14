@@ -131,3 +131,22 @@ upsell since bookings are on track.
 - Averaging away a red dimension. Detect: green total with payment 0. Rule: any
   dimension at 0 forces amber.
 - Chasing upsell during a bad month.
+
+## Choosing
+
+- Under five accounts: skip the score; read each account in the weekly
+  review. A score on five accounts is false precision.
+- Retainer clients with a monthly report: the 0 to 100 score monthly.
+- Project clients: health is the next-project signal (reply speed,
+  approval time), not a monthly score.
+- A score and a gut feeling disagree: believe the signal that is a fact
+  (late approval, a new contact) and investigate the other.
+- Upsell flagged on a low-health account: fix health first; an upsell
+  to an unhappy client is a leave signal.
+
+## Traps
+
+- Weighting a metric the client cannot see or does not care about.
+- A rising score from a falling number of questions: silence is not
+  satisfaction.
+- Score reviewed by the person who owns the account only.

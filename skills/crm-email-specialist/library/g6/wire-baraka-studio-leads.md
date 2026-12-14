@@ -44,3 +44,19 @@ instead, flagged. Opted out: record kept, nothing sent.
 
 Leads in 41, created 41, routed 41, first touch median 3 minutes,
 errors 0 (invented figures for the worked example).
+
+## Choosing
+
+- This build suits low volume, one CRM and one number. For several
+  brands or channels with the same people, read
+  [identity](identity-and-cdp.md) first.
+- If the studio had no server, a hosted automation plan would be
+  chosen and the monthly cost stated.
+- Over 200 leads a month: revisit the connector and credit use.
+
+## Traps
+
+- Assuming an API credit limit from memory: read it from the edition
+  page at build.
+- Sending the first message to the duplicate as well.
+- A branch field left free text, so routing misses.

@@ -66,3 +66,18 @@ Core items:
 - Assuming that the photos on the client's profile may be reused in
   ads; confirm the licence.
 - Missing the permit or licence numbers that must appear on ads.
+
+## Choosing
+
+- Performance-only work: check only the assets in use.
+- Brand build or website: a full inventory before production.
+- Licensed fonts or stock found in use: record the licence holder and
+  the expiry; flag the risk, do not fix silently.
+- Master files with a former agency: ask for them through the
+  [former agency playbook](../playbooks/remove-a-former-agency.md).
+
+## Traps
+
+- Counting a low-resolution logo as "present".
+- Model releases missing for photos already in ads.
+- Fonts that cannot render Arabic.

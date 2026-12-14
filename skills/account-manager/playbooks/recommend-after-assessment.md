@@ -215,3 +215,11 @@ content that makes no such claim does not wait.
 
 Half a day for a client whose assessments agree; a day where they
 conflict.
+
+## Choosing
+
+- One gap dominates: recommend one package first.
+- Many gaps: rank by effect on the client's goal and offer a staged
+  order.
+- Client's budget below the first step: offer the smallest standalone
+  service that moves the goal; never a refusal.

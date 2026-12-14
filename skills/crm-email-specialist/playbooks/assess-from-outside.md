@@ -116,3 +116,14 @@ as not assessed; no figure for list value or results appears.
 
 Effort: about two hours; five to seven looks. Stop at three
 opportunities.
+
+## Choosing
+
+- No access, site known: this playbook, outside view only. Say in the
+  report what it cannot see (lists, consent, deliverability).
+- Access granted already: skip it and run the real audit.
+- Client with several brand sites: assess each as its own sign-up
+  journey, report by site.
+- Competitor comparison asked: describe their public sign-up promises
+  only; no sign-ups made in anyone's name, no scraping of private
+  data.

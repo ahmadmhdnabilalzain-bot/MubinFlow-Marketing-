@@ -143,3 +143,14 @@ with its date.
 ## Effort
 
 Two to three working days for a small client, one day to revise.
+
+## Choosing
+
+- Shop with orders: e-commerce model, flows by purchase event.
+- Services with enquiries: lead-generation model, flows by response
+  and booking.
+- Mixed (clinic selling products): blend, and keep one cap across both.
+- Under 1,000 contacts: map on one page, build welcome and one
+  reminder only. Not a twelve-flow map.
+- New programme in Ramadan: copy the worked Sadaf Oud map for timing,
+  then recheck dates in [UAE](../uae.md).

@@ -47,3 +47,26 @@ The manager supplied seven patients to call, with their consent; the
 agent coded 31 map reviews. Three or more patients raised "waiting
 time", so it entered the language bank
 ([method](customer-discovery-inputs.md)).
+
+## Choosing
+
+- Three deciders and a goal clash: a half-day workshop, as here. Not
+  three separate interviews: each person would restate their own
+  goal and the clash would reach the brief unresolved.
+- One decider, clear goal, missing facts: an interview, not a
+  workshop.
+- Regulated claims in play: put the permit holder at the table and
+  sort claims in the room; the sort is a decision, not a draft.
+- Who breaks ties: say before the vote. Here the owner broke ties;
+  where the owner and permit holder differ on a claim, the permit
+  holder wins and the reason is recorded.
+
+## Traps
+
+- Starting without the pre-read confirmed by every attendee.
+- Dot votes without the decision framed first: people vote on taste.
+- Patient calls without consent: only consenting patients, recorded.
+- Reading 31 reviews and promoting one loud comment: the rule is three
+  or more patients before it enters the language bank.
+- Scheduling in a Ramadan week without reading the official working
+  hours first.

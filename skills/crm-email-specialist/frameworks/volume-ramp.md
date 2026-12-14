@@ -38,8 +38,8 @@ reply. So the order is people first, volume second.
   the cause, and tell the performance lead.
 - Weekends and Fridays: the UAE week runs Monday to Friday. Do not
   raise volume on a Friday; read the weekend with the lowest step.
-- Sending stays off until the owner turns it on. The plan is a
-  document and a dry run. It is not a send.
+- Sending stays off until the client's authorised user releases it.
+  The plan is a document and a dry run. It is not a send.
 
 ## When the standard move is wrong
 
@@ -128,3 +128,39 @@ New domain, 24,000 consented contacts, 3,100 clicked in 90 days.
 Day 1: 1,000 of the clickers. Day 2: 1,500. Day 3: 2,250 (the rest of
 the clickers by day 4). Day 5 on, opened tier at the same step size.
 The full list is reached in the third week if all steps stay green.
+
+## What Google publishes, read 2026-12-14 [S15101]
+
+Senders of more than 5,000 messages a day to personal Gmail must have
+SPF, DKIM and DMARC, a DMARC-aligned From domain, valid forward and
+reverse DNS (PTR), TLS, one-click unsubscribe (both `List-Unsubscribe`
+and `List-Unsubscribe-Post: List-Unsubscribe=One-Click` headers) for
+marketing mail, and a spam rate under 0.30 per cent. Google adds that
+meeting the rules does not guarantee delivery. The ramp is how a new
+domain earns the reputation these rules sit on top of. Check all of it
+before step 1: a ramp on a domain with no PTR or no one-click header
+fails on day one for a reason the ramp cannot fix.
+
+## Choosing
+
+- New domain, list over 5,000, launch in four weeks: the full ramp,
+  clickers first. Not a one-day blast: with no history every provider
+  judges the first volume.
+- New domain, list under 5,000: one clean batch, watched. Not a ramp:
+  the steps would be smaller than the noise.
+- Same domain, new platform, new IP: ramp the IP from step 2.
+- Same platform, domain unchanged, a quiet month: no ramp; send at
+  the last green size and read.
+- Client date cannot move: send the launch to the clicked tier and
+  tell the client the rest follows next week. Not a faster ramp.
+- Dedicated IP versus shared: below roughly 100,000 sends a month a
+  shared pool is steadier because it is never cold [judgment].
+
+## Traps
+
+- Reading only the platform's "delivered": a deferred message is not
+  delivered yet, and 4xx counts are the early warning.
+- Counting Apple Mail opens as the engaged tier.
+- Ramping transactional mail with marketing: separate streams.
+- Raising volume on the Friday before a long weekend: nobody reads
+  the Saturday signal.

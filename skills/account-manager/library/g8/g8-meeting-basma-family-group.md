@@ -45,3 +45,21 @@ Trust before terms; a "we will revert" is a direction, not a yes; the
 signatory is found by asking, not by title.
 
 Not legal advice.
+
+## Choosing
+
+- Founder in the room, son as decision-maker: present to the person
+  who will say yes after the meeting, but address the founder first.
+- A gift offered: accept under the ceiling and log it; above it,
+  decline warmly and say why in one sentence, offering a card.
+- "We will revert": set a recap and a follow-up date in the same
+  message. Not a chase after two days.
+- Arabic-first group: send the Arabic recap with the English, not
+  after it.
+
+## Traps
+
+- Guessing titles from cards: ask who signs and who pays.
+- Money talk before the host raises business.
+- Copying the finance director only after a decision is made.
+- Treating a long greeting as wasted time and shortening it.

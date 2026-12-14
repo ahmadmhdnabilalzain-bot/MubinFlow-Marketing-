@@ -77,3 +77,14 @@ release (DNS and go-live are release items).
 ## Effort
 
 Small list: two days. Several flows and WhatsApp: two to four weeks.
+
+## Choosing
+
+- Same domain, new platform: keep authentication, new IP ramp from step
+  2, suppressions first.
+- New domain as well: full ramp; keep the old domain sending until the
+  new one is green.
+- Contract ends in under 30 days: freeze flows, move suppressions and
+  consents, rebuild only revenue flows; the rest after.
+- Merging two tools: one consent record per person wins by the merge
+  rule; resolve conflicts before the move.

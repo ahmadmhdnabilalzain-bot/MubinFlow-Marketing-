@@ -90,3 +90,11 @@ step in only if the client would be harmed before he can act.
   send it.
 - Praise for effort. Detect: notes with no result in them.
 - A hand-over written after the person has left.
+
+## Choosing
+
+- Junior's client writing: review before it sends for the first 90
+  days.
+- Strong performer: delegate whole accounts with a monthly check.
+- Repeated error: fix the checklist, then coach.
+- Conflict: the operations-manager owns the formal process.

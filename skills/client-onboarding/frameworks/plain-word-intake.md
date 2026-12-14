@@ -67,3 +67,15 @@ message; tell me if you would rather show your team instead."
 - Treating "I don't know" as a block and sending the intake back.
 - Overriding a clear request because the agent knows better.
 - Writing a derived choice as the client's own.
+
+## Choosing
+
+- Client names a format ("a reel"): the clear request wins; confirm
+  the goal behind it in one line.
+- Client says "I don't know": offer two plain options.
+- Client is a marketer: skip the plain-word set.
+
+## Traps
+
+- Jargon in the first call.
+- Asking all eight questions at once.

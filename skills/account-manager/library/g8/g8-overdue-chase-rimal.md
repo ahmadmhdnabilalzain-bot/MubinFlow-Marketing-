@@ -40,3 +40,25 @@ contract's suspension clause.
 Aging says which step is due; the cause says whether the step is right.
 
 Not legal advice or tax advice.
+
+## Choosing
+
+- Cause is ours (missing purchase order number): credit note and new
+  invoice, agreed date. Not the formal letter: it would be wrong and
+  would sour the account.
+- Cause unknown, client silent after 30 days: the call first, then the
+  formal letter. Not a third email.
+- Old, small, accepted work and a silent client: the managing-director
+  agent settles; the tax adviser is asked about bad debt relief
+  eligibility and counsel about a demand letter. Cost of action is
+  weighed against the sum.
+- Client in cash trouble but engaged: a part-payment plan in writing.
+
+## Traps
+
+- Running the script and sending its step without asking why.
+- Pausing scope without checking the suspension clause.
+- Chasing the wrong person: the contact who approves is not always the
+  one who pays; ask for the finance contact at onboarding.
+- Mixing the dispute and the debt: pay the undisputed part and
+  resolve the rest.

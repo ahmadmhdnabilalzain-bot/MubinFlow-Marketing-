@@ -53,3 +53,16 @@ brief, not the reader.
 - Missing owner on an open item.
 - A brief that quietly contains strategy. Remove it or label it as
   the client's hypothesis.
+
+## Choosing
+
+- Strategist first: numbers and economics lead the hand-off.
+- Creative first: audience, voice, proof and claims lead.
+- Account manager: scope, rounds, approvers and open risks lead.
+- Time pressure: hand off the unambiguous parts and list the open
+  items by owner; never wait for a perfect brief.
+
+## Traps
+
+- A brief that reads well but cannot be tested.
+- Open items without an owner or date.

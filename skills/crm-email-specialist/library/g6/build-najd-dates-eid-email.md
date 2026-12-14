@@ -48,3 +48,19 @@ Compiled HTML for each language, plain-text parts, the build sheet
 not tested: Outlook for Windows, Samsung Email), seed-test results and
 the saved headers showing one-click unsubscribe. Release stays with
 the client's release path.
+
+## Choosing
+
+- Use this pattern when the audience splits by language and one client
+  family dominates; it fits a client with an operator pasting HTML.
+- For a platform builder that sets direction natively, skip the paste
+  and build in the platform.
+- Under 2,000 contacts, one language: a single send, no split.
+- Delivery cut-off promises: use the logistics partner's published
+  date and say the date is an estimate.
+
+## Traps
+
+- A wrong direction on columns while the page says RTL.
+- Offer details baked into the hero image.
+- Sending order confirmations from the marketing subdomain.
