@@ -84,7 +84,7 @@ Scale 0 to 3 against LEDGER 4gt. Scored 2026-12-14 from structure
 
 Before>after, path, what is still missing for a 3.
 
-- 1>2 frameworks/arabic-calligraphic-styles.md - no calligrapher source, pen proportions
+- 1>2 frameworks/arabic-calligraphic-styles.md - no calligrapher source
 - 0>2 frameworks/arabic-latin-pairing.md - pairing numbers still judgment
 - 0>2 frameworks/arabic-lettering.md - proportion method unread
 - 0>2 frameworks/beyond-the-literal.md - no craft-book source
@@ -92,7 +92,7 @@ Before>after, path, what is still missing for a 3.
 - 0>2 frameworks/brand-architecture.md - only encyclopaedic source
 - 0>2 frameworks/brief-and-routes-fields.md - field list is house method
 - 0>2 frameworks/construction-and-grids.md - ratios judgment, vendor grids read
-- 0>2 frameworks/earlier-marks-and-missed-sightings.md - register pages not read in depth
+- 0>2 frameworks/earlier-marks-and-missed-sightings.md - register pages unread
 - 0>2 frameworks/judging-a-mark.md - order of questions is ours
 - 1>2 frameworks/lettering-and-letterforms.md - no type-design manual read
 - 0>2 frameworks/marks-for-making.md - maker minimums need maker sources
