@@ -2993,3 +2993,34 @@
 - tier: P
 - supports: the auction insights report shows no insights when impression
   share is below 10%
+
+## S38920
+- title: Translated results in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/translated-results
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: list of 21 target languages; availability; opt-out; page updated
+  2025-12-10
+
+## S38921
+- title: A deep dive into Search Console performance data filtering and limits
+- publisher: Google Search Central
+- url: https://developers.google.com/search/blog/2022/10/performance-data-deep-dive
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: anonymised query rule (not more than a few dozen users over two to
+  three months); filters omit them; 1,000 and 50,000 row limits; no numeric
+  impression floor stated
+
+## S38922
+- title: Merchant listing structured data (Product, Offer)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: category property: text, CategoryCode, inCodeSet, codeValue, 750
+  character advice; page updated 2026-09-08

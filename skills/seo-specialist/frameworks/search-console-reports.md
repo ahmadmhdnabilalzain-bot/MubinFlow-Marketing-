@@ -50,6 +50,19 @@ Performance; do not call them total AI traffic (see
 - Anonymised queries (asked by only a few users) never appear in query
   tables but count in totals, so query rows can sum to less than the
   total. [S19]
+- The floor is on the query, not on impressions: a query that is not
+  issued by more than a few dozen users over two to three months is
+  anonymised [S38921]. Google states no numeric impression floor for a
+  row; say "no floor stated" and never invent one.
+- Any filter drops anonymised queries from the table: "contains" plus
+  "does not contain" can sum to less than the chart total (example in
+  the source: 175 + 275 = 450 against 550) [S38921]. Queries,
+  pages, countries, devices and search appearances: only the query
+  and page tables are row-limited; country, device and appearance
+  tables show all data [S38921].
+- Worked case: query rows sum to 5 800 clicks, the chart says 8 200.
+  The 2 400 gap is anonymised queries, not an error; report the gap
+  as a share (29 per cent) and do not rank it.
 - Search Analytics API quota: 1,200 queries per minute per site;
   URL Inspection: 2,000 queries a day and 600 a minute per site. [S22]
 - URL Inspection reports on the indexed version; it cannot test a live

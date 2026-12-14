@@ -27,6 +27,17 @@ page, and Google lists no special markup for its AI features. [S12203]
   price, availability, brand, ratings and shipping or returns details
   where true. Earns product rich results and merchant listing
   eligibility. [S17033][S14071][S17034]
+- Product `category` (merchant listing, page updated 2026-09-08)
+  [S38922]: Text or `CategoryCode`, or an array mixing both.
+  Plain text is a custom product type (like `product_type`; keep
+  under 750 characters; levels with ` > `). A Google Product
+  Category uses `@type` `CategoryCode`, `inCodeSet`
+  `https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt`
+  and `codeValue`: the numeric ID (for example 2271) or the full path
+  (`Apparel & Accessories > Clothing > Dresses`); each path segment
+  has a letter. Several values are allowed. The feed attribute is
+  `google_product_category`; send the ID or the path, not both.
+  Trap: a made-up path that is not in the taxonomy; check it.
 - LocalBusiness: address and name are required; add opening hours,
   geo, telephone and a link to the Business Profile website URL. Helps
   consistency with the profile, with no guarantee of display. [S17035]
