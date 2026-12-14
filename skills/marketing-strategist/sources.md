@@ -1305,3 +1305,26 @@
 - supports: sample size n = (4 r sigma / delta)^2 at 95 per cent
   confidence and 90 per cent power; A/A tests; ramp-up; primacy and
   newness effects; analyse only users who could see the change
+
+## S19604
+- title: The Stage-Gate Model: An Overview
+- publisher: Stage-Gate International (Robert G. Cooper)
+- url: https://www.stage-gate.com/blog/the-stage-gate-model-an-overview/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: discovery plus five stages; gate deliverables, criteria and
+  outputs (go, kill, hold, recycle); gates are forward-looking
+  resource decisions; readiness and value criteria
+
+## S19605
+- title: Van Westendorp Pricing Model: Definition, How It Works,
+  Examples, and More
+- publisher: Sawtooth Software
+- url: https://sawtoothsoftware.com/resources/blog/posts/van-westendorp-pricing-sensitivity-meter
+- published: 2024-03-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: four questions as asked; crossings; limits (no competitive
+  context, not predictive); Newton-Miller-Smith purchase-intent
+  extension and discount factors 75, 25 and 10 per cent
