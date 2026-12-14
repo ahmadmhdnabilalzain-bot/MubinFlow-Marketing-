@@ -1,7 +1,9 @@
 # Framework: Braze and MoEngage set-up, as a person's spec
 
-Verified: 2026-12-10. Both are enterprise customer-engagement platforms
-sold through a sales team and an onboarding manager; they suit a UAE
+Verified: 2026-12-10; MoEngage delivery controls re-read
+2026-12-14 [S17904] to [S17907], [S17933]. Both are enterprise
+customer-engagement platforms sold through a sales team and an
+onboarding manager; they suit a UAE
 retailer, bank or telecom with an app and a data team, not a client
 with 2,000 contacts. Re-read the cited page before writing a spec.
 Push, in-app messages and app retention are in the
@@ -75,10 +77,12 @@ Journeys and sending
   minutes [S105].
 - Control groups and A/B tests are not rate-limited the same way,
   which biases timing; use conversion windows to correct it [S105].
-- WhatsApp is a supported channel with a bring-your-own connector; the
-  spec states the provider and the template review [S105][unverified:
-  setup page read in part]. Price it with the
-  [WhatsApp cost model](whatsapp-cost-model.md).
+- WhatsApp is a Braze channel set up with Meta's embedded signup from
+  Partner Integrations; whether it is on the client's package is
+  the account manager's answer [S17933]. It needs a Meta business
+  account, a WhatsApp account and a number that meets Cloud API
+  rules. The spec states the number and the template review. Price it
+  with the [WhatsApp cost model](whatsapp-cost-model.md).
 
 ## 4. MoEngage spec
 
@@ -105,6 +109,35 @@ Consent: the trap
   each flow to one.
 
 Pressure and flows
+- Frequency caps [S17904]: set in Settings, Channels, Delivery
+  controls, per channel or across all outbound channels ("four in
+  six days", first come first served). Add rules by delivery type
+  or by tag; tag rules depend on the plan. A change reaches upcoming
+  campaigns only, not ones already built. Push is capped per
+  platform (Android, iOS, web), not per device, so three Android
+  phones can each get one under a cap of one a day. In-app and
+  on-site caps run per session, hour or day; at most 10 in-app
+  rules, 3 of them by tag, joined by AND.
+- Flows ignore both caps and quiet hours unless you switch them on:
+  every flow starts with Ignore FC and Ignore DND on [S17905]. The
+  spec lists, for each flow, both switches and whether its sends
+  count towards the cap for other campaigns. Done when a test
+  profile at its cap is held back by the flow.
+- A blocked message in a flow either moves the person on or removes
+  them; moving on is the default [S17905]. For onboarding choose to
+  keep them in; for a promotion let them move on.
+- Order of checks: quiet hours first, then the cap, then minimum
+  delay; event-triggered campaigns run quiet hours, campaign delay,
+  cap, global delay [S17906]. Message queuing retries a blocked push
+  until the queue time ends (early access, push only, asked for
+  through the account manager) [S17906]. A flash sale turns it off.
+- A flow holds a person 15 minutes at any stage that applies a cap or
+  quiet hours, to learn whether the message went; a DND hold lasts
+  until the window ends plus 15 minutes [S17905]. Count it in the
+  flow's timing.
+- Throttle one-time and periodic sends in requests a minute, within
+  the minimum and maximum shown per channel [S17907]; push tops out
+  at 500,000 a minute.
 - SMS frequency-cap windows can be set up to seven days only [S112].
   A rule such as "no more than 2 promotional SMS in 30 days" cannot be
   one cap; build it from a segment filter on last-sent date or a
@@ -120,6 +153,19 @@ Group by: account and identity; data in; consent; sending identity;
 journeys (entry, exits, caps, priority); testing; go-live; monitoring.
 Attach the `lifecycle-map` row for every flow.
 
+## Choosing
+
+- App and web events, four or more channels, a full-time owner: Braze
+  or MoEngage, after the residency answer. Not
+  [Klaviyo or Mailchimp](platform-klaviyo-mailchimp.md) for that
+  scale of app events.
+- Needs data held in a UAE data centre: neither; say so first.
+- Choose Braze when the team wants Canvas journeys and a documented
+  rate-limit then cap order [S105]; choose MoEngage when caps by tag
+  across push, in-app and on-site, and per-flow switches matter more
+  [S17904][S17905] [judgment].
+- A retailer with one email list and a shop: not these; see section 1.
+
 ## Worked example: Daleel, if it ever outgrew Mailchimp
 
 Not a recommendation: Daleel has 1,450-dirham contracts and one
@@ -133,6 +179,8 @@ and the review date.
 - Letting a single-opt-in default turn an import into a send list.
 - Using frequency capping where the real fault is send size.
 - Expecting a 30-day SMS cap in a tool limited to seven days.
+- Trusting a flow to obey the channel cap: it does not until the
+  Ignore FC switch is turned off.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

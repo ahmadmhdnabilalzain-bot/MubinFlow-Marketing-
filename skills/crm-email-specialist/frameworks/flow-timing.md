@@ -66,6 +66,9 @@ unsubscribes: keep, but exclude contacts who bought in 30 days.
 
 ## Vendor timing behaviour, read 2026-12-14
 
+Braze, Klaviyo and MoEngage pages read; HubSpot, Mailchimp and Zoho
+delay settings not read, so for them test one profile [unverified].
+
 - Braze [S16208][S16209]: the cap is checked when the user reaches the
   Message step, before quiet hours. At cap the message is skipped, not
   held; under cap and inside quiet hours it is held and the cap is
@@ -73,9 +76,21 @@ unsubscribes: keep, but exclude contacts who bought in 30 days.
   step lets the user continue, so a three-step flow can silently lose
   step two. Re-eligibility counts in seconds from entry for a Canvas,
   so a 7-day wait step plus a 7-day window is not a week of silence.
-- Klaviyo [S12104][S16207]: Smart Sending is a window per channel and
-  skipped messages are not rescheduled; the sunset final delay is
+- Klaviyo [S12104][S16207][S17927]: Smart Sending is a window per
+  channel (email 16 hours, SMS 24, push 24) and skipped messages are
+  not rescheduled; a skipped SMS or push must be resent by hand.
+  It spares marketing only: a message marked transactional is never
+  skipped and never starts a window, so mark a basket reminder
+  honestly. SMS checks the phone number, so two profiles on one
+  number skip each other. Shortening the window does not release
+  people already inside the old one. The sunset final delay is
   3 days for a daily sender and 7 to 10 for a weekly one.
+- MoEngage [S17905][S17906]: a flow stage that applies a cap or quiet
+  hours holds the person 15 minutes to learn whether the message
+  went; quiet hours are checked before the cap, and a message held
+  for quiet hours meets the cap again at release. Flows ignore both
+  by default. A blocked message moves the person on unless the flow
+  is set to remove them, so a capped step is silently lost.
 - Rule: write each platform's skip-or-hold behaviour next to the flow
   map, and test one profile through a capped step.
 
