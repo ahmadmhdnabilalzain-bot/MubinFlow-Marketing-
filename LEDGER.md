@@ -5271,3 +5271,18 @@ The owner's words are in
   median 8.5 or more, none below 8; all 21 bar items), then its
   mubinflow.ae and Marketing builds pass the same bar at 9 or more
   before the owner sees them. A pass on one brief is not mastery.
+
+### 4iv. Mastery is technical capability, not exams (owner, 14 Dec)
+
+- **Owner**: "Its not about the exams. Its about the technical
+  capabilities."
+- **Decided**: amends 4iu. The goal is that the web agent can build
+  what tier-1 studios build. Training is a capability programme: each
+  capability the best sites show (shaders, GPU particles, real
+  modelled 3D assets, cinematic pre-rendered scroll, physics, kinetic
+  type and page transitions, live product demos, procedural imagery,
+  camera choreography, performance) is learnt by building it to the
+  level of a named reference site, and lands as working lab code plus
+  a recipe. A capability counts only when its demo stands next to the
+  reference. Exams stay as a periodic check, not the goal. No round
+  limit (4iu stands).
