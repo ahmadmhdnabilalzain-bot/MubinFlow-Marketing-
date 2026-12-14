@@ -35,16 +35,25 @@ async function video(b, w, h, lang, name) {
     isMobile: w < 800, hasTouch: w < 800 });
   const pg = await ctx.newPage();
   await pg.goto(`${BASE}/${lang}/?scene=force`);
-  await pg.waitForTimeout(2500);
-  await pg.mouse.move(w * 0.6, h * 0.4);
-  const total = await pg.evaluate(() =>
-    document.querySelector('.stage').offsetHeight - innerHeight);
-  for (let i = 0; i <= 40; i++) {
-    await pg.evaluate((y) => window.scrollTo(0, y), (total * i) / 40);
-    await pg.mouse.move(w * (0.45 + 0.2 * Math.sin(i / 5)), h * 0.5);
-    await pg.waitForTimeout(150);
-  }
-  await pg.waitForTimeout(600);
+  await pg.waitForTimeout(1000);
+  // Wall-clock scroll and pointer sweep in the page: 5 s, any fps.
+  await pg.evaluate(() => new Promise((done) => {
+    const fr = document.querySelector('.frame');
+    const total = document.querySelector('.stage').offsetHeight
+      - innerHeight;
+    const t0 = performance.now();
+    const ease = (k) => k * k * (3 - 2 * k);
+    (function step(n) {
+      const k = Math.min(1, (n - t0) / 5000);
+      scrollTo(0, total * ease(k));
+      fr.dispatchEvent(new PointerEvent('pointermove', {
+        bubbles: true, clientX: innerWidth * (0.5 + 0.25 * Math.sin(k * 9)),
+        clientY: innerHeight * (0.5 + 0.2 * Math.cos(k * 7)),
+      }));
+      if (k < 1) requestAnimationFrame(step); else done();
+    }(t0));
+  }));
+  await pg.waitForTimeout(400);
   const v = pg.video();
   await ctx.close();
   await v.saveAs(`shots/${name}.webm`);
@@ -58,11 +67,13 @@ if (mode === 'video') {
 }
 if (mode === 'one') {
   const ctx = await b.newContext({ viewport: { width: +process.argv[3],
-    height: +process.argv[4] } });
+    height: +process.argv[4] },
+    reducedMotion: process.env.RM ? 'reduce' : 'no-preference' });
   const pg = await ctx.newPage();
   pg.on('console', (m) => console.log('console:', m.text()));
   pg.on('pageerror', (e) => console.log('pageerror:', e.message));
-  await pg.goto(`${BASE}/${process.argv[5] || 'en'}/?scene=force`);
+  const sc = process.env.SCENE || 'force';
+  await pg.goto(`${BASE}/${process.argv[5] || 'en'}/?scene=${sc}`);
   await pg.waitForTimeout(5500);
   const f = +(process.argv[7] || 0);
   if (f) {

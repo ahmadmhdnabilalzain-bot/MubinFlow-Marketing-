@@ -23,7 +23,8 @@ const beat = (b, i) => `<div class="beat" data-beat="${i + 1}" `
   + '</div>';
 
 function page(c) {
-  const ticks = '<i></i>'.repeat(31);
+  const ticks = Array.from({ length: 31 },
+    (_, i) => `<i style="--i:${i}"></i>`).join('');
   const areas = c.areas.map((a) => `<li>${esc(a)}</li>`).join('');
   const beats = c.beats.map(beat).join('');
   return `<!doctype html>

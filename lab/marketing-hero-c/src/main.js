@@ -34,14 +34,29 @@ function openContext() {
   return gl;
 }
 
+// Smooth scroll and story logic load on first intent, or after 6 s.
+function onIntent(fn) {
+  let done = false;
+  const run = () => {
+    if (done) return; done = true;
+    ['scroll', 'wheel', 'touchstart', 'keydown', 'pointermove']
+      .forEach((e) => removeEventListener(e, run));
+    fn();
+  };
+  ['scroll', 'wheel', 'touchstart', 'keydown', 'pointermove']
+    .forEach((e) => addEventListener(e, run, { passive: true }));
+  setTimeout(run, 6000);
+}
+
 async function boot() {
   const dir = root.dir === 'rtl' ? -1 : 1;
   const gl = openContext();
-  if (!rm) import('./scroll.js').then((m) => m.initScroll(frame));
+  if (!rm) onIntent(() => import('./scroll.js')
+    .then((m) => m.initScroll(frame)));
   if (!gl) return;
   const m = await import('./scene.js');
   const scene = m.createScene(canvas, gl, {
-    dir,
+    dir, keep: q === 'force',
     onFail: () => root.classList.remove('live'),
   });
   root.classList.add('live');

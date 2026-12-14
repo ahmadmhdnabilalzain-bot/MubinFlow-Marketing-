@@ -43,8 +43,8 @@ h1 em{font-style:normal;color:var(--mint)}
  line-height:1.04;letter-spacing:-.022em}
 [dir=rtl] h1,[dir=rtl] .beat h2{letter-spacing:0;line-height:1.28}
 [dir=rtl] h1{font-size:clamp(2.1rem,.9rem + 3.6vw,4.4rem)}
-.lede{margin-top:1.4rem;max-width:34em;font-size:clamp(.98rem,.9rem + .3vw,1.18rem);
- color:var(--g300)}
+.lede{margin-top:1.4rem;max-width:34em;color:var(--g300);
+ font-size:clamp(.98rem,.9rem + .3vw,1.18rem)}
 .cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
 .from{margin-top:1.1rem;font-size:.92rem;color:var(--g300)}
 
@@ -59,9 +59,10 @@ h1 em{font-style:normal;color:var(--mint)}
 .meter b{font-size:2.4rem;line-height:.9;font-weight:600;
  font-feature-settings:"tnum"}
 .ticks{display:flex;gap:3px;align-items:flex-end;height:22px}
-.ticks i{width:2px;height:100%;background:var(--g700);
- transition:background .4s,height .4s var(--ease);height:50%}
-.ticks i.on{background:var(--mint);height:100%}
+.ticks i{width:2px;background:var(--g700);height:50%;
+ animation:tk .7s var(--ease) forwards;
+ animation-delay:calc(.5s + var(--i) * 45ms)}
+@keyframes tk{to{background:var(--mint);height:100%}}
 
 .rm .stage{height:auto}
 .rm .frame{position:relative;height:auto;min-height:100svh;
@@ -72,7 +73,7 @@ h1 em{font-style:normal;color:var(--mint)}
 .rm .beat[data-beat="0"]{margin-top:0}
 .rm .beat[data-beat="4"]{display:none}
 .rm #scene{display:none}
-.rm .ticks i{background:var(--mint);height:100%}
+.rm .ticks i{background:var(--mint);height:100%;animation:none}
 
 @media (max-aspect-ratio:1/1){
  .poster-svg{position:absolute;top:0;left:0;width:100svh;height:100vw;

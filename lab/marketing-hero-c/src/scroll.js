@@ -13,7 +13,6 @@ export function initScroll(frame) {
   gsap.ticker.lagSmoothing(0);
 
   const beats = [...frame.querySelectorAll('.beat')];
-  const ticks = [...frame.querySelectorAll('.ticks i')];
   const stage = frame.parentElement;
   let shown = -1;
   function show(i) {
@@ -33,15 +32,6 @@ export function initScroll(frame) {
       CUT.forEach((c, k) => { if (p >= c) i = k; });
       show(i);
     },
-  });
-
-  // The 31 ticks light up one by one, then follow the scroll.
-  const fill = { n: 0 };
-  gsap.to(fill, {
-    n: 31, duration: 1.9, delay: 0.3, ease: 'power2.out',
-    onUpdate: () => ticks.forEach((t, k) => {
-      t.classList.toggle('on', k < Math.round(fill.n));
-    }),
   });
 
   // Magnetic buttons.

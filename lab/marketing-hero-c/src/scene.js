@@ -19,7 +19,7 @@ const KEY = [
 const lerp = (a, b, t) => a + (b - a) * t;
 
 export function createScene(canvas, gl, opts) {
-  const { dir, onFail } = opts;
+  const { dir, onFail, keep } = opts;
   const coarse = matchMedia('(pointer: coarse)').matches;
   let dpr = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 1.75);
   const renderer = new WebGLRenderer({
@@ -81,7 +81,11 @@ export function createScene(canvas, gl, opts) {
     U.uAcross.value = portrait ? Math.min(1, asp * 1.35) : 1;
     U.uWidth.value = Math.max(1.6, 1.5 * dpr) * (portrait ? 1 : 1.05);
     G.uAsp.value = asp;
-    base = portrait ? 0.74 : 0.66;
+    base = 0.66;
+    if (portrait) {
+      const c = document.querySelector('.copy').getBoundingClientRect();
+      base = Math.min(0.86, Math.max(0.72, (c.bottom + 76) / h));
+    }
   }
 
   const cur = { f: 0, e: 0.7, g: 0, s: 0 };
@@ -93,7 +97,8 @@ export function createScene(canvas, gl, opts) {
     for (const n of ['f', 'e', 'g', 's']) cur[n] = lerp(cur[n], tgt[n], k);
     const half = U.uHalf.value;
     const ptrX = state.ptr.on ? state.ptr.x : 0;
-    const f = base + cur.f + ptrX * 0.012;
+    const sc = U.uPortrait.value ? 0.5 : 1;
+    const f = base + cur.f * sc + ptrX * 0.012;
     U.uGate.value = (f * 2 - 1) * half;
     U.uEnergy.value = cur.e;
     G.uGlow.value = cur.g;
@@ -145,7 +150,7 @@ export function createScene(canvas, gl, opts) {
     if (avg > 34) {
       lows++;
       if (dpr > 0.8) { dpr = Math.max(0.75, dpr - 0.375); resize(); }
-      else if (lows > 5) fail('slow');
+      else if (lows > 5 && !keep) fail('slow');
     }
   }
   function fail(why) {
