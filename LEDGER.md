@@ -4565,3 +4565,13 @@ The owner's words are in
   - `HANDOVER.md` "START HERE" is rewritten for a fresh lead: state,
     next step, where everything is. The prompt names the repositories,
     the branch to start from and the first actions.
+
+### 4ha. Exam 3 starts on the other account (owner, 14 Dec, 10:20 UAE)
+
+- **Owner**: exam 3 starts directly on the other account.
+- **Lead's reading (technical)**: this lead finishes exam 2 here. If
+  the last re-sit passes, the new lead starts exam 3 without telling
+  the owner first: this entry is that notice. If it fails, the new
+  lead runs fix wave 5 and re-sit e2-r6 first, then starts exam 3.
+  Exam 3 starts with its preparation: keys and validator re-checked
+  against the current org files, items for 4fy, 4fz and 4gg to 4gy.

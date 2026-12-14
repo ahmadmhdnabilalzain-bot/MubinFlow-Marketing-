@@ -26,7 +26,7 @@ agency in the UAE before anything else is built. The owner's order:
 | 0 | Pack unit for 4fy and 4fz | done, merged |
 | 1 | Exam 1 re-sit and fixes | done (13 Dec); no more sittings (4gp) |
 | 2 | Exam 2 (technical): sit, mark, fix | re-sit e2-r5 (see 3) |
-| 3 | Exam 3 (organisation): sit, mark, fix | not started; tell owner first |
+| 3 | Exam 3 (organisation): sit, mark, fix | next, on the new account (4ha) |
 | 4 | The gate: all exams pass, gaps closed, owner confirms | after step 3 |
 | 5 | App features (4fs, 4ft, 4fu) and visuals | only after the gate |
 
@@ -74,8 +74,9 @@ starts only when the one before is fixed and merged (4fp). Under
 - e2-r5 so far: 1 of 2 marked, and it passes (with a lead ruling,
   recorded in its `marks.md`). The other is in the hands of its
   sitter or marker; see the progress entry below for the latest.
-- When both pass, **exam 2 is complete**: report to the owner and
-  tell them exam 3 is about to start (step 3). If one fails: a fifth
+- When both pass, **exam 2 is complete**: report it to the owner and
+  start exam 3 (step 3) without waiting; 4ha is the owner's go.
+  If one fails: a fifth
   fix wave on its causes (one unit, brief from `u-fix-e2r4.md`),
   pull request to main, then re-sit e2-r6, practical only.
 
@@ -188,8 +189,9 @@ the "quick" check passes (about 11 minutes).
 
 1. Finish e2-r5: verify the last marker, rule, merge, `INDEX.md`,
    checks, push (private repo).
-2. If both pass: exam 2 is complete. Report to the owner and tell
-   them exam 3 starts next. If not: fix wave 5, PR, re-sit e2-r6.
+2. If both pass: exam 2 is complete. Report it to the owner and
+   start exam 3 (4ha: no further notice needed). If not: fix
+   wave 5, PR, re-sit e2-r6, then exam 3.
 3. Exam 3: prepare as in 6, sit all 31 (sitters as above, branch
    `sit/e3`), mark, fix, re-sit until all pass.
 4. The gate: report to the owner for confirmation (4fj).
