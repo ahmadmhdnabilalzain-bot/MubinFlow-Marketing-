@@ -4,66 +4,66 @@ Score 0 to 3 against LEDGER 4gt, first pass from the file's
 structure (Choosing, dated read, traps, rule, source ids); files
 re-scored by reading are marked "read".
 
-library/h5/clean-and-screen-job.md | 0
-  needs: Choosing, traps, decision rule, source ids
-library/h5/integration-match-job.md | 0
-  needs: Choosing, traps, decision rule, source ids
+library/h5/clean-and-screen-job.md | 2 (read, was 1)
+  deepened D12: Choosing added
+library/h5/integration-match-job.md | 2 (read, was 1)
+  deepened D12: Choosing added
 library/h5/nakhil-screen-and-solve.md | 0
   needs: Choosing, traps, decision rule, source ids
-library/h5/set-and-elements-job.md | 0
-  needs: Choosing, traps, decision rule, source ids
-library/m9/playbook-finish-pass.md | 0
-  needs: Choosing, traps, decision rule, source ids
-playbooks/client-in-the-room.md | 0
-  needs: Choosing, traps, decision rule, source ids
+library/h5/set-and-elements-job.md | 2 (read, was 1)
+  deepened D12: Choosing added
+library/m9/playbook-finish-pass.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/client-in-the-room.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/relight-a-shot.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
-frameworks/crop-arithmetic-phone-footage.md | 1
-  needs: Choosing, source ids
-frameworks/licensed-element-log.md | 1
-  needs: Choosing, source ids
-frameworks/vendor-package-form.md | 1
-  needs: Choosing, source ids
+frameworks/crop-arithmetic-phone-footage.md | 2 (read, was 1)
+  deepened D12: Choosing added
+frameworks/licensed-element-log.md | 2 (read, was 1)
+  deepened D12: Choosing added
+frameworks/vendor-package-form.md | 2 (read, was 1)
+  deepened D12: Choosing added
 library/h5/marsa-sky-and-extension.md | 1
   needs: Choosing, traps, decision rule
-library/h5/matte-job.md | 1
-  needs: Choosing, decision rule, source ids
+library/h5/matte-job.md | 2 (read, was 1)
+  deepened D12: Choosing added
 library/h5/qamar-matte-and-clean.md | 1
   needs: Choosing, traps, decision rule
 playbooks/accept-returned-work.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
-playbooks/brief-enlarge-and-repair.md | 1
-  needs: Choosing, decision rule, source ids
+playbooks/brief-enlarge-and-repair.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/brief-the-desk.md | 1
   needs: Choosing, decision rule
-playbooks/clean-up-and-remove.md | 1
-  needs: Choosing, decision rule
-playbooks/cut-out-a-subject.md | 1
-  needs: Choosing, decision rule, source ids
-playbooks/enlarge-and-add-frames.md | 1
-  needs: Choosing, traps, decision rule
-playbooks/graphics-over-film.md | 1
-  needs: Choosing, decision rule
+playbooks/clean-up-and-remove.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/cut-out-a-subject.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/enlarge-and-add-frames.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/graphics-over-film.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/open-the-job.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
 playbooks/put-a-product-in-a-scene.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
-playbooks/repair-generated-faults.md | 1
-  needs: Choosing, traps, decision rule
+playbooks/repair-generated-faults.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/run-many-vendors.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
-playbooks/stills-pass.md | 1
-  needs: Choosing, decision rule
-playbooks/track-and-attach.md | 1
-  needs: Choosing, decision rule
-playbooks/turntable-and-3d-jobs.md | 1
-  needs: Choosing, decision rule
+playbooks/stills-pass.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/track-and-attach.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/turntable-and-3d-jobs.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/when-not-to-composite.md | 3 (was 1, read)
   deepened D12: Choosing, traps, rules
 playbooks/where-a-cut-out-runs.md | 1
   needs: Choosing, decision rule
-playbooks/write-the-composite-pass.md | 1
-  needs: Choosing, traps, decision rule
+playbooks/write-the-composite-pass.md | 2 (read, was 1)
+  deepened D12: Choosing added
 tools.md | 1
   needs: Choosing, decision rule
 uae.md | 1
@@ -98,8 +98,8 @@ frameworks/who-does-the-work.md | 2
   needs: Choosing
 playbooks/action-effects-and-the-hit-frame.md | 2
   needs: Choosing
-playbooks/deadline-clock.md | 2
-  needs: Choosing
+playbooks/deadline-clock.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/glass-caustics-and-hero-finish.md | 2
   needs: Choosing
 library/h5/ai-matting.md | 3

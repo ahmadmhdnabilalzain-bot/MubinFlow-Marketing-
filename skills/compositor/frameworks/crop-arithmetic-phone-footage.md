@@ -75,6 +75,20 @@ An object at the edge for n frames (a rival cup for 8 frames):
 4. Never remove the object by paint on a short clip if a crop clears
    it.
 
+## Choosing
+
+Pick the fix by the total scale s, in this order:
+- s up to 1.5 with a crop under w = 0.333 on a 1080 clip: crop or
+  bench stabiliser; cheapest, no model.
+- s over 1.5 on a clip that matters: ask for a new take, or a paid
+  enlargement only if the budget has an asset for it (see
+  [enlargement](enlargement-and-added-frames.md)).
+- s over 1.5 on a 2 to 3 second cutaway: keep it short, uncropped.
+- An object at one edge: trim frames first (Film Editor), crop second,
+  paint last; paint on a short clip is the worst of the three.
+Near alternative: stabilise by warp with no crop; the tools then
+invent edge pixels, so it does not fit a clip with text near the edge.
+
 ## Hand-off numbers
 
 Write in the pass: source size, crop w, z, total s, and the verdict.

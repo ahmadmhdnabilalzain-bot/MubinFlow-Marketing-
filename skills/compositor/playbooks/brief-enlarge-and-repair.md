@@ -43,6 +43,15 @@ you cannot run either yourself, and no service is connected today.
 Hours [judgment]: test span 10 minutes plus the service's time; check 20
 minutes; person-run enlargement is the person's own time, ask them.
 
+## Choosing
+
+- Re-render at size: first; a second run beats an enlargement.
+- Person at a desk or paid service: factor over 1 and up to 1.5; needs
+  an `effects` asset in the signed plan.
+- Another shot: factor over 2, or a warped limb; no filter fixes it.
+- Near alternative: bench filter; right only for flicker, boil and
+  banding with a stated measure.
+
 ## Repair brief (generated faults)
 
 Name the fault first, with frames ([repair playbook](

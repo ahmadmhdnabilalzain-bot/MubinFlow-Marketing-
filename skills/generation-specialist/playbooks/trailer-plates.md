@@ -61,6 +61,14 @@ the client's approved stills, the film's frame rate and ratio.
    does not cover it; stop and tell the Director ([people and
    consent](people-and-consent.md)).
 
+## Choosing
+
+- One plate per shot, priced in made seconds, hardest first.
+- Plates with no sound and neutral light for the editor to grade.
+- Words in frame: never made by a model; set by the designer.
+- Near alternative: stock plates; fit generic atmosphere, not a plate
+  that must match a named star or location.
+
 ## Decision points
 
 - One long pass for a climax is refused: a 45 s pass costs USD 9.00 a

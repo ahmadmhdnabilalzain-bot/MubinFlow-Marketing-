@@ -26,6 +26,16 @@ wrong blur on a move, lines bend, or the element looks pasted. Read
 7. Light: key side, softness and colour; wrap and spill; shadows.
 8. Grain last; play at speed and on a phone.
 
+## Choosing
+
+- Lens fit and redistort: the plate shows bend; use the same numbers
+  both ways.
+- Disc defocus: lit highlights; a gaussian only for plain areas.
+- Haze and black lift: an element far from camera; take it from the
+  plate's visibility, not the sky colour.
+- Near alternative: ask for a reshoot with lens notes; right when no
+  lens data exist and the element sits in a hero close-up.
+
 ## Quality gate
 
 - Blur on the element is within 2 px of the same-distance plate

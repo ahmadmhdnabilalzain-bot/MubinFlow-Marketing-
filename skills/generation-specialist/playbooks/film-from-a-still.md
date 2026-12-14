@@ -49,6 +49,17 @@ anatomy](../frameworks/film-prompt-anatomy.md); words:
    rows](../frameworks/accept-rows.md)). Done when each row is checkable on
    the frames and the sound.
 
+## Choosing
+
+- One still, one move: the default; the prompt moves only what the
+  still's list holds.
+- Still plus end still (`end_image_url`): where the last frame matters
+  (an end card, a match cut); both stills share one ratio.
+- Film from words: only where no still can exist (see [film from
+  words](film-from-words.md)).
+- Near alternative: a composite of a real photograph with a generated
+  plate; right when a label must read at the last frame.
+
 ## Decision points
 
 - The still has a face or hands in motion: reduce to the smallest motion

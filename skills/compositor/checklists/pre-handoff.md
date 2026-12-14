@@ -14,6 +14,8 @@ Each item passes or fails on evidence. Mark the evidence beside it.
 
 - [ ] A block exists with work, method, route, measures and numbers.
 - [ ] Before and after are of the same frames and open.
+- [ ] The Alternatives rejected block names the route chosen and two
+      not taken, each with a checkable fact, or says why not.
 - [ ] Measures were taken at the first, middle, last and worst frames.
 - [ ] Matte: halo, fringe, holes and flicker are inside the limits of
       the matte-quality framework.

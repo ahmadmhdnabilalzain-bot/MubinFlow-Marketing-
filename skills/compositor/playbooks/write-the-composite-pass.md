@@ -28,6 +28,11 @@ and after files; the signed `rough-cut` and `generation-plan`.
      ranges where something is not finished;
    - `before` and `after`: references to files or frame sheets of the
      same frames, so a reader can compare without opening the tool.
+   - Alternatives rejected: for each shot with work, the route chosen
+     with its fact, two routes not taken each with a checkable fact
+     and whether it was tried, and what would reopen it (see
+     [alternatives rejected](../library/m9/alternatives-rejected.md));
+     "Not applicable:" where the client's file forces one route.
 4. Count the shots by outcome: done, held, changed, declined. Done
    when the counts add up to the shots listed.
 5. Name each paid task with its generation-plan asset id and its
@@ -49,6 +54,17 @@ and after files; the signed `rough-cut` and `generation-plan`.
    count of every file equals the cut's, checked, not assumed.
    [judgment]
 9. Run the [pre-hand-off check](../checklists/pre-handoff.md).
+
+## Choosing
+
+- A full pass with all fields: every piece the production plan marks
+  piece-needs-compositing, even one shot.
+- A short pass: one shot block and the three lines of a declined
+  request, when the work is a refusal (see [when not to
+  composite](when-not-to-composite.md)).
+- Near alternative: a note in the hand-off only; not for work that
+  changes files, since the Film Editor needs the shot ids and frame
+  ranges to place them.
 
 ## Decision points
 

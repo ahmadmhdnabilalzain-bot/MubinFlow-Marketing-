@@ -15,6 +15,16 @@ The production plan, the shot list, what the client has sent (list it),
 the delivery date, the reserve, the queue state ([queues and
 limits](queues-and-limits.md)).
 
+## Choosing
+
+- Hold the blocked asset and ask once, for the smallest fix, with a
+  date and what moves if it is late.
+- Work that does not need the picture: voice, music, an invented setting
+  with no product, the empty plate for a later composite.
+- Fall-back ladder to the Creative Director if the picture never comes.
+Near alternative: invent the product; never, a real product is not
+invented.
+
 ## Steps
 
 1. Name what is missing, per shot, in one line: "no side or back of the

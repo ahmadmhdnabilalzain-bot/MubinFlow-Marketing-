@@ -52,6 +52,16 @@ for this pack [unverified]; the behaviour below is general practice.
    platform label; Content Credentials kept ([provenance framework](
    ../frameworks/content-credentials-handback.md)).
 
+## Choosing
+
+- Layered file with smart objects: fits a still that will be revised or
+  resized for several placements.
+- Flattened export only: fits a final the client signs; keep the layered
+  master beside it.
+- Profile choice: sRGB for web and social unless the brief names print.
+Near alternative: a frame pulled from the film; fits a social still
+that must match the grade exactly, not a still that needs its own light.
+
 ## Worked example (Rimal Roastery)
 
 The poster cut of the 250 g bag on the generated counter: of five

@@ -37,6 +37,16 @@ supply.
 7. Each shot has three accept rows (the one fault it is likely to show,
    the product true to the reference, the safe areas for the end card).
 
+## Choosing
+
+- Fewer, shorter shots (3 to 4 s) and a designed end card: the first
+  lever when the reserve is tight.
+- Free generations on the riskiest shot, then one proof: the order of
+  spend.
+- Smallest still size that serves, ratio set in the field.
+Near alternative: a slideshow of stills with motion from the edit;
+right when the reserve cannot cover usable seconds at the delivery tier.
+
 ## Decision points
 
 - One long pass: refused. 45 s at 0.20 = 9.00 a throw; one fault means

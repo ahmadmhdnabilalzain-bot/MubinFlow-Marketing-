@@ -105,3 +105,15 @@ names 9, 3 and 3).
 - Mixing image-to-video and reference-to-video in one MiniMax call.
 - A MiniMax Highspeed price of 0.040.
 - Any fault, Arabic or content-rule claim: not found for both makers.
+
+## Choosing
+
+- Kling 4.0: a long clip (to 30 s), native 4K or HDR, or many inputs
+  (5 reference videos, 3 voices, 10 images). Does not fit an Arabic-heavy
+  prompt that needs more than 11,000 characters.
+- Kling 4.0 Flash: a cheap clip at 720p; not a delivery tier on client
+  work under the no-Flash rule (`LEDGER.md` 4db).
+- MiniMax H3: an open-weight or self-hosted need, or the cheapest tiers
+  in seven; check the licence and the hosting cost first.
+Near alternative: Higgsfield's route for the same models; one bill and
+queue, but a maker field (voices, HDR) may be missing there.

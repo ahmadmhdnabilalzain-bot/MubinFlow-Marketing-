@@ -16,6 +16,17 @@ dress, setting), the Emirates frame
 ([dress and settings](../frameworks/emirates-dress-settings.md)),
 `compliance` guidance, [people and consent](people-and-consent.md).
 
+## Choosing
+
+- Character sheet, three-view anchor and stress test: every person in a
+  film or set; the sheet's descriptor goes in whole, never reworded.
+- Trained identity: a character in many scenes (see [mascot across
+  clips](mascot-held-across-clips.md)).
+- Change the shot: a view that fails the six markers; do not repair the
+  face by prompt.
+Near alternative: a real actor with consent; fits a face that must be a
+specific person, and brings the consent rows.
+
 ## Steps
 
 1. Write the character sheet once, before any shot: a name, an id, age

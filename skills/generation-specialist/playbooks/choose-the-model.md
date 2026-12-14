@@ -44,7 +44,7 @@ the share accepted at the first attempt, with dates). Template:
 6. Name the second model in `risks` as the fall-back, with the single
    trigger for using it. Done when `risks` holds it.
 
-## The best model for each kind [judgment unless tagged]
+## Choosing: the best model for each kind [judgment unless tagged]
 
 Rule (`LEDGER.md` 4db): the best model, never a cheaper draft. Price
 is read after the pick and never ranks it. Evidence, boards and

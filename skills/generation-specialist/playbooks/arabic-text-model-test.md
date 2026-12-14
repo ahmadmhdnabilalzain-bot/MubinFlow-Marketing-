@@ -171,6 +171,17 @@ The pass line is deliberately strict: a wrong dot in a published line
 costs more than a composite. The bar can be revised only on the first real
 job's data; say so on the sheet.
 
+## Choosing
+
+- Run the test: a client insists on drawn Arabic in a picture.
+- Skip it and lay the type in layout: the default; no maker states that
+  drawn letters join and run right to left correctly.
+- Pass, fail or draft-only per length class decides what the plan may
+  promise; a pass on a word proves nothing for a sentence.
+Near alternative: a designer sets the type and the model draws the
+plate; cheaper and always exact, so the test is only for clients who
+will not accept it.
+
 ## What a pass buys
 
 A pass for class W, P, L or M, for the tested condition only, lets a plan

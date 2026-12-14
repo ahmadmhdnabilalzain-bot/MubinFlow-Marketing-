@@ -14,6 +14,15 @@ The per-piece reports of the client's posts and of rivals' posts
 (`social-report`, `competitor-watch`, `trend-watch`), the
 `creative-brief`, the `production-plan`.
 
+## Choosing
+
+- A shot with a source row: planned.
+- A shot with none: cut, or a test with a budget cap.
+- Take the structure and the reason from a rival piece, not its picture
+  (see [reverse](../frameworks/prompt-reverse.md)).
+Near alternative: plan from taste; not allowed, since no generation is
+speculative.
+
 ## Steps
 
 1. Read the per-piece rows: for each post, the format, the first second,

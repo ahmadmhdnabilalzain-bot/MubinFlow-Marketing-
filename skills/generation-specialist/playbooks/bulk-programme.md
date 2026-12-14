@@ -13,6 +13,16 @@ The asset list by type, the reserve, the weeks, the stakeholders' asks,
 the architect's or client's approved sources, the host's live limits and
 quotes (read at planning, never assumed).
 
+## Choosing
+
+- Proof wave first: any list over about 100 assets; measures usable
+  share and review minutes before the rest.
+- Waves with buffer: eight weeks with two spare; each wave has a count,
+  a money line and what it proves.
+- Stop rule: under nine first attempts in ten usable, run the audit.
+Near alternative: run everything at once on day 1; not allowed, since
+the host's live limits and the review hours decide the pace.
+
 ## Steps
 
 1. Cross-check the count first. Add the list by type (480 + 120 + 12 + 36
