@@ -84,9 +84,9 @@ journalists and sending are not yours.
 The government portal's media regulation page (dated 12 November 2025)
 describes the role of the UAE Media Council (now the National Media
 Authority, NMA; see compliance map-of-regulators), licence and permit
-requirements, a public reporting platform with a category for advertising content
-that is unauthorised or non-compliant, and the telecom regulator's
-monitoring of online advertising including medical products [S14126].
+requirements, a public reporting platform with a category for
+advertising content that is unauthorised or non-compliant, and the
+telecom regulator's monitoring of online advertising including medical products [S14126].
 The page is a map, not the rule: advertiser and creator permits and
 content standards sit in the compliance pack, and the client's adviser
 confirms what a release needs.
