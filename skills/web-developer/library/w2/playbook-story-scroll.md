@@ -99,6 +99,18 @@ trap in the pin, the skip link jumps past it, focus is visible.
 Done when a keyboard-only run reaches the call to action in under
 ten Tab presses and the Arabic words render as the plain text does.
 
+## Choosing
+
+- **Story scroll**: a launch or hero product with a story of three to six
+  beats and one action. Motion in layers: static layout first, CSS
+  scroll-driven, library, scene last.
+- **Case-study playbook**: many pages moved between.
+- **Plain landing page**: a form or price-list page, or content that must
+  be skimmed.
+- **Fewer beats**: past six beats the page becomes a film; split it or
+  cut chapters. [judgment]
+- Decide by beat count and whether the visitor must act early.
+
 ## Fits and does not fit
 
 Fits a launch or hero product with a story of three to six beats and one

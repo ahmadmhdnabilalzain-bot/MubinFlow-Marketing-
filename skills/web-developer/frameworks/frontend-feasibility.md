@@ -119,6 +119,24 @@ Moderate; a lazy three.js hero with fallbacks is Hard, planned in days.
 - When a developer says no, ask which layer blocks it (platform, code,
   time, budget) and what the nearest alternative is.
 
+## Choosing
+
+- **Rate each element Easy, Moderate, Hard or Not on this plan** before
+  any promise: the default for every design review. Does not replace
+  a build spike when a Hard item decides the whole brief; prototype it
+  for a day first.
+- **CSS alone versus script**: choose CSS (native `<details>`, scroll
+  timelines, `position: sticky`) when it does the job; script only when
+  state or input must be handled, with its weight and INP cost named.
+- **Platform feature versus custom build**: a builder's own search,
+  checkout and forms for catalogues; custom only when the platform
+  cannot reach the brief and the plan allows the code.
+- **Change the route, never refuse the craft**: when a budget breaks,
+  move down the route list (video loop, then Motion, then scene) rather
+  than say no.
+- Decide by who owns the page after hand-off and what the plan allows.
+  [judgment]
+
 ## Failure modes
 
 - Judging a build by its screenshot. Catch: read the outline and

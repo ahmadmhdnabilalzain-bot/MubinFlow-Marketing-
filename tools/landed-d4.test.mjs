@@ -12,7 +12,7 @@ const DEEPENED = [
   "frameworks/responsive-layout.md", "frameworks/accessibility-aa.md",
   "frameworks/colour-tokens-oklch.md", "frameworks/html-css-foundations.md",
   "frameworks/scroll-and-frame-budgets.md", "frameworks/media-and-fonts.md",
-  "playbooks/eight-widths.md",
+  "playbooks/eight-widths.md", "playbooks/forms-crm-whatsapp.md",
 ];
 
 test("1 deepened files carry Choosing, today's date and new sources", () => {
@@ -27,10 +27,10 @@ test("1 deepened files carry Choosing, today's date and new sources", () => {
   }
 });
 
-test("1 sources S12300 to S12321 are dated and cited", () => {
+test("1 sources S12300 to S12322 are dated and cited", () => {
   const src = read(join(PACK, "sources.md"));
   const all = DEEPENED.map((f) => read(join(PACK, f))).join("\n");
-  for (let n = 12300; n <= 12321; n++) {
+  for (let n = 12300; n <= 12322; n++) {
     const id = `S${n}`;
     const m = src.split(`## ${id}\n`)[1];
     assert.ok(m, `${id} missing`);
@@ -50,7 +50,9 @@ test("2 score table covers the pack and records the deepened files", () => {
 test("3 evals: enough questions, half expert, a third selection", () => {
   const s = read("evals/web-developer/d4-questions.md") +
     read("evals/web-developer/d4-questions-2.md") +
-    read("evals/web-developer/d4-questions-3.md");
+    read("evals/web-developer/d4-questions-3.md") +
+    read("evals/web-developer/d4-questions-4.md") +
+    read("evals/web-developer/d4-questions-5.md");
   const n = (s.match(/^### Q\d+/gm) || []).length;
   const ex = (s.match(/^### Q\d+.*\[Expert\]/gm) || []).length;
   const sel = (s.match(/^### Q\d+.*\[Selection\]/gm) || []).length;

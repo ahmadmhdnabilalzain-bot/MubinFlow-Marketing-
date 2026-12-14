@@ -160,6 +160,22 @@ operations-manager signs any new price or date.
   pages and templates, and use the assessment findings.
 - It cannot check capacity or rates; ask the operations-manager.
 
+## Choosing
+
+- **Range estimate with assumptions**: every first quote; hours as a
+  range with the base and each overhead shown. Never a single number.
+- **Flagship calendar with a gate day**: a fixed launch date or a
+  3D or motion-heavy build, where one failed phone test moves the
+  whole plan. Not worth the overhead on a five-section page.
+- **MVP, next, later bands**: any scope above a landing page; cut to
+  the smallest page that does the one job first.
+- **Change request as a priced add-on** versus **absorbed**: absorb only
+  what sits inside the signed acceptance list and costs under the
+  contingency line; price the rest and ask the operations-manager.
+- Decide by how fixed the date and the acceptance list are: both fixed
+  means gate day and contingency; both loose means ranges and bands.
+  [judgment]
+
 ## Failure modes
 
 - A single number with no range or assumptions.

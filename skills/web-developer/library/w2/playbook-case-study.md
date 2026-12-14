@@ -87,6 +87,17 @@ arrow; use logical properties; check the transition in RTL with the
 type reveals moving by word. Done when the Arabic site's forward
 transition moves right to left.
 
+## Choosing
+
+- **Persistent parts and page transitions** (this playbook): many pages
+  the visitor moves between and shared elements that should carry over.
+- **Plain links with a view transition** where the browser has it: a
+  three-page brochure; no framework needed.
+- **Story playbook**: one long page told in beats.
+- **Full-page transition library**: only when an element truly persists
+  across routes; otherwise the weight buys nothing.
+- Decide by how many pages and whether an element persists. [judgment]
+
 ## Fits and does not fit
 
 Fits many pages the visitor moves between (portfolio, many dishes). Does not

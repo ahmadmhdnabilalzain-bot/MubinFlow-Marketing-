@@ -39,7 +39,7 @@ Line format: `before>after path - what is missing`.
 - 0>0 frameworks/delivery-pipeline-policy.md - no Choosing; few sources; thin de
 - 2>2 frameworks/design-system-and-tokens.md - no Choosing
 - 2>2 frameworks/form-spam-controls.md - thin detail
-- 1>1 frameworks/frontend-feasibility.md - no Choosing; few sources
+- 1>2 frameworks/frontend-feasibility.md - read; Choosing added
 - 1>1 frameworks/gsap-to-open-map.md - no Choosing; few sources
 - 1>1 frameworks/gulf-commerce.md - no Choosing; few sources
 - 2>2 frameworks/headless-and-spa.md - no Choosing
@@ -52,7 +52,7 @@ Line format: `before>after path - what is missing`.
 - 0>2 frameworks/performance-budget.md - vendor settings table; more sources
 - 0>0 frameworks/prerender-and-passkeys.md - no Choosing; few sources; thin deta
 - 1>2 frameworks/responsive-layout.md - vendor settings table; more sources
-- 1>1 frameworks/scene-craft-techniques.md - no Choosing; few sources
+- 1>2 frameworks/scene-craft-techniques.md - read; Choosing added
 - 1>1 frameworks/scene-fallbacks-and-rtl.md - no Choosing; no traps
 - 2>3 frameworks/scroll-and-frame-budgets.md - read; Choosing added
 - 2>2 frameworks/security-basics.md - no Choosing
@@ -62,8 +62,8 @@ Line format: `before>after path - what is missing`.
 - 0>0 frameworks/studied-sites.md - no Choosing; few sources; no traps
 - 1>1 frameworks/style-materials.md - no Choosing; few sources
 - 1>1 frameworks/token-governance.md - no Choosing; thin detail
-- 1>1 frameworks/ux-writing-and-content.md - no Choosing; few sources
-- 1>1 frameworks/video-led-pages.md - no Choosing; few sources
+- 1>2 frameworks/ux-writing-and-content.md - read; Choosing added
+- 1>2 frameworks/video-led-pages.md - read; Choosing added
 - 2>2 library/f4/ai-features.md - no traps
 - 2>2 library/f4/api-and-webhooks.md - no traps
 - 2>2 library/f4/astro-and-svelte.md - no traps
@@ -103,14 +103,14 @@ Line format: `before>after path - what is missing`.
 - 2>2 library/rich/field-measurement.md - no Choosing
 - 2>2 library/rich/fonts-arabic-english.md - no Choosing
 - 2>2 library/rich/loading-order.md - no Choosing
-- 1>1 library/rich/playbook-3d-configurator.md - no Choosing; few sources
-- 1>1 library/rich/playbook-3d-menu.md - no Choosing; few sources
-- 1>1 library/rich/playbook-scroll-story.md - no Choosing; few sources
+- 1>2 library/rich/playbook-3d-configurator.md - read; Choosing added
+- 1>2 library/rich/playbook-3d-menu.md - read; Choosing added
+- 1>2 library/rich/playbook-scroll-story.md - read; Choosing added
 - 2>2 library/rich/search-visibility.md - no Choosing
 - 2>2 library/rich/threads-and-budgets.md - no Choosing
 - 0>2 library/w1/3d-camera-and-picking.md - read; ran; Choosing added
 - 0>2 library/w1/3d-configurator-site.md - read; ran; Choosing added
-- 1>1 library/w1/3d-engine-choice.md - no Choosing; no traps
+- 1>2 library/w1/3d-engine-choice.md - read; Choosing added
 - 2>2 library/w1/3d-gltf-pipeline.md - no Choosing
 - 0>2 library/w1/3d-menu-site.md - read; ran; Choosing added
 - 0>2 library/w1/3d-post-and-budgets.md - read; ran; Choosing added
@@ -124,8 +124,8 @@ Line format: `before>after path - what is missing`.
 - 2>2 library/w2/gsap-plugins.md - no Choosing
 - 2>2 library/w2/open-twins.md - no Choosing
 - 2>2 library/w2/page-transitions.md - no Choosing
-- 0>0 library/w2/playbook-case-study.md - no Choosing; few sources; no traps
-- 0>0 library/w2/playbook-story-scroll.md - no Choosing; few sources; no traps
+- 0>2 library/w2/playbook-case-study.md - read; Choosing added
+- 0>2 library/w2/playbook-story-scroll.md - read; Choosing added
 - 1>1 library/w2/repos-w2.md - no Choosing; no traps
 - 2>2 library/w2/rive-lottie.md - no Choosing
 - 2>2 library/w2/scroll-recipes.md - no Choosing
@@ -147,17 +147,17 @@ Line format: `before>after path - what is missing`.
 - 1>1 library/w3/repos-w3.md - no Choosing; no traps
 - 1>1 library/w3/showroom-and-configurator-choices.md - no Choosing; no traps
 - 2>2 library/w3/weight-ledger-from-teardowns.md - no Choosing
-- 1>1 playbooks/assess-client-site.md - no Choosing; few sources
+- 1>2 playbooks/assess-client-site.md - read; Choosing added
 - 1>1 playbooks/automated-ux-checks.md - no Choosing; few sources
 - 2>2 playbooks/bilingual-rtl-pages.md - no Choosing
-- 1>1 playbooks/brief-to-build.md - no Choosing; few sources
+- 1>2 playbooks/brief-to-build.md - read; Choosing added
 - 1>3 playbooks/core-web-vitals.md - none
 - 0>0 playbooks/design-to-dev-handoff.md - no Choosing; few sources; thin detail
 - 2>2 playbooks/domains-dns-hosting.md - no Choosing
 - 1>2 playbooks/eight-widths.md - read; Choosing added
-- 1>1 playbooks/forms-crm-whatsapp.md - no Choosing; few sources
+- 1>2 playbooks/forms-crm-whatsapp.md - read; Choosing added
 - 0>0 playbooks/handover-notes.md - no Choosing; few sources; thin detail
-- 1>1 playbooks/hero-first.md - no Choosing; few sources
+- 1>2 playbooks/hero-first.md - read; Choosing added
 - 0>0 playbooks/host-and-domain-setup.md - no Choosing; few sources; thin detail
 - 2>2 playbooks/integrations-more.md - no Choosing
 - 1>1 playbooks/integrations.md - no Choosing; thin detail
@@ -169,7 +169,7 @@ Line format: `before>after path - what is missing`.
 - 2>2 playbooks/pre-launch-qa.md - no Choosing
 - 0>0 playbooks/present-design-decisions.md - no Choosing; few sources; thin det
 - 0>0 playbooks/redesign-diagnostic.md - no Choosing; few sources; thin detail
-- 1>1 playbooks/scope-and-estimate.md - no Choosing; few sources
+- 1>2 playbooks/scope-and-estimate.md - read; Choosing added
 - 1>1 playbooks/shopify-store-setup.md - no Choosing; few sources
 - 0>0 playbooks/site-audit-fix-list.md - no Choosing; few sources; thin detail
 - 2>2 playbooks/site-builders.md - no Choosing
@@ -189,4 +189,4 @@ Line format: `before>after path - what is missing`.
 - 1>1 tools.md - no Choosing; no traps
 - 1>1 uae.md - no Choosing; no traps
 
-Still at 0 or 1 after D4: 94 files (lines above ending 0 or 1).
+Still at 0 or 1 after D4: 79 files (lines above ending 0 or 1).
