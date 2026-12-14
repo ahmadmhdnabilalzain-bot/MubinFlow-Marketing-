@@ -198,8 +198,9 @@ Decision rule by distance from the camera [judgment]:
   separate linked duplicates with offset NLA strips, or one baked mesh
   cache per variant; plain instancing of a single rigged walker cannot
   offset time.
-- Boids (particle flocking) can steer a flock or a stream of people
-  [unverified]; for a marketing film, a few lines of walkers on
+- Boids (particle flocking) can steer a flock or a stream of people;
+  the particle physics type `BOIDS` exists on bpy 5.3.1 [S19006];
+  for a marketing film, a few lines of walkers on
   paths with offsets are easier to direct.
 - Open crowd add-ons found were unlicensed or unclear, so none is
   used (see [repos-b3.md](repos-b3.md)).

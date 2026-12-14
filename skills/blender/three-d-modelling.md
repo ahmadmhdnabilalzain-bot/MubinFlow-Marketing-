@@ -1,6 +1,8 @@
 # 3D modelling: product shapes, bevels, modifiers
 
-Verified: 2026-12-10 (bpy 5.3.1, run headless on Linux, 4 CPU cores).
+Verified: 2026-12-10 (bpy 5.3.1, run headless on Linux, 4 CPU cores);
+modifier pages of the Blender 5.3 manual re-read 2026-12-14 [S19000]
+to [S19004].
 
 Read for: building a bottle, can, jar, box or other product shape in a
 script, giving it edges that catch light, and checking it before a
@@ -107,7 +109,15 @@ What to copy from it:
   limit method Angle at 30 degrees [S40]. Set width in metres: 0.0004
   is 0.4 mm. The manual defines Width Type (offset, width, depth,
   percent) and limit methods (none, angle, weight, vertex group)
-  [S43].
+  [S43]; read again on 2026-12-14 it also lists Absolute (the
+  exact distance along the neighbouring edges, which differs from
+  Offset when the edges meet at other than a right angle), and Weight reads
+  any attribute on the mesh, including one an earlier modifier made
+  [S19000].
+- Width and miters: with more than one segment, the Shape slider
+  runs from concave to convex and does nothing at one segment; inner
+  and outer miters are Sharp, Patch or Arc, and Patch behaves as Arc
+  on an inner miter [S19000].
 - Width rule: 0.2 to 0.5 mm on a hand-held product; 1 to 3 mm on
   moulded plastic corners and carton edges. [judgment]
 - The bevel must reach one pixel at the render size. Pixel size on
@@ -127,17 +137,44 @@ What to copy from it:
 - **Subdivision** (levels viewport 1, render 2 by default [S40]):
   smooth curved packaging; keep render level at 2 or 3. Level 4 on a
   lathed bottle multiplies vertices sixteen times with no visible gain
-  at 1080p. [judgment]
+  at 1080p. [judgment] The manual warns that higher levels cost
+  system and video memory and can hang Blender, and not to set the
+  viewport level above the render level [S19001]. Use Limit Surface
+  off for speed; Quality lowers cost when it is on [S19001].
 - **Solidify**: give glass a wall (a negative thickness grows inwards).
   Glass without thickness refracts wrongly in Cycles and leaks light in
-  EEVEE [S25][judgment].
+  EEVEE [S25][judgment]. Thickness uses local coordinates, so an
+  object with non-uniform scale gets uneven walls: apply the scale
+  first. Simple mode has Even Thickness for sharp corners; Complex
+  mode has Fixed, Even and Constraints solvers [S19003].
 - **Boolean**: solvers on 5.3.1 are FLOAT, EXACT and MANIFOLD [S40].
-  Use EXACT for a recess or a window cut; check non-manifold edges
-  after, as in the script. Hide the cutter from the render.
+  The manual: Float is fast but lacks support for overlapping
+  geometry and cannot Intersect; Exact has full support and the best
+  results; Manifold is usually fastest but fails on a mesh that is
+  not closed. Exact has Self Intersection and Hole Tolerant options
+  at a cost in time [S19002]. Use EXACT for a recess or a window cut;
+  check non-manifold edges after, as in the script. Hide the cutter
+  from the render.
 - **Array and Mirror**: repeat a rib, a vent or a half-profile; set
   the array offset relative to the object size, not a fixed number.
 - **Weld**: merges vertices closer than a distance; use it when a
-  script builds rings that meet at a seam.
+  script builds rings that meet at a seam. Mode All merges loose
+  parts too; Connected leaves separate parts alone [S19004].
+
+## Which build fits
+
+- **Lathe** fits a round product with a known profile; **box and
+  bevel** fits cartons and tubes; **client CAD** fits a moulded or
+  trademarked shape. Say which in the job note and why the near
+  ones do not fit (LEDGER 4gx).
+- **Boolean solver**: Exact for one-off cuts on a closed or messy
+  mesh; Manifold when the mesh is closed and the cut repeats many
+  times; Float only for a quick preview [S19002][judgment].
+- **Solidify mode**: Simple for a clean closed shell; Complex when
+  the shell has sharp or non-manifold corners [S19003].
+- **Subdivision or a denser lathe**: raise lathe steps when the
+  silhouette is faceted; use Subdivision when the surface is
+  smooth but the profile is coarse. [judgment]
 
 ## Failure modes
 

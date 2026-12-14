@@ -95,8 +95,9 @@ parameter profiles (clean, restrained, elastic) [S824].
 - **Latin text**: a text object with extrude and bevel is enough;
   fonts must be licensed for embedding (`../compliance/SKILL.md`).
 - **Per-letter motion**: in geometry nodes, String to Curves
-  (`GeometryNodeStringToCurves`) gives each letter as an instance
-  [unverified, check the output names in a test]; Fill Curve gives a
+  (`GeometryNodeStringToCurves`) gives each letter as an instance;
+  its outputs on bpy 5.3.1 are Curve Instances, Remainder, Line, Word
+  and Pivot Point [S19006]; Fill Curve gives a
   face; an extrude gives depth (the manual's Fill Curve and Curve to
   Mesh pages). Delay each letter by its index for a stagger
   of 2 to 3 frames [judgment].

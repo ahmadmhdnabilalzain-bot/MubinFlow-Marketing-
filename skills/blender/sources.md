@@ -2185,3 +2185,76 @@
 - retrieved: 2026-12-14
 - tier: S
 - supports: water 1.333; crown glass 1.50 to 1.54
+
+## S19000
+- title: Bevel Modifier
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/bevel.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: width types incl. Absolute, limit methods, miters, segments
+
+## S19001
+- title: Subdivision Surface Modifier
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/subdivision_surface.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: levels, memory warning, limit surface, quality
+
+## S19002
+- title: Boolean Modifier
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/booleans.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Float, Exact, Manifold solvers and options
+
+## S19003
+- title: Solidify Modifier
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/solidify.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: simple and complex modes, thickness, local scale
+
+## S19004
+- title: Weld Modifier
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/weld.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: mode All and Connected, distance
+
+## S19005
+- title: FFmpeg filters documentation, noise filter
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: noise filter strength range 0 to 100, flags a p t u
+
+## S19006
+- title: bpy 5.3.1 (Blender as a Python module), run and introspected
+- publisher: PyPI, Blender Foundation
+- url: https://pypi.org/project/bpy/5.3.1/
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: F-modifier types, String to Curves outputs, particle
+  physics types, material cull property, new light soft size
+
+## S19007
+- title: SMPL model licence
+- publisher: Max Planck Institute for Intelligent Systems
+- url: https://smpl.is.tue.mpg.de/modellicense.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: non-commercial use only; commercial licence via Meshcapade
