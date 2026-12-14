@@ -40,31 +40,25 @@ Topics: 65. Held: 36. Thin: 28. Missing: 1.
 - HELD: Question design and question banks (~frameworks/question-design.md,
   ~frameworks/question-banks.md)
 - HELD: Risk flags (~frameworks/risk-flags.md)
-- THIN: Client due diligence (KYC, sanctions, reputation) (~uae.md (entity
-  section)). Lacks: sanctions and adverse-media check, beneficial-owner capture
-- THIN: Fit and conflict checks at intake (~frameworks/risk-flags.md). Lacks:
-  category conflicts, existing-agency exclusivity, an intake conflict log
+- HELD: Client due diligence (KYC, sanctions, reputation)
+  (~library/l4/client-due-diligence.md)
+- HELD: Fit and conflict checks at intake (~library/l4/conflicts-log.md)
 - HELD: Competitors and customers at intake
   (~frameworks/competitors-and-customers.md)
-- THIN: Budget realism and package matching
-  (~frameworks/qualification-and-budget-ratios.md). Lacks: sector budget norms
-  by UAE vertical, minimum-viable-spend rules
+- HELD: Budget realism and package matching
+  (~library/l4/sector-budget-norms.md)
 
 ## 2 Discovery
 
 - HELD: Discovery interview (~playbooks/discovery-interview.md)
 - HELD: Stakeholder map and decision makers (~frameworks/stakeholder-map.md)
-- THIN: Workshop facilitation (brand, goals, personas)
-  (~playbooks/discovery-interview.md). Lacks: agenda, exercises and outputs for
-  a half-day workshop
-- THIN: Customer and market discovery inputs (voice of customer)
-  (~frameworks/competitors-and-customers.md,
-  social-listening/voice-of-customer-synthesis.md). Lacks: client-customer
-  interviews and review mining
+- HELD: Workshop facilitation (brand, goals, personas):
+  held (~library/l4/workshop-method.md, ~library/l4/discovery-workshop.md)
+- HELD: Customer and market discovery inputs (voice of customer)
+  (~library/l4/customer-discovery-inputs.md)
 - HELD: Brand asset inventory (~frameworks/brand-asset-inventory.md)
-- THIN: Brand audit: logo, voice, claims, gaps
-  (~frameworks/brand-asset-inventory.md). Lacks: a scored brand audit and
-  licence checks on fonts, stock and music
+- HELD: Brand audit: logo, voice, claims, gaps: held
+  (~library/l4/brand-audit.md)
 - HELD: Baseline snapshot and visibility baseline
   (~playbooks/baseline-snapshot.md, ai-search/playbooks/audit.md)
 - HELD: Takeover baseline (~playbooks/takeover-baseline.md)
@@ -72,11 +66,9 @@ Topics: 65. Held: 36. Thin: 28. Missing: 1.
   measurement/data-quality-checklist.md). Lacks: tag, consent, event, pixel and
   feed checks, step by step
   Filled by G1: `checklists/tracking-audit.md`.
-- THIN: Competitor and market baseline
-  (~frameworks/competitors-and-customers.md). Lacks: share-of-search and
-  ad-library baseline
-- MISSING: Legacy data migration (CRM, lists, past results) ( ). Lacks: import
-  rules, consent proof for lists, de-duplication
+- HELD: Competitor and market baseline (~library/l4/competitor-baseline.md)
+- HELD: Legacy data migration (CRM, lists, past results): held
+  (~library/l4/data-migration.md, ~scripts/dedupe-import.mjs)
 
 ## 3 Access, assets and set-up
 
@@ -117,8 +109,7 @@ Topics: 65. Held: 36. Thin: 28. Missing: 1.
   registration, template approval
   Filled by G1: `frameworks/setup-meta.md`.
 - HELD: Data protection at intake (~frameworks/data-protection-at-intake.md)
-- THIN: Contract, NDA and DPA hand-off (~playbooks/contract-scope-handoff.md).
-  Lacks: clause set the client signs and what each guards
+- HELD: Contract, NDA and DPA hand-off (~library/l4/nda-dpa-clause-set.md)
 - HELD: Scope, rounds and revisions (~frameworks/scope-and-rounds.md)
 - HELD: Media source per piece (~frameworks/media-source-per-piece.md)
 
@@ -129,20 +120,16 @@ Topics: 65. Held: 36. Thin: 28. Missing: 1.
 - HELD: Kickoff meeting (~playbooks/kickoff-meeting.md)
 - HELD: Expectations in the first 14 days (~frameworks/expectations-14-days.md)
 - HELD: Onboarding pack (~templates/onboarding-pack.md)
-- THIN: 30-60-90 day success plan (~frameworks/expectations-14-days.md). Lacks:
-  a plan beyond day 14 with owners and gates
-- THIN: Time to value and activation measures
-  (~checklists/onboarding-metrics.md). Lacks: a defined first-value moment per
-  service
-- THIN: Client education (how the agency works, how to give feedback)
-  (~playbooks/welcome-and-setup.md). Lacks: training sessions, a client guide,
-  review-round teaching
+- HELD: 30-60-90 day success plan: held
+  (~library/l4/success-plan-90.md)
+- HELD: Time to value and activation measures
+  (~library/l4/time-to-value.md)
+- HELD: Client education (~library/l4/client-education.md)
 - HELD: Hand-off quality to delivery (~frameworks/handoff-quality.md,
   ~checklists/pre-handoff.md)
 - HELD: Sign-off review (~checklists/signoff-review.md)
-- THIN: Onboarding metrics and satisfaction check
-  (~checklists/onboarding-metrics.md). Lacks: a pulse survey at day 14 and day
-  45
+- HELD: Onboarding metrics and satisfaction check
+  (~library/l4/pulse-check.md)
 
 ## 5 UAE specifics and special cases
 
@@ -152,22 +139,19 @@ Topics: 65. Held: 36. Thin: 28. Missing: 1.
 - HELD: Arabic-first clients and who decides (~uae.md (language, phrase bank,
   welcome))
 - HELD: Family groups, names and who signs (~uae.md)
-- THIN: Government and semi-government onboarding
-  (industry-playbooks/government.md). Lacks: vendor registration, security
-  review, procurement stages
+- HELD: Government and semi-government onboarding
+  (~library/l4/government-vendor-registration.md)
 - HELD: Enterprise onboarding (~frameworks/enterprise-onboarding.md)
 - HELD: Takeover from another agency
   (~playbooks/inherited-account-and-billing.md)
 - HELD: Money and invoicing details to capture (~uae.md)
-- THIN: Calendar and hours at kickoff (~uae.md, uae-market/working-week.md).
-  Lacks: Ramadan-aware kickoff scheduling
-- THIN: Multi-location and franchise onboarding
-  (~frameworks/enterprise-onboarding.md). Lacks: location-level access and
-  brand-rule structure
-- THIN: E-commerce client onboarding (ecommerce/store-structure.md). Lacks:
-  catalogue, feed, payment and delivery inputs at intake
-- THIN: App client onboarding (app-marketing/launch-and-audit-playbook.md).
-  Lacks: SDK, attribution and store-account inputs
+- HELD: Calendar and hours at kickoff
+  (~library/l4/sector-onboarding-variants.md)
+- HELD: Multi-location and franchise onboarding
+  (~library/l4/sector-onboarding-variants.md)
+- HELD: E-commerce client onboarding
+  (~library/l4/sector-onboarding-variants.md)
+- HELD: App client onboarding (~library/l4/sector-onboarding-variants.md)
 
 ## Choosing the approach
 
@@ -178,11 +162,10 @@ techniques are never defaults.
 - HELD: Choosing intake depth by client type (~frameworks/plain-word-intake.md,
   ~frameworks/enterprise-onboarding.md)
 - HELD: Choosing an access model (~frameworks/platform-access-models.md)
-- THIN: Choosing the package that fits an enquiry
-  (~frameworks/qualification-and-budget-ratios.md). Lacks: fit and misfit cases
-  with why-not
-- THIN: Choosing kickoff format and timing (~playbooks/kickoff-meeting.md).
-  Lacks: options by client type
+- HELD: Choosing the package that fits an enquiry
+  (~library/l4/package-and-kickoff-choice.md)
+- HELD: Choosing kickoff format and timing
+  (~library/l4/package-and-kickoff-choice.md)
 
 ## Tools a top onboarding lead uses
 

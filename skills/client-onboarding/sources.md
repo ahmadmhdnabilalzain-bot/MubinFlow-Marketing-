@@ -498,3 +498,104 @@
 - tier: P
 - supports: (page title and search excerpt only; body not opened) a two-factor
   requirement for a business portfolio exists
+
+## S9300
+- title: Terms for custom audiences from customer lists
+- publisher: Meta
+- url: https://www.facebook.com/legal/terms/customaudience
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: uploader warrants rights, permissions and lawful basis; honour
+  opt-outs; agency may upload for an advertiser; no sensitive categories
+
+## S9301
+- title: Personal Data Protection Law (Federal Decree Law 45 of 2021)
+- publisher: UAE Government Portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: in force 2 January 2022; processing needs consent except stated
+  cases; rights to correct and restrict; cross-border transfer rules (summary
+  page; the law text is Arabic PDF, not read)
+
+## S9302
+- title: Tax Authority TRN/TIN verification
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/default.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verification form takes a 15-character TRN with a captcha
+
+## S9303
+- title: Import contacts to Mailchimp
+- publisher: Mailchimp Help
+- url: https://mailchimp.com/help/import-contacts-mailchimp/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: import skips sign-up so permission must be verified; unsubscribed
+  cannot be re-subscribed by import; blank fields overwrite; columns must
+  match
+
+## S9304
+- title: Set up your import file
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/import-and-export/set-up-your-import-file
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unique identifier (email, company domain, record ID or unique
+  property) needed to update and avoid duplicates
+
+## S9305
+- title: Google Trends FAQ: how data is normalised
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: values divided by total searches and scaled 0 to 100; low volume
+  shows 0; special characters filtered
+
+## S9306
+- title: YouTube Audio Library
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/3376882
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tracks copyright-safe for YouTube; Creative Commons tracks need
+  credit in description
+
+## S9307
+- title: Open Font License FAQ
+- publisher: SIL International
+- url: https://openfontlicense.org/ofl-faq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: OFL fonts may be bundled and embedded; licence text accompanies
+  distribution; not sold by themselves
+
+## S9308
+- title: The Design Sprint
+- publisher: GV (Google Ventures)
+- url: https://www.gv.com/sprint/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five-day process; Monday map and ask the experts; recruit
+  customers fitting the target profile and test on Friday
+
+## S9309
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: (page title only; body not readable in this run) a Meta Ad Library
+  help page exists
