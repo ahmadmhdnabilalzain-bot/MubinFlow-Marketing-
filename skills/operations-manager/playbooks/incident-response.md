@@ -212,3 +212,24 @@ action checks the other clients for the same cause. Focus on systems
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Pick the route by the severity and who can see it [judgment].
+
+- **Public wrong post or claim**: Take it down, holding message, review. Why
+  not the others: Editing in place leaves the screenshot.
+- **Platform or tool outage**: Switch to the manual route, replay after. Why
+  not the others: Waiting loses posting windows.
+- **Private error before delivery**: Fix, log it, no client message. Why not
+  the others: A message about a caught error alarms them.
+- **An agent offered something it should not**: Withdraw before acceptance,
+  offer the alternative. Why not the others: Silence lets the offer be
+  accepted.
+
+- Full severity roles fit a public or paid-media incident. They do not
+  fit a one-agent slip caught at the gate: log it and move on.
+- Counsel reads any claim of binding or compliance; do not state a
+  legal position yourself.
+- Trap: a blame review. The review record names the cause and the
+  control, not a person.

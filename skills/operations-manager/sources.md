@@ -1056,3 +1056,11 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: restrict-to-path and permissions on a serve key
+## S13640
+- title: The Kanban Guide
+- publisher: Kanban Guides
+- url: https://kanbanguides.org/english/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SLE as time plus probability; four flow metrics

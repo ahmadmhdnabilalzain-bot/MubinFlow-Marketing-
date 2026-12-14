@@ -107,3 +107,15 @@ state moved to delivered or back to in progress.
 ## Effort
 
 10 to 20 minutes per item; batches of similar items 5 minutes each.
+
+## Choosing
+
+Pick the depth of the gate by the risk of the asset [judgment].
+
+- A full gate (claims, rights, links, tracking, Arabic proof) fits paid
+  media and regulated content. It does not fit an internal draft.
+- A light gate (spelling, links, brand) fits routine social posts.
+- Do not skip the gate for urgency; urgency does not remove cost.
+- Near alternative: the signer checks everything. Why not: a signer
+  reviews, the gate checks; split them so each is quicker.
+- Trap: checking the asset and not the placement. Check where it runs.

@@ -140,3 +140,19 @@ Worked case in [Sahaab permit chain](../examples/sahaab-permit-chain.md).
 
 About 8 to 10 hours spread over the ten working days for a campaign
 launch; a site launch roughly doubles that.
+
+## Choosing
+
+Pick the runbook form by the launch [judgment].
+
+- A timed run-sheet (minute by minute, owner per line) fits a launch
+  with a fixed hour, such as an event or a coordinated drop.
+- A checklist with gates fits a campaign switched on over a day. It
+  does not fit a live event: a list gives no order in time.
+- A staged launch (organic first, paid after) fits a campaign whose
+  tracking or claim approval may slip. It does not fit a single-day
+  offer.
+- Near alternative: launch on the day and fix after. Why not: platform
+  review, tracking tests and approvals cannot be shortened on the day.
+- Trap: no rollback line. Write who pauses what, and how, before the
+  switch.

@@ -81,3 +81,15 @@ Updated task state and forecast; alert message in the format of
 
 15 to 30 minutes per incident; a critical-path block takes priority
 over all planning.
+
+## Choosing
+
+Pick the unblock step by the cause [judgment].
+
+- Waiting on the client: chase by the ladder, then offer a decision
+  with a default date. Does not fit waiting on an agent: reassign.
+- Waiting on an approval: ask the signer, then the signer's deputy.
+- Waiting on a supplier: confirm the booking, then use the alternative.
+- Near alternative: wait one more day. Why not: a blocked item still
+  holds a work-in-progress slot; the wait is not free.
+- Trap: reporting a blocked task as "in progress".

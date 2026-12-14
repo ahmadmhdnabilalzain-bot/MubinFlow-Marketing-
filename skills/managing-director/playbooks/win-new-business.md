@@ -79,3 +79,23 @@ Signed `proposal` or a dated decline note; a pipeline record updated.
 ## Effort
 
 Four to eight senior hours per proposal; a diagnostic is a project.
+
+## Choosing
+
+Pick the route by where the buyer is [judgment].
+
+- **A buyer who found you**: Qualify, then a scoped proposal. Why not the
+  others: A cold template loses the reason they came.
+- **A referral from a client you hold**: Warm introduction with the referrer's
+  leave. Why not the others: Sending first to a name asked for nothing.
+- **A published tender**: The tender playbook. Why not the others: A pitch
+  deck ignores their scoring.
+- **A buyer you want but who has not asked**: A short note of one useful
+  finding. Why not the others: Mass outreach contacts people without cause.
+
+- Referral fits an account in good standing. It does not fit one with
+  an open dispute.
+- Contacting real people from outside is a brand decision; read the
+  rule before any outreach.
+- Trap: counting enquiries as pipeline. Count qualified ones, with a
+  reason each failed to qualify.

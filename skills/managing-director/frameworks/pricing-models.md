@@ -94,3 +94,29 @@ full scope, and the sheet times five gives AED 11,000. Offer a smaller
 scope (no film, one report) costed by a new sheet at AED 8,000 or
 less, or the full scope at AED 11,000 with a three-month term; do not
 accept the full scope at AED 8,000.
+
+## Choosing
+
+The amount is fixed by the sheet times five; the model chooses how it
+is billed and who carries the risk. Pick by the brief [judgment].
+
+- **Ongoing work, same shape monthly**: Retainer. Why not the others: Project
+  fees restart the sale each month.
+- **One outcome, a known end, stable scope**: Project. Why not the others: A
+  retainer invites drift with no end date.
+- **Scope unknown, discovery first**: T&M for a capped discovery, then a
+  project. Why not the others: A fixed fee prices a guess.
+- **Result owned and measurable in the client's own system**: Base plus capped
+  bonus. Why not the others: A pure commission pays for noise.
+- **Result worth far more than the work**: Hybrid, value bonus after six
+  months of data. Why not the others: Value-only has no baseline yet.
+
+- Retainer fits a content calendar or a monthly report. It does not fit
+  a launch with a fixed end: use a project.
+- Performance fits a booked job in the client's CRM. It does not fit
+  regulated sectors or a thin base of sales: the bonus then pays for
+  luck. Near alternative: a project fee with a reporting clause.
+- T&M fits an audit. It does not fit a client who fears an open bill
+  unless a cap and a weekly count come with it.
+- Trap: choosing the model to lower the price. The price does not move;
+  change the scope by a new sheet (see Discounts above).

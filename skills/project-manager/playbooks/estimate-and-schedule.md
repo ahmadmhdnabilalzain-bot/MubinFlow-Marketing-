@@ -131,3 +131,27 @@ The schedule section of the `project-plan`
 ## Effort
 
 1 to 2 hours for a 90-day plan; 15 minutes to re-run after a change.
+
+## Choosing
+
+Pick the estimating method by what you know about the work
+[judgment].
+
+- **Work type done many times, history exists**: Reference class from past
+  actuals. Why not the others: A fresh bottom-up ignores the overruns you
+  already had.
+- **New work, parts known**: Three-point per task, summed on the critical
+  path. Why not the others: A single figure hides the spread.
+- **New work, parts unknown**: Analogy to the nearest past job, then widen the
+  range. Why not the others: Task detail on unknown work is false precision.
+- **Fixed date set by the calendar**: Back-schedule from the date, then test
+  fit. Why not the others: Forward scheduling hides the miss until late.
+
+- Reference class fits weekly content or a standard report. It does not
+  fit a first-time channel; there use analogy and say the range is wide.
+- Three-point fits a build with named tasks. It does not fit work whose
+  tasks will change: re-estimate at each gate.
+- Add buffer once, at the end of a chain, not inside each task; padded
+  tasks are spent by the work (see critical path and buffers).
+- Trap: giving the client the best case. Give the date you hold at 85
+  per cent and say what would move it.

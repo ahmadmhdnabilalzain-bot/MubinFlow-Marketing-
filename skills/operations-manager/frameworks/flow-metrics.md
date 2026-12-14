@@ -135,3 +135,17 @@ about two thirds of the time; faster working cannot fix it.
   when n allows.
 - AI-agent tasks finish in minutes; the wait is in the release queue.
   Measure agent time and release wait separately.
+
+## Choosing
+
+Pick the metric by the question [judgment].
+
+- Work item age fits "what is about to be late": compare each open
+  item with the 85th percentile of past cycle times.
+- Cycle time and throughput fit "are we getting faster" over eight or
+  more weeks. They do not fit fewer than ten finished items.
+- Flow efficiency fits "where does time go". Lead time fits "what does
+  the client feel".
+- Near alternative: average turnaround. Why not: a few late items skew
+  the mean; report the median and the 85th percentile.
+- Trap: comparing teams on throughput; item sizes differ.

@@ -162,3 +162,20 @@ worked case in [Daleel plan](../examples/daleel-project-plan.md).
 
 About 3 to 4 working hours for a 90-day plan for one client; a
 re-baseline after a change takes under an hour.
+
+## Choosing
+
+Pick the plan's depth by the brief [judgment].
+
+- A one-page plan (goal, dates, owners, risks) fits a short, repeat job
+  such as a monthly campaign. It does not fit a launch with permits:
+  it hides the chain that sets the date.
+- A full plan with a work breakdown, dependencies and buffers fits a
+  launch, an event or a build. It does not fit a weekly content lane:
+  run that as flow with limits instead of a plan.
+- A rolling plan (detail for four weeks, outline beyond) fits fuzzy
+  scope. It does not fit a fixed date set by the calendar.
+- Near alternative: copy last project's plan. Why not: the dependencies
+  differ; copy the shape, re-estimate the dates.
+- Trap: a plan nobody can read in two minutes. Put the date, the next
+  gate and the owner of the biggest risk at the top.

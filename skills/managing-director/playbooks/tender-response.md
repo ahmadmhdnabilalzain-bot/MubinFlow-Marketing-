@@ -118,3 +118,26 @@ A qualification record, a decision, a terms table, a reply of at most
 ## Effort
 
 Six to ten senior hours to decide; a submitted bid can take 40 more.
+
+## Choosing
+
+Decide the response before writing it [judgment].
+
+- **Fits a service you hold, the gates pass**: Full bid. Why not the others: A
+  thin bid wastes the effort already spent.
+- **Fits but one requirement is unclear**: Clarification letter first. Why not
+  the others: A guess in the bid becomes a binding promise.
+- **Fits only with a changed scope**: Bid the reshaped scope, say why. Why not
+  the others: A non-compliant bid is struck out.
+- **Needs free strategy or a paid pitch you cannot cost**: Paid-pitch terms or
+  decline with an alternative. Why not the others: Free work sets the price at
+  nothing.
+- **Over your capacity in that window**: Decline, name a later date or a
+  smaller lot. Why not the others: A late bid harms the clients you hold.
+
+- A full bid fits a clear scope and a known buyer. It does not fit a
+  tender written for one incumbent: ask a clarifying question, then
+  decide.
+- The decline carries an alternative: a smaller lot, a later start,
+  or a named partner. Never a bare no (4gi).
+- Trap: pricing from the tender's budget line. Price from the sheet.

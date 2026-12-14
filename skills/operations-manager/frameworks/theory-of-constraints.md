@@ -76,3 +76,16 @@ to design, not 9. Elevate later if demand needs more than 8.
   constraint is deliberately slow for quality (medical review). Plan
   its pace as a fixed input and fill the gaps with other clients'
   work.
+
+## Choosing
+
+Use it when one step limits the whole flow [judgment].
+
+- Fits a pipeline where work waits at one signer or one agent. Find
+  the constraint by where the queue grows, then protect it.
+- Does not fit a system with no queue: improve the weakest quality
+  step instead.
+- Near alternative: speed up every step. Why not: gains elsewhere only
+  grow the queue at the constraint.
+- Trap: moving the constraint without noticing. Re-find it after each
+  change.

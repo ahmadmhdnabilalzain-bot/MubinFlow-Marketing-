@@ -210,3 +210,23 @@ and no free round. One change, one check.
   is not a signature (see the account-manager pack on approvals).
 
 **Effort:** one hour a week across all clients; two hours per change.
+
+## Choosing
+
+Pick the handling by what the extra work is [judgment].
+
+- **Inside the package's counts**: Do it, record it. Why not the others: A
+  change order for a counted item insults the client.
+- **Over the count, small, first time**: A written change order at sheet x 5,
+  paid first. Why not the others: Free work sets the price at nothing.
+- **A new direction on approved work**: New sheet and a re-baseline. Why not
+  the others: Rework inside the old price spends the buffer.
+- **Repeating over-count**: Re-package the retainer by a new sheet. Why not
+  the others: Order after order tires the client.
+
+- Hold and release fits work waiting on payment. It does not fit an
+  urgent safety or legal correction: do that and invoice after.
+- Never grant a discount to settle it; trade scope or term by a new
+  sheet (4ch).
+- Trap: finding out at month end. Detect from hours and approvals
+  weekly, not from the invoice.

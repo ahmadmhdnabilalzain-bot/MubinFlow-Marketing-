@@ -81,3 +81,20 @@ Expected value = (3 + 20 + 12) / 6 = 5.8, spread = 1.5. Plan 6 days and
 hold 2 days in the buffer. P at four times O is above the three-times
 rule: ask what could cost 12 days. Answer: third-party booking widget
 with unknown API. Run a one-day spike first, then re-estimate.
+
+## Choosing
+
+Use the norms as a floor check, not as the estimate [judgment].
+
+- A turnaround norm fits a quick answer to "how long for a standard
+  asset". It does not fit a brief with new channels, a regulator
+  review or a client approval step: estimate those by the method in
+  estimate and schedule.
+- Three-point fits when you can name an optimistic, likely and
+  pessimistic case. Reference class fits when you have five or more
+  finished items of the same type; fewer gives a range, not a norm.
+- Near alternative: adopting a rival agency's published turnaround.
+  Why not: their approvals, platforms and team differ; your own log
+  is the only fair base.
+- Trap: quoting the norm and forgetting approval time. Add the
+  approvers' service levels as separate lines.

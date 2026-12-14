@@ -78,3 +78,16 @@ Roadmap item: "Cut the quote form to five fields" for Daleel Home Care.
   sign off". Split it.
 - Over-fine breakdown. Detect: more than about 60 open tasks per
   client at once. Merge steps into tasks.
+
+## Choosing
+
+Pick the breakdown by what you will control [judgment].
+
+- By deliverable fits work billed per piece (a film, a site). It does
+  not fit a retainer: break that by month and service.
+- By phase fits a stage-gate project. It does not fit flow work.
+- Stop splitting when a task has one owner, one output and an
+  estimate of one to three days.
+- Near alternative: a task list from memory. Why not: it misses
+  approvals, which are tasks with an owner and a service level.
+- Trap: a task with no done-when. Write it before assigning.
