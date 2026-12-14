@@ -12,14 +12,14 @@ codec, drive and licences. File: `frameworks/camera-specs-and-flicker.md`.
 Why is 24 fps at 180 degrees risky under 50 Hz mains light?
 
 Answer: 1/48 s is 2.08 pulse periods of 100 Hz; 172.8 degrees gives
-1/50 s, exactly 2. File: `frameworks/camera-specs-and-flicker.md`.
+1/50 s, exactly 2. File: `frameworks/flicker-and-tlci.md`.
 
 ### A12-Q3: PWM wall
 A fixture pulses at 16,000 Hz and the shot is 1250 fps at 180 degrees.
 Is it safe?
 
 Answer: no: exposure 400 microseconds is 6.4 periods. Use 1000 or 1333.
-File: `frameworks/camera-specs-and-flicker.md`.
+File: `frameworks/flicker-and-tlci.md`.
 
 ### A12-Q4: storage
 How many drives for 3 rolling hours at 100 Mbit/s?
@@ -31,5 +31,5 @@ with 25% headroom. File: `playbooks/storage-and-disclosure.md`.
 A Reel and a YouTube cut carry a paid partnership. What is set?
 
 Answer: Instagram paid partnership label with the brand approved; the
-YouTube paid promotion setting. TikTok: page unread. File:
-`playbooks/storage-and-disclosure.md`.
+YouTube paid promotion setting; on TikTok the content disclosure
+setting. File: `playbooks/storage-and-disclosure.md`.
