@@ -194,3 +194,26 @@ exact; no extra paid run.
 Until a recorded result confirms it, do not lengthen or remove any beat time in
 a client
 prompt on the strength of a repository alone.
+
+## Choosing
+
+Pick the lesson by the problem in hand:
+
+- A camera move the model reads loosely: a stand-in object rehearsal
+  (lesson 1) before paid attempts.
+- Speech that must be said word for word: the exact-words block
+  (lesson 2); never paraphrase it between attempts.
+- A prompt that keeps failing the same way: check the banned-wording
+  list (lesson 3) before changing the shot.
+- Choosing between two recipes: score each by re-run on the 0/1/2
+  grid (lesson 4); one run proves nothing.
+- A maker fact that a plan leans on: record how it was checked
+  (lesson 5).
+- Near alternative: take all seven as rules. They are ideas from other
+  repositories, in our words; only those tested here are rules.
+
+## Decision rule
+
+Adopt a lesson only when it changes a decision on this brief. If it
+needs a paid test to know, name the test and its cost in the plan
+first (`playbooks/confirm-before-paid.md`).

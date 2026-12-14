@@ -151,3 +151,24 @@ method behind it, for any piece:
 
 Guidance for marketers, not legal advice; confirm with counsel or the
 regulator before acting.
+
+## Choosing
+
+Pick by what the piece does with sound and time:
+
+- Spoken Arabic in a film: the voice method; fix dialect and numerals
+  before the first take.
+- A Ramadan piece: evening and private scenes by default; change the
+  beats (hour, light, gathering) before the words.
+- Eid or National Day: calendar beats and the marks rule; no
+  decoration with a national mark.
+- A brief with faces and settings the audience will judge: the
+  settings part; name the setting once and reuse it.
+- Near alternative: use a stock voice and fix timing later. Wrong
+  when sync is the point; choose the voice route first
+  (`makers-finish-voice-sync.md`).
+
+## Decision rule
+
+If the date of the post falls in a calendar period, the schedule is
+fixed by `ramadan-back-schedule.md` before the plan, not after.

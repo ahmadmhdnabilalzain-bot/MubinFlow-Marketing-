@@ -225,3 +225,26 @@ in a tool of its own. Part of the [cookbook](higgsfield-cookbook.md).
   estimate per shot, shortening a line rather than speeding speech [S84].
 - Label generated people where a platform asks; say so in the note
   [S84][unverified].
+
+## Choosing
+
+Pick the tool by the asset the brief needs:
+
+- A voice, a music bed or effects: the audio tools; sync and
+  loudness are in the sound method files.
+- A product on a clean background: the product photoshoot tool; for a
+  scene around a real product, composite instead.
+- An ad with a presenter: Marketing Studio, with consent and likeness
+  rules read first (`playbooks/people-and-consent.md`).
+- A trained person or mascot: Soul ID, only with written consent on
+  file.
+- A narrated film with no face: faceless video.
+- A listing card or thumbnail: those tools, live type for Arabic.
+- Near alternative: a general model for all of these. Right for one
+  look test; wrong when a tool-specific contract exists.
+
+## Decision rule
+
+If a tool trains on or reproduces a real person, stop until the
+consent row is in the plan. If a tool is not on the live catalogue,
+it does not go in a plan.

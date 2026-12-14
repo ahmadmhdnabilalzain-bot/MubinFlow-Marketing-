@@ -147,3 +147,33 @@ Until then the layer tags are a working model, not a measurement.
   rest on the shot breakdown alone.
 - Other families and tools without samples (Seedance Flash and Draft,
   Wan 2.7, Gemini Omni, Intone, Marketing Studio) have no fault lines here.
+
+## Choosing
+
+Pick where to start the trace by what the fault looks like:
+
+- A fault in the piece's purpose (words in a picture, three edits in
+  one pass): layer 1, intent. Reword nothing; change the ask.
+- A fault in what changes between frames (a gesture that never lands,
+  a cut that jumps): layer 2, beats.
+- A wrong object, count, colour or place: layer 3, the spec.
+- Right content, wrong reading by the model (a style ignored, text
+  garbled): grammar and dialect, the later layers.
+- One fault in one sample: do not change the method. Two or more of
+  the same kind in a run: change the layer.
+- Near alternative: re-run with a new seed. Right when the fault
+  moves between attempts (a seed fault); wrong when it stays.
+
+## Traps
+
+- Rewording a prompt to mend a fault made in the beats.
+- Reading one sample as proof; the file marks causes "stated" or
+  "inferred" for this reason.
+- Fixing the earliest layer and the latest at once, so no one knows
+  which worked.
+
+## Decision rule
+
+Run the five questions in order and stop at the first "yes". Change
+only that layer, run once, and log whether the fault went. If it did
+not, the cause was a later layer; move one down.

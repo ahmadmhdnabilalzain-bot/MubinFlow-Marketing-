@@ -100,3 +100,23 @@ carry it.
 Write each accept row as the absence of a catalogue fault, in the asset's
 words: "hands: none in frame or five clear fingers"; "label equals the
 client's photograph at the last frame". See [accept rows](accept-rows.md).
+
+## Choosing
+
+Pick the entry's advice by the kind of fault:
+
+- A model limit (hands, text, physics, distant detail): change the
+  shot; never the wording.
+- A prompt fault (an ignored negative, a mixed instruction): rewrite
+  the prompt.
+- A reference fault (the wrong thing taken from a reference): rewrite
+  the role line or crop the reference.
+- A seam between two sources: composite, or generate both on the same
+  light.
+- Near alternative: fix it all in post. Right for a small patch
+  (compositor pack); wrong for a fault in every frame.
+
+## Decision rule
+
+Look the fault up before the second attempt. If it is a model limit,
+the second attempt is a different shot, not a different sentence.

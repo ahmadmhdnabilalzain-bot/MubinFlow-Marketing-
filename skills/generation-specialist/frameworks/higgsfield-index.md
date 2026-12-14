@@ -83,3 +83,25 @@ Routing notes (lead's decisions, 2026-12-11):
   `prompt_language` explicitly.
 - Property Studio, Ad Multiplier and DTC Ads models are not general
   models; they run only in their flows.
+
+## Choosing
+
+Pick the route by the job, then open one recipe:
+
+- A film shot: the Seedance family first ([cookbook 2](
+  higgsfield-cookbook-2.md)); Kling or Veo when the table says
+  Seedance is not the tool.
+- A still set or one poster: the picture recipes
+  ([pictures](higgsfield-recipe-pictures.md)).
+- Sound, 3D, ads, listing cards, a trained person: [cookbook 3](
+  higgsfield-cookbook-3.md); check each tool's own rules first.
+- A failing take or an error: [cookbook 4](higgsfield-cookbook-4.md).
+- Near alternative: pick the model by rank. Rank is a general board;
+  the host's `purpose` line and the live catalogue decide (`model-
+  facts.md`).
+
+## Decision rule
+
+Open the index, pick one recipe, and re-read the live catalogue for
+that model before the plan names a field. Where the cookbook and the
+live catalogue differ, the catalogue wins.

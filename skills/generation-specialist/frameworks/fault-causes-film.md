@@ -231,3 +231,29 @@ cause; trace it with the five questions.
 Code it by how it looks, then ask the five questions. If the fault is
 none of V1 to V17, add a row to the cases file with its layer and the
 test that showed it, and a new code here only when three cases share it.
+
+## Choosing
+
+Pick the repair by the code and what the shot can lose:
+
+- V2 clipping and contact (the most common): simplify the contact in
+  the beat; a hand that touches a rigid object becomes a hand near it.
+- V1 morph or flicker on a moving subject: slow or shorten the move;
+  hold the subject with an image reference; cut earlier.
+- V3 weightless motion: name the weight and the surface in the beat;
+  if it stays rigid, choose a different model for that shot.
+- V4 fluids, fire, particles: shorten, or composite a real element
+  (compositor pack) rather than regenerate.
+- V6 jump, pop-in, black frame: trim the frames and cut on the
+  neighbour; check the first and last 10 frames of every clip.
+- V7 continuity drift: a frame reference and one shared spec line,
+  not a new prompt per clip.
+- V9 crowds: fewer people, further away, out of focus; or no crowd.
+- Near alternative: re-run the same prompt. Wasted when the code is a
+  model limit; the catalogue says which are.
+
+## Decision rule
+
+A model limit changes the shot, not the wording. If the same code
+appears in three attempts of one shot, stop spending and change the
+shot or the route, then log why.

@@ -70,3 +70,23 @@ prompt: labels inside the images are not enough [S7].
   into the output [judgment].
 - Changing the reference between shots of one piece: continuity breaks.
   Freeze the set when the first asset is accepted [judgment].
+
+## Choosing
+
+Pick the role by what the brief must keep:
+
+- The thing's look (a bottle, a face, a garment): an appearance
+  reference, cropped to the thing, with a "not the background" line.
+- A place's layout and light: a place reference; no person in it.
+- A palette or mood: a style reference, never a product reference.
+- Motion or pacing: a motion reference; take the movement, not the
+  subject.
+- A first or last frame: a frame reference; the model must start or
+  end exactly there.
+- Near alternative: one reference for everything. It brings the
+  background and the pose with the thing.
+
+## Decision rule
+
+One reference, one role. If you cannot say what to take and what not
+to take, do not attach it.

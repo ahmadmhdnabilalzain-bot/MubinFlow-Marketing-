@@ -177,3 +177,24 @@ with ten lines and cut those never failing after five pieces.
 - The "AI look" word and tell lists as rules: kept as to-test until
   they are tried on our samples (RP4 gives no proof they help).
 - Any prompt text, code or gallery entry from the repositories.
+
+## Choosing
+
+Pick the lesson by the brief:
+
+- A set of stills that must look like one campaign: the style lock
+  (lesson 1), written once and pasted unchanged.
+- A still that will become film: approve the still first (lesson 2);
+  paying for motion on an unapproved still pays twice.
+- A picture with words: the text contract (lesson 4), and live type
+  where the model cannot hold the line.
+- A mascot loop: the phase-grid sheet (lesson 5).
+- A repeat of a paid call: lesson 3; never repeat or switch a paid
+  call on your own.
+- Near alternative: treat the list as the pack's method. It is a set
+  of ideas; the method is in the prompt-method files.
+
+## Decision rule
+
+If a set has more than three stills, write the style lock before the
+first call. If a still will move, approve it first.

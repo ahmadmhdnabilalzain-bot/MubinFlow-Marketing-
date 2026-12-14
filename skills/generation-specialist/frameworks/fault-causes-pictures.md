@@ -153,3 +153,29 @@ notes name it, else "inferred"; no cause was tested by generation.
 
 Code it by how it looks, ask the five questions, and add a row to the
 cases file. Add a code here only when three cases share it.
+
+## Choosing
+
+Pick the repair by the code, not by the look of the fault:
+
+- S4 seams and light that does not match (the commonest): change the
+  spec so the light is named once; if the pieces came from two
+  sources, composite them with the light matched (compositor pack),
+  not a regenerate.
+- S1 smoothing and S10 soft distance: a model habit; ask for the
+  detail in the spec, then enlarge or repair after; do not repeat the
+  same words.
+- S2 hands: change the pose to hide or simplify them. Wording rarely
+  mends fingers.
+- S6 an instruction ignored (negatives, absences): rewrite as what is
+  present; a negative names the thing.
+- S8 text and logos: set live type or the supplied mark over the
+  picture; never ask the model for a brand mark.
+- S9 repetition: break symmetry in the spec with counts and positions.
+- Near alternative: reroll. Right only when the fault is seed-bound.
+
+## Decision rule
+
+If a code appears in two of three attempts, it is not a seed fault:
+change the spec or the route. If it is S8, the fix is never the
+prompt.
