@@ -87,12 +87,11 @@ export const MARKETING_PLATFORM_WORDS: readonly string[] =
   ["platforms", "channels"];
 /** The stated words that name the items a record covers. */
 export const MARKETING_ITEM_WORDS: readonly string[] = ["slots",
-  "campaigns", "reply classes", "audience", "sites", "listed fixes",
-  "named pages"];
+  "campaigns", "reply classes", "moderation classes", "audience", "sites",
+  "listed fixes", "named pages"];
 /** The stated words that are matched against nothing: limits, times,
  * rules, wording. */
 export const MARKETING_OTHER_WORDS: readonly string[] = ["limits", "owner",
-  "moderation classes",
   "end date", "trigger", "hours", "frequency cap", "stop rules", "wording",
   "send times", "named recipients", "budget limits", "bid limits",
   "test reserve", "step size", "envelope", "documents", "recipients",
@@ -101,7 +100,17 @@ export const MARKETING_OTHER_WORDS: readonly string[] = ["limits", "owner",
   "queue rules", "extra checks", "signed wording", "ladder to day 15",
   "recipient", "schedule", "templates", "sizes", "languages"];
 const PLATFORM_WORDS = [...MARKETING_PLATFORM_WORDS];
+const MODERATION = "moderation classes";
+const MODERATE_CLASS = "moderate-comment-in-listed-classes";
 const ITEM_WORDS = [...MARKETING_ITEM_WORDS];
+
+/** The item words that name this action's item. A moderation is
+ * matched on the moderation classes alone; every other class on the
+ * item words without them. */
+function itemWordsOf(cls: MarketingActionClass): string[] {
+  return cls.id === MODERATE_CLASS ? [MODERATION]
+    : ITEM_WORDS.filter((w) => w !== MODERATION);
+}
 const HARD = ["public", "paid", "sent-to-people", "live-change"];
 
 function entries(prose: string): string[] {
@@ -141,7 +150,7 @@ function stated(i: MarketingFitInput, r: MarketingFitRecord): Fit {
     const bad = one([w], i.platform, "platform", "record-wrong-platform");
     if (bad) return bad;
   }
-  return one(ITEM_WORDS, i.item, "item", "record-wrong-item");
+  return one(itemWordsOf(i.cls), i.item, "item", "record-wrong-item");
 }
 
 function identity(i: MarketingFitInput, r: MarketingFitRecord): Fit {
