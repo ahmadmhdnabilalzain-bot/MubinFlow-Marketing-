@@ -4654,6 +4654,11 @@ The owner's words are in
   each step with a time budget, the parallel steps run together, and
   the top-five list per category stored and refreshed, not researched
   per client. The deeper documents come after the client accepts.
+- **Owner, same day**: every agent the service needs takes part before
+  the proposal. Nothing is generated, but everything is planned: the
+  content, the scripts and the final generation prompts. At the
+  proposal the agency knows everything; after acceptance it only
+  presses generate. (Replaces "the deeper documents come after".)
 
 ### 4hf. The agents reason; no fixed script, no timers (owner, 14 Dec)
 
