@@ -5047,3 +5047,13 @@ The owner's words are in
   shared base; adding a sector is one more entry, not a redesign.
   Legal and later sectors show as coming, with no features
   promised; the insurance client stays unnamed.
+
+### 4if. Logo and colour palette stay the same (owner, 14 Dec)
+
+- **Owner**: the MubinFlow logo and colour palette remain as they
+  are.
+- **Decided**: binding on the mubinflow.ae upgrade, the MubinFlow -
+  Marketing site and the app screens. Designs may change layout,
+  type, imagery, motion and how the palette is used, never the
+  palette or the logo; a missing state colour is a tint or shade of
+  an existing one.
