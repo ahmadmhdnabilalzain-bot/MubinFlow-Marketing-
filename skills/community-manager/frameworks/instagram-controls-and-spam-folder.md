@@ -32,6 +32,11 @@ what the platform controls do; the rungs of action are in the
   Approve; their chat moves to Message Requests; you get no alerts from
   them. [S19302]
 
+Test every new Hidden Words list with the
+[filter test](../playbooks/test-a-keyword-filter.md) before it is set;
+a comment on a collab post is hidden by its owner only
+([collab and Live](collab-and-live-comments.md)).
+
 ## How to set them
 
 1. Build the Hidden Words list from the community rules in Arabic,

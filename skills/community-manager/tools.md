@@ -38,6 +38,10 @@ not quoted. Windows and limits are in
 - Pitfalls: a conversation from a non-follower lands in Requests and
   is easy to miss; message and comment webhooks are separate; stories
   replies are messages.
+- Comment rights on a collab post, a Live, and past-window options:
+  [collab and Live](frameworks/collab-and-live-comments.md),
+  [after the window](frameworks/messaging-outside-the-window.md);
+  keys on a retry: [retries](frameworks/idempotency-and-retries.md).
 - Facebook private replies: one message to the commenter, within 7
   days of the post or comment; more only after they reply, inside the
   24-hour window [S4002]. Other Page windows: see platform steps

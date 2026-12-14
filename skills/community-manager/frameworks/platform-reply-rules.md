@@ -18,7 +18,8 @@ covers it. Check the page again on the day; platforms change these rules.
   window is 24 hours, up to 7 days after a first message that followed
   a click-to-direct ad. [S2]
 - Human agent tag: a human reply that needs more time can use a
-  separate 7-day window. [S2]
+  separate 7-day window. [S2] Other tags, one-time notification and
+  sponsored messages: [after the window](messaging-outside-the-window.md).
 - Private reply to a commenter: within 7 days of the comment; one
   message; further messages only if the person replies and within 24
   hours of that reply. For a Live, only during the broadcast. [S3]
