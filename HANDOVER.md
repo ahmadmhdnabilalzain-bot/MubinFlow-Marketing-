@@ -198,6 +198,15 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 12:10 UTC (loop running; fix wave 5).** The three
+  loop cases run at pin6 (three runner sessions, about step 100 each).
+  An early read of the logs found one agent slip (a Hand-off row
+  added for a document's signer, refused by the host and fixed on
+  return) and one harness ambiguity (the runbook's sign-up routing).
+  Fix wave 5 (`b94dfb88`, PR #32) makes every agent file say a
+  document goes to its consumers "and no other"; the runbook is
+  corrected in the private repo. Next: mark the loop, fix any cause,
+  report exam 3 to the owner.
 - **14 December, 11:30 UTC (practicals 31 of 31; loop running).**
   Fix wave 3 merged as pin5 (`f1fd09e4`). The fourth sitting passed
   client-onboarding; business-kit-designer still missed the item id
