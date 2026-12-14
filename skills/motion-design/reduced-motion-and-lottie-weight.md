@@ -1,6 +1,6 @@
 # Reduced motion and Lottie weight: the rule to point to
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when motion goes on a web page or app screen, or a designer
 hands over a Lottie or Rive file. Other packs point here instead of
@@ -75,3 +75,56 @@ budget [judgment].
 
 Guidance for marketers, not legal advice; confirm with the client's
 accessibility owner before acting.
+
+## Read again today (2026-12-14)
+
+- `prefers-reduced-motion` is Baseline widely available [S12512].
+  web.dev names the harm: parallax and scroll animation, where
+  background layers move at a different rate from the main one, can
+  cause dizziness, nausea and migraine in people with vestibular
+  disorders [S12514]. That is why the rule below removes travel and
+  parallax first, not fades.
+- WCAG 2.2.2 sets the "five seconds" test for anything that starts
+  alone beside other content [S12510]; 2.3.3 covers motion that an
+  interaction triggers [S12511]. 2.2.2 is Level A: treat a looping
+  hero video beside text as a fail until a pause control exists.
+- Run here (Chromium, `reducedMotion` emulated): with this CSS the
+  computed transition read `transform, opacity` at 0.3 s under
+  `no-preference` and `opacity` at 0.12 s under `reduce`:
+
+```css
+.m { transition: transform 300ms cubic-bezier(.2,0,0,1), opacity 300ms; }
+@media (prefers-reduced-motion: reduce) {
+  .m { transition: opacity 120ms linear; }
+}
+```
+
+## Choosing
+
+Pick the reduced form by what the motion does. [judgment]
+
+- Motion that decorates (parallax, floating shapes, hover lift, a
+  looping hero): remove it. It carries no message, and it is the part
+  that harms.
+- Motion that explains (a sheet sliding from its button, a toast, a
+  tab indicator): keep the change, drop the travel. Use a 100 to 150
+  ms fade or an instant state change with the same end state.
+- Motion that is the content (a progress bar, a chart that builds, a
+  video): keep it, give a pause control, and offer a still or a
+  summary. Never swap it for a different animation.
+- Lottie against a CSS fallback: Lottie fits a hand-drawn character or
+  icon set that CSS cannot draw. Does not fit a spinner or a fade;
+  write those in CSS and save 30 to 100 KB. Rive fits state-driven
+  interaction only.
+- Default-calm (motion added inside `no-preference`) against
+  default-moving (motion removed inside `reduce`): default-calm fits
+  new builds, because a browser that lacks the feature stays still.
+  Default-moving fits patching an old page, where removal is the
+  smaller change; check every rule, because one missed `animation`
+  keeps moving.
+
+Traps: `transition: none` inside `reduce` removes feedback people need
+(a pressed state); `animation-duration: 0.001ms` hacks fire
+`animationend` handlers at once and can skip a step that sets a final
+state; a smooth-scroll rule left on; auto-playing video that ignores
+the setting because it is not CSS.

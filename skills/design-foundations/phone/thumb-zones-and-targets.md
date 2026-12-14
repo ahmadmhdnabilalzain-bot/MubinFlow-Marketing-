@@ -6,7 +6,7 @@ when asked how big a tap target must be.
 Map: how people hold phones from "Grip"; placement from "Zones"; sizes
 from "Targets"; spacing from "Spacing"; traps from "Traps".
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Grip
 
@@ -85,3 +85,28 @@ button, a.btn, input, select { min-block-size: 44px; min-inline-size: 44px;
 - Right-to-left: the thumb zone mirrors for left-handed use, not for
   language; the primary button stays at the bottom, on the start edge of
   the row.
+
+## Choosing
+
+- Bottom tab bar (3 to 5 items): fits an app or a booking product used
+  daily, where users switch between sections. Does not fit a brand
+  site visited once; a top header with a menu sheet costs less and
+  hides nothing.
+- Sticky bottom action bar: fits a page with one clear action (book,
+  call, WhatsApp, buy). Does not fit a page with two equal actions:
+  the bar picks a winner. Near alternative: one primary in the bar and
+  the second in the page body.
+- Floating action button: fits one frequent create action in an app.
+  Does not fit content sites, where it covers text and the footer.
+- 44 px against 48 px targets: 44 px for text and form controls in a
+  normal layout; 48 px for icon-only buttons and any target in a
+  bar the user taps with one thumb while walking. The WCAG floor is
+  24 px [S12503]; the pack's 44 is a judgment, not the legal line.
+- Top-right controls (close, share): leave them where convention puts
+  them, but add a swipe or a bottom path for the same job on a tall
+  phone; never make the only close a corner icon.
+
+Traps: a fixed bar plus a cookie banner plus the browser's own bar
+leaving 300 px of live screen; a tiny close icon with a 44 px visual
+and a 16 px hit area; spacing between targets measured edge to edge in
+the design file but not in the browser after padding is reset.

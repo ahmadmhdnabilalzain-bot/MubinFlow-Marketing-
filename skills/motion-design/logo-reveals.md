@@ -107,3 +107,28 @@ above on frame 81.
 - A reveal that is longer than the brand's reason to be on screen.
 - A mark on a busy photo with no clear space; add a plate or move.
 - Stroke draw-on from a traced raster, which gives wobbly edges.
+
+## Choosing
+
+Pick by the brief; the picks are judgment. [judgment]
+
+- Fade and settle: fits every brand, and any mark that is not vector
+  or has fine detail; the default. Does not fit a brief that asks for
+  a signature moment; it is a safe floor, not a reveal.
+- Mask wipe: fits a wordmark or a horizontal lockup, running along
+  the reading direction (right to left for Arabic). Does not fit a
+  symbol with no direction.
+- Stroke draw-on: fits a single-line vector mark. Does not fit filled
+  or photographic marks; the draw ends and the fill pops.
+- Light sweep: fits a metallic or glass mark on a dark ground. Does not
+  fit a flat mark on a light ground, where the sweep is invisible.
+- Parts assemble: fits a mark the brand supplied in layers. Never
+  rebuild a mark's parts without the brand sheet's permission.
+- Cut on: fits a beat-led piece, a news or a government tone, and a
+  brand guide that bans effects.
+- Bilingual lockups: reveal both scripts as one unit; do not stagger
+  them unless the guide shows a reading order.
+
+Traps: any recipe that distorts the mark; a reveal longer than the
+sting it sits in; a sweep that crosses the mark's clear space; a reveal
+that hides the mark at the first second of a platform's skip window.
