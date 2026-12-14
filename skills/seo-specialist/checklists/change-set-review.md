@@ -37,6 +37,10 @@ the URL and the check method.
 - [ ] Analytics and consent tags still fire on changed templates.
 - [ ] 404 and 5xx rates in server logs or the crawl stats are not up.
 
+- [ ] A removed page has its clocks started on day 0, `noindex` in the
+  original HTML while it stays live, and a dated switch to 410 or a
+  redirect ([removal check](../frameworks/pruning-consolidation.md)).
+
 ## One week after launch
 - [ ] Indexed counts and impressions for changed URLs are not falling
   against the control group.

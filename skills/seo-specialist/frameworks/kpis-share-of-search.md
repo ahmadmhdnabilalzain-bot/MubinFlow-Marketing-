@@ -64,6 +64,22 @@ volume; the figure is noise below a few hundred monthly searches
 [judgment]. Fixture example: Sahaab and Tharwa are local firms with low
 brand volume; use branded impressions in Search Console instead.
 
+## Impression share floors (paid data beside organic)
+
+- Google Ads reports search impression share, top and absolute top
+  share, click share and exact match share from 0.1 to 1. Any real
+  value below 0.1 comes back as 0.0999 [S32605]. That row is a
+  floor, not a measurement.
+- Auction insights shows nothing when impression share is below 10%
+  [S32609]. A rival's missing row can mean it is under 10%, not that
+  it was absent.
+- Check before charting: 1. mark every 0.0999 as "below 10%"; 2. never
+  average or sum floors; 3. a move from 0.0999 to 0.31 is "at least
+  three times", not exactly three; 4. do not compare a floor with an
+  organic share of search.
+- Worked case: four weeks at 0.0999 then 0.31 on a brand term: report
+  "from below 10% to 31%", and ask the paid team before crediting SEO.
+
 ## Targets
 
 Set targets from the baseline and the forecast range, as a range, with

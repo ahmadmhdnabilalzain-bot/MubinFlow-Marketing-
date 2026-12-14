@@ -31,8 +31,60 @@ deleting content because a tool shows "low traffic"; that is a hunch.
    thank-you, internal search)? Keep, mark `noindex`, and do not block
    it in robots.txt while noindex is the goal. [S14026]
 5. Is it outdated, with no replacement and no links? Return 404 or 410. [S12214]
+   Still needed at that URL, or inside a notice period? Keep it live
+   with `noindex` first: see "Keep it live with noindex" below.
 6. Is it a near-duplicate (suburb pages with the same text)? Consolidate
    to one page that serves the area, redirect the rest. [S17040]
+
+## Keep it live with noindex, and run the notice clocks at once
+
+Use `noindex` on a live page, not a 404 or a redirect, when:
+
+- People still use the URL: a printed QR code, a WhatsApp link, a
+  contract annex, an expired offer a customer must still read. A 404
+  breaks them; a redirect shows them the wrong page [judgment].
+- A notice period has not ended: the client owes customers, partners
+  or a landlord notice before the content may go [judgment].
+- The page must leave Google results now but the client has not signed
+  the removal. `noindex` is read on the next crawl, and it can be
+  taken back; a 410 cannot [judgment].
+
+Do not use it when the page holds private data (users can still open
+it; use a login or delete it), or when the page has links worth
+keeping (redirect it). `noindex` blocks Google only; users and engines
+that ignore it can still open the page [S32608].
+
+Rules for the tag: the page must be crawlable, so no robots.txt block
+(Google must read the tag); put it in the original HTML or the header,
+not injected by script, because a script-injected `noindex` may not be
+read and a page with `noindex` in the original code may skip rendering
+[S32607]. Take the URL out of the sitemap. The Removals tool lasts
+about 6 months and is not a permanent route [S32608].
+
+Notice periods run in parallel from day one. List every clock on the
+removal on day 0: client sign-off, notice to customers or partners,
+developer release slot, Google's recrawl time. Start every clock the
+same day. The end date is the longest clock, never the sum. Diary the
+day the status changes from `noindex` to 410 or the redirect.
+
+### Removal check (run before any removal ticket)
+
+1. Write the clocks and their start dates; any clock not started is a
+   fault.
+2. Ask who still opens this URL (links, print, QR, sales staff); if
+   anyone, keep it live.
+3. Pick the state for now (`noindex`) and the state for the end date
+   (410, 301 or keep), and write both in the ticket.
+4. Check the `noindex` is in the original HTML, crawlable, and the
+   URL is out of the sitemap; inspect with URL Inspection.
+5. On the end date, switch the status; do not leave `noindex` for
+   good on a page nobody uses.
+
+Worked case (Daleel): the "Ramadan AC service package" page must go.
+The contract gives customers 30 days' notice. Day 0: list clocks;
+send the notice (day 1); release `noindex` and drop the URL from the
+sitemap (day 3); page still live for customers. Day 31: 410. The
+sequence is 31 days, not 30 + 3 + a recrawl wait in a row.
 
 ## Status codes for removed pages
 

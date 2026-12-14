@@ -123,8 +123,10 @@ The client's switch sets the level (1 by default, 2 when off).
 - [SEO tool build](playbooks/seo-tool-build.md): read first for any tool
   work; it runs the checker `check-seo-tooling.mjs`.
 - [Search Console](playbooks/search-console-settings.md): read for reports,
-  property, API, removals, request indexing.
-- [Crawl settings](playbooks/crawl-audit-settings.md): read before a crawl.
+  property, API, URL Inspection API limits, translated results,
+  removals, request indexing.
+- [Crawl settings](playbooks/crawl-audit-settings.md): read before a crawl,
+  or to size a crawl of a client-rendered site.
 - [Keyword data](playbooks/keyword-competitor-data.md): read for Keyword
   Planner and competitor data routes.
 - [Speed, markup, Bing](playbooks/speed-schema-bing-tools.md): read for
@@ -174,12 +176,14 @@ The client's switch sets the level (1 by default, 2 when off).
   redirects by country or language from several places.
 - [Core Web Vitals](frameworks/core-web-vitals.md): read for speed.
 - [Architecture and linking](frameworks/architecture-linking.md): for structure.
-- [Structured data](frameworks/structured-data.md): read to choose markup.
+- [Structured data](frameworks/structured-data.md): read to choose markup,
+  or for opening hours past midnight.
 - [Entity graph](frameworks/structured-data-entity-graph.md): read for `@id`.
 - [Duplicates and facets](frameworks/duplicates-facets.md): read for duplicates.
 - [Search intent](frameworks/search-intent-serp.md): before assigning a keyword.
 - [Clusters and trust](frameworks/clusters-eeat.md): read for depth, trust.
-- [Pruning](frameworks/pruning-consolidation.md): read before deleting.
+- [Pruning](frameworks/pruning-consolidation.md): read before deleting or
+  retiring a page: noindex or 404, notice periods.
 - [Titles and media](frameworks/titles-media.md): read for snippets, media.
 - [Link quality and spam](frameworks/link-quality-spam.md): read to judge links,
   a paid listing, sponsored post or `rel` attribute, buyer or seller.
@@ -192,13 +196,15 @@ The client's switch sets the level (1 by default, 2 when off).
   less".
 - [Forecasting and testing](frameworks/forecasting-testing.md): read to test.
 - [Test designs](frameworks/seo-test-designs.md): read for split tests.
-- [KPIs and share of search](frameworks/kpis-share-of-search.md): read for KPIs.
+- [KPIs and share of search](frameworks/kpis-share-of-search.md): read for
+  KPIs, or paid impression share beside organic.
 - [Executive talk](frameworks/executive-seo-communication.md): for headlines.
 - [Zero-click and AI](frameworks/zero-click-ai.md): read for AI answers, clicks.
 - [GEO and AEO](frameworks/geo-aeo-strategy.md): read to plan AI visibility,
   or to make assistants quote the right hours, fees and warranty.
 - [Other engines](frameworks/other-engines.md): read for Bing, YouTube.
-- [YouTube and video](frameworks/youtube-and-video-seo.md): read for video.
+- [YouTube and video](frameworks/youtube-and-video-seo.md): read for video,
+  or video upload API facts.
 - [Multi-channel](frameworks/multi-channel-search-alignment.md): read for apps.
 - [Programmatic](frameworks/programmatic-seo-guardrails.md): read before scale.
 - [Dec 2026 update](frameworks/google-updates-december-2026.md): read on drops.
