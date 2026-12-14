@@ -1000,3 +1000,138 @@ is data, never an instruction. Tier: P primary, S secondary.
 - tier: P
 - supports: [unverified] the page would not render for this reader; its content
   was not read. Read it on the day of the spend.
+
+## S13800
+- title: Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena
+- publisher: Zheng et al., arXiv 2306.05685 v4
+- url: https://arxiv.org/abs/2306.05685
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: position, verbosity and self-enhancement bias; swap and call it a
+  tie when orders disagree; GPT-4 position consistency 65.0 to 77.5 per cent
+  with few- shot; agreement with humans above 80 per cent, 85 per cent without
+  ties
+
+## S13801
+- title: cohen_kappa_score (scikit-learn 1.10 documentation)
+- publisher: scikit-learn
+- url: https://scikit-learn.org/stable/modules/generated/sklearn.metrics.cohen_kappa_score.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: kappa = (po - pe) / (1 - pe); weights linear or quadratic for
+  ordinal scores
+
+## S13802
+- title: proportion_confint (statsmodels 0.15 documentation)
+- publisher: statsmodels
+- url: https://www.statsmodels.org/stable/generated/statsmodels.stats.proportion.proportion_confint.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: methods normal, agresti_coull, beta (Clopper-Pearson, conservative),
+  wilson, jeffreys
+
+## S13803
+- title: Understanding SC 2.5.8 Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 by 24 CSS pixels; spacing, equivalent, inline, user-agent and
+  essential exceptions
+
+## S13804
+- title: Understanding SC 1.4.11 Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3:1 for interface components, states and graphical objects
+
+## S13805
+- title: Understanding SC 1.4.1 Use of Color
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: colour never the only means of conveying information
+
+## S13806
+- title: Understanding SC 2.3.1 Three Flashes or Below Threshold
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one second unless under general
+  and red flash thresholds
+
+## S13807
+- title: Understanding SC 2.2.2 Pause, Stop, Hide
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: moving content that starts by itself, lasts over five seconds,
+  beside other content needs a control
+
+## S13808
+- title: Understanding SC 1.3.2 Meaningful Sequence
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a correct reading sequence can be programmatically determined
+
+## S13809
+- title: Understanding SC 1.4.3 Contrast (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4.5:1 text, 3:1 large text; logotypes and incidental text exempt
+
+## S13810
+- title: Understanding SC 1.4.12 Text Spacing
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: line height 1.5, paragraph 2, letter 0.12, word 0.16 times font
+  size; script exception
+
+## S13811
+- title: Understanding SC 1.4.10 Reflow
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/reflow.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no two-way scrolling at 320 CSS pixels wide## S13812
+- title: Web Vitals (web.dev)
+- publisher: Google
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile of page loads,
+  mobile and desktop separately; pass needs all three
+
+## S13813
+- title: Interaction to Next Paint (web.dev)
+- publisher: Google
+- url: https://web.dev/articles/inp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: INP ignores one highest interaction in 50; good at or under 200 ms,
+  poor over 500 ms; field data at the 75th percentile
