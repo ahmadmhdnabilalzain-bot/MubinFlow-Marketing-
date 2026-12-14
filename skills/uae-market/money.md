@@ -25,12 +25,12 @@ Read when showing prices, VAT or currency.
   digital forms; the government portal links the Central Bank's usage
   guidelines (read 2026-12-14) [S14200]. The official abbreviation is
   AED; Dh and Dhs are unofficial [S14200].
-- The sign is encoded as U+20C3 only from Unicode 18.0 (see the
-  arabic-editor pack); a device or font without it shows a blank box
-  [judgment]. Trap: a price set in the symbol that the client's fonts
-  do not carry. Decision rule: use the symbol only in artwork that
-  outlines it or embeds a font that holds it; in live text, web and
-  email use "AED 120".
+- The sign is U+20C3, encoded in Unicode 18.0 (16 September 2026); a
+  device or font without it shows a blank box. All rules (left of the
+  number, text height, 12 px minimum, never with "AED", never a logo)
+  are in [dirham sign](dirham-sign.md). Decision rule: the symbol
+  only in artwork that outlines it or embeds a font that holds it; in
+  live text, web and email use "AED 120".
 - Coins are 1, 5, 10, 25, 50 fils and AED 1; notes are held by the
   Central Bank [S14200]. Prices below one dirham are rare; round
   shown prices to the dirham or to 5 fils only where the shelf does.
