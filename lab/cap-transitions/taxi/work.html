@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work · Atelier Demo</title>
+<meta name="description" content="Three demo projects, shown as shapes. The banner above morphs from the card you left behind.">
+<link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="./taxi.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<audio id="bed" src="/audio/bed.wav" loop preload="none"></audio>
+<header class="bar"><a class="brand" href="./index.html">Atelier Demo</a>
+<nav class="menu" aria-label="Main"><a data-nav="home" href="./index.html">Studio</a><a data-nav="work" href="./work.html" aria-current="page">Work</a><a data-nav="contact" href="./contact.html">Contact</a></nav>
+<button class="snd" type="button" aria-pressed="false">
+<span data-label>Sound off</span></button></header>
+<div data-taxi><main id="main" tabindex="-1" class="tall" data-taxi-view><div class="thumb banner" data-morph style="--c0:#ff5a36;--c1:#ffe7d6"></div>
+<h1>Selected work</h1><p class="lede">Three demo projects, shown as shapes. The banner above morphs from the card you left behind.</p><div class="grid"><div class="card">
+  <div class="thumb" style="--c0:#2f4bff;--c1:#e9ecff"></div>
+  <h2>Gulf Lines</h2><span>Brand film</span></div><div class="card">
+  <div class="thumb" style="--c0:#ff5a36;--c1:#ffe7d6"></div>
+  <h2>Souq Notes</h2><span>Product site</span></div><div class="card">
+  <div class="thumb" style="--c0:#18c29c;--c1:#dcfff4"></div>
+  <h2>Majlis Audio</h2><span>Sound identity</span></div></div></main></div>
+<div class="hud" id="hud" aria-hidden="true"></div>
+<script type="module" src="./taxi.js"></script>
+</body>
+</html>

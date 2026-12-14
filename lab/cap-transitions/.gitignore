@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.astro/
+.next/
+next-env.d.ts
+shots/_raw/

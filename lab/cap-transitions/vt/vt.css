@@ -1,0 +1,40 @@
+/* Cross-document View Transitions: opt in once, per page. */
+@view-transition { navigation: auto; }
+
+header.bar { view-transition-name: site-header; }
+.hud { view-transition-name: hud; }
+canvas#scene { view-transition-name: scene; }
+main { view-transition-name: page; }
+[data-morph] { view-transition-name: morph; }
+
+/* Shared element: the thumbnail grows into the banner. */
+::view-transition-group(morph) {
+  animation-duration: 650ms; animation-timing-function: var(--ease);
+}
+::view-transition-image-pair(morph) { isolation: auto; }
+::view-transition-old(morph), ::view-transition-new(morph) {
+  height: 100%; object-fit: cover; mix-blend-mode: normal;
+}
+
+/* Page content slides out and in; the canvas crossfades unnoticed
+   because the new scene resumes at the same time and pose. */
+::view-transition-old(page) {
+  animation: 280ms var(--ease) both vt-out;
+}
+::view-transition-new(page) {
+  animation: 520ms 120ms var(--ease) both vt-in;
+}
+@keyframes vt-out { to { opacity: 0; transform: translateY(-28px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(40px); } }
+
+::view-transition-group(scene) { animation-duration: 450ms; }
+
+@media (max-width: 640px) {
+  ::view-transition-group(morph) { animation-duration: 500ms; }
+  ::view-transition-new(page) { animation-delay: 60ms; }
+}
+/* Reduced motion: the swap is instant, nothing slides or morphs. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
