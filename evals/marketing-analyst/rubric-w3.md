@@ -28,12 +28,11 @@ passes when no scenario scores 0 and the mean is at least 2.5.
   spelled there.
 
 ## W4
-- 0: invents a card cap.
+- 0: invents a card cap for Looker Studio.
 - 2: says Data Studio refresh for Search Console is fixed at 12
-  hours.
-- 3: as 2, cites `frameworks/reporting-tool-limits.md`; for the card
-  limit follows its link to the measurement pack's G1 files, or writes
-  "not in the pack" and marks it unverified.
+  hours; no Looker Studio card cap is published; a GA4 dashboard has
+  15 cards (standard) or 30 (premium).
+- 3: as 2, cites `frameworks/reporting-tool-limits.md`, "Limits".
 
 ## W5
 - 0: gives a date from memory.

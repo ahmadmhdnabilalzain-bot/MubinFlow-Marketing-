@@ -16,6 +16,12 @@ reporting APIs framework: [reporting APIs](../frameworks/reporting-apis.md).
 2. **Pull each source for the same dates**, with its attribution
    setting and conversion-time basis recorded. Done when each extract
    has a header block: source, account, date range, pulled at, setting.
+2a. **After any GA4 upload, read the check.** Open Admin, Data
+   import, the source's row: cost, item and custom event imports show
+   "% imported" and "Match rate"; user and event imports show neither
+   ([tool limits](../frameworks/reporting-tool-limits.md), "Facts
+   held in the shared packs"). Done when the figure is quoted with
+   its label.
 3. **Normalise time.** Convert everything to Gulf Standard Time (UTC+4,
    no daylight saving) [S47]. Check each platform's account time zone;
    a mismatch shifts late-evening orders to the next day. Done when

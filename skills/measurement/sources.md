@@ -3675,3 +3675,28 @@
   newer than 2013 and not include dates in the future"; "The values you use
   for utm_source, utm_medium, utm_campaign, and date in your imported file
   must exactly match the values your users have logged"
+
+## S40700
+- title: About Google Analytics dashboard
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/17217303
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GA4 dashboard card cap Verbatim: "Standard properties are
+  limited to a maximum of 15 cards per dashboard, while premium
+  properties support up to 30 cards."; "API support, segments, and
+  card-level comparisons are currently not supported."
+
+## S40701
+- title: About Data Import
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10071301
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the two figures shown for a data import source Verbatim: "%
+  imported: The number of rows successfully imported divided by the
+  number of rows in the import file."; "Match rate"; "% imported and
+  match rate are relevant to cost, item, and custom event data import,
+  but are not applicable to user data import or event data import."
