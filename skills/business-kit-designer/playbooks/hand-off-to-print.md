@@ -90,3 +90,16 @@ Print files, preflight report and cover note in `design-deliverable`.
 ## Effort
 
 A couple of hours per item once the sheet is in hand.
+
+## Choosing
+
+- Files to the client's chosen printer, X-1a or the flavour named:
+  every printed item. Misfit: an item whose proof is unsigned, which
+  waits (see release before signature).
+- Digital proof only: a short run or a plain one-colour item. Misfit:
+  a colour-critical brand colour or a large run, which needs a press
+  proof.
+- Outline Arabic in the print file: after the final shaped text is
+  approved. Misfit: a job still taking edits; send live fonts and
+  keep the outlined copy for the last round.
+- Tender back-timing: any hard hour. Misfit: a routine reorder.
