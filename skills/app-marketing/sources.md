@@ -380,3 +380,185 @@
 - tier: X
 - supports: method for paywall triggers and screen parts (read for coverage;
   rules and wording ours)
+
+## S14420
+- title: Screenshot specifications (App Store Connect Help)
+- publisher: Apple
+- url: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: required iPhone and iPad sets and sizes; scaling; no alpha;
+  iPhone Duo sizes and the April 2027 requirement for apps built with
+  the iOS 27.1 SDK or later
+
+## S14421
+- title: Creating your product page
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/product-page/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: promotional text 170 characters; 20 in-app purchase items;
+  rating prompt three times in 365 days; keyword field rules; previews
+  30 seconds autoplay muted; up to 10 screenshots
+
+## S14422
+- title: App information (App Store Connect Help)
+- publisher: Apple
+- url: https://developer.apple.com/help/app-store-connect/reference/app-information/app-information
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: name 2 to 30 characters; subtitle 30; privacy policy URL
+  required for iOS; primary language; age rating at app level
+
+## S14423
+- title: Create and set up your store listing (Play Console Help)
+- publisher: Google Play
+- url: https://support.google.com/googleplay/android-developer/answer/13393723
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: title 30; short description 80; full description 4,000; no
+  ranking, award or price claims; no repeated short description
+
+## S14424
+- title: App Store search
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/search/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: text relevance and behaviour inputs; keyword field rules;
+  categories indexed; custom product page keywords; promoted in-app
+  purchases and In-App Events in results
+
+## S14430
+- title: Asset types for App campaigns; App campaign best practices
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9948381
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 5 headlines of 30 characters, 5 descriptions of 90, images
+  5 MB, YouTube video, 100 conversions before changing settings;
+  second page https://support.google.com/google-ads/answer/6247380
+
+## S14431
+- title: Custom product pages, product page optimization, Play listings
+- publisher: Apple App Store Connect Help; Google Play Console Help
+- url: https://developer.apple.com/help/app-store-connect/create-custom-product-pages/configure-multiple-product-page-versions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 70 custom product pages; five first-time downloads; iOS 18
+  deep link; three treatments; 90-day test; Play 50 custom listings,
+  one default graphics or five localised experiments; foldable
+  screenshots 960 to 3,840 px (Play pages 9867158 and 6227309)
+
+## S14432
+- title: Receiving ad attributions and postbacks; multiple conversion windows
+- publisher: Apple Developer Documentation
+- url: https://developer.apple.com/documentation/adattributionkit/receiving-ad-attributions-and-postbacks
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 hour, 30 day, 60 day and 2 day windows; 24 to 48 hour and
+  24 to 144 hour delays; 15 view impressions per publisher app; tier 0
+  first postback only; conversion tags
+
+## S14433
+- title: In-App Events overview, manage events and media specifications
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/in-app-events/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: name 30, short 50, long 120 characters; 14 days ahead; 31
+  days long; card 1920 x 1080 and detail 1080 x 1920, 500 MB; only
+  dates editable after publishing
+
+## S14434
+- title: App privacy details; Data safety form requirements
+- publisher: Apple Developer; Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/10787469
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Data safety form scope and exemptions, privacy policy link;
+  Apple label update without a new build; tracking definition (page
+  https://developer.apple.com/app-store/app-privacy-details/)
+
+## S14435
+- title: Advantage+ App Campaigns; SKAdNetwork and AEM limitations
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/app-ads/advantage-app-campaigns
+- published: 2026-05-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: one ad set, auction only, no special ad categories; API v25.0
+  change; iOS 14 limits 9 campaigns, 9 accounts, 5 ad sets, SDK 8.0
+  (page SKAdNetwork-aem-and-limitations.md)
+
+## S14436
+- title: Notification runtime permission
+- publisher: Android Developers
+- url: https://developer.android.com/develop/ui/views/notifications/notification-permission
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: POST_NOTIFICATIONS on Android 13 and later; denial behaviour;
+  pre-grant on upgrade; foreground service exemption
+
+## S14437
+- title: Linking to your content; Android app links
+- publisher: Apple Developer; Android Developers
+- url: https://developer.android.com/training/app-links
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: universal link association file; deep links versus verified
+  app links (Apple page allowing-apps-and-websites-to-link-to-your-content)
+
+## S14438
+- title: Uninstall measurement (Adjust, AppsFlyer developer pages)
+- publisher: Adjust; AppsFlyer
+- url: https://dev.appsflyer.com/hc/docs/uninstall-measurement-ios
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: silent push check of installs; vendor support centres and
+  Branch help returned no usable text the same day
+
+## S14439
+- title: Android vitals, bad behavior thresholds
+- publisher: Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/9844486
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bad behaviour thresholds reduce discoverability; vitals data
+  kept 90 days in the console, three years in the reporting API
+
+## S14440
+- title: Digital 2026 United Arab Emirates; mobile OS share
+- publisher: DataReportal; Statcounter
+- url: https://datareportal.com/reports/digital-2026-united-arab-emirates
+- published: 2026
+- retrieved: 2026-12-14
+- tier: S
+- supports: 23.0 million cellular connections, 202 percent; 12.5 million
+  social identities; Android 82.04 and iOS 17.94 percent for November
+  2026 (gs.statcounter.com mobile OS page)
+
+## S14441
+- title: App Store Review Guidelines, section 3.1.2 Subscriptions
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/review/guidelines/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: subscription period at least seven days; ongoing value; all
+  devices; free trials via App Store Connect; upgrade and downgrade
+  rule; describe what the user gets before asking

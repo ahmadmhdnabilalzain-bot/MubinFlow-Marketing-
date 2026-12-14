@@ -1,6 +1,6 @@
 # Referral and affiliate programmes
 
-Verified: 2026-12-11.
+Verified: 2026-12-14.
 
 Read when a store wants customers or outside partners to bring new
 buyers for a reward. The one-line referral lever is in
@@ -99,6 +99,29 @@ before other marketing. [judgment]
   marketers, not legal advice; check the primary source and note the date read
   before acting.
 
+## Advanced methods
+1. **Two-sided reward test.** Test giver-only, receiver-only and
+   two-sided rewards on matched customer groups for four weeks; pick
+   by cost per new customer, not by sign-ups [judgment].
+2. **Tiered affiliate commission.** Pay a base rate to all partners and
+   a higher rate after a stated number of net sales in a month; net
+   means after returns and cancellations [judgment].
+3. **Attribution rule.** Write one rule: last click with a 30-day
+   cookie, or code-based; say which wins when both exist, and keep
+   coupon-site codes out of the paid-search path.
+4. **Cohort quality check.** Compare 90-day repeat and return rates of
+   referred and other new customers before raising rewards.
+
+## Choosing
+- Product people talk about, few hundred repeat buyers: customer
+  referral with a gift or credit. Not an affiliate network.
+- Margin to share and content demand: affiliate with named creators
+  or review sites and a signed brief. Not coupon sites that harvest
+  sales you would have had.
+- Premium brand: early access or a sample as the reward; not a deep
+  discount.
+- Store with a leaky page: fix the store first.
+
 ## Fraud and abuse checks
 
 Check weekly: many referrals from one address, device or card; a
@@ -129,3 +152,9 @@ every reversal. [judgment]
 
 Method after the open marketing skills collection [S58]; numbers and
 UAE judgement are ours.
+
+## Traps
+- Paying commission on orders later refused at the door (COD); pay
+  after the return window or delivery confirmation.
+- A public code that reaches coupon sites; use unique codes.
+- Missing the disclosure line in the creator brief.

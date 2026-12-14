@@ -1,11 +1,19 @@
 # Amazon ads: sponsored, display, video, streaming TV and audio
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Amazon publishes specs per product on its ad-specs pages. UAE is
 listed as a locale for the Sponsored Brands video page [S93]. Check
 the locale list on each page before you build, because some features
 are US only [S89]. Policy and claims: [compliance](../../compliance/SKILL.md).
+
+## Re-read 2026-12-14 [S14477]
+Amazon's Sponsored Brands video page (6 to 45 seconds; 1280 x 720, 1920 x
+1080 or 3840 x 2160; 500 MB; 1 Mbps minimum with 4 Mbps
+recommended), audio ads page (10 to 60 seconds; 192 kbps; RMS -14 dBFS,
+peak -0.2 dBFS; companion 1024 x 1024; headline 19 characters), online
+video page and the responsive eCommerce page (up to 20 ASINs; video
+responsive creative US only as of June 2026) were read again and match.
 
 ## Sponsored Brands video [S93]
 
@@ -88,3 +96,28 @@ are US only [S89]. Policy and claims: [compliance](../../compliance/SKILL.md).
   Prime Video wants 15 Mbps or more, online video only 4 [S90][S91].
 - Exporting the 970 x 250 billboard at 1x fails the 2x rule [S94].
 - Putting a price in a display headline gets the ad rejected [S89].
+
+## Advanced methods
+1. **Hook in two seconds.** Sponsored Brands video plays muted in
+   search; put the product and one text line in the first two
+   seconds and burn in captions [judgment].
+2. **Loudness for audio.** Master at -14 dBFS RMS and -0.2 dBFS peak;
+   check with a meter, not by ear.
+3. **Streaming TV file.** Encode a 15 Mbps or higher file at 1920 x
+   1080 constant frame rate; keep 50 Mbps for Prime Video buys [S91].
+4. **Display size matrix.** Build 2x files for retina sizes (for
+   example a 970 x 250 billboard as 1940 x 500).
+
+## Choosing
+- Seller in Brand Registry, search ads: Sponsored Brands video at 15
+  to 20 seconds. Not 45 seconds.
+- Brand with TV-style creative: streaming TV only with the 15 Mbps
+  file and a budget that fits.
+- Many products: responsive eCommerce creative with up to 20 ASINs
+  where the feature is available in the UAE; check locale first.
+- Voice-first audience: audio ads at 10 to 30 seconds.
+
+## Traps
+- Prices, saving claims or exclamation marks in display headlines.
+- Safe area ignored in the lower right of video.
+- Assuming a US-only feature is available in the UAE.

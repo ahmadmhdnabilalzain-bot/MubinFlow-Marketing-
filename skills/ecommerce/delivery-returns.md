@@ -1,6 +1,6 @@
 # Delivery and returns
 
-Verified: 2026-12-06. Read when setting shipping promises, choosing
+Verified: 2026-12-14. Read when setting shipping promises, choosing
 carriers or writing a returns policy.
 
 ## What shoppers expect
@@ -75,6 +75,29 @@ less the value of stock resold.
 - Log return reasons as codes and review monthly with the product
   owner.
 
+## Advanced methods
+1. **Promise engine.** Compute the delivery promise from cut-off time,
+   carrier transit by emirate and public-holiday calendar, and show
+   it per product; set the safety margin from the last 30 days of
+   on-time rate [judgment].
+2. **Carrier scorecard.** Per carrier and emirate: cost per delivered
+   parcel, first-attempt success, on-time rate, damage rate, cash
+   remittance days; review monthly.
+3. **Return reason to action.** Map each reason code to an owner (fit
+   to content, damage to packing, late to carrier) and track the
+   share fixed.
+4. **Failed-delivery loop.** Confirm by WhatsApp the evening before;
+   record the failed attempt reason; stop after the second.
+
+## Choosing
+- One city, small store: own rider or local courier for same day.
+  Not a national courier for same-day promises.
+- National coverage: a national courier with tracking and a COD
+  remittance term; a fixed price per zone.
+- Marketplace sale: FBN or FBA for speed; keep own-store stock apart.
+- Perishable product: shorter promise window and cut-off dates;
+  returns by policy exception, after counsel's read.
+
 ## Failure modes
 
 - Promise exceeds capacity in peak weeks: add a banner and extend the
@@ -84,3 +107,8 @@ less the value of stock resold.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+- Promising next-day to emirates the courier serves in two days.
+- Not logging return reasons as codes.
+- Writing the return policy from another country's template.

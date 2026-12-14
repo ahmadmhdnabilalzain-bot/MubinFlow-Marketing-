@@ -1,6 +1,6 @@
 # Push notifications and in-app messages
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when planning, writing or auditing messages to installed users.
 Email and WhatsApp flows are in the CRM pack; consent law is in
@@ -19,6 +19,16 @@ Email and WhatsApp flows are in the CRM pack; consent law is in
 - UAE telemarketing and message-timing rules sit in
   [compliance](../compliance/SKILL.md) (electronic marketing file);
   confirm whether the client treats push as marketing. [judgment]
+
+## Android permission, read 2026-12-14 [S14436]
+
+On Android 13 and later the app starts with notifications off and must
+request POST_NOTIFICATIONS. A denial blocks all channels except a few
+exempt roles. For an app that targets Android 12L or lower, one tap on
+Don't allow means no second prompt until reinstall or an update that
+targets 13 or higher. Apps upgraded from Android 12 or lower with an
+existing channel are pre-granted. Foreground services need a
+notification but not the permission.
 
 ## Ask for permission well
 
@@ -72,3 +82,22 @@ section 6b.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+- Food delivery app: transactional pushes on, lifecycle at meal
+  times, promotions at most twice a week [judgment]. Not a daily
+  discount push; opt-outs rise.
+- Service app with rare use (insurance, government service): few
+  pushes, in-app messages for tips. Not weekly marketing to hold a
+  slot.
+- Android 13+ install: ask after the first success with your own
+  pre-prompt; a flat system denial can be final on older targets.
+- Win-back of lapsed users: email or WhatsApp with consent
+  (the CRM pack); push
+  reaches only those who kept it on.
+
+## Traps
+- Asking at first launch, then seeing a 20 percent opt-in.
+- Sending marketing through the transactional topic to avoid the
+  consent line.
+- Treating the exempt roles as a route to promotion.

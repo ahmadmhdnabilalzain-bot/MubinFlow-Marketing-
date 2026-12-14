@@ -1,9 +1,17 @@
 # Amazon Ads for Amazon.ae sellers
 
-Verified: 2026-12-10 on Amazon Ads' own pages. Amazon renamed its
+Verified: 2026-12-14 on Amazon Ads' own pages. Amazon renamed its
 products in 2026; clients and old courses still use the old names, so
 map them before you plan. Sponsored Products basics and the break-even
 sum are in [marketplace advertising](marketplace-advertising.md).
+
+## Re-read 2026-12-14 [S14458]
+
+The Sponsored Display page now opens with "Sponsored Display is now known
+as display ads", describing a single platform across Amazon properties
+(Twitch, Fire TV, Echo Show) and premium placements off Amazon. The
+Attribution page is unchanged: free, self-service, and the Brand
+Referral Bonus described for US seller brand owners only.
 
 ## Names in 2026
 
@@ -88,3 +96,29 @@ sum are in [marketplace advertising](marketplace-advertising.md).
 - Quoting the old names (DSP, Sponsored Display) to a client who then
   cannot find the product in the console.
 - Treating Amazon's beta figures as expected results.
+
+## Advanced methods
+1. **Attribution tag audit.** Every outbound link to an Amazon.ae
+   listing from Meta, Google, email and creators carries an
+   Attribution tag; monthly, list links without one [S37].
+2. **Branded search defence maths.** Compare the cost of a branded
+   exact campaign to the share of branded clicks lost without it;
+   keep it when lost margin exceeds spend [judgment].
+3. **Placement report.** Split sales by top of search, rest of
+   search and product pages; shift bids to the placement with the
+   best cost of sale [judgment].
+4. **Search term to listing loop.** Terms with clicks and no sale
+   point to content gaps; edit the listing, then re-test.
+
+## Choosing
+- Seller without a trademark: Sponsored Products only; no brand ads.
+- Brand with competitors bidding on its name: branded exact campaign;
+  reserve share of voice only if the lost share is material [S39].
+- Heavy off-Amazon traffic: Attribution tags first, then judge each
+  channel's effect on Amazon sales.
+- Small budget: Sponsored Products; not display or DVA+.
+
+## Traps
+- Quoting old product names to a client who sees new ones.
+- Planning UAE brand referral bonus income.
+- Increasing display spend while the featured offer is lost.

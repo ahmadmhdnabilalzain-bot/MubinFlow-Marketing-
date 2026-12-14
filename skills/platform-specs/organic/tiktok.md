@@ -1,6 +1,6 @@
 # TikTok: video, photo mode, profile
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 TikTok's own consumer Help Center pages did not load in this
 session. The figures below come from the developer Content Posting
@@ -18,11 +18,21 @@ API; an in-app upload may allow more. Re-check in the app.
 
 ## Photo mode [S39]
 - WebP or JPEG; at most 1080p; 20 MB per image.
-- Photo count and caption length in the app: no page gives them
-  [unverified]. Test method: paste a 3,000-character caption in the
-  app composer and read the counter, then repeat with Arabic text of
-  the same length; Arabic and emoji can count differently from
-  English, so record both results with the date.
+- Via the API (read 2026-12-14 [S14402]): up to 35 photos, title 90
+  and description 4,000 UTF-16 runes, a cover index, and optional
+  auto-added music. The in-app limits may differ; test them. Test
+  method: paste a long caption in the composer and read the counter,
+  then repeat with Arabic text; record both results with the date.
+
+## Caption and flags (API) [S14401]
+- Video caption: 2,200 UTF-16 runes. An emoji or an Arabic letter in
+  a supplementary plane can count as two runes, so a caption near the
+  cap may be cut; stay 10 percent under [judgment].
+- Hashtags and mentions are parsed from the caption by spaces or new
+  lines, so a hashtag glued to Arabic text without a space is lost.
+- Duet, Stitch and comment switches are forced off where the creator's
+  own privacy setting says so; the API cannot override them.
+- An AI-generated flag exists and adds a visible label.
 
 ## Profile
 - Profile photo and bio limits: not read [unverified].
@@ -45,3 +55,33 @@ API; an in-app upload may allow more. Re-check in the app.
   a phone screen [judgment].
 - API-posted videos over the account's limit are trimmed in the app
   without warning to the scheduler [S39].
+
+## API publishing limits [S14401][S14403]
+- Read 2026-12-14. Each access token is limited to 6 requests per
+  minute on the post endpoints.
+- A client that TikTok has not audited can post private-only; the
+  lock lifts after an audit. Plan the audit lead time into a launch.
+- File upload in chunks: each chunk 5 to 64 MB, the last up to 128 MB
+  so no tail is under 5 MB; 1 to 1,000 chunks; sent in order with a
+  Content-Range header; 206 until the last chunk, then 201 [S14403].
+- A video under 5 MB goes whole; one over 64 MB must be chunked.
+
+## Traps
+- The scheduler says "posted" while the post is private because the
+  client is unaudited. Check the live account, not the tool.
+- Chunk maths: the chunk count rounds down, so a 50,000,123 byte file
+  at 10 MB chunks is five requests, the last carrying 10,000,123
+  bytes [S14403].
+- Safe-zone files are for ads; organic overlays differ by region.
+  Preview on a phone before approval [judgment].
+
+## Choosing
+- Product demo with a voice-over: video 1080 x 1920 H.264 MP4, 21 to
+  60 seconds [judgment]. Not photo mode; no motion to show a process.
+- Menu, price list or lookbook: photo mode, up to 35 images, cover
+  chosen by index. Not for anything that needs timing or sound sync.
+- Arabic caption with English hashtags: put a space before each
+  hashtag; keep the caption under about 2,000 runes [S14401].
+- Many clients through one tool: ask early whether the tool's client
+  is audited; if not, test with the client's own app flow or post by
+  hand. Not worth promising scheduled public posts before then.

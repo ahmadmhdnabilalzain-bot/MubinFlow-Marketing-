@@ -1,9 +1,17 @@
 # Display banners and HTML5
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Google Display Network uploaded-ad rules; most other networks follow
 the IAB sizes below but publish their own weights, so check each.
+
+## Re-read 2026-12-14 [S14475]
+Google's uploaded display ad page still gives GIF, JPG and PNG up to
+150 KB, HTML5 ZIP up to 600 KB with no more than 40 files, and the
+HTML5 access gate (account open over 90 days, over USD 9,000 lifetime
+spend, reply within 7 business days). The size table also lists
+regional sizes (for example 750x100 in Poland, 980x120 in Sweden); use
+only sizes the account shows for the UAE.
 
 ## Image and GIF ads [S20]
 
@@ -65,3 +73,21 @@ Gzipped, for first display, with a 10-request limit on initial load.
 
 - Target under 100 KB for the GIF or image, not the 150 KB ceiling,
   so slow connections show the first frame.
+
+## Advanced methods
+1. **Size set by inventory.** Pull the placement report after 4
+   weeks and keep only sizes that served; drop the rest from the
+   build list [judgment].
+2. **Weight ladder.** Build each banner at three weights: 40 KB for
+   mobile 320 x 50, 100 KB for the main set and 150 KB as the
+   ceiling; load tests on a throttled mobile connection.
+3. **HTML5 fallbacks.** Include a static backup image in the same
+   ZIP name set so the ad serves where scripts do not run.
+4. **Arabic layout.** Mirror the composition for Arabic: logo and CTA
+   on the right edge, text flowing right to left [judgment].
+
+## Traps
+- Animation over 30 seconds or 5 FPS in a GIF; rejected.
+- External image references inside an HTML5 ZIP.
+- A missing ad.size meta tag.
+- Building 20 sizes when only 5 serve.

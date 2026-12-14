@@ -1,6 +1,6 @@
 # Apple Ads (App Store advertising)
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when planning or auditing paid placements on the App Store.
 Attribution of the installs it drives is in
@@ -66,9 +66,11 @@ Attribution of the installs it drives is in
 
 ## UAE availability
 
-Apple's country page read today did not list the UAE by name, and a
-2019 news report listed it. Confirm in the Apple Ads account before
-planning budget. [unverified]
+Apple's country page read on 2026-12-10 did not list the UAE by name,
+and a 2019 news report listed it. On 2026-12-14 the Apple Ads help
+pages for ad formats and country availability both returned "page
+can't be found", so the check could not be repeated. Confirm in the
+Apple Ads account before planning budget. [unverified]
 
 ## Failure modes
 
@@ -79,3 +81,31 @@ planning budget. [unverified]
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Search term harvesting loop.** Run Discovery with Search Match
+   on for two weeks; export search terms; move terms with two or more
+   installs to exact in the category campaign; add terms with 20 or
+   more taps and no installs as negatives [judgment, thresholds are
+   starting points].
+2. **Brand defence sizing.** Bid on the app's own name only as high
+   as needed to hold top position; cut when organic rank is already
+   first, then confirm installs held [judgment].
+3. **CPA cap after learning.** Set at the margin-based payback figure
+   and lower in 10 percent steps; a cap set too low starves delivery
+   [judgment].
+4. **Page-per-keyword-theme.** Give the category ad group a custom
+   product page whose first screenshot answers the keyword's intent;
+   read conversion by page, not by campaign [S21].
+
+## Choosing
+- New app, small budget: search results with exact match on brand
+  plus five category terms. Not Today tab, which is a premium
+  placement and not bought by cost per tap.
+- Wanting installs for a category the app is new to: Discovery with
+  Search Match on, capped daily spend. Not Maximize Conversions
+  without 30 conversions of history.
+- Reaching returning users with a feature update: product pages
+  placement or in-app event cards, not search results.
+- Client wants Android and iOS compared: do not; costs and
+  attribution differ ([skan-adattributionkit](skan-adattributionkit.md)).

@@ -1,5 +1,7 @@
 # Refresh procedure
 
+Verified: 2026-12-14.
+
 Specs change without notice. Re-check on the schedule below, and at once when a
 placement rejects an asset or a preview crops differently.
 
@@ -11,6 +13,14 @@ placement rejects an asset or a preview crops differently.
 - Before any launch, and before any campaign above a spend trigger:
   re-check the paid file for that platform first. The agency sets
   the trigger per client; AED 50,000 is a default [judgment].
+
+## Run of 2026-12-14
+The pages for organic, app-store, e-commerce, ad, WhatsApp and email files
+were re-read today; pages that returned a bot wall or no text (X help,
+TikTok ads help, OpenAI ads help, Amazon.ae community guidelines, noon
+FBN fees, Apple Ads help, ChatGPT ads) are listed in the report and keep
+their earlier readings with the earlier date. A PDF can be read with
+curl and pdftotext when the page renderer returns nothing.
 
 ## Procedure per file
 1. Open the page listed below; read the figures on the page itself.
@@ -78,3 +88,14 @@ placement rejects an asset or a preview crops differently.
 - 2026-12-10: added Amazon, noon, talabat, Careem, Microsoft,
   Apple, YouTube and CTV, audio, AI answer-surface, Advantage+
   and DOOH files. Anghami and talabat pages blocked.
+
+## Choosing
+- Before a launch: re-read the paid file for that platform and the
+  ceiling file; ignore the schedule.
+- For a quarterly audit: run the intervals above.
+- A rejected asset: re-read that platform's accepted-limit page first,
+  then the ceiling.
+
+## Traps
+- Updating the figure without the tag and the date.
+- Copying a figure from a blog; read the platform page.

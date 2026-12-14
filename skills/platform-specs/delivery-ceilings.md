@@ -1,6 +1,6 @@
 # Delivery ceilings: the rule for choosing an output
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 The other files in this pack say what a platform accepts. This file
 says what a platform delivers, and how to choose the smallest output
@@ -38,6 +38,16 @@ platform files; this file links to them and does not repeat them.
 7. Record the table with the destination, ceiling, tag and date. A
    `[judgment]` ceiling is tested once on the live placement and the
    result written in the refresh log.
+
+## Choosing
+- One Reel for Instagram, Facebook, TikTok and YouTube Shorts: master at
+  1080 x 1920, 30 fps, 12 Mbps maximum, GOP 2 seconds; cut from it.
+- Piece includes X and LinkedIn: keep the 30 fps rule and ratio limits;
+  the 1:2.4 ratio floor on LinkedIn is not a problem for 9:16.
+- Print or cinema as well: separate masters; the digital rule does not
+  apply.
+- Client asks for 4K: get it in writing; the default is the delivery
+  size.
 
 ## What going above a ceiling costs
 
@@ -136,3 +146,9 @@ tags come from the ceilings files; sources are cited there.
   the paid file before you cut down.
 - A source shot in 4K: keep it as the source; deliver at the destination
   size, and at 4K only when the client's brief asks in writing.
+
+## Traps
+- Upscaling a source to meet a ceiling.
+- Delivering one file to every channel without checking the lowest
+  ceiling.
+- Forgetting audio ceilings and loudness.

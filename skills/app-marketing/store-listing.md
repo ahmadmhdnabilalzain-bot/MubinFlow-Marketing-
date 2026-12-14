@@ -1,6 +1,6 @@
 # Store listing: fields, limits and assets
 
-Verified: 2026-12-10. Limits change with each console release; open the
+Verified: 2026-12-14. Limits change with each console release; open the
 cited page before a listing goes to a client.
 
 Use when writing, auditing or localising an App Store or Google Play
@@ -30,6 +30,16 @@ variants and tests are in
 - Large iPhone portrait sizes include 1260 x 2736, 1290 x 2796 and
   1320 x 2868 pixels. [S1] Re-read the page: new device sizes are
   added every autumn and a size you remember may be retired.
+- Read 2026-12-14 [S14420]: the medium Dynamic Island set is 1179 x
+  2556 or 1206 x 2622 (portrait), and it is the required iPhone set.
+  If a size is not supplied, Apple scales from the next set up. iPad
+  13-inch: 2064 x 2752 or 2048 x 2732 portrait.
+- New on that page: an iPhone Duo set (1398 x 2034, and 2007 x 2853
+  inner display). The page says screenshots become required from
+  April 2027 for apps built with the iOS 27.1 SDK or later; plan the
+  capture before then and do not promise it to a client as final.
+- Images cannot carry an alpha channel or transparency. Flatten the
+  PNG from Figma before upload or the console rejects it.
 - An app preview is a video of up to 30 seconds, captured on device;
   up to three per product page; it autoplays muted, so the first
   seconds must work without sound. [S10]
@@ -90,3 +100,55 @@ not already in name or subtitle.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Other Apple fields read 2026-12-14 [S14421]
+- Promotional text: up to 170 characters, shown above the description
+  and editable any time without a new build. It does not affect search
+  ranking, so never use it for keywords.
+- Description: updated only with a new version; no ranking weight is
+  stated for it on the page read. Mention awards at the end.
+- Up to 20 in-app purchases and subscriptions can be shown on the
+  product page, in two separate sections.
+- The in-app rating prompt (SKStoreReviewController) can be shown at
+  most three times in 365 days; a prompt after a happy moment, not on
+  launch, is the rule.
+- Primary and secondary category are both indexed by search; a
+  category that does not fit is grounds for rejection [S14422].
+
+## Google Play fields read 2026-12-14 [S14423]
+- Title 30 characters, short description 80, full description 4,000;
+  each field in Play Console has a counter.
+- Do not repeat the short description in the full description.
+- No ranking, award or price claims in title, icon, images or short
+  description: "#1", "App of the year", "Free", "No Ads". Capitals
+  only if the brand is capitalised; no emoji or stray symbols.
+- The asset sizes (icon 512, feature graphic 1024 x 500, screenshots)
+  sit behind folded sections that did not render today; the 2026-12-10
+  reading stands [S26].
+- By publishing, the developer licenses Google to reuse icon,
+  screenshots and video in promotion; the "External marketing" box
+  in Store settings restricts that.
+
+## Choosing
+- Arabic-first utility app for UAE residents: Arabic and English
+  listings from the start; screenshots from the Arabic build. Not a
+  single English listing with Arabic text in the first screenshot.
+- Subscription app with a launch offer: put the offer in promotional
+  text (Apple, 170 characters, editable) and an in-app event, not in
+  the name or screenshots. On Play, use the custom store listing or
+  an in-app message, never the title [S32].
+- App with many features: first three screenshots, one idea each;
+  later screens for detail. Not a feature grid in screenshot one.
+- iPad app with the same UI as iPhone: upload the largest set only
+  and let Apple scale it [S1]. Not worth it when the iPad layout
+  differs; then upload both sets.
+
+## Traps
+- The console accepts the upload and fails on review: screenshots
+  that show another platform's device frames or features missing in
+  the build.
+- A 30-character title with Arabic and Latin mixed counts both; check
+  the counter, since Arabic diacritics may count as characters
+  [unverified].
+- A seasonal subtitle (Ramadan) left up after the season; put a
+  diary date in the client calendar to remove it.

@@ -1,6 +1,6 @@
 # Organic delivery ceilings
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 What each organic placement shows, not what it accepts. Accepted
 limits are in the platform file linked at each heading. Use with the
@@ -9,6 +9,15 @@ rule in [delivery ceilings](../delivery-ceilings.md).
 Tags: `[S#]` the platform's own page; `[judgment]` seen in practice,
 with a test; `[unverified]` not confirmed on a page opened for this
 file. A line that says "cap" is an upload limit, not a ceiling.
+
+## Re-read 2026-12-14 [S14489]
+The accepted-limit pages behind this file were read again (Instagram,
+Facebook, TikTok, LinkedIn, Pinterest, Threads, Google Business
+Profile, WhatsApp); every delivered-size line that has no platform page
+stays [unverified] because no page changed it. The X delivered-size
+lines rest on a help page that did not load today; X's developer
+documentation now gives 20 minutes and 512 MB for default accounts
+[S14405].
 
 ## Instagram ([accepts](instagram.md))
 Feed image
@@ -133,3 +142,14 @@ Carousel: each image follows Feed image above [S74][S38].
   Do not send more than the recommended size [judgment].
 - Video: 720p or higher, up to 30 seconds and 75 MB [S3]. Master at
   720p when the piece is for this profile only [judgment].
+
+## Choosing
+- Producing for all organic channels: master 1080 x 1920 at 30 fps; add
+  a 1080 x 1350 cut for feed and a 1:1 cover.
+- Document post for LinkedIn: 1080 x 1350 pages, under 100 MB.
+- Image for WhatsApp: size to the 5 MB cap, not the pixel count.
+- X from a non-Premium account: 1280 x 720 or 720 x 1280.
+
+## Traps
+- Treating a cap as a ceiling.
+- Re-using a Premium-only X size.

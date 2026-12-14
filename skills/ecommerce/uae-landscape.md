@@ -1,6 +1,6 @@
 # The UAE e-commerce landscape
 
-Verified: 2026-12-06. Read before choosing channels for a seller.
+Verified: 2026-12-14. Read before choosing channels for a seller.
 
 ## Size and shape
 
@@ -16,6 +16,14 @@ Verified: 2026-12-06. Read before choosing channels for a seller.
 - Quick commerce is a small slice by one estimate: USD 179.31 million
   in 2025, half of it grocery and staples. That figure sits far below
   the broad market numbers, so it is a narrow definition. [S21]
+
+## Re-read 2026-12-14 [S14461]
+
+The EZDubai release (via Zawya) still gives AED 42.2 billion in 2025,
+AED 67.2 billion by 2030 and 9.9 per cent a year between 2026 and 2030;
+the same release gives MENASA e-commerce at AED 519.2 billion in 2025
+and AED 909.3 billion by 2030. The Mordor quick-commerce figure stays
+USD 179.31 million, a narrow definition.
 
 ## Four routes to the shopper
 
@@ -68,3 +76,19 @@ as discovery with a bundle only the store offers.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Channel P&L.** Build one contribution table per route (store,
+   marketplace, quick commerce, social) with fees, returns and ad
+   cost; compare contribution per order, not revenue.
+2. **Price parity grid.** List top 20 SKUs with price per channel and
+   flag differences above 5 per cent [judgment].
+3. **Demand source test.** Check branded search volume before opening
+   a marketplace; high brand search means the store can carry demand.
+
+## Traps
+- Quoting AED 42.2 billion as "the market" without the source's
+  definition.
+- Treating USD 179.31 million as quick commerce size; it is one
+  narrow estimate.
+- Counting social commerce orders under the store with no source tag.

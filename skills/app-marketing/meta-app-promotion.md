@@ -1,6 +1,6 @@
 # Meta app promotion
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when planning app install or app event ads on Facebook and
 Instagram. Ad policies are in [compliance](../compliance/SKILL.md).
@@ -34,6 +34,17 @@ Instagram. Ad policies are in [compliance](../compliance/SKILL.md).
   count, so quote none. [S36]
 - Cost-per-action billing is not available on such ad sets. [S36]
 
+## Re-read 2026-12-14 [S14435]
+
+The Advantage+ app campaign page (updated 2026-05-08) says a new unified
+creation flow replaces the separate Manual, Shopping and app flows;
+from API v25.0 the SMART_APP_PROMOTION field no longer creates these
+campaigns; the app campaign takes one ad set, buying type auction
+only, no special ad categories (send an empty list). The SKAdNetwork
+page still gives 9 campaigns, 9 ad accounts, 5 ad sets per app ID,
+SDK 8.0, locked flag after launch, no deferred deep link, and bid
+strategy TARGET_COST not available with Campaign Budget Optimization.
+
 ## Decision rules
 
 1. **Choose the events with the funnel in mind.** The setup decides
@@ -65,3 +76,20 @@ Instagram. Ad policies are in [compliance](../compliance/SKILL.md).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+- App with an Arabic and English audience and a few strong videos:
+  one Advantage+ app campaign per OS, creative split by language in
+  ads. Not manual ad sets by interest, which the format removes.
+- A fintech or loan app that falls under a special ad category:
+  the Advantage+ app campaign cannot carry one, so use the manual
+  structure and read the policy first ([compliance](../compliance/SKILL.md)).
+- iOS app already promoted by another agency's ad account: stop; a
+  second SKAdNetwork campaign for the same app is not allowed [S36].
+- Need target cost on iOS: with Campaign Budget Optimization the
+  TARGET_COST strategy is unavailable; budget at ad set level.
+
+## Traps
+- Old scripts that set SMART_APP_PROMOTION fail on API v25.0 or later.
+- Changing the bundle ID while an iOS 14 campaign is live is blocked.
+- Judging Meta's installs against Apple's: windows differ.

@@ -1,6 +1,6 @@
 # Retention, uninstalls and stability
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when installs grow but active users do not, or when a client asks
 why users leave.
@@ -50,6 +50,14 @@ why users leave.
   user in the reply.
 - Ask for a rating after a success moment, never after an error.
 
+## Re-read 2026-12-14 [S14439]
+
+Google's vitals page still says an app past the bad behaviour thresholds
+is likely to be less discoverable and may carry a warning; the figures
+of 1.09 and 0.47 per cent sit in tables that did not render today and
+stay as read on 2026-12-10. Android vitals keeps 90 days in the
+console and three years in the reporting API.
+
 ## Targets
 
 Retention benchmarks vary widely by category and country; this pack
@@ -72,3 +80,31 @@ cohort is re-read after four weeks. [judgment]
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Cohort curve fit.** Plot day 1, 7, 30 retention per source; the
+   shape matters: a flat tail after day 7 means a core user group
+   exists; a steady decay means no habit formed [judgment].
+2. **Survival to first value.** Measure the share who reach the first
+   key event within 24 hours; set the onboarding target from that
+   share's retention difference [judgment].
+3. **Payback by source.** Cost per retained day-30 user, not per
+   install; compare sources on it.
+4. **Holdout for messages.** Keep 10 percent without lifecycle
+   messages for 4 weeks to see their true lift
+   ([push-and-in-app-messages](push-and-in-app-messages.md)).
+
+## Choosing
+- Retention low across all sources: product or onboarding issue;
+  fix before more spend.
+- Retention low in one source only: targeting, creative promise or
+  fraud; cut or rework that source.
+- Crash rate near the Play threshold: stability work first; it
+  harms discoverability on Play [S31].
+- Early-stage app with under 1,000 installs per cohort: read
+  weekly, not daily; noise dominates.
+
+## Traps
+- Averaging retention across sources with different intent.
+- Measuring uninstalls by day; the signal lags.
+- Prompting for rating after an error.

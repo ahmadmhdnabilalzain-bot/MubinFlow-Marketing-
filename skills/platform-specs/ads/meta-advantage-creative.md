@@ -1,12 +1,18 @@
 # Meta Advantage+ creative: what the system changes
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Meta's own page lists the features an advertiser can opt in to; it
 gives no output pixel sizes. Base asset sizes are in
 [Meta ads](meta-ads.md). Read this file when a client asks what
 Meta may do to a finished ad, or when planning assets so that the
 automated crops hold.
+
+## Re-read 2026-12-14 [S14483]
+Meta's Advantage+ creative page (marketing API documentation) was read
+again: the former bundle called standard enhancements is replaced from
+Marketing API v22.0 onwards by individual features, each enrolled with
+OPT_IN or OPT_OUT. The feature list is unchanged.
 
 ## How it is set [S116]
 
@@ -72,3 +78,28 @@ automated crops hold.
   product, add stickers or brighten a dark brand palette [S116].
 - Reading "AI generated" as approved by Meta for a claim: policy still
   applies to the final ad [judgment].
+
+## Advanced methods
+1. **Opt-in register.** Keep a table per ad: feature, status, reason,
+   reviewer and date; compare it with a GET of the live ad each week.
+2. **Staged enablement.** Turn on one feature per ad set for a week,
+   read cost per result and a reviewer's check of the output, then
+   decide to keep it.
+3. **Crop audit.** Preview every placement in Ads Manager for each
+   creative and note text clipped by auto-crop.
+4. **Approved-file rule.** The approved file is the client's release; a
+   generated variant is not approved until the client sees it.
+
+## Choosing
+- Large catalogue retail: enable catalogue features (media type
+  automation, product extensions) and text swaps.
+- Luxury or halal-sensitive goods: nearly all generated features off;
+  native files per placement.
+- Arabic audience: translation features off until an editor reads
+  samples.
+
+## Traps
+- Assuming opt-in dropped silently means it was applied.
+- Using one aspect ratio and letting the system fill with generated
+  content.
+- Forgetting that generated assets may need disclosure labels.

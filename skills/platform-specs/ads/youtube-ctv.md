@@ -1,9 +1,22 @@
 # YouTube and connected TV
 
-Verified: 2026-12-10 (video spec page re-read)
+Verified: 2026-12-14 (video spec page re-read)
 
 For Google Ads text and image limits see [Google ads](google-ads.md).
 For Amazon streaming TV see [Amazon ads](amazon-ads.md).
+
+## Re-read 2026-12-14 [S14474]
+The Google Ads pages for YouTube video specs (13547298, 17091270) and
+the Display and Video 360 connected TV page (14175098) were read again
+and match: 1920 x 1080, 1080 x 1920 and 1080 x 1080 recommended;
+thumbnail minimum 1280 x 640; in-feed 40 and 35 characters per line;
+Masthead headline 40 and description 60; CTV VAST 2.0 recommended, at
+least one MP4 of 15 Mbps or more, mezzanine 15,000 to 30,000 kbps,
+1080p 2,500 to 3,500 kbps, non-skippable. Amazon's streaming TV page:
+maximum file 500 MB, minimum 1920 x 1080, minimum bitrate 15 Mbps for
+Prime Video and 8 Mbps for Twitch, Fire TV Channels and third-party
+apps, 50 Mbps recommended for Prime Video campaigns, audio 192 kbps with
+at least 2 channels, VAST 2.0 or 3.0, no VPAID or wrapper tags [S91].
 
 ## YouTube video ads: file [S107]
 
@@ -70,3 +83,32 @@ For Amazon streaming TV see [Amazon ads](amazon-ads.md).
   floor for Amazon and Google CTV [S91][S110].
 - Counting on Arabic text in headlines: two lines at 40 characters
   may wrap; keep 10 percent spare [judgment].
+
+## Advanced methods
+1. **One master, three exports.** Edit in 16:9 with a safe centre
+   9:16 crop planned in the storyboard; export 16:9, 9:16 and 1:1
+   from the same timeline rather than cropping after.
+2. **Length ladder.** 6-second bumper cut, 15-second cut and a 30-
+   second story, each standing alone; test the shortest first
+   [judgment].
+3. **CTV bitrate plan.** Deliver one mezzanine at 15,000 kbps or
+   more, derive the 1080p and 720p renditions from it, and keep audio
+   at 192 kbps and 48 kHz [S110].
+4. **Review lead time.** Where publishers approve each creative,
+   submit 5 working days before the flight [S110][judgment].
+
+## Choosing
+- Awareness, young audience on phones: vertical 9:16 for Shorts
+  placements plus bumper. Not a 16:9-only file.
+- Considered purchase: skippable in-stream 15 to 60 seconds with the
+  offer by second 5, since skippable ads allow skip after 5 seconds.
+- Television-style reach in homes: CTV with the 15 Mbps asset; not
+  a 4 Mbps web file.
+- Product feed objective: in-feed video with a thumbnail and 40-char
+  headline lines.
+
+## Traps
+- Putting the key message after second 5 on a skippable ad.
+- Text and logos near the edges of vertical placements.
+- Arabic headlines wrapping beyond two lines.
+- Using VPAID tags on CTV.

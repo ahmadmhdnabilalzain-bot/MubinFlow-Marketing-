@@ -1,5 +1,7 @@
 # Retention for stores
 
+Verified: 2026-12-14.
+
 Flows (welcome, post-purchase, win-back) are built in the CRM role
 pack. This file sets the commercial case and the numbers to aim at.
 
@@ -51,6 +53,26 @@ retention-uninstalls.md.
 - Subscription test: monthly churn above 10 per cent on a monthly
   plan means the offer or the product fit is wrong. [judgment]
 
+## Advanced methods
+1. **Replenishment curve.** From order data compute the median days
+   between first and second order per product; send the reminder at
+   about 70 per cent of that median [judgment].
+2. **Cohort retention table.** Rows are first-order months, columns
+   are months since; read the diagonal for seasonality.
+3. **Subscription save flow.** On cancel offer skip, pause, a smaller
+   size or a swap before a discount; measure each save [judgment].
+4. **Holdout.** Keep 10 per cent of eligible customers out of each
+   flow for four weeks and compare repeat orders.
+
+## Choosing
+- Consumable with a predictable cycle (coffee, skincare): replenishment
+  reminders and subscription. Not a points scheme.
+- Fashion or gifts: win-back by season and wishlist triggers.
+- High-ticket durable: after-sales content and referral; not
+  reminders.
+- Tiny list, under 500 customers: manual personal messages by
+  WhatsApp with consent before any tool.
+
 ## When the standard move is wrong
 
 - Do not push subscriptions on products with irregular use (brewing
@@ -72,3 +94,8 @@ retention-uninstalls.md.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+- Counting a subscription's first order as repeat.
+- Reminders sent before the product is used up.
+- Cancel flows that hide the button; chargebacks follow.

@@ -1,10 +1,20 @@
 # Microsoft Advertising and Apple Ads
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Microsoft's help pages loaded only as an empty shell on 2026-12-10,
 so limits below come from its API reference pages, which state
 what the service accepts. The Ads Editor and web app can be stricter.
+
+## Re-read 2026-12-14 [S14476]
+Microsoft's responsive search ad reference still states 3 to 15 headlines
+and 2 to 4 descriptions; the character limits are not on that page, so
+they stay [unverified]. Apple's creative asset page still gives 3:2,
+1920 x 1280 minimum to 3840 x 2560 maximum for images and video, and
+video in search results only. The placement page gives 91 countries and
+regions for Today tab, Search tab and search results and 90 for product
+pages; the country list sits behind a link that was not opened, so UAE
+still needs confirming in the account [unverified].
 
 ## Microsoft Advertising: responsive search ads [S101]
 
@@ -66,3 +76,28 @@ grown beyond search [S818]. Older notes and tools still say Search Ads.
 - Expecting sound in Apple video: it will not play [S104].
 - Buying Microsoft audience ads with one landscape image: you lose
   placements that need other ratios [S102].
+
+## Advanced methods
+1. **Import and adjust.** Import Google Ads search campaigns into
+   Microsoft Advertising, then check ad lengths, remove unsupported
+   assets and set bids at 60 to 80 percent of Google as a start
+   [judgment].
+2. **Apple creative from App Store Connect.** Prepare a 3:2 image set
+   tied to each custom product page so the ad variation and landing
+   page tell the same story [S106].
+3. **Separate reporting.** Report Microsoft by its own audience; do not
+   blend with Google until volume is above about 100 conversions a
+   month [judgment].
+
+## Choosing
+- B2B client with desktop-heavy audience: add Microsoft search by
+  import. Not a separate creative build.
+- App marketing on iOS: Apple Ads with 3:2 art. Not a 16:9 asset.
+- Small consumer budget in the UAE: skip Microsoft until Google is
+  efficient.
+
+## Traps
+- Expecting sound in Apple video ads; it does not play.
+- Using 16:9 art for Apple.
+- Reading Microsoft help pages that load as empty shells; use the API
+  reference.
