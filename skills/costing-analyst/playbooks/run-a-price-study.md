@@ -82,3 +82,9 @@ as a costing note.
 A win and loss read: half an hour of agent time. A rival-page read for
 five rivals: one hour. A survey analysis: one hour once the data exist;
 collecting a panel is outside the analyst's reach.
+
+## Choosing
+- A study for a standard package or tier set; not for one bespoke
+  deal. Survey method by sample size and question, in
+  [price research](../frameworks/price-research.md).
+- The study changes the package, never the multiplier.

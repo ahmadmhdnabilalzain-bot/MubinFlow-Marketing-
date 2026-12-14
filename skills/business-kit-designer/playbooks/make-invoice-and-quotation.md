@@ -76,3 +76,13 @@ date read before acting.
 ## Effort
 
 One day for both templates in two languages.
+
+## Choosing
+
+- Layout with empty named fields: every client. Misfit: a client who
+  wants tax logic in it; refuse and use the finance tool.
+- Word template: a small firm that fills the form by hand. Misfit: a
+  client on a finance system, which produces the document itself; we
+  supply the layout brief.
+- Quotation separate from invoice: always; terms differ. Misfit: a
+  client who asks one file for both, which risks the wrong wording.

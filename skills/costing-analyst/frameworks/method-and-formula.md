@@ -69,10 +69,11 @@ Total AED 439.89; x 5 = 2,199.45; rounded up to 2,200.
 - A package that is mostly human work (live shoot, studio): the sheet
   still prices the API cost; the shoot is a third-party line at cost
   and the Managing Director is told the package is not API-led.
-- A page you cannot read, for a line above 10% of the total: leave
-  the price empty, tag it `[unverified]`, do not price or issue the
-  sheet, and tell the Managing Director ([refresh](
-  ../playbooks/refresh-rate-card.md)).
+- A page you cannot read, for a line above 10% of the total: a row
+  with an earlier reading keeps it, dated and tagged `[unverified]`,
+  and the Managing Director is told before the quote goes out; a row
+  never read stays empty and the sheet is not priced or issued
+  ([refresh](../playbooks/refresh-rate-card.md)).
 - A client asking "what is in the price": the answer is the package,
   never the sheet (LEDGER 4bh).
 
@@ -92,3 +93,13 @@ wrong model's rate; a resolution tier below delivery size;
 a shared line charged in full to one client.
 
 Guidance for the agency's pricing, not legal or tax advice.
+
+## Choosing
+- Fits: a package of the agency's own API work. Does not fit: a
+  shoot or a licence (the apart lines); a campaign (x 20, its own
+  sheet); a bundle (one sheet per service, summed prices).
+- Round once per sheet and sum sheets for months. Near alternative, a
+  blended per-post price: quick; wrong for a mixed plan.
+- A line with no rate: price empty, tagged, the sheet incomplete. An
+  estimate from a stated ratio (4K at four times 1080p) is a tagged
+  line, not an empty one, because the provider publishes no rate.

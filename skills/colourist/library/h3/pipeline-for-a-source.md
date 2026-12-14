@@ -84,3 +84,22 @@ results with the commands run.
   (`../../playbooks/deliver-hdr-or-not.md`).
 - Full range file delivered to a platform: re-mapped unpredictably
   (`container-tags.md`).
+
+## Choosing
+
+- One Rec. 709 source for SDR: the display-referred route. Not ACES:
+  it adds steps and no gain.
+- One log source for SDR: an engine-managed route or one transform.
+  Not a stack of LUTs.
+- Two or more sources, or SDR plus HDR: scene-referred, ACES or a
+  wide-gamut working space. Not display-referred: the sources will not
+  agree.
+- CG or generated plates beside camera footage: ACES with ACEScg for
+  the plates. Not their tags taken on trust.
+- Always: write the pipeline and two rejected routes in the pass
+  ("Rejected alternatives", `../m8/alternatives-rejected.md`).
+
+Traps: a look LUT on an unconverted clip; an unknown tag cell left
+unnamed.
+
+Reopen if: a source or a deliverable is added.

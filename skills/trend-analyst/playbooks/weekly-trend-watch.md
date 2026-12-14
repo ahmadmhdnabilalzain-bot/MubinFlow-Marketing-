@@ -68,3 +68,21 @@ dossier cites them; the client's own account through `public_read`.
 About 3 hours a week per client after the daily scans, which take 20
 minutes a day. A client with an unusual field takes more in the first
 week.
+
+## Traps
+
+- Counting a sign as a rise because it appeared in three scans of one
+  source: one kind is one kind.
+- Copying last week's row without a new stage and date.
+- Letting the cap of 7 push out the only row that fits.
+
+## Choosing
+
+- Client with a daily post rhythm: the full watch; hold a fifth of
+  slots.
+- Client with an approval chain over 2 days: favour calendar-lane
+  rows; the by hours decide.
+- Client in a regulated field (health, finance): add the second
+  screen to every row; expect more `passed` rows.
+- A thin week: send the short note ("nothing rising fits") with the
+  `watch` list, not a padded page.

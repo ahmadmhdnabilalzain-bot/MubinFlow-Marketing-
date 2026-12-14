@@ -28,7 +28,8 @@ Each item passes or fails on evidence in the sheet.
 - [ ] Months are rounded once each; the package is their sum.
 - [ ] A gross budget is backed out; the price is under the net.
 - [ ] Each supplier quote has a date, validity and lapse date; no
-      contingency or handling fee on the sheet.
+      contingency or handling fee on the sheet (contingency only in a
+      shoot budget kept apart).
 - [ ] No cheap, fast or draft model on any line.
 - [ ] Every `[unverified]` rate and every assumption is listed at the
       end; no price field holds a figure from a page that could not be

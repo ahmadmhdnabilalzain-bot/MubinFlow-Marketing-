@@ -50,12 +50,20 @@ the page's headline.
   enterprise rows have no limit. [S10] Whether an agency's account on
   a client's behalf meets "individual use" is not stated: ask the
   Director before using a track in client work. [unverified]
-- Media rights on every plan but the top enterprise one exclude film,
-  TV, radio and studio games; "online and offline commercial use" is
-  permitted otherwise. [S10] Film use (a cinema trailer, a film for
-  broadcast) is allowed only on the top enterprise row. Write that
-  row's name from the terms page on the day; the pack does not hold
-  it. [unverified]
+- Media rights, re-read 2026-12-14 (terms still dated 2026-10-09):
+  every plan up to and including "Enterprise Music Lite" permits
+  online and offline commercial use except film, TV, radio and
+  studio games. Only the last column, "Enterprise Music" (contact
+  the vendor), permits all online and offline commercial use with
+  no exception. [S12804] So a cinema, TV or radio spot needs that
+  plan or a different route; the agency does not hold it.
+- Monthly limits on the same page: generation 11, 17, 62, 304, 1,100
+  and 4,800 minutes from Starter to Business; downloads not permitted
+  on the free plan, then 30, 250, 500, 1,500 and 4,000 minutes.
+  Model resale is prohibited on every self-serve plan. [S12804]
+- Whether an agency's account used for a client meets "individual
+  use" on the four lowest plans is not stated: ask the Director before
+  using a track in client work. [unverified]
 - Rights answer for generated music: it is a licence under the plan's
   terms, not ownership, and no clearance of any claim. On any plan
   below the top row it may be used online and in store, and not in a
@@ -89,13 +97,32 @@ with the spot. Steps and an example:
 
 1. Ask what the film is for (feed, paid social, broadcast, in store).
    Broadcast, TV or radio, or in-venue play, rules out generated music
-   on most plans. [S10][judgment]
+   below the top enterprise plan. [S12804][judgment]
 2. List who holds the licence for each track and where it is kept.
    Done when the `sound-pass` has a rights row for the music.
 3. Prefer instrumental under speech. Vocals compete with the voice and
    carry a rights question of their own. [judgment]
 4. Check for a likeness to a known song before use: if the prompt names or
    describes a known song, change the prompt. [judgment]
+
+By brief:
+
+- Organic or paid social, website, in-store screen, under a minute:
+  a generated track fits. It gives exact length and mood; the plan
+  must still allow client work (rule above). Near alternative, a
+  library track: slower to fit, clearer paper trail.
+- TV, radio or cinema spot: a licensed library track with the tier
+  "all media" in writing, or a commission. A generated track does not
+  fit: the plan's media rights exclude these media.
+- A client with a signature song or a known artist in mind: licence
+  it through the collecting bodies; do not imitate it. Imitation by
+  prompt does not fit: it invites a claim and is not clearance.
+- A long film that must hit a fixed duration with edits at beats:
+  generated, with a composition plan so section lengths hold.
+  Library music fits only if stems or cut-downs come with it.
+- A track the client already holds: use it, after reading its
+  licence for channel, territory and term. Fastest and safest;
+  fits any brief it covers.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

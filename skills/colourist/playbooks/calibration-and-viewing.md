@@ -124,3 +124,24 @@ Rimal Roastery: the phone-class model at full brightness with the
 bright-room offset shows the crema patch at delta E 4.1 from its
 reference and the floor at 6 per cent at 0:04. The fix lowers the
 floor to 3; the re-run reads delta E 1.8.
+
+## Choosing
+
+- No calibrated display in the loop: the measured checks (scopes, test
+  patterns, delta E) and the phone-class emulation at two brightnesses.
+  Not an eye judgment.
+- A grade for phones in sun: the glare section; lift the mids and
+  protect the face, within the limits. Not a brighter master.
+- A client's own screen shows a difference: a taste note until a
+  measure agrees (client-review-session.md). Not a fault.
+- A close call after the measures: the safer grade, marked "unproved on
+  a screen". Not a claim.
+- A reference display the client owns (hardware that can be profiled):
+  see the probes-and-profiling file in library/m8. Not a purchase;
+  any spend goes to the owner.
+
+Traps: judging on one brightness; trusting a grab; treating CRI as a
+television figure.
+
+Reopen if: the delivery screens change, or a standard's page that was
+not read is read.

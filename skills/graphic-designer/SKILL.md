@@ -221,7 +221,7 @@ Craft reference, read on need:
   [government](frameworks/sector-government.md),
   [hospitality](frameworks/sector-hospitality.md),
   [luxury](frameworks/sector-luxury.md), [FMCG](frameworks/sector-fmcg.md).
-- [F1](f1-index.md), [files](library/f1/index.md): retouch, icons, grids, email.
+- [F1](f1-index.md), [files](library/f1/index.md), [D13](library/d13/index.md).
 Templates, checklists, examples:
 - [design-deliverable](templates/design-deliverable.md): read for any output.
 - [assessment-design](templates/assessment-design.md): read to write it.
@@ -247,4 +247,4 @@ Role files: [UAE angle](uae.md) (RTL, imagery norms, season), [Tools](tools.md)
 (encode, captions), [out-of-home](../out-of-home/SKILL.md) (outdoor, screens),
 [design-foundations](../design-foundations/SKILL.md) (type, fonts, space, UI).
 Load [taste](../taste/SKILL.md) when making or checking work: slop, clichés.
-- [J10](library/j10/index.md): signs, gamut. [M7](library/m7/index.md): briefs.
+- [J10](library/j10/index.md): signs. [M7](library/m7/index.md): briefs.

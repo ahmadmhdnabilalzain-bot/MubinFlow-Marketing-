@@ -76,6 +76,23 @@ eight cases, Arabic and English.
 - A hero film of 11 MB; a cookie wall over the work.
 - Case pages that exist only as a gallery overlay with no URL.
 
+## Choosing
+
+- **No layer** (type and photographs): a studio whose work is the
+  photography, or a small budget. The lightest studio pages in the
+  teardown used no 3D engine at all.
+- **One silent video loop**: a film or motion studio, where the
+  loop is the proof. Does not fit when the loop is over 1.5 MB on a
+  phone; serve the poster there.
+- **One canvas**: an architect or maker whose object can be shown
+  spatially. Does not fit a studio with no model to show.
+- **A full world**: only the agency's own site or a flagship; the cost
+  and weight are those of a launch site, see its playbook.
+- **View transitions** between home and case: an enhancement only; the
+  plain navigation must still work.
+- Decide by whether the visitor needs to feel the craft (film, object)
+  or read the result (case, number). [judgment]
+
 ## Fits and does not fit
 
 This playbook fits the kind of site named in its trigger; it does not fit the

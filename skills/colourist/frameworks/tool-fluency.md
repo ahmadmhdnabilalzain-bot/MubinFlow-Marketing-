@@ -62,3 +62,18 @@ pressed a button in a tool you do not drive.
 - A LUT made for one space loaded in a project in another.
 - Trusting a CapCut export as a source: it is a re-encode.
 - Describing Baselight features as if verified.
+
+## Choosing
+
+- A client or colleague on Baselight, Lumetri or CapCut: send the CDL
+  and LUT with their space named and one reference frame. Not a
+  project file you cannot see.
+- A hand-off back from another tool: measure the returned frames. Not
+  a trust in the label.
+- A note about a tool this agency does not run: say what you can judge
+  (the exports) and what you cannot. Not a claim of fluency.
+
+Traps: a hand-off with no space; promising a tool's behaviour from
+memory.
+
+Reopen if: the tool or its version changes.

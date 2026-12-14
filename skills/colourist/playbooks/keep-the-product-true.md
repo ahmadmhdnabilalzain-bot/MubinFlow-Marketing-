@@ -143,3 +143,27 @@ date read before acting.
 ## Effort
 
 10 minutes per product shot.
+
+## Choosing
+
+- A product with a reference swatch (a bottle, a cap, a garment): grade
+  to the swatch within the allowed shift; the look is stepped around
+  it. Not the look first: the product wins.
+- A generated product that differs from the real one: refuse the shot
+  to the generation specialist. Not a grade: no move makes a shape
+  right.
+- A before-and-after pair: identical grade, identical light, written
+  in the pass. Not two looks: that is a claim.
+- A request that implies an outcome (brighter skin, whiter teeth): the
+  claim rule, one-line decline. Not a quiet move and not a debate.
+- A metal or gold product: use the gold and metal section; test at two
+  brightnesses. Not a global saturation raise.
+- Print or LED hand-off: send readings and a proof, not a promise of
+  match. Not a claim that the print will look the same.
+
+Traps: a look that shifts the product's hue while the face is right;
+a swatch photographed under a different light than the shot; a
+"clearer skin" frame that was never labelled.
+
+Reopen if: the product's finish or packaging changes, or the swatch is
+re-measured.

@@ -49,3 +49,27 @@ line; the free one never is.
 - Wrong answer: "a free-revision line on the sheet". The free
   revision is on the agency, covered by the x 5; a line, a factor or
   a quotation row for it is a mistake.
+
+## Reading a measured rate
+- Rule: the plan is 90% (1 / 0.9 = 1.111) until the account has a
+  measured rate on a subject. Start: count first-time passes over
+  generations for the last 60 requests of that subject, failed and
+  moderated ones excluded because they are not charged [S11].
+- Depart: a measured rate under 85% on 20 or more generations is
+  shown as a named change and the Managing Director is told. Over 95%
+  does not lower a quote: the plan stays 90% so the margin is not
+  spent in advance `[judgment]`.
+- Trap: dividing by a pass rate twice (once in coverage seconds, once
+  on the line). Coverage counts seconds first; 0.9 is applied once.
+- The same range feeds margin at risk: the P80 cost less the plan
+  ([simulation](../library/m5/cost-simulation.md)). It is a reporting
+  figure; no allowance is added to the sheet for it.
+
+## Choosing
+- 1 / 0.9 on the line: every generation line, always.
+- A measured rate shown beside it: a hard subject with 20 or more
+  generations of history.
+- A contingency line: not on the sheet (LEDGER 4ch); only a shoot
+  budget kept apart carries one.
+- Near alternative, a retry cap of two with 1.5 x: more cautious,
+  but it overprices easy subjects; not chosen.

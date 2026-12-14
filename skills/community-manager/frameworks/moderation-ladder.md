@@ -90,3 +90,28 @@ do not hide; reply once, hand up to the client contact and Dr Reem.
 - Over-blocking: the client's own staff or a supplier hidden by a
   keyword list.
 - Slow review of the Held tab: a real question sits unanswered for days.
+
+## Rule audit
+
+- Weekly, read 30 comments the filters held or hid, and count the ones
+  that were honest. More than 3 honest in 30 (about 10%) means the
+  rule is too wide [judgment]; narrow it before the next week. This is
+  a working threshold, not a platform figure.
+- YouTube's Held tab keeps comments up to 60 days and the approved
+  list skips every filter, so the audit also checks the approved list
+  for accounts that should leave it. [S12006]
+
+## Choosing
+
+- Spam, a competitor advert, personal data of others: hide, log the
+  rule. Not delete: hidden is reversible and keeps the record.
+- An illegal item, a threat, a scam link: keep the evidence, then
+  delete or hide per the rule and report. Not a reply.
+- A rude but honest criticism: reply once. Not hide: it becomes a
+  censorship story.
+- Three hides from one account in 30 days: block, log all three rows.
+  Not a block on the first hide.
+- A customer with a live complaint: ask the Account Manager before
+  any block. Not a block alone.
+- A comment the client wants gone: take the written path above. Not
+  silent removal.

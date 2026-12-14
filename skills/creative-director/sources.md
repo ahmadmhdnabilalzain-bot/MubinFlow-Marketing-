@@ -1136,3 +1136,23 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: voice stays the same, tone changes with the reader's state of mind
+## S13405
+- title: Design Critiques: Encourage a Positive Culture to Improve Products
+- publisher: Nielsen Norman Group (Sarah Gibbons)
+- url: https://www.nngroup.com/articles/design-critiques/
+- published: 2016-10-23
+- retrieved: 2026-12-14
+- tier: P
+- supports: a critique needs a scope, agreed objectives and conversation, not
+  command; round robin or quotas; rotate the facilitator; reframe
+  opinion as goal; pitfalls
+## S13406
+- title: DACI: A Decision-Making Framework
+- publisher: Atlassian Team Playbook
+- url: https://www.atlassian.com/team-playbook/plays/daci
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one approver decides; driver gathers and sets the date; contributors
+  advise without a vote; informed are told after; the McKinsey 25 per
+  cent figure is the vendor's claim

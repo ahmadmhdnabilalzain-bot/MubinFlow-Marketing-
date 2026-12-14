@@ -145,3 +145,16 @@ source; the print spec in the hand-off note.
 
 First master with both faces: half a day to a day; each extra
 person: minutes after the sheet.
+
+## Choosing
+
+- One script per face, facts on both: a firm whose clients read one
+  language each. Misfit: a card with many facts, which fits both
+  scripts on one face with a QR.
+- Quiet standard card on a good board: a professional practice.
+  Misfit: a brand whose card is a sample or a pass, which takes a
+  die-cut or finish chosen from the studied cards.
+- Foil or emboss: Latin or large Arabic marks only. Misfit: Arabic
+  under 8 pt, which loses joins and dots.
+- QR on the card: a person with a contact page. Misfit: a card with no
+  space for 20 mm and a quiet zone.

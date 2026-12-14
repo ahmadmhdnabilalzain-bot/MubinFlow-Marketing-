@@ -37,6 +37,18 @@
   (corporate tax, VAT registration).
 - Left out: Meta, TikTok and display (no role targeting at this budget).
 
+## Options rejected
+- Meta: why not: no role or company-size targeting at AED 11,000 a
+  month, so most spend would reach people outside the buyer group
+  [judgment]; reverse when a customer list of 1,000 matched contacts
+  exists for lookalikes; review 2027-03-31.
+- TikTok: why not: the buyers are finance leads found by role, which
+  the channel cannot target [judgment]; reverse when the client wants
+  a brand-reach goal with its own budget; review 2027-03-31.
+- Display: why not: no role targeting and weak lead quality at this
+  budget [judgment]; reverse when remarketing lists pass the platform
+  minimum; review 2027-03-31.
+
 ## Structure
 - `thw_uae_lgn_li_ct-filing_202701`: leads; maximum delivery, cost cap
   after 30 leads [S61]; English; UAE; AED 230 a day; 6 qualified

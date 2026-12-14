@@ -102,3 +102,17 @@ how fresh the beans are. Test: 3 episodes, the median to beat 1.5
 times Rimal's own reel median. Collaboration: one Dubai creator with a
 permit on file brews a batch and remakes the frame; the account manager
 asks. `by Thu 2026-12-17 15:00 Gulf` for the strategist's answer.
+
+## Traps
+
+- Setting a trend for a client with no steady output to carry it.
+- A format that needs a person the client has not agreed.
+- Counting the client's own posts as adoption.
+
+## Choosing
+
+- Owned format: fits a client with a steady voice and a weekly slot.
+- Creator collaboration: fits personality-led brands with a permit
+  in hand; not a rushed launch.
+- Standing lane: fits a stable format with limits and an end date.
+- Nothing proposed: right when the audience has no appetite; say so.

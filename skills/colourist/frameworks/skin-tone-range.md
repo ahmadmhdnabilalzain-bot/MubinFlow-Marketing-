@@ -83,3 +83,40 @@ him grey. Done when each person is judged against their own band.
 - A preset applied to every person.
 - A skin protection qualifier whose edge flickers (generated faces
   move); use a wide feather or key on hue and chroma, not luma alone.
+
+## Tools that help with skin (Resolve 20, read 2026-12-14)
+
+- The vectorscope's Show Skin Tone Indicator draws a line at the
+  traditional inphase angle, a guidepost for the average skin hue
+  [S13000]. It is a guide, never a target: the three measures above
+  decide.
+- Face Refinement (Studio only) tracks a face and smooths skin; it is
+  a beauty tool and therefore a change of the person beyond
+  correction. Do not use it to deliver an outcome; see keep-the-
+  product-true.md [S13000].
+- A Person-mode Magic Mask or a tracked window isolates a face better
+  than a skin key on a hue shared with wood or sand walls
+  (secondary-grading.md).
+
+## Choosing
+
+- One person, one light: a primary correction on the face, then judge
+  the three measures. Not a skin qualifier: it adds edges for nothing.
+- Several people of different shades in one frame: a window for each
+  face, each against its own band. Not one global move: it fixes one
+  person and breaks the next.
+- A generated face with waxy texture: send it to the maker
+  (generated-footage-faults.md). Not a smoothing move: more wax.
+- A look with strong warmth: use the look's skin protection or draw
+  the warmth from the background. Not a lower look strength for the
+  whole frame.
+- A client who wants "lighter" or "brighter" skin: decline in one
+  line and offer the neutral look (keep-the-product-true.md). Not a
+  quiet shift.
+
+Traps: using a Fitzpatrick type as a grading target; judging an MST
+shade by eye on a bright screen; a key edge that flickers on a moving
+generated face.
+
+Reopen if: the cast of a film changes, or a platform's stored copy
+drifts the face more than 3 points of level or 5 degrees of angle.

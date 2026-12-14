@@ -1,6 +1,6 @@
 # One pause switch, and paid starts after the launch
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Use when you write a build, a pre-launch check or a crisis rule.
 
@@ -40,3 +40,24 @@ is shown as a draw, and the held figure is reduced. A line labelled
 
 The pause list covers every platform in the plan, and the first date of
 each conversion line is on or after its launch date.
+
+## Traps
+
+1. A pause list written once and never re-tested after a new line is
+   added; the pause then misses the newest, usually most expensive, line.
+2. Pausing a campaign but not its scheduled boosts or creator posts.
+3. A safe stop with no owner at night; name who acts at 23:10, not
+   "the team".
+4. A start date that follows the creative approval, not the product.
+5. Reserve counted twice, once in a phase and once as a line.
+
+## Choosing
+
+- One pause call per client: fits every build with two or more
+  platforms. A per-platform pause only: fits a single-platform build
+  and nothing else.
+- Brand search kept live in a crisis: fits a business whose phone is
+  open and ready; does not fit a venue closed or a product recalled.
+- Reach and brand search first, conversion lines later: fits a launch
+  with tracking or product not yet ready; does not fit an
+  always-on shop with tested tracking.

@@ -82,3 +82,62 @@ Fix the file, never the grade, until all four checks agree.
 - Delivering untagged because the platform "will cope".
 - A per-platform regrade that leaves the same shot with two looks in
   the archive.
+
+## YouTube's upload settings, read 2026-12-14 [S13001]
+
+From YouTube's own page, "recommended upload encoding settings":
+
+- MP4, no edit lists (the page warns the video may not process
+  correctly), moov atom at the front (fast start).
+- H.264, progressive, High Profile, 2 consecutive B-frames, closed GOP
+  of half the frame rate, CABAC, 4:2:0, variable bitrate with no limit
+  required.
+- Frame rate: upload at the rate it was recorded; deinterlace first.
+- SDR bitrates at standard frame rate (24, 25, 30): 1080p 8 Mbps,
+  1440p 16, 2160p 35 to 45, 720p 5. High frame rate (48, 50, 60):
+  1080p 12, 1440p 24, 2160p 53 to 68.
+- HDR bitrates at standard frame rate: 1080p 10, 1440p 20, 2160p 44 to
+  56; 480p and 360p HDR are not supported.
+- Colour: BT.709 for SDR. A missing transfer is read as BT.709; a
+  missing matrix or primaries are read as BT.709; a mix of BT.601 and
+  BT.709 is made consistent by the matrix overriding the primaries.
+  Unsupported spaces are converted to BT.709 by mapping pixel values.
+  BT.2020 without a supported HDR transfer is converted to BT.709 at
+  8-bit; full range is converted to limited. The page does not
+  recommend an RGB matrix: it is set to unspecified, then inferred from
+  the primaries, and an sRGB transfer becomes BT.709.
+
+What it means for the grade:
+
+- Untagged files do not fail on YouTube; they are guessed as BT.709.
+  That hides a wrong tag until a player that guesses differently
+  shows it. Tag anyway.
+- A wide-gamut grade with no HDR transfer is squeezed to 8-bit
+  BT.709 by the platform, not by you: you lose the choice of how.
+  Do the gamut map yourself (hdr-and-wide-gamut.md) and upload BT.709.
+- Starting point: aim at the recommended bitrate for the size, then
+  test at that bitrate, because the platform re-encodes it anyway.
+
+## Choosing
+
+- Delivery is a YouTube long film or a hero film: upload at the
+  published settings, BT.709 tagged, limited range. Not a full-range
+  file "for quality": the platform converts it and you did not choose
+  how.
+- Delivery is a phone short (Reels, TikTok, Shorts): the same BT.709
+  master; test on the real path, because only YouTube's tag handling
+  is confirmed here [S13001] and the others are not read.
+- A wide-gamut or HDR master: a separate HDR upload, with metadata
+  and the settings page for HDR (deliver-hdr-or-not.md). Not one file
+  for both: an HDR master tagged for SDR delivery looks flat.
+- A look made of fine grain or a very low-contrast grade: raise it
+  until it shows at the recommended bitrate. Not the master's look:
+  it is what the platform leaves.
+
+Traps: grading on the 4K master and judging the 720p stored version;
+trusting a platform to keep a tag the page does not mention; reading
+the recommended bitrate as the one the platform keeps (it is the one
+it asks for).
+
+Reopen if: YouTube's page changes (read the date on this file against
+the page), or a platform other than YouTube is confirmed to differ.

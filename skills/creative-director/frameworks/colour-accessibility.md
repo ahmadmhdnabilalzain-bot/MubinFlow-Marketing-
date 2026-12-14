@@ -1,6 +1,6 @@
 # Colour systems and accessible contrast
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## When to use it
 
@@ -39,6 +39,37 @@ is theatre.
   lightest and darkest part of the photo under the text.
 - WCAG 3 has not settled its contrast method [S39]. Use the WCAG 2.2
   ratios as the checkable standard and make no compliance claim.
+
+## Reading the standard, 14 Dec 2026
+
+Re-read of the contrast page [S1] and the non-text page [S2]:
+
+- Text in a logo or logotype has no contrast requirement; text that
+  fails because of a corporate identity is not exempt otherwise [S1].
+- A logo that works as a link or button is a control: the page
+  encourages a variant with enough contrast, or a second control that
+  does the same job [S1]. So the guidelines carry a reversed or
+  darker logo for headers that link home.
+- Incidental text in a photograph, inactive controls and pure
+  decoration are out of scope [S1]. Do not use that to excuse a
+  caption laid on a photograph: it is real text.
+- Ratios are exact, never rounded up [S1]; the script cuts to two
+  places and grades on the exact value (run 14 Dec 2026: teal on
+  sand gave 5.65:1), so a shown 4.49 is a fail.
+
+## Choosing
+
+- Fix by the palette's own reversal: fits a fixed palette and a
+  deadline. Does not fit a failing core pair; why not: the reversal
+  has no passing colour to use.
+- Raise size or weight: fits a headline that must stay on-brand. Why
+  not on body text: large-text rules start at about 24 px regular or
+  18.5 px bold [S1].
+- Open a palette change: fits a brand whose core pair fails at every
+  size. Near alternative, a darker tint of the same hue: try it
+  first; it keeps recognition.
+- AAA 7:1: fits small body text for a wide audience. Why not on all
+  text: it narrows the palette to near black and white.
 
 ## Fix inside the palette first
 

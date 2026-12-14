@@ -1332,3 +1332,132 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: purchase, items, value and currency parameters (listed, not read
   this session `[unverified]`)
+
+## S12400
+- title: Optimize query computation (BigQuery)
+- publisher: Google Cloud
+- url: https://cloud.google.com/bigquery/docs/best-practices-performance-compute
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scan, join, CTE, ORDER BY, INT64 join, DML, materialised view
+  practices; read in full
+
+## S12401
+- title: Introduction to clustered tables (BigQuery)
+- publisher: Google Cloud
+- url: https://cloud.google.com/bigquery/docs/clustered-tables
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: clustering rules: 64 MB benefit threshold, column order, cost
+  estimate limits
+
+## S12402
+- title: Sequential testing (GrowthBook)
+- publisher: GrowthBook
+- url: https://docs.growthbook.io/statistics/sequential
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: peeking, confidence sequences, tuning parameter default 5,000,
+  frequentist only
+
+## S12403
+- title: CUPED and post-stratification (GrowthBook)
+- publisher: GrowthBook
+- url: https://docs.growthbook.io/statistics/cuped
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 14-day default lookback, variance reduction, exceptions, metric
+  overrides
+
+## S12404
+- title: Troubleshooting experiments (GrowthBook)
+- publisher: GrowthBook
+- url: https://docs.growthbook.io/kb/experiments/troubleshooting-experiments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sample ratio mismatch causes: exposure timing, activation filters,
+  identifier mismatch
+
+## S12405
+- title: Audiences in GA4 (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/9267568
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: audience limits 100 standard, 24 to 48 hours to populate, 30-day
+  prepopulation in Ads
+
+## S12406
+- title: Chart types guide
+- publisher: Datawrapper
+- url: https://www.datawrapper.de/blog/chart-types-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: chart choice by question, share charts, small-screen fit,
+  complexity ladder for readers
+
+## S12420
+- title: Data retention (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2 or 14 months for user-level and key events; 2 months for age,
+  gender, interests
+
+## S12421
+- title: Sessions (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/9191807
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 30-minute timeout default, adjustable; session id is a timestamp;
+  engaged-session timer
+
+## S12422
+- title: DebugView (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/7201382
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: debug_mode parameter, real-time event view for one device or all
+
+## S12423
+- title: Referral exclusions (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/10327750
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ignore_referrer, returning users still attributed, self-referral
+  handling
+
+## S12424
+- title: Filter out internal traffic (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/10104470
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: traffic_type rule, 10 data filters, filter effect is permanent,
+  web only
+
+## S12425
+- title: Cross-domain measurement (Google Analytics Help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/10071811
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: _gl linker parameter, same tag id across domains, subdomain self-
+  referrals

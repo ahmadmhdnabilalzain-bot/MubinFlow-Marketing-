@@ -31,6 +31,14 @@
 - Delivery checks: peak 92 per cent, floor 3 per cent, clipped share
   0.3 per cent; probe shows BT.709 on all three tags; phone views at
   half and full brightness: face and crema legible in both.
+- Rejected alternatives:
+  - Chosen: curves lift of the mid, ends held. Rejected: eq brightness
+    +0.1. Why: it lifts the floor and pushes white past legal.
+    Evidence: black 16 to 41, white 235 to 255 on the test frame; the
+    curve kept 16 and 235. Reopen if: delivery is full range.
+  - Chosen: warm push +250 K. Rejected: +350 K (v1). Why: crema hue
+    left its reference. Evidence: crema 3 degrees off at v2, inside 8
+    (see Per shot). Reopen if: the brand guide changes the crema.
 
 ## Per shot
 

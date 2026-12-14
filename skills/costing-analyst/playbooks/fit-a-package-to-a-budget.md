@@ -51,3 +51,15 @@ division; a discount or a global pass-rate change used to fit.
 
 ## Effort
 Twenty minutes for a brief, ten for a revised budget.
+
+## Choosing
+- Fits: a stated ceiling, gross or net. Does not fit: an open brief
+  (estimate first); a client who asks for a discount on a fixed
+  package (the answer is a smaller package, same multiplier).
+- Order of changes: shot count, then seconds, then languages, then
+  months. The cheapest to remove without breaking the brief goes
+  first; never the multiplier, tier or pass rate.
+- Near alternative, a price cut with the package unchanged: refused
+  (4ch); the sheet would no longer reproduce its own total.
+- Two options, not five: one that keeps the film, one that keeps the
+  count; the Managing Director picks.

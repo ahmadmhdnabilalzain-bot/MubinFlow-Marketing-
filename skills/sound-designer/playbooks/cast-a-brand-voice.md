@@ -74,6 +74,25 @@ real person is cloned, its licence is on file with a 730-day notice
 period and B is the spare. Please confirm A by Thursday; the mix waits
 on it." [judgment]
 
+## Choosing
+
+- A person recorded: when the voice is the founder's, a testimonial,
+  or the client needs a real face and voice to match. Best for trust;
+  costs a session and cannot be remade by text.
+- A library voice: the default for a campaign voice that must be
+  remade many times and has no one owner. Check the notice period
+  before building a series on it.
+- A designed voice: when no library voice fits the six words. Slower
+  to judge, and its drift between requests is a risk; lock seed and
+  settings.
+- A clone: only with written consent for language, use and term. Not
+  for a famous voice, not for a staff voice without that paper.
+- Gulf register for a neighbour line; standard for a formal or
+  corporate film. When no Gulf voice passes the test, use the white
+  dialect and tell the Director; do not fake one.
+- Three voices tested on one line each is not enough: same two real
+  lines for all, or the comparison is the sample's quality.
+
 ## Decision points
 
 - Two voices fit: pick the more stable; stability beats flair over a

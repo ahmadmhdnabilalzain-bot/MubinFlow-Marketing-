@@ -61,3 +61,13 @@ piece resized.
   stills and a longer Generation Specialist run per post.
 - A client who wants a licensed track: the licence is an apart line,
   not a service line ([apart](pass-through-lines.md)).
+
+## Choosing
+- Picture route: one still, one claim. Carousel: five stills, one per
+  slide. Short film: shots at five seconds by class. Long film: the
+  same plus a Colourist run. A story is costed as what it is.
+- Does not fit: a shoot or real-world service (use the
+  [field-work card](field-work-card.md)); a website or logo (use the
+  [route lines](service-route-lines.md)).
+- Near alternative, a per-type flat card: faster; not chosen because
+  languages and seconds change the calls.

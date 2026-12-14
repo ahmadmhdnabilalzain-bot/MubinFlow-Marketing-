@@ -1,7 +1,8 @@
 # Rate card
 
-Rates read: 2026-12-10, from each provider's own published page or
-price response. Re-read a line when it is older than 30 days
+Rates read: 2026-12-14 (earlier readings kept as dated lines; the newest
+reading governs), from each provider's own published page or price
+response. Re-read a line when it is older than 30 days
 ([refresh](../playbooks/refresh-rate-card.md)). USD unless stated; the
 dirham rate is in [currency](currency-and-rounding.md). Columns per
 line: provider, model, unit, unit price, currency, date, source, page
@@ -13,18 +14,33 @@ size, never 4K without a written brief (4dc).
 
 ## Claude (Anthropic API)
 - Claude Fable 5.2, per million tokens: input USD 8, output USD 40,
-  2026-12-10 [S1]. The model `org/runtime.json` gives every agent.
-- Listed for reference, not used: Opus 5.5 4 / 20; Sonnet 5.5 2 / 10
-  [S1]. Cache read (Fable) 0.20 and batch 50% off [S1] are not taken.
+  2026-12-14 [S1]; same on 2026-12-10. The model `org/runtime.json`
+  gives every agent. Unchanged in four days.
+- 2026-12-14, reference, not used [S1]: Opus 5.5 4 / 20; Sonnet 5.5
+  2 / 10; Haiku 5.5 0.10 / 0.50 up to 100,000 prompt tokens, 0.50 /
+  2.50 above. Fable cache writes 10 (5 minutes) and 16 (1 hour), cache
+  hit 0.20 (0.025 x); batch 50% off; fast mode at a premium price. None
+  of these is taken: the sheet prices plain input and output.
+- 2026-12-10, earlier: Opus 5.5 4 / 20; Sonnet 5.5 2 / 10; cache read
+  0.20 and batch 50% off, not taken. Fable 5.1 (10 / 50) is listed as
+  an older model; never used.
 
 ## Higgsfield film: Seedance 2.5 (API)
+- 2026-12-14 [S2]: the catalogue lists Seedance 2.5 at USD 0.1177 a
+  second, "from" (the 480p rate). The estimate endpoint [S12] refused
+  the request ("Invalid credentials"), so the 720p and 1080p tiers
+  could not be re-read today: the 2026-12-10 reading below stands and
+  the line is marked `[unverified]` for today. Re-read with the
+  account's key at the next refresh.
 - Published self-serve rates per video second: 480p USD 0.1177; 720p
   0.2647; 1080p 0.6518, 2026-12-10 [S2][S12]. Total = rate x output
   seconds [S12]. The catalogue's "from 0.1177" is the 480p rate [S2].
 - Sheets use 1080p, USD 0.6518 a second: the vertical delivery size
   is 1080 x 1920 (4dc). 4K is never priced without the client's brief.
-- Other models, per second [S2]: Seedance 2.0 0.0804 (from); Kling
-  4.0 0.1257 (from); Genjutsu 0.154; reference only.
+- Other models, per second, 2026-12-14 [S2], reference only: Seedance
+  2.0 0.0804 (from); Kling 4.0 0.1257 (from); Kling 4.0 Flash 0.094;
+  Genjutsu 0.154; Cinema Studio 4.0 0.2057; Wan 3.0 0.0375. The
+  2026-12-10 figures for the first four are unchanged.
 - Failed and moderated requests are not charged [S11].
 - Seconds billed are seconds generated: a film's takes and the first-
   pass allowance are counted before this rate is applied
@@ -42,25 +58,46 @@ size, never 4K without a written brief (4dc).
 - Not in the API catalogue [S2]. Quoted in credits: 2 credits for a 2K
   picture at high quality, 0.75 at the default, 2026-12-10 (the
   host's cost estimate for the request, [S3]). Sheets use 2 credits.
-- Credit price: Plus plan USD 49 a month for 1,000 credits = USD
-  0.049 a credit; Ultra USD 129 for 3,000 = USD 0.043; plan page read
-  2026-12-11. A 2-credit still = USD 0.098 on Plus. The earlier
-  reading (USD 59 for 1,200, USD 0.0492; annual USD 0.0375, 2026-12-10)
-  is superseded. Use the door the agency pays.
+- Credit price, plan page read 2026-12-14 [S3], monthly billing at the
+  list price (the first-month price is never used): Plus USD 59 a month
+  for 1,200 credits = USD 0.0492 a credit; Ultra USD 129 for 3,000 =
+  USD 0.0430; Ultra 6,000 for USD 250 = 0.0417; Ultra 9,000 for USD 375
+  = 0.0417. Annual billing: Plus USD 360 a year = 0.025 a credit. A
+  2-credit still = USD 0.098 on Plus monthly. Use the door the agency
+  pays.
+- 2026-12-11, earlier: Plus USD 49 for 1,000 credits = 0.049; Ultra
+  USD 129 for 3,000 = 0.043. 2026-12-10, earlier: USD 59 for 1,200 =
+  0.0492; annual 0.0375. Today's page matches the 2026-12-10 monthly
+  figure, so the 2026-12-11 Plus line was a transient reading.
+- The 2 credits for a 2K high-quality GPT Image 2.6 picture was read
+  2026-12-10 from the host's request estimate [S3] and not re-read
+  today (the estimate needs the account); it stands, `[unverified]`
+  for today.
 
 ## Gemini (Google AI Studio, paid tier)
 - Gemini 4 Carbon, per million tokens, used for film reads: input USD
-  4.00, output (thinking included) 20.00, 2026-12-10 [S5].
+  4.00, output (thinking included) 20.00, 2026-12-14 [S5][S12600], read at
+  the vendor's developer pricing page; same on 2026-12-10. Context caching
+  0.20; Google Search grounding 14 per 1,000 queries after 5,000 free a
+  month, not used. Gemini 4 Argon is deprecated: from 2026-12-15 its
+  requests route to Carbon, so no sheet names Argon.
 - Film input is 100 tokens a second at the default resolution [S5].
 - Reference only: Hydrogen 1.50 / 7.50, Omni 1.2 Flash per second
   720p about 0.07, Nano Banana 2.1 1K 0.0336 [S5].
 
 ## ElevenLabs (API)
-- Eleven v4 speech, per 1,000 characters, USD 0.08, 2026-12-10 [S4].
-  The page equates it to about USD 0.08 a minute, so 1,000 characters
-  is a minute of speech [S4].
-- Music per minute USD 0.15; sound effects per minute 0.12 [S4].
-  Music is priced by the minute generated, prorated by the second.
+- Eleven v4 speech, per 1,000 characters, USD 0.08, 2026-12-14 [S4];
+  same on 2026-12-10. v3 and Multilingual v2 are also 0.08; the Turbo
+  and Flash models are 0.04. The page equates v4 to about USD 0.08 a
+  minute, so 1,000 characters is a minute of speech [S4]. Largest
+  request 10,000 characters on v4.
+- Music per minute USD 0.15; sound effects per minute 0.12, 2026-12-14
+  [S4]; same on 2026-12-10. Music is priced by the minute generated,
+  prorated by the second. Reference, 2026-12-14: Dubbing v2 USD 2.20 a
+  minute; Voice Changer 0.12 a minute; transcription (Scribe v3 batch)
+  0.20 an hour. Not in the default mix.
+- The page shows a first-month USD 1 offer on plans: introductory, never
+  used.
 
 ## Rivals' films read once
 - A read is Gemini 4 Carbon on the film at 100 tokens a second plus
@@ -68,11 +105,15 @@ size, never 4K without a written brief (4dc).
   one ScrapeCreators credit, USD 0.0019, 2026-12-11 [S5][S8].
 
 ## ScrapeCreators (called directly)
-- 25,000 credits for USD 47 = USD 0.00188 a credit, 2026-12-10 [S8].
+- 25,000 credits for USD 47 = USD 0.00188 a credit, 2026-12-14 [S8];
+  same on 2026-12-10. Business pack 500,000 credits for USD 497 =
+  0.00099 a credit, a volume door the agency does not use. One credit
+  is one request for most endpoints; cached hits cost 0. Credits do
+  not expire.
 
 ## RunPod GPU time (Blender and other renders)
-- Per hour, billed per second, 2026-12-10 [S6]: L40S 48 GB USD 1.09;
-  RTX 4090 0.89; A40 0.59; RTX 5090 1.39.
+- Per hour, billed per second, 2026-12-14 [S6]: L40S 48 GB USD 1.09;
+  RTX 4090 0.89; A40 0.59; RTX 5090 1.39. All four match 2026-12-10.
 - Render cost = frames x seconds a frame / 3,600 x price an hour;
   seconds a frame come from [Blender](../../blender/SKILL.md).
 - Billing is by the second from machine start to stop, boot and
@@ -82,20 +123,32 @@ size, never 4K without a written brief (4dc).
 ## Cloudflare relays and hosting
 - Workers Paid plan USD 5 a month for the account; 10 million
   requests and 30 million CPU milliseconds included; then USD 0.30
-  per million requests and 0.02 per million CPU ms, 2026-12-10 [S9].
+  per million requests and 0.02 per million CPU ms, 2026-12-14 [S9];
+  same on 2026-12-10. Free plan 100,000 requests a day and 10 ms CPU
+  an invocation: not used for client work.
 - Shared by active clients: [shared costs](shared-and-fixed-costs.md).
 
 ## Google APIs
 - Per product and request in the Maps Platform list, with a free
   monthly allowance, 2026-12-10 [S10]. No Google product is in the
   default package mix.
+- 2026-12-14 [S10], read in a browser render (`tools/render-text.mjs`);
+  USD per 1,000 calls in the first volume band, free monthly calls
+  first: Dynamic Maps 10,000 free, 7.00; Static Maps 10,000 free, 2.00;
+  Place Details Essentials 10,000 free, 5.00; Place Details Pro 5,000
+  free, 17.00; Nearby Search Pro 5,000 free, 32.00. Lower bands fall
+  with volume. Still not in the default mix, so no sheet line uses it.
 
 ## Scheduling API (posting a client's content)
-- Per connected social account a month, read 2026-12-13 [S23]: the
+- Per connected social account a month, read 2026-12-14 [S23] (bands
+  as 2026-12-13: $6, $3 or $1 by band; 2 accounts included); the 12-13
+  reading: the
   first 2 accounts free; accounts 3 to 10 USD 6; accounts 11 to 100
   USD 3; 101 and over USD 1. The bands stack by the agency's count of
   accounts, so the band is the agency's, not the client's.
-- Per post: none published, USD 0 [S23].
+- Per post: none published, USD 0 [S23]. Other meters on the page
+  (inbox messages, ads at 0.01 per active ad, automations at 2 per
+  1,000 runs) are unused.
 - Sheets use the band the agency's account count is in on the sheet
   date, and never credit a free account to one client. While the
   agency holds fewer than 11 accounts that is USD 6; show the 11 to
@@ -103,9 +156,59 @@ size, never 4K without a written brief (4dc).
 
 ## Lines with no rate read
 A service added later: read its page, write the line with its unit
-price and date. A page that cannot be read leaves the price empty, tagged
-`[unverified]` with the reason and the date tried; the old figure
-stays in a history note only. A sheet using the row is incomplete: not
-priced, not issued, listed to the Operations Manager (Managing
-Director when the row is above 10% of the total)
+price and date. A page that cannot be read keeps the row's last reading with its
+own date, tagged `[unverified]` with the reason and the date tried; a
+row never read has an empty price and a sheet using it is incomplete:
+not priced, not issued. Either way the row is listed to the Operations
+Manager (Managing Director when it is above 10% of the total)
 ([refresh](../playbooks/refresh-rate-card.md)).
+
+## Choosing
+- Dollar door against credit door (Higgsfield): price the door the
+  agency pays. A pictures-only month on a plan is credits; a film is
+  the API seconds. Not both on one line.
+- Monthly list price against annual: the plan the agency holds. Never
+  a first-month or free-trial price, nor an annual price the agency
+  has not bought.
+- Catalogue "from" rate against tier rate: the tier for the size
+  delivered; "from" is the cheapest tier, not the price.
+- Estimate endpoint against page: the endpoint is the account's own
+  figure and governs when readable [S11]; otherwise the page.
+- Reading kept against re-read: keep the last reading dated and
+  marked `[unverified]` when the page cannot be read, never an empty
+  guess. Over 30 days, treat as unreadable.
+## Higgsfield tiers: attempts, 2026-12-14
+The Seedance 2.5 tier rates and the 2-credit GPT Image figure were tried
+again through a browser render of the pricing page and the model docs
+(the page shows a sale banner and no per-second tiers; the docs show
+parameters, not prices). The estimate endpoint needs the account key.
+The 2026-12-10 readings stand, tagged `[unverified]`.
+
+## Readings of 2026-12-14
+Page text saved as plain text; SHA-256 of that text; read by the Costing
+Analyst role; expiry 2027-01-13. Higgsfield estimate endpoint: not read
+(refused, no credentials). Google's pages were read at the developer
+address ai.google.dev/gemini-api/docs/pricing, not the S5 address.
+- Claude [S1] platform.claude.com/docs/en/about-claude/pricing
+  b916691ced695884d018a6e6d1ccf45e1b079d6c7948307f3d035b081c389b5d
+- ElevenLabs [S4] elevenlabs.io/pricing/api
+  eef6af4d1405a88a09ba8a74bba27f1b266e8de95617c7315fdd12abe29f056b
+- Gemini [S5] ai.google.dev/gemini-api/docs/pricing
+  c7ac6d7f12067e879b21e667798134c8a71c815f29dc67bbd6c0252fa040ae25
+- RunPod [S6] runpod.io/pricing
+  a3f45927013db4898b3075b1e99da914f4e422e3c618fb486b055127e20cdd77
+- ScrapeCreators [S8] scrapecreators.com
+  64ede01ca27eb13700c358764b5f6c1f63a1b09974ae823bcf82f08d10896e31
+- Cloudflare [S9] developers.cloudflare.com/workers/platform/pricing
+  f589bb9947e536e8753d7ddbe934bc17c0ce148c7fc6a2c252e278f32367823b
+- Higgsfield plans [S3] higgsfield.ai/pricing.md
+  d3d58ac157775f64fa52f82b96cc85ce0c9b47710dec63dc5532f1a45f114f7b
+- Higgsfield catalogue [S2] dash.higgsfield.ai/api/v2/catalog-models
+  9596adf13e51b22b0244af189edb4b443dc27ac23db539aa21e8678af4e1bf50
+- Scheduling API [S23] docs.zernio.com/pricing
+  bf4b9c0ffaf4e8ae765ff18149be233fc6ed29087e59f0a51c94a36968205ba9
+- Read today by browser render: Google Maps price list [S10]
+  (sha256 0d38a0cd13cb1a2e6ce9053b6e7e28901a0dc562d3ac7466aca4526b78e95f15)
+- Not read today: the Central Bank dirham page [S7] (the request was
+  refused, HTTP 403); it keeps its last reading, see
+  [currency](currency-and-rounding.md).

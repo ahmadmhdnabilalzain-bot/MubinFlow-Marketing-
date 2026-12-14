@@ -45,6 +45,25 @@ and the `arabic-editor`'s verdict.
 - Gulf wanted, no Gulf voice found: do not fake with a standard
   voice; use the white dialect and tell the Director.
 
+## Choosing
+
+- Register: Gulf for a neighbour line, a shop, a clinic or a local
+  offer; standard for a formal, corporate or government-facing
+  film; white dialect when the audience is mixed Arab residents.
+  Standard fits every audience but sounds stiff in a Reel; Gulf
+  fits a neighbour and can jar a reader from elsewhere.
+- Diacritics: only on a word with two readings (a name, a verb
+  form). Full diacritics fit a teaching film, not an ad, and a
+  model may read them oddly.
+- Model: v4 for a short, alive line; multilingual v2 for a long flat
+  read or one dense with prices and dates. Decide on the hardest
+  line from the dated notes, not a paid side-by-side.
+- Bilingual line: split, make apart, join with 0.15 to 0.25 s. One
+  request per language fits; a mixed request risks the wrong
+  accent mid-line.
+- No Gulf voice passes: white dialect and tell the Director. A
+  standard voice with the Gulf label fails the attested-usage check.
+
 ## Failure modes
 
 - Reviewing the Arabic text only, not the spoken take.

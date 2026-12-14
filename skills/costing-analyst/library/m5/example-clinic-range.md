@@ -46,3 +46,8 @@ lower, as a package change.
 The agency guessed from three similar past jobs, then counted the
 films, and checked how wrong it could be. The price is five times
 the cost and nothing is added for luck.
+
+## Choosing
+Use to see a range and margin at risk worked on a ranged sheet; for a
+fully quoted sheet no range is needed. Trap: reading the P80 as a
+line to add; the price stays sheet x 5.

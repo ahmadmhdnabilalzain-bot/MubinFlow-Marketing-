@@ -3179,3 +3179,66 @@
 - tier: P
 - supports: connectors and data sources are documented;
   the page names the product Data Studio
+
+## S13300
+- title: About data-driven attribution
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6394265?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: every conversion action is eligible for data-driven
+  attribution; 200 conversions and 2,000 interactions in 30 days
+  recommended, not a minimum; it is the default for most actions
+
+## S13301
+- title: Best practices for managing attribution model changes
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9203352?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fractional credit, time lag, credit shifts; adjust Target CPA
+  by the percentage change in cost per conversion (current model)
+
+## S13302
+- title: About Performance Max campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10724817?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: exact match Search outranks Performance Max; search themes
+  rank with phrase and broad; brand exclusions and negative keywords;
+  Final URL expansion; channel prioritisation tiers
+
+## S13303
+- title: Frequency caps (Display & Video 360)
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/2696786?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: insertion order cap binds line items; lifetime caps ended,
+  30 days maximum; YouTube auction caps respected, guaranteed best effort
+
+## S13304
+- title: About attribution models and attribution settings
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/460276478298895
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard, incremental and custom models; standard windows
+  1-day or 7-day click, 1-day view, 1-day engage; results not comparable
+  across models
+
+## S13305
+- title: About creative fatigue recommendations in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1346816142327858
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Creative limited and Creative fatigue statuses; recommended
+  fixes; not available for sales objective before the ad set is active

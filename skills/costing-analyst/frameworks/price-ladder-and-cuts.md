@@ -51,3 +51,10 @@ else. Next step: corrected sheets by Friday.
 - Quoting a floor you invented; detect: a margin figure with no source.
 
 Guidance for the agency's pricing, not legal or tax advice.
+
+## Choosing
+- A ladder: when the client wants tiers; one sheet per tier. A cut
+  request: reduced variants with their own sheets. Neither moves the
+  multiplier.
+- Near alternative, a decoy tier: flagged as a shape problem, never
+  built. Report the shape to the Managing Director with the sheets.

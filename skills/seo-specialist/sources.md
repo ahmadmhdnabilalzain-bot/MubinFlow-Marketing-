@@ -1704,3 +1704,175 @@
 - tier: P
 - supports: resampling, rolling windows, periods and time zones in pandas, an
   open source Python library
+
+## S12200
+- title: Tell Google about localized versions of your page
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three methods (HTML, HTTP header, sitemap); self and return
+  links or tags are ignored; fully qualified URLs; ISO 639-1 plus
+  ISO 3166-1 alpha 2; region alone not allowed; x-default fallback;
+  es-419 unsupported; Link header for non-HTML files
+
+## S12201
+- title: Get started with Keyword Planner
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7337243
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: forecasts refreshed daily from 7 to 10 days of data with
+  seasonality; keywords at most 80 characters and 10 words; very low
+  volume or sensitive terms not discoverable; bid, budget and quality
+  change real results
+
+## S12202
+- title: Robots meta tag, data-nosnippet, and X-Robots-Tag
+  specifications
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nosnippet and max-snippet also limit AI Overviews and AI
+  Mode input; unavailable_after; indexifembedded
+
+## S12203
+- title: Optimizing your website for generative AI features on Google
+  Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: generative features rely on Search ranking; llms.txt and
+  chunking not needed; eligibility needs index plus snippet and the
+  Search Console setting; Search Console AI report steps
+
+## S12204
+- title: Optimize Largest Contentful Paint
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/optimize-lcp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four LCP subparts; guideline shares about 40 per cent TTFB,
+  under 10 per cent load delay, about 40 per cent load duration, under
+  10 per cent render delay; shares are relative, not absolute
+  times; optimising one subpart can shift time to another
+
+## S12205
+- title: Optimize Interaction to Next Paint
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/optimize-inp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: INP phases (input delay, processing, presentation delay);
+  yield to the main thread; avoid layout thrashing; large DOM raises
+  presentation delay; content-visibility
+
+## S12206
+- title: Qualify your outbound links to Google
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rel sponsored for paid links (preferred), ugc for user
+  content, nofollow for the rest; values may be combined
+
+## S12207
+- title: Site move with URL changes
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: permanent redirects do not lose PageRank; keep redirects at
+  least a year; Change of Address only for domain or subdomain moves,
+  for every verified variant; not for HTTPS, www or path moves; crawl
+  rate "Let Googlebot determine"; re-upload disavow; fluctuations for
+  a few weeks or more; moving in sections is fine; update canonicals
+  and remove staging noindex; keep chains short
+
+## S12208
+- title: Structured data markup that Google Search supports
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/search-gallery
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: supported feature types grouped by site kind: Article,
+  Breadcrumb, Carousel, Course list, Dataset, Discussion forum, Event,
+  Job posting, Local business, Movie, Organization, Product, Profile
+  page, Q&A and more
+
+## S12209
+- title: Influencing your title links in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/title-link
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: title link sources (title element, h1, og:title, prominent
+  text, anchors, WebSite data); no length limit; language and script
+  must match; boilerplate and half-empty titles; recrawl takes days to
+  weeks
+
+## S12210
+- title: Link best practices for Google
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/links-crawlable
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: only a elements with href are reliably crawled; JS-inserted
+  links fine if markup is right; empty alt or text gives no anchor;
+  image link uses alt as anchor; generic anchors poor
+
+## S12211
+- title: Build and submit a sitemap
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 50 MB or 50,000 URLs per sitemap; UTF-8; absolute URLs;
+  priority and changefreq ignored; lastmod used when consistently
+  verifiable; sitemap index files; robots.txt Sitemap line
+
+## S12212
+- title: Featured snippets and your website
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/featured-snippets
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nosnippet blocks featured and regular snippets and wins
+  over data-nosnippet; shorter max-snippet lowers featured chance,
+  no guaranteed minimum
+
+## S12213
+- title: IndexNow documentation
+- publisher: IndexNow.org
+- url: https://www.indexnow.org/documentation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key of 8 to 128 characters hosted as a UTF-8 file; up to
+  10,000 URLs per POST; 200 on success; keyLocation limits scope to
+  the key file's folder
+
+## S12214
+- title: HTTP status codes, network and DNS errors, and Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/http-network-errors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 401, 403, 404, 410 all mean not available; do not use 401
+  or 403 to limit crawling; new 404 pages not processed; soft 404

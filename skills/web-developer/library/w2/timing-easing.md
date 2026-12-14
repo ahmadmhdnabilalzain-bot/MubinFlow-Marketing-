@@ -128,6 +128,21 @@ Failure modes of taste: everything easing in at once (nothing is
 the focus), 1.2 s entrances on a pricing table, parallax on body text,
 and loops that never stop beside the call to action.
 
+## Choosing
+
+- **Ease-out, 150 to 300 ms**: the default for anything entering. Fits
+  buttons, menus, panels.
+- **Spring (as CSS `linear()` or in Motion)**: a sheet, drawer or
+  draggable item whose physical feel is the point. Wrong on buttons and
+  text: it wobbles meaning.
+- **Linear**: a scrubbed or scroll-linked move; easing a scrub fights
+  the visitor's hand.
+- **Long entrance (over 500 ms)**: a brand hero only; never pricing or
+  forms.
+- **Stagger**: a short list of equal items; skip it past about eight
+  items, where the last waits too long. [judgment]
+- Decide by what the visitor is doing: reading, choosing or watching.
+
 ## Fits and does not fit
 
 Fits: Setting any duration, ease or stagger; springs for sheets and drawers.

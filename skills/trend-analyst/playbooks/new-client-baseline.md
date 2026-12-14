@@ -45,3 +45,19 @@ languages); the first month's `content-calendar`.
 ## Effort
 
 Two hours, once.
+
+## Traps
+
+- Building terms from the brief's words, not the audience's.
+- Setting accounts to read without the five leaders.
+- Skipping the client's own dates.
+
+## Choosing
+
+- Client with history: use the last 90 days and the same weeks last
+  year as the baseline.
+- New brand, no history: baseline from the leaders; label every fit
+  test "adapted, no dossier".
+- Seasonal business: add the season's moon-offset series.
+- Multi-language audience: one term list per language, spelled the
+  way each audience types.

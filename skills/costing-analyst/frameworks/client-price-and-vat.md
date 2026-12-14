@@ -61,3 +61,11 @@ the client's adviser.
 
 Guidance for the agency's pricing, not legal or tax advice; check the primary
 source and note the date read before acting.
+
+## Choosing
+- Package price net, VAT once, gross for the package: always. One
+  all-in figure including ad spend or permits: refused, shown as
+  three labelled lines.
+- Client's gross budget: back out first ([reverse costing](
+  reverse-costing-and-vat.md)). Near alternative, quoting gross only:
+  hides the net the sheet is built on; not chosen.

@@ -66,3 +66,40 @@ fails and is re-made; a render is deterministic, and its failures
 - Applying 1 / 0.9 to GPU time.
 - Taking the average test frame, not the slowest.
 - Forgetting that the boot is billed, then finding a 20% miss.
+
+## Pod or serverless, read 2026-12-14 [S12601]
+- A pod is billed by the second for compute and storage, no fee for
+  data in or out; it needs one hour of credit to start; savings plans
+  are deprecated and are not used [S21].
+- Serverless bills a worker from start to full stop, rounded up to the
+  second: cold start (including a model loaded into GPU memory),
+  execution, and the idle timeout (default 5 seconds) [S20]. Flex
+  workers scale to zero; active workers run 24/7 [S20]. A model pulled
+  from the internet at start-up is billed; a cached model is not.
+- Storage, per GB a month [S20][S21]: container disk 0.10, erased when
+  the pod stops; volume disk 0.10 running and 0.20 stopped; network
+  volume 0.07 under 1 TB and 0.05 over. A stopped pod with a volume
+  still bills the 0.20: delete it, do not park it.
+- An account spend limit of USD 80 an hour applies by default [S20]; a
+  pod stops when the balance reaches zero and, with no network volume,
+  is terminated and its data lost [S21].
+
+## Rule, start, depart, trap
+- Rule: a render is machine time measured on the target card, priced
+  by the second, with the boot named.
+- Start: one pod, the smallest card whose memory holds the scene, the
+  slowest test frame, 20% allowance. Depart: serverless flex when
+  frames arrive in bursts across weeks and the boot is measured;
+  never active workers for a client sheet (24/7 is a shared cost).
+- Trap: pricing the idle hour after the last frame, or a stopped pod
+  with a volume, as nothing.
+
+## Choosing
+- Pod: one scene, one render, then stop. Fits a packshot or a
+  flythrough with a known frame time. Not for bursty traffic.
+- Serverless flex: repeat renders of one packaged scene on request.
+  Not for a scene that loads a large model each time (the cold start
+  is billed). Near alternative, active workers: only when latency
+  matters; not chosen because the idle cost is not the client's.
+- Card by memory first, then price (A40 0.59 against L40S 1.09 is no
+  saving when the scene needs 48 GB and the A40 runs out of time).

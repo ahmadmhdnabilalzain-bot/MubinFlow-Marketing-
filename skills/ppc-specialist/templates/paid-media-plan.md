@@ -39,7 +39,15 @@ gets every field on every item. The structure is the fenced block.
 ## Platform choice
 - For each platform: role (search, social, video, display); share of
   budget (%); amount (AED a month); the reason.
-- Platforms left out: each with the reason.
+- Platforms left out: each with the reason (the full record is in
+  Options rejected).
+
+## Options rejected
+- For each serious option left out (platform, campaign type, bidding
+  strategy, audience, test, tool): the option; why not (a number, rule
+  or finding that can be checked); source (file, source id or
+  [judgment]); reverse when (an observable event); review date
+  (YYYY-MM-DD). Every option the brief or client named is listed.
 
 ## Structure
 - For each campaign: name (measurement pack pattern); objective; bid

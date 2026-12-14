@@ -33,6 +33,65 @@ of executives who will post, with their consent in writing.
   inputs. [S26] It publishes no weights and no Page versus profile
   reach figure; treat claims about either as [judgment].
 
+## Settings reference (read 2026-12-14)
+
+- Page roles: super admin, content admin, analyst. Super and content
+  admins create and boost posts as the Page; analysts read. Give an
+  agency login the content admin role and keep the client as super
+  admin, so access outlives the contract. [S12016]
+- Posting limits: LinkedIn may cap how many posts a member or Page
+  makes in a period, depending on behaviour and authenticity signals,
+  member blocks, and the verification of the profile, Page and admins.
+  A Page that hits a cap should be verified and its admins should list
+  a current workplace. Excessive posting that looks like automation can
+  lower the visibility of those posts. [S12015]
+- Drafts and scheduling: a draft can be finished on another device; a
+  post can be scheduled from the composer. [S12015]
+- Comment controls: a Page can allow or restrict comments from all
+  members; a member can limit comments to connections or block people
+  and Pages. Plan for a Page post to be commented by anyone. [S12015]
+- Newsletters: made as a person or as a Page; an author can hold five
+  at once and waits two weeks after deleting or creating one; avoid
+  emoji in the title; the first issue invites connections and followers
+  to subscribe by notification. [S12017]
+- Prohibited tools: crawlers, bots, browser extensions and AI agents
+  that copy data or automate activity are not allowed, nor tools that
+  ask for your login or session tokens; official APIs and approved
+  partner paths are. Violations can degrade reach or restrict the
+  account. [S12018]
+
+## Advanced methods
+
+- Two-voice calendar. Per week: two Page posts (proof, news, a
+  document), two executive posts (view, lesson), and a daily 15 minutes
+  of comments by each executive. Rule: the Page never repeats an
+  executive's text. Depart: a single-expert firm, where the executive
+  carries the voice and the Page reshares. Trap: Page-only posting for
+  a B2B service firm; the plan above names it a failure mode.
+- Document post craft. One claim per slide, the answer on slide two,
+  a closing slide with one next step, 8 to 12 slides, text readable on
+  a phone at arm's length. Test two covers on the same document by
+  posting the second version a month later.
+- Newsletter as a reader list. Use one only when there is a monthly
+  topic with a named reader; a subscriber is a notification, not a
+  follower. Trap: a newsletter for a client who cannot publish
+  monthly: a dead issue count is public.
+- Access hygiene. Every agency account is an admin of the Page, never a
+  shared login to a person's profile. [S12016][S12018]
+
+## Choosing
+
+- B2B service firm with a visible principal: the executive profile
+  leads, the Page supports. Not Page-only: no human voice, flat reach.
+- A hiring push: the Page plus a few staff posts. Not an employee
+  group script: authenticity signals can limit posting. [S12015]
+- Teaching content with steps: a document post. Not a long text post:
+  the 3,000 characters hide the structure.
+- A monthly report or insight: a newsletter, if a reader is named. Not
+  a one-off article.
+- A tool that promises auto-comments or auto-connects: refuse. Native
+  scheduling or an approved partner instead. [S12018]
+
 ## The hook on LinkedIn
 
 LinkedIn's video tips say to show what you want seen in the first 10

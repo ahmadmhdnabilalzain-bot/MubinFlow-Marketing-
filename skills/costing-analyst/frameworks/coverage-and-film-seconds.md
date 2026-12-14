@@ -121,3 +121,13 @@ language or a platform.
 - Charging a still for every take.
 - Putting the rival reads inside a post, so they multiply with the
   mix.
+
+## Choosing
+- Classes by what is on screen, not by how hard the brief feels:
+  hero 3, people 4, plates 2 as the plan; a measured ratio replaces
+  one, named. Does not fit: a rendered shot (GPU line, no takes) or
+  an outpaint (a pass on a made film).
+- A film with no storyboard: use the assumed mix of classes, say so,
+  and show the all-plates and all-people bounds.
+- Near alternative, a flat three takes a shot: simple, but plates are
+  overpriced a third and people underpriced a quarter.

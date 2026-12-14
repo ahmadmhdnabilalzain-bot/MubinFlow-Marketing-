@@ -116,3 +116,21 @@ richer.
 - One look for every client.
 - A trend look (teal and orange) that moves skin and the product.
 - A look so subtle that the re-encode removes it.
+
+## Choosing
+
+- A new brand with no reference frames: the sector direction, with the
+  brand palette as numbers. Not the sector look alone.
+- A client with a look already in the market: continue it, version it.
+  Not a new look.
+- A food or drink product: the product-by-product table; the product
+  hue wins. Not a global warm push.
+- A sector with a claim risk (clinic, skincare, finance): a neutral
+  look, one grade for any pair. Not a glow.
+- A trend look asked for: say what it does to skin and product, offer a
+  milder version. Not a refusal without an alternative.
+
+Traps: a sector look carried over to a client with a different palette;
+a figure used as a law.
+
+Reopen if: the brand guide or the season changes.

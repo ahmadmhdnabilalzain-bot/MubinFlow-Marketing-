@@ -7,13 +7,14 @@ needs a rate that is not on the card; a spend bill disagrees.
 ## Steps
 1. Open the provider's own page (listed in [tools](../tools.md)).
    Read the figure. Done when you hold the number and its page date.
-2. If the page cannot be read, leave the price empty, tag the row
-   `[unverified]` with the reason and the date tried, and keep the old
-   figure only in a history note, never in the price field. A sheet
-   that uses the row is incomplete: it is not priced or issued; it
-   lists the row and goes to the Operations Manager, and to the
-   Managing Director when the row is above 10% of the total. Done when
-   the row and every sheet it touches say so.
+2. If the page cannot be read, the row keeps its last reading with its
+   own date, tagged `[unverified]` with the reason and the date tried
+   (lead's instruction, second depth wave; the newest readable
+   reading governs). A row never read at all has an empty price and
+   the sheet using it is incomplete: not priced or issued. Either way
+   the sheet lists the row and goes to the Operations Manager, and to
+   the Managing Director when the row is above 10% of the total. Done
+   when the row and every sheet it touches say so.
 3. Update the card line with today's date and the source id.
 4. Compare with the old figure. A move over 10% goes to the Operations
    Manager with the sheets it touches.
@@ -57,3 +58,12 @@ credit price used where the API dollar price applies.
 
 ## Effort
 Fifteen minutes a provider.
+
+## Choosing
+- Re-read a line when it is 30 days old, a vendor announces a change,
+  a sheet needs a new rate, or a bill disagrees. Not on a schedule
+  alone.
+- Page against estimate endpoint: the endpoint governs when the
+  account's key reads it. A page that cannot be read keeps its last
+  dated reading with the date tried and the reason.
+- Two doors for one service: the door the agency pays.

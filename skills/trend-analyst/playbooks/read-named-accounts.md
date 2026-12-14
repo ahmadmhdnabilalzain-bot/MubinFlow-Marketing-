@@ -51,3 +51,17 @@ working paper.
 ## Effort
 
 45 minutes for a client of five leaders.
+
+## Traps
+
+- Comparing accounts of different size on raw views.
+- Quoting a boosted post as the account's norm.
+- Reading the list once and never refreshing it.
+
+## Choosing
+
+- First baseline: five leaders and the client, 28 days.
+- Proof that leaders have not used a thing: read 60 posts a handle
+  and say "not seen in 60 posts".
+- A new format: add accounts from the nearest field.
+- Over 40 accounts: stop; narrow the question.

@@ -75,3 +75,29 @@ space; the sheet shows each shot before and after.
 A film of three shots: 60 to 90 minutes of measures and moves. Ten
 shots: half a day. Longer than that means too many faults to cure
 (refuse them).
+
+## Choosing
+
+Choose how much of the method a film gets, from the brief.
+
+- A film of one to three shots from one source (a product reel, a
+  single generated scene): steps 1 to 5 and 10 to 12 in one sitting,
+  one hero. Not a scene-by-scene sheet: there is only one scene.
+- A film of many shots over several scenes: the full twelve steps, a
+  hero per scene, the strict table per scene and the looser table
+  across them. Not one hero for the film: scenes differ by design.
+- A film with generated faults the grade cannot cure: grade the
+  curable, list the rest by agent (grade-generated-footage). Not a
+  heavier grade that hides faults and breaks skin.
+- A film that is a cut-down of a graded film: reuse the stored look
+  and references, re-read every shot that moved, and write the
+  version. Not a fresh grade: the series drifts.
+- A film with a deadline the checks cannot meet: send the master with
+  the unproved items named. Not a claim of "checked".
+
+Traps: grading before the transform is fixed; applying the look under
+the corrections; judging a shot by the shot alone, not the scene; a
+sheet built from the draft engine.
+
+Reopen if: the picture lock changes (any shot added, cut or reordered
+means a new read of the affected scene) or the delivery list changes.

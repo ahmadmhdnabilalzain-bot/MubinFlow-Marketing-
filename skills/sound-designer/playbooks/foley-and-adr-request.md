@@ -81,6 +81,22 @@ pour into a ceramic cup, close, dry, WAV 48 kHz 24-bit, with 10
 seconds of kitchen room tone. It returns with a 2-pop; peak lands
 on frame 450 and passes.
 
+## Choosing
+
+- Library or engine cue: interface sounds, joins and whooshes, free
+  and exact. Does not fit anything with a visible hand or foot.
+- Generated effect: a single physical event with no lips on camera;
+  check for music or voice sneaking in. Does not fit a hero product
+  moment, where its texture reads synthetic on earphones.
+- Recorded foley: when the sound is the story or the sound must
+  track hands and cloth. A half day with a recordist; does not fit a
+  budget under the session price, where one clean generated layer
+  plus room tone is the honest answer.
+- ADR rather than repair: when the line carries a claim, a price or a
+  name, or the noise changes with speech.
+- Remote ADR from a speaker's phone: only if the pass accepts the
+  room; give the room-tone and distance rule, and measure noise.
+
 ## Failure modes
 
 - Buying foley for a shot a one-second effect would carry.

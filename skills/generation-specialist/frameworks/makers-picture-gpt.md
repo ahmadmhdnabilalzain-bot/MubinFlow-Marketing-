@@ -1,8 +1,10 @@
 # GPT Image 2.6 (OpenAI): facts for the plan
 
 Read from OpenAI's image generation guide, prompting guide, two model
-pages and pricing page on 2026-12-11. A fact the pages do not state is
-"not found". Back to [makers-picture.md](makers-picture.md).
+pages and pricing page on 2026-12-11; the guide read again 2026-12-14
+[S13100] (settings match; new lines carry that date). A fact
+the pages do not state is "not found". Back to
+[makers-picture.md](makers-picture.md).
 
 ## Use it for / avoid it for
 
@@ -84,3 +86,48 @@ pages and pricing page on 2026-12-11. A fact the pages do not state is
 - Per-picture cost depends on tokens for the size and quality. Not
   fixed from the pages; quote a range from OpenAI's calculator and say
   it is an estimate.
+
+## Re-read 2026-12-14 [S13100]
+
+- The guide names both Sunburst (detailed work) and Flare (fast
+  iteration) under GPT-Image-2.6; both take `complexity`, markup edits,
+  SVG and GIF. This pack still routes Sunburst only.
+- `quality: low` is the draft setting; compare higher settings for a
+  final. `jpeg` is faster than `png`; `output_compression` 0 to 100
+  applies to jpeg and webp only.
+- Transparent background needs `background: transparent` with png or
+  webp. Above 2560 x 1440 the guide calls GPT-Image-2.5 sizes
+  experimental; for 2.6 it states no such mark. Stay at or under 2560 x
+  1440 for a client piece unless a test passed.
+- The guide's limits list: latency up to 2 minutes, text placement and
+  clarity, consistency of a recurring character or brand element,
+  composition control. Each is a reason to test, not to promise.
+
+## Settings by brief
+
+Rule: set the cheapest `quality` and `complexity` that pass the accept
+rows, and raise one field at a time.
+Start: `quality` medium, `complexity` low for an edit; `quality` high,
+`complexity` high for a dense layout; `low` and `low` for a first draft.
+Depart when: small lettering is unclear (raise `quality` first, then
+`complexity`); an edit changes what it should keep (lower `complexity`,
+say what must not change, or composite the approved edit back).
+Trap: raising `complexity` to fix text; it adds latency and unwanted
+change and no fee, so the cost is rework. Trap: reading a preview for
+alpha; decode the file. Trap: a size above the tested edge; the guide
+marks high sizes experimental on a neighbour model. Trap: planning on
+Batch rates the model pages do not support.
+
+## Choosing
+
+- Fits: an edit with a circled area (markup), a cut-out with alpha, a
+  static vector draft, a dense layout with Latin lettering, a picture
+  over 2048 on an edge.
+- Does not fit: Arabic lettering (set it in layout; first run [the
+  Arabic text test](../playbooks/arabic-text-model-test.md)), a
+  pixel-exact product (composite), a new face from text (Soul 2.0),
+  a 1,000-picture batch (price per picture is not fixed; get a quote
+  from the calculator first).
+- Near alternative and why not: Nano Banana 3 for an edit that needs a
+  hard mask (black pixels kept); Seedream 5.5 for the cheapest clean
+  pack shot at 2K. Side by side: [makers-picture.md](makers-picture.md).

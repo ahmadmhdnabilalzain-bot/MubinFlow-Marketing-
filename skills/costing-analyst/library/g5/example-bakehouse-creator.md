@@ -28,3 +28,8 @@ two reels and four stories, paid use on the bakehouse's handle for
 A 12-month perpetual use was refused; a 30-day use with a renewal
 option priced at order. The cheapest macro creator quote was
 dropped: reach beyond what a single shop can serve.
+
+## Choosing
+Use this example for a small creator brief with one licence chain; for
+a shoot use [surf club](example-surf-club-film.md). Trap: copying its
+figures; every quote is read and dated afresh.

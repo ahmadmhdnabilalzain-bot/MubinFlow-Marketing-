@@ -103,3 +103,22 @@ plus a viewing, roughly double the grade time [judgment].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- A platform row verified and an HDR master (camera HDR sources): an
+  HDR deliverable with metadata and a person's check. Not an SDR file
+  tagged HDR.
+- A film that mixes camera HDR and generated shots: SDR. Not an
+  upgrade of generated shots: they sit at SDR diffuse white.
+- A platform row `[unverified]`: SDR, and tell the Film Editor. Not a
+  public test upload.
+- A client who insists on HDR with no verified row: prepare the master,
+  queue a private upload test. Not a promise.
+- An HLG phone clip beside SDR shots: convert once and match the others
+  to it. Not the reverse.
+
+Traps: a master graded in HDR on an SDR screen; a conversion done
+twice.
+
+Reopen if: a platform row is verified or its page changes.

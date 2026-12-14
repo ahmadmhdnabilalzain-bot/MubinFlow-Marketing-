@@ -1,6 +1,6 @@
 # Framework: the file matrix
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -46,6 +46,32 @@ hand-over says so.
 - Short guidelines: `guide.html`, exported to PDF. W.
 - Manifest with a hash for every file. W.
 
+## Icons for web and apps: what the platform says
+
+From the web manifest reference, read 14 Dec 2026 [S13404]:
+
+- Only `src` is required in each icon entry; give exact `sizes` for
+  PNG, and `any` for SVG. Without `sizes` the browser decides.
+- `purpose` takes `any` (the default), `maskable` and `monochrome`.
+  A maskable icon is drawn with a safe zone, so the system may crop
+  the edge. A monochrome icon is used by its alpha channel only; the
+  colour is thrown away.
+- So three drawings, not one: the full-colour mark, a maskable form
+  with the mark inside the safe zone, and a one-colour form that
+  survives losing its colour. Never tag one file with all three
+  unless it passes all three tests.
+- Support is limited (the page says not Baseline), so test the icon
+  on the devices the client uses.
+
+## Choosing
+
+- SVG only: fits a web-only brand with a modern audience. Why not
+  alone: some contexts still ask for PNG or ICO.
+- Full set (this matrix): fits a client with a site, an app and print.
+  Why not for a one-page flyer job: unused files cost review time.
+- Maskable plus monochrome: fits an installed web app. Near
+  alternative, plain `any`: fits a site nobody installs.
+
 ## How
 
 1. Read the kit's `manifest.json` after a build; compare it to this
@@ -73,3 +99,5 @@ SVG under 10 KB; ICO 16, 32, 48; PNG 180, 192, 512, maskable 512.
   untested [unverified].
 - A gradient logo exported to EPS: refused; supply the flat twin.
 - A promised format absent from the folder.
+- A maskable icon with the mark touching the edge: the crop cuts it.
+- A monochrome icon with a white halo: its alpha becomes a blob.

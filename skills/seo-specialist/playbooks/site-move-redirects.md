@@ -54,6 +54,48 @@ grade.
    count the answers. Done when every row ends in one 200 on the new
    site, with zero loops and zero chains.
 
+## What Google says about the move itself (read 2026-12-14)
+
+Source: Google's site-move guide [S12207].
+
+- Permanent redirects (301 and its equivalents) do not lose
+  PageRank; do not delay a move for fear of link loss.
+- Expect ranking to fluctuate while Google recrawls: a few weeks or
+  more for a medium site, longer for a large one. Moving in sections
+  is allowed and lowers the blast radius.
+- Keep redirects at least a year; for users, consider keeping them
+  indefinitely, but update your own internal links so they do not
+  depend on them.
+- Change of Address in Search Console applies only to a domain or
+  subdomain change (example.com to example.net, a.x to b.x). It is
+  not for HTTP to HTTPS, www to non-www or path changes. Submit it
+  for every verified variant of the old domain, even unused ones.
+- Set crawl rate to "Let Googlebot determine" on old and new; re-upload
+  the disavow file on the new property.
+- After redirects go live, update `rel="canonical"` to the new URLs
+  and remove any staging `noindex`; a leftover `noindex` is the
+  commonest launch-day loss.
+- Do not redirect unlike pages to the home page; Google reads that as
+  soft 404; redirect consolidated pages to the consolidated page.
+- Time the move for a low-traffic day and make sure the server can
+  take the extra crawl.
+
+## Choosing the move shape
+
+- Brief: HTTPS or www change only. Server redirect rule, no Change of
+  Address, no per-URL map. Why not a full map: the path is unchanged.
+- Brief: redesign, same domain, new paths. Per-URL map from this
+  playbook; weigh by clicks and links.
+- Brief: new domain. Per-URL map plus Change of Address for every
+  variant, same-day launch. Why not phased by language: hreflang pairs
+  would point across two domains mid-move.
+- Brief: huge site (over 100,000 URLs). Move in sections, biggest
+  money sections last, watch the sitemap indexed counts by section.
+- Brief: merging two sites. Redirect to consolidated pages only;
+  accept loss of thin pages with 410.
+- Brief: only the CMS changes. Aim for identical URLs; a map is a
+  fallback, not a goal.
+
 ## Decision points
 
 - Band `low` or `none`, or confidence below about 0.5 [judgment]: do

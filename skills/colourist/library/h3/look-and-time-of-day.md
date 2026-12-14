@@ -39,7 +39,8 @@ place.md`), the skin list, the destinations.
    brand tolerance, BRNG, contrast of titles (`../../scripts/colour-
    check.mjs contrast`). Done when each measure passes or has a fix.
 8. Record the choice: look chosen, two looks rejected, one reason each,
-   in the `grade-pass`. Done when the pass shows them.
+   in the `grade-pass` field "Rejected alternatives" under "Look"
+   (`../m8/alternatives-rejected.md`). Done when the pass shows them.
 
 ## Quality gate
 
@@ -69,3 +70,19 @@ results with the commands.
 - A look adopted from a thumbnail rather than the real frame.
 - A strip never measured: the arc exists only on paper.
 - A night look that keeps a bright day sky.
+
+## Choosing
+
+- A brief of one mood word and one beat: one look from the catalogue,
+  one frame to prove it. Not a colour script: no arc to plan.
+- A film of three or more beats: the colour script, one row a beat.
+  Not one look for all: the arc then exists only on paper.
+- A wrong-hour shot: grade it only if the day sky and hard shadows can
+  be hidden; else re-shoot or generate again. Not a teal push that
+  turns sand and skin grey.
+- A look word with no recipe ("premium"): ask for a reference frame.
+  Not a guess.
+
+Traps: a look adopted from a thumbnail; a strip never measured.
+
+Reopen if: the brief's mood words or the beat sheet change.

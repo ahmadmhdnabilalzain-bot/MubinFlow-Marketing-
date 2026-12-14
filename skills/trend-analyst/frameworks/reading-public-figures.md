@@ -90,3 +90,14 @@ disclosure are separate gates ([rights](rights-in-trends.md)).
 - Forgetting `complete`: a cut list understates a kind.
 - Reading the client's own account to find trends: its posts are what
   the client made, not the market.
+
+## Choosing
+
+- Five leaders plus the client: the default read; fits a first
+  baseline.
+- Adjacent field accounts: add when a format arrives from outside;
+  not as a replacement for the leaders.
+- Creator list: only when the brief names the creators; otherwise the
+  read drifts to taste.
+- A hidden-likes platform: lean on comments, views and saves per
+  thousand reached; skip likes.

@@ -36,6 +36,19 @@ frames of the cuts) and a list of cuts to nudge.
 - A cut that cannot move: move the music by a bar, not by a stretch.
 - Music not played to a clock (live, rubato): no grid; cut to phrases.
 
+## Choosing
+
+- A track with a steady, measured tempo: grid it; nudge 1 to 3 frames
+  where the picture allows. Fits music-led cuts and montages.
+- More than a quarter of cuts off the beat: cut on every second beat
+  or choose another track; nudging every cut breaks shots.
+- Live or rubato music: no grid; cut to phrases and place the hits
+  by ear-free measure (peak times from the waveform).
+- A cut that cannot move: move the music by a bar, not stretch it;
+  a stretch changes pitch or artefacts.
+- Half or double tempo in doubt: test both on a clear drum hit before
+  trusting the finder's confidence.
+
 ## Failure modes
 
 - A grid from the wrong first beat: everything is off by a fixed

@@ -481,3 +481,112 @@ S reputable secondary, X practitioner or vendor.
 - tier: P
 - supports: UCP checkout limited to listed countries, UAE not listed;
   select merchants
+
+## S12200
+- title: Robots meta tag, data-nosnippet, and X-Robots-Tag specifications
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nosnippet and max-snippet limit text used as direct input
+  to AI Overviews and AI Mode; max-snippet 0 equals nosnippet; -1 lets
+  Google choose; data-nosnippet; structured data and licence exceptions
+
+## S12201
+- title: Optimizing your website for generative AI features on Google
+  Search (re-read for the myths list and Search Console steps)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: llms.txt not used by Google Search; chunking and rewriting
+  for AI not needed; no ideal length; structured data not required;
+  Search Console eligibility; impression share; compare mode
+
+## S12202
+- title: Organization structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/organization
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no required properties; name, alternateName, url, logo 112
+  by 112 px minimum, sameAs, iso6523Code, vatID, taxID, legalName,
+  address with ISO 3166-1 alpha-2 country code
+
+## S12203
+- title: Overview of OpenAI Crawlers (re-read)
+- publisher: OpenAI platform documentation
+- url: https://platform.openai.com/docs/bots
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: OAI-SearchBot opt-out still allows navigational links;
+  GPTBot disallow means no training use; ChatGPT-User is user-driven
+
+## S12204
+- title: Perplexity crawlers
+- publisher: Perplexity documentation
+- url: https://docs.perplexity.ai/guides/bots
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PerplexityBot surfaces and links sites, not used for
+  foundation-model training; per-bot published IP JSON; WAF skip rule;
+  Cloudflare Bot Fight Mode cannot be skipped by custom rules
+
+## S12205
+- title: Product data specification (Merchant Center)
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/7052112
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: id max 50 characters, stable; title max 150; description
+  max 5000; availability values; price must match page and checkout;
+  VAT included outside US and Canada; images 500 by 500 px minimum,
+  enforced from 31 January 2027; AI images need IPTC metadata kept
+
+## S12206
+- title: Supported languages and currencies (Merchant Center)
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/160637
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: United Arab Emirates listed with AED as currency
+
+## S12211
+- title: Build and submit a sitemap
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 50 MB or 50,000 URLs per sitemap; UTF-8; absolute URLs;
+  priority and changefreq ignored; lastmod used when consistently
+  verifiable; sitemap index files; robots.txt Sitemap line
+
+## S12212
+- title: Featured snippets and your website
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/featured-snippets
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nosnippet blocks featured and regular snippets and wins
+  over data-nosnippet; shorter max-snippet lowers featured chance,
+  no guaranteed minimum
+
+## S12213
+- title: IndexNow documentation
+- publisher: IndexNow.org
+- url: https://www.indexnow.org/documentation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key of 8 to 128 characters hosted as a UTF-8 file; up to
+  10,000 URLs per POST; 200 on success; keyLocation limits scope to
+  the key file's folder

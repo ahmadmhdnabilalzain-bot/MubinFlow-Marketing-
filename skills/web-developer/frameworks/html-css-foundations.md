@@ -4,7 +4,7 @@ Use when writing or reviewing the markup and styles of any page you
 build by hand or inside a page builder's custom code. A page builder's
 output is judged by the same checks.
 
-Verified: 2026-12-06 (syntax run in Chromium)
+Verified: 2026-12-14 (syntax run in Chromium 2026-12-06)
 
 ## Markup rules
 
@@ -57,6 +57,40 @@ body { font: var(--step)/1.6 system-ui, sans-serif; margin: 0; }
 Checked: loads without error in the Chromium build bundled with the
 agent environment, 2026-12-06; logical properties are supported by
 current browsers.
+
+## Modern CSS that removes workarounds
+
+- **Cascade layers**: `@layer reset, base, components, overrides;`
+  at the top fixes the order of precedence whatever the specificity,
+  so a plugin or builder's CSS can be placed in a low layer and your
+  rules win without `!important`. Widely available since March 2022.
+  [S12315] Trap: unlayered rules beat all layered ones, so a stray
+  unlayered stylesheet silently outranks the layers. [judgment]
+- **`:has()`**: style a parent by its content, such as a card with an
+  image, or a field group with an invalid input. Widely available
+  since December 2023; it takes the specificity of its most specific
+  argument. [S12316] Trap: a `:has()` on a high ancestor such as
+  `body` makes the browser re-check on every change; scope it to a
+  small container. [judgment]
+- **`text-wrap`**: `balance` evens the lines of a heading, `pretty`
+  avoids a lone last word, `stable` keeps editable text from
+  reflowing; widely available since March 2024 with some parts
+  varying. [S12317] Use `balance` on headings only; test Arabic
+  headings, since line breaking differs by script. [judgment]
+
+## Choosing
+
+- **Plain CSS with layers**: a custom-built landing page or a theme
+  with plugin CSS. Does not fit a page where a builder owns all the
+  styles; there write a small override layer and leave the rest.
+- **Utility classes (Tailwind and the like)**: a design system built by
+  a developer. Near alternative plain CSS: fewer moving parts for a
+  five-section page. Does not fit a client who edits styles by hand.
+- **`:has()` and `text-wrap`**: use freely as enhancements; the page
+  must still read if they are ignored.
+- **A preprocessor**: only if the team already uses one; native
+  nesting, custom properties and layers cover most of its use.
+  [judgment]
 
 ## Page builders and custom code
 

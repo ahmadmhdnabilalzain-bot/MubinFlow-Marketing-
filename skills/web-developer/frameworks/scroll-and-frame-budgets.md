@@ -12,7 +12,7 @@ missed, name what ran in it, fix that one cause, re-record, and stop
 when no scroll frame runs long. A heavy feature ships only with a
 written budget and a rung to fall to.
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 - Reading a trace comes first; the frame budget follows it.
 - A budget and fallback ladder for a heavy visual: from "Heavy visual".
@@ -77,6 +77,41 @@ inside about 10 ms. [S256] At 90 Hz or 120 Hz the same sum gives about
 Chromium tries to scroll on the compositor thread, so a page can
 still scroll while the main thread is busy; jank appears when scroll
 handlers, layout or paint must run on the main thread. [S256]
+
+## Cheap fixes once the trace names the block
+
+- **Off-screen sections cost layout and paint.** `content-visibility:
+  auto` on a long section skips that work until it nears the screen,
+  and the content stays findable, focusable and selectable;
+  `hidden` removes it from find and tab order, so use it only for
+  content the visitor truly cannot reach yet. [S12318] Trap: with
+  `auto`, the skipped box has no size, so scrollbar length jumps; add
+  `contain-intrinsic-size` close to the real height [judgment].
+- **`will-change` is a last resort**, not a booster: it hints that a
+  property will change, applies to the whole subtree, and on a large
+  section such as `body` can hurt. Set it on the one small element
+  just before it moves, remove it after. [S12319]
+- **Pause what is not seen.** A canvas, video or loop that is off
+  screen keeps costing frames; stop it when it leaves the screen and
+  resume on return [judgment].
+
+## Choosing
+
+- **Fix the code** (move reads and writes apart, switch to `transform`):
+  the trace shows one handler or one layout property. Cheapest, keeps
+  the design.
+- **Skip the work** (`content-visibility`, pause off-screen scenes):
+  the trace shows layout or paint spread over a long page. Does not
+  fit a page that is short; there it saves nothing.
+- **Drop a rung** (poster instead of scene): the trace shows the
+  scene itself over budget on the target phone after the cheap fixes.
+  Near alternative: a lower resolution render target; try it first for
+  a shader or 3D scene, since it keeps the look [judgment].
+- **Cut the feature**: the effect fails the gate twice, or costs more
+  weeks than the idea earns. Say so to the client with the trace.
+- Decide by the widest block in the failing range, never by habit:
+  script means code, layout means structure, paint means effects,
+  compositing means too many layers. [judgment]
 
 ## Heavy visual: budget and fallback ladder
 
