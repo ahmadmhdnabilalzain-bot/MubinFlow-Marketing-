@@ -198,6 +198,25 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 14 December, 16:20 UTC (quote flow merged; services costed)
+
+- Owner: services costed at full scope on the dearest model (4hm);
+  ad spend is the client's own budget, and every integration is one
+  "Connect" button (4hn). Service prices wait on the owner.
+- Merged into the integration branch: lighter review fix, design
+  references for the web developer, costing (packages, margin flag:
+  standard P2 costs AED 4,227, over half its price), contract drift
+  (CI job `package-tests`), A1 org order and the rivals file.
+- PR #38: CI fails on 28 pack lines and 32 contract tests naming old
+  reviewers. Fix running on `claude/pack-reviewers-4hn`, with the
+  4hn rules for the account manager, ads and onboarding packs.
+- Costing worker: service sheets sent back for fuller quantities and
+  a rework allowance.
+- Rivals pilot (Arabic street food, Dubai) done, outside the repo:
+  engagement and video were not readable logged out. Owner asked for
+  an Instagram business account and Meta app (free data); a paid
+  TikTok source to be priced. Sector fan-out waits on that.
+
 #### 14 December, 15:35 UTC (packages and prices fixed; quote flow)
 
 - Owner: two weekly packages, AED 5,000 and 8,000 a month before VAT
