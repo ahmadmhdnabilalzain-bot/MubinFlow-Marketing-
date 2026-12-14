@@ -139,3 +139,28 @@ Trading LLC", invoice "INV-1001", amount "AED 12,400.00". Cursor from
 - Zoom into a soft capture.
 - Demo text that is longer than the live field allows, so it clips in
   the real product.
+
+## Choosing
+
+- Capture or rebuild: capture for one hero moment that proves the real
+  product; rebuild for anything zoomed over 1.5 times, any piece that
+  will exist in several languages, and any screen whose live data
+  cannot be made safe. Mixed pieces rebuild everything but the hero.
+- Cursor or finger: a cursor for a desktop product and a dashboard; a
+  finger dot for a phone app. Never show a cursor on a phone screen.
+- Real speed or sped up: real speed when the claim is speed; a
+  labelled fast-forward when the wait is not the point.
+- Zoom or call-out: zoom when the target text is under 32 px on the
+  final canvas; a call-out ([callouts-and-highlights.md]
+  (callouts-and-highlights.md)) when the context around the target
+  matters and a zoom would hide it.
+- Walkthrough in a video or an embedded live demo: a video fits a
+  social or advert cut with a fixed story; an embedded page
+  (autoplay muted) fits a product page, and then needs a pause control
+  if it runs over five seconds beside other content [S16009].
+- Scroll within a screen: one scroll per beat and 1.5 screens at most;
+  more than that, cut to a new framing.
+
+Traps: a cursor path that is a straight line at constant speed; a click
+that lands on the wrong pixel of a rebuilt screen; a demo name that is
+a real person; a "sped up" label missing when the copy says "instant".

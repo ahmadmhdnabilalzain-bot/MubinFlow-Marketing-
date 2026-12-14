@@ -120,3 +120,31 @@ that starts at 30. The taller bar looks four times as long.
 - Rounded numbers on screen that differ from the approved copy.
 - A circle chart scaled by radius.
 - A chart that animates after its reading time has started.
+
+## Choosing
+
+- Chart kind by the claim: bars to compare quantities at one moment; a
+  line for change over time; a counter for a single total or a rate;
+  a ranking change for order; a map only when place is the point. If
+  the claim is a share of a whole with two or three parts, a bar or a
+  plain number beats a pie.
+- Animate or show still: animate when the build order explains the
+  data (components stacking to a total, a before and an after);
+  show it still with one highlighted value when the viewer only needs
+  the number. A transition between two states helps accuracy more than
+  an abrupt change, but only at moderate length (the tested lengths
+  were 1.25 and 2 seconds) [S36].
+- Counter or hold: a counter for a total that the brief wants to feel
+  big; a hold with a fade for a claim, a rate or a percentage the
+  viewer must read exactly.
+- Stage or move together: stage when several variables change at once
+  (position, then size, then colour); move together when one thing
+  changes.
+- Live page against video: on a page keep the chart as real SVG or
+  HTML with a text alternative of the figures; a canvas chart with no
+  text hides the numbers from a reader of the page.
+
+Traps: a counter that starts at zero for a rate that changed; an axis
+that rescales under the bars; a bar that grows with the area of its
+shape; easing on a line draw so the point appears to speed up for no
+reason in the data; a source line that leaves before the reading time.

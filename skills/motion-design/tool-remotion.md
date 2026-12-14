@@ -242,3 +242,59 @@ Measured on the rig of [tool-hyperframes.md](tool-hyperframes.md)
 3. Two renders, checksums equal; if not, a clock, a random value or an
    unloaded asset is in the component (in-code.md).
 4. Presence of every element on consecutive frames of the final file.
+
+## Render flags that change the output, read 2026-12-14 [S16000]
+
+From the vendor's `remotion render` reference, version numbers as the
+page gives them; check `npx remotion render --help` before relying on
+one, because names move between versions.
+
+- `--codec`: h264 (default), h265, av1, vp8, vp9, prores, gif, and
+  audio-only mp3, aac, wav. av1 is not available on Linux ARM64.
+- `--crf` or `--video-bitrate`, never both. CRF keeps quality and lets
+  size float; a bitrate is for a delivery cap. With vp8, vp9 and av1 a
+  bitrate must accompany `--max-rate` and `--buffer-size`.
+- `--x264-preset`: ultrafast to placebo, default medium. Slower costs
+  render time for a smaller file at the same CRF; [judgment] slow for
+  the final only.
+- `--pixel-format`: yuv420p for the web and phones; yuva420p or a
+  `yuva444p10le` ProRes 4444 for alpha. `--prores-profile` 4444-xq,
+  4444, hq (default), standard, light, proxy.
+- `--image-format`: jpeg by default (fast, no alpha); png for exact
+  colour and alpha. `--color-space`: default or bt709 (bt709 becomes
+  the default in Remotion 5.0); bt2020-ncl exists. Our measurement of
+  the full-range tag is above [S65].
+- `--concurrency`: parallel browser tabs, up to the CPU threads (a
+  percentage works). Lower it when memory is short.
+- `--frames`: `0` is one still; `0-99` a range; from 4.0.502 a list such
+  as `0,30-59,90-` renders those frames only. Use it to check the
+  three or four frames a reviewer will judge before a full render.
+- `--scale`: above 0, up to 16; fonts and markup gain detail. Render a
+  1080 composition at 2 for a 4K master, not a second build.
+- `--muted`, `--enforce-audio-track` (for chunks to be joined),
+  `--gop`, `--hardware-acceleration` (off by default; `required`
+  fails with no encoder).
+- `--license-key rm_sec_...` with `--is-production` reports a billable
+  render; without `--is-production` a CLI render reports non-billable
+  development use. `free-license` is passed only when eligible. The
+  owner holds the licence decision (see the top of this file).
+
+## Choosing
+
+- Remotion against HyperFrames: Remotion fits a series of videos from
+  typed props (forty property listings, a report per client), where
+  React components and tests pay back. HyperFrames fits one-off pieces
+  written as HTML and CSS, and any time the licence is not settled.
+- Remotion against a timeline edit in a video editor: Remotion fits
+  anything repeated, data-driven or version-controlled; it does not fit
+  a one-off cut that depends on picking takes, trimming dialogue or
+  grading footage by eye.
+- JPEG frames for a draft or a social cut; PNG when colour must match
+  a brand swatch or the file carries alpha.
+- CRF for a master; a bitrate (with max rate and buffer) for a platform
+  that publishes an upload cap.
+- Full render against `--frames`: render the key frames first; run the
+  full render only after they pass the checks below.
+Traps: `--is-production` on a test render bills it; all threads on a
+small container run the browser out of memory late in the render; a
+bitrate set with CRF is refused.

@@ -123,3 +123,31 @@ next beat's lead starts at frame 87.
 - A support that is bigger or faster than the lead.
 - The exit of beat N and entrance of beat N+1 cross on screen
   (overlap more than 8 frames while both are text).
+
+## Choosing
+
+- Group or stagger: a group (start within 4 frames, one direction, one
+  curve) for items that belong together, such as three service chips;
+  a stagger for a list the viewer reads in order. Not a stagger for
+  more than six items: split into two beats.
+- Stagger gap: 2 frames for a tight set of icons, 3 to 4 for lines
+  of text; under 2 frames it reads as one group with a glitch, over 4
+  the spread passes 18 frames and the viewer waits.
+- Overlap or full stop between beats: overlap at 60 to 70 per cent of
+  the exit for an advert or explainer; a full stop for a legal line, a
+  price or a chapter break, where the viewer needs to settle.
+- Parallax or none: parallax gives depth to a photograph with clear
+  foreground and background and a calm brand at level 3 or above; it
+  does not fit level 1 or 2 work, text over photos, or any live page
+  where a reduced-motion visitor will meet it. On the web, turn
+  parallax off when the setting is on [S16001][S16002].
+- Direction in a bilingual piece: follow the language of the speech;
+  when Arabic leads, the whole spatial model mirrors (stagger, wipes,
+  story axis), and a number sequence keeps its own order.
+- Live page against video: on a scroll page the viewer's scroll is the
+  clock, so choose scroll-linked motion for a story and scroll-
+  triggered motion for a reveal; keep one lead moving per screen.
+
+Traps: a lead group that is not first; two groups moving in opposite
+directions; a stagger direction copied from English into an Arabic
+piece; a motion budget above 60 per cent measured on the render.

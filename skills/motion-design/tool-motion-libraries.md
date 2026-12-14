@@ -170,6 +170,69 @@ render here, so cost counts); method in the research note [S65].
 - **Frame pacing.** Seek-driven, so exact: the same time gives the same
   frame; a heavy scene costs time, not pacing.
 
+## Motion and Lenis for the live web, read 2026-12-14
+
+For a page people scroll (not a video render) the product's pair is
+Motion (the `motion` package) and Lenis, both MIT [S16006][S16008].
+GSAP stays out (LEDGER 4dx). Facts from their own references:
+
+- `animate()` comes in two sizes: mini (3.2 KB, native Web Animations
+  only) and hybrid (22 KB, adds independent transforms, CSS variables,
+  SVG paths with `pathLength`, sequences, colours and plain objects)
+  [S16006]. Rule: start with mini for opacity, a single transform
+  string and registered CSS properties; import hybrid only when the
+  piece needs a sequence, a path draw or x/y/scale animated apart.
+- Springs: give `duration` plus `bounce` (0 critically damped, 1 very
+  bouncy, below 0 overdamped, no overshoot) for a spring that lasts
+  exactly its duration; `visualDuration` plus `bounce` for a spring
+  that carries the velocity of what it interrupts, which is what a
+  draggable or an interrupted menu needs. Giving stiffness, damping or
+  mass overrides both. A spring with zero damping never ends [S16006].
+- `stagger(0.1)` in `delay` spaces many elements; `arc()` in
+  `transition.path` curves a move such as add-to-basket [S16006].
+- `scroll()` is scroll-linked (value bound to progress, 3.8 KB, runs on
+  the browser's `ScrollTimeline` where it exists); `inView` is
+  scroll-triggered. Pin with `position: sticky`, not with script
+  [S16007][S16003].
+- Lenis defaults: `duration` 1.2 s, `lerp` 0.1 (a set `lerp` makes
+  `duration` useless), `smoothWheel` true, `syncTouch` false,
+  `anchors` false (anchor links do nothing while it scrolls unless
+  enabled), `autoRaf` false (call `lenis.raf(time)` or set it)
+  [S16008]. Mark nested scrollers, modals and iframes with
+  `data-lenis-prevent`.
+- Lenis limits, stated by its authors: no CSS scroll-snap (use its snap
+  package), capped to 60 fps on Safari and 30 fps in low power mode,
+  smooth scroll stops over an iframe, fixed elements can lag on older
+  macOS Safari, `syncTouch` can misbehave on iOS [S16008].
+
+## Choosing
+
+- Native CSS or Motion mini against Motion hybrid: CSS and mini fit a
+  hover, a reveal, a menu; hybrid fits a sequence, a path draw or a
+  chart count. Do not ship the 22 KB engine for one fade.
+- CSS scroll-driven animation (`animation-timeline`) against Motion
+  `scroll()`: CSS for a progress bar or a simple reveal on modern
+  browsers, with a plain page where it is unsupported; Motion when the
+  value feeds JavaScript (a counter, a canvas) or needs one code path
+  everywhere [S16003].
+- Lenis against native scroll: Lenis fits a brand story page where the
+  motion is the product and the audience is on laptops and recent
+  phones. It does not fit a form, a booking flow, a checkout or a
+  page full of nested scrollers and iframes; there native scroll wins
+  on reliability, accessibility and speed. Never run Lenis for a
+  visitor with reduced motion set: skip it, as in
+  [reduced-motion-and-lottie-weight.md]
+  (reduced-motion-and-lottie-weight.md) [S16001].
+- anime.js against Motion: anime.js for a HyperFrames render, where the
+  host seeks time; Motion for the live page.
+- three, PixiJS or D3: three for real depth, PixiJS for a filtered
+  2D scene with many sprites, D3 (or plain SVG) for a chart.
+
+Traps: smooth scroll plus `scroll-snap` fighting each other; a scroll
+animation that measures layout on every frame; Lenis loaded on every
+route including the booking page; a spring that overshoots a price or
+a legal line.
+
 ## Failure modes met
 
 - three: none beyond the clock rule; a texture drawn before the Arabic

@@ -131,3 +131,31 @@ Every pixel size, speed and tolerance in this pack is measured on a frame
 Rule: scale every pixel value by actual width over 1080. Per cent of
 width values do not scale. Worked line: the 2 px tracking tolerance on a
 3840-wide frame is 2 x 3840 / 1080 = 7.1 px (about 7 px).
+
+## Choosing
+
+- Frame rate: 24 fps for a film or brand-story look, 30 fps for social
+  and screen pieces, 60 fps only for interface capture or a scroll
+  demo the viewer will compare with a real app. [judgment] Every
+  duration in this file is the same in milliseconds at any rate.
+- Rung of the ladder: micro and small for feedback inside an interface
+  piece; medium for cards and lines of type; large and hero for a
+  logo resolve or a chapter opener. A hero rung on a repeated element
+  wears out by the third view.
+- Blur or no blur: no blur when displacement stays within the 4 per
+  cent limit; blur (180 degrees) when a move is fast on purpose, such
+  as a whip or a wipe. Not blur as decoration on slow moves.
+- Which principles: type and interface pieces use staging, timing and
+  easing and skip squash and anticipation; character pieces use all
+  twelve. A brand at motion level 1 or 2 ([restraint.md](restraint.md))
+  caps exaggeration at zero whatever the table says.
+- Video against live page: a video viewer cannot interrupt, so take the
+  lower half of the ranges above; a live interface is touched again and
+  again, so the same move is shorter there, and every non-essential
+  move needs a reduced-motion variant: replace large transforms with an
+  opacity change, as the Motion library's own guidance puts it
+  [S16001][S16002].
+
+Traps: reading a spec's seconds at the wrong frame rate; checking a
+move at the frame count and not the pixel distance; an anticipation on
+a headline that costs the reader a beat; a bounce on a price.
