@@ -91,8 +91,8 @@ Meta
   political ads, and "certain countries": Meta's Advantage+ creative
   page says these "may not have immediate access to all generative AI
   features" [S19917] (read 2026-12-14). It names no country, so the
-  UAE account itself shows whether a feature is on. Do not plan
-  generated variants for those sectors until it does.
+  UAE account shows whether a feature is on; plan no generated
+  variants for those sectors until it does.
 - Approving machine-made or machine-altered creative before it runs:
   see performance-lead `frameworks/automation-governance.md`, the
   creative approval control.
@@ -120,9 +120,8 @@ TikTok (ads)
   missing from an account: ask the TikTok representative [S19916].
 - Spark Ads: the page says they live organically and follow the
   Community Guidelines AI disclosure, so use the post's own label
-  there, not the Ads Manager toggle [S19916]. Label both the post and
-  any ad copy that reuses it [judgment].
-
+  there, not the Ads Manager toggle [S19916]. Label post and ad copy
+  both [judgment].
 YouTube and Google
 - Creators disclose realistic content that makes a real person appear
   to say or do something, alters real events or places, or generates a
