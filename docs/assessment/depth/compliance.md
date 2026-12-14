@@ -1,0 +1,75 @@
+# Depth scores: compliance
+
+Scored 2026-12-14 (unit D23) against LEDGER 4gt. 3 = every vendor
+setting read today, advanced methods, traps, decision rules and a
+Choosing part. 0 = thin and unsourced. Format: path, score now
+(was), gap. Files without a Choosing part cannot score 3.
+
+- `ads-in-ai-answers.md`: 2 (was 2); strong, read 2026-12-10; no Choosing
+- `advertiser-and-creator-permits.md`: 2 (was 2); sourced; no Choosing;
+  recheck fee
+- `ai-generated-content.md`: 2 (was 2); sourced; no Choosing; platform labels
+  dated
+- `change-watch.md`: 2 (was 2); log file; next review 2027-03-10
+- `child-product-claims.md`: 2 (was 1); Choosing added; no test-standard list
+  read
+- `children-data.md`: 3 (was 2); conditions read today; penalties await
+  regulation
+- `comparative-and-endorsements.md`: 2 (was 2); sourced; no Choosing
+- `consumer-protection.md`: 2 (was 2); 2026 amendment from press only; no
+  Choosing
+- `content-types-and-disclosure.md`: 2 (was 2); no Choosing; platform labels
+  undated
+- `cookies-and-tracking.md`: 3 (was 2); Google settings read today; Meta,
+  TikTok not
+- `data-breach-communications.md`: 3 (was 2); recheck and Choosing; no
+  deadline exists
+- `data-protection.md`: 2 (was 2); regulations still absent; no Choosing
+- `digital-accessibility.md`: 2 (was 2); no UAE rule found; no Choosing
+- `e-invoicing-agency-invoices.md`: 3 (was 2); penalties read from Ministry;
+  decision text not opened
+- `education-advertising.md`: 2 (was 2); sourced; no Choosing
+- `electronic-marketing.md`: 2 (was 2); at 300 lines; Choosing needs a split
+- `financial-promotion-regimes.md`: 2 (was 2); no Choosing; regimes read
+  2026-12-06
+- `financial-promotion.md`: 2 (was 2); no Choosing; read 2026-12-06
+- `food-supplements-cosmetics.md`: 2 (was 2); no Choosing; 10 unverified items
+- `free-delivery-and-dated-claims.md`: 1 (was 1); three sources only; no
+  Choosing
+- `healthcare-advertising.md`: 2 (was 2); no Choosing; read 2026-12-06
+- `ip-and-likeness-more.md`: 2 (was 2); no Choosing; read 2026-12-06
+- `ip-and-likeness.md`: 2 (was 2); no Choosing; read 2026-12-06
+- `labour-and-admin-dates.md`: 2 (was 0); was a pointer; portal figures read
+  today
+- `licence-record.md`: 1 (was 1); process file; two sources; no Choosing
+- `map-of-regulators.md`: 2 (was 2); sourced; no Choosing
+- `media-access-and-retention.md`: 2 (was 1); seven-year tax clock added; VAT
+  period open
+- `media-content-standards.md`: 2 (was 2); sourced; no Choosing
+- `music-and-broadcast-rights.md`: 2 (was 2); no Choosing; read 2026-12-10
+- `national-symbols-and-sacred-text.md`: 2 (was 1); flag guide dated 2023;
+  emblem rule unread
+- `online-content-cybercrime.md`: 2 (was 2); no Choosing; read 2026-12-06
+- `outdoor-and-site-permits.md`: 2 (was 2); no Choosing; read 2026-12-10
+- `people-consent-in-media.md`: 2 (was 2); no Choosing; read 2026-12-06
+- `permit-chain-check.md`: 2 (was 1); creator line re-read; Choosing added
+- `platform-ad-policies-meta-formats.md`: 2 (was 2); Meta pages dated
+  2026-12-10; no Choosing
+- `platform-ad-policies-meta-google-more.md`: 1 (was 1); two sources; platform
+  pages undated
+- `platform-ad-policies-meta-google.md`: 2 (was 2); no Choosing; platform
+  pages 2026-12-06
+- `platform-ad-policies-other.md`: 2 (was 2); no Choosing; platform pages
+  2026-12-06
+- `preflight-check.md`: 2 (was 1); no sources by design; Choosing added
+- `private-data-in-media.md`: 1 (was 1); two sources; redaction methods thin
+- `promises-and-own-terms.md`: 2 (was 1); Choosing added; law read via
+  consumer file
+- `promotions-and-competitions.md`: 2 (was 2); no Choosing; read 2026-12-06
+- `restricted-categories-more.md`: 2 (was 2); no Choosing; read 2026-12-06
+- `restricted-categories.md`: 2 (was 2); no Choosing; read 2026-12-06
+- `stop-rules.md`: 2 (was 1); policy file; Choosing added; no sources
+- `third-party-services-and-ai-tools.md`: 2 (was 2); vendor terms dated
+  2026-12-06; no Choosing
+- `vat-filing-and-reverse-charge.md`: 3 (was 2); cash-payment rule read;
+  effective date not given

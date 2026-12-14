@@ -1,0 +1,25 @@
+# Depth scores: uae-media-buying
+
+Scored 2026-12-14 (unit D23) against LEDGER 4gt. 3 = every vendor
+setting read today, advanced methods, traps, decision rules and a
+Choosing part. 0 = thin and unsourced. Format: path, score now
+(was), gap. Files without a Choosing part cannot score 3.
+
+- `audio-radio.md`: 2 (was 1); Spotify UAE page absent; station rates quote-
+  only
+- `buying-procedure.md`: 2 (was 1); process file; Choosing added; no rates
+- `connected-tv.md`: 3 (was 2); YouTube settings read today; Shahid rates open
+- `dooh-proof-of-play.md`: 2 (was 2); IAB guide read 2026-12-10; Choosing
+  added
+- `measurement.md`: 3 (was 2); lift budgets re-read today; Meta row unread
+- `negotiation-checklist.md`: 2 (was 1); Choosing added; no sourced benchmarks
+- `ooh-abu-dhabi-and-north.md`: 2 (was 2); Choosing added; permit rules read
+  2026-12-10
+- `ooh-dubai.md`: 2 (was 2); guideline text itself unread; Choosing added
+- `press.md`: 2 (was 1); circulation audit not found; Choosing added
+- `public-space-rules.md`: 2 (was 2); 13 sources; no Choosing
+- `rates-and-budgets.md`: 1 (was 1); few published rates exist; quote-only
+- `retail-media.md`: 3 (was 2); noon settings read today; Amazon, Talabat
+  rates open
+- `route-map.md`: 2 (was 2); 12 sources; no Choosing
+- `worked-examples.md`: 2 (was 2); fictional cases; sources 3
