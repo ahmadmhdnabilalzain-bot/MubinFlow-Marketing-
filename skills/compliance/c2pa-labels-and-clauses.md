@@ -117,9 +117,13 @@ effect is not visible.
   from that manifest; one without may carry its own digitalSourceType
   field, equal to a signed c2pa.created. An ingredient assertion may
   not carry both activeManifest and digitalSourceType (16.5.12).
-- Every standard manifest needs an actions assertion with c2pa.created
-  or c2pa.opened first; created needs a digitalSourceType; one such
-  action per manifest (16.4.1.2).
+- Every standard manifest needs an actions assertion; exactly one
+  c2pa.created or c2pa.opened, in the first actions assertion of
+  created_assertions or of gathered_assertions, not both, else
+  assertion.action.malformed (2.5, 14.10.1.2 step 4); created needs a
+  digitalSourceType. allActionsIncluded is required: true states every
+  action is listed (16.4.1.3). Clause map 2.4 to 2.5: see the
+  quality-reviewer pack, `library/review-method/c2pa-validation.md`.
 
 ## 5. Disclosure, repository receipts and other labels
 
