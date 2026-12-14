@@ -1798,3 +1798,134 @@
   on push, email, SMS, MMS, RCS, WhatsApp, connector; workspace and campaign
   level; minimum, maximum and default per channel; push maximum 500,000 a
   minute
+
+## S17908
+- title: Flow behaviour and message statuses
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/360017706091
+- published: 2026-10-25
+- retrieved: 2026-12-14
+- tier: P
+- supports: draft messages are skipped and people move on; manual puts people
+  in Needs Review and they still advance; an event must sync within four hours
+  or within the first delay if that is later, else the person is skipped;
+  flows use the message version current at send time; all-draft flow admits no
+  one
+
+## S17909
+- title: Flow trigger settings and re-entry
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/360003040052
+- published: 2026-10-24
+- retrieved: 2026-12-14
+- tier: P
+- supports: re-entry choices: no re-entry, whenever the person re-qualifies,
+  or after a minimum time period; manual edits, merges and duplicate activity
+  do not cause re-entry; old filter-based setups were translated to the new
+  setting
+
+## S17910
+- title: Add past profiles to a flow
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/360049924272
+- published: 2026-11-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: looks back 2 years; copy of data refreshes periodically so the
+  last 30 minutes may be missed; dynamic coupons must be made static and MMS
+  converted to SMS first
+
+## S17911
+- title: Sunset flow
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/360017518492
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sunset (Email) segment: can receive email, created at least 180
+  days ago, received at least 5 emails in the last 72 weeks, and zero opens,
+  clicks, site activity, product views, checkouts and orders over all time;
+  stricter suppression screen: created 365 days ago and no suppression in 90
+  days; unsuppress then suppress again blocked for 90 days
+
+## S17912
+- title: Import profiles with a CSV
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/115005251128
+- published: 2026-10-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: file 50 MB or less; first column email or phone; apply bulk
+  consent only if every contact consented; Only import the consent in my file
+  keeps other consent unchanged; uploads send no double opt-in email; pause
+  flows triggered by the list
+
+## S17913
+- title: Consent and subscription records
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/360037101072
+- published: 2026-11-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: oldest consent date Klaviyo stores is 1 January 1990; subscription
+  events with a past timestamp do not trigger flows unless historical_import
+  is false
+
+## S17914
+- title: Branded sending domain prefix
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/360055457791
+- published: 2026-10-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: prefix at most 63 characters, no spaces or accents; send
+  recommended for marketing; choose a prefix no other service uses; one
+  account cannot hold the same full sending domain twice, so each send type
+  needs its own prefix
+
+## S17915
+- title: Attribution windows
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/115005248128
+- published: 2026-10-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: new-account defaults: 5 days email open and click, 5 days SMS
+  click, 12 hours SMS delivery, 24 hours push open; touchpoints can be
+  selected per channel in Settings, Attribution; last touch model; opens are
+  touchpoints not conversions; non-opener segments need both open and click
+  conditions
+
+## S17916
+- title: About double opt-in
+- publisher: Mailchimp
+- url: https://mailchimp.com/help/about-double-opt-in/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: email double opt-in works on Mailchimp signup forms only; the
+  reCAPTCHA step cannot be turned off; SMS abandoned-cart programmes force
+  double opt-in
+
+## S17917
+- title: About customer journeys
+- publisher: Mailchimp
+- url: https://mailchimp.com/help/about-customer-journeys/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 3 triggers on Standard or higher; 5 filters a trigger; 4
+  steps on Essentials or higher, 200 on Standard or higher; up to 10 wait-for-
+  trigger rules; a live flow must be paused to edit; SMS add-on needs an
+  approved programme
+
+## S17918
+- title: Set up email domain authentication
+- publisher: Mailchimp
+- url: https://mailchimp.com/help/set-up-email-domain-authentication/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: two CNAME records for DKIM and one TXT for DMARC; Gmail and Yahoo
+  require authentication and DMARC above 5,000 a day; public mailbox domains
+  cannot be authenticated; verification differs from authentication
