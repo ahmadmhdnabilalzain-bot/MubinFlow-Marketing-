@@ -3,7 +3,7 @@ import { wrap } from './build-wrap.mjs';
 import { routeLines, noteLines } from './build-notes.mjs';
 import {
   standingFact, spendFact, reviewLines, otherClassLines, callFormLines,
-  directorLines, neverRoute, OWN_ROUTE,
+  directorLines, neverRoute, OWN_ROUTE, otherNeverLines,
 } from './build-facts.mjs';
 import {
   code, list, bullet, artifactsSection,
@@ -113,10 +113,10 @@ function neverSection(id, never, org) {
     ...wrap('In the summary of the `escalate`, say "prepared, stopped"'
       + ' and name the item\'s id.', ''),
     ''];
-  if (mine.length === 0) lines.push('Your pack names none beyond the above.');
   for (const n of asks) {
     lines.push(...bullet(`${code(n.id)}: ${n.what}${who(n)}`));
   }
+  lines.push(...otherNeverLines(id, never));
   if (none.length > 0) {
     lines.push('', '### The product never does these', '',
       ...wrap('Whoever asks, do not prepare them and do not ask for a'

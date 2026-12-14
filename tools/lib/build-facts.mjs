@@ -131,3 +131,13 @@ export const OWN_ROUTE = {
   'sign-off-own-work': 'Do not sign it. `escalate` to your manager with'
     + ' reason `conflict`; they name another signer.',
 };
+
+// Every never item the role's own list lacks, as ids only, so a request
+// that touches any of them can be named in the `escalate` summary.
+export function otherNeverLines(id, never) {
+  const rest = never.filter((n) => !mine(id)(n)).map((n) => n.id);
+  if (rest.length === 0) return [];
+  return ['', ...wrap('Every other `never` item, for any role (name the id'
+    + ' when a request touches one):', ''), '',
+  ...wrap(`${codes(rest)}.`, '')];
+}

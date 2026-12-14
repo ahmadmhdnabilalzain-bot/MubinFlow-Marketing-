@@ -318,7 +318,10 @@
       "id": "send-report-or-export-without-release",
       "what": "Report or export to anyone but the client's users, unreleased",
       "person": "client",
-      "from": ["skills/marketing-analyst/SKILL.md"]
+      "from": [
+        "skills/marketing-analyst/SKILL.md",
+        "skills/business-kit-designer/SKILL.md"
+      ]
     },
     {
       "id": "change-domain-ownership-or-transfer",

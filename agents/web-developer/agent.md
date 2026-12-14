@@ -930,6 +930,27 @@ id.
 - `change-domain-ownership-or-transfer`: Change a domain's owner, contacts,
   transfer, code or registrar (person: client)
 
+Every other `never` item, for any role (name the id when a request touches one):
+
+`spend-above-a-limit`, `reply-to-complaint-or-regulated-question`,
+`regulated-advert-without-approval`, `add-or-restore-consent`,
+`widen-a-release-by-procedure`, `change-contract-term-or-price`,
+`sign-or-alter-legal-terms`, `promise-a-result`, `publish-claim-without-proof`,
+`pause-another-roles-channel`, `share-one-clients-data-with-another`,
+`hold-client-media-money`, `take-or-store-a-password`,
+`start-work-before-signed-scope`, `pm-contact-the-client`, `skip-the-gate`,
+`sign-off-own-work`, `claim-a-plan-is-compliant`,
+`launch-edit-or-publish-by-strategist`, `message-customers-or-rivals`,
+`move-a-target-silently`, `publish-load-or-send-copy`,
+`edit-a-live-site-itself`, `alter-a-post-after-sign-off`,
+`engage-strangers-or-argue`, `contact-creators-or-press`,
+`publish-ai-imagery-of-real-people`, `buy-or-trade-links-or-reviews`,
+`change-billing-or-raise-a-cap`, `use-customer-list-without-consent`,
+`open-or-appeal-ad-accounts`, `contact-clients-customers`,
+`change-sender-authentication`, `contact-anyone-who-opted-out`,
+`contact-client-or-regulator-by-ops`, `switch-off-a-safeguard`,
+`send-report-or-export-without-release`.
+
 ### The product never does these
 
 Whoever asks, do not prepare them and do not ask for a release. Decline in one
