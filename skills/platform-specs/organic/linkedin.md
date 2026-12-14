@@ -25,6 +25,33 @@ unchanged since 2026-12-06.
   from years ago. Test the upload before promising a length
   [unverified].
 
+## Page admin roles [S37236]
+Two groups. A member can hold a Page role and a paid media role at once.
+- Super admin: every Page admin permission: add and remove any type of
+  admin, edit Page information, create job postings, deactivate the
+  Page. Landing view is the super admin view.
+- Content admin: create and manage Page content: posts (including
+  boosting posts) and events.
+- Analyst: monitor Page performance in analytics. Sees only the
+  Analytics tab; limited access to the Page in third-party tools.
+- Paid media roles: Sponsored Content poster (creates Sponsored Content
+  ads for the organisation, or sponsors organic posts, in Campaign
+  Manager; does not boost posts directly on the Page); Lead Gen Forms
+  manager (downloads leads from forms made in Campaign Manager);
+  Landing Pages manager (creates and edits Landing Pages).
+- Ad account roles (Campaign Manager): Billing admin (one per account,
+  payment details); Account manager (everything except payment
+  details); Campaign manager; Creative manager (ads in existing
+  campaigns); Viewer (performance and reports). To advertise for the
+  organisation a person needs the ad account role and Page access.
+- Business Manager roles: Admin, Employee, Contractor [S37237].
+- Video ad creation needs super admin, content admin or Sponsored
+  Content poster on the Page, and creative manager or higher on the ad
+  account [S37235]. Job postings by super or content admins may need
+  email verification.
+- The Page roles page showed "last updated 1 year ago"; the Business
+  Manager page (9 months ago) lists the same three Page roles.
+
 ## Document (carousel) posts [S24]
 - PDF, PPT, PPTX, DOC or DOCX; up to 100 MB and 300 pages.
 - One document per post; the file cannot be edited after posting.

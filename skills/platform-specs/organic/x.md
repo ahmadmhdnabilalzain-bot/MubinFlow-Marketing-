@@ -3,7 +3,9 @@
 Verified: 2026-12-14
 
 Map: search, stream and trend alerts, from "X API: search and
-monitoring"; price and credit, from "X API pricing".
+monitoring"; price and credit, from "X API pricing". Trends by place,
+alert keywords, the 4 December 2026 change in `OR` order and a replay
+method for a draft query: [x-listening-api.md](x-listening-api.md).
 
 ## Post text [S32]
 - Standard post: 280 characters.
@@ -78,8 +80,9 @@ Recent search is for listening; full-archive search is for history.
   `lang:ar` is the Arabic code [S30016].
 - Do not negate a group: write `-a -b -c`, not `-(a OR b OR c)`.
   `-is:nullcast` must always be negated. A dash binds to the one
-  operator after it; OR binds before AND, so always bracket mixed
-  OR and AND [S30015].
+  operator after it; in search, OR binds before AND from 4 December
+  2026 (AND came first before), and the filtered stream still applies
+  AND first, so always bracket mixed OR and AND [S30015][S37221].
 - Reposts and keyword search: a repost is matched on its own
   shortened `RT @user:` text, so a keyword that sits only deep in a
   long original does not match the repost. Query for the original
@@ -122,8 +125,9 @@ quoting. The older plan names (Free, Basic, Pro) are not on the page.
 - Cap: 3 million post reads a month on pay-per-use; above it,
   Enterprise.
 - Free credit: a new payer earns 20 dollars of X API credit on the
-  first saved card and first purchase, and the first auto-recharge is
-  matched up to 50 dollars. Spend also earns xAI credit: 0 percent up
+  first purchase with the first eligible card, and the first
+  auto-recharge is matched up to 50 dollars. It expires 3 months
+  after it is granted [S37227]. Spend also earns xAI credit: 0 percent up
   to 199 dollars a cycle, 10 percent from 200, 15 from 500, 20 from
   1,000. There is no standing free tier on this page.
 - Cost sketch: tracking 20,000 posts a month by search is 100

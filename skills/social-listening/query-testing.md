@@ -9,6 +9,25 @@ the client. Recall: of the posts about the client that exist, the share
 the query returns. Definitions follow the standard classification
 metrics [S21].
 
+## Step 0: replay the draft on X recent search
+
+Applies to a query that will run on the X API. Detail, cost and trends
+by place: [X API for listening](../platform-specs/organic/x-listening-api.md).
+
+1. Bracket every OR group; since 4 December 2026 search applies OR
+   before AND, the stream applies AND first [S37221].
+2. Run the draft on recent search (last 7 days, up to 100 posts a
+   request). Done when you hold up to 100 hits with date and language.
+3. Run it again with `-is:retweet` and compare counts: the gap is the
+   repost share, and a repost matches only on its shortened text
+   [S37221].
+4. If it returns nothing, test one known post's words in the same
+   syntax; zero hits from a wrong query and zero from a quiet brand
+   look the same.
+5. Pass the hits to Step 1. Case: a draft `(Dubai OR دبي) mall lang:ar`
+   returns 12 hits; 9 are about the mall. Precision 9 of 12 is below the
+   line, so add the noise terms before saving it as an alert.
+
 ## Step 1: precision on 100 hits
 
 1. Pull the most recent 100 hits, then 100 random hits from the full

@@ -105,14 +105,47 @@ Which wins when one master serves several destinations:
    render twice.
 Done when each destination file states its GOP in the hand-off.
 
+## 2b. Recorded footage: keep the native frame rate
+
+Rule: encode and upload at the rate the footage was recorded. Change
+it only when the destination rejects it, and then change once, at the
+final export, never converting a delivered file [S37230].
+
+Accepted rates, read 2026-12-14 (ranges are inclusive):
+- YouTube: any rate. The page says to keep the recorded rate; 24, 25,
+  30, 48, 50 and 60 are named as common; deinterlace interlaced
+  sources (1080i60 becomes 1080p30) [S37230].
+- Instagram Reels and Stories by API: 23 to 60 FPS [S37231]. The Help
+  Center says a Reel "should have a minimum frame rate of 30 FPS" and
+  720 pixels [S37232]. Both are primary and differ. The API figure
+  decides whether a file is accepted when published by API; the Help
+  Center figure is guidance for in-app upload, written "should". A 24
+  or 25 fps source therefore publishes by API, and in the app may be
+  re-timed or look less smooth: test one clip before a campaign.
+- Facebook Reels by API: 24 to 60 FPS, fixed frame rate; error 1363129
+  outside it [S37233].
+- TikTok: 23 to 60 FPS [S39]. X: 60 or less; 30 or 60 recommended
+  [S16601]. Threads video: 23 to 60 [S36].
+- LinkedIn organic video: 10 to 60 FPS [S21]. LinkedIn video ads: less
+  than 30 FPS [S37235]; a 30 fps source needs a 29.97 or lower export
+  for the ad file.
+- Broadcast (UAE TV, venue playout): the playout house's sheet decides;
+  25 is typical [judgment].
+
+Case: a 25 fps interview recorded in Dubai goes to YouTube, Reels and a
+LinkedIn ad. YouTube: 25 as shot. Reels by API: 25 is inside 23 to 60.
+LinkedIn ad: 25 is under 30, so no change. Nothing is converted.
+Case: a 50 fps clip for the LinkedIn ad. 50 is over the limit, so
+export that one file at 25 (an exact halving), and keep 50 elsewhere.
+
 ## 3. Frame rate of a piece drawn in code
 
 No camera means no recorded rate to keep; the platforms' advice to
 keep the recorded rate does not apply [S44]. Choose per destination.
 
 Published rules:
-- Instagram Reels: at least 30 fps in the app [S7]; 23 to 60 on the
-  API [S38].
+- Instagram Reels: at least 30 fps in the app guidance [S7][S37232];
+  23 to 60 on the API [S38][S37231].
 - Facebook: 30 fps or lower on the export page [S79]; 24 to 60 on the
   Reels API [S41].
 - YouTube: keep the recorded rate; 24, 25, 30, 48, 50 and 60 are
@@ -125,10 +158,12 @@ Published rules:
 Choose by reason:
 1. 30 fps is the default for social. It meets Instagram's 30 minimum,
    Facebook's 30 or lower, and X's recommendation [S7][S79][S81].
-   Done when the destination list has no 24 or 25 for Instagram.
-2. 24 fps gives a film cadence but is below the Instagram minimum
-   [S7]. Use it only where no Instagram placement is a destination
-   [judgment].
+   Done when each file's rate is stated; for footage keep the recorded
+   rate (section 2b).
+2. 24 fps gives a film cadence; the API accepts it on Instagram
+   (23 to 60) but the Help Center advises 30 or more [S37231][S37232].
+   For a piece drawn in code, prefer 30 where Instagram is a
+   destination [judgment].
 3. 25 fps: UAE television was PAL, 625 lines and 50 fields a second,
    which is 25 frames [S85]. Digital terrestrial TV in the UAE moved
    to DVB-T and DVB-T2 [S85]. That current UAE broadcast keeps 25 fps

@@ -2476,3 +2476,278 @@
 - tier: P
 - supports: extra daily budget with its own target; objectives and bidding
   eligible; may be unavailable
+
+## S37200
+- title: Insights API Breakdowns (updated 5 Nov 2026)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/insights/breakdowns
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: breakdown permutations, restrictions, hourly limits, opt-in
+  feature settings, pa_creator_ig_handle
+
+## S37201
+- title: Limits and Best Practices, Insights API (updated 5 May 2026)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/insights/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: async job steps and statuses, 30-day report id, reach throttle,
+  insights throttle header, errors, access tier names
+
+## S37202
+- title: Disclosing use of GenAI content
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/14328491
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: must-disclose and need-not-disclose lists, AI use setting,
+  automatic labels, penalties
+
+## S37203
+- title: AI-generated content
+- publisher: TikTok
+- url: https://www.tiktok.com/tns-inapp/pages/ai-generated-content?lang=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: realistic AIGC must be labelled, toggle path, automatic label,
+  label does not affect distribution
+
+## S37204
+- title: Evolving Our Approach to Labeling AI-Generated Content on Instagram
+  (2 Dec 2026)
+- publisher: Instagram Creators
+- url: https://creators.instagram.com/blog/evolving-our-approach-to-labeling-ai-generated-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: photorealistic image, video and audio need a label; unlabelled
+  content ineligible for recommendations; minor edits and stylised work exempt
+
+## S37205
+- title: How AI-generated images in ads are identified and labeled on Meta
+- publisher: Meta Help Center
+- url: https://www.meta.com/help/artificial-intelligence/355108217670024/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AI info on ad images created or significantly edited with AI; not
+  for minor changes; political ads disclose
+
+## S37206
+- title: Content credentials
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a6282984
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: C2PA icon from signed credentials; no self-label rule; sponsored
+  single image and video
+
+## S37207
+- title: Generative AI on Snapchat
+- publisher: Snapchat Support
+- url: https://help.snapchat.com/hc/en-us/articles/25494876770580-Generative-AI-on-Snapchat
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Spotlight Add AI Label, context card, Ghost watermark, labels not
+  on every AI image
+
+## S37208
+- title: Authenticity (April 2025)
+- publisher: X Help Center
+- url: https://help.x.com/en/rules-and-policies/authenticity
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: synthetic and manipulated media policy; enforcement options; no AI
+  label toggle on the page
+
+## S37209
+- title: How to create a partnership ad
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1168446653551639/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: partnership ad toggle, ad code, account-level permission,
+  identities, separate from branded content label
+
+## S37210
+- title: IG User Media (updated 28 Sep 2026)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: alt_text image only, story container fields,
+  branded_content_sponsor_ids, is_paid_partnership, is_ai_generated,
+  collaborators
+
+## S37211
+- title: Create a partnership ad code to share with partners
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/797201308253238
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ad code, 2 partners at a time, archive behaviour, stop a code, Ad
+  Library
+
+## S37212
+- title: How to turn on the Commercial Content Disclosure setting in TikTok
+  (Jan 2026)
+- publisher: TikTok Ads Help
+- url: https://ads.tiktok.com/resources/help/article/how-to-turn-on-the-commercial-content-disclosure-setting-in-tiktok
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: disclose commercial content, Your brand vs Branded content, 60-day
+  authorisation, TikTok One
+
+## S37220
+- title: Search Posts
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/search/introduction
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recent search 7 days, 100 posts a request, full archive 500, query
+  length
+
+## S37221
+- title: Build a query
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/search/integrate/build-a-query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 16 KB URL cap, OR before AND from 4 Dec 2026, stream differences,
+  reposts, long posts, quotes
+
+## S37222
+- title: Search Operators
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/search/integrate/operators
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: min_likes, min_replies, min_reposts, lang, standalone and
+  conjunction operators
+
+## S37223
+- title: Trend Locations
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/trends/trend-locations/introduction
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GET /2/trends/locations fields, no paging, refresh daily
+
+## S37224
+- title: Trends by WOEID
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/trends/get-trends-by-woeid
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tweet_count 24 hours and 1,000 threshold, meta.location, woeid 1
+  Worldwide
+
+## S37225
+- title: X API pay-per-usage pricing and credits
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/getting-started/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: read and write prices, trends 0.010, events, 3 million cap,
+  spending limit, deduplication
+
+## S37226
+- title: X Activity API
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/activity/introduction
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: trends.new keyword 4 to 150 characters, woeid qualifier,
+  subscription limits
+
+## S37227
+- title: Free credit incentives for X API pay-per-use accounts
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/getting-started/free-credits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 20 dollars after first purchase, match up to 50, expiry 3 months
+
+## S37230
+- title: YouTube recommended upload encoding settings
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: keep recorded frame rate, common rates, deinterlace
+
+## S37231
+- title: IG User Media, Reel and Story specifications
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: frame rate 23 to 60 FPS for Reels and Story video
+
+## S37232
+- title: Reel size & aspect ratios on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1038071743007909
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reels should have a minimum frame rate of 30 FPS and 720 pixels
+
+## S37233
+- title: Reels Publishing API (updated 30 Jul 2026)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/video-api/guides/reels-publishing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Facebook Reels 24 to 60 FPS, error 1363129, fixed frame rate
+
+## S37235
+- title: Video ads advertising specifications
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a424737
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video ad frame rate less than 30 FPS; roles needed to create video
+  ads
+
+## S37236
+- title: LinkedIn Page admin roles
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a541981
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: super admin, content admin, analyst, paid media admin roles
+
+## S37237
+- title: Business Manager roles and permissions
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a420002
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Business Manager, ad account and Page roles
