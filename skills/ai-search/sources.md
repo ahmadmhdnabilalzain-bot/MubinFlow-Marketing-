@@ -282,24 +282,6 @@ S reputable secondary, X practitioner or vendor.
 - tier: P
 - supports: Business Hub claim; Business Agent; feeds
 
-## S32
-- title: Model Context Protocol specification
-- publisher: modelcontextprotocol.io
-- url: https://modelcontextprotocol.io/specification/latest
-- published: 2026-07-28
-- retrieved: 2026-12-06
-- tier: P
-- supports: MCP definition; latest revision identifier
-
-## S33
-- title: About the Universal Commerce Protocol (UCP) and UCP-powered checkout
-- publisher: Merchant Center Help
-- url: https://support.google.com/merchants/answer/16837055
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: UCP scope; US, Canada, Australia eligibility; select merchants
-
 ## S34
 - title: Getting started with Universal Commerce Protocol on Google
 - publisher: Google for Developers
@@ -737,3 +719,151 @@ S reputable secondary, X practitioner or vendor.
 - supports: total citations, average cited pages per day, grounding
   queries sample, page-level citation counts, visibility trend; counts
   citations not ranking; IndexNow keeps content fresh
+
+## S17000
+- title: Default channel group
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9756891
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AI Assistant channel (ChatGPT, Gemini, Deepseek, Copilot, Grok)
+  excludes AI Overviews and AI Mode; Organic Search includes them;
+  medium ai-assistant set by referrer list
+
+## S17001
+- title: OpenAI Drops UTM Parameters From ChatGPT Results
+- publisher: Search Engine Roundtable
+- url: https://www.seroundtable.com/utm-parameters-missing-chatgpt-42299.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: UTM tagging added June, dropped October, restored 15 October as a
+  bug per a LinkedIn post; visits fell into direct meanwhile
+
+## S17002
+- title: Google users are less likely to click links when an AI summary appears
+- publisher: Pew Research Center
+- url: https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: clicks on a result in 8% of visits with an AI summary against 15%
+  without; Wikipedia, YouTube, Reddit 15% of summary sources
+
+## S17003
+- title: Have it both ways: stay discoverable while disallowing AI training
+- publisher: Cloudflare blog
+- url: https://blog.cloudflare.com/accountable-mixed-use-ai-crawlers/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: vendor data: AI-search-referred consumers convert at three to over
+  five times traditional search; over 40% more likely to end
+  search after a summary
+
+## S17004
+- title: Attribution and factuality in Search generative AI features
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/gen-ai-attribution-factuality
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: only indexed, snippet-eligible pages can be linked; site must be
+  included in generative AI features; important information in
+  text; do not change a date without substantial change; Removals
+  last about 6 months; nosnippet and max-snippet limit AI use
+
+## S17005
+- title: GEO: Generative Engine Optimization
+- publisher: arXiv
+- url: https://arxiv.org/html/2311.09735v3
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: GEO-bench; visibility gains up to 40%; Cite Sources +115.1% for
+  fifth-ranked sites; academic 2023-24
+
+## S17006
+- title: Build agent-friendly websites
+- publisher: web.dev
+- url: https://web.dev/articles/ai-agent-site-ux
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: agents act on a site for a user; hover states, shifting layouts
+  and fluid motion break agent journeys
+
+## S17007
+- title: A content analysis of llms.txt files from the July 2026 crawl archive
+- publisher: Common Crawl
+- url: https://commoncrawl.org/blog/a-content-analysis-of-llms-txt-files-from-the-july-2026-crawl-archive
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 584,107 llms.txt files read; 3,793 mild steering, 102 promotional,
+  10 prompt injections
+
+## S17008
+- title: AI Overview brand correlation study
+- publisher: Ahrefs blog
+- url: https://ahrefs.com/blog/ai-overview-brand-correlation/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 75,000 brands; brand web mentions 0.664, anchors 0.527, branded
+  search volume 0.392, backlinks 0.218; vendor study, correlation
+  only
+
+## S17009
+- title: Help ensure cloud browser access to your site
+- publisher: OpenAI developers
+- url: https://developers.openai.com/commerce/agent-access
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cloud browser acts for a user; Web Bot Auth signatures verified by
+  Akamai, Cloudflare, HUMAN, Vercel; allowlist leaves other bots
+  unchanged; human review before consequential action; independent
+  of feeds and plugins
+
+## S17010
+- title: Google user-triggered fetchers
+- publisher: Google crawling infrastructure
+- url: https://developers.google.com/crawling/docs/crawlers-fetchers/google-user-triggered-fetchers
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Google-Agent traffic can be allowed; IP range JSON files; user
+  agent strings can be spoofed, verify requests
+
+## S17011
+- title: Model Context Protocol specification
+- publisher: modelcontextprotocol.io
+- url: https://modelcontextprotocol.io/specification/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: latest specification revision dated 2026-07-28
+
+## S17012
+- title: About the Universal Commerce Protocol (UCP) and UCP-powered checkout
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/16837055
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: phased early access by interest form;
+  native_commerce(checkout_eligibility) attribute shows Buy
+  button; merchant of record kept; Google Wallet FPAN cards; terms
+  list US, Canada, Australia, UK
+
+## S17013
+- title: Commerce overview
+- publisher: OpenAI developers
+- url: https://developers.openai.com/commerce/guides/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paths: feeds, cloud browser, accept ChatGPT Wallet payments, build
+  a plugin, Sign in with ChatGPT, claim business in Business Hub

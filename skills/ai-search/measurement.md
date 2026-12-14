@@ -1,45 +1,53 @@
 # Measuring AI visibility
 
-Verified: 2026-12-06. No tool shows the full picture. Combine first-party
+Verified: 2026-12-14. No tool shows the full picture. Combine first-party
 reports, analytics and a fixed prompt set, and say what each cannot see.
 
 ## First-party data
 
-- **Google Search Console, Generative AI performance report**: organic
-  impressions and clicks from Search generative AI features over time,
-  by page, device and country. It may not appear until the property has
-  enough impressions [S29]. The Insights report groups queries that led
-  to AI Overviews and AI Mode, and impression share shows how often AI
-  responses linked the site [S3].
+- **Google Search Console, Generative AI performance report**: clicks,
+  impressions and CTR for AI Overviews and AI Mode, by page, country,
+  device (desktop, tablet, mobile) and date. Dates are Pacific Time;
+  the table keeps the 1,000-row limit of the Performance report; a
+  Web: text or Web: multimodal filter splits typed from image search;
+  chart totals count a property once per result set, so they can differ
+  from page-table totals. Rolled out to all properties on 31 August
+  2026. It is absent when the property has too few impressions or is
+  excluded from the features; Search Labs experiments and the Gemini
+  app are not in it [S14061]. The Insights report groups queries that
+  led to AI Overviews and AI Mode, and impression share shows how often
+  AI responses linked the site [S12201].
 - **Bing Webmaster Tools, AI Performance** (public preview since
   February 2026): total citations, average cited pages per day,
   grounding queries (a sample) and page-level citation counts, across
   Copilot, Bing summaries and select partners. It says nothing about
-  placement or rank, and shows no prompts [S28].
+  placement or rank, and shows no prompts [S14062].
 - **Server and CDN logs**: bot visits by user agent; see
   [crawlers](crawlers-and-access.md).
 
 ## Referral traffic in analytics
 
-- Trade press reports that OpenAI added `utm_source=chatgpt.com` to
-  ChatGPT links in June 2026 and that in October 2026 tagging briefly
-  disappeared and was restored, with visits landing in direct
-  meanwhile; the report relays a social post, not an OpenAI notice
-  [S38]. Watch the Direct channel for drift when tagging is lost.
-  Channel grouping, UTM values and naming are the measurement pack's:
-  the default grouping has an AI Assistant channel, AI Overviews and AI
-  Mode count as Organic Search, and visits with no referrer fall into
-  Direct. See [measurement](../measurement/SKILL.md), file
+- Trade press reports that OpenAI added `utm_source=chatgpt.com` to ChatGPT
+  links in June 2026 and that in October 2026 tagging briefly disappeared and
+  was restored, with visits landing in direct meanwhile; the report relays a
+  social post, not an OpenAI notice [S17001]. Watch the Direct channel for drift
+  when tagging is lost. Channel grouping, UTM values and naming are the
+  measurement pack's: the default grouping has an AI Assistant channel (ChatGPT,
+  Gemini, Deepseek, Copilot, Grok; it excludes AI Overviews and AI Mode), which
+  GA4 fills with medium "ai-assistant" when the referrer matches its list; AI
+  Overviews and AI Mode count as Organic Search [S17000]; and visits with no
+  referrer fall into Direct. See [measurement](../measurement/SKILL.md), file
   `utm-convention`. This pack defines no channel rule or source value.
 - Other products differ and change; sample referrers monthly rather
   than trusting a fixed list [judgment].
-- Many AI answers are read without a click. Pew found fewer result
-  clicks on visits that showed an AI summary (non-UAE sample, figures
-  not quoted) [S25]. Expect fewer clicks, judge by conversions and
-  brand demand, and measure the UAE click share on the client's own
-  analytics [judgment].
-- Cloudflare reports AI Search referrals convert at three to five times
-  traditional search; vendor claim, unreplicated here [S23].
+- Many AI answers are read without a click. Pew found fewer result clicks on
+  visits that showed an AI summary: 8 per cent of visits against 15 per cent
+  without one (US sample, not a UAE figure) [S17002]. Expect fewer clicks, judge
+  by conversions and brand demand, and measure the UAE click share on the
+  client's own analytics [judgment].
+- Cloudflare reports consumers referred by AI search convert at between
+  three times and over five times the rate of traditional search;
+  vendor claim, unreplicated here [S17003].
 - What to do with AI-referred visits on the page is in cro-specialist
   playbooks/ai-referred-visitors.md.
 
@@ -72,7 +80,7 @@ client's own and is shown as a range [judgment]. Fixes go to
 
 ## Reading the Search Console AI data
 
-Google's own routine, in order [S12201]:
+Google's own routine, in order [S12201] (re-read 2026-12-14):
 
 1. Sort pages by CTR in the AI report and read the best ones: which
    related questions does each answer? Copy the pattern, not the text.
@@ -89,7 +97,7 @@ Google's own routine, in order [S12201]:
    same brand's social and video content is counted beside the site.
 
 Traps: the report holds Google features only, so it says nothing about
-ChatGPT or Perplexity; it may be absent for small properties [S29];
+ChatGPT or Perplexity; it may be absent for small properties [S14061];
 it gives no prompt text. Never sum it with prompt-set rates.
 
 ## Choosing
@@ -104,7 +112,7 @@ it gives no prompt text. Never sum it with prompt-set rates.
   report and impression share. Why not a tracker: Google's own data
   is complete for Google.
 - Brief: "which pages does Microsoft cite". Bing AI Performance
-  [S28]; it gives citations and sampled grounding queries only.
+  [S14062]; it gives citations and sampled grounding queries only.
 - Large client, many languages: build the prompt set once, rotate
   it; a paid tracker pays for itself only when run weekly over 200+
   prompts [judgment], needs the owner to buy.
@@ -115,7 +123,7 @@ it gives no prompt text. Never sum it with prompt-set rates.
   scores no AI company publishes. Treat a "visibility score" as a
   relative index inside that vendor, tier X [judgment].
 - Nothing shows true prompt volume. Bing shows sampled grounding
-  queries only [S28].
+  queries only [S14062].
 
 ## Report format
 
