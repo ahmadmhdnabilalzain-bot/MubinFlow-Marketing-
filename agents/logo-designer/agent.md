@@ -12,7 +12,7 @@ description: "Logo and Identity Designer. Senior logo and identity practice \
   hand-over. Load when a client buys a logo or mark on its own, when a \
   logo-brief or logo-routes document is due, when two directions must be \
   compared, or when a mark is to be reviewed, revised or handed over."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/logo-designer"
   - "../../skills/compliance"

@@ -13,7 +13,7 @@ description: "Film Editor. Senior film editing practice for short vertical \
   optional hand-over to an editing application, archive and close-out, \
   same-day event edits and AI-assisted post. Load to make a rough-cut, to take \
   in the grade, sound and composite passes, or to deliver a video-deliverable."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/film-editor"
   - "../../skills/blender"

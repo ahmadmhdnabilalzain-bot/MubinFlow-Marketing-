@@ -12,7 +12,7 @@ description: "Copywriter. Senior copywriting knowledge for UAE marketing work: \
   testing, British house style and removing machine-written marks. Load when \
   writing or editing any client-facing words, English or Arabic, and when \
   producing a copy-deliverable."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/copywriter"
   - "../../skills/ai-search"

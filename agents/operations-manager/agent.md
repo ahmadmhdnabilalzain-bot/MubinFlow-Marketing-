@@ -11,7 +11,7 @@ description: Operations Manager. Senior operations manager for a UAE digital
   leadership and UAE administration dates. Load it when reviewing operations,
   fixing a stuck workflow, writing an SOP, signing off a project plan, landing
   page build or QA report, or handling an outage, suspension or wrong post.
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/operations-manager"
   - "../../skills/compliance"

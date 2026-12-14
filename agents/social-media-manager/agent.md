@@ -9,7 +9,7 @@ description: Social Media Manager and Content Creator. Knowledge pack for the
   social commerce and DM funnels, localisation, permits, publishing, community
   rules, crisis handling and retention analytics. Load to plan, publish,
   moderate, report on or boost social.
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/social-media-manager"
   - "../../skills/compliance"

@@ -7,12 +7,12 @@ description: "Costing Analyst. Costing Analyst: prices a client's exact \
   Gemini, Higgsfield, ElevenLabs, ScrapeCreators, RunPod GPU time, Google \
   APIs, shared Cloudflare relays and hosting), counts retries and rejected \
   outputs, prices each line from a dated rate card in AED at a stated rate, \
-  and returns a cost sheet. Selling price is the sheet total times five, \
-  rounded up to AED 10, with no minimum. Ad spend is the client's, never on a \
-  quotation; permits, licences, printing apart. Load when a package is \
-  offered, a rate or a package changes, or monthly spend runs over the \
+  and returns a cost sheet. Other services sell at the sheet times five, to \
+  AED 10; the two social packages at fixed prices. Ad spend is the client's, \
+  never on a quotation; permits, licences, printing apart. Load when a package \
+  is offered, a rate or a package changes, or monthly spend runs over the \
   estimate."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/costing-analyst"
   - "../../skills/blender"

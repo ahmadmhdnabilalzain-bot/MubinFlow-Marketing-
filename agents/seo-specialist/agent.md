@@ -9,7 +9,7 @@ description: "SEO Specialist. Senior SEO specialist knowledge for UAE \
   penalty recovery, traffic drops, testing, attribution and reporting, with \
   sourced thresholds. Load when auditing a site, mapping keywords, specifying \
   SEO changes or reporting organic performance."
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/seo-specialist"
   - "../../skills/ai-search"

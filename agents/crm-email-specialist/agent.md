@@ -10,7 +10,7 @@ description: Email, CRM and Automation Specialist. Senior knowledge for the
   privacy protection, retention and loyalty. Load it for any task that builds,
   audits or sends owned-channel messaging, configures HubSpot, Zoho, Mailchimp,
   Klaviyo or a WhatsApp provider, or scores and routes leads.
-model: claude-fable-5-2
+model: claude-sonnet-5-5
 skills:
   - "../../skills/crm-email-specialist"
   - "../../skills/app-marketing"
