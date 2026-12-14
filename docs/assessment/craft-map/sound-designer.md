@@ -50,9 +50,12 @@ Held means a file teaches it, not that it meets the bar of LEDGER 4gt.
   phase-alignment method.
 - T04 Listening environments: phone, earbud, car, TV, cinema: HELD.
   sound-designer/frameworks/phone-playback.md, trailer-and-theatrical-sound.md.
-- T05 Hearing accessibility and audio description: THIN.
+- T05 Hearing accessibility and audio description: HELD.
   video-production/accessibility.md; no audio-description writing or mixing
   method.
+  Filled in unit H7:
+  skills/sound-designer/library/hearing-accessibility/audio-description.md
+  (gap fit script run; no real voice or player).
 **Signal**
 
 - T06 Gain staging, headroom, true peak: HELD.

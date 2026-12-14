@@ -16,7 +16,8 @@ decides when a licence is unclear. Read 2026-12-14. Tags: [S#] source;
   [S7416] [S7417] (the licence file itself returned an access error);
   Wan2.2's statement of Apache 2.0 [S7410]; TRELLIS (MIT, code only)
   [S7425]; Real-ESRGAN (BSD-3, code only) [S7426].
-- No script reads a licence; the gate is a person's check, recorded.
+- Nothing was run [not run]: no script reads a licence; the gate is a
+  person's check, recorded.
 
 ## 1. The table
 
