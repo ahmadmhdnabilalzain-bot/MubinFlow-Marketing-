@@ -29,3 +29,13 @@ earlier dated reading; advanced methods are tagged judgment.
 - `customer-service.md`: 2 (was 2); rate card figures not printed by design
 - `seasonal-playbooks.md`: 2 (was 1); forecast dates; sale dates unread
 - `referral-and-affiliate.md`: 2 (was 2); advanced methods are judgment
+
+## D47 (2026-12-14): vendor pages read
+- 2>2 product-feeds.md - Meta catalogue read; TikTok catalogue not found
+- 2>2 marketplace-listings.md - noon FBP fees read; FBN page empty
+- 2>2 delivery-returns.md - law text unreadable by tool
+- 2>2 retail-media-measurement.md - Amazon vendor 14 days read; per-ad-type
+  windows
+- 2>2 store-structure.md, referral-and-affiliate.md - Google pages read; rates
+  judgment
+- 2>2 every other file - Read log added

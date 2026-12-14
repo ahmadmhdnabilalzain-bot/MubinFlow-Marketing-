@@ -111,6 +111,20 @@ date read before acting.
   marbuta) as different words; test them.
 - A sale collection that stays up all year and trains discount waiting.
 
+## Vendor basis for the structure rules, read 2026-12-14
+- Google's ecommerce URL page [S16628] gives three reasons URL design
+  matters: a #fragment variant (/product/t-shirt#black) is one page to
+  Google, so colour pages need real URLs; two URLs for one page
+  (/product/black-t-shirt and /product?sku=1234) waste crawling; and a
+  changing value such as a timestamp looks like endless pages. It adds
+  that on a hosted platform most of this is already handled.
+- Google's pagination page [S16629] says to link pages sequentially and to
+  avoid indexing URLs that hold filters or alternative sort orders;
+  that is the source for the faceted-URL trap above, and it also
+  covers "load more" buttons, which need crawlable page links.
+- Everything on this page about menu depth, default sort and filter
+  counts stays a pack method [judgment]; no vendor page sets a number.
+
 ## Read log 2026-12-14
 Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S12].

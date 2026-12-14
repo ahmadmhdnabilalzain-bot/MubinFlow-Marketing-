@@ -28,3 +28,12 @@ earlier dated reading; advanced methods are tagged judgment.
 - `launch-and-audit-playbook.md`: 2 (was 1); gate added; examples fictional
 - `paywalls-and-upgrade-screens.md`: 2 (was 2); Apple 3.1.2 re-read; Play
   billing unread
+
+## D47 (2026-12-14): vendor pages read
+- 2>3 apple-ads.md - countries page lists UAE; ad group page read
+- 2>3 in-app-events.md - Play promotional content pages read; UAE not in Events
+  tab
+- 2>3 paywalls-and-upgrade-screens.md - Play subscriptions page read
+- 2>2 store-listing.md - Play asset folds still do not render
+- 2>2 every other file - Read log added; vendor pages blocked or judgment
+  methods

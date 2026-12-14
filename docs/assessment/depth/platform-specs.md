@@ -42,3 +42,24 @@ earlier dated reading; advanced methods are tagged judgment.
 - `quick-reference.md`: 2 (was 2); summary file
 - `refresh-procedure.md`: 2 (was 1); procedure only
 - `sms-segments.md`: 2 (was 2); TS 23.040 text not re-read today
+
+## D47 (2026-12-14): vendor pages read, conflicts settled
+- 2>2 organic/x.md - conflict settled from developer docs; help pages bot-
+  blocked
+- 2>2 organic/instagram.md - hashtags 5/30 and carousel 50/100 settled; profile
+  sizes
+- 2>2 organic/tiktok.md - consumer help renders no text; ads and API pages read
+- 2>2 organic/hashtags-and-handles.md - Arabic rules still unpublished
+- 2>3 ads/meta-ads.md - safe zone percentages read; pixel figures withdrawn
+- 2>3 ads/ai-search-ads.md - both OpenAI help pages read; UAE not stated by
+  vendor
+- 2>2 ads/tiktok-snap-ads.md - TikTok ads page read; Snap 150 px unpublished
+- 2>2 ads/microsoft-apple-ads.md - RSA limits and UAE read; image object page
+  404
+- 2>3 ads/linkedin-ads.md - Lead Gen Form fields read
+- 2>2 ads/amazon-ads.md - UAE listed as locale; no UAE length row
+- 2>2 ads/audio-ads.md - Anghami has no readable advertiser page
+- 2>3 sms-segments.md - TS 23.040 and 23.038 v18.0.0 read as PDF
+- 2>2 quick-reference.md, delivery-ceilings.md, encoding-settings.md,
+  organic/ceilings-organic.md - X and carousel figures aligned
+- 2>2 every other file - Read log added; pages fetched and checked, see file
