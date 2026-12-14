@@ -12,7 +12,8 @@ const PACK = 'skills/web-developer';
 const BENCH = 'docs/benchmarks/web-award-sites';
 const W3 = `${PACK}/library/w3`;
 const read = (p) => fs.readFileSync(p, 'utf8');
-const METHODS = ['first-frame-and-gates', 'weight-ledger-from-teardowns',
+const METHODS = ['idea-patterns-from-the-best',
+  'first-frame-and-gates', 'weight-ledger-from-teardowns',
   'recurring-stacks-by-site-kind', 'showroom-and-configurator-choices',
   'food-and-hospitality-3d', 'bilingual-and-crawlable-rich-sites',
   'probe-a-site'];
@@ -36,7 +37,7 @@ test('every new file exists, is dated and fits the line rules', () => {
 });
 
 test('each method has a rule, a default, a departure and a trap', () => {
-  for (const n of METHODS.slice(0, 6)) {
+  for (const n of METHODS.filter((m) => m !== 'probe-a-site')) {
     const text = read(`${W3}/${n}.md`);
     for (const w of ['Rule', 'Default', 'Depart when', 'Trap']) {
       assert.ok(text.includes(`**${w}`) || text.includes(w), `${n}: ${w}`);

@@ -223,7 +223,10 @@ these patterns was run with `dir="rtl"` and Arabic text. See
 ## Code that was run
 
 All patterns here were built on a scratch page (three.js 0.170, a local
-server, Playwright 1.63 with Chromium, software graphics, device pixel
-ratio 1) and checked: console clean apart from the graphics driver's
-own performance notes, poster shown with reduced motion, scroll value
-reaching 1, frames stopping off-screen. [S724]
+server, Playwright 1.63 with Chromium, software graphics, screenshots at
+device pixel ratio 1) and checked: the scene drew (a torus knot on a
+right-to-left Arabic page), console clean apart from the graphics
+driver's own performance notes, frame time by `requestAnimationFrame`
+averaging 16.7 ms with a 95th percentile of 16.8 ms on a 960 by 540
+page, poster shown with reduced motion, scroll value reaching 1, frames
+stopping off-screen. [S724]

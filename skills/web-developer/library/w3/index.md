@@ -14,6 +14,8 @@ Verified: 2026-12-13. Evidence tag for our own measurements: [S724].
 
 ## Methods
 
+- [Idea patterns](idea-patterns-from-the-best.md): read first on any "like the
+  best sites" brief, to choose the idea and its cost tier before tools.
 - [First frame and gates](first-frame-and-gates.md): read before any
   loader, enter button, consent layer, poster or heavy scene.
 - [Weight ledger](weight-ledger-from-teardowns.md): read to budget a rich

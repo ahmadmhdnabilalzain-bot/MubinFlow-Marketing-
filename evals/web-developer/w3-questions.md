@@ -269,3 +269,21 @@ Expected: Babylon.js for rule-heavy configurators (two big brand tools use it);
   scene.
 
 File: library/w3/recurring-stacks-by-site-kind.md
+
+### Q34
+Name the three cost tiers of the idea patterns and a pattern in the cheapest.
+Expected: Tier 1: no 3D engine, 3 MB or less on desktop (one type voice,
+  photograph and reservation, interface as hero, character voice). Tier 2: one
+  small scene or loop, 6 MB or less, scene 3 MB or less on a phone. Tier 3: a
+  real-time scene or world, staged, scene stage 5 MB or less on desktop.
+
+File: library/w3/idea-patterns-from-the-best.md
+
+### Q35
+Two idea patterns fit a client. Which do you take, and when do you depart?
+(expert)
+Expected: The lower tier. Depart when the client's competitors already use
+  the same pattern; then change one part of it (the verb, the place, the
+  toggle) so the site is not a copy of the category.
+
+File: library/w3/idea-patterns-from-the-best.md
