@@ -36,42 +36,48 @@ export function easingToken(value, ranges) {
   return null;
 }
 
+function durationFinding(it, t) {
+  const [lo, hi] = t.ms;
+  if (t.scrollLinked) {
+    return it.durationMs > 0 ? ['scroll-linked-duration',
+      'scroll-linked move: give an animation range, not a duration'] : null;
+  }
+  if (it.durationMs >= lo && it.durationMs <= hi) return null;
+  return ['duration', `${it.durationMs} ms is outside ${lo} to ${hi} ms`];
+}
+
+function easingFinding(it, t, ranges) {
+  const tok = easingToken(it.easing, ranges);
+  const family = ranges.families[t.ease];
+  if (tok && family.includes(tok)) return null;
+  return ['easing', `easing ${JSON.stringify(it.easing)} is not one of `
+    + family.join(', ')];
+}
+
+function otherFindings(it) {
+  const out = [];
+  if (it.exitMs !== undefined && it.exitMs > 0.8 * it.durationMs) {
+    out.push(['exit-longer',
+      `exit ${it.exitMs} ms is over 80 per cent of entrance`]);
+  }
+  if (!it.reduced || String(it.reduced).trim() === '') {
+    out.push(['reduced-missing', 'no reduced-motion variant written']);
+  }
+  return out;
+}
+
 export function checkSpec(spec, ranges = loadRanges()) {
   const items = Array.isArray(spec) ? spec : spec.items || [];
   const findings = [];
-  const add = (i, technique, rule, message) =>
-    findings.push({ index: i, technique, rule, message });
-  items.forEach((it, i) => {
+  items.forEach((it, index) => {
     const t = ranges.techniques[it.technique];
-    if (!t) {
-      add(i, it.technique, 'unknown-technique',
-        `"${it.technique}" is not in the catalogue`);
-      return;
-    }
-    const [lo, hi] = t.ms;
-    if (t.scrollLinked) {
-      if (it.durationMs > 0) {
-        add(i, it.technique, 'scroll-linked-duration',
-          'scroll-linked move: give an animation range, not a duration');
-      }
-    } else if (!(it.durationMs >= lo && it.durationMs <= hi)) {
-      add(i, it.technique, 'duration',
-        `${it.durationMs} ms is outside ${lo} to ${hi} ms`);
-    }
-    const tok = easingToken(it.easing, ranges);
-    const ok = tok && ranges.families[t.ease].includes(tok);
-    if (!ok) {
-      add(i, it.technique, 'easing',
-        `easing ${JSON.stringify(it.easing)} is not one of `
-        + `${ranges.families[t.ease].join(', ')}`);
-    }
-    if (it.exitMs !== undefined && it.exitMs > 0.8 * it.durationMs) {
-      add(i, it.technique, 'exit-longer',
-        `exit ${it.exitMs} ms is over 80 per cent of entrance`);
-    }
-    if (!it.reduced || String(it.reduced).trim() === '') {
-      add(i, it.technique, 'reduced-missing',
-        'no reduced-motion variant written');
+    const found = t
+      ? [durationFinding(it, t), easingFinding(it, t, ranges),
+        ...otherFindings(it)].filter(Boolean)
+      : [['unknown-technique',
+        `"${it.technique}" is not in the catalogue`]];
+    for (const [rule, message] of found) {
+      findings.push({ index, technique: it.technique, rule, message });
     }
   });
   return { checked: items.length, findings, ok: findings.length === 0 };
