@@ -2109,3 +2109,13 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: provider deadline moved from 31 July to 30 October 2026; 1 January
   2027 unchanged; 32 providers approved
+## S30610
+- title: Cabinet Decision 40 of 2017 on administrative penalties for violating
+  tax laws, as amended to Cabinet Decision 129 of 2025 (unofficial translation)
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/wp-content/uploads/2025/11/Cabinet-Decision-No.-40-of-2017-and-its-amendments-v14.11.25.pdf
+- published: 2025-11-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Table 1 items 1 to 15 and Table 3 items 1 to 6 penalty amounts;
+  tables amended effective 14 April 2026

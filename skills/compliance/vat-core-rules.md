@@ -110,9 +110,12 @@ from 2027 is in [the e-invoicing file](e-invoicing-agency-invoices.md).
 - Buyer-raised invoices need a written agreement and the words "Tax
   Invoice raised by buyer" (Art 59(9)); an agent that is a registrant
   may invoice for its principal (Art 59(11)) [S30600].
-- Electronic: a voluntary or mandatory e-invoice replaces clauses 2,
-  3, 5, 7, 8 and 15 of Art 59, so the simplified form falls away in
-  the e-invoicing system [S30600 Art 59(16)].
+- Electronic: a voluntary or mandatory e-invoice disapplies clauses
+  2, 3, 5, 7, 8 and 15 of Art 59, so a person issuing e-invoices
+  issues the full Art 59(1) tax invoice every time: no simplified
+  invoice, no waiver for wholly zero-rated supplies, no FTA
+  exemption from particulars [S30600 Art 59(16)]. Credit notes: Art
+  60(1)(e) and clauses 2 and 3 fall away likewise (Art 60(8)).
 
 ## Tax credit note (Decree-Law Art 61 to 63, 70; Exec Reg Art 60)
 
@@ -132,6 +135,34 @@ from 2027 is in [the e-invoicing file](e-invoicing-agency-invoices.md).
 - A kill fee or make-good discount after invoicing therefore needs a
   credit note inside 14 days, not a free-text adjustment on the next
   invoice.
+
+## Administrative penalties (read 2026-12-14)
+
+Cabinet Decision 40 of 2017, tables as amended by Cabinet Decision 129
+of 2025, effective 14 April 2026 [S30610]. Figures in AED:
+- Late VAT registration application: 10,000 (Table 1, item 3).
+- Late VAT return: 1,000 the first time, 2,000 on repetition within 24
+  months (item 8). Late payment of payable tax: 14% a year, charged
+  monthly for each month or part on the unsettled amount, from the
+  day after the due date (item 9). Incorrect return: 500, unless
+  corrected before the return deadline or by a voluntary disclosure
+  with no change in tax due (item 10).
+- Voluntary disclosure of an error: 1% a month of the tax difference
+  (item 11); no disclosure before an audit notice: 15% fixed plus 1% a
+  month (item 12).
+- Registrant that fails to calculate tax it must account for on
+  another person's behalf, the reverse-charge case: 14% a year on
+  the unsettled tax, charged monthly (item 14). Failure to calculate
+  import tax: 50% of the unpaid tax (item 15).
+- Failure to keep records: 10,000, or 20,000 on repetition within 24
+  months (item 1); failure to submit records in Arabic on request:
+  5,000 (item 2).
+- VAT table (Table 3): no tax invoice or alternative document within
+  the legal period: 2,500 for each detected case (item 4); no tax
+  credit note within the period: 2,500 for each case (item 5); failing
+  the conditions for issuing e-invoices and e-credit notes: 2,500 for
+  each case (item 6); prices not shown inclusive of tax: 5,000 (item
+  1) [S30610]. Quote with the date and say the accountant confirms.
 
 ## Limits of this file
 

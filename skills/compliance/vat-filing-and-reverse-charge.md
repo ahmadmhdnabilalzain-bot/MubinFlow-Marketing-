@@ -25,7 +25,9 @@ in [the e-invoicing file](e-invoicing-agency-invoices.md).
   [S30600]. Core invoicing and registration rules:
   [VAT core rules](vat-core-rules.md).
 - Late filing makes the taxpayer liable to fines under the FTA's
-  administrative penalties decision [S187]. Quote no figure.
+  administrative penalties decision [S187]; figures (AED 1,000 first
+  late return, 14% a year on late payment, from 14 April 2026 tables)
+  are in [VAT core rules](vat-core-rules.md).
 - The period belongs to the registrant, not to the calendar: read it on
   the client's FTA registration. A business may have quarters that end
   on 31 March, 30 June, 30 September and 31 December, or a staggered
