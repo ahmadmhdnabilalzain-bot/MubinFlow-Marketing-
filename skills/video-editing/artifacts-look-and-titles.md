@@ -1,5 +1,7 @@
 # Look and title artifacts
 
+Verified: 2026-12-14 (ITU pages read: BT.709-6 and BT.1886 in force)
+
 Read when writing grade notes or a title sheet. Each is exact enough
 for a renderer or a person in any editor to rebuild it. Examples use the
 fictional Daleel Home Care and Rimal Roastery. An automated check confirms the
@@ -15,16 +17,18 @@ the grade.
 Signal scale: every value below acts on the encoded signal `E` of each
 colour channel (red, green, blue) on a scale of 0 to 1. For 8-bit
 limited-range video, `E = (code - 16) / 219` for the colour channels
-and luma; chroma is `(code - 128) / 224`. [S12] The codes come from the
+and luma; chroma is `(code - 128) / 224`. [S12][S17652] The codes come from the
 tagged YCbCr by the tagged matrix (BT.709 coefficients 0.2126, 0.7152,
-0.0722 for luma). [S12] Values are not clipped until the output step.
+0.0722 for luma). [S12][S17652] Values are not clipped until the output step.
 
 Operations, in chain order, each defined as a formula or named method:
 1. **Input transform**: from the clip's tagged space to the working
    space; named in and out spaces. Log clips get the technical
    transform here (colour-scopes-and-transforms.md).
 2. **Exposure** (per shot, correction): decode to linear light with the
-   reference power law, `L = E^2.4` [S15]; scale `L2 = L x 2^stops`
+   reference power law, `L = E^2.4` [S15][S17660] (the
+   recommendation's formula carries black-level terms and gamma 2.404;
+   2.4 is the working figure); scale `L2 = L x 2^stops`
    (+0.5 stop is x1.414); re-encode `E = L2^(1/2.4)`.
 3. **White balance** (per shot, correction): in linear light, scale
    red, green and blue by gains that map the shot's source white point

@@ -1,11 +1,12 @@
 # Model parameters, dated
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (every Higgsfield and ElevenLabs
+field below re-read against the vendor page that day, S17600 to S17629)
 
 The host supplies, with each task, the current parameter list of the
 model it offers: fields, ranges, defaults and the date. Use that
 list. When the host supplies none, use this file and write on the
-sheet "parameters: pack, 2026-12-06". Never read a provider page at
+sheet "parameters: pack, 2026-12-14". Never read a provider page at
 run time as a step of the job; an agent cannot always do so.
 
 ## Sizes
@@ -49,7 +50,8 @@ entries below.
 
 ## Higgsfield video
 
-Seedance 2.0 (`/bytedance/seedance-2.0/...`) [S15][S16][S17]:
+Seedance 2.0 (`/bytedance/seedance-2.0/...`) [S15][S16][S17]
+(re-read [S17600][S17601][S17602]):
 - Workflows: text to video, image to video, reference to video.
 - `duration` integer 4 to 15, default 5. `resolution` 480p, 720p,
   1080p, 4k; default 720p. `generate_audio` default true.
@@ -63,10 +65,17 @@ Seedance 2.0 (`/bytedance/seedance-2.0/...`) [S15][S16][S17]:
 - Prompt: image to video optional, text to video required; no
   length limit stated. Seed: none in its schema.
 - Costly defaults to set: `resolution`, `generate_audio`, `duration`.
+- Re-read 14 Dec: every range, default and array limit above matched
+  the three pages; `prompt` has no stated maximum.
 
-Seedance 2.5 [S32]: workflows text, image, reference, video edit and
-extend; use only when the host lists its parameters. Editing and
-extending are separate paid calls and count as steps.
+Seedance 2.5 [S32][S17609]: workflows text, image, reference, video
+edit and extend; use only when the host lists its parameters. Editing
+and extending are separate paid calls and count as steps. Video edit
+and extend take `resolution` 480p, 720p or 1080p (default 720p), `bitrate_mode`
+`standard` or `high` (default high: set it) and `generate_audio`
+(default true) [S17610][S17611]; extend `duration` 4 to 30 (default 5);
+edit takes no `duration`. `asset://` references are refused: use public
+HTTPS URLs.
 
 Kling 3.0 (`/kling-video/v3.0/{std,pro,4k}/...`, `v3.0-turbo`)
 [S18][S19][S33]:
@@ -84,13 +93,20 @@ Kling 3.0 (`/kling-video/v3.0/{std,pro,4k}/...`, `v3.0-turbo`)
   4k, turbo), `sound`, `duration`.
 
 Kling O3 first and last frame (`/kling-video/o3/first-last-frame`)
-[S20][S34]: `first_frame_url` required, `last_frame_url` optional,
+[S20][S34] (re-read [S17605]):
+`first_frame_url` required, `last_frame_url` optional,
 `mode` std, pro or 4k (default pro), `sound` default off, duration
 3 to 15 (default 5), aspect 16:9, 9:16, 1:1 (no default). Same prompt
 limits as Kling 3.0. Seed: none in its schema. Set `mode`
 explicitly: the default is the middle tier.
 
-Cinema Studio 4.0 (`/higgsfield/cinema-studio/4.0`) [S35]: text to
+Cinema Studio 4.0 (`/higgsfield/cinema-studio/4.0`) [S35][S17608]:
+`duration` 4 to 30 (default 5); `resolution` 480p or 720p only (default
+720p), so it cannot reach a 1080 x 1920 master; `aspect_ratio` default
+16:9; `generate_audio` default true. Creative controls (`era`,
+`genre`, `light`, `pacing`, `camera_lens`, `camera_model`,
+`camera_aperture`, `camera_movement`, `color_palette`) are omitted to let
+the model choose; the word "auto" is refused. Text to
 video without references; with any media array it is reference to
 video; at most 30 images, 10 videos, 10 audio files, 50 items total;
 references in the prompt as `<<<image_1>>>` style tokens. Editing
@@ -98,7 +114,7 @@ and extension use Seedance 2.5 endpoints.
 
 ## Higgsfield image
 
-Soul 2 (`/higgsfield-ai/soul/v2/standard`) [S21]:
+Soul 2 (`/higgsfield-ai/soul/v2/standard`) [S21][S17606]:
 - `aspect_ratio` default 1:1 (9:16, 16:9, 4:3, 3:4, 2:3, 3:2).
   `resolution` 720p or 1080p, default 720p. `batch_size` 1 or 4,
   default 1: always 1. `seed` 1 to 1,000,000, random by default.
@@ -108,9 +124,12 @@ Soul 2 (`/higgsfield-ai/soul/v2/standard`) [S21]:
 - `custom_reference_id` needs a completed character the account
   owns; strength above 0 and up to 1 (0 fails at runtime).
   Training a character is a paid step and counts.
+- `style_id` has a default style; `style_strength` is accepted but has
+  no effect today: do not set it and do not report it as a lever.
+  `seed` may not be sent as null.
 - Costly defaults to set: `resolution`, `batch_size`.
 
-Marketing Studio Image (`/marketing-studio/image`) [S22]:
+Marketing Studio Image (`/marketing-studio/image`) [S22][S17607]:
 - Prompt 1 to 5,000 characters. `quality` low, medium, high; default
   high. `resolution` 1k, 2k, 4k; default 2k (pixel size depends on
   aspect). `aspect_ratio` auto, 1:1, 3:2, 2:3, 4:3, 3:4, 16:9, 9:16,
@@ -121,29 +140,67 @@ Marketing Studio Image (`/marketing-studio/image`) [S22]:
 - Seed: none in its schema. Costly defaults to set: `quality`,
   `resolution`, `aspect_ratio`.
 
+Grok Image 2.0 [S17616]: `quality` low or medium (default medium),
+`resolution` 1k or 2k (default 1k), `aspect_ratio` default auto, up to 10
+`image_urls`, one image per request, no batch field.
+
+Genjutsu (restyle, motion transfer, object swap) take `resolution` 480p,
+720p or 1080p, default 720p [S17613][S17614][S17615]: set it.
+
+## Account limits and retries
+
+Concurrency is the account's limit; requests above it queue and start by
+themselves; a full queue returns 429 with `Retry-After` [S17617]. Send an
+`Idempotency-Key` of 1 to 255 visible ASCII characters per attempt; the
+same key with a changed body returns 422 [S17618]. A presigned upload URL
+expires after one hour [S17619]. Failed or moderated requests are not
+charged; finished files are kept seven days (S14521).
+
 ## ElevenLabs
 
-- Speech (`POST /v1/text-to-speech/{voice_id}`) [S9]: set `model_id`
+- Speech (`POST /v1/text-to-speech/{voice_id}`) [S9][S17627]: set `model_id`
   (`eleven_v4`, `eleven_multilingual_v2`, `eleven_flash_v2_5`).
   `voice_settings`: `stability` default 0.5, `similarity_boost`
   default 0.75, `style` default 0, `speed` default 1,
   `use_speaker_boost` default true. On v4 the Style and Speed
-  controls are not available [S2]. `seed` 0 to 4,294,967,295, best
+  controls are not available [S2][S17628]; the API default `model_id`
+  is `eleven_multilingual_v2`, so set it. `seed` 0 to 4,294,967,295, best
   effort. `apply_text_normalization` auto, on or off, default auto.
   `output_format` default `mp3_44100_128`; higher bit rates and PCM
   need higher plans. Up to 3 pronunciation dictionary locators.
   `language_code` is not supported for multilingual_v2 models.
-- Sound effects [S3]: `text`; `model_id` set explicitly
+- Sound effects [S3][S17622][S17623]: `text`; `model_id` set explicitly
   (`eleven_text_to_sound_v3`; the API default is deprecated v2);
   `duration_seconds` unset means the model guesses, so set it, from
   0.5 to 30 (the capability page says 0.1: the pages disagree, use
-  the stricter); `loop` default false; `prompt_influence` 0 to 1,
+  the stricter; 14 Dec: the API page still says 0.5, the capability page
+  0.1, and it prices 40 credits a second when a length is set);
+  `loop` default false; `prompt_influence` 0 to 1,
   default 0.3. No exclusion field.
-- Music (`POST /v1/music`) [S38]: `model_id` default is `music_v1`,
+- Music (`POST /v1/music`) [S38][S17625]: `model_id` default is `music_v1`,
   which is deprecated: always set `music_v2_5`. Prompt route:
   `prompt`, `music_length_ms` 3,000 to 600,000 (pages elsewhere say 5
   minutes: ask for 300,000 or less), `force_instrumental`; no
   exclusion field; `seed` cannot be used with a prompt. Composition
   plan route: chunks with `positive_styles` and optional
   `negative_styles`; `seed` allowed. `sign_with_c2pa` for mp3.
-- Transcription for checks: Scribe v3 by the product's analysis [S7].
+  `output_format` auto gives mp3_48000_192 on
+  v2 models. `music_v1` is removed on 31 January 2027 [S17624].
+- Transcription for checks: Scribe v3 by the product's analysis [S7][S17629].
+
+## Choosing
+
+- Take sizes, ranges and defaults from the host's list first; this file
+  is the fallback and carries its own date. When the two disagree, the
+  host's list wins and the sheet says so.
+- A field with a costly default is set even when the default looks
+  right: the default is the vendor's and can move between reads.
+- A model that cannot reach the master (Cinema Studio stops at 720p) is
+  chosen only when the brief allows a smaller file; do not upscale to
+  rescue the choice (transformations.md).
+- Two pages disagreeing (effect length 0.1 or 0.5 seconds): use the
+  stricter and say so on the sheet.
+- Never set a field because it exists: `style_strength` does nothing
+  today, so setting it only suggests control the model does not give.
+- Never read a vendor page at run time: this file is read by the lead
+  on the date above and carries the date to the sheet.

@@ -1,11 +1,13 @@
 # Pro Tools and Audition: where the controls are
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (read again, still refused: see below)
 
 Read when the sound steps in [tool map](tool-map.md) name Premiere,
 Resolve or Final Cut but the sound person works in Adobe Audition or
 Avid Pro Tools. Adobe's and Avid's help pages returned HTTP 403 to an
-automated read on 2026-12-10, so every control name below is from
+automated read on 2026-12-10, and again on 2026-12-14 (plain fetch
+and the page-render tool both gave "Access Denied"), so every control name below
+is from
 product knowledge and is [unverified]. Names move between versions:
 check the menu in the version on the desk, then correct this file.
 
@@ -42,3 +44,15 @@ check the menu in the version on the desk, then correct this file.
   [judgment].
 - Do not write a step for a control you have not seen; ask the person
   at the desk for a screenshot of the menu.
+
+## Choosing
+
+- A control name from this file is a pointer, not a step: confirm it on
+  the desk in the version in use before writing it into a hand-over.
+- The editor's own meters first (Resolve, Premiere, Final Cut: see
+  tool-map.md); Audition or Pro Tools only when the sound person works
+  there.
+- The target and true-peak limit come from the destination, never from
+  the tool's preset; measure the bounce again with a second meter.
+- Never write a step for a control nobody has seen: ask for a
+  screenshot of the menu.

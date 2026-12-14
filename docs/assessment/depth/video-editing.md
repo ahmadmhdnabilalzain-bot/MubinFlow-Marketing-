@@ -56,3 +56,28 @@ the worker before and after deepening.
 | variants-and-sound-off.md | 2 | 2 | no Choosing |
 | worked-decisions-2.md | 1 | 2 | Choosing added; no dated source |
 | worked-decisions.md | 1 | 2 | Choosing added; no dated source |
+
+## D57 (14 Dec 2026)
+
+Pages read again on 14 Dec: YouTube upload settings, Apple ProRes, ITU
+BT.709, BT.1886, BT.1702, BT.2100, H.264, H.265, EBU R 95, SVT audio,
+Frame.io guide, Final Cut Pro guide, iZotope (S17650 to S17662). Adobe
+Audition and Avid pages refused (403, "Access Denied").
+Form: `before>after path - what is missing`.
+
+2>3 export-and-delivery.md - none; keyframe rule corrected to the page
+2>3 media-management.md - none; Choosing added
+2>3 artifacts-look-and-titles.md - none; BT.1886 gamma 2.404 noted
+2>3 final-check.md - none; BT.1702-3 text read
+2>3 music-led-and-synthesised-sound.md - none
+2>2 daw-control-names.md - Adobe and Avid pages refused; [unverified]
+2>2 artifacts-picture.md - Choosing added; names no vendor setting
+2>2 feedback-notes.md - Choosing added; names no vendor setting
+2>2 variants-and-sound-off.md - Choosing added; no vendor setting
+2>2 library/h9/index.md - Choosing added; an index
+2>2 broll-and-archive.md - names no vendor setting; untouched
+2>2 cutting-craft.md - names no vendor setting; untouched
+2>2 music-direction.md - names no vendor setting; untouched
+2>2 scoring-sheet.md - names no vendor setting; untouched
+2>2 worked-decisions.md - names no vendor setting; untouched
+2>2 worked-decisions-2.md - names no vendor setting; untouched

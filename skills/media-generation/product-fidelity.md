@@ -1,6 +1,6 @@
 # Product fidelity with generated video and pictures
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 A real pack, label and logo stay true. This is the strongest rule of
 the pack and it is a hard gate: a frame in which the product's shape,
@@ -43,23 +43,26 @@ survives is not stated by any page: judge it in the frames [judgment].
 
 - Seedance 2.0 image to video: `image_url` is the first frame and
   framing follows it; `end_image_url` is an optional last frame
-  [S15]. The strongest hold on the pack's look, because the first
+  [S15][S17600]. The strongest hold on the pack's look, because the first
   frame is the photograph itself. [judgment]
 - Seedance 2.0 reference to video: 1 to 9 images, 1 to 3 videos, 1 to
   3 audio files; assets are named by label in the prompt; put the one
-  needing the most precise reference first [S17][S23]. It re-draws
+  needing the most precise reference first
+  [S17][S23][S17602][S17630]. It re-draws
   the subject from the references, so the label may drift.
-- Seedance 2.5: image, reference and video-edit workflows [S32];
+- Seedance 2.5: text, image, reference, video-edit and extend workflows
+  [S32][S17609];
   the host's list gives fields.
 - Kling 3.0 image to video: `image_url` first frame, optional
   `last_image_url`; `elements` are Kling element ids the account owns
-  [S19][S18]. First-frame hold as with Seedance.
+  [S19][S18][S17604]. First-frame hold as with Seedance.
 - Kling O3: first and last frame, image reference and video edit; a
-  video edit takes up to four images [S20][S44][S34].
+  video edit takes up to four images and four elements
+  [S20][S44][S34][S17612].
 - Marketing Studio Image: edits from up to 16 images; with enhancement
-  on, the product comes first and needs a preset [S22]. A good
+  on, the product comes first and needs a preset [S22][S17607]. A good
   choice for a plate or a product in a new scene.
-- Grok Image 2.0: up to ten references for editing [S47].
+- Grok Image 2.0: up to ten references for editing [S47][S17616].
 - Soul 2: a character reference for a person, not a product
   reference [S21].
 - Cinema Studio 4.0: up to 30 images, 10 videos, 10 audio files
@@ -101,3 +104,17 @@ viewer's report on fidelity in motion (judging.md).
 - A reference with someone else's text or a stranger's face.
 - Animating the pack when it could stay still.
 - Fixing brand colour by wording instead of the renderer.
+
+## Choosing
+
+- The real photograph exists and the product does not need to move:
+  hold it and move the scene around it; no model draws the pack.
+- The product must move (poured, turned): image to video from the
+  client's photograph, short, one move, label judged in motion.
+- Only references exist (a worn item, a hand-held pack): reference
+  generation, with the label added by the renderer afterwards; expect
+  one attempt in two to fail the label gate.
+- Never take a model for its label fidelity: no vendor page states it,
+  so the frames decide on every attempt (judging.md, gate 3).
+- A product drawn from words alone is never chosen; stop and ask the
+  client for photographs.

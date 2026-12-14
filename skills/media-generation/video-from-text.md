@@ -1,6 +1,6 @@
 # Requests for video from text
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Use text to video only when no picture of the scene exists and none
 should (mood plates, abstract motion, atmosphere, b-roll with no
@@ -14,19 +14,20 @@ Write in the order the chosen model's own guide gives. For the
 models the operator can call:
 
 - Kling: subject with description, subject movement, scene, then
-  optionally camera language, lighting and atmosphere [S26]. Subject
+  optionally camera language, lighting and atmosphere [S26][S17633]. Subject
   description is a few short sentences of visible facts; movement
   simple enough for the clip's length; the scene short.
 - Seedance 2.0: precise subject, action details, scene and
   environment, lighting and colour tone, camera movement, visual
-  style, image quality, then constraints [S23]. Define a subject by
+  style, image quality, then constraints [S23][S17630]. Define a subject by
   two or three stable visible features and use one label every time
   [S23]. For several shots, "Shot 1, Shot 2, Shot 3" in event order;
   per shot: camera move, subject action, position, sound [S23].
 
 Google's Veo guide (split the idea into subject, background and
 action; one specific moment per short prompt) is borrowed craft:
-the operator cannot call Veo [S24][S25]. Use it for the one-moment
+the operator cannot call Veo [S24][S25][S17631][S17632]. Use it for
+the one-moment
 habit only. [judgment]
 
 Sheet order of your own: subject, action, setting, camera, light,
@@ -67,7 +68,7 @@ multi-shot is one step (video-from-image.md, sequences).
   seconds; a cutaway of 2 to 4 seconds trimmed from the minimum.
   [judgment]
 - Seedance cannot go below 4 seconds and Kling 3.0 below 3
-  [S16][S18]; trim in editing.
+  [S16][S18][S17601][S17603]; trim in editing.
 - Never generate 10 seconds to cut 3. [judgment]
 - A story longer than one shot: plan it as shots first
   (video-from-image.md, sequences).
@@ -80,7 +81,7 @@ paid calls. Size: the vertical master (model-parameters.md, sizes),
 so tier 1080p.
 
 - Model: Seedance 2.0 text to video; `duration` 4; `resolution`
-  1080p; `aspect_ratio` 9:16; `generate_audio` false [S16].
+  1080p; `aspect_ratio` 9:16; `generate_audio` false [S16][S17601].
 - Request: "Slow fixed shot of a bright empty living room floor with
   pale tiles. Warm morning sunlight enters from a window on the left
   and the patch of light drifts slowly to the right across the
@@ -99,3 +100,19 @@ so tier 1080p.
 - A story in one prompt.
 - Adjectives for feeling in place of visible details.
 - A brand colour or a label asked for in text to video.
+
+## Choosing
+
+- No picture of the scene exists and none should: mood plates,
+  abstract motion, atmosphere. Anything with the client's product or
+  premises goes through video-from-image.md instead.
+- Which model: the one whose own guide describes the shot; Seedance for
+  a single slow move with constraint wording, Kling for a multi-shot
+  call from one description.
+- A 15-second need: shots on paper, one action each, then one
+  multi-shot call or separate clips (video-from-image.md sets the
+  count).
+- Never borrow a Veo or other uncallable model's field names; borrow the
+  one-moment habit only.
+- Never put quoted speech in a text-to-video request: the Veo guide
+  advises against quotation marks because text may be rendered.

@@ -96,3 +96,17 @@ A variant changes only the opening so a test can say which opening works.
 Failure modes: variants that differ in length or loudness; a variant with a
 new claim; an unnamed file nobody can trace; calling the winner without
 a control.
+
+## Choosing
+
+- Most social pieces are watched with sound off: edit for the muted
+  viewer by default, and add sound as a second layer.
+- A test between hooks: change one thing in the first three seconds,
+  keep everything else equal, two to four variants and one control.
+- A new claim in a variant is a new piece: it goes through the
+  copywriter and compliance, not through this file.
+- A variant that must be longer than the control by more than half a
+  second: shorten the body only where nothing is lost and log it;
+  otherwise it is a different test.
+- Never call a winner without a control, and never test two changes in
+  one variant.

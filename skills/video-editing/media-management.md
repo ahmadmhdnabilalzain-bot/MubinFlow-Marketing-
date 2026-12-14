@@ -1,5 +1,8 @@
 # Media management
 
+Verified: 2026-12-14 (Frame.io, Apple pages re-read, S17658,
+S17659, S17651)
+
 Read when ingesting, naming, storing, proxying, backing up or handing
 over a project. A project is done when another editor can open it on
 another machine and find every file without asking anyone. Output:
@@ -8,7 +11,7 @@ the folder tree, the naming log and the hand-over note below.
 ## Ingest
 
 1. Copy cards or phone exports with a tool that checks each file with
-   a checksum, never a drag and drop; keep the checksum list. [S29]
+   a checksum, never a drag and drop; keep the checksum list. [S29][S17658]
    Done when the checksum of every copy matches its source.
 2. Make three copies before the card is cleared: working drive,
    second drive, and an off-site or cloud copy (three copies, two
@@ -79,16 +82,17 @@ file lands in its place.
 ## Proxies
 
 - Proxies are small, edit-friendly copies, made inside the editor or by
-  a renderer. [S28] Give them the same file names and timecode as the
+  a renderer. [S28][S17659] Give them the same file names and timecode as the
   originals so the project can relink. [judgment]
 - Make proxies when the originals are heavy (4K, long GOP, high bit
   rate, phone HEVC) or the machine is slow. Otherwise edit the
-  originals. [S29]
+  originals. [S29][S17658]
 - A common intermediate edit codec is the ProRes family, which has
-  lighter and heavier versions. [S27]
+  lighter and heavier versions (Proxy, LT, 422, HQ, 4444). [S27][S17651]
 - Do the story, rhythm, titles and sound on proxies. Do colour,
   noise and focus judgement, the final export and the check on the
-  originals or the high-quality master. [S29]
+  originals or the high-quality master; the guide warns that proxies
+  suit only basic colour work. [S29][S17658]
 - Verify relink without comparing pixels (two encodes never match):
   the frame count, duration, frame rate, start timecode and resolution
   of the proxy equal the original's. Done when all agree
@@ -159,3 +163,16 @@ second machine.
   rate and convert the outliers once.
 - Cloud-only copies that nobody can reach: record who holds the
   access.
+
+## Choosing
+
+- A shoot under a day on a fast machine: edit the originals; proxies add
+  a step and a relink risk for no gain.
+- 4K, long-GOP or phone HEVC on a slow machine: proxies, with the same
+  names and timecode as the originals, relinked for colour and export.
+- A client who will receive the project: the hand-over note and the
+  folder tree matter more than the proxy codec.
+- Backup: three copies, two media, one off site for anything not
+  reproducible; a card is cleared only after the checksums match.
+- Never judge colour, noise or focus on a proxy, and never rename an
+  original after ingest.

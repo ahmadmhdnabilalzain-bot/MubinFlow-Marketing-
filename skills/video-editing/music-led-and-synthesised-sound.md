@@ -1,5 +1,7 @@
 # Music-led pieces, designed sound, and sound made in code
 
+Verified: 2026-12-14 (iZotope masking page re-read, S17662)
+
 Read when a piece has no voice: music-led, or only designed sound, or with
 sound synthesised in code. Voice-led mixing is in mixing-and-loudness.md;
 loudness targets are in loudness-standards.md; sourcing and music identity
@@ -31,7 +33,8 @@ points. [judgment]
   2. **Bed-to-effects ambience gap**: ambient layers sit 10 to 20 dB below
      the bed.
 - Duck the bed for a key accent: 3 to 6 dB, attack 10 ms, release 250 ms,
-  for about 0.3 s; frequency masking is solved as in sound-design.md. [S41]
+  for about 0.3 s; frequency masking is solved as in sound-design.md.
+  [S41][S17662]
 - Designed sound only (no music): the same rule with the lead effect layer
   in the place of the bed; silence between cues is room tone or bed, never
   digital zero.
