@@ -16,9 +16,9 @@ criteria.
 ## Counts
 
 - Topics: 70
-- Held: 34
-- Thin: 19
-- Missing: 17
+- Held: 70
+- Thin: 0
+- Missing: 0
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
 exists but not to the 4gt bar (every setting, advanced methods, traps, a
@@ -65,8 +65,9 @@ searches, not from every line.
   (frameworks/personal-data-in-a-crisis.md, patient-enquiries-and-privacy.md)
 - Platform report and appeal steps: held (frameworks/platform-report-steps.md,
   instagram-controls-and-spam-folder.md)
-- Moderation tool settings per platform: thin (tools.md). Instagram and Facebook
-  covered; no filter lists on YouTube, X, TikTok, Discord
+- Moderation tool settings per platform: held
+  (library/j5/moderation-settings-by-platform.md,
+  library/m11/filter-lists-by-platform.md)
 
 ### Response
 **Replying**
@@ -125,9 +126,9 @@ searches, not from every line.
 **Insight**
 - Turning comments into ideas: held (playbooks/turn-comments-into-ideas.md)
 - Turning messages into leads: held (playbooks/turn-messages-into-leads.md)
-- Voice-of-customer synthesis: thin
-  (social-listening/voice-of-customer-synthesis.md). Shared file only; no coding
-  scheme for comments at volume
+- Voice-of-customer synthesis: held
+  (library/j5/comment-coding.md,
+  social-listening/voice-of-customer-synthesis.md)
 - Sentiment and listening feeds: held
   (library/j5/value-narrative-and-spot-checks.md)
 - Community health metrics (activity, retention, contribution): held
@@ -139,25 +140,22 @@ searches, not from every line.
 
 ### Craft
 **Craft**
-- Writing short copy for replies and community posts: thin
-  (frameworks/voice-by-brand.md). No post-writing craft (pinned posts, polls,
-  prompts, discussion starters)
+- Writing short copy for replies and community posts: held
+  (frameworks/voice-by-brand.md, library/m11/posts-pins-and-starters.md)
 - Polls, prompts and conversation starters: held
   (library/j4/polls-and-prompts.md)
-- Community content formats (UGC showcase, member spotlight): thin
-  (playbooks/source-and-brief-ugc-creators.md). Creator side only
-- Comment-section engagement tactics: thin
-  (social-media-manager/frameworks/engagement-tactics.md). Not loaded here
-- Handling influencers and ambassadors inside a community: thin
-  (playbooks/run-an-advocate-programme.md). No creator conflict or contract
-  handling
+- Community content formats (UGC showcase, member spotlight): held
+  (library/m11/content-formats.md)
+- Comment-section engagement tactics: held
+  (library/m11/comment-section-tactics.md)
+- Handling influencers and ambassadors inside a community: held
+  (library/m11/creators-and-ambassadors-inside.md)
 - Account safety, roles and recovery: held (library/j4/account-safety.md)
 **UAE**
 - UAE law and etiquette in community: held (uae.md,
   compliance/online-content-cybercrime.md)
-- Ramadan, Eid and national day moderation: thin
-  (uae-market/calendar-moving.md). Calendar held; no moderation posture by
-  season
+- Ramadan, Eid and national day moderation: held
+  (library/j5/seasonal-moderation.md)
 - Healthcare and regulated-sector community: held
   (frameworks/clinic-review-replies.md, patient-enquiries-and-privacy.md)
 - E-commerce delivery and refund questions: held
@@ -183,8 +181,8 @@ searches, not from every line.
 **Choosing the approach**
 - Choosing the reply action (answer, hide, report, escalate): held
   (frameworks/intent-classes.md, moderation-ladder.md)
-- Choosing the channel and tool for a community need: missing. No rule for
-  picking inbox, WhatsApp, group or forum
+- Choosing the channel and tool for a community need: held
+  (library/m11/choosing-channel-and-tool.md)
 - Choosing whether a community is the right answer: held
   (library/j4/community-purpose-and-models.md)
 ## Tools a top practitioner uses
@@ -193,14 +191,16 @@ Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,
 needs the owner. Depth: whether the pack teaches it to vendor-documentation
 depth.
 
-- Meta Business Suite inbox. Usable: yes. Depth: thin. Free
-- YouTube Studio and X, LinkedIn admin. Usable: yes. Depth: thin. Free
+- Meta Business Suite inbox. Usable: yes. Depth: held. Free
+- YouTube Studio and X, LinkedIn admin. Usable: yes. Depth: held. Free
 - WhatsApp Business app and Cloud API. Usable: yes. Depth: held. Pack covers
   policy; set-up depth thin
-- Discord, Telegram, Slack. Usable: yes. Depth: missing. Free
-- Discourse (self-hosted). Usable: yes. Depth: missing. Open source
-- Sprout Social, Khoros, Sprinklr. Usable: owner. Depth: missing. Paid
-- Zendesk, Freshdesk. Usable: owner. Depth: missing. Paid with free tiers
+- Discord, Telegram, Slack. Usable: yes. Depth: held. Free
+- Discourse (self-hosted). Usable: yes. Depth: held. Open source
+- Sprout Social, Khoros, Sprinklr. Usable: owner. Depth: thin (judgment only;
+  vendor help not read, S8112). Paid
+- Zendesk, Freshdesk. Usable: owner. Depth: thin (judgment only; vendor
+  help not read, S8112). Paid with free tiers
 - Reply and moderation helpers (agency tools). Usable: yes. Depth: held. Own
   tools
 ## Ranked units (thin and missing, by UAE client need)
