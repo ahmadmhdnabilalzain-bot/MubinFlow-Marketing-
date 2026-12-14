@@ -56,3 +56,12 @@ A white page of thumbnails with titles and a lightbox.
 - On the phone, crop to a telling detail instead of scaling the whole down.
 - Give a dark opening screen something to look at at once: the long black wait
   here risks losing visitors.
+
+## Suits and does not suit
+
+- Suits: a small set of precious items shown one at a time in the dark,
+  cropped to detail on the phone
+- Does not suit: a long catalogue; the long black wait risks losing visitors,
+  mainly on slow networks
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

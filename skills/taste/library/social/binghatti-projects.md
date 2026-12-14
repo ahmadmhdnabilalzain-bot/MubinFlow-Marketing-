@@ -55,3 +55,12 @@ every card, and facts in a table under the picture.
   facts, in a fixed caption zone with a dark gradient behind.
 - Keep the fact order identical across a series.
 - Put the common buyer worry in the caption or the next slide.
+
+## Suits and does not suit
+
+- Suits: a listings series with portrait pictures, three facts and a fixed
+  caption zone in the same order each time
+- Does not suit: a brand with few projects; answer the common buyer worry in
+  the caption
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

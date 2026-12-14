@@ -65,3 +65,12 @@ accounts receivable" and three icon cards.
 - Light a 3D scene with one cold and one warm source.
 - After a theatrical hero, switch to plain, exact product evidence.
 - Use a display face with history only when its meaning fits the business.
+
+## Suits and does not suit
+
+- Suits: a finance or invoicing product borrowing an old institution's look,
+  then plain product evidence
+- Does not suit: a playful consumer fintech; the solemn framing would feel
+  heavy
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

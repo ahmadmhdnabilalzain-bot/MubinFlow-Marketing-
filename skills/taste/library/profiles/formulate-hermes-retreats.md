@@ -59,3 +59,12 @@ back page, stock icons for amenities and text over every photo.
 - Put anything that changes (rates, dates) on separate cards.
 - Specify one tactile material and one metallic, no more.
 - Commission or generate one original illustration per set.
+
+## Suits and does not suit
+
+- Suits: a luxury travel or hospitality set where opening the box is the first
+  moment, with rates on loose cards
+- Does not suit: a budget operator; a box and a lined illustration cost too
+  much for a price-led sale
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -67,3 +67,12 @@ wall with one button.
 - Replace 3D numbers and posed families with real customers; cast the
   Arabic and English heroes with equal care.
 - Set currency signs in the text face so figures align.
+
+## Suits and does not suit
+
+- Suits: a bank or lender with a working calculator and the rate and
+  conditions printed beside the result
+- Does not suit: a brand-led campaign; real customers must replace posed
+  families, in both languages
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

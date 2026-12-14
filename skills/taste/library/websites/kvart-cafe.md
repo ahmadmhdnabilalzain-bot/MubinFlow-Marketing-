@@ -63,3 +63,12 @@ A template with a stock flat-lay of beans, a PDF menu and a map embed.
 - Take every colour from the product.
 - One italic word per line softens a bold headline; this works in Arabic too
   with a contrasting calligraphic word.
+
+## Suits and does not suit
+
+- Suits: a neighbourhood walk-in business with live local time, a 3D product
+  guide and product-led colour
+- Does not suit: a business with no single product; a 3D cup needs the weight
+  budget on phones
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -57,3 +57,11 @@ chain shown as boxes and arrows, no product in sight.
 - Cut photographs into the logo's shape and tile them.
 - Write section headings as one-word verbs where possible.
 - Draw the process as a small world, not a flowchart.
+
+## Suits and does not suit
+
+- Suits: a loud consumer brand telling a sustainability story as a menu board
+  with one-word verb headings
+- Does not suit: a regulator or insurer; the tone is wrong for serious claims
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

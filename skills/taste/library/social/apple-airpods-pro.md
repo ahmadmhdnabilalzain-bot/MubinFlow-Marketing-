@@ -68,3 +68,12 @@ row, a gradient background and three competing buttons.
 - State the local price early when the brand is premium; hiding it
   reads as doubt.
 - Plan a light-dark rhythm across a series of posts, not one tone.
+
+## Suits and does not suit
+
+- Suits: a premium small product shown by carousel slides, one object, one
+  line, one number, with the price stated early
+- Does not suit: a low-budget brand; the white space and light-dark rhythm
+  need great photography
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -57,3 +57,12 @@ name underneath in grey; it is ignored within a year.
   letter is still findable.
 - Limit to black and white when the system is the idea.
 - Draw arrows and numerals in the logo's stroke for signage.
+
+## Suits and does not suit
+
+- Suits: a client with many units needing one grid rule and a family of
+  monograms, black and white
+- Does not suit: a single-unit brand; a construction rule has nothing to
+  govern
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

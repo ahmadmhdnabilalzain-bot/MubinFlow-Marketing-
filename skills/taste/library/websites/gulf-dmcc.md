@@ -58,3 +58,12 @@ A stock skyline, "your gateway to success", and a brochure download.
 - Show the set-up as three numbered steps.
 - Link any tax or legal statement to the authority behind it.
 - Translate the consent bar with the page.
+
+## Suits and does not suit
+
+- Suits: a free zone or authority with a one-word hero, three numbered set-up
+  steps and redrawn Arabic hero
+- Does not suit: a brand with a long message; a tax or legal line must link to
+  the authority
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -54,3 +54,12 @@ Eight identical white cups from the side, with ratio pie charts.
   macro scale.
 - Give each item a short personality line before the facts.
 - Alternate picture side across a carousel.
+
+## Suits and does not suit
+
+- Suits: a range of similar products explained by photographing the difference
+  in macro
+- Does not suit: a range of different products; macro texture does not explain
+  unlike items
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

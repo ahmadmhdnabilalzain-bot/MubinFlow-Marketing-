@@ -59,3 +59,12 @@ in black on white.
 - Derive the pattern from the monogram.
 - Name the category code you are using and the one change that
   makes it the client's own.
+
+## Suits and does not suit
+
+- Suits: a fashion or leather house needing a custom serif with a softer
+  script monogram tested at emboss size
+- Does not suit: a brand with no physical small-size use; the tests at emboss
+  size would be wasted
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

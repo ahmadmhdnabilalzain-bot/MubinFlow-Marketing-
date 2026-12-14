@@ -63,3 +63,12 @@ wall of biography text.
 - Sample type colours from the image light.
 - Ask before sound; show the sound state.
 - Say clearly what an unofficial page is and is not.
+
+## Suits and does not suit
+
+- Suits: a tribute, cultural or anniversary page where the loader carries the
+  message
+- Does not suit: a transactional page; it needs "sound off" and a note saying
+  it is unofficial
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

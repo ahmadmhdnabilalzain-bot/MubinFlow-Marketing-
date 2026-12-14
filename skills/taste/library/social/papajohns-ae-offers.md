@@ -52,3 +52,11 @@ buried in a paragraph.
   above on one surface and keep it constant across the set.
 - Name offers by who they feed.
 - In a carousel, order slides from smallest to largest bundle.
+
+## Suits and does not suit
+
+- Suits: a bundle post showing the exact contents from above on one surface,
+  named by who it feeds
+- Does not suit: a menu of single items; bundles need contents to count
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

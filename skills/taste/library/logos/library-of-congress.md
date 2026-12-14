@@ -56,3 +56,12 @@ A dome or an open book over the full name in a classical serif.
 - A wordmark can be a container; define open and closed states.
 - Lead with the word the public uses, not the legal name.
 - Prove a dynamic mark with ten fillings and one strict rule.
+
+## Suits and does not suit
+
+- Suits: a body with one verb (holds, connects) that a dynamic wordmark can
+  perform, proved with ten fillings
+- Does not suit: a small brand without a team to manage a changing mark; open
+  and closed states must be defined
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

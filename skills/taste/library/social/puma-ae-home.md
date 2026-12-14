@@ -60,3 +60,12 @@ filterable grid with no story.
 - Follow every mood post with a plain product post in the feed
   plan.
 - Show a sale through a physical object in brand colours.
+
+## Suits and does not suit
+
+- Suits: a lifestyle or sports retail feed alternating mood posts (a camera
+  angle) with plain product posts
+- Does not suit: a brand with no cultural story; the angle trick needs a
+  collaboration to point at
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

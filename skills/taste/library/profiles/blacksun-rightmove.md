@@ -58,3 +58,12 @@ text for strategy, and charts in the default palette.
 - For a digital business, borrow the look of its interface.
 - Limit accents to two and assign each a meaning.
 - Use one outline shape from the trade as a container.
+
+## Suits and does not suit
+
+- Suits: a digital or data business whose report borrows its interface look,
+  with two accents each with a meaning
+- Does not suit: a manufacturer or bank; an interface look gives no sense of
+  substance
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -55,3 +55,12 @@ and failed.
 - If a symbol can be built from the geometry of the initial, the
   link is felt without being read.
 - Test the mark as a one-colour screen bug.
+
+## Suits and does not suit
+
+- Suits: a public-service or community name where one word of the name carries
+  the promise
+- Does not suit: a name with no word that can be drawn; a repeated shape says
+  community only
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

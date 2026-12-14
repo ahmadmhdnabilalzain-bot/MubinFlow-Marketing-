@@ -56,3 +56,11 @@ thumbnail.
 - A mark can be a container; test it holding pictures.
 - Write the proportions down in units.
 - Keep one colour for the mark and let content bring the rest.
+
+## Suits and does not suit
+
+- Suits: a brand that already owns a shape or colour in the audience's eye
+  (the cover border) and needs it drawn and named
+- Does not suit: a new brand; there is no existing equity to lift off a cover
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

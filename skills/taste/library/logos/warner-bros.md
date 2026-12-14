@@ -56,3 +56,12 @@ the start of a film, plus a separate flat logo for everything else.
 - Draw letters and container together.
 - Give an emblem a second job as a mask for pictures.
 - Supply a solid and an outline version from the start.
+
+## Suits and does not suit
+
+- Suits: a heritage emblem that should be simplified and re-proportioned, with
+  solid and outline versions
+- Does not suit: a young brand; stripping gold and bevel only helps an emblem
+  people know
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

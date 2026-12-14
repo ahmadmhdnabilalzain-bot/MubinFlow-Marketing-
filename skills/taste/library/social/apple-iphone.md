@@ -66,3 +66,12 @@ menu of text, and prices hidden behind "learn more".
 - Write section titles as short full sentences.
 - Show the buying reasons (delivery, payment, exchange) as their
   own post in a series, in the same card style.
+
+## Suits and does not suit
+
+- Suits: a range post as one row of products at equal scale with one price
+  each and the buying reasons as a separate post
+- Does not suit: a brand with one product; the range navigation has nothing to
+  range over
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

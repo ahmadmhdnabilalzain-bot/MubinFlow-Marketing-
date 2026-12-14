@@ -59,3 +59,12 @@ and a gallery.
 - Film real customers, at their real pace.
 - Carry the brand voice into small print: consent notes, loaders, errors.
 - Keep one booking action fixed in the header.
+
+## Suits and does not suit
+
+- Suits: a local club or community aimed at one member type, with one booking
+  action fixed in the header
+- Does not suit: a mass-market brand; outline type and slow film suit
+  unhurried, grown-up members
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

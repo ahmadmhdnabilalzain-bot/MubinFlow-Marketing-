@@ -64,3 +64,12 @@ decibel charts.
 - Show two variants with two people in one frame.
 - Give each benefit a location.
 - Pick a background hue the category does not use.
+
+## Suits and does not suit
+
+- Suits: a wearable shot in profile with the model dressed to the product
+  colour, two variants with two people
+- Does not suit: a non-wearable product; the background hue must be one the
+  category does not use
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

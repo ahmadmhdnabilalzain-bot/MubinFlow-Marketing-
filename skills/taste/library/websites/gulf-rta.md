@@ -62,3 +62,12 @@ Opens on a minister's message and hides fines three menus deep.
 - Keep one colour for actions across both languages.
 - Format dates and times for the page's direction, not the server's.
 - Show when the page was last changed.
+
+## Suits and does not suit
+
+- Suits: a transport or utility authority with the five commonest checks on
+  the hero and look-ups needing no account
+- Does not suit: a brand site; dates must be formatted for the page direction
+  and "last changed" shown
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

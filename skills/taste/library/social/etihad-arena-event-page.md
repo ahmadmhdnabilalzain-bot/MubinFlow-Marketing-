@@ -59,3 +59,12 @@ rule in the terms.
 - In an event post, box date, "from" price and action together.
 - Find the one number that proves scale.
 - Keep a warning colour for the one rule that matters.
+
+## Suits and does not suit
+
+- Suits: an event sale box of date, "from" price and action, with one number
+  for scale
+- Does not suit: an event with no price; keep a warning colour for the one
+  rule that matters
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

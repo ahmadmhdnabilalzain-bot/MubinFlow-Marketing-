@@ -57,3 +57,12 @@ a cup.
 - Limit illustration to a few geometric parts for consistency.
 - A concept project can be studied for craft but is not proof of
   sales.
+
+## Suits and does not suit
+
+- Suits: a drinks or food concept needing one glyph swapped into a wordmark
+  and one large shape per pack
+- Does not suit: a claim of sales proof; it is a self-initiated concept, so
+  craft only, not market result
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

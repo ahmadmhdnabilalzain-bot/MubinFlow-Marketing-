@@ -58,3 +58,11 @@ year, gold foil.
 - Decide whether the wordmark may be rearranged, and prove it
   stays legible.
 - Two colours are enough for a food brand with a strong shape.
+
+## Suits and does not suit
+
+- Suits: a food or oil brand whose letter weight and shape express a sensory
+  quality, with an olive for the O
+- Does not suit: a brand with a long name or a thin, formal quality
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

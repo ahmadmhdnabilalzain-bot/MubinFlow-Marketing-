@@ -260,3 +260,18 @@ Dhabi's DMT (Arabic page not reached).
 Limits of the method: the tool reads and scrolls but never clicks, so gated
 experiences were judged at the door; slow software rendering leaves the
 heaviest 3D scenes under-represented; phones show layout, not touch.
+
+## Choosing
+
+- A site people must complete a task on (hospital, authority, bank):
+  the Gulf studies (CCAD, MOHRE, RTA, Mashreq NEO). Not the 3D showpieces.
+- A brand that sells on atmosphere: Kvart, Sail Racing, Estheet, with
+  a budget for 3D and a plan for slow networks.
+- A professional-service firm: Kohen Avocats, XQL: object metaphor
+  or a figure first.
+- A tutorial demo (the Webflow set) is an effect, not a model: use
+  one only as an accent, as its own study says.
+
+Each study's "Suits and does not suit" section says what the
+reference fits. They are ideas, not standards; check weight and
+contrast on a phone before borrowing.

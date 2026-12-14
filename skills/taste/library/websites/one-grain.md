@@ -57,3 +57,12 @@ download.
 - Keep a counter of time or distance in a corner.
 - Offer "motion off" and "sound" switches.
 - Gulf use: sand, water and glass are local subjects; this method suits them.
+
+## Suits and does not suit
+
+- Suits: a story about scale or time told through one followable item, with
+  motion off and sound switches
+- Does not suit: a service needing quick facts; the scroll story is slow on
+  poor networks
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

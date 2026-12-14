@@ -55,3 +55,11 @@ made for the report, and a change of pace between sections.
 - Tidy and on-brand is the floor, not the finish.
 - After the layout is clean, ask what the one idea is.
 - Check that the cover's idea shows up again in the charts.
+
+## Suits and does not suit
+
+- Suits: use as the "tidy and on-brand" floor when judging our report drafts
+- Does not suit: an example to copy; the studio's gallery shows orderly layout
+  without a stated idea
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

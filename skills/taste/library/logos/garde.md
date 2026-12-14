@@ -59,3 +59,12 @@ single thin wordmark that says nothing.
 - Borrowed codes (seals, catalogue numbers) can signal heritage
   honestly when presented as play, never as false claims.
 - Keep photography treatment fixed when colour is the anchor.
+
+## Suits and does not suit
+
+- Suits: an arts or heritage foundation with no history that borrows many
+  codes as play under one colour rule
+- Does not suit: a client who must make heritage claims; the borrowed seals
+  suit play only, never a false claim
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

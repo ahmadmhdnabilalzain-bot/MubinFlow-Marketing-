@@ -62,3 +62,11 @@ Lists every service alphabetically and offers one contact form.
 - Print the short phone numbers on the page, more than once.
 - Use a countdown only for a real deadline.
 - Keep display weight for one heading per block.
+
+## Suits and does not suit
+
+- Suits: a ministry or service desk sorted by audience, with short phone
+  numbers repeated
+- Does not suit: a campaign page; a countdown only for a real deadline
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

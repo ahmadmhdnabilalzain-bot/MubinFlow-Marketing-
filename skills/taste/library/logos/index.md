@@ -135,3 +135,18 @@ Not studied; no claims are made about them.
   Museum, Clusia, Conrad, Women's World Banking.
 - Films on several Pentagram and gallery pages did not play in
   the capture; those studies say so and describe stills only.
+
+## Choosing
+
+- A refresh of a loved mark: Mastercard, State Farm, Warner Bros,
+  Yahoo. Not a new-brand route, which has nothing to protect.
+- A new brand with a name that can be played with: Showtime, Ottimo,
+  BLO*R, Teamtailor.
+- A bilingual Gulf or Arabic client: Mira, Dadu, Mizna, Isdar. Not the
+  Latin-only studies, whose tricks do not carry into Arabic joins.
+- A group of units: Smithsonian, MIT Media Lab. A single brand needs
+  neither.
+- A concept project (BLO*R) shows craft, not sales; treat it so.
+
+Each study's "Suits and does not suit" section names what the
+reference fits. They are ideas, not standards.

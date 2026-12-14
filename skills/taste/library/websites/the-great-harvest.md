@@ -60,3 +60,12 @@ three buttons of equal weight and a cookie wall over all of it.
   depth without a photograph.
 - Hold the palette to a ground, one loud colour and one quiet one.
 - Check the hero survives at 390 wide with the headline still dominant.
+
+## Suits and does not suit
+
+- Suits: an exhibition or event page opened as a poster with one object, date
+  and one action
+- Does not suit: a service page with many tasks; check the hero survives at
+  390 wide
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

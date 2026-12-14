@@ -60,3 +60,12 @@ year, like a franchise logo.
 - Check the category's colours in the same city before choosing.
 - Give each typeface one job.
 - Write the motto with the mark; fans need words too.
+
+## Suits and does not suit
+
+- Suits: a sports club or society needing a heraldic crest built on real local
+  history and drawn with proper craft
+- Does not suit: a modern digital service; a crest with a motto reads as old
+  and does not shrink to an app icon well
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

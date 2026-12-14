@@ -58,3 +58,12 @@ in the corner, and the business model as a dense flowchart.
 - Flood pages with the brand colour, then use white cards for
   content.
 - Reserve one colour for money and value.
+
+## Suits and does not suit
+
+- Suits: a consumer-product company whose report cover can show the product
+  lit well, with brand colour flooding pages
+- Does not suit: a professional-services firm with no desirable product; green
+  and gold are the bottle's, not a general rule
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -61,3 +61,12 @@ the names and sponsor marks across the faces.
 - Repeat the hero's layout rule in the detail posts.
 - Give the where and when in a single line.
 - Hint at the place with a small textured collage.
+
+## Suits and does not suit
+
+- Suits: an "A meets B" announcement in mono portraits, two names and one
+  event colour
+- Does not suit: a team or group event; the rivalry layout needs two
+  protagonists
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

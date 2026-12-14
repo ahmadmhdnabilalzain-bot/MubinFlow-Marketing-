@@ -58,3 +58,12 @@ idea.
 - Add one line that says what is different before the grid begins.
 - Keep card facts in fixed positions.
 - A logo must match the calm of the interface it sits on.
+
+## Suits and does not suit
+
+- Suits: a search or comparison product that is simple to try, so the product
+  is the home page, with filters named as wishes
+- Does not suit: a catalogue of fixed offers; feeling sliders need data that
+  supports them
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

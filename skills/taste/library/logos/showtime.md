@@ -55,3 +55,11 @@ The plain word in a bold font with a star or a film strip.
 - Check what shorthand customers already use for the client.
 - A metaphor that fits the trade (spotlight for shows) can be
   literal if it is drawn with one shape.
+
+## Suits and does not suit
+
+- Suits: a generic name that needs one isolatable fragment (a spotlight)
+  already used as shorthand
+- Does not suit: a distinctive coined name; there is nothing generic to rescue
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -56,3 +56,12 @@ everywhere.
 - Carry the chosen colour through the rest of the visit.
 - An entry gate costs search visibility and patience: use only where mood is
   the product.
+
+## Suits and does not suit
+
+- Suits: a venue or festival where the name can be acted out at a gate (pick a
+  colour) and mood is the product
+- Does not suit: a service site that must be found by search; an entry gate
+  costs visibility and patience
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

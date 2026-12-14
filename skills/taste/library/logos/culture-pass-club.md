@@ -59,3 +59,12 @@ photo of a majlis.
 - Take frame outlines from the mark's angles.
 - When a source page gives no brief, say so and study only what
   is visible.
+
+## Suits and does not suit
+
+- Suits: a Gulf or bilingual client where a square-grid monogram, one stroke
+  and shaped picture frames can be built
+- Does not suit: a brief with no business stated; the source gave pictures
+  only, so nothing about the business is confirmed
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

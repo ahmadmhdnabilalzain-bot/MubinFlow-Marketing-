@@ -57,3 +57,12 @@ five brand colours used at random.
 - Turn the brand palette into the cover structure.
 - Reuse cover colours as section markers.
 - Always develop a photo-led and a type-led route in full.
+
+## Suits and does not suit
+
+- Suits: a donor-facing report with many faces and no single poster child, a
+  palette-led cover
+- Does not suit: a firm with a few strong story subjects; the grid would
+  dilute them
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

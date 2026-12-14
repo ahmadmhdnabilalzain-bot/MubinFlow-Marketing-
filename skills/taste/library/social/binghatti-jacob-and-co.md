@@ -63,3 +63,12 @@ the tower.
   a recap.
 - Name and diagram limited units; never just write "limited".
 - Match the wording of the action to the price level.
+
+## Suits and does not suit
+
+- Suits: a property launch borrowing another craft (watchmaking), shown in
+  macro first, with limited units named and diagrammed
+- Does not suit: a mid-market project; the partner's craft must be real, not a
+  metaphor only
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

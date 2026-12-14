@@ -58,3 +58,12 @@ flipped and set in a default face.
 - Study how Arabic pages were traditionally arranged before
   applying a Latin grid.
 - A single strong colour is a brand asset for small print runs.
+
+## Suits and does not suit
+
+- Suits: a bilingual publication pairing two very different letter styles at
+  equal force on one masthead
+- Does not suit: a corporate logo; its editorial system relies on margins and
+  layout, not on a mark
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -57,3 +57,12 @@ is a production photograph with a logo in the corner.
 - Decide what is fixed (type) and what is free (colour, image).
 - Test the wordmark vertical and cropped.
 - For cultural clients, design the season, not one poster.
+
+## Suits and does not suit
+
+- Suits: a culture venue whose wordmark is the whole identity, season by
+  season, with fixed type and free colour
+- Does not suit: a venue with weak lettering; the idea needs strong character
+  in the letters
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -57,3 +57,12 @@ sepia map background and a different layout for every medium.
 - Choose a typeface for what it evokes, then use only that one.
 - Build the system from three parts and test it on the smallest
   and largest format first.
+
+## Suits and does not suit
+
+- Suits: a catalogue or product profile isolating items on white with one
+  chosen typeface
+- Does not suit: a text-led report; the white-stage system needs objects that
+  photograph alone
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

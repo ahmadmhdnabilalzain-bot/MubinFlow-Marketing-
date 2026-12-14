@@ -62,3 +62,12 @@ three-column "our story, our menu, our locations".
 - Give exploring pages a filter, so the playful view still answers a practical
   question.
 - Shadows must be consistent in angle and softness across every cut-out.
+
+## Suits and does not suit
+
+- Suits: a founder-led business telling its story as an object board with a
+  filter that answers a practical question
+- Does not suit: a business with a practical task first; an explorable board
+  slows a booking or a purchase
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

@@ -60,3 +60,12 @@ and no evidence at all.
 - Give research content its own cooler, quieter look.
 - Replace any "best in the city" line with the figure that would
   make a reader say it for us.
+
+## Suits and does not suit
+
+- Suits: a trust post of three to six real numbers set large with two-word
+  labels
+- Does not suit: a new firm with no figures; "best in the city" needs the
+  figure behind it
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

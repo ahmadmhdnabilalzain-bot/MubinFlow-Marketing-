@@ -60,3 +60,12 @@ A paragraph of "world-class" adjectives and a contact form.
 - Name benefits with nouns the buyer would search for.
 - Commission proper interior photography; a strong layout does
   not rescue flat pictures.
+
+## Suits and does not suit
+
+- Suits: a tiered upsell using one reusable block (mosaic and four promises)
+  per tier
+- Does not suit: a one-tier offer; flat interior pictures cannot be rescued by
+  layout
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

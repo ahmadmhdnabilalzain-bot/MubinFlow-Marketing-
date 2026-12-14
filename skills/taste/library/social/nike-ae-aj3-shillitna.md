@@ -61,3 +61,12 @@ edition" in gold script.
 - Design a capsule as one palette across all items and show them
   together.
 - Split the story post from the shopping post.
+
+## Suits and does not suit
+
+- Suits: a global product with a local name signalled by material colour and
+  one word, not national symbols
+- Does not suit: a local brand with no global icon; the capsule needs one
+  palette across all items
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

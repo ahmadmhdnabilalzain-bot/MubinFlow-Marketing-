@@ -59,3 +59,12 @@ the sign-up form at the very bottom.
   button.
 - A small 3D object can be decoration if it also says something (here:
   anywhere in the world).
+
+## Suits and does not suit
+
+- Suits: a community or app sign-up page that shows a live room, with the
+  objection-killer next to the button
+- Does not suit: a product needing explanation; the one-screen page cannot
+  teach
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

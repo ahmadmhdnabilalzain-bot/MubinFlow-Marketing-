@@ -96,3 +96,12 @@ first picture loads, product shots on pure white with no box in sight, and
 - State one founding year, the same everywhere.
 - Text written for search still needs a reader's layout, or it goes on its
   own page.
+
+## Suits and does not suit
+
+- Suits: a gift or food brand that photographs the packaging as the product
+  and asks the delivery place first
+- Does not suit: a brand with no packaging story; a company buyer needs to see
+  their logo on the box
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

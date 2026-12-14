@@ -54,3 +54,12 @@ quotations in boxes with drop shadows, and a clip-art map.
 - Try tone-on-tone before reaching for a second colour.
 - Design one pattern that works at three sizes.
 - Use dots or lines to draw geography in the brand's own style.
+
+## Suits and does not suit
+
+- Suits: a conference or event report that goes tone on tone with a pattern
+  working at three sizes
+- Does not suit: a firm that needs strong colour coding; tone on tone fades in
+  print
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

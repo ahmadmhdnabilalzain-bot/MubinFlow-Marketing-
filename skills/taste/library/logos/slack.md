@@ -62,3 +62,12 @@ old one and writing a long rule book to stop it being misused.
   and motion kit come free.
 - Fix the number of colours early; four is already a lot.
 - Keep a sheet of killed routes: it is evidence for the client.
+
+## Suits and does not suit
+
+- Suits: a software mark that is too fragile to use correctly and is redrawn
+  from two repeatable parts
+- Does not suit: a brand where the old mark is the loved asset; the redraw
+  loses the half-remembered detail
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

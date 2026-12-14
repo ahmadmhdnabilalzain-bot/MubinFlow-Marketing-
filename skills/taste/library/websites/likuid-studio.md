@@ -57,3 +57,12 @@ client logo wall with no work attached.
 - Write the contact prompt so that "no brief yet" is welcome.
 - Blur placeholders must resolve fast: here some had not, and an empty first
   screen was captured on desktop.
+
+## Suits and does not suit
+
+- Suits: a portfolio of colourful work on a colourless site, labelled with who
+  and what, "no brief yet" welcome
+- Does not suit: a studio with plain work; blur placeholders must resolve fast
+  on slow networks
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.

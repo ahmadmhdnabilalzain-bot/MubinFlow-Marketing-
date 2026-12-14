@@ -55,3 +55,10 @@ food.
 - Keep the product in the picture even when the subject is a
   scheme.
 - A heading in three short beats is easy to remember.
+
+## Suits and does not suit
+
+- Suits: a loyalty scheme drawn as a ladder with rewards stated as products
+- Does not suit: a scheme with complex rules; four steps cannot carry them
+- Use it as an idea to adapt, not a standard to copy; the look came from one
+  client, one budget and one market.
