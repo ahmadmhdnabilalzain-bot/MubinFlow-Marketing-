@@ -120,3 +120,26 @@ task per attendee per round, so keep Round 2 for real clashes.
   the idea of a short fixed-cadence meeting.
 - Weekly status and WIP meetings in agencies: [judgment], to be
   checked against the agency-ops study (round 20, unit AO1).
+
+## Choosing
+
+Verified: 2026-12-14. Limiting items in progress keeps flow
+predictable [S15506]; a time-boxed review is the form of [S15505];
+the skip rule is a house rule [judgment].
+
+- Nothing red or amber, signer queue under five, no one over 90%
+  load: skip; send the `status-report`.
+- Two or more red items or a slip beyond the buffer: call it the same
+  day, out of cycle.
+- Over six owners: take the six on the critical path; the rest get
+  actions.
+- A client-heavy week: the Account Manager may chair.
+- A single blocker: resolve it by message; do not convene.
+
+## Traps
+
+- A status read-out that nobody acts on; end on decisions.
+- Seating owners of green, independent work.
+- A closing note with no dated owner for each action.
+- Carrying last week's actions unreviewed.
+- Using the `ideas` field to report status.

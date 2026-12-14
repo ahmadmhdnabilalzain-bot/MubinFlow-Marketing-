@@ -128,3 +128,26 @@ round. Closing and turning it into a plan: about an hour.
   against a premature consensus.
 - Internal start-up practice, a real agency's kickoff: [judgment],
   to be checked against the agency-ops study (round 20, unit AO1).
+
+## Choosing
+
+Verified: 2026-12-14. A kickoff follows a finished scope and aligns
+roles, sponsor and ways of working [S15508]; the blind first round is
+a house method [judgment].
+
+- Work in three or more disciplines: hold it; seat two to six.
+- One discipline: skip; use `assign-and-brief`.
+- Restart after a two-week pause: a short one, the risks and dates
+  only.
+- Capacity in doubt: seat the Operations Manager; never to pre-sign.
+- A client kickoff is needed: that is the Account Manager's meeting;
+  yours stays internal.
+
+## Traps
+
+- Seating someone with no task in the first 30 days.
+- An agenda over 600 characters; nobody reads it.
+- Asking for opinions on others' work in round 1.
+- Closing with no dated owner per action.
+- Running it before the `onboarding-pack` and `resource-confirmation`
+  exist; the team starts on guesses.

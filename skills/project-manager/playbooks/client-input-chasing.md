@@ -80,3 +80,29 @@ Entries in the client-input list of the `project-plan` and in the
 
 5 minutes per chase message; the call costs 15 minutes of the Account
 Manager's time. Count that time in the plan for slow clients.
+
+## Choosing
+
+Verified: 2026-12-14. Silence costs more than a late answer, so each
+chase names the date it affects and the next update time [S15510].
+Ladder timings are house rules [judgment].
+
+- Access (1 working day) vs approval (2): chase access first; it
+  blocks the most tasks.
+- Contact answers elsewhere: use their usual channel before step 3.
+- Regulated review (medical, tax claims): never proceed on silence.
+- A workaround exists: offer drafts on approved facts only; state the
+  re-approval cost.
+- Buffer already used: move the date at once in writing; do not wait
+  for day 5.
+- Around Eid or Ramadan: ask three working days early.
+
+## Traps
+
+- Chasing from the Project Manager directly; the Account Manager owns
+  the contact.
+- A chase with no consequence in days: nobody acts.
+- Three messages in one day: pick one channel and one question.
+- Treating "use your judgment" as an approval without a written line.
+- Keeping the plan date while saying the delay is the client's; the
+  plan moves, and the client has it in writing.
