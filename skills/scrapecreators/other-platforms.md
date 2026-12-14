@@ -65,7 +65,7 @@ Kick, Snapchat (profile, Spotlight), Telegram channels, Spotify,
 SoundCloud, Apple Music, Kwai, Cosmos and Pinterest-like boards are
 in the catalogue. [S2][S3] For the UAE the practical ones are TikTok
 Shop (sellers and product prices), Snapchat (a large Gulf audience
-[judgment; reach figures come from Snap's own pages, not read here]), Facebook Marketplace (second-hand and property
+[judgment; reach not read here]), Facebook Marketplace (second-hand and property
 signals) and Telegram channels (deal groups). Read the endpoint page
 before use; none is covered further here.
 
