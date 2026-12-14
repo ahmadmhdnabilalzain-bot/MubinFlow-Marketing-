@@ -3,6 +3,120 @@
 Additions of 2026-12-14 to the Blender pack (continues part three).
 Types: expert (E), selection (S), factual (F).
 
+### E97
+(S) Arabic lettering for a film?
+
+Expected answer: Shaped outlines or a design-tool layer; not Blender's text
+object.
+File: `arabic-and-uae.md`
+
+### E98
+(E) A right-to-left film?
+
+Expected answer: Mirror direction and movement in the structure.
+File: `arabic-and-uae.md`
+
+### E99
+(S) Captions?
+
+Expected answer: Burned from an ASS file in FFmpeg; not a Blender text strip.
+File: `arabic-and-uae.md`
+
+### E100
+(S) A sound note after the picture is final?
+
+Expected answer: Swap the audio into the file; never re-render the picture.
+File: `sound-in-blender.md`
+
+### E101
+(E) Where is loudness proved?
+
+Expected answer: With FFmpeg on the delivered file, not Blender's meters.
+File: `sound-in-blender.md`
+
+### E102
+(S) A dialogue-heavy film?
+
+Expected answer: A DAW and a sound designer; Blender is not a mixing console.
+File: `sound-in-blender.md`
+
+### E103
+(S) A cut of a few clips and a long multicam interview?
+
+Expected answer: The sequencer in a script; Resolve for the long interview.
+File: `vse-cutting.md`
+
+### E104
+(E) What to retime?
+
+Expected answer: Silent B-roll only; not clips whose sound matters.
+File: `vse-cutting.md`
+
+### E105
+(S) A plain join with no grade?
+
+Expected answer: FFmpeg concat or xfade.
+File: `vse-cutting.md`
+
+### E106
+(E) Proxies in a headless render?
+
+Expected answer: Off; confirm strips read the originals: a proxy gives a soft
+final.
+File: `vse-proxies-sync-framerates.md`
+
+### E107
+(S) Mixed frame rates?
+
+Expected answer: Convert each clip to the project rate first; not a mixed
+timeline.
+File: `vse-proxies-sync-framerates.md`
+
+### E108
+(E) Sound drift?
+
+Expected answer: Fix at ingest by constant-rate conversion; not by nudging.
+File: `vse-proxies-sync-framerates.md`
+
+### E109
+(S) Before a long paid render?
+
+Expected answer: The free checks: one frame, three test frames, a draft.
+File: `judging-a-finish.md`
+
+### E110
+(E) What can the agent not judge?
+
+Expected answer: Taste; a person decides the look; the agent has cheap tells
+and the area table.
+File: `judging-a-finish.md`
+
+### E111
+(S) A rendering regression?
+
+Expected answer: A metric pass; not for a creative choice.
+File: `judging-a-finish.md`
+
+### E112
+(S) Depth of field for a hero frame and for a layer shot?
+
+Expected answer: In the camera for a hero frame; in the compositor for a layer
+shot or a draft.
+File: `lens-and-finish-effects.md`
+
+### E113
+(E) What test does an effect pass?
+
+Expected answer: It separates, connects, unifies or hides; "cinematic" is a
+cheap tell.
+File: `lens-and-finish-effects.md`
+
+### E114
+(E) Grain on a noisy plate?
+
+Expected answer: Never; one pass at the end for unity.
+File: `lens-and-finish-effects.md`
+
 ### E115
 (S) A crash in a GPU-context step?
 
@@ -41,152 +155,3 @@ File: `engine-support.md`
 Expected answer: Cut the sound as its own item; the clip's audio is not
 heard.
 File: `engine-support.md`
-
-### E121
-(S) Matte pack, glass and a label?
-
-Expected answer: Roughness 0.4 to 0.6, Metallic 0; Cycles with thickness and
-Transmission Weight 1; a 4K label texture.
-File: `three-d-materials.md`
-
-### E122
-(E) Brand colour exactness?
-
-Expected answer: Base Color from the brand sheet under Standard, swatch checked.
-File: `three-d-materials.md`
-
-### E123
-(S) A common surface such as wood?
-
-Expected answer: A CC0 shader from Poly Haven or ambientCG.
-File: `three-d-materials.md`
-
-### E124
-(S) A hero turn that loops?
-
-Expected answer: A seamless turntable with the seam check; not a jump at N.
-File: `three-d-marketing.md`
-
-### E125
-(S) 3D type or a logo?
-
-Expected answer: Extrude the client's vector; not a re-drawn logo.
-File: `three-d-marketing.md`
-
-### E126
-(S) Stylised 3D?
-
-Expected answer: Toon shading or Grease Pencil; not photoreal with outlines.
-File: `three-d-marketing.md`
-
-### E127
-(S) Annotations that move with a product?
-
-Expected answer: Grease Pencil strokes from points, parented to the product.
-File: `three-d-grease-pencil.md`
-
-### E128
-(E) The logo as strokes?
-
-Expected answer: Never; curves or an image plate.
-File: `three-d-grease-pencil.md`
-
-### E129
-(S) A hand-drawn 2D character?
-
-Expected answer: The characters library, not a prop annotation workflow.
-File: `three-d-grease-pencil.md`
-
-### E130
-(S) Lens and aperture for a product hero and an interior?
-
-Expected answer: 85 to 135 mm at f/5.6 to f/11 with a large soft key; 16 to 24 mm
-level for the interior.
-File: `three-d-lighting-camera-choosing.md`
-
-### E131
-(E) A window that clips?
-
-Expected answer: Expose for the room and grade the window in the compositor.
-File: `three-d-lighting-camera-choosing.md`
-
-### E132
-(E) Camera match to a plate?
-
-Expected answer: Copy lens, sensor and shift and check by projecting a known
-point.
-File: `three-d-lighting-camera-choosing.md`
-
-### E133
-(S) A turn on a prop and a camera path?
-
-Expected answer: Keyframes with layered actions; a curve with Follow Path and a
-tracked target; not a rig.
-File: `three-d-animation-rigging.md`
-
-### E134
-(S) A character?
-
-Expected answer: Rigify or a supplied rig; not bones built for one shot.
-File: `three-d-animation-rigging.md`
-
-### E135
-(E) Many objects with the same motion?
-
-Expected answer: Drivers or geometry nodes; not copied keyframes.
-File: `three-d-animation-rigging.md`
-
-### E136
-(S) Arabic in a final film and a draft?
-
-Expected answer: Shaped outlines to curves; the reshaper route for drafts only.
-File: `three-d-arabic-text.md`
-
-### E137
-(E) A supplied lockup?
-
-Expected answer: Import as curves; do not retype.
-File: `three-d-arabic-text.md`
-
-### E138
-(E) Who clears the Arabic?
-
-Expected answer: The Arabic editor, before it ships.
-File: `three-d-arabic-text.md`
-
-### E139
-(S) A product into a live plate?
-
-Expected answer: Shadow catcher, passes, camera match, composite; not a flat
-layer.
-File: `three-d-compositor-handoffs.md`
-
-### E140
-(E) Passes you may adjust?
-
-Expected answer: A multi-layer EXR with every pass.
-File: `three-d-compositor-handoffs.md`
-
-### E141
-(S) A flat logo bug?
-
-Expected answer: FFmpeg `overlay`; no 3D integration needed.
-File: `three-d-compositor-handoffs.md`
-
-### E142
-(E) A GPL add-on run as a tool?
-
-Expected answer: Use it; never copy or ship its code.
-File: `repos-b4.md`
-
-### E143
-(S) A repository with no licence?
-
-Expected answer: Study the method and write our own.
-File: `repos-b4.md`
-
-### E144
-(E) Paid libraries?
-
-Expected answer: Not assumed: "needs the owner".
-File: `repos-b4.md`
