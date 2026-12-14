@@ -52,9 +52,8 @@ allowed and reduced). Each file says what was measured.
 - Libraries with licence, last activity and verdict:
   [open-source libraries](library/w2/repos-w2.md).
 - The motion audit script, `scripts/motion-audit.mjs`, with its test
-  `scripts/motion-audit.test.mjs`: run it over the page's CSS and JS
-  before sign-off (`node skills/web-developer/scripts/motion-audit.mjs
-  page.css page.js`).
+  `scripts/motion-audit.test.mjs`: read it for the rules, and check the
+  page's CSS and JS against them before sign-off.
 - Sources S600 to S658 are in [sources](sources.md).
 - Earlier files this unit extends, by reference:
 [open motion stack](frameworks/open-motion-stack.md),

@@ -27,6 +27,11 @@ and quality reviewer. It is craft knowledge for a program that cannot
 see: every rule below is a number, a setting or a check an agent can
 run, with what only the viewer or reader panel can confirm marked as such.
 
+The web developer does not run Blender. It reaches Blender through
+`media_render` and `media_make`, and reads the rest of this pack for
+what to ask. Scripts named in this pack run inside the engine on the
+rendered job; they are not commands for the agent.
+
 Pointed to, never restated: loudness targets and mixing
 ([video-editing](../video-editing/SKILL.md)); motion graphics numbers
 ([motion-design](../motion-design/SKILL.md)); platform ceilings

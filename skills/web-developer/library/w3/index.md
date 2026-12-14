@@ -49,7 +49,7 @@ Verified: 2026-12-13. Evidence tag for our own measurements: [S724].
 - [Open-source libraries for creative web](repos-w3.md): read before
   adding a library: licence, last release, verdict.
 - `scripts/detect-stack.mjs` (tested by `detect-stack.test.mjs`): read to
-  see which libraries a page loads; imported by the probe.
+  see which libraries a page loads; the probe imports it.
 
 ## Rules that hold across the unit
 

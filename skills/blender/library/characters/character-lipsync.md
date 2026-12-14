@@ -5,8 +5,8 @@ and the ElevenLabs pack; read again in full 2026-12-14, with the README
 (S728, S19012) re-read and matching (WAV or Ogg input, `pocketSphinx` the
 default, `phonetic` for other languages, dialog file ASCII or UTF-8,
 `--extendedShapes` default `GHX`). The key job written by
-scripts/viseme-keys.mjs was run with the bpy 5.3.1 module [S755] and again
-on 2026-12-14: `node --test` on viseme-keys.test.mjs passed 9 of 9 with the
+scripts/viseme-keys.mjs was tried with the bpy 5.3.1 module [S755] and again
+on 2026-12-14: its own test file passed 9 of 9 with the
 bpy module and the whole scripts group passed 24 with the official Blender
 5.3.1 binary on the path (2 skipped). The Rhubarb program itself was not
 run here: it is third-party code. FFmpeg lines were run on FFmpeg 6.1.1.
@@ -110,8 +110,8 @@ every line [judgment]. Decision rule:
   - ا آ أ إ ى ع → D (open); ه ح ء and fatha → C;
   - other consonants, ي ئ and kasra → B; spaces and pauses → X.
   - Latin letters get a rough English table; prefer Rhubarb for English.
-  Run: `node scripts/alignment-cues.mjs --in alignment.json --out
-  cues.json`; a gap over 0.12 s between letters becomes a rest.
+  The script `scripts/alignment-cues.mjs` turns the alignment json
+  into the cues json; a gap over 0.12 s between letters becomes a rest.
 - Never judge Arabic sync by ear alone; a native speaker watches the
   clip once, muted and unmuted.
 

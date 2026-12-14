@@ -23,7 +23,7 @@ client's own figures), the brand files, the current page weights.
 5. Build the feature in the method file: `ar-and-model-viewer.md`,
    `web-audio.md`, `fluid-type-and-fonts.md`,
    `js-modules-and-client-data.md`.
-6. Run what can run here: desktop render, `scripts/fluid-type.mjs`,
+6. Run what can run here: desktop render, the fluid-type sum by hand,
    a console check, a weights table. Name what only a phone can prove.
 7. Test on real devices or state the gap: one iPhone, one Android, one
    low-end Android for anything animated or 3D.

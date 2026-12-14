@@ -63,9 +63,9 @@ overlaps neighbours by 0.5 of a section so weights sum to 1 or more
 
 ## Test
 
-`tools/scroll-check.mjs` scrolls 41 positions through `lenis.scrollTo`
-(immediate) at 1440 and 375 and fails if the panel weights sum under
-0.99. Result in the lab: both widths pass, no blank position.
+Check 41 scroll positions through `lenis.scrollTo` (immediate) at
+1440 and 375 with `site_check`; fail if the panel weights sum under
+0.99. Expected: both widths pass, no blank position.
 
 ## Failure it prevents
 

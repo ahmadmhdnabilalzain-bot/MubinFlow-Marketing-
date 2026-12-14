@@ -83,7 +83,7 @@ All must hold; write the evidence beside each:
   time under 33 ms on the target phone; no `webglcontextlost` in a
   ten-minute session; draw calls, triangles and texture MB inside the
   tier row.
-- `node skills/web-developer/scripts/rich-site-check.mjs` passes on
+- The rich-site rules (read `scripts/rich-site-check.mjs`) hold on
   every template, and on the scene manifest for each tier.
 - Keyboard only completes a quote request; reduced motion shows no
   easing; a real screen reader pass is done or marked "not run".

@@ -71,8 +71,7 @@ never cleared on a weak graphics card. Our builds do the opposite.
    - Tool: 2D canvas text, `troika-three-text` (MIT) for Latin only.
    - Done when: the same words are in HTML for readers and search,
      and the Arabic passed the automated Arabic checks
-     (run `skills/arabic-editor/scripts/text-hygiene.mjs`
-     and `dialect-markers.mjs`; steps in
+     (text hygiene and dialect markers; steps in
      `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
      .
 9. **Virtual scroll is refused by default.** A page that traps the

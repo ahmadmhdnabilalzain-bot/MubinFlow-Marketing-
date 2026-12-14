@@ -12,7 +12,7 @@ lead. Not for: which integrations to choose (see
 Map: outbound calls from "Calling an API"; inbound hooks from
 "Receiving a webhook"; signatures from "Signatures"; duplicates from
 "Idempotency"; the choice from "Choosing". The checker script is
-`scripts/webhook-check.mjs`.
+`scripts/webhook-check.mjs`: read it, then check a delivery by hand.
 
 ## Calling an API
 
@@ -77,8 +77,9 @@ Map: outbound calls from "Calling an API"; inbound hooks from
   one.
 - Trap: comparing with `===` (timing leak) or comparing the parsed
   object instead of the bytes.
-- Run `node scripts/webhook-check.mjs <secret> <timestamp> <sig> <file>`
-  to test a captured delivery.
+- Test a captured delivery by hand: read `scripts/webhook-check.mjs`,
+  write its check into the workspace as a test file, and have the
+  client's pipeline run it. The agent does not run it.
 
 ## Idempotency
 

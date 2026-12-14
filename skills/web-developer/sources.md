@@ -6177,7 +6177,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
   Appwrite and Pebble Life
 ## S39210
 - title: Craft layout lab (our Vite project, demos and audit scripts)
-- publisher: This repository, lab/craft-layout
+- publisher: This repository, craft layout demos
 - url: https://github.com/ahmadmhdnabilalzain-bot/MubinFlow-Marketing-
 - published: 2026-12
 - retrieved: 2026-12-14

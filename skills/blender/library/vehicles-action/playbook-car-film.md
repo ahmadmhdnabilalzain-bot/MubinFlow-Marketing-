@@ -34,8 +34,8 @@ coast or city road); audio plan; budget in AED; compliance notes
 1. Shot list. One line per shot: length in seconds, camera, speed in
    km/h, light. Shots 1.5 to 3 s each; a 15 s reel has 6 to 8
    shots. Done when the total is the target length. [judgment]
-2. Proxy previz. Run `scripts/vehicle-path-rig.py` for each driving
-   shot (`--camera chase` or `side`, `--speed-kmh`, `--frames`) and
+2. Proxy previz. Use `scripts/vehicle-path-rig.py` for each driving
+   shot (options: camera chase or side, speed in km/h, frames) and
    render EEVEE stills. Done when every shot's framing is approved
    and the wheel check passes
    ([vehicle-motion-paths.md](vehicle-motion-paths.md)).

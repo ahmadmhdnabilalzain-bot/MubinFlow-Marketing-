@@ -27,7 +27,7 @@ do not (LEDGER 4gx).
 - Rigid bodies: baked frames or bake to keyframes; the world cache is
   lost if the file was not saved.
 
-Run here: `scripts/b2-proofs.py` in the official 5.3.1 binary
+Tried: `scripts/b2-proofs.py` in the official 5.3.1 binary
 passed a 6-frame fire bake at 32 divisions, a rigid body drop, a
 breakable constraint, Calculate Mass (1 m concrete cube 2,320 kg), the
 coat and volume material inputs, and the simulation and bake node types.
