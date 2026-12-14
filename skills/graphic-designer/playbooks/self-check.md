@@ -1,5 +1,7 @@
 # Playbook: self-check before submission
 
+Verified: 2026-12-14
+
 ## Trigger
 
 Before every submission to the Creative Director, after the pick is
@@ -60,3 +62,23 @@ The `design-deliverable` with checklist results and cover note.
 ## Effort
 
 Fifteen to thirty minutes per deliverable.
+
+## Choosing
+
+- A small asset, one message: the 360 px read and the checklist.
+  Not a full review chain.
+- A set (carousel, kit, deck): read the set side by side, then each
+  member. Not one slide at a time only.
+- A returned piece: compare against the previous version first (step
+  6). Not a fresh review that misses what changed.
+- A piece with Arabic: an extra Arabic pass (step 4), even when the
+  English passes.
+- A late piece with a failing item: flag the exception with a
+  proposal. Not a silent pass.
+
+## More traps
+
+- "Pass" written with no ratio, size or licence line: counts as fail
+  by this file's own rule; keep the evidence in the note.
+- Checking exports in the design tool's viewer rather than the
+  exported file.

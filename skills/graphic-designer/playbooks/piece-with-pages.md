@@ -1,5 +1,7 @@
 # Playbook: a piece with pages
 
+Verified: 2026-12-14
+
 ## Trigger
 
 A campaign needs something a reader turns or swipes through: a
@@ -106,3 +108,27 @@ the pace row, both editions, and the print-ready or screen files.
 
 Routes and three test sets: half a day. A 24-page piece in two
 editions: three to five days after the pick, pictures permitting.
+
+## Choosing
+
+- A brochure or booklet that is handed over: print, with the printer's
+  spec chosen before the grid (see print-files playbook). Not a PDF
+  built for screen and sent to press.
+- A sales deck sent by email: a landscape PDF under a sensible size,
+  fonts embedded. Near alternative: a shared web link; it costs
+  control of the file and needs the client's access rules.
+- More than five slides for social: a document carousel; set pace by
+  the longest spread. Not twenty slides because the copy exists.
+- A report with data: one data spread built first and tested with the
+  real figures (see charts). Not a decorated table.
+- A client who wants to edit: hand over a template (see template
+  system). Not a locked flat file they cannot change.
+
+## More traps
+
+- Widows and runts in Arabic columns that the English text does not
+  have; look at both languages' longest pages.
+- Photographs placed before rights are cleared; the layout depends on
+  an image you may lose.
+- A cover tested alone and never beside a text spread; the set does
+  not read as one.
