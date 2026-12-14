@@ -734,3 +734,184 @@ Every volatile fact in this pack carries a tag from this list.
 - tier: P
 - supports: one unique identifier per conversion shared by pixel and server
   event for the same Pixel ID; placeholder pitfalls
+
+## S9000
+- title: Choose the right campaign type
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2567043
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign types and when each fits; Performance Max visible only for
+  Sales, Leads, Local store goals; six video subtypes; Shopping needs Merchant
+  Center
+
+## S9001
+- title: About Performance Max campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10724817
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: asset groups, search themes, brand exclusions, channel
+  prioritisation, final URL expansion, budget panel, exact-match Search
+  priority
+
+## S9002
+- title: About automated bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2472725
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Smart Bidding strategies, goals per strategy, Primary conversion
+  actions, Maximize Clicks fit
+
+## S9003
+- title: About keyword matching options
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7478529
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: broad, phrase, exact definitions; Smart Bidding with broad match;
+  negatives
+
+## S9004
+- title: Product data specification
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/7052112
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: required attributes; title up to 150 characters; missing required
+  attribute stops serving
+
+## S9005
+- title: About access levels in your Google Ads account
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9978556
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: roles, billing access, single-admin tag risk, monthly invoicing
+  needs manager ownership
+
+## S9006
+- title: Add a payment method in Google Ads (postpay)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375375
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: billing country and time zone affect reports and billing; card hold
+  released within a week; prepay and postpay
+
+## S9007
+- title: Create an account budget
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375395
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: account budgets required for monthly invoicing
+
+## S9008
+- title: Google Ads account suspensions overview
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375414
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: egregious suspension, 7-day warning, three strikes, billing causes,
+  appeal rules, six months, verification three attempts
+
+## S9009
+- title: Advertiser verification
+- publisher: Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/9703665
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: why selected; up to 5 business days to update; legal name change
+  restarts verification
+
+## S9010
+- title: Circumventing systems and other egregious policies
+- publisher: Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6020954
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: circumventing systems is egregious; unfair advantage; evasive ad
+  content
+
+## S9011
+- title: Best practices for bidding strategies
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/best-practices-for-bidding-strategies?lang=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Maximum Results and Target Cost per Result; 10x budget ratios; 20
+  per cent steps; hybrid bidding (page dated August 2026)
+
+## S9012
+- title: Campaign bidding strategies
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a421112
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: maximum delivery, cost cap, manual; objectives per strategy; cost
+  cap for leads
+
+## S9013
+- title: Maximum delivery bidding strategy
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a423490
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: machine bidding to spend whole budget; charged per impression;
+  learning phase
+
+## S9014
+- title: Automated bid strategies
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/2997422
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: maximize KPI while spending full budget; two-week flight;
+  prioritise deals over open auction; viewability bidding caution
+
+## S9015
+- title: Programmatic Guaranteed deals
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/7067656
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tagless direct buys; publisher controls pacing; consolidated
+  invoicing
+
+## S9016
+- title: Fees and billable cost (Fee page)
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/15582747
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fee rate by inventory type (search-result summary; the page itself
+  read as a stub)
+
+## S9017
+- title: Advantage+ Shopping Campaigns
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/advantage-shopping-campaigns
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one ad set per campaign; existing customers via custom audiences;
+  creative combinations; updated Jun 2026
