@@ -9,23 +9,23 @@ the worker before and after deepening.
 
 | File | Before | After | Missing now |
 |---|---|---|---|
-| arabic-titles.md | 1 | 1 | no Choosing, no dated source |
+| arabic-titles.md | 1 | 3 | re-read; read and run 14 Dec |
 | artifacts-look-and-titles.md | 1 | 1 | no Choosing, no dated source |
 | artifacts-picture.md | 2 | 2 | no Choosing |
 | artifacts-sound-and-delivery.md | 1 | 1 | no Choosing, no dated source |
 | broll-and-archive.md | 2 | 2 | no dated source |
-| choosing-takes.md | 1 | 1 | no Choosing, no dated source |
-| colour-correction.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
-| colour-grading.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
-| colour-scopes-and-transforms.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
-| colour-theory.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
-| conform-and-interchange.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
-| cut-stages.md | 1 | 1 | no Choosing, no dated source |
+| choosing-takes.md | 1 | 3 | re-read; read and run 14 Dec |
+| colour-correction.md | 1 | 3 | re-read; read and run 14 Dec |
+| colour-grading.md | 1 | 3 | re-read; read and run 14 Dec |
+| colour-scopes-and-transforms.md | 1 | 3 | re-read; read and run 14 Dec |
+| colour-theory.md | 1 | 3 | re-read; read and run 14 Dec |
+| conform-and-interchange.md | 1 | 3 | re-read; read and run 14 Dec |
+| cut-stages.md | 1 | 3 | re-read; read and run 14 Dec |
 | cutting-craft.md | 2 | 2 | no dated source |
 | daw-control-names.md | 2 | 2 | no Choosing |
-| diagnosis-picture.md | 1 | 1 | no Choosing, no dated source |
-| diagnosis-sound.md | 1 | 1 | no Choosing, no dated source |
-| dialogue-cleanup.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
+| diagnosis-picture.md | 1 | 3 | re-read; read and run 14 Dec |
+| diagnosis-sound.md | 1 | 3 | re-read; read and run 14 Dec |
+| dialogue-cleanup.md | 1 | 3 | re-read; read and run 14 Dec |
 | export-and-delivery.md | 2 | 2 | no Choosing |
 | feedback-notes.md | 2 | 2 | no Choosing |
 | final-check.md | 1 | 1 | no Choosing, no dated source |
@@ -35,23 +35,23 @@ the worker before and after deepening.
 | library/h9/playbook-frame-check-by-image.md | 3 | 3 | none by marks |
 | library/h9/playbook-sound-check-by-script.md | 3 | 3 | none by marks |
 | library/h9/python-audio-measures.md | 3 | 3 | none by marks |
-| long-form.md | 1 | 1 | no Choosing, no dated source |
+| long-form.md | 1 | 3 | re-read; read and run 14 Dec |
 | loudness-standards.md | 3 | 3 | none by marks |
 | media-management.md | 2 | 2 | no Choosing |
-| mixing-and-loudness.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
-| motion-and-titles.md | 1 | 1 | no Choosing, no dated source |
-| motion-numbers.md | 1 | 1 | no Choosing, no dated source |
+| mixing-and-loudness.md | 1 | 3 | re-read; read and run 14 Dec |
+| motion-and-titles.md | 1 | 3 | re-read; read and run 14 Dec |
+| motion-numbers.md | 1 | 3 | re-read; read and run 14 Dec |
 | music-direction.md | 1 | 1 | no Choosing, no dated source |
-| music-editing.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
+| music-editing.md | 1 | 3 | re-read; read and run 14 Dec |
 | music-led-and-synthesised-sound.md | 1 | 1 | no Choosing, no dated source |
 | problem-solving.md | 1 | 1 | no Choosing, no dated source |
-| rhythm-by-format.md | 1 | 1 | no Choosing, no dated source |
+| rhythm-by-format.md | 1 | 3 | re-read; read and run 14 Dec |
 | scoring-sheet.md | 1 | 1 | no Choosing, no dated source |
 | sound-design.md | 1 | 1 | no Choosing, no dated source |
-| sound-finishing.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
-| storytelling.md | 1 | 1 | no Choosing, no dated source |
-| structure.md | 1 | 1 | no Choosing, no dated source |
-| sync-and-multicam.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
+| sound-finishing.md | 1 | 3 | re-read; read and run 14 Dec |
+| storytelling.md | 1 | 3 | re-read; read and run 14 Dec |
+| structure.md | 1 | 3 | re-read; read and run 14 Dec |
+| sync-and-multicam.md | 1 | 3 | re-read; read and run 14 Dec |
 | tool-map.md | 1 | 1 | no Choosing, no trap or rule |
 | variants-and-sound-off.md | 2 | 2 | no Choosing |
 | worked-decisions-2.md | 1 | 1 | no Choosing, no dated source |

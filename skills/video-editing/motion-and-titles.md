@@ -110,3 +110,18 @@ and names. Proof-read by the machine Arabic check and the reader panel.
 - A title behind the platform's interface (buttons, caption bar).
 - A template that breaks with Arabic: test before delivery.
 - Over-animation: more motion than words; cut it.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A short title over a locked shot: a static title with a 3 to 6 frame
+  fade; motion adds nothing at this length.
+- A title that must survive a phone: the safe area and size rules above,
+  checked on a vertical frame; a clean fade beats a flourish.
+- A bilingual title: separate lines, each shaped (arabic-titles.md); one
+  motion for both so neither lags.
+- A price or offer line: static, held to the reading time; never animated
+  letter by letter.
+- A moving title on a busy shot: add a soft shadow or a band, then check
+  contrast on the worst frame, not the best.

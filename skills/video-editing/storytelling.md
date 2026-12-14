@@ -88,3 +88,16 @@ is the emotion; trimming made the line sound rehearsed.
 - Editing to the music: the story follows the song.
 - Using emotion cues (slow motion, swelling music) to sell a claim
   that is weak.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- Raw footage with no script: find the one sentence the viewer should
+  repeat, then cut to it; everything else supports or goes.
+- Emotion against clarity: clarity wins in an advert, emotion wins in a
+  testimonial, and the brief names which.
+- A cut that loses a hedge that keeps a claim true: restore it; accuracy
+  outranks pace.
+- A cut that hides a weakness: use b-roll or text, not a jump cut, unless
+  the style is jump cuts.

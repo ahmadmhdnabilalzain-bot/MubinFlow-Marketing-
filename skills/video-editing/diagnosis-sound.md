@@ -131,3 +131,31 @@ points. [judgment]
 - Treating phone playback as a test of the file: measure the file first.
 - Removing hum with a deep wide notch.
 - Declaring a fix without re-measuring inputs 4, 8 and 12.
+
+## Detector defaults, read and run (2026-12-14)
+
+FFmpeg's reference [S14510]; FFmpeg 6.1.1 on a synthetic file: 1 s tone,
+1.5 s of very quiet noise, 1 s tone driven into a limiter.
+
+- `silencedetect`: noise tolerance default -60 dB, minimum duration default
+  2 seconds. Run here: the 1.5 s gap was not reported with defaults and was
+  reported (start 1.0, duration 1.505 s) with `n=-50dB:d=0.5`. A pause
+  check with defaults finds nothing shorter than 2 s; set both values
+  from the room tone you measured.
+- `astats`: `Peak count` of 478 samples at the ceiling in the clipped
+  second, flat factor 0. A peak count above about 0.1 per cent of
+  samples, or runs of 4 or more, is the clipping test in the clean-up file;
+  read it per channel, not only overall.
+- A detector reports what it measures, not what it means: silence is
+  not a dropout if the take has a pause; compare against the transcript.
+
+## Choosing
+
+- Looking for dropouts in a voice track: `silencedetect` with the floor
+  you measured and a minimum of 0.2 to 0.5 s.
+- Looking for clipping: `astats` peak count per channel, then the
+  declip step.
+- Looking for hum or hiss: the spectrum or `afftdn=om=n`, not silence
+  detection.
+- A file that sounds fine but fails delivery: measure loudness and true
+  peak, not clipping (loudness-standards.md).

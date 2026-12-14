@@ -160,6 +160,8 @@ define the look as numbers and skin and product pass the checks.
 
 ## Choosing
 
+Craft practice [judgment]; confirm against the brief.
+
 - A brand with a primary colour: use it as the anchor and bias the grade
   toward its complement in shadows only if the brief wants contrast.
 - A premium or calm brief: low saturation, one accent, controlled warm

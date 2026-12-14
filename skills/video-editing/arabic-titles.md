@@ -146,3 +146,38 @@ x-heights).
 - Latin tracking applied to an Arabic line.
 - A single bidi guess for a line holding a brand name and a number.
 - Arabic and Latin from two unrelated fonts: baselines differ.
+
+## Shaping, run here (2026-12-14)
+
+FFmpeg's `drawtext` option `text_shaping` (default 1 "if supported") joins
+Arabic letters and reverses right-to-left order before drawing; with 0 it
+draws the characters exactly as given [S14510]. FFmpeg 6.1.1 here was built
+with libharfbuzz, libfribidi, libass and fontconfig. Test: the string
+مرحبا بكم in DejaVu Sans at 72 px. With shaping on, the letters joined and
+read right to left; with `text_shaping=0` the frame came out unjoined and
+in reversed order (the two frames differed, PSNR 12.4 dB). Rules from
+the run:
+- Never write `text_shaping=0` for Arabic; and check the build with
+  `ffmpeg -buildconf` for harfbuzz and fribidi before trusting a title
+  render on a new machine.
+- A font must hold the Arabic glyphs: only DejaVu Sans of the fonts present
+  here did; a Latin brand font will show empty boxes. Pick the Arabic face
+  from the brand book or the Arabic editor; check licence for video use.
+- Subtitle files (ASS) go through libass, which shapes with the same
+  library: prefer them for timed bilingual captions, and `drawtext` for a
+  single title card.
+- Looking at the frame is a person's check (`viewer-or-check`); the run
+  above proves the setting, not the beauty of the type.
+
+## Choosing
+
+- A one-off title card in a render script: `drawtext` with shaping on and
+  a named Arabic font.
+- Timed captions in two languages: an ASS or SRT file burned in through
+  libass, one line per language.
+- Animated title with motion: build in the studio or code path the pack
+  names, then check shaping on the first and last frame.
+- Mixed Arabic and Latin in one line: direction isolates around each run;
+  never pad with spaces to force order.
+- A machine with no Arabic font: stop and report; do not substitute a
+  Latin face.

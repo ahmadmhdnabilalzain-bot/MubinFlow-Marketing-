@@ -71,6 +71,8 @@ ITU-R BT.1886 and BT.2035; an office laptop is not one. [S15][S18]
 
 ## Choosing
 
+Craft practice [judgment]; confirm against the brief.
+
 - A brand with a documented palette: build the look from the palette's
   hue and saturation limits; do not import a "film look" LUT.
 - A series: one look defined once, applied as a node or LUT, then only
