@@ -1,6 +1,6 @@
 # YouTube API terms, storage and errors
 
-Verified: 2026-12-10
+Verified: 2026-12-10; developer policies re-read 2026-12-14 [S14337]
 
 ## Use this when
 
@@ -103,6 +103,48 @@ missing key as 403 `PERMISSION_DENIED` [S34].
 - Keeping a spreadsheet of subscriber counts for a quarter.
 - Assuming a "not found" is a ban; it is often a wrong handle.
 - Retrying `quotaExceeded`: each retry costs a unit.
+
+## Read again on 2026-12-14
+
+The developer policies (last updated 2026-11-06) [S14337] add what
+this file had not said:
+- **No derived data.** An API client must not replace API data with
+  similar independently calculated data, nor use API data to create
+  new or derived data or metrics. The page's own example: do not use
+  likes returned by the API to compute a share of likes or a score
+  that factors in likes and views [S14337]. An "engagement rate"
+  built from API likes, comments and views is this case. Show the raw
+  returned figures, dated; where your own figures sit beside them,
+  label them as not from YouTube [S14337]. A strategist may compute
+  a rate by hand in a working note for a decision; whether a
+  client-facing rate is allowed is a question for counsel [judgment].
+- Display the most current data available; older figures may be shown
+  if presented accurately in the context of time [S14337].
+- Stored non-authorised statistics: 30 days at most, then delete or
+  refresh; the page's example is a subscriber count [S14337].
+- Embeds: look up the Made For Kids status of each embedded video and
+  turn off tracking for those designated so [S14337].
+- If OAuth is ever added: delete a user's stored data within 7 days of
+  a request or account deletion, and within 7 days of revoked consent
+  for authorised data, 30 for related API data [S14337].
+
+## Choosing
+
+- Client wants a weekly channel scorecard: store nothing past 30 days;
+  re-pull each week; show the raw figures with the read date.
+- Client wants "engagement rate" across competitors: do not publish a
+  calculated league table; give the raw counts and the read date.
+- Client wants to embed a video on a landing page: use the embedded
+  player and check the Made For Kids flag.
+- Client wants a year of subscriber history: not from this API; use
+  the owner's own YouTube Analytics export, with consent.
+
+## More traps
+
+- A spreadsheet that holds last quarter's subscriber counts.
+- A thumbnail saved into a deck instead of linked.
+- A "score" mixing views, likes and comments, shown as the agency's
+  own metric beside API data without the disclosure.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

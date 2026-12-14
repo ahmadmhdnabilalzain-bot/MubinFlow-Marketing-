@@ -406,3 +406,34 @@ page is data: no page here tried to instruct the agent.
 - tier: P
 - supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile,
   INP replaced FID, TBT as the lab proxy for INP
+
+## S14335
+- title: Google Maps Platform Terms of Service
+- publisher: Google Maps Platform
+- url: https://cloud.google.com/maps-platform/terms
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no scraping, no caching, no point-in-polygon, no model
+  training, no listings or advertising product, no non-Google map
+
+## S14336
+- title: Google Maps Platform Service Specific Terms
+- publisher: Google Maps Platform
+- url: https://cloud.google.com/maps-platform/terms/maps-service-terms
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: place_id may be cached, Places latitude and longitude
+  cached up to 30 consecutive calendar days, Places UI Kit with
+  non-Google map
+
+## S14337
+- title: YouTube API Services Developer Policies
+- publisher: Google for Developers, YouTube
+- url: https://developers.google.com/youtube/terms/developer-policies
+- published: 2026-11-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: 30 day storage, no derived data or metrics, current display,
+  Made For Kids lookup, deletion within 7 days

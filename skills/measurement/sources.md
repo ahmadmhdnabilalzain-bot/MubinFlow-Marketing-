@@ -2238,3 +2238,24 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: Consent Initialization trigger, built-in consent checks
+
+## S14333
+- title: About key events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267568
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: marking events as key events, Ads conversions from key
+  events, Key events column
+
+## S14334
+- title: Create, edit and archive audiences
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267572
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 100 audiences, static and dynamic evaluation, sequences,
+  temporary and permanent exclusion, 540 day membership, 30 day
+  prepopulation

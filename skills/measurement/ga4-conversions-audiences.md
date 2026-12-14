@@ -107,3 +107,45 @@ failure modes.
 4. Custom dimension registered after the campaign; history is blank.
 5. Audience on demographics stays empty by thresholding.
 6. Ads conversion duplicated from native tag and GA4 import.
+
+## Read again on 2026-12-14
+
+Google's key events and audience pages [S14333][S14334]:
+- Key events count in the Key events column and in Advertising
+  reports; a Google Ads conversion made from a key event matches the
+  Analytics count, can bid, and builds remarketing lists, but Ads
+  conversions do not show in standard Analytics reports [S14333].
+- Audiences: 100 per standard property; a user is re-evaluated as
+  data arrives; conditions may be static (ever true) or dynamic
+  (true now); sequences order steps as "indirectly" or "directly
+  followed by", with scope across sessions or within one session and
+  an optional time limit; includes are evaluated first, then
+  excludes, which may be temporary (while the condition holds) or
+  permanent (ever met); membership lasts up to 540 days from the
+  last time the user was added; a new audience takes in the last 30
+  days of matching users for Google Ads only [S14334].
+- The Ads list is prepopulated with up to 30 days of data where it
+  is available, so a small audience is slow to reach the minimum
+  list size for serving [S14334][judgment on list size: read the
+  Ads page before promising a date].
+
+## Choosing
+
+- Retarget cart abandoners: sequence `add_to_cart` then not
+  `purchase`, dynamic, exclude purchasers temporarily for 7 days.
+- Stop sending ads to buyers of a one-off service: exclude
+  permanently.
+- Re-engage past customers after a season: membership 180 to 540
+  days, static include of purchasers.
+- Lookalike or demographic audience on a small site: expect
+  thresholding; use behaviour conditions instead.
+- Only 2,000 users a month: two audiences at most; lists will not
+  fill [judgment].
+
+## Traps
+
+- Dynamic include with a static exclude, or the reverse, giving an
+  empty audience.
+- A sequence scoped to one session when the journey spans days.
+- Counting 30 key events as a budget; unused ones can be archived,
+  but names over 40 characters never qualify [S4110].
