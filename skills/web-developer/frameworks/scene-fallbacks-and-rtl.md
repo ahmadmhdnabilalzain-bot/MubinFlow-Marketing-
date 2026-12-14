@@ -49,16 +49,16 @@ before the build, not a fallback found at QA. [judgment]
    app token, a TikTok token) and Android web views carry `; wv`.
    [judgment] Done when the page picks the tier with the user-agent
    header removed.
-2. **The tier is poster plus short video, never WebGL.** The first
-   paint is the poster image (`fetchpriority="high"`; a poster that covers
-   the whole viewport is excluded from LCP, so the reported element is
-   usually the headline: [S847], measured in [loading order](
-   ../library/rich/loading-order.md), section 2; about 60 to 90 KB in AVIF with a WebP fallback). A muted
-   `playsinline` loop of 1.5 MB or less (H.264 first, AV1 where the
-   view plays it) starts after load. No Lenis, no scroll-jacking, no
-   canvas. A web view shares memory with a feed that is already
-   heavy, and `webglcontextlost` fires when the GPU runs out of
-   memory. [S243][judgment] Done when the tier ships zero three.js bytes.
+2. 2. **The tier is poster plus short video, never WebGL.** The first paint is
+   the poster image (`fetchpriority="high"`; a poster that covers the whole
+   viewport is excluded from LCP, so the reported element is usually the
+   headline: [S847], measured in [loading order](
+   ../library/rich/loading-order.md), section 2; about 60 to 90 KB in AVIF with
+   a WebP fallback). A muted `playsinline` loop of 1.5 MB or less (H.264 first,
+   AV1 where the view plays it) starts after load. No Lenis, no scroll-jacking,
+   no canvas. A web view shares memory with a feed that is already heavy, and
+   `webglcontextlost` fires when the GPU runs out of memory. [S243][judgment]
+   Done when the tier ships zero three.js bytes.
 3. **Weight arithmetic on a slow link.** Slow 4G in lab throttling is
    about 1.6 Mbps, so 0.2 MB a second. First load 1.2 MB is about
    6 s of transfer, but LCP waits only for the 80 KB poster and the
