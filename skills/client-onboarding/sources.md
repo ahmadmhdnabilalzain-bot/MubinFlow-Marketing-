@@ -671,3 +671,43 @@
 - tier: P
 - supports: manager sends a request by Customer ID; account admin accepts
   under Access and security
+
+## S12160
+- title: How to create a business portfolio in Meta Business Suite
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1710077379203657
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: public business name, no special characters; up to 2 created per
+  person; assets belong to 1 portfolio; business email confirmation
+
+## S12161
+- title: How to add people to a business portfolio and assign a business asset
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2169003770027706
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Settings, People, Invite; basic access by default; full access
+  needed; partner limits
+
+## S12162
+- title: About domain verification in Meta Business Suite
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/286768115176155
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three methods: meta tag, HTML file, DNS TXT; free; ad link editing
+  permissions per Page
+
+## S12163
+- title: About business verification in Meta Business Suite
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1095661473946872
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: what verification needs; features that may require it; eligibility
+  shown in Security Center; not the paid badge

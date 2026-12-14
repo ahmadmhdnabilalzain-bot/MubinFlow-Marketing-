@@ -7,7 +7,7 @@ dated read, sources, length); the scan can miss weak content in a long
 file and flatter a short one, so treat 2 and 3 as "not yet looked at".
 The files marked "deepened" were read in full and re-scored.
 
-Totals: 2 at 0, 30 at 1, 24 at 2, 2 at 3.
+Totals: 2 at 0, 30 at 1, 27 at 2, 1 at 3.
 
 - frameworks/assumed-path.md
   score 1: no Choosing section, few cited sources
@@ -48,7 +48,7 @@ Totals: 2 at 0, 30 at 1, 24 at 2, 2 at 3.
   score 2: was 1 (read); deepened. Missing: Ads time zone rule unread; Meta
     pages not readable
 - frameworks/setup-meta.md
-  score 3: settings and methods spot-checked only
+  score 2: was 1 (read); deepened. Missing: ad-account time-zone rule
 - frameworks/setup-other-platforms.md
   score 3: settings and methods spot-checked only
 - frameworks/stakeholder-map.md

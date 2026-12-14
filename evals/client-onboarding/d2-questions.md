@@ -85,3 +85,31 @@ Expected: Application password: 24 characters, revocable per application,
   per use and leaves no audit.
 
 File: frameworks/setup-domain-email.md
+
+### D2-Q10 (basic)
+How many business portfolios can one person create, and how many portfolios
+can an asset such as an ad account belong to?
+
+Expected: Up to 2 created personally (no limit on membership); each asset
+  belongs to only 1 portfolio.
+
+File: frameworks/setup-meta.md
+
+### D2-Q11 (expert)
+Name the three Meta domain verification methods and what verification then
+lets you control.
+
+Expected: Meta tag on the home page, an uploaded HTML file, or a DNS TXT
+  record; free. You then assign which Pages may edit link previews on ads.
+
+File: frameworks/setup-meta.md
+
+### D2-Q12 (selection)
+A client asks you to promise Meta business verification for the WhatsApp
+Business Platform. What do you check first and why not just promise it?
+
+Expected: Security Center in the portfolio shows Start verification or
+  Ineligible. Not every business is offered it, and it needs a registered
+  legal entity and a code to the business phone or email, or domain verify.
+
+File: frameworks/setup-meta.md

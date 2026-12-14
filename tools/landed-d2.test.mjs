@@ -12,7 +12,7 @@ const DEEPENED = {
   'account-manager': ['library/g8/client-satisfaction.md',
     'frameworks/working-with-pm.md', 'library/g8/renewal.md'],
   'client-onboarding': ['frameworks/setup-domain-email.md',
-    'frameworks/setup-google.md'],
+    'frameworks/setup-google.md', 'frameworks/setup-meta.md'],
 };
 
 test('D2 each pack has a depth score table', () => {
