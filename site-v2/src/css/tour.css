@@ -30,6 +30,7 @@
   font-size: var(--fs-display);
   max-inline-size: 9ch;
 }
+.chapter--hero .chapter__line { max-inline-size: 30ch; }
 .chapter__line {
   max-inline-size: 42ch;
   font-size: var(--fs-lede);
@@ -168,3 +169,5 @@
 /* Review stills for the poster: the scene alone (?still=N). */
 .bare .chapter, .bare .bar, .bare .stage__index, .bare .grain,
 .bare .stage::after, .bare .cursor { visibility: hidden; }
+
+:root[lang="ar"] .chapter--hero .chapter__h { max-inline-size: 14ch; }

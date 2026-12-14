@@ -20,12 +20,13 @@
     }
   }
 }
+/* Start states move the element only: it is never hidden, so a full-page
+   capture, a print or an anchor jump still shows every word. */
 @keyframes rise {
-  from { opacity: 0; transform: translateY(2rem); }
+  from { transform: translateY(2.5rem); }
 }
 @keyframes unmask {
-  from { clip-path: inset(0 0 100% 0); transform: translateY(1.5rem); }
-  to { clip-path: inset(0); }
+  from { transform: translateY(3rem); }
 }
 @keyframes drift {
   from { transform: translateY(4rem); }

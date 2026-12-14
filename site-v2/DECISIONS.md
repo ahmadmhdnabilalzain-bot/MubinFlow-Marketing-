@@ -7,9 +7,8 @@ GPU is software (this sandbox); `?still=N` shows chapter N bare.
 
 ## Brief and owner facts (LEDGER)
 - Eight products, two live, six coming: 4ir (extends 4ih, 4ij).
-- Coming-soon cards: name and "Coming soon" only, no link: 4is. One flag,
-  `SOON_LINKS` in `src/content/products.js`, switches them to the 4il
-  contact link; the lead's brief asked for 4il, the ledger's later 4is wins.
+- Coming-soon cards: name and "Coming soon" only, no link: 4is, as the
+  lead confirmed. Insurance links to `/contact/?product=insurance-brokers`.
 - Marketing card goes to `/marketing/` (placeholder); Insurance to
   `/contact/?product=insurance`, action "Book a demo": 4il.
 - Logo and palette taken unchanged from the source, hex to OKLCH: 4if, G9.

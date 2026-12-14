@@ -34,7 +34,7 @@ export const ar = {
   },
   tour: [
     { id: "marketing", count: "التسويق", h: "التسويق، بموافقتك",
-      line: S.sectors.marketing.line, action: "ابدأ التسويق",
+      line: S.sectors.marketing.line, action: S.sectors.marketing.action,
       alt: "صفحة العمل في MubinFlow التسويق" },
     { id: "insurance", count: "وسطاء التأمين",
       h: "الوسطاء في نظام واحد", line: S.sectors.insurance.line,

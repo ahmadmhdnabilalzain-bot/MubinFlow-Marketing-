@@ -5,7 +5,7 @@ import { Vector3 } from "three";
 
 export const POSES = [
   { dir: [0.14, 0.16, 0.97], tgt: [0.4, 2.0, -9], fov: 36,
-    fit: 16, fitP: 9, tgtP: [-0.8, 2.2, -5], share: 0.62, sx: 0.27,
+    fit: 16, fitP: 9, tgtP: [-0.8, 2.2, -5], share: 0.56, sx: 0.32,
     sy: 0, py: 0.2 },
   { dir: [0.45, 0.03, 0.89], tgt: [-1.4, 2.0, 0], fov: 36,
     fit: 4.8, fitP: 4.8, share: 0.5, sx: 0.24, sy: 0, py: 0.2 },

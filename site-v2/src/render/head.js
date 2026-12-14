@@ -3,6 +3,7 @@ import { esc } from "./util.js";
 const ORIGIN = "https://mubinflow.ae";
 
 export function head(t) {
+  const sfx = t.lang === "ar" ? "-ar" : "";
   const self = t.lang === "ar" ? "/ar/" : "/en/";
   const alt = t.lang === "ar" ? "/en/" : "/ar/";
   return `<head>
@@ -18,9 +19,9 @@ export function head(t) {
 <link rel="alternate" hreflang="x-default" href="${ORIGIN}/en/">
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/brand/app-icon-180.png">
-<link rel="preload" as="image" href="/posters/hero-wide.webp"
+<link rel="preload" as="image" href="/posters/hero-wide${sfx}.webp"
   media="(min-width: 700px)" fetchpriority="high">
-<link rel="preload" as="image" href="/posters/hero-tall.webp"
+<link rel="preload" as="image" href="/posters/hero-tall${sfx}.webp"
   media="(max-width: 699px)" fetchpriority="high">
 <script>
 document.documentElement.classList.add("js");

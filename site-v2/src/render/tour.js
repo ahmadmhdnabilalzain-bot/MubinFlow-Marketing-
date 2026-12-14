@@ -30,12 +30,13 @@ function chapter(t, c, i) {
 
 export function tour(t) {
   const h = t.hero;
+  const sfx = t.lang === "ar" ? "-ar" : "";
   return `
 <div class="tour" id="tour">
   <div class="stage" aria-hidden="false">
     <picture class="poster">
-      <source media="(max-width: 699px)" srcset="/posters/hero-tall.webp">
-      <img src="/posters/hero-wide.webp" alt="${esc(h.still)}"
+      <source media="(max-width: 699px)" srcset="/posters/hero-tall${sfx}.webp">
+      <img src="/posters/hero-wide${sfx}.webp" alt="${esc(h.still)}"
         width="1600" height="1000" fetchpriority="high"></picture>
     <canvas class="gl" id="gl" aria-hidden="true"></canvas>
     <p class="stage__index" aria-hidden="true" dir="ltr"><b data-index>1</b>
