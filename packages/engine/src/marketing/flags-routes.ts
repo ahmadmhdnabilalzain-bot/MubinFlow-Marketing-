@@ -66,6 +66,9 @@ export const MARKETING_FLAG_ROUTES: Record<MarketingNeverId,
   "send-report-or-export-without-release": rule("destination"),
   "delete-live-data-or-accounts":
     { by: "classification", questions: ["data-request"] },
+  "property-ad-without-permit": host(
+    "a specific-property advert's permit number, and QR code "
+    + "where the emirate issues one, are on file"),
   "sign-or-alter-legal-terms": host("legal terms changed"),
   "promise-a-result": host("a claim of a result"),
   "publish-claim-without-proof": host("a claim with no proof"),
