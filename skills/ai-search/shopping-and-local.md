@@ -23,8 +23,8 @@ AI shopping and place answers.
 - Claim the business in Business Hub; verify identity to upload
   products; choose countries and currencies; keep `item_id` stable;
   deliver full snapshots by manual upload, hosted HTTPS URL or SFTP
-  [S17014]. The Business Hub page [S31] returned no text on
-  2026-12-14 [unverified].
+  [S17014]. Business Hub lets a business update key details; retailers can also
+  upload product feeds with pricing and availability [S17048].
 - Feeds supply catalogue data for discovery; browser use is a separate
   capability that visits the site for the customer, and the feed does
   not update a cart [S17014]. The live site still confirms the offer.
@@ -36,8 +36,7 @@ AI shopping and place answers.
 - Google Business Profile is the named local route [S12201]. Complete
   categories, services, hours, photos, Arabic name, reply to reviews.
 - Test local questions in both languages from a Dubai or Abu Dhabi IP:
-  ChatGPT uses approximate IP location [S40][unverified: page returned
-  no text on 2026-12-14; earlier reading 2026-12-06].
+  ChatGPT uses approximate IP location [S17047].
 - Also claim Apple Business Connect and Bing Places for Business, the
   maps and local profiles behind Apple and Microsoft answers
   [judgment]; confirm each programme's UAE availability on its page.

@@ -9,8 +9,7 @@ so you can diagnose why a company is or is not named.
 
 1. **Retrieval.** The system turns the question into one or more
    searches and fetches pages. ChatGPT search may rewrite the question
-   into targeted queries and send them to search partners [S40][unverified:
-   page returned no text on 2026-12-14; earlier reading 2026-12-06].
+   into targeted queries and send them to search partners [S17047].
    Google's generative features run "query fan-out": several related
    searches at once against the Google index [S12201][S17004].
 2. **Grounding.** The model reads the retrieved text and writes the
@@ -40,7 +39,7 @@ separate:
 - A page cannot be cited if the retrieval step never finds it. For
   Google, a page must be indexed and eligible to show with a snippet
   [S12201][S17004]. For ChatGPT search, the site must allow OAI-SearchBot and
-  its published IP ranges [S40].
+  its published IP ranges [S17047].
 - Fan-out means one user question becomes several searches. Coverage
   of the sub-questions around a topic matters more than one page
   targeting one phrase [S12201]. Google warns that writing a page per
@@ -50,7 +49,7 @@ separate:
   and quality signals from Search ranking with a diverse set of sources
   [S17004]. No product publishes a ranking formula for citations.
 - Answers differ by product, by day and by user location. ChatGPT
-  search uses approximate location from the IP address [S40]. Treat one
+  search uses approximate location from the IP address [S17047]. Treat one
   test as one sample, never as a result [judgment].
 
 ## How it differs by product
@@ -60,7 +59,7 @@ separate:
   [S12201][S14062]. Classic SEO eligibility comes first.
 - **Chat assistants with search** (ChatGPT, Claude): decide per
   question whether to search; ChatGPT may use partner search providers
-  [S40]; Claude searches when it helps, with a workspace
+  [S17047]; Claude searches when it helps, with a workspace
   setting on Team and Enterprise plans [S17022].
 - **Answer engines** (Perplexity): run their own crawler, PerplexityBot,
   to surface and link sites [S14052].
@@ -89,7 +88,7 @@ sub-question your pages must answer in plain text.
   snippet eligibility first, then Search Console generative AI
   setting, then content [S12201]. Why not llms.txt: Google ignores it.
 - Brief: "why does ChatGPT not name us". Check `OAI-SearchBot` access
-  and CDN rules first; ChatGPT search uses partner search [S40]. Why
+  and CDN rules first; ChatGPT search uses partner search [S17047]. Why
   not content rewrite: a blocked bot cannot read a better page.
 - Brief: "why is the answer wrong about us". Training cannot be edited;
   fix the live sources the answer cites (wrong-facts playbook).

@@ -128,12 +128,12 @@ today, advanced methods, traps, decision rules and a Choosing part.
   regional read 2026-12-14; Verified line added
 - `playbooks/javascript-rendering-diagnostics.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `playbooks/keyword-competitor-data.md`: 2 (was 0); D21: Planner metrics read
-  2026-12-14, Choosing added
-- `playbooks/keyword-research.md`: 2>2 (was 1); D51: Planner refresh read
-  2026-12-14; word limits unverified
-- `playbooks/link-building.md`: 2 (was 0); D3: settings read 2026-12-14,
-  Choosing added; advanced methods thin
+- `playbooks/keyword-competitor-data.md`: 2>3 (was 0); D51: Planner help read
+  from page source 2026-12-14
+- `playbooks/keyword-research.md`: 2>3 (was 1); D51: Planner help read in
+  full 2026-12-14, limits and sensitive terms confirmed
+- `playbooks/link-building.md`: 2>3 (was 0); D51: spam policy and link attribute
+  pages read 2026-12-14
 - `playbooks/local-seo-multi-location.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
 - `playbooks/local-seo.md`: 2 (was 1); D21: settings read 2026-12-14, methods,
@@ -162,10 +162,10 @@ today, advanced methods, traps, decision rules and a Choosing part.
   sitemap pages read 2026-12-14
 - `playbooks/seo-tool-build.md`: 2 (was 0); D21: robots, sitemap, property
   limits read, Choosing added
-- `playbooks/site-move-redirects.md`: 2 (was 1); D3: settings read 2026-12-14,
-  Choosing added; advanced methods thin
-- `playbooks/speed-schema-bing-tools.md`: 2 (was 1); D21: settings read
-  2026-12-14, methods, Choosing added
+- `playbooks/site-move-redirects.md`: 2>3 (was 1); D51: site-move guide re-read
+  2026-12-14; move-shape rule corrected
+- `playbooks/speed-schema-bing-tools.md`: 2>3 (was 1); D51: Lighthouse, Bing,
+  review snippet, schema validator read 2026-12-14
 - `playbooks/store-seo.md`: 2>3 (was 1); D51: variants, pagination, availability
   read 2026-12-14; stock-out redirect rule unverified
 - `playbooks/traffic-drop-diagnosis.md`: 2 (was 1); D21: settings read

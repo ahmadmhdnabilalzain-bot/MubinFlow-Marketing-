@@ -2830,3 +2830,14 @@
 - tier: P
 - supports: URLs case sensitive; hyphens to separate words; readable words
   over ID numbers; percent-encode non-ASCII characters in href
+
+## S17046
+- title: Review snippet structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/review-snippet
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LocalBusiness and Organization review markup only for sites that
+  capture reviews about other businesses; see self-serving review
+  guidelines

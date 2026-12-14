@@ -1,6 +1,6 @@
 # Playbook: PageSpeed, structured data tests and Bing
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -35,14 +35,18 @@ whether the client has Bing Webmaster Tools access.
 
 - Decision rule: the Rich Results Test checks eligibility for Google
   rich results [S4222]; the Schema Markup Validator checks syntax
-  against the vocabulary [unverified here]. Use both.
+  against the vocabulary (validator.schema.org, opened 2026-12-14).
+  Use both.
 - Search Console enhancement reports show what Google found at scale;
   an unparsable structured data report lists syntax faults [S4223].
 - Default: test the template live, then confirm in the report after a
   recrawl. JSON-LD is the recommended format [S4222]; marked-up
-  content should match what the visitor sees [unverified here].
-- Trap: marking up reviews the business wrote about itself; policy
-  forbids self-serving review markup [unverified here].
+  content should match what the visitor sees; hidden-content markup
+  breaks Google's policy [S14025].
+- Trap: marking up reviews the business wrote about itself; Google's
+  review snippet page limits LocalBusiness and Organization review
+  markup to sites that capture reviews about other businesses
+  [S17046].
 
 ## 3. Bing Webmaster Tools
 

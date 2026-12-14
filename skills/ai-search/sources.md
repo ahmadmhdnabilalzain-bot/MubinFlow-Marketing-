@@ -937,3 +937,25 @@ S reputable secondary, X practitioner or vendor.
 - tier: P
 - supports: web search setting; Team and Enterprise plans have an admin
   setting
+
+## S17047
+- title: ChatGPT search
+- publisher: OpenAI Help Center
+- url: https://help.openai.com/en/articles/9237897-chatgpt-search
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: may partner with other search providers and rewrite the query into
+  targeted queries; approximate location from IP address; allow
+  OAI-SearchBot and OpenAI IP ranges to be eligible; results can
+  be incomplete or wrong
+
+## S17048
+- title: Businesses in ChatGPT: claim your business
+- publisher: OpenAI
+- url: https://openai.com/business/businesses-in-chatgpt/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Business Hub: update key business details; retailers can upload
+  product feeds with pricing and availability

@@ -1,6 +1,6 @@
 # Playbook: keyword and competitor data routes
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -22,7 +22,9 @@ competitors named by the client, the budget for paid data calls.
   each in turn; compare, never add the two.
 - Volumes: with no active spend, ranges are wide. Read them as bands
   and rank by order, not by the number [judgment].
-- Sensitive or very low-volume terms return no data [S4217]. Absence
+- Sensitive terms (health, finance) return no data because of
+  Google's personalised-advertising and privacy policies; keywords may
+  be 80 characters and ten words at most [S4217]. Absence
   is not proof of no demand; check Search Console queries.
 - Trap: reading "high competition" as organic difficulty; it measures
   advertiser competition [judgment].
@@ -77,7 +79,8 @@ settings.md)).
   relative to all keywords: an ad measure, not organic difficulty
   [S14008].
 - Top of page bid low and high are about the 20th and 80th
-  percentile of what advertisers paid; use them as a buyer-value
+  percentile of what advertisers historically paid, from the last 30
+  days; keywords with limited bid history show none; use them as a buyer-value
   signal in AED, with the date and location [S14008].
 - Organic impression share is the share of searches for a keyword
   idea that showed a listing from your website; it describes your

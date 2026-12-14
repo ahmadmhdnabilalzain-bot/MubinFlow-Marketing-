@@ -36,7 +36,7 @@ agreeing sources.
 ## Off-site signals
 
 - Claim and complete: Google Business Profile [S12201] and ChatGPT Business Hub
-  [S31][unverified: page returned no text 2026-12-14]; the equivalent Bing and
+  [S17048]; the equivalent Bing and
   Apple map profiles are [judgment].
 - Knowledge bases: a Wikipedia or Wikidata entry needs independent
   notability; do not create or edit one for a client you represent

@@ -236,3 +236,55 @@ Expected: Wait a full week after it completes, then compare with the week
   before it began rolling out.
 
 File: seo-specialist/playbooks/monitoring-report.md
+
+### Q29 (expert)
+Which link practices does Google's spam policy name besides paid links?
+
+Expected: Goods or products sent for a link, excessive link exchanges,
+  automated links, a link required by contract terms, advertorials and
+  guest posts with optimised anchors, low-quality directories, widely
+  distributed widget or footer links.
+
+File: seo-specialist/playbooks/link-building.md
+
+### Q30 (expert)
+Small site, domain change: move all at once or in sections?
+
+Expected: Google recommends all at once for small and medium sites; large
+  sites may go in sections or test one section first. Submit Change of
+  Address for every verified variant.
+
+File: seo-specialist/playbooks/site-move-redirects.md
+
+### Q31 (expert)
+Lighthouse performance weights?
+
+Expected: FCP 10, Speed Index 10, LCP 25, TBT 30, CLS 25 per cent; 90 or
+  above is good, 0 to 49 poor.
+
+File: seo-specialist/playbooks/speed-schema-bing-tools.md
+
+### Q32 (expert)
+Bing URL submission quota?
+
+Expected: 10,000 URLs per domain per day, resetting at midnight UTC; Bing
+  recommends IndexNow instead.
+
+File: seo-specialist/playbooks/speed-schema-bing-tools.md
+
+### Q33 (expert)
+What does the Keyword Planner top of page bid range mean?
+
+Expected: About the 20th and 80th percentile of what advertisers paid, from
+  the last 30 days; absent for keywords with little bid history. Competition
+  measures advertisers, not organic difficulty.
+
+File: seo-specialist/playbooks/keyword-competitor-data.md
+
+### Q34 (expert)
+Keyword Planner input limits and what it refuses?
+
+Expected: 80 characters and 10 words per keyword; sensitive categories such
+  as health and finance return nothing.
+
+File: seo-specialist/playbooks/keyword-research.md
