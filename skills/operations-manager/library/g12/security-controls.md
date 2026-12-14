@@ -29,8 +29,11 @@ advice; counsel confirms data protection duties [S6714].
   CAIQ file, not the CAIQ inside the CCM download, to the registry
   [S33804]. Number of CAIQ questions: not read today; count the
   downloaded file before quoting it.
-- Central bank rules for financial clients: read the
-  [compliance pack](../../../compliance/SKILL.md), financial promotion.
+- Central bank rules for financial clients: read the compliance
+  pack's [bank and insurer clients](
+  ../../../compliance/central-bank-outsourcing-and-op-risk.md). It holds
+  the outsourcing, operational risk and continuity rules; financial
+  promotion is a separate file there.
 
 ## Log and re-run rules
 
