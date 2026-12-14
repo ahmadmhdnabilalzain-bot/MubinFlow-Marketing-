@@ -99,6 +99,18 @@ Probe every export (size, rate, duration, bytes, loudness, true peak) with
 the host's probe; measure loudness on the exported file, not the mix.
 Short-form loudness guidance is in EBU R 128 s1 [S9]; the platform's own
 figure from [platform-specs](../platform-specs/SKILL.md) overrides it.
+The numbers, with the short-term maximum for adverts, are in the sound
+designer's [EBU loudness documents](
+../sound-designer/frameworks/broadcast-loudness-documents.md) and its
+[loudness by destination](
+../sound-designer/frameworks/levels-ducking-and-bands.md). Check true
+peak on the master before the encode: encoding adds up to 1 dB of
+overshoot, so a -1 dBTP ceiling after the encode means about -2 dBTP
+before it [judgment]. Then measure again on the encoded file. The
+FFmpeg way to measure and correct is [audio loudness](
+../ffmpeg/audio-loudness.md); sync limits between sound and picture are
+in [beat grid and sync](
+../sound-designer/frameworks/beat-grid-and-sync.md).
 
 ## Captions and titles
 

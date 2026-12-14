@@ -25,6 +25,29 @@ published rate ([rate card](rate-card.md)). Model: the one in
    once: the 90% first-time rate applies to generations, not to these
    text runs ([retries](retries-and-rejects.md)).
 
+## Tool-use and server-tool overhead [S35490] [S35491] [S35492]
+Read 2026-12-14. A run that sends tools adds tokens the counted runs
+below do not hold. Add them per turn that sends tools.
+- Tool-use system prompt: 286 tokens a turn on Opus 5.5, Sonnet 5.5
+  and Haiku 5.5 with tool choice auto or none; 406 on Haiku 5.5 with
+  any or tool (Opus 5: 286 and 406; Sonnet 5: 354 and 474). The page
+  has no row for Fable 5.2: carry 286 as `[unverified]` and say so.
+- Tool names, descriptions and schemas, and every tool_use and
+  tool_result block, are input tokens too: count them from the files.
+- Web search is charged on top of tokens: USD 10 per 1,000 searches
+  (USD 0.01 a search), plus the results as input tokens, re-read on
+  every later turn. A failed search is not billed. Web fetch has no
+  extra charge, tokens only (cap it with max_content_tokens). Code
+  execution is free beside web search or fetch from the 20260209
+  tool versions; alone it is billed by time (5-minute minimum, 1,550
+  free hours a month, then USD 0.05 an hour a container).
+- Worked: a 10-step run, 4 searches, 12,000 result tokens landing at
+  turn 3 and re-read in turns 3 to 10 (8 turns): overhead 2,860 +
+  96,000 = 98,860 input x 8 / 1,000,000 = USD 0.791, plus 4 x 0.01 =
+  USD 0.04; the run adds USD 0.831 to the line.
+- Trap: pricing the search fee and forgetting the re-read results,
+  which are about 95% of that line.
+
 ## Runs counted (sheet date 2026-12-10)
 - Copywriter, social captions: 10 steps, in 96,962, out 2,192, USD 0.863
 - Copywriter, reel scripts: 10 steps, in 122,436, out 2,192, USD 1.067

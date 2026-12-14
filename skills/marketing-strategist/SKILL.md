@@ -245,6 +245,6 @@ Checklists and reference:
 - [Tools](tools.md): research tools; [sources](sources.md): fact origins.
 - [M14 index](library/m14/index.md): read for ladder, channel mix, levers.
 - [L3 index](library/l3/index.md), [G9 index](library/g9/index.md): read.
-
+  Arabic questionnaire release, short-window mix model: the G9 index.
 Load [taste](../taste/SKILL.md) for the category-benchmark method before
 routes.

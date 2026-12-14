@@ -1823,3 +1823,48 @@
   not discrimination; Article 6 no work or recruitment without a work permit,
   recruitment or mediation only with a ministry licence, an employer may not
   charge the worker recruitment fees
+
+## S35440
+- title: Unicode Character Database, UnicodeData.txt (version 18.0.0)
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/Public/UCD/latest/ucd/UnicodeData.txt
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: combining classes of Arabic marks (fathatan 27 to sukun 34,
+  superscript alef 35, hamza above and madda above 230, hamza below
+  220); decompositions of U+0622, U+0623, U+0625; compatibility
+  mappings of U+FDFA, U+FDF2, U+FEFB; tatweel has no mapping
+
+## S35441
+- title: UAX #15: Unicode Normalization Forms
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr15/
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: NFC composes and reorders by canonical combining class;
+  NFKC applies compatibility mappings; Unicode 18.0.0 edition
+
+## S35442
+- title: Submit an app (Required role: Account Holder, Admin, or App Manager)
+- publisher: Apple Developer, App Store Connect Help
+- url: https://developer.apple.com/help/app-store-connect/manage-submissions-to-app-review/submit-an-app/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: submitting an app version for review needs the Account
+  Holder, Admin or App Manager role; the Marketing role manages
+  marketing materials and artwork (role permissions page)
+
+## S35443
+- title: Add developer account users and manage permissions
+- publisher: Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/2528691
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Release to production permission allows publishing to
+  production; Manage store presence edits listing text and graphics
+  but is separate; Admin has all permissions; account owners and
+  admins add users

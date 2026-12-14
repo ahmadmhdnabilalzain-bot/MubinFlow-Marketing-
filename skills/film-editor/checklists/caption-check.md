@@ -35,7 +35,10 @@ render is `not checked`.
    time](../frameworks/reading-time.md); the speed table is in
    `video-production` captions).
 2. Each line starts 0 to 3 frames before its first word and ends 6 to 12
-   frames after its last, or later for reading.
+   frames after its last, or later for reading. For a streaming
+   delivery use [subtitle timing](../frameworks/subtitle-timing.md):
+   in-time within 1 to 2 frames of the audio, out-time half a second
+   past it, gaps of 3 to 11 frames closed to 2, 2 frames before a cut.
 3. No title crosses a cut mid-hold; a word appears on a cut where it can.
 4. Every line is rebuilt from the locked cut: first and last caption
    frames match the lock list's version.

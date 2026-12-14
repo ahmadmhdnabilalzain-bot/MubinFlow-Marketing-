@@ -601,3 +601,38 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: marketing site still says four categories, service and reply
   utility free, and 72 hours; it lags the developer page, which governs
+
+## S35490
+- title: Tool use with Claude: pricing and tool use system prompt tokens
+- publisher: Anthropic (Claude Platform docs)
+- url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tool tokens come from the tools parameter, tool_use and
+  tool_result blocks; tool-use system prompt 286 tokens (auto, none)
+  on Opus 5.5, Sonnet 5.5, Haiku 5.5, 406 (any, tool) on Haiku 5.5;
+  Opus 5 286 and 406; Sonnet 5 354 and 474; no row for Fable 5.2
+
+## S35491
+- title: Web search tool: usage and pricing
+- publisher: Anthropic (Claude Platform docs)
+- url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-search-tool
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: USD 10 per 1,000 searches plus standard token costs;
+  results count as input tokens in this and later turns; a failed
+  search is not billed; no extra charge for code execution beside it
+
+## S35492
+- title: Web fetch tool and code execution tool: usage and pricing
+- publisher: Anthropic (Claude Platform docs)
+- url: https://platform.claude.com/docs/en/agents-and-tools/tool-use/web-fetch-tool
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: web fetch has no charge beyond tokens; max_content_tokens
+  caps content; code execution alone is billed by time, 5-minute
+  minimum, 1,550 free hours a month, then USD 0.05 an hour a
+  container (page: .../tool-use/code-execution-tool)
