@@ -96,3 +96,34 @@ generation specialist, with the timecode.
 - Taking a founder's or client's "it is fine" as a record.
 - Cutting a tail to fit a box.
 - Retyping a string and calling it the approved one.
+
+## Read today (2026-12-14)
+
+The W3C layout requirements for Arabic script describe kashida as
+extending the joining stroke between joined letters; they say excess
+or very long strokes give uneven colour, many strokes close together
+look unnatural, and typographers choose particular joins rather than
+every join [S15614]. That backs the rule above: one stroke, at a
+chosen join, drawn rather than typed, never to match a Latin width.
+The same source gives no sizing ratio; the 1.0 to 1.2 body ratio and
+the 3 per cent baseline figure stay `[judgment]`.
+
+## Choosing
+
+- Logo or sign lockup: judge the Arabic as drawn with the Latin, by
+  the size and baseline figures; why: the eye reads one mark. Not
+  for a typed headline, which is judged as type.
+- Typed headline too wide: change the size or the line, never add
+  tatweel; the one allowed stroke is a drawn swash.
+- Generated lettering: critical until the machine check passes; a
+  viewer's "readable" is not a clearance.
+- Favicon or 16 px use: check loops and dots at that size; a merged
+  dot is a stop on a pack and a fault on a favicon.
+- Cannot measure joins at sign size: `not checked: sign proof`.
+
+## Traps
+
+- Counting dots on a render that has been scaled and softened: read
+  the vector or the full-size export.
+- Calling a missing closed-ta dots a style choice: it is spelling.
+- Trusting "it looks Arabic" from a reader of another script.

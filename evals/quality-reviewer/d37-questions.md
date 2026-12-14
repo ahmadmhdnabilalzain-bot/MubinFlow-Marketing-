@@ -233,3 +233,64 @@ Expected: Accessibility outranks the pairing for text; logotypes are
   exempt; a guideline-versus-law conflict is routed, not chosen.
 
 File: frameworks/brand-conformance.md Choosing
+
+### Q29 (expert)
+Kappa for two reviewers on 20 units: 14 both accept, 2 both refuse, 3
+and 1 split. Value, and what next?
+
+Expected: About 0.385, under 0.6; fix the rows first, then the tiers;
+  look at the four disagreements against the critical list.
+
+File: frameworks/evidence-and-sampling.md Checked
+
+### Q30 (selection)
+Share from four assets, from twenty, and two reviewers at accept rate
+0.95. What does each get?
+
+Expected: Four: count only. Twenty: Wilson interval. Reviewers: kappa
+  misleads at 0.95; draw 8 or more refused or doubtful units.
+
+File: frameworks/evidence-and-sampling.md Choosing
+
+### Q31
+Why can a site have no field data on launch day?
+
+Expected: The dataset holds only publicly discoverable origins and
+  pages with enough visitors; give lab only and a script reporting to
+  the client's analytics.
+
+File: frameworks/field-data-after-launch.md Read today
+
+### Q32 (selection)
+Good average LCP but a bad 75th percentile on the Arabic mobile pages.
+Which governs?
+
+Expected: The 75th percentile, per edition and device.
+
+File: frameworks/field-data-after-launch.md Choosing
+
+### Q33 (expert)
+A headline Arabic is too wide for the lockup. Add tatweel?
+
+Expected: No; change the size or the line. One drawn swash is allowed;
+  typed tatweel to match Latin width is a stop. Excess kashida gives
+  uneven colour.
+
+File: frameworks/arabic-letterforms.md Read today
+
+### Q34 (expert)
+An Arabic page sets direction in CSS only. Which row fails and what
+is the one change?
+
+Expected: Row 1; put `dir="rtl"` on the root element; base direction
+  is not set by CSS.
+
+File: frameworks/arabic-edition-rows.md Choosing
+
+### Q35 (selection)
+A consent exists for a voice recording but not for synthesis. Proceed?
+
+Expected: No; `not on file` for this use; the stop holds; use a
+  different voice described by its qualities.
+
+File: frameworks/voice-and-likeness-stop.md Choosing
