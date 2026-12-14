@@ -36,15 +36,19 @@ check settles any word.
 Each row is how an Emirati ear tends to place a marker; test it with
 the attested-usage check before you say it to the author as fact.
 
-- `وايد` (very): Emirati; a dialect word, so it needs the sheet's
-  leave when the register is white dialect. [unverified]
-- `الحين` (now): Gulf, strong in the UAE. [unverified]
-- `شو` (what): heard in the UAE; `شخبارك` (how are you) reads Gulf.
-  [unverified]
-- `أبا` (I want): the Emirati shade; `أبي` is also heard. [unverified]
+- `وايد` (very, many): recorded in Dubai speech (`wāyid`); a dialect
+  word, so it needs the sheet's leave when the register is white
+  dialect. [S15602]
+- `الحين` (now): recorded in Dubai speech (`il-ḥīn`). [S15602]
+- `شو` (what): recorded in Dubai speech (`šū`), beside `ليش` (why),
+  `وين` (where), `متى` (when), `منو` (who). `شخبارك` stays
+  [unverified]. [S15602]
+- `أبا` (I want): recorded (`abā`, in a negated sentence). `أبي` is
+  also heard. [S15602]
 - `بـ` before a verb for the future (`بسوّي`): the Gulf form; the
   sheet decides if it is allowed. [unverified]
-- `مو` (not, before a noun): Gulf, with `مب` reading Emirati. [S2]
+- `مب` (not): recorded in Dubai speech (`mub`) with `ما` and `مش`
+  (`miš`) beside it. `مو` is not in that sample. [S15602][S2]
 - `وياك` / `وياكم` / `وياج` (with you): a coastal Gulf shade that an
   Emirati ear accepts; `معك` / `معاك` / `معكم` is the white form and
   names no place. The feminine `وياج` adds a gender marker to the
@@ -171,8 +175,14 @@ named: attested-usage sheet, two dated sources; no replacement line."
   dated sources; never a rewritten line.
 
 Sources read today: Emirati sound and negation claims rest on S1, S2
-and S9 as above; the Dubai Gulf Arabic study [S15602] was found but
-its text was not read in full, so it backs no row.
-
-Guidance for marketers, not a linguistic authority; test dialect
-words with the attested-usage check.
+and S9 as above. The Dubai field study [S15602], read in full on
+2026-12-14, records about six hours of speech from young women born
+in Dubai (2015 to 2016). It confirms the negators `ما`, `مب`, `مش` and
+`لا` (for a command), the question words above, `حق` and `مال` for
+"of", and feminine singular agreement for things (inanimate
+plurals). It also shows Dubai speech mixing Bedouin and sedentary
+features, so a marker's place varies by tribe and city. One speaker
+says each tribe has its own speech. Its sample is small and
+one-sided (young women), so it backs a row only where it is cited.
+The `بـ` future, `وياك` and `شخبارك` rows are not in it and stay
+[unverified].

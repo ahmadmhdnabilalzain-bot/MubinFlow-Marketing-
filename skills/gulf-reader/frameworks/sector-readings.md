@@ -106,6 +106,21 @@ takes or leaves it.
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
 
+### What the law firm's update says about every sector (read 2026-12-14)
+
+- Advertising may not promote alcohol, narcotics or tobacco, directly
+  or indirectly, and may not mislead, exaggerate, claim exclusivity or
+  disparage a competitor. A "best" or "only" line is therefore a
+  finding in any sector before the sector word is read. [S16300]
+- An influencer must say the content is promotional and disclose any
+  material benefit. [S16300]
+- Dubai outdoor copy has its own content guidelines (October 2026)
+  covering text, images, logos, landmarks and symbols. [S16302]
+- The official advertising guide PDF could not be read (404 on the
+  portal); the count of standards differs between press reports, so
+  this pack states no count as law and no fine as a clearance.
+  [S16300][unverified]
+
 ## Traps
 
 - Reading only cell 1: the author's meaning; the harm sits in cells
