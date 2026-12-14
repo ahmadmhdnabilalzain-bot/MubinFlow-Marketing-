@@ -62,7 +62,7 @@ h3 { margin: 2px 0 0; font-size: clamp(24px, 3vw, 40px); font-weight: 400; }
    Only transform and opacity animate. */
 body::before { content: ""; position: fixed; inset: 0; z-index: 4;
   pointer-events: none; opacity: 0.22; mix-blend-mode: multiply;
-  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .7 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"); }
+  background-image: url("./grain.svg"); }
 html { background: radial-gradient(120% 80% at 20% 0%, #f7e9d4, #ece4d8 55%,
   #dfd3c6); background-attachment: fixed; }
 .js .rise { opacity: 0; transform: translateY(36px);
