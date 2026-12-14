@@ -48,10 +48,11 @@ extras above 10 per cent of fee; any invoice over 30 days late
    is for this and nothing else; it never stops a request. A name or
    address that differs between the licence, the profile and the site
    is raised with the client before the invoice goes.
-3. Issue the tax invoice within 14 days of the supply [S31] and with the
-   required particulars [S30]; finance checks the e-invoicing phase for
-   both parties; a tax group's TIN cannot stand in for each member
-   under e-invoicing, which needs each member's own TIN [S37].
+3. Issue the invoice promptly after the supply. No VAT is charged on the
+   fee, so it is an invoice, not a tax invoice, and the tax invoice rules
+   do not apply to it; finance confirms this. For a VAT-registered client,
+   a tax group's TIN is not used for e-invoicing; each member uses its
+   own [S37].
 4. A purchase order or supplier registration first where the client
    needs it; chase these in week one, not at the due date.
 5. Put the due date in the client update; follow the staged chase in
