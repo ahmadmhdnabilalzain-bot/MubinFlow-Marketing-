@@ -1723,3 +1723,13 @@ Every source used in this pack. Tags such as [S12] point here.
   three years; number on account; only the registered account may
   advertise and not for others; visitors three months renewable to
   six
+
+## S14213
+- title: FTA emphasises the need to retain records for Corporate Tax
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/media.centre/news/pr.28082025.aspx
+- published: 2025-08-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: taxable and exempt persons keep corporate tax records at least
+  seven years after the end of the tax period
