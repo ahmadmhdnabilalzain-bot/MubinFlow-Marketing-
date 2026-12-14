@@ -452,3 +452,21 @@ date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: dialogue settings, effects, stitching, formats, retention
+
+## S14609
+- title: Create voice from a preview and Design a voice (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-voice/create
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: preview to voice, labels, 409 on design, reference audio
+
+## S14610
+- title: Text to speech best practices
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pace, break tags, speed range, sample length, tags
