@@ -869,3 +869,258 @@
 - tier: P
 - supports: blameless review assumes good intent; a culture of learning
   from failure, used here for culture and for the agency's own errors
+## S10300
+- title: Odoo LICENSE (LGPL v3)
+- publisher: Odoo S.A. (GitHub)
+- url: https://raw.githubusercontent.com/odoo/odoo/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: published as LGPL v3 with GPL text; Community code licence
+## S10301
+- title: ERPNext licence file
+- publisher: Frappe Technologies (GitHub)
+- url: https://raw.githubusercontent.com/frappe/erpnext/develop/license.txt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ERPNext under GNU GPL v3
+## S10302
+- title: Odoo United Arab Emirates accounting module manifest
+- publisher: Odoo S.A. (GitHub)
+- url: https://raw.githubusercontent.com/odoo/odoo/master/addons/l10n_ae/__manifest__.py
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LGPL-3 module: chart of accounts, taxes, tax report, fiscal
+  positions
+## S10303
+- title: ERPNext UAE VAT Settings record
+- publisher: Frappe Technologies (GitHub)
+- url: https://raw.githubusercontent.com/frappe/erpnext/develop/erpnext/regional/doctype/uae_vat_settings/uae_vat_settings.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: company-level UAE VAT accounts table; UAE regional helpers
+## S10304
+- title: EspoCRM README
+- publisher: EspoCRM (GitHub)
+- url: https://raw.githubusercontent.com/espocrm/espocrm/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AGPL v3; PHP, database requirements; install routes; POEditor
+  translations
+## S10305
+- title: SuiteCRM README
+- publisher: SalesAgility (GitHub)
+- url: https://raw.githubusercontent.com/salesagility/SuiteCRM/hotfix/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AGPL v3; v7 and v8 lines; PHP and database requirements
+## S10306
+- title: Twenty LICENSE
+- publisher: Twenty (GitHub)
+- url: https://raw.githubusercontent.com/twentyhq/twenty/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AGPL v3 with commercial-licence files, MIT packages and
+  application exception
+## S10307
+- title: DocuSeal additional terms (AGPL section 7(b))
+- publisher: DocuSeal (GitHub)
+- url: https://raw.githubusercontent.com/docusealco/docuseal/master/LICENSE_ADDITIONAL_TERMS
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: attribution must stay in interactive interfaces
+## S10308
+- title: Documenso enterprise licence
+- publisher: Documenso (GitHub)
+- url: https://raw.githubusercontent.com/documenso/documenso/main/packages/ee/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: commercial licence for the ee package; production use needs
+  agreement
+## S10309
+- title: ERPNext README
+- publisher: Frappe Technologies (GitHub)
+- url: https://raw.githubusercontent.com/frappe/erpnext/develop/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Frappe framework; Docker evaluation setup; bench install; Frappe
+  Cloud
+## S10310
+- title: Twenty README
+- publisher: Twenty (GitHub)
+- url: https://raw.githubusercontent.com/twentyhq/twenty/main/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: stack NestJS BullMQ PostgreSQL Redis; Docker Compose self-hosting;
+  Crowdin
+## S10311
+- title: GNU Affero General Public License v3 (text as shipped in DocuSeal)
+- publisher: DocuSeal (GitHub)
+- url: https://raw.githubusercontent.com/docusealco/docuseal/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: section 13: network users of a modified version get the source
+## S10312
+- title: Odoo README
+- publisher: Odoo S.A. (GitHub)
+- url: https://raw.githubusercontent.com/odoo/odoo/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: list of apps; open-source ERP when several apps are installed
+## S10313
+- title: Odoo base Arabic translation file
+- publisher: Odoo S.A. (GitHub)
+- url: https://raw.githubusercontent.com/odoo/odoo/master/odoo/addons/base/i18n/ar.po
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an Arabic translation file exists in the base module
+## S10314
+- title: ERPNext Arabic translation file
+- publisher: Frappe Technologies (GitHub)
+- url: https://raw.githubusercontent.com/frappe/erpnext/develop/erpnext/locale/ar.po
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic translation file, Language-Team Arabic
+## S10315
+- title: Frappe utils: right-to-left asset bundle
+- publisher: Frappe Technologies (GitHub)
+- url: https://raw.githubusercontent.com/frappe/frappe/develop/frappe/utils/__init__.py
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: code merges assets.json and assets-rtl.json
+## S10316
+- title: DocuSeal README
+- publisher: DocuSeal (GitHub)
+- url: https://raw.githubusercontent.com/docusealco/docuseal/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free and Pro feature lists; storage options; languages; AGPL with
+  additional terms
+## S10317
+- title: Documenso README
+- publisher: Documenso (GitHub)
+- url: https://raw.githubusercontent.com/documenso/documenso/main/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PostgreSQL requirement; developer quickstart; Enterprise plan
+## S10320
+- title: EspoCRM language list
+- publisher: EspoCRM (GitHub)
+- url: https://raw.githubusercontent.com/espocrm/espocrm/master/application/Espo/Resources/metadata/app/language.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ar_AR in the language list
+## S10321
+- title: Twenty Arabic translation file
+- publisher: Twenty (GitHub)
+- url: https://raw.githubusercontent.com/twentyhq/twenty/main/packages/twenty-front/src/locales/ar-SA.po
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic translation file (Language: ar)
+## S10322
+- title: DocuSeal locale file
+- publisher: DocuSeal (GitHub)
+- url: https://raw.githubusercontent.com/docusealco/docuseal/master/config/locales/i18n.yml
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: language_ar entry
+## S10340
+- title: OpenProject COPYRIGHT
+- publisher: OpenProject GmbH (GitHub)
+- url: https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GNU GPL v3; derivative of ChiliProject
+## S10343
+- title: Plane LICENSE
+- publisher: Plane Software (GitHub)
+- url: https://raw.githubusercontent.com/makeplane/plane/preview/LICENSE.txt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GNU AGPL v3
+## S10346
+- title: Taiga back-end LICENSE
+- publisher: Kaleidos (GitHub)
+- url: https://raw.githubusercontent.com/kaleidos-ventures/taiga-back/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Mozilla Public License 2.0
+## S10349
+- title: Kimai LICENSE
+- publisher: Kimai (GitHub)
+- url: https://raw.githubusercontent.com/kimai/kimai/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GNU AGPL v3
+## S10360
+- title: restic LICENSE
+- publisher: restic (GitHub)
+- url: https://raw.githubusercontent.com/restic/restic/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BSD 2-Clause
+## S10362
+- title: BorgBackup LICENSE
+- publisher: Borg Collective (GitHub)
+- url: https://raw.githubusercontent.com/borgbackup/borg/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BSD 3-Clause (three conditions)
+## S10364
+- title: Uptime Kuma LICENSE
+- publisher: Louis Lam (GitHub)
+- url: https://raw.githubusercontent.com/louislam/uptime-kuma/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MIT
+## S10367
+- title: Gatus LICENSE
+- publisher: TwiN (GitHub)
+- url: https://raw.githubusercontent.com/TwiN/gatus/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apache License 2.0
+## S10369
+- title: Activepieces LICENSE
+- publisher: Activepieces (GitHub)
+- url: https://raw.githubusercontent.com/activepieces/activepieces/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MIT except ee directories
+## S10372
+- title: n8n LICENSE.md (Sustainable Use License)
+- publisher: n8n (GitHub)
+- url: https://raw.githubusercontent.com/n8n-io/n8n/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: internal business use only; .ee. files need enterprise licence
