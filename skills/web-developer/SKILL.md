@@ -233,10 +233,10 @@ Templates, examples, checklists, reference:
 - [Build template](templates/landing-page-build.md): write the build.
 - [QA template](templates/qa-report.md): write the qa-report.
 - [Assessment](templates/assessment-website.md): write one.
-- [Clinic build](examples/clinic-landing-page-build.md), [Store QA](
-  examples/coffee-store-qa-report.md): finished.
-- [Tracking repair](examples/home-care-tracking-repair.md), [assessment](
-  examples/assessment-website-sahaab.md).
+- [Clinic build](examples/clinic-landing-page-build.md), 
+  [Store QA](examples/coffee-store-qa-report.md): finished.
+- [Tracking repair](examples/home-care-tracking-repair.md), 
+  [assessment](examples/assessment-website-sahaab.md).
 - [Cut-over](examples/site-migration-cutover-marsa.md): a finished plan.
 - [Pre-handoff](checklists/pre-handoff.md): handing a build over.
 - [Design review](checklists/design-review.md): rendered work; 

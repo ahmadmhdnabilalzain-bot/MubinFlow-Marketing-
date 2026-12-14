@@ -170,3 +170,11 @@ three.js for the shipped site when speed and SEO matter.
 - A WebGL 2 path exists and was opened in a browser with WebGPU off.
 - The engine script loads after the poster, not before it.
 - No package without a licence file read and written in the build.
+
+## Fits and does not fit
+
+Fits: the table above, read as briefs. Does not fit: any case where
+the choice was made from a demo reel. In the build file say why the
+chosen engine fits this brief and why the nearest alternative does not
+(for a menu: not Babylon.js, because no editor team and 965 KB against
+164 KB; not model-viewer, because it cannot reveal dish by dish).

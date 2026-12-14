@@ -284,3 +284,10 @@ character data URL. [judgment, measured here]
   side and the price keeps its currency symbol.
 - No `setState` inside `useFrame`; deltas on every animation.
 - The share link reopens the same configuration.
+
+## Fits and does not fit
+
+Fits: the scroll menu fits 3 to 8 objects chosen by position; the
+URL-state configurator fits products with a price list. Does not fit: a
+scroll menu for 40 dishes (use a list with a viewer), or a configurator
+whose options are not in a priced data file.

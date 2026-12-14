@@ -184,3 +184,10 @@ file side; the page side is `renderer.info`. [judgment]
 - The adaptive controller has a floor, hysteresis and a log.
 - A low tier exists with post and shadows off, and was opened.
 - Draw calls and triangles printed and inside budget.
+
+## Fits and does not fit
+
+Fits: bloom and tone mapping on hero product scenes; adaptive
+resolution on every live scene. Does not fit: depth of field or
+screen-space effects on a phone tier; instancing for ten objects or
+fewer.

@@ -277,3 +277,10 @@ and kept in a cache). [judgment]
 - Pixel ratio capped; tier chosen; shadows only where the tier allows.
 - `disposeTree` on leave, proven by memory counts in the build log.
 - Tone mapping chosen on a colour-critical image, not by default.
+
+## Fits and does not fit
+
+Fits: hand-built scenes, one canvas, no React state to share. Does not
+fit: a page whose price, basket or language state drives the scene (use
+R3F). Real shadow maps fit a laptop tier with one object, not a phone
+tier; transmission fits one hero on a laptop, not a menu of dishes.

@@ -154,3 +154,10 @@ a tall surface, using the aspect for a wide one, then back off by about
 - Rail verified at progress 0, 0.5, 1 and with reduced motion.
 - Picking tested with the BVH on the heaviest model, touch included.
 - Off-screen canvases are paused; one canvas per page unless justified.
+
+## Fits and does not fit
+
+Fits: a scroll rail for a short story; orbit for a product; BVH for
+heavy models. Does not fit: a scroll-owned camera on a long reading
+page, or a BVH on a 5,000-triangle model where plain raycasting is
+enough.

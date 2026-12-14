@@ -129,3 +129,10 @@ Non-expert version for the owner: "Customers build their bike on the
 page, see the price change as they choose, and send you the exact build
 on WhatsApp. If their phone cannot run 3D, they pick from photos and
 still send the same message."
+
+## Fits and does not fit
+
+Fits: products with a priced option list and real CAD or drawings.
+Does not fit: a made-to-order shop with no fixed options (an enquiry
+form with photos), or a dealer whose stock changes daily (photographs
+of stock). State why a configurator beats a gallery plus enquiry here.

@@ -120,3 +120,12 @@ languages at 390 and 1440 px.
 Non-expert version for the owner: "Visitors turn four of your dishes in
 3D and see every dish with photos. If their phone is old, they see a
 swipeable photo menu instead. Both versions order through WhatsApp."
+
+## Fits and does not fit
+
+Fits: restaurants with 3 to 12 dishes whose shape sells them.
+Does not fit: a cafe whose drinks look alike (photographs and a short
+loop), a 60-item menu (a list with a viewer for the hero dishes), or a
+client with no budget for models (photo menu; say so). State why the 3D
+route beats the photo menu for this client, and why a turntable video
+does not.

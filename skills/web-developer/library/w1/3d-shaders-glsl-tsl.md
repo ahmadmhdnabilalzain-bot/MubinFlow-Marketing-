@@ -216,3 +216,10 @@ progress direction, driven by `document.dir`.
   value at once.
 - Screenshots at progress 0, 0.5 and 1 saved in the build log.
 - Frame time measured on the lowest tier with the effect on and off.
+
+## Fits and does not fit
+
+Fits: patch for lit reveals, ShaderMaterial for unlit glow, TSL when
+the renderer is WebGPU-first. Does not fit: a shader where a baked
+animation or video says it; any shader on a page whose only 3D is a
+turntable.

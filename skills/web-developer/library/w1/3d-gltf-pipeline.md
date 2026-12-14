@@ -210,3 +210,12 @@ metal note.
 - Compression chosen by feel; the table above is why you measure.
 - A Blender-only material trick (procedural noise) exports as nothing:
   bake it to an image or rebuild it as a shader in the page.
+
+## Fits and does not fit
+
+Fits: Blender-made models going to a page. Does not fit: a model
+that already arrives compressed and tuned from the client's supplier
+(run the checker, change nothing), or scans over budget (simplify first).
+Draco fits a heavy static hero on slow links, not animation; meshopt
+fits animation and quick start, not the smallest file; KTX2 fits many or
+large textures, not two small gradients. Say which and why.
