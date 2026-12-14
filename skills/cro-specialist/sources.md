@@ -1745,3 +1745,119 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: category-specific filters, 42 percent of sites do not provide
   them; multiple values of one type, 32 percent do not allow
+
+## S11300
+- title: Multiple testing corrections
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/statistics/multiple-corrections
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no correction, Holm-Bonferroni (family-wise error) or
+  Benjamini-Hochberg (false discovery rate); exploratory work suits
+  false discovery control
+
+## S11301
+- title: Sequential testing
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/statistics/sequential
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: frequentist engine only; peek as often as you like; wider
+  intervals than a fixed-sample test
+
+## S11302
+- title: Experiments overview
+- publisher: Statsig documentation
+- url: https://docs.statsig.com/experiments/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: experiment versus feature gate; layers; holdouts; stats
+  engine configuration
+
+## S11303
+- title: Experiments
+- publisher: PostHog documentation
+- url: https://posthog.com/docs/experiments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Bayesian or frequentist; CUPED; running time and sample
+  size; holdouts; experiments on existing events and flags
+
+## S11304
+- title: Set up and manage consent mode (Google tags)
+- publisher: Google for Developers
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four consent types (ad_storage, analytics_storage,
+  ad_user_data, ad_personalization); default denied; wait_for_update
+  in milliseconds for an asynchronous banner
+
+## S11305
+- title: About consent mode in Google Analytics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9976101
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: consent mode adjusts tags to consent state, provides no
+  banner; Google fills gaps with conversion and behavioural modelling
+
+## S11306
+- title: Data protection laws
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree Law 45 of 2021 on personal data, in force 2
+  January 2022; processing needs consent except named cases; rights to
+  correction and to restrict; cross-border transfer rules; Federal Law
+  15 of 2020 on consumer protection bars suppliers using consumer data
+  for marketing
+
+## S11307
+- title: Prototype testing: step-by-step guide
+- publisher: Maze
+- url: https://maze.co/guides/prototype-testing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: clear task per scenario; task-based or exploratory tests;
+  recruit the real audience; unmoderated links; story-style scenario
+
+## S11308
+- title: Play your prototypes
+- publisher: Figma Learn
+- url: https://help.figma.com/hc/en-us/articles/360040318013
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: prototypes replicate interaction to test before build;
+  available on all plans
+
+## S11309
+- title: Lyssna Help Center home
+- publisher: Lyssna
+- url: https://help.lyssna.com/en/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unmoderated test types from preference tests to prototype
+  tasks; test logic and device targeting; read at index level only
+
+## S11310
+- title: Webflow Optimize
+- publisher: Webflow
+- url: https://webflow.com/optimize
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: A/B tests and other experiments, personalisation and
+  AI-allocated variants; works on sites not built in Webflow; help
+  pages sat behind a bot check and were not read
