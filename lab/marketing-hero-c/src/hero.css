@@ -2,8 +2,8 @@
 .frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
  background:var(--ink);isolation:isolate}
 .poster,.scrim,#scene{position:absolute;inset:0;width:100%;height:100%}
-.poster-svg{width:100%;height:100%;display:block}
-[dir=rtl] .poster-svg{transform:scaleX(-1)}
+.poster-l,.poster-p{width:100%;height:100%;display:block}
+.poster-p{display:none}
 #scene{opacity:0;transition:opacity 1.1s ease;touch-action:pan-y}
 .live #scene{opacity:1}
 .scrim{pointer-events:none;background:linear-gradient(90deg,
@@ -77,19 +77,22 @@ h1 em{font-style:normal;color:var(--mint)}
  background:var(--mint)}
 
 .rm .stage{height:auto}
-.rm .frame{position:relative;height:auto;min-height:100svh;
- padding-block:112px 120px}
-.rm .copy{position:relative;inset:auto;transform:none;display:block;
- margin-inline-start:var(--pad);width:min(92vw,620px)}
-.rm .beat{opacity:1;visibility:visible;transform:none;margin-top:3rem}
-.rm .beat[data-beat="0"]{margin-top:0}
-.rm .beat[data-beat="5"]{display:none}
+.rm .frame{height:100vh;height:100svh}
+.rm .beat:not([data-beat="0"]),.rm .num,.rm .frame .work{display:none}
 .rm #scene{display:none}
+.rmstory{display:none}
+.rm .rmstory{display:block;background:var(--ink);
+ padding:clamp(56px,8vw,110px) var(--pad);border-top:1px solid var(--g800)}
+.rmstory .beat{position:static;opacity:1;visibility:visible;
+ transform:none;margin:0 0 3.5rem;max-width:34rem}
+.rmstory .approve{display:none}
+.rmstory .work{position:static;opacity:1;visibility:visible;
+ display:flex;flex-wrap:wrap;gap:20px;margin:0 0 3rem}
+.rmstory .wk{--w:min(44vw,260px);opacity:1;transform:none;--dy:0px;
+ position:relative;inset:auto;margin:0}
 
 @media (max-aspect-ratio:1/1){
- .poster-svg{position:absolute;top:0;left:0;width:100svh;height:100vw;
-  transform:translateX(100vw) rotate(90deg);transform-origin:0 0}
- [dir=rtl] .poster-svg{transform:translateX(100vw) rotate(90deg)}
+ .poster-l{display:none}.poster-p{display:block}
  .copy{width:auto;inset-inline-end:var(--pad);top:76px;transform:none}
  .scrim{background:linear-gradient(180deg,rgba(16,21,28,.94) 0,
   rgba(16,21,28,.8) 36%,rgba(16,21,28,0) 56%)}
@@ -98,7 +101,6 @@ h1 em{font-style:normal;color:var(--mint)}
  h1{font-size:clamp(1.9rem,8vw,3.4rem)}
  [dir=rtl] h1{font-size:clamp(1.9rem,7.6vw,3.2rem)}
  .rail{display:none}
- .rm .copy{inset-inline-end:auto}
  .approve{max-width:none}
 }
 @media (max-width:640px){

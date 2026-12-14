@@ -2,13 +2,12 @@
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { content } from '../src/content.mjs';
 import { posterSvg } from './gen-poster.mjs';
-import { esc, beat, nums, workSection, rosterSection,
+import { esc, beat, nums, workSection, rmStory, rosterSection,
   pricesSection }
   from './page-parts.mjs';
 
 const cfg = JSON.parse(readFileSync('site.config.json', 'utf8'));
 const signup = process.env.SIGNUP_URL || cfg.signupUrl;
-const poster = posterSvg();
 const fontLinks = (c) => {
   const f = c.lang === 'ar'
     ? ['ibm-plex-sans-arabic-arabic-600', 'ibm-plex-sans-arabic-arabic-400',
@@ -46,7 +45,7 @@ function page(c) {
 <main>
 <section class="stage" id="top" aria-label="${esc(c.stageLabel)}">
  <div class="frame">
-  <div class="poster" aria-hidden="true">${poster}</div>
+  <div class="poster" aria-hidden="true">${posterSvg(c)}</div>
   <canvas id="scene" aria-hidden="true"></canvas>
   <div class="scrim" aria-hidden="true"></div>
   <header class="bar">
@@ -86,6 +85,7 @@ function page(c) {
   </footer>
  </div>
 </section>
+${rmStory(c)}
 ${rosterSection(c)}
 ${pricesSection(c, signup)}
 </main>

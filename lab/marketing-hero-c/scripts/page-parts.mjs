@@ -70,3 +70,14 @@ export function pricesSection(c, signup) {
   <div class="cta"><a class="btn btn-solid" href="${signup}">
    <span>${esc(c.start)}</span></a></div></div></section>`;
 }
+
+// Reduced motion and no-scene path: the story as plain stacked text.
+export function rmStory(c) {
+  const bs = c.beats.map((b, i) => beat(b, i, c)
+    .replace(' aria-hidden="true"', '').replace(/ id="[^"]+"/g, '')
+    .replace('<div class="approve"', '<div hidden class="approve"'));
+  const w = workSection(c).replace(' aria-hidden="true"', '');
+  bs.splice(2, 0, w);
+  return `<section class="rmstory" aria-label="${esc(c.stageLabel)}">`
+    + `${bs.join('')}</section>`;
+}
