@@ -97,8 +97,8 @@ change; reopen the page and date the check before relying on a line
 - OpenAI: business products and the API are not used to train models
   by default unless the customer opted in [S120][S121]. Individual
   plans may be used unless the user switches the training setting off
-  [S121]. Abuse-monitoring logs are kept up to 30 days by default;
-  Zero Data Retention or Modified Abuse Monitoring needs prior
+  [S121]. Abuse-monitoring logs are kept up to 30 days by default
+  [S125]; Zero Data Retention or Modified Abuse Monitoring needs prior
   approval, and the stored-state endpoints (assistants, threads,
   files, vector stores, batches) are not eligible [S19924]. The
   Responses API keeps state 30 days unless `store` is false, and
