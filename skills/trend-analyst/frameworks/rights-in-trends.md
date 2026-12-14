@@ -20,7 +20,7 @@ brand's material as part of a ride.
   use was not confirmed on a page read [unverified]. For an Instagram
   Reel, a sound is `not known` until a person shows the business
   library lists it. A music claim
-  in the UAE may differ from one in Europe.
+  in the UAE may differ from one elsewhere: read the UAE setting.
 - Rule: for every sound row, write `cleared` (named in the platform's
   business library), `not cleared` or `not known`. Only `cleared` goes
   to a ride. A `not known` sound is offered with the substitute: a

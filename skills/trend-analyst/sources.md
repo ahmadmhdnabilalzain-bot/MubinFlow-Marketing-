@@ -222,7 +222,7 @@ author. A tag in the pack points to a block here.
 - tier: P
 - supports: active ads of any Page shown; paid-partnership branded content
   included; no results or spend for commercial ads; Report and API for
-  political and EU ads
+  political ads
 
 ## S23
 - title: Gulf Arabic
@@ -443,9 +443,9 @@ author. A tag in the pack points to a block here.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: pretest; open versus closed (58% against 35% chose the economy when
-  offered or not); primacy and recency order effects; double-barrelled
-  questions; agree-disagree acquiescence; social desirability; keep wording for
+- supports: pretest; open versus closed questions change answers; primacy and
+  recency order effects; double-barrelled questions;
+  agree-disagree acquiescence; social desirability; keep wording for
   comparison over time. Method only: its figures are not UAE (excerpt read)
 
 ## S9807
