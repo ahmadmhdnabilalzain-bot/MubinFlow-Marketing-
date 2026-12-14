@@ -44,3 +44,38 @@ minutes.
 
 - Emailing the same newsletter to prospects and clients.
 - Content older than the rule change it describes.
+
+## Settings and thresholds
+
+- Alert rule: a lead whose fit plus engagement score crosses the
+  threshold creates a task and a notification to the named adviser;
+  the task has a 5-minute target in working hours [judgment]. Without
+  a task, the notification is missed.
+- Score decay: engagement points halve after 30 days of silence so a
+  stale pricing view does not keep a dead lead hot [judgment].
+- Pause rule: a booked call, an open proposal or a reply pauses the
+  automated stream and passes the contact to the adviser's own notes.
+- Per-contact cap: at most one automated email a fortnight in
+  consideration; the adviser's own emails are outside it.
+
+## Choosing
+
+- 30 to 60 day cycle, one adviser: this framework as it stands.
+- Cycle under 14 days: a short sequence (instant, day 2, day 5) and a
+  call; not a nurture stream.
+- Cycle over 6 months (large group, tender): quarterly useful notes and
+  a human check-in; not a fortnightly stream that exhausts the
+  contact.
+- Client has under 100 leads a year: the adviser's calendar and
+  personal emails. Not automation.
+- Government or tender buyer: nurture is by calendar of the tender
+  cycle and registration dates; email only confirms what the
+  procurement contact asked.
+
+## Traps
+
+- Scoring that rewards opens, which privacy features inflate.
+- Treating every pricing-page view as intent when it is a competitor or
+  the client's own staff; exclude internal IPs and known domains.
+- Sending clients the prospect stream.
+- Dated tax statements not re-checked by the adviser before each send.

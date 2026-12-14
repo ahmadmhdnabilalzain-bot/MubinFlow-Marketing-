@@ -1507,3 +1507,13 @@
 - tier: P
 - supports: bulk sender rules above 5,000 a day; spam rate under 0.30
   per cent; DMARC alignment; PTR; TLS; one-click unsubscribe headers
+
+## S15102
+- title: Deduplication of records in HubSpot
+- publisher: HubSpot Knowledge Base
+- url: https://knowledge.hubspot.com/records/deduplication-of-records
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: contacts deduplicated by email, companies by domain;
+  import updates mapped properties only; secondary email caveat

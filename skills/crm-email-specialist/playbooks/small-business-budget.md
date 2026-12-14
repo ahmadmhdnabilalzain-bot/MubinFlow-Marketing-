@@ -87,3 +87,13 @@ words. Worked case: [Fanar plan](../examples/fanar-micro-budget.md).
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Choosing
+
+- Under AED 5,000 for all tools: free or entry tier of one tool, one
+  welcome flow, one monthly send, one WhatsApp template.
+- Order value below AED 80: email only; WhatsApp message fees eat the
+  margin.
+- Under 1,000 contacts: no A/B tests; use the clearer option.
+- Owner wants to buy a list: refuse and offer re-permission at the
+  till.

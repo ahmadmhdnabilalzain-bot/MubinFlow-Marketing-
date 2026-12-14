@@ -49,3 +49,29 @@ store. For the law itself link to [compliance](../../compliance/SKILL.md).
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Choosing
+
+- Client in mainland or free zone, consumer marketing: the federal
+  basis in the first list, with consent per channel on the record.
+- Client licensed in DIFC or ADGM: its own regime and regulator; the
+  client's lawyer answers before we claim a basis.
+- Request to erase: erase from every system on the data map, keep only
+  a suppression hash, log the reply. Not "unsubscribe": that keeps the
+  data.
+- Request to access: one reply compiled from every system, within the
+  period the client's lawyer confirms.
+- Ad audience upload: only consented, hashed contacts; a purchased list
+  never.
+- Client wants health or ID data in the CRM for convenience: decline
+  with the alternative (their own clinical or ID system, a link from
+  the CRM). The managing-director agent settles any dispute.
+
+## Traps
+
+- A processor agreement missing for a small tool (a form plugin).
+- Backups and exports outliving the retention period.
+- A "right to be forgotten" request answered from the CRM only.
+- Staff WhatsApp chats holding lead data outside the data map.
+- Quoting a fine or a deadline the law has not settled; leave the claim
+  out until the client's lawyer answers in writing.

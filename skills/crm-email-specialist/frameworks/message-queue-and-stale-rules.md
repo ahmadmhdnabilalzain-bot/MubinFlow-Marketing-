@@ -80,3 +80,28 @@ confirmation sent on Tuesday is exempt.
 - A cap that exempts all flows, so new people get the most mail.
 - A backlog released after an outage.
 - A promotion sent after an offer has ended.
+
+## Choosing
+
+- One sending platform for all marketing: build the queue there with
+  its frequency cap and flow filters. Not a spreadsheet of rules the
+  tool cannot enforce.
+- Email tool plus a separate WhatsApp provider: a shared cap in the
+  CRM (a "marketing contacts this week" property written by both) or a
+  fixed share of the cap per tool. Not two independent caps.
+- Store with its own email app: list the shop's emails on the sender
+  sheet first; they are the usual hidden sender.
+- High-volume flash sale: pre-compute the audience and suppress
+  anyone inside a live flow. Not a late filter.
+- Appointment-based business: reminders are transactional and exempt;
+  keep any upsell out of them.
+
+## Traps
+
+- A cap counted per tool and quoted as a per-person cap.
+- Stale limits written in the template notes but not enforced by the
+  sender.
+- A paced backlog released in time order, so the oldest, least true
+  message goes first.
+- Counting transactional messages in the cap, then starving real
+  marketing; or the opposite, letting promotions ride on them.

@@ -96,3 +96,13 @@ Flows in the `lifecycle-map`; a retention note.
 ## Effort
 
 One week for design; ongoing review.
+
+## Choosing
+
+- Repeat rate under 20 per cent and no programme: fix post-purchase
+  and replenishment before points.
+- Points with an AED credit: run the break-even; do not launch a credit
+  that scales above margin.
+- Annual-contract business: renewal care, not points.
+- Tiny list: a hand-written thank-you and a referral link; not a
+  programme.
