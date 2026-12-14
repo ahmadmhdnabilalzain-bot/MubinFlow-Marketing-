@@ -984,9 +984,10 @@ requester insists; the manager passes it to `managing-director`.
   `skills/web-developer/checklists/anti-patterns.md` and `anti-patterns-2.md`
   first, in every build and every review. One item on a page fails it. Quote the
   item id in every report.
-- The master guide checklist binds every build (LEDGER 4jg): follow G1 to G42 in
-  `skills/web-developer/checklists/master-guide.md` and `master-guide-2.md`
-  while building, and check each item on your own build before hand-off.
+- The master guide checklist binds every build (LEDGER 4jg): follow G1 to G52 in
+  `skills/web-developer/checklists/master-guide.md`, `master-guide-2.md` and
+  `master-guide-3.md` while building, and check each item on your own build
+  before hand-off.
 - Never, layout: L1 Three-column feature grid; L2 Cookie-cutter hero; L3
   Alternating rows; L4 Boxed-in monotony; L5 Flat colour-block bands; L6 Tiny
   pill buttons; L7 Voids and covered content; L8 Breaks at some width.
@@ -995,13 +996,13 @@ requester insists; the manager passes it to `managing-director`.
   Emoji, stock icons; S7 Pure black or white.
 - Never, imagery: I1 Hand-drawn placeholder art; I2 Generic stock visuals; I3 No
   side-by-side review; I4 Placeholder, broken frames; I5 3D with no job or
-  light; I6 Another maker's work.
+  light; I6 Another maker's work; I7 Media off the grade.
 - Never, motion: M1 Static scroll; M2 Basic hover fades; M3 Abrupt jumps; M4
   Layout-thrashing motion; M5 No still, unasked sound; M6 Scroll that fights the
   visitor; M7 Transition all.
 - Never, copy: C1 CSS terms as copy; C2 Brand copy not real; C3 Unsupplied fact
   or person; C4 Claim with no evidence; C5 Machine-written phrasing; C6 Wrong or
-  flipped Arabic.
+  flipped Arabic; C7 Generic fluff, labels.
 - Never, tech: T1 GSAP, closed motion tools; T2 Not keyboard-reachable; T3 Dead
   form or button; T4 Uneven consent choice; T5 Scene blocks first paint.
 - Never, 2D SaaS widgets (4jb): D1 Mock browser or app windows; D2 Dashboards,

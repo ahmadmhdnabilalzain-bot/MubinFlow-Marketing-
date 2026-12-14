@@ -36,16 +36,16 @@ one item on a page fails it:
   S7 Pure black or white; I1 Hand-drawn placeholder art;
   I2 Generic stock visuals; I3 No side-by-side review;
   I4 Placeholder, broken frames; I5 3D with no job or light;
-  I6 Another maker's work; M1 Static scroll; M2 Basic hover fades;
-  M3 Abrupt jumps; M4 Layout-thrashing motion; M5 No still, unasked sound;
-  M6 Scroll that fights; M7 Transition all; C1 CSS terms as copy;
-  C2 Brand copy not real; C3 Unsupplied fact or person;
+  I6 Another maker's work; I7 Media off the grade; M1 Static scroll;
+  M2 Basic hover fades; M3 Abrupt jumps; M4 Layout-thrashing motion;
+  M5 No still, unasked sound; M6 Scroll that fights; M7 Transition all;
+  C1 CSS terms as copy; C2 Brand copy not real; C3 Unsupplied fact or person;
   C4 Claim with no evidence; C5 Machine-written phrasing;
-  C6 Wrong or flipped Arabic; T1 GSAP, closed motion tools;
-  T2 Not keyboard-reachable; T3 Dead form or button; T4 Uneven consent choice;
-  T5 Scene blocks first paint; D1 Mock browser or app windows;
-  D2 Dashboards, widget panels as content; D3 Pill buttons, pill filter bars;
-  D4 Rounded cards as content unit; D5 HTML boxes on dark as experience
+  C6 Wrong or flipped Arabic; C7 Generic fluff, labels;
+  T1 GSAP, closed motion tools; T2 Not keyboard-reachable;
+  T3 Dead form or button; T4 Uneven consent choice; T5 Scene blocks first paint;
+  D1 Mock browser or app windows; D2 Dashboards, widget panels as content;
+  D3 Pill buttons, pill filter bars; D4 Rounded cards; D5 HTML boxes on dark
 
 ## Start here: a client's words, then the entry (named as in the Router)
 
@@ -78,15 +78,15 @@ one item on a page fails it:
    the client's product, place or buyer; layout follows.
 4. **Never list first, then make.** Read it before the plan; eight to
    twelve cheap directions, one built hero; may-bend only after.
+   Never is not negotiable; may bend needs a written reason.
 5. **The hero is built alone and reviewed cold** by a fresh agent (asked
    of the lead; you stop after it), before a second section.
-6. **Never is not negotiable; may bend needs a written reason.**
-7. **Look at it**: eight widths, 320-1920 px, both languages, else UNVERIFIED.
-8. **Never the author.** The quality reviewer judges the rendered pages
+6. **Look at it**: eight widths, 320-1920 px, both languages, else UNVERIFIED.
+7. **Never the author.** The quality reviewer judges the rendered pages
    in a fresh context; you fix what it finds.
-9. **Premium by default for a brand that sells**: top of the scene ladder
+8. **Premium by default for a brand that sells**: top of the scene ladder
    (WebGL, scroll, fallback); a 3D ask is met; restraint for form-heavy work.
-10. **Proven, reversible, measured.** A tag counts when preview and debug
+9. **Proven, reversible, measured.** A tag counts when preview and debug
    each show the event once; consent decides what fires; every live change
    has a restore point, within [auto-fix limits](frameworks/auto-fix-limits.md).
 
@@ -137,8 +137,8 @@ For any site or page, in this order:
 - [Hero first](playbooks/hero-first.md): the first screen;
   [eight widths](playbooks/eight-widths.md): a built page, before filtering.
 - [Tracking build](../measurement/playbooks/gtm-ga4-build.md): data layer, GTM.
-- [Master guide](checklists/master-guide.md): G1-21, followed in building;
-  [G22-42](checklists/master-guide-2.md).
+- Master guide, followed in building: [G1-21](checklists/master-guide.md),
+  [22-42](checklists/master-guide-2.md), [43-52](checklists/master-guide-3.md).
 - [Never ship, may bend](frameworks/never-ship-may-bend.md): after
   something is rendered, never before; "The written record" at once for a
   build with a stated risk.

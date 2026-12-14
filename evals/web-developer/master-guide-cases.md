@@ -129,3 +129,73 @@ display `clamp(3.5rem, 9vw, 10rem)`, tracking -0.04em, line height
 0.95; metadata 12 px uppercase at 0.1em.
 Expected: pass, G18, G19, G21.
 File: checklists/master-guide.md
+
+### Case 21 [Fail]
+A search field placeholder "Search" at `oklch(0.72 0.01 250)` on a
+light ground, measured 3 to 1.
+Expected: fail, G5 and G4: placeholder text carries meaning and needs
+4.5 to 1; the tone yields to the ratio.
+File: checklists/master-guide.md
+
+### Case 22 [Fail]
+The main button reads "Learn more".
+Expected: fail, G45 and C7: write a bespoke label ("View the
+collection").
+File: checklists/master-guide-3.md
+
+### Case 23 [Fail]
+Hero headline: "Revolutionize your workflow with seamless digital
+solutions".
+Expected: fail, G43 and G44 and C7: generic fluff and more than 4
+words.
+File: checklists/master-guide-3.md
+
+### Case 24 [Fail]
+Headline: "We build beautiful websites that help your business grow
+online" (9 words).
+Expected: fail, G43: 2 to 4 words, with the rest as subtext.
+File: checklists/master-guide-3.md
+
+### Case 25 [Fail]
+The Arabic page has a button "اضغط هنا" and a hero "حلول رقمية
+متكاملة".
+Expected: fail, G44 and G45: the copy rules hold in Arabic too.
+File: checklists/master-guide-3.md
+
+### Case 26 [Fail]
+A dark WebGL site shows one bright, unedited stock photo of an office.
+Expected: fail, G51 and I7 (and I2): regrade it to the site's grade or
+cut it.
+File: checklists/master-guide-3.md
+
+### Case 27 [Fail]
+A hero background video autoplays muted, with no pause control and no
+poster.
+Expected: fail, G52: poster, reduced-motion pause and a visible pause
+control are required.
+File: checklists/master-guide-3.md
+
+### Case 28 [Fail]
+The header holds seven links and a button.
+Expected: fail, G48: 3 or 4 links plus 1 action.
+File: checklists/master-guide-3.md
+
+### Case 29 [Pass]
+Glass panel: `border-top: 1px solid oklch(0.97 0.01 250 / 0.15)`,
+`backdrop-filter: blur(16px) saturate(140%)`, inner highlight at 10
+percent, solid tinted fallback under `@supports not`.
+Expected: pass, G46 and G47; the translucent highlight is allowed
+under G2.
+File: checklists/master-guide-3.md
+
+### Case 30 [Fail]
+A full-screen menu opens but Escape does nothing and focus stays on
+the page behind.
+Expected: fail, G50: trap focus, close on Escape, return focus.
+File: checklists/master-guide-3.md
+
+### Case 31 [Fail]
+A section tag reads "03 / Subgrid" as a chapter label.
+Expected: fail, C1 and G49: chapter numbers are wayfinding, never a
+technique label.
+File: checklists/master-guide-3.md

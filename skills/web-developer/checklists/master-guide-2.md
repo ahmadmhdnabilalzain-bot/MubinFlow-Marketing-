@@ -38,8 +38,8 @@ you report each G id. Every item binds.
   scrolls or the pointer moves (three, CSS `perspective` and
   `translateZ()`); transform and opacity only; no depth effect under
   reduced motion.
-- Check: two scroll frames: each layer's offset differs; code: no
-  layout property animated (M4).
+- Check: two scroll frames: each layer's offset differs; `site_check`
+  `layout-animation`: none (M4).
 
 ### G26. Sticky storytelling
 - Do: pin dates, headers or visuals with CSS `position: sticky`;
@@ -56,8 +56,9 @@ you report each G id. Every item binds.
   visitor without slowing the page; CSS transitions and keyframes,
   Motion, View Transitions, `@property` for animated gradients. Name
   the properties moved; never `transition: all` (M7).
-- Check: search `transition` and `animation`: each lists transform,
-  opacity, clip-path or a registered property.
+- Check: `site_check` `transition-all` and `layout-animation`: none;
+  each transition lists transform, opacity, clip-path or a registered
+  property.
 
 ### G28. Custom shaders and GPU effects
 - Do: liquid distortion, ripples, custom lighting or particles written
@@ -115,8 +116,8 @@ you report each G id. Every item binds.
   condition, set by script when the custom cursor is live. Never on
   touch or under reduced motion; the native cursor stays on form
   fields and links.
-- Check: CSS: every `cursor: none` sits inside the media condition;
-  phone picture shows no custom cursor; reduced-motion run the same.
+- Check: `site_check` `touch-cursor`; every `cursor: none` sits inside
+  the media condition; phone picture shows no custom cursor.
 
 ### G34. Magnetic controls
 - Do: primary buttons and nav links pull toward the pointer inside a
@@ -131,8 +132,8 @@ you report each G id. Every item binds.
   on the visitor's tap; a visible sound toggle in the header (button,
   `aria-pressed`, a label) that remembers its state; low master gain in
   one named constant; audio persists across page transitions (G32).
-- Check: first-load picture shows the toggle in the off state; code:
-  no `AudioContext` resume before a user gesture (M5).
+- Check: `site_check` `audio-autoplay`; first-load picture shows the
+  toggle off; no `AudioContext` resume before a user gesture (M5).
 
 ## Loading, pacing and atmosphere
 
