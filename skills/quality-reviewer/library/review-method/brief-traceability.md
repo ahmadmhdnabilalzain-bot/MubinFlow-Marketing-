@@ -12,7 +12,7 @@ Tags: [S#] source; [judgment] pack rule. Nothing here needed a run.
 - The ISTQB definition of a traceability matrix: a table correlating two
   entities (here, brief lines and the places that answer them), allowing
   tracing in both directions, so coverage and the impact of a change can
-  be read from it [S7503].
+  be read from it [S7503]; re-read 2026-12-14, same definition [S21006].
 - The pack's [plan review](../../checklists/plan-review.md) holds the plan
   rows; this file adds the method that checks them against the brief.
 

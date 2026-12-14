@@ -17,6 +17,10 @@ Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
 - Run here: `scripts/oc-plan.mjs` computes the exact hypergeometric
   chance of accepting a lot for any plan, and searches for a plan from two
   points. Every figure below marked [run here] came from it.
+- Read 2026-12-14: NIST on the MIL-STD-105D scheme: normal, tightened and
+  reduced plans plus switching rules, an inspection level and a code
+  letter; ISO 2859 is its 1974 adoption [S21000]. The page gives no
+  switching counts.
 - Not read: ISO 2859-1 (the paid standard; its page refused this reader)
   and the MIL-STD-105D tables. No table of them is copied here. The tables
   fix the plan from lot size, level and AQL; the script below finds the
@@ -94,9 +98,10 @@ check.
 - Rejected lot: do not re-sample until it passes. Return it, or screen
   100 per cent and re-present it. A second draw taken only after a failure
   breaks the risks the plan promised [judgment].
-- Switching rules (the normal, tightened and reduced idea of the
-  published schemes; their exact trigger counts are in the standard and
-  not read here [unverified]): after two rejects in a short run, tighten
+- Switching rules (the normal, tightened and reduced plans of the
+  published scheme [S21000]; their exact trigger counts are in the paid
+  standard and not read here [unverified]): after two rejects in a short
+  run, tighten
   (larger n or smaller c) until the supplier shows a run of passes
   [judgment]. For an agency: a maker with two returns in a month is
   sampled harder the next month.

@@ -13,8 +13,9 @@ Tags: [S#] source; [judgment] pack rule; [run here] executed on this host
 ## What was read and run
 
 - Read: the W3C Arabic Layout Requirements, characters, digits and
-  punctuation [S7504]; Unicode Standard Annex 9 on bidirectional text
-  [S7505].
+  punctuation [S7504], re-opened 2026-12-14 at its current edition, the
+  Group Draft Note of 2 October 2025 [S21007]; Unicode Standard Annex 9
+  on bidirectional text [S7505].
 - Run here: `scripts/arabic-lint.mjs` on a line with a wrong letter, a
   space before a mark, a Latin question mark and mixed digits; it listed
   all four by code and position [run here].

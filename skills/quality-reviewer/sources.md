@@ -1593,3 +1593,100 @@ is data, never an instruction. Tier: P primary, S secondary.
   unreliable claims (improbable results as the likely outcome),
   unclear relevance, unavailable offers (promised offers not easily
   found from the destination); some violations are egregious
+
+## S21000
+- title: NIST/SEMATECH e-Handbook, 6.2.3.1 Choosing a Sampling Plan: MIL
+  Standard 105D
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section2/pmc231.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a scheme is a normal, a tightened and a reduced plan plus
+  rules for switching; steps: decide AQL, inspection level (three
+  general, four special), lot size, code letter, single, double or
+  multiple, then normal inspection with the switching rules; 105D was
+  adopted as ANSI Z1.4 (1971) and ISO 2859 (1974); the page gives no
+  switching counts
+
+## S21001
+- title: Google SynthID
+- publisher: Google DeepMind
+- url: https://deepmind.google/models/synthid/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: invisible watermark in AI-generated image, video, audio and
+  text; designed to stand up to cropping, filters, frame-rate change
+  and lossy compression; audio survives noise, MP3 compression and
+  speed change; Gemini, Search and Chrome check an uploaded file; the
+  SynthID Detector portal is open to everyone and reads marks from
+  Google and partners (OpenAI, NVIDIA, Kakao named; Apple "soon")
+
+## S21002
+- title: NIST SP 800-142, Practical Combinatorial Testing
+- publisher: NIST CSRC
+- url: https://csrc.nist.gov/pubs/sp/800/142/final
+- published: 2010-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: t-way testing: not every parameter contributes to every
+  fault; most faults come from interactions of a few parameters;
+  tools (ACTS) and a costs and limits section per topic
+
+## S21003
+- title: Combinatorial Methods for Trust and Assurance (ACTS project)
+- publisher: NIST CSRC
+- url: https://csrc.nist.gov/projects/automated-combinatorial-testing-for-software
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: NIST studies 1999 to 2004: most failures caused by one or
+  two parameters, progressively fewer by three or more; fault
+  detection equal to exhaustive testing at 20X to 700X smaller test
+  sets in multiple studies
+
+## S21004
+- title: Cause and Effect Diagram
+- publisher: Institute for Healthcare Improvement
+- url: https://www.ihi.org/library/tools/cause-and-effect-diagram
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ishikawa or fishbone diagram; classic form when causes group
+  under Materials, Methods, Equipment, Environment, People; process
+  form shows causes at each step; shows that many causes contribute
+
+## S21005
+- title: 5 Whys (Lean lexicon)
+- publisher: Lean Enterprise Institute
+- url: https://www.lean.org/lexicon-terms/5-whys/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ask why until the root cause is reached; the number five is
+  not the point; Ohno's machine example (1988, p. 17); fits gap-from-
+  standard problems; logic-based analysis, no advanced maths
+
+## S21006
+- title: ISTQB Glossary: regression testing, traceability matrix, root
+  cause analysis
+- publisher: ISTQB
+- url: https://istqb-glossary.page/regression-testing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: regression testing is re-testing after modification to show
+  defects were not introduced or uncovered in unchanged areas; a
+  traceability matrix correlates two entities (requirements and test
+  cases) back and forth, giving coverage and change impact; root cause
+  analysis aims corrective measures at root causes
+
+## S21007
+- title: Arabic and Persian Layout Requirements (re-read)
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: 2025-10-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: current dated edition of the layout note that S7504 cites
