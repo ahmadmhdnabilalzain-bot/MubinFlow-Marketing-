@@ -4819,3 +4819,19 @@ The owner's words are in
 - **Decided**: the costing analyst costs each service at its full
   scope, every recurring task counted per month, on the dearest model;
   the owner sets the prices from those costs.
+
+### 4hn. Ad spend is the client's budget; one Connect button (owner, 14 Dec)
+
+- **Owner**: ad spend (paid boosting on any platform, search ads
+  included) is a separate budget, never part of our prices.
+- **Owner**: the agency asks the client for the monthly ad spend,
+  then tells them to keep that amount available on their card. After
+  the client connects, the agency spends it on their behalf.
+- **Owner**: every integration the client sees is one button,
+  "Connect". Nothing else is asked of them afterwards; the agency
+  handles whatever is needed behind it.
+- **Decided**: ad spend is a line on the quote, apart from the fees,
+  marked "paid by the client to the platform". The account manager
+  records the client's monthly figure at intake. The paid-media
+  agent never spends above it, and warns the account manager before
+  the month's budget runs out.
