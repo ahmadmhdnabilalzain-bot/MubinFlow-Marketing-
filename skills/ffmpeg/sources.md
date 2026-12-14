@@ -450,3 +450,12 @@ live documentation, so no publication date is shown (n.d.).
 - retrieved: 2026-12-14
 - tier: P
 - supports: SVT-AV1 presets, CRF, parameter list and defaults
+
+## S13907
+- title: FFmpeg Scaler Documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-scaler.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: swscale flags, scaling algorithms, range and matrix options

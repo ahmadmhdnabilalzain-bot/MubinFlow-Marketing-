@@ -92,3 +92,35 @@ conversion (timestamps-and-variable-frame-rate.md).
   NTSC rates (rational rate).
 - Trap: converting each clip with different filters, and ending with
   a join that mixes judder styles.
+
+## Advanced: the three ways to a new rate (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`. The variable-rate test file of
+timestamps-and-variable-frame-rate.md (130 frames) became 249
+frames at 25 fps under `-fps_mode cfr` and under `-r 25`: both
+duplicate, neither blends [S13900].
+
+- `fps=24` drops or repeats frames: right for 25 to 24 where a 4%
+  slow-down of audio is acceptable; wrong for 30 to 24, which
+  judders.
+- `framerate` blends neighbouring frames: smoother for 25 to 30,
+  with ghosting on fast motion.
+- `minterpolate` makes new frames by motion estimation: slow, and
+  artefacts around moving edges and text; never on logos or
+  captions.
+- Slowing audio and picture together (25 to 24 as a conform) uses
+  `setpts` and `atempo`; keep the pitch with `asetrate` only when
+  asked.
+
+Trap: converting a 30 fps phone clip to 24 fps for a film look.
+The judder shows on any pan; deliver at the clip's own rate unless
+the whole film is conformed.
+
+## Choosing
+
+- A social file from mixed phone clips: set one rate (25 or 30) and
+  `fps`; not interpolation.
+- A smooth slow motion from a normal-rate source: `minterpolate` on
+  a short, simple shot, checked at full size; not the whole film.
+- A rate the platform states: match it; not a conversion at the
+  last step on a graded master.

@@ -193,3 +193,26 @@ Rule: otherwise a caption file and libass, always.
 - Trap: shaping verified only on the agent's machine; the render
   machine has a different libass or font set. Run the test frame on
   the render machine before the batch.
+
+## Choosing
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`: the size test in
+subtitles-soft-and-burned.md (Fontsize relative to a 288-line
+script) applies to Arabic lines too; this build's fonts for Arabic
+were found with `fc-list :lang=ar`, which printed only a few
+families, so a job ships its own font folder [S13901].
+
+- Arabic or bilingual captions burned into a social file: ASS
+  through the `subtitles` filter with a shipped `fontsdir`; not
+  `drawtext`, which does not shape or order Arabic.
+- Arabic only, simple lines, soft track for the web: SRT to
+  `mov_text` in MP4 with `language=ara`; not ASS styling, which
+  MP4 cannot carry.
+- Bilingual stacked lines: two ASS styles at set margins; not one
+  line with both languages mixed.
+- A caption whose order looks wrong on screen: wrap the line in
+  U+202B and U+202C (the section above); not a leading U+200F,
+  which did not fix it.
+- Near alternative: pre-render captions as a PNG or ProRes 4444
+  overlay from a design tool when the style is beyond ASS; costs
+  editing freedom, gains exact typography.

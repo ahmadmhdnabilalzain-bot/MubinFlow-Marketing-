@@ -108,3 +108,32 @@ until the grabs exist and are not blank (analysis-filters-detectors.md:
 - Depart when: a grab from an interlaced source: deinterlace first.
 - Trap: a grab from a copy-cut file whose first frames are not
   decodable.
+
+## Advanced: sheets that find faults (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`.
+
+- `fps=1/2,scale=320:-1,tile=5x1` made a 1600x180 sheet from the
+  10 s bench file: a frame every 2 s, five across (ran).
+- Sample where changes are, not on a clock: `select='gt(scene,0.3)'`
+  (analysis-filters-detectors.md) gives one frame per cut; a sheet
+  of cuts shows the film's rhythm and a wrong shot at a glance.
+- Add the time to each frame with `drawtext` (`pts\:hms`) so a
+  reviewer can cite a time, not a position.
+- A still for a thumbnail: take a frame from the sharpest moment;
+  `thumbnail=n=100` picks the most typical of each 100 frames,
+  which is often a poor choice for a face: choose by eye from a
+  sheet [S13901].
+- A frame for review: PNG, not JPEG; JPEG artefacts can pass for
+  encode faults.
+
+Trap: a sheet from a stream copy cut. The first frame can be a
+non-key frame and show grey blocks; seek on re-encoded files.
+
+## Choosing
+
+- Reviewing a long film for faults: a scene-change sheet plus the
+  detectors; not scrubbing alone.
+- A cover image: hand-picked frame at full size; not `thumbnail`.
+- A proof for a client: sheet with time stamps at 1 frame per
+  scene; not every second.

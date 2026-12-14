@@ -114,3 +114,38 @@ or a join the start time moves. Compute it from the final duration.
 - Trap: xfade between clips with different time bases (a phone clip
   and a generated clip): add `settb=AVTB` on both branches or the
   filter fails with a time base mismatch [S27].
+
+## Advanced: timing and trap tests (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`; filter options per the filters
+manual [S13901].
+
+- This build lists 58 `xfade` transitions (numbers -1 to 57; -1 is
+  `custom`, 0 is `fade`); `ffmpeg -h filter=xfade` lists them.
+- Timing: for clips of 5 s joined by a 1 s fade the offset is
+  4 (first clip length minus the duration); the result was 9.03 s.
+  With `offset=5` the transition began at the end of the first
+  clip and the output was 5.08 s: the second clip was lost. An
+  offset at or beyond the first clip's end drops the second.
+- Total length = first length + second length - duration; check
+  with `ffprobe` and compare.
+- Both inputs must share size, pixel format, frame rate and time
+  base, or `xfade` refuses; scale and `fps` first.
+- Pair `acrossfade=d=1` with the video fade; a hard audio join under
+  a video dissolve clicks.
+- A chain of three or more clips needs each offset to count the
+  fades before it: offset(n) = sum of lengths so far minus the
+  sum of fade durations so far minus this fade's duration.
+
+Trap: transitions chosen for variety. Decide one transition for the
+film's grammar (a cut, or one dissolve) and use others only with a
+reason.
+
+## Choosing
+
+- Calm brand film: `fade` of 0.5 to 1 s; not a wipe, which draws
+  attention to the edit.
+- High-energy social cut: hard cuts on the beat; not a dissolve,
+  which slows it.
+- A graphic transition from a design tool: render it with alpha and
+  overlay (alpha-and-sequences.md); not an `xfade` look-alike.

@@ -89,3 +89,42 @@ delivering: support is the question, not the encode.
   sequences.md), not GIF (1-bit transparency).
 - Trap: a GIF of a dark scene or a gradient: it bands; make a short
   video instead.
+
+## Advanced: sizes on one clip (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`. Clip: 3 s of `mandelbrot`,
+12 fps, 480 px wide, a detailed moving picture. Sizes:
+
+| File | Size |
+|---|---|
+| H.264 MP4, CRF 24, no audio | 77 KB |
+| animated WebP, quality 70 | 328 KB |
+| GIF, default palette | 1.33 MB |
+| GIF, `palettegen` and bayer dither | 2.29 MB |
+
+- The MP4 was 17 times smaller than the GIF. A GIF is a fallback
+  for places that accept nothing else, such as some email clients;
+  everywhere else use MP4 or WebM with `autoplay muted loop
+  playsinline`.
+- Dithering raised the GIF by 72% here: it buys smoother gradients
+  at a size cost. Use `dither=none` for flat brand graphics and
+  `bayer` only for photographic content.
+- The palette options (`stats_mode=diff`, `diff_mode=rectangle`)
+  are in the filters manual [S13901].
+- A single still: AVIF (`libaom-av1 -still-picture 1`), WebP and
+  JPEG made 25, 42 and 68 KB at the settings tried (not matched for
+  quality); compare at matched SSIM before choosing a format.
+
+Trap: a 3 MB GIF "hero" on a landing page. It blocks the load and
+looks worse than a 100 KB MP4.
+
+## Choosing
+
+- A short loop on a web page: MP4 or WebM with the loop attributes;
+  not a GIF.
+- An email campaign: a GIF only because mail clients need it;
+  keep it under 1 MB and flat in colour, with a still first frame.
+- A sticker or reaction with transparency: animated WebP or a PNG
+  sequence; not a GIF, whose edge is one bit.
+- A still for the web: WebP or AVIF with a JPEG fallback; not PNG
+  for photographs.

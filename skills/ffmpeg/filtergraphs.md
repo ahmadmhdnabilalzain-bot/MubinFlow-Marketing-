@@ -123,3 +123,37 @@ The duration prints as 2.000000.
 - Depart when: a graph exceeds a screen: move to a script file.
 - Trap: `-vf` together with `-filter_complex` on the same stream is
   rejected; so is `-vf` with `-c:v copy`, which cannot filter [S1].
+
+## Advanced: graphs as files, and errors you meet (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`; option names per the ffmpeg
+manual [S13900].
+
+- A graph longer than a screen belongs in a file: `-filter_script:v
+  graph.txt` for one stream and `-filter_complex_script graph.txt`
+  for a complex graph both ran in this build and read the graph
+  from text, with no shell quoting. (`-/filter:v`, named in newer
+  manuals, was rejected here: `Unrecognized option`.) A file can be
+  kept with the job and compared in review.
+- An unknown filter name fails fast: exit code 8 and `No such
+  filter` (command-anatomy.md).
+- Name every pad (`[v0]`, `[a0]`): a graph with unlabelled pads
+  fails with a message about an unconnected output.
+- Put `format=yuv420p` last in a video graph so the encoder gets
+  what you meant, not what a filter produced.
+- `split` makes one copy per output; a branch you forget to
+  consume stops the run, so every `[x]` appears once on each side.
+- A filter list of this build: `ffmpeg -filters`; per-filter help:
+  `ffmpeg -h filter=<name>`, which printed 58 `xfade` transitions.
+
+Trap: shell quoting. A comma inside a filter option must be escaped
+in an inline graph and need not be in a graph file; moving the graph
+to a file removes that class of failure.
+
+## Choosing
+
+- A one-stream tweak: `-vf` or `-af`; not `-filter_complex`.
+- Two inputs or two outputs: `-filter_complex` with labels; not
+  chained `-vf` options.
+- A graph reused across a batch: a graph file with parameters filled
+  by a script; not a long shell string.
