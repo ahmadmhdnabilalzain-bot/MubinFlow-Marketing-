@@ -10,7 +10,7 @@ simulation says how often.
 
 ## What the guide says
 
-The US Government Accountability Office schedule guide asks for a
+A public-sector schedule guide (method source only) asks for a
 schedule risk analysis: a simulation on a sound critical path network
 that predicts the confidence of meeting the date, the reserve of time
 needed for a chosen confidence, and the highest-priority risks; the

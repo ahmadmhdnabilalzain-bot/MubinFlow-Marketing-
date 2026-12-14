@@ -10,7 +10,7 @@ turns them into records that other projects can find.
 
 ## What a public example does
 
-NASA keeps a searchable system of official, reviewed lessons from its
+A space agency keeps a searchable system of official, reviewed lessons from its
 programmes and projects [S6506]. An inspector general's review of it
 describes the path: lessons are submitted by individuals and projects,
 reviewed by lessons-learned committees at headquarters and centre
@@ -18,9 +18,9 @@ level, and a curator uploads the approved ones [S6506]. Two ideas carry
 over: a lesson is reviewed before it is trusted, and one person owns
 the library [judgment].
 
-The UK project standard asks that experience and lessons are captured,
-shared and used to improve later performance [S6503]. A lesson that
-no later project reads has not been used.
+A public-sector project standard (method source only) asks that experience and
+lessons are captured, shared and used to improve later performance [S6503]. A
+lesson that no later project reads has not been used.
 
 ## The lessons register
 

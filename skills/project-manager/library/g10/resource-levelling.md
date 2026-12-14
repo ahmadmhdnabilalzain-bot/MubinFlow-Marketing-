@@ -11,7 +11,7 @@ that assumption ([critical path](../../frameworks/critical-path-and-buffers.md),
 
 ## Why levelling comes first
 
-The US Government Accountability Office schedule guide says resources
+A public-sector schedule guide (method source only) says resources
 must be allocated properly before activities become critical, and that
 a risk run may show the path most likely to delay the finish is not
 the longest path of the static plan [S6505]. A plan that ignores

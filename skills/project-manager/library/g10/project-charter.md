@@ -10,9 +10,9 @@ plan; the plan follows it ([project plan](../../playbooks/project-plan.md)).
 
 ## What the standards ask for
 
-- The UK government's project standard asks that there is continuing
-  business justification, so that benefits can still be realised, and
-  that work no longer justified is stopped [S6503].
+- A public-sector project standard (method source only) asks that there is
+  continuing business justification, so that benefits can still be realised,
+  and that work no longer justified is stopped [S6503].
 - It asks that closure hands the tracking of benefits to a named owner
   who accepts it [S6503] [S6504].
 - Its benefits guide says benefits are reassessed through the work,

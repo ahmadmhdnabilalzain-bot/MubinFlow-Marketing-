@@ -75,7 +75,7 @@ change rule; the date of delivery; who may instruct; signature.
 
 Change rule: no extra work without a written change that states the
 change, its cost and the new date, approved before work starts; the
-same pattern appears in a published government buyer guide, where a
+same pattern appears in a published public-sector buyer guide, where a
 change is authorised by the buyer before the supplier implements it
 (pack source S36, read 2026-12-06).
 

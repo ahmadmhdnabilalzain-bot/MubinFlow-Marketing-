@@ -12,15 +12,14 @@ and the records.
 
 ## What the standard asks
 
-The UK project standard asks that on closing, delivery of outputs and
-achievement of outcomes to date are confirmed; unfulfilled
-requirements are documented with how they will be met; responsibility
-for ongoing risks, issues, actions and benefit tracking is handed to
-and accepted by the right business authority; and the team is
-reassigned and temporary facilities demobilised [S6503]. Its
-assessment framework adds that tracking of outcomes and benefits after
-closure is arranged, and that those who own benefits accept them
-[S6513].
+A public-sector project standard (method source only) asks that on closing,
+delivery of outputs and achievement of outcomes to date are confirmed;
+unfulfilled requirements are documented with how they will be met;
+responsibility for ongoing risks, issues, actions and benefit tracking is
+handed to and accepted by the right business authority; and the team is
+reassigned and temporary facilities demobilised [S6503]. Its assessment
+framework adds that tracking of outcomes and benefits after closure is
+arranged, and that those who own benefits accept them [S6513].
 
 ## Steps
 
