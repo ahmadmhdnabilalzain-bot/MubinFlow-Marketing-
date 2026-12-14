@@ -98,7 +98,11 @@ sign-off says accepted or declined, with the failed check named.
 Route by task first: "switch tool", "contract renews", "notice period",
 "keeps our archive": read tool-selection, the notice and records parts;
 "tool was down", "replay", "catch up the queue": incident-response
-(replay after an outage);
+(replay after an outage); "fix first", "re-run", "restore access",
+"least privilege after an incident": incident-response (order of
+recovery); bank or insurer client changes a critical operation:
+incident-response (order of recovery) and the compliance pack's
+central-bank-outsourcing-and-op-risk file;
 "left without handover", "only admin gone", "left without notice",
 "resigned today", "last day was yesterday", "last day", "locked out of
 the client's account": read access-management, urgent recovery (revoke
