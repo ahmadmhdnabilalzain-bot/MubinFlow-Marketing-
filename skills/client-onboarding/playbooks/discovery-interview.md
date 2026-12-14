@@ -80,7 +80,8 @@ ends; choose by whether work depends on it.
 - The client cannot give a number: use the ladder in question design;
   record `assumed` and a replace-by date.
 - The notes ask for a promise ("guarantee 100 leads"): decline the
-  promise in the brief, offer the decision-point schedule.
+  promise in the brief, offer the decision-point schedule; the note is
+  the client's words, so it goes to `account-manager` ("Client's words:").
 - The intake holds customer data or a password: stop and follow the
   data protection or access rules.
 - The intake is nearly empty: do not draft a thin brief; send the

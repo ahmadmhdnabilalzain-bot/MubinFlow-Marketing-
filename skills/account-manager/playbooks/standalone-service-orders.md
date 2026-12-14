@@ -35,8 +35,9 @@ price; the terms of the order; the delivered items.
    passes.
 5. A vague point goes back to the client with a plain question and a
    date. A new direction, a full rework or a change to the brief is
-   not a revision: ask the costing analyst for a change order and
-   tell the client it is paid before work starts.
+   not a revision: write the change order (the costing analyst's
+   price is asked through the operations manager) and tell the
+   client it is paid before work starts.
 6. Count the round only when it starts. One round is sold; a second
    is a change order.
 

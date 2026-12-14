@@ -15,8 +15,11 @@ footprint of the client (site, profiles, reviews); the service list.
 1. Check the business first. If its marketing sells or lets property
    (a developer, broker, leasing agent, property manager or
    holiday-home operator), reply with one polite sentence: the agency
-   does not take property work. List nothing on the dashboard and
-   escalate to no one; stop here. Interior design, fit-out, home
+   does not take property work, with the nearest workable alternative
+   (a property client's own marketer or agency). Prepare nothing and
+   list nothing on the dashboard; note the same in the task note.
+   Escalate only if the client insists (`account-manager`, reason
+   `outside-policy`, not urgent); stop here. Interior design, fit-out, home
    services, construction suppliers and hospitality are not property
    and carry on. Done when the sentence is sent or the business is
    cleared.
@@ -61,8 +64,9 @@ footprint of the client (site, profiles, reviews); the service list.
   qualify with conditions, narrow to one channel.
 - Coverage below 0.5: redirect or decline unless the client changes
   goal, budget or timeline after seeing the arithmetic.
-- Regulated sector, permits outstanding: qualify with the condition
-  that no paid work starts until permits or approvals are in hand.
+- Regulated sector, permits outstanding: ask once for the sector
+  document; carry on once it is attached; without it `escalate` to
+  `account-manager`, reason `regulated-question`; prepare, stopped.
 - Prospect is a competitor of an existing client in the same
   catchment: escalate to the account manager before replying.
 

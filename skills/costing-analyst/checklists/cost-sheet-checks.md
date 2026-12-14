@@ -11,7 +11,8 @@ Each item passes or fails on evidence in the sheet.
 - [ ] Claude lines use the model in `org/runtime.json` or say which.
 - [ ] Generations are at 1 / 0.9 of the published unit price; text
       runs are counted from playbook steps; no retry factor or
-      revision multiplier; revision rounds, if sold, are own lines.
+      revision multiplier; an extra round is a change order, paid
+      first, on its own line.
 - [ ] No line, row or allowance for the one free revision: it is on
       the agency, covered by the x 5 (LEDGER 4gg). A free-revision
       line on the sheet is a fail.

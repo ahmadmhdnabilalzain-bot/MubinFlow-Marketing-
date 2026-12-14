@@ -18,8 +18,9 @@ with a task.
    under 0.8). Detect: ratio and the expectation talk. Action: reset
    with the platform's learning wording and the decision dates.
 4. Regulated sector with permits outstanding. Healthcare, finance,
-   food, education. Detect: ask for the one sector document. Action: no
-   paid work until approvals exist; build plan around what is allowed.
+   food, education. Detect: ask once for the one sector document.
+   Action: carry on once it is attached; without it, `escalate` to
+   `account-manager`, reason `regulated-question`; prepare, stopped.
 5. Capacity ceiling. Marketing could create demand the business cannot
    serve (Daleel Home Care has technicians as the limit). Action:
    write a brake rule into the brief.

@@ -25,7 +25,8 @@ evidence while you do it [S32].
    lapses on its own would rank last.
 3. **Alert the channel owners, each on their own channel.** One
    message each: item, owner, fault, impact, the action asked, a time.
-   The owner pauses or holds; you never do. Ask for pause, not delete;
+   The owner pauses or holds; you never do (one urgent `stop-rule`
+   escalation to the owner; nothing else is owed). Ask for pause, not delete;
    hold the send, not cancel it; leave unaffected items alone (the
    English ads). A missed 10-minute answer goes up to the Operations
    Manager, by phone if there is no reply.

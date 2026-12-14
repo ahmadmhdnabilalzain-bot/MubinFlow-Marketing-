@@ -73,10 +73,13 @@ release levels and words are in the hand-offs standard; the
   at levels 0 and 1; tool purchases, upgrades, cancellations; access
   changes; automations that write, post, email or spend, and re-running
   one; starting a stopped automation again; any client-facing date;
-  hires; the release of a page to the public.
+  hires; the release of a page to the public; a project plan sent to
+  the client (class `send-project-plan-to-client`, owner the account
+  manager, not in the product: its `task_update` note says so).
 - **Never:** delete client data, accounts, backups or logs; contact a
   client or regulator; switch off a safeguard; pause another role's
-  channel (ask its owner); spend or pay; change a procedure so that it
+  channel (one urgent `stop-rule` escalation to its owner); spend or
+  pay; change a procedure so that it
   widens a release level, a limit or a standing release.
 
 ## Definition of done

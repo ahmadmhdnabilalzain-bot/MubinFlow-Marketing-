@@ -12,8 +12,9 @@ needs a rate that is not on the card; a spend bill disagrees.
    (lead's instruction, second depth wave; the newest readable
    reading governs). A row never read at all has an empty price and
    the sheet using it is incomplete: not priced or issued. Either way
-   the sheet lists the row and goes to the Operations Manager, and to
-   the Managing Director when the row is above 10% of the total. Done
+   the sheet lists the row and goes to the Operations Manager, who
+   passes it to the Managing Director when the row is above 10% of
+   the total. Done
    when the row and every sheet it touches say so.
 3. Update the card line with today's date and the source id.
 4. Compare with the old figure. A move over 10% goes to the Operations

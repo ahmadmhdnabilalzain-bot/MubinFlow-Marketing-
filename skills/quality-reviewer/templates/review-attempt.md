@@ -12,7 +12,8 @@ One review for each attempt of each asset of a signed
 - Attempt: 1 of <n> | 2 of <n>
 - Reviewed: the file or request id, date YYYY-MM-DD
 - Author: `quality-reviewer`
-- Verdict: accept | accept with range | refuse | hold
+- Verdict: accept | refuse | hold (a hold makes no judge call; the
+  host's `verdict` is `accept` or `refuse`; a range goes in `note`)
 
 ## Inputs used
 List each input with what it was: picture; sampled frames (which);
@@ -51,8 +52,9 @@ parts: row, where, seen, cause, one change; and what to keep; and
 what follows a failure of the next attempt (the fall-back by id).
 
 ## Count
-Attempt number; accepted at first attempt (yes or no); fault code
-for the share; money spent so far against the estimate, in AED.
+Attempt number (`attempt`); accepted at first attempt (yes or no);
+fault code for the share (`cause`); money spent so far against the
+estimate, in AED.
 
 ## Held items
 Each with the input missing, the owner and what it blocks.
