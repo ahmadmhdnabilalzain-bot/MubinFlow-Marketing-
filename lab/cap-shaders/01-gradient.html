@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>01 Gradient mesh hero</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="preload" as="image" href="/posters/01-desktop.jpg"
+  media="(min-width: 700px)">
+<link rel="preload" as="image" href="/posters/01-phone.jpg"
+  media="(max-width: 699px)">
+</head>
+<body>
+<picture class="poster">
+  <source media="(max-width: 699px)" srcset="/posters/01-phone.jpg">
+  <img src="/posters/01-desktop.jpg" alt="" width="1600" height="1000">
+</picture>
+<canvas class="stage" id="c"></canvas>
+<div class="copy">
+  <div class="tag">01 / gradient mesh</div>
+  <h1>Colour that moves like silk.</h1>
+  <p>Layered simplex noise, a two-pass domain warp, film grain and
+  dithering. One draw call, no assets.</p>
+  <a class="cta" href="#">Start a project</a>
+</div>
+<script>
+  if (location.search.includes('bare')) document.body.classList.add('bare');
+</script>
+<script type="module" src="/src/demos/01-gradient.js"></script>
+</body>
+</html>

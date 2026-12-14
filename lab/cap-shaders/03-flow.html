@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>03 Cursor fluid</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="preload" as="image" href="/posters/03-desktop.jpg"
+  media="(min-width: 700px)">
+<link rel="preload" as="image" href="/posters/03-phone.jpg"
+  media="(max-width: 699px)">
+</head>
+<body>
+<picture class="poster">
+  <source media="(max-width: 699px)" srcset="/posters/03-phone.jpg">
+  <img src="/posters/03-desktop.jpg" alt="" width="1600" height="1000">
+</picture>
+<canvas class="stage" id="c" aria-label="Fluid colour field"></canvas>
+<div class="copy">
+  <div class="tag">03 / cursor fluid</div>
+  <h1>Move through the colour.</h1>
+  <p>Stable fluids on half-float targets. Move the pointer, or let it
+  drift on its own.</p>
+</div>
+<script>
+  if (location.search.includes('bare')) document.body.classList.add('bare');
+</script>
+<script type="module" src="/src/demos/03-flow.js"></script>
+</body>
+</html>

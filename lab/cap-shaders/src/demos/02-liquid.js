@@ -1,0 +1,98 @@
+import * as THREE from 'three';
+import { createStage, loop, makeTriangle, usePoster, FULL_VERT }
+  from '../lib/stage.js';
+import { colour } from '../lib/palette.js';
+import noise from '../glsl/noise.glsl?raw';
+import finish from '../glsl/finish.glsl?raw';
+import frag from '../glsl/02-liquid.frag?raw';
+
+// Demo 2: hover lens + liquid transition between two real screens.
+const Q = new URLSearchParams(location.search);
+const stage = createStage(document.getElementById('c'));
+const phone = innerWidth < 700;
+const names = ['overview', 'planner'].map(
+  (n) => `/screens/${n}${phone ? '-phone' : ''}.jpg`);
+const btn = document.getElementById('swap');
+if (usePoster(stage)) posterSwap(); else start();
+
+function posterSwap() {
+  const img = document.querySelector('.poster img');
+  const sources = document.querySelectorAll('.poster source');
+  let i = 0;
+  btn.addEventListener('click', () => {
+    i ^= 1;
+    sources.forEach((s) => s.remove());
+    img.src = names[i];
+    btn.setAttribute('aria-pressed', String(i === 1));
+  });
+}
+
+function loadTex(url, aniso) {
+  return new THREE.TextureLoader().loadAsync(url).then((t) => {
+    t.anisotropy = aniso;
+    t.generateMipmaps = true;
+    t.minFilter = THREE.LinearMipmapLinearFilter;
+    return t;
+  });
+}
+
+function cardSize(w, h) {
+  const asp = phone ? 390 / 844 : 1280 / 800;
+  const maxW = w * (phone ? 0.9 : 0.62), maxH = h * (phone ? 0.62 : 0.56);
+  const cw = Math.min(maxW, maxH * asp);
+  return [cw, cw / asp];
+}
+
+async function start() {
+  const { renderer, camera, size, tier } = stage;
+  const aniso = renderer.capabilities.getMaxAnisotropy();
+  const [ta, tb] = await Promise.all(names.map((n) => loadTex(n, aniso)));
+  const u = {
+    uA: { value: ta }, uB: { value: tb }, uRes: { value: new THREE.Vector2() },
+    uCard: { value: new THREE.Vector2() }, uMouse: { value: new THREE.Vector2(.5, .5) },
+    uVel: { value: new THREE.Vector2() }, uTime: { value: 0 },
+    uP: { value: 0 }, uHover: { value: 0 }, uOct: { value: Math.min(tier.octaves, 3) },
+    uGrain: { value: 0.035 }, uShift: { value: phone ? 0.1 : 0.1 }, uInk: { value: colour('ink') },
+    uDeep: { value: colour('deep') },
+  };
+  const scene = new THREE.Scene();
+  const mesh = new THREE.Mesh(makeTriangle(), new THREE.ShaderMaterial({
+    uniforms: u, vertexShader: FULL_VERT, depthTest: false,
+    fragmentShader: noise + finish + frag }));
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+  wire(u, renderer, camera, scene, size);
+}
+
+function wire(u, renderer, camera, scene, size) {
+  const aim = new THREE.Vector2(.5, .5), prev = new THREE.Vector2(.5, .5);
+  let target = Q.has('p') ? parseFloat(Q.get('p')) : 0, hover = 0;
+  if (Q.has('mx')) { aim.set(+Q.get('mx'), +Q.get('my')); u.uMouse.value.copy(aim); }
+  addEventListener('pointermove', (e) => {
+    aim.set(e.clientX / innerWidth, 1 - e.clientY / innerHeight);
+    hover = 1;
+  });
+  document.addEventListener('pointerleave', () => { hover = 0; });
+  const flip = () => {
+    target = target > 0.5 ? 0 : 1;
+    btn.setAttribute('aria-pressed', String(target === 1));
+  };
+  btn.addEventListener('click', flip);
+  renderer.domElement.addEventListener('click', flip);
+  const forced = Q.has('hover');
+  if (stage.still) u.uP.value = target;
+  loop(stage, (t, dt) => {
+    u.uMouse.value.lerp(aim, 1 - Math.exp(-dt * 9));
+    const v = u.uMouse.value.clone().sub(prev).multiplyScalar(1 / Math.max(dt, 1e-3));
+    prev.copy(u.uMouse.value);
+    u.uVel.value.lerp(forced ? new THREE.Vector2(+Q.get('vx') || 0.12, +Q.get('vy') || 0)
+      : v.multiplyScalar(0.25), 1 - Math.exp(-dt * 10));
+    u.uHover.value += ((forced ? 1 : hover) - u.uHover.value) * (1 - Math.exp(-dt * 6));
+    if (!stage.still) u.uP.value += (target - u.uP.value) * (1 - Math.exp(-dt * 2.6));
+    u.uTime.value = t;
+    u.uRes.value.set(size.w, size.h);
+    const [cw, ch] = cardSize(size.css[0], size.css[1]);
+    u.uCard.value.set(cw * size.k, ch * size.k);
+    renderer.render(scene, camera);
+  }, 4);
+}

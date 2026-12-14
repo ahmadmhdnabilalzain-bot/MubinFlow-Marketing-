@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>02 Hover lens and liquid transition</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="preload" as="image" href="/posters/02-desktop.jpg"
+  media="(min-width: 700px)">
+<link rel="preload" as="image" href="/posters/02-phone.jpg"
+  media="(max-width: 699px)">
+</head>
+<body>
+<picture class="poster">
+  <source media="(max-width: 699px)" srcset="/posters/02-phone.jpg">
+  <img src="/posters/02-desktop.jpg" alt="Two product screens: a
+  campaign overview and a content planner" width="1600" height="1000">
+</picture>
+<canvas class="stage" id="c" aria-label="Product screens"></canvas>
+<div class="copy low">
+  <div class="tag">02 / hover lens, liquid transition</div>
+  <h1>One screen melts into the next.</h1>
+  <button class="cta" id="swap" aria-pressed="false">Switch screen</button>
+</div>
+<script>
+  if (location.search.includes('bare')) document.body.classList.add('bare');
+</script>
+<script type="module" src="/src/demos/02-liquid.js"></script>
+</body>
+</html>
