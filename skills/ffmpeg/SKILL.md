@@ -58,8 +58,9 @@ route ([motion-design](../motion-design/SKILL.md)); Blender finishing
 6. Measure loudness on the exported file with `loudnorm` two-pass and
    `ebur128`, and read the target from the sound designer's sheet
    (audio-loudness.md).
-7. Arabic goes through `subtitles` or `ass` and libass, never
-   `drawtext` (arabic-captions-libass.md).
+7. Arabic captions go through `subtitles` or `ass` and libass, not
+   `drawtext`, which needs a build with HarfBuzz and FriBidi to shape
+   Arabic at all (arabic-captions-libass.md).
 8. Count frames and seconds, not just durations: a cut that is "about
    right" fails sync three scenes later (timestamps-and-variable-
    frame-rate.md).
@@ -135,6 +136,8 @@ Encoding:
   WebM or AV1, or an alpha WebM is needed.
 - [ProRes and masters](encoding-prores-and-masters.md): read when
   making the master, an intermediate or an archive file.
+- [ProRes data rates](prores-data-rates.md): read when sizing a
+  ProRes master, budgeting disk or checking a file's bitrate.
 - [Rate control and GOP](rate-control-and-gop.md): read when choosing
   CRF, two-pass, capped CRF, keyframe spacing or B-frames.
 - [Pixel formats, profiles and faststart](pixel-formats-profiles-faststart.md):

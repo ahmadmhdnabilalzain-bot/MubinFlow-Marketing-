@@ -163,10 +163,18 @@ font is large (subtitles-soft-and-burned.md).
 ## Why not drawtext
 
 `drawtext` is a single-line label filter with options for position and
-font. In this build (FFmpeg 6.1) it has `text_shaping`, on by default
-when built with HarfBuzz [S2], and it joined the Arabic letters of a
-short test line correctly. It is still not used for Arabic captions
-because:
+font. It can shape Arabic when the build has the libraries: the
+filter itself needs libfreetype and libharfbuzz, the font-name option
+and default font fallback need libfontconfig, and the `text_shaping`
+option (default 1, on "if supported"; it joins Arabic letters and
+reverses right-to-left runs) needs libfribidi [S30402]. This bench
+build (FFmpeg 6.1.1) lists libfreetype, libharfbuzz, libfribidi and
+libfontconfig in `ffmpeg -buildconf`; the Arabic test line
+`مرحبا بكم` drew differently with `text_shaping=1` and `=0` (the
+two PNG files differed). Without libfribidi the option is absent and
+the text is drawn exactly as given: unjoined, left to right. Check
+the build with `ffmpeg -hide_banner -buildconf` before any use. It is
+still not used for Arabic captions because:
 1. It has no automatic line wrapping: a long line runs off the frame
    (tested).
 2. A mixed Arabic and English line had the same wrong base direction
@@ -181,7 +189,8 @@ because:
 
 Depart when: one short label (a price tag of three words) in a
 single known font and a known build, checked by a frame grab.
-Rule: otherwise a caption file and libass, always.
+Rule: otherwise a caption file and libass, always. Never set
+`text_shaping=0` for Arabic.
 
 ## Decision rules
 
@@ -204,7 +213,8 @@ FreeSerif only, so a job ships its own font folder [S13901].
 
 - Arabic or bilingual captions burned into a social file: ASS
   through the `subtitles` filter with a shipped `fontsdir`; not
-  `drawtext`, which does not shape or order Arabic.
+  `drawtext`, which shapes Arabic only on a build with HarfBuzz and
+  FriBidi, cannot wrap lines and has no styles.
 - Arabic only, simple lines, soft track for the web: SRT to
   `mov_text` in MP4 with `language=ara`; not ASS styling, which
   MP4 cannot carry.

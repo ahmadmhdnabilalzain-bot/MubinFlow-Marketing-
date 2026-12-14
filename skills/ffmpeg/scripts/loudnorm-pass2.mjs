@@ -32,11 +32,16 @@ export function buildPass2(measure, target, files) {
     warnings.push(`target LRA ${t.LRA} is below the source ${num('input_lra')}`
       + ': linear mode will revert to dynamic');
   }
+  if (num('input_lra') === 0) {
+    warnings.push('measured LRA is 0 (a steady tone): linear mode '
+      + 'will revert to dynamic');
+  }
   const gain = t.I - num('input_i');
   if (num('input_tp') + gain > t.TP) {
     warnings.push(`gain of ${gain.toFixed(1)} dB would put the peak at `
       + `${(num('input_tp') + gain).toFixed(1)} dBTP, above ${t.TP}: `
-      + 'linear mode will revert to dynamic');
+      + 'linear mode will revert to dynamic; the largest linear gain is '
+      + `${(t.TP - num('input_tp')).toFixed(1)} dB`);
   }
   const filter = `loudnorm=I=${t.I}:TP=${t.TP}:LRA=${t.LRA}`
     + `:measured_I=${measure.input_i}:measured_LRA=${measure.input_lra}`

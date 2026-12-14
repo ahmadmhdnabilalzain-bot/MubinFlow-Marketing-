@@ -17,6 +17,8 @@ This file is how to hit and prove a target with FFmpeg.
 When you need X, read from the line of Y:
 - What the numbers mean: "Four numbers".
 - Measuring a file: "Measure first".
+- Why a second pass fell back to dynamic, and the most gain it can
+  take: "When loudnorm falls back to dynamic".
 - Hitting a target: "Two-pass loudnorm".
 - A script that builds the command: "The helper".
 - Short-term and momentary readings: "ebur128 over time".
@@ -34,6 +36,33 @@ EBU R 128 sets -23.0 LUFS for programme loudness with a maximum true
 peak of -1 dBTP [S28]. The default targets of `loudnorm` are
 different: I = -24, LRA = 7, TP = -2 [S2]. Rule: always pass all
 three targets explicitly; never rely on the filter's defaults.
+
+## When loudnorm falls back to dynamic
+
+`linear=true` is a request, not a promise. The filter applies one gain
+(linear mode) only when all of these hold; otherwise it runs dynamic
+mode and says so on the `Normalization Type` line [S30402]:
+1. `measured_I`, `measured_LRA`, `measured_TP` and `measured_thresh`
+   are all given, and `measured_LRA` is not 0 (a pure tone measures 0
+   and always ran dynamic on the bench).
+2. The target LRA is not below the measured LRA.
+3. The gain `target I - measured_I` keeps the peak at or under the
+   target true peak: `measured_TP + gain <= TP`.
+
+The largest linear gain follows from rule 3: gain_max = target TP -
+measured TP (dB), so the quietest target it can reach is measured_I +
+gain_max. Bench, a slowly swelling 440 Hz tone, measured I -25.85
+LUFS, TP -20.00 dBTP, LRA 2.80, target TP -1: gain_max 19.0 dB, so
+the loudest linear target is -6.85 LUFS. Targets -14, -7.15 and -6.9
+ran `linear`; -6.8 and -6.55 ran `dynamic` and the output peak sat at
+-1.0. Targets of LRA 1 (below the source's 2.80) and a measured LRA
+of 0 both ran `dynamic`.
+
+Steps before pass two: gain = I target - measured I; if measured TP
++ gain is above the TP target, either accept dynamic mode, or lower
+the I target to measured I + (TP target - measured TP), or deliver at
+that lower loudness and say so. Dynamic mode upsamples to 192 kHz to
+find true peaks, so set `-ar` [S30402].
 
 ## Measure first
 
@@ -80,9 +109,10 @@ offset=$(jq -r .target_offset m.json):linear=true:print_format=summary" \
 without it.) `linear=true` is the default but reverts to dynamic when
 the target LRA is below the source LRA or when the gain would push
 the peak above the target; the summary line `Normalization Type:`
-says which happened [S2]. On the test tone the summary printed
-`Linear`; on a 20 s noise test whose loudness range (11.9 LU) was above
-the 11 LU target it printed `Dynamic`. Rule: check that line, and
+says which happened [S2]. On a 30 s swelling tone it printed `Linear`;
+on a 20 s noise test whose loudness range (11.9 LU) was above the
+11 LU target it printed `Dynamic`; a steady tone, with a measured LRA
+of 0, printed `Dynamic`. Rule: check that line, and
 the `Output Integrated` and `Target Offset` lines, on every job.
 
 Always set the output sample rate: the filter upsamples to 192 kHz
