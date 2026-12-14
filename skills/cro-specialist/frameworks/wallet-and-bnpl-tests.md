@@ -85,8 +85,7 @@ lose money.
 
 ## Provider references, read 2026-12-14
 
-- Tabby describes itself as a buy-now-pay-later provider in the UAE and
-  Saudi Arabia, with online, in-store and pay-next-month products
+- Tabby describes itself as a buy-now-pay-later provider operating in the UAE, with online, in-store and pay-next-month products
   [S15724]. Open its docs for the current widget and approval rules on the
   day of the test; none are claimed here.
 - Google Pay: use the official button, the exact name, show it as a

@@ -2377,7 +2377,7 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: BNPL in UAE and KSA; online, in-store, pay-next-month
+- supports: BNPL in the UAE; online, in-store, pay-next-month
 
 ## S15725
 - title: Error message

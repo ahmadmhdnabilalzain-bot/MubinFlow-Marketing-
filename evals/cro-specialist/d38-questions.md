@@ -250,8 +250,8 @@ File: `frameworks/calls-to-action.md`
 What is Baymard's average documented cart abandonment rate and what share was
 just browsing?
 
-Expected answer: 70.22 per cent over 50 studies; 42 per cent of US shoppers had
-abandoned for just browsing.
+Expected answer: 70.22 per cent over 50 studies; 42 per cent of surveyed
+shoppers had abandoned for just browsing.
 File: `frameworks/friction-and-anxiety.md`
 
 ### D38-Q35 (expert)

@@ -63,7 +63,7 @@ and are measured differently, so classify every finding.
   unweighted mean of 50 studies from 2006 to 2025, range 55 to 84 per cent
   [S15722]. Do not quote it as a UAE rate and do not benchmark a client
   against it: it counts browsers and gift shoppers.
-- 42 per cent of US shoppers had abandoned a cart because they were "just
+- 42 per cent of surveyed shoppers had abandoned a cart because they were "just
   browsing"; excluding them, the reasons were extra costs too high 40 per
   cent, delivery too slow 20, distrust of card details 19, forced account
   18, long or complicated checkout 17, errors or crashes 17, returns policy
@@ -92,7 +92,7 @@ and are measured differently, so classify every finding.
 - Treating "just browsing" exits as defects.
 - Cutting reassurance to shorten a page that was losing people for
   anxiety.
-- Applying US reason shares to a UAE shop: run the client's own exit
+- Applying the survey's reason shares to a UAE shop: run the client's own exit
   survey before ranking.
 
 ## Failure modes

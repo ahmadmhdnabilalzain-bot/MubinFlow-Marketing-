@@ -91,8 +91,8 @@ clutter and, if unverifiable, risk.
   lower for large known brands than for new or niche ones [S15708]. A
   small UAE shop is in the second group.
 - 19% of surveyed adults abandoned a checkout in three months for not
-  trusting the site with card details (1,026 respondents, US adults,
-  2025) [S15708]. A US figure: use as direction, not as a UAE rate.
+  trusting the site with card details (1,026 respondents, a non-UAE
+  adult sample, 2025) [S15708]. Not a UAE rate: use as direction only.
 - Layout bugs on the payment path made some users think the site was
   hacked and abandon, even on large brands [S15708]. Test the payment
   step on real devices after every code change.
