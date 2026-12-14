@@ -21,14 +21,27 @@
 }
 .fill { color: var(--tomato); }
 .line-only { color: transparent; -webkit-text-stroke: 2px var(--blue); }
-.track b { font-weight: 400; color: var(--ink); -webkit-text-stroke: 0; font-size: 0.6em; }
-.manifesto { background: var(--blue); color: var(--cream); padding: 16vh var(--gutter); }
+.track b {
+  font-weight: 400;
+  color: var(--ink);
+  -webkit-text-stroke: 0;
+  font-size: 0.6em;
+}
+.manifesto {
+  background: var(--blue);
+  color: var(--cream);
+  padding: 16vh var(--gutter);
+}
 .lead {
   font-weight: 300; font-size: min(5.4vw, 84px); line-height: 1.04;
   letter-spacing: -0.02em; max-width: 25ch; margin-top: 4vh;
   font-variation-settings: "opsz" 144, "SOFT" 100;
 }
-.rows { background: var(--ink); color: var(--cream); padding: 6vh var(--gutter) 14vh; }
+.rows {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 6vh var(--gutter) 14vh;
+}
 .rows ul { list-style: none; margin: 0; padding: 0; }
 .rows li {
   display: flex; align-items: baseline; gap: 4vw; padding: 3vh 0;

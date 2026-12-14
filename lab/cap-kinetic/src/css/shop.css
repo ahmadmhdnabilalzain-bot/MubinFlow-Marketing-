@@ -14,10 +14,19 @@
 }
 .price { font: 500 12px var(--mono); letter-spacing: 0.06em; }
 .card:hover .art { transform: scale(0.985); transition: transform 0.3s; }
-.detail { display: grid; grid-template-columns: 1.1fr 1fr; gap: 4vw; padding-top: 48px; }
+.detail {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4vw;
+  padding-top: 48px;
+}
 .detail .art { height: calc(100svh - 72px); position: sticky; top: 56px; }
 .detail .info { align-self: end; padding-bottom: 6vh; }
-.detail .name { font-size: min(8vw, 130px); letter-spacing: -0.03em; line-height: 0.92; }
+.detail .name {
+  font-size: min(8vw, 130px);
+  letter-spacing: -0.03em;
+  line-height: 0.92;
+}
 .detail .price { display: block; margin: 3vh 0; font-size: 16px; }
 .detail p { max-width: 40ch; font-size: 18px; line-height: 1.5; }
 .back { display: inline-block; margin-bottom: 4vh; }

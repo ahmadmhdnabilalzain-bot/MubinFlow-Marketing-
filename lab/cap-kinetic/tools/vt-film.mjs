@@ -23,7 +23,7 @@ const snap = (i) => page.screenshot({
 await snap(0);
 await page.click('.card[data-id="cup"]');
 for (let i = 1; i <= 3; i++) {
-  await page.waitForTimeout(450);
+  await page.waitForTimeout(+(process.env.STEP || 450));
   await snap(i);
 }
 await page.waitForTimeout(9000);

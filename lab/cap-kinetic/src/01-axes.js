@@ -20,7 +20,8 @@ function heroFrame(t) {
   const [w0, w1] = AXES.wght, [d0, d1] = AXES.wdth;
   const wght = reduced ? 800 : lerp(w0, w1, ease(clamp(p * 1.15)));
   // Touch has no hover: a slow sine plays the width axis instead.
-  const px = pointer.live && !coarse ? pointer.sx : 0.5 + 0.5 * Math.sin(t * 0.8);
+  const wave = 0.5 + 0.5 * Math.sin(t * 0.8);
+  const px = pointer.live && !coarse ? pointer.sx : wave;
   const wdth = reduced ? 100 : lerp(d0, d1, ease(px));
   setAxes(word, { wght: Math.round(wght), wdth: Math.round(wdth) });
   fitWidth(word, pin.querySelector('.kicker'));
@@ -56,6 +57,7 @@ ready(() => {
     if (pr.top < innerHeight && pr.bottom > 0)
       proximity(chars, Math.max(220, innerWidth * 0.2));
     const o = clamp(1 - pr.top / innerHeight);
-    setAxes($('opsz'), { wght: 380, wdth: 100, opsz: Math.round(lerp(8, 144, o)) });
+    const opsz = Math.round(lerp(8, 144, o));
+    setAxes($('opsz'), { wght: 380, wdth: 100, opsz });
   });
 });

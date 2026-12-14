@@ -35,7 +35,12 @@ a { color: inherit; }
   clip-path: inset(50%); white-space: nowrap;
 }
 /* Split text: a mask per line, the inner line slides up. */
-.line { display: block; overflow: clip; padding-block: 0.08em; margin-block: -0.08em; }
+.line {
+  display: block;
+  overflow: clip;
+  padding-block: 0.08em;
+  margin-block: -0.08em;
+}
 .line > .in { display: block; will-change: transform; }
 .word { display: inline-block; }
 @media (prefers-reduced-motion: reduce) {

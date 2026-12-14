@@ -26,7 +26,12 @@
   background: var(--ink); color: var(--cream);
   padding: 14vh var(--gutter) 12vh; min-height: 100svh;
 }
-.big { margin: 0; font-size: min(13vw, 210px); line-height: 0.95; white-space: nowrap; }
+.big {
+  margin: 0;
+  font-size: min(13vw, 210px);
+  line-height: 0.95;
+  white-space: nowrap;
+}
 .opsz { max-width: 38ch; margin: 8vh 0 0; font-size: 15px; line-height: 1.5; }
 @media (max-width: 600px) {
   .big { font-size: 13vw; }

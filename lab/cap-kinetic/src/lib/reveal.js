@@ -21,6 +21,9 @@ export function revealLines(lines, { delay = 0, axis = 'y', from = 110 } = {}) {
 export function revealOnView(node, lines, opts) {
   if (reduced || still) return;
   const prop = opts?.axis === 'x' ? 'translateX' : 'translateY';
-  lines.forEach((l) => { l.style.transform = `${prop}(${opts?.from ?? 110}%)`; });
+  const from = opts?.from ?? 110;
+  lines.forEach((l) => {
+    l.style.transform = `${prop}(${from}%)`;
+  });
   inView(node, () => { revealLines(lines, opts); }, { amount: 0.35 });
 }

@@ -1,7 +1,8 @@
 // Split text into words, then group words into visual lines. Each line
 // gets a mask (.line) and an inner block (.in) that animates. Works for
 // Latin and Arabic because the unit is the word, never the letter.
-const el = (tag, cls) => Object.assign(document.createElement(tag), { className: cls });
+const el = (tag, className) =>
+  Object.assign(document.createElement(tag), { className });
 
 export function splitWords(node, text) {
   node.textContent = '';
@@ -27,7 +28,8 @@ function groupByTop(words) {
 
 /** Returns the .in elements, one per line. Idempotent per call. */
 export function splitLines(node) {
-  const text = node.dataset.text ?? node.textContent.trim().replace(/\s+/g, ' ');
+  const text =
+    node.dataset.text ?? node.textContent.trim().replace(/\s+/g, ' ');
   node.dataset.text = text;
   node.setAttribute('aria-label', text);
   const rows = groupByTop(splitWords(node, text));
