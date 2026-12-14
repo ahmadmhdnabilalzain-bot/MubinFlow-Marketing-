@@ -180,3 +180,5 @@ compliance owner before any render is paid for.
 - [Vehicles and action](library/vehicles-action/index.md): read for cars,
   chases, destruction, fire, explosions, shooter looks.
 - [Characters](library/characters/index.md): read for rigs, mocap, lip sync.
+- [Cycles measured](cycles-settings-measured.md): read to pick settings.
+- [Light and lens choices](three-d-lighting-camera-choosing.md): read to pick.

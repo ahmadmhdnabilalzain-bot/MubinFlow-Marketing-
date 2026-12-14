@@ -176,3 +176,19 @@ no promise of a result time unless Khalid approves it.
 - A callback that nobody will remember: cut it.
 - Narration explaining what the picture shows: cut the line.
 - No change from first to last frame: it is an ad in a list; shorten it.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A 15 to 30 second ad: one tension, one transformation, a visible
+  proof; not a cast of characters.
+- A brand film of one to three minutes: set-up, stakes and a
+  pay-off with a callback; not a list of features.
+- A product with no human story: stakes as a small real cost (a
+  wasted cup, a missed hour) and the product as the change; not
+  invented drama.
+- A testimonial: the customer's own words and a before and after in
+  their terms; not a script put in their mouth.
+- Near alternative: a plain demonstration (software-demos.md) when the
+  viewer needs the how, not a story.

@@ -103,3 +103,36 @@ native encoder (audio-codecs-layouts-rates.md).
 - Depart when: a platform needs real-time encoding: hardware.
 - Trap: shipping or lending a GPL or non-free build as if it were
   free to redistribute.
+
+## Advanced: what this build shows (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`.
+
+- The build lists `h264_nvenc`, `hevc_nvenc`, `av1_nvenc`,
+  `h264_vaapi`, `h264_qsv` and others, yet no GPU or `/dev/dri`
+  exists here: `h264_nvenc` failed at run time with `Operation not
+  permitted` and wrote nothing. A name in `-encoders` proves only
+  that the code is compiled in.
+- Hardware encoders were not benchmarked: there is no GPU on this
+  machine. On the rented GPU, run the quality comparison of
+  analysis-quality-metrics.md (x264 `slow` against NVENC at the
+  same file size) before adopting one; vendors tune presets
+  between driver versions [S13902].
+- A job script checks the device before choosing the encoder: run
+  a one-second NVENC encode and read the exit code; on failure fall
+  back to `libx264`.
+
+Trap: using a hardware encoder for the delivery master because it
+is fast. At equal size it is usually behind x264 `slow` in
+quality; the speed gain matters for previews and bulk proofs.
+
+## Choosing
+
+- Proof and review copies on a GPU box: NVENC or VAAPI; not x264
+  `slow`, whose time buys nothing a reviewer sees.
+- The delivery master where quality at size counts: `libx264` or
+  `libx265` on CPU; not hardware, until measured.
+- No GPU (the default machine): `libx264`; not a hardware name that
+  fails at run time.
+- Licence: the GPL build ships freely inside the agency; do not
+  redistribute a binary built with non-free `libfdk_aac`.

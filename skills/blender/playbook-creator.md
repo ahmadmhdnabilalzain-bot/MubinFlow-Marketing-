@@ -78,3 +78,19 @@ A 9:16 master and platform exports, with the caption file.
 
 A 30-second piece: 2 to 4 hours of agent work and minutes of GPU.
 [judgment]
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A creator clip with a hook and B-roll at 4K: reframe and cut in
+  the Blender sequencer or FFmpeg; not a full 3D scene for a talking
+  head.
+- A punch-in beyond 110% on a 1080p vertical: shoot again at 4K;
+  not a bigger zoom, which softens.
+- A loop for replay: plan the end to match the first frame; not a
+  fade, which breaks the loop.
+- Trend sound: client's licence first (compliance); not a track
+  from a library the client has not cleared.
+- Near alternative: a template editor on the phone, when the job
+  is one clip and no finishing.

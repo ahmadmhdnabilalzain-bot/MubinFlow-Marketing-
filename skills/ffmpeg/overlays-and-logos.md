@@ -132,3 +132,22 @@ fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf" \
 - Trap: logo with a premultiplied or white-matted edge: a light halo
   around the logo on dark footage. Export the logo straight alpha and
   check the edge on a dark frame.
+
+## Choosing
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`: a timed logo
+(`scale=240:-1`, `overlay=W-w-60:60:enable='between(t,1,3)'`) ran and
+wrote a clean file [S13901].
+
+- A static brand logo for the whole film: PNG overlay with margins
+  from the safe area; not a burned-in logo in the master, which
+  cannot be removed for another platform.
+- A logo that animates in or out: a ProRes 4444 or WebM overlay
+  rendered in a design tool (alpha-and-sequences.md); not an
+  `overlay` with `fade` on a PNG, which is limited.
+- A watermark on a review copy: low-opacity, centred or diagonal,
+  burned; not the corner logo a client can crop.
+- Vector logo at final size: render it at that size; not scaled at
+  encode time from a small PNG.
+- Check the first and last frame where the logo appears; `enable`
+  times are in seconds of the input, not frames.

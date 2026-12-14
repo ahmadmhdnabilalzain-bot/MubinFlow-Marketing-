@@ -133,3 +133,39 @@ platform (overlays-and-logos.md).
 - Trap: a caption file with Windows-1256 or other legacy encoding:
   the filter prints garbage; convert to UTF-8 or pass `charenc`
   [S2].
+
+## Advanced: what the tests showed (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5` with libass; filter options per
+the filters manual [S13901].
+
+- Soft track in MP4: `-c:s mov_text -metadata:s:s:0 language=eng
+  -disposition:s:0 default` gave `mov_text,1,eng` (codec, default
+  flag, language). An SRT stream copied into MP4 with `-c:s srt`
+  was refused (`Invalid argument`): MP4 takes `mov_text`, MKV takes
+  `srt` or `ass`.
+- Size is relative to the script height, not the frame. With an SRT
+  (libass assumes a 288-line script), `Fontsize=24` on a 1920x1080
+  frame drew the word `HIGH` 188 px wide and 57 px high; 48 gave
+  376x114 and 96 gave 753x228: size scales linearly. Passing
+  `original_size=1920x1080` changed nothing (still 188x57). Set the
+  size by measuring one frame, then fix the number in the job file.
+- Burn only in the last step, on the final-size frame, so the type
+  is rendered once and never scaled.
+- Keep the caption file beside every burned file; a typo found
+  after publishing is a re-render.
+
+Trap: choosing `Fontsize` by looking at a small preview. Check the
+cap height on the real frame; phone captions are read at arm's
+length.
+
+## Choosing
+
+- Social and ads: burned, in the safe area, large; not a soft
+  track, which platforms ignore and muted viewers never see.
+- A web master: soft `mov_text` tracks (and the SRT file); not
+  burned only, which cannot be turned off or translated.
+- Arabic and Latin on the same file: ASS with libass
+  (arabic-captions-libass.md); not `drawtext`, which does not
+  shape Arabic.
+- A long-form file for an editor: a sidecar SRT; not either.

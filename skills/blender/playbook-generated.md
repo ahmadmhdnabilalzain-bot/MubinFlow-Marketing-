@@ -92,3 +92,18 @@ licence reference.
 
 A 15-second film: 3 to 5 hours of agent work after clips arrive.
 [judgment]
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- Approved generated clips to finish: grade, stabilise flicker,
+  assemble and add sound here and in FFmpeg; not regenerate to fix
+  a grade.
+- Flicker: a shorter shot, a dissolve over the worst frames, or
+  regenerate; not blur, which smears the picture.
+- A person's face or voice: consent and a record first; a generated
+  look-alike of a real person is refused.
+- Medical or before-and-after claims: not generated at all.
+- Near alternative: live footage, when the claim needs a real
+  product or a real person.

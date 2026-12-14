@@ -93,3 +93,38 @@ Whether it looks right is `viewer-or-check`.
 
 An export report names settings used and each check with its result;
 a failed check returns the file, never ships it.
+
+## Built-in encoder against an FFmpeg encode (measured 2026-12-14)
+
+Run on `bpy` 5.3.1 (Cycles, 16 samples, denoised, 480 x 270, 50
+frames, 25 fps; `media_type` set to VIDEO before FFMPEG) [S13921]. The
+same 50 PNG frames were also encoded by FFmpeg 6.1.1 at CRF 18,
+`slow`, tagged BT.709 limited range. SSIM is against the PNG frames:
+
+| File | Size | SSIM | GOP | Index at |
+|---|---|---|---|---|
+| Blender H.264, CRF medium, preset good | 43.8 KB | 0.9862 | 15 frames | end |
+| FFmpeg libx264 CRF 18, slow | 57.5 KB | 0.9887 | 50 (set) | front |
+
+- Blender's own MP4 came out tagged correctly: `High`, `yuv420p`,
+  BT.709 primaries, transfer and matrix, `tv` range. The earlier
+  worry that the built-in path loses colour tags did not hold on
+  this build.
+- Its `moov` box was after the media data (no faststart), so a
+  browser cannot start playing until the whole file is fetched; its
+  keyframes fell every 0.6 s, finer than a platform needs.
+- FFmpeg gave 0.0025 higher SSIM for 31% more bytes; the difference
+  is a setting choice more than an encoder gap. The reason to
+  encode in FFmpeg is control: faststart, a 2 s closed GOP, an
+  explicit CRF, loudness and a ladder of ratios from one master.
+
+## Choosing
+
+- A social or web file: frames from Blender, then encode, tag and
+  faststart in FFmpeg (the ffmpeg pack's platform-handoff.md); not
+  the built-in encoder, whose index sits at the end of the file.
+- A quick review file for the owner of the film: the built-in H.264
+  is acceptable, tagged correctly; not for upload.
+- A master: ProRes 422 HQ or an EXR sequence; not H.264.
+- A client who needs a DCP: a partner; Blender does not deliver one.
+- Alpha for editors: ProRes 4444 or PNG sequence; not WebM.

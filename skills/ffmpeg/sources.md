@@ -289,7 +289,7 @@ live documentation, so no publication date is shown (n.d.).
 ## S31
 - title: SVT-AV1 parameters
 - publisher: SVT-AV1 repository
-- url: https://gitlab.com/AOMediaCodec/SVT-AV1/-/raw/master/Docs/Parameters.md
+- url: https://gitlab.com/AOMediaCodec/SVT-AV1/-/tree/master/Docs
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
@@ -386,3 +386,76 @@ live documentation, so no publication date is shown (n.d.).
 - retrieved: 2026-12-13
 - tier: P
 - supports: shaping levels, ASS_Library, font provider, track API
+
+## S13900
+- title: FFmpeg command-line tool documentation (ffmpeg)
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: options, stream selection, filters, exit behaviour
+
+## S13901
+- title: FFmpeg Filters Documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: filter options: scdet, ssim, psnr, premultiply, loudnorm and others
+
+## S13902
+- title: FFmpeg Codecs Documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-codecs.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: encoder options: libx264, libx265, prores_ks, vp9,
+  libsvtav1, aac
+
+## S13903
+- title: FFmpeg Formats Documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-formats.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: muxer and demuxer options: mov, mp4, segment, concat, hls
+
+## S13904
+- title: ffprobe Documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffprobe.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ffprobe options, writers, read_intervals, show_entries
+
+## S13905
+- title: FFmpeg Wiki: Encode/H.264
+- publisher: FFmpeg Trac wiki
+- url: https://trac.ffmpeg.org/wiki/Encode/H.264
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CRF, presets, tunes, constrained encoding, maxrate and bufsize
+
+## S13906
+- title: SVT-AV1 Parameters
+- publisher: AOMedia SVT-AV1 project
+- url: https://gitlab.com/AOMediaCodec/SVT-AV1/-/tree/master/Docs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SVT-AV1 presets, CRF, parameter list and defaults
+
+## S13907
+- title: FFmpeg Scaler Documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-scaler.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: swscale flags, scaling algorithms, range and matrix options

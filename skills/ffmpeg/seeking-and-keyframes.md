@@ -103,3 +103,31 @@ second.
 - Trap: reading "accurate" as "exact to a copy": the accuracy rule is
   for re-encodes only. A client told "frame-accurate" must get a
   re-encode or a file cut on a keyframe.
+
+## Advanced: measured keyframe behaviour (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`.
+
+- On `in.mp4` (keyframes at 0, 2, 4 s) a probe for the frame after
+  3 s with `-read_intervals "3%+#1"` printed `2.000000,I`: the
+  nearest earlier keyframe, because the reader must start there.
+- A re-encode with `-ss 3` before `-i` made exactly 50 frames for
+  `-t 2`; the same with stream copy made 52, starting at the
+  previous keyframe (cutting-and-stream-copy.md).
+- Put keyframes where cuts will fall: encode review copies with a
+  keyframe every second (`-g 25` at 25 fps) so a later copy cut is
+  at worst 1 s early; the cost is 5 to 10% in size [judgment].
+- Add `-force_key_frames "expr:gte(t,n_forced*1)"` when the
+  frame rate varies and `-g` would not hold a time interval
+  [S13902].
+
+Trap: seeking with `-ss` after `-i` on a long file: FFmpeg decodes
+from the start to the point, so a 2 h file takes minutes.
+
+## Choosing
+
+- A thumbnail or a probe at a time: input `-ss`; not output `-ss`.
+- A frame-accurate re-encoded cut: input `-ss` plus re-encode, which
+  FFmpeg corrects to the frame; not a copy.
+- Cuts to be copied later: encode with a short keyframe interval;
+  not the default 250-frame GOP.

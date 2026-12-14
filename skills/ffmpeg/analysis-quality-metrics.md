@@ -107,3 +107,34 @@ higher cap [judgment].
 - Depart when: the question is look, not loss (grade, colour,
   captions): a viewer decides.
 - Trap: trusting the mean.
+
+## Advanced: find the worst frame, not the mean (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`. `ssim=stats_file=ss.txt` writes
+one line per frame (`n:1 Y:0.9958 U:0.9954 V:0.9955 All:0.9957`);
+sorting the file found the worst frames of a medium-preset CRF 23
+encode of the `mandelbrot` source at `All:0.9859` (frames 149 and
+150) against a mean of about 0.9906 [S13901]. The mean hid a 0.005
+dip at a scene's end.
+
+- Per-plane figures show where loss sits: a low `U` or `V` with a
+  good `Y` means chroma loss (pixel-formats-profiles-faststart.md).
+- This build has `psnr`, `ssim` and `msad` but not `libvmaf`
+  (`vmafmotion` is only a motion score); VMAF needs a build with
+  libvmaf [S13901].
+- Compare like with like: same size, same frame count and rate, and
+  the reference second (`-i encoded -i source`).
+- Rules of thumb for SSIM and PSNR are for one codec and one kind
+  of footage; do not compare a number from x264 with one from AV1.
+
+Trap: using a 0.99 SSIM as a pass mark. Pick a pass mark per kind
+of footage from three real clips, then keep it.
+
+## Choosing
+
+- A CRF choice for a new house look: encode three real clips at
+  three CRFs; compare worst-frame SSIM and look; not one number.
+- Is a conversion lossless: `psnr` equal to `inf` or `framemd5`;
+  not SSIM.
+- Perceptual quality for a codec comparison: VMAF where the build
+  has it; not PSNR, which tracks it poorly.

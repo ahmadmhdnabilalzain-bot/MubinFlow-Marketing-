@@ -102,3 +102,28 @@ The audio file with metadata; one `video-deliverable` per clip.
 ## Effort
 
 Short; the transcript timing is the longest step.
+
+## Advanced: checks added (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`. The audiogram command above
+ran: `h264,1080,1080` and `aac`, with the waveform drawn from the
+clip audio [S13901].
+
+- A quiet voice makes a tiny waveform: on a sine at -30 dB the
+  linear waveform's drawn height was 6 px in a 100 px box. Add gain
+  to the waveform branch only (a `volume` filter on a copy of the
+  audio made with `asplit`), never the audio you deliver.
+- Cut at a breath or a pause: find silences with
+  `silencedetect=n=-40dB:d=0.3` and cut inside one.
+- Mono speech at 96 kbps AAC measured as expected; keep the
+  show's loudness target from the sound designer's sheet.
+- A caption file for every clip; a muted viewer has only the text.
+
+## Choosing
+
+- A short clip for social: audiogram with burned captions; not a
+  static image with audio [judgment].
+- A full episode for a host: the audio file only, with metadata and
+  chapters; not a video render.
+- A clip with a real recording of the guests: use the video; not an
+  audiogram, which is for audio-only sources.

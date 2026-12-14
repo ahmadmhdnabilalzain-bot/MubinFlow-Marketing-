@@ -131,3 +131,39 @@ The last two lines are `progress=continue` and `progress=end`.
 - Trap: `-y` on a path that is also an input. FFmpeg opens the output
   for writing while reading it and the source is destroyed. Write to
   a new name, then move.
+
+## Advanced: exit codes, progress and unattended runs
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`; options per the
+ffmpeg manual [S13900].
+
+All of these ran:
+
+- A bad `-map` (stream not present) returned 234; an unknown filter
+  returned 8; a missing input returned 183. A job script reads the
+  code; the text of the error changes between builds.
+- `-n` (never overwrite) printed `already exists. Exiting.` and
+  returned 0: a script that tests only the code believes the file
+  was written. Test that the output exists and probes clean.
+- `-progress p.txt` writes `key=value` blocks ending `progress=end`
+  (here `speed=15.2x`): a job runner reads these, not the console.
+- `-nostdin` stops FFmpeg reading the terminal; always set it in
+  scripts and loops, or it eats the loop's input.
+- `-benchmark` prints `utime`, `rtime` and `maxrss` at the end
+  (`maxrss=111540kB` here): use it to size the rented machine.
+- A trailing `?` on a map (`-map 0:a:0?`) skips a stream that may
+  not exist instead of failing.
+
+Trap: `-xerror` returned 0 on a clean run; it exists to stop at the
+first error, not to report one. Pair it with the exit code.
+
+## Choosing
+
+- One-off by hand: the skeleton above; not a wrapper script.
+- A batch of many files: `-nostdin -y -progress` plus a check of
+  the output with `ffprobe`; not the exit code alone.
+- A file that may lack an audio track: `-map 0:a:0?`; not an
+  `-an` fork in the script.
+- Near alternative: a Node or Python wrapper that builds the
+  argument array (no shell quoting); right once a command grows
+  past one screen.

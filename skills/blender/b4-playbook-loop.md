@@ -70,3 +70,17 @@ timed to a 120 BPM bed, 1080 x 1920.
 - Drift: a noise offset that never returns; use the circle.
 - Memory blow-up: realised instances; keep instances.
 - Beat misaligned: wrong BPM or fps; recompute frames per beat.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A loop for replay or a screen wall: periodic motion, every
+  property a function of frame with integer cycles; not keyframes
+  with Bezier ease, which hitch at the seam.
+- A beat-locked loop: N frames per whole bars at the track's BPM;
+  not a loop length chosen first.
+- Many loops a week: the daily line (b4-daily-production-line.md)
+  with a fixed palette; not a new build each time.
+- Near alternative: a shader-only loop in a game engine or web 3D,
+  when the client wants it to run live on their site.

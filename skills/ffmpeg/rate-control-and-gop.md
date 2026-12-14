@@ -118,3 +118,33 @@ platform that asks for 2 s [S10].
   together make a capped CRF only when `-maxrate` is also given; in
   libx264, `-b:v` with `-crf` ignores the bit rate in a CRF encode
   [S12][judgment].
+
+## Advanced: what a cap costs (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5` (libx264). Source: 6 s of
+`mandelbrot`, 1280x720. Uncapped CRF 23 made 3.17 MB at SSIM
+0.9906. Adding `-maxrate 1500k -bufsize 3000k` made 1.26 MB at SSIM
+0.9796 [S13905]. The cap saved 60% of the bytes and lost 0.011
+SSIM: on busy footage it is visible; on a talking head it is not.
+
+- Set `-bufsize` to 2 times `-maxrate` as a start; the FFmpeg
+  H.264 guide pairs `-maxrate 1M` with `-bufsize 2M` and calls
+  the buffer what the player is assumed to hold [S13905].
+- The cap acts on the busiest scenes only: a calm scene stays
+  where CRF puts it.
+- Two-pass is for a size or an average rate to the byte; for
+  quality at the lowest size on a free-form file CRF is better.
+
+Trap: a platform's stated "bit rate" is usually an average for
+their ladder; setting your file's cap to it and then seeing the
+platform re-encode wastes quality. Read their spec for max and
+for GOP, and cap only to the stated maximum.
+
+## Choosing
+
+- Free-form delivery: CRF; not two-pass, which wastes time.
+- A platform with a stated maximum: CRF with `-maxrate` and
+  `-bufsize`; not a bare `-b:v`, which starves busy scenes.
+- A file that must be an exact size: two-pass `-b:v`; not CRF,
+  whose size you cannot predict.
+- Live or low-latency: a short GOP, no lookahead; not slow presets.

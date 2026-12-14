@@ -124,3 +124,36 @@ loses half its vertical detail [S25][judgment]. Probe `field_order`;
   one rate for the job and convert once (frame-rate-conversion.md).
 - Trap: trusting the container duration. Count frames
   (`-count_frames`) and compare with duration times rate.
+
+## Advanced: a measured VFR file (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`. A true variable-rate file was
+made from the bench source by keeping frames 0 to 99 and every
+fifth frame after, with their original timestamps. Probe and
+conversions [S13900]:
+
+- The probe reported `r_frame_rate=25/1` and `avg_frame_rate=
+  1625/119` (13.66): when the two differ, the file is VFR.
+- `vfrdet` printed `VFR:0.007752 (1/128) min: 512 max: 2560`.
+- `-fps_mode cfr` gave 249 frames (duplicates), 9.96 s;
+  `vfr` and `passthrough` kept 130 frames, 9.52 s; `-r 25` gave 249.
+- So a CFR conversion adds frames and keeps the real timeline;
+  passthrough keeps the file's own timestamps.
+
+Rule: convert a screen recording or phone clip to CFR at the start
+of the pipeline, once, at the project rate (frame-rate-
+conversion.md). Never mix VFR sources in a `concat`.
+
+Trap: counting frames to check duration on a VFR file; count the
+duration from `format=duration`, and the rate from the timestamps.
+
+## Choosing
+
+- Screen recordings and phone clips going into an edit: `-fps_mode
+  cfr` at the project rate; not passthrough, which gives editors
+  uneven timing and audio drift.
+- A file to be archived exactly as shot: passthrough or copy; not
+  a conversion.
+- Detecting the problem across a folder: `vfrdet` or the
+  `avg_frame_rate` against `r_frame_rate` comparison; not file
+  names.

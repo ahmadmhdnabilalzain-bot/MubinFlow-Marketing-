@@ -146,3 +146,22 @@ before acting.
 
 The Blender demo files page (blender.org) returned a script check and
 could not be read, so no demo scene is listed here. Re-check it by hand.
+
+## Re-read and Choosing (2026-12-14)
+
+Licence field and last push of the repositories named here were read
+again today through the GitHub search API [S13922]; none differed
+from the verdicts above (rigacar GPL-3.0, FLIP Fluids GPL-3.0,
+blender-cars MIT, blastfx GPL-3.0, jet-fluids BSD-2-Clause).
+
+- A car rig for a hero shot: Rigacar (GPL, used as a tool) or the
+  agency's own wheel and path rig (vehicle-motion-paths.md); not an
+  unlicensed rig.
+- Destruction: geometry-nodes fracture and the built-in rigid body
+  (destruction.md); not an unlicensed script.
+- Fluid bursts for action: FLIP Fluids or Mantaflow; not smoke
+  cards for a close shot.
+- Camera shake: camera_shakify, whose data is CC0 and code GPL;
+  not hand-keyed noise for every shot.
+- Near alternative: a game engine for a real-time vehicle, when the
+  client wants it to play live (the web-developer pack).

@@ -269,3 +269,17 @@ bar, then Blender's own description. Defaults are those of a fresh scene in bpy
 - `linear_colorspace_settings` (pointer): Output color space settings
 - `has_linear_colorspace` (boolean; default off): File format expects linear
   color space
+
+## Choosing
+
+Re-read 2026-12-14: 0 unknown of 124 names against `bpy` 5.3.1
+[S13921].
+
+- A frame sequence for FFmpeg to encode: PNG 16-bit or EXR; not an
+  8-bit JPEG.
+- A direct file: set `media_type` to VIDEO first, then FFMPEG
+  (the notes above); not FFMPEG on an image media type.
+- A machine with no GPU context: `compositor_device = 'CPU'`; not
+  the default GPU, which aborted here with exit 134.
+- Resolution: the destination's size; 4K only when asked in
+  writing.

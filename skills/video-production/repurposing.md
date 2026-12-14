@@ -60,3 +60,18 @@ and claims.
 - A clip remade or re-angled per platform: make it once and fit each
   size (ledger 4df). Only the cover frame, the tags and where the link
   goes change; the message and the first line stay the same.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A 30 to 60 minute talk: three to eight clips of 20 to 45 seconds,
+  each a complete idea; not one clip per minute.
+- A clip that starts mid-thought: write a text hook and move the in
+  point; not a cold start.
+- A speaker who may be misquoted: the client approves the cuts;
+  not an auto clip-finder's loud moments.
+- A blog post: a script with one point per beat; not a read-aloud of
+  the page.
+- Near alternative: a full-length chaptered cut on YouTube, when the
+  audience wants the whole talk.

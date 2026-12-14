@@ -241,3 +241,17 @@ print('shape keys:', [k.name for k in me.shape_keys.key_blocks])
 - Loop: the frame after the last must equal the first within 1e-4.
 - Smoothness of a move is `viewer-or-check`; the agent reports the
   numbers, not a feeling.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A turn, a move or a reveal on a prop: keyframes with the layered
+  actions of 5.x; not a rig.
+- A camera path: a curve with a Follow Path constraint and a
+  tracked target; not hand-keyed position (city-flythrough-
+  camera.md).
+- A character: Rigify or a supplied rig (library/characters);
+  not bones built by hand for one shot.
+- Many objects with the same motion: drivers or geometry nodes;
+  not copied keyframes.

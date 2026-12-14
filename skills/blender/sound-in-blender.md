@@ -83,3 +83,17 @@ speech; less for a music-led film. [judgment] The engine takes
 - Out of sync after a speed ramp: sound not retimed.
 - Muffled dialogue after a duck: the duck too deep or too long.
 - Tinny file: a mono source placed as stereo with phase issues.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A film with music and a voice: lay strips, key the gain, duck
+  and write stems; the final mix and loudness happen outside
+  (the split above).
+- A sound-only note after the picture is final: swap the audio
+  into the file; never re-render the picture.
+- Loudness proof: measure the delivered file with FFmpeg
+  (audio-loudness.md in the ffmpeg pack); not Blender's meters.
+- Near alternative: a DAW for dialogue-heavy work; Blender is not
+  a mixing console.

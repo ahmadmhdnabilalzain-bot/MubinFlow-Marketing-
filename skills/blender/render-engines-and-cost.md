@@ -105,3 +105,29 @@ Procedure:
 The job note holds: engine and why, samples and threshold, denoiser,
 device used, three test timings, estimate, approved budget, actual
 cost, machine stopped.
+
+## Prices re-read 2026-12-14, and measured settings
+
+The pricing page of the rented-GPU provider was read again today
+[S13926]: RTX 4090 24 GB USD 0.89 an hour, L40S 48 GB USD 1.09,
+A100 PCIe 80 GB USD 2.09, all unchanged from the figures above; the
+page also lists an RTX 5090 with 32 GB at USD 1.39 an hour. The
+worked costs above therefore stand. Measured Cycles trade-offs on
+CPU (samples, threshold, denoiser, light tree, clamp) are in
+cycles-settings.md: denoised low samples beat high samples
+undenoised, and the adaptive threshold's cost climbs steeply below
+0.03. No GPU was rented in this unit, so the seconds-per-frame
+figures remain examples to be timed on the card chosen.
+
+## Choosing
+
+- Glass, gloss, a city or a skyline: Cycles on a 48 GB card; not
+  EEVEE, whose screen-space effects miss what is off screen.
+- A light scene that fits 24 GB: the 4090; a scene that does not fit
+  48 GB: the A100; not a bigger card chosen by price alone.
+- A film of many frames: denoised, threshold 0.02 to 0.03; not hero
+  settings on every frame.
+- More than one machine: Flamenco (repos-and-add-ons.md); not
+  hand-split ranges.
+- A budget that cannot take Cycles: EEVEE for far layers and
+  blocking; not a lower resolution than the destination.

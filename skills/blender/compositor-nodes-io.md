@@ -128,3 +128,18 @@ Outputs: Value, Color
 
 Inputs: Temperature 6500
 Outputs: Color
+
+## Choosing
+
+Re-read 2026-12-14: node names checked against `bpy` 5.3.1 (0
+unknown of 18 listed) [S13921]. A 5.3 trap: the default tree has no
+Render Layers node (python-headless.md).
+
+- Rendered passes into a grade: Render Layers in an old file, or a
+  group input in 5.3; not an assumption that either exists.
+- Several outputs from one pass set: File Output with named slots;
+  not one render per output.
+- Frames from a plate: Image or Movie Clip input; not a Render
+  Layers node.
+- Near alternative: FFmpeg filters for a plain frame-by-frame
+  operation (the ffmpeg pack); cheaper than starting Blender.

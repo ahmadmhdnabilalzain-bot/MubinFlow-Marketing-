@@ -170,3 +170,21 @@ bar, then Blender's own description. Defaults are those of a fresh scene in bpy
   for the denoising feature passes
 - `denoising_pass_use_albedo_roughness_weighting` (boolean; default on): Use
   roughness-based weighting of the albedo for the denoising feature passes
+
+## Choosing
+
+Re-read 2026-12-14: 57 of 67 names matched the `bpy.types`
+identifiers of 5.3.1; the 10 not found (`use_pass_volume_*`,
+`pass_debug_sample_count`, `denoising_store_motion_passes` and
+others) are the Cycles view-layer settings that exist under the
+Cycles add-on and appear only when it is enabled [S13921].
+
+- A hero frame with glass, caustics or reflections of what is off
+  screen: Cycles; not EEVEE.
+- Layout, blocking and a far layer: EEVEE on a machine with a GPU
+  context; not on a container without one, which aborted with exit
+  134 (the notes above).
+- A pass you may need later (shadow catcher, volume direct,
+  cryptomatte): turn it on at the first render; not a re-render.
+- Near alternative: the Workbench engine for a layout preview with
+  no light, on any machine.

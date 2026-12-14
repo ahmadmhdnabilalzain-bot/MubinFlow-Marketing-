@@ -116,3 +116,15 @@ alone.
 
 No pass without a viewer's or person's answers to the five
 questions; every area has evidence or `not checked: <input>`.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- Before a long or paid render: the free checks (one frame, three
+  test frames, a draft); not the full render to find a wrong
+  setting.
+- The agent's own judgment of taste: limited to the cheap tells and
+  the area table; a person decides the look.
+- Near alternative: a metric pass (the ffmpeg pack's quality
+  metrics) for a rendering regression; not for a creative choice.

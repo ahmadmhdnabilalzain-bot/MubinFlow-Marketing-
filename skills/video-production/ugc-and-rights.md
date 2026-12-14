@@ -92,3 +92,18 @@ date read before acting.
 - Reposting a customer's clip with trending music: the clip is muted
   or removed.
 - No usage terms: the brand cannot boost the video.
+
+## Choosing
+
+Deepened 2026-12-14. Guidance for marketers, not legal advice.
+
+- A creator brief: a written scope, a rights term and the permit and
+  label duties; not a verbal agreement.
+- Paid use of a creator's post: a rights fee that covers paid ads
+  (performance-rights-and-screens.md); not an organic fee.
+- A customer's video or photo: written permission and credit; not
+  reposting from a comment.
+- A testimonial: only what the creator experienced; not scripted
+  claims.
+- Near alternative: a staged, paid shoot with actors, when
+  the client needs control over every line.

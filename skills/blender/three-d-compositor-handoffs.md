@@ -245,3 +245,17 @@ How it works [S52][S40]:
   [judgment].
 - Projection error of a known point at most 2 pixels.
 - Whether the product belongs in the scene is `viewer-or-check`.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A product into a live plate: render with a shadow catcher and
+  passes, match the camera, composite (the procedure above); not a
+  flat product layer.
+- Passes you may want to adjust: a multi-layer EXR with every
+  pass; not a baked beauty only.
+- A grade of the whole result: after the composite, once; not on
+  each layer, which doubles it.
+- Near alternative: FFmpeg `overlay` for a flat logo or bug
+  (the ffmpeg pack), when no 3D integration is needed.

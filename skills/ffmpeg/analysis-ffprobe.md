@@ -123,3 +123,44 @@ recording [S3]. Defaults are fine for MP4 and MOV.
 - Depart when: a huge file: `-read_intervals`, `-select_streams`.
 - Trap: believing the probe of the wrong stream: always select the
   stream type you mean.
+
+## Advanced: ffprobe as a gate and a clock
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`; fields checked
+against the ffprobe manual [S13904].
+
+- Exit codes: `ffprobe` returns 1 on a missing or unreadable file;
+  `ffmpeg` on the same input returns 183 (both ran). A job script
+  tests the code, not the printed text.
+- A file cut short before its `moov` box fails with `moov atom not
+  found` (the test `in.mp4` has no `+faststart`, so its index is
+  at the end; `head -c 100000 in.mp4` reproduced it). A download
+  that stopped early shows this; re-fetch, do not repair.
+- Keyframes as data: `-show_entries packet=pts_time,flags` prints
+  `K__` on keyframes. `-read_intervals "3%+#1"` printed
+  `2.000000,I`: the read starts at the keyframe before 3 s.
+- Human units: `-pretty` printed `6.22 Mibyte` and `5.22 Mbit/s`;
+  `-sexagesimal` printed `0:00:10.000000`. Use them for reports,
+  never for parsing.
+- `-of json=c=1` gives compact JSON for logs; `-show_chapters`
+  lists chapters (none in the bench file).
+- `format_tags` shows the encoder string (`Lavf60.16.100` here),
+  which tells you which tool made a file.
+
+Trap: parsing the human text of ffprobe. Always ask for `-of json`
+or `csv=p=0` with named `-show_entries` fields.
+
+## Choosing
+
+- Spec gate on a delivery: JSON plus the spec checker; not a
+  player's info box, which hides tags and levels.
+- Is a clip really constant rate: `-count_frames` against duration
+  times rate; not `nb_frames`, which is header data.
+- Where are the keyframes: packet `pts_time,flags`; not
+  `-show_frames` on a whole file, which is huge.
+- A 3 h recording, one question: `-read_intervals` with
+  `-select_streams`; not a full probe.
+- A phone clip's displayed size: rotation plus width and height;
+  not width and height alone.
+- Near alternative: `ffmpeg -i` prints the same facts to the log
+  but cannot give JSON and exits with an error without an output.

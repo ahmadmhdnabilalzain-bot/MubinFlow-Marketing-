@@ -114,3 +114,37 @@ ffmpeg -loglevel info -i in.mp4 -vn -af astats=metadata=1:reset=0 \
   file (mono 96 kbps AAC or Opus is fine for speech) [judgment].
 - Trap: lossy-to-lossy chains and 44.1 kHz audio inside a 48 kHz
   video pipeline.
+
+## Advanced: codec choice by measurement (2026-12-14)
+
+Deepened on `ffmpeg 6.1.1-3ubuntu5`: the native `aac` encoder and
+`libopus`, read with `ebur128` on the same 10 s of pink noise
+(audio-loudness.md has the table). AAC at 96k and 128k pushed the
+true peak 0.2 to 0.3 dB above the PCM file's -1.1 dBTP; Opus at 96k
+stayed under it. Parameters from the codecs manual [S13902].
+
+- Encoders are not interchangeable at a bit rate: judge by ear and
+  by the peak after the encode; a speech file at 96k AAC is
+  acceptable, a music file is not.
+- Opus runs at 48 kHz inside whatever the input; the probe line
+  (`opus,48000,2`) is not evidence of a 48 kHz source.
+- AAC delay: the first 1024-sample frame (21.3 ms at 48 kHz) is
+  priming; an edit list hides it, and a stream copy into MPEG-TS
+  can show it as a gap.
+- Never apply `-ac 2` to a 5.1 film mix and ship it; the default
+  downmix lowers the centre channel where the dialogue sits.
+
+Trap: a bit-rate argument. Use `-b:a 192k` for stereo music and
+`-b:a 96k` mono for speech only after listening to the file on
+earbuds and a phone speaker.
+
+## Choosing
+
+- Social and web video: AAC-LC 192k stereo 48 kHz; not Opus in MP4,
+  which some players cannot play.
+- A podcast for the web: mono AAC 96k or Opus 64k [judgment]; not stereo at
+  192k, which doubles the file for no gain on speech.
+- A master or archive: PCM 24-bit; not AAC, which adds a generation.
+- A WebM web overlay: Opus; not AAC, which the WebM format does not carry.
+- Near alternative: FLAC for lossless audio-only masters that need
+  smaller files than PCM.

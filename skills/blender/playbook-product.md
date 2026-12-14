@@ -94,3 +94,18 @@ Master and ratio exports; the job note with route per shot.
 A 20-second film: 3D build 1 to 2 days of agent time for a new pack;
 render under an hour of rented GPU on EEVEE, more on Cycles.
 [judgment]
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- Glass or gloss: Cycles hero frames; EEVEE for matte products and
+  previews.
+- Film colour against the packshot: grade the film to the packshot;
+  not the reverse.
+- A real product with a flaw that changes what the buyer gets: do
+  not hide it; a retouched surface is acceptable, a changed product
+  is not.
+- On-screen claims: only with proof (compliance).
+- Near alternative: photographed packshots, when the product exists
+  and a turntable adds nothing.

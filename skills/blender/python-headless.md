@@ -115,3 +115,42 @@ Useful flags [S2]:
 The run log names version, devices, scene rendered, frame range and
 exit code; a failed script returns non-zero; no secret or client
 path leaks into the log.
+
+## Two builds compared (re-read 2026-12-14)
+
+Run on both builds available here: `bpy` 5.3.1 (pip, Python 3.13)
+and the distribution's Blender 4.0.2 (`blender -b --python`). Same
+probe script, differences measured [S13920]:
+
+- `scene.sequence_editor.sequences_all`: 4.0.2 yes, 5.3.1 `no
+  attribute`; `strips_all`: the reverse.
+- `scene.node_tree`: 4.0.2 yes (after `use_nodes = True`); 5.3.1
+  `no attribute`. `scene.compositing_node_group`: the reverse.
+- `scene.use_nodes` read `False` on a new 4.0.2 scene and `True` on
+  5.3.1, where it no longer means what it did.
+- `cycles.denoiser` read `OPENIMAGEDENOISE` on 5.3.1 and an empty
+  string on 4.0.2 in a factory scene: do not trust a read-back
+  of a setting you did not set.
+- FFmpeg output codec lists differ (5.3.1 lists AV1 and H265; the
+  first six of 4.0.2 were NONE, DNXHD, DV, FFV1, FLASH, H264):
+  read the enum on the installed build before writing a codec.
+- Rule: a job's first line prints `bpy.app.version_string` into the
+  log, and the script branches on it or refuses to run.
+
+Trap: an agent that tests a script on the distribution's older
+Blender and ships it to a render machine with 5.x: it fails on
+the first sequencer or compositor line, after boot time is paid.
+Test on the version the job will run.
+
+## Choosing
+
+- Scripted renders on the rented machine: the official Blender
+  tarball or `bpy` pinned to the job's version; not the distro
+  package, which here was 4.0.2, two majors behind.
+- A quick check of a setting's name: `bpy` in Python 3.13 (this
+  machine) against the manual; not memory.
+- A job that needs an add-on UI or a viewport: a machine with a
+  screen; not headless (the section above).
+- Near alternative: `blender -b file.blend -a` for a prepared file;
+  right when no script logic is needed, wrong when settings differ
+  per frame.

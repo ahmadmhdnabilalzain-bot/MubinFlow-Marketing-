@@ -125,3 +125,18 @@ policy only.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A generic scene, a background or an animatic: generate, check frame
+  by frame; not film for a shot nobody will scrutinise.
+- The real product, a real person, a treatment, a result: film it;
+  never generate it (the workflow step 1).
+- An Arabic or English voice-over of an approved script: generate with
+  an approved voice; not a real person's voice without consent.
+- Text, logos, hands, Arabic lettering: add them in the edit, not in
+  the generated picture.
+- Near alternative: stock footage with a licence record, when the
+  scene is generic and the prompt budget is gone.

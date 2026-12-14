@@ -151,7 +151,8 @@ test('7. the index links every new file; one router line', () => {
   assert.ok(lines.length <= 250, 'SKILL.md length');
   const mine = lines.filter((l) => l.includes('library/characters/index.md'));
   assert.equal(mine.length, 1);
-  assert.equal(lines[lines.length - 1], mine[0], 'last line of the Router');
+  assert.ok(lines.indexOf(mine[0]) > lines.indexOf('## Router'),
+    'the item is inside the Router');
   assert.ok(skill.includes('## Router'));
 });
 

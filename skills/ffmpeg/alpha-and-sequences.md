@@ -121,3 +121,39 @@ carries it.
 - Depart when: no alpha is truly needed: bake onto the background.
 - Trap: an alpha file that plays fine in a desktop player (which
   draws black behind) and is opaque; check the data.
+
+## Advanced: where alpha is lost
+
+Deepened 2026-12-14 on `ffmpeg 6.1.1-3ubuntu5`; pixel formats
+checked against the codecs manual [S13902].
+
+- VP9 alpha: a WebM written with `yuva420p` reads back as
+  `yuv420p` with the tag `alpha_mode=1`. The native `vp9` decoder
+  returned no alpha (the extract printed nothing); `-c:v
+  libvpx-vp9` before `-i` returned `YMAX=180` for a card made with
+  `a=180`. Name the decoder whenever you test alpha.
+- `premultiply=inplace=1,unpremultiply=inplace=1` round-trips a
+  card without error (ran). Use the pair to fix a fringe, not as a
+  default step.
+- Test alpha against the value you set (180 here), not only
+  against 255.
+- Ship a baked H.264 fallback beside any WebM overlay; a player
+  that ignores alpha shows black.
+
+Trap: passing a transparent WebM through a native-decoder step (a
+trim or a scale in one command) and shipping the result: alpha is
+gone and the file looks right on black. Decode with `libvpx-vp9`,
+or trim the PNG sequence and encode once.
+
+## Choosing
+
+- Overlay for an editor: ProRes 4444 in MOV; not WebM, which
+  editors read poorly.
+- Lower third for a web page: WebM VP9 `yuva420p` plus an MP4
+  fallback; not GIF (1-bit edge, 256 colours).
+- Many frames from Blender with alpha: PNG sequence, encode once;
+  not clip-to-clip re-encoding, which loses alpha at each step.
+- A social post: bake onto the brand colour in H.264; platforms
+  take no alpha file.
+- Near alternative: EXR sequences keep float colour and alpha for
+  a compositor; too large to deliver, right for a hand-off.

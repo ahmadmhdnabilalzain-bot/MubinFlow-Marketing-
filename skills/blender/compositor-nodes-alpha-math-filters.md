@@ -293,3 +293,7 @@ Inputs: Image (1,1,1,1); UV (1,0,0); Interpolation 'Bilinear' of [Nearest,
   Bilinear, Bicubic, Anisotropic]; Extension X 'Clip' of [Clip, Extend,
   Repeat]; Extension Y 'Clip' of [Clip, Extend, Repeat]
 Outputs: Image
+
+## Choosing
+- Layer: Alpha Over, mask blurred first, not Mix; depth: Defocus from Z.
+- Re-read 2026-12-14: 0 of 19 names unknown on `bpy` 5.3.1 [S13921].

@@ -282,3 +282,10 @@ bar, then Blender's own description. Defaults are those of a fresh scene in bpy
   from the texture cache to free up memory
 - `debug_texture_cache_preserve_unused` (int; default 0; range 0..-): Preserve
   unused texture cache data, up to this amount of memory
+
+## Measured trade-offs and choosing
+
+All 110 settings above were compared with `bpy` 5.3.1 on 2026-12-14
+and matched [S13921]. What the settings cost and buy, measured, and
+which to choose by brief:
+[cycles-settings-measured.md](cycles-settings-measured.md).
