@@ -34,6 +34,11 @@ design widths are 360 and 1440 ([breakpoints](breakpoints-and-containers.md)).
 The list is a snapshot of one library, not a market share; which phones
 a client's UAE audience holds comes from their own analytics. [judgment]
 
+Android's own classes, read 2026-12-14 [S17800]: compact below 600 dp
+(99.96 percent of phones in portrait), medium 600 to 839, expanded 840
+to 1199, large 1200 to 1599, extra large 1600 and up. A phone in
+portrait is always compact, so 320 to 430 needs no further split.
+
 ## Page and component widths
 
 | item                  | width (CSS px)           | file |
@@ -56,6 +61,8 @@ safe-area file.
 
 Rule: ship the width in CSS pixels times 2 for sharp screens, and a
 smaller set for the rest; 3x adds bytes for little gain. [judgment]
+The browser picks from `srcset` (w widths) by the first true condition
+in `sizes`, so write `sizes` for the real slot [S17801].
 Computed here for a full-width image:
 
 | slot                 | CSS width | 1x   | 2x   |
@@ -66,7 +73,7 @@ Computed here for a full-width image:
 | desktop, 4-up card   | 272       | 272  | 544  |
 
 Common `srcset` widths: 480, 800, 1200, 1600, 2400. Reserve the box with
-`aspect-ratio` and `width` and `height` so nothing shifts
+`aspect-ratio` and `width` and `height` so nothing shifts [S17802]
 ([grids](grids-and-widths.md)). Hero ratio on a phone is 4:5 or 1:1.
 
 ## Choosing
@@ -77,5 +84,8 @@ Common `srcset` widths: 480, 800, 1200, 1600, 2400. Reserve the box with
   or creative lead 1440; forms and text 1020. Beyond 1440 stop growing.
 - Image set: 3 widths (480, 800, 1200) for a text site; 5 widths for a
   photographic one; one file for an icon (SVG).
+- Full-height hero: `100dvh` follows the browser bars, `100svh` is the
+  safe minimum; plain `vh` equals `lvh` and can sit under the bars
+  [S17802].
 - If a number here clashes with a client's design system, theirs wins and
   the file says so.
