@@ -1020,3 +1020,116 @@ bot wall), so the law's articles were not read there.
   (396169787136016, 1432132033684610, 131671940241374 and two Business
   help ids), answered "page isn't available" through the render tool.
   Lines resting on it stay [unverified]
+
+## S19800
+- title: AutoMod FAQ
+- publisher: Discord Support
+- url: https://support.discord.com/hc/en-us/articles/4421269296535-AutoMod-FAQ
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: custom keyword rule up to 1,000 terms of 60 characters; wildcard *
+  prefix, suffix or anywhere; block-message note up to 150 characters; timeout
+  only on custom keyword and mention rules; mention limit up to 50; Commonly
+  Flagged Words lists and Spam Content filter English only; custom keywords
+  work in any language; apps installed on the server are not flagged; rules
+  edited on desktop only; Administrator and Manage Server members exempt;
+  alert channel for moderators
+## S19801
+- title: Verification Levels
+- publisher: Discord Support
+- url: https://support.discord.com/hc/en-us/articles/216679607-Verification-Levels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five levels: None; Low verified email; Medium email over 5 minutes;
+  High plus member over 10 minutes; Highest plus verified phone; a verified
+  phone supersedes all; server-wide, not per channel; Friend and Community
+  server menus differ
+## S19802
+- title: Understanding Discourse Trust Levels (updated December 2025)
+- publisher: Discourse blog
+- url: https://blog.discourse.org/2018/06/understanding-discourse-trust-levels/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: TL0 limits (1 image, 2 links, 3 topics, 10 replies); TL1 5 topics,
+  30 posts, 10 minutes; TL2 15 days, 20 topics, 100 posts, 60 minutes; TL3
+  over 100 days, can be lost, 2-week grace; TL4 manual; many features moved
+  from trust level to group permissions; advice to tune TL3
+## S19803
+- title: Discourse Moderation Guide, part 1
+- publisher: Discourse Meta
+- url: https://meta.discourse.org/t/discourse-moderation-guide/63116
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Staff category; whispers need whispers_allowed_groups; Lounge no
+  longer default since October 2022; TL3 edit titles and categories, TL4
+  manual global edit
+## S19804
+- title: Understand guest roles in Slack
+- publisher: Slack Help Center
+- url: https://slack.com/help/articles/202518103-Understand-guest-roles-in-Slack
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: guests on paid plans only; multi-channel guests billed as members;
+  single- channel guests free, up to 5 per paid active member; owners and
+  admins invite; automatic deactivation with 5-day reminder; guests cannot
+  create public channels or archive
+## S19805
+- title: Archive or delete a channel
+- publisher: Slack Help Center
+- url: https://slack.com/help/articles/213185307-Archive-or-delete-a-channel
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: archived channel closed to new posts, history kept and searchable on
+  paid plans; members archive by default, owners can restrict; delete is
+  permanent, owners and admins only; unarchive restores members
+## S19806
+- title: Telegram FAQ (groups, admins, bots)
+- publisher: Telegram
+- url: https://telegram.org/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: groups up to 200,000; join requests; Aggressive Anti-Spam in large
+  groups; default permissions; Recent Actions shows 48 hours; invite links
+  with name, expiry, member cap and admin approval; admin bots allowed; bot
+  privacy mode shows has or has no access to messages
+## S19807
+- title: Telegram FAQ: channels
+- publisher: Telegram
+- url: https://telegram.org/faq_channels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: channels unlimited subscribers; posts signed with channel name;
+  admin rights set per admin; owner enables admin signatures; discussion group
+  adds comments
+## S19808
+- title: Facebook Pages help and WhatsApp Business app help (second try)
+- publisher: Meta help centres
+- url: https://www.facebook.com/help/1424003177860003
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nothing. Facebook help ids tried again and a search page returned
+  empty or page not available through fetch_content; WhatsApp guessed ids
+  returned not found; the search tool had no credits. Lines resting on them
+  stay [unverified]
+
+## S19809
+- title: How to use advanced muting options
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/advanced-x-mute-options
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: mute words, phrases, usernames, emojis, hashtags; hides
+  them from the muting account's notifications, Home timeline and
+  replies only; case-insensitive; a word also mutes its hashtag; time
+  Forever, 24 hours, 7 days or 30 days; push alerts for followed
+  accounts are not muted; one entry at a time

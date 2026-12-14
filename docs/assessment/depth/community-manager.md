@@ -111,3 +111,15 @@ Business help read; sources S19300 to S19307):
 - 2>2 library/j5/moderation-settings-by-platform.md - Facebook unread
 - 2>2 library/j5/whatsapp-business-setup.md - WhatsApp Business app help
   not found
+
+Deepened in unit D79 (2026-12-14, Discord, Telegram, Slack, Discourse
+and X help read; sources S19800 to S19809):
+
+- 2>3 library/j5/discord-setup-and-moderation.md - none further
+- 2>3 library/j5/telegram-groups-and-bots.md - slow mode unread
+- 2>3 library/j5/slack-communities.md - none further
+- 2>3 library/j5/forums-discourse.md - none further
+- 2>2 library/j5/moderation-settings-by-platform.md - Facebook unread
+- 2>2 library/m11/filter-lists-by-platform.md - TikTok help unread
+- 2>2 library/j4/platform-choice.md - Facebook, Instagram help unread
+- 2>2 library/j4/volunteer-moderators.md - thresholds are judgment

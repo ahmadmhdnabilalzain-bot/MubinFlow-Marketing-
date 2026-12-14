@@ -27,7 +27,9 @@ Starting point (all [judgment]):
    ([roles](roles-and-tiers.md)). Discord's guide starts moderators with
    message and thread control and keeps the all-powerful administrator
    right away from them [S8003]; Telegram lets each admin's rights be
-   set one by one [S8007].
+   set one by one [S8007] [S19806]. Discourse level 3 members can retitle
+   and recategorise only after meeting its read, like and visit
+   thresholds [S19802].
 4. **Trial**: 30 days with a staff mentor who reads every action.
 5. **Rota**: no volunteer carries a fixed night; see
    [handover](shift-handover-and-training.md) and

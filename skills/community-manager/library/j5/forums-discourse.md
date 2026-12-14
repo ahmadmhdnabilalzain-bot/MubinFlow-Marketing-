@@ -19,6 +19,18 @@ leader. A regular can recategorise and retitle topics; level 4 is a
 manual promotion giving global edit [S8105]. Use it as the model for
 any community's roles: nobody trusted on day one.
 
+Thresholds read 2026-12-14 [S19802]: level 1 needs 5 topics entered,
+30 posts read, 10 minutes reading; level 2 needs 15 visit days, 20
+topics, 100 posts, 60 minutes, 1 like given and 1 received, 3 topics
+replied to; level 3 needs 50 percent of days over 100 days, 10 topics
+replied to, 20 likes received and 30 given, no more than 5 confirmed
+flags, and can be lost (2-week grace). New users cannot post more than
+2 links, 1 image, 3 topics or 10 replies. Since 2023 to 2025 many
+features moved from trust level to group permissions: grant a feature
+to a custom group instead of promoting a person. The vendor says most
+sites should loosen level 3 (50 percent of days is often too high),
+and to use level 4 sparingly.
+
 ## Moderation
 
 1. Review queue: flagged posts and posts from new users wait there.
@@ -28,7 +40,9 @@ any community's roles: nobody trusted on day one.
    The thresholds are site settings; set them low for the first 90
    days [judgment].
 3. Staff category and whispers: moderators discuss in a staff-only
-   category and add private notes on a topic.
+   category; whispers (private replies in a topic) work only for
+   groups added to `whispers_allowed_groups` [S19803]. The Lounge is
+   no longer created by default (since October 2022).
 4. Silence beats ban for a first offence; the silenced user can read.
 
 ## Self-host or hosted
