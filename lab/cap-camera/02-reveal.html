@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product reveal</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/path.css">
+<link rel="stylesheet" href="/src/chrome.css">
+<style>
+  main { height: 500svh; }
+  .copy { position: absolute; top: 0; left: 0; z-index: 2; }
+</style>
+</head>
+<body>
+<main>
+  <div class="pin">
+    <canvas class="stage" id="c"></canvas>
+    <div class="copy"><div class="tag">Reveal</div>
+      <h1>Close enough to see the grain.</h1>
+      <p>The camera dollies in, orbits, and settles on the marble.</p>
+    </div>
+  </div>
+  <div class="stills">
+    <figure><picture><source media="(max-width: 700px)"
+        srcset="/stills/02-reveal-0-tall.jpg">
+      <img src="/stills/02-reveal-0-wide.jpg" alt="" loading="lazy">
+      </picture><figcaption><h2>Arrive.</h2></figcaption></figure>
+    <figure><picture><source media="(max-width: 700px)"
+        srcset="/stills/02-reveal-2-tall.jpg">
+      <img src="/stills/02-reveal-2-wide.jpg" alt="" loading="lazy">
+      </picture><figcaption><h2>Settle on the marble.</h2></figcaption>
+    </figure>
+  </div>
+</main>
+<div class="hud" data-note></div>
+<script type="module" src="/src/demos/02-reveal.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 Text on a path and outline to fill</title>
+  <link rel="stylesheet" href="/src/css/base.css">
+  <link rel="stylesheet" href="/src/css/path.css">
+</head>
+<body>
+  <header class="bar mono">
+    <a href="index.html">Kinetic lab / 03 path</a>
+    <span>SVG textPath / background-clip</span>
+  </header>
+  <main>
+    <section class="road" id="road">
+      <h1 class="sr">Text that spirals inward as you scroll</h1>
+      <svg id="roadsvg" viewBox="0 0 1000 1000" role="img"
+           preserveAspectRatio="xMidYMid slice"
+           aria-label="Text winding in a spiral">
+        <path id="curve" fill="none" d=""/>
+        <text class="onpath" aria-hidden="true">
+          <textPath id="tp" href="#curve" startOffset="0">
+            SLOW ROADS FAST SITES * SLOW ROADS FAST SITES *
+            SLOW ROADS FAST SITES * SLOW ROADS FAST SITES *
+            SLOW ROADS FAST SITES * SLOW ROADS FAST SITES *
+          </textPath>
+        </text>
+      </svg>
+    </section>
+    <section class="fill">
+      <p class="mono">[ Outline to filled / one line at a time ]</p>
+      <h2 id="fill">Nothing moves without a reason to move.</h2>
+    </section>
+  </main>
+  <script type="module" src="/src/03-path.js"></script>
+</body>
+</html>
