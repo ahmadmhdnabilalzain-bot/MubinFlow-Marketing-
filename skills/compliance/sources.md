@@ -1700,3 +1700,14 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: law restricts commercial use of under-13 data and targeted
   electronic advertising to children; penalties set by implementing
   regulations
+
+## S14211
+- title: Set up consent mode on websites
+- publisher: Google for Developers (Tag Platform)
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: consent mode: basic or advanced implementation; default state
+  before other commands; wait_for_update; region scoping; update on
+  the page where consent occurs; two parameters added November 2023

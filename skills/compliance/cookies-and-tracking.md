@@ -1,6 +1,6 @@
 # Cookies, pixels and tracking consent
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read this before installing, changing or auditing any tag, pixel,
 server-side container, conversion API feed or consent banner. Lead
@@ -153,6 +153,42 @@ person submitted knowingly [judgment].
   Test by denying consent and checking that no `ad_storage` cookies
   appear in the browser and the tag's consent state shows denied.
   Repeat after every container publish. [judgment]
+
+Settings read today from Google's developer page [S14211]:
+- Consent mode can be implemented in a basic or an advanced way; the
+  page says to pick the method and the defaults by your company's
+  guidelines. The two parameters added in November 2023 are
+  `ad_user_data` and `ad_personalization`.
+- Set the default consent state on every page, before any other
+  commands; a banner that loads asynchronously may run after the Google
+  tags, so give `wait_for_update` a millisecond value to hold data
+  until the banner has answered.
+- Scope the defaults to the regions where a banner shows; the page
+  says this keeps measurement where no banner applies. For a UAE
+  client with one banner for all visitors, set the deny default for
+  all regions [judgment].
+- With Tag Manager and your own banner, load the banner through the
+  container and use Tag Manager's own consent APIs; update consent as
+  soon as the user chooses, on the page where the choice is made,
+  before any page transition; persist the choice and call update on
+  later pages, since the mode does not store it.
+- Trap: a gtag consent command queued after the first event. Order
+  the default command first on the page.
+
+## Choosing: basic or advanced consent mode, and the banner
+
+- Basic (tags do not load until consent): fits a client whose lawyer
+  wants no Google request before a yes, and a low-traffic site that
+  can live without modelled conversions. This is the safe default
+  until the client's lawyer says otherwise [judgment].
+- Advanced (tags load, send cookieless pings when denied): fits a
+  high-traffic site that needs modelled conversions and whose
+  lawyer has accepted the pings in writing [judgment].
+- One global banner: fits a UAE-first site with some foreign
+  visitors; geo-switching fits a client with two audiences and
+  engineering to test the switch.
+- Server-side tagging: fits a client that must control what leaves
+  the browser; it does not replace consent (see section 3).
 
 ## 5. Banner design: decision rules
 
