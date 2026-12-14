@@ -68,6 +68,7 @@ h1 { margin: 0; font-size: clamp(2.4rem, 6.5vw, 6rem); line-height: .95;
 .curtain { position: fixed; inset: 0; z-index: 9; pointer-events: none;
   background: #fff; transform: translateY(101%); }
 @media (max-width: 640px) {
+  main::before { background: #0a0b0fa6; }
   .grid { grid-template-columns: 1fr; }
   header.bar { padding-top: 10px; }
   main { padding-top: 22vh; }
@@ -77,4 +78,4 @@ h1 { margin: 0; font-size: clamp(2.4rem, 6.5vw, 6rem); line-height: .95;
 }
 main::before { content: ''; position: fixed; inset: 0; z-index: -1;
   pointer-events: none; background: linear-gradient(90deg,
-  #0a0b0fcc, #0a0b0f00 62%); }
+  #0a0b0fe0, #0a0b0f00 72%); }

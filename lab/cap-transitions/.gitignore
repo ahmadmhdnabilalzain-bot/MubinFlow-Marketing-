@@ -4,3 +4,10 @@ dist/
 .next/
 next-env.d.ts
 shots/_raw/
+# keep evidence, contact sheets and a few stills; drop the rest
+shots/*/*.png
+!shots/*/desk-1-home.png
+!shots/*/desk-3-work.png
+!shots/*/phone-3-work.png
+!shots/*/desk-reduced-3-work.png
+!shots/*/phone-lite-3-work.png

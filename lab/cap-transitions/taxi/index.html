@@ -4,22 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Home · Atelier Demo</title>
-<meta name="description" content="One canvas, one sound bed, three pages. Navigate and watch the scene carry on: the clock below never resets.">
+<meta name="description" content="One canvas, one sound bed, three pages.
+Navigate and watch the scene carry on: the clock below never resets.">
 <link rel="stylesheet" href="../shared/styles.css">
 <link rel="stylesheet" href="./taxi.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<canvas id="scene" aria-hidden="true"></canvas>
-<audio id="bed" src="/audio/bed.wav" loop preload="none"></audio>
-<header class="bar"><a class="brand" href="./index.html">Atelier Demo</a>
-<nav class="menu" aria-label="Main"><a data-nav="home" href="./index.html" aria-current="page">Studio</a><a data-nav="work" href="./work.html">Work</a><a data-nav="contact" href="./contact.html">Contact</a></nav>
+<canvas id="scene" aria-hidden="true">
+</canvas>
+<audio id="bed" src="/audio/bed.wav" loop preload="none">
+</audio>
+<header class="bar">
+<a class="brand" href="./index.html">Atelier Demo</a>
+<nav class="menu" aria-label="Main">
+<a data-nav="home" href="./index.html" aria-current="page">Studio</a>
+<a data-nav="work" href="./work.html">Work</a>
+<a data-nav="contact" href="./contact.html">Contact</a>
+</nav>
 <button class="snd" type="button" aria-pressed="false">
-<span data-label>Sound off</span></button></header>
-<div data-taxi><main id="main" tabindex="-1" data-taxi-view><h1>Motion that never restarts</h1><p class="lede">One canvas, one sound bed, three pages. Navigate and watch the scene carry on: the clock below never resets.</p><a class="card" href="./work.html" data-feature>
-  <div class="thumb" data-morph style="--c0:#ff5a36;--c1:#ffe7d6"></div>
-  <h2>Featured: Souq Notes</h2><span>Open the work page</span></a></main></div>
-<div class="hud" id="hud" aria-hidden="true"></div>
-<script type="module" src="./taxi.js"></script>
+<span data-label>Sound off</span>
+</button>
+</header>
+<div data-taxi>
+<main id="main" tabindex="-1" data-taxi-view>
+<h1>Motion that never restarts</h1>
+<p class="lede">One canvas, one sound bed, three pages. Navigate and watch the
+scene carry on: the clock below never resets.</p>
+<a class="card" href="./work.html" data-feature>
+<div class="thumb" data-morph style="--c0:#ff5a36;--c1:#ffe7d6">
+</div>
+<h2>Featured: Souq Notes</h2>
+<span>Open the work page</span>
+</a>
+</main>
+</div>
+<div class="hud" id="hud" aria-hidden="true">
+</div>
+<script type="module" src="./taxi.js">
+</script>
 </body>
 </html>
+

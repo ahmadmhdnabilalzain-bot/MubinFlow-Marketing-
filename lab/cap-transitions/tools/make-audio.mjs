@@ -22,6 +22,8 @@ for (let i = 0; i < n; i++) {
   }
   buf.writeInt16LE(Math.round((v / 2.45) * swell * 0.35 * 32767), 44 + i * 2);
 }
-mkdirSync('public/audio', { recursive: true });
-writeFileSync('public/audio/bed.wav', buf);
-console.log('wrote public/audio/bed.wav', buf.length, 'bytes');
+for (const d of ['public', 'astro/public', 'next/public']) {
+  mkdirSync(`${d}/audio`, { recursive: true });
+  writeFileSync(`${d}/audio/bed.wav`, buf);
+}
+console.log('wrote 3 copies of bed.wav', buf.length, 'bytes');

@@ -5,9 +5,24 @@ import { mainHtml } from '../shared/content.js';
 
 const file = (slug) => (slug ? `${slug}.html` : 'index.html');
 
+/** Keeps generated files within 80 columns: break between tags, then
+ *  at spaces. Whitespace there is insignificant in this markup. */
+function wrap(html) {
+  return html.replace(/></g, '>\n<').split('\n').flatMap((line) => {
+    const out = [];
+    let cur = '';
+    for (const w of line.split(' ')) {
+      if (cur && (cur + ' ' + w).length > 80) { out.push(cur); cur = w; }
+      else cur = cur ? `${cur} ${w}` : w;
+    }
+    return [...out, cur];
+  }).join('\n');
+}
+
 function chrome(variant, r) {
-  const nav = ROUTES.map((x) => `<a data-nav="${x.key}" href="./${file(x.slug)}"`
-    + `${x.key === r.key ? ' aria-current="page"' : ''}>${x.label}</a>`).join('');
+  const cur = (x) => (x.key === r.key ? ' aria-current="page"' : '');
+  const nav = ROUTES.map((x) => `<a data-nav="${x.key}" `
+    + `href="./${file(x.slug)}"${cur(x)}>${x.label}</a>`).join('');
   const body = mainHtml(r.key, (s) => `./${file(s === 'home' ? '' : s)}`);
   const cls = r.tall ? ' class="tall"' : '';
   const open = `<main id="main" tabindex="-1"${cls}`;
@@ -26,8 +41,7 @@ ${main}
 }
 
 function page(variant, r) {
-  const extra = variant === 'vt'
-    ? '<link rel="stylesheet" href="./vt.css">' : '<link rel="stylesheet" href="./taxi.css">';
+  const extra = `<link rel="stylesheet" href="./${variant}.css">`;
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -48,6 +62,8 @@ ${chrome(variant, r)}
 
 for (const variant of ['vt', 'taxi']) {
   mkdirSync(variant, { recursive: true });
-  for (const r of ROUTES) writeFileSync(`${variant}/${file(r.slug)}`, page(variant, r));
+  for (const r of ROUTES) {
+    writeFileSync(`${variant}/${file(r.slug)}`, wrap(page(variant, r)) + '\n');
+  }
 }
 console.log('pages written');

@@ -74,13 +74,16 @@ export function createScene(canvas, opts = {}) {
 
   let last = performance.now();
   function loop(now) {
-    frame(Math.min((now - last) / 1000, 0.05));
+    frame(Math.max(0, Math.min((now - last) / 1000, 0.05)));
     last = now;
     state.raf = requestAnimationFrame(loop);
   }
 
   resize();
-  addEventListener('resize', () => { resize(); if (tier === 'still') frame(0); });
+  addEventListener('resize', () => {
+    resize();
+    if (tier === 'still') frame(0);
+  });
   setRoute(opts.route ?? ROUTES[0], { instant: true });
   if (tier === 'still') frame(0); else state.raf = requestAnimationFrame(loop);
   return {
@@ -110,7 +113,8 @@ function place(mesh, seeds, t, tmp, cols, dx) {
   const c = new Color();
   seeds.forEach((s, i) => {
     const a = s.a + t * s.sp;
-    tmp.position.set(Math.cos(a) * s.rad + dx, s.y + Math.sin(t * s.sp * 3 + i) * 0.3,
+    const bob = Math.sin(t * s.sp * 3 + i) * 0.3;
+    tmp.position.set(Math.cos(a) * s.rad + dx, s.y + bob,
       Math.sin(a) * s.rad - 1);
     tmp.rotation.set(t * s.sp * 2 + i, t * s.sp + s.a, i * 0.5);
     tmp.scale.setScalar(s.s);

@@ -8,7 +8,9 @@ import { startHud } from '../shared/hud.js';
 
 const KEY = 'cap-vt';
 const read = () => {
-  try { return JSON.parse(sessionStorage.getItem(KEY)) ?? {}; } catch { return {}; }
+  try {
+    return JSON.parse(sessionStorage.getItem(KEY)) ?? {};
+  } catch { return {}; }
 };
 const prev = read();
 const route = routeForPath(location.pathname);
@@ -31,7 +33,9 @@ if (prev.playing) {
 function save() {
   const state = { t: scene.time(), route: route.key,
     playing: !audio.paused, at: audio.currentTime };
-  try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch { /* private mode */ }
+  try {
+    sessionStorage.setItem(KEY, JSON.stringify(state));
+  } catch { /* private mode */ }
 }
 addEventListener('pageswap', save);
 addEventListener('pagehide', save);

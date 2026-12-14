@@ -1,0 +1,278 @@
+{
+ "variant": "astro",
+ "base": "http://127.0.0.1:4734",
+ "runs": {
+  "desk": {
+   "home": {
+    "url": "/",
+    "mark": "orig",
+    "hud": "scene 0.1 s · full",
+    "focus": "body#",
+    "live": null,
+    "scrollY": 0,
+    "title": "Home · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "work": {
+    "url": "/work",
+    "mark": "orig",
+    "hud": "scene 2.3 s · full",
+    "focus": "main#main",
+    "live": "Work · Atelier Demo",
+    "scrollY": 0,
+    "title": "Work · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "workScrolled": {
+    "url": "/work",
+    "mark": "orig",
+    "hud": "scene 2.8 s · full",
+    "focus": "main#main",
+    "live": "Work · Atelier Demo",
+    "scrollY": 380,
+    "title": "Work · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "contact": {
+    "url": "/contact",
+    "mark": "orig",
+    "hud": "scene 3.9 s · full",
+    "focus": "main#main",
+    "live": "Contact · Atelier Demo",
+    "scrollY": 0,
+    "title": "Contact · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "back": {
+    "url": "/work",
+    "mark": "orig",
+    "hud": "scene 5.0 s · full",
+    "focus": "main#main",
+    "live": "Work · Atelier Demo",
+    "scrollY": 380,
+    "title": "Work · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "forward": {
+    "url": "/contact",
+    "mark": "orig",
+    "hud": "scene 5.8 s · full",
+    "focus": "main#main",
+    "live": "Contact · Atelier Demo",
+    "scrollY": 0,
+    "title": "Contact · Atelier Demo",
+    "vt": false,
+    "audio": true
+   }
+  },
+  "phone": {
+   "home": {
+    "url": "/",
+    "mark": "orig",
+    "hud": "scene 0.1 s · lite",
+    "focus": "body#",
+    "live": null,
+    "scrollY": 0,
+    "title": "Home · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "work": {
+    "url": "/work",
+    "mark": "orig",
+    "hud": "scene 2.8 s · lite",
+    "focus": "main#main",
+    "live": "Work · Atelier Demo",
+    "scrollY": 0,
+    "title": "Work · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "workScrolled": {
+    "url": "/work",
+    "mark": "orig",
+    "hud": "scene 3.3 s · lite",
+    "focus": "main#main",
+    "live": "Work · Atelier Demo",
+    "scrollY": 380,
+    "title": "Work · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "contact": {
+    "url": "/contact",
+    "mark": "orig",
+    "hud": "scene 5.2 s · lite",
+    "focus": "main#main",
+    "live": "Contact · Atelier Demo",
+    "scrollY": 0,
+    "title": "Contact · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "back": {
+    "url": "/work",
+    "mark": "orig",
+    "hud": "scene 7.1 s · lite",
+    "focus": "main#main",
+    "live": "Work · Atelier Demo",
+    "scrollY": 380,
+    "title": "Work · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "forward": {
+    "url": "/contact",
+    "mark": "orig",
+    "hud": "scene 9.0 s · lite",
+    "focus": "main#main",
+    "live": "Contact · Atelier Demo",
+    "scrollY": 0,
+    "title": "Contact · Atelier Demo",
+    "vt": false,
+    "audio": true
+   }
+  },
+  "desk-reduced": {
+   "home": {
+    "url": "/",
+    "mark": "orig",
+    "hud": "scene 0.0 s · still",
+    "focus": "body#",
+    "live": null,
+    "scrollY": 0,
+    "title": "Home · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "work": {
+    "url": "/work",
+    "mark": "orig",
+    "hud": "scene 0.0 s · still",
+    "focus": "main#main",
+    "live": "Work · Atelier Demo",
+    "scrollY": 0,
+    "title": "Work · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "workScrolled": {
+    "url": "/work",
+    "mark": "orig",
+    "hud": "scene 0.0 s · still",
+    "focus": "main#main",
+    "live": "Work · Atelier Demo",
+    "scrollY": 380,
+    "title": "Work · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "contact": {
+    "url": "/contact",
+    "mark": "orig",
+    "hud": "scene 0.0 s · still",
+    "focus": "main#main",
+    "live": "Contact · Atelier Demo",
+    "scrollY": 0,
+    "title": "Contact · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "back": {
+    "url": "/work",
+    "mark": "orig",
+    "hud": "scene 0.0 s · still",
+    "focus": "main#main",
+    "live": "Work · Atelier Demo",
+    "scrollY": 380,
+    "title": "Work · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "forward": {
+    "url": "/contact",
+    "mark": "orig",
+    "hud": "scene 0.0 s · still",
+    "focus": "main#main",
+    "live": "Contact · Atelier Demo",
+    "scrollY": 0,
+    "title": "Contact · Atelier Demo",
+    "vt": false,
+    "audio": true
+   }
+  },
+  "phone-lite": {
+   "home": {
+    "url": "/",
+    "mark": "orig",
+    "hud": "scene 0.0 s · still",
+    "focus": "body#",
+    "live": null,
+    "scrollY": 0,
+    "title": "Home · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "work": {
+    "url": "/work",
+    "mark": "orig",
+    "hud": "scene 0.0 s · still",
+    "focus": "main#main",
+    "live": "Work · Atelier Demo",
+    "scrollY": 0,
+    "title": "Work · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "workScrolled": {
+    "url": "/work",
+    "mark": "orig",
+    "hud": "scene 0.0 s · still",
+    "focus": "main#main",
+    "live": "Work · Atelier Demo",
+    "scrollY": 380,
+    "title": "Work · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "contact": {
+    "url": "/contact",
+    "mark": "orig",
+    "hud": "scene 0.0 s · still",
+    "focus": "main#main",
+    "live": "Contact · Atelier Demo",
+    "scrollY": 0,
+    "title": "Contact · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "back": {
+    "url": "/work",
+    "mark": "orig",
+    "hud": "scene 0.0 s · still",
+    "focus": "main#main",
+    "live": "Work · Atelier Demo",
+    "scrollY": 380,
+    "title": "Work · Atelier Demo",
+    "vt": false,
+    "audio": true
+   },
+   "forward": {
+    "url": "/contact",
+    "mark": "orig",
+    "hud": "scene 0.0 s · still",
+    "focus": "main#main",
+    "live": "Contact · Atelier Demo",
+    "scrollY": 0,
+    "title": "Contact · Atelier Demo",
+    "vt": false,
+    "audio": true
+   }
+  }
+ }
+}

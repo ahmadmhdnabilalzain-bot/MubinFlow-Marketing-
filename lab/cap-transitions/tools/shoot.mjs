@@ -23,7 +23,8 @@ async function probe(page) {
       + '[data-taxi-announcer]');
     return {
       url: location.pathname, mark: document.querySelector('canvas')
-        ?.dataset.mark ?? null, hud: document.getElementById('hud')?.textContent,
+        ?.dataset.mark ?? null,
+      hud: document.getElementById('hud')?.textContent,
       focus: a ? `${a.tagName.toLowerCase()}#${a.id}` : null,
       live: live?.textContent ?? null, scrollY: Math.round(scrollY),
       title: document.title, vt: window.__vt ?? null,
@@ -40,7 +41,9 @@ async function run(name, size, o = {}) {
   const tag = `${dir}${name}`;
   await page.goto(home(paths), { waitUntil: 'load' });
   await wait(1800);
-  await page.evaluate(() => { document.querySelector('canvas').dataset.mark = 'orig'; });
+  await page.evaluate(() => {
+    document.querySelector('canvas').dataset.mark = 'orig';
+  });
   log.home = await probe(page);
   await page.screenshot({ path: `${tag}-1-home.png` });
   await page.click('a[data-nav=work]');
