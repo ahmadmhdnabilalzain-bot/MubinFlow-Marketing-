@@ -89,6 +89,12 @@ describe("files", () => {
     }
     expect(code(() => tree.read("node_modules/x/y.js"))).not.toBe("none");
   });
+  it("refuses a lockfile named in another spelling", () => {
+    for (const p of ["./package-lock.json", "package-lock.json/",
+      "a/../npm-shrinkwrap.json"]) {
+      expect(code(() => tree.write(p, "x"))).not.toBe("none");
+    }
+  });
   it("holds a file count and a byte limit", () => {
     const t = new WorkspaceTree(path.join(dir, "small"),
       { maxBytes: 20, maxFiles: 2, maxFileBytes: 12,

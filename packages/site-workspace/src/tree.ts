@@ -45,8 +45,12 @@ export class WorkspaceTree {
 
   /** Refuses a path the agent may not write. */
   private writable(rel: string): void {
-    const [top] = segmentsOf(rel);
-    if (BUILD_OWNED.has(top as string) || INSTALL_OWNED.has(rel)) {
+    const segs = segmentsOf(rel);
+    const [top] = segs;
+    // Compare the normalised path, so "./package-lock.json" or a
+    // trailing slash cannot slip past the install-owned names.
+    if (BUILD_OWNED.has(top as string)
+      || INSTALL_OWNED.has(segs.join("/"))) {
       throw new WorkspaceRefusal("refused", `${top} is made by the `
         + "install and the build; it is not written by hand");
     }
