@@ -1876,3 +1876,135 @@
 - tier: P
 - supports: 401, 403, 404, 410 all mean not available; do not use 401
   or 403 to limit crawling; new 404 pages not processed; soft 404
+
+## S14000
+- title: Page indexing report
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/7440203
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: example lists capped at 1,000 URLs; Source column Google or
+  Website; validate fix queues known URLs only, takes about two weeks;
+  one remaining instance fails validation; issue lifetime 90 days;
+  report not needed under about 500 pages; reason descriptions
+
+## S14001
+- title: Performance report (Search)
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/7576553
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: chart aggregated by property, table by page for Pages and
+  Search appearance and by property for Queries, Countries, Devices,
+  Dates; newest data preliminary; average position is topmost result
+
+## S14002
+- title: Get all your search data
+- publisher: Google Search Central
+- url: https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Search Analytics API exposes at most 50K rows per day per
+  search type sorted by clicks; page through with startRow in steps of
+  25,000; omit page and query dimensions for accurate totals
+
+## S14003
+- title: FAQ about Google Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sampled, anonymised, normalised to 0 to 100 by share of all
+  searches; low volume shows 0; special characters and duplicate
+  searches filtered; statistical noise on low-interest queries
+
+## S14004
+- title: Compare Trends search terms
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4359550
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: compare up to 8 groups of terms and up to 50 terms in each
+  group; combine spellings or languages with the + key
+
+## S14005
+- title: Redirects and Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/301-redirects
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: permanent redirects show the target, temporary show the
+  source; 301 and 308 permanent, 302 303 307 temporary; server-side
+  redirects read most reliably; JavaScript redirect only as last resort
+
+## S14006
+- title: How HTTP status codes, network and DNS errors affect Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/http-network-errors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Googlebot follows up to 10 redirect hops, Inspection Tools
+  none; 301 strong and 302 weak signal; 200 with empty page or error
+  message becomes a soft 404 in Search Console
+
+## S14007
+- title: Get started with Keyword Planner
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7337243
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: very low-volume or sensitive keywords cannot be discovered
+  or forecast and return an error; filters for competition and
+  impression share; forecasts depend on spend and bid
+
+## S14008
+- title: About Keyword Planner historical metrics and forecasts
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3022575
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: average monthly searches over 12 months by default; exact
+  match stats shown for any match type; competition is advertisers
+  relative to all keywords; top of page bid low and high are about the
+  20th and 80th percentile; organic impression share definition
+
+## S14009
+- title: How Google interprets the robots.txt specification
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: robots.txt per host, protocol and port; size limit 500 KiB;
+  cached up to 24 hours; last good copy used up to 30 days on errors
+
+## S14010
+- title: Build and submit a sitemap
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 50 MB uncompressed or 50,000 URLs per sitemap; UTF-8;
+  absolute URLs; priority and changefreq ignored; lastmod used only if
+  consistently verifiable
+
+## S14011
+- title: Add a website property to Search Console
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/34592
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Domain property covers all subdomains and protocols and
+  needs DNS verification; URL-prefix property covers one prefix; up to
+  1,000 properties per account
