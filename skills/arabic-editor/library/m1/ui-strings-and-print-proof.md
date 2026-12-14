@@ -62,7 +62,12 @@ which is wrong for 1, 2 and 11 and up.
 ## Direction and mirroring
 
 - Document direction: `lang="ar" dir="rtl"` on the `html` element;
-  below it, `dir` only on structures that differ [S10014].
+  below it, `dir` only on structures that differ [S10014]. Where
+  markup sets the direction (`dir`), remove a CSS `direction` rule
+  that repeats it: two sources can drift apart, and the attribute
+  is the one that holds without the stylesheet. Keep CSS
+  `direction` only where no attribute can be set. Finding: "duplicate
+  direction", fix: delete the CSS line.
 - Layout: use logical properties (`margin-inline-start`,
   `padding-inline`, `inset-inline-start`) so one rule serves both
   directions [S10016]; physical `left` and `right` are a review flag.
