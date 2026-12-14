@@ -1,0 +1,141 @@
+// The Blender shot renderer on our RunPod Serverless worker
+// (`engines/gpu-studio`, job kind "blender"). It runs the same
+// `engines/blender/render_shot.py` as `blender.ts`, one frame a job so
+// that each answer stays under RunPod's 10 MB /run limit (RunPod docs,
+// serverless/workers/handler-functions, "Payload limits"). A pour is
+// still simulated here, in Rapier, and Blender draws the result. The
+// key and the endpoint id are the host's: nothing here reads them from
+// the environment, and `guard` is the host's money check, asked once
+// before any job is sent.
+import { mkdirSync, writeFileSync } from "node:fs";
+import { compileShot } from "./compile";
+import { framePath, type RenderOptions, type RenderResult,
+  type ShotRenderer } from "./renderer";
+import type { ShotInput } from "./schema";
+import { simulateRapier } from "./sim-rapier";
+import { validateShot } from "./validate";
+
+const BASE = "https://api.runpod.ai/v2";
+const END = ["COMPLETED", "FAILED", "CANCELLED", "TIMED_OUT"];
+
+export type RunpodShotDeps = {
+  endpointId: string;
+  key: string;
+  /** The platform's fetch if unset; a test passes a stand-in. */
+  fetch?: typeof fetch;
+  sleep?: (ms: number) => Promise<void>;
+  /** The host's money check for `frames` frames: words to refuse the
+   * render, or undefined to go ahead. Without it nothing is sent. */
+  guard: (frames: number) => string | undefined;
+  /** Most milliseconds to wait for one frame; 900,000 if unset. */
+  maxWaitMs?: number;
+};
+
+type Out = { name: string; kind: string; text?: string; data_b64?: string };
+type Status = { status?: string; output?: { ok?: boolean; error?: string;
+  files?: Out[] }; error?: string };
+
+async function call(d: RunpodShotDeps, method: string, url: string,
+  body?: object): Promise<any> {
+  const f = d.fetch ?? fetch;
+  const res = await f(url, { method, headers: {
+    authorization: `Bearer ${d.key}`, "content-type": "application/json" },
+  ...(body ? { body: JSON.stringify(body) } : {}) });
+  const text = await res.text();
+  if (res.status === 401 || res.status === 403) {
+    throw new Error("runpod did not accept the key");
+  }
+  if (!res.ok) throw new Error(`runpod HTTP ${res.status}`);
+  return JSON.parse(text);
+}
+
+async function finished(d: RunpodShotDeps, id: string): Promise<Status> {
+  const sleep = d.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms)));
+  const base = `${BASE}/${d.endpointId}`;
+  let spent = 0, gap = 1000;
+  for (;;) {
+    const s: Status & { id?: string } = await call(d, "GET",
+      `${base}/status/${id}`);
+    if (s.status && END.includes(s.status)) return s;
+    if (spent >= (d.maxWaitMs ?? 900_000)) {
+      await call(d, "POST", `${base}/cancel/${id}`).catch(() => undefined);
+      throw new Error(`runpod job ${id} did not finish in time and was `
+        + "cancelled; the time it ran may be charged");
+    }
+    await sleep(gap); spent += gap; gap = Math.min(gap * 2, 15_000);
+  }
+}
+
+/** The worker job for one frame. `{work}` is the worker's folder. */
+export function frameJob(job: object, n: number, samples?: number,
+  tracks?: unknown) {
+  const args = ["{work}/job.json", "{work}/out", "--frames", `${n}:${n}`,
+    "--step", "1"];
+  if (samples) args.push("--samples", String(samples));
+  const files: Record<string, string> = { "job.json": JSON.stringify(
+    { ...job, textureDir: "." }) };
+  if (tracks) {
+    files["tracks-in.json"] = JSON.stringify(tracks);
+    args.push("--tracks", "{work}/tracks-in.json");
+  }
+  return { kind: "blender", script: "three-d/render_shot.py", args, files,
+    collect: "out" };
+}
+
+async function oneFrame(d: RunpodShotDeps, input: object, n: number,
+  outDir: string) {
+  const base = `${BASE}/${d.endpointId}`;
+  const sub = await call(d, "POST", `${base}/run`, { input, policy: {
+    executionTimeout: 900_000, ttl: 1_800_000 } });
+  const s = await finished(d, String(sub.id));
+  if (s.status !== "COMPLETED" || !s.output?.ok) {
+    throw new Error(`runpod blender ${sub.id} ended ${s.status}: ${
+      String(s.output?.error ?? s.error ?? "no reason given")
+        .slice(0, 400)}`);
+  }
+  const by = new Map((s.output.files ?? []).map((f) => [f.name, f]));
+  const png = by.get(`frame_${String(n).padStart(4, "0")}.png`);
+  if (!png?.data_b64) throw new Error("the worker returned no frame");
+  const file = framePath(outDir, n);
+  writeFileSync(file, Buffer.from(png.data_b64, "base64"));
+  const timing = JSON.parse(by.get("timing.json")?.text ?? "{}");
+  const tracks = JSON.parse(by.get("trajectory.json")?.text ?? "null");
+  return { file, seconds: Number(timing.frames?.[0]?.[1] ?? 0), tracks,
+    sim: Number(timing.simSeconds ?? 0) };
+}
+
+export function runpodBlenderRenderer(d: RunpodShotDeps): ShotRenderer {
+  return {
+    name: "blender",
+    async available() {
+      return d.endpointId && d.key ? { ok: true } : { ok: false,
+        reason: "the RunPod studio endpoint or key is not set" };
+    },
+    async render(input: ShotInput, o: RenderOptions): Promise<RenderResult> {
+      const shot = validateShot(input);
+      const c = compileShot(shot);
+      const from = o.from ?? 1, to = o.to ?? c.frames, step = o.step ?? 1;
+      const frames: number[] = [];
+      for (let n = from; n <= to; n += step) frames.push(n);
+      const refused = d.guard(frames.length);
+      if (refused) throw new Error(refused);
+      mkdirSync(o.outDir, { recursive: true });
+      const t0 = Date.now();
+      const poured = c.instances.some((i) => i.spawn !== undefined);
+      let tracks = o.tracks ?? (poured ? await simulateRapier(c)
+        : undefined);
+      const res: RenderResult = { engine: "blender", files: [],
+        secondsTotal: 0, secondsPerFrame: [], tracks: undefined as never,
+        simSeconds: 0 };
+      for (const n of frames) {
+        const r = await oneFrame(d, frameJob(c, n, o.samples, tracks), n,
+          o.outDir);
+        res.files.push(r.file); res.secondsPerFrame.push(r.seconds);
+        tracks = tracks ?? r.tracks; res.simSeconds = r.sim;
+      }
+      res.tracks = tracks as never;
+      res.secondsTotal = (Date.now() - t0) / 1000;
+      return res;
+    },
+  };
+}

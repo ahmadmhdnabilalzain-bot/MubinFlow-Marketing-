@@ -26,6 +26,9 @@ export type MadeRecord = {
    * the provider and model (otherwise the request did). */
   purpose: string; chosenBy: "setting" | "request" | "route";
   billableUnits?: string;
+  /** The model's output licence and the seed, where the adapter
+   * knows them. */
+  licence?: string; seed?: number;
   /** The provider's own words on a mark it embeds, or that its pages
    * state none. */
   mark: string; at: string;
@@ -57,6 +60,8 @@ export function madeRecord(i: {
     purpose: i.purpose, chosenBy: i.chosenBy,
     ...(i.made.billableUnits ? { billableUnits: i.made.billableUnits }
       : {}),
+    ...(i.made.licence ? { licence: i.made.licence } : {}),
+    ...(i.made.seed === undefined ? {} : { seed: i.made.seed }),
     ...(i.made.providerRequestId
       ? { providerRequestId: i.made.providerRequestId } : {}),
     ...(i.retention ? { retention: i.retention } : {}) } };

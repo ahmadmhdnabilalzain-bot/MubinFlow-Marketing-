@@ -34,6 +34,9 @@ export type Ceilings = {
   /** Seconds one film frame takes to cut out on the RunPod GPU, from
    * a measured run; without it a film cut-out is not estimated. */
   runpodMatteSecondsPerFrame?: number;
+  /** Seconds one picture takes on the RunPod studio worker, from a
+   * measured run; without it a studio picture is not estimated. */
+  runpodStudioSecondsPerImage?: number;
   /** How many times a Higgsfield "from" rate an estimate may be: the
    * highest ratio of a quote to the rate, from a measured run. Without
    * it a "from" row is not estimated. */
@@ -104,6 +107,9 @@ export type GeneratingMediaOptions = {
    * replaces the request's own provider and model. */
   models?: ModelSettings;
   ceilings?: Ceilings;
+  /** The id of the host's RunPod studio endpoint; the adapter reads
+   * RUNPOD_STUDIO_ENDPOINT_ID if this is unset. Never in an adapter. */
+  runpodStudioEndpoint?: string;
   /** Seconds Higgsfield keeps a finished file; 3600 (the least the
    * page allows) if unset or lower. */
   keepSeconds?: number;
@@ -129,6 +135,8 @@ export type CallContext = {
   relay?: string;
   filmDelivery: "inline" | "uri"; sleep: (ms: number) => Promise<void>;
   ceilings: Ceilings;
+  /** The host's RunPod studio endpoint id, when it set one. */
+  runpodStudioEndpoint?: string;
   /** Seconds Higgsfield keeps a finished file; 3600 (the least the
    * page allows) if unset or lower. */
   keepSeconds?: number;
@@ -153,6 +161,10 @@ export type Made = {
   reportedModel?: string;
   /** Billable units the provider reports, as it words them. */
   billableUnits?: string;
+  /** The licence of the model's output, as its card states it. */
+  licence?: string;
+  /** The seed the picture was made with, if one was used. */
+  seed?: number;
 };
 
 /** An adapter's answer to a refusal or a failure. `charged` is set

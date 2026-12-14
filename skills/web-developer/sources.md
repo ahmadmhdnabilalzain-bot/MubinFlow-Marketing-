@@ -7036,3 +7036,78 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39650
+- title: Runpod Serverless: send requests and results
+- publisher: Runpod
+- url: https://docs.runpod.io/serverless/endpoints/send-requests
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: /run answers {id,status}; GET /status/{id}; POST /cancel/{id};
+  /run results kept 30 minutes, /runsync 1 minute; executionTimeout and ttl
+  policy
+## S39651
+- title: Runpod Serverless: handler functions and payload limits
+- publisher: Runpod
+- url: https://docs.runpod.io/serverless/workers/handler-functions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Results travel as JSON; payload limits 10 MB for /run and 20 MB
+  for /runsync; binary data goes to storage or base64
+## S39652
+- title: Runpod Serverless: pricing and billing phases
+- publisher: Runpod
+- url: https://docs.runpod.io/serverless/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Per-second billing from worker start to stop; cold start,
+  execution and idle wait are billed; a model downloaded during cold start is
+  billed
+## S39653
+- title: Runpod pricing page: GPU rates
+- publisher: Runpod
+- url: https://www.runpod.io/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: RTX 4090 pod 0.89 USD per hour; 4090 PRO 24 GB serverless class
+  1.34 USD per hour (flex or active not stated)
+## S39654
+- title: Runpod network volumes for Serverless
+- publisher: Runpod
+- url: https://docs.runpod.io/serverless/storage/network-volumes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Volumes mount at /runpod-volume in workers; 0.07 USD per GB per
+  month under 1 TB; data kept when workers scale to zero
+## S39655
+- title: Z-Image-Turbo model card
+- publisher: Tongyi-MAI on Hugging Face
+- url: https://huggingface.co/Tongyi-MAI/Z-Image-Turbo
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: apache-2.0 licence, not gated; diffusers ZImagePipeline; 9 steps
+  (8 forwards), guidance 0, bf16; fits 16 GB VRAM; photoreal and bilingual
+  text strengths
+## S39656
+- title: Blender 5.3.1 Linux x64 release and checksum
+- publisher: Blender Foundation
+- url: https://download.blender.org/release/Blender5.3/blender-5.3.1.sha256
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Archive blender-5.3.1-linux-x64.tar.xz (405,880,728 bytes) and its
+  SHA-256
+## S39657
+- title: diffusers 0.43.0 on PyPI
+- publisher: Python Package Index
+- url: https://pypi.org/project/diffusers/0.43.0/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Release 0.43.0 exists; the minimum version the studio worker
+  installs
