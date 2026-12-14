@@ -1,6 +1,6 @@
 # Playbook: change after lock
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -122,3 +122,17 @@ Each change has a class, a cost and a record.
 ## Effort
 
 15 minutes to classify and cost; the change itself as its class.
+
+## Choosing
+
+- **Do it now** fits a change to a claim from `compliance` or the client;
+  a claim wrong on screen cannot wait. If the new words do not fit the
+  locked hold, ask the `copywriter` for a form that fits, or move words to
+  the caption and end card, before asking for a new version.
+- **A variant for a test** fits a change to the first two seconds after
+  lock; the master stays. A new version of the master fits only a
+  decision that the hook was wrong.
+- **A new file for a new release** fits any change after release; the old
+  file is superseded, not edited.
+- **Say the cost first**: what moves, which pass re-runs, the time; a
+  quiet fix in the sound pass is the rejected alternative.

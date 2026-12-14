@@ -1,6 +1,6 @@
 # Playbook: hide or expose a fault
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -69,3 +69,14 @@ the `compositor` where clean-up is planned.
 ## Effort
 
 15 minutes a fault.
+
+## Choosing
+
+- **Hide** (a cut away, a close, a belonging title) fits a small fault;
+  **expose** fits a stylised look signed by the Director; **return**
+  fits a fault on the real product or a face or hand.
+- **A title that belongs** may cover a fault; a title added to cover one
+  is a quiet lie and is rejected.
+- **A clone or blur on a face or hand** is the compositor's, asked for
+  with frames; never done in the cut.
+- **Say the cost of a return** (an attempt and a delay) with the frames.

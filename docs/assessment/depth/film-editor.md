@@ -78,22 +78,22 @@ playbooks/auto-captions.md 1->2 settings, traps, Choosing added
 playbooks/batch-from-a-template.md 1 no Choosing, no dated settings
 1>2 playbooks/build-the-rough-cut.md - Choosing added; settings not vendor-dated
 playbooks/captions-by-shape.md 1->2 settings, traps, Choosing added
-playbooks/change-after-lock.md 1 no Choosing, no dated settings
+1>2 playbooks/change-after-lock.md - Choosing added; settings not vendor-dated
 1>2 playbooks/choose-takes.md - Choosing added; settings not vendor-dated
 playbooks/clean-frames-and-shot-request.md 1 no Choosing, no dated settings
 playbooks/close-out-and-archive.md 1 no Choosing, no dated settings
 playbooks/cut-a-recitation.md 1 no Choosing, no dated settings
-playbooks/cut-a-trailer.md 1 no Choosing, no dated settings
-playbooks/cut-an-action-sequence.md 1 no Choosing, no dated settings
-playbooks/cut-creator-style.md 1 no Choosing, no dated settings
-playbooks/cut-for-continuity.md 1 no Choosing, no dated settings
+1>2 playbooks/cut-a-trailer.md - Choosing added; settings not vendor-dated
+1>2 playbooks/cut-an-action-sequence.md - Choosing added; settings not vendor-da
+1>2 playbooks/cut-creator-style.md - Choosing added; settings not vendor-dated
+1>2 playbooks/cut-for-continuity.md - Choosing added; settings not vendor-dated
 1>2 playbooks/cut-to-voice-and-music.md - Choosing added; settings not vendor-da
 1>2 playbooks/deliver-the-film.md - Choosing added; settings not vendor-dated
 1>2 playbooks/drive-the-edit-suite.md - Choosing added; settings not vendor-date
 1>2 playbooks/fine-cut-and-lock.md - Choosing added; settings not vendor-dated
-playbooks/fix-a-live-film.md 1 no Choosing, no dated settings
+1>2 playbooks/fix-a-live-film.md - Choosing added; settings not vendor-dated
 playbooks/hand-over-to-a-person.md 1 no Choosing, no dated settings
-playbooks/hide-generated-faults.md 1 no Choosing, no dated settings
+1>2 playbooks/hide-generated-faults.md - Choosing added; settings not vendor-dat
 playbooks/keep-generated-sources.md 1 no Choosing, no dated settings
 playbooks/one-source-many-angles.md 1 no Choosing, no dated settings
 playbooks/review-and-brief-another-editor.md 1 no Choosing, no dated settings

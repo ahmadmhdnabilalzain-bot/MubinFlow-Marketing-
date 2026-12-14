@@ -3,7 +3,7 @@
 Scored 2026-12-14 by structure: Choosing,
 dated sources. Scale 0 to 3. Path is inside the pack.
 
-SKILL.md 1 no Choosing, no dated settings
+1>2 SKILL.md - short Choosing added
 checklists/plan-check.md 1 no Choosing, no dated settings
 examples/daleel-production-plan.md 1 no Choosing, no dated settings
 examples/rimal-production-plan.md 1 no Choosing, no dated settings
@@ -59,5 +59,5 @@ playbooks/review-gates.md 2 settings not reread
 1>2 playbooks/scope-a-brief-to-the-estimate.md - Choosing, traps added; no dated
 1>2 playbooks/write-the-production-plan.md - Choosing, traps added; no dated ven
 templates/production-plan.md 1 no Choosing, no dated settings
-tools.md 1 no Choosing, no dated settings
-uae.md 1 no Choosing, no dated settings
+1>2 tools.md - Choosing, traps added; model snapshot owned by generation pack
+1>2 uae.md - Choosing added; no UAE permit time readable

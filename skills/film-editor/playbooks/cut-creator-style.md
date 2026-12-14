@@ -1,6 +1,6 @@
 # Playbook: cut in the creator style
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when the plan asks for a creator-led, UGC or "native" look: a
 person talking to camera, a phone-shot feel, captions that move, no
@@ -231,3 +231,17 @@ date read before acting.
 
 90 minutes for a 20-second film with one speaker, 14 caption blocks and
 three cutaways.
+
+## Choosing
+
+- **Stay native** (jump cuts, raw voice, captions) fits a paid ad on a
+  scrolling feed; **polish** fits a film beside brand work on the
+  client's page, keeping the structure and dropping the roughest cues.
+  Mixing the two breaks the effect.
+- **Keep the creator's pacing** fits a cut that passes every check and is
+  better than the plan; write the difference in the `rough-cut`.
+- **Shorten the film** fits footage under 60 per cent of the plan's
+  length; slowing the creator is rejected.
+- **A labelled generated character** fits an obvious one; a realistic
+  person speaking in the first person for a regulated client is never
+  chosen.
