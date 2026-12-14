@@ -1,0 +1,76 @@
+/*
+  Multi-plane scene, CSS only. One sticky stage with `perspective`;
+  each layer sits at translateZ(-d * STEP) and is scaled back up by
+  the same factor so it still fills the frame. Scrolling dollies the
+  whole world toward the camera (scroll-driven animation), so near
+  planes travel further than far ones: real parallax from one number.
+*/
+.scene { --p: 900px; --step: 100px; position: relative; height: 340svh; }
+.pin {
+  position: sticky; top: 0; height: 100svh; overflow: hidden;
+  perspective: var(--p); perspective-origin: 50% 46%; background: #17163a;
+}
+.rig {
+  position: absolute; inset: 0; transform-style: preserve-3d;
+  transform: rotateX(calc(var(--py, 0) * -2.2deg))
+    rotateY(calc(var(--px, 0) * 3deg));
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.world { position: absolute; inset: 0; transform-style: preserve-3d; }
+.layer {
+  --d: 0; position: absolute; inset: -10% -10% -4%;
+  width: 120%; height: 114%; object-fit: cover; object-position: 50% 100%;
+  max-width: none; pointer-events: none; user-select: none;
+  transform: translateZ(calc(var(--d) * var(--step) * -1))
+    scale(calc(1 + var(--d) * 0.1112));
+}
+.copy { position: absolute; inset: 0; transform-style: preserve-3d; }
+.title {
+  position: absolute; left: var(--gutter); right: var(--gutter);
+  bottom: 18svh; margin: 0; font-weight: 700; letter-spacing: -0.045em;
+  font-size: clamp(44px, 9.4vw, 160px); line-height: 0.86; color: var(--ink);
+  transform: translateZ(140px);
+}
+.tag {
+  position: absolute; color: var(--ink); opacity: 0.85; white-space: nowrap;
+  transform: translateZ(calc(var(--z, 0) * 1px));
+}
+.tag::before { content: "["; color: var(--accent); margin-right: 6px; }
+.tag::after { content: "]"; color: var(--accent); margin-left: 6px; }
+.hint { left: var(--gutter); bottom: 5svh; --z: 160; }
+
+@supports (animation-timeline: scroll()) {
+  .world {
+    animation: dolly linear both; animation-timeline: scroll(root block);
+  }
+  .title { animation: lift linear both; animation-timeline: scroll(root); }
+  .hint { animation: fade linear both; animation-timeline: scroll(root); }
+  @keyframes dolly {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(0, -4%, 430px); }
+  }
+  @keyframes lift {
+    0%, 8% { opacity: 1; translate: 0 0; }
+    38% { opacity: 0; translate: 0 -12svh; }
+    100% { opacity: 0; translate: 0 -12svh; }
+  }
+  @keyframes fade { to { opacity: 0; } }
+}
+
+/* Phone: no pointer, shallower perspective stays; scroll does the work. */
+@media (hover: none) { .rig { transition: none; transform: none; } }
+
+/* Reduced motion: flat stack, no dolly, no pointer tilt. */
+@media (prefers-reduced-motion: reduce) {
+  .scene { height: 100svh; }
+  .world, .title, .hint { animation: none; }
+  .rig { transform: none; transition: none; }
+  .layer { transform: none; inset: 0; width: 100%; height: 100%; }
+  .title { transform: none; }
+  .tag { transform: none; }
+}
+
+@media (max-width: 700px) {
+  .tag { font-size: 9px; left: var(--gutter) !important; right: auto !important; }
+  .tag:nth-of-type(2) { top: 16svh !important; }
+}

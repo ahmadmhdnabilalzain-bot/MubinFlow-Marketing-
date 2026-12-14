@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import '../styles/depth.css';
+// d = depth index; the CSS turns it into translateZ and a scale.
+const layers = [
+  ['sky', 8], ['sun', 7.4], ['far', 6], ['city', 5.2], ['haze', 4.4],
+  ['mid', 3.4], ['near', 2], ['fore', 0.6],
+];
+---
+<Base title="CSS multi-plane depth">
+  <main>
+    <section class="scene" id="scene">
+      <div class="pin">
+        <div class="rig" id="rig">
+          <div class="world">
+            {layers.map(([name, d]) => (
+              <img class="layer" src={`/layers/${name}.svg`} alt=""
+                style={`--d:${d}`} width="1600" height="900"
+                decoding="async" />
+            ))}
+            <div class="copy">
+              <h1 class="title">Dune &amp; Dusk</h1>
+              <span class="tag mono" style="left:62%;top:22svh;--z:-80">
+                N 25.20 / E 55.27</span>
+              <span class="tag mono" style="left:12%;top:30svh;--z:-380">
+                plane 06 / far</span>
+              <span class="tag mono" style="right:8%;bottom:30svh;--z:60">
+                plane 02 / near</span>
+              <span class="tag mono hint">scroll to move the camera</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="after">
+      <p class="mono">Eight planes, one perspective</p>
+      <h2>Near things travel further than far things.</h2>
+      <p>Each plane sits at its own depth. The camera moves, not the
+        planes: that is why the parallax is exact and costs no script.</p>
+    </section>
+  </main>
+  <script is:inline src="/pointer-depth.js"></script>
+</Base>
