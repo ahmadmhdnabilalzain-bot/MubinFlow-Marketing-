@@ -39,6 +39,27 @@ per campaign so a leak can be revoked alone.
 - Rules a bot enforces: delete links from new members, restrict for a
   day, report to an admin. Never ban on a keyword alone.
 
+## Read 2026-12-14
+
+From Telegram's FAQ [S19806][S19807]:
+
+- Groups hold up to 200,000 members; channels have no cap and sign
+  posts with the channel name. The owner can switch on admin
+  signatures; otherwise nobody can tell which admin posted.
+- Each admin's rights are set one by one; a bot can be an admin, for
+  example one that screens join requests.
+- Large groups: Aggressive Anti-Spam, join requests, default member
+  permissions (restrict media, links or all messages), Recent Actions
+  (the last 48 hours of changes), and a hideable member list.
+- Invite links carry a name, an expiry and a member cap, and can
+  require admin approval.
+- Bot privacy: by default a bot sees only messages meant for it, shown
+  as "has no access to messages" in the member list; "has access to
+  messages" means privacy mode is off. Check that label after adding
+  any bot.
+- Slow mode is not on the FAQ; its delay field stays from the Bot API
+  [S8100]. The 30-second start remains [judgment].
+
 ## Limits
 
 A bot may send about 20 messages a minute in one group and about 30 a

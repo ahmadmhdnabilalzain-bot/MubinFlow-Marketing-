@@ -37,22 +37,28 @@ first number to fall.
 
 ## What each tool is for (read on 14 Dec 2026)
 
+- **Telegram group**: up to 200,000 members, topics, join requests
+  and Aggressive Anti-Spam, read 2026-12-14 [S19806].
 - **Telegram channel**: broadcast to an unlimited audience; posts are
   signed with the channel name; each admin gets separate rights;
   the owner can add only the first 200 subscribers, the rest join by
   link; deleting a message removes it for everyone [S8005] [S8007].
   Fits drops and updates; not a place for members to talk (use a
   linked group).
-- **Discord server**: roles split into members, moderators and
+- **Discord server** (read 2026-12-14 [S19800][S19801]; Arabic
+  filtering needs your own list): roles split into members, moderators and
   admins; moderators start with message and thread management and
   the powerful @everyone mention stays rare [S8003]. Fits live,
   topic channels and voice. Not for a client whose customers do not
   use it: setup cost with no audience.
 - **Discourse or another forum**: five trust levels that grant rights
-  as members read and post [S8000]; threads are searchable and kept.
+  as members read and post [S8000] (thresholds:
+  [forums](../j5/forums-discourse.md)); threads are searchable and kept.
   Fits support and how-to communities. Not for quick chat; it needs
   seeded content before it looks alive. Self-hosting is an open-source
   option; hosting and email costs are needs the owner decides.
+- **Slack**: guests on paid plans only, single-channel guests free up
+  to 5 per paid member [S19804]; fits working professionals.
 - **WhatsApp Channel and group**: Channel is one-way, private for
   followers, muted by default [S42]; group members see each other's
   numbers, so say so before adding anyone. Read the current limits on

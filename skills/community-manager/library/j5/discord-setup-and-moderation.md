@@ -35,6 +35,30 @@ from "AutoMod"; run from "Running it"; method choice from "Choosing".
    anything its token's holder can; give each bot the few permissions
    its job needs.
 
+## Read 2026-12-14
+
+From Discord's own help pages [S19800][S19801]:
+
+- Verification: five levels, none, low (verified email), medium (email
+  over 5 minutes), high (also member over 10 minutes), highest (also
+  verified phone). A verified phone supersedes the rest. Level is
+  server-wide, never per channel; administrators and moderators with
+  permission post regardless. Menu: Server Settings, Safety Setup
+  (community servers: DM and Spam Protection).
+- AutoMod: the ready-made word lists (insults and slurs, sexual
+  content, severe profanity) and the spam-content filter exist in
+  English only; only your own keyword rule reads Arabic. So the Arabic
+  and Arabizi list is not optional. Custom rule: up to 1,000 terms of
+  60 characters; `*` at the start, end or both sets prefix, suffix or
+  anywhere matching; a multi-word term matches only that exact phrase.
+- Actions: block with your own note (150 characters), alert to a
+  private channel, time-out (custom keyword and mention rules only).
+  Mention limit tops out at 50. Server Settings, AutoMod, on desktop;
+  rules cannot be edited on mobile.
+- Gaps: apps installed on the server are not flagged; Administrator
+  and Manage Server members are exempt; the spam filter misses copy
+  and paste repeats and friend-request spam. Plan a human read.
+
 ## Roles
 
 Keep five: owner (client), moderator, helper (trusted member),
@@ -77,8 +101,9 @@ first.
   one answer in private; use [WhatsApp](whatsapp-business-setup.md)
   and the inbox.
 - Verification 4 fits prize servers; level 2 fits the rest.
-- Not run here: Discord was not opened; settings come from the
-  developer docs, so check the app menu names on the day.
+- Not run here: no server was opened. Settings come from the
+  developer docs and the help pages read 2026-12-14; check menu names
+  on the day. The 5, 10 and 15 role figures stay [judgment].
 
 Failure modes: moderator with Administrator; AutoMod rules never
 tested; the alert channel unread; a server launched with no
