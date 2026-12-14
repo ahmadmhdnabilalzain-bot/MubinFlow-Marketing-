@@ -102,7 +102,6 @@ name the move.
 ## Router
 - [Owner terms](owner-terms.md): "client says", "one more round",
   "refund", "cancel", "we will not pay", a third look.
-
 Playbooks, one per job:
 - [Critique rendered work](playbooks/critique-rendered-work.md): read
   first for any finished mark, page, post, card, profile or film.
@@ -144,7 +143,6 @@ Playbooks, one per job:
   after a re-render ("one fix and a re-render", "only the end card
   changed", "last-minute change"): re-measure the whole file.
 - [Beat the field](playbooks/beat-the-field-side-by-side.md): beside rivals.
-
 Frameworks, by topic:
 - [Critique](frameworks/the-critique.md): director's questions, then checks.
 - [Rubric](frameworks/critique-rubric.md): level 1 to 5, a studied piece each.
@@ -180,7 +178,6 @@ Frameworks, by topic:
 - [Expected spend](frameworks/expected-spend.md): a plan priced at its share.
   [Field data](frameworks/field-data-after-launch.md): after a site verdict.
   [Arabic edition rows](frameworks/arabic-edition-rows.md): lang, dir, icons.
-
 Templates (one per kind of review) and examples:
 - Templates, read to write one: [plan](templates/review-generation-plan.md),
   [attempt](templates/review-attempt.md),
@@ -203,7 +200,6 @@ Templates (one per kind of review) and examples:
 - Disclosure records: [picture](examples/disclosure-record-picture.md),
   [film](examples/disclosure-record-film.md) (a rule that moved),
   [voice](examples/disclosure-record-voice.md).
-
 Checklists:
 - Before a verdict: [plan](checklists/plan-review.md),
   [attempt](checklists/attempt-acceptance.md),
@@ -223,11 +219,17 @@ Checklists:
   phone, floors and stops.
   [Blind score sheet](checklists/blind-score-sheet.md): one judge's
   scores and ranks in a blind lineup.
-
 Pack files:
 - [UAE angle](uae.md): read for dress, setting, language and calendar.
   [Tools](tools.md): the viewer, meters and the host's records.
   [Sources](sources.md): read to check a tagged fact.
+- Measured QC: [index](measured-qc-index.md), [film](frameworks/measured-qc.md),
+  [metrics](frameworks/video-metrics.md),
+  [artefacts](frameworks/artefact-guide.md),
+  [timed-text](frameworks/timed-text-conformance.md),
+  [web](frameworks/web-qa.md), [print](frameworks/design-print-qa.md),
+  [tools](frameworks/qc-tools-register.md),
+  [film-run](playbooks/measured-qc-run.md), [web-run](playbooks/web-qa-run.md).
 
 Shared packs: [media-generation](../media-generation/SKILL.md),
 [video-editing](../video-editing/SKILL.md),
@@ -235,7 +237,6 @@ Shared packs: [media-generation](../media-generation/SKILL.md),
 [video-production](../video-production/SKILL.md),
 [compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md),
 [measurement](../measurement/SKILL.md).
-
 Load [taste](../taste/SKILL.md) for the studied library (indexes:
 [logos](../taste/library/logos/index.md),
 [websites](../taste/library/websites/index.md),
@@ -243,7 +244,6 @@ Load [taste](../taste/SKILL.md) for the studied library (indexes:
 [cards](../taste/library/cards/index.md),
 [profiles](../taste/library/profiles/index.md)), the defaults, tells;
 never score work you made.
-
 Right first time (protocol 17): a refused paid attempt names its cause,
 because the output is logged as waste with it. Work below the pass mark,
 or one you returned, is never cleared for a client: send it back with
