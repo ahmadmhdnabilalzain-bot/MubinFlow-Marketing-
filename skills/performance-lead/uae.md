@@ -1,8 +1,8 @@
 # The UAE angle for the Performance Lead
 
 Verified: 2026-12-14 (read today: [S18221], [S18223], [S18216], [S18229],
-[S18230], [S18231]; the VAT page was down for maintenance, so the 5 per
-cent line keeps its 2026-12-06 reading [S19]; the regulator's name is
+[S18230], [S18231]; the 5 per cent VAT line re-read in the guidance PDF [S19];
+the regulator's name is
 settled by the compliance pack). General facts on people, calendar and language
 are in the [UAE market pack](../uae-market/SKILL.md); platform ad rules
 are in the [compliance pack](../compliance/SKILL.md). This file holds

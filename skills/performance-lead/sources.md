@@ -155,7 +155,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: UAE Government portal
 - url: https://assets.u.ae/api/public/content/83fd7b167a6c4d948c161a6c5307f316?v=bf3ffd55
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: standard VAT rate of 5 per cent
 
@@ -438,9 +438,9 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: IAB and Media Rating Council
 - url: https://www.iab.com/wp-content/uploads/2015/06/MRC-Viewable-Ad-Impression-Measurement-Guideline.pdf
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
-- supports: (read as a search summary; page not opened) viewable
+- supports: viewable
   means half the pixels in view for a set time, which differs for
   video
 
@@ -449,9 +449,9 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google Ad Manager Help
 - url: https://support.google.com/admanager/answer/10368261
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
-- supports: (read as a search summary; page not opened) a buyer
+- supports: a buyer
   may treat a node not listed in the publisher's ads.txt as
   unauthorised
 

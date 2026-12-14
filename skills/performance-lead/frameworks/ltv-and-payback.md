@@ -1,6 +1,7 @@
 # Lifetime value and payback
 
-Verified: 2026-12-10; Target ROAS help re-read 2026-12-14 [S15710].
+Verified: 2026-12-14 (Target ROAS help [S15710] and the VAT guidance PDF
+[S19] re-read that day).
 
 Use this when a target CPA sits above the first
 order's contribution, when the client asks "what is a customer worth",

@@ -1,6 +1,7 @@
 # When to call a lift test, and how to read it
 
-Verified: 2026-12-11
+Verified: 2026-12-14 (platform minimums read that day [S18204], [S15708];
+the design steps are the agency's own method [judgment])
 
 Use when a number looks too good, a large move of money rests on a
 platform's own claim, or someone says the ads "caused" a result. Do
@@ -59,7 +60,11 @@ a design; this file says when the design is a real test.
      a holdout inside the audience instead.
    - Never match on size alone.
 3. **Platform lift study** for brand reach on one platform when the rep
-   states the minimum spend and you accept their method.
+   states the minimum spend and you accept their method. Meta's guide for
+   Conversion Lift is USD 5,000 and 500 conversions in a campaign from
+   the past year [S18204]; Google's Conversion Lift is not open to
+   every account [S15708]. Most small UAE accounts fall under both
+   [judgment]: use the geo design.
 
 ## Run it
 

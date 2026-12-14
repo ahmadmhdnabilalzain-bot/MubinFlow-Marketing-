@@ -1,6 +1,7 @@
 # Unit economics for targets and budgets
 
-Verified: 2026-12-14 (Google Ads Target ROAS help read that day [S15710]).
+Verified: 2026-12-14 (Google Ads Target ROAS help [S15710] and the VAT
+guidance PDF [S19] read that day).
 
 Use this before any target, budget or scale decision. The definitions
 (contribution per order, break-even return on ad spend, payback,
