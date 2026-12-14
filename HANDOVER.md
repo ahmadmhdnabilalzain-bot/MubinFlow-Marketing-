@@ -198,6 +198,26 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 14 December, 23:55 UTC (Taxi removed; mubinflow.ae home built)
+
+- The transitions starter has no Taxi: a 54-line View Transitions
+  client router (`src/router.js`) swaps `<main>` and keeps the canvas
+  (4jg). Recipes and sources updated; Taxi stays only as a "not this"
+  line in the master guide.
+- `site-v2/`: the new mubinflow.ae home in English and Arabic, built
+  by a worker acting only as the web-developer agent from its pack
+  (4ih, 4ir, 4is, 4in). `DECISIONS.md` names the rule for each choice;
+  `compare/` holds the after pictures. site-bar-check passes in both
+  languages, static and live.
+- Open for the next lead, after the list below:
+  - site-v2: Arabic static mode CLS 0.111 (decide the tier in the
+    inline head script); Arabic page shows English product screens;
+    no custom shader (G28) or page transitions (G32); cold hero
+    review, Arabic gate, phone trace and screen reader not run;
+    `/marketing/` and `/contact/` are placeholders.
+  - `tools/check-lines.mjs` does not scan `.js`, so the 80-character
+    rule is not enforced on site code.
+
 #### 14 December, 23:00 UTC (wrap-up: all running units merged)
 
 - Owner instruction: finish the running units, get them green, merge,
