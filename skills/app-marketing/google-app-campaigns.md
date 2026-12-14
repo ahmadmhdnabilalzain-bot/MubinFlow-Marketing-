@@ -118,3 +118,10 @@ date read before acting.
 - Reading install cost across Android and iOS as one number.
 - Using the same video in landscape for all ad shapes; supply
   portrait and square too.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S25] [S24]
+[S28] [S14430].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

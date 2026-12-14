@@ -112,3 +112,10 @@ at least 2 channels, VAST 2.0 or 3.0, no VPAID or wrapper tags [S91].
 - Text and logos near the edges of vertical placements.
 - Arabic headlines wrapping beyond two lines.
 - Using VPAID tags on CTV.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14474]
+[S91] [S107] [S108] [S109] [S19] [S822] [S809] [S110].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

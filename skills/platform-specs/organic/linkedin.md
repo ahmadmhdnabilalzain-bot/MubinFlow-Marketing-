@@ -82,3 +82,10 @@ unchanged since 2026-12-06.
   host that and link.
 - Hiring post: Career Page Life tab sizes apply only with the Career
   Pages upgrade [S23].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S22]
+[S14409] [S23] [S21] [S24].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

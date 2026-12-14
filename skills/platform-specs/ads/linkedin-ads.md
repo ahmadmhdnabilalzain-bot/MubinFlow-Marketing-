@@ -70,8 +70,13 @@ video ads are described as being tested and released gradually.
   same form for all cards.
 
 ## Not covered
-- Lead Gen Form field count: not read on LinkedIn's help page; do not
-  assume 12 [unverified].
+- Lead Gen Form, read 2026-12-14 [S16615][S16616]: up to 12 fields in all
+  (first name, last name and email are preselected and count); up to 3
+  custom questions of 100 characters, each required, multiple choice
+  or single-line text; form headline 60 characters, details 160, form
+  image 552 x 200 px; privacy policy URL required, privacy text up to
+  2,000 characters; up to 5 disclosure checkboxes of 500 characters.
+  Fewer fields lift completion [judgment]; the cap is not a target.
 
 ## When the standard move is wrong
 - A 1.91:1 landscape image for a mobile-first B2B audience wastes
@@ -108,3 +113,10 @@ date read before acting.
 - A headline written at the 200 maximum; it truncates near 70.
 - Using YouTube or Vimeo links as video ads; they are not.
 - More than four emojis; rejection risk.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14472]
+[S5] [S26] [S27] [S56] [S57].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

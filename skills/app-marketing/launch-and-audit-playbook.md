@@ -92,3 +92,10 @@ every checklist line is marked pass or fail with an evidence note.
 - Skipping the Developer Mode install; first real data arrives 24 to
   48 hours later and hides errors.
 - Hard-coding the Rimal Roastery numbers into a real client plan.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S15] [S25]
+[S9] [S2] [S28] [S3] [S29] [S31] [S12] [S30].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

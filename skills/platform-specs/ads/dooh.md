@@ -91,3 +91,10 @@ date read before acting.
 - Leaving the audio track in a silent file.
 - A last frame that jumps into the first on loop.
 - Delivering one file to every owner.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14482]
+[S117].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

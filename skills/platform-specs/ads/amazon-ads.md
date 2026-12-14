@@ -76,7 +76,10 @@ responsive creative US only as of June 2026) were read again and match.
   500 MB; minimum 15 Mbps for Prime Video and 8 Mbps elsewhere,
   50 Mbps recommended for Prime Video; constant frame rate [S91].
   Lengths on Prime Video: 15, 30, 45 and 60 seconds in the US and
-  Canada. The UAE row was not read [unverified]. Third-party
+  Canada. Read 2026-12-14 [S16617]: the page's locale list names
+  UAE and says supply source availability varies by locale; it gives no
+  UAE length row, so confirm lengths and Prime Video inventory with the
+  account team [unverified]. Third-party
   exchange inventory takes any length at the publisher's discretion.
 
 ## Audio ads [S92]
@@ -121,3 +124,10 @@ responsive creative US only as of June 2026) were read again and match.
 - Prices, saving claims or exclamation marks in display headlines.
 - Safe area ignored in the lower right of video.
 - Assuming a US-only feature is available in the UAE.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S93] [S89]
+[S14477] [S94] [S95] [S90] [S91] [S92].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

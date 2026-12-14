@@ -152,3 +152,13 @@ successor) were all read again and match.
 - Quick replies placed between other button types; the API errors.
 - Percent-encoding missing in a URL variable with Arabic text.
 - Treating a template as free because it was sent inside a window.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S47] [S58]
+[S59] [S88] [S87] [S86] [S14462] [S60] [S61] [S14484].
+Not readable today (bot check, script-only page or empty): [S46]. Lines resting
+only on them keep the earlier dated reading and are [unverified] until a person
+opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

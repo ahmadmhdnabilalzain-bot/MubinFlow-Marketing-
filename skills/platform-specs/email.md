@@ -113,3 +113,10 @@ no change.
 - `<style>` blocks beyond 16,384 characters in Gmail.
 - Web fonts that do not load in Gmail; use a fallback stack.
 - Pasting HTML into compose; head and style are stripped.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14485]
+[S49] [S50] [S62] [S48] [S51] [S52].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

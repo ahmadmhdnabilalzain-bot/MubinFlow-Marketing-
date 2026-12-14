@@ -679,3 +679,56 @@
 - tier: P
 - supports: marketing site still says four categories, service and reply
   utility free, and 72 hours; it lags the developer page, which governs
+## S16625
+- title: Reference - Catalog (feed fields and formats)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/catalog/reference.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: feed formats CSV, TSV, RSS and Atom XML; id 100, title 200,
+  description 9,999 characters; image 500 x 500 minimum under 8 MB; price
+  format
+## S16626
+- title: Fulfilled by partner (FBP) fees in UAE
+- publisher: noon Seller Help Center
+- url: https://support.noon.partners/portal/en/kb/articles/fulfilled-by-partner-fbp-fees-in-uae
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: referral fee table from 10 September 2026, minimum AED 1, food 9
+  per cent, apparel 27 per cent
+## S16627
+- title: Advertising solutions for Amazon vendors
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/library/guides/vendors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a sale is attributed when a shopper who clicks an ad buys the
+  brand's products within 14 days
+## S16628
+- title: Designing a URL structure for ecommerce websites
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/ecommerce/designing-a-url-structure-for-ecommerce-sites
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fragment URLs read as one page; duplicate URLs waste crawl;
+  changing values create endless URLs
+## S16629
+- title: Pagination, incremental page loading, and Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link pages sequentially; avoid indexing filter and sort URLs
+## S16630
+- title: Qualify your outbound links to Google
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rel sponsored for ads and paid placements; rel ugc; rel nofollow

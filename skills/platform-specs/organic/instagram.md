@@ -13,15 +13,22 @@ does the posting.
 - Practical master: 1080 x 1350 (4:5) [judgment]. Square 1:1 and 4:5
   both sit in the allowed range.
 - Caption: 2,200 characters, 20 @ tags [S38].
-- Hashtags: the Help Center now says up to 5 tags on a post; a caption
-  or comment with more will not post [S126]. This replaces the older
-  figure of 30; use 3 to 5, see
+- Hashtags: three vendor pages give two numbers, all read 2026-12-14.
+  The Help Center says up to 5 tags on a post and a comment with more
+  will not post [S16602]. The Ads Guide caption row and the Graph API
+  caption field both say 30 [S16603][S16604]. Settled: 5 is the limit a
+  person meets in the app; 30 is a validation ceiling for ads and API
+  calls, not a target. Plan for 5 or fewer everywhere; see
   [hashtags](hashtags-and-handles.md).
 - Alt text: up to 1,000 characters, on image posts only [S38].
 - Up to 3 collaborators on a feed image, Reel or carousel [S38].
 
-## Carousel [S38]
+## Carousel [S38][S16604]
 - Up to 20 images, videos or a mix; Reels cannot go in a carousel.
+  Read 2026-12-14 on the media reference and the publishing guide
+  [S16604][S16605].
+- Carousel items take no caption of their own; `alt_text` works on an
+  image item; a caption on a child is not supported [S16604].
 - Caption and location are set on the carousel, not on each item.
 
 ## Reels
@@ -87,7 +94,12 @@ Read 2026-12-14 on the Graph API reference (page updated 2026-09-28,
 version v27.0). Earlier reading 2026-12-06 [S38] gave the same media
 limits; these operational limits are new in this file.
 - A container expires after 24 hours; publish before then.
-- An account can create 400 containers in a rolling 24 hours. Whether
+- Publishing cap, settled 2026-12-14: the publishing guide states 100
+  API-published posts in a moving 24 hours with a carousel counted as
+  one, and its own carousel section states 50 [S16605]. The two lines
+  sit on one page and disagree; the vendor has not reconciled them.
+  Plan on 50 and read `content_publishing_limit` for the live figure.
+- An account can create 400 containers in a rolling 24 hours [S16604]. Whether
   carousel child containers count toward it is not stated on the page
   [unverified]; budget as if each child does.
 - Page Publishing Authorization and two-factor authentication on the
@@ -128,3 +140,13 @@ limits; these operational limits are new in this file.
 - Arabic and English in one asset: two carousels or two Reels, one
   per language, rather than one caption mixing both; the caption cap
   is characters, but readers see two or three lines [judgment].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S38] [S7]
+[S14400] [S127] [S129] [S130] [S131] [S12] [S15] [S126].
+Not readable today (bot check, script-only page or empty): [S128]. Lines
+resting only on them keep the earlier dated reading and are [unverified] until
+a person opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

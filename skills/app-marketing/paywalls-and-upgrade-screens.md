@@ -143,6 +143,23 @@ free trials are set up in App Store Connect; upgrades and downgrades
 must not let a person subscribe twice to variations of the same
 thing; before asking, describe what the person gets for the price.
 
+## Google Play billing, read 2026-12-14 [S16620]
+- A subscription holds base plans; an offer sits on a base plan and
+  has phases, each a free trial or an introductory price. Offers are
+  shown only to users who meet the eligibility you set (new customer,
+  upgrade, or developer-determined, where Play does not check).
+- A declined renewal first gets a grace period, in which the person
+  keeps access, then an account hold, in which access must stop; if
+  the hold ends unresolved the subscription expires. The page lets
+  the developer set both lengths and states no default number.
+- A price rise needs a notice period of at least 30 or 60 days
+  depending on the country or region, and an in-app notice naming the
+  plan, old price, new price and date. The page does not list the UAE
+  figure; read the Play Console for the account [unverified].
+- Method: put grace-period and hold access rules in the brief before
+  build, since the store state, not the app, decides who pays
+  [judgment, resting on the states above].
+
 ## Choosing
 - Content or tool with weekly use: monthly and annual plans, annual
   shown with its monthly equivalent. Not weekly plans on a utility
@@ -164,3 +181,10 @@ thing; before asking, describe what the person gets for the price.
 - Restore purchases missing; a common rejection.
 - Price shown in dollars to an AED storefront; use the store's
   localised price string.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S41] [S42]
+[S14441].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

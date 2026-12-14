@@ -158,3 +158,18 @@ UAE judgement are ours.
   after the return window or delivery confirmation.
 - A public code that reaches coupon sites; use unique codes.
 - Missing the disclosure line in the creator brief.
+
+## Vendor basis for link handling, read 2026-12-14
+- Google's outbound link page [S16630] asks for rel="sponsored" on links
+  that are advertisements or paid placements, rel="ugc" on links in
+  user-generated content, and rel="nofollow" where neither fits. An
+  affiliate or paid-referral link on a client site therefore takes
+  rel="sponsored". Commission rates, cookie windows and the double-sided
+  reward sizes in this file are the pack's own methods [judgment];
+  no vendor page was found that sets them.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S58].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

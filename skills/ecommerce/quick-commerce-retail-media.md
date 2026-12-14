@@ -104,3 +104,10 @@ rate card or console was found again.
 - A quote for impressions with no sales report.
 - Booking a slot before the SKU is listed and in stock.
 - Reading a trade press announcement as a live product.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S55] [S56]
+[S53] [S52] [S54] [S14459].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

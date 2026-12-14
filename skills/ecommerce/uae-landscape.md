@@ -92,3 +92,10 @@ date read before acting.
 - Treating USD 179.31 million as quick commerce size; it is one
   narrow estimate.
 - Counting social commerce orders under the store with no source tag.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S20] [S21]
+[S14461] [S3] [S7].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

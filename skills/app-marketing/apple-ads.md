@@ -37,7 +37,15 @@ Attribution of the installs it drives is in
   times and reporting. [S22]
 - Keep each ad group to one keyword theme. [S22]
 
-## Recommended structure (judgment)
+Campaign type matters for the structure below. Read 2026-12-14 [S16623]: a
+Maximize Conversions search results campaign creates its ad group with
+Search Match on as a requirement and audience set to all eligible
+users, and negative keywords can still be added; a Manage Bids
+campaign keeps Search Match optional and a default max CPT bid. Use
+Manage Bids for the brand and category campaigns that need exact
+control, and keep Maximize Conversions for discovery [judgment].
+
+## Recommended structure (judgment, on the settings above)
 
 1. **Brand** (exact match on the app's own name and Arabic spelling):
    defensive, small budget, high conversion. [judgment]
@@ -66,11 +74,11 @@ Attribution of the installs it drives is in
 
 ## UAE availability
 
-Apple's country page read on 2026-12-10 did not list the UAE by name,
-and a 2019 news report listed it. On 2026-12-14 the Apple Ads help
-pages for ad formats and country availability both returned "page
-can't be found", so the check could not be repeated. Confirm in the
-Apple Ads account before planning budget. [unverified]
+Apple's countries and regions page, read 2026-12-14 [S16624], lists the
+United Arab Emirates. The placement page gives 91 storefronts for Today
+tab, Search tab and search results and 90 for product pages; whether the
+UAE is in the product page set is not stated, so confirm in the Apple
+Ads account before planning product page budget.
 
 ## Failure modes
 
@@ -109,3 +117,13 @@ date read before acting.
   placement or in-app event cards, not search results.
 - Client wants Android and iOS compared: do not; costs and
   attribution differ ([skan-adattributionkit](skan-adattributionkit.md)).
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S23] [S22]
+[S13].
+Not readable today (bot check, script-only page or empty): [S21]. Lines resting
+only on them keep the earlier dated reading and are [unverified] until a person
+opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

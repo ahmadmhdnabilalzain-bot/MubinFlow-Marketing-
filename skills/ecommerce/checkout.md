@@ -101,3 +101,10 @@ date read before acting.
 - A promo code box that sends shoppers to hunt codes [judgment].
 - English-only error messages in an Arabic checkout.
 - Testing only on a fast office connection; test a mid-range phone.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S5] [S22]
+[S12] [S14452].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

@@ -123,3 +123,10 @@ date read before acting.
 - A sale priced without the break-even table.
 - Promising delivery dates the carrier's holiday notice does not
   support.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S17] [S18]
+[S14463].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

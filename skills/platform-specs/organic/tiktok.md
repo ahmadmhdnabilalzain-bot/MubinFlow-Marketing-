@@ -2,9 +2,11 @@
 
 Verified: 2026-12-14
 
-TikTok's own consumer Help Center pages did not load in this
-session. The figures below come from the developer Content Posting
-API; an in-app upload may allow more. Re-check in the app.
+TikTok's consumer Help Center pages (profile photo, uploading, video
+length) were tried on 2026-12-14 and render only the menu, no article
+text, so they stay unread. The figures below come from the developer
+Content Posting API and the ads help page, both read 2026-12-14; an
+in-app upload may allow more. Re-check in the app.
 
 ## Video [S39]
 - Formats MP4 (recommended), WebM, MOV; H.264 recommended, also
@@ -25,9 +27,10 @@ API; an in-app upload may allow more. Re-check in the app.
   then repeat with Arabic text; record both results with the date.
 
 ## Caption and flags (API) [S14401]
-- Video caption: 2,200 UTF-16 runes. An emoji or an Arabic letter in
-  a supplementary plane can count as two runes, so a caption near the
-  cap may be cut; stay 10 percent under [judgment].
+- Video caption: 2,200 UTF-16 runes, re-read 2026-12-14 [S16608]. An emoji or
+  an Arabic letter in a supplementary plane can count as two runes, so a
+  caption near the cap may be cut; stay 10 percent under [judgment: the page
+  gives the count, not the margin].
 - Hashtags and mentions are parsed from the caption by spaces or new
   lines, so a hashtag glued to Arabic text without a space is lost.
 - Duet, Stitch and comment switches are forced off where the creator's
@@ -46,7 +49,8 @@ API; an in-app upload may allow more. Re-check in the app.
 
 ## Safe areas
 - TikTok publishes downloadable safe-zone files for ads, with a
-  separate right-to-left set for Arabic [S35]. Use the same files
+  separate right-to-left set for Arabic, read again 2026-12-14
+  (page last updated June 2026) [S35][S16606]. Use the same files
   to place text on organic video; the caption and buttons occupy
   the bottom and right [S35][judgment].
 
@@ -85,3 +89,10 @@ API; an in-app upload may allow more. Re-check in the app.
 - Many clients through one tool: ask early whether the tool's client
   is audited; if not, test with the client's own app flow or post by
   hand. Not worth promising scheduled public posts before then.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S39] [S35]
+[S14402] [S14401] [S14403].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

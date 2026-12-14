@@ -71,3 +71,10 @@ These are the Reels Publishing API limits for Pages.
 - Many Pages posted by one tool: count against 30 posts per 24 hours
   per Page; a daily post plus Stories is far below it. Not a
   concern except for bulk back-fills [S14404].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S40] [S41]
+[S14404] [S11] [S15].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

@@ -16,11 +16,12 @@ plan on no Arabic delivery until Google says otherwise. Eligible
 campaigns are Search, Shopping and Performance Max; text and Shopping
 ads appear; exact and phrase match serve only on queries with direct
 commercial intent, while AI Max, broad match, Shopping and Performance
-Max can match the AI response contextually. The OpenAI help pages for
-ChatGPT ads returned no text today, so the ChatGPT figures stay as read
-on 2026-12-10 [unverified today].
+Max can match the AI response contextually. The two OpenAI help pages
+for ChatGPT ads rendered today ([S16611] and [S16612], both marked "Updated: 3
+days ago") and match every ChatGPT figure below. Neither page names a
+country list, so UAE availability stays unconfirmed.
 
-## ChatGPT Ads [S113][S114]
+## ChatGPT Ads [S113][S114][S16611][S16612]
 
 - Ads appear below ChatGPT answers. Each shows advertiser name,
   favicon, title, copy, landing page and image assets.
@@ -70,7 +71,8 @@ on 2026-12-10 [unverified today].
 ## When the standard move is wrong
 
 - Treating a ChatGPT ad like a search ad with keywords: it is
-  matched on conversation context and the landing page [S113].
+  matched on conversation context and the landing page, with
+  advertiser context hints that do not guarantee delivery [S113][S16611].
 - Uploading a 4:5 image: use 1:1 or 16:9 [S113].
 - Expecting an AI Mode report line: results come in aggregate with
   Search reporting; no split [S115].
@@ -85,7 +87,8 @@ on 2026-12-10 [unverified today].
    [S115].
 3. **Landing-page match.** For ChatGPT ads the page is part of
    matching; make the first screen state the offer in the same words
-   as the ad [S113].
+   as the ad [S113]. The page names the landing page as a matching
+   signal; the "same words" rule is a method [judgment].
 4. **Test envelope.** Spend a capped trial, 5 percent of the search
    budget, and judge by assisted conversions, since no split report
    exists for AI Mode [S115][judgment].
@@ -103,3 +106,10 @@ on 2026-12-10 [unverified today].
 - Planning an AI Mode line in the report; there is none.
 - Expecting to opt out of AI explainers; you cannot.
 - Writing keywords for ChatGPT; it matches on context.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14478]
+[S113] [S114] [S115].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

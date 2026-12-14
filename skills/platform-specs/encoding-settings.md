@@ -28,7 +28,7 @@ above a cap, so treat a cap as a refusal risk [judgment].
 |---|---|---|
 | Instagram API video 25 Mbps | cap | [S38] |
 | Instagram API audio 128 kbps | target | [S38] |
-| X help page 25 Mbps | cap | [S29] |
+| X help page 25 Mbps (not re-read; bot check) | cap | [S29] |
 | X API 5 Mbps (min, 720p) | target | [S81] |
 | X table 2 Mbps at 720p | target | [S81] |
 | LinkedIn 192 kbps to 30 Mbps | floor, cap | [S82] |
@@ -154,3 +154,13 @@ Done when each destination file has a stated rate and the reason.
 - Converting 30 to 25 afterwards.
 - Variable GOP from a default exporter; set it closed.
 - Letting audio sample rate float above 48 kHz.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14487]
+[S38] [S81] [S82] [S35] [S12] [S41] [S44] [S77] [S7] [S26] [S39] [S85].
+Not readable today (bot check, script-only page or empty): [S29] [S79]. Lines
+resting only on them keep the earlier dated reading and are [unverified] until
+a person opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

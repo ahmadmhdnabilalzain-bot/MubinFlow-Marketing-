@@ -99,3 +99,11 @@ Tag these [unverified] wherever they appear.
 - A marketing API tool using the Limited access tier cap of 60 at launch
   time [S8804].
 - Quoting an uploads-a-day figure that no page gives.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14486]
+[S67] [S41] [S36] [S68] [S72] [S70] [S69] [S4] [S3] [S73] [S65] [S66] [S58]
+[S88] [S87] [S63] [S71] [S8804] [S64] [S20].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

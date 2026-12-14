@@ -67,7 +67,8 @@ figures could not be re-checked.
 - Amazon audio ad: -14 dBFS RMS; -0.2 dBFS peak.
 - Gulf radio: the station's traffic desk names it; take it in
   writing [unverified].
-- Anghami: unverified; ask.
+- Anghami: no advertiser spec page found by search on 2026-12-14
+  (only other publishers' sheets came back); unverified; ask.
 
 ## When the standard move is wrong
 
@@ -102,3 +103,10 @@ figures could not be re-checked.
 - Mastering at -14 LUFS for Spotify ads.
 - Shipping a hot WAV as an MP3 and failing the true-peak check.
 - Treating the Canvas 200 KB limit as certain; confirm.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14479]
+[S111] [S112] [S92].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

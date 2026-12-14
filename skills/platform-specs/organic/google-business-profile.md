@@ -66,3 +66,10 @@ date read before acting.
   without product content; ask the compliance pack first [S4].
 - Branches with 10 or more locations: use the bulk spreadsheet
   upload, not 10 manual uploads [S3].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S3]
+[S14407] [S4] [S14408].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

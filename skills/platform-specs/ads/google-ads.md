@@ -160,3 +160,10 @@ Video: 10 to 60 seconds recommended, three per ratio [S17].
 - Counting width: a 30-character Arabic headline may not fit; test.
 - Missing a headline of 15 characters or fewer in PMax.
 - Reusing a Demand Gen 40-character headline in PMax, which allows 30.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S16] [S1]
+[S14471] [S824] [S821] [S17] [S823] [S18] [S19] [S822].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

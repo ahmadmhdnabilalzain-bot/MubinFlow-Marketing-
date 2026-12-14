@@ -36,17 +36,17 @@ carriers or writing a returns policy.
 
 ## Returns policy
 
-- UAE consumers can return goods bought through modern technology
-  where they are defective, damaged, not as described or delivered too
-  late to be useful; the right is lost if the goods are used, the
-  statutory period passes, or the goods are perishable or listed as
-  non-returnable by the Minister. [S27] The three-week period comes
-  from a law-firm summary; the law's own text could not be opened, so it
-  is [unverified]. The home for law is the
-  [compliance](../compliance/SKILL.md) pack: see its
-  `consumer-protection` file. The law reaches businesses selling to
-  UAE consumers from outside the UAE. [S28] Any stricter rule here is
-  the agency's own working rule.
+- UAE consumers can return goods bought through modern technology where they
+  are defective, damaged, not as described or delivered too late to be useful;
+  the right is lost if the goods are used, the statutory period passes, or the
+  goods are perishable or listed as non-returnable by the Minister. [S27] The
+  three-week period comes from a law-firm summary; the law's own text could not
+  be opened on 2026-12-14 either (the legislation portal renders no text to a
+  reader and its download returns a web page), and the u.ae consumer protection
+  page gives no period, so it is [unverified]. The home for law is the
+  [compliance](../compliance/SKILL.md) pack: see its `consumer-protection`
+  file. The law reaches businesses selling to UAE consumers from outside the
+  UAE. [S28] Any stricter rule here is the agency's own working rule.
 - Whether opened roasted coffee counts as perishable under this rule
   is unsettled. The client's terms must say how opened or unopened
   coffee is treated, and counsel should confirm before launch.
@@ -112,3 +112,10 @@ date read before acting.
 - Promising next-day to emirates the courier serves in two days.
 - Not logging return reasons as codes.
 - Writing the return policy from another country's template.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S10] [S5]
+[S22] [S29] [S7] [S27] [S28].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

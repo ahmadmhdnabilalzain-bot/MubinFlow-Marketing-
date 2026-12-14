@@ -26,8 +26,11 @@ listing, and the blended return to judge budget between channels.
 - Amazon Attribution (non-Amazon traffic): 14-day, last touch. [S37]
 - noon Product Ads: 7 days, clicks only; Brand Ads 14 days, clicks;
   Display 7 days views and 30 days clicks. [S43]
-- Amazon sponsored ads windows differ by ad type and marketplace;
-  read the console's column definitions before comparing. [unverified]
+- Amazon's vendor guide, read 2026-12-14 [S16627], says a sale is
+  attributed when a shopper who clicks an ad buys the brand's products
+  within 14 days. Sponsored ads windows still differ by ad type and
+  marketplace and no help page stating each was found; read the
+  console's column definitions before comparing. [unverified]
 - Rule: before putting two channels side by side, write each window
   and each click or view rule in the report's header.
 
@@ -132,3 +135,10 @@ release (release level, LEDGER 4a).
 - Pausing during a sale, which contaminates the test.
 - Using a window from another network's help page.
 - Reading a retailer's bundled "uplift" without a control group.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S37] [S43]
+[S3] [S35] [S36] [S40] [S52] [S41].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

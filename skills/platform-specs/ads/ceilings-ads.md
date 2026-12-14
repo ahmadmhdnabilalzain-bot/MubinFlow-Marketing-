@@ -105,3 +105,12 @@ and match; the delivered-size lines with no platform page stay
 ## Traps
 - Assuming the accepted maximum is what viewers see.
 - Mixing organic and paid ceilings in one table.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14490]
+[S14] [S9] [S8] [S12] [S11] [S13] [S10] [S38] [S6] [S15] [S16] [S17] [S18]
+[S19] [S75] [S44] [S5] [S57] [S26] [S27] [S56] [S35] [S78] [S37] [S34] [S20]
+[S55].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

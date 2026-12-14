@@ -130,3 +130,10 @@ date read before acting.
 - Sending marketing through a utility template to save cost.
 - Having no payment method on the account; messages past the free tier
   are not delivered.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S13]
+[S14462].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

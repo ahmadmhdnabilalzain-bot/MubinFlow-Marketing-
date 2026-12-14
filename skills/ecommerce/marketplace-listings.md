@@ -34,8 +34,12 @@ subscription fee for a limited time, and FBA's New Selection programme
 offers free inbound shipping to a fulfilment centre, free monthly
 storage, removals and returns processing for eligible products
 (conditions apply); the page also advertises incentives of over AED
-175,000. The noon fee page did not load today (24 bytes), so noon
-figures stay as read on 2026-12-06 and need a fresh read before use.
+175,000. The noon FBN fee page rendered nothing again on 2026-12-14 (24
+bytes), so the FBN figures stay as read on 2026-12-06. The FBP fee
+page did load [S16626] and confirms the referral table: from 10
+September 2026, minimum AED 1 an item, Food and Beverages 9 per cent,
+Fashion apparel and footwear 27 per cent, fees exclusive of VAT, with
+brand and product-type exceptions in a downloadable sheet.
 
 ## Listing anatomy
 
@@ -115,3 +119,10 @@ date read before acting.
 - Reading a fee page from another country's Amazon.
 - Listing in English only where shoppers search in Arabic.
 - Letting stock sit past the long-term storage date.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S3] [S29]
+[S7] [S8] [S14456] [S9].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

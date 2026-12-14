@@ -27,7 +27,8 @@ the page before a client document. Basics and the break-even sum are in
 
 Bidding, daily budget, attribution and self-serve pages were read again
 and match; the relevance page text is unchanged. The noon fee pages
-for FBN did not load.
+for FBN did not load; the FBP fee page did and matches the referral
+table in marketplace-listings [S16626].
 
 ## How a winner is chosen
 
@@ -123,3 +124,10 @@ for FBN did not load.
 - Letting auto targeting run with no negatives.
 - Assuming billing weeks follow calendar weeks; they run Wednesday to
   Tuesday [S44].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S40] [S26]
+[S42] [S44] [S14457] [S41] [S25] [S47] [S48] [S46] [S45] [S50] [S43] [S49].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

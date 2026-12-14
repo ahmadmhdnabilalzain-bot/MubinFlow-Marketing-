@@ -123,8 +123,14 @@ date read before acting.
   description: "#1", "App of the year", "Free", "No Ads". Capitals
   only if the brand is capitalised; no emoji or stray symbols.
 - The asset sizes (icon 512, feature graphic 1024 x 500, screenshots)
-  sit behind folded sections that did not render today; the 2026-12-10
-  reading stands [S26].
+  sit behind folded sections that did not render again on 2026-12-14;
+  the 2026-12-10 reading stands [S26]. A search of Google's own page
+  the same day returned the same figures as page text: icon 512 x 512,
+  32-bit PNG up to 1,024 KB; feature graphic 1024 x 500, JPEG or
+  24-bit PNG without alpha, required to publish; phone screenshots 2
+  to 8, PNG or JPEG, each side 320 to 3,840 px, up to 8 MB. The
+  snippets disagreed on the alpha and ratio rules, so keep the
+  files inside both readings [unverified until the folds render].
 - By publishing, the developer licenses Google to reuse icon,
   screenshots and video in promotion; the "External marketing" box
   in Store settings restricts that.
@@ -152,3 +158,10 @@ date read before acting.
   [unverified].
 - A seasonal subtitle (Ramadan) left up after the season; put a
   diary date in the client calendar to remove it.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S8] [S9]
+[S13] [S1] [S14420] [S10] [S32] [S27] [S26] [S14421] [S14422] [S14423].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

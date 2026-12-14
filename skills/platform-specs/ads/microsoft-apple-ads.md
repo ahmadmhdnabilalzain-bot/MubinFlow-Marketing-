@@ -2,19 +2,20 @@
 
 Verified: 2026-12-14
 
-Microsoft's help pages loaded only as an empty shell on 2026-12-10,
-so limits below come from its API reference pages, which state
-what the service accepts. The Ads Editor and web app can be stricter.
+Microsoft's help pages loaded only as an empty shell on 2026-12-10
+and again on 2026-12-14, so limits below come from its API reference
+pages, which state what the service accepts. The Ads Editor and web
+app can be stricter.
 
 ## Re-read 2026-12-14 [S14476]
 Microsoft's responsive search ad reference still states 3 to 15 headlines
-and 2 to 4 descriptions; the character limits are not on that page, so
-they stay [unverified]. Apple's creative asset page still gives 3:2,
+and 2 to 4 descriptions; the character limits are on the data-object page
+read later the same day [S16613]. Apple's creative asset page still gives 3:2,
 1920 x 1280 minimum to 3840 x 2560 maximum for images and video, and
 video in search results only. The placement page gives 91 countries and
 regions for Today tab, Search tab and search results and 90 for product
-pages; the country list sits behind a link that was not opened, so UAE
-still needs confirming in the account [unverified].
+pages; the country list page, opened later the same day, names the United
+Arab Emirates [S16614]; confirm the account's own storefront in Ads.
 
 ## Microsoft Advertising: responsive search ads [S101]
 
@@ -22,8 +23,12 @@ still needs confirming in the account [unverified].
   least one word. Pinning is optional; unpinned text is combined.
 - Domain plus Path1 plus Path2 cannot exceed 67 characters.
 - Final URL up to 2,048 characters; up to 10 final URLs.
-- Headline (30) and description (90) character counts were not on
-  the reference page: confirm in the editor [unverified].
+- Read 2026-12-14 on the data-object page [S16613]: each headline counts
+  30 final characters and each description 90 after dynamic text is
+  substituted (text may be entered up to 1,000 with dynamic strings);
+  Path1 and Path2 up to 15 characters each; double-width scripts and
+  emoji halve these (15, 45, 7). Arabic is not double-width, so the
+  full counts apply; check Arabic in the editor preview.
 
 ## Microsoft Advertising: audience ads and image extensions [S102][S103]
 
@@ -101,3 +106,10 @@ grown beyond search [S818]. Older notes and tools still say Search Ads.
 - Using 16:9 art for Apple.
 - Reading Microsoft help pages that load as empty shells; use the API
   reference.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14476]
+[S101] [S102] [S103] [S818] [S104] [S105] [S106].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

@@ -70,9 +70,18 @@ delivery" or "sale"; promotional text in titles is a policy issue.
 
 ## Other catalogues
 
-Social catalogues (Meta, TikTok) take similar fields; confirm their
-current required attributes on each platform's page before building.
-[unverified]
+Meta's catalogue reference, read 2026-12-14 [S16625]: feeds come as CSV,
+TSV, RSS XML or Atom XML, or a connected Google Sheet, with a template
+downloadable from Commerce Manager. Field limits: id 100 characters
+(use the SKU, one per item, same case on every upload), title 200,
+description 9,999, brand 100, image JPEG or PNG at least 500 x 500
+and under 8 MB, availability in US English (in stock, out of stock,
+preorder), price as a number, a space and the ISO 4217 code, with a
+full stop for the decimal and no symbol (for example 99.00 AED), link
+starting http or https. The page now labels these fields
+"Recommended" rather than required, so a missing one lowers match
+quality instead of always blocking the item. The TikTok catalogue
+page was not found by search on the same day [unverified].
 
 ## Rimal Roastery worked example
 
@@ -111,3 +120,10 @@ date read before acting.
   (the UAE shows prices with 5 per cent VAT).
 - Invented GTINs; use the manufacturer's real code or none.
 - Promotional text in titles ("sale", "free delivery").
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S9] [S10]
+[S14453] [S11].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.
