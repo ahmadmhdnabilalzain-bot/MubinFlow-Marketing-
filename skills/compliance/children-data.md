@@ -25,7 +25,9 @@ tracking](cookies-and-tracking.md); for photos and releases see
 - The personal data law (Decree-Law 45 of 2021) and the DIFC law
   were read earlier and hold no child-specific article or age
   threshold [S21][S23]. The child-safety law is the age source.
-- Start and grace dates for platforms: not read [unverified].
+- Start and grace dates for platforms: reported, not read in the
+  Gazette; see [minors and the age rules](minors-capacity-and-age-rules.md)
+  section 4 for the reported dates and the new legal age of 18.
 
 ## The under-13 conditions, read 2026-12-14
 

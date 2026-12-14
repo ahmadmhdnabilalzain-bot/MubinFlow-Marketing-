@@ -133,9 +133,11 @@ Decision rule for a new client name, slogan or logo:
 Law:
 - Using a song or recording needs authorisation from the right
   holders, and online making-available is a use needing it
-  [S81] Art 7. Producers and performers hold neighbouring rights
-  [S81] Art 19. A score composed specially for an audio-visual work
-  makes the composer a joint author [S81] Art 29(1)(d).
+  [S81] Art 7. Performers and producers hold neighbouring rights
+  [S81] Arts 16 to 18 (see [performers and
+  recordings](copyright-performers-and-recordings.md)). A score
+  composed specially for an audio-visual work makes the composer a
+  joint author [S81] Art 29(1)(d).
 
 Licensing bodies, as of this check:
 - The Ministry of Economy and Tourism lists two collective
