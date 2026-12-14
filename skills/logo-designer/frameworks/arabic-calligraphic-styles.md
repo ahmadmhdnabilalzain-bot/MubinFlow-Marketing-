@@ -14,14 +14,18 @@ craft, and we have no calligrapher on staff. Never say a route is
 
 Naskh. A small, round script, among the earliest styles, used for
 administrative documents and for copying books because it reads
-easily [S20]. It is the style behind most screen text [S20]. Traits:
+easily [S20]. It is the style behind most screen text [S20]; the W3C layout
+requirements call it the default form of Arabic and the model for
+most text type, from the end of the 10th century [S17305]. Traits:
 even stroke, open counters, clear dots. Suits advisory, legal, health,
 education, anything that must be read small [judgment]. Small size:
 the best of the five; keep dots round and spaced.
 
 Kufic. An angular style, the oldest of the formal hands, used in early
 manuscripts and for architectural decoration, with square, floriated
-and knotted variants [S21]. Traits: straight strokes, right angles,
+and knotted variants [S21]. The W3C note warns that "Kufic" is
+an umbrella for widely different hands, so name the variant
+[S17305]. Traits: straight strokes, right angles,
 wide horizontals. Suits technology, finance, construction, modern
 retail, because it pairs with geometric sans [judgment]. Small size:
 good if the counters are kept open; square Kufic with tight knots
@@ -29,25 +33,30 @@ fails at 24 px [judgment]. A modern Kufic drawn for a mark is a
 design, not the historical style: say so.
 
 Thuluth. A curved, oblique, elegant cursive; one reading of the name
-is that about a third of each letter slopes [S22]. Used for chapter
+is that about a third of each letter slopes [S22]; the W3C note
+gives a different one, a pen a third the width of the older Tumar
+pen, and dates it to the late 10th century [S17305]. Used for chapter
 headings and for inscriptions in mosques [S22]. Traits: large curves,
 long stems, rich overlaps. Suits heritage, institutions, awards,
 display lockups [judgment]. Small size: weak; the overlaps close. Use
 at display size or draw a simplified small form.
 
-Diwani. A cursive from the early Ottoman court, used for decrees, in
-two forms: the plain riqʿa Diwani and the dense, decorated jeli
-Diwani [S23]. Its tightly joined letters make it hard to read and hard
-to forge, and small samples are often judged more beautiful than large
-ones [S23]. Suits hospitality, gifting, occasion, ceremony
-[judgment]. Small size: poor for the jeli form; use it for display
-and never for body wording. On an advisory firm it reads as a
-restaurant [judgment, from the pairing framework].
+Diwani. A cursive from the early Ottoman court, used for decrees, in two forms:
+the plain riqʿa Diwani and the dense, decorated jeli Diwani [S23]. The W3C note
+adds that its complexity was meant to stop forgery of court documents [S17305].
+Its tightly joined letters make it hard to read and hard to forge, and small
+samples are often judged more beautiful than large ones [S23]. Suits
+hospitality, gifting, occasion, ceremony [judgment]. Small size: poor for the
+jeli form; use it for display and never for body wording. On an advisory firm it
+reads as a restaurant [judgment, from the pairing framework].
 
 Ruqʿah. A plain, quick handwriting style of short straight strokes and
 simple curves, written on even lines, in everyday use and often on
 signs [S24]. Suits delivery, creators, casual retail, services with a
-friendly tone [judgment]. Small size: good, because it is simple;
+friendly tone [judgment]. The W3C note says it grew out of Diwani
+in the 18th century as a quick hand, compact and dark, simple when
+enlarged, and not the older Riqa' [S17305]. Small size: good, because it is
+simple;
 its tight spacing needs checking against the 16 px render.
 
 ## How

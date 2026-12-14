@@ -1237,3 +1237,22 @@ thin the sentence also carries `[unverified]`.
 - supports: kerning is spacing of two glyphs, tracking is spacing of a
   whole text; modern fonts kern by class; CSS font-kerning none turns
   it off, on by default in most browsers
+## S17305
+- title: Arabic and Persian layout requirements, section on writing
+  styles (Six Pens, Kufi, Thuluth, Naskh, Diwani, Ruq'ah)
+- publisher: W3C Arabic Layout Task Force (Group Draft Note, 2 Oct 2025)
+- url: https://www.w3.org/TR/alreq/
+- published: 2025-10-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: Naskh is the default Arabic form and the model for most
+  text type, emerged end of the 10th century; Thuluth, one of the
+  first rounded styles (late 10th century), name probably the pen
+  width of a third of the Tumar pen, used for titles, headers and
+  monumental inscriptions; Kufi is an umbrella term, angular,
+  emphasised horizontals, small or closed counters, earliest forms
+  7th century; Diwani, Ottoman court chancery script from the late
+  15th century, complex to prevent forgery; Ruq'ah evolved from
+  Diwani in the 18th century as a fast chancery hand, compact and dark,
+  graphic when enlarged, popular in contemporary lettering and in the
+  Mashriq for everyday writing; not to be confused with Riqa'
