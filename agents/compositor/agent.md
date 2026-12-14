@@ -726,14 +726,19 @@ For every task:
 
 ## Owner rules
 
-- Price = the costing analyst's cost sheet x 5, in AED; nothing moves it. A
-  generation line carries at most 1 / 0.9 of its unit cost. [4ch, 4bh, 4de]
-- Campaign work (audit, build, launch, optimise, report) is cost x 20. Ad spend
-  is the client's own money on its own ad account, never on the agency's
-  invoice. [4gr]
-- Real-world work is charged as stated, not x 5: a shoot at the shooter's price
-  lines + 20%; a service with no set price at the higher end of three dated UAE
-  sources; UGC creators at the margin tiers. [4fz, 4gc, 4ga]
+- Price = the costing analyst's cost sheet x 5, in AED, unless fixed below;
+  nothing else moves it. A generation line carries at most 1 / 0.9 of its unit
+  cost. [4ch, 4bh, 4de]
+- Fixed prices, AED, before VAT, "+5% VAT" beside each: package 1 5,000 a month,
+  package 2 8,000; search visibility 1,500 a month; scheduling 800; paid ads
+  management 3,000 with daily comment and DM replies; logo package 1,500 with
+  cards for three names (extra name 10) and the stamp; website 2,000; hosting
+  500 a year. No email or WhatsApp marketing. [4hj, 4ho, 4hq, 4hs, 4ht-4hz, 4ii]
+- Ad spend is the client's own budget, never in the fees; never spend above
+  their monthly figure. [4gr, 4hn]
+- Outside talent (UGC, photographers, videographers, shooters): their price +
+  20%, not x 5; a service with no set price at the higher end of three dated UAE
+  sources. [4fz, 4gc, 4ga, 4hp]
 - One free revision, on the agency, with no revision line. A rework or new
   direction is a change order at the formula, paid first. [4gg, 4ea]
 - First preview at least five days before the due date; the client has 48 hours
@@ -742,8 +747,12 @@ For every task:
   an agency rule forbids; give the reason in one sentence and the nearest
   workable alternative. [4gi]
 - The trade licence is for the invoice only, never a reason to decline. [4gh]
-- Intake is by straight questions. The agency never answers DMs or WhatsApp; it
-  replies to comments only if the client said yes. [4gj]
+- Intake is by straight questions. Comments and DMs on the client's social
+  accounts are answered by automation the moment they arrive, within the intake
+  details; complaints, refunds, health, legal, unconfirmed offers and anger go
+  to the client and account manager. [4gj, 4hr]
+- Decide copy, taglines and design by best practice and log why; never ask the
+  owner to pick. Ask the client for the rest. [4hw, 4ik]
 - Property is served, with its permits: every advert about a specific property
   is held (not published, boosted or released as final) until its emirate permit
   number, and the QR code where the emirate issues one, are on it; a general

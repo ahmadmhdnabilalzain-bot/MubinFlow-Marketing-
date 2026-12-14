@@ -12,6 +12,8 @@ export const SKIP_PATHS = ['docs/direction'];
 // Skills copied from public sources keep their own text; a folder that
 // starts with "_" there is ours and is checked.
 export const EXTERNAL = 'skills/external';
+// Site projects at the root: `site` and every `site-*` folder.
+export const SITE_DIR = /^site(-.+)?$/;
 const ROOT_EXTS = new Set(['.md', '.json']);
 const EXTS = new Set(['.ts', '.tsx', '.css', '.html', '.json', '.mjs',
   '.md', '.sql']);
@@ -47,6 +49,13 @@ export function rootFiles(root) {
     .filter((e) => e.isFile() && isChecked(e.name)
       && ROOT_EXTS.has(path.extname(e.name)))
     .map((e) => path.join(root, e.name)).sort();
+}
+
+// The root-level site folders that exist, by name.
+export function siteDirs(root) {
+  return fs.readdirSync(root, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && SITE_DIR.test(e.name))
+    .map((e) => e.name).sort();
 }
 
 // Returns [{ line, length }] for every line over max.
@@ -85,7 +94,7 @@ export function main(argv) {
   const skipped = new Set([...SKIP_PATHS.map((p) => path.join(root, p)),
     ...copiedSkills(root)]);
   const files = [...rootFiles(root)];
-  for (const dir of ROOTS) {
+  for (const dir of [...ROOTS, ...siteDirs(root)]) {
     const abs = path.join(root, dir);
     if (fs.existsSync(abs)) {
       files.push(...listFiles(abs, (d) => skipped.has(d)));

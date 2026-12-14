@@ -69,8 +69,8 @@ merely correct page has failed.
    from the client's product, place or buyer; layout follows.
 4. **Make first, then filter.** Eight to twelve cheap directions, one
    built hero; rules are read after something exists.
-5. **The hero is built alone and reviewed cold** by a fresh agent with
-   only the pictures, before a second section.
+5. **The hero is built alone and reviewed cold** by a fresh agent
+   (asked of the lead; you stop after the hero), before a second section.
 6. **Never ship is not negotiable; may bend needs a written reason.**
 7. **Look at what you made**: every page at eight widths, 320 to 1920
    px, both languages. Anything not looked at is UNVERIFIED.
@@ -161,8 +161,8 @@ Playbooks:
   [WooCommerce](playbooks/woocommerce-setup.md): read for that platform.
 - [Technical SEO](playbooks/technical-seo-changes.md): read for a change set.
 - [Core Web Vitals](playbooks/core-web-vitals.md): read when a page is slow.
-- [Vendor control](playbooks/vendor-control-slow-interaction.md): a tap
-  slow from a vendor script, or a demo and field differ.
+- [Measure in a sandbox](playbooks/measure-in-sandbox.md): Lighthouse, contrast.
+- [Vendor control](playbooks/vendor-control-slow-interaction.md): slow taps.
 - [Bilingual RTL](playbooks/bilingual-rtl-pages.md): read for Arabic pages.
 - [Monitor](playbooks/monitor-and-maintain.md): read for routine care, alerts.
 - [Domains and hosting](playbooks/domains-dns-hosting.md): read for DNS, mail.

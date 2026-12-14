@@ -172,7 +172,11 @@
 - What does a refused parcel cost you in goods you can resell? It
   decides how hard we steer toward paying in advance.
 - Who should see the Arabic pages before they go live? They go through
-  the automated Arabic checks (OCR read-back, shaping, three-reader panel) and
+  the automated Arabic checks
+  (run `skills/arabic-editor/scripts/text-hygiene.mjs`
+  and `dialect-markers.mjs`; steps in
+  `skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
+  (OCR read-back, shaping, three-reader panel) and
   the attested-usage check before they go live.
 - Is the gift box ready for December? The gift-box posts wait for it.
 

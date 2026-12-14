@@ -61,7 +61,11 @@ owns Arabic quality; this file says what you decide before asking.
 | "أنا منزعج" (I am upset, m.) | "نعتذر منك" (we apologise to you) |
 | "وصلني الطلب" (no marker) | "شكراً لتواصلكم" (neutral plural) |
 
-Written by this rule [judgment]; run the automated Arabic check; no
+Written by this rule [judgment]; run the automated Arabic check
+(run `skills/arabic-editor/scripts/text-hygiene.mjs`
+and `dialect-markers.mjs`; steps in
+`skills/arabic-editor/playbooks/run-the-arabic-gate.md`)
+; no
 native check is claimed.
 - Numbers, dates, money: follow the brand sheet (Western or Eastern
   digits; "AED 120" or "١٢٠ درهماً"); one style per reply.

@@ -160,3 +160,19 @@ test('a copied skill is not checked, our own text beside it is', () => {
     fs.rmSync(root, { recursive: true, force: true });
   }
 });
+
+test('root-level site folders are checked, node_modules is not', () => {
+  const root = tempRoot();
+  put(root, 'site-x/src/a.ts', 'a'.repeat(81));
+  put(root, 'site/b.css', 'b'.repeat(81));
+  put(root, 'site/node_modules/c.js', 'c'.repeat(81));
+  put(root, 'site/dist/d.html', 'd'.repeat(81));
+  put(root, 'site/package-lock.json', 'e'.repeat(81));
+  put(root, 'other/f.md', 'f'.repeat(81));
+  const r = spawnSync(process.execPath, [SCRIPT, '--root', root],
+    { encoding: 'utf8' });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /site-x\/src\/a\.ts:1/);
+  assert.match(r.stderr, /site\/b\.css:1/);
+  assert.ok(!/node_modules|dist|package-lock|other/.test(r.stderr));
+});
