@@ -138,6 +138,18 @@ setup ran inside the no-preference branch. Rule: `interval` 0.1 and
 Open twin: a CSS `view()` reveal per card (see
 [CSS and View Transitions](css-scroll-vt.md)), which needs no script.
 
+## Fits and does not fit
+
+Fits: Three to six one-idea panels read in order; a grid that reveals in
+  waves; sections that should settle into place.
+Does not fit: Panels to compare side by side; a form or price table; a
+  phone-first audience (stack them); a long page where snap would throw the
+  reader.
+Fallback when it does not fit: stacked panels with reveals. Name why this
+  choice fits the
+brief and why the near alternatives do not; no technique here is a
+default (LEDGER 4gx).
+
 ## Failure modes
 
 - A sideways section with no stacked fallback.

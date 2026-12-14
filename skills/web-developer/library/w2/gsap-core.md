@@ -242,6 +242,18 @@ on unmount; React strict mode runs effects twice in development, and
 without the revert the animations double. [S606]
 [docs only, not run here: no React app was built in this unit]
 
+## Fits and does not fit
+
+Fits: A client site that already runs GSAP; a pin across many beats with
+  labels; Flip across nested transforms.
+Does not fit: A plain reveal (CSS does it); a site with no GSAP licence
+  decision (4dx); a no-code animation builder (prohibited use); a content
+  page.
+Fallback when it does not fit: the open twin, then CSS. Name why this choice
+  fits the
+brief and why the near alternatives do not; no technique here is a
+default (LEDGER 4gx).
+
 ## Failure modes
 
 - GSAP and a second animation engine on one page. One engine.

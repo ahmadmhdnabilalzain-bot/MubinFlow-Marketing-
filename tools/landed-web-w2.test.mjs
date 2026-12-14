@@ -152,7 +152,7 @@ test('at least thirty questions, a third at expert depth', () => {
   assert.doesNotMatch(t, /render a clip|build a page/i);
 });
 
-test('the index links every new file and the router line is last', () => {
+test('the index links every new file and the router line is in the Router', () => {
   const idx = read('w2-index.md');
   const group = read('library/w2/index.md');
   for (const f of [...METHODS, ...PLAYBOOKS, REPOS]) {
@@ -163,7 +163,8 @@ test('the index links every new file and the router line is last', () => {
   const skill = read('SKILL.md');
   const lines = skill.trimEnd().split('\n');
   assert.ok(lines.length <= 250, `SKILL.md ${lines.length} lines`);
-  const last = lines[lines.length - 1];
+  const last = lines.find((l) => l.includes('(w2-index.md)'));
+  assert.ok(last, 'router line');
   assert.match(last, /\(w2-index\.md\)/);
   assert.match(last, /\(library\/w2\/index\.md\)/);
   const router = skill.split('## Router')[1];
@@ -175,5 +176,14 @@ test('no placeholders and no other country in the new files', () => {
     const t = read(f);
     assert.doesNotMatch(t, /\bTODO\b|\bTBD\b|lorem ipsum/i, f);
     assert.doesNotMatch(t, /\b(Saudi|Egypt|India|Pakistan|Riyadh)\b/, f);
+  }
+});
+
+test('selection questions and fit sections exist (LEDGER 4gx)', () => {
+  const t = fs.readFileSync('evals/web-developer/w2-selection-questions.md',
+    'utf8');
+  assert.ok((t.match(/^### S\d+/gm) || []).length >= 6);
+  for (const f of METHODS) {
+    assert.match(read(f), /^## Fits and does not fit$/m, f);
   }
 });

@@ -209,6 +209,18 @@ visible until the new page is ready, so a slow server turns into a
 frozen click. Measure the next page's time to first byte before you
 add it.
 
+## Fits and does not fit
+
+Fits: Reveals, progress bars, parallax on non-text, same-page state changes,
+  plain multi-page sites.
+Does not fit: Logic-heavy sequences, scroll direction or velocity reactions, a
+  slow next page, an audience on older phones that cannot be left with a blank
+  state.
+Fallback when it does not fit: Motion scroll() or no motion. Name why this
+  choice fits the
+brief and why the near alternatives do not; no technique here is a
+default (LEDGER 4gx).
+
 ## Failure modes
 
 - A transition played on every link including in-page anchors.

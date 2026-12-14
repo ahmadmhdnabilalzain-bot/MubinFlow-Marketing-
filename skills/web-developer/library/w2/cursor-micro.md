@@ -146,6 +146,17 @@ the hovered button; keep it that way.
   direction in RTL. See
   [scene fallbacks and RTL](../../frameworks/scene-fallbacks-and-rtl.md).
 
+## Fits and does not fit
+
+Fits: Press, hover and focus states everywhere; a custom cursor on showcase
+  and portfolio pages with fine pointers.
+Does not fit: A custom cursor on a booking, checkout or form page, on touch,
+  or on a page at its frame budget; hover-only information.
+Fallback when it does not fit: hover colour and press scale only. Name why
+  this choice fits the
+brief and why the near alternatives do not; no technique here is a
+default (LEDGER 4gx).
+
 ## Failure modes
 
 - A hover that reveals content on a phone: never reachable.

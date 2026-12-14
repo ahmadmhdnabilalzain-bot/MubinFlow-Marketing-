@@ -222,6 +222,16 @@ bars. [S656] Verdict: do not use; Lenis keeps native scroll
 ([smooth scroll](smooth-scroll.md)), and 4dx keeps GSAP out.
 [docs only, not run here]
 
+## Fits and does not fit
+
+Fits: Reading a reference site; one job per plugin on a client site that holds
+  GSAP (a drawn line, a flick-and-glide card, scroll intent).
+Does not fit: A job CSS does (dash offset, offset-path); a page whose plugin
+  weight (up to 15 KB) buys one small effect; ScrollSmoother anywhere.
+Fallback when it does not fit: the CSS twin. Name why this choice fits the
+brief and why the near alternatives do not; no technique here is a
+default (LEDGER 4gx).
+
 ## Failure modes
 
 - A plugin registered but never used: its weight ships for nothing.
