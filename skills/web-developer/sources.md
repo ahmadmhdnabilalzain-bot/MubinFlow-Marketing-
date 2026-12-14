@@ -4918,3 +4918,13 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
   on-submission:success, on-submission:failed and on-interaction:navigate
   events on window; define on-ready listeners before the form embed code runs;
   HubSpotFormsV4.getFormFromEvent returns the form instance
+## S14800
+- title: WordPress.org plugin directory feed for WooCommerce (version,
+  requires, tested, requires_php)
+- publisher: WordPress.org
+- url: https://api.wordpress.org/plugins/info/1.0/woocommerce.json
+- published: 2026-12-10 (last updated field)
+- retrieved: 2026-12-14
+- tier: P
+- supports: WooCommerce 11.3.2 current stable; requires WordPress 7.0 and
+  PHP 7.4; tested up to WordPress 7.1.5

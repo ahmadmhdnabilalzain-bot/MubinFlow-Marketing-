@@ -86,3 +86,19 @@ fields with five error texts in both languages; an Arabic mirror
 table; seven events from the plan; 22 acceptance items. Design QA
 finds a mirrored phone number and a hard-coded `text-align: right`
 (major, the Arabic page); both fixed before release.
+
+## Choosing
+
+- **Full pack, or a lean pack**: the full ten-item pack for a new
+  build with outside developers or staff; a lean pack (tokens, states,
+  acceptance list) for a change to a single template by the same
+  agent. Does not fit: a design not signed off.
+- **Spec in the file, or in a document**: tokens and states in the
+  design file where the developer works; limits, tracking and
+  acceptance in one written spec. A picture alone is not a spec.
+- **Review now, or at the end**: staging link on day two, reviewed at
+  each template; never one review at the end.
+- **Severity**: ship with no blockers and no majors; minors go to a
+  list with an owner.
+- **Arabic**: its own mirror table, not "mirror it".
+- **Trap**: copy changes after layout lock; keep a word change log.

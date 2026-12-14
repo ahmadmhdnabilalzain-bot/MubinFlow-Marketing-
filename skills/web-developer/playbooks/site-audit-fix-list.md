@@ -52,3 +52,21 @@ step 1 equals the rows plus the findings sent on.
 ## Effort
 
 An hour or two for a small site [judgment].
+
+## Choosing
+
+- **Group by cause, or list by finding**: by cause whenever several
+  findings come from one template, plugin or setting; by finding only
+  for a one-off.
+- **Rank by revenue page, or by severity**: revenue pages first, then
+  errors and missing `lang` or `dir`, then speed rows. The tool's level
+  is not a priority.
+- **Sample, or crawl everything**: the audit reads 30 pages at most; a
+  larger site is sampled and the count is never stated site-wide. Ask
+  for a full crawl when the client wants a site-wide number.
+- **Fix now, or hand on**: findings owned by another agent go on
+  untouched, with finding id and URL.
+- **Does not fit**: a site not yet public, which needs the staging
+  checklist instead.
+- **Trap**: calling a row fixed on one lab reading. Re-test after the
+  fix.
