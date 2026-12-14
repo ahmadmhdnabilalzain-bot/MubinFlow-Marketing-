@@ -75,7 +75,7 @@ file uploaded first (`files-api.md`):
   million dollars" becomes "$26M"), so check that figures in an
   Arabic caption keep the client's form.
 
-Choosing:
+### Choosing
 
 - Captions for a reel: verbatim with word times; never smart.
 - A meeting or interview for the account manager's notes: smart, on
