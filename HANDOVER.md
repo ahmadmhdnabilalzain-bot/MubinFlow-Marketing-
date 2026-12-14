@@ -198,6 +198,14 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 14:30 UTC (exam 3 closed; gate confirmed).** The
+  owner closed exam 3 and confirmed the gate (`LEDGER.md` 4hc). The
+  written round and practical pass for all 31; the three loop runs
+  were stopped unfinished and their logs kept. Fixes in flight (the
+  onboarding methods, branch `claude/fw-e3r7-onb`; the contract
+  drift, branch `claude/u-contract-drift`) merge as normal work.
+  Next: the design of the app, then the web developer's first test
+  on the agency's own website, then the owner's own customer test.
 - **14 December, 14:00 UTC (property re-sit; fix wave).** The written
   re-sit of the property items: account manager and managing
   director pass; client onboarding falls short and gets a fix wave
