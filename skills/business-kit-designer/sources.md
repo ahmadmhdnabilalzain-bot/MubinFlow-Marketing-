@@ -1549,3 +1549,124 @@ those opened again for this pack are listed.
   "PresentationDocumentType.MacroEnabledTemplate =>
   "application/vnd.ms-powerpoint.template.macroEnabled.main+xml"";
   the ECMA-376 zip could not be downloaded, so ECMA-376 is unverified
+
+## S40600
+- title: vCard Elements registry, property N
+- publisher: IANA
+- url: https://www.iana.org/assignments/vcard-elements/vcard-elements.xhtml
+- published: 2026-01-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: registry last updated 2026-01-13; N points to RFC 9554
+  section 2.2; verbatim row "N" with
+  reference "RFC 6350, Section 6.2.2; RFC 9554, Section 2.2"; "Last
+  Updated 2026-01-13"
+
+## S40601
+- title: RFC 9554: vCard Format Extensions for JSContact, section 2.2
+- publisher: IETF, RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc9554.txt
+- published: 2024-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: N has seven components; verbatim "N-value = list-component
+  6(";" list-component)"; "family names (also known as surnames);
+  given names; additional names; honorific prefixes; honorific
+  suffixes; secondary surname; and generation."; "implementations
+  SHOULD add such values to both the newly defined components and
+  their backwards-compatible counterpart."
+
+## S40602
+- title: Can I email: data file, layout and styling features
+- publisher: caniemail.com (community)
+- url: https://www.caniemail.com/api/data.json
+- published: 2026-09-16
+- retrieved: 2026-12-14
+- tier: S
+- supports: cells for css-display-flex, css-display-grid, css-at-media,
+  css-at-font-face, css-border-radius, css-position, css-gap,
+  css-background and the sixteen earlier features, rebuilt from the
+  file today; verbatim "last_update_date": "2026-09-16 13:05:00 +0000";
+  "mitigated": "Partially supported"; "unsupported": "Not supported";
+  "unknown": "Support unknown"; css-display-flex "last_test_date":
+  "2021-11-02" with outlook windows 2007 to 2019 "n"; cross-checked
+  against the site page https://www.caniemail.com/features/
+  css-display-flex/ (same test dates)
+
+## S40603
+- title: ECI Offset Profiles - Supplement 2020 - Surface Finishing
+- publisher: European Color Initiative
+- url: https://www.eci.org/doku.php?id=en:downloads
+- published: 2020-10-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: the data set and profile names for laminated PSO Coated v3;
+  zip lib/exe/eci-offset-profiles_supplement2020-surface-finishing_
+  v3b.zip from that page, opened today; verbatim "The ECI offset
+  profile PSO_Coated_v3_
+  Matte_laminate.icc is based on the characterization data set
+  "FOGRA56.txt""; "The ECI offset profile PSO_Coated_v3_Glossy_
+  laminate.icc is based on the characterization data set
+  "FOGRA57.txt""; "typical OPP matte film 15 μm with average opacity
+  ~70%, i. e. brightening by ΔL* = 6 on the black solid after
+  lamination"; "typical OPP glossy film 12–15 μm"; "tone value
+  increase curve 2013-A"; "white backing"; application notes: "The
+  characterization data set of the non laminated print result
+  (FOGRA51) was edit-ed to reflect the change of visual appearance
+  caused by glossy and matte OPP film."; "Target values for proof
+  control strips can be taken from the characterisation data sets
+  FOGRA56 and FOGRA57."; "the printer must print to standard and must
+  not apply more ink, otherwise a darkening would happen twice."; the
+  download list reads "PSO Coated v3, glossy and matte lamination" dated
+  2020-10-30; the .icc files carry FILE_DESCRIPTOR "FOGRA56" and
+  "FOGRA57" in their data tables
+
+## S40604
+- title: Characterisation data (work tools)
+- publisher: Fogra
+- url: https://fogra.org/en/downloads/work-tools/characterisation-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: FOGRA56 and FOGRA57 as registered data sets; verbatim rows
+  "FOGRA57 Sheet fed offset + Glossy OPP 60/cm PS 1/2 ... printing
+  based on FOGRA51 PSO Coated v3 Glossy laminate" and "FOGRA56 Sheet
+  fed offset + Matte OPP 60/cm PS 1/2 ... printing based on FOGRA51 PSO
+  Coated v3 Matte laminate"; "MediaWedge Subsets - FOGRA39 to
+  FOGRA60"; "The archive contains the Fogra MediaWedge CMYK V3.0
+  subsets with 72 patches" (V1.0, 27.01.2022)
+
+## S40605
+- title: MediaStandard Print 2018, section C.1.1 Digital proof printing
+- publisher: bvdm (Bundesverband Druck und Medien) with Fogra and ECI
+- url: https://www.bvdm-online.de/
+- published: 2018
+- retrieved: 2026-12-14
+- tier: P
+- supports: PDF MediaStandard_Print_2018.pdf under fileadmin/user_upload/
+  01_Global/Downloads_PDF_DOC/Downloads_Technik/, read today; when to
+  print the control wedge on a proof; verbatim "A
+  Fogra CMYK media wedge must be placed on every contract proof
+  print."; "in version 3.0 Proof it comprises 59 single and
+  multi-colour patches"; "The bvdm recomments the layout 'V3.0a Proof'
+  with its patch size of 8.5 mm × 10.0 mm and overall dimension of
+  228.6 mm × 37.4 mm"; "a corresponding 'MediaWedge3 subset' of 72
+  measurement patches"; "Checking the colour accuracy of digital proof
+  prints involves the use of a Fogra-CMYK media wedge that fulfills the
+  requirements of ISO 12647-7."
+
+## S40606
+- title: Ugra/Fogra Media Wedge CMYK V3.0
+- publisher: Ugra
+- url: https://www.ugra.ch/en/product/ugra-fogra-media-wedge-cmyk-3-0/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the name and version of the strip; verbatim "The «Ugra/Foga
+  Media Wedge CMYK® V3.0» is the standard to check and verify the color
+  transformation from data to digital proofs or prints."; "The Media
+  Wedge contains 72 measuring patches"; "Included in delivery are two
+  layout versions: V3.0, (6 x 6) mm patch size; V3.0a, (8.5 x 8) mm
+  with gaps"; "fully compliant to the international standard ISO
+  12647-7". No newer CMYK version was found on Ugra or Fogra pages
+  read today [unverified as the latest release].

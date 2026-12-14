@@ -16,11 +16,13 @@ need"; what to leave out from "Leave out"; traps from "Traps".
 
 `N` is a structured value: components are separated by `;`, and several
 values inside one component by `,` [S2]. Count the semicolons:
-- RFC 6350: 5 components, 4 semicolons. In order: family names; given
-  names; additional names; honorific prefixes; honorific suffixes.
-  ABNF `N-value = list-component 4(";" list-component)` [S2, section
-  6.2.2].
-- RFC 9554 section 2.2: 7 components, 6 semicolons. The first five are
+- RFC 6350 (old): 5 components, 4 semicolons. In order: family names;
+  given names; additional names; honorific prefixes; honorific
+  suffixes. ABNF `N-value = list-component 4(";" list-component)`
+  [S2, section 6.2.2]. Superseded for `N` by RFC 9554 below.
+- RFC 9554 section 2.2 (current; IANA's registry row for `N` reads
+  "RFC 6350, Section 6.2.2; RFC 9554, Section 2.2" [S40600]): 7
+  components, 6 semicolons. The first five are
   unchanged, then secondary surname, then generation (for example "II",
   "Jr."). ABNF `N-value = list-component 6(";" list-component)`
   [S34401].
@@ -33,21 +35,31 @@ values inside one component by `,` [S2]. Count the semicolons:
   [S2, section 5.9]; RFC 9554 says its new components apply to it too
   [S34401].
 Rules:
-1. Write 5 components for an ordinary card, 7 only when a secondary
-   surname or a generation marker is carried, and test on the client's
-   phone family [judgment]: a reader built for 6350 may reject 7.
+1. Always write seven components: the registry now points `N` to RFC
+   9554 section 2.2 [S40600], whose ABNF is `N-value = list-component
+   6(";" list-component)` [S40601], exactly seven components and six
+   semicolons. Empty ones are still separated: with no secondary
+   surname and no generation the value ends `;;` after the suffix.
+   Never write the five-component form of RFC 6350 for new cards.
+   Test on the client's phone family and write the result on the
+   sheet [judgment].
 2. Where 9554 adds a secondary surname or generation, also write the
    value in the old family or suffix component; a reader that knows
    the new component then ignores the old one when equal [S34401].
 3. Trap: several of RFC 6350's own examples carry fewer than 5
    components, such as `N;SORT-AS="Koura,Osamu":Koura;Osamu;;` (4); the
    ABNF governs, so write all the semicolons [S2].
-Worked case (invented): Fulan Al-Example, no prefix. Five components:
-`N;SORT-AS="Example,Fulan":Al-Example;Fulan;;;` (4 semicolons:
-family, given, additional, prefix, suffix). For the same person with
-a generation marker, seven: `N:Al-Example;Fulan;;;Jr.;;Jr.` (6
-semicolons; component 5, the suffix, and component 7, the generation,
-both carry `Jr.` as rule 2 says).
+Worked case (invented): Fulan Al-Example, no prefix, no suffix.
+Seven components: `N;SORT-AS="Example,Fulan":Al-Example;Fulan;;;;;`
+(6 semicolons: family, given, additional, prefix, suffix, secondary
+surname, generation; the last five are empty). The five-component
+form `...:Al-Example;Fulan;;;` (4 semicolons) is the old RFC 6350
+form: do not write it. For the same person with a generation marker:
+`N:Al-Example;Fulan;;;Jr.;;Jr.` (6 semicolons; component 5, the suffix,
+and component 7, the generation, both carry `Jr.` as rule 2 says).
+Count the file: each `N` line is 2 octets longer than its five-
+component form, so a card with an English and an Arabic `N` is 4
+octets longer; recount a QR sum that was near a capacity limit.
 
 ## The registry
 

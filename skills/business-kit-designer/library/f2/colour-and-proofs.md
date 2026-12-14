@@ -22,8 +22,9 @@ Starting point when none is named: FOGRA51 (PSO Coated v3) for coated,
 FOGRA52 (PSO Uncoated v3) for uncoated; if the printer's own page names
 ISO Coated v2, use FOGRA39 [S5205].
 When to depart: a digital press or a laminate changes the condition;
-FOGRA49 and FOGRA50 describe sheet-fed offset with matt or gloss
-laminate [S5204]. A web or newsprint job has its own profile.
+FOGRA49 and FOGRA50 (FOGRA39 base) and FOGRA56 and FOGRA57 (PSO
+Coated v3 base) describe sheet-fed offset with matt or gloss laminate
+[S5204][S40603]. A web or newsprint job has its own profile.
 Trap: converting twice. Convert once, in one place, with the named
 profile, and keep the brand values beside the converted ones.
 Laminated, uncoated, unknown stock and the FOGRA rows: see [print
@@ -75,11 +76,13 @@ name the swatch book (coated, uncoated) in the spec.
 
 A match is a number: the colour difference, delta E, between the
 printed colour and a reference, read with a spectrophotometer. ISO
-12647-7 and the Fogra media wedge define proof checks; neither was
-opened here [unverified]. Starting point for a brand colour: delta E
-2000 of 3 or less against the swatch is a close match to most eyes; 5 or
-more reads as a different colour [judgment]. A printer reads it; we ask
-for the reading and compare it.
+12647-7 and the Fogra Media Wedge CMYK V3.0 define proof checks; the
+wedge goes on every contract proof (see [data sets](
+print-condition-data-sets.md), "Proof control strip") [S40605]; the
+standard was not opened here [unverified]. Starting point for a brand
+colour: delta E 2000 of 3 or less against the swatch is a close match
+to most eyes; 5 or more reads as a different colour [judgment]. A
+printer reads it; we ask for the reading and compare it.
 Light matters: judge under a standard daylight (5000 K, D50) booth, not
 a window or an office tube [judgment: ISO 3664, not opened].
 Paid items: a spectrophotometer, a Pantone swatch book, the ISO

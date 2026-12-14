@@ -1,9 +1,10 @@
 # Print condition data sets: coated, uncoated, laminated, unknown
 
 Verified: 2026-12-14 (ICC characterisation registry, ECI news page, ECI
-offset-standards page and ECI working-colour-spaces page read today;
-ISO 12647-2 and the Fogra data files themselves are paid or were not
-opened, see "Not read").
+offset-standards page, the ECI 2020 lamination supplement files, the
+Fogra characterisation-data page and MediaStandard Print 2018 read
+today; ISO 12647-2 and the Fogra data files themselves are paid or
+were not opened, see "Not read").
 
 Use when: a printer asks "which data set or profile", a job is
 laminated or on uncoated paper, the stock is not yet known, or a kit
@@ -11,9 +12,10 @@ must be converted to CMYK once for several stocks. Not for: total ink
 and spot inks (see [colour and proofs](colour-and-proofs.md)); the
 stock choice (see [paper stocks](paper-stocks.md)).
 
-Map: the table from "The sets"; the choice from "Pick the set"; an
-open stock from "When the stock is unknown"; the trap list from
-"Traps".
+Map: laminated names from "Laminated stock"; the table from "The
+sets"; the choice from "Pick the set"; the proof strip from "Proof
+control strip"; an open stock from "When the stock is unknown"; the
+trap list from "Traps".
 
 ## Laminated stock: its own set, apart from the base set
 
@@ -21,10 +23,28 @@ Rule: laminated work has its own characterisation data, separate from
 the base set the sheet was printed to [S40002]. Table:
 - Base, unlaminated, coated: FOGRA39 (ISO Coated v2) or FOGRA51 (PSO
   Coated v3).
-- Laminated, matt OPP film: FOGRA49, built on FOGRA39.
-- Laminated, gloss OPP film: FOGRA50, built on FOGRA39.
-- PSO Coated v3 with film: "ECI Offset Profiles - Supplement 2020 -
-  Surface Finishing" (30 October 2020).
+- Laminated, matt OPP film, FOGRA39 base: FOGRA49 (2012).
+- Laminated, gloss OPP film, FOGRA39 base: FOGRA50 (2012).
+- Laminated, matt OPP film, PSO Coated v3 (FOGRA51) base: FOGRA56;
+  ECI profile file `PSO_Coated_v3_Matte_laminate.icc` [S40603].
+- Laminated, gloss OPP film, PSO Coated v3 (FOGRA51) base: FOGRA57;
+  ECI profile file `PSO_Coated_v3_Glossy_laminate.icc` [S40603].
+The 2020 pair: ECI released "ECI Offset Profiles - Supplement 2020 -
+Surface Finishing" on 30 October 2020 (download
+`eci-offset-profiles_supplement2020-surface-finishing_v3b.zip`, 5 MB;
+the download list calls it "PSO Coated v3, glossy and matte
+lamination") [S40603]. Fogra lists FOGRA56 as "Sheet fed offset + Matte
+OPP, 60/cm, PS 1/2 ... printing based on FOGRA51" and FOGRA57 as the
+same with "Glossy OPP" [S40604]. The profile sheets say: matt film is
+a typical OPP matt film of 15 μm with average opacity about 70%
+(brightening ΔL* = 6 on the black solid); gloss film is a typical OPP
+glossy film of 12 to 15 μm; tone value increase curve 2013-A; white
+backing [S40603]. The files are `.icc` profiles (the data set file
+sits inside each as `FOGRA56.txt` and `FOGRA57.txt`) beside two
+`DeltaLAB_*.txt` correction tables and application notes [S40603].
+Trap: FOGRA49 and FOGRA50 sit on FOGRA39; FOGRA56 and FOGRA57 sit on
+FOGRA51. Never pair a FOGRA39 job with FOGRA56/57, or a PSO Coated v3
+job with FOGRA49/50.
 ECI, 2012: "FOGRA49 and FOGRA50 cover standardized offset printing
 based on FOGRA39 with additional surface finishing namely matt and
 glossy laminated sheet-fed offset prints using OPP films." The
@@ -38,9 +58,10 @@ the proof [S40002]. Varnish has no set of its own (see below).
 A characterisation data set is the measured colour of a printing
 condition; an ICC profile is built from one [S34403]. The registry
 rows that matter for a UAE sheet-fed offset kit [S34403][S34404]:
-- Laminated work in one line: matt film, FOGRA49; gloss film, FOGRA50
-  (base FOGRA39); for a PSO Coated v3 job, the ECI Supplement 2020
-  profiles [S34403][S34404][S38305]. Details in "Laminated work" below.
+- Laminated work in one line: matt film, FOGRA49 (base FOGRA39) or
+  FOGRA56 (base FOGRA51, PSO Coated v3); gloss film, FOGRA50 (base
+  FOGRA39) or FOGRA57 (base FOGRA51) [S34403][S34404][S40603][S40604].
+  Details in "Laminated work" below.
 - Coated, premium: FOGRA51, premium coated 115 g/m2. It is ISO
   12647-2:2013 printing condition 1; ECI's profile is PSO Coated v3.
 - Coated, older: FOGRA39, gloss or matt coated 115 g/m2 (ISO Coated
@@ -51,8 +72,8 @@ rows that matter for a UAE sheet-fed offset kit [S34403][S34404]:
   uncoated rows: FOGRA47 and FOGRA44, uncoated white 115 g/m2.
 - Laminated: FOGRA49 is matt laminated and FOGRA50 gloss laminated,
   both gloss or matt coated 115 g/m2 with OPP film, built on FOGRA39
-  [S34404]. For PSO Coated v3 prints ECI released, in October 2020, a
-  supplement of profiles for matt and glossy lamination [S34404].
+  [S34404]. For PSO Coated v3 prints ECI released, on 30 October 2020,
+  FOGRA56 (matt) and FOGRA57 (gloss) and their profiles [S40603].
 - Super-calendered and web: FOGRA54 (SC uncoated), FOGRA40 (SC 60
   g/m2), FOGRA45 and FOGRA46 (LWC), FOGRA48 (improved newsprint):
   not kit stock; named so you recognise a wrong request [S34403].
@@ -82,10 +103,17 @@ Facts [S38305]:
    about half the effect of film, so FOGRA49 or FOGRA50 gives only a
    rough estimate; for high-quality varnished work get individual data
    from the printer.
-Choose: printer names ISO Coated v2 or FOGRA39: FOGRA49 or FOGRA50 by
-film. Printer names PSO Coated v3 or FOGRA51: the ECI Supplement 2020
-profile for that film (released 30 October 2020) [S34404]. Printer
-names neither: ask, in writing, for the profile file name.
+5. Two proofs, kept apart [S40603]: the Standard Proof (PSO Coated v3,
+   FOGRA51) is what the press matches; a Finishing Proof on FOGRA56 or
+   FOGRA57 shows the laminated result and is labelled "Finishing
+   Proof, not for on-press colour matching". The printer prints to
+   standard and adds no ink to make the bare sheet look right, or the
+   darkening happens twice.
+Choose: printer names ISO Coated v2 or FOGRA39: FOGRA49 (matt) or
+FOGRA50 (gloss). Printer names PSO Coated v3 or FOGRA51: FOGRA56
+(matt, `PSO_Coated_v3_Matte_laminate.icc`) or FOGRA57 (gloss,
+`PSO_Coated_v3_Glossy_laminate.icc`) [S40603]. Printer names neither:
+ask, in writing, for the profile file name.
 
 ## Pick the set
 
@@ -98,8 +126,9 @@ names neither: ask, in writing, for the profile file name.
    for sheet-fed offset. The maker supplies a profile for their press
    and stock; use it, and print a swatch [judgment].
 4. Laminated: convert for the laminate named, not for the bare sheet.
-   Matt film is FOGRA49, gloss film FOGRA50 [S34403]; for a PSO Coated
-   v3 workflow use the ECI lamination supplement profiles [S34404].
+   Matt film is FOGRA49, gloss film FOGRA50 on a FOGRA39 base [S34403];
+   on a PSO Coated v3 base matt is FOGRA56 and gloss FOGRA57, with the
+   two ECI `*_laminate.icc` profiles [S40603].
    Reason: the film changes the colour of the print; a proof of the
    bare sheet will not match. Done when proof and film are the same.
 5. Soft-touch, foil or spot UV: no data set was read for these; the
@@ -110,10 +139,33 @@ names neither: ask, in writing, for the profile file name.
 
 Worked case (invented): 500 matt-laminated folders for Najm Dental on
 a 300 g/m2 coated board. Printer's sheet: "PSO Coated v3, matt film".
-Set: the ECI matt lamination profile for PSO Coated v3 (base FOGRA51).
-Not FOGRA49, which is built on FOGRA39 [S34404], unless the printer's
-sheet names ISO Coated v2. The proof is made with the film's profile;
-the hand-off note carries both names.
+Set: FOGRA56, profile `PSO_Coated_v3_Matte_laminate.icc` (base
+FOGRA51) [S40603]. Not FOGRA49, which is built on FOGRA39 [S34404],
+unless the printer's sheet names ISO Coated v2. The proof is made with
+the film's profile; the hand-off note carries both names.
+
+## Proof control strip
+
+Name: the Fogra Media Wedge CMYK, current version V3.0, also sold as
+"Ugra/Fogra Media Wedge CMYK V3.0" with layouts V3.0 (patches 6 x 6
+mm) and V3.0a (8.5 x 8 mm, with gaps) [S40606]. It holds 72 measuring
+patches, each with a target value per printing condition, and its
+layout is "fully compliant" with ISO 12647-7, the standard for proofs
+made directly from digital data [S40606]. The aim values are Fogra's
+"MediaWedge3 subsets" for each data set; the archive reads "FOGRA39
+to FOGRA60", version V1.0, 27 January 2022 [S40604]. The wedge is
+version 3.0; no newer CMYK version was found [S40606, unverified as the
+latest release].
+When to print it: "A Fogra CMYK media wedge must be placed on every
+contract proof print" [S40605]. The proof is then measured against the
+subset of the data set it simulates (FOGRA51 for coated PSO v3,
+FOGRA56 or FOGRA57 for a laminated job in the Finishing Proof)
+[S40605][S40603]. A proof with no wedge and no measured report is a
+layout proof (see [plan the book print](
+../../playbooks/plan-the-book-print.md), step 10). The bvdm advises
+the layout "V3.0a Proof" for scanning devices, patches 8.5 x 10.0 mm,
+228.6 x 37.4 mm overall [S40605]. Say "carries the Media Wedge V3.0";
+never claim the proof is certified.
 
 ## When the stock is unknown
 
@@ -153,7 +205,8 @@ not quoted, or the job goes to two printers.
 
 ## Not read
 
-ISO 12647-2 itself, ISO 12647-7 and the Fogra data files and Media
-Standard Print are paid or were not opened [unverified]. The pack makes
-no claim about their tolerances here. The ECI lamination supplement
-page behind "click here" was not opened; only the news line was read.
+ISO 12647-2 itself, ISO 12647-7 and the Fogra data files are paid or
+were not opened [unverified]. The pack makes no claim about their
+tolerances here. The ECI 2020 lamination supplement zip was opened
+today (profile sheets and application notes); the `.icc` tags were not
+loaded in a colour tool.
