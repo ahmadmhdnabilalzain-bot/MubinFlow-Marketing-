@@ -520,3 +520,45 @@
 - tier: P
 - supports: universal link association file; deep links versus verified
   app links (Apple page allowing-apps-and-websites-to-link-to-your-content)
+
+## S14438
+- title: Uninstall measurement (Adjust, AppsFlyer developer pages)
+- publisher: Adjust; AppsFlyer
+- url: https://dev.appsflyer.com/hc/docs/uninstall-measurement-ios
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: silent push check of installs; vendor support centres and
+  Branch help returned no usable text the same day
+
+## S14439
+- title: Android vitals, bad behavior thresholds
+- publisher: Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/9844486
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bad behaviour thresholds reduce discoverability; vitals data
+  kept 90 days in the console, three years in the reporting API
+
+## S14440
+- title: Digital 2026 United Arab Emirates; mobile OS share
+- publisher: DataReportal; Statcounter
+- url: https://datareportal.com/reports/digital-2026-united-arab-emirates
+- published: 2026
+- retrieved: 2026-12-14
+- tier: S
+- supports: 23.0 million cellular connections, 202 percent; 12.5 million
+  social identities; Android 82.04 and iOS 17.94 percent for November
+  2026 (gs.statcounter.com mobile OS page)
+
+## S14441
+- title: App Store Review Guidelines, section 3.1.2 Subscriptions
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/review/guidelines/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: subscription period at least seven days; ongoing value; all
+  devices; free trials via App Store Connect; upgrade and downgrade
+  rule; describe what the user gets before asking

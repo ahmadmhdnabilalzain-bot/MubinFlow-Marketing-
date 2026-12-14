@@ -1,6 +1,6 @@
 # Attribution partners, fraud and data checks
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use when choosing, briefing or auditing a mobile measurement partner
 (MMP: AppsFlyer, Adjust, Branch, Singular, Kochava and similar), or
@@ -21,6 +21,12 @@ when its numbers and the ad platform's disagree.
   happened. [S38]
 
 ## The vendor pages could not be read
+
+Re-tried 2026-12-14: AppsFlyer's developer uninstall page and Adjust's
+uninstall page loaded and match the text above [S14438]; the AppsFlyer
+support centre, Adjust SDK index and Branch help returned empty or
+near-empty text. The paragraph below still holds for those.
+
 
 At the time of checking, the help pages of AppsFlyer, Adjust (the
 conversion value pages), Branch, Singular and Kochava answered 403,
@@ -76,3 +82,37 @@ optimisation events to those that fit the platform's cap (Meta allows
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Three-way reconciliation table.** Per source and week: ad
+   platform installs, partner installs, store first-time downloads.
+   Add a column "partner / platform" and chart it; a drifting ratio
+   flags a window, SDK or consent change before cost does
+   [judgment].
+2. **Event cap planning.** List events the ad platforms can optimise
+   (Meta allows 8 on iOS per [S36]) and map each to a funnel step;
+   keep a fixed set so history stays comparable.
+3. **Fraud triage.** Weekly: for each source, click-to-install time
+   distribution, day-1 retention, country mix; block a source only
+   after a retention comparison with the organic cohort [judgment].
+4. **Exit test.** Before signing, export one week of raw data and
+   load it elsewhere; if it cannot be done, the partner locks the
+   client in [judgment].
+
+## Choosing
+- Small client, two channels, mostly Android: the free tiers of the
+  ad platforms and the store consoles, plus a light analytics SDK.
+  Not a full partner; cost per event outruns the benefit.
+- Delivery app with many events: a partner priced per attributed
+  install, not per event.
+- Many networks and iOS spend: a partner with AdAttributionKit and
+  SKAdNetwork support and a documented conversion value editor.
+- Data must stay in-country or under a DPA: ask where data is
+  stored first [judgment].
+
+## Traps
+- A vendor's marketing page quoted as a limit; read the developer
+  documentation and note the date.
+- Uninstall counts compared by day; they lag by days.
+- Changing the SDK in a release without a parallel run; run old and
+  new for two weeks and compare.

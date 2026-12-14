@@ -1,6 +1,6 @@
 # Paywalls and upgrade screens
 
-Verified: 2026-12-11.
+Verified: 2026-12-14.
 
 Read when an app sells a subscription, a premium tier or a trial and
 the client asks why installs do not pay, or before a paywall change.
@@ -135,3 +135,32 @@ client's remote-config or experiment tool and say which one.
 
 Method after the open marketing skills collection [S42]; rules,
 numbers and UAE judgement are ours.
+
+## Re-read 2026-12-14 [S14441]
+Apple's guidelines (3.1.2) still say: a subscription must give ongoing
+value, last at least seven days and work on all the user's devices;
+free trials are set up in App Store Connect; upgrades and downgrades
+must not let a person subscribe twice to variations of the same
+thing; before asking, describe what the person gets for the price.
+
+## Choosing
+- Content or tool with weekly use: monthly and annual plans, annual
+  shown with its monthly equivalent. Not weekly plans on a utility
+  that the person opens twice a month.
+- Single-use or occasional service (visa checker, one-off report):
+  one-time purchase or credit pack, because a subscription must give
+  ongoing value for seven days or more [S41].
+- Delivery or loyalty app: a membership (free delivery) with a
+  trial of seven days that matches the first-order cycle; not a
+  paywall before the first order.
+- Fintech or regulated app: no paywall copy that implies a return;
+  check [compliance](../compliance/SKILL.md).
+
+## Traps
+- A trial offered in the store listing and a different one inside
+  the paywall.
+- Hiding the close control to lift conversion; reviewers read it as
+  tricking people.
+- Restore purchases missing; a common rejection.
+- Price shown in dollars to an AED storefront; use the store's
+  localised price string.
