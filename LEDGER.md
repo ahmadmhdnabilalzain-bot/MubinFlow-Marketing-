@@ -5155,3 +5155,18 @@ The owner's words are in
   client chat is needed first. The bypass lives only in how the lead
   runs trials: no gate is removed or switched off in the product
   code, and nothing shipped skips payment or verification.
+
+### 4in. Premium, 3D and advanced motion are required (owner, 14 Dec)
+
+- **Owner**: the first Marketing site is worse than basic; it could
+  not be sold for AED 50. The owner expects real 3D (Three.js),
+  advanced animation and modern tools, a site that looks expensive.
+  There is no human review team: never claim one.
+- **Decided**: for both sites (Marketing and mubinflow.ae) a WebGL
+  scene (Three.js or React Three Fiber) and scroll-driven motion
+  (GSAP ScrollTrigger or equal, smooth scroll) are required, not
+  weighed. Restraint rules in the web-developer pack yield to this
+  for brand sites; performance stays a gate (phone LCP 2.5 s, CLS
+  0.1, a static fallback for reduced motion and weak devices).
+  Several candidate heroes are built in parallel and judged cold;
+  the best wins. The pack is upgraded so the next run starts here.
