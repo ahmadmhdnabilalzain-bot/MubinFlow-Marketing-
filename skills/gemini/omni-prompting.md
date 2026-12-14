@@ -94,7 +94,7 @@ in the prompt.
   what each says, even if it is background.
 - There is no negative-prompt field, no system instruction, no
   temperature and no stop sequence: negatives are sentences in the
-  prompt, and a seed cannot be set.
+  prompt,.
 - A prompt for an extension should say if the audio changes and
   whether the next beat is the same scene or a cut.
 

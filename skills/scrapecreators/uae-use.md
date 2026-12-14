@@ -31,7 +31,8 @@ Verified: 2026-12-10
   Meta website does show them (ad-libraries.md). [S24]
 - Google Ads Transparency requires the region to be set to the
   advertiser's region. [S25]
-- TikTok's library does not cover the UAE. [unverified]
+- TikTok's library does not cover the UAE: its FAQ names the EEA, the
+  United Kingdom, Turkey and Switzerland only [S14612].
 - TikTok Shop and Marketplace listings carry UAE sellers in their own
   endpoints. [S2]
 

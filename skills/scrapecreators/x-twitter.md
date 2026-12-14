@@ -62,7 +62,7 @@ Rules for X work:
 ## UAE notes
 
 - X in the Gulf is used heavily for customer complaints and
-  government announcements [unverified]; where that holds for a
+  government announcements [judgment; no source read]; where that holds for a
   client, route the complaints to the community manager's queue
   (recipes-community.md) and never reply from a public read.
 - Arabic text: expect right-to-left runs mixed with Latin handles;
