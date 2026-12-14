@@ -35,7 +35,7 @@ describe("modules", () => {
 
   // The evidence lives in the product repository around site/. When the
   // site is checked out alone there is nothing to check against.
-  it.skipIf(!existsSync(join(repo, "packages")))(
+  it.skipIf(!existsSync(join(repo, "apps", "web", "src", "people")))(
     "every evidence path exists in the repository",
     () => {
       for (const m of MODULES) {
@@ -51,7 +51,7 @@ describe("modules", () => {
   // built (in whole or in the part the screen shows), never for one that
   // runs in the demo only or is partly built.
   it("only built modules have a screen, and every image file exists", () => {
-    const site = join(repo, "site");
+    const site = join(import.meta.dirname, "..", "..");
     for (const [id, s] of Object.entries(data.screens)) {
       if (id !== "home") {
         const m = MODULES.find((x) => x.id === id);

@@ -131,13 +131,22 @@ describe("dictionaries", () => {
 
   // The product's own forbidden-wording lists (packages/glossary). Run
   // over the site's Arabic when the site sits inside the repository.
+  interface ForbiddenGroup {
+    id: string;
+    wpsRouteOnly?: boolean;
+  }
+  interface ForbiddenModule {
+    FORBIDDEN_AR: ForbiddenGroup[];
+    foldArabic: (text: string) => string;
+    matchesOf: (group: ForbiddenGroup, text: string) => string[];
+  }
   const forbidden = join(import.meta.dirname, "..", "..", "..", "packages", "glossary", "src", "forbidden.ts");
   it.skipIf(!existsSync(forbidden))(
     "Arabic passes the repository's forbidden-wording lists",
     async () => {
       const { FORBIDDEN_AR, foldArabic, matchesOf } = (await import(
         /* @vite-ignore */ forbidden
-      )) as typeof import("../../../packages/glossary/src/forbidden");
+      )) as ForbiddenModule;
       // Scoped exceptions, one by one, with the reason. Never a list
       // loosened for the whole site.
       const allowed: Record<string, RegExp[]> = {
