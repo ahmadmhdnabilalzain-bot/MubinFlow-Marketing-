@@ -5,8 +5,11 @@ Verified: 2026-12-14
 When you need tens of thousands of moving points that morph between
 shapes, read from "Technique". Sibling recipes:
 [instanced field](cap-gpgpu-field.md) and
-[assemble on scroll](cap-gpgpu-assemble.md). Demo: `lab/cap-gpgpu/`,
-page `01-particles.html`.
+[assemble on scroll](cap-gpgpu-assemble.md). Starter:
+`templates/cap-gpgpu-starter/`: `site_workspace` act `seed`, then
+`install`, `build`, `preview`. It already holds the system below; edit
+the shapes and the colour ramp (`colors` option) to the client's
+palette, the default blue-violet is a placeholder, not a brand.
 
 ## Technique
 
@@ -137,11 +140,9 @@ phone: frame times are unmeasured.
 ## Reduced motion and poster
 
 - `prefers-reduced-motion`: sim noise 0, chip clicks snap (mix = 1),
-  150 settle steps, one render, no loop. Still a designed frame
-  (`shots/01b-word-reduced-*`).
+  150 settle steps, one render, no loop. Still a designed frame.
 - No GL or software GL: a `<picture>` poster (canvas only, 118 KB
-  desktop, 59 KB phone) stays visible; chips hidden
-  (`shots/01a-sphere-poster-*`). The poster is the LCP element and the
+  desktop, 59 KB phone) stays visible; chips hidden. The poster is the LCP element and the
   canvas fades in over it (0.8 s).
 
 ## Pitfalls hit
@@ -155,14 +156,14 @@ phone: frame times are unmeasured.
   tests. A capture taken inside the 0.8 s fade shows the poster ghost.
 - Additive blending at 65k points saturates; lower opacity and size
   before touching colours.
-- The repo root is pnpm; the lab has its own `package-lock.json`.
 
 ## Test
 
-`node tools/shoot.mjs 01` steps the sim with fixed 1/60 s ticks
-(`window.__api.step(n)`), so stills are repeatable: sphere, word,
-product and a mid-morph, at 1440 and 375. Real GPU frame time not
-measured (software GL only).
+Step the simulation with fixed 1/60 s ticks so frames repeat: sphere,
+word, product and a mid-morph, at 375 and 1440 with `site_check` (eight
+widths) and `site_look`. Force the tier from the query string, because
+software GL is classed as poster. Real GPU frame time is not measured
+here; check on a mid-range phone before release.
 
 ## Failure it prevents
 

@@ -4,8 +4,8 @@ Verified: 2026-12-14
 
 When you need thousands of real, lit objects that react to the pointer
 and settle back, read from "Technique". Parent recipe:
-[GPU particles](cap-gpgpu.md). Demo: `lab/cap-gpgpu/`, page
-`02-field.html`.
+[GPU particles](cap-gpgpu.md). The field code is not in the starter:
+write it from the snippets below with `site_workspace` write.
 
 ## Technique
 
@@ -106,8 +106,8 @@ hover, so the autopilot path moves the dent (it hands over to the real
 pointer on `pointermove`, and returns after 4 s idle). Reduced motion:
 the sim runs 70 steps to one designed frame (a dent left by a fixed
 path), then stops; no loop, no autopilot
-(`shots/02a-field-reduced-*`). No GL: the poster, canvas only, 505 KB
-desktop and 261 KB phone (`shots/02b-field-rest-poster-*`).
+. No GL: the poster, canvas only, 505 KB
+desktop and 261 KB phone.
 
 ## Pitfalls hit
 
@@ -124,8 +124,9 @@ desktop and 261 KB phone (`shots/02b-field-rest-poster-*`).
 
 ## Test
 
-`node tools/shoot.mjs 02`: `02a` sweeps the pointer for 70 steps, `02b`
-is the rest state. Real GPU timing not measured.
+Capture two states with `site_look`: pointer swept across for 70
+ticks, and rest. Check eight widths with `site_check`. Real GPU timing
+not measured.
 
 ## Failure it prevents
 

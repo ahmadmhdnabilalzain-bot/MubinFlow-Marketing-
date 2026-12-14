@@ -4,8 +4,8 @@ Verified: 2026-12-14
 
 When a section should reveal a real product screen out of particles
 and hand over to the sharp image, read from "Technique". Parent
-recipe: [GPU particles](cap-gpgpu.md). Demo: `lab/cap-gpgpu/`, page
-`03-assemble.html`.
+recipe: [GPU particles](cap-gpgpu.md). Built from the starter's particle
+system plus the picture sampler below.
 
 ## Technique
 
@@ -93,16 +93,14 @@ Phone: `<picture>` serves a portrait screen (1170 x 2532) and the code
 reads `img.currentSrc`, so targets match what is shown; 16,384 points,
 half-float state; hint paragraph hidden under 700 px to clear the
 screen. Reduced motion and no-GL: no canvas at all; `data-poster`
-shows the real image at once in normal flow (`shots/03d-live-poster-*`,
-`03d-live-reduced-*`). Nothing is lost: the image is the content.
+shows the real image at once in normal flow. Nothing is lost: the image is the content.
 
 ## Pitfalls hit
 
 - Lenis `raf` inside the render loop: the loop sleeps when the canvas
   leaves the screen, which froze page scroll after the pinned
   section. Give Lenis its own `requestAnimationFrame`
-  (`tools/freeze-check.mjs` wheels to the page end and fails on a
-  freeze).
+  (test by wheeling to the page end in a browser check).
 - A left-to-right copy scrim darkened the white screen's left half.
 - Initial positions all zero: the first frames showed an empty page;
   start from the cloud data (`start` option).
@@ -110,10 +108,10 @@ shows the real image at once in normal flow (`shots/03d-live-poster-*`,
 
 ## Test
 
-`node tools/shoot.mjs 03` (forced progress 0, 0.3, 0.6, 0.9, 1440 and
-375); `node tools/scroll.mjs [phone]` scrolls the real page through
-Lenis and shoots six stops (`shots/03-filmstrip-*`);
-`node tools/freeze-check.mjs`. Software GL only.
+Force scroll progress to 0, 0.3, 0.6 and 0.9 and capture each at 375
+and 1440 with `site_look`; then scroll the real page through Lenis in
+six stops, and wheel to the page end to prove it does not freeze.
+Software GL only; real GPU timing not measured.
 
 ## Failure it prevents
 
