@@ -31,7 +31,7 @@ uses this figure for pricing; hand it over, do not price.
 
 ## WhatsApp message cost
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Meta charges per message, since 1 July 2025, by category (marketing,
 utility, authentication, service) and by the user's country, and only
@@ -40,13 +40,16 @@ for messages from the business [S66]. Rules that move the cost [S66]:
 - Marketing templates are always charged.
 - From 1 October 2026 service messages are charged again, with the
   first 1,000 per business phone number each month free (no
-  roll-over). Unresolved (pricing page read 11 Dec 2026): the site
-  says service messages are not charged, yet the rate card lists a
-  charge. Write the rate as the symbol r_service, read the page on
-  the day of the quote and record the date; rely on neither figure.
+  roll-over). The developer page (11 Dec 2026) and the AED card agree;
+  the consumer site (free service, 72 hours) lags [S16900][S16903].
+  UAE service rate read 14 Dec 2026: AED 0.0576 a delivered message,
+  utility 0.0576, marketing 0.2115, same on 1 January 2027
+  [S16901][S16902]. Keep r_service in a quote with its read date.
 - A free entry point window opens when a business answers within 24
-  hours a user who came from a click-to-WhatsApp ad: marketing,
-  utility, authentication and service messages in it are not charged.
+  hours a user who came from a click-to-WhatsApp ad on the phone app:
+  the first reply is free and the window lasts up to 7 days; marketing,
+  utility, authentication and service messages in it are not charged
+  [S16900].
 - Rates change only on 1 January, April, July or October; a card for
   1 January 2027 is already published. An AED rate card exists as a
   download on the same page; read the UAE row there, not a blog.

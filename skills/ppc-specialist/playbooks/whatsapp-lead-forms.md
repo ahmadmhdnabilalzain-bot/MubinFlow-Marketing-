@@ -1,6 +1,6 @@
 # Playbook: click-to-WhatsApp and lead-form campaigns
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -38,7 +38,7 @@ and data-use notes), the client's reply process
    promising it [S110].
    Reply path: the first reply must go out inside the 24-hour service
    window, and inside it a reply opens the free entry point window of up
-   to 7 days [S801]. Done when the reply flow is built to answer in
+   to 7 days [S16900]. Done when the reply flow is built to answer in
    under 5 minutes and the cost is priced in
    [WhatsApp message costs](../frameworks/whatsapp-message-costs.md).
 4. Instant forms: keep fields to name, phone and one qualifying
@@ -53,7 +53,7 @@ and data-use notes), the client's reply process
 7. Opt-in and follow-up: a user who clicked the ad and wrote first has
    opened a service window only. Re-contact after the window needs a
    template and a stated opt-in; record the opt-in wording and time in
-   the lead row [S801]. Done when no follow-up goes to a number with no
+   the lead row [S16900]. Done when no follow-up goes to a number with no
    recorded opt-in.
 8. Define the lead states in the client sheet: new, contacted,
    qualified, booked, attended, lost, junk. Import weekly.
@@ -62,14 +62,15 @@ and data-use notes), the client's reply process
 
 ## Decision points
 
-- AI auto-replies: a third-party bot pays service-message rates plus its
+- AI auto-replies: a third-party bot pays service-message rates (AED
+  0.0576 past 1,000 a month a number, read 14 Dec 2026 [S16901]) plus its
   own fee; Meta's agent is charged per token even in the free window.
-  Use one only after the reply-quality test below passes [S801][S802].
+  Use one only after the reply-quality test below passes [S16900].
   Reply-quality test: 20 real questions in Arabic and English, each
   answered correctly with a hand-off to a person for price, medical or
   legal questions [judgment].
 - Free window versus volume: if over 30% of clicks come from desktop or
-  web, expect charged follow-ups; plan for them [S801].
+  web, expect charged follow-ups; plan for them [S16900].
 
 - Reply slower than 15 minutes: do not scale; fix the reply process
   first [judgment].
@@ -104,7 +105,7 @@ date read before acting.
   ([regulated ads](../frameworks/regulated-ads-routing.md)).
 - Marketing template to a past-customer list: allowed only for numbers
   with a recorded opt-in; priced per delivered message by category and
-  the +971 line of the rate card [S801].
+  the +971 line of the rate card [S16900].
 
 ## Spend guardrail
 

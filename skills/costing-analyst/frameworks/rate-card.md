@@ -154,6 +154,44 @@ size, never 4K without a written brief (4dc).
   agency holds fewer than 11 accounts that is USD 6; show the 11 to
   100 figure beside it, once. Re-read at each refresh.
 
+## WhatsApp messages (Meta, UAE numbers)
+- Per delivered message in AED, UAE (+971) row, read 2026-12-14 from
+  Meta's own pricing page and its AED workbook, effective 1 October 2026
+  [S16900][S16901]: marketing 0.2115; utility 0.0576; authentication
+  0.0576; service 0.0576; authentication-international 0.1872 (a UAE
+  small business never meets it). The 1 January 2027 AED card has the
+  same five UAE figures [S16902]. A message not delivered costs nothing;
+  a message from the customer costs nothing [S16900].
+- Utility and authentication fall with monthly volume, by business
+  portfolio, charged messages only: utility list rate to 100,000 a
+  month, then 0.0547, 0.0518, 0.049, 0.0461, 0.0432 at 100,001, 1,000,001,
+  4,500,001, 40,000,001 and 80,000,001; authentication the same rates
+  from 300,001, 2,000,001, 10,000,001, 20,000,001 and 40,000,001
+  [S16902]. A small client never leaves the list rate: price at it.
+- Free by rule, not by rate [S16900]: every message inside a free entry
+  point window (a person who messages from a click-to-WhatsApp ad on
+  the Android or iOS app; the first business reply opens it for up to
+  7 days; marketing, utility, authentication and service are free in
+  it); and the first 1,000 service messages a month per business phone
+  number, charged from the 1,001st since 1 October 2026. Service is
+  charged again, and so is a utility message sent in an open service
+  window. Cost lines carry the rule beside the rate.
+- Meta Business Agent: USD 2.00 per million tokens, about 20,000 to
+  25,000 tokens a message, so USD 0.04 to 0.05 a message; charged even
+  inside a free window; convert at the day's rate, see
+  [currency](currency-and-rounding.md) [S16900].
+- Meta's marketing site still shows four categories, free service
+  messages and a 72-hour window; it lags the developer page, so the
+  sheet follows the developer page and the workbook [S16903].
+- Line formula: delivered marketing x 0.2115 + charged utility x 0.0576
+  + charged service x 0.0576 (service beyond 1,000 a number a month).
+  Requests run above delivered: cost the delivered count, plan on 80 to
+  90 per cent of requests [judgment].
+- The platform provider's fee, seats and mark-up are a separate line from
+  the provider's own quote; never fold them into Meta's rate.
+- Meta changes rates only on 1 January, 1 April, 1 July and 1 October,
+  one month's notice; re-read before each [S16900].
+
 ## Lines with no rate read
 A service added later: read its page, write the line with its unit
 price and date. A page that cannot be read keeps the row's last reading with its

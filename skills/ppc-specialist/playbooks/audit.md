@@ -70,6 +70,26 @@ No budget change in the audit period except stopping clear waste
 
 Half a day to a day.
 
+## Read on the vendor page, 2026-12-14
+
+- Location option: Google's default is "Presence or interest", which
+  also reaches people who show interest in the place through searches
+  or recent visits; "Presence" limits to people in or regularly in the
+  area. For a UAE service that works only at the address (a clinic, a
+  mover's coverage) switch to Presence; for a destination or property
+  sale keep the default [S16916][judgment].
+- Meta: an ad set leaves the learning phase after about 50 results in
+  the week following its last significant edit. The column to add is
+  "Last significant edit". Shops ads need 17 website and 5 Meta
+  purchases. "Learning limited" means too few results for exit; the
+  fix is fewer ad sets or a bigger budget, never more edits [S2].
+- Edits during learning reset it and raise cost per result; an audit
+  makes no edit to a learning ad set except stopping clear waste [S2].
+- Not read: auto-applied recommendations, Search partner and Display
+  expansion defaults. The pages did not load on 14 Dec 2026; the audit
+  reads the account's own setting and records it, quoting no default
+  [unverified].
+
 ## Choosing
 
 - Repair: fits sound tracking and a structure near the volume rules.

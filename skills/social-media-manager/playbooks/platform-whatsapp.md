@@ -1,6 +1,6 @@
 # Playbook: WhatsApp Channels (and the WhatsApp Business Platform)
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -48,16 +48,19 @@ Daleel). Keep the two products apart.
 - Since 1 October 2026 each business phone number gets 1,000 free
   service (free-form, inside the 24-hour window) messages a month,
   billed at the country rate from the 1,001st; the allowance does not
-  roll over. [S149] Print no rate. Read Meta's pricing page and the
-  UAE rate card on the day of the quote, record the date, and keep the
-  rate as a symbol in the cost line. Service-message charging is
-  unconfirmed; see
+  roll over. [S149] Read 14 Dec 2026 on the UAE card: service AED
+  0.0576 a delivered message, utility 0.0576, marketing 0.2115,
+  unchanged on 1 January 2027 [S16901][S16902]. Record the date read
+  and keep the rate a symbol in the cost line. The developer page and
+  the card agree that service is charged; the consumer site lags
+  [S16900][S16903]. See
   [WhatsApp specs](../../platform-specs/organic/whatsapp.md).
 - Utility messages sent inside an open service window were free from
   1 July 2025; Meta has resumed charging for them. Messages in a free
   entry window are not charged. [S149]
 - Entry from a Click-to-WhatsApp ad opens a free window of up to
-  7 days. [S149]
+  7 days (not 72 hours; that is the consumer site's older figure).
+  [S16900]
 - The Business Solution Terms bar AI providers from using the platform
   to offer AI technology as the primary function, as Meta decides.
   [S150] A business's own assistant for its customers is not that.
