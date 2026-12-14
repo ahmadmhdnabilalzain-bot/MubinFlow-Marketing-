@@ -1,6 +1,6 @@
 # Playbook: words and captions
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -119,6 +119,41 @@ fnr_c0031_cap_ar_v1.srt: 2 cues
 
 Keep that output with the file. Done: clean output, one removed cue
 listed.
+
+## Mixed-direction test that was run (2026-12-14)
+
+Line: "خصم 20% على قهوة Fanar اليوم" (a number, a percent sign and a Latin
+name inside Arabic), burned by FFmpeg 6.1.1 `subtitles` with DejaVu Sans
+from an SRT file [S12700].
+
+- Plain line: the rendered order was wrong. The last word, "اليوم",
+  stood at the right edge where the first word, "خصم", belongs, and the
+  Latin name sat out of place.
+- Same line wrapped in U+202B at the start and U+202C at the end: read
+  right to left from "خصم" to "اليوم", with the number and the Latin name
+  in place.
+
+So the wrapping rule in step 7 is not a courtesy: without it the
+burned sentence reads in the wrong order. Test every mixed line in the
+render of the build you will deliver with; a different libass version or
+a different player may behave differently, which is why the render is
+the check and the text box is not.
+
+## Choosing
+
+- **Burned captions of speech** fit a vertical social film and any
+  platform that drops sidecars. They do not fit a film that needs a
+  viewer's language choice: add a sidecar per language.
+- **Fixed on-screen text from the copy** (hook, price, call to action)
+  fits every brief; it is never reworded by the editor. A line that
+  cannot fit goes to a roll, not a smaller font.
+- **U+202B and U+202C wrapping** fits an SRT or ASS file for a render
+  you control. A player that applies its own bidirectional rules may
+  not need it; the near alternative, isolates (U+2067 and U+2069), is
+  rejected here only because the render tests above used the wrap pair.
+  [judgment]
+- **The digit script** fits every caption file before hand-off; it does
+  not replace the render check or the Arabic reader panel.
 
 ## Decision points
 

@@ -663,7 +663,8 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-14
 - tier: P
 - supports: option names, defaults and ranges for minterpolate,
-  framerate, fps and atempo; the frame counts in speed-and-time were
+  framerate, fps, atempo and the subtitles filter (shaping, force_style,
+  original_size, fontsdir); the frame counts in speed-and-time were
   run with FFmpeg 6.1.1 on a test clip
 
 ## S12701

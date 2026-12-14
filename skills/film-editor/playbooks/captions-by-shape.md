@@ -1,6 +1,6 @@
 # Playbook: captions across aspect ratios and languages, in a locked cut
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -104,6 +104,45 @@ for a destination is in captions.md. A language that is regularly over
 needs its own shorter copy, asked for at the translation step. In a
 locked cut the editor's tools are timing inside the window and layout,
 and the request for shorter copy; not the picture.
+
+## Burn-in settings and a test that was run (2026-12-14)
+
+FFmpeg's `subtitles` filter draws a sidecar file with libass [S12700].
+Options: `filename`, `original_size` (needed to scale fonts when the
+aspect ratio changed from the one the file was made for), `fontsdir`,
+`charenc` (only if the file is not UTF-8), `force_style` (ASS style
+keys, comma-separated) and, in recent releases, `shaping` (`complex`
+is required for Arabic and needs libass built with HarfBuzz) and
+`wrap_unicode`. The build here (FFmpeg 6.1.1, libass, HarfBuzz and
+FriBiDi present) did not accept `shaping`: so read the options of the
+build you run with `ffmpeg -h filter=subtitles` before relying on one.
+
+Run: the same Arabic line, "مرحبا بكم في المتجر", burned on a
+540 x 200 frame with DejaVu Sans, size 36.
+
+- Default style: letters joined, order right to left, read correctly.
+- `force_style='Spacing=8'`: every letter detached, and the word
+  order lost in the spread. This is the failure of cause 1 below, made
+  on purpose. Never set `Spacing` on an Arabic style.
+
+Rules from the run: set `FontName` to a font with every glyph and
+`fontsdir` to where it lives (a missing font falls back silently);
+render a frame per shape and language and look at it; keep Arabic and
+Latin in separate styles so one style's size or spacing never leaks.
+
+## Choosing
+
+- **Burn in** fits a platform that strips or ignores sidecars (most
+  vertical social). It does not fit a film with a language choice: use a
+  sidecar per language.
+- **Sidecar (SRT or VTT)** fits a player that offers tracks and a client
+  who wants to edit the words. It does not fit a platform that draws its
+  own caption font over Arabic; check the render there.
+- **`subtitles` filter** fits plain captions in a batch. It does not fit
+  animated word-by-word styles: those are made in the compositing pass
+  and the layer is checked as burned text.
+- **One layout per shape** fits every multi-shape film; scaling one
+  layout is rejected because the safe zone and line width differ.
 
 ## Quality gate
 
