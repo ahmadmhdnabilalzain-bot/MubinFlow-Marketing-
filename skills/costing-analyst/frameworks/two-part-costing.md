@@ -5,19 +5,22 @@ then times five (4ch). The rest of the pack holds the detail; this
 file is the order of work. Read to its end.
 
 ## Part one, the agents' work
-Copy the stored figures from
-[agent work](average-agent-work.md): the agents' talk from
-understanding the business to the proposal and its sign-off, down to
-the final generation prompts (LEDGER 4he). They are priced at the
-models of `org/runtime.json`: Sonnet 5.5 for every agent, Opus 5.5
-for the Managing Director and the agents that write the final
-generation prompt ([token counts](token-budgets.md)). Do not
+Copy the stored month figure of the package from
+[agent work](average-agent-work.md): P1 USD 45.78, P2 67.35, the
+agents' talk from understanding the business to the proposal and its
+sign-off, down to the final generation prompts (LEDGER 4he), and the
+work after acceptance. Priced at the models of `org/runtime.json`:
+Sonnet 5.5 for every agent, Opus 5.5 for the Managing Director and
+the three prompt writers ([token counts](token-budgets.md)). Do not
 recount playbook characters.
-- Agent work of a package = base + each piece x its planning
-  figure (video, carousel; a static post takes the carousel's).
-- **The largest package is planned once.** The smaller packages are
-  subsets of its pieces: a smaller package takes the base and only
-  its own pieces at the same figures, never a new plan.
+- **Two packages, per week** (LEDGER 4hi). P1: 1 static post, 1
+  carousel, 1 motion reel, 1 cinematic reel. P2: 1 post, 1 carousel,
+  2 motion reels, 2 cinematic reels. A month is four weeks: 16 and
+  24 pieces.
+- **P2 is planned once**, before the quote. P1 is a subset of its
+  pieces and takes only its own at the same per-piece planning
+  figures, never a new plan ([spreading rule](
+  average-agent-work.md)).
 
 ## Part two, generation, per piece by its kind
 Price the seconds generated, not delivered, as billed seconds:
@@ -33,14 +36,15 @@ storyboard's own classes replace a default, named on the sheet.
 | Cinematic, generated characters | 5 people, 2 hero, 2 plates | 150 s, 3.3:1 |
 
 Shots are 5 s. The mixes are planning figures [judgment]. The
-owner's example, two minutes for 45 s clean (120 s, 2.7:1), sits
-between the rows and is the standard cinematic figure below. A 30 s
-piece scales the shot count.
+owner's figure, two minutes for 45 s clean (about 9 shots x 2.5
+takes, 2.7:1), sits between the rows and is the standard cinematic
+figure below. A 30 s piece scales the shot count.
 
 Add to each piece, from the pages named, never copied:
-- **Pictures**: units and credits per [rate card](rate-card.md),
-  "Higgsfield"; one still is one generation.
-- **Film**: Seedance seconds at the card rate, BytePlus 1080p
+- **Pictures**: Nano Banana 3 at 4K per [rate card](rate-card.md);
+  one still is one generation.
+- **Film**: Seedance seconds at USD 1 (owner's figure, 4hi; the
+  card's BytePlus 1080p rate is the reference)
   ([rate card](rate-card.md); [coverage and film seconds](
   coverage-and-film-seconds.md)).
 - **GPU time**: Blender renders and RunPod, frames x seconds a
@@ -56,61 +60,57 @@ Add to each piece, from the pages named, never copied:
 
 ## Standard piece costs
 The per-piece generation costs the costing agent starts from (owner,
-LEDGER 4hg). Change one only with a stated reason on the sheet.
-Rates are the card's, read 2026-12-14; USD, before part one and
-before times five.
+LEDGER 4hg, 4hi). Change one only with a stated reason on the sheet.
+Costed on the dearest model of each kind, rates read 2026-12-14; USD,
+before part one and before times five.
 
-Shared unit costs:
-- Picture, GPT Image 2.6, 2 credits at USD 0.0492 = 0.098 on Plus
-  monthly [S3]. The 2 credits are `[unverified]` for today
-  ([rate card](rate-card.md)).
-- Music 0.15 a minute, effects 0.12, voice 0.08 per 1,000
-  characters, about a minute [S4]: voice 0.75 min = 0.06; music 0.75
-  min = 0.1125; effects 0.5 min = 0.06; the three = 0.2325.
-- One Gemini film read, 45 s: 0.042 [S5][S8].
-- RunPod L40S 1.09 an hour [S6].
+Unit costs:
+- Picture, Nano Banana 3 at 4K: 0.113 [S35494]; dearer than GPT
+  Image 2.6 at 0.098, so used.
+- Footage, Seedance 2.5: USD 1 a second, **the owner's figure**,
+  until the agency has its own ByteDance access. BytePlus 0.569 is
+  the published reference ([rate card](rate-card.md)).
+- ElevenLabs [S4]: music 0.15 a minute, effects 0.12, voice 0.08 per
+  1,000 characters.
+- RunPod L40S 1.09 an hour [S6]; boot allowance 20%, no 0.9.
 
-| Piece | Lines | USD |
-|---|---|---|
-| Static post | 4 x 0.098 | 0.39 |
-| Carousel | 5 slides x 3 x 0.098 | 1.47 |
-| Motion-graphics reel, 45 s | see below | 2.53 |
-| Cinematic reel, 45 s | see below | 77.27 |
+| Piece | USD |
+|---|---|
+| Static post | 0.45 |
+| Carousel | 2.26 |
+| Motion-graphics reel, 45 s | 9.35 |
+| Cinematic reel, 45 s | 124.75 |
 
-**Motion-graphics reel, 45 s, rendered in our studio.** GPU: 45 s x
-30 fps = 1,350 frames x 2 s = 2,700 s = 0.75 h x 1.09 = 0.8175, +
-20% boot = 0.981, two passes = 1.962 [S6]. Three supporting
-pictures 0.294. Voice, music, effects 0.2325. One read 0.042.
-Total 1.962 + 0.294 + 0.2325 + 0.042 = 2.53 (about 2.5).
+- **Static post**: 4 generations x 0.113 = 0.452.
+- **Carousel**: 5 slides x 4 generations x 0.113 = 2.26.
+- **Motion reel, 45 s, rendered in our studio**: 30 pictures x 0.113
+  = 3.39. Render 45 s x 30 fps = 1,350 frames x 5 s a frame x 2
+  passes = 13,500 s = 3.75 h x 1.09 = 4.0875, + 20% = 4.905. Music 3
+  min 0.45; voice, 2 languages 0.36; effects 2 min 0.24. Total 3.39 +
+  4.905 + 0.45 + 0.36 + 0.24 = 9.345.
+- **Cinematic reel, 45 s**: about 9 shots x 5 s x 2.5 takes = about
+  120 s generated, x 1 = 120.00 (the owner's two minutes for 45 s
+  clean; takes cover the failures, so no 0.9 is added). 27 keyframe
+  pictures x 0.113 = 3.051. Audio as above 1.05. Edit and composite
+  0.5 h x 1.09 = 0.545, + 20% = 0.654. Total 120 + 3.051 + 1.05 +
+  0.654 = 124.755.
+- Audio quantities (music 3 min, voice 2 languages, effects 2 min)
+  are the lead's working [judgment]; Seedance tokens: tokens =
+  (input video s + output video s) x width x height x frame rate /
+  1024, billed on `usage.completion_tokens` ([rate card](
+  rate-card.md)).
 
-**Cinematic reel, 45 s.** Seedance 2.5 at 1080p, 120 generated s
-x 0.569 / 0.9 = 75.87 [S35493]. Six character or reference
-pictures 0.588. Voice, music, effects 0.2325. Edit and composite
-0.5 h of L40S 0.545. One read 0.042. Total 75.87 + 0.588 + 0.2325 +
-0.545 + 0.042 = 77.27 (about 77.3). Seedance is billed by tokens:
-tokens = (input video s + output video s) x width x height x frame
-rate / 1024; the response's `usage.completion_tokens` governs the
-actual bill.
-
-### Packages, per week; a month is 4.33 weeks
-- P1: 1 post, 1 carousel, 1 reel. P2: 1 post, 1 carousel, 2 reels.
-  P3: 1 post, 2 carousels, 2 reels.
-- The reel kind is the plan's. Generation only; add part one, then
-  times five.
-
-| Package | Motion reels, week / month | Cinematic, week / month |
-|---|---|---|
-| P1 | 4.39 / 19.01 | 79.13 / 342.65 |
-| P2 | 6.92 / 29.97 | 156.41 / 677.25 |
-| P3 | 8.39 / 36.33 | 157.88 / 683.61 |
-
-Week = post 0.39 + carousels x 1.47 + reels x the reel; month = week
-x 4.33.
+### Packages, per week, then a month of four weeks
+- P1 week: 0.452 + 2.26 + 9.345 + 124.755 = 136.81; month 547.25.
+- P2 week: 0.452 + 2.26 + 2 x 9.345 + 2 x 124.755 = 270.91; month
+  1,083.65.
+- Generation only: add part one (P1 45.78, P2 67.35), then times
+  five, with the calculator below.
 
 ### Not on the card; read before use
-Alibaba's newest video model and Nano Banana 3 are not on the rate
-card. Read their price pages and date the lines before either
-enters a sheet.
+Alibaba's newest video model is not used for costing (4hi, its
+physics not yet trusted) and is not on the card; read before use.
+Nano Banana 3 is on the card from 2026-12-14 [S35494].
 
 ## Arithmetic, by a calculator tool
 The agent adds the parts, converts at the stated AED rate, multiplies

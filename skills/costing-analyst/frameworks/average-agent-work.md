@@ -4,85 +4,73 @@ Read 2026-12-14. Use for part one of a quote
 ([two-part costing](two-part-costing.md)). Copy the figures; never
 recount playbook characters per quote (LEDGER 4hg).
 
-## The figures (USD)
+## The figures (USD, a month of four weeks)
 **Provisional, dated 2026-12-14. To be replaced by the first
-measured lean-flow run.** Counted with the token-count method, not
-measured in a log (LEDGER 4he, amended: every agent the service needs
-plans before the proposal, down to the final generation prompts).
-- **Per package, base: 2.00** (understanding to sign-off).
-- **Per video piece, planning: 1.87.**
-- **Per carousel piece, planning: 1.28.** A static post takes this
-  figure too, the upper bound [judgment].
+measured lean-flow log.** Counted, not measured (LEDGER 4he: every
+agent plans everything down to the final prompts before the
+proposal; 4hi: two packages).
 
-Package agent work = base + pieces x their figure. The largest
-package is planned once; a smaller one is a subset of its pieces
-and takes only its own ([two-part costing](two-part-costing.md)).
+| Package | One-off | Planning | After accept | Total |
+|---|---|---|---|---|
+| P1, 16 pieces | 11.29 | 18.01 | 16.48 | 45.78 |
+| P2, 24 pieces | 11.29 | 27.82 | 28.24 | 67.35 |
 
-## How they were counted
-Runs of [token counts](token-budgets.md), tokens as counted on
-2026-12-10, repriced at the model each agent runs after LEDGER 4hg
-(`org/runtime.json`): Sonnet 5.5 USD 2 in, 10 out per million;
-Opus 5.5 4 / 20 [S1], read 2026-12-14 ([rate card](rate-card.md)).
-No cache or batch credit. Where no run was counted, the nearest
-counted run stands in, tagged [judgment].
+P1 = 4 posts, 4 carousels, 4 motion reels, 4 cinematic reels.
+P2 = 4 posts, 4 carousels, 8 motion reels, 8 cinematic reels.
 
-### Base, 1.998
-| Step (run used) | Model | USD |
-|---|---|---|
-| Site, profile, social reads (3 x Analyst run) | Sonnet | 0.464 |
-| Competitors, stored top five (Analyst run) | Sonnet | 0.155 |
-| Intake questions (Account Manager run) | Sonnet | 0.106 |
-| Strategy, three packages (Strategist) | Sonnet | 0.176 |
-| Creative direction (Creative Director) | Sonnet | 0.326 |
-| Costing (Operations Manager cost control) | Sonnet | 0.164 |
-| Schedule (Social Media Manager calendar) | Sonnet | 0.212 |
-| Proposal (Account Manager report run) | Sonnet | 0.106 |
-| Sign-off (review-decision run) | Opus | 0.290 |
+## Where the numbers come from
+Section D of `docs/plan/quote-flow-design.md` (the counted runs of
+[token counts](token-budgets.md), repriced to the models of
+`org/runtime.json`: Sonnet 5.5 USD 2 in, 10 out per million; Opus
+5.5 4 / 20 on the Managing Director and the three prompt writers
+[S1]; no cache or batch credit):
+- **One-off per client: 11.29** (36 runs, 320 calls): brief, study,
+  sign-offs, strategy, direction, calendar, cost model, the
+  recommendation and their reviews.
+- **Planning of one piece, run alone**: carousel 1.64 (54 calls),
+  film 2.18 (73 calls). A static post takes the carousel's;
+  a motion or cinematic reel takes the film's [judgment].
+- **After acceptance, a piece**: carousel 0.59 (25 calls), film 1.47
+  (56 calls): finishing, passes, QC, scheduling. A post takes the
+  carousel's. Not batched.
 
-### Per video, 1.869
-Copywriter reel script 0.267, Arabic Editor written 0.090 and voice
-0.069, Gulf Reader 0.112, Creative Director review 0.145 (all
-Sonnet); shots, Film Producer at the Generation Specialist film-run
-size 0.198 (Sonnet); final prompts, Generation Specialist film 0.397
-and sound plan, Sound Designer 0.330 (Opus); Quality Reviewer film
-0.261 (Sonnet).
+## Batching, assumed [estimate, to be replaced by the first
+lean-flow log]
+The agents plan a month's pieces of one kind in one run, not one run
+a piece. The pack, client digest and calendar are read once for the
+run; only each piece's own text work repeats. Assumed: the first
+piece costs its full figure and each further piece of that kind
+half of it: kind cost = figure x (1 + 0.5 x (n - 1)). P2's month:
+- posts n = 4: 1.64 x 2.5 = 4.10; carousels n = 4: 4.10;
+- motion n = 8: 2.18 x 4.5 = 9.81; cinematic n = 8: 9.81.
+- Planning of P2: 27.82, against 48.00 planned piece by piece.
 
-### Per carousel, 1.275
-Copywriter captions 0.216, Arabic Editor 0.090, Gulf Reader 0.112,
-Creative Director review 0.145, Quality Reviewer picture 0.124
-(Sonnet); Graphic Designer carousel 0.262 and Generation
-Specialist picture prompts 0.325 (Opus).
-
-## Gap to the lead's rough estimate
-The lead's rough figure is about 3.5 base, 0.65 a video, 0.35 a
-carousel. This count is lower on the base (2.00) and 2 to 4 times
-higher per piece (1.87, 1.28). Reasons:
-- Each counted run reads its whole pack again every turn, with no
-  cache credit: 40,000 to 125,000 input tokens a run, 7 to 9 runs a
-  piece. A rough figure per piece assumes far fewer tokens.
-- The base has no count of web fetches or search results; the page
-  and post reads the lean flow will make are the likely reason the
-  real base is nearer 3.5. Search results re-read each turn are
-  about 95% of that cost ([overhead](token-budgets.md)).
-- A cache hit costs 0.025 x input; the log may show it. Until it
-  does, the sheet takes none, so these per-piece figures are likely
-  high. Replace all three from the log.
+## Spreading rule
+P2 is planned once, before the quote; P1 is a subset of its pieces
+(LEDGER 4hi). Every chosen package needs the whole one-off work, so
+each carries 11.29. Planning is spread over P2's pieces of each kind
+at its batch cost: posts and carousels 1.025 a piece, reels 1.226 a
+piece. A package takes the pieces it holds: P1 = 8 x 1.025 + 8 x
+1.226 = 18.01; P2 = 27.82. After-acceptance work is each package's
+own: P1 8 x 0.59 + 8 x 1.47 = 16.48; P2 8 x 0.59 + 16 x 1.47 =
+28.24. Total = one-off + planning + after.
 
 ## Not counted
-- Production runs after acceptance (editor, colourist, compositor).
-- The exam-3 loop runs: their extra rounds inflate an average.
-- An extra round the client asks for: a change order.
+- Web fetch and search results re-read each turn: the real one-off
+  may be higher. The first log decides.
+- Cache hits (0.025 x input), a change order, the exam-3 loop runs.
+- Opus has no counted run of its own; the Fable run is repriced.
 
 ## Refresh from run logs
 1. Source: the run log of lean-flow quotes, read by the Operations
    Manager's cost control ([tools](../tools.md), "Run log").
 2. For each logged package take every agent's input and output
    tokens, priced at the model that agent ran, at the card rate.
-3. Average the last 20 packages, or all of them if fewer: base per
-   package; planning per video and per carousel. Keep the old
-   figure, dated, under the new one.
-4. Replace this figure at the first measured lean-flow run; refresh
-   with the variance check ([monthly check](
+3. Average the last 20 packages, or all if fewer: one-off, planning
+   per kind in a batch, after acceptance per kind. Keep the old
+   figure, dated, under the new one; replace the batching
+   assumption with the measured saving.
+4. Refresh monthly with the variance check ([monthly check](
    ../playbooks/monthly-variance-check.md)) and when a model or rate
    on the card changes.
 5. A measured figure more than 20% from this one goes to the

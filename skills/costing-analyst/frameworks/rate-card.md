@@ -41,10 +41,22 @@ size, never 4K without a written brief (4dc).
   frame rate / 1024. Only successful videos are billed. Vertical
   1080 x 1920 has the pixels of 1080p 16:9, so 0.569 holds for
   it [judgment]; the response's `usage.completion_tokens` governs.
-- Sheets price Seedance 2.5 at 1080p, USD 0.569 a second, the
-  cheapest official route. The Higgsfield lines below are reference
-  (a reseller; its 1080p rate is 0.6518 [unverified] for today).
-  Worked examples dated before 2026-12-14 keep 0.6518.
+- This is the published reference and the cheapest official route.
+  Sheets cost at the owner's USD 1 a second (4hi, next section). The
+  Higgsfield lines below are reference (a reseller; its 1080p rate
+  is 0.6518 [unverified] for today). Worked examples dated before
+  2026-12-14 keep 0.6518.
+
+## Costing rates: dearest model of each kind (owner, LEDGER 4hi)
+Sheets cost each kind on its dearest model.
+- Seedance 2.5 footage: USD 1 a second, **the owner's figure**, 2026-12-14,
+  used until the agency has its own ByteDance access; not read from a
+  page. The BytePlus 0.569 line above is the published reference.
+- Nano Banana 3 pictures, 4K: USD 0.113 an image, 2026-12-14 [S35494],
+  dearer than GPT Image 2.6 at 0.098, so used. Also 1K 0.0336, 2K
+  0.0504, 8K 0.3402. Paid standard tier; batch is half.
+- Music: the one published ElevenLabs rate, 0.15 a minute [S4], below.
+- The cheaper Alibaba footage model is not used for costing.
 
 ## Higgsfield film: Seedance 2.5 (API), reference
 - 2026-12-14 [S2]: the catalogue lists Seedance 2.5 at USD 0.1177 a

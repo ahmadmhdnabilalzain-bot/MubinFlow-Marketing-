@@ -649,3 +649,15 @@ Every volatile fact in this pack cites one of these.
   480p 0.07, 720p 0.15; price = token price x tokens; tokens =
   (input video s + output video s) x width x height x frame rate /
   1024; failed generations not charged
+
+## S35494
+- title: Gemini Developer API pricing
+- publisher: Google
+- url: https://ai.google.dev/gemini-api/docs/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gemini Nano Banana 3 images, paid standard tier, USD per
+  image: 1K 0.0336, 2K 0.0504, 4K 0.113, 8K 0.3402; image output USD
+  30 per million tokens; 4K is 3,760 tokens (read in a browser; the
+  plain page fetch showed an error page)
