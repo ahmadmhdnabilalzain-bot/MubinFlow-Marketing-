@@ -230,20 +230,12 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: required product markup
-## S38
-- title: Guidelines for representing your business on Google
-- publisher: Google Business Profile Help
-- url: https://support.google.com/business/answer/3038177
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: profile name, category, service-area rules
 ## S39
 - title: Contributed content policy
 - publisher: Google Business Profile Help
 - url: https://support.google.com/business/answer/2622994
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: review incentive and gating rules
 ## S40
@@ -411,7 +403,7 @@
 - publisher: Google for Developers
 - url: https://developers.google.com/my-business/content/basic-setup
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: API access by approval
 ## S72
@@ -419,7 +411,7 @@
 - publisher: Google for Developers
 - url: https://developers.google.com/my-business/content/limits
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: API query and edit limits
 ## S73
@@ -467,7 +459,7 @@
 - publisher: OpenAI
 - url: https://developers.openai.com/api/docs/bots
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: OpenAI crawler roles and robots.txt control
 ## S79
@@ -715,7 +707,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget
 - published: 2026-07-22
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: crawl budget audience and levers, 404 and 410, 304, noindex
 ## S111
@@ -747,7 +739,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/googlebot
 - published: 2026-02-03
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: crawl rate, 2 MB fetch limit, mobile crawler majority
 ## S115
@@ -755,7 +747,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/verifying-googlebot
 - published: 2026-11-23
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: reverse and forward DNS check, published IP range files
 ## S116
@@ -763,7 +755,7 @@
 - publisher: Search Console Help
 - url: https://support.google.com/webmasters/answer/9679690
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: report fields, host status, robots.txt fetch rules, scope limits
 ## S117
@@ -771,7 +763,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: Googlebot variants and other Google crawler tokens
 ## S118
@@ -980,7 +972,7 @@
 - publisher: Google Business Profile Help
 - url: https://support.google.com/business/answer/4569145
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: appeals tool, evidence documents, bulk appeal route
 

@@ -134,12 +134,12 @@ today, advanced methods, traps, decision rules and a Choosing part.
   full 2026-12-14, limits and sensitive terms confirmed
 - `playbooks/link-building.md`: 2>3 (was 0); D51: spam policy and link attribute
   pages read 2026-12-14
-- `playbooks/local-seo-multi-location.md`: 2 (was 1); D21: settings read
-  2026-12-14, methods, Choosing added
-- `playbooks/local-seo.md`: 2 (was 1); D21: settings read 2026-12-14, methods,
-  Choosing added
-- `playbooks/log-file-analysis.md`: 2 (was 1); D21: settings read 2026-12-14,
-  methods, Choosing added
+- `playbooks/local-seo-multi-location.md`: 2>3 (was 1); D51: API limits, review
+  policy, appeals, local rules read 2026-12-14
+- `playbooks/local-seo.md`: 2>3 (was 1); D51: profile guidelines, ranking page
+  read 2026-12-14; drive-time figure removed
+- `playbooks/log-file-analysis.md`: 2>3 (was 1); D51: crawl, robots, verify,
+  OpenAI bots pages read 2026-12-14; attribution fixed
 - `playbooks/marketplace-and-feed-seo.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
 - `playbooks/migration-protection.md`: 2 (was 1); D21: settings read 2026-12-14,

@@ -10,8 +10,10 @@ Verified: 2026-12-14.
 ## How Google ranks local results
 
 Local results rest mainly on relevance, distance and prominence; you
-cannot pay or request a better local rank. Prominence draws on links,
-review count and ratings. [S40]
+cannot pay or request a better local rank. Prominence means how
+well known a business is, and draws on links to the business and
+review count and ratings; there is no way to request or pay for a
+better local ranking. [S40]
 
 UAE consequence [judgment]: Arabic and English queries return different
 local packs, so check position in each language from the customer's
@@ -29,13 +31,16 @@ both languages. Close a review gap before building more pages.
    keywords, taglines or hours added; do not repeat the name in several
    scripts or languages in one field. Choose the fewest, most specific
    categories; they say what the business is, not what it offers.
-   [S38]
-3. Service-area businesses (Daleel): one profile at the central location,
-   hide the address if customers are not served there; service areas
-   generally should not extend beyond about two hours' drive. Separate
-   profiles per city only where a real staffed location exists. [S38]
-4. Virtual offices and shared mail boxes are not eligible; do not
-   create profiles for places without a staffed presence. [S38]
+   [S14041]
+3. Service-area businesses (Daleel): one profile at the central location, hide
+   the address if customers are not served there; list only areas you can serve
+   in practice [judgment; Google publishes no drive-time figure on its
+   guidelines page, read 2026-12-14]. Separate profiles per city only where a
+   real staffed location exists. [S14041]
+4. A rented mailing address where the business does not operate (a
+   virtual office) is not eligible, and P.O. boxes or remote mailboxes
+   are not acceptable addresses; do not
+   create profiles for places without a staffed presence. [S14041]
 5. Review programme: ask real customers after service, with the same
    ask for everyone. Do not offer incentives, do not filter who is
    asked, do not pressure on premises or ask for a set number of
@@ -47,7 +52,7 @@ both languages. Close a review gap before building more pages.
    service-and-place combination that has demand and genuine
    differences (staff, address, parking, prices, local proof). Done when
    each page has unique content and links to the profile. Cloned pages
-   with only the place name swapped are doorway pages. [S26]
+   with only the place name swapped are doorway pages. [S17040]
 8. Citations: ensure the same name, address and phone on the main
    directories relevant to the sector and the UAE (listed in the
    [UAE](../uae.md) file). Consistency matters more than volume
@@ -66,10 +71,10 @@ both languages. Close a review gap before building more pages.
 ## Service area against the city you want
 
 A profile ranks for places near its real address, and a service area
-helps people find it; it does not move the address. [S146][S38] A
+helps people find it; it does not move the address. [S146][S14041] A
 clinic with a Sharjah address cannot honestly rank for Dubai by listing
 a Dubai address, a virtual office or a shared desk: that breaks the
-guidelines on representing the business and risks suspension. [S38]
+guidelines on representing the business and risks suspension. [S14041]
 Set the target by what is true:
 
 - The address city, plus the nearby areas the business really serves
@@ -88,7 +93,7 @@ Set the target by what is true:
 ## Reviews without breaking the rules
 
 Refuse paid reviews, bought links and a bulk of AI posts: they breach
-the policies, can suspend the profile and harm the site. [S38][S26] The
+the policies, can suspend the profile and harm the site. [S14041][S17040] The
 legitimate routine: ask each patient after the visit, a card with a QR
 code at the desk, reply to every review within two days, never offer a
 reward for a review. Target about 6 to 10 new reviews a month, stated
@@ -110,9 +115,9 @@ the profile and the site. Report on a named date each month.
 - Multiple practitioners (Sahaab's three doctors): the clinic profile is
   the primary; individual practitioner profiles only where each is
   separately listed and the guidelines allow; check before creating. 
-  [S38]
+  [S14041]
 - Keyword in the business name: do not add; suspended profiles cost
-  more than any gain. [S38]
+  more than any gain. [S14041]
 - Review count gap versus competitors: close it with a steady, honest
   ask over months, never a batch.
 - Healthcare: replies and posts must not make outcome claims; see

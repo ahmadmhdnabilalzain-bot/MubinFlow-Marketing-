@@ -288,3 +288,54 @@ Expected: 80 characters and 10 words per keyword; sensitive categories such
   as health and finance return nothing.
 
 File: seo-specialist/playbooks/keyword-research.md
+
+### Q35 (expert)
+Business Profile API limits and access?
+
+Expected: Access only after Google approves a request; default 300
+  queries a minute; 10 edits a minute per profile, which cannot be raised.
+
+File: seo-specialist/playbooks/local-seo-multi-location.md
+
+### Q36 (selection)
+Ten branches suspended after a mass edit. What route and evidence?
+
+Expected: Bulk reinstatement for 10 or more locations: spreadsheet of
+  profile IDs plus registration, licence or utility bills; never a
+  duplicate profile.
+
+File: seo-specialist/playbooks/local-seo-multi-location.md
+
+### Q37 (expert)
+Is a virtual office eligible for a Business Profile? Can you pay for a
+better local rank?
+
+Expected: No to both: a rented mailing address where the business does not
+  operate is ineligible; there is no way to request or pay for local rank.
+
+File: seo-specialist/playbooks/local-seo.md
+
+### Q38 (expert)
+How does Google treat robots.txt fetch failures (429 or 5xx)?
+
+Expected: Stops crawling for 12 hours, then uses the last good copy for up
+  to 30 days; after about 30 days of errors the behaviour changes.
+
+File: seo-specialist/playbooks/log-file-analysis.md
+
+### Q39 (expert)
+Should noindex or robots.txt be used to save crawl budget?
+
+Expected: Not noindex: Google still fetches the page. robots.txt only for
+  pages never to be crawled; it does not shift freed budget unless the
+  site hits its capacity limit. Use 404 or 410 for removed pages.
+
+File: seo-specialist/playbooks/log-file-analysis.md
+
+### Q40 (expert)
+How long can OpenAI search settings take to change after a robots.txt
+update?
+
+Expected: About 24 hours.
+
+File: seo-specialist/playbooks/log-file-analysis.md
