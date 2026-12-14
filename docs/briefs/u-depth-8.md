@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# Brief: depth review, eighth wave (units D42 to D66; 4gt, 4gw, 4gx)
+# Brief: depth review, eighth wave (units D42 to D72; 4gt, 4gw, 4gx)
 
 Your kickoff message names your unit. Lead:
 `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch `claude/u-depth-<d..>`
@@ -142,6 +142,33 @@ date and `[unverified]`, and your report lists the page.
   LIVE eligibility, CapCut terms, X ad pages, Meta and Instagram
   help. Replace "owner decision" in library/f3 with the
   managing-director agent.
+
+- D67 (S18600+): quality-reviewer files D52 left at 0 or 1
+  (frameworks critique-rubric to words-on-screen-and-captions,
+  measured-qc, review-method, four playbooks, uae.md).
+- D68 (S18700+): graphic-designer library j10 and f1 files at 0 or
+  1, and its frameworks and playbooks still at 0 or 1 (D53 did not
+  reach them).
+- D69 (S18800+): ppc-specialist 2s D50 did not touch (pause-and-
+  start, message-match, break-even, craft-comparison,
+  media-flowchart, paid-media-plan, assess-from-outside, and the
+  rest), plus the Google Ads callout, sitelink-description,
+  auto-apply and Search partner settings D50 could not read.
+- D70 (S18900+): web-developer 2s no unit has started (D42 and D58
+  covered Shopify, caching and tracking only).
+- D71 (S19000+): blender files D20 did not score (city, vehicles,
+  characters, b4 methods, three-d-modelling): read each in full,
+  score it, then raise the 0s and 1s.
+- D72 (S19100+): logo-designer and creative-director Wikipedia-only
+  sources D54 listed (monogram to Expo 2020): find a primary page
+  for each, or mark the claim [judgment] if none exists.
+
+## One fact, one place
+
+Never paste the same block into many files. A setting read once goes
+in one file (the pack's tools file or a dated vendor-read file) and
+other files link to it. A unit that copies a block across files is
+not merged.
 
 ## Owner wording (4gi)
 
