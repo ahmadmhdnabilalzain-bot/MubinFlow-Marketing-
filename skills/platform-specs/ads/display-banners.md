@@ -91,3 +91,10 @@ Gzipped, for first display, with a 10-request limit on initial load.
 - External image references inside an HTML5 ZIP.
 - A missing ad.size meta tag.
 - Building 20 sizes when only 5 serve.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14475]
+[S20] [S55] [S18].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

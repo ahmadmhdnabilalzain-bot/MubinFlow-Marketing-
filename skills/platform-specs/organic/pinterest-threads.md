@@ -74,3 +74,10 @@ Re-read 2026-12-14: 500 characters, UTF-8 byte counting for emojis,
   to 5 minutes; keep text outside 270 px top, 790 px bottom [S33].
 - Daily scheduling: Threads cap is 250 posts a day, never the
   binding limit; Pinterest has no cap read here [S36].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S33]
+[S14409] [S34] [S36].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

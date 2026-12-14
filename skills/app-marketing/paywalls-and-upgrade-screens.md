@@ -181,3 +181,10 @@ thing; before asking, describe what the person gets for the price.
 - Restore purchases missing; a common rejection.
 - Price shown in dollars to an AED storefront; use the store's
   localised price string.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S41] [S42]
+[S14441].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

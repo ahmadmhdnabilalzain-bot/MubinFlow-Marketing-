@@ -110,3 +110,10 @@ figure without the form.
 - A discount in the brand name or headline.
 - Reusing an Amazon video.
 - Quoting Careem's audience claims without a dated statement.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14480]
+[S96] [S97] [S98] [S99] [S100] [S93].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

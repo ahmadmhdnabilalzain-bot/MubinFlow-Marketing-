@@ -113,3 +113,10 @@ date read before acting.
 - A headline written at the 200 maximum; it truncates near 70.
 - Using YouTube or Vimeo links as video ads; they are not.
 - More than four emojis; rejection risk.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14472]
+[S5] [S26] [S27] [S56] [S57].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

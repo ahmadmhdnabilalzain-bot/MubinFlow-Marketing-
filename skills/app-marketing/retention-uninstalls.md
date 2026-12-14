@@ -108,3 +108,10 @@ date read before acting.
 - Averaging retention across sources with different intent.
 - Measuring uninstalls by day; the signal lags.
 - Prompting for rating after an error.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S37] [S38]
+[S31] [S9] [S25] [S14439].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

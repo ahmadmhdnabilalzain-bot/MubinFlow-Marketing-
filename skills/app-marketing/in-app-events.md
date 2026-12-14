@@ -105,3 +105,10 @@ date read before acting.
   [S14433].
 - Submitting 2 days before the start; review can take longer than
   that, and the 14-day publish window makes late starts look empty.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S5] [S11]
+[S6] [S7] [S14433] [S28] [S14421].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

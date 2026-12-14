@@ -106,3 +106,10 @@ country list, so UAE availability stays unconfirmed.
 - Planning an AI Mode line in the report; there is none.
 - Expecting to opt out of AI explainers; you cannot.
 - Writing keywords for ChatGPT; it matches on context.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14478]
+[S113] [S114] [S115].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

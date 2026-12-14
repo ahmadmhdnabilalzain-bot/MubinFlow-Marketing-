@@ -85,3 +85,13 @@ seconds read on 2026-12-06 is withdrawn [S29 unverified since].
   Premium and the audience reads long posts [judgment].
 - Header image for a brand: 1500 x 500 with the mark in the centre
   band [S31]. Not a wide logo at the edges.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14405]
+[S14406].
+Not readable today (bot check, script-only page or empty): [S32] [S28] [S29]
+[S30] [S31]. Lines resting only on them keep the earlier dated reading and are
+[unverified] until a person opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

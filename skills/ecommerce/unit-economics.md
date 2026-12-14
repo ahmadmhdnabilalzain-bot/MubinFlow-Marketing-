@@ -90,3 +90,9 @@ date read before acting.
 - Treating an assumed AED 138 net-of-VAT average order as measured.
 - Comparing a blended MER with a platform-reported return on spend.
 - Ignoring refused-order cost in the contribution line.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S1].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

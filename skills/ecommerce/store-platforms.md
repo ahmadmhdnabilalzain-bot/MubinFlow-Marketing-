@@ -108,3 +108,10 @@ dominates, so test Grow (2.8 per cent) once sales justify its USD 69.
 - Counting the 1 per cent credit as profit; it only offsets the plan.
 - Choosing the theme from its demo and finding checkout right-to-left
   is broken.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S1] [S2]
+[S14450] [S6] [S12].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

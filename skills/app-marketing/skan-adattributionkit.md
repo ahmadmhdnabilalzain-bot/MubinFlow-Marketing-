@@ -117,3 +117,10 @@ date read before acting.
   the install country [S16].
 - Using SKAN-only code for a partner that expects the newer
   framework [S17].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14] [S17]
+[S18] [S15] [S16] [S14432] [S19].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

@@ -120,3 +120,13 @@ exhibitor before delivery.
 - Believing an old rate card is the current rule.
 - Mixing cinema to LUFS and failing the room check.
 - Delivering on the air date minus one day.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14481]
+[S123] [S124] [S121] [S125].
+Not readable today (bot check, script-only page or empty): [S122]. Lines
+resting only on them keep the earlier dated reading and are [unverified] until
+a person opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

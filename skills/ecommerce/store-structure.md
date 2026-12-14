@@ -110,3 +110,9 @@ date read before acting.
 - Search tools that treat Arabic letter variants (alif forms, ta
   marbuta) as different words; test them.
 - A sale collection that stays up all year and trains discount waiting.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S12].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

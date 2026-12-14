@@ -87,3 +87,10 @@ date read before acting.
   than one connection [S39].
 - Planning one campaign for all emirates; behaviour and cost differ
   by city [judgment].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S39] [S40]
+[S14440].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

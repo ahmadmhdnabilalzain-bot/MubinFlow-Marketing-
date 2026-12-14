@@ -110,3 +110,13 @@ before acting.
 - Assuming a tag works because it typed without error.
 - More than 5 tags on Instagram, the comment fails to post.
 - A tag already used by another brand; check before printing it.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S119] [S38]
+[S126] [S14488].
+Not readable today (bot check, script-only page or empty): [S118] [S120]. Lines
+resting only on them keep the earlier dated reading and are [unverified] until
+a person opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

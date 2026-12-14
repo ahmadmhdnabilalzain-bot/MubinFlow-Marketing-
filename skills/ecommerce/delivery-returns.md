@@ -112,3 +112,10 @@ date read before acting.
 - Promising next-day to emirates the courier serves in two days.
 - Not logging return reasons as codes.
 - Writing the return policy from another country's template.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S10] [S5]
+[S22] [S29] [S7] [S27] [S28].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

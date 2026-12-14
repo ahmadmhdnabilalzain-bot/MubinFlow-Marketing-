@@ -120,3 +120,10 @@ date read before acting.
   (the UAE shows prices with 5 per cent VAT).
 - Invented GTINs; use the manufacturer's real code or none.
 - Promotional text in titles ("sale", "free delivery").
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S9] [S10]
+[S14453] [S11].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

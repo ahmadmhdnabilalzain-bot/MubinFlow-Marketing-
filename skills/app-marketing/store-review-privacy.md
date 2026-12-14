@@ -101,3 +101,10 @@ date read before acting.
   counts [S12].
 - Declaring collection by a partner as "not collected" because the
   server, not the app, receives it; the declaration covers partners.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S13] [S12]
+[S19] [S8] [S14] [S30] [S32] [S31] [S14434].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

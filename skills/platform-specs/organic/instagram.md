@@ -140,3 +140,13 @@ limits; these operational limits are new in this file.
 - Arabic and English in one asset: two carousels or two Reels, one
   per language, rather than one caption mixing both; the caption cap
   is characters, but readers see two or three lines [judgment].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S38] [S7]
+[S14400] [S127] [S129] [S130] [S131] [S12] [S15] [S126].
+Not readable today (bot check, script-only page or empty): [S128]. Lines
+resting only on them keep the earlier dated reading and are [unverified] until
+a person opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

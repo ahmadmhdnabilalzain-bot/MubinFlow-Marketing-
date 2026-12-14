@@ -158,3 +158,9 @@ UAE judgement are ours.
   after the return window or delivery confirmation.
 - A public code that reaches coupon sites; use unique codes.
 - Missing the disclosure line in the creator brief.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S58].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

@@ -113,3 +113,13 @@ date read before acting.
 - A treatment approved in English and not in Arabic localisation:
   check each locale was reviewed.
 - Declaring a winner at "More data needed" on Play [S29].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S2] [S3]
+[S4] [S28] [S29] [S14431] [S9].
+Not readable today (bot check, script-only page or empty): [S21]. Lines resting
+only on them keep the earlier dated reading and are [unverified] until a person
+opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

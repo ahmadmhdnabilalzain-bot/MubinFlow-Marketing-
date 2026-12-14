@@ -178,3 +178,10 @@ date read before acting.
 - A 30-hashtag figure on one page used as a plan; the app accepts 5.
 - A video with edit lists or special boxes; the container is
   rejected.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S9] [S6]
+[S14470] [S126] [S14] [S8] [S10] [S12] [S11] [S13] [S15].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

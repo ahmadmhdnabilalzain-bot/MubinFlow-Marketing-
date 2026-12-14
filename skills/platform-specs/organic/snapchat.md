@@ -50,3 +50,10 @@ character chat message.
   brand-awareness buy; the unit sits in the Chat tab.
 - Testing a new organic idea: post by hand first, since few organic
   numbers are published [judgment].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S53] [S54]
+[S37] [S14410].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

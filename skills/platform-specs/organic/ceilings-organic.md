@@ -154,3 +154,14 @@ Carousel: each image follows Feed image above [S74][S38].
 ## Traps
 - Treating a cap as a ceiling.
 - Re-using a Premium-only X size.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14489]
+[S14405] [S74] [S38] [S83] [S80] [S41] [S40] [S78] [S39] [S75] [S77] [S45]
+[S44] [S76] [S84] [S22] [S82] [S21] [S24] [S81] [S53] [S33] [S34] [S47] [S3].
+Not readable today (bot check, script-only page or empty): [S79] [S30] [S29]
+[S28]. Lines resting only on them keep the earlier dated reading and are
+[unverified] until a person opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

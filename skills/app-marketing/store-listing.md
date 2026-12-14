@@ -158,3 +158,10 @@ date read before acting.
   [unverified].
 - A seasonal subtitle (Ramadan) left up after the season; put a
   diary date in the client calendar to remove it.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S8] [S9]
+[S13] [S1] [S14420] [S10] [S32] [S27] [S26] [S14421] [S14422] [S14423].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

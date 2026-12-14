@@ -82,3 +82,12 @@ asks the client which wording to release.
 - Quoting 153 for Arabic; it is 67.
 - Counting characters in the editor and not in the gateway.
 - Trusting a cost estimate that ignores joined-message parts.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S825].
+Not readable today (bot check, script-only page or empty): [S826]. Lines
+resting only on them keep the earlier dated reading and are [unverified] until
+a person opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

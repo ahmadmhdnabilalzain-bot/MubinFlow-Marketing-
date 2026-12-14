@@ -99,3 +99,18 @@ curl and pdftotext when the page renderer returns nothing.
 ## Traps
 - Updating the figure without the tag and the date.
 - Copying a figure from a blog; read the platform page.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S7] [S38]
+[S40] [S41] [S39] [S35] [S22] [S21] [S24] [S23] [S2] [S42] [S43] [S44] [S45]
+[S37] [S33] [S36] [S47] [S58] [S59] [S60] [S61] [S3] [S4] [S9] [S14] [S10]
+[S15] [S6] [S1] [S16] [S17] [S18] [S19] [S20] [S5] [S26] [S27] [S56] [S57]
+[S55] [S89] [S95] [S96] [S99] [S100] [S101] [S103] [S104] [S106] [S107] [S110]
+[S111] [S112] [S92] [S113] [S114] [S115] [S116] [S117] [S62] [S48] [S49] [S50]
+[S51] [S52].
+Not readable today (bot check, script-only page or empty): [S28] [S29] [S31]
+[S32] [S46]. Lines resting only on them keep the earlier dated reading and are
+[unverified] until a person opens the page.
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

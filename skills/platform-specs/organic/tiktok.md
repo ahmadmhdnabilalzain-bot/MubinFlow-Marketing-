@@ -89,3 +89,10 @@ in-app upload may allow more. Re-check in the app.
 - Many clients through one tool: ask early whether the tool's client
   is audited; if not, test with the client's own app flow or post by
   hand. Not worth promising scheduled public posts before then.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S39] [S35]
+[S14402] [S14401] [S14403].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

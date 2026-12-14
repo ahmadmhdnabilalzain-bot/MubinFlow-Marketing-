@@ -106,3 +106,10 @@ grown beyond search [S818]. Older notes and tools still say Search Ads.
 - Using 16:9 art for Apple.
 - Reading Microsoft help pages that load as empty shells; use the API
   reference.
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S14476]
+[S101] [S102] [S103] [S818] [S104] [S105] [S106].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

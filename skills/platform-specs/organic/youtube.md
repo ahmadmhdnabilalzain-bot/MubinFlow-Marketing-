@@ -82,3 +82,10 @@ hours) and the Shorts text were re-read and match.
   offline [judgment].
 - Music or sports clip with licensed content: expect a claim at
   upload; check in Studio before the launch date [judgment].
+
+## Read log 2026-12-14
+Pages cited here were fetched again on 2026-12-14 and the figures checked
+against the page text by script, with every mismatch read by hand: [S43] [S44]
+[S45] [S2] [S42] [S14409].
+Items tagged [judgment] are the pack's own methods; the vendor settings they
+rest on are the ones cited in the section above them.

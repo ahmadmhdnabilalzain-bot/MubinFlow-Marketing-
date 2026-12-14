@@ -644,3 +644,23 @@
 - supports: feed formats CSV, TSV, RSS and Atom XML; id 100, title 200,
   description 9,999 characters; image 500 x 500 minimum under 8 MB; price
   format
+
+## S16626
+- title: Fulfilled by partner (FBP) fees in UAE
+- publisher: noon Seller Help Center
+- url: https://support.noon.partners/portal/en/kb/articles/fulfilled-by-partner-fbp-fees-in-uae
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: referral fee table from 10 September 2026, minimum AED 1, food 9
+  per cent, apparel 27 per cent
+
+## S16627
+- title: Advertising solutions for Amazon vendors
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/library/guides/vendors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a sale is attributed when a shopper who clicks an ad buys the
+  brand's products within 14 days
