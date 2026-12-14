@@ -5085,3 +5085,17 @@ The owner's words are in
 - **Decided**: replaces 4ig's "upgrade in place" with a full rework;
   the import stays as the reference and the port-back route. Logo
   and palette still fixed (4if).
+
+### 4ii. One trade licence; base, claims and VAT (owner, 14 Dec)
+
+- **Owner**: there is no HR or payroll product. Every MubinFlow
+  product trades under the one company and trade licence already
+  shown in the mubinflow.ae footer. Yes to the lead's three
+  recommendations.
+- **Decided**: every MubinFlow site, the Marketing site included,
+  carries the same footer line (made by the company, its trade
+  licence), copied from the mubinflow.ae source, not retyped. This
+  narrows 4ia for site footers only. HR and payroll are not shown as
+  a product. The "smartest agency in the UAE" line (4hm) stays off
+  public pages; the site says what it can show instead. Public prices
+  are shown before VAT, with "+5% VAT" next to each.
