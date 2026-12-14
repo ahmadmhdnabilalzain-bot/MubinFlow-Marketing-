@@ -30,8 +30,8 @@ export const MarketingWorkspacePackage = z.strictObject({
   version: z.string().regex(/^\d+\.\d+\.\d+$/, "an exact version"),
 });
 
-/** `site_workspace`: one act on the task's workspace. */
-export const MarketingWorkspaceInput = z.discriminatedUnion("act", [
+/** Each act with exactly the fields it takes. */
+const WorkspaceActs = z.discriminatedUnion("act", [
   z.strictObject({ act: z.literal("write"), path: Path,
     content: z.string().max(MARKETING_WORKSPACE_LIMITS.maxFileChars) }),
   z.strictObject({ act: z.literal("read"), path: Path }),
@@ -46,7 +46,28 @@ export const MarketingWorkspaceInput = z.discriminatedUnion("act", [
   z.strictObject({ act: z.literal("build") }),
   z.strictObject({ act: z.literal("preview") }),
 ]);
-export type MarketingWorkspaceInput = z.infer<typeof MarketingWorkspaceInput>;
+
+const WORKSPACE_ACTS = ["write", "read", "list", "remove", "seed",
+  "install", "build", "preview"] as const;
+
+/**
+ * `site_workspace`: one act on the task's workspace. Agents see this
+ * flat shape, which keeps the schema short in every agent file; the
+ * pipe then holds each act to exactly its own fields.
+ */
+export const MarketingWorkspaceInput = z.strictObject({
+  act: z.enum(WORKSPACE_ACTS),
+  path: Path.optional(),
+  content: z.string().max(MARKETING_WORKSPACE_LIMITS.maxFileChars)
+    .optional(),
+  dir: Path.optional(),
+  from: Path.optional(),
+  to: Path.optional(),
+  packages: z.array(MarketingWorkspacePackage)
+    .max(MARKETING_WORKSPACE_LIMITS.maxInstallPackages).optional(),
+}).pipe(WorkspaceActs);
+export type MarketingWorkspaceInput =
+  z.output<typeof MarketingWorkspaceInput>;
 
 /** The id of a preview: `pv_` and 24 hex characters. */
 export const MARKETING_PREVIEW_ID = /^pv_[0-9a-f]{24}$/;

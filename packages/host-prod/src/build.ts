@@ -31,6 +31,8 @@ import {
 } from "./capabilities";
 import { hostClock, type HostClock } from "./clock";
 import { openClient } from "./open-client";
+import { workspacePart } from "./workspace-part";
+import { parseWorkspaceConfig } from "./workspace-config";
 import { toolParts } from "./tool-parts";
 import { storePeople } from "./people";
 import { masterKey, pgSecrets, routedSecrets } from "./secrets";
@@ -284,14 +286,19 @@ async function core(config: HostConfig, d: Ctx, db: SqlRunner,
     adapter: pg.capabilities.adapter, http: d.http?.site,
     sftp: d.http?.sftp });
   ports.people = storePeople(ports.store);
+  const ws = workspacePart(config.workspace
+    ?? parseWorkspaceConfig(undefined),
+  { ...(d.root ? { root: d.root } : {}) });
   const queue = buildQueue({ config, db, ports, cap: pg.capabilities,
-    tools: toolParts(config, d, db, ports, pg, vendors),
+    tools: { ...toolParts(config, d, db, ports, pg, vendors),
+      ...(ws ? { workspace: ws.host } : {}) },
     alerts, settings: operator.read, session: model.session,
     ...(d.root ? { root: d.root } : {}), ids: pg.ids, parts,
     now: d.time.ms, time: d.time,
     callback: (b, s) => cb.fn ? cb.fn(b, s) : Promise.resolve({
       ok: false, message: "no sign-up service applies call-backs" }) });
   await queue.init();
+  if (ws) await ws.start();
   ports.runner = queue.runner;
   parts.on("files", config.objects.kind === "s3" ? "object store"
     : "database");

@@ -12,8 +12,10 @@ const refused = (f: () => unknown) => {
 };
 
 describe("the allowlist", () => {
-  it("starts with the fifteen named, each at an exact version", () => {
-    expect(Object.keys(ALLOWED).sort()).toEqual(["@react-three/drei",
+  it("holds the seventeen named, each at an exact version", () => {
+    expect(Object.keys(ALLOWED).sort()).toEqual([
+      "@fontsource-variable/bricolage-grotesque",
+      "@fontsource-variable/noto-kufi-arabic", "@react-three/drei",
       "@react-three/fiber", "@react-three/postprocessing",
       "@theatre/core", "@theatre/studio", "@vitejs/plugin-react", "lenis",
       "motion", "opentype.js", "postprocessing", "react", "react-dom",

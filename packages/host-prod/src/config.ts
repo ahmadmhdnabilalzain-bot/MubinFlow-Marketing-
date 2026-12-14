@@ -4,6 +4,7 @@
 // them. A value of a secret is never in it. `parseConfig` checks it;
 // `buildHost` (build.ts) turns it into the host.
 import { z } from "zod";
+import { WorkspaceConfigSchema } from "./workspace-config";
 
 /** The seven platform connectors, by the name of their package. */
 export const CONNECTORS = ["meta", "tiktok", "youtube", "gbp",
@@ -39,6 +40,8 @@ const KindRow = z.strictObject({
 });
 
 export const HostConfigSchema = z.strictObject({
+  /** The web developer's site workspace; off when absent. */
+  workspace: WorkspaceConfigSchema.optional(),
   /** A name for this deployment, shown on the operator's screen. */
   name: z.string().min(1).max(60).default("marketing"),
   database: z.strictObject({
