@@ -352,9 +352,12 @@ page was opened.
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/10059070
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: Shorts length, resolution, views
+- supports: Shorts length, resolution, views; re-read 2026-12-14: Shorts views
+  from 31 March 2025 count at start or replay, Engaged views kept; Shorts up
+  to 3 minutes; 1080p maximum; Shorts YPP route 1,000 subscribers and 10
+  million qualified views in 90 days; title 100 characters
 
 ## S39
 - title: Search & discovery tips - Video
@@ -1477,10 +1480,13 @@ page was opened.
 - publisher: Instagram Help Center
 - url: https://help.instagram.com/788388387972460
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: views, viewers definitions; insights window within past 90 days;
-  viewers differs from views; audience demographics need reach over 100
+  viewers differs from views; audience demographics need reach over 100; re-
+  read 2026-12-14: insights reach back 90 days; demographics need preset
+  timeframes and reach or engagement over 100 accounts; Total followers needs
+  100 followers; Views metric being introduced gradually
 
 ## S158
 - title: View insights on your Instagram reels

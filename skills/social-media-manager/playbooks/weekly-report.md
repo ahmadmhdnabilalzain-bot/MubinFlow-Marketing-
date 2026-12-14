@@ -76,11 +76,18 @@ One to two hours a week per client.
 
 ## Platform reading rules (read 2026-12-14)
 
-- Instagram insights reach back 90 days only and audience figures
-  need reach over 100 [S157]; export weekly so no week is lost, and use
+- Instagram insights reach back 90 days only; audience demographics
+  need preset timeframes and reach over 100 accounts (try a longer
+  preset if Last 7 days shows none); Total followers needs 100
+  followers; Views is still being introduced, so it may be missing on
+  an account [S157]; export weekly so no week is lost, and use
   the same view every week. A definition
   change on a platform date must be noted in the report before any
-  comparison across it [S38].
+  comparison across it [S38]. Example, re-read 2026-12-14: from 31
+  March 2025 YouTube counts a Short view at start or replay with no
+  minimum watch time, and keeps the older measure as "Engaged views";
+  partner eligibility and Shorts revenue still use engaged views.
+  [S38]
 - Live and replay numbers differ: a saved Live carries video only, not
   its comments, likes or viewers, so export those during the week
   [S15008].
