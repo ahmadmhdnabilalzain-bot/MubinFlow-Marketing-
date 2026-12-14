@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# Brief: depth review, eighth wave (units D42 to D46; 4gt, 4gw, 4gx)
+# Brief: depth review, eighth wave (units D42 to D50; 4gt, 4gw, 4gx)
 
 Your kickoff message names your unit. Lead:
 `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch `claude/u-depth-<d..>`
@@ -45,6 +45,26 @@ date and `[unverified]`, and your report lists the page.
 - D46 (S16500+): measurement. The 23 files at 2 listed in the D24
   section of `docs/assessment/depth/measurement.md`; also the
   Snapchat and TikTok attribution windows if their help pages read.
+- D47 (S16600+): platform-specs, app-marketing and ecommerce. Every
+  file is at 2 with [judgment] methods; read the vendor pages so the
+  methods carry sources. PDFs the renderer returns empty read with
+  curl and pdftotext. Known conflicts to settle from the vendors'
+  own pages: X video limits (developer docs against the help page),
+  Instagram hashtags (Ads Guide 30 against Help 5), Instagram API
+  carousel count (100 against 50).
+- D48 (S16700+): film-editor and film-producer 2s that cite no
+  vendor page (Premiere, Resolve, Final Cut, Avid, Frame.io), and
+  the Remotion licence terms.
+- D49 (S16800+): compliance, uae-market and uae-media-buying files at
+  2 with no Choosing part (about 35, listed in the D23 sections of
+  their tables). `electronic-marketing.md` is at 300 lines: put its
+  Choosing in a linked second file. Never claim a thing compliant.
+- D50 (S16900+): ppc-specialist playbooks and frameworks at 2, and
+  the WhatsApp pricing change (service messages charged from
+  1 October 2026 after 1,000 free a month; a fifth category from
+  1 July 2026; rates from 1 January 2027): read Meta's own pricing
+  page and bring every pack that prices WhatsApp in line, the
+  costing-analyst rate card included.
 
 ## Owner wording (4gi)
 
