@@ -1,0 +1,51 @@
+.hero{padding-block:clamp(40px,8vw,96px) clamp(48px,8vw,104px);
+  overflow:hidden}
+.hero .wrap{display:grid;gap:40px;align-items:center}
+.hero h1{margin-block:16px 20px}
+.hero .lead{margin-bottom:28px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{margin-top:16px;font-size:.875rem;color:#a5abb3}
+.desk{perspective:1200px;justify-self:center;width:100%;
+  max-width:460px;padding-block:8px}
+.stack{position:relative;height:330px;transform-style:preserve-3d;
+  transform:rotateY(calc(var(--tilt) * -12deg)) rotateX(6deg)}
+.card{position:absolute;inset-inline:0;background:var(--paper);
+  color:var(--ink);border-radius:var(--r-2);padding:18px 20px 20px;
+  box-shadow:0 18px 40px rgba(0,0,0,.35);backface-visibility:hidden}
+.card .meta{display:flex;justify-content:space-between;gap:8px;
+  font-size:.8125rem;color:#5b6068;font-weight:600}
+.card h3{margin:10px 0 4px;font-size:1.0625rem}
+.card p{font-size:.9375rem;color:#3b414a;line-height:1.5}
+[dir=rtl] .card p{line-height:1.8}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.card .ok,.card .ask{min-height:44px;padding:0 18px;
+  border-radius:var(--pill);font-weight:600;font-size:.9375rem;
+  display:inline-grid;place-items:center;white-space:nowrap}
+.card .ok{background:#0b6b57;color:#fff}
+.card .ok span{grid-area:1/1;display:inline-flex;gap:6px;
+  align-items:center}
+.card .ok .a{opacity:0}
+.card .ask{box-shadow:inset 0 0 0 1.5px #7c818a;color:#14181e;
+  opacity:.4}
+.c3{top:0;background:#c9ccd1;transform:translateZ(-80px)}
+.c2{top:64px;background:#e4e6e9;transform:translateZ(-40px)}
+.c1{top:128px;transform:translateZ(0)}
+.c3 p,.c2 p{visibility:hidden}
+.eg{margin-top:12px;font-size:.8125rem;color:#a5abb3;text-align:center}
+@media (prefers-reduced-motion:no-preference){
+  .c3{animation:in 480ms var(--ease) 200ms both}
+  .c2{animation:in 480ms var(--ease) 600ms both}
+  .c1{animation:in 480ms var(--ease) 1000ms both}
+  .c1 .ok{animation:press 700ms var(--ease) 2200ms both}
+  .c1 .ok .a{animation:out 200ms linear 2500ms both reverse}
+  .c1 .ok .b{animation:fade 320ms var(--ease) 2600ms both}
+  .c1 .ask{animation:dim 320ms var(--ease) 2600ms both}
+  @keyframes in{from{opacity:0;transform:translateZ(-80px)
+    translateY(48px)}}
+  @keyframes press{40%{transform:scale(.94);background:#095446}}
+  @keyframes out{from{opacity:0}to{opacity:1}}
+  @keyframes fade{from{opacity:0}}
+  @keyframes dim{from{opacity:1}}}
+@media (min-width:900px){
+  .hero .wrap{grid-template-columns:1.15fr .85fr;gap:64px}
+  .stack{height:370px}.card h3{font-size:1.1875rem}}

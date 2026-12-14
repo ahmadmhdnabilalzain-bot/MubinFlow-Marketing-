@@ -1,0 +1,15 @@
+{
+  "name": "mubinflow-marketing-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node serve.mjs",
+    "check": "node check.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-sans": "5.2.8",
+    "@fontsource/ibm-plex-sans-arabic": "5.2.5"
+  }
+}
