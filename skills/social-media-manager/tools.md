@@ -30,7 +30,8 @@ change often and none is quoted. Platform limits are in
   manual posting.
 - LinkedIn Page admin: schedule 1 hour to 3 months ahead; cannot
   schedule events, multi-photo posts, reshares or LinkedIn poll
-  posts; cannot promote a post until it is live. [S25] "Today's actions" suggests tasks. [S27]
+  posts; cannot promote a post until it is live. [S25] "Today's
+  actions" suggests tasks. [S27]
   API: vetted Community Management API. [S29]
 - X web composer: drafts and scheduling; the source label shows which
   client posted. [S33] API is pay per use. [S34]
@@ -70,7 +71,8 @@ change often and none is quoted. Platform limits are in
   each network's own daily limit still applies. [S4]
 - Blotato: API for paid plans; posts by scheduled time or next free
   slot; check the publish status (query it again) because an
-  accepted response is not a published post; every paid plan includes the API, and generating a key ends
+  accepted response is not a published post; every paid plan
+  includes the API, and generating a key ends
   the free trial and starts the paid plan at once; named networks on
   the page include X, Facebook, Instagram, LinkedIn and Google
   Business Profile. [S5]
