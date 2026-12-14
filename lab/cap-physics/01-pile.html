@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 Pile you can throw</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<picture hidden id="poster">
+  <source media="(max-width: 699px)" srcset="/posters/pile-phone.jpg">
+  <img class="poster" src="/posters/pile-desktop.jpg" width="1600"
+    height="1000" alt="A pile of glossy shapes resting on the floor">
+</picture>
+<canvas class="stage" id="c" role="img"
+  aria-label="A pile of glossy shapes you can drag and throw"></canvas>
+<div class="copy">
+  <div class="tag">01 / Rapier pile</div>
+  <h1>Pick it up. Throw it.</h1>
+  <p>Drag any shape. It keeps its momentum, rests against the walls
+    and falls asleep when you stop.</p>
+  <p class="act"><button class="btn" id="shake" type="button">
+    Shake the pile</button></p>
+</div>
+<div class="hud" data-note></div>
+<script type="module" src="/src/demos/01-pile.js"></script>
+</body>
+</html>
