@@ -2820,3 +2820,13 @@
 - tier: P
 - supports: free listings give organic reach across Search, Shopping and Maps
   from Merchant Center product data
+
+## S17045
+- title: URL structure best practices for Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/url-structure
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: URLs case sensitive; hyphens to separate words; readable words
+  over ID numbers; percent-encode non-ASCII characters in href

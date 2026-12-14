@@ -6,6 +6,8 @@ Console export,
 paid search term reports if any, client sales and enquiry language.
 Output: `keyword-map` ([template](../templates/keyword-map.md)).
 
+Verified: 2026-12-14.
+
 Map: for a variant that Search Console does not show, read from "When
 Search Console is silent"; for a full map, read the steps.
 
@@ -71,10 +73,12 @@ make one page per spelling.
 ## Tool settings that change the numbers (read 2026-12-14)
 
 - Google Keyword Planner: forecasts refresh daily and use the last 7
-  to 10 days, adjusted for seasonality; keywords must be 80
-  characters or fewer and ten words or fewer; very low volume and
-  sensitive terms are not returned, so a missing term may mean "too
-  small to show", not "no demand" [S12201].
+  to 10 days, adjusted for seasonality; ideas need an account with
+  billing set up [S12201]. Keywords of 80 characters or fewer and ten
+  words or fewer, and the omission of very low volume and sensitive
+  terms, come from earlier readings [unverified: the help page's FAQ
+  answers did not render on 2026-12-14]; a missing term may mean "too
+  small to show", not "no demand".
 - Set location to the UAE (or the emirate), then language to Arabic
   or English as a separate run; an "All languages" run blends both
   and hides the Arabic gap [judgment].

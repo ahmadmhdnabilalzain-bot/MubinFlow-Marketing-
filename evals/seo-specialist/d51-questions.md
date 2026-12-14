@@ -129,3 +129,51 @@ Expected: Templates from real attributes, hand-written copy for the top
   sellers, noindex duplicates until rewritten.
 
 File: seo-specialist/playbooks/store-seo.md
+
+### Q16 (expert)
+Which link forms does Google reliably follow, and which fail?
+
+Expected: `<a>` with an `href`. A span with a click handler or a
+  `javascript:` href may not be followed; an onclick on a real href
+  anchor still works.
+
+File: seo-specialist/frameworks/architecture-linking.md
+
+### Q17 (expert)
+What does Google say about non-ASCII characters in URLs?
+
+Expected: Percent-encode them in `href` values; use hyphens, readable
+  words, and remember URLs are case sensitive. Matters for Arabic slugs.
+
+File: seo-specialist/frameworks/architecture-linking.md
+
+### Q18 (selection)
+Service firm with 20 pages asks for a silo structure. Answer?
+
+Expected: Flat: every page in the menu or one click below it; silos give
+  nothing to organise.
+
+File: seo-specialist/frameworks/architecture-linking.md
+
+### Q19 (expert)
+Two pages name each other by hreflang only in one direction. Result?
+
+Expected: The tags are ignored; Google may still process pairs that point
+  at each other.
+
+File: seo-specialist/playbooks/hreflang-pairs.md
+
+### Q20 (expert)
+Does Google use hreflang or the lang attribute to detect page language?
+
+Expected: No. It reads the text; an English page under an Arabic URL is a
+  content fault.
+
+File: seo-specialist/playbooks/hreflang-pairs.md
+
+### Q21 (selection)
+Bilingual PDFs: which hreflang method?
+
+Expected: The `Link:` HTTP header, the only method for non-HTML files.
+
+File: seo-specialist/playbooks/hreflang-pairs.md

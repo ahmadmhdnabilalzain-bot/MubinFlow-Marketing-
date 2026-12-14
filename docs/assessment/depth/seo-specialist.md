@@ -6,8 +6,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
 
 - `frameworks/arabic-english-search-craft.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `frameworks/architecture-linking.md`: 2 (was 0); D3: settings read 2026-12-14,
-  Choosing added; advanced methods thin
+- `frameworks/architecture-linking.md`: 2>3 (was 0); D51: link and URL pages
+  read 2026-12-14; Verified line added
 - `frameworks/clusters-eeat.md`: 2 (was 1); D21: settings read 2026-12-14,
   methods, Choosing added
 - `frameworks/core-web-vitals.md`: 2>3 (was 1); D51: web.dev, Search Console,
@@ -124,14 +124,14 @@ today, advanced methods, traps, decision rules and a Choosing part.
   Choosing added
 - `playbooks/governance-and-training.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `playbooks/hreflang-pairs.md`: 2 (was 1); D3: settings read 2026-12-14,
-  Choosing added; advanced methods thin
+- `playbooks/hreflang-pairs.md`: 2>3 (was 1); D51: localized-versions, multi-
+  regional read 2026-12-14; Verified line added
 - `playbooks/javascript-rendering-diagnostics.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
 - `playbooks/keyword-competitor-data.md`: 2 (was 0); D21: Planner metrics read
   2026-12-14, Choosing added
-- `playbooks/keyword-research.md`: 2 (was 1); D3: settings read 2026-12-14,
-  Choosing added; advanced methods thin
+- `playbooks/keyword-research.md`: 2>2 (was 1); D51: Planner refresh read
+  2026-12-14; word limits unverified
 - `playbooks/link-building.md`: 2 (was 0); D3: settings read 2026-12-14,
   Choosing added; advanced methods thin
 - `playbooks/local-seo-multi-location.md`: 2 (was 1); D21: settings read
