@@ -198,6 +198,20 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 07:15 UTC (exam 3 preparation).** All seven private
+  units (P-A to P-G) merged on `mubinflow-exams` main; the validator
+  and loop checks pass. Public units merged on the integration
+  branch: U-e3-prep (SKILL.md files trimmed to 249 lines, media wedge,
+  email signature rows, operations re-read), U-org-5 (routing rulings
+  in `LEDGER.md` 4gi built into the protocol and generator) and
+  U-org-6 (route producers, ad spend as the client's own, alarm step
+  up, role notes; `docs/briefs/u-org-6-gaps.md`). U-org-7
+  (`docs/briefs/u-org-7-contract.md`) is running: package routes,
+  shoot rows and permits, the envelope `conditions` field, the
+  remaining ad-spend wording. Next: merge U-org-7, merge to main by
+  PR, pin, re-key the papers to the pin (private units H1 to H3),
+  then sit exam 3.
+
 - **14 December, 06:50 UTC (new lead, exam 3 preparation).** Both
   repos attached. Lead integration branch
   `claude/ecstatic-sagan-pzwc9n`. Exam 3 preparation started on
