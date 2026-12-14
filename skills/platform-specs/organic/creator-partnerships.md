@@ -62,7 +62,8 @@ Rules that follow from the pages:
 - Authorisation period: 60 days by default [S37212]
 - Set after posting: Profile, the post, `More options`, `Ad settings` [S37212]
 - Through TikTok One: Disclosure is switched on automatically for every
-  project; posts to a Business Account count as compliant [S37212]
+  project; TikTok treats posts to a Business Account as disclosed
+  [S37212]
 
 - A post without the right disclosure may be removed or restricted
   [S37212].
