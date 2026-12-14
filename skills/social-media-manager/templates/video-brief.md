@@ -54,7 +54,11 @@ it and adds only its own part. No promise of reach.
 - Length: seconds of the master, within the platform limit; each
   cut-down on its own line with its seconds.
 - Language: ar, en or both; voice language and subtitle language.
-- Resolution and frame rate: pixels and fps.
+- Resolution and frame rate: pixels and fps. Native rate of the
+  source, kept in every cut-down unless a platform needs a change;
+  say which platform and why.
+- Cut-down derivation: per cut-down, the beats lifted from the master
+  and what is re-cut or re-recorded.
 - Deliverables: master, cut-downs, cover frame, caption files.
 - Dates: shoot, first cut, review, publication (YYYY-MM-DD HH:MM).
 
