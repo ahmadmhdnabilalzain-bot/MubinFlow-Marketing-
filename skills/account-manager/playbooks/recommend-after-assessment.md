@@ -9,10 +9,9 @@ the client are signed, for a client whose `client-brief` is signed.
 `assessment-arabic`, `assessment-search`, `assessment-paid`,
 `assessment-conversion`, `assessment-lifecycle`, `assessment-website`.
 **Output**: `agency-recommendation`
-([template](../templates/agency-recommendation.md)); six reviewers
-(marketing-strategist, marketing-analyst, project-manager,
-creative-director, performance-lead, operations-manager), signed by the
-managing-director; then the client reads it and chooses.
+([template](../templates/agency-recommendation.md)); one reviewer
+(marketing-strategist), signed by the managing-director; then the
+client reads it and chooses.
 
 This is the first thing the client sees of the whole agency. It is not
 the strategy: the strategy comes after the client chooses. Say so in
@@ -40,7 +39,7 @@ the summary, in one line.
 4. **Resolve disagreements by sequence, not by choosing a winner.**
    Name the order and the reason ("fix the page before paying to send
    people to it"). If two makers cannot be sequenced, put it to the
-   performance-lead and creative-director in the review. Done when no
+   performance-lead and creative-director to consult (no veto). Done when no
    contradiction is left silently in the document.
 5. **Choose the three things.** Pick the three that matter most to
    this client's stated goal. Each `threeThings` row points to
@@ -134,8 +133,9 @@ the summary, in one line.
     ask fits in two lines.
 15. **Self-check** against the
     [recommendation checks](../checklists/recommendation-checks.md);
-    send to the six reviewers; answer each written note in the
-    document; hand to the managing-director.
+    send to the strategist, the sole reviewer (consult others, no
+    veto); answer each written note in the document; hand to the
+    managing-director.
 
 ## Two tracks from day one
 

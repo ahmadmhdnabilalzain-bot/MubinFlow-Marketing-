@@ -1,4 +1,4 @@
-# Checklist: the creative position on the agency's recommendation
+# Checklist: the creative consult on the agency's recommendation
 
 Marks: `[!]` is a line whose failure may block the document, but
 only on a ground the protocol names: a fault of fact, a broken rule, a
@@ -6,15 +6,18 @@ figure with no basis, harm to the client, or your own department
 unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
-Use when the `agency-recommendation` reaches you as a reviewer. The account
-manager made it from the signed assessments chosen for this client and the
-research dossier; the managing director signs it; the client chooses. You
-state the creative department's position in your review note and mark it
-agree, change or object. You judge what is yours: the copy, design and Arabic
-assessments you signed, the creative actions in the programme and the creative
-share of each tier. You do not re-judge the other disciplines.
+Use when the account manager consults you on the
+`agency-recommendation`. You are not its reviewer (the strategist is)
+and have no veto. The account manager made it from the signed
+assessments chosen for this client and the research dossier; the
+managing director signs it; the client chooses. You state the creative
+department's position in your note and mark it agree or change;
+neither holds the document. You judge what is yours: the copy, design
+and Arabic assessments you signed, the creative actions in the
+programme and the creative share of each tier. You do not re-judge the
+other disciplines.
 
-## Object when any of these is true
+## Change, firmly, when any of these is true
 
 - [ ] `whatWeSaw` lacks a row for copy, design or Arabic, or a row names
   a version other than the one you signed.
@@ -32,7 +35,7 @@ share of each tier. You do not re-judge the other disciplines.
 - [!] A tier counts more creative pieces a week than the product's
   sizing gives for its sum, or counts none for Arabic review.
 
-## Change when any of these is true
+## Change, gently, when any of these is true
 
 - [ ] The creative actions run in the wrong order: production before the
   brief and the Arabic sheet exist, or a template before one version of
@@ -50,7 +53,7 @@ share of each tier. You do not re-judge the other disciplines.
 
 ## The note
 
-State in five lines or fewer: your decision; the creative actions you
+State in five lines or fewer: your position; the creative actions you
 support, with the day range; what you would not sign and why; what the
 client must give you first; and anything the other departments' reviews
 should check that touches the creative work. Use words from the
