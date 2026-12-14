@@ -153,24 +153,6 @@
 - tier: X
 - supports: 9 words, 7 seconds, brevity test, letter height table
 
-## S18
-- title: Large Format Digital Roadside Code
-- publisher: Outsmart
-- url: https://www.outsmart.org.uk/site/userfiles/File/Outsmart%20Large%20Format%20Digital%20Roadside%20Code%20(2023)%20EDIT.pdf
-- published: 2023
-- retrieved: 2026-12-10
-- tier: S
-- supports: UK reference: 300 and 600 cd/m2, motion, 5 s change
-
-## S19
-- title: PLG05 The Brightness of Illuminated Advertisements (2023)
-- publisher: Institution of Lighting Professionals
-- url: https://theilp.org.uk/product/plg05-the-brightness-of-illuminated-advertisements-2023.html
-- published: 2023
-- retrieved: 2026-12-10
-- tier: P
-- supports: existence and scope of PLG05
-
 ## S20
 - title: How to add weather-based marketing to your forecast
 - publisher: Vistar Media

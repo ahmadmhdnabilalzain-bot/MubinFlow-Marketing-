@@ -30,7 +30,7 @@ does not relate to the advertiser, rethink [S17].
 
 ## Letter height by distance
 
-Two published tables, both from US sources; convert to metres.
+Two published vendor tables, in feet and inches; convert to metres.
 - Broadsign: 1 to 2 inches at 5 to 50 feet; 2 to 4 inches at 50 to
   100 feet; 4 to 8 inches at 100 to 200 feet [S13].
 - Lamar: 4 to 8 inches at 100 to 200 feet; 8 to 10 at 200 to 300; 10

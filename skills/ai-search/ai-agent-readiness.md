@@ -30,8 +30,10 @@ status plainly and avoid promising adoption.
   2026-07-28 [S32]. A client builds an MCP server only when it has an
   API worth exposing [judgment].
 - **UCP (Google)**: agentic checkout on AI Mode and Gemini; Native
-  checkout works through APIs, MCP or A2A; US, Canada and Australia
-  eligibility, select merchants [S33][S34].
+  checkout works through APIs, MCP or A2A; eligibility is limited to
+  select merchants and markets. UAE availability was not shown in the
+  sources: check the day's Google documentation before promising it
+  [S33][S34][judgment].
 - **OpenAI commerce**: browser use follows the existing site flow;
   a plugin exposes structured actions; ChatGPT Wallet and Sign in with
   ChatGPT support account and payment steps where available [S8].

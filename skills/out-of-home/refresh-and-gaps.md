@@ -26,7 +26,7 @@ food and drink policy (late 2025) [S10].
    policy text were not read; the latter is reported by one regional
    news article.
 5. Roadside motion, brightness and dwell rules for the UAE: no
-   figure found. UK figures are a reference only [S18].
+   figure found. Ask the owner for its limits; quote no foreign code.
 6. Arabic legibility at distance: no readable study.
 7. Sharjah and the northern emirates: nothing read.
 8. Dubai Metro, Etihad, airport and mall owner specs: nothing read.
@@ -46,5 +46,5 @@ food and drink policy (late 2025) [S10].
 ## Sources that are weaker than they look
 
 Reseller blogs and exchange sheets (tier X) describe their own markets
-or networks; they show typical ranges only. The UK code (S18) is not
+or networks; they show typical ranges only. No foreign code is
 UAE law. The 2019 IAB primer is older and generic [S11].
