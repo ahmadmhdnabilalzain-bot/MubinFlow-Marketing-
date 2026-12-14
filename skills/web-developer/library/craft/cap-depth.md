@@ -28,7 +28,7 @@ art. The plates are now Blender (bpy, `pip install bpy`) renders:
   dunes, ridged range). `scene.py`: one mesh per depth band (mount,
   far, mid, near, fore), sky from the Sky Texture node (multiple
   scattering), sand with a wave-ripple bump, Cycles on CPU.
-- Plates: for each band only that mesh is visible to the camera
+- Plates [S39504]: for each band only that mesh is visible to the camera
   (`visible_camera=False` on the rest keeps their shadows), film
   transparent. Each plate therefore holds real content and real
   light, and stacking them leaves no holes when the camera moves.
