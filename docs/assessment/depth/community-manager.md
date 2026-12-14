@@ -6,10 +6,14 @@ Files under 2 were opened. Rows list the gap in a few words.
 
 Deepened in unit D1 (before to after, re-scored after the edit):
 
-- frameworks/moderation-ladder.md: 2 to 2
-- playbooks/handle-complaints.md: 3 to 2
-- playbooks/moderate-spam-and-abuse.md: 3 to 2
-- playbooks/reply-to-reviews.md: 3 to 3
+- frameworks/moderation-ladder.md: 1 to 2
+- playbooks/handle-complaints.md: 1 to 2
+- playbooks/moderate-spam-and-abuse.md: 1 to 2
+- playbooks/reply-to-reviews.md: 1 to 3
+- frameworks/instagram-controls-and-spam-folder.md: 1 to 2
+- frameworks/whatsapp-economics-and-policy.md: 2 to 3
+- frameworks/platform-reply-rules.md: 1 to 2
+- frameworks/response-windows.md: 1 to 2
 
 Scores of the other files, lowest first:
 
@@ -39,12 +43,9 @@ Scores of the other files, lowest first:
 - frameworks/escalation-speed.md: 1: no vendor source, no Choosing
 - frameworks/holding-lines.md: 1: no vendor source, no Choosing
 - frameworks/incident-run-sheet.md: 1: no vendor source, no Choosing
-- frameworks/instagram-controls-and-spam-folder.md: 1: no Choosing, thin traps
 - frameworks/intent-classes.md: 1: no vendor source, no Choosing
 - frameworks/out-of-hours-and-night-cover.md: 1: no Choosing, thin traps
-- frameworks/platform-reply-rules.md: 1: no Choosing, thin traps
 - frameworks/religion-and-our-own-error.md: 1: no vendor source, no Choosing
-- frameworks/response-windows.md: 1: no Choosing, thin traps
 - frameworks/review-attacks-and-extortion.md: 1: no Choosing, thin traps
 - frameworks/whatsapp-message-count-design.md: 1: no Choosing, thin traps
 - library/j4/events-and-amas.md: 1: no vendor source, thin traps
@@ -76,7 +77,6 @@ Scores of the other files, lowest first:
 - frameworks/measuring-answers.md: 2: no Choosing
 - frameworks/personal-data-in-a-crisis.md: 2: no Choosing
 - frameworks/platform-report-steps.md: 2: no Choosing
-- frameworks/whatsapp-economics-and-policy.md: 2: no Choosing
 - library/j4/health-metrics.md: 2: thin traps
 - library/j4/platform-choice.md: 2: thin traps
 - library/j4/roles-and-tiers.md: 2: thin traps

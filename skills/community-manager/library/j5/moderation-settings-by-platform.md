@@ -33,6 +33,20 @@ Map: table from "By platform"; testing from "Test"; method choice from
 Instagram and YouTube menus: see [tools](../../tools.md) and
 [platform steps](../../frameworks/platform-report-steps.md).
 
+## Defaults read 2026-12-14
+
+- Instagram: hide-unwanted-comments is on by default; message-request
+  hiding is off; hidden comments still count in the total; Restrict
+  shows a person's comments only to them until approved. [S12020]
+  [S12021]
+- YouTube: None, Basic, Strict or Hold all per video; held items stay
+  60 days; links and blocked words are channel-wide; approved users skip
+  every filter. [S12006]
+- TikTok: bulk delete up to 100 comments; blocking removes a person's
+  view of your videos and messages. [S12022]
+- Facebook, Discord, Telegram, Slack and Discourse help pages were not
+  re-read in this pass.
+
 ## Test
 
 1. Take 100 real past comments; run the list on them.

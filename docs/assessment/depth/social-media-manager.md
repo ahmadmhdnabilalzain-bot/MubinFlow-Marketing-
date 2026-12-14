@@ -6,20 +6,20 @@ Files under 2 were opened. Rows list the gap in a few words.
 
 Deepened in unit D1 (before to after, re-scored after the edit):
 
-- frameworks/best-time-to-post.md: 2 to 3
-- frameworks/format-by-kpi.md: 2 to 2
-- frameworks/hashtags-and-keywords.md: 3 to 2
-- frameworks/hooks.md: 3 to 2
-- frameworks/social-metrics.md: 2 to 2
-- playbooks/platform-facebook.md: 2 to 2
-- playbooks/platform-gbp.md: 3 to 3
-- playbooks/platform-instagram.md: 2 to 3
-- playbooks/platform-linkedin.md: 3 to 2
-- playbooks/platform-pinterest.md: 2 to 3
-- playbooks/platform-snapchat.md: 2 to 2
-- playbooks/platform-threads.md: 2 to 2
-- playbooks/platform-tiktok.md: 2 to 2
-- playbooks/platform-youtube.md: 3 to 3
+- frameworks/best-time-to-post.md: 1 to 3
+- frameworks/format-by-kpi.md: 1 to 2
+- frameworks/hashtags-and-keywords.md: 1 to 2
+- frameworks/hooks.md: 2 to 2
+- frameworks/social-metrics.md: 1 to 2
+- playbooks/platform-facebook.md: 1 to 2
+- playbooks/platform-gbp.md: 2 to 3
+- playbooks/platform-instagram.md: 1 to 3
+- playbooks/platform-linkedin.md: 1 to 2
+- playbooks/platform-pinterest.md: 1 to 3
+- playbooks/platform-snapchat.md: 1 to 2
+- playbooks/platform-threads.md: 1 to 2
+- playbooks/platform-tiktok.md: 1 to 2
+- playbooks/platform-youtube.md: 1 to 3
 
 Scores of the other files, lowest first:
 

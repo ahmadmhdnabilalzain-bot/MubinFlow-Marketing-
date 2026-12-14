@@ -19,7 +19,8 @@ const DEEPENED = {
     "playbooks/handle-complaints.md", "frameworks/moderation-ladder.md",
     "frameworks/instagram-controls-and-spam-folder.md",
     "frameworks/whatsapp-economics-and-policy.md",
-    "frameworks/platform-reply-rules.md"],
+    "frameworks/platform-reply-rules.md",
+    "frameworks/response-windows.md"],
 };
 
 test("every deepened file has a Choosing part and stays under 300", () => {
