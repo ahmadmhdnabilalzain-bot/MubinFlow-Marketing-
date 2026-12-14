@@ -7036,9 +7036,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
-## S39620
-- title: Lusion home and project route, probed in a browser
-- publisher: Lusion
 ## S39460
 - title: Observed live: lusion.co hero, scroll and ground colour
 - publisher: Lusion (observed, not copied)
@@ -7046,61 +7043,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: X
-- supports: One document for the visit: a script flag and a canvas
-  attribute survive a click to /projects/devin_ai, the document origin
-  time is unchanged and the page holds three canvases. Technique only
-## S39621
-- title: Cross-document view transitions for multi-page applications
-- publisher: Chrome for Developers (Google)
-- url: https://developer.chrome.com/docs/web-platform/view-transitions/cross-document
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: @view-transition navigation auto, same-origin rule,
-  pageswap and pagereveal events, view-transition-name per document
-## S39622
-- title: View transitions in Astro
-- publisher: Astro
-- url: https://docs.astro.build/en/guides/view-transitions/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: ClientRouter, transition:persist, route announcer,
-  lifecycle events, reduced-motion handling
-## S39623
-- title: Taxi.js 2.0 package (README and type files)
-- publisher: Unseen Studio
-- url: https://www.npmjs.com/package/@unseenco/taxi
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: Core, Transition and Renderer classes, data-taxi wrapper,
-  enableAccessibility, enableViewTransitions; read from the installed
-  2.0.0 package because the GitHub page refused automated reads
-## S39624
-- title: template.js file convention
-- publisher: Next.js
-- url: https://nextjs.org/docs/app/api-reference/file-conventions/template
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: A template remounts on navigation while a layout persists
-## S39625
-- title: CSS View Transitions Module Level 2
-- publisher: W3C CSS Working Group
-- url: https://drafts.csswg.org/css-view-transitions-2/
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: @view-transition rule, pageswap, pagereveal, skip rules
-## S39626
-- title: Motion animate function
-- publisher: Motion
-- url: https://motion.dev/docs/animate
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: animate(element, keyframes, options) and its finished promise
 - supports: Document height equals the viewport (900 and 812), so scroll
   is virtual; three canvases; a counter preloader before any scene; hero
   is a live 3D scene inside a rounded inset window; the ground flips
@@ -7272,3 +7214,65 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: 227 links animate colour at 0.32s cubic-bezier(0.4, 0, 0.6,
   1); a width bar uses 0.25s linear; a layout morph uses 1s ease-in-out;
   hover is colour first, movement rare
+## S39620
+- title: Lusion home and project route, probed in a browser
+- publisher: Lusion
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: One document for the visit: a script flag and a canvas
+  attribute survive a click to /projects/devin_ai, the document origin
+  time is unchanged and the page holds three canvases. Technique only
+## S39621
+- title: Cross-document view transitions for multi-page applications
+- publisher: Chrome for Developers (Google)
+- url: https://developer.chrome.com/docs/web-platform/view-transitions/cross-document
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: @view-transition navigation auto, same-origin rule,
+  pageswap and pagereveal events, view-transition-name per document
+## S39622
+- title: View transitions in Astro
+- publisher: Astro
+- url: https://docs.astro.build/en/guides/view-transitions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ClientRouter, transition:persist, route announcer,
+  lifecycle events, reduced-motion handling
+## S39623
+- title: Taxi.js 2.0 package (README and type files)
+- publisher: Unseen Studio
+- url: https://www.npmjs.com/package/@unseenco/taxi
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Core, Transition and Renderer classes, data-taxi wrapper,
+  enableAccessibility, enableViewTransitions; read from the installed
+  2.0.0 package because the GitHub page refused automated reads
+## S39624
+- title: template.js file convention
+- publisher: Next.js
+- url: https://nextjs.org/docs/app/api-reference/file-conventions/template
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: A template remounts on navigation while a layout persists
+## S39625
+- title: CSS View Transitions Module Level 2
+- publisher: W3C CSS Working Group
+- url: https://drafts.csswg.org/css-view-transitions-2/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: @view-transition rule, pageswap, pagereveal, skip rules
+## S39626
+- title: Motion animate function
+- publisher: Motion
+- url: https://motion.dev/docs/animate
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: animate(element, keyframes, options) and its finished promise
