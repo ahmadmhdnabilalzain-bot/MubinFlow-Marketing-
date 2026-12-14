@@ -1,6 +1,7 @@
 # One forecast, one reserve, one test design
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (Hyndman and Athanasopoulos, judgmental forecasts
+chapter, read that day [S19606]; the rest is agency practice).
 
 Use when you write the strategy, the budget and the KPI tree, and
 again before any hand-off. The client approves one pack; its numbers
@@ -45,6 +46,28 @@ and AED 15,000 from print. The reserve stays at AED 50,000, held to
 the date gate; if the client insists on drawing AED 15,000, write
 "held AED 35,000 after the draw; released on the venue date by the
 named owner". [judgment]
+
+## Why the forecast and the reserve stay apart
+
+The textbook rule: the person who must hit a figure should not set
+it, and an upward adjustment made for safety is a planning choice, not
+part of the forecast [S19606]. So the strategy states the forecast as
+the best honest estimate and puts any margin for risk in the reserve
+line, visible and dated. Write the assumption and the rule behind each
+number; the same text says documenting and justifying reduces bias
+[S19606]. The method for people-made numbers is in
+[decide under uncertainty](decide-under-uncertainty.md).
+
+## Choosing
+
+- One forecast table with a separate reserve: fits every plan with a
+  date or price not yet known.
+- A padded forecast: never; it hides the risk and makes the target
+  look missed.
+- A range only (low, base, stretch): fits a first brief; add the
+  reserve once the client approves a figure.
+Why not the others: two figures for one thing is the main reason
+pages disagree.
 
 ## Incrementality design
 

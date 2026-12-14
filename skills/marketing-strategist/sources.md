@@ -1328,3 +1328,17 @@
 - supports: four questions as asked; crossings; limits (no competitive
   context, not predictive); Newton-Miller-Smith purchase-intent
   extension and discount factors 75, 25 and 10 per cent
+
+## S19606
+- title: Forecasting: Principles and Practice (3rd ed.), chapter 6,
+  Judgmental forecasts
+- publisher: Hyndman and Athanasopoulos, OTexts (open textbook)
+- url: https://otexts.com/fpp3/judgmental.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: anchoring bias; five principles (set the task clearly,
+  systematic approach, document and justify, evaluate, separate
+  forecasters from users); Delphi (5 to 20 experts, anonymous, two or
+  three rounds, equal weights); forecasting by analogy; structured
+  analogy
