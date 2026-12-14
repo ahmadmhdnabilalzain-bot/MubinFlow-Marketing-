@@ -445,3 +445,12 @@ aistudio.google.com.
 - retrieved: 2026-12-14
 - tier: P
 - supports: sampling parameters ignored, free-tier checks, retry advice
+
+## S14622
+- title: Gemini API pricing
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Omni, Carbon, Transcribe prices, Argon routing, free tier
