@@ -1,5 +1,7 @@
 # Store structure and merchandising
 
+Verified: 2026-12-14.
+
 Read when designing or auditing navigation, collections, search,
 filters and the home page. Thresholds here are judgment unless tagged.
 
@@ -53,6 +55,29 @@ filters and the home page. Thresholds here are judgment unless tagged.
   and do not lazy-load it. Targets: LCP within 2.5 seconds, INP 200
   milliseconds or less, CLS 0.1 or less on mobile. [S12]
 
+## Advanced methods
+1. **Search log audit.** Rank the last 90 days of on-site queries by
+   volume and by zero-result rate; the top 20 zero-result queries
+   become synonyms, products or pages.
+2. **Tree test.** Before changing the menu, ask 15 people to find five
+   products from the menu labels alone; a success rate under 80 per
+   cent means rename.
+3. **Collection scoring.** Rank collections by revenue per visit; merge
+   or remove the bottom quartile after redirecting its URL.
+4. **Faceted URL policy.** Index only filter pages with search demand
+   and unique copy; canonical the rest to the parent collection
+   (see the seo-specialist pack).
+
+## Choosing
+- Catalogue under 100 products: a flat menu of 5 to 7 categories and
+  collections for gifts. Not a mega-menu.
+- Catalogue over 1,000 products: category tree with filters and
+  strong search. Not a carousel-led home page.
+- Arabic-first audience: build the Arabic menu from Arabic queries, not
+  from translated labels.
+- Gift-led store: a gift finder by budget and recipient, above the
+  generic category grid.
+
 ## Arabic and right-to-left
 
 - Mirror layout, icons that imply direction, and carousels; keep
@@ -79,3 +104,9 @@ filters and the home page. Thresholds here are judgment unless tagged.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+- Testing the menu with staff, who know the product names.
+- Search tools that treat Arabic letter variants (alif forms, ta
+  marbuta) as different words; test them.
+- A sale collection that stays up all year and trains discount waiting.

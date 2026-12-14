@@ -610,3 +610,26 @@
 - tier: S
 - supports: AED 42.2 billion in 2025; AED 67.2 billion by 2030; 9.9 per
   cent a year 2026 to 2030; MENASA AED 519.2 billion to 909.3 billion
+
+## S14462
+- title: WhatsApp Business Platform pricing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing.md
+- published: 2026-10-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-message billing by category and market; five categories
+  including Meta Business Agent from 2026-07-01; service messages
+  charged from 2026-10-01 after 1,000 free per number a month; free
+  entry point window; rate updates 2027-01-01; 47 markets
+
+## S14463
+- title: Dubai 2027 retail calendar; Ramadan 2027 dates
+- publisher: Gulf News
+- url: https://gulfnews.com/business/retail/dubai-unveils-2027-retail-calendar-with-19-festivals-and-events-1.500771435
+- published: 2026-12-04
+- retrieved: 2026-12-14
+- tier: S
+- supports: festival and sale dates; Ramadan expected 2027-02-08 subject
+  to the moon sighting; Eid Al Fitr forecast 2027-03-10 (page
+  when-does-ramadan-2027-begin)

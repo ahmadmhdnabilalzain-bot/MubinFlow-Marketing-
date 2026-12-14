@@ -1,6 +1,6 @@
 # Customer service norms
 
-Verified: 2026-12-06. Read when setting service levels, WhatsApp
+Verified: 2026-12-14. Read when setting service levels, WhatsApp
 support or return handling for a store.
 
 ## Norms
@@ -45,6 +45,21 @@ support or return handling for a store.
 - Always get opt-in consent for promotional messages. See
   [compliance](../compliance/SKILL.md).
 
+## Re-read 2026-12-14 [S14462]
+
+Meta's pricing page now states the position without the earlier
+conflict. Charges are per delivered message from the business by
+category and market; there are now five categories (marketing,
+utility, authentication, service and, from 1 July 2026, Meta Business
+Agent). Service messages are charged again from 1 October 2026, after
+the first 1,000 per business phone number each month, which reset and do
+not roll over. The free entry point window opens when a person messages
+from an ad that clicks to WhatsApp: marketing, utility, authentication
+and service messages are free in it, Meta Business Agent messages stay
+charged. The page also lists rate updates effective 1 January 2027, and
+47 markets on the rate card. Still quote no figure; read the card on
+the day.
+
 ## Playbook for the first line
 
 1. Greet with the shopper's name and the order number if known.
@@ -87,3 +102,30 @@ confirmation request before dispatch.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Template map.** List each flow's messages as utility or marketing
+   templates; a template with promotional content is billed as
+   marketing even when sent after an order [judgment; Meta decides
+   the category].
+2. **Cost per resolved ticket.** Messages per ticket x R_msg plus
+   agent minutes; compare with the cost of a call back.
+3. **Service-window discipline.** Train agents to reply inside the 24
+   hours; after it, a template is needed, and each template may be
+   charged.
+4. **Intent routing.** Classify first messages by reason code; send
+   status questions to automation and escalations to staff.
+
+## Choosing
+- Under 1,000 service messages a month per number: no service
+  charges; plan only template costs.
+- Ad-driven enquiries: click-to-WhatsApp ads; replies inside the free
+  entry point window avoid charges.
+- Large store: a bot for status and policy, a person for complaints;
+  not a bot for refusing returns.
+
+## Traps
+- Quoting a per-message rate from a blog; read the rate card.
+- Sending marketing through a utility template to save cost.
+- Having no payment method on the account; messages past the free tier
+  are not delivered.
