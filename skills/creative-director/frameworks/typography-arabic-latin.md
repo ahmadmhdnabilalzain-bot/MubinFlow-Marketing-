@@ -1,6 +1,6 @@
 # Typography: Arabic with Latin, and bilingual lockups
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## When to use it
 
@@ -28,6 +28,32 @@ Latin-only internal documents.
   weights, and never slant Arabic to match Latin italic.
 - Justify with care: Arabic justification stretches strokes, not
   spaces, and software without kashida support leaves rivers.
+
+## What the layout standard says, read 14 Dec 2026
+
+The W3C Arabic layout requirements [S13409]:
+- Arabic lines are normally right aligned.
+- Justification can use five of its mechanisms: word spaces,
+  intra-word spaces, wider glyph forms, kashida and ligatures. They
+  are combined, and the aim is even colour, not equal lines.
+- To force joining use the zero-width joiner; the page marks the
+  tatweel character as not recommended, because it has a visible
+  width [S13409]. This is why the display role above bans it.
+- Digit sets differ by region: choose once [S13409].
+
+## Choosing
+
+- One family designed for both scripts: fits a brand with much text
+  in both languages. Does not fit a luxury wordmark that needs a
+  custom hand; why not one family there, the identity wants the
+  hand.
+- Two matched families: fits a brand that already owns the Latin
+  face. Why not unmatched pairs: measure letter heights first.
+- Calligraphy for the logotype, a plain text face for reading: fits
+  a long-lived name. Does not fit a short campaign.
+- Justified Arabic: fits a narrow column with a font that supports
+  kashida. Near alternative, ragged left: fits captions and
+  software with no kashida; why not justify there, it leaves rivers.
 
 ## Styles, and when to use each
 

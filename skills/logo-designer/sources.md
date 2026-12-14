@@ -1023,3 +1023,41 @@ thin the sentence also carries `[unverified]`.
 - supports: one approver decides; driver gathers and keeps the date;
   contributors advise without a vote; informed are told after; the
   25 per cent figure is the vendor's own claim
+## S13406
+- title: Adaptive icons, Android developers
+- publisher: Google
+- url: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: layers sized 108 by 108 dp; inner 66 by 66 dp is never clipped; logo
+  48 to 66 dp; one monochrome layer for themed icons
+## S13407
+- title: From type to logotype, Google Fonts Knowledge
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/using_type/from_type_to_logotype
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a logo must be pulled apart into components and reconfigured without
+  losing character; sketch on paper and choose type alongside; logomark
+  now vital
+## S13408
+- title: Nice Classification
+- publisher: WIPO
+- url: https://www.wipo.int/classifications/nice/en/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: a new version each year; NCL 13-2026 in force 1 January 2026; NCL
+  13-2027 advance publication available
+## S13409
+- title: Arabic Script Layout Requirements (alreq)
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Arabic lines align right; justify by word space, intra-word space,
+  wider glyphs, kashida and ligatures; ZWJ recommended and TATWEEL not
+  recommended to force joining; digit sets differ by region

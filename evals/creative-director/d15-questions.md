@@ -62,3 +62,19 @@ Pick the one whose minimum version still carries the device.
 one defended?
 One defended; comparison options add nothing when the idea is fixed.
 `frameworks/concept-routes.md`.
+
+### D14 Which justification mechanisms does the layout standard list
+for Arabic?
+Word spaces, intra-word spaces, wider glyph forms, kashida and
+ligatures, often combined for even colour. `frameworks/typography-
+arabic-latin.md` [S13409].
+
+### D15 (expert) Why does the display role ban tatweel?
+The standard does not recommend it for joining; it has a visible
+width. Use the zero-width joiner or redraw the join.
+`frameworks/typography-arabic-latin.md` [S13409].
+
+### D16 (selection) A narrow column, a font without kashida. Justify or
+ragged left?
+Ragged left; justifying leaves rivers. `frameworks/typography-arabic-
+latin.md`.

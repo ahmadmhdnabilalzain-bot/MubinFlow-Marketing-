@@ -1156,3 +1156,13 @@
 - supports: one approver decides; driver gathers and sets the date; contributors
   advise without a vote; informed are told after; the McKinsey 25 per
   cent figure is the vendor's claim
+## S13409
+- title: Arabic Script Layout Requirements (alreq)
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Arabic lines align right; justify by word space, intra-word space,
+  wider glyphs, kashida and ligatures; ZWJ recommended and TATWEEL not
+  recommended to force joining; digit sets differ by region

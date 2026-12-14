@@ -4,20 +4,20 @@ Scale 0 to 3 against LEDGER 4gt. Scored 2026-12-14 from structure
 (sources cited, Choosing, traps) plus spot reads. Before deepening.
 
 - frameworks/arabic-calligraphic-styles.md: 1: no src, Choosing
-- frameworks/arabic-latin-matching.md: 1: no src, Choosing
+- frameworks/arabic-latin-matching.md: 1 -> 2: deepened, 14 Dec
 - frameworks/arabic-latin-pairing.md: 0: no src, Choosing, traps
 - frameworks/arabic-lettering.md: 0: no src, Choosing, traps
 - frameworks/beyond-the-literal.md: 0: no src, Choosing, traps
 - frameworks/bilingual-lockup-small.md: 0: no src, Choosing, traps
 - frameworks/brand-architecture.md: 0: no src, Choosing, traps
 - frameworks/brief-and-routes-fields.md: 0: no src, Choosing, traps
-- frameworks/colour-and-print.md: 0: no src, Choosing, traps
+- frameworks/colour-and-print.md: 0 -> 2: deepened, 14 Dec
 - frameworks/construction-and-grids.md: 0: no src, Choosing, traps
 - frameworks/earlier-marks-and-missed-sightings.md: 0: no src, Choosing, traps
 - frameworks/file-matrix.md: 0 -> 2: deepened, 14 Dec
 - frameworks/judging-a-mark.md: 0: no src, Choosing, traps
 - frameworks/lettering-and-letterforms.md: 1: no src, Choosing
-- frameworks/logo-system.md: 0: no src, Choosing, traps
+- frameworks/logo-system.md: 0 -> 2: deepened, 14 Dec
 - frameworks/marks-for-making.md: 0: no src, Choosing, traps
 - frameworks/marks-that-scale.md: 0: no src, Choosing, traps
 - frameworks/monograms.md: 0: no src, Choosing, traps

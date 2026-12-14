@@ -80,3 +80,46 @@ Agree, refer, or decline?
 Refer to their own agent or lawyer; filing contacts an authority and
 takes money, which needs the owner and a licensed agent.
 `trade-mark-hand-over.md`.
+
+### D16 What size are Android adaptive icon layers, and which part is
+never clipped?
+108 by 108 dp; the inner 66 by 66 dp. `logo-system.md` [S13406].
+
+### D17 (expert) Which layer serves themed icons, and what does the
+guide ask of the symbol size?
+One monochrome layer; the logo at least 48 and at most 66 dp.
+`logo-system.md` [S13406].
+
+### D18 (selection) A one-sign shop and a brand with site, app and
+print. Which gets the full six-form family?
+The second; the first needs a lockup and perhaps a one-colour form,
+since unused forms drift apart. `logo-system.md`.
+
+### D19 Why is a hex colour no spec for vinyl?
+A hex is a screen colour; a film needs a named maker, series, number
+and a signed swatch. `colour-and-print.md`.
+
+### D20 (expert) Why did the PDF/X paragraph stay as first read?
+The PDF Association page refused the fetch (403) on 14 Dec 2026, and
+the file warns to read ISO 15930 before any claim.
+`colour-and-print.md`.
+
+### D21 (selection) Spot colour or CMYK start for a long run in two
+colours?
+Spot, with a signed swatch; CMYK start suits short flyers and
+stationery. `colour-and-print.md`.
+
+### D22 Which Unicode joiner does the layout standard prefer for
+joining, and which does it not recommend?
+The zero-width joiner; tatweel is not recommended. `arabic-latin-
+matching.md` [S13409].
+
+### D23 (selection) A horizontal and a stacked bilingual lockup. How
+does each align the scripts?
+Horizontal: shared joining line and baseline; stacked: shared centre
+axis. `arabic-latin-matching.md`.
+
+### D24 (expert) Which Nice version was in force on 14 Dec 2026 and
+what does the note do about it?
+NCL 13-2026 (from 1 January 2026); the class list names the version
+it came from. `trade-mark-hand-over.md` [S13408].

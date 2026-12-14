@@ -46,7 +46,7 @@ Scale 0 to 3 against LEDGER 4gt. Scored 2026-12-14 from structure
 - frameworks/single-minded-proposition.md: 0: no src, Choosing, traps
 - frameworks/small-budget-ideas.md: 0: no src, Choosing, traps
 - frameworks/story-structures.md: 0: no src, Choosing, traps
-- frameworks/typography-arabic-latin.md: 0: no src, Choosing, traps
+- frameworks/typography-arabic-latin.md: 0 -> 2: deepened, 14 Dec
 - library/j1/brief-a-craft-direction.md: 1: no src, traps
 - library/j1/cgi-vfx-direction.md: 2: none found
 - library/j1/effectiveness-case.md: 1: no src, traps
