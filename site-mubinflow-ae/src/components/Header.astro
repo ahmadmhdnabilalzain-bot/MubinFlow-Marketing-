@@ -16,9 +16,10 @@ const other = lang === "ar" ? "en" : "ar";
 // On the home page the links are in-page; elsewhere they lead back to it.
 const base = page === "home" ? "" : t.home;
 const links = [
-  ["modules", t.nav.modules],
-  ["fit", t.nav.fit],
-  ["uae", t.nav.uae],
+  ["products", t.nav.products],
+  ["marketing", t.sectors.marketing.name],
+  ["insurance", t.sectors.insurance.name],
+  ["family", t.nav.family],
   ["faq", t.nav.faq],
 ] as const;
 ---

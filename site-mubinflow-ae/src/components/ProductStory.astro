@@ -1,0 +1,93 @@
+---
+/**
+ * One live product told in depth: its real screens, one per step, chosen
+ * with a radio group (works without script; arrow keys move between the
+ * steps). Words come from `t.story[id]`, the name and the action from
+ * sectors.ts.
+ */
+import type { Dict } from "../i18n";
+import { SECTORS, sectorHref, type SectorId } from "../lib/sectors";
+import { STORY_SHOTS } from "../lib/stories";
+
+interface Props {
+  t: Dict;
+  id: Extract<SectorId, "marketing" | "insurance">;
+  tone?: "paper" | "ink";
+}
+const { t, id, tone = "paper" } = Astro.props;
+const sector = SECTORS.find((s) => s.id === id);
+if (sector === undefined) throw new Error(`No sector ${id}`);
+const story = t.story[id];
+const shots = STORY_SHOTS[id] ?? [];
+const name = t.sectors[id];
+const note = "note" in story ? story.note : undefined;
+---
+
+<section class={`story story--${tone}`} id={story.id} aria-labelledby={`${id}-title`}>
+  <div class="wrap story__wrap">
+    <header class="story__head">
+      <p class="product__brand">
+        <span class="sector__brand">{t.stack.brand}</span>
+        <span class="story__name">{name.name}</span>
+        <span class="chip chip--live">{t.stack.status.live}</span>
+      </p>
+      <h2 id={`${id}-title`}>{story.title}</h2>
+      <p class="story__lede">{story.lede}</p>
+    </header>
+    <fieldset class="story__set">
+      <legend class="sr-only">{t.story.steps}</legend>
+      {
+        story.steps.map((_step, i) => (
+          <input
+            class="story__radio"
+            type="radio"
+            name={`step-${id}`}
+            id={`${id}-s${i + 1}`}
+            checked={i === 0}
+          />
+        ))
+      }
+      <div class="story__grid">
+        <ol class="story__steps">
+          {
+            story.steps.map((step, i) => (
+              <li class="story__step">
+                <label for={`${id}-s${i + 1}`}>
+                  <span class="story__num" aria-hidden="true">{i + 1}</span>
+                  <span class="story__label">{step.label}</span>
+                </label>
+                <p>{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="story__stage">
+          {
+            story.steps.map((step, i) => {
+              const shot = shots[i];
+              return (
+                shot && (
+                  <img
+                    class="story__shot"
+                    src={shot.src}
+                    width={shot.width}
+                    height={shot.height}
+                    alt={step.alt}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                )
+              );
+            })
+          }
+        </div>
+      </div>
+    </fieldset>
+    <p class="story__foot">
+      <a class={`btn ${tone === "ink" ? "btn--solid" : "btn--solid"}`} href={sectorHref(sector, t.lang)} {...(sector.kind === "external" ? { rel: "noopener" } : {})}>
+        {name.action}<span class={`go go--${sector.kind}`} aria-hidden="true"></span>
+      </a>
+      <span class="story__small">{note ? `${t.story.demo} ${note}` : t.story.demo}</span>
+    </p>
+  </div>
+</section>

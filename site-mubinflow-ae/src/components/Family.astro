@@ -1,0 +1,35 @@
+---
+/** Why one family: the company, the name, the way in, the languages. */
+import type { Dict } from "../i18n";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+const f = t.family;
+---
+
+<section class="why" id="family" aria-labelledby="family-title">
+  <div class="wrap why__wrap">
+    <div class="why__plate">
+      <p class="why__plate-label">{f.plate.label}</p>
+      <p class="why__plate-name">{f.plate.name}</p>
+      <p class="why__plate-place">{f.plate.place}</p>
+      <p class="why__plate-licence">{t.footer.licence}</p>
+    </div>
+    <div class="why__text">
+      <h2 id="family-title">{f.title}</h2>
+      <p class="why__lede">{f.lede}</p>
+      <dl class="why__points">
+        {
+          f.points.map(([term, text]) => (
+            <div>
+              <dt>{term}</dt>
+              <dd>{text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+</section>

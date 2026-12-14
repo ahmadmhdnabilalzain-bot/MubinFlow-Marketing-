@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { bare, dictionaries, isolate } from "../../src/i18n";
 import { SOCIAL as social } from "../../src/data/social";
 import { securityText } from "../../src/pages/.well-known/security.txt";
-import { sample } from "../../src/lib/sample";
 
 const { en, ar } = dictionaries;
 
@@ -33,20 +32,6 @@ describe("dictionaries", () => {
     expect(a).toEqual(e);
   });
 
-  it("every rule, status and source in the sample has a label", () => {
-    for (const line of sample.trace) {
-      for (const rule of line.rules) {
-        const shown = ["cap.base", "cap.overall"].includes(line.id);
-        if (shown) continue;
-        for (const d of [en, ar]) {
-          expect(d.rules, rule.key).toHaveProperty(rule.key);
-          expect(d.statusNames, rule.status).toHaveProperty(rule.status);
-          expect(Object.keys(d.sources)).toContain(rule.source);
-        }
-      }
-    }
-  });
-
   it("copy rules: no L.L.C., no exclamation marks, no long dashes", () => {
     for (const text of [...strings(en), ...strings(ar)]) {
       expect(text).not.toMatch(/L\.?L\.?C/i);
@@ -55,26 +40,20 @@ describe("dictionaries", () => {
   });
 
   it("no statement about the product's stage, launch or customers", () => {
-    // The one allowed statement, by the owner's ruling of 3 December
-    // 2026: the phone app, in its own answer and its own module panel.
-    const phone = [en, ar].flatMap((d) => [
-      d.faq.groups[3]?.items[3]?.[1] ?? "",
-      d.modules.items.mobile.detail,
-    ]);
-    for (const text of phone) {
-      expect(text).toMatch(/^(The phone app is under development and coming soon\.|تطبيق الهاتف قيد التطوير)/);
-    }
-    // The sector status words (Built, Launching, Planned, Later) are the
-    // second allowed statement, by the owner's decision of 14 December
-    // (LEDGER 4ie): sectors are shown as built, launching or coming. They
-    // live only in `stack` and `sectors`, and promise no feature or date.
+    // The sector status words (live, coming soon, early access) are the
+    // allowed statement (LEDGER 4ie, 4ih). They live only in `stack`,
+    // `sectors`, `products`, `start`, `faq` and the form note, and they
+    // promise no feature or date.
     const sectorStatus = [en, ar].flatMap((d) => [
       ...strings(d.stack),
       ...strings(d.sectors),
+      ...strings(d.products),
+      ...strings(d.start),
+      ...strings(d.faq),
       ...strings({ note: d.contact.soonNote }),
     ]);
     for (const text of [...strings(en), ...strings(ar)]) {
-      if (phone.includes(text) || sectorStatus.includes(text)) continue;
+      if (sectorStatus.includes(text)) continue;
       expect(text).not.toMatch(/under development|in development|launch|coming soon|early access|beta|now live|unlimited|no limits/i);
       expect(text).not.toMatch(/قيد التطوير|الإطلاق|تجريبي[ةه]? قريب/);
     }
@@ -93,9 +72,8 @@ describe("dictionaries", () => {
 
   it("Arabic buttons and labels use no masculine imperative", () => {
     const labels = [
-      ar.skip, ar.nav.cta, ar.hero.cta, ar.hero.peek, ar.modules.title,
-      ar.slip.legend, ar.file.legend, ar.file.toggle, ar.contact.title,
-      ar.contact.send, ...Object.values(ar.modules.links),
+      ar.skip, ar.nav.cta, ar.hero.cta, ar.contact.title, ar.contact.send,
+      ...Object.values(ar.sectors).map((c) => c.action ?? ""),
       ...Object.values(ar.nav), ...Object.values(ar.footer),
     ];
     for (const label of labels) {
@@ -115,19 +93,29 @@ describe("dictionaries", () => {
     }
   });
 
-  it("questions: 18 to 24 in 4 or 5 groups, each answer one to three sentences", () => {
+  it("questions: 6 to 10 in 2 or 3 groups, each answer one to three sentences", () => {
     for (const d of [en, ar]) {
-      expect(d.faq.groups.length).toBeGreaterThanOrEqual(4);
-      expect(d.faq.groups.length).toBeLessThanOrEqual(5);
+      expect(d.faq.groups.length).toBeGreaterThanOrEqual(2);
+      expect(d.faq.groups.length).toBeLessThanOrEqual(3);
       const items = d.faq.groups.flatMap((g) => g.items);
-      expect(items.length).toBeGreaterThanOrEqual(18);
-      expect(items.length).toBeLessThanOrEqual(24);
+      expect(items.length).toBeGreaterThanOrEqual(6);
+      expect(items.length).toBeLessThanOrEqual(10);
       expect(new Set(items.map(([q]) => q)).size).toBe(items.length);
       for (const [q = "", a = ""] of items) {
         expect(q, q).toMatch(/[?؟]$/);
         const sentences = a.split(/(?<=[.؟?])\s+/).length;
         expect(sentences, a).toBeLessThanOrEqual(3);
       }
+    }
+  });
+
+  it("no VAT and no price line on the brand page", () => {
+    const page = [en, ar].flatMap((d) => [
+      ...strings(d.sectors), ...strings(d.products), ...strings(d.family),
+      ...strings(d.story), ...strings(d.start), ...strings(d.faq),
+    ]);
+    for (const text of page) {
+      expect(text).not.toMatch(/\bVAT\b|\bAED\b|\bprice|\u0636\u0631\u064a\u0628\u0629/i);
     }
   });
 

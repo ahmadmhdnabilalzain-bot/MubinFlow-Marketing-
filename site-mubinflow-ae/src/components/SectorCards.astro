@@ -10,7 +10,7 @@ const live = SECTORS.filter((s) => s.status === "live");
 const soon = SECTORS.filter((s) => s.status === "soon");
 ---
 
-<div class="wrap family">
+<div class="wrap family" id={t.products.id}>
   <h2 class="family__title">{t.stack.live}</h2>
   <ul class="live">
     {

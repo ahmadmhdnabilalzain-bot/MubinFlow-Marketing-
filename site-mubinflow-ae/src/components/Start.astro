@@ -1,0 +1,24 @@
+---
+/** How to begin: one row per kind of click, said in plain words. */
+import type { Dict } from "../i18n";
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+
+<section class="begin wrap" id={t.start.id} aria-labelledby="start-title">
+  <h2 id="start-title">{t.start.title}</h2>
+  <ol class="begin__rows">
+    {
+      t.start.rows.map(([who, what], i) => (
+        <li>
+          <span class="begin__num" aria-hidden="true">{i + 1}</span>
+          <strong>{who}</strong>
+          <span>{what}</span>
+        </li>
+      ))
+    }
+  </ol>
+</section>
