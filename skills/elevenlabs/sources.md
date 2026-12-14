@@ -443,3 +443,12 @@ date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Studio project settings, quality presets, callbacks, regions
+
+## S14608
+- title: Create dialogue (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-dialogue/convert
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dialogue settings, effects, stitching, formats, retention
