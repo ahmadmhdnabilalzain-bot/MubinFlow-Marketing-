@@ -118,3 +118,41 @@ gets every field on every item. The structure is the fenced block.
 | `copywriter` | read Offer, Call to action, Ad languages | date |
 | `marketing-analyst` | build the Items under Tracking | date |
 ```
+
+## Traps
+
+- **A plan with no break-even.** Every target then rests on a platform
+  suggestion. The first block is filled before any platform is
+  chosen ([break-even](../frameworks/break-even.md)).
+- **Goal and budget disagree.** Results needed times target cost is
+  compared with the approved budget; if it is short, the Verdict says
+  short and the plan does not hide it in the forecast.
+- **Learning volume.** A campaign that cannot reach the conversions a
+  bid strategy needs each month should use a simpler strategy or fewer
+  campaigns; state the check against the [bidding
+  framework](../frameworks/bidding.md).
+- **Options rejected left empty.** Every option the brief or client
+  named is listed with a reverse-when, or the client asks again in
+  month three.
+- **One window for approval.** The client approval is dated after
+  the version it approves; an older approval does not cover v2.
+- **Seasonal shape ignored.** Ramadan, summer and the year-end weeks
+  change both cost and capacity; a flat monthly split is wrong for
+  most UAE sectors ([seasonal shape](../frameworks/seasonal-shape.md)).
+- **Consent for customer lists.** A list without a consent record is
+  not uploaded.
+
+## Choosing
+
+- **How many platforms.** Under about AED 5,000 a month: one platform
+  and one test at a time. Add a second only when the first meets its
+  learning volume [judgment].
+- **Search first or social first.** Search when people already ask
+  for the service; social when demand must be created. Say which in
+  the platform role line.
+- **Test reserve.** 10 to 15 percent for an account with a stable
+  baseline; none for an account still finding its first stable
+  result [judgment].
+- **Full forecast or range.** A new account gets a three-scenario
+  range with named assumptions; an account with 90 days of data can
+  forecast from its own rates.

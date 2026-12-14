@@ -43,3 +43,25 @@ four ad sets by treatment at AED 75 a day each.
 Cost to the client: a rejected or rewritten ad stops delivery; AED 300
 a day sits idle while approval is repeated, and a policy strike
 follows the account. The expert build is approved once and runs.
+
+## Traps in this case
+
+- **Four ad sets at AED 75.** About 13 chats a week each; none
+  reaches 50 results, so none exits learning.
+- **Enhancements on a regulated claim.** A rewrite can turn an approved
+  line into an outcome promise; every text and image edit is off.
+- **Approval assumed.** The clinic's advertising approval is asked for
+  at intake and its number recorded; no approval, no build.
+- **The agency answering chats.** Clinical questions belong to the
+  clinic's team; the agency never replies.
+- **After-hours chats.** Reception covers 08:00 to 20:00; a form takes
+  the rest, or the chat is closed.
+
+## Choosing
+
+- **Conversation or lead form.** Chat suits quick questions and
+  reception cover; a form suits after-hours collection.
+- **Arabic and English in one ad set or two.** One pool funded to 50
+  results beats two thin pools.
+- **Wide or narrow.** No clinical reason to narrow age or gender, so
+  Advantage+ with engagers as a hint.

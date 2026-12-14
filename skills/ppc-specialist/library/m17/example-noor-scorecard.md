@@ -25,3 +25,20 @@ AED 50,000 a month or channels reach three.
 
 Scorecard fitted: 90 days of data and a decision to make. An audit
 would have listed faults but not given the keep-or-change answer.
+
+## Traps in this case
+
+- **Scoring on a feeling.** Each line cites its evidence and a number;
+  a line with no evidence scores 0, not 2.
+- **Comparing a lead cost with a ceiling that was never set.** The
+  ceiling of AED 400 came from the client's economics, not from the
+  agency's report.
+- **A total that hides a fault.** 11 of 18 reads "keep", but waste and
+  tests score 1; the fix list names them with dates.
+- **Hiring on hours alone.** Six hours a week is a part-time seat; the
+  in-house case is also tested against cover, cost and skills.
+- **A scorecard from the agency's own report.** Tracking health is
+  checked against the CRM, not the dashboard the agency made.
+
+Sources: [agency scorecard](agency-scorecard.md) holds the scoring
+rules; the figures here are invented.

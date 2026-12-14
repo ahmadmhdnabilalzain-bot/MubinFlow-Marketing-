@@ -44,3 +44,24 @@ Variants (headline, crop) sit inside a concept and do not count.
 - Proof: run a 4-week geography holdout on the scaling decision before
   doubling the budget; delivered orders only, since 14% of cash-on-delivery
   orders are refused. Results: to measure in the first real job.
+
+## Traps in this case
+
+- **Two ad sets under 50 results a week.** At 44 expected, a split
+  spreads learning too thin; one ad set.
+- **Variants counted as concepts.** A new headline on the same idea is
+  not a new concept and tells the auction nothing new.
+- **Auto enhancements on Arabic type.** Text and background changes
+  can break approved Arabic copy; off where Arabic is on the pack.
+- **Retiring a concept in Ramadan on a dip.** Check timing first; the
+  dip may be the season, not fatigue.
+- **Reading orders placed, not delivered.** 14% of cash-on-delivery
+  orders are refused; judge on delivered orders.
+
+## Choosing
+
+- **Concepts to run.** Three to four at this budget; more starves each.
+- **Offer or no offer.** The roaster story runs with no offer to test
+  trust against price pull; the other three carry offers.
+- **Holdout before doubling.** Doubling needs a four-week geography
+  holdout, because platform return alone overstates what scale brings.

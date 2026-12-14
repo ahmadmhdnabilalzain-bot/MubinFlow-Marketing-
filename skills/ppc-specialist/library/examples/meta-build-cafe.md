@@ -47,3 +47,24 @@ Cost to the client: AED 3,000 buys clicks that Meta cannot tell from
 tourists passing the pin. In the expert build the same AED 3,000 aims
 at about 58 chats a week; the non-expert version aims at none and
 cannot report a chat.
+
+## Traps in this case
+
+- **Tourist reach read as demand.** A pin on the beach road counts
+  passers-by; bookings come from chats, so the goal is chats.
+- **Four concepts that are four recolours.** They share one idea and
+  teach the auction nothing; concepts must differ in idea or offer.
+- **Text rewrite on.** It changes brand voice in a bilingual ad; off.
+- **Editing in the first 72 hours.** Each edit restarts learning; read
+  approval, chat starts and spend pace only.
+- **Chats unanswered after 22:00.** The destination promised replies
+  to 22:00; ads running later pay for chats nobody answers.
+
+## Choosing
+
+- **One ad set or per audience.** At 58 results a week one ad set
+  clears 50; two split it below.
+- **Chat or booking page.** Chat when staff reply within minutes;
+  a booking page when no one can watch a phone.
+- **Not this build when** the cafe has no staff on the chat: use a
+  booking link and a different goal.

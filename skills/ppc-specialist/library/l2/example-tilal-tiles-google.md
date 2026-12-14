@@ -36,3 +36,19 @@ measurement, feed, targeting, then assets. Do not copy the findings; run
 the audit on the real account. Choosing note: this was a full audit
 because the account was inherited; a monthly review would have been
 the light audit.
+
+## Traps in this case
+
+- **Fixing assets first.** Sitelinks and RSAs look like progress, but a
+  wrong primary conversion trains every bid on page views; measurement
+  goes first.
+- **Changing everything in one day.** Several changes at once make
+  any change in results unreadable; one a week.
+- **Feed fixed in the wrong place.** Two primary sources fight; keep
+  one, then read diagnostics for three days.
+- **A promotion with no end date.** The Ramadan sale asset carries
+  start and end dates or it runs on.
+- **Net-of-VAT prices.** A price mismatch with the page gets products
+  disapproved in the UAE.
+- **Re-running the same findings.** The table is an example; the real
+  account is audited fresh.

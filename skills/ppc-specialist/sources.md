@@ -3242,3 +3242,13 @@
 - tier: P
 - supports: Creative limited and Creative fatigue statuses; recommended
   fixes; not available for sales objective before the ad set is active
+
+## S15900
+- title: About average daily budgets
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6385083?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily spend limit is two times the average daily budget for
+  most campaigns; monthly limit 30.4 times; monthly to daily by 30.4

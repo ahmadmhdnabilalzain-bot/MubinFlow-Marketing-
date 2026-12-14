@@ -53,3 +53,25 @@ Target ROAS with no values.
 - Target ROAS without trusted values is an error [S4256].
 
 Cost to the client: AED 6,000 buys missed calls.
+
+## Traps in this case
+
+- **Ads running when nobody answers.** The schedule is 07:00 to 22:00
+  because calls obey it; a night click is a lost job.
+- **Counting every call.** One-second calls include wrong numbers;
+  over 60 seconds is the primary action.
+- **Target ROAS with no values.** A call has no trusted value until
+  booked jobs are imported.
+- **Presence or interest in the location.** Presence only, so a
+  searcher in another emirate is not charged.
+- **Mixed languages in one ad group.** Arabic and English go in
+  separate ad groups.
+
+## Choosing
+
+- **Calls or a form.** Calls for an urgent repair; a form for
+  planned servicing when staff cannot answer.
+- **Exact or phrase.** Exact for the core terms, phrase to find
+  neighbours; both with the negative list.
+- **When to set a target.** At 30 conversions in 30 days, at the
+  observed cost, not below.
