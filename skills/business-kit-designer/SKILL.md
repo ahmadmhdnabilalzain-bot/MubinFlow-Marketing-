@@ -163,7 +163,8 @@ Playbooks, by job:
   first", "what do they see first", "test the card" (blind panel).
 - [vCard and QR](playbooks/make-the-vcard-and-qr.md): read for either;
   "contacts sort wrongly", "alphabetical order", "Al before the name",
-  "passport spelling", "three spellings" (sorting section, `SORT-AS`).
+  "passport spelling", "three spellings" (`SORT-AS`); "Arabic and
+  English name", "ALTID", "LANGUAGE".
 - [vCard registry](library/m7/vcard-property-registry.md): which property
   or parameter; Arabic name, second language, building address.
 - [Stationery](playbooks/make-the-stationery.md): letterhead, envelope,
@@ -197,17 +198,16 @@ Frameworks:
 - [Hospitality](frameworks/sector-hospitality.md): read for hotels,
   restaurants, venues and events.
 - [Health](frameworks/sector-health.md): read for clinics, labs, wellness.
-- [Card production notes](frameworks/card-library.md): read after the
-  direction is chosen, for stock, finish and print lines by category.
-- Card notes by category: [UAE sectors](frameworks/card-library-uae-sectors.md),
+- [Card production notes](frameworks/card-library.md): stock, finish,
+  print lines after the direction; by category:
+  [UAE sectors](frameworks/card-library-uae-sectors.md),
   [commerce](frameworks/card-library-commerce.md),
   [studios](frameworks/card-library-studios-and-services.md).
-- [Brochure production notes](frameworks/brochure-library.md): read
-  after the direction is chosen, for folds, binding and print classes;
-  it routes to four files by category group:
+- [Brochure production notes](frameworks/brochure-library.md): folds,
+  binding, print classes, after the direction; four files by category:
   [built environment](frameworks/brochure-library-built-environment.md),
-  [services and technology](frameworks/brochure-library-services.md),
-  [people and place](frameworks/brochure-library-people.md) and
+  [services](frameworks/brochure-library-services.md),
+  [people and place](frameworks/brochure-library-people.md),
   [commerce](frameworks/brochure-library-commerce.md).
 - [Bilingual options](frameworks/bilingual-options.md): pick the edition type.
 - [Printed Arabic bars](frameworks/printed-arabic-bars-check.md): kashida;
@@ -222,29 +222,29 @@ Frameworks:
 - [What we never state](frameworks/what-we-never-state.md): wording about
   licences, certificates and the client's duties.
 Templates, checklists, examples:
-- [Data sheet review](templates/review-client-data-sheet.md): record statuses.
-- [Item proof review](templates/review-kit-item-proof.md): proof one item.
-- [Business kit](templates/business-kit.md): write the kit.
-- [Pre-hand-off](checklists/pre-handoff.md): before every submission;
-  [review check](checklists/review-check.md): when checking a kit.
-- Examples: [clinic profile](examples/sahaab-profile-and-sheet.md),
+- Templates: [data sheet](templates/review-client-data-sheet.md),
+  [item proof](templates/review-kit-item-proof.md),
+  [business kit](templates/business-kit.md); checklists:
+  [pre-hand-off](checklists/pre-handoff.md),
+  [review](checklists/review-check.md). Examples:
+  [clinic](examples/sahaab-profile-and-sheet.md),
   [stationery](examples/tharwa-card-and-letterhead.md),
   [signed kit](examples/tharwa-business-kit.md).
 Role files: [UAE angle](uae.md), [Tools](tools.md), [Sources](sources.md).
-Shared: [uae-market](../uae-market/SKILL.md) (business landscape,
-culture), [compliance](../compliance/SKILL.md) (claims, likeness,
-sector rules), [platform-specs](../platform-specs/SKILL.md) (social
-sizes), [media-generation](../media-generation/SKILL.md) (generated
-pictures, only where the client has none),
-[design-foundations](../design-foundations/SKILL.md) (type, fonts, space).
+Shared: [uae-market](../uae-market/SKILL.md) (landscape, culture),
+[compliance](../compliance/SKILL.md) (claims, likeness, sector rules),
+[platform-specs](../platform-specs/SKILL.md) (social sizes),
+[media-generation](../media-generation/SKILL.md) (pictures, only where
+the client has none), [design-foundations](../design-foundations/SKILL.md).
 - [Documents and sectors](library/j3/index.md): report, tender, menu.
 - [M7](library/m7/index.md): kit mapping, invoice, preflight, tools.
-- [Email clients](library/m7/email-client-support-tables.md): Gmail,
-  Outlook, Apple Mail support; dark mode; right-to-left signature.
+- [Email clients](library/m7/email-client-support-tables.md): dark mode,
+  right-to-left. [All clients](library/m7/email-client-feature-data.md).
+- [Office templates](library/j3/office-templates.md): ".dotm",
+  "macro-enabled template", "content type".
 - [Office fonts](library/m7/office-cloud-fonts.md): brand font missing;
   [Word direction](library/m7/word-direction-elements.md): bidi, rtl.
-- [PDF/X](library/m7/ghostscript-pdfx-switches.md): Ghostscript, CMYK,
-  transparency, TrimBox, BleedBox.
-- [Data sets](library/f2/print-condition-data-sets.md): FOGRA set for
-  coated, uncoated, laminated or unknown stock; "which profile".
+- [PDF/X](library/m7/ghostscript-pdfx-switches.md): Ghostscript, CMYK, TrimBox.
+- [Data sets](library/f2/print-condition-data-sets.md): FOGRA set;
+  laminated has its own (FOGRA49, 50); "which profile".
 - [Print](library/f2/index.md): paper, colour, proofs, finishes.
