@@ -1,12 +1,13 @@
+import { SECTOR_COPY } from "../data/sector-copy";
 export const en = {
   lang: "en",
   dir: "ltr",
   home: "/",
   meta: {
-    title: "MubinFlow: one system for your company, built your way",
+    title: "MubinFlow: a system for each UAE sector",
     description:
-      "HR, payroll, finance, sales and supply in one system, fitted to " +
-      "your company and to UAE rules. WPS salary file, Arabic and English.",
+      "MubinFlow builds a dedicated system for one UAE sector at a " +
+      "time, on one platform: insurance brokers and marketing are live.",
   },
   skip: "Skip to content",
   nav: {
@@ -22,15 +23,26 @@ export const en = {
     otherLang: "ar",
   },
   hero: {
-    title:
-      "One system for your whole company, built around how you work",
+    title: "One brand. A system for each UAE sector.",
+    mark: "each UAE sector",
     lede:
-      "HR, payroll, finance, sales and supply, fitted to your company and " +
-      "to UAE rules.",
+      "All-in-one systems for UAE business, one for every sector. Here " +
+      "is what is live and what is coming.",
     cta:
       "Book a demo",
     peek: "See every line worked out",
   },
+  stack: {
+    label: "The MubinFlow products, standing on one shared base",
+    brand: "MubinFlow",
+    foundation: "One platform",
+    foundationLine: "Every MubinFlow product is built on the same platform.",
+    status: {
+      live: "Live",
+      soon: "Coming soon",
+    },
+  },
+  sectors: SECTOR_COPY.en,
   modules: {
     title:
       "Choose a module",

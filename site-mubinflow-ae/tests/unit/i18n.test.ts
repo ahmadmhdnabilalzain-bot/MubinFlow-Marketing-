@@ -64,8 +64,16 @@ describe("dictionaries", () => {
     for (const text of phone) {
       expect(text).toMatch(/^(The phone app is under development and coming soon\.|تطبيق الهاتف قيد التطوير)/);
     }
+    // The sector status words (Built, Launching, Planned, Later) are the
+    // second allowed statement, by the owner's decision of 14 December
+    // (LEDGER 4ie): sectors are shown as built, launching or coming. They
+    // live only in `stack` and `sectors`, and promise no feature or date.
+    const sectorStatus = [en, ar].flatMap((d) => [
+      ...strings(d.stack),
+      ...strings(d.sectors),
+    ]);
     for (const text of [...strings(en), ...strings(ar)]) {
-      if (phone.includes(text)) continue;
+      if (phone.includes(text) || sectorStatus.includes(text)) continue;
       expect(text).not.toMatch(/under development|in development|launch|coming soon|early access|beta|now live|unlimited|no limits/i);
       expect(text).not.toMatch(/قيد التطوير|الإطلاق|تجريبي[ةه]? قريب/);
     }

@@ -1,0 +1,102 @@
+/**
+ * The words for each sector product, in one place, so the final copy
+ * can be swapped here and nowhere else. PLACEHOLDER: written by the web
+ * developer from the owner's rulings (LEDGER 4ih, 4ij); a copywriter's
+ * final options replace the `line` of each. Rules: one sentence each; a
+ * coming-soon product states its scope and nothing else (no date, no
+ * price, no feature list). Arabic needs the Arabic editor.
+ *
+ * name   the sector, shown after "MubinFlow"
+ * line   one sentence on what the product is
+ * action the live card's link text ("" when the card has no link)
+ */
+export interface SectorCopy {
+  name: string;
+  line: string;
+  action: string;
+}
+
+type Ids = "insurance" | "marketing" | "projects" | "legal" | "events" | "fnb";
+
+export const SECTOR_COPY: Record<"en" | "ar", Record<Ids, SectorCopy>> = {
+  en: {
+    insurance: {
+      name: "Insurance Broker",
+      line:
+        "The all-in-one system for UAE insurance brokers.",
+      action: "Book a demo",
+    },
+    marketing: {
+      name: "Marketing",
+      line:
+        "Social, search, ads, logos and websites, made by AI agents and " +
+        "approved by you.",
+      action: "Visit the marketing site",
+    },
+    projects: {
+      name: "Projects",
+      line:
+        "The all-in-one system for construction projects, from tender to " +
+        "the end of the defects liability period.",
+      action: "",
+    },
+    legal: {
+      name: "Legal",
+      line:
+        "The all-in-one system for law offices: cases, court follow-up and CRM.",
+      action: "",
+    },
+    events: {
+      name: "Event Management",
+      line: "Everything an events business needs, in one system.",
+      action: "",
+    },
+    fnb: {
+      name: "F&B",
+      line:
+        "Everything a venue needs: ERP, CRM, table bookings, customer " +
+        "service and purchasing.",
+      action: "",
+    },
+  },
+  ar: {
+    insurance: {
+      name: "وسطاء التأمين",
+      line:
+        "النظام المتكامل لوسطاء التأمين في الإمارات",
+      action: "طلب عرض توضيحي",
+    },
+    marketing: {
+      name: "التسويق",
+      line:
+        "منصات التواصل والبحث والإعلانات والشعارات والمواقع، ينفذها " +
+        "وكلاء الذكاء الاصطناعي وتعتمدها أنت",
+      action: "زيارة موقع التسويق",
+    },
+    projects: {
+      name: "المشاريع",
+      line:
+        "النظام المتكامل لمشاريع البناء، من المناقصة حتى نهاية فترة " +
+        "مسؤولية العيوب.",
+      action: "",
+    },
+    legal: {
+      name: "القانون",
+      line:
+        "النظام المتكامل للمكاتب القانونية: القضايا، ومتابعة المحاكم، وإدارة العملاء",
+      action: "",
+    },
+    events: {
+      name: "إدارة الفعاليات",
+      line: "كل ما تحتاجه شركة الفعاليات، في نظام واحد",
+      action: "",
+    },
+    fnb: {
+      name: "الأغذية والمشروبات",
+      line:
+        "كل ما تحتاجه المنشأة: تخطيط الموارد، وإدارة العملاء، وحجز " +
+        "الطاولات، وخدمة العملاء، والمشتريات",
+      action: "",
+    },
+  },
+};

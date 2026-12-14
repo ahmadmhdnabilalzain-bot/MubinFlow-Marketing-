@@ -1,22 +1,27 @@
 ---
 import type { Dict } from "../i18n";
-import Screen from "./Screen.astro";
+import SectorStack from "./SectorStack.astro";
 
 interface Props {
   t: Dict;
 }
 const { t } = Astro.props;
+// The highlighted phrase is part of the title text, so the heading reads
+// as one sentence to a screen reader and the dictionary holds one string.
+const at = t.hero.title.indexOf(t.hero.mark);
+const before = at < 0 ? t.hero.title : t.hero.title.slice(0, at);
+const after = at < 0 ? "" : t.hero.title.slice(at + t.hero.mark.length);
 ---
 
 <section class="hero wrap">
   <div class="hero__text">
-    <h1>{t.hero.title}</h1>
+    <h1>
+      {before}{at >= 0 && <span class="hl">{t.hero.mark}</span>}{after}
+    </h1>
     <p class="lede">{t.hero.lede}</p>
     <div class="actions">
       <a class="btn btn--solid" href="#contact">{t.hero.cta}</a>
     </div>
   </div>
-  {/* Wide screens only: on a phone the screen would be unreadable and
-      would push the modules down; the module panels carry the screens. */}
-  <Screen t={t} id="home" lead sizes="(min-width: 1240px) 660px, 55vw" />
+  <SectorStack t={t} />
 </section>

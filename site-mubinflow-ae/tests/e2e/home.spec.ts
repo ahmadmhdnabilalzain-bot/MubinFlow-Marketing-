@@ -471,15 +471,20 @@ test("a module link opens that module, and a group chip filters the grid", async
   await expect(shown).toHaveAttribute("id", "module-leave");
 });
 
-test("the module grid starts inside the first screen", async ({ page }) => {
+test("the six sector blocks sit inside the first screen", async ({
+  page,
+}) => {
   for (const [width, height] of [
     [1440, 900],
     [375, 812],
   ] as const) {
     await page.setViewportSize({ width, height });
     await open(page, "/");
-    const box = await page.locator(".tiles .tile").first().boundingBox();
-    expect(box?.y ?? Infinity).toBeLessThan(height - 60);
+    await expect(page.locator(".sector")).toHaveCount(6);
+    for (const box of await page.locator(".sector").all()) {
+      const b = await box.boundingBox();
+      expect((b?.y ?? Infinity) + (b?.height ?? 0), `${width}`).toBeLessThanOrEqual(height);
+    }
   }
 });
 
@@ -491,16 +496,12 @@ test("the language link switches between the two pages", async ({ page }) => {
   await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
 });
 
-test("real screens: the first one loads on a laptop, none on a phone's first view, each has text", async ({
+test("real screens: each has text, and the hero carries no screen of its own", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await open(page, "/");
-  const lead = page.locator(".hero .shot img");
-  await expect(lead).toBeVisible();
-  await expect
-    .poll(() => lead.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0))
-    .toBe(true);
+  await expect(page.locator(".hero .shot")).toHaveCount(0);
   for (const img of await page.locator(".shot img").all()) {
     expect(await img.getAttribute("alt")).toMatch(/fictional demo data/);
     expect(await img.getAttribute("width")).toBe("1280");
@@ -515,13 +516,6 @@ test("real screens: the first one loads on a laptop, none on a phone's first vie
     .toBe(true);
   // A module that is not built throughout shows no screen.
   await expect(page.locator("#module-inventory .shot")).toHaveCount(0);
-
-  // The first screen's image is in view on a laptop: fetched at once.
-  await expect(lead).toHaveAttribute("loading", "eager");
-  await expect(lead).toHaveAttribute("fetchpriority", "high");
-  await page.setViewportSize({ width: 375, height: 812 });
-  await open(page, "/");
-  await expect(page.locator(".hero .shot")).toBeHidden();
 });
 
 test("unknown addresses get the not-found page with HTTP 404, in the right language", async ({

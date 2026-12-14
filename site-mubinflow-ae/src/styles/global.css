@@ -19,6 +19,7 @@
   --on-ink: #f4f6f8;
   --on-ink-2: #aeb7c4;
   --rule-ink: rgb(244 246 248 / 0.16);
+  --dash: rgb(16 21 28 / 0.4);
 
   --font: "Montserrat Variable", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
@@ -410,20 +411,7 @@ bdi,
   }
 }
 
-/* ---------- Hero: a statement and one action ---------- */
-.hero {
-  padding-block: clamp(32px, 5vw, 72px) clamp(28px, 3vw, 40px);
-  text-align: center;
-}
-
-.hero h1 {
-  font-size: var(--fs-display);
-  line-height: var(--lh-tight);
-  letter-spacing: var(--track-display);
-  max-inline-size: 24ch;
-  margin-inline: auto;
-}
-
+/* The hero itself lives in hero.css. */
 .lede {
   margin-block-start: 20px;
   margin-inline: auto;
@@ -819,38 +807,6 @@ html[lang="ar"] .lede {
   margin-block-start: 10px;
   font-size: var(--fs-13);
   color: var(--text-3);
-}
-
-.hero .shot {
-  display: none;
-}
-
-@media (min-width: 1000px) {
-  .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    gap: 48px;
-    align-items: center;
-    text-align: start;
-  }
-
-  .hero h1 {
-    font-size: clamp(2.25rem, 0.6rem + 2.9vw, 3.125rem);
-    margin-inline: 0;
-  }
-
-  .hero .lede {
-    margin-inline: 0;
-  }
-
-  .hero .actions {
-    justify-content: flex-start;
-  }
-
-  .hero .shot {
-    display: block;
-    grid-column: auto;
-  }
 }
 
 @media (min-width: 900px) {
