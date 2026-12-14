@@ -25,7 +25,7 @@ agency in the UAE before anything else is built. The owner's order:
 |---|---|---|
 | 0 | Pack unit for 4fy and 4fz | done, merged |
 | 1 | Exam 1 re-sit and fixes | done (13 Dec); no more sittings (4gp) |
-| 2 | Exam 2 (technical): sit, mark, fix | re-sit e2-r5 (see 3) |
+| 2 | Exam 2 (technical): sit, mark, fix | done: 31 of 31 pass |
 | 3 | Exam 3 (organisation): sit, mark, fix | next, on the new account (4ha) |
 | 4 | The gate: all exams pass, gaps closed, owner confirms | after step 3 |
 | 5 | App features (4fs, 4ft, 4fu) and visuals | only after the gate |
@@ -66,19 +66,15 @@ starts only when the one before is fixed and merged (4fp). Under
 | e2-r2 | 25 | 8 | `u-fix-e2r2.md`, `u-fix-e2r2-agents.md` |
 | e2-r3 | 17 | 10 | `u-fix-e2r3.md`, `u-fix-e2r3-agents.md` |
 | e2-r4 | 7 | 5 | `u-fix-e2r4.md` (W1 to W5, follow-up F1 and F2) |
-| e2-r5 | 2 | see below | |
+| e2-r5 | 2 | 2 | none needed |
 
-- After e2-r4, 29 of 31 pass exam 2. The last 2 re-sat the
-  practical round only (their written rounds passed in e2-r4 and
-  carry over), on public main `44ad02d3`.
-- e2-r5 so far: 1 of 2 marked, and it passes (with a lead ruling,
-  recorded in its `marks.md`). The other is in the hands of its
-  sitter or marker; see the progress entry below for the latest.
-- When both pass, **exam 2 is complete**: report it to the owner and
-  start exam 3 (step 3) without waiting; 4ha is the owner's go.
-  If one fails: a fifth
-  fix wave on its causes (one unit, brief from `u-fix-e2r4.md`),
-  pull request to main, then re-sit e2-r6, practical only.
+- **Exam 2 is complete: 31 of 31 agents pass** (results and the
+  lead's rulings in the private repo, `results-e2r5/INDEX.md`). The
+  last 2 re-sat the practical round only on public main `44ad02d3`;
+  their written rounds passed in e2-r4 and carry over.
+- Next is exam 3 (step 3), on the new account, without further
+  notice to the owner (4ha). Start with its preparation (6, last
+  bullet).
 
 ### 4. How a sitting, a marking and a fix wave run
 
@@ -176,6 +172,9 @@ the "quick" check passes (about 11 minutes).
   249 when next touched.
 - One print-standard claim (latest version of a media wedge) is
   marked unverified; confirm it at the issuer.
+- The business-kit designer's pack lacks five email-client feature
+  rows and the Gmail send-as API names: add them from the source
+  data (one small unit).
 - Two dates and one governance rule in the operations packs need a
   primary-source re-read; the next unit touching them carries it.
 - Before exam 3 sits: re-check every exam 3 key and its validator
@@ -187,22 +186,28 @@ the "quick" check passes (about 11 minutes).
 
 ### 7. Next steps, in order
 
-1. Finish e2-r5: verify the last marker, rule, merge, `INDEX.md`,
-   checks, push (private repo).
-2. If both pass: exam 2 is complete. Report it to the owner and
-   start exam 3 (4ha: no further notice needed). If not: fix
-   wave 5, PR, re-sit e2-r6, then exam 3.
-3. Exam 3: prepare as in 6, sit all 31 (sitters as above, branch
-   `sit/e3`), mark, fix, re-sit until all pass.
-4. The gate: report to the owner for confirmation (4fj).
+1. Exam 3 preparation (6, last bullet): a worker unit in the private
+   repo re-checks keys and the validator against `main`, and adds
+   items where 4fy, 4fz or 4gg to 4gy are not tested. Fold the small
+   follow-ups in 6 into a public fix unit at the same time.
+2. Sit exam 3 for all 31 (branch `sit/e3`, sitters as in 4, with
+   `exam3/` papers and its own sitting and marking briefs), mark,
+   fix every cause, re-sit until all pass. Report to the owner when
+   exam 3 is done.
+3. The gate: report to the owner for confirmation (4fj).
 
 ### Progress since hand-over (newest first)
+
+- **14 December, 06:45 UTC (hand-over, 4gz, 4ha).** Exam 2
+  complete: the last 2 agents passed re-sit e2-r5 (practical only;
+  one with a lead ruling recorded in the private repo). 31 of 31
+  agents now pass exam 2. Exam 3 starts on the new account (4ha).
 
 - **14 December, 06:30 UTC (hand-over, 4gz).** Fourth fix wave
   (W1 to W5) merged to main by PR #22 (44ad02d3); its follow-up (F1,
   F2) merged on the integration branch. Exam 2 re-sit e2-r5 of the
   last 2 agents, practical only, on 44ad02d3: one marked, pass after
-  a lead ruling; the other sitting. "START HERE" rewritten in full
+  a lead ruling; the other then sitting. "START HERE" rewritten in full
   for the next lead on another account; the lead's check script is
   now in the repo (`tools/lead-checks.sh`, `tools/check-sources.py`).
 
