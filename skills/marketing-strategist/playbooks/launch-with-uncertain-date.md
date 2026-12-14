@@ -1,7 +1,9 @@
 # Playbook: a launch whose date is not in the client's control
 
-Verified: 2026-12-11. Produces a launch plan with gates inside the
-`marketing-strategy` and the `roadmap-90d`. Worked example:
+Verified: 2026-12-14 (Flyvbjerg's reference class forecasting paper and
+the forecasting textbook's judgmental chapter read that day
+[S19607][S19606]; the rest was checked 2026-12-11). Produces a launch
+plan with gates inside the `marketing-strategy` and the `roadmap-90d`. Worked example:
 [Sidra Padel Club](../examples/launch-uncertain-date-marjan-dunes.md).
 
 ## Trigger
@@ -47,6 +49,18 @@ the owner's, the operator's and the manager's asks.
    working day after the Eid break. Worked: three completion dates
    inside Ramadan give licence dates 19 February, 5 March and 25
    March; conversion starts 15 March at the earliest.
+   Method for the range (read 2026-12-14): do not rely on the builder's
+   own view alone. Flyvbjerg calls that the inside view, prone to
+   optimism bias and, where money is at stake, to strategic
+   misrepresentation; the outside view takes the record of comparable
+   projects [S19607]. Three steps: choose a reference class of similar
+   past projects, broad enough to count and narrow enough to compare;
+   get the spread of outcomes for it; place this project in that spread
+   [S19607]. For a small client the class is the builder's and the
+   authority's last five handovers, taken from the client's own files;
+   with fewer than five say so, and widen the range [judgment]. Ask
+   two people who do not gain from the date to write their dates before
+   they see the builder's [S19606].
 4. **Write the fallback ladder.** A table of slip size against action:
    what moves (event, first-sale date, offers), what is held, what is
    cancelled and at what cost. Always: no sale of stays or orders
@@ -107,6 +121,11 @@ the owner's, the operator's and the manager's asks.
   launch.
 
 ## More traps
+
+- Using the builder's date as the plan date; his record is the plan.
+- A range built from one past project (a single analogy misleads)
+  [S19606].
+- A date forecast set by the person whose bonus depends on it.
 
 - Paid media running before the place can serve.
 - Announcing a date that then moves.

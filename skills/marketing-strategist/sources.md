@@ -1342,3 +1342,27 @@
   forecasters from users); Delphi (5 to 20 experts, anonymous, two or
   three rounds, equal weights); forecasting by analogy; structured
   analogy
+
+## S19607
+- title: From Nobel Prize to Project Management: Getting Risks Right
+- publisher: Bent Flyvbjerg, Project Management Journal 37(3), 2006
+  (author's copy, arXiv 1302.3642)
+- url: https://arxiv.org/abs/1302.3642
+- published: 2006-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: inside and outside view; optimism bias and strategic
+  misrepresentation; reference class forecasting in three steps
+
+## S19608
+- title: Forecasting: Principles and Practice (3rd ed.), time series
+  patterns (chapter 2) and simple forecasting methods (chapter 5)
+- publisher: Hyndman and Athanasopoulos, OTexts (open textbook)
+- url: https://otexts.com/fpp3/simple-methods.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: seasonal naive method (forecast equals the same period last
+  year); simple methods as benchmarks; seasonal pattern has a fixed and
+  known period while a cycle does not (chapter 2 text read at
+  https://otexts.com/fpp3/seasonal-plots.html)
