@@ -54,21 +54,35 @@
 .dense .art.m-arch, .dense .art.m-bite { border-radius: 0; }
 .dense .tall { font: 600 clamp(2rem, 1.4rem + 2vw, 3rem)/.95 var(--f-display); }
 
-/* C: subgrid. Four shared rows: figure, title, copy, action. */
+/* C: subgrid in a rhythm: three widths, three treatments, shared rows. */
 .sec-c { background: var(--sand); }
 .rows {
   display: grid; gap: 0 var(--gap); row-gap: .7rem;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(12, 1fr);
 }
 .sg {
   display: grid; grid-row: span 4; grid-template-rows: subgrid;
-  background: var(--paper); border-radius: var(--r-card);
-  padding: var(--pad); row-gap: .7rem;
+  border-radius: var(--r-card); padding: var(--pad); row-gap: .7rem;
+  position: relative; isolation: isolate; overflow: hidden;
 }
-.sg .fig { aspect-ratio: 16/10; overflow: hidden; border-radius: .7rem; }
-.sg .fig img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.r1 { grid-column: span 3; background: var(--paper); }
+.r2 { grid-column: span 5; background: var(--clay); color: #fff7ee; }
+.r3 { grid-column: span 4; background: var(--ink); color: var(--paper);
+  border-radius: var(--r-tab); }
+.sg .fig { overflow: hidden; border-radius: .7rem; min-block-size: 13rem;
+  position: relative; }
+.sg .fig.arch { clip-path: var(--clip-arch); border-radius: 0; }
+.sg .fig.sun { clip-path: var(--clip-sun); justify-self: start;
+  aspect-ratio: 1; min-block-size: 0; inline-size: 13rem; }
+.sg .fig img { position: absolute; inset: 0; inline-size: 100%;
+  block-size: 100%; object-fit: cover; }
 .sg h3 { font-size: 1.5rem; align-self: end; }
+.r2 h3 { font-size: clamp(1.7rem, 1.2rem + 1.4vw, 2.4rem); }
 .sg .btn { align-self: end; justify-self: start; }
+.r2 .btn { background: var(--ink); }
+.r3 .btn { background: var(--gold); color: var(--ink); }
+.wrap.bleed { max-inline-size: none; padding-inline: calc(var(--gutter) / 3); }
+.wrap.off { padding-inline-start: clamp(1rem, 12vw, 11rem); }
 
 /* D: container queries. The module answers to its slot, not the page. */
 .sec-d { background: var(--sea); color: var(--paper); }
@@ -116,6 +130,8 @@
   .dense { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 7rem; }
   .dense .w3 { grid-column: span 2; }
   .rows { grid-template-columns: 1fr; }
+  .r1, .r2, .r3 { grid-column: 1; }
+  .wrap.off { padding-inline-start: var(--gutter); }
   .s-mid, .s-small { grid-column: span 12; }
   .s-small { inline-size: 60%; }
 }

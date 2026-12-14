@@ -84,6 +84,13 @@ Never-a-template rules used: change the ground colour per section;
 mix flat colour, art and type-only tiles; one shaped tile (arch or
 bite) per grid; no two grids share a column count and gap pattern.
 
+Subgrid is not three equal cards. The lab runs it on 12 columns with
+spans 3, 5 and 4, three grounds (paper, clay, ink), three figure
+shapes (arch, rectangle, sun) and one tab-radius card. The shared rows
+still align the buttons. Give the figure row a fixed minimum height
+(`min-block-size: 13rem`) and position the image absolutely, or the
+tallest image sets every row.
+
 ## 2. Visual rhyming from the mark
 
 Draw the mark once (`src/mark.js`: an arch with a sun). Name its
@@ -138,6 +145,37 @@ against the dotted column edge and keep a short table per face
 (Fraunces: T about -.045em; others near 0). Hang only a mark that
 opens the block, never one inside a line.
 
+## Never-list rules for this capability (LEDGER 4ix)
+
+Every demo page, chrome included, meets the owner's never list.
+
+- Grounds: grain and tonal light on every section and card. One tiny
+  `noise.svg` (feTurbulence) as a `::after` at 7 to 14 percent, plus a
+  corner radial highlight in `::before`. Use `multiply` on light
+  grounds and `screen` on dark ones. Flat colour only as a deliberate
+  contrast beat.
+- First paint: `.enter` rises 1.4rem and fades, staggered by `--i`
+  (90 ms steps). Transform and opacity only.
+- Scroll: `animation-timeline: view()` with `animation-range: entry 0%
+  entry 55%` runs a `reveal` keyframe on tiles: translate, scale .97,
+  opacity, and a `clip-path: inset(14% 6% 0 6% round var(--r-card))`
+  that opens. Tiles that already carry a clip-path (arch, bite) use the
+  lite keyframe without clip-path, or the two clip-paths fight.
+- Gate it twice: `@media (prefers-reduced-motion: no-preference)` and
+  `@supports (animation-timeline: view())`. Outside both, the page is
+  the finished composition (checked: reduce gives opacity 1, no
+  transform, no animation on a below-the-fold tile).
+- `html.still` (from `?still=1`) cancels every animation so full-page
+  stills show the end state; the shoot script also takes a four-frame
+  filmstrip with motion on (`FILM=1`).
+- Comparisons are not boxed: a heading column, a hairline above each
+  row and one vertical rule between before and after. No card, no
+  shadow, no repeated rounded wrapper.
+- Frame variety: one section full-bleed, one offset by a wide start
+  gutter, the rest normal; never every section in one centred wrapper.
+- Never animate width, height, top, left, margin or padding. Hover is
+  a transform lift; nothing here fades colour or opacity alone.
+
 ## Arabic and 375
 
 - `?lang=ar` sets `dir="rtl"`; every rule above uses logical
@@ -156,11 +194,12 @@ opens the block, never one inside a line.
 
 ## Reduced motion and low tier
 
-These demos are static. The only motion is a 350 ms lift on buttons
-and cards, wrapped in `prefers-reduced-motion: no-preference` and
-cancelled in the reduce query. Nothing depends on JS except strings,
-the mark insert and the debug badge: with scripts off the page keeps
-its grid and shapes (SVG art is plain `img`).
+Motion is the entrance, the scroll reveal and a 350 ms hover lift, all
+inside `prefers-reduced-motion: no-preference`. Reduced motion, or a
+browser without scroll timelines, shows the finished, grained page.
+JS only sets strings, inserts the mark, tags grounds and the debug
+badge: with scripts off the grid and shapes remain, only the grain and
+entrance tagging are lost.
 
 ## Pitfalls hit
 

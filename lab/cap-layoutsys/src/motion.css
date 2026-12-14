@@ -1,0 +1,61 @@
+/* Depth, grain and choreography. Only transform, opacity, clip-path. */
+@import './tokens.css';
+
+/* Grounds: tonal light from one corner plus film grain. */
+.tex, .card { position: relative; isolation: isolate; }
+.tex::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(90% 70% at 12% 0%,
+    rgb(255 255 255 / .16), transparent 62%),
+    radial-gradient(80% 60% at 100% 100%, rgb(0 0 0 / .10), transparent 60%);
+}
+.tex::after, .card::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: url(/noise.svg); opacity: .14; mix-blend-mode: multiply;
+}
+.c-ink.card::after, .sec-a.tex::after, .sec-d.tex::after,
+.c-sea.card::after { mix-blend-mode: screen; opacity: .07; }
+.top.tex::after { opacity: .08; }
+
+/* First paint: staged entrance, transform and opacity only. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(1.4rem); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes unveil {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+/* Scroll-linked reveal: tile rises and its mask opens as it enters. */
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(2.2rem) scale(.97);
+    clip-path: inset(14% 6% 0 6% round var(--r-card)); }
+  to { opacity: 1; transform: none;
+    clip-path: inset(0 0 0 0 round var(--r-card)); }
+}
+@keyframes reveal-lite {
+  from { opacity: 0; transform: translateY(2.2rem) scale(.97); }
+  to { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: rise .9s cubic-bezier(.2, .7, .2, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  .enter-wipe {
+    animation: unveil 1s cubic-bezier(.7, 0, .2, 1) both;
+    animation-delay: calc(var(--i, 0) * 90ms + 200ms);
+  }
+  @supports (animation-timeline: view()) {
+    .reveal, .reveal-lite {
+      animation: reveal linear both; animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .reveal-lite { animation-name: reveal-lite; }
+  }
+}
+/* Stills and reduced motion show the finished composition. */
+html.still *, html.still *::before, html.still *::after {
+  animation: none !important;
+}

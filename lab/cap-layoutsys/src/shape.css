@@ -26,7 +26,7 @@
 /* Section divider: a row of arches, repeated by mask. */
 .divider {
   block-size: 1.4rem; background: var(--div, var(--clay));
-  --arches: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 22'%3E%3Cpath d='M0 22V12a10 10 0 0 1 20 0v10zM20 22V12a10 10 0 0 1 20 0v10z'/%3E%3C/svg%3E");
+  --arches: url(/arches.svg);
   -webkit-mask: var(--arches) 0 100% / 2.2rem 100% repeat-x;
   mask: var(--arches) 0 100% / 2.2rem 100% repeat-x;
 }
