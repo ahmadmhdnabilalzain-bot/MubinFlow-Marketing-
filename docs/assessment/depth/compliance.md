@@ -153,3 +153,18 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
   alcohol, tobacco, health re-read; alcohol list, vapes, adult unread
 - 2>2 advertiser-and-creator-permits.md - NMA permit page re-read;
   Cabinet 41/42 annex tables unreadable (403), kept [unverified]
+
+## D80 (2026-12-14): settings read from vendor and regulator pages
+
+- 2>3 content-types-and-disclosure.md - TikTok, YouTube, Instagram help
+  read; LinkedIn, Snap, X toggles still unread
+- 2>3 ai-generated-content.md - TikTok toggle and Meta feature limits
+  read; Spark Ads rule from TikTok page
+- 3>3 cookies-and-tracking.md - Meta and TikTok pixel consent commands
+  read; Meta page is 2023 and EU-written
+- 2>2 restricted-categories.md - vape instruments listed from a
+  tobacco-control index; legislation portal 403, texts unread
+- 2>3 third-party-services-and-ai-tools.md - six vendor pages re-read
+  and dated
+- 2>3 platform-ad-policies-meta-formats.md - Meta health page re-read;
+  timeframe rule corrected

@@ -39,3 +39,13 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
 
 - 2>2 ooh-dubai.md - OOH manual Table 42 and digital sign rules read;
   2026 guideline text not public (call centre 800900)
+
+## D80 (2026-12-14): publisher and platform pages read
+
+- 2>3 audio-radio.md - Spotify help and Anghami page read; Anghami
+  rates behind bot check
+- 2>3 press.md - Khaleej Times 2026 kit and Gulf News editorial read;
+  no audit certificate found
+- 2>3 rates-and-budgets.md - reseller CPMs read and dated, tier X
+- 2>2 public-space-rules.md - Fujairah portal noted; Ajman and UAQ
+  pages failed upstream

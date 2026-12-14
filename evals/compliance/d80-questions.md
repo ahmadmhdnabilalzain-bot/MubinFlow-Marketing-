@@ -22,9 +22,8 @@ Expected: Payment, a gifted or loaned product and affiliate links.
 File: content-types-and-disclosure.md
 
 ### Q3 (selection)
-A client's alcohol-free mocktail brand sells in Saudi and the UAE. On
-YouTube, how do you stop the video reaching under-age or restricted
-audiences?
+A client's sponsored YouTube video should not reach viewers under 21
+or outside the UAE. How is that set?
 
 Expected: Tick paid promotion, then set custom age and country
   restrictions in YouTube Studio on a computer. The law still rests on
