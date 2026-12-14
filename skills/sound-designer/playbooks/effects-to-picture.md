@@ -64,6 +64,23 @@ frames; sound late limit 3.1 frames. Cue row: fx-07 door close,
 contact 122, onset 121 (1 frame before), peak 122, window 1.1 early
 to 3.1 late, aim 122.
 
+## Choosing
+
+- Spotting by ear first, then by picture: do not. Spot the muted
+  film; sound first adds effects the picture does not need.
+- Premium, medical, financial or heritage brand: few or no whooshes,
+  one real sound per product moment. A young food or app brand: more
+  accents, still 3 s apart. The weight is the brand's, not the
+  editor's taste.
+- A physical event (pour, tap, door): a generated or recorded
+  effect with a sync frame. An interface or a join: the engine's cue.
+  A recorded Foley layer only when generated hands or steps read
+  false; it costs a session.
+- A weak join: tell the editor. A whoosh over a weak join fits no
+  brief; it hides the fault and the client hears it.
+- A phone-first piece: lower sharp attacks 2 dB and keep body in the
+  mids; a bass-led effect does not fit a phone speaker.
+
 ## Decision points
 
 - An effect that depends on bass: add a mid layer or drop it.

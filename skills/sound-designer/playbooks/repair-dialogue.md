@@ -86,6 +86,24 @@ clipped word at 0:14. De-clip fixes the word; notch 50 and 100 Hz at
 9 dB; broadband reduced 8 dB; transcript matches 100 per cent. The
 phone-speaker read-back goes to the `quality-reviewer`.
 
+## Choosing
+
+- Clipped for more than a few samples in a row: ask for a re-take
+  or ADR. De-clipping fits only brief, isolated peaks; it does not
+  fit a flat-topped phrase, which the tool can only guess at.
+- Steady hum or air-conditioning: notch or broadband reduction, 6 to
+  12 dB. Does not fit when the noise changes with speech; use a
+  spectral tool by hand or re-record.
+- Phone or lav recording with room echo: reduce and isolate once,
+  then judge by transcript. A voice isolator fits noise, not reverb;
+  heavy dereverb makes the voice watery, so re-record if the words
+  survive only by a hair.
+- The speaker is a founder who cannot re-record: repair as far as the
+  transcript passes and stop (see "When to stop"); do not chase a
+  studio sound.
+- A brief with budget for a booth: ADR beats repair for a spoken
+  claim, a price or a name; repair is for atmosphere and rough takes.
+
 ## Failure modes
 
 - Noise reduction before de-clip.

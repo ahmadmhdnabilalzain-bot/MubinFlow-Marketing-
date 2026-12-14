@@ -25,8 +25,9 @@ territory, term and proof, or a held row.
    (the UAE and the countries of the audience) and the term. A line
    that says "commercial use" alone is not enough.
 4. Generated music: read the plan row of the terms (updated
-   2026-10-09): broadcast, TV and radio need the top plan; small
-   plans exclude them. [S10]
+   2026-10-09): broadcast, TV and radio need the last column ("Enterprise
+   Music"); every plan below it excludes film, TV and radio.
+   [S10][S12804]
 5. UAE collecting bodies: the Ministry of Economy and Tourism lists
    two collective management organisations, the Emirates Music
    Rights Association and Music Nation, and a Ministry guide sets
@@ -97,6 +98,25 @@ own commercial or business music library and lists the tracks cleared
 for brands; the agent checks the list's date and that the track on
 the cut is on it. A track that was on the list and has since been
 removed is a risk: re-check the day before posting. [judgment]
+
+## Choosing
+
+- A track the client "has a licence" for: ask for the licence text,
+  not the word. It fits only if it names channel, UAE and term.
+- A library track for paid social: read the tier. "Online" fits;
+  it does not fit a TV or radio spot, and "commercial use" alone
+  names no tier.
+- A broadcast spot with no all-media tier: ask for an upgrade, or
+  take a voice-and-effects master to air now. A generated track on
+  a plan below Enterprise Music does not fit broadcast.
+- A venue or shop loop: a venue licence from the collecting body
+  fits the loop only. It does not cover the film online, and an
+  online licence does not cover the loop.
+- Asking the collecting body versus the platform's commercial
+  library: use the library when the track is on it and the piece
+  stays on that platform; ask the body when the piece runs
+  elsewhere or the use is a spot that airs. A body's reply on online
+  brand video is unconfirmed (step 5); always ask in writing.
 
 ## Decision points
 
