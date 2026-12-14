@@ -21,8 +21,10 @@ ppc-specialist frameworks/automation-controls.md.
   the place of part of the text [S1].
 - Wide letters can make a 30-character headline wider than the space
   on some browsers. For Arabic, preview at full limit [S1][judgment].
-- Mandatory text (a legal line) must sit in Headline 1, Headline 2
-  or Description 1, pinned to that slot [S1].
+- Mandatory text (a legal line) belongs in Headline 1 or Description 1,
+  pinned there. A pin to Headline 2 always shows on Search but
+  Headline 2 may not show on Display [S30220]; never use Headline 3 or
+  Description 2. See google-bidding-edges.md.
 - Pin two or three variants per slot, not one: a single pin limits
   testing and can lower Ad Strength [S1].
 - Keep a keyword whole inside one headline; if it exceeds 30
