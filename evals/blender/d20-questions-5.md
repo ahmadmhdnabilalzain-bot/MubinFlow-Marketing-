@@ -152,3 +152,80 @@ File: `repos-b4.md`
 
 Expected answer: Not assumed: "needs the owner".
 File: `repos-b4.md`
+
+### E145
+(E) Which 5.3 compositor trap breaks a script that expects a Render Layers
+node?
+
+Expected answer: The default tree is a group input to a group output with no
+Render Layers node.
+File: `compositor-nodes-io.md`
+
+### E146
+(E) What did the Blender-built H.264 show against FFmpeg on keyframes and
+index?
+
+Expected answer: GOP of 15 frames (0.6 s) and the index at the end; no
+faststart.
+File: `delivery-and-export.md`
+
+### E147
+(S) Lip-sync tool with a custom licence that says MIT and user-owned output?
+
+Expected answer: Run the Rhubarb command line; not a wrapper with no licence on
+its repository.
+File: `repos-b3.md`
+
+### E148
+(E) Which licence do the rig tool Rigacar and the fluid add-on FLIP Fluids
+carry, and how are they used?
+
+Expected answer: GPL-3.0 both; used as tools in a job, never copied or
+shipped.
+File: `repos-vehicles-action.md`
+
+### E149
+(S) Which Cycles setting do you change first for a many-frame city film?
+
+Expected answer: The noise threshold (0.02 to 0.03) and max samples 256 with
+denoise; not the 4,096 default.
+File: `cycles-settings.md`
+
+### E150
+(S) Feet slide in a retarget?
+
+Expected answer: IK on feet with the foot lock; correct the rest-pose offset
+before baking.
+File: `character-mocap-retarget.md`
+
+### E151
+(E) Why does an outline shell need Flip Normals on?
+
+Expected answer: With it off, the shell sits inside and no outline showed.
+File: `character-looks-toon-npr.md`
+
+### E152
+(S) A long Line Art shot?
+
+Expected answer: Bake the lines on a copy so occlusion is not recomputed per
+frame.
+File: `character-grease-pencil-2d.md`
+
+### E153
+(E) The Line Art default radius?
+
+Expected answer: Too thin for a small render; raise it (the toon file).
+File: `character-grease-pencil-2d.md`
+
+### E154
+(S) A cut-out character with pops?
+
+Expected answer: Fix pivots; add a contact shadow so it does not float.
+File: `playbook-char-2d-mixed.md`
+
+### E155
+(E) An edge fringe on a 2D character?
+
+Expected answer: Alpha premultiplication: try straight alpha and check with
+a premultiply round trip.
+File: `playbook-char-2d-mixed.md`

@@ -100,14 +100,16 @@ timestamps-and-variable-frame-rate.md (130 frames) became 249
 frames at 25 fps under `-fps_mode cfr` and under `-r 25`: both
 duplicate, neither blends [S13900].
 
-- `fps=24` drops or repeats frames: right for 25 to 24 where a 4%
-  slow-down of audio is acceptable; wrong for 30 to 24, which
-  judders.
-- `framerate` blends neighbouring frames: smoother for 25 to 30,
-  with ghosting on fast motion.
-- `minterpolate` makes new frames by motion estimation: slow, and
-  artefacts around moving edges and text; never on logos or
-  captions.
+- `fps=24` drops or repeats frames: on 2 s of 25 fps it gave 48
+  frames (ran). Right for 25 to 24 where a 4% slow-down of audio is
+  acceptable; wrong for 30 to 24, which judders [judgment].
+- `framerate=fps=30` blends neighbouring frames and gave 60 frames
+  from 2 s (ran): smoother for 25 to 30, with ghosting on fast
+  motion [judgment].
+- `minterpolate=fps=50` makes new frames by motion estimation and
+  took 28.5 s for 2 s of 1080p against 1.2 s for `fps=50` (ran):
+  24 times the cost, with artefacts round moving edges and text
+  [judgment]; never on logos or captions.
 - Slowing audio and picture together (25 to 24 as a conform) uses
   `setpts` and `atempo`; keep the pitch with `asetrate` only when
   asked.

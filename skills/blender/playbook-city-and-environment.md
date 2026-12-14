@@ -175,3 +175,26 @@ The job note holds: the four lines of Step 1, the layout frame, seed
 and versions, instance and face counts, sky and light values, the shot
 table, the three test frames with times and memory, the estimate, the
 approved budget, the device used, the actual cost and the stop time.
+
+## Re-run today (2026-12-14)
+
+The city scripts were run again on `bpy` 5.3.1 (Python 3.13, 4 CPU
+cores, no GPU) [S13921]:
+
+- `scripts/prove-city-methods.py`: six `ok` lines: 128,000 faces
+  realised from 400 instances; two distance-LOD variants picked;
+  a traffic car moved 100 m in 25 frames; a library node group linked;
+  the seed input set; Ocean modifier defaults read.
+- `scripts/build-tower-block.py --samples 8`: five towers, 25 instances,
+  one Cycles frame in 1.17 s at 640 x 360.
+- `scripts/vehicle-path-rig.py`: a 169.2 m road at 90 km/h saved.
+  The deprecation warning `World.use_nodes` is expected to go in
+  Blender 6.0: write new scripts without it.
+- `scripts/b2-proofs.py` was not repeated whole: on the distro
+  Blender 4.0.2 the car proof fails (`Action` has no `layers`, a 5.x
+  API) and the fluid proofs fail on the pip module, which cannot
+  bake Mantaflow (three-d-simulations.md). Run it on the 5.x
+  binary on the render machine.
+
+Rule: before a city job, run the first two on the render machine's
+build; a failing line there is cheaper than a failed render.
