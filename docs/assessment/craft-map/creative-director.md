@@ -49,12 +49,14 @@ searches, not from every line.
 - Small-budget ideas: held (frameworks/small-budget-ideas.md)
 - Story structures: held (frameworks/story-structures.md)
 - Reference analysis: held (frameworks/reference-analysis.md)
-- Media-neutral and integrated thinking: thin
-  (playbooks/consistency-governance.md). Governance only; no channel-neutral
-  ideation method
-- Experiential, activation and event ideas: missing. Not taught
-- Creative technology, interactive and installation: missing. Not taught
-- Brand partnerships and sponsorship ideas: missing. Not taught
+- Media-neutral and integrated thinking: held (library/j9/media-neutral-
+  ideation.md)
+- Experiential, activation and event ideas: held (library/j9/experiential-
+  ideas.md)
+- Creative technology, interactive and installation: held (library/j9/creative-
+  technology.md)
+- Brand partnerships and sponsorship ideas: held (library/j9/partnership-
+  ideas.md)
 
 ### Craft
 **Words**
@@ -94,10 +96,10 @@ searches, not from every line.
 - Ad format library: held (frameworks/ad-format-library.md,
   ad-format-library-2.md)
 - Ad rejections and policy: held (frameworks/ad-rejections.md)
-- Dynamic and programmatic creative: missing. Not taught
-- Out-of-home and cinema creative: thin (checklists/signoff-review.md).
-  Checklist mentions; out-of-home pack not tied into direction
-- Email, web and app creative direction: missing. Not taught
+- Dynamic and programmatic creative: held (library/j9/dynamic-creative.md)
+- Out-of-home and cinema creative: held (library/j9/ooh-cinema-direction.md)
+- Email, web and app creative direction: held (library/j9/email-web-app-
+  direction.md)
 - Creator and influencer creative: held (playbooks/brief-a-creator.md)
 
 ### Leadership
@@ -114,12 +116,9 @@ searches, not from every line.
 - First-time-right method: held (frameworks/first-time-right.md)
 - Consistency governance: held (playbooks/consistency-governance.md)
 - Creative crisis: held (playbooks/creative-crisis.md)
-- Team culture, hiring and creative leadership: thin
-  (frameworks/coaching-makers.md, freelancers-studios-talent.md). Coaching held;
-  no hiring, portfolio review or culture method
-- Creative department finance and capacity: thin
-  (frameworks/production-budgets.md). Production money held; no studio capacity
-  model
+- Team culture, hiring and creative leadership: held (library/j9/hiring-and-
+  culture.md)
+- Creative department finance and capacity: held (library/j9/studio-capacity.md)
 - Personal taste and critique vocabulary: held (taste pack)
 - Awards and craft standards: held (frameworks/craft-standards-awards.md)
 - Creative effectiveness (Effie, IPA) and pre-testing: thin
@@ -136,12 +135,10 @@ searches, not from every line.
   checklists/cultural-review.md)
 - Ramadan and Eid creative: held (playbooks/ramadan-and-eid-creative.md,
   frameworks/ramadan-*.md)
-- National Day and other UAE seasons: thin (uae-market/calendar-*.md). Calendar
-  held; no creative codes per season beyond Ramadan
-- Representation and inclusion: thin (frameworks/cultural-sensitivity.md). Two
-  mentions; no representation method
-- Sustainability and green claims: missing. Not taught
-- Creative ethics and persuasion limits: missing. Not taught
+- National Day and other UAE seasons: held (library/j9/uae-season-codes.md)
+- Representation and inclusion: held (library/j9/representation.md)
+- Sustainability and green claims: held (library/j9/green-claims.md)
+- Creative ethics and persuasion limits: held (library/j9/creative-ethics.md)
 **Law**
 - Rights clearance: held (playbooks/rights-clearance.md)
 - Honest picture and claims: held (frameworks/honest-picture.md)
@@ -149,11 +146,10 @@ searches, not from every line.
 ### Sector
 **Sector**
 - FMCG, government, hospitality, luxury: held (frameworks/sector-*.md)
-- Real estate, automotive, healthcare, finance creative: thin
-  (industry-playbooks (not tied into direction)). Playbooks exist for
-  operations; creative codes not written
-- Retail and e-commerce creative: thin (ecommerce pack). Ecommerce held for
-  operations; creative direction absent
+- Real estate, automotive, healthcare, finance creative: held
+  (library/j9/sector-codes-property-auto.md, library/j9/sector-codes-health-
+  finance.md)
+- Retail and e-commerce creative: held (library/j9/sector-codes-retail.md)
 
 ### Tools
 **Tools**

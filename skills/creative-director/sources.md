@@ -788,3 +788,62 @@
 - retrieved: 2026-12-13
 - tier: P
 - supports: 1in = 96px = 72pt; absolute CSS length units
+## S8500
+- title: Green Claims Code: making environmental claims
+- publisher: Competition and Markets Authority (UK)
+- url: https://www.gov.uk/government/publications/green-claims-code-making-environmental-claims
+- published: 2021-09-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: six principles for environmental claims; UK guidance,
+  method only, not UAE law
+## S8501
+- title: Understanding SC 2.2.2: Pause, Stop, Hide
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: moving content over 5 seconds needs pause, stop or hide
+## S8502
+- title: Understanding SC 2.3.1: Three Flashes or Below Threshold
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one second
+## S8503
+- title: Little's law
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Little%27s_law
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: average number in a system = arrival rate x time in system
+## S8504
+- title: Can I email: all HTML and CSS features
+- publisher: Can I email
+- url: https://www.caniemail.com/features/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: email client support list for CSS features such as
+  prefers-color-scheme
+## S8505
+- title: Create a responsive display ad
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7005917?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: image 1.91:1 1200x628 min 600x314; square 1200x1200;
+  logo sizes; 30 and 90 character headlines; 5120 KB
+## S8506
+- title: WebXR Device API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: WebXR needs a secure context; browser support varies
