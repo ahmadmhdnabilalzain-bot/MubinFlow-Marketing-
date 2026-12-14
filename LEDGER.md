@@ -4880,3 +4880,21 @@ The owner's words are in
 - **Decided**: replaces 4ho's ads 2,500, replies 800 and email 1,000
   lines. Ad spend stays apart (4hn). Cost about AED 892 a month at
   worst case, margin about 70%.
+
+### 4hr. Comment and DM replies, the moment they arrive (owner, 14 Dec)
+
+- **Owner**: email marketing is out: it needs access to many systems
+  and risks the client's domain being blocked. Paid ads management
+  at AED 3,000 a month includes daily comment and DM replies (4hq).
+- **Owner**: replies are automated: the moment someone comments or
+  sends a message, the agent is pinged and answers.
+- **Decided**: this replaces 4gj's "never answers those
+  conversations" for DMs on the client's social accounts (WhatsApp
+  stays out, 4ho). The route: the scheduling service's webhook
+  events (comment and message received) reach the agency's worker;
+  the community manager answers within the details the client
+  confirmed at intake (4gj); complaints, refunds, health, legal,
+  prices or offers not confirmed, and anything angry go to the client
+  and the account manager instead of an answer. The agent never
+  answers its own replies (loop guard). Target: an answer within 15
+  minutes, any hour.
