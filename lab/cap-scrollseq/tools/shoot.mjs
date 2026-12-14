@@ -10,7 +10,7 @@ const SIZES = [
 ];
 const STEPS = [0, 0.18, 0.4, 0.62, 0.82, 1];
 const pages = process.argv.slice(2).length ? process.argv.slice(2)
-  : ['01-frames', '03-beats'];
+  : ['01-frames', '02-video', '03-beats'];
 
 async function scrollTo(page, p) {
   await page.evaluate((k) => {
@@ -18,6 +18,22 @@ async function scrollTo(page, p) {
     scrollTo(0, k * max);
   }, p);
   await page.waitForTimeout(1600);
+}
+
+// Reduced motion: no pin, no frames, three stills with copy.
+async function reduced(browser, name, s) {
+  const ctx = await browser.newContext({
+    viewport: { width: s.w, height: s.h }, deviceScaleFactor: s.dpr,
+    isMobile: s.mobile, hasTouch: s.mobile, reducedMotion: 'reduce' });
+  const page = await ctx.newPage();
+  await page.goto(`${BASE}/${name}.html`);
+  await page.waitForFunction('window.__ready === true');
+  await page.waitForTimeout(800);
+  const file = `shots/${name}-${s.w}-reduced.jpg`;
+  await page.screenshot({ path: file, type: 'jpeg', quality: 80,
+    fullPage: true });
+  console.log('shot', file);
+  await ctx.close();
 }
 
 const browser = await chromium.launch();
@@ -40,6 +56,7 @@ for (const name of pages) {
       console.log('shot', file);
     }
     await ctx.close();
+    if (name === '03-beats') await reduced(browser, name, s);
   }
 }
 await browser.close();

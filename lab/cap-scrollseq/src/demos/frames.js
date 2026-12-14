@@ -5,6 +5,7 @@ import { startScroll, reducedMotion, query } from '../lib/scroll.js';
 import { applyBeats, BEATS } from '../lib/beats.js';
 import { mountStills } from '../lib/stills.js';
 
+const MAX_GAP = 15;                // one keyframe step
 const SCROLL_SVH = { 'desk-l': 480, 'desk-s': 480, phone: 300 };
 
 function buildBeats(pin) {
@@ -44,19 +45,32 @@ export async function run({ beats = true } = {}) {
   const hud = document.getElementById('hud');
   hud.hidden = !q.get('hud');
   const seq = new Sequence({ set, ext: fmt });
-  const painter = makePainter(document.getElementById('c'));
+  const canvas = document.getElementById('c');
+  // Poster under a hidden canvas: no black flash, no wrong frame while
+  // the keyframes arrive. The canvas shows on its first honest paint.
+  const kind = set === 'phone' ? 'phone' : 'desk';
+  pin.style.background = `var(--bg) url(/seq/still/${kind}-0.webp) ` +
+    'center / cover no-repeat';
+  canvas.style.visibility = 'hidden';
+  const painter = makePainter(canvas);
   let frame = 0, shown = -1;
   startScroll((p) => {
     frame = Math.round(p * (seq.n - 1));
     const key = Math.round(p * 149);
     applyBeats(els, key);
     seq.focus(frame);
-    const bmp = seq.bitmaps.get(frame) || seq.nearest(frame);
-    if (painter.paint(bmp) || shown !== frame) {
+    const at = seq.bitmaps.has(frame) ? frame : seq.nearestIndex(frame);
+    // Never paint a frame far from the playhead: keep the poster.
+    const near = Math.abs(at - frame) <= MAX_GAP;
+    if (near && painter.paint(seq.bitmaps.get(at))) {
+      canvas.style.visibility = 'visible';
+    }
+    if (shown !== frame) {
       shown = frame;
       if (!hud.hidden) hud.textContent = hudText(seq, frame, fmt);
     }
-    window.__seq = { set, fmt, frame, bytes: seq.bytes };
+    window.__seq = { set, fmt, frame, painted: near ? at : 0, bytes: seq.bytes,
+      decodeMs: seq.decodeMs };
   });
   addEventListener('resize', () => painter.reset());
   await seq.fetchAll();

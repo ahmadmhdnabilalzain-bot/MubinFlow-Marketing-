@@ -88,13 +88,17 @@ export class Sequence {
     this.pending.delete(i);
   }
 
-  // Nearest decoded frame to i: never a blank canvas.
-  nearest(i) {
+  // Index of the decoded frame nearest to i: never a blank canvas.
+  nearestIndex(i) {
     for (let d = 0; d < this.n; d++) {
-      const hit = this.bitmaps.get(i - d) || this.bitmaps.get(i + d);
-      if (hit) return hit;
+      if (this.bitmaps.has(i - d)) return i - d;
+      if (this.bitmaps.has(i + d)) return i + d;
     }
-    return null;
+    return -1;
+  }
+
+  nearest(i) {
+    return this.bitmaps.get(this.nearestIndex(i)) || null;
   }
 
   // Decode a window around the playhead, then trim memory.
