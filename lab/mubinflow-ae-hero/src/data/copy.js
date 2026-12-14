@@ -5,60 +5,66 @@
 export const SECTOR_COPY = {
   en: {
     insurance: {
-      name: 'Insurance Broker',
-      line: 'The all-in-one system for UAE insurance brokers.',
+      name: 'Insurance Brokers',
+      line: 'An all-in-one system for UAE insurance brokers: quotes, '
+        + 'documents, commission and claims for motor, home, health and '
+        + 'corporate business.',
     },
     marketing: {
       name: 'Marketing',
-      line: 'Our AI marketing agency: social, search, ads, logos and '
-        + 'websites, made by AI agents and approved by you.',
+      line: 'Our AI marketing agency. AI specialists make your social '
+        + 'posts, ads, search content, logos and websites, and you '
+        + 'approve every piece.',
     },
     projects: {
-      name: 'Projects',
-      line: 'Construction projects on one shared record, from tender '
-        + 'to the end of the defects liability period.',
+      name: 'Projects Management',
     },
     legal: {
       name: 'Legal',
-      line: 'Cases, court follow-up and CRM.',
     },
     events: {
       name: 'Event Management',
-      line: 'Everything an events business needs.',
     },
     fnb: {
       name: 'F&B',
-      line: 'ERP, CRM, table bookings, customer service and purchasing.',
+    },
+    facilities: {
+      name: 'Facilities Management',
+    },
+    factories: {
+      name: 'Factories',
     },
   },
   ar: {
     insurance: {
       name: 'وسطاء التأمين',
-      line: 'النظام المتكامل لوسطاء التأمين في الإمارات.',
+      line: 'نظام متكامل لوسطاء التأمين في الإمارات: العروض والمستندات '
+        + 'والعمولات والمطالبات، للتأمين على المركبات والمنازل والصحة '
+        + 'والشركات.',
     },
     marketing: {
       name: 'التسويق',
-      line: 'وكالتنا للتسويق بالذكاء الاصطناعي: التواصل الاجتماعي '
-        + 'والبحث والإعلانات والشعارات والمواقع، ينفّذها وكلاء '
-        + 'الذكاء الاصطناعي وتعتمدها أنت.',
+      line: 'وكالتنا للتسويق بالذكاء الاصطناعي: وكلاء ذكاء اصطناعي '
+        + 'متخصصون يصنعون منشورات التواصل والإعلانات ومحتوى البحث '
+        + 'والشعارات والمواقع، وتعتمد أنت كل قطعة منها.',
     },
     projects: {
-      name: 'المشاريع',
-      line: 'مشاريع البناء على سجل مشترك واحد، من المناقصة حتى '
-        + 'نهاية فترة مسؤولية العيوب.',
+      name: 'إدارة المشاريع',
     },
     legal: {
       name: 'القانون',
-      line: 'القضايا ومتابعة المحاكم وإدارة العملاء.',
     },
     events: {
       name: 'إدارة الفعاليات',
-      line: 'كل ما تحتاجه شركة الفعاليات.',
     },
     fnb: {
       name: 'الأغذية والمشروبات',
-      line: 'تخطيط الموارد وإدارة العملاء وحجز الطاولات وخدمة '
-        + 'العملاء والمشتريات.',
+    },
+    facilities: {
+      name: 'إدارة المرافق',
+    },
+    factories: {
+      name: 'المصانع',
     },
   },
 };
@@ -75,26 +81,25 @@ export const UI = {
     nav: 'The family',
     eyebrow: 'MubinFlow · Dubai, UAE',
     h1: 'Every sector gets its own system.',
-    lead: 'MubinFlow is one UAE brand made of dedicated all-in-one '
-      + 'business systems, one for each sector, all from one Dubai '
-      + 'company.',
+    lead: 'A dedicated all-in-one system for each UAE sector, all '
+      + 'from one Dubai company.',
     cue: 'Scroll to travel through the family',
     live: 'Live',
     soon: 'Coming soon',
-    actions: { demo: 'Book a demo', start: 'Start',
-      access: 'Request early access' },
+    soonTitle: 'Also in the family',
+    actions: { demo: 'Book a demo', start: 'Start' },
     chapterLabel: 'Chapter',
     closeTitle: 'The family grows one sector at a time.',
     closeLine: 'Each system is built for its own sector and made by '
       + 'one Dubai company. New sectors join as they are ready.',
-    closeAction: 'Request early access',
+    closeAction: 'Talk to us',
     listTitle: 'The MubinFlow family',
-    listLead: 'Some systems are live today. The others are on their '
+    listLead: 'Two systems are live today. The others are on their '
       + 'way, and the family is built to take more.',
     railLabel: 'Chapters',
     formTitle: 'Talk to us',
-    formLead: 'Book a demo of a live system, or ask for early access '
-      + 'to one that is coming. We reply by email and promise no date.',
+    formLead: 'Choose a system to book a demo, or ask us anything. We '
+      + 'reply by email.',
     fName: 'Name', fEmail: 'Work email', fCompany: 'Company',
     fProduct: 'System', fSend: 'Send',
     fAny: 'The family in general',
@@ -116,25 +121,25 @@ export const UI = {
     nav: 'العائلة',
     eyebrow: 'MubinFlow · دبي، الإمارات',
     h1: 'لكل قطاع نظامه الخاص.',
-    lead: 'MubinFlow علامة إماراتية واحدة تضم أنظمة أعمال متكاملة، '
-      + 'نظام لكل قطاع، وكلها من شركة واحدة في دبي.',
+    lead: 'نظام متكامل مخصص لكل قطاع في الإمارات، وكلها من شركة '
+      + 'واحدة في دبي.',
     cue: 'مرّر للتنقل بين أنظمة العائلة',
     live: 'متاح',
     soon: 'قريبًا',
-    actions: { demo: 'احجز عرضًا توضيحيًا', start: 'ابدأ',
-      access: 'طلب وصول مبكر' },
+    soonTitle: 'وأنظمة أخرى في العائلة',
+    actions: { demo: 'احجز عرضًا توضيحيًا', start: 'ابدأ' },
     chapterLabel: 'الفصل',
     closeTitle: 'العائلة تكبر قطاعًا بعد قطاع.',
     closeLine: 'كل نظام مبني لقطاعه، وتصنعه شركة واحدة في دبي. '
       + 'وتنضم القطاعات الجديدة حين تكتمل.',
-    closeAction: 'طلب وصول مبكر',
+    closeAction: 'تواصل معنا',
     listTitle: 'عائلة MubinFlow',
     listLead: 'بعض الأنظمة متاح اليوم، وغيرها في الطريق، والعائلة '
       + 'مهيأة لاستقبال المزيد.',
     railLabel: 'الفصول',
     formTitle: 'تواصل معنا',
-    formLead: 'احجز عرضًا توضيحيًا لنظام متاح، أو اطلب وصولًا مبكرًا '
-      + 'إلى نظام قادم. نرد عليك بالبريد الإلكتروني دون وعد بموعد.',
+    formLead: 'اختر نظامًا لحجز عرض توضيحي، أو اسألنا عن أي شيء. '
+      + 'نرد عليك بالبريد الإلكتروني.',
     fName: 'الاسم', fEmail: 'البريد الإلكتروني للعمل',
     fCompany: 'الشركة', fProduct: 'النظام', fSend: 'إرسال',
     fAny: 'العائلة بوجه عام',

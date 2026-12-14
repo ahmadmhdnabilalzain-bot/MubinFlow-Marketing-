@@ -5,13 +5,15 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { SECTORS } from '../src/data/sectors.js';
 import { SECTOR_COPY, UI } from '../src/data/copy.js';
 import { ordered } from '../src/layout.js';
-import { posterMarkup, glyphIcon } from '../src/poster.js';
+import { glyphIcon } from '../src/poster.js';
 
 const MARKETING_START_URL = process.env.MARKETING_START_URL
   || 'https://marketing.mubinflow.ae/';
 const URLS = { MARKETING_START_URL };
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const sectors = ordered(SECTORS);
+const liveOnes = sectors.filter((s) => s.status === 'live');
+const soonOnes = sectors.filter((s) => s.status !== 'live');
 
 function hrefOf(s) {
   return s.url ? URLS[s.url] : '#access';
@@ -30,22 +32,25 @@ function action(t, s, extra = '') {
     + `${ext}><span>${label}</span><i aria-hidden="true"></i></a>`;
 }
 
-function hero(t, copy, rtl) {
-  const names = Object.fromEntries(sectors.map((s) => [s.id,
-    esc(copy[s.id].name)]));
-  const pills = sectors.filter((s) => s.status === 'live').map((s) => {
-    return `<li><a class="pill" href="${hrefOf(s)}"`
+function hero(t, copy, lang) {
+  const ctas = sectors.filter((s) => s.status === 'live').map((s, n) => {
+    const style = n === 0 ? 'live' : 'ghost';
+    return `<li><p class="who">${fullName(t, copy[s.id])}</p>`
+      + `<a class="btn ${style}" href="${hrefOf(s)}"`
       + `${s.url ? ' rel="noopener"' : ` data-product="${s.id}"`}>`
-      + `<span class="pill-name">${fullName(t, copy[s.id])}</span>`
-      + `<span class="pill-act">${t.actions[s.action]}`
-      + `<i aria-hidden="true"></i></span></a></li>`;
+      + `<span>${t.actions[s.action]}</span><i aria-hidden="true"></i></a>`
+      + `</li>`;
   });
+  const pic = (kind, media) => `<source media="${media}" `
+    + `srcset="/poster/${lang}-${kind}.webp">`;
   return `<section class="hero" id="top" data-chapter="0">`
-    + `<div class="poster" role="img" aria-label="${t.posterLabel}">`
-    + `${posterMarkup(sectors, names, rtl)}</div>`
+    + `<div class="poster"><picture>`
+    + pic('wide', '(min-aspect-ratio: 1/1) and (min-width: 900px)')
+    + `<img src="/poster/${lang}-tall.webp" alt="${t.posterLabel}" `
+    + `loading="lazy" decoding="async"></picture></div>`
     + `<div class="hero-copy"><p class="eyebrow">${t.eyebrow}</p>`
     + `<h1>${t.h1}</h1><p class="lead">${t.lead}</p>`
-    + `<ul class="pills">${pills.join('')}</ul></div>`
+    + `<ul class="cta">${ctas.join('')}</ul></div>`
     + `<p class="cue"><span>${t.cue}</span><i aria-hidden="true"></i></p>`
     + `</section>`;
 }
@@ -63,11 +68,23 @@ function panel(t, copy, s, i) {
     + `${action(t, s)}</div></section>`;
 }
 
+function soonPanel(t, copy, n) {
+  const items = soonOnes.map((s) => `<li data-sector="${s.id}">`
+    + `<span>${fullName(t, copy[s.id])}</span>`
+    + `</li>`);
+  return `<section class="panel soon" id="soon" data-chapter="${n + 1}">`
+    + `<div class="card"><p class="kicker"><span class="num">`
+    + `${String(n + 1).padStart(2, '0')}</span>`
+    + `<span class="status soon">${t.soon}</span></p>`
+    + `<h2>${t.soonTitle}</h2><ul class="names">${items.join('')}</ul>`
+    + `</div></section>`;
+}
+
 function closing(t, n) {
   return `<section class="panel close" data-chapter="${n + 1}">`
     + `<div class="card wide"><h2>${t.closeTitle}</h2>`
     + `<p class="line">${t.closeLine}</p>`
-    + `<a class="btn soon" href="#access"><span>${t.closeAction}</span>`
+    + `<a class="btn live" href="#access"><span>${t.closeAction}</span>`
     + `<i aria-hidden="true"></i></a></div></section>`;
 }
 
@@ -75,12 +92,14 @@ function listing(t, copy) {
   const rows = sectors.map((s) => {
     const c = copy[s.id];
     const st = s.status === 'live' ? t.live : t.soon;
+    const live = s.status === 'live';
     return `<li class="row ${s.status}">${glyphIcon(s.form, s.status)}`
-      + `<div><h3>${fullName(t, c)}</h3><p>${esc(c.line)}</p></div>`
+      + `<div><h3>${fullName(t, c)}</h3>`
+      + `${live ? `<p>${esc(c.line)}</p>` : ''}</div>`
       + `<span class="status ${s.status}">${st}</span>`
-      + `${action(t, s)}</li>`;
+      + `${live ? action(t, s) : ''}</li>`;
   });
-  const opts = sectors.map((s) => `<option value="${s.id}">${t.brand} - `
+  const opts = liveOnes.map((s) => `<option value="${s.id}">${t.brand} - `
     + `${esc(copy[s.id].name)}</option>`);
   return `<section class="index" id="family"><div class="wrap">`
     + `<h2>${t.listTitle}</h2><p class="lead">${t.listLead}</p>`
@@ -103,12 +122,14 @@ function listing(t, copy) {
 function page(lang) {
   const t = UI[lang];
   const copy = SECTOR_COPY[lang];
-  const rtl = t.dir === 'rtl';
-  const rail = ['top', ...sectors.map((s) => `s-${s.id}`)].map((id, i) => {
-    const nm = i === 0 ? t.brand : esc(copy[id.slice(2)].name);
+  const railIds = ['top', ...liveOnes.map((s) => `s-${s.id}`), 'soon'];
+  const rail = railIds.map((id, i) => {
+    const nm = i === 0 ? t.brand : id === 'soon' ? t.soon
+      : esc(copy[id.slice(2)].name);
     return `<a href="#${id}" data-dot="${i}"><span>${nm}</span></a>`;
   });
-  const panels = sectors.map((s, i) => panel(t, copy, s, i));
+  const panels = liveOnes.map((s, i) => panel(t, copy, s, i));
+  panels.push(soonPanel(t, copy, liveOnes.length));
   return `<!doctype html>
 <html lang="${t.lang}" dir="${t.dir}">
 <head>
@@ -121,6 +142,7 @@ function page(lang) {
 <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <script>if(!matchMedia('(prefers-reduced-motion: reduce)').matches)
 document.documentElement.classList.add('js')</script>
+<noscript><style>.poster{display:block}</style></noscript>
 <script type="module" src="/src/entry-${lang}.js"></script>
 </head>
 <body>
@@ -134,10 +156,10 @@ document.documentElement.classList.add('js')</script>
 <div class="stage" aria-hidden="true"><canvas id="world"></canvas>
 <div class="tags" id="tags"></div><div class="veil"></div></div>
 <nav class="rail" aria-label="${t.railLabel}">${rail.join('')}</nav>
-<main data-count="${sectors.length + 2}">
-${hero(t, copy, rtl)}
+<main data-count="${liveOnes.length + 3}">
+${hero(t, copy, lang)}
 ${panels.join('\n')}
-${closing(t, sectors.length)}
+${closing(t, liveOnes.length + 1)}
 ${listing(t, copy)}
 </main>
 <footer class="foot"><p>${t.footer}</p></footer>

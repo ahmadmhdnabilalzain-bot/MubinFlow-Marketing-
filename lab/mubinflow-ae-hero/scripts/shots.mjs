@@ -1,7 +1,8 @@
 // Stills at the eight widths in both languages, the poster fallback,
 // and a short video at 1440 and at 375 (Playwright recordVideo).
 // `?mode=3d` forces the canvas on the sandbox's software renderer.
-import { mkdirSync, renameSync, readdirSync } from 'node:fs';
+import { mkdirSync, renameSync, readdirSync, writeFileSync }
+  from 'node:fs';
 import { launch, BASE } from './pw.mjs';
 
 const OUT = new URL('../shots/', import.meta.url).pathname;
@@ -11,6 +12,16 @@ const WIDTHS = ALL.filter(([w]) => !process.env.MAXW || w <= +process.env.MAXW);
 mkdirSync(OUT, { recursive: true });
 const only = process.argv[2];
 const browser = await launch();
+const report = [];
+const widthOf = (p) => p.evaluate(() => ({
+  scrollWidth: document.documentElement.scrollWidth,
+  innerWidth }));
+async function overflow(p, tag) {
+  const { scrollWidth, innerWidth: iw } = await widthOf(p);
+  const ok = scrollWidth <= iw;
+  report.push(`${ok ? 'PASS' : 'FAIL'} ${tag} scrollWidth=${scrollWidth}`
+    + ` innerWidth=${iw}`);
+}
 
 async function stills() {
   for (const lang of ['en', 'ar']) {
@@ -21,10 +32,15 @@ async function stills() {
       const p = await ctx.newPage();
       await p.goto(`${BASE}/${lang}/?mode=3d`, { waitUntil: 'load' });
       await p.waitForTimeout(4500);
+      await overflow(p, `${lang}-${w} hero`);
       await p.screenshot({ path: `${OUT}${lang}-${w}-hero.png` });
       await p.evaluate(() => scrollTo(0, innerHeight * 1.05));
       await p.waitForTimeout(3500);
+      await overflow(p, `${lang}-${w} chapter`);
       await p.screenshot({ path: `${OUT}${lang}-${w}-chapter.png` });
+      await p.evaluate(() => scrollTo(0, document.body.scrollHeight));
+      await p.waitForTimeout(1500);
+      await overflow(p, `${lang}-${w} end of page`);
       await ctx.close();
       console.log('still', lang, w);
     }
@@ -40,6 +56,7 @@ async function posters() {
       const p = await ctx.newPage();
       await p.goto(`${BASE}/${lang}/`, { waitUntil: 'load' });
       await p.waitForTimeout(1500);
+      await overflow(p, `${lang}-${w} poster`);
       await p.screenshot({ path: `${OUT}poster-${lang}-${w}.png` });
       await p.screenshot({ path: `${OUT}poster-${lang}-${w}-full.png`,
         fullPage: true });
@@ -48,13 +65,14 @@ async function posters() {
   }
 }
 
-async function video(w, h, name, steps) {
+async function video(w, h, name, steps, lang = 'en') {
   const ctx = await browser.newContext({
     viewport: { width: w, height: h }, hasTouch: w < 700,
     recordVideo: { dir: `${OUT}.tmp`, size: { width: w, height: h } },
   });
   const p = await ctx.newPage();
-  await p.goto(`${BASE}/en/?mode=3d`, { waitUntil: 'load' });
+  await p.goto(`${BASE}/${lang}/?mode=3d`, {
+    waitUntil: 'load' });
   await p.waitForTimeout(3500);
   await p.mouse.move(w * 0.6, h * 0.5);
   for (let i = 0; i < steps; i += 1) {
@@ -73,5 +91,10 @@ if (!only || only === 'posters') await posters();
 if (!only || only === 'video') {
   await video(1440, 900, 'tour-1440', 46);
   await video(375, 812, 'tour-375', 46);
+  await video(375, 812, 'tour-ar-375', 46, 'ar');
 }
 await browser.close();
+if (report.length) {
+  writeFileSync(`${OUT}overflow.txt`, `${report.join('\n')}\n`);
+  console.log(report.join('\n'));
+}

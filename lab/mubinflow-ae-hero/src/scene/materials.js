@@ -29,23 +29,38 @@ void main() {
   float band = smoothstep(0.0, 0.05, s) * (1.0 - smoothstep(0.05, 0.16, s));
   float a = 0.05 + f * 0.6 + band * 0.3;
   a *= 0.7 + uFocus * 1.0;
-  gl_FragColor = vec4(uColor, min(a, 0.9));
+  gl_FragColor = vec4(uColor, pow(min(a, 0.9), 1.5));
 }`;
 
 export function liveSet() {
   return {
     live: true,
+    // polished dark-ink metal for structure, real PBR gold for the mark
     body: new MeshStandardMaterial({
-      color: C.lift, roughness: 0.55, metalness: 0.15,
-      emissive: C.mark, emissiveIntensity: 0.0,
+      color: 0x1d2530, roughness: 0.5, metalness: 0.7,
     }),
-    accent: new MeshBasicMaterial({ color: C.mark }),
-    edge: new LineBasicMaterial({ color: C.mark }),
+    accent: new MeshStandardMaterial({
+      color: C.mark, roughness: 0.24, metalness: 1,
+      emissive: C.mark, emissiveIntensity: 0.1,
+    }),
+    edge: new LineBasicMaterial({
+      color: C.mark, transparent: true, opacity: 0.55,
+    }),
     glass: new MeshBasicMaterial({
       color: C.mark, transparent: true, opacity: 0.1,
       blending: AdditiveBlending, depthWrite: false,
     }),
   };
+}
+
+// A faint upside-down copy under the floor reads as a polished floor.
+export function mirrorSet() {
+  const m = (color) => new MeshStandardMaterial({
+    color, roughness: 0.3, metalness: 1, transparent: true,
+    opacity: 0.14, depthWrite: false,
+  });
+  return { live: true, body: m(0x39465a), accent: m(C.mark),
+    edge: null, glass: new MeshBasicMaterial({ visible: false }) };
 }
 
 export function ghostSet(time) {

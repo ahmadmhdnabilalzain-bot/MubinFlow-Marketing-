@@ -1,0 +1,52 @@
+PASS en-320 hero scrollWidth=320 innerWidth=320
+PASS en-320 chapter scrollWidth=320 innerWidth=320
+PASS en-320 end of page scrollWidth=320 innerWidth=320
+PASS en-375 hero scrollWidth=375 innerWidth=375
+PASS en-375 chapter scrollWidth=375 innerWidth=375
+PASS en-375 end of page scrollWidth=375 innerWidth=375
+PASS en-414 hero scrollWidth=414 innerWidth=414
+PASS en-414 chapter scrollWidth=414 innerWidth=414
+PASS en-414 end of page scrollWidth=414 innerWidth=414
+PASS en-768 hero scrollWidth=768 innerWidth=768
+PASS en-768 chapter scrollWidth=768 innerWidth=768
+PASS en-768 end of page scrollWidth=768 innerWidth=768
+PASS en-1024 hero scrollWidth=1024 innerWidth=1024
+PASS en-1024 chapter scrollWidth=1024 innerWidth=1024
+PASS en-1024 end of page scrollWidth=1024 innerWidth=1024
+PASS en-1280 hero scrollWidth=1280 innerWidth=1280
+PASS en-1280 chapter scrollWidth=1280 innerWidth=1280
+PASS en-1280 end of page scrollWidth=1280 innerWidth=1280
+PASS en-1440 hero scrollWidth=1440 innerWidth=1440
+PASS en-1440 chapter scrollWidth=1440 innerWidth=1440
+PASS en-1440 end of page scrollWidth=1440 innerWidth=1440
+PASS en-1920 hero scrollWidth=1920 innerWidth=1920
+PASS en-1920 chapter scrollWidth=1920 innerWidth=1920
+PASS en-1920 end of page scrollWidth=1920 innerWidth=1920
+PASS ar-320 hero scrollWidth=320 innerWidth=320
+PASS ar-320 chapter scrollWidth=320 innerWidth=320
+PASS ar-320 end of page scrollWidth=320 innerWidth=320
+PASS ar-375 hero scrollWidth=375 innerWidth=375
+PASS ar-375 chapter scrollWidth=375 innerWidth=375
+PASS ar-375 end of page scrollWidth=375 innerWidth=375
+PASS ar-414 hero scrollWidth=414 innerWidth=414
+PASS ar-414 chapter scrollWidth=414 innerWidth=414
+PASS ar-414 end of page scrollWidth=414 innerWidth=414
+PASS ar-768 hero scrollWidth=768 innerWidth=768
+PASS ar-768 chapter scrollWidth=768 innerWidth=768
+PASS ar-768 end of page scrollWidth=768 innerWidth=768
+PASS ar-1024 hero scrollWidth=1024 innerWidth=1024
+PASS ar-1024 chapter scrollWidth=1024 innerWidth=1024
+PASS ar-1024 end of page scrollWidth=1024 innerWidth=1024
+PASS ar-1280 hero scrollWidth=1280 innerWidth=1280
+PASS ar-1280 chapter scrollWidth=1280 innerWidth=1280
+PASS ar-1280 end of page scrollWidth=1280 innerWidth=1280
+PASS ar-1440 hero scrollWidth=1440 innerWidth=1440
+PASS ar-1440 chapter scrollWidth=1440 innerWidth=1440
+PASS ar-1440 end of page scrollWidth=1440 innerWidth=1440
+PASS ar-1920 hero scrollWidth=1920 innerWidth=1920
+PASS ar-1920 chapter scrollWidth=1920 innerWidth=1920
+PASS ar-1920 end of page scrollWidth=1920 innerWidth=1920
+PASS en-390 poster scrollWidth=390 innerWidth=390
+PASS en-1440 poster scrollWidth=1440 innerWidth=1440
+PASS ar-390 poster scrollWidth=390 innerWidth=390
+PASS ar-1440 poster scrollWidth=1440 innerWidth=1440

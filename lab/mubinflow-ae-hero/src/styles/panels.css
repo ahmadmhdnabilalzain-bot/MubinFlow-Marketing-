@@ -1,10 +1,11 @@
 .panel {
-  position: relative; min-block-size: 100svh; display: flex;
+  position: relative; min-block-size: 78svh; display: flex;
   align-items: center; padding: 96px var(--gutter);
 }
-.panel.soon { min-block-size: 88svh; }
+.panel.soon { min-block-size: 56svh; }
 .card {
-  position: relative; max-inline-size: 30rem; padding: 28px 28px 30px;
+  position: relative; max-inline-size: min(30rem,
+    calc(var(--col) - var(--gutter) - 8px)); padding: 26px 26px 28px;
   border: 1px solid var(--rule-ink); border-radius: var(--radius-sheet);
   background: rgb(16 21 28 / 0.62); backdrop-filter: blur(14px);
 }
@@ -49,11 +50,20 @@ html:not(.has-3d) .card .icon { display: block; }
 .js .panel.in .card > :nth-child(4) { transition-delay: 0.18s; }
 .js .panel.in .card > :nth-child(5) { transition-delay: 0.24s; }
 
-@media (max-width: 760px) {
-  .panel { align-items: flex-end; padding-block: 80px 48px; }
-  .card { padding: 22px 20px 24px; inline-size: 100%; max-inline-size: none; }
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .panel { align-items: flex-end; padding-block: 72px 36px;
+    min-block-size: 72svh; }
+  .panel.soon { min-block-size: 60svh; }
+  .card { padding: 18px 18px 20px; inline-size: 100%; max-inline-size: none;
+    background: rgb(16 21 28 / 0.86); }
+  .card .line { margin-block: 10px 18px; font-size: var(--fs-15); }
   .rail { display: none; }
 }
-@media (min-width: 761px) {
-  .panel.alt { justify-content: flex-end; }
-}
+
+.names { display: grid; gap: 10px; margin-block-start: 16px; }
+.names li { display: flex; align-items: center; gap: 12px;
+  font-weight: 600; font-size: var(--fs-15); }
+.names .icon { display: block; inline-size: 28px; block-size: 28px;
+  flex: none; margin: 0; }
+.names .icon .g { stroke-width: 4; }
+html:not(.has-3d) .card .icon { display: block; }

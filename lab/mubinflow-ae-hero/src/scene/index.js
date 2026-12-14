@@ -1,21 +1,34 @@
 // The 3D world. Loaded lazily, after the text has painted.
 import {
-  Color, CylinderGeometry, DirectionalLight, Fog, Group, HemisphereLight,
-  Mesh, MeshBasicMaterial, PerspectiveCamera, PointLight, Raycaster, Scene,
-  Vector2, Vector3, WebGLRenderer,
+  Color, CylinderGeometry, DirectionalLight, Fog, Group, HalfFloatType,
+  HemisphereLight, Mesh, MeshBasicMaterial, NeutralToneMapping,
+  PerspectiveCamera, PMREMGenerator, PointLight, Raycaster, Scene, Vector2,
+  Vector3, WebGLRenderTarget, WebGLRenderer,
 } from 'three';
+import { RoomEnvironment } from
+  'three/examples/jsm/environments/RoomEnvironment.js';
+import { EffectComposer } from
+  'three/examples/jsm/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from
+  'three/examples/jsm/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { ringLayout } from '../layout.js';
-import { C, ghostSet, liveSet, setFocus } from './materials.js';
+import { C, ghostSet, liveSet, mirrorSet, setFocus } from './materials.js';
 import { buildForm } from './forms.js';
 import {
   makeCore, makeDust, makeFloor, makeLink, makePool, makeSparks,
 } from './world.js';
 import { buildPath, sampleShift } from './camera.js';
 
+// Tone mapping and the encode pass both bend a clear colour; these
+// values come out as the ink of the palette (#10151c) on screen.
+const CLEAR_RT = new Color().setRGB(0.00228, 0.00268, 0.0033);
+
 const QUALITY = {
-  high: { dpr: 2, dust: 1400, sparks: 70 },
-  mid: { dpr: 1.5, dust: 600, sparks: 40 },
-  low: { dpr: 1, dust: 220, sparks: 18 },
+  high: { dpr: 2, dust: 1200, sparks: 70, bloom: 0.5, mirror: true },
+  mid: { dpr: 1.5, dust: 500, sparks: 40, bloom: 0.35, mirror: true },
+  low: { dpr: 1, dust: 200, sparks: 18, bloom: 0, mirror: false },
 };
 
 export function createWorld(opts) {
@@ -26,7 +39,11 @@ export function createWorld(opts) {
     canvas, antialias: true, powerPreference: 'high-performance',
   });
   renderer.setClearColor(C.ink, 1);
+  renderer.toneMapping = NeutralToneMapping;
   const scene = new Scene();
+  scene.environment = new PMREMGenerator(renderer)
+    .fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environmentIntensity = 0.6;
   scene.fog = new Fog(C.ink, 24, 48);
   const time = { value: 0 };
   const camera = new PerspectiveCamera(38, 1, 0.1, 120);
@@ -38,7 +55,8 @@ export function createWorld(opts) {
   rim.position.set(7, 5, -9);
   scene.add(key, rim);
 
-  const layout = ringLayout(sectors, rtl);
+  const layout = ringLayout(sectors, rtl).map((p, i) => ({
+    ...p, form: sectors[i].form, status: sectors[i].status }));
   layout.live = sectors.filter((s) => s.status === 'live').length;
   const core = makeCore();
   scene.add(makeFloor(time), core);
@@ -47,16 +65,23 @@ export function createWorld(opts) {
     const live = s.status === 'live';
     const mats = live ? liveSet() : ghostSet(time);
     const { group, tick } = buildForm(s.form, mats);
+    let mirror = null;
+    if (live && q.mirror) {
+      mirror = buildForm(s.form, mirrorSet());
+      mirror.group.scale.y = -1;
+      mirror.group.position.y = -0.04;
+    }
     const holder = new Group();
     holder.position.set(p.x, 0, p.z);
     holder.rotation.y = Math.atan2(p.x, p.z);
     holder.add(group);
+    if (mirror) holder.add(mirror.group);
     const link = makeLink(p, live, time);
     const hit = new Mesh(new CylinderGeometry(1.9, 1.9, 4.2, 10),
       new MeshBasicMaterial({ visible: false }));
     hit.position.y = 2.1;
     hit.userData.id = s.id;
-    holder.add(hit);
+    if (live) holder.add(hit); // coming soon: no hover, no click
     scene.add(holder, link);
     const extra = [];
     if (live) {
@@ -69,13 +94,25 @@ export function createWorld(opts) {
     }
     const el = document.createElement('div');
     el.className = `tag ${s.status}`;
-    el.textContent = names[s.id];
+    el.dir = rtl ? 'rtl' : 'ltr';
+    el.innerHTML = `<b></b><em></em>`;
+    el.firstChild.textContent = names[s.id];
+    el.lastChild.textContent = opts.chips[s.status];
     tagsEl.append(el);
-    return { s, p, mats, tick, link, hit, extra, el, focus: 0, hot: 0 };
+    return { s, p, mats, tick, mirror, link, hit, extra, el, focus: 0,
+      hot: 0 };
   });
   const dust = makeDust(q.dust, time);
   scene.add(dust);
 
+  const bloomOn = q.bloom > 0;
+  const composer = new EffectComposer(renderer, new WebGLRenderTarget(1, 1, {
+    type: HalfFloatType, samples: level === 'high' ? 4 : 2 }));
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new Vector2(256, 256), q.bloom, 0.6, 0.93);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+  let split = true;
   let path = null;
   let progress = 0;
   let size = { w: 1, h: 1 };
@@ -100,17 +137,19 @@ export function createWorld(opts) {
     size = { w, h };
     renderer.setPixelRatio(Math.min(devicePixelRatio || 1, q.dpr));
     renderer.setSize(w, h, false);
+    composer.setPixelRatio(Math.min(devicePixelRatio || 1, q.dpr, 1.25));
+    composer.setSize(w, h);
+    bloom.strength = q.bloom;
+    split = opts.isSplit();
     camera.aspect = w / h;
-    camera.fov = w / h < 0.85 ? 56 : 38;
-    path = buildPath(layout, w / h, rtl);
+    camera.fov = split ? 40 : 56;
+    path = buildPath(layout, split, rtl);
     camera.updateProjectionMatrix();
   }
 
   function applyView() {
-    const wide = size.w / size.h >= 0.85;
-    const sx = wide ? size.w * 0.2 * (rtl ? -1 : 1) : 0;
     const sy = size.h * sampleShift(path.shiftY, f);
-    camera.setViewOffset(size.w, size.h, -sx, -sy, size.w, size.h);
+    camera.setViewOffset(size.w, size.h, 0, -sy, size.w, size.h);
   }
 
   function updateCamera(dt, t) {
@@ -127,30 +166,40 @@ export function createWorld(opts) {
 
   function updateTags() {
     const v = new Vector3();
-    const r = f < 0.7 && opts.avoid ? opts.avoid().getBoundingClientRect()
-      : null;
-    items.forEach((it) => {
-      v.set(it.p.x, 4.6, it.p.z).project(camera);
+    const blockers = [...document.querySelectorAll('.hero-copy, .card')]
+      .map((e) => e.getBoundingClientRect())
+      .filter((r) => r.bottom > 0 && r.top < innerHeight);
+    const box = canvas.getBoundingClientRect();
+    const placed = [];
+    const order = [...items].sort((a, b) => b.focus - a.focus);
+    order.forEach((it) => {
+      v.set(it.p.x, 4.7, it.p.z).project(camera);
       const x = (v.x * 0.5 + 0.5) * size.w;
       const y = (-v.y * 0.5 + 0.5) * size.h;
-      const inView = v.z < 1 && x > 20 && x < size.w - 80
-        && y > 80 && y < size.h - 20;
+      const w = it.el.offsetWidth || 150;
+      const r = { l: box.left + x - w / 2, t: box.top + y - 18,
+        r: box.left + x + w / 2, b: box.top + y + 18 };
+      const inView = v.z < 1 && r.l > box.left + 8 && r.r < box.right - 8
+        && y > 70 && y < size.h - 24;
+      const hit = (o) => r.l < o.right + 10 && r.r > o.left - 10
+        && r.t < o.bottom + 6 && r.b > o.top - 6;
+      const clash = blockers.some(hit) || placed.some((o) => r.l < o.r + 8
+        && r.r > o.l - 8 && r.t < o.b + 4 && r.b > o.t - 4);
       const wide = size.w > 760;
-      const hidden = r && x > r.left - 30 && x < r.right
-        && y > r.top - 30 && y < r.bottom;
-      const show = inView && !hidden && (wide || it.focus > 0.5)
+      const show = inView && !clash && (wide || it.focus > 0.5)
         && f < path.count - 1.5;
-      const off = rtl ? -it.el.offsetWidth : 0;
-      it.el.style.transform = `translate(${(x + off).toFixed(1)}px,`
+      if (show) placed.push(r);
+      it.el.style.transform = `translate(${(x - w / 2).toFixed(1)}px,`
         + `${y.toFixed(1)}px)`;
       it.el.classList.toggle('on', show);
-      it.el.classList.toggle('hot', it.hot > 0.5);
+      it.el.classList.toggle('hot', it.hot > 0.5 || it.focus > 0.6);
     });
   }
 
   function pick() {
     ray.setFromCamera(pointer, camera);
-    const hit = ray.intersectObjects(items.map((i) => i.hit), false)[0];
+    const hit = ray.intersectObjects(items.filter((i) => i.s.status === 'live')
+      .map((i) => i.hit), false)[0];
     hovered = hit ? hit.object.userData.id : null;
     canvas.parentElement.style.cursor = hovered ? 'pointer' : '';
   }
@@ -183,12 +232,14 @@ export function createWorld(opts) {
     updateCamera(dt, t);
     if (opts.pickable) pick();
     items.forEach((it, i) => {
-      const goal = Math.max(0, 1 - Math.abs(f - (i + 1)));
+      const stop = it.s.status === 'live' ? i + 1 : layout.live + 1;
+      const goal = Math.max(0, 1 - Math.abs(f - stop));
       it.focus += (goal - it.focus) * (1 - Math.exp(-dt * 4));
       it.hot += ((hovered === it.s.id ? 1 : 0) - it.hot) * 0.15;
       const e = Math.min(1, it.focus + it.hot * 0.8);
       setFocus(it.mats, e);
       it.tick(t + i * 1.7, e);
+      if (it.mirror) it.mirror.tick(t + i * 1.7, e);
       it.link.material.uniforms.uFocus.value = e;
       if (it.extra.length) {
         const [pool, light, sparks] = it.extra;
@@ -198,7 +249,14 @@ export function createWorld(opts) {
       }
     });
     core.userData.tick(t);
-    renderer.render(scene, camera);
+    if (bloomOn && level !== 'low') {
+      // render targets get the clear colour encoded once too often
+      renderer.setClearColor(CLEAR_RT, 1);
+      composer.render(dt);
+    } else {
+      renderer.setClearColor(C.ink, 1);
+      renderer.render(scene, camera);
+    }
     updateTags();
     governor(dt);
     if (frames === 3) opts.onReady();

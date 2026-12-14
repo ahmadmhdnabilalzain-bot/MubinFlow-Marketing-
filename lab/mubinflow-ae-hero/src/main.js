@@ -3,8 +3,6 @@ import './styles/base.css';
 import './styles/hero.css';
 import './styles/panels.css';
 import './styles/index.css';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { SECTORS } from './data/sectors.js';
 import { ordered } from './layout.js';
@@ -13,6 +11,7 @@ import { gpuLooksWeak } from './gpu.js';
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
 const mode = params.get('mode'); // 'poster' | '3d' (forces, for testing)
+const SPLIT = '(min-aspect-ratio: 1/1) and (min-width: 900px)';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rtl = root.dir === 'rtl';
 const sectors = ordered(SECTORS);
@@ -65,53 +64,62 @@ function wireLinks() {
   });
 }
 
+// Open tools only (LEDGER 4dx): Lenis for the smooth scroll, and our own
+// scroll-to-chapter mapping, IntersectionObserver reveals and rail.
 function wireScroll() {
-  gsap.registerPlugin(ScrollTrigger);
   lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
-  $$('.panel').forEach((p) => ScrollTrigger.create({
-    trigger: p, start: 'top 65%', once: true,
-    onEnter: () => p.classList.add('in'),
-  }));
+  const frame = (t) => { lenis.raf(t); requestAnimationFrame(frame); };
+  requestAnimationFrame(frame);
   const dots = $$('.rail a');
-  $$('[data-chapter]').forEach((el, i) => ScrollTrigger.create({
-    trigger: el, start: 'top 55%', end: 'bottom 55%',
-    onToggle: (s) => s.isActive && dots.forEach((d, j) =>
-      d.classList.toggle('on', i === j)),
-  }));
-  gsap.to('.hero-copy', {
-    yPercent: -14, ease: 'none',
-    scrollTrigger: { trigger: '.hero', start: 'top top',
-      end: 'bottom top', scrub: true },
-  });
-  ScrollTrigger.create({
-    start: 0, end: 'max',
-    onUpdate: () => world?.setProgress(chapterPosition()),
-  });
-  ScrollTrigger.create({
-    trigger: '.index', start: 'top top',
-    onToggle: (s) => world?.setActive(!s.isActive),
-  });
-  ScrollTrigger.addEventListener('refresh', measure);
-  addEventListener('resize', () => ScrollTrigger.refresh());
+  const chapters = $$('[data-chapter]');
+  let live = -1;
+  const onScroll = () => {
+    const f = chapterPosition();
+    world?.setProgress(f);
+    const now = Math.round(f);
+    if (now !== live) {
+      live = now;
+      dots.forEach((d, j) => d.classList.toggle('on', j === now));
+    }
+    const idx = document.querySelector('.index');
+    world?.setActive(idx.getBoundingClientRect().top > 0);
+  };
+  lenis.on('scroll', onScroll);
+  addEventListener('scroll', onScroll, { passive: true });
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in');
+    io.unobserve(e.target);
+  }), { rootMargin: '0px 0px -30% 0px' });
+  $$('.panel').forEach((p) => io.observe(p));
+  new ResizeObserver(measure).observe(document.body);
+  addEventListener('resize', measure);
+  onScroll();
+  return chapters;
 }
+
+// The rendered still is only fetched when the canvas is not coming, so
+// the text stays the largest paint on the way in.
+function showPoster() { root.classList.add('poster-on'); }
 
 async function loadWorld() {
   const canvas = document.getElementById('world');
-  if (gpuLooksWeak() && mode !== '3d') return;
+  if (gpuLooksWeak() && mode !== '3d') return showPoster();
   const mod = await import('./scene/index.js');
   const names = Object.fromEntries(sectors.map((s) => [s.id,
-    document.querySelector(`#s-${s.id} .sec`).textContent]));
+    document.querySelector(`[data-sector="${s.id}"] .sec`).textContent]));
   const phone = innerWidth < 760 || (navigator.deviceMemory || 4) <= 2;
   world = mod.createWorld({
     canvas, sectors, rtl, names, tagsEl: document.getElementById('tags'),
     avoid: () => document.querySelector('.hero-copy'),
     quality: params.get('q') || (phone ? 'mid' : 'high'),
+    chips: { live: document.querySelector('.status.live').textContent,
+      soon: document.querySelector('.status.soon').textContent },
+    isSplit: () => matchMedia(SPLIT).matches,
     force: mode === '3d', pickable: matchMedia('(pointer: fine)').matches,
     onReady: () => root.classList.add('has-3d'),
-    onFail: () => { root.classList.remove('has-3d'); world?.dispose(); },
+    onFail: () => { root.classList.remove('has-3d'); world?.dispose();
+      showPoster(); },
   });
   world.setProgress(chapterPosition());
   world.start();
@@ -121,7 +129,7 @@ async function loadWorld() {
   if (matchMedia('(pointer: fine)').matches) {
     addEventListener('click', () => {
       const id = world?.hovered();
-      if (id) goTo(`#s-${id}`);
+      if (id) goTo(`#s-${id}`); // live objects only
     });
   }
   stage.dataset.ready = '1';
@@ -130,9 +138,9 @@ async function loadWorld() {
 function boot() {
   wireLinks();
   measure();
-  if (reduced) return; // static poster, no smooth scroll, no canvas
+  if (reduced) { addEventListener('load', showPoster); return; }
   wireScroll();
-  if (mode === 'poster') return;
+  if (mode === 'poster') return showPoster();
   const later = () => loadWorld().catch((e) => console.warn('3D off', e));
   addEventListener('load', () => (self.requestIdleCallback
     ? requestIdleCallback(later, { timeout: 1500 })

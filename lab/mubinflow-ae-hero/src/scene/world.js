@@ -25,6 +25,7 @@ export function makeFloor(time) {
       void main() {
         vec2 g = abs(fract(vP - 0.5) - 0.5) / fwidth(vP);
         float grid = 1.0 - min(min(g.x, g.y), 1.0);
+        grid *= 1.0 - smoothstep(0.25, 0.9, max(fwidth(vP.x), fwidth(vP.y)));
         float r = length(vP);
         float ring = 1.0 - smoothstep(0.0, 0.05, abs(r - uR));
         float ring2 = 1.0 - smoothstep(0.0, 0.04, abs(r - uR * 1.55));
@@ -32,7 +33,7 @@ export function makeFloor(time) {
         float fade = 1.0 - smoothstep(5.0, 26.0, r);
         float a = (grid * 0.11 + ring * 0.55 + ring2 * 0.18
           + sweep * 0.06) * fade;
-        gl_FragColor = vec4(0.957, 0.965, 0.973, a);
+        gl_FragColor = vec4(0.905, 0.922, 0.939, pow(a, 2.0));
       }`,
   });
   m.extensions = { derivatives: true };
@@ -92,7 +93,7 @@ export function makeLink(from, live, time) {
         float dash = step(0.5, fract(vUv.x * 46.0));
         float a = mix(0.16 * dash, 0.35 + pulse * 0.9, uLive);
         a *= 0.8 + uFocus * 0.8;
-        gl_FragColor = vec4(uColor, a);
+        gl_FragColor = vec4(uColor, pow(min(a, 1.0), 1.6));
       }`,
   });
   return new Mesh(geo, mat);
@@ -108,7 +109,7 @@ export function makePool(x, z) {
     fragmentShader: `varying vec2 vUv; uniform float uI;
       void main() { float d = length(vUv - 0.5) * 2.0;
         float a = pow(max(1.0 - d, 0.0), 2.2) * uI;
-        gl_FragColor = vec4(0.969, 0.788, 0.282, a); }`,
+        gl_FragColor = vec4(0.93, 0.58, 0.065, a); }`,
   }));
   m.rotation.x = -Math.PI / 2;
   m.position.set(x, 0.02, z);

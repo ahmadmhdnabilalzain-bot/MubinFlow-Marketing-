@@ -4,7 +4,7 @@
 // In right-to-left pages the ring is mirrored: the first sector is on
 // the right, where an Arabic reader starts.
 
-export const RING_RADIUS = 7;
+export const RING_RADIUS = 8.6;
 
 export function ringLayout(sectors, rtl = false) {
   const n = sectors.length;
