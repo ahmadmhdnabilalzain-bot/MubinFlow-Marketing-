@@ -1,6 +1,6 @@
 # Attribution settings and why platforms disagree
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Use when the platform report, analytics and the client's records give
 different numbers. Definitions of models live in the
@@ -63,3 +63,41 @@ the CRM shows 9 booked discovery calls from LinkedIn sources. Report
 9 as the result, 14 as platform-reported, and say the gap of 56% is
 mostly form submissions that never booked. Fix by importing booked
 calls as the optimisation event.
+
+## Changing the model: what moves (read 2026-12-14)
+
+- Data-driven is the default for most Google conversion actions and
+  every action is eligible; 200 conversions and 2,000 interactions in
+  30 days is advice, not a gate [S13300].
+- After a change expect fractional conversions, a dip in the newest
+  days (credit arrives with a time lag) and credit shifting between
+  campaigns [S13301]. Wait out "Avg. days to conversion" in the path
+  metrics report before judging.
+- Bids and targets must follow the model. Add "Conversions (current
+  model)" and "Cost / conv. (current model)", exclude the newest two
+  weeks, take the percentage change in cost per conversion and move
+  each campaign's Target CPA by that same percentage. Google's own
+  example: 1.25 to 0.89 is a 29% fall, so lower the target 29%
+  [S13301]. For Target ROAS use the value columns the same way.
+- Skipping this step bids too low on the lower-funnel brand campaign
+  and too high on the upper-funnel campaign (Google's own case).
+
+## Traps
+
+1. Switching model and target in two steps, so a month of data is
+   unreadable. Change both on one date and write the date down.
+2. Comparing a data-driven month with a last-click month in a report.
+3. Reading fractional conversions as tracking errors.
+4. Using the platform's longest window to flatter a short sales cycle.
+
+## Choosing
+
+- Data-driven, default: fits accounts with steady conversions and
+  several touches (search plus video plus Demand Gen). Does not fit an
+  account under about 30 conversions a month; there it adds noise.
+- Last click: fits a tiny account, a one-touch brand search build, or
+  a test that needs the same count as the record. Hides upper funnel.
+- Platform view against the client's record: always report both; use
+  the record for money decisions.
+- Window: 7-day click for impulse purchase; 30 days or longer for
+  clinics, education and B2B [judgment].

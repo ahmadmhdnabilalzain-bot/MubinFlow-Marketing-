@@ -105,3 +105,14 @@ release and the [pre-launch checklist](../checklists/pre-launch.md).
 ## Effort
 
 About half a day for a new client; two hours for a quarterly update.
+
+## Choosing
+
+- Full plan: fits a monthly spend over about AED 10,000 or two or more
+  platforms. A one-page plan with the same fields fits a small,
+  single-platform account.
+- Options rejected, one line each: fits every plan
+  ([record](../library/m17/options-rejected-record.md)). A full paper
+  fits only a contested budget.
+- Signed-off plan, then release: always; the plan never launches by
+  itself.

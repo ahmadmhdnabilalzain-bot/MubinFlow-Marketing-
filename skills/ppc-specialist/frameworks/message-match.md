@@ -1,6 +1,6 @@
 # Message match: ad to landing page
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Use when briefing copy, reviewing a page for a campaign, or diagnosing
 good clicks that do not convert.
@@ -54,3 +54,14 @@ Ad: "AC repair in Abu Dhabi, a technician within 2 hours." Page: home
 page with a six-field quote form. Fix: dedicated repair page, hero
 line repeating the promise, call and WhatsApp buttons, a three-field
 form, and an emergency number shown during dispatcher hours only.
+
+## Choosing
+
+- One dedicated page per ad group: fits services where price or
+  response time differs (repair, clinic, movers). A shared page fits
+  a short catalogue where the offer is the same everywhere.
+- Call and WhatsApp above the fold: fits phone-led services in the
+  UAE. A form first: fits high-ticket enquiries that need qualifying.
+- Dynamic insertion: fits a large, clean catalogue; does not fit a
+  small account where one wrong name costs trust.
+- Arabic ad on an English page: never; hold the ad until the page exists.

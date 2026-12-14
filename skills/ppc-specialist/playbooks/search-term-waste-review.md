@@ -90,3 +90,19 @@ conversion was shown to be false.
 ## Effort
 
 Twenty minutes a week once the line is set; an hour in the first month.
+
+## Traps
+
+1. Blocking a term that converts through a call the tracking misses.
+2. Adding a negative in one language only.
+3. Exact-match negatives that miss plural and close forms.
+4. Reviewing a window with the newest two days included.
+
+## Choosing
+
+- Weekly review: fits any account over AED 100 a day. Daily review
+  fits only the first 72 hours. A monthly read fits an account under
+  AED 1,500 a month.
+- Campaign-level negatives: fit intent leaks (jobs, free). Account
+  lists fit words that never buy for the client. Ad-group negatives
+  fit routing a term to its best group.
