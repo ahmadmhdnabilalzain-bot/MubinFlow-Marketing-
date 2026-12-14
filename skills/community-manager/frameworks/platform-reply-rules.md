@@ -85,3 +85,28 @@ Daleel: someone comments "need AC repair today". A private reply within
 7 days is allowed once: "Thanks, send your area and a time here and
 Mariam will call." If they answer inside 24 hours you may continue; if
 not, the window closes and you reply publicly instead. [S3]
+
+## Re-read 2026-12-14
+
+- WhatsApp Business Policy: contact only people who gave their number
+  and opted in to later messages; the business owns the method of
+  opt-in and the proof. Start a conversation only with an approved
+  template; reply without a template inside the 24-hour window, which
+  resets with each user message; automation in the window needs a
+  prompt, clear and direct route to a person. Best practice is a
+  separate opt-in per message category and per calls. [S4]
+- The service window is a timer per user and business, so a reply at
+  hour 23 does not extend it; only a new user message does. [S5]
+
+## Choosing
+
+- A person asks a question under a post: reply in public, and a private
+  reply only if the answer needs their details. Not a DM list.
+- A customer wrote in the last 24 hours: free-form reply, a route to a
+  person. Not a template.
+- The window has closed and the client wants to follow up: an approved
+  template, and only if the person opted in. Not a free-form message.
+- Someone commented but never messaged: one Instagram private reply
+  inside 7 days. Not WhatsApp, which needs opt-in.
+- A tool offers to automate replies: check it uses the platform's API
+  and hands to a person. Not a scraper or an extension.
