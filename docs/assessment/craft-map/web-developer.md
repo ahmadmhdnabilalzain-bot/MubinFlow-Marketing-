@@ -57,8 +57,7 @@ searches, not from every line.
 - Testing (unit, component, end-to-end): held (library/f4/testing-and-ci.md)
 - Version control, branching and CI/CD: held
   (library/f4/testing-and-ci.md, frameworks/delivery-pipeline-policy.md)
-- Docker, environments and secrets: thin (library/f4/build-tools.md).
-  Environment variables and secrets held; Docker absent
+- Docker, environments and secrets: held (library/j10/secrets-and-config.md)
 
 ### Experience
 **Interaction**
@@ -117,8 +116,8 @@ searches, not from every line.
 **Teardown**
 - Award-site teardowns and page patterns: held (frameworks/award-teardown-a.md,
   b, c, page-patterns-from-teardown.md)
-- Awwwards, FWA and CSS Design Awards jury criteria: thin
-  (frameworks/award-techniques.md). Techniques held; no jury score model
+- Awwwards, FWA and CSS Design Awards jury criteria: held
+  (library/j10/award-jury-model.md); live criteria read on the day
 
 ### Design
 **UX**
@@ -132,8 +131,8 @@ searches, not from every line.
 - UX writing and content: held (frameworks/ux-writing-and-content.md)
 - Accessibility WCAG 2.2 AA: held (frameworks/accessibility-aa.md,
   accessible-design.md)
-- Accessibility testing with assistive tech: thin (tools.md). Tool list; no
-  screen-reader test scripts (VoiceOver, NVDA)
+- Accessibility testing with assistive tech: held
+  (library/j10/screen-reader-tests.md)
 - Hero-first and brand-led design: held (playbooks/hero-first.md,
   frameworks/brand-and-art-direction.md)
 - Design to dev hand-off and Figma Dev Mode: held
@@ -176,14 +175,12 @@ searches, not from every line.
 - Core Web Vitals including INP: held (playbooks/core-web-vitals.md,
   frameworks/performance-budget.md)
 - Image, video and font optimisation: held (frameworks/media-and-fonts.md)
-- Edge, CDN and caching (Cloudflare): thin
-  (frameworks/server-side-and-dedup.md). No cache rules, headers or edge
-  function recipes
+- Edge, CDN and caching (Cloudflare): held (library/j10/edge-caching.md)
 - Third-party script control: held
   (playbooks/vendor-control-slow-interaction.md)
 **Security**
-- Web security basics, CSP and headers: thin (frameworks/security-basics.md).
-  Basics; no CSP build, SRI, rate limits or dependency audit
+- Web security basics, CSP and headers: held
+  (library/j10/csp-and-hardening.md, frameworks/security-basics.md)
 - Domains, DNS and hosting: held (playbooks/domains-dns-hosting.md,
   host-and-domain-setup.md)
 - Consent, privacy and data layer: held (frameworks/consent-and-data-layer.md,

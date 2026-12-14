@@ -44,8 +44,8 @@ searches, not from every line.
   wcag-22-design.md)
 - Colour management, ICC, CMYK and spot colour: held (frameworks/print.md,
   playbooks/prepare-print-files.md)
-- Colour across screens, HDR and wide gamut: thin (frameworks/colour.md). P3 and
-  HDR not covered
+- Colour across screens, HDR and wide gamut: held
+  (library/j10/wide-gamut.md)
 **Type**
 - Typography: scale, leading, measure: held (frameworks/type.md)
 - Arabic type and lettering systems: held (frameworks/arabic-type.md,
@@ -54,8 +54,9 @@ searches, not from every line.
   licensing.md)
 - Type pairing across Arabic and Latin: held (frameworks/arabic-type.md,
   bilingual.md playbook)
-- Type design and custom lettering method: held at glyph level
-  (library/f1/tools-fontforge.md); variable-font design not covered
+- Type design and custom lettering method: held
+  (library/j10/lettering-method.md, library/f1/tools-fontforge.md);
+  variable-font design not covered
 
 ### Craft
 **Image**
@@ -93,9 +94,8 @@ searches, not from every line.
   responsive-layout.md)
 - Screens at distance and large format: held (frameworks/screens-at-distance.md,
   large-format-and-objects.md)
-- Signage, wayfinding and exhibition stands: thin
-  (frameworks/screens-at-distance.md). Reading distances only; no wayfinding
-  system or stand design
+- Signage, wayfinding and exhibition stands: held
+  (library/j10/wayfinding.md, library/j10/stand-design.md)
 - Packaging and finishing: held (frameworks/packaging-and-finishing.md,
   examples/tea-tin-barcode.md)
 - Motion graphics and micro-interaction: held (frameworks/micro-interaction.md,
@@ -133,17 +133,15 @@ searches, not from every line.
   release-unsigned-work.md)
 - Print file preparation and press checks: held
   (playbooks/prepare-print-files.md, press-and-screen-on-site.md)
-- Print vendor management and proofing: thin (frameworks/print.md). No vendor
-  brief, proof types or colour-bar reading
+- Print vendor management and proofing: held
+  (library/j10/print-vendor-and-proofs.md)
 - Design critique vocabulary and taste: held (taste pack)
-- Design ethics and dark patterns: thin
-  (frameworks/consent-and-disclosure-design.md). Consent only; no wider ethics
-  rule set
+- Design ethics and dark patterns: held (library/j10/design-ethics.md)
 **UAE**
 - UAE regulatory marks and bilingual claims on artwork: held (uae.md, compliance
   pack)
-- Ramadan and national-day visual codes: thin (uae-market/tone-imagery.md).
-  Imagery tone only; no visual code library
+- Ramadan and national-day visual codes: held
+  (library/j10/seasonal-visual-codes.md, uae-market/tone-imagery.md)
 - Local print and sign market: thin (uae.md). No vendor map or turnaround rules
 
 ### Tools

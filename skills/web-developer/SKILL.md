@@ -246,5 +246,5 @@ Templates, examples, checklists, reference:
 - [Engineering index](library/f4/index.md): read for code, APIs, auth.
 - [Motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.
 - [Real-time 3D](library/w1/index.md): read first for any 3D page.
-- [Rich sites](w4-index.md) [files](library/rich/index.md) [repos](repos-w4.md)
 - [Quality depth](library/j10/index.md): read for CSP, caching, readers.
+- [Rich sites](w4-index.md) [files](library/rich/index.md) [repos](repos-w4.md)
