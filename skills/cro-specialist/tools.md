@@ -86,8 +86,8 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
     free allowances [S31].
   - Shopify [unverified: the Rollouts help page redirected to the
     themes index on 2026-12-14]: Rollouts can schedule and A/B
-    test whole themes, checkout and customer account configurations; it compares entire
-    set-ups, not single elements [S32].
+    test whole themes, checkout and customer account configurations;
+    it compares entire set-ups, not single elements [S32].
 - Choosing: Shopify clients with enough traffic use Rollouts for big
   changes; content sites use a client-side tool with a snippet; a
   client with a developer may use feature flags. Below the traffic
