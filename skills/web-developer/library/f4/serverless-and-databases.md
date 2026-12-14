@@ -1,6 +1,8 @@
 # Serverless functions, databases and row-level security
 
-Verified: 2026-12-13 (Cloudflare, Supabase, PostgreSQL pages read).
+Verified: 2026-12-13 and again 2026-12-14 (Cloudflare Workers and D1
+limits, Supabase row level security and PostgreSQL index pages read
+again; S18907 to S18910).
 
 Use when: a site needs small server code (a form handler, a price lookup, a
 webhook receiver) or a small database (bookings, leads, a catalogue) and the
@@ -18,10 +20,18 @@ the choice from "Choosing".
   needs to remember lives in a database, a queue or a cache. [judgment]
 - Know the limits of the platform you pick. Cloudflare Workers
   documents per-request CPU time, memory (128 MB per isolate), and
-  size limits. On the page read, the free plan allows 10 ms of CPU
-  per request and the paid plan 30 seconds by default, up to 5
-  minutes; the page says the average Worker uses about 2.2 ms. Check
-  the live page before sizing heavy work. [S5447]
+  size limits. Read 2026-12-14: Free allows 100,000 requests a day,
+  10 ms of CPU per request and 50 subrequests; Paid has no request
+  cap, 30 seconds of CPU by default (settable up to 5 minutes) and
+  10,000 subrequests; both have 128 MB per isolate, 6 simultaneous
+  outgoing connections and a 64 MiB Worker size. Waiting on fetch,
+  KV or a database does not count as CPU time. The page says the
+  average Worker uses about 2.2 ms and that heavier work (auth,
+  server rendering, large payloads) is 10 to 20 ms. Going over
+  returns error 1102 "Worker exceeded resource limits"; the fix is
+  to stream bodies, keep big objects in KV, R2 or D1, or raise the
+  CPU limit on Paid. Check the live page before sizing heavy
+  work. [S5447][S18907]
 - Starting point: form handler, webhook receiver, a signed URL maker,
   a proxy that adds a secret key. Keep each under about 100 lines and
   one job.
@@ -45,7 +55,11 @@ the choice from "Choosing".
 - SQLite on the edge (Cloudflare D1): fits read-heavy sites and small
   apps; D1 lists a maximum database size of 10 GB on the paid plan and
   500 MB on free, so check the page before committing a growing
-  dataset. [S5446]
+  dataset. Read 2026-12-14: also 1 TB (Paid) or 5 GB (Free) a
+  whole account, Time Travel recovery for 30 days on Paid and 7 on
+  Free, 1000 queries per Worker invocation on Paid and 50 on Free,
+  2 MB a row and 100 KB per SQL statement. D1 is built to scale out
+  across many smaller databases (per tenant), not up. [S5446][S18908]
 - A hosted Postgres with an API (Supabase and similar): fits a small
   team that wants auth, storage and a database together.
 - Key-value or object storage: fits sessions, flags, uploads, caches;
@@ -67,6 +81,28 @@ the choice from "Choosing".
   policy per action. [S5444]
 - The `service_role` key bypasses row level security, so it stays on
   the server and never reaches a browser or a mobile build. [S5444]
+- Grants come first, then policies. Supabase's page (updated 7
+  December 2026) says a table in an exposed schema without RLS is
+  readable and writable by any role with a grant; on projects that
+  still grant `anon` and `authenticated` every privilege by default,
+  revoke what the app does not use, because adding a policy does not
+  take a grant back. A missing grant raises error 42501 before any
+  policy runs, so check grants before changing a policy that should
+  have allowed the request. [S18909]
+- Write the policy as `(select auth.uid()) = user_id` so the call is
+  evaluated once, not per row. `using` checks the existing row and
+  `with check` the resulting row on update. [S18909]
+- A policy `to anon using (true)` hands every signed-out visitor
+  every row the grants reach; use it only for public data. An
+  anonymous Supabase Auth user is not the `anon` role: it assumes
+  `authenticated` and carries an `is_anonymous` claim. [S18909]
+- Views bypass RLS by default (created as the `postgres` user, so
+  security definer); a view over a protected table leaks the rows
+  its policy withholds. Treat each view as a table. [S18909]
+- The vendor procedure per table: enable RLS and set grants, one
+  policy per operation, a `.sql` file under `supabase/tests/` that
+  asserts allow and deny for select, insert, update and delete as
+  `anon` and `authenticated`, then `supabase test db`. [S18909]
 - Starting point: `enable row level security`; policy for select where
   `auth.uid() = user_id`; separate insert, update and delete policies;
   an index on the column the policy checks.
@@ -81,7 +117,8 @@ the choice from "Choosing".
 ## Indexes and queries
 
 - Rule: an index lets the database find rows without scanning the table;
-  it speeds reads and costs a little on every write. [S5445]
+  it speeds reads and costs a little on every write (PostgreSQL
+  manual, read 2026-12-14). [S5445][S18910]
 - Starting point: index every foreign key, every column used in a policy
   or a frequent `where`, and the pair used in a common sort; check with
   `explain analyze` before and after. [judgment]
@@ -98,6 +135,10 @@ the choice from "Choosing".
 
 ## Choosing
 
+- Choose by what breaks first: Workers CPU and subrequests (Free
+  10 ms, 50) decide function size; D1 size and row size decide the
+  store; grants and policies decide whether a browser may talk to
+  the database at all. [judgment]
 - A function plus a form tool: fits a lead form (no database owned by
   you). Misfit: anything you must query later.
 - A function plus Postgres: fits bookings, quotes, a members list.

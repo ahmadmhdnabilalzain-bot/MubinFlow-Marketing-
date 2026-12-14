@@ -1,6 +1,8 @@
 # Playbook: domains, DNS, email authentication, certificates, hosting
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (Let's Encrypt, HSTS preload, Cloudflare CNAME
+flattening, AWS regions and IANA .ae pages read again; S18917 to
+S18921). Sender rules: read by the crm-email-specialist pack.
 
 **Trigger**: new site or move, new sending service, mail going to spam,
 certificate trouble, or domain renewal.
@@ -27,17 +29,29 @@ certificate trouble, or domain renewal.
    one old TTL.
 4. **Make the change** (A, AAAA, CNAME, MX, TXT). A CNAME cannot sit at
    the zone apex under DNS standards; use the DNS provider's CNAME
-   flattening or an A record. [S117]
+   flattening or an A record. Cloudflare's page (updated 24 June
+   2026) says flattening resolves the target to its final IP and
+   returns that instead of a CNAME. [S117][S18919]
 5. **CAA.** Add a CAA record naming the authorities allowed to
    issue, e.g. `0 issue "letsencrypt.org"`. [S117]
 6. **Certificates.** Automate issuance and renewal; Let's Encrypt
-   certificates last 90 days (a six-day option exists) and are renewed
-   about every 60 days. [S115] Lifetimes across the industry are
-   shrinking. [S114] Done when renewal has run once without help.
+   certificates last 90 days; subscribers may opt in to six-day
+   certificates; the FAQ says these lifetimes cannot be adjusted and
+   recommends renewing 90-day certificates every 60 days and six-day
+   ones every three (read 2026-12-14). [S115][S18917] Lifetimes
+   across the industry are shrinking. [S114] Done when renewal has
+   run once without help.
 7. **HTTPS and HSTS.** Redirect HTTP to HTTPS, fix mixed content, set
    HSTS. Preload only if every subdomain serves HTTPS, with
    `max-age` of at least 31536000, `includeSubDomains` and `preload`;
-   removal is slow. [S116]
+   removal is slow. [S116] The preload site (read 2026-12-14) tells
+   you to ramp `max-age` in stages: 300 seconds, then 604800 (one
+   week), then 2592000 (one month), waiting each full `max-age`
+   and watching traffic and revenue between stages. It says HSTS is
+   recommended but preloading is not: the gain is small next to
+   plain HSTS, it covers every subdomain including internal ones,
+   and a new entry takes months to reach stable Chrome. A redirect
+   from the HTTPS site must carry the header itself. [S18918]
 8. **Email authentication.**
    - SPF: one TXT record listing every sender; one record only.
    - DKIM: 2048-bit key per sending service (1024 minimum). [S111]
@@ -62,7 +76,9 @@ certificate trouble, or domain renewal.
    AWS (me-central-1, opt-in) and Azure (UAE North Dubai, UAE Central
    Abu Dhabi restricted); Google Cloud lists no UAE region (the
    nearest is outside the UAE). [S119][S120][S121] A CDN with a Dubai
-   city location covers static assets. [S122] Measure from UAE mobile.
+   city location covers static assets. [S122] AWS's regions table,
+   read 2026-12-14, lists Middle East (UAE) `me-central-1` beside
+   Bahrain `me-south-1`. [S18920] Measure from UAE mobile.
 10. **Verify.** Check the live site from two networks, the
     certificate chain, the redirect from `www` to apex (or the reverse),
     email tests, and the old host kept for a week as fallback.
@@ -79,7 +95,23 @@ certificate trouble, or domain renewal.
   of them needs are in seo-specialist playbooks/log-file-analysis.md.
 - **DNSSEC**: IANA's record for `.ae` (updated 2021) showed no secure
   delegation; current status is unconfirmed, so do not enable DNSSEC
-  on a `.ae` zone without checking the registrar. [S102][unverified]
+  on a `.ae` zone without checking the registrar. IANA's page, read
+  2026-12-14, still shows "Insecure Delegation: this delegation is
+  not secured using DNSSEC" and a last-updated date of 2021-10-19,
+  so the earlier reading stands. [S102][S18921]
+
+## Choosing
+
+- Staged HSTS without preload: fits nearly every client site; the
+  stages cost days, not money.
+- HSTS preload: fits a brand that controls every subdomain and can
+  wait months. Misfit: an agency site with forgotten subdomains or
+  a client who may change host; removal is slow.
+- Apex CNAME flattening: fits Cloudflare or a DNS host that offers
+  it. Misfit: a host that does not; use an A record there.
+- Hosting region: the UAE region when data rules or latency matter
+  and the stack runs there; otherwise a CDN edge in Dubai.
+  [judgment]
 
 ## Failure modes
 

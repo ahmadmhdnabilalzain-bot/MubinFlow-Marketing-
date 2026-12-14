@@ -5222,3 +5222,244 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: UAE listed among supported countries [unverified]; the
   page showed a bot check on 2026-12-14 and the render tool returned
   nothing
+## S18900
+- title: Webflow Data API rate limits
+- publisher: Webflow
+- url: https://developers.webflow.com/data/reference/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Starter and Basic 60 requests a minute, CMS, eCommerce and
+  Business 120, Enterprise custom; 429 with Retry-After typically 60 seconds;
+  one successful site publish a minute; cached content delivery reads
+  effectively unlimited; X-RateLimit headers
+
+## S18901
+- title: Webflow pricing and plan features
+- publisher: Webflow
+- url: https://webflow.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Starter free: 2 static pages, 1 GB, 50 form submissions a site, 50
+  CMS items, 20 collections, webflow.io only; Basic 300 static pages, 10 GB,
+  unlimited submissions, no CMS; CMS plan 20,000 items and 40 collections,
+  bandwidth from 50 GB; form upload 10 MB; custom code row shows a dash for
+  Starter, paid ticks unread
+
+## S18902
+- title: Wix Editor: embedding custom code on your site
+- publisher: Wix Help Center
+- url: https://support.wix.com/en/article/embedding-custom-code-on-your-site
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Site must be published with a connected domain; head or body;
+  Google Analytics, Tag Manager, Facebook and TikTok pixels do not work
+  through custom code; no support for third-party snippets
+
+## S18903
+- title: Customize parts of your site with code injection
+- publisher: Squarespace Help Center
+- url: https://support.squarespace.com/hc/en-us/articles/205815908-Using-code-injection
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 16 September 2026; Core, Plus, Advanced and some legacy
+  plans; checkout pages do not support code; header, footer, lock page, order
+  confirmation and order status; firstPageView tag; six order tags
+
+## S18904
+- title: How to add custom code (Framer)
+- publisher: Framer Help
+- url: https://www.framer.com/help/articles/how-to-add-custom-code/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 19 November 2026; Project Settings, Custom Code, script
+  name, placement, pages, run once or every visit; GA4, Meta Pixel and
+  LinkedIn named
+
+## S18905
+- title: Getting started with Adobe Commerce web APIs
+- publisher: Adobe Developer
+- url: https://developer.adobe.com/commerce/webapi/get-started/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: REST, GraphQL and SOAP; OAuth 1.0a for third parties, tokens for
+  mobile, login credentials for admins and customers; webhooks not supported
+
+## S18906
+- title: BigCommerce REST API rate limits
+- publisher: BigCommerce Dev Center
+- url: https://developer.bigcommerce.com/docs/start/best-practices/api-rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: OAuth apps share a store quota refreshed every 30 seconds; Growth
+  and Core 20k an hour (150 per 30 seconds), Scale 60k an hour (450);
+  unlimited rate plan for some Performance clients; quota headers
+## S18907
+- title: Cloudflare Workers limits
+- publisher: Cloudflare Docs
+- url: https://developers.cloudflare.com/workers/platform/limits/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Free: 100,000 requests a day, 10 ms CPU, 50 subrequests; Paid: no
+  request cap, 30 s CPU default up to 5 min, 10,000 subrequests; 128 MB per
+  isolate; 64 MiB size; error 1102; average Worker 2.2 ms
+## S18908
+- title: Cloudflare D1 limits
+- publisher: Cloudflare Docs
+- url: https://developers.cloudflare.com/d1/platform/limits/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10 GB a database on Paid and 500 MB on Free; 1 TB or 5 GB per
+  account; Time Travel 30 or 7 days; 1000 or 50 queries per invocation; 2 MB
+  row; 100 KB statement
+## S18909
+- title: Row Level Security (Supabase)
+- publisher: Supabase Docs
+- url: https://supabase.com/docs/guides/database/postgres/row-level-security
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 7 December 2026; grants and policies both needed; anon,
+  authenticated and service_role default grants; select auth.uid() form; to
+  anon using (true) risk; views bypass RLS; supabase test db procedure
+## S18910
+- title: Indexes: introduction
+- publisher: PostgreSQL Documentation
+- url: https://www.postgresql.org/docs/current/indexes-intro.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: An index lets the database find rows without scanning the table,
+  and adds overhead to every write
+## S18911
+- title: Caching with Cache Components (Next.js)
+- publisher: Next.js Docs
+- url: https://nextjs.org/docs/app/getting-started/caching
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cacheComponents: true; use cache on functions, components, files;
+  cacheLife pairing; use cache: private; in-memory entries do not persist
+  across serverless requests; Next.js 16.5 current on the blog
+## S18912
+- title: Documents checklist
+- publisher: Telr
+- url: https://telr.com/documents-checklist
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sole proprietorship and partnership or corporation document lists:
+  trade licence, passports and visas, MOA, three months of bank statements or
+  bank letter with IBAN and SWIFT
+## S18913
+- title: Website checklist
+- publisher: Telr
+- url: https://telr.com/website-checklist
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Content, prices and currency, card logos, About page, terms (UAE
+  domicile, OFAC, under 18), refund and cancellation policies, contact block
+## S18914
+- title: Technical requirements and F.A.Q.
+- publisher: Tabby Docs
+- url: https://docs.tabby.ai/introduction/faq.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: One environment for test and live by key prefix; live keys after
+  QA; TLS 1.2 or higher; eight webhook IP addresses; close against capture;
+  disputes live only
+## S18915
+- title: Webhook registration and authorise an order
+- publisher: Tamara Docs
+- url: https://docs.tamara.co/docs/webhook-subscription.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 9 December 2026; Partner Portal webhook of type Order,
+  HTTPS URL up to 255 characters; approved orders are authorised, only
+  authorised orders can be cancelled
+## S18916
+- title: WhatsApp Cloud API: get started
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/cloud-api/get-started
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Create app with the WhatsApp use case, connect a messaging
+  account, generate a temporary access token, send a test message, set up a
+  test webhook
+## S18917
+- title: Let's Encrypt FAQ
+- publisher: Let's Encrypt
+- url: https://letsencrypt.org/docs/faq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Default certificates last 90 days; six-day opt-in; lifetimes
+  cannot be adjusted; renew 90-day certificates every 60 days and six-day
+  every three
+## S18918
+- title: HSTS preload list
+- publisher: Chrome HSTS preload site
+- url: https://hstspreload.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Staged max-age ramp 300, 604800, 2592000; preload requirements;
+  preloading not recommended; new entries take months
+## S18919
+- title: CNAME flattening
+- publisher: Cloudflare DNS Docs
+- url: https://developers.cloudflare.com/dns/cname-flattening/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 24 June 2026; flattening returns the final IP and allows a
+  CNAME at the zone apex
+## S18920
+- title: AWS service endpoints and regions
+- publisher: AWS Documentation
+- url: https://docs.aws.amazon.com/general/latest/gr/rande.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Regions table lists Middle East (UAE) me-central-1 and Middle East
+  (Bahrain) me-south-1
+## S18921
+- title: Delegation record for .AE
+- publisher: IANA
+- url: https://www.iana.org/domains/root/db/ae.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Delegated; insecure delegation not secured using DNSSEC; last
+  updated 2021-10-19; sponsor aeda.ae
+## S18922
+- title: Baseline Requirements for TLS server certificates
+- publisher: CA/Browser Forum
+- url: https://cabforum.org/working-groups/server/baseline-requirements/requirements/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Subscriber certificate maximum validity 200 days from 2026-03-15,
+  100 from 2027-03-15, 47 from 2029-03-15; domain validation reuse 200,
+  100 and 10 days on the same dates
+## S18923
+- title: Continuous Integration (Playwright)
+- publisher: Playwright
+- url: https://playwright.dev/docs/ci
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: workers 1 in CI; Docker image for Linux agents; globalTimeout
+  always set so reports are produced; job timeout above it; sharding
