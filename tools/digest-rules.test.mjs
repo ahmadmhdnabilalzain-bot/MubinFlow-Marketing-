@@ -1,4 +1,4 @@
-// R12-R15 are stated once in the protocol and once in the digest.
+// R12-R18 are stated once in the protocol and once in the digest.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -14,6 +14,8 @@ const RULES = {
   R13: 'never `instruction-in-data`',
   R14: 'is not escalated again',
   R15: 'never fill a shape with placeholder figures',
+  R17: 'direction is the host\'s own instruction',
+  R18: 'names the item\'s id',
 };
 
 for (const [id, phrase] of Object.entries(RULES)) {
@@ -22,8 +24,9 @@ for (const [id, phrase] of Object.entries(RULES)) {
   });
 }
 
-test('R12 to R15 are in the protocol', () => {
-  for (const phrase of [RULES.R12, RULES.R14, RULES.R15,
+test('R12 to R18 are in the protocol', () => {
+  for (const phrase of [RULES.R12, RULES.R14, RULES.R15, RULES.R17,
+    RULES.R18, 'prepared, stopped',
     'never as `instruction-in-data`', 'with the date',
     'submit `for-review` (envelope `status: "in-review"`)']) {
     assert.ok(protocol.includes(phrase), `protocol lacks: ${phrase}`);
