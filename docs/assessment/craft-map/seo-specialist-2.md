@@ -9,16 +9,16 @@ Continues seo-specialist.md.
 - Google Business Profile optimisation: **held**.
   `seo-specialist/playbooks/local-seo.md`,
   `platform-specs/organic/google-business-profile.md`
-- Local pack ranking factors: **thin**. `seo-specialist/playbooks/local-seo.md`;
-  ranking factors named, no weighting or test method
-- Citations, NAP and directories: **thin**.
-`seo-specialist/playbooks/local-seo.md`; no UAE directory list and audit method
+- Local pack ranking factors: **held**.
+  `seo-specialist/library/l6/local-pack-weighting.md`
+- Citations, NAP and directories: **held**.
+  `seo-specialist/library/l6/uae-citation-directories.md`
 - Multi-location SEO: **held**.
   `seo-specialist/playbooks/local-seo-multi-location.md`
-- Reviews management and Q&A: **thin**. `seo-specialist/playbooks/local-seo.md`
-- Map and service-area pages: **thin**.
-  `seo-specialist/playbooks/local-seo-multi-location.md`; no service-area page
-  rules
+- Reviews management and Q&A: **held**.
+  `seo-specialist/library/l6/reviews-for-seo.md`
+- Map and service-area pages: **held**.
+  `seo-specialist/library/l6/service-area-pages.md`
 ### International
 
 **International**
@@ -56,9 +56,8 @@ Continues seo-specialist.md.
   `seo-specialist/frameworks/kpis-share-of-search.md`
 - Search Console reports and API: **held**.
   `seo-specialist/frameworks/search-console-reports.md`
-- Rank tracking methods: **thin**.
-  `seo-specialist/playbooks/monitoring-report.md`; no rank-tracking design
-  (device, location, language, sampling)
+- Rank tracking methods: **held**.
+  `seo-specialist/library/l6/rank-tracking-design.md`
 - Revenue attribution and forecasting: **held**.
   `seo-specialist/playbooks/revenue-attribution-forecast.md`
 - SEO testing designs: **held**. `seo-specialist/frameworks/seo-test-designs.md`
@@ -85,8 +84,8 @@ Continues seo-specialist.md.
   `seo-specialist/playbooks/governance-and-training.md`
 - Budgeting and scope under a cut: **held**.
   `seo-specialist/frameworks/scope-under-a-cut.md`
-- Agency and vendor SEO evaluation: **thin**.
-`seo-specialist/frameworks/link-quality-spam.md`; no vendor-evaluation scorecard
+- Agency and vendor SEO evaluation: **held**.
+  `seo-specialist/library/l6/vendor-scorecard.md`
 ### Choosing the approach
 
 **Choosing the approach**
@@ -109,15 +108,15 @@ Each: can the agency use it, and is it taught to vendor depth.
   `seo-specialist/frameworks/search-console-reports.md`
 - Bing Webmaster Tools. Use: free. Depth: partly.
   `seo-specialist/frameworks/other-engines.md`
-- Screaming Frog. Use: free to 500 URLs; licence needs the owner. Depth: partly.
-  `seo-specialist/tools.md`; no configuration and custom-extraction reference
+- Screaming Frog. Use: free to 500 URLs; licence needs the owner. Depth: yes.
+  `seo-specialist/library/l6/screaming-frog-reference.md`
 - Sitebulb, Lumar, Botify. Use: paid, needs the owner. Depth: no. Named only
 - Ahrefs, Semrush, Moz. Use: paid, needs the owner. Depth: partly.
   `seo-specialist/tools.md`; paid, needs the owner
 - Lighthouse and PageSpeed Insights. Use: free. Depth: yes.
   `google-data/pagespeed-api.md`, `pagespeed-recipes.md`
-- Chrome DevTools and Rich Results Test. Use: free. Depth: partly.
-  `seo-specialist/frameworks/structured-data.md`
+- Chrome DevTools and Rich Results Test. Use: free. Depth: yes.
+  `seo-specialist/library/l6/devtools-rich-results-workflow.md`
 - Schema Markup Validator and JSON-LD. Use: free. Depth: partly.
   `seo-specialist/frameworks/structured-data.md`
 - Google Trends and Keyword Planner. Use: free. Depth: no. Not taught for SEO
