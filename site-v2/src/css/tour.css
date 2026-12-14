@@ -1,0 +1,170 @@
+/* The tour: one pinned stage, four chapters on a camera path.
+   Static stack by default; `.live` (set before first paint when motion
+   is allowed and WebGL is real) pins the stage. */
+.tour { position: relative; background: var(--ink); }
+.stage { position: relative; }
+.poster { position: absolute; inset: 0 0 auto 0; block-size: 100svh; }
+.poster img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.gl { display: none; }
+.stage__index { display: none; }
+
+.chapter {
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: start;
+  gap: var(--s6);
+  padding: var(--s32) var(--gutter) var(--s16);
+  color: var(--paper);
+  --focus: var(--mark);
+}
+.chapter--hero { min-block-size: 100svh; padding-block-start: var(--s24); }
+.chapter__h {
+  font-size: var(--fs-h2);
+  font-weight: 800;
+  line-height: var(--lh-display);
+  letter-spacing: var(--track-display);
+  max-inline-size: 12ch;
+}
+.chapter--hero .chapter__h {
+  font-size: var(--fs-display);
+  max-inline-size: 9ch;
+}
+.chapter__line {
+  max-inline-size: 42ch;
+  font-size: var(--fs-lede);
+  color: var(--on-ink-2);
+}
+.chapter__count {
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--on-ink-2);
+}
+.chapter__shot { inline-size: min(100%, 64rem); }
+.cue {
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--on-ink-2);
+}
+
+/* Words rise out of a mask (G20). Arabic splits by word. */
+.w { display: inline-block; overflow: hidden; vertical-align: top;
+  padding-block-end: 0.12em; margin-block-end: -0.12em; }
+.wi { display: inline-block; }
+.live .wi {
+  transform: translateY(calc((1 - var(--on, 0)) * 112%));
+  transition: transform 0.9s var(--ease);
+  transition-delay: calc(var(--i) * 70ms);
+}
+.live .chapter { --on: 0; }
+.live.is-ready .chapter--hero { --on: 1; }
+
+/* ---- Live: pinned stage ---- */
+.live .tour { block-size: 620svh; }
+.live .stage {
+  position: sticky;
+  inset-block-start: 0;
+  block-size: 100svh;
+  overflow: hidden;
+}
+.live .poster, .live .gl {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  display: block;
+}
+.live .gl { opacity: 0; transition: opacity 0.8s var(--ease); }
+.live .gl.is-on { opacity: 1; }
+.live .poster { transition: opacity 0.8s var(--ease); }
+.live .poster.is-off { opacity: 0; }
+.live .stage::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  block-size: 30%;
+  pointer-events: none;
+  background: linear-gradient(to top, var(--ink) 2%, transparent);
+}
+/* Each chapter lays its own scrim on the side its copy is on (S5). */
+.live .chapter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(to var(--end), var(--ink) 4%,
+    oklch(0.194 0.016 256.8 / 0.72) 30%, transparent 58%);
+}
+.live .chapter--insurance::before {
+  background: linear-gradient(to var(--start), var(--ink) 4%,
+    oklch(0.194 0.016 256.8 / 0.72) 30%, transparent 58%);
+}
+.live .chapter--soon::before {
+  background: linear-gradient(to bottom, var(--ink) 4%,
+    oklch(0.194 0.016 256.8 / 0.7) 26%, transparent 52%);
+}
+@media (max-width: 61.99rem) {
+  .live .chapter::before, .live .chapter--insurance::before,
+  .live .chapter--soon::before {
+    background: linear-gradient(to top, var(--ink) 6%,
+      oklch(0.194 0.016 256.8 / 0.8) 38%, transparent 64%);
+  }
+}
+.live .stage__index {
+  position: absolute;
+  inset-block-end: var(--s6);
+  inset-inline-end: var(--gutter);
+  z-index: 3;
+  display: flex;
+  gap: var(--s2);
+  margin: 0;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--on-ink-2);
+}
+.live .stage__index b { color: var(--paper); }
+.live .chapter {
+  position: fixed;
+  inset: 0;
+  z-index: 4;
+  padding-block: var(--bar-h) var(--s16);
+  opacity: var(--on, 0);
+  pointer-events: none;
+  min-block-size: 0;
+}
+.live .chapter > * { pointer-events: auto; }
+.live .chapter--hero { opacity: var(--on, 1); }
+.live .chapter__shot { display: none; }
+.live .tour:not(.in-view) .chapter { visibility: hidden; }
+
+/* Each chapter sits differently, so no two share a composition (L3). */
+.live .chapter--marketing { align-content: center; }
+.live .chapter--insurance { align-content: end; justify-items: end; }
+.live .chapter--soon { align-content: start; justify-items: center;
+  text-align: center; padding-block-start: calc(var(--bar-h) + var(--s16)); }
+.live .chapter--soon .chapter__h { max-inline-size: 16ch; }
+
+@media (min-width: 62rem) {
+  .live .chapter--marketing .chapter__line { margin-block-end: var(--s4); }
+  .live .chapter--insurance .chapter__h,
+  .live .chapter--insurance .chapter__line { text-align: end; }
+}
+@media (max-width: 61.99rem) {
+  .live .chapter { align-content: end; justify-items: start; }
+  .live .chapter--insurance { justify-items: start; }
+  .live .chapter--soon { align-content: end; text-align: start;
+    justify-items: start; padding-block-start: var(--bar-h); }
+  .live .chapter__h { font-size: var(--fs-h2); }
+  .live .chapter--hero .chapter__h { font-size: var(--fs-display); }
+  .live .chapter__line { font-size: var(--fs-lede); }
+}
+@media (max-height: 40rem) {
+  .live .chapter { gap: var(--s3); }
+  .live .chapter__line { display: none; }
+  .live .chapter--hero .chapter__line { display: block; }
+}
+
+/* Review stills for the poster: the scene alone (?still=N). */
+.bare .chapter, .bare .bar, .bare .stage__index, .bare .grain,
+.bare .stage::after, .bare .cursor { visibility: hidden; }
