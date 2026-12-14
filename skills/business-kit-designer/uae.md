@@ -88,3 +88,17 @@ a person.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Mainland or free zone decides the licence lines. Ask which, and show
+  only what the client shows.
+- A bilingual kit: both scripts set in the same pass.
+- A seasonal kit item: a skin on the same system.
+- Near alternative: leave a line out until the client confirms; costs
+  a gap but avoids a wrong line.
+
+## Traps
+
+- A licence number invented or copied from another entity.
+- Authority wording that implies approval.

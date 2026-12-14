@@ -123,3 +123,23 @@ from the printed template. Numbers, charts and logos do not mirror.
 A client with thin proof, few photographs and a budget for 4 pages should
 not take a 32-page pattern with the images removed. Use OS or BF and say
 the shorter band is deliberate.
+
+## Choosing
+
+- Starting a brochure: choose the direction first (find the direction),
+  then open the category's patterns for fold, binding and stock. Not
+  the library first, which gives the average.
+- A category not in the ten: take the nearest and note the gap. Not an
+  invented pattern.
+- A bilingual piece: the pattern's Arabic line is pending until a
+  native reader signs it.
+- Near alternative: the studied profiles; they hold ideas, the library
+  holds production, and the two are not interchangeable.
+
+## Traps
+
+- Copying a pattern as a design; the library shows the average.
+- Treating a production figure as a printer's quote; confirm with the
+  printer's own sheet for the stock and quantity.
+- Arabic lines marked pending are not final copy; a native reader
+  settles them.

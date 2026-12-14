@@ -1,5 +1,7 @@
 # Worked example: portrait retouch and app icons for Sahaab Skin Clinic
 
+Verified: 2026-12-14
+
 Client: Sahaab Skin Clinic (fictional fixture client), Jumeirah.
 Job: new booking page and a small booking app icon. Playbook:
 [image craft](image-craft.md).
@@ -61,3 +63,18 @@ photographs also count as claims about the doctors.
 - Signed releases for the doctors (`../frameworks/photo-release.md`).
 - The regulator's approval line follows the fixture's rule for
   healthcare advertising.
+
+## Choosing
+
+- This example fits: honest portraits of professionals and an app icon
+  set. It does not fit before-and-after treatment images, which need
+  `compliance`.
+- Retouch: correct cast and exposure. Not skin or features, since the
+  photographs count as claims about the doctors.
+- App icon: one master and per-platform exports. Not a single size.
+- Doctor sign-off on every portrait claim.
+
+## Traps
+
+- A warm cast fixed on one side only.
+- An icon that fails on a dark home screen.

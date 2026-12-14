@@ -1,5 +1,7 @@
 # Worked example: share image, sticker pack and email for Rimal Roastery
 
+Verified: 2026-12-14
+
 Client: Rimal Roastery (fictional fixture client). Job: a launch of a
 cardamom-and-date seasonal blend, three assets from one look. Playbook:
 [layout craft](layout-craft.md). Date of spec: 2026-12-13.
@@ -61,3 +63,19 @@ The pack's script (`scripts/asset-spec-check.mjs`, ran 2026-12-13):
   (`../compliance/SKILL.md`).
 - Platform limits for messengers other than WhatsApp are not
   confirmed here; check before building for them.
+
+## Choosing
+
+- This example fits: one launch, three assets from one look. It does
+  not fit a multi-market send; the email list here has consent on
+  record for UAE contacts.
+- Share image: a flat field that reads in a chat list thumbnail. Not
+  a busy photograph.
+- Stickers: for customers who already chat with the brand. Not for
+  cold lists.
+- Email: consent on record first.
+
+## Traps
+
+- A share image cropped differently by each app.
+- Stickers with text too small at chat size.

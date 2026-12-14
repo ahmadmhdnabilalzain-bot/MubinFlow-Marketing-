@@ -121,3 +121,25 @@ One concept image: one to three hours including selection.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Background, texture or concept image: generate, with the log. Not a
+  logo, a real person shown as a customer, or an evidence picture.
+- A named tool: read its own page for parameters and terms first (see
+  [Midjourney](../library/d39/midjourney-depth.md) for one example).
+  Not a habit from the last job.
+- Brand-consistent set: one reference image or style code and a
+  pinned version. Not a fresh prompt each time.
+- A flawed picture: the repair route (crop, inpaint, rebuild,
+  regenerate, replace). Not a filter.
+- A client in a regulated sector: no synthetic people without the
+  Director and `compliance`. Near alternative: a real photograph;
+  it costs a shoot.
+
+## Traps
+
+- Plan terms: a company over a revenue line may need a higher plan
+  to own the output (see the Midjourney file).
+- Confidential work generated in a public room.
+- Text in the image left as generated; set live text instead.

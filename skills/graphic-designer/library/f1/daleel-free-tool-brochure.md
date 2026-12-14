@@ -1,5 +1,7 @@
 # Worked example: a 16-page brochure on the free route for Daleel
 
+Verified: 2026-12-14
+
 Client: Daleel Home Care (fictional fixture client), Abu Dhabi and Al
 Ain. Job: a 16 page A5 annual maintenance contract brochure, Arabic and
 English, for door drops and sales visits. Playbooks: [layout
@@ -58,3 +60,19 @@ route](free-tool-route.md).
 - The annual price is checked by the owner before print.
 - Paid route: if Scribus fails the Arabic shaping test, the layout
   moves to a paid tool, which needs the owner.
+
+## Choosing
+
+- This example fits: a multi-page print job, two languages, zero
+  software cost. It does not fit a job that needs spot colours or
+  overprint control beyond what the tools show.
+- If a licence is later approved: the same decisions apply; only the
+  tool changes. Not a redesign.
+- A shorter piece: skip the layout system and use one master page.
+- A client with an Adobe workflow: hand over IDML or PDF with fonts;
+  check what survives.
+
+## Traps
+
+- Treating the example's tool picks as fixed for every job.
+- Judging the free route by screen only; print a proof.

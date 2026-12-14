@@ -184,14 +184,13 @@ Craft reference, read on need:
 - [Formats](frameworks/formats.md), [Print](frameworks/print.md): read for
   each; Print also holds matching one brand colour across offset, digital
   and screen, vinyl colour, and Ramadan print lead times.
-- [Large format](frameworks/large-format-and-objects.md): bulletin, objects.
-- [Photo release](frameworks/photo-release.md): a real person in a picture.
-- [Accessibility](frameworks/accessibility.md): read for alt text and motion.
-- [WCAG 2.2](frameworks/wcag-22-design.md): read for the 2.2 design tests.
-- [Responsive](frameworks/responsive-layout.md), [Tokens](frameworks/tokens.md)
-- [System upkeep](frameworks/design-system-governance.md): read to govern.
-- [Variations](frameworks/variations.md): read when asked for A/B creative.
-- [CRO layout](frameworks/cro-aware-layout.md): read for conversion, heatmaps.
+- [Large format](frameworks/large-format-and-objects.md),
+  [Photo release](frameworks/photo-release.md): bulletins, real people.
+- [Accessibility](frameworks/accessibility.md),
+  [WCAG 2.2](frameworks/wcag-22-design.md): alt text, motion, 2.2 tests.
+- [Responsive](frameworks/responsive-layout.md), [Tokens](frameworks/tokens.md),
+  [System upkeep](frameworks/design-system-governance.md): govern.
+- [Variations](frameworks/variations.md), [CRO](frameworks/cro-aware-layout.md).
 - [Consent design](frameworks/consent-and-disclosure-design.md): consent.
 - [UX writing](frameworks/ux-writing-and-hierarchy.md): read for microcopy.
 - [Micro-interaction](frameworks/micro-interaction.md): read for UI motion.
@@ -221,7 +220,8 @@ Craft reference, read on need:
   [government](frameworks/sector-government.md),
   [hospitality](frameworks/sector-hospitality.md),
   [luxury](frameworks/sector-luxury.md), [FMCG](frameworks/sector-fmcg.md).
-- [F1](f1-index.md), [files](library/f1/index.md), [D13](library/d13/index.md).
+- [F1](f1-index.md), [files](library/f1/index.md), [D13](library/d13/index.md),
+  [D39](library/d39/index.md): After Effects, Express, Midjourney.
 Templates, checklists, examples:
 - [design-deliverable](templates/design-deliverable.md): read for any output.
 - [assessment-design](templates/assessment-design.md): read to write it.

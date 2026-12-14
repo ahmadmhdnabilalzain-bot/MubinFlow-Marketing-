@@ -1,5 +1,8 @@
 # Playbook: make the business card
 
+Verified: 2026-12-14 (Wikipedia pages on ISO 216, cards, bleed and
+envelopes read today; not the ISO text).
+
 ## Trigger
 
 The kit list has a business card for one or more people and the
@@ -158,3 +161,17 @@ person: minutes after the sheet.
   under 8 pt, which loses joins and dots.
 - QR on the card: a person with a contact page. Misfit: a card with no
   space for 20 mm and a quiet zone.
+
+## Sourced figures and traps
+
+- There is no standard business card size; 85 by 55 mm is common in
+  Western Europe and is close to a payment card at 85.60 by 53.98 mm
+  [S15814]. In the UAE, take the printer's sheet; 90 by 50 mm is the
+  other common size [judgment].
+- Bleed: metric bleed is generally 2 to 5 mm, about 3 mm as standard;
+  printers differ, so the printer's figure wins [S15815]. A 3 mm bleed
+  on 85 by 55 trim makes a 91 by 61 mm file [S15814][S15815].
+- Trap: a card made at 85 by 55 for a wallet that holds 90 by 50
+  sleeves; check the holder the client uses.
+- Trap: a border within 2 mm of the trim looks uneven after cutting;
+  keep borders inside the safe margin or bleed them.

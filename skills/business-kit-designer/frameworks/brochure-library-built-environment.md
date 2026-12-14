@@ -141,3 +141,22 @@ signed data sheet only, never from a pattern.
 
 [fig]: https://www.figma.com/resource-library/brochure-examples/
 [bp]: https://brandpacks.com/best-company-profile-templates-for-indesign/
+
+## Choosing
+
+- Contracting or real estate: projects and licences first, with the
+  client's own photographs. Not stock buildings.
+- A developer's brochure: no claim about returns or approval; see the
+  halal and municipality claims file and `compliance`.
+- Facilities and fit-out: scope and sector certificates as the client
+  shows them.
+- Near alternative: a tender pack when the buyer is a procurement
+  team.
+
+## Traps
+
+- Copying a pattern as a design; the library shows the average.
+- Treating a production figure as a printer's quote; confirm with the
+  printer's own sheet for the stock and quantity.
+- Arabic lines marked pending are not final copy; a native reader
+  settles them.

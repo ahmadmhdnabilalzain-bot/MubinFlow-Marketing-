@@ -36,3 +36,18 @@ store. The label must match the web colour.
 
 No press, proofer or P3 screen was available; the steps follow the
 method and the numbers are the example's.
+
+## Choosing
+
+- This example fits: a pack label and a web colour that must match. It
+  does not fit a job with no printer chosen; choose the printer first.
+- Colour mismatch between pack and web: set sRGB first, then the
+  printer's proof. Not the other order.
+- Lettering for a pack: tested at the real height. Not only at logo
+  size.
+- A wide-gamut value: only after the sRGB fallback exists.
+
+## Traps
+
+- A native reader's correction applied after outlining; fix before.
+- Reading the web colour on one monitor.

@@ -127,3 +127,25 @@ the markup; confirm by measuring after the build.
 Open the build at 320 and at 360 in Arabic with the longest strings.
 If anything clips, scrolls sideways or sits under a sticky bar, fix the
 table before touching colour or type.
+
+## Choosing
+
+- Text-led page or client-edited block: fluid with clamp limits. Not
+  fixed bands, which break when copy changes.
+- Dense cards or price tables: adaptive, one composition per band. Near
+  alternative: horizontal scroll inside the component, which WCAG
+  reflow allows for data tables [S1]; it costs discoverability.
+- Email: fixed width near 600 px with a stacked mobile layout (see
+  email design). Not fluid CSS the clients do not support.
+- Unknown devices: named bands, tested at 320 and 360. Not a phone
+  model list.
+- Arabic pages: test the longest Arabic line at each band, since its
+  line length target differs.
+
+## Traps
+
+- A breakpoint set at a device width that breaks again with the next
+  model; set it where the content breaks.
+- Type that scales with viewport width only, ignoring user zoom;
+  keep a rem base.
+- Horizontal scroll at 320 from an unwrapped long Arabic or URL string.

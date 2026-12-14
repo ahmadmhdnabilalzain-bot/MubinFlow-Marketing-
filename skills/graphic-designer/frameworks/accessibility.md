@@ -76,3 +76,23 @@ post is selling? If not, rewrite.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Informative image on the web: alt text that does the image's job.
+  Decorative: empty alt. Not a filename or "image of".
+- Text burned into a social image: the same words in alt and caption.
+  Not alt that describes only the picture and drops the offer.
+- Video or banner with motion: a pause or stop, or 15 seconds then
+  still. Not a looping decoration beside text.
+- A chart or colour-coded status: add labels or icons. Not hue alone;
+  the contrast rule covers lightness, not colour naming [S15809].
+- A client who asks for "an accessible site": the pack gives craft,
+  not a conformance claim; a full audit is theirs to commission.
+
+## Traps
+
+- Contrast measured on the token, not the rendered pixel (see colour).
+- Alt text longer than the caption; trim to 1 to 2 sentences.
+- Spacing override test never run: fixed-height boxes clip at the 1.5,
+  2, 0.12 and 0.16 settings [S15811].

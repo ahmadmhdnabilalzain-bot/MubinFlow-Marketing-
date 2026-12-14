@@ -107,3 +107,24 @@ date read before acting.
 - Photographer or video roles: craft shots and the film.
 - `compliance`: likeness, AI imagery, creator disclosure.
 - Print vendor via the Director: finishes and proofs.
+
+## Choosing
+
+- A maison: the house's own codes, used with restraint. Not a
+  seasonal pattern pasted on.
+- Mass-premium: warmer, may be louder, but never discounted-looking.
+  Not a sale banner treatment in the house colours.
+- A gifting peak (Ramadan, Eid, winter): a capsule on the same
+  system. Near alternative: a limited-edition pack; it costs print
+  and stock.
+- A boutique display: fewer objects, more space. Not full shelves.
+- A regional drop: made with local codes by agreement with the
+  house. Not a stereotype.
+
+## Traps
+
+- A quiet month does less harm than a careless layout; do not fill
+  space to look busy.
+- Gold used as flat yellow on screen; test the metallic effect or drop
+  it.
+- A discount phrase anywhere on the luxury asset.

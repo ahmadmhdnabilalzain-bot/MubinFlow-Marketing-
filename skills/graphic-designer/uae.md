@@ -111,3 +111,22 @@ Dates and detail come from [uae-market](../uae-market/SKILL.md)
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- A bilingual asset: design Arabic beside English from one grid. Not
+  a mirror at the end.
+- A photograph with text, a logo or a recognisable place: re-crop,
+  never flip.
+- Numerals: follow the client's style; Western digits are the written
+  default in UAE government guidance, which is unverified here.
+- A seasonal brief (Ramadan, National Day): a token swap on the same
+  system, with the Creative Director's check on motifs.
+- Near alternative to a custom Arabic voice: a matched Arabic face
+  with the Latin; it costs tone fit, so a native reader decides.
+
+## Traps
+
+- Time axes in charts run right to left in Arabic layouts.
+- Call to action placed bottom right by habit; check Arabic eye path.
+- A claim or label under UAE rules is `compliance`'s, not this file's.

@@ -66,3 +66,18 @@ height, light, hour, hand position, headline position, route, accept row.
 ## Effort
 
 Ten minutes a frame; an hour for a six-frame carousel.
+
+## Choosing
+
+- A picture in a layout: a shot list line per frame. Not "a photo of
+  the venue".
+- A real venue: shoot it, at the hour that sells. Not stock.
+- No budget for a shoot: a phone shoot with a shot list. Not
+  generated place plates.
+- A person: a release before use (see photo release).
+- Near alternative: licensed stock; apply the three stock-look tests.
+
+## Traps
+
+- A frame that cannot hold copy because the subject fills it.
+- A shot list that omits the Arabic text area.

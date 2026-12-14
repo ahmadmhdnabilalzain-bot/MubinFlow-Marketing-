@@ -1,5 +1,7 @@
 # Example: print spec for an invented shop opening (Najma Opticals)
 
+Verified: 2026-12-14
+
 Fictional business, invented figures; no client is named. It shows
 [specify the print job](specify-the-print-job.md) end to
 end, with the checks run on 13 Dec 2026 using `scripts/print-checks.mjs`.
@@ -55,3 +57,19 @@ passes. Opening date in a leaflet line is "to confirm".
 Three vendors, one spec, three quantities; the client orders. The note
 records why not a commercial press for the leaflets (the run is short)
 and why not an online printer for the cards (no foil).
+
+## Choosing
+
+- This example fits: a three-item shop-opening job with a client
+  paying the printer. It does not fit a run where the agency buys
+  print; the spend belongs to the owner.
+- Process by use and quantity: offset for foil at 1,000; digital for
+  short runs. Not by habit.
+- Stock by handling: card kept in a wallet needs weight. Not a
+  leaflet stock.
+- Near alternative: the specify-the-print-job playbook for a new job.
+
+## Traps
+
+- Copying the figures: they are invented.
+- Skipping the checks the example ran (`scripts/print-checks.mjs`).

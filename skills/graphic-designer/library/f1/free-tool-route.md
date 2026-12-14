@@ -1,5 +1,7 @@
 # Playbook: the free-tool route for a design deliverable
 
+Verified: 2026-12-14
+
 ## Trigger
 
 A deliverable must be made without a paid design suite: the agency
@@ -86,3 +88,23 @@ open-items line for the owner.
 
 Learning a tool for the first job costs half a day; a brochure through
 the chain: three days [judgment].
+
+## Choosing
+
+- No licence held and nothing approved to buy: the free route, each
+  tool picked by the table. Not a trial of a paid suite.
+- A client who asks for editable open files: free formats (SVG, ODT,
+  SLA) with the font list. Near alternative: the client's own app;
+  check they own it.
+- A press job: Scribus with a PDF/X export, checked in a preflight
+  tool. Not an office-suite PDF.
+- Colour-critical print: the printer's proof. The free route does not
+  change the proofing rule.
+- A tool the pack has not run: say it was not run (see each tool
+  file).
+
+## Traps
+
+- CMYK conversion done by a tool that cannot hold a profile.
+- Fonts missing on the client's machine; send the font list.
+- Free tool versions differ by operating system; record the version.

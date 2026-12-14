@@ -126,3 +126,23 @@ clear it. The label "Ad" sits top left, 28 px, 7:1.
 Does rejecting actually stop the tags? Run `packages/task-visitor` with
 the network log on. A design that looks right and loads trackers anyway
 is the worst case.
+
+## Choosing
+
+- A cookie banner: accept and reject equal in size, style and
+  contrast. Not a bright accept and a faint reject.
+- An ad or sponsored label: the platform's own where one exists.
+  Not a self-made small tag.
+- An AI label: where the compliance file requires it; place it
+  where it is read. Not hidden in a caption tail.
+- A legal line on a layout: 24 px or more at 1080 canvas, stable
+  contrast. Not inside overlay zones.
+- Near alternative: a short line plus a link; it costs detail but
+  keeps the layout clean.
+
+## Traps
+
+- Consent wording drawn by the designer; it comes from the client's
+  counsel and `compliance`.
+- Pre-ticked boxes in a mock-up that ships.
+- A label sized to be unreadable on a phone.

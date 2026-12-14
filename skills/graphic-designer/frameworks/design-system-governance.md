@@ -110,3 +110,21 @@ row written; the Director signs.
 
 Look at the three newest assets: do they use the library? If not, ask
 the person what they could not find or build.
+
+## Choosing
+
+- A one-off asset: a palette sheet. Not governance.
+- One owner, one office: a short changelog and a quarterly sample.
+  Near alternative: no review; it costs drift, found late.
+- Several offices or agents: named owner, version numbers, an adoption
+  count, a review date. Not a shared folder with no owner.
+- A change to a locked part: through the owner with a written reason.
+  Not an office-level fix.
+- Low adoption: find why people left (field limits, missing layouts).
+  Not a stricter lock alone.
+
+## Traps
+
+- Versions with no date: nobody knows which is live.
+- Components without the Arabic beside them; the next person flips.
+- Adoption counted from files shown to you, not a random sample.

@@ -128,3 +128,23 @@ stay intact. Record the effect as "per-word stagger: pass".
 
 Whether the unit is a word, then the composer and direction, then the
 font's tables, then whether the text was shaped before it was split.
+
+## Choosing
+
+- A title that animates: reveal whole words or lines by fade or move.
+  Not letter by letter, which cuts the joins.
+- Kinetic type with per-letter effects: render the shaped line to
+  shapes first, then animate the shapes. Near alternative: a video
+  render from a tool that shapes correctly; it costs editability.
+- Burned-in captions: a shaping-correct tool and a check at full size.
+  Not an effects plug-in that has not been tested with Arabic.
+- Lottie or CSS: test the real string in the target player. Not a
+  Latin test word.
+- Reading speed and wording: the Arabic editor's job.
+
+## Traps
+
+- Tracking or per-letter offsets that open the joins.
+- A mask reveal that runs left to right on a right-to-left line.
+- Fonts converted to outlines at the wrong point, losing mark
+  positions.

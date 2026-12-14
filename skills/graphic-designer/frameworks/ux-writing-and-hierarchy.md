@@ -111,3 +111,20 @@ spare. Strings table delivered with the spec.
 
 Read the screen without the images: do the words alone tell a person
 what to do next? If not, the hierarchy is wrong before the design is.
+
+## Choosing
+
+- Button copy: the result in the visitor's words. Not "Submit".
+- Error message: say what happened and how to fix it. Not a code.
+- Content inventory with limits in both languages first. Not copy
+  pasted after layout.
+- A bilingual form: labels fit the longer language. Not the English
+  length.
+- Near alternative: placeholder text as the label; it costs
+  accessibility and disappears on input.
+
+## Traps
+
+- A headline that only fits at the English character count.
+- A hint that repeats the label.
+- A destructive button styled like the primary action.

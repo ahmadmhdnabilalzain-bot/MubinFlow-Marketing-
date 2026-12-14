@@ -1,5 +1,8 @@
 # Playbook: make brochures, flyers, one-pagers, folders and roll-ups
 
+Verified: 2026-12-14 (Wikipedia pages on ISO 216, cards, bleed and
+envelopes read today; not the ISO text).
+
 ## Trigger
 
 The kit list has a printed sales piece other than the profile itself: a
@@ -83,3 +86,16 @@ a folder or roll-up: one day each beyond the shared layout.
 - Folder with pocket: a tender or a client meeting. Misfit: a mailing,
   where weight and cost count.
 - Roll-up: an event stand. Misfit: a long-term sign; use a board.
+
+## Sourced figures and traps
+
+- A4 is 210 by 297 mm and folds to A5; each A size is half the area
+  of the next larger [S15813]. A brochure that is a multiple of these
+  sizes wastes no stock; a custom size costs sheet waste
+  [S15813].
+- Bleed is 3 mm in standard work; 6 mm on die-cut folders because
+  the sheet moves in the cut [S15815].
+- Trap: a folder pocket cut that needs a larger bleed than the flat
+  brochure; set bleed per component.
+- Trap: spreads built in single pages without the fold allowance; ask
+  the printer for the creep and fold spec.

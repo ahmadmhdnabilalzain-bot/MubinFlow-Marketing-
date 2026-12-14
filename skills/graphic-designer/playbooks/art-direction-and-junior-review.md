@@ -121,3 +121,22 @@ of two numbers" as the repeated fault.
 ## Effort
 
 Direction: 30 minutes. Review: 15 to 30 minutes a piece. Checkpoint: 10.
+
+## Choosing
+
+- A junior's first piece: set direction before they start (idea
+  sentence, two studies, size). Not review only at the end.
+- A near-final piece: review against the brief and the checklist; fix
+  what the Director would send back. Not a style rewrite.
+- A freelancer with a different taste: direct by the brief's idea and
+  the system's rules. Not by personal preference.
+- Feedback: one change per comment, with the reason. Near
+  alternative: a redraw on top of their file; it teaches less and
+  costs your time.
+- A piece that fails the brief: say so and send it back with the
+  brief line it missed.
+
+## Traps
+
+- Fixing in the file instead of explaining; the next piece repeats.
+- A review that lists ten notes of equal weight; rank them.

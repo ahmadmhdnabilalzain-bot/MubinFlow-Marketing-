@@ -201,3 +201,19 @@ readable (S12).
 - Arabic: Arabic line is written, not translated word for word.
 - Print: no claim of outcome on the card.
 - Seen: V1 focus on your tagline.
+
+## Choosing
+
+- Shops, food, beauty or fitness: a pattern that suits handling and the
+  counter. Not a corporate stock for a cafe card.
+- A sector's licence lines: only as the client shows them.
+- A card that must be kept: one finish placed where the hand lands.
+- Near alternative: a digital card with a QR; it costs the keepsake.
+
+## Traps
+
+- Copying a pattern as a design; the library shows the average.
+- Treating a production figure as a printer's quote; confirm with the
+  printer's own sheet for the stock and quantity.
+- Arabic lines marked pending are not final copy; a native reader
+  settles them.

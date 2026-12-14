@@ -1,5 +1,7 @@
 # Text in images
 
+Verified: 2026-12-14 (W3C WCAG 2.2 Understanding pages read today)
+
 ## When to use
 
 Use whenever words sit on a graphic: headlines, prices, offers, labels
@@ -73,3 +75,31 @@ Licence line from compliance at 28 px in the bottom safe zone. Done.
 Does the first-glance read still work when the text is blurred to
 grey? If the offer or price only lives in small text, move it to the
 focal point.
+
+## Sourced floors and traps
+
+- The contrast rules for text apply to images of text too: 4.5:1, or
+  3:1 for large text; text that is part of a picture with a lot of other
+  visual content has no requirement, but do not rely on that for a
+  banner [S15809].
+- Words in an image cannot be resized or restyled by the reader, so the
+  1.5, 2, 0.12 and 0.16 spacing override cannot reach them [S15811].
+  Real text in live HTML is the better choice wherever the platform
+  allows it.
+- Trap: a scrim tested on the master fails after a crop moves the text
+  onto a lighter part of the photograph; retest each crop.
+- Trap: anti-aliased light text on a dark scrim looks bolder than it
+  measures; preview at the platform's size before choosing a weight.
+
+## Choosing
+
+- Photograph with a quiet area: place text in the quiet area, no scrim.
+  Not a scrim "to be safe", which dulls the photograph.
+- Busy photograph: gradient scrim, or a solid panel in a brand colour.
+  Not a drop shadow alone; shadows fail on mid-tones.
+- Offer or price on a web page: live text over the image. Not burned-in
+  text, because it cannot be read aloud or translated.
+- Social post where the platform strips text: burned-in text plus the
+  same words in the caption; the caption is the twin.
+- Near alternative to a scrim: a blurred panel; it costs file size and
+  can look heavy in a minimal brand.

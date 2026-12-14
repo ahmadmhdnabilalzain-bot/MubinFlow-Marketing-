@@ -76,3 +76,23 @@ through.
 
 Whether the failing assets use tokens at all. If designers override
 values by hand, the library is missing a needed component or style.
+
+## Choosing
+
+- More than ten assets a month, or several hands: a three-tier token
+  set. Not a one-off palette sheet; that costs less for a one-off.
+- A client with a developer: JSON that round-trips to CSS variables.
+  Not a PDF of values.
+- Seasonal skin: change the semantic layer only. Not new primitives.
+- A client in Canva: brand colours and fonts in the tool's kit. Not a
+  token file nobody opens.
+- Near alternative: a Figma variables set; check the export, since
+  tools implement the format differently [S19].
+
+## Traps
+
+- Components bound to primitives: a rebrand changes forty places.
+- Names that contain the value (`blue-900-new`): they lie after a
+  change; name the role.
+- Token file and design file out of step; give one owner and a date
+  for each release.

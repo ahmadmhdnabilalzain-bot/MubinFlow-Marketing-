@@ -214,3 +214,19 @@ out of scope and what would unlock more, in plain words.
 
 Compare the actual hours to the estimate by task. If one task type is
 always short, the unit time is wrong; if all slip, the review time is.
+
+## Choosing
+
+- A known job: estimate from similar past jobs and the pack's phases.
+  Not from the deadline.
+- A request to halve the fee: cut scope, not hours per task. The
+  agency's rate is not lowered (see LEDGER on price).
+- An unclear brief: estimate the discovery phase only.
+- A tight deadline: name what is cut or what runs in parallel. Not a
+  hidden overtime plan.
+- Near alternative: a fixed-scope package; it costs flexibility.
+
+## Traps
+
+- Forgetting Arabic checks, resizes and review rounds.
+- Estimating the shoot or media money; it belongs to the host.

@@ -1,5 +1,7 @@
 # Playbook: bilingual Arabic and English layouts
 
+Verified: 2026-12-14
+
 ## Trigger
 
 Any asset where Arabic appears, alone or beside English.
@@ -90,3 +92,21 @@ files named; alt text in both.
 ## Effort
 
 Add 30 to 50% to a single-language job [judgment].
+
+## Choosing
+
+- A layout used by Arabic readers first: an Arabic-first composition
+  with English beside it. Not a mirrored English layout.
+- Equal-weight audiences: two sibling files, or one stacked layout with
+  equal rank. Not interleaved lines.
+- Numbers and prices: the numeral rule in the Arabic type framework.
+- A social set: separate sets per language or one stacked set,
+  reported by segment when tested.
+- Check by a native reader before release; not the designer's own
+  reading alone.
+
+## Traps
+
+- Arabic copy machine-translated inside the design file.
+- English-length fields that break on Arabic.
+- Icons and arrows that should not flip, flipped.

@@ -119,3 +119,24 @@ person is listed as open.
 
 Have `packages/task-visitor` complete the main task with the keyboard
 only, then at 200 per cent zoom. The first place they stall is the first fix.
+
+## Choosing
+
+- Sticky header or cookie bar: design it so it cannot hide a focused
+  element (2.4.11). Not a bar that always covers the bottom 80 px.
+- A slider or sortable list: add buttons or arrows (2.5.7). Not
+  drag-only.
+- A sign-in: a code by message or a password manager route (3.3.8).
+  Not a puzzle as the only path.
+- Targets: 24 px is the AA floor [S15812]; design icon buttons to 44
+  where room allows. Near alternative: spacing exception for dense
+  tables; it costs a harder touch.
+- Claim: never "compliant"; list the checks run and what a client's
+  audit still has to cover.
+
+## Traps
+
+- Focus ring removed for looks; the replacement must meet 3:1
+  [S15810].
+- Forms that clear on error, making people retype (3.3.7).
+- Help link on the home page but not on checkout (3.2.6).

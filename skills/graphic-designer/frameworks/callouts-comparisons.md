@@ -1,5 +1,7 @@
 # Callouts, labels, feature highlights, comparison graphics
 
+Verified: 2026-12-14
+
 ## When to use
 
 Use when a graphic points at something (a callout, an arrow, a ring),
@@ -102,3 +104,25 @@ whatever the copy says.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- One feature to show: one callout with a leader line. Not a ring and
+  an arrow and a badge for the same point.
+- Three or fewer features on a product: numbered callouts in reading
+  order, the number 1 on the right in Arabic. Near alternative: a short
+  list beside the image; it costs the link between label and part.
+- Two options side by side: equal-size cells, same crop, same light.
+  Not one hero and one thumbnail, which decides the result in advance.
+- Before and after: same pose, light and crop, dated, with the
+  compliance review first (see `compliance`). Not two different
+  photographs.
+- Price table: tabular figures and a clear row for the offer.
+
+## More traps
+
+- Labels sized at 32 px that fail 4.5:1 against a gradient pill
+  [S15809]; measure at the pill's lightest point.
+- A leader line that crosses another callout's target.
+- A comparison where one side is cropped tighter; the viewer reads
+  the bigger one as better even when the words are fair.

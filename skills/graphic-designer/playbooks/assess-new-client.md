@@ -1,5 +1,7 @@
 # Playbook: assess a new client's visual identity from outside
 
+Verified: 2026-12-14
+
 ## Trigger
 
 The `client-brief` is signed off and the host starts the assessments
@@ -151,3 +153,22 @@ Each of these passes on evidence:
 
 Up to five pages at two views and each profile once; an assessment of
 two to four pages.
+
+## Choosing
+
+- Little given by the client: assess from the visible pages only, and
+  write "Not assessed" for the rest. Not a guess at the guideline.
+- A site with many pages: the order in step 2, then stop at the
+  looks you have. Not every page.
+- A mixed-script site: judge the Arabic pages separately; the English
+  home page says nothing about them.
+- A finding that needs a file the client holds: list it as a question
+  for the Account Manager. Not as a defect.
+- Near alternative to a full assessment: a one-page snapshot when the
+  brief is a single asset; it costs less and finds less.
+
+## More traps
+
+- Reading a measured colour from a compressed screenshot; report as
+  measured on the pictured page, with the date.
+- Calling an inconsistency a flaw when it may be a sub-brand; ask.

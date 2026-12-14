@@ -1,5 +1,7 @@
 # Framework: reading the studied cards
 
+Verified: 2026-12-14
+
 ## When to use it
 
 Before a business card, appointment card or stationery set is
@@ -147,3 +149,12 @@ minimum corner radius before the files were built.
 - A second life that needs writing (an appointment card) on a
   laminated or coated face: ink will not take. Ask for an uncoated
   writing side.
+
+## Choosing
+
+- Starting a card: open the client's category and one distant one.
+  Not only the nearest.
+- No UAE card in the library: take the Arabic rules from the three
+  pieces and the UAE profiles, and mark them as read from there.
+- A card that must work for both scripts: one job per side.
+- Near alternative: the card library for production only.

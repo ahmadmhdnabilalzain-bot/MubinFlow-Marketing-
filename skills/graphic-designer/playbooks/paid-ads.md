@@ -1,5 +1,7 @@
 # Playbook: paid ad creative and a variation set
 
+Verified: 2026-12-14
+
 ## Trigger
 
 The PPC Specialist or Performance Lead (via the Creative Director)
@@ -138,3 +140,24 @@ then the hook; then the offer.
 ## Effort
 
 Control plus three variants in three placements: 1 to 2 days.
+
+## Choosing
+
+- Cold audience, short budget: hook test on a creator-style control.
+  Not a concept test, which needs more spend.
+- Retargeting: polished proof and offer, one variable (offer
+  treatment). Not a new hook.
+- High-intent search with image assets: follow the platform's asset
+  rules; the creative is secondary to the offer.
+- Regulated sector: cleared and polished, mandatory lines first, test
+  only inside what is approved.
+- A platform count that disagrees with the client's log: rank the log
+  first, then explain the gap; not a creative change.
+
+## More traps
+
+- Reading a result before checking a tag or definition changed that
+  week; the number moved with no change in the ads.
+- A variant exported in only some placements; the result is a
+  placement effect.
+- An AI-made asset sent without the AI log, then labelled late.

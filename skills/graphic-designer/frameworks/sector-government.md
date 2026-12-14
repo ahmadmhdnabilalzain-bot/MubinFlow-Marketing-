@@ -122,3 +122,24 @@ date read before acting.
 - `compliance`: emblem, flag, likeness and approval rules.
 - Web Developer: accessible forms and components.
 - Social Media: alt text and captions on every post.
+
+## Choosing
+
+- A national occasion with many hands producing: an identity kit with
+  variants, palettes, minimum sizes and a forbidden-moves list. Not a
+  single master image.
+- A form or notice: plain layout, one action, an Arabic and English
+  pair of equal rank. Not a campaign look.
+- A public campaign: the authority's own system leads; follow its
+  logo rules. Not a fresh style that competes with it.
+- Anything with a national emblem or flag: exact artwork from the
+  issuing body (see `compliance`). Not a redrawn version.
+- Near alternative to a bespoke look: the authority's published
+  toolkit; it costs distinctiveness but protects trust.
+
+## Traps
+
+- Stretched, rotated or recoloured marks; the forbidden list exists
+  for these.
+- A form designed without a real long Arabic name in the field.
+- Decorative pattern on a legal notice that lowers contrast.

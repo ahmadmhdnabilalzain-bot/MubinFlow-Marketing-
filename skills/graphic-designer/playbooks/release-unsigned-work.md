@@ -1,5 +1,7 @@
 # Playbook: release unsigned work
 
+Verified: 2026-12-14
+
 ## Trigger
 
 Someone asks for files that have not been signed off: "just send the
@@ -131,3 +133,24 @@ The draft or link, the access line, the three-line note, the log entry.
 ## Effort
 
 Twenty minutes; the wait is for the signature.
+
+## Choosing
+
+- Someone wants to look: a named review link at Level 2 with an
+  expiry. Not an attachment that travels beyond the named person.
+- A scheduler or supplier needs to test a layout: a controlled draft
+  marked as unsigned. Not a final-named file.
+- Anything to publish, print, pay or send: not available unsigned.
+  Near alternative: a written delegation from the client, if the
+  signer is away and named a delegate beforehand.
+- A voice note says "approved": it is a comment until the approver
+  confirms in writing.
+- A deadline: say what the signature gap costs and who can close it.
+  Not a late file renamed "final".
+
+## More traps
+
+- Draft watermark cropped out of a screenshot and posted; label the
+  file name and the page, not only an overlay.
+- A WhatsApp "looks good" from a colleague of the signer; that is not
+  the signer.

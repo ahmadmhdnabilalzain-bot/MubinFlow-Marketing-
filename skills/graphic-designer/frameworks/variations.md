@@ -1,5 +1,7 @@
 # Designing variations
 
+Verified: 2026-12-14
+
 ## When to use
 
 Use whenever a brief asks for A/B or multivariate creative, or when the
@@ -70,3 +72,26 @@ Files: `dal_c0412_img_4x5_en_v1.jpg` (control) and
 Whether the hypothesis was about the real constraint. A hook test on an
 ad whose landing page is slow measures nothing about the ad; check the
 page and the offer before the creative.
+
+## Choosing
+
+- Budget under a few hundred dirhams a day or audience under about
+  5,000: no test; ship the best single concept. Not a three-way split
+  that cannot finish.
+- First campaign for a client: concept test of two ideas. Not a colour
+  test, which teaches nothing about whether the idea works.
+- A proven concept, small budget: hook test (first frame or line). Not
+  a concept test, which needs more spend.
+- A price question: offer treatment, every price on record as approved.
+  Not an unapproved discount shown "for testing".
+- Language split: Arabic-first against English-first, reported by
+  segment. Not pooled, because the audiences differ.
+
+## More traps
+
+- Variant ids that do not match ad names: the result is read against
+  the wrong file; export the id list from the design file, not by hand.
+- One placement with a weaker crop: the winner is the better crop, not
+  the idea.
+- Stopping on the first lead: read at the minimum impressions agreed
+  with `measurement`, not when one variant is ahead.

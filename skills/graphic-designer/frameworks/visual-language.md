@@ -1,5 +1,7 @@
 # Visual language: shape, icons, illustration, metaphor, finish
 
+Verified: 2026-12-14
+
 ## When to use
 
 Use when a design needs a look beyond layout and type: a shape system,
@@ -142,3 +144,23 @@ calendar is literal. Contrast pair measured with grain on: 9.1:1.
 Squint at the 360 px preview: the focal point must be the message. If
 a shape, an icon or a texture is what you see first, reduce it before
 you change anything else.
+
+## Choosing
+
+- Clinic, family, hospitality: soft curves as the dominant shape. Not
+  hard diagonals, which read as alarm.
+- Tax, finance, legal: right angles. Near alternative: one soft accent;
+  it costs the institutional read if overused.
+- Offer or call to action: diagonals for the one element that moves.
+- Pattern: from the client's guidelines or a licensed source. Not a
+  copied motif without the Creative Director's check.
+- Finish (texture, light): one, applied everywhere or nowhere. Not a
+  texture on some pieces.
+
+## Traps
+
+- Icon sets mixing stroke weights and corner radii; draw the set on
+  one grid (see iconography).
+- Illustration styles from different artists sold as one system.
+- A finish that reproduces badly in print (fine grain, subtle
+  gradients); test a proof (see print basics).

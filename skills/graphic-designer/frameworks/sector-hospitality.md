@@ -113,3 +113,23 @@ date read before acting.
 - Photographer (video-production): shot list, styling, lighting.
 - `compliance`: alcohol, claims, consent.
 - Social Media and Web Developer: crops, alt text, booking buttons.
+
+## Choosing
+
+- A hotel with several outlets: one face per outlet inside the family.
+  Not one look for all, or the outlets blur.
+- A restaurant or a menu: real photographs of the dishes and the room.
+  Not generic stock food (see stock look).
+- A booking page: the price, the date and the action first. Not a hero
+  video the guest must wait for.
+- A night-only venue: show it at the hour it sells. Not daylight
+  shots of the empty room.
+- Near alternative: a short video tour; it costs a shoot and file
+  weight on UAE mobile networks.
+
+## Traps
+
+- A room photograph retouched into a room that does not exist; the
+  guest arrives and complains.
+- A menu with prices and allergen lines set below legible size.
+- Alcohol or licence lines placed against the rules (see `compliance`).
