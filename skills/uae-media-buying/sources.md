@@ -289,3 +289,66 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - retrieved: 2026-12-10
 - tier: S
 - supports: 2004 press penetration; dated, not for planning
+
+## S14200
+- title: What are self-serve ad campaigns
+- publisher: noon ads support
+- url: https://intercom.help/noon-adsupport/en/articles/10681916-understanding-self-serve-ads
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: noon self-serve: open auction by ad rank (bid and relevance), pay
+  per click or thousand impressions, Product, Brand and Display ads
+
+## S14201
+- title: General FAQs
+- publisher: noon ads support
+- url: https://adsupport.noon.com/en/articles/10713709-general-faqs
+- published: 2025-06-24
+- retrieved: 2026-12-14
+- tier: P
+- supports: display minimum spend USD 1,500 in UAE, KSA or Egypt; brand ads
+  only by the brand or its representative; who may run ads
+
+## S14202
+- title: About video ad formats
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375464
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: YouTube formats: skippable skip after 5 s, CPV bills at 30 s; non-
+  skippable up to 60 s, target CPM; bumper 6 s; Masthead by
+  reservation; TrueView views rename
+
+## S14203
+- title: How pricing works with Spotify ads
+- publisher: Spotify Advertising
+- url: https://ads.spotify.com/en-US/pricing/
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ads Manager auction, daily and lifetime budgets, bid strategies;
+  minimum campaign budget 250 in local currency (Australian help
+  page)
+
+## S14204
+- title: Anghami grows audio ad business in the region three-fold in one year
+- publisher: Communicate Online
+- url: https://communicateonline.me/news/anghami-grows-audio-ad-business-in-the-region-three-fold-in-one-year/
+- published: 2017-01-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: Anghami sells audio ads and sponsored mood and activity playlists;
+  vendor-reported growth
+
+## S14205
+- title: Advertising content guidelines launched (re-read)
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/advertising-content-guidelines-launched/
+- published: 2026-10-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: scope of the Advertising Content Regulation Guidelines: written
+  content, images, logos, animations, promotional displays,
+  interactive elements, landmarks and symbols

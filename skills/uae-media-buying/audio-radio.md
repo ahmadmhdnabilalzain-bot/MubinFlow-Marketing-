@@ -1,6 +1,6 @@
 # Audio and radio
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when buying FM radio, podcasts or streaming audio. Radio is a
 multilingual medium here: language is the first targeting choice.
@@ -42,6 +42,22 @@ multilingual medium here: language is the first targeting choice.
 - Podcasts: sold through publishers such as ARN [S18]; ask for
   downloads per episode with the date of the count.
 
+## Streaming audio, read today (2026-12-14)
+
+- Spotify Ads Manager is an auction with daily and lifetime
+  budgets, a maximum-bid or cost-per-result strategy, and targeting
+  by objective, schedule and audience [S14203]. A help page states a
+  minimum campaign budget of 250 in the local currency [S14203].
+- No Spotify page for a UAE locale (en-AE, ar-AE) opened today, so
+  UAE availability, currency and targeting depth are not confirmed;
+  ask a Spotify seller for a written confirmation before planning
+  [unverified].
+- Anghami sells audio ads and sponsored playlists built on mood and
+  activity (running, driving) [S14204]. The sources found are
+  2017 to 2024 and vendor-reported; no current rate was found.
+- Both are sound-on, non-skippable audio. Pair with a companion
+  banner or a code, and treat reach claims as vendor claims.
+
 ## How a senior buys radio
 
 1. Choose stations by language and daypart.
@@ -55,6 +71,24 @@ multilingual medium here: language is the first targeting choice.
    ([measurement](measurement.md)).
 6. Done when the order states station, daypart, spot length, spots
    per week, airtime log and the call tracking number.
+
+## Choosing
+
+- FM radio by language: fits a local service business that needs
+  calls this month in a named community; not a fit for a national
+  brand wanting exact reach, since audience is survey-based.
+- Presenter read-out: fits trust-led categories (clinics, property
+  advice, home services); not a fit for a launch needing a fixed
+  script, since the presenter's words vary within station approval.
+- Spotify or Anghami: fits a younger, app-first audience and a
+  campaign that can pair audio with a tap; not a fit when the client
+  needs proof of UAE delivery before a seller confirms the market.
+- Podcast: fits a considered purchase with a long story; not a fit
+  for a promotion that ends in a week.
+- Rule: choose the language first, the station second, the length
+  third; if the budget cannot buy three spots a week per target
+  station for four weeks, cut stations rather than frequency
+  [judgment].
 
 ## Judgement calls
 

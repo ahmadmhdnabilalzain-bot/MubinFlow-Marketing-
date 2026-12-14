@@ -1,6 +1,6 @@
 # Languages
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read when choosing Arabic, English or both, or writing Arabic copy.
 
@@ -15,6 +15,22 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
   [S58]; community-language shares are [unverified].
 - Arabic versus English query share in search: no survey found
   [unverified]. Test both in the client's own search data.
+
+## A draft Arabic language law (read 2026-12-14)
+
+- The Ministry of Culture is preparing a feasibility study for a
+  federal Arabic language law, approved for drafting in 2026, in ten
+  areas; press reports say it would require private entities to
+  employ Arabic speakers and would add penalties and incentives
+  [S14207]. The report says nothing is enacted; one roadmap gives
+  2026 to 2027 [S14207].
+- Reports also list Arabic in advertising among the draft's areas;
+  the wording is not final and no text was found, so no ad rule
+  rests on it [unverified].
+- Arabic is the official language by Article 7 of the Constitution
+  [S14207]. Planning consequence: build Arabic into every public
+  asset now, since that is both the baseline above and the likely
+  direction; re-read when a text is published.
 
 ## Rules [judgment]
 
@@ -56,6 +72,22 @@ Read when choosing Arabic, English or both, or writing Arabic copy.
 - WhatsApp: reply in the language the customer used; offer the other
   with a one-line switch. Reason: replies in the wrong language lose
   trust fast.
+
+## Choosing
+
+- Arabic first: fits Emirati and Arab audiences, trust categories
+  (bank, health, government-linked) and any asset on a public sign.
+  Not a fit for a global tech launch whose buyers read English.
+- English first, Arabic below: fits mixed expatriate audiences and B2B;
+  it still carries the Arabic, since sign rules and the draft law
+  both point that way.
+- Community language (Urdu, Malayalam, Tagalog): fits WhatsApp and
+  video where the client can staff replies; not a fit as a static
+  billboard language, where Arabic and English are the baseline.
+- Separate Arabic and English files: fits video and stories; one
+  stacked bilingual asset fits static print and signs.
+- Rule: pick the language of the buyer at home, then the legal
+  baseline, then the budget; never drop Arabic to save cost.
 
 Run the gulf-reader's attested-usage check
 (`../gulf-reader/frameworks/attested-usage.md`) before publishing Arabic.

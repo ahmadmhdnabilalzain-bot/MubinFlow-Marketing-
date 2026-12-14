@@ -1,6 +1,6 @@
 # 2027 planner
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read when drafting an annual or quarterly plan for 2027. Moving dates
 are estimates until announced [S7][S8][S9]; see
@@ -41,5 +41,18 @@ Sport, culture and community moments (Dubai Marathon 17 Jan, Easter
 [the sport and culture calendar](calendar-sport-culture.md) [S80][S81]
 [S82][S83], with those still to confirm.
 
+Press forecasts re-read on 2026-12-14 agree with the dates above and
+add that Eid al-Fitr may run three or four days [S14206].
+
 Planning rule: lock fixed items; for every estimate, hold a flexible
 slot of three days either side [judgment].
+
+## Choosing
+
+- Annual plan: anchor on the fixed items (National Day, school
+  terms, trade shows) and hang the moving items on estimate slots.
+- Campaign tied to Ramadan: fits food, retail, charity, telecom;
+  not a fit for categories that avoid daytime (fitness, nightlife
+  adjacent) where Eid and summer matter more.
+- A launch in Q1 2027: avoid 8 Feb to 12 Mar unless the brand is a
+  Ramadan brand; otherwise launch in January or after Eid.

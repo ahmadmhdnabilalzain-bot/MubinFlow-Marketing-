@@ -1,6 +1,6 @@
 # Arabic web typography: families, licences, set-up
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when choosing or setting an Arabic typeface for a site, email,
 landing page or app, and when a client asks "may we use this font?".
@@ -21,9 +21,48 @@ failed choice.
 - Modified versions may not use a reserved font name if the author
   declared one [S90]. Check the family's own licence file before a
   rename. [judgment]
-- Other open families exist (Amiri, El Messiri, Noto Kufi Arabic,
-  Noto Naskh Arabic). Their licences were not read here; open each
-  family's licence file before use [unverified].
+- Read 2026-12-14 from each family's METADATA.pb [S14211]: Amiri,
+  El Messiri, Noto Kufi Arabic, Noto Naskh Arabic, Changa, Reem Kufi,
+  Mada and Lalezar also list the licence value OFL. This is the
+  repository's licence value; still keep each family's own licence
+  file with the project, since a metadata line is not the licence text.
+
+## Family settings, read today [S14211]
+
+- Cairo: one variable file, weight 200 to 1000 and a slant axis of
+  -11 to 11; Arabic, Latin and Latin-extended subsets.
+- Tajawal: static weights 200, 300, 400, 500, 700, 800, 900; Arabic and
+  Latin subsets.
+- Almarai: static weights 300, 400, 700, 800; Arabic and Latin.
+- IBM Plex Sans Arabic: static weights 100 to 700 in steps (100, 200,
+  300, 400, 500, 600, 700); Arabic, Latin, Latin-extended, Cyrillic-ext.
+- Noto Sans Arabic: variable, weight 100 to 900 and width 62.5 to 100.
+- Readex Pro: variable, weight 160 to 700 plus an extension axis (HEXP)
+  of 0 to 100.
+- Amiri: static regular and bold with italics; a traditional Naskh
+  face for long text and religious-adjacent copy.
+- El Messiri: variable, weight 400 to 700; Arabic, Latin and Cyrillic
+  subsets.
+- Noto Kufi Arabic: variable, weight 100 to 900; Noto Naskh Arabic:
+  variable, weight 400 to 700.
+- Trap: a variable family served as static files loses its axes;
+  a static-only family (Tajawal, Almarai) needs one file per weight,
+  so five weights is five requests on a mid-range phone.
+
+## Choosing the family
+
+- UI, dashboards, mobile apps: Noto Sans Arabic or IBM Plex Sans Arabic
+  fit dense screens and numerals; not a fit for a warm, Gulf-boutique
+  brand voice.
+- Brand-forward web, a modern retail or food brand: Cairo or Tajawal
+  fit geometric headlines with a Latin pairing; weights 400 and 700 only
+  for speed.
+- Long reading (articles, reports, legal-adjacent text): Amiri or Noto
+  Naskh Arabic fit; not a fit for small UI labels.
+- Display and posters: El Messiri, Reem Kufi or Lalezar fit large
+  sizes; never for body copy.
+- Rule: pick the family from the brief's reading context, subset it to
+  Arabic plus Latin, and ship one weight above and one below the body.
 
 ## What is not free to embed
 

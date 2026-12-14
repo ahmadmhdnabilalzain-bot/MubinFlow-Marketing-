@@ -114,3 +114,16 @@ a clinic-tour story with no outcome claim, ready the same day.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Choosing: stop the item, hold the piece or stop the account
+
+- Stop the item (leave a claim, line or asset out): one fact is missing
+  and the rest of the piece stands without it (a price claim, a
+  testimonial). The default.
+- Hold the whole piece: the missing fact is the point of the piece
+  (a giveaway with no permit, a clinic ad with no approval).
+- Pause the channel: a regulator, court or platform contact arrives
+  (rule 1) or an account is at risk (rule 14); only the role that owns
+  the channel pauses it, and logs the time.
+- Offer the safe version every time: name the version that needs no
+  permit, no claim and no person, so the client can still ship.

@@ -1,6 +1,6 @@
 # UAE phone numbers: formats and validation
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when building a lead form, an SMS or WhatsApp list, a CRM import
 or an ad-platform customer file that holds UAE numbers.
@@ -21,6 +21,33 @@ or an ad-platform customer file that holds UAE numbers.
   newer ranges mean the prefix no longer proves the carrier today
   [unverified]. Never segment, price or message on the prefix.
 
+## Read today (2026-12-14): portability makes the prefix useless
+
+- TDRA launched mobile number portability in 2013; more than 2
+  million numbers have been ported, and fixed (2021) and 800
+  toll-free portability followed [S14204]. The condition TDRA states
+  is that bills are paid and the line is not disconnected [S14204].
+- A press guide lists the portable mobile prefixes as 050, 052, 054,
+  055, 056 and 058 and says porting usually takes one to two working
+  days [S14205]. The guide is a news source (tier S); the TDRA
+  numbering-plan page itself could not be opened today.
+- Carrier-to-prefix lists on number-tool sites disagree with each
+  other; treat them as unreliable [judgment].
+- Consequence: a prefix says who first held the number, not who serves
+  it now. Never route a message, price a bulk send or claim "du
+  customers" from the prefix.
+
+## Failure modes
+
+- A list cleaned with a regex that allows only 05X: drops landlines
+  (2, 3, 4, 6, 7, 9 area codes) and new ranges.
+- Numbers pasted from spreadsheets lose the leading 0 or become
+  scientific notation (9.71E+11): import the column as text.
+- Two records for one person: 0501234567 and +971501234567; match
+  on E.164 before de-duplication.
+- Arabic-Indic digits typed on a phone keyboard: normalise digits
+  before validation (see [digits and bidi](digits-and-bidi.md)).
+
 ## Rules [judgment]
 
 1. Store every number in E.164 form, `+9715XXXXXXXX`, plus the
@@ -35,6 +62,19 @@ or an ad-platform customer file that holds UAE numbers.
    where the message is a call. See the electronic-marketing file there.
 5. When matching a customer file for ad platforms, send the E.164 form,
    hashed as the platform requires, and remove numbers without consent.
+
+## Choosing
+
+- Validation: a maintained library (libphonenumber port) when the
+  list will be messaged or matched; a length check only for a quick
+  form where a wrong number costs nothing. Library rules lag new
+  ranges, so accept anything it marks "possible" but flag it
+  rather than rejecting it.
+- Carrier lookup: needed only for deliverability debugging; use the
+  messaging vendor's lookup, not the prefix.
+- Display: "+971 50 123 4567" on the web (tap to call with the
+  `tel:+971501234567` link); the local "050 123 4567" on print
+  aimed at residents.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

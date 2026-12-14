@@ -1582,3 +1582,154 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: health, finance and legal ads gated to one named market, UAE not
   named; licence proof; geographic compliance
+
+## S14205
+- title: United Arab Emirates Flag Guidelines (2023)
+- publisher: UAE Government portal (u.ae)
+- url: https://assets.u.ae/api/public/content/60b2594585de4a418ddd19ea803e344c?v=5b538ac5
+- published: 2023-01-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: flag law basis (Federal Law 2 of 1971, amended by Decree-Law 13 of
+  2019), geometry, colours, bans on disposables, edibles and altered
+  proportions, half-mast
+
+## S14206
+- title: Dirham - the UAE's national currency
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/the-uae-national-currency
+- published: 2026-11-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: Penal Code Article 184: insulting the state, flag, emblem or
+  symbols, up to five years and AED 500,000
+
+## S14200
+- title: Bought something online in the UAE? Who is responsible?
+- publisher: Gulf News
+- url: https://gulfnews.com/business/bought-something-online-in-the-uae-who-is-responsible-if-things-go-wrong-1.500756834
+- published: 2026-11-22
+- retrieved: 2026-12-14
+- tier: S
+- supports: Cabinet Decision 166 of 2026 amends Articles 9, 40 and 41 of
+  Decision 66 of 2023: platform responsibility, temporary price
+  measures with refund of excess, penalty schedule to follow
+
+## S14201
+- title: Consumer protection
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Law 15 of 2020 as amended by Decree-Law 5 of 2023: scope, supplier
+  duties, dated Arabic invoice, up to two years and AED 2 million
+  for misleading prices; Cabinet Resolutions 56 and 57 of 2024
+
+## S14202
+- title: End of service benefits for workers in the private sector
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: gratuity after one year: 21 days a year to five years, 30 after;
+  basic salary only; payment within 14 days; voluntary Savings
+  Scheme contributions 5.83 and 8.33 per cent
+
+## S14203
+- title: Employment contracts: duration and models in the private sector
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/employment-contracts-duration-and-models-in-the-private-sector
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Decree-Law 33 of 2021: fixed-term contracts, probation up to six
+  months, 14 days notice, non-compete up to two years, work models
+
+## S14204
+- title: MoF announces updated eInvoicing administrative penalties
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/mof-announces-updated-administrative-penalties-related-to-the-uae-einvoicing-system-to-enhance-clarity-and-support-business-compliance/
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: new Cabinet Decision replacing Decision 106 of 2025: AED 5,000
+  initial then AED 5,000 a month, cap AED 50,000 in 12 months;
+  system-failure notification penalty removed; one penalty where
+  issuer and recipient are the same person
+
+## S14207
+- title: MoF decision on input tax recovery and cash payments
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-issues-decision-setting-out-financial-threshold-and-controls-governing-input-tax-recovery-for-cash-payments/
+- published: 2026-12-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: AED 100,000 per supply and AED 1,000,000 in 12 months for cash-
+  paid supplies; no splitting; evidence of payment method
+
+## S14208
+- title: MoF announces amendments to the VAT Executive Regulation
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-announces-amendments-to-the-vat-executive-regulation/
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cabinet Decision 149 of 2026: apportionment, single composite
+  supply, cash payment input-tax restriction, capital assets scheme
+
+## S14209
+- title: Children's digital safety
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/social-affairs/Priority-groups/children/Childrens-digital-safety
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: under-15 social media accounts barred; platform risk classes;
+  under-13 data conditions: parent consent, easy withdrawal, purpose
+  explained, no targeted advertising or commercial use
+
+## S14210
+- title: UAE issues Child Digital Safety Law (Decree-Law 26 of 2025)
+- publisher: Clyde and Co
+- url: https://www.clydeco.com/en/insights/2026/01/uae-issues-landmark-child-digital-safety-law
+- published: 2026-01-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: law restricts commercial use of under-13 data and targeted
+  electronic advertising to children; penalties set by implementing
+  regulations
+
+## S14211
+- title: Set up consent mode on websites
+- publisher: Google for Developers (Tag Platform)
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: consent mode: basic or advanced implementation; default state
+  before other commands; wait_for_update; region scoping; update on
+  the page where consent occurs; two parameters added November 2023
+
+## S14212
+- title: UAE influencers have two weeks to sign up to mandatory licensing scheme
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2026/01/13/uae-influencers-have-two-weeks-to-sign-up-to-mandatory-licensing-scheme-what-you-need-to-know
+- published: 2026-01-13
+- retrieved: 2026-12-14
+- tier: S
+- supports: advertiser permit: paid and unpaid content; free for the first
+  three years; number on account; only the registered account may
+  advertise and not for others; visitors three months renewable to
+  six
+
+## S14213
+- title: FTA emphasises the need to retain records for Corporate Tax
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/media.centre/news/pr.28082025.aspx
+- published: 2025-08-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: taxable and exempt persons keep corporate tax records at least
+  seven years after the end of the tax period

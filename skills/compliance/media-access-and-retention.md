@@ -1,6 +1,6 @@
 # Unreleased campaigns, access, retention and minimisation
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read when you store, share, hand over or delete media: rushes, project
 files, review copies, unreleased campaigns, recordings with real
@@ -24,8 +24,29 @@ what may be uploaded to a tool is in
   this file is a house rule tagged [judgment]. A contract, a regulator's
   rule or a hold from a claim overrides it.
 
-Guidance for marketers, not legal advice. On a matter of law the system
+## Choosing the retention clock
+
+- Footage with identifiable people and no tax role: the 90-day house
+  rule from approval; fits a one-off shoot, not a campaign that will
+  re-cut the footage within a year (hold the selects with the release).
+- Orders, invoices, proof of play and approvals that back a tax
+  figure: seven years on the corporate tax statement above, or the
+  accountant's longer period; never shorten for storage cost.
+- Releases and consent: while the content is live plus 12 months, the
+  house rule; longer if the release grants a longer term.
+- A claim, complaint or regulator letter arrives: stop deletion for
+  every related item and keep until the client's lawyer releases it.
+ advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+Read 2026-12-14: the one retention period the UAE does fix for
+business records. The Federal Tax Authority says taxable and exempt
+persons must keep records supporting their corporate tax return for at
+least seven years after the end of the tax period [S14213]. Invoices,
+quotations, media orders and proof of play that back a client's or the
+agency's tax figures belong under this clock, not the 90-day house rules
+below. VAT records follow the Tax Procedures regime; one search result
+gave five years for VAT [unverified]: the accountant states the period.
 
 ## 2. Four access levels
 

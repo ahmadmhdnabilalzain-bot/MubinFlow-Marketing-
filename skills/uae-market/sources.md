@@ -758,3 +758,130 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - tier: S
 - supports: General Authority of Islamic Affairs set Friday prayer at exactly
   12.45pm from 2 January 2026, replacing 1.15pm
+
+## S14200
+- title: Dirham - the UAE's national currency
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/the-uae-national-currency
+- published: 2026-11-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: new dirham symbol of 27 March 2025; AED official, Dh
+  unofficial; coins; misuse penalties
+
+## S14201
+- title: Register for VAT
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: VAT introduced 1 January 2018 at 5 per cent
+
+## S14202
+- title: Registration for VAT
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/Vat/vat.topics/registration.for.vat.aspx
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: mandatory AED 375,000 and voluntary AED 187,500
+  thresholds; 30-day test
+
+## S14203
+- title: Consumer protection
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree-Law 5 of 2023 amending Law 15 of 2020;
+  Arabic invoice; Cabinet Resolutions 56 and 57 of 2024 on
+  telemarketing
+
+## S14204
+- title: TDRA expands number portability to 800 toll-free numbers
+- publisher: Zawya (TDRA press release)
+- url: https://www.zawya.com/en/press-release/government-news/tdra-expands-number-portability-services-to-include-the-800-toll-free-numbers-mwxnvpv4
+- published: 2024-01-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: TDRA mobile portability since 2013 with over 2 million numbers
+  ported; fixed (2021) and 800 portability; conditions for porting
+
+## S14205
+- title: How to switch mobile network providers without changing your number
+- publisher: Gulf News
+- url: https://gulfnews.com/living-in-uae/telephone-internet/how-to-switch-mobile-network-providers-in-the-uae-without-changing-your-number-1.500017739
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: S
+- supports: portability covers 050, 052, 054, 055, 056 and 058; porting
+  usually takes one to two working days
+
+## S14206
+- title: UAE residents to ring in 2027 with a three-day weekend
+- publisher: The National
+- url: https://thenationalnews.com/news/uae/2026/08/12/uae-residents-to-ring-in-2027-with-three-day-weekend-as-holiday-dates-revealed
+- published: 2026-08-12
+- retrieved: 2026-12-14
+- tier: S
+- supports: 2027 expected dates: 1 Jan holiday, Ramadan 8 Feb, Eid Al Fitr 9
+  Mar for three or four days, Eid Al Adha 15 to 18 May, Hijri New
+  Year 6 Jun, Prophet's Birthday 14 Aug, National Day 2 and 3 Dec;
+  school year 31 Aug 2026 to 2 Jul 2027
+
+## S14207
+- title: UAE Arabic Language Law: 10 key sectors and what it means
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/uae-draft-arabic-language-law-explained
+- published: 2026-05-28
+- retrieved: 2026-12-14
+- tier: S
+- supports: draft Arabic language law approved for drafting in 2026;
+  feasibility study; ten areas; Arabic-speaking staff; penalties and
+  incentives not yet specified; Article 7 of the Constitution
+
+## S14208
+- title: CBUAE framework for short-term lending (Circular 3 of 2023)
+- publisher: Hadef and Partners
+- url: https://hadefpartners.com/news-insights/insights/the-central-bank-of-the-uae-issues-its-regulatory-framework-for-short-term-lending/
+- published: 2024-01-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: CBUAE Circular 3 of 2023, effective 27 December 2023: short-term
+  credit including BNPL needs a Restricted Licence or a licensed
+  partner; interest-free instalments over under 12 months
+
+## S14209
+- title: MoF announces extension of Small Business Relief until 31 December 2029
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-announces-extension-of-small-business-relief-for-corporate-tax-purposes-until-31-december-2029/
+- published: 2026-08-07
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ministerial Decision 131 extends Small Business Relief (revenue up
+  to AED 3 million) to tax periods ending on or before 31 December
+  2029
+
+## S14210
+- title: Corporate Tax: Small Business Relief
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/corporate.tax/corporate.tax.topics/small.business.relief.23.aspx
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: FTA worked example: revenue above AED 3 million in the prior
+  period removes eligibility
+
+## S14211
+- title: Google Fonts METADATA.pb for Arabic families (ofl directory)
+- publisher: Google Fonts repository on GitHub
+- url: https://github.com/google/fonts/tree/main/ofl
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: licence OFL, weights, variable axes and subsets of Cairo, Tajawal,
+  Almarai, IBM Plex Sans Arabic, Noto Sans Arabic, Readex Pro,
+  Amiri, El Messiri, Noto Kufi Arabic, Noto Naskh Arabic; Changa,
+  Reem Kufi, Mada, Lalezar OFL

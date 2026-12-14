@@ -1,6 +1,6 @@
 # Measurement
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when designing brand lift, a geo test, a call or footfall count,
 or a post-campaign read. KPI definitions and test statistics are in
@@ -31,6 +31,30 @@ only, and the report says so [judgment].
   (https://www.facebook.com/business/help/417527072254206).
 - Judgement: do not buy a lift study for a campaign below the
   minimum; the study will return nothing [S12].
+
+Re-read 2026-12-14 [S12]: the table is unchanged (one question USD
+5,000, two USD 10,000, three USD 20,000 for Country A, across 10
+days, summed over every active campaign measuring the brand); the UAE
+sits in the Country A list. Three new points from the same page: the
+budget is shown in the account's currency and exchange rates refresh
+four times a year (January, April, July, October); a survey takes up
+to 48 hours to be approved, so book it before the flight; and the
+"Measurement eligibility" box on the setup page tells you whether the
+plan meets the minimum before you spend.
+
+Choosing the lift design:
+- One question (ad recall or awareness) at USD 5,000: fits a single
+  launch with one message to prove; not a fit when the client needs
+  consideration and intent, which means two or three questions.
+- Three questions at USD 20,000: fits a brand with a long cycle
+  (property, finance, cars) whose budget already clears it; do not add
+  campaigns only to pass the line.
+- Geo test instead of lift: fits radio, outdoor and press, where the
+  platform study does not reach; needs matched areas, which Dubai,
+  Abu Dhabi and Sharjah rarely give (see below).
+- No study: when the flight is under the minimum, report delivery and
+  proxy signals (search lift, branded queries) and say it is not a
+  causal read.
 
 ## Geo test (incrementality)
 

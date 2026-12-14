@@ -1,6 +1,6 @@
 # Platform ad policies: Google Ads, Merchant Center, YouTube
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Meta (Facebook, Instagram, WhatsApp) is in
 `platform-ad-policies-meta-google.md`. Source [S99] stands for
@@ -57,7 +57,11 @@ Pages carry no "last updated" date unless stated.
   UAE advertiser is asked to verify is therefore [unverified].
 - When asked: the account shows a notice with a deadline; status can
   take up to 5 business days to update; documents may be needed
-  [S99] (answer 9703665 as read; text was partial).
+  [S99] (answer 9703665 as read; text was partial). Re-read
+  2026-12-14: the 5-business-day line stands; the update notices
+  opened (14898815, 12109263) still add regions one by one and name
+  no UAE entry, so the UAE position stays unconfirmed [S99]
+  [unverified].
 - Financial services verification is separate: a location-by-
   location list of 42 locations was opened and the UAE is not on it
   [S99] (answer 12390454). The UAE has its own certification route
@@ -219,3 +223,17 @@ Pages carry no "last updated" date unless stated.
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
+
+## Choosing the first check when an account is at risk
+
+- Disapproved ad, account live: fix the landing page price or claim
+  first, then appeal; fits any single-ad disapproval.
+- Suspension for misrepresentation: do not open a new account or edit
+  and resubmit; send the client the facts (price, business name,
+  accreditation claims) and the appeal route, since reinstatement is
+  rare and a second account can look like circumvention [judgment].
+- Verification notice: the client's licence-holder completes it with
+  the licence documents; the agency prepares the checklist, never the
+  submission.
+- Merchant Center feed warning: fits a feed fix (price, availability,
+  shipping match the page); not an ad-copy fix.

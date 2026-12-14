@@ -1,6 +1,6 @@
 # Geography
 
-Verified: 2026-12-06 for emirates, regions and address systems. Arabic
+Verified: 2026-12-14 for emirates, regions and address systems. Arabic
 place names are general knowledge [judgment]; check them against the
 client's own signage before use.
 
@@ -66,3 +66,15 @@ Names from general knowledge; check them against the client's signage
   number, were not confirmed on an opened page [unverified].
 - Rule: use the spelling the client uses on signage and on its map
   listing, and keep Arabic and English names together [judgment].
+
+## Choosing the location target
+
+- City or emirate: fits a service business with delivery by emirate;
+  check that targeting uses the emirate and not a landline area code.
+- District or radius around a branch: fits retail and clinics; name
+  the district as the client's signage writes it, in Arabic and English.
+- Workplace targeting: fits Dubai, where the day population is about a
+  million larger than the night population; not a fit for residential
+  services.
+- Address data: collect the Makani entrance number for Dubai branches
+  and the Onwani number for Abu Dhabi, plus a pin on the map listing.
