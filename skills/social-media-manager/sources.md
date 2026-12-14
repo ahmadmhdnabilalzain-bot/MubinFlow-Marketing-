@@ -2065,3 +2065,157 @@ page was opened.
 - tier: P
 - supports: prompts help against SIM swap; never share codes; new phone
   number may take up to 7 days to be trusted
+
+## S12000
+- title: Get started creating YouTube Shorts
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/10059070
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Shorts up to 3 minutes, 1080p, title 100 characters; teen
+  default private; views count every start or replay; engaged views
+
+## S12001
+- title: Add custom thumbnails on YouTube
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/72431
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3840 x 2160 and 2160 x 3840; minimum widths; 50 MB; vertical
+  video with 16:9 thumbnail shown as auto 4:5; daily upload limit
+
+## S12002
+- title: Add video chapters
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9884579
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three timestamps, first at 00:00, 10 seconds minimum;
+  manual overrides automatic; strikes block automatic chapters
+
+## S12003
+- title: Add end screens to videos
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/6388789
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: last 5 to 20 seconds; four elements on 16:9; 25 seconds
+  minimum; not for made-for-kids, mobile web, 360 video
+
+## S12004
+- title: Add subtitles and captions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2734796
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: file, type along, paste transcript auto-timing, automatic
+  captions in default language only; not advised over an hour
+
+## S12005
+- title: Get started with live streaming
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2474026
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 16 or older; mobile, webcam, encoder, console; default
+  16:9 and 9:16 together, centre crop, second stream key, cannot add
+  vertical after start
+
+## S12006
+- title: Learn about comment settings
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9483359
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: None, Basic, Strict, Hold all; held 60 days; subscribers
+  only with minimum time; approved and hidden users; blocked words and
+  links
+
+## S12007
+- title: Manage customer reviews
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3474050
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verified profile replies; reply review up to 30 days; reply
+  shows as the business; reviewer notified and may edit; edit or delete
+  a reply
+
+## S12008
+- title: Tips to get more reviews and write better replies
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7035772
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: short replies, no identical thanks, not promotional,
+  negative review tips, incentives prohibited
+
+## S12009
+- title: Report inappropriate reviews on your Business Profile
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/4596773
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: report only policy violations; evaluation takes days;
+  Reviews Management Tool; extortion scam route
+
+## S12010
+- title: Prohibited and restricted content, Maps user generated content
+- publisher: Google Maps User Generated Content Policy Help
+- url: https://support.google.com/contributionpolicy/answer/7400114
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fake engagement, incentives, conflict of interest, multiple
+  accounts, review gating, on-premises pressure, harassment, personal
+  information
+
+## S12011
+- title: Guidelines for representing your business on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3038177
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: name, address, P.O. box and virtual office rules, service
+  area, categories, phone, description, repeated bilingual names
+
+## S12012
+- title: Create and manage posts on your Business Profile
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7342169
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: update, offer, event; six-month archive; scheduling and
+  repeats; review of posts; featured posts availability
+
+## S12013
+- title: Manage your Business Profile photos and videos
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/6103862
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: photo standards, logo, cover, media statuses, customer
+  photos
+
+## S12014
+- title: scipy.stats.permutation_test
+- publisher: SciPy documentation
+- url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.permutation_test.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: permutation test of a statistic; null that samples come
+  from one distribution; method used in the slot simulation
