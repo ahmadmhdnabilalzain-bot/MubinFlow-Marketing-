@@ -444,7 +444,8 @@ author. A tag in the pack points to a block here.
 - retrieved: 2026-12-14
 - tier: P
 - supports: pretest; open versus closed questions change answers; primacy and
-  recency order effects; double-barrelled questions; agree-disagree acquiescence; social desirability; keep wording for
+  recency order effects; double-barrelled questions;
+  agree-disagree acquiescence; social desirability; keep wording for
   comparison over time. Method only: its figures are not UAE (excerpt read)
 
 ## S9807
