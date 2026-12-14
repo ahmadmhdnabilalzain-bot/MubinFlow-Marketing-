@@ -1,6 +1,6 @@
 # Files and retention
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this to upload a reference, keep an output, or erase a request.
 
@@ -56,6 +56,34 @@ files, stored inputs, the prompt and parameters, and the webhook URL
 and secret; it keeps request id, model, status, timestamps, cost and
 billing records. At the default seven days the files go but the prompt
 and parameters stay with the record [S20].
+
+## Re-read on 2026-12-14 [S14618]
+
+- `Hf-Expires-After` is part of the idempotency fingerprint: a retry
+  of the same submit must send the same value, or the key no longer
+  matches the first request. Set it in the one place that builds the
+  headers, never per call.
+- The header applies to generation requests for the models in the
+  model reference; it is not a setting of the upload route.
+- File size limits are not general: they sit on each model's page
+  (the restyle page, for instance, gives 200 MiB for a source and
+  64 MiB a picture). Read the page of the model you call.
+
+## Choosing
+
+- Keep or erase: for a client who asked that nothing be kept, send
+  3600 and delete after download; for a normal month leave the
+  7-day default and archive to client storage on `completed`.
+- Upload or a public URL: a URL the client already hosts if it needs
+  no login and no redirect; otherwise the presigned upload, which
+  makes a Higgsfield-hosted copy that is deleted within seven days.
+- A reference that is an MP3, MOV or HEIC: convert to wav, mp4 or jpeg
+  first; do not hope the type check passes.
+- One master and many expansions: keep the master untouched and log
+  each expansion with pixel values; a hash alone cannot show what was
+  added.
+- Not suited: using the Higgsfield URL as the archive, or as the link
+  in a client deliverable, since it dies at `expires_at`.
 
 ## Expansion log (outpaint, crop, reframe)
 
