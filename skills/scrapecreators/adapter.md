@@ -1,6 +1,6 @@
 # The product's adapter
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (against packages/public-provider)
 
 Where the code lives: `packages/public-provider`. It serves the port
 `MarketingPublicFigures` for `tiktok`, `instagram` and `facebook`
@@ -69,6 +69,39 @@ field names where cited):
 - Views: Instagram `play_count` is Instagram-only; never add the
   Facebook count. [S9] Facebook list views are rounded (27K becomes
   27000). [S3]
+
+## The trend reader (code read 2026-12-14)
+
+`trend-endpoints.ts`, `trend-map.ts` and `trend-read.ts` add a second
+read beside the figures port, by the same key path and bounds:
+
+- Four kinds, each 1 credit a page: `tag` (TikTok hashtag search, term
+  without `#`), `sound` (`song/videos` by `clipId`), `feed` (the
+  trending feed, `region` required) and `news` (Google search results,
+  pages 1 to 11; not a rank tracker and not a volume).
+- At most 3 pages a read whatever is asked; a term is 1 to 80 letters,
+  digits, spaces and a few marks; refused before it starts if the
+  worst case passes a bound; off unless a key is stored.
+- No person is kept: a creator becomes a one-way key, enough to count
+  distinct creators and nothing more. A trend record holds the post id,
+  its instant, that key and plays where given.
+- `complete` is true only when the vendor said there was no more; what
+  was not read is named with a reason.
+- Posts are sorted locally by time. The code's note says the vendor
+  does not enforce `sort_by`; the vendor's page lists `sort_by` and
+  warns only of duplicates and that `region` sets the proxy, so treat
+  the local sort as a choice, not a workaround
+  ([recipes trends](recipes-trends.md)).
+
+## Choosing
+
+- A rising-hashtag claim: two `tag` reads a week apart, distinct
+  creators counted from the one-way keys, not names.
+- A sound check: `sound` read, then the sound designer for rights.
+- A market question about a topic in the news: `news`, with the
+  caution that it shows what ranks, not what people search for.
+- Not suited: a person-level question ("who posted this"); the reader
+  keeps no names by design.
 
 ## Gaps and decisions
 
