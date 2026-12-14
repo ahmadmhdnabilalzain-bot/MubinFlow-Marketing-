@@ -6,6 +6,10 @@ in the Eleken list and on Lapa Ninja. Evidence for each item is in
 judges from desktop and phone shots and video frames alone. Each
 item is pass or fail; "partly" is fail.
 
+The [never list](anti-patterns.md) and [part 2](anti-patterns-2.md)
+apply on top, read first: any of its 37 items on a page is a fail.
+This file holds no never items of its own.
+
 ## First screen
 
 1. Real product, work or 3D object visible without scrolling, not

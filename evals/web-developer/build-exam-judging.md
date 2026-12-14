@@ -89,3 +89,42 @@ describes a weakness in a named build (the repository is public).
 For each sitting keep: the brief used, the checker output for both
 pages, the three reports, and the pass or fail verdict with the
 median score. The sitting passes the pack only when it passes here.
+
+## Calibration
+
+The checker was run on four tier-1 reference sites (an Apple product
+page, Pitch, Stripe Press, teenage engineering) at 1440 and 375, and
+every false reading was fixed in the measurement, never by raising a
+limit. What changed, and why:
+
+- Voids: video, canvas, image and url-background boxes are content,
+  not empty. A WebGL canvas renders white in a headless browser and
+  was read as a void. The flat-cell tolerance is 4 luminance levels,
+  so a pale card edge (about 10 levels on white) is a visible edge.
+- Font sizes: only sizes carrying at least 2% of the visible
+  characters count; the cap stays at 7.
+- Type ratio (INFO, not a gate): three of the four award references
+  fall below 4:1 (image-led or single-scale design), so the number
+  is not a mastery signal. It is reported, never failed.
+  The display size is the largest visible text block in
+  the first viewport (font size times area), not the `h1` tag. Body
+  is the most common size by character count.
+- States and covered controls: aria-hidden, inert, disabled,
+  click-through, hidden, zero-size and offscreen or clipped controls
+  are skipped; controls with the same link and name count once; a
+  wrapped link is aimed at its largest line, not the gap; a control
+  scrolling under a fixed header is not covered. A hover or focus
+  that changes only pixels (a ring or glow on a parent or pseudo
+  element) counts, unless the box also changes with the pointer far
+  away.
+- First frame: a new row. A fixed or sticky consent, cookie or promo
+  panel covering more than 15% of the first viewport fails.
+
+Known false positives: on teenage engineering the header links
+`teenage engineering` and `product`, and the `search` button, are
+sr-only anchors over drawn icons; the states probe may flag them
+though the visible artwork is a sibling. Read those by eye.
+
+A reference can still fail honestly: a link with no hover change fails
+states. Those are findings, not tool errors. `BAR_CHECK_SHOTS=<dir>`
+saves every tour screenshot as evidence for a failure.
