@@ -149,7 +149,8 @@ owner's rule bans blob and primitive-sphere subjects.
 `src/lib/chrome.js`, no GSAP. Lenis (`autoRaf`) feeds a scroll state
 `{p, v}`; `ease()` smooths it once per frame.
 
-- Scroll uniforms: the backdrop offsets the field and time; the transition adds to the
+- Scroll uniforms: the backdrop offsets the field and time; the transition
+  adds to the
   transition progress (button still flips it); the fluid turns scroll speed
   into three fluid jets; the glass tilts the slab and drifts the screen.
 - Entrance: `.copy > *` start at opacity 0, 26 px down, clip-path
@@ -195,7 +196,8 @@ Compared with the Lusion and Unicorn captures [S39300][S39301]:
 - Hero backdrop: closest to the Unicorn film look. Teal, coral and sand
   with grain holds next to it; theirs has more white and fine
   chromatic detail. Would sit on a studio page as a hero ground.
-- Hover reveal and transition: real screens, readable mid-transition, prismatic rim in
+- Hover reveal and transition: real screens, readable mid-transition,
+  prismatic rim in
   the spirit of Lusion's streak. Strong.
 - Cursor fluid: motion quality is good but the capture is pale and
   pearl-like; colour does not pop. Would not yet sit beside Unicorn.
@@ -208,7 +210,8 @@ palette change), no stock or blob visuals, grain ground, scroll-linked
 uniforms, staged entrances, magnetic hover, transform-only motion.
 Known gaps: the chrome is one headline plus two beats, so the pages
 are technique labs, not finished landing pages; the fluid is only partly
-teal. No placeholder art: the transition and the glass show real interface screens.
+teal. No placeholder art: the transition and the glass show real interface
+screens.
 
 Not measured: frame rate on a real GPU or phone (SwiftShader only),
 dither effect in numbers. WebGPU/TSL: not built, no adapter here. A
