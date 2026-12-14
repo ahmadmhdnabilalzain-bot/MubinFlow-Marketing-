@@ -101,14 +101,11 @@
     by: videos made and used. Product today: not-yet for the filming,
     which a person does; yes for editing what is supplied.
 
-## Ad spend (LEDGER 4hn)
-- Monthly ad spend: AED 2,000 a month, paid by the client to the
-  platform. Never in a tier's price or total; a separate line apart
-  from the fees.
-- Keep that amount available on your card; after you Connect, we
-  spend up to it and never above it.
-
 ## Tiers
+- Ad spend (LEDGER 4hn), a line apart from the fees and from every
+  tier's total: AED 3,000 a month, paid by the client to the platform.
+  Keep that amount available on your card; after you Connect, we
+  spend up to it, never above.
 - Lean: content AED 4,000 a month; boosting AED 3,000 a month. Plan,
   Instagram: 3 posts a week, to show the roast and the gift boxes; 1
   reel a week, to reach people who do not yet follow. Holds: the

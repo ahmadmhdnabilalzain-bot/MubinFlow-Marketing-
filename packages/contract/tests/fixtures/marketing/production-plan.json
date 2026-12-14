@@ -25,13 +25,6 @@
         "version": 1
       }
     ],
-    "reviews": [
-      {
-        "by": "social-media-manager",
-        "verdict": "agree",
-        "date": "2027-02-03"
-      }
-    ],
     "signOff": {
       "by": "creative-director",
       "date": "2027-02-04"
@@ -66,7 +59,8 @@
         "next": "Tell Layla the shoot day",
         "by": "2027-02-05"
       }
-    ]
+    ],
+    "reviews": []
   },
   "body": {
     "piece": {
