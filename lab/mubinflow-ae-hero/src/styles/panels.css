@@ -1,0 +1,59 @@
+.panel {
+  position: relative; min-block-size: 100svh; display: flex;
+  align-items: center; padding: 96px var(--gutter);
+}
+.panel.soon { min-block-size: 88svh; }
+.card {
+  position: relative; max-inline-size: 30rem; padding: 28px 28px 30px;
+  border: 1px solid var(--rule-ink); border-radius: var(--radius-sheet);
+  background: rgb(16 21 28 / 0.62); backdrop-filter: blur(14px);
+}
+.card.wide { max-inline-size: 38rem; }
+.panel.live .card { border-color: rgb(247 201 72 / 0.5); }
+.panel.soon .card { border-style: dashed; background: rgb(16 21 28 / 0.5); }
+.kicker { display: flex; align-items: center; gap: 14px;
+  margin-block-end: 18px; font-size: var(--fs-13); font-weight: 600; }
+.num { font-family: "IBM Plex Mono", ui-monospace, monospace;
+  color: var(--on-ink-2); letter-spacing: 0.08em; }
+.status {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 3px 12px; border-radius: 999px; font-size: var(--fs-13);
+  border: 1px solid var(--rule-ink); color: var(--on-ink-2);
+}
+.status::before { content: ""; inline-size: 7px; block-size: 7px;
+  border-radius: 50%; border: 1.5px solid currentColor; }
+.status.live { color: var(--ink); background: var(--mark);
+  border-color: var(--mark); }
+.status.live::before { background: var(--ink); border-color: var(--ink);
+  animation: beat 2s ease-in-out infinite; }
+@keyframes beat { 50% { transform: scale(0.55); } }
+.card h2 {
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.25rem); font-weight: 600;
+  line-height: 1.12; letter-spacing: var(--track-head);
+}
+[dir="rtl"] .card h2 { line-height: 1.4; }
+.card .line { margin-block: 14px 26px; color: var(--on-ink-2); }
+.card .icon { display: none; inline-size: 72px; block-size: 72px;
+  margin-block-end: 16px; }
+.icon .g { stroke-width: 2.5; }
+.icon-live .g { fill: var(--ink-hover); stroke: var(--mark); }
+.icon-soon .g { fill: none; stroke: var(--on-ink-2); stroke-dasharray: 5 5; }
+html:not(.has-3d) .card .icon { display: block; }
+.close .card h2 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.9rem); }
+
+.js .panel .card > * { opacity: 0; transform: translateY(26px); }
+.js .panel.in .card > * { opacity: 1; transform: none;
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
+.js .panel.in .card > :nth-child(2) { transition-delay: 0.06s; }
+.js .panel.in .card > :nth-child(3) { transition-delay: 0.12s; }
+.js .panel.in .card > :nth-child(4) { transition-delay: 0.18s; }
+.js .panel.in .card > :nth-child(5) { transition-delay: 0.24s; }
+
+@media (max-width: 760px) {
+  .panel { align-items: flex-end; padding-block: 80px 48px; }
+  .card { padding: 22px 20px 24px; inline-size: 100%; max-inline-size: none; }
+  .rail { display: none; }
+}
+@media (min-width: 761px) {
+  .panel.alt { justify-content: flex-end; }
+}

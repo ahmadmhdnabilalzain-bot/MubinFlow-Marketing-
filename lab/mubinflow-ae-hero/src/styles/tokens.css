@@ -1,0 +1,44 @@
+/* Colour tokens copied unchanged from site-mubinflow-ae (LEDGER 4if). */
+:root {
+  --ink: #10151c;
+  --ink-hover: #232b36;
+  --paper: #f4f6f8;
+  --sheet: #ffffff;
+  --text-2: #434c59;
+  --text-3: #5b6471;
+  --rule: rgb(16 21 28 / 0.12);
+  --rule-strong: rgb(16 21 28 / 0.28);
+  --wash: rgb(16 21 28 / 0.045);
+  --surface-2: #e9edf1;
+  --mark: #f7c948;
+  --on-ink: #f4f6f8;
+  --on-ink-2: #aeb7c4;
+  --rule-ink: rgb(244 246 248 / 0.16);
+
+  --font: "Montserrat Variable", "Mont Fallback", ui-sans-serif,
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-13: 0.8125rem;
+  --fs-15: 0.9375rem;
+  --fs-17: 1.0625rem;
+  --fs-h2: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  --fs-hero: clamp(2.4rem, 1rem + 5.2vw, 5.4rem);
+  --lh-body: 1.6;
+  --track-display: -0.035em;
+  --track-head: -0.022em;
+  --gutter: clamp(16px, 4vw, 56px);
+  --radius: 8px;
+  --radius-sheet: 14px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+html[lang="ar"] {
+  --font: "IBM Plex Sans Arabic", "Montserrat Variable", "Mont Fallback",
+    Tahoma, ui-sans-serif, system-ui, sans-serif;
+  --lh-body: 1.85;
+  --track-display: 0;
+  --track-head: 0;
+  --fs-hero: clamp(2.2rem, 1rem + 4.6vw, 4.6rem);
+  --fs-13: 0.875rem;
+  --fs-15: 1rem;
+  --fs-17: 1.125rem;
+}
