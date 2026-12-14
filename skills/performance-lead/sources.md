@@ -563,7 +563,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/13258081
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: unified enhanced conversions setting since April 2026; capture
   methods; minimum fields; normalisation and hashing; 30 days to see impact;
@@ -574,7 +574,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/2998031
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: offline import and enhanced conversions for leads moving to the Data
   Manager API from 15 June 2026; median 10 per cent more conversions with first-
@@ -585,7 +585,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/9744275
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: GCLID is a URL parameter from auto-tagging; needed for website
   conversion tracking and offline import
@@ -595,7 +595,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google Ads Data Manager Help
 - url: https://support.google.com/google-ads/answer/14639041
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Data Manager under Tools; sources such as BigQuery and HubSpot;
   activation for conversion import and Customer Match
@@ -605,7 +605,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google Ads Help
 - url: https://support.google.com/google-ads/answer/10000067
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: consent mode is not a banner; basic and advanced modes; cookieless
   pings; modelling; ad_storage
@@ -615,7 +615,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Google for Developers
 - url: https://developers.google.com/tag-platform/security/guides/consent
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: set the default consent state before tags and update on the
   visitor's choice
@@ -635,7 +635,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: redundant set-up; event ID and name pairing; 48-hour window; fbp or
   external ID route and its limits
@@ -645,7 +645,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/customer-information-parameters
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: hashing and normalisation; IP and user agent unhashed; country code
   on phone; same parameters from browser and server
@@ -655,7 +655,7 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/guides/end-to-end-implementation
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: assets and system user; staged onboarding goals; server-only data
   control; API access tier labels
@@ -665,17 +665,18 @@ Every volatile fact in this pack carries a tag from this list.
 - publisher: TikTok for Business Help
 - url: https://ads.tiktok.com/help/article/events-api?lang=en
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Pixel or Events API required for Web Conversions; pixel plus Events
   API with de-duplication recommended
+  (page updated April 2025; read 2026-12-14 with the TinyFish fetch tool)
 
 ## S5614
 - title: Conversions API deduplication
 - publisher: Snap for Developers
 - url: https://developers.snap.com/marketing-api/Conversions-API/Deduplication
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: one unique identifier per conversion shared by pixel and server
   event for the same Pixel ID; placeholder pitfalls
@@ -1522,3 +1523,26 @@ Every volatile fact in this pack carries a tag from this list.
   to 100%; each recommendation shows its effect on the score; shown for active
   Search, Display, Video Action, App, Performance Max, Demand Gen and Shopping
   campaigns
+
+## S18235
+- title: BigQuery Data Transfer Service for Google Ads
+- publisher: Google Cloud documentation
+- url: https://cloud.google.com/bigquery/docs/google-ads-transfer
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reports from Google Ads API v26; refresh window 1 to 30 days,
+  default 7; most frequent schedule once every 24 hours; backfill within the
+  source retention; date-partitioned tables; manager-level transfer advised
+  over per-customer transfers; custom GAQL reports need segments.date to
+  backfill
+
+## S18236
+- title: [GA4] BigQuery Export
+- publisher: Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily export of raw unsampled events; standard properties up to 1
+  million events a day; streaming export; sandbox charges beyond limits
