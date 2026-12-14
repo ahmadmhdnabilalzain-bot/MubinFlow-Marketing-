@@ -42,6 +42,9 @@ Bank reconciled to zero unexplained; payables and receivables ledgers
 equal the balance sheet; media float ties to statements; the sign-off
 checklist is complete; the note states the three things that changed.
 
+Trap: closing on the bank balance alone; a reconciled bank with
+unposted bills still overstates profit.
+
 ## Choosing
 
 - Fast close (3 days) by automating bank feeds: fits stable books.

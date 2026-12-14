@@ -3,8 +3,8 @@
 Verified: 2026-12-14
 
 Read when buying anything, paying a supplier or freelancer, or chasing
-a client. Tax treatment of a purchase is confirmed by the adviser; not
-legal advice.
+a client. Tax treatment of a purchase is confirmed by the adviser. This
+is not legal advice.
 
 ## Rule
 
