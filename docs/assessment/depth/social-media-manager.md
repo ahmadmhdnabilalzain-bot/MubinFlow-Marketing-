@@ -33,13 +33,13 @@ Scores of the other files, lowest first:
 - 0>2 frameworks/staff-authored-content.md - LinkedIn employee posting rules
 - 0>2 library/f3/build-platform-presence.md - vendor pages partly unreadable
 - 0>2 library/f3/craft-a-short-post.md - vendor pages partly unreadable
-- library/f3/craft-fanar-optics.md: 0: no vendor source, no Choosing, thin traps
-- library/j2/creator-deal-hayat-clinic.md: 0: no source, no Choosing, thin traps
-- library/j2/plan-the-strategy-layer.md: 0: no source, no Choosing, thin traps
-- library/j2/run-a-creator-deal.md: 0: no vendor source, no Choosing, thin traps
-- library/j2/yearly-plan-qamar-gifts.md: 0: no source, no Choosing, thin traps
-- library/m6/accounts-handover-dar-clinic.md: 0: no source, no Choosing, thin tr
-- library/m6/live-launch-bayt-fitness.md: 0: no source, no Choosing, thin traps
+- 0>2 library/f3/craft-fanar-optics.md - example; no vendor source
+- 0>2 library/j2/creator-deal-hayat-clinic.md - example; no vendor source
+- 0>2 library/j2/plan-the-strategy-layer.md - example; no vendor source
+- 0>2 library/j2/run-a-creator-deal.md - example; no vendor source
+- 0>2 library/j2/yearly-plan-qamar-gifts.md - example; no vendor source
+- 0>2 library/m6/accounts-handover-dar-clinic.md - example; no vendor source
+- 0>2 library/m6/live-launch-bayt-fitness.md - example; no vendor source
 - 0>2 owner-terms.md - vendor pages partly unreadable
 - 0>2 playbooks/content-package-handoff.md - vendor pages partly unreadable
 - 0>2 playbooks/content-system-and-batching.md - other schedulers unread
@@ -66,7 +66,7 @@ Scores of the other files, lowest first:
 - 1>2 frameworks/studied-social.md - no vendor source exists
 - 1>2 frameworks/trend-forecasting.md - trend surfaces unread
 - 1>2 library/f3/audio-clips.md - vendor pages partly unreadable
-- library/f3/presence-zahra-kitchen.md: 1: no Choosing, thin traps
+- 1>2 library/f3/presence-zahra-kitchen.md - example; no vendor source
 - 1>2 library/j2/ambassador-programmes.md - vendor pages partly unreadable
 - 1>2 library/j2/creator-contracts.md - vendor pages partly unreadable
 - 1>2 library/j2/new-platform-test.md - vendor pages partly unreadable

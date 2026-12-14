@@ -94,7 +94,7 @@ with no exit line becomes a standing cost.
 ## Traps
 
 - Opening a platform file without a case for it.
-- A fee, a creator or a Lens booked before the owner decision.
+- A fee, a creator or a Lens booked before client approval.
 - Access set up after the first post.
 - A pilot with no log.
 - Facts copied from an older brief without a date.
@@ -103,6 +103,6 @@ with no exit line becomes a standing cost.
 
 - A platform scoring high in strategy with capacity: this playbook,
   one platform per run. Not two together.
-- A platform with a fee or a creator: owner decision first. Not a
+- A platform with a fee or a creator: client approval first. Not a
   pilot on credit.
 - Meta access only: the Business Suite map. Not a full presence run.
