@@ -16,7 +16,7 @@ export type RunpodShotConfig = {
   /** Millionths of a dollar for one GPU second, from the price table. */
   microsPerSecond: number;
   /** The Cycles samples the seconds per frame were measured at; a
-   * render at more samples is priced up in proportion. */
+   * render at more samples is priced up in proportion. 64 if unset. */
   samplesMeasured?: number | undefined;
   /** The most one render may cost, in millionths of a dollar. */
   capMicros: number;
@@ -29,8 +29,12 @@ export function runpodShotGuard(c: RunpodShotConfig, frames: number,
   samples?: number): string | undefined {
   if (!c.secondsPerFrame) return "no measured GPU seconds per frame is "
     + "set, so a RunPod Blender render is not estimated or started";
-  const scale = c.samplesMeasured && samples && samples > c.samplesMeasured
-    ? samples / c.samplesMeasured : 1;
+  // Conservative: when the host did not say at which samples the
+  // seconds per frame were measured, assume 64 and price any render at
+  // more samples up in proportion, so a high-sample shot cannot slip
+  // under the cap.
+  const base = c.samplesMeasured ?? 64;
+  const scale = samples && samples > base ? samples / base : 1;
   const est = Math.ceil(frames * c.secondsPerFrame * scale
     * c.microsPerSecond);
   return est > c.capMicros ? `the RunPod render is estimated at ${est} `

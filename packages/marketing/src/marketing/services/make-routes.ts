@@ -29,6 +29,14 @@ export const MARKETING_MAKE_ROUTES: readonly MakeRoute[] = [
   { kind: "picture", need: "people", provider: "google",
     model: "gemini-nano-banana-2.1", makes: "image", dated: D,
     reason: "LEDGER 4bg: the second direct picture adapter, for people" },
+  // The studio's own worker (engines/gpu-studio). Chosen only when a
+  // plan asks for need "site-imagery"; every other need keeps its row.
+  // Without the operator's studio configuration the adapter refuses
+  // the call in words and nothing is spent.
+  { kind: "picture", need: "site-imagery", provider: "runpod",
+    model: "z-image-turbo", makes: "image", dated: "2026-12-14",
+    reason: "the platform's own GPU worker, apache-2.0 model, for the "
+      + "pictures of a landing page build" },
   { kind: "film-from-still", need: "any", provider: "higgsfield",
     model: "bytedance/seedance-2.5/image-to-video", makes: "video",
     dated: D, reason: `${FILM}; first on the image-to-film board` },

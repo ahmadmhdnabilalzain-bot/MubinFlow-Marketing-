@@ -88,6 +88,11 @@ class BlenderJobs(unittest.TestCase):
 
 
 class Kinds(unittest.TestCase):
+    def test_setup_kind(self):
+        self.assertEqual(validate({"kind": "setup"}), {"kind": "setup"})
+        with self.assertRaises(JobError):
+            validate({"kind": "setup", "x": 1})
+
     def test_kind(self):
         for bad in (None, [], {"kind": "video"}, {}):
             with self.assertRaises(JobError):

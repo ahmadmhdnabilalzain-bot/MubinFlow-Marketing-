@@ -12,6 +12,7 @@ BLENDER_TAR="blender-${BLENDER_VER}-linux-x64.tar.xz"
 BLENDER_DIR="$ROOT/blender-${BLENDER_VER}-linux-x64"
 export HF_HOME="$ROOT/hf"
 MODEL="Tongyi-MAI/Z-Image-Turbo"
+REVISION="f332072aa78be7aecdf3ee76d5c247082da564a6"
 
 log() { echo "[setup $(date +%H:%M:%S)] $*"; }
 
@@ -44,7 +45,8 @@ fetch_weights() {
   log "downloading $MODEL (about 33 GB)"
   python3 - <<PY
 from huggingface_hub import snapshot_download
-snapshot_download("$MODEL", cache_dir="$HF_HOME", allow_patterns=[
+snapshot_download("$MODEL", revision="$REVISION", cache_dir="$HF_HOME",
+    allow_patterns=[
     "*.json", "*.txt", "*.safetensors"])
 PY
   touch "$HF_HOME/.zimage-ok"

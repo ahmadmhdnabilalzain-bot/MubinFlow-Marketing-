@@ -31,21 +31,40 @@ RESULT_LIMIT = 9_000_000
 UA = "mf-gpu-studio/1"
 
 
-def ensure_ready(root=None, run=subprocess.run):
-    """Install Blender and the weights on the volume if missing."""
+def check_ready(root=None):
+    """A user job runs only on a volume that is already set up: it
+    never installs, so it never bills for an install."""
+    root = Path(root or ROOT)
+    if not root.is_dir():
+        raise RuntimeError(f"the network volume is not mounted at {root}")
+    if not (root / "READY").exists():
+        raise RuntimeError("the studio volume is not set up (Blender and "
+                           "the model are missing): the operator runs a "
+                           'job {"kind": "setup"} once')
+
+
+def run_setup(root=None, run=subprocess.run, allowed=None):
+    """Install Blender and the weights on the volume, once. Only when
+    the endpoint's STUDIO_ALLOW_SETUP is 1: the operator's step."""
+    allowed = os.environ.get("STUDIO_ALLOW_SETUP") == "1" \
+        if allowed is None else allowed
+    if not allowed:
+        raise RuntimeError("setup is off: set STUDIO_ALLOW_SETUP=1 on "
+                           "the endpoint for the setup job")
     root = Path(root or ROOT)
     if not root.is_dir():
         raise RuntimeError(f"the network volume is not mounted at {root}")
     if (root / "READY").exists():
-        return
+        return {"ok": True, "kind": "setup", "already": True}
     with open(root / ".setup.lock", "w") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         if (root / "READY").exists():
-            return
+            return {"ok": True, "kind": "setup", "already": True}
         r = run(["bash", str(HERE / "setup.sh")],
                 env={**os.environ, "STUDIO_ROOT": str(root)})
         if r.returncode != 0:
             raise RuntimeError("setup.sh failed; see the worker log")
+    return {"ok": True, "kind": "setup", "already": False}
 
 
 def _b64(b):
@@ -124,10 +143,13 @@ def run_blender(job, run=None, put=None):
             "files": files, "log": tail}
 
 
-def handle(raw, image=run_image, blender=run_blender, ready=ensure_ready):
-    """Validate, make ready, run. Errors come back as {"error": ...}."""
+def handle(raw, image=run_image, blender=run_blender, ready=check_ready,
+           setup=run_setup):
+    """Validate, check ready, run. Errors come back as {"error": ...}."""
     try:
         job = validate(raw)
+        if job["kind"] == "setup":
+            return setup()
         ready()
         return image(job) if job["kind"] == "image" else blender(job)
     except JobError as e:

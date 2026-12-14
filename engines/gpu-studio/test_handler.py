@@ -36,12 +36,39 @@ class Dispatch(unittest.TestCase):
 
     def test_missing_volume_is_said_plainly(self):
         with self.assertRaises(RuntimeError):
-            handler.ensure_ready("/nonexistent-volume-for-test")
+            handler.check_ready("/nonexistent-volume-for-test")
 
-    def test_ready_marker_skips_setup(self):
+    def test_user_job_never_installs(self):
         with tempfile.TemporaryDirectory() as d:
-            (Path(d) / "READY").write_text("x")
-            handler.ensure_ready(d, run=lambda *a, **k: 1 / 0)
+            with self.assertRaises(RuntimeError) as c:
+                handler.check_ready(d)
+            self.assertIn("not set up", str(c.exception))
+            r = handler.handle({"kind": "image", "prompt": "x"},
+                               ready=lambda: handler.check_ready(d))
+            self.assertIn("not set up", r["error"])
+            self.assertFalse((Path(d) / "READY").exists())
+
+    def test_setup_is_the_operators_step(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(RuntimeError):
+                handler.run_setup(d, allowed=False)
+            ran = []
+            class P:
+                returncode = 0
+            def fake(cmd, env):
+                ran.append(env["STUDIO_ROOT"])
+                (Path(d) / "READY").write_text("x")
+                return P()
+            r = handler.run_setup(d, run=fake, allowed=True)
+            self.assertEqual((r["already"], ran), (False, [d]))
+            r = handler.run_setup(d, run=lambda *a, **k: 1 / 0,
+                                  allowed=True)
+            self.assertTrue(r["already"])
+
+    def test_revision_is_pinned_in_setup_sh(self):
+        from studio_jobs import REVISION
+        text = (Path(__file__).parent / "setup.sh").read_text()
+        self.assertIn(f'REVISION="{REVISION}"', text)
 
 
 class BlenderResult(unittest.TestCase):

@@ -37,23 +37,31 @@ something to fill it.
 
 ## Generated photography with `media_make`
 
-You may call `media_make` (act `make` only) inside a landing page
-build task, for assets of a signed generation plan of your piece. You
-never judge your own attempt: the quality reviewer does.
+The real path, step by step:
 
-1. Name every picture in the generation plan before you ask: its
-   place on the page, its size, its purpose (`draft` while you test
-   composition, `finished` for the build) and its job (product alone,
-   product in scene, food, interior).
-2. Ask for `act: make` with your prompt as `promptData`. The host
-   routes `image` and `finished` to the studio model; you do not name
-   a model or a provider.
-3. Look at the attempt. Accept it or refuse it with a cause
-   (`prompt-fault`, `size-fault`, `taste-fault` and the others in the
-   tool). A redo replaces the attempt and is limited to two, so each
-   redo changes one thing you can name.
-4. Draft at 1024 px. The worker rounds sizes to multiples of 16 and
-   makes pictures from 256 to 2048 px a side [S39655].
+1. The operator has configured the GPU studio for this platform. If it
+   is not configured, `media_make` for a site picture is refused in
+   words and nothing is spent: say so in your report and ask for the
+   picture to be supplied, never draw a stand-in.
+2. A signed generation plan exists for your piece. Today the
+   generation specialist writes and signs it, and it lists each site
+   picture as an asset of kind `picture` with the setting
+   `need: site-imagery` (that setting is what sends it to the studio
+   model; any other need goes to the other picture makers). You do not
+   write the plan yourself.
+3. Inside your landing page build task, call `media_make` with
+   `act: make` for an asset of that plan, for your own piece only. You
+   never judge: the quality reviewer judges each attempt.
+4. Read the answer. A refusal names its reason: plan, money, attempt
+   or route. Report it; do not work round it.
+5. The attempt is kept and looked at by the viewer; a redo needs the
+   reviewer's refusal first and is limited to two attempts an asset.
+
+If the plan has no site picture you need, ask for the plan to be
+amended; do not ask the tool for something the plan does not name.
+
+Draft at 1024 px. The worker rounds sizes to multiples of 16 and
+makes pictures from 256 to 2048 px a side [S39655].
 
 The model is Z-Image-Turbo (apache-2.0): bf16, 9 steps, guidance 0.
 Guidance 0 means a negative prompt does nothing, so say what you want
@@ -96,6 +104,8 @@ not choose the engine: the host's setting sends a shot to Three.js or
 to Blender on the GPU worker, and the shot schema is the same for
 both. Blender gives true glass, refraction and soft light that
 Three.js only imitates, so say in your report when a shot needs it.
+Blender runs on the GPU worker only when the operator has turned that
+on; otherwise the same shot renders on Three.js.
 A frame is rendered as one job; the answer travels as JSON and must
 stay under Runpod's 10 MB `/run` limit [S39651], so a still is a PNG
 of a normal size, never a very large one.

@@ -54,17 +54,23 @@ marks FAILED.
 ## Volume and first start
 
 The worker reads weights and Blender from the network volume at
-`/runpod-volume` [S39654]. If `/runpod-volume/READY` is missing, the
-first job runs `setup.sh` once (a lock keeps two workers apart):
-Blender 5.3.1 (405,880,728 bytes, SHA-256 checked) and the
-Z-Image-Turbo safetensors (32.8 GB in the model repository). No
-volume mounted means the worker refuses in words; it never installs
-into the container.
+`/runpod-volume` [S39654]. A user job never installs: if
+`/runpod-volume/READY` is missing it fails at once with "the studio
+volume is not set up", so no install is ever billed inside a picture.
+The operator populates an empty volume once: set `STUDIO_ALLOW_SETUP=1`
+on the endpoint, send one `{"kind": "setup"}` job, then unset it.
+`setup.sh` runs under a lock, so two workers cannot collide, and skips
+any step already done: Blender 5.3.1 (405,880,728 bytes, SHA-256
+checked) and the Z-Image-Turbo safetensors (32.8 GB), pinned to one
+Hugging Face revision (`REVISION` in `studio_jobs.py` and `setup.sh`;
+a test keeps the two equal). No volume mounted means the worker
+refuses in words.
 
 Setup time is not measured: this unit ran no GPU job and holds no
-Runpod key. The first job on an empty volume downloads about 33 GB
-and is billed for it (a download during cold start is billed
-[S39652]); later cold starts only load the weights from the volume.
+Runpod key. The setup job downloads about 33 GB, is billed for it and
+needs a long `executionTimeout` in its policy (a download during
+cold start is billed [S39652]); later cold starts only load the weights from
+the volume.
 The lead measures the first run and sets the seconds per picture
 ceiling from it.
 

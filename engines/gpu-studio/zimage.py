@@ -6,7 +6,7 @@ are imported late so the validation tests need neither.
 import io
 import time
 
-from studio_jobs import MODEL
+from studio_jobs import MODEL, REVISION
 
 _PIPE = None
 
@@ -18,7 +18,8 @@ def load(hf_home):
         import torch
         from diffusers import ZImagePipeline
         _PIPE = ZImagePipeline.from_pretrained(
-            MODEL, torch_dtype=torch.bfloat16, cache_dir=hf_home,
+            MODEL, revision=REVISION, torch_dtype=torch.bfloat16,
+            cache_dir=hf_home,
             low_cpu_mem_usage=False)
         _PIPE.to("cuda")
     return _PIPE

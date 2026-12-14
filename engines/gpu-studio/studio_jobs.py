@@ -10,6 +10,8 @@ Two kinds of job reach the worker:
 import re
 
 MODEL = "Tongyi-MAI/Z-Image-Turbo"
+# The Hugging Face snapshot the weights are pinned to (setup.sh too).
+REVISION = "f332072aa78be7aecdf3ee76d5c247082da564a6"
 LICENCE = "apache-2.0"
 SIZE_MIN, SIZE_MAX, STEPS_MAX = 256, 2048, 20
 DEFAULT_SIZE, DEFAULT_STEPS = 1024, 9
@@ -151,4 +153,7 @@ def validate(raw):
         return validate_image(raw)
     if kind == "blender":
         return validate_blender(raw)
-    raise JobError("kind must be image or blender")
+    if kind == "setup":
+        _unknown(raw, {"kind"})
+        return {"kind": "setup"}
+    raise JobError("kind must be image, blender or setup")
