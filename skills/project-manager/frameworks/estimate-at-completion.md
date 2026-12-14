@@ -58,20 +58,71 @@ The formulas [S34800]:
 
 ## The TCPI credibility test
 
-The TCPI is how efficiently the rest of the work must run to land on
-the forecast. Compare it with the CPI so far [S34800]:
+TCPI(EAC) = (BAC - EV) / (EAC - AC): work left to earn divided by
+money left to spend, on the forecast you use. Compare it with the
+cumulative CPI (EV / AC) [S37900]. Gap = TCPI(EAC) - CPI.
 
-- Within 0.1 of the CPI (within 10%): the EAC is believable.
-- A 0.05 difference: review the EAC to see it is current.
-- A difference of 0.1 or more: the EAC must be re-examined and
-  updated unless it can be justified in writing.
-- TCPI above the CPI by 0.1 or more: the EAC is understated (the
-  rest must run better than so far, with no reason given). TCPI below
-  the CPI by 0.1 or more: the EAC is overstated.
-- Applies once the work is more than 15% earned [S34800].
+| Gap | Meaning | Action |
+|---|---|---|
+| under 0.05 either way | believable | none |
+| 0.05 or more | review | check the EAC is current |
+| +0.1 or more | EAC understated | re-examine; update, or justify |
+| -0.1 or less | EAC overstated | re-examine; update, or justify |
+
+Limits: the gap is absolute (0.1 of index), not 10% of the CPI. The
+guide writes both "within +/- 0.1" and "within 10%" of the CPI [S37900];
+they agree only near a CPI of 1.0. The 0.05 and 0.1 pair is given in
+absolute terms, so it governs; at CPI 0.80, 10% would be 0.08. Valid
+only above 15% earned; below that, bottom-up only.
+
+1. Work out EV / BAC. At 15% or under, stop: no test applies.
+2. Compute CPI = EV / AC and TCPI(EAC) on the forecast you will report.
+3. Read the gap against the table. A gap of 0.1 or more needs a named
+   cause beside the figure, or a changed forecast.
+4. Test two trend forecasts against each other too: they should be
+   within 10% of each other [S37900]; if not, review the packages that
+   drive the higher one.
+
+Worked case A (review band). BAC 100,000; EV 40,000; AC 50,000; EAC
+proposed 120,000. 40% earned, so the test applies. CPI = 0.80.
+TCPI = 60,000 / 70,000 = 0.857. Gap = +0.057: review for currency;
+within 0.1, so believable. Worked case B (fails). Same job, EAC held
+at the budget, 100,000. TCPI = 60,000 / 50,000 = 1.20. Gap = +0.40:
+understated; the rest of the job must run 50% better than so far
+(1.20 against 0.80). Report 125,000 (BAC / CPI), or write the cause
+that will lift performance. The Hadiqa case below is the overstated
+side.
+
 - Do not mix it up with TCPI against the budget, (BAC - EV) /
   (BAC - AC): that shows the effort needed to hit the original
   budget. Well above 1, the budget is no longer a forecast.
+
+## Level-of-effort share limits
+
+Level of effort (LOE) is work with no measurable output (account
+handling, project management time): it earns by the clock, so
+EV = PV and schedule variance is always 0 [S37900].
+
+| Rule | Limit |
+|---|---|
+| LOE inside a mostly discrete account | 10% of that account's BAC at most |
+| Over the limit | give LOE its own account |
+| Within one work package | no mixing of discrete and LOE |
+| Network | LOE is never a predecessor of discrete tasks |
+| Use | only for work that cannot be measured |
+
+Test for true LOE: can it slip without delaying any discrete work?
+Weekly reporting can; chasing a client approval that gates a task
+cannot, so measure that as discrete (0/100 on the approval) [S37900].
+The 10% is a general rule in the guide, not a law: say so.
+
+Worked case. Account "Ramadan campaign", BAC 100,000, of which
+project management time 20,000 (LOE, 20%: over the limit). Halfway:
+PV 50,000; discrete EV 28,000 against discrete PV 40,000 (SPI 0.70);
+LOE EV 10,000 = PV 10,000. Combined EV 38,000 / PV 50,000 = SPI 0.76:
+the clock-earned LOE lifts the figure by 0.06 and the job looks less
+late. Fix: split into two accounts; report discrete SPI 0.70 and the
+LOE line separately (SV 0).
 
 ## Limits of a fixed formula
 
@@ -81,11 +132,8 @@ the forecast. Compare it with the CPI so far [S34800]:
   returning work).
 - Any trend formula carries early noise: one late approval swings the
   CPI of a small job. Under 15% earned, ignore it.
-- Level-of-effort work (account handling, project management time)
-  earns by the passage of time, so it has no schedule variance and
-  hides the true SPI. Keep it out of the discrete packages; if it is
-  more than 10% of a control account's budget, split it into its own
-  account [S34800].
+- Level-of-effort work earns by time and hides the true SPI: keep it
+  within the share limits above.
 - A trend forecast cannot see a new scope. Anything in change control
   not yet signed goes in the bottom-up as a separate line.
 

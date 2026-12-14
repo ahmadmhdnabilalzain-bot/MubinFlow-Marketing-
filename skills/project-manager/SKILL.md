@@ -90,7 +90,8 @@ Route by the client's words first:
   step 4, options each with a cost and an owner of the risk.
 - "how far along", "what percent", "client said fine subject to...":
   [earned value](frameworks/progress-and-earned-value.md); "forecast",
-  "will the budget hold": [EAC](frameworks/estimate-at-completion.md).
+  "will the budget hold", TCPI gap, LOE share:
+  [EAC](frameworks/estimate-at-completion.md).
 - "it was green until launch", "why did nobody say": [reporting
   culture](frameworks/reporting-culture.md).
 - "the client said something different in an email", "two documents
@@ -170,7 +171,8 @@ Route by the client's words first:
 - [Estimation and turnaround norms](frameworks/estimation-norms.md):
   read when you need a duration, range or reference class.
 - [Critical path and buffers](frameworks/critical-path-and-buffers.md):
-  read when sequencing, sizing buffers or compressing a timeline.
+  read when sequencing, sizing buffers, compressing a timeline or
+  reviewing a draft network with overlaps.
 - [Marketing dependency chains](frameworks/marketing-dependency-chains.md):
   read when mapping creative, approval, trafficking and tracking links.
 - [Capacity and flow](frameworks/capacity-and-flow.md): read when
