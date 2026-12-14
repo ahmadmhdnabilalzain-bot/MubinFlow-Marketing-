@@ -1,6 +1,6 @@
 {
  "model": "Z-Image-Turbo",
- "outdir": "lab/cap-domgl/public/img",
+ "outdir": "lab/cap-domgl/assets/generated",
  "jobs": [
   {
    "id": "dune-01",

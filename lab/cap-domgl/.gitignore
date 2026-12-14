@@ -2,3 +2,5 @@ node_modules/
 dist/
 tmp/
 shots/*.png
+assets/generated/*
+!assets/generated/.gitkeep

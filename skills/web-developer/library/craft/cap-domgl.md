@@ -5,7 +5,7 @@ Verified: 2026-12-14
 Read this when a page needs images that bend, ripple or fly to full
 screen in 3D, but must keep working without WebGL. Lab:
 `lab/cap-domgl/` (Vite; OGL 1.0.11 and three r187 behind one adapter).
-Shots in `lab/cap-domgl/shots/`.
+Shots in `lab/cap-domgl/shots/` (placeholder art, mechanics only).
 
 ## Technique
 
@@ -157,10 +157,21 @@ and runs the drift check: during 90 forced scroll jumps it compares the
 DOM rect with the rect last given to GL. Result for both engines:
 worst error 0 px over 225 samples per engine.
 
+## Images the agent must generate
+
+No art is committed (rule: no placeholders). Before shooting, run the
+8 jobs in `lab/cap-domgl/jobs.json` with `tools/gpu.mjs` (model
+Z-Image-Turbo, 960x1200, seeds 3900-3907, ids `dune-01`..`dune-08`)
+so the files land in `lab/cap-domgl/assets/generated/` (git-ignored;
+the page reads `/assets/generated/dune-0N.jpg`). Prompts: aerial dune
+photographs, one per palette (golden red, blue hour, salt flat, violet
+haze, oasis edge, ember ridge, night sky, pale basin), no people. Our
+earlier shots used procedural placeholders and prove mechanics only.
+
 ## Honest limits
 
 Judged against [S39600]: the grid, rounded tiles, captions and the
 bend/ripple feel match in kind. Not matched: its page also has a large
-glass-like blob trailing the pointer and per-tile video; ours uses
-still, self-made images. Headless software GL gave no frame-rate data;
+glass-like blob trailing the pointer and per-tile video; ours has no
+final imagery yet (see above). Headless software GL gave no frame-rate data;
 measure on a mid-range phone before shipping.
