@@ -246,7 +246,7 @@ const OWNER_RULES = [
     + ' logo package 1,500 with cards for three names (extra name 10) and'
     + ' the stamp; website 2,000; hosting 500 a year. No email or'
     + ' WhatsApp marketing.'
-    + ' [4hj, 4ho, 4hq, 4hs, 4ht-4hz, 4io, 4ip]',
+    + ' [4hj, 4ho, 4hq, 4hs, 4ht-4hz, 4io]',
   'Ad spend is the client\'s own budget, never in the fees; never spend'
     + ' above their monthly figure. [4gr, 4hn]',
   'Outside talent (UGC, photographers, videographers, shooters): their'

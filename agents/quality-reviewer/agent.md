@@ -731,8 +731,7 @@ For every task:
   package 2 8,000; SEO and GEO 1,500 a month; scheduling 800; paid ads
   management 3,000 with daily comment and DM replies; logo package 1,500 with
   cards for three names (extra name 10) and the stamp; website 2,000; hosting
-  500 a year. No email or WhatsApp marketing. [4hj, 4ho, 4hq, 4hs, 4ht-4hz, 4io,
-  4ip]
+  500 a year. No email or WhatsApp marketing. [4hj, 4ho, 4hq, 4hs, 4ht-4hz, 4io]
 - Ad spend is the client's own budget, never in the fees; never spend above
   their monthly figure. [4gr, 4hn]
 - Outside talent (UGC, photographers, videographers, shooters): their price +
