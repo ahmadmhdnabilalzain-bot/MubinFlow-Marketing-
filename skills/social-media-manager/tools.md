@@ -49,9 +49,14 @@ change often and none is quoted. Platform limits are in
 
 ## Third-party schedulers
 
-- Buffer: public API with a key from settings; rate limits depend on
-  plan (free: 150 requests per 15 minutes per key, 600 per 24 hours).
-  [S1][S2] Use for multi-network scheduling and a queue.
+- Buffer: public API with a key from settings; limits depend on plan
+  and are shared by all keys and connections, not per key: free 150
+  per 15 minutes and 600 per 24 hours, the next plan 450 and 1,800,
+  the third 1,500 and 6,000, plus a 30-day cap that grows with the
+  number of channels (a free organisation with 2 channels gets 2,000
+  a month); a 429 names the window that tripped. Daily posting caps
+  per channel are separate (`dailyPostingLimits`). [S1][S2] Use for
+  multi-network scheduling and a queue.
 - Sprout Social: public API needs a plan with API access; it can create
   posts only as drafts; it publishes to many networks as drafts and
   reads analytics; limits 60 requests per minute and 250,000 a
@@ -59,18 +64,23 @@ change often and none is quoted. Platform limits are in
   the inbox, approval flows and reports at larger accounts.
 - Metricool: API on Advanced and Custom plans; scheduling endpoint
   with future publication time; Instagram and TikTok may need manual
-  confirmation in the app unless auto-publish is set; each network's
-  own daily limit still applies. [S4]
+  confirmation in the app unless `autoPublish` is true (without it
+  the post reaches the phone as a notification, and shows PUBLISHED
+  before the person confirms it); free and Starter plans have no API;
+  each network's own daily limit still applies. [S4]
 - Blotato: API for paid plans; posts by scheduled time or next free
   slot; poll status because an accepted response is not a published
-  post; named networks on the page include X, Facebook, Instagram,
-  LinkedIn and Google Business Profile. [S5]
+  post; every paid plan includes the API, and generating a key ends
+  the free trial and starts the paid plan at once; named networks on
+  the page include X, Facebook, Instagram, LinkedIn and Google
+  Business Profile. [S5]
 - Hootsuite: REST API with OAuth 2, webhooks and a publishing API that
   schedules posts with media; its page lists TikTok, YouTube and Bluesky
   as not supported by the publishing API, and also covers inbox, SCIM
   user provisioning and employee-advocacy (Amplify) APIs. [S136]
-- Later: no page was readable today, so this pack states nothing about
-  its API; ask the vendor for the documentation before choosing it.
+- Later: its help and API pages returned not found on 2026-12-14, so
+  this pack states nothing about its API; ask the vendor for the
+  documentation before choosing it. [unverified]
 
 Selecting a scheduler [judgment]: choose the one whose approval flow
 fits the sign-off chain, whose Arabic text handling you tested on a

@@ -82,6 +82,22 @@ privately today, general information is not a substitute for a
 consultation. Log it, send Dr Reem the thread and the username; no
 machine reply, no opinion, no "yes it works".
 
+What "hide" does differs by platform (read 2026-12-14):
+
+- Instagram: only the commenter and the account see a hidden comment;
+  the commenter is not told; it still counts in the comment total;
+  manual hiding works in the mobile app, on your own posts only; the
+  offensive-comment filter is on by default and Hidden Words takes a
+  comma-separated list of words, phrases, numbers and emojis. [S20307]
+- Facebook Page: the commenter and their friends still see it, replies
+  are hidden with it, and each reply is hidden on its own. A person
+  with Task access cannot hide comments; Facebook access is needed.
+  [S20308]
+- YouTube: no hide as such; a comment is held for review (Basic,
+  Strict, Hold all) for up to 60 days in Studio, and a hidden user's
+  comments never reach Studio. Blocked words, links and hidden users
+  apply to the whole channel, not one video. [S20309]
+
 ## Failure modes
 
 - Over-hiding: customers read hidden criticism as censorship if it
@@ -114,6 +130,8 @@ finds easy.
 - A price quoted in a public reply because "it is on the website".
 - An L0 reply to a question whose FAQ answer is out of date.
 - Mixing handler levels with ladder levels in a report.
+- Giving an agency Task access on a Facebook Page and expecting it to
+  hide comments: it cannot; plan the access role first. [S20308]
 
 ## Choosing
 

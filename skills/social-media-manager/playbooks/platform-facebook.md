@@ -62,7 +62,9 @@ the response matrix.
   access can create and edit them. [S148]
 - Give the agency Task access, not Facebook access: a task role can
   schedule without owning the Page, and ends cleanly when the contract
-  does [judgment].
+  does [judgment]. Trap: Meta's help says a person with Task access
+  cannot hide comments on Page posts, so a moderation duty needs
+  Facebook access or a client who hides. [S20308]
 
 ## Advanced methods
 

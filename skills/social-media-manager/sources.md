@@ -18,36 +18,46 @@ page was opened.
 - publisher: Buffer
 - url: https://developers.buffer.com/guides/api-limits.md
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: rate limits per plan
+- supports: rate limits per plan; re-read 2026-12-14: plan tiers 150, 450 and
+  1,500 per 15 minutes and 600, 1,800 and 6,000 per 24 hours; 30-day cap rises
+  with channels; one shared set for all keys; 429 body names the window;
+  posting caps are separate
 
 ## S3
 - title: Sprout Social public API docs
 - publisher: Sprout Social
 - url: https://api.sproutsocial.com/docs/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: API scope, networks, limits
+- supports: API scope, networks, limits; re-read 2026-12-14: 60 requests a
+  minute and 250,000 a month; Create Publishing Post supports draft status
+  only; Instagram stories are created as media posts; an unsupported media
+  type drops that profile without error
 
 ## S4
 - title: Basic Guide for API Integration
 - publisher: Metricool
 - url: https://help.metricool.com/basic-guide-for-api-integration-r97af.md
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: API plan gate, scheduling endpoint
+- supports: API plan gate, scheduling endpoint; re-read 2026-12-14: API on
+  Advanced and Custom plans only; autoPublish false sends Instagram and TikTok
+  posts to the phone; AWAITING_CONFIRMATION status for TikTok
 
 ## S5
 - title: Blotato API start
 - publisher: Blotato
 - url: https://help.blotato.com/api/start
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: multi-network posting API
+- supports: multi-network posting API; re-read 2026-12-14: API on every paid
+  plan; generating a key ends the free trial; useNextFreeSlot true or a UTC
+  scheduledTime
 
 ## S6
 - title: Meta Content Library
@@ -1266,9 +1276,11 @@ page was opened.
 - publisher: Hootsuite Developer Docs
 - url: https://developer.hootsuite.com/docs/api-overview
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: Hootsuite API scope and unsupported publishing networks
+- supports: Hootsuite API scope and unsupported publishing networks; re-read
+  2026-12-14: publishing API does not support TikTok, YouTube or Bluesky; REST
+  with OAuth 2
 
 ## S137
 - title: Good to know about recommendations for YouTube's recommendation
@@ -2806,3 +2818,33 @@ page was opened.
   age, recent live time, followers, no suspension; numbers vary by
   country and change without notice; other-platform streamers apply
   by form
+## S20307
+- title: Hide comments or message requests you don't want to see
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/700284123459336/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: hidden comments visible only to commenter and account,
+  still counted, commenter not told; manual hide in the mobile app on
+  own posts; hide unwanted comments on by default; Hidden Words list
+## S20308
+- title: Hide a comment from a post on your Facebook Page
+- publisher: Facebook Help Center
+- url: https://www.facebook.com/help/297845860255949
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: hidden comment still seen by commenter and friends;
+  replies hidden with it; Facebook access can hide, Task access
+  cannot; Hidden by This Page view needs a computer or Android app
+## S20309
+- title: Learn about comment settings
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9483359
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: comment moderation None, Basic, Strict, Hold all; held up
+  to 60 days; hidden users, blocked words and link blocking apply to
+  all videos; approved users bypass filters
