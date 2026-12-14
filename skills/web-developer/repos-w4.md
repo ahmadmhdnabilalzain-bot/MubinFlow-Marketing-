@@ -146,3 +146,14 @@ see [font licences](../design-foundations/fonts/licences-in-practice.md).
 [field measurement](library/rich/field-measurement.md),
 [fonts](library/rich/fonts-arabic-english.md),
 [threads and budgets](library/rich/threads-and-budgets.md).
+
+## Choosing
+
+- **Take the lightest package that does the job**: measurement and
+  gates before scenes; a worker or asset tool only when the budget
+  sheet names the need.
+- **Use, study or reject**: use only with the licence file read and the
+  version pinned; study-only items never ship.
+- **Does not fit**: a package with no licence text or a custom, AGPL or
+  GPL licence; the managing-director agent settles before any use.
+- **Trap**: dates here are a snapshot; re-read before each project.

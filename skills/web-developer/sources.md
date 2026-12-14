@@ -4947,3 +4947,13 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: S
 - supports: PHP 8.3 supported to 2027-12-31, 8.4 to 2028-12-31,
   8.5 to 2029-12-31, 8.6 to 2030-12-31
+## S14803
+- title: Makani and head-office contact pages
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/contact/dubai-municipality-head-office/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Makani is a 10-digit building-entrance code with a lookup
+  site and app; the head-office page prints a P.O. box and a Makani
+  number
