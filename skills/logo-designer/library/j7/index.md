@@ -59,7 +59,7 @@ browser test of Arabic joins, any reader panel.
 
 ## What could not be read
 
-The Ministry of Economy and Tourism pages for the register and its
-fees (connection failed), the UAE trade mark law text (WIPO Lex page
-read; the text is held in Arabic), and any UAE rule on authorship of
+The Ministry's register pages and the Executive Regulation of the
+trade mark law (the service page and the English law text were read
+on 14 Dec 2026 [S38203][S38204]), and any UAE rule on authorship of
 AI output. Each is stated as unread where it matters.

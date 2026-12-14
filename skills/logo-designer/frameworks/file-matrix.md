@@ -54,8 +54,11 @@ From the web manifest reference, read 14 Dec 2026 [S13404]:
   PNG, and `any` for SVG. Without `sizes` the browser decides.
 - `purpose` takes `any` (the default), `maskable` and `monochrome`.
   A maskable icon is drawn with a safe zone, so the system may crop
-  the edge. A monochrome icon is used by its alpha channel only; the
-  colour is thrown away.
+  the edge: the safe zone is a circle of radius 40% of the side
+  [S38200], so a 512 px file keeps the mark inside 409.6 px across
+  ([app icon spec](app-icon-spec.md), mask preview and device plan).
+  A monochrome icon is used by its alpha channel only; the colour
+  is thrown away.
 - So three drawings, not one: the full-colour mark, a maskable form
   with the mark inside the safe zone, and a one-colour form that
   survives losing its colour. Never tag one file with all three

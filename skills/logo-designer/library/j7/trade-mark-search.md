@@ -19,15 +19,18 @@ here is legal advice. The pack's existing hand-over note stays as it is
   January 2022 [S8306]. The Ministry of Economy and Tourism keeps the
   register; searching it before filing is normal, not mandatory, and a
   search by class is open to anyone for the prescribed fee [S8305].
-  The ministry's own pages did not open from here: connection failed.
+  The ministry's service page opened on 14 Dec 2026 [S38204]; the
+  fee figures on it may predate the 2025 decision.
 - Examination checks absolute grounds and relative grounds. Absolute
   grounds include marks with no distinctive character, generic or
   descriptive words, flags and state emblems, religious symbols, names
-  and surnames without consent, and the words "Concession", "Registered"
-  or "Copyright" [S8305]. Relative grounds are an identical or
-  confusingly similar earlier mark for similar goods or services
-  [S8305]. A refusal can be appealed in 30 days, and a published mark
-  can be opposed in 30 days [S8305].
+  and surnames without consent, and the words "franchise", "franchised",
+  "registered", "registered drawing" or "copyright" or similar words
+  [S38203, Art 3(15)]; an older source listed "Concession" [S8305].
+  Relative grounds are an identical or confusingly similar earlier
+  mark for similar goods or services [S8305]. A refusal can be
+  appealed in 30 days, and a published mark can be opposed in 30 days
+  [S8305].
 - Marks follow the Nice Classification [S8302]: one system used by the
   offices that apply it, with an alphabetical list of terms [S8303];
   classes 1 to 34 are goods and 35 to 45 services. The UAE is party to

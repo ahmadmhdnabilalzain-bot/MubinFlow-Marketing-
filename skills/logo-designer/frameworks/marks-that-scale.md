@@ -72,8 +72,11 @@ finest stroke and the finest gap are at least 1.2 units of a
 
 - Android adaptive: each layer 108 by 108 dp; background opaque;
   foreground may be transparent; keep the mark inside a 66 by 66 dp
-  safe zone; a monochrome layer supports themed icons [S4]; the
-  visible mask is about 72 by 72 dp [S5].
+  safe zone; a monochrome layer supports themed icons [S38202]. The
+  72 dp visible mask of an older secondary source [S5] is not on the
+  current page: do not quote it. Maskable web icons: the safe zone is
+  a circle of radius 40% [S38200]. Spec, mask preview and device
+  plan: [app icon spec](app-icon-spec.md).
 - Apple: icons are a background layer and foreground layers put
   together in the maker's tool; supply square, unmasked layers (SVG
   preferred); the system adds rounded corners [S6]. Apple's page,
