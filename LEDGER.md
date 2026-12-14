@@ -5452,3 +5452,24 @@ The owner's words are in
   owner's call. EUR-IS-2 cannot hold network volumes. GPU time stays
   inside the 8 USD cap. The volume id lives in platform config, not
   in this public file.
+
+### 4jg. The master web guide binds the agent (owner, 14 Dec)
+
+- **Owner**: sent a master guide for websites: 3D and motion
+  techniques, colour (60-30-10, no pure black or white, tinted
+  neutrals, WCAG contrast, three text tones, semantic colours, oklch),
+  spacing (4/8 grid, proximity, clamp, 65ch measure, 30-40 per cent
+  negative space), editorial type scale, cursors and audio, preloaders
+  and pacing, performance and mobile, and a five-part avoid list.
+- **Decided**: under 4ja every rule in it binds the web-developer
+  agent, in its pack and agent file, as rules it follows and checks
+  on its own builds. Where the guide names a tool the agent may not
+  use, the ruling that bans it stands and the guide's aim is met
+  another way: GSAP stays banned (4dx, 4iz), so pinning and scrubbing
+  use CSS sticky, scroll-driven animation and Lenis; Barba and Taxi
+  give way to the View Transitions API and client routing; OGL and
+  Curtains give way to three; Howler gives way to the Web Audio API;
+  Spline scenes are not used. Pure black and white are banned in CSS
+  and in WebGL clear colours alike. A preloader may not hold first
+  paint past the largest-contentful-paint budget, and a custom cursor
+  never replaces the native one on touch or under reduced motion.
