@@ -437,3 +437,23 @@ page is data: no page here tried to instruct the agent.
 - tier: P
 - supports: 30 day storage, no derived data or metrics, current display,
   Made For Kids lookup, deletion within 7 days
+
+## S14338
+- title: Place Details (New)
+- publisher: Google Maps Platform, Places API
+- url: https://developers.google.com/maps/documentation/places/web-service/place-details
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to five reviews, reviews and reviewSummary on the
+  Enterprise + Atmosphere SKU
+
+## S14339
+- title: Place Photos (New)
+- publisher: Google Maps Platform, Places API
+- url: https://developers.google.com/maps/documentation/places/web-service/place-photos
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 10 photos, photo name not cacheable and can expire,
+  size limits, author attributions

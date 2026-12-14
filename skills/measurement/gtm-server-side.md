@@ -51,7 +51,8 @@ quality gate; failure modes.
   The Google tag chooses a transport to maximise delivery: image
   pixel, Fetch, XHR, or a service worker in an iframe from the server
   domain [source: server-side send-data guide; page fetched in
-  another language, not re-checked: unverified].
+  another language, not re-checked; treat the list as a description,
+  not a promise of which transport a browser uses].
 
 ## Hosting and cost
 
@@ -139,3 +140,49 @@ quality gate; failure modes.
 5. Subdomain not set; cookies still readable by script and short.
 6. Hosting bill unreviewed; autoscale max set high.
 7. Server-side proposed to fix a tag that never fired in the browser.
+
+## Read again on 2026-12-14
+
+Google's server-side overview (last updated 2026-11-06) [S14340]:
+- Servers run on Cloud Run; a Cloud Run outage does not slow the
+  website. Automatic provisioning creates a new Google Cloud project
+  and a tagging server, limited in resources and meant for testing
+  small traffic.
+- Once live traffic arrives, Google recommends at least 3 instances
+  per container for redundancy; the earlier reading here said 2.
+  Plan on 3.
+- Cost: the default single-server deployment is free in most cases,
+  unless the billing account has other projects that use up the free
+  tier or traffic passes the free limits; after an upgrade expect USD
+  30 to 50 per server per month, more with heavy traffic. For three
+  live instances that is USD 90 to 150 a month, plus preview
+  [S14340][judgment on the sum]. The older figure of about USD 45 a
+  server sits inside that range.
+- Point a subdomain of the client's own site at the server so it can
+  set HttpOnly cookies.
+
+## Choosing
+
+Thresholds are working rules [judgment], not Google's figures.
+
+- Under AED 30,000 a month in ads and a working consent banner: stay
+  web-only; fix the Conversions API at the platform first.
+- Ads over AED 100,000 a month, or tags blocked on a real share of
+  visits: server container with three instances, subdomain, and a
+  month of side-by-side counts.
+- Client needs to enrich events from the CRM before sending: server
+  container; no other tool does it as cleanly.
+- Client wants "no cookies": a server container does not remove the
+  consent duty; see consent mode.
+- Cost sensitive and tags blocked: gateway with CDN first, as the
+  cheaper step [S14316].
+
+## Traps
+
+- Leaving the auto-provisioned test server on live traffic: data loss
+  in a capacity or outage event [S14340].
+- The billing account shared with other projects: the free tier is
+  gone, so the "free" server bills.
+- CNAME on the agency's domain: ownership and cookie purpose both
+  lost.
+- Forgetting the preview server in the bill.

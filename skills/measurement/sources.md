@@ -2259,3 +2259,24 @@
 - supports: 100 audiences, static and dynamic evaluation, sequences,
   temporary and permanent exclusion, 540 day membership, 30 day
   prepopulation
+
+## S14340
+- title: Server-side tagging overview
+- publisher: Google for Developers, Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/server-side/overview
+- published: 2026-11-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cloud Run hosting, 3 instances recommended, free default
+  single server in most cases, USD 30 to 50 per server per month,
+  subdomain for HttpOnly cookies
+
+## S14341
+- title: Handling duplicate pixel and Conversions API events
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/deduplicate-pixel-and-server-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event_id and event name match, 48 hour window, browser first
+  behaviour, single-source events kept
