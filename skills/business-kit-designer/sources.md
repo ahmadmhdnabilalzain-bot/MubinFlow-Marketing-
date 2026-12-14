@@ -1038,3 +1038,79 @@ those opened again for this pack are listed.
 - tier: S
 - supports: adverts carry a QR code from the Madmoun service that lets a buyer
   verify the permit (search excerpt read; secondary)
+
+## S10650
+- title: Ministerial Decision No. 243 of 2025 on the Electronic Invoicing System
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/wp-content/uploads/2025/09/Ministerial-Decision-no.-243-of-2025-on-the-Electronic-Invoicing-System.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: structured electronic format; Article 7 data fields prescribed by
+  the Ministry; credit notes; storage in the State
+
+## S10651
+- title: Create a Gmail signature
+- publisher: Google, Gmail Help
+- url: https://support.google.com/mail/answer/8395
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10,000 character signature limit; images count toward it
+
+## S10652
+- title: Word 2007 HTML and CSS Rendering Capabilities in Outlook 2007
+- publisher: Microsoft Learn (archived)
+- url: https://learn.microsoft.com/en-us/previous-versions/office/developer/office-2007/aa338201(v=office.12)
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Outlook 2007 rendered HTML with Word's engine, a subset of HTML
+  and CSS 1 (old page)
+
+## S10653
+- title: Using right-to-left languages in Office
+- publisher: Microsoft Support
+- url: https://support.microsoft.com/en-US/office/languages/using-right-to-left-languages-in-office
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paragraph direction buttons, context direction, first strong
+  character rule, ligatures
+
+## S10654
+- title: Devices: ink coverage output
+- publisher: Ghostscript documentation
+- url: https://ghostscript.readthedocs.io/en/latest/Devices.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: inkcov and ink_cov devices print ink coverage per page
+
+## S10655
+- title: High level devices: pdfwrite
+- publisher: Ghostscript documentation
+- url: https://ghostscript.readthedocs.io/en/latest/VectorDevices.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ColorConversionStrategy, -dPDFX, pdfx_def.ps, box handling
+
+## S10656
+- title: Canva Relaunches Affinity as Free All-in-One Design App
+- publisher: MacRumors
+- url: https://www.macrumors.com/2025/10/31/canva-relaunches-affinity-free-app/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: one free app with three modes; Canva account needed; AI tools paid
+
+## S10657
+- title: Create and add an email signature in Outlook
+- publisher: Microsoft Support
+- url: https://support.microsoft.com/en-us/office/create-and-add-an-email-signature-in-outlook-8ee5d4f4-68fd-464a-a1c1-0e1c80bb27f2
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: signature steps for new and classic Outlook, web and Outlook.com;
+  use Word for tables

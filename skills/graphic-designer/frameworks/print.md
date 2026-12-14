@@ -17,14 +17,12 @@ requirements.
 ## Standard set-up
 
 1. Document at trim size plus bleed on all sides.
-2. Bleed: 3 mm past trim at a UAE flyer printer and a UK printer [S17]
-   [S18]; US printers commonly use 0.125 in (about 3.2 mm) [S14];
-   large-format printers ask for more, up to 0.25 in [S15] [S16]. Default 3 mm
+2. Bleed: 3 mm past trim at a UAE flyer printer [S17] [S18];
+   large-format printers ask for more [S15] [S16]. Default 3 mm
    for small print and 6 mm for large format unless the printer
    says otherwise [judgment].
 3. Safe margin: keep text and logos at least 5 mm inside trim [S17]
-   [S18]; 0.25 in in a US guide [S14]; much more on banners with hems [S15]
-   [S16].
+   [S18]; much more on banners with hems [S15] [S16].
 4. Colour: CMYK. UAE printers convert RGB and spot colours to CMYK
    themselves, so colours shift [S18]. Convert yourself with the
    printer's profile and check.
@@ -61,14 +59,13 @@ uae-media-buying `public-space-rules.md`.
 
 ## CMYK profiles
 
-- Coated offset: FOGRA39 and ISO Coated v2 are the usual European
+- Coated offset: FOGRA39 and ISO Coated v2 are standard ISO 12647
   profiles [S6] [S7]; UAE printers state their own, so ask;
   newer jobs may use PSO Coated v3 on FOGRA51 [S7].
-- US web offset: SWOP2006 Coated3 v2, total ink 300% [S8].
 - Digital presses: use the printer's own profile.
 - Total ink limit: keep below the profile's total area coverage (300%
-  for SWOP2006 [S8]); rich black as 60/40/40/100 is a common working
-  value [judgment].
+  is a common ceiling for coated stock [S8]); rich black as
+  60/40/40/100 is a common working value [judgment].
 Ask the printer which profile before converting. If no answer comes,
 use the profile for the paper type (coated or uncoated) and note it.
 
