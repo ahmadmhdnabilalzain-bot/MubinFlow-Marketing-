@@ -137,6 +137,19 @@ Saturday and Sunday, and replace it with the baseline [S160].
 Instagram's own insights are limited to the past 90 days in the app;
 export weekly to build 13 weeks [S158].
 
+## Choosing
+
+- A client with 13 weeks or more of clean data: their own baseline,
+  median and band. An outside figure does not suit the brief.
+- A client with no history: a stated range as a hypothesis for four
+  to six weeks, with the swap date written in the plan.
+- A market-size slide: the DataReportal figures with their
+  definitions [S18014], for scale only; never as a reach target.
+- A rate benchmark with no definition, sample, country and date: leave
+  it out; it cannot be cited under the rule above.
+- A figure from a platform's own help page (a limit or a minimum) is a
+  rule, not a benchmark: quote it with its date.
+
 ## What to say to a client who insists
 
 "The average includes businesses unlike yours, defined in ways we cannot

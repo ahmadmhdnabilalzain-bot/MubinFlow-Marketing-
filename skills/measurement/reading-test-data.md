@@ -1,7 +1,8 @@
 # Reading test data: in flight, unequal audiences, split data
 
-Verified: 2026-12-13. Method is stable; platform delivery behaviour is
-not, so check the split-test help page of the platform in use.
+Verified: 2026-12-14 (every worked figure re-run). Method is
+stable; platform delivery behaviour is not, so check the split-test
+help page of the platform in use.
 
 Use when a test is still running and someone wants a look, when the
 two arms did not reach the same kind of people, when the metrics point
@@ -52,7 +53,10 @@ Check first, before any reading:
    past-buyer share across arms.
 2. Are impressions within about 10 percent of each other [judgment]?
 3. Did the platform use a randomised split tool, or two ordinary ads
-   in one ad set? Only the first randomises people.
+   in one ad set? Only the first randomises people. Meta's own page
+   says a test splits audiences so nobody sees both versions, asks
+   for the same budget in both, and advises against turning ads on
+   and off by hand because the result is unreliable [S18012].
 
 If the arms differ, there is no test. Options in order of strength:
 - Re-run with the platform's split-test tool, or equal-budget
@@ -145,8 +149,10 @@ A result can be split by device, market, language, new against
 returning, or time. Splits are useful for diagnosis and risky for
 conclusions.
 
-Simpson's paradox: an arm can lead in every segment and trail in the
-total, when the arms hold different segment mixes [S111]. Worked case
+Simpson's paradox: an association can reverse when a population is
+split into subpopulations [S18013]; an arm can lead in every segment
+and trail in the total when the arms hold different segment mixes
+[S111]. Worked case
 (fictional): A got 400 mobile visitors and 1,600 desktop; B got 1,600
 mobile and 400 desktop. A converts 6 percent on mobile (24) and 10
 percent on desktop (160): 184 of 2,000, 9.2 percent. B converts 7
@@ -166,6 +172,19 @@ Rules for split results:
 4. If the arms' segment mixes differ materially, the sample-ratio
    check is the first thing to examine inside the segment.
 5. Report the total, the segments and the mix together.
+
+## Choosing
+
+- A platform test with a split tool and equal budgets: read after the
+  planned size. Two ordinary ads in one ad set do not suit a test.
+- Arms with unequal audiences: compare inside matched segments only if
+  each holds 30 events; otherwise report delivery, not the creative.
+- A first win with a low end under the paying lift: confirm before
+  scaling; size on the low end.
+- A repeat planned before the first look: pool. A repeat run because
+  the first was unclear: read it alone.
+- Splits chosen before the test: use them for decisions. Splits found
+  after: exploration only.
 
 ## Failure modes
 
