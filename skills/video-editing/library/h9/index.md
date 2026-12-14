@@ -31,3 +31,12 @@ pyloudnorm 0.2.0, librosa 1.0.1, soundfile 0.14.0 and numpy on generated
 tones and click tracks; FFmpeg 6.1.1 `ebur128` as a cross-check;
 `oiiotool` from OpenImageIO 3.2.3.0 with OpenColorIO 2.5.1 on extracted
 frames. Not run: any DAW. No paid tool was used.
+
+## Choosing
+
+- A delivery set against a loudness spec: the sound check by script;
+  a render against approved frames: the frame check by image.
+- Measures a script can store (pyloudnorm, librosa, OpenImageIO): use
+  them for a number; a feel, a join or a mood stays with the viewer.
+- A measure two tools disagree on (loudnorm against ebur128): report
+  both and verify with a third meter before sending.

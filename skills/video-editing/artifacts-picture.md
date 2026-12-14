@@ -145,3 +145,16 @@ is 48 f both sides; 004 is 144 f both sides; V1 runs 00:00:00:00 to
 - An EDL with handles missing: the next editor cannot extend a cut.
 - Reframe values without a source size: always give the source
   rectangle in source pixels and the timeline size.
+
+## Choosing
+
+- A shoot with more than a handful of clips: write the selects log first;
+  an edit built without it loses usable moments and repeats rejects.
+- A cut a person must approve before footage is touched: a paper edit;
+  skip it for a single-take piece, where it adds a step and no check.
+- A cut another editor or a renderer must rebuild: an edit decision list
+  with frame-exact record positions; a paper edit alone is not enough.
+- A hand-over between editors: carry the list and the originals, not the
+  project file; interchange formats are in conform-and-interchange.md.
+- Never write a time as a decimal second inside an artifact; use the
+  frame rate stated at the top and non-drop timecode throughout.

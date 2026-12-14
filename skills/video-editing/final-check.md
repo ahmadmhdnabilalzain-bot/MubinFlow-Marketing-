@@ -1,5 +1,8 @@
 # The final check
 
+Verified: 2026-12-14 (ITU BT.1702-3 text, EBU R 95 and the YouTube page
+re-read: S17661, S17656, S17650)
+
 Read before any edit goes to sign-off. Output: a check report
 (artifacts-sound-and-delivery.md). Every item is `pass`, `fail`,
 `not checked: <missing input>`, `viewer-or-check` or `not applicable:
@@ -60,7 +63,8 @@ never delivered.
 5. **Continuity**: wardrobe, props, light, set across a scene (frames
    at joins). `viewer-or-check` where doubtful.
 6. **Safe zones**: titles inside the destination's safe zone (platform-
-   specs); broadcast graphics inside 5 per cent. [S7]
+   specs); broadcast graphics inside 5 per cent (action 3.5 per cent).
+   [S7][S17656]
 7. **Frame size and rate** match the delivery sheet (input 6).
 
 ## Sound
@@ -98,7 +102,7 @@ never delivered.
 16. **Skin**: average hue within about 10 degrees of the skin line
     (input 7); no one grey or orange. [judgment]
 17. **Tags** on the export match the sheet (input 6); BT.709 for SDR.
-    [S20]
+    [S20][S17650]
 18. **Brand colours**: check the hex values on the title sheet and the
     grade notes, not in a compressed frame, where compression shifts
     values.
@@ -120,7 +124,9 @@ never delivered.
     music track, font and stock clip has an id on the delivery sheet.
 24. **Flashing**: ITU guidance treats a sequence as harmful when over
     three flashes occur in any second and the flashing areas together
-    cover over 25 per cent of the screen. [S17] Use input 13 (flashes
+    cover over 25 per cent of the screen (re-read in BT.1702-3, 11/2023:
+    "more than three flashes within any one-second period", 25 per cent of
+    the displayed area). [S17][S17661] Use input 13 (flashes
     per second and the share of frame that changes). Without input 13:
     `not checked`; sampled frames cannot count flashes. Confirm the
     finished file `viewer-or-check`.
