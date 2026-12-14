@@ -177,6 +177,13 @@ Manager (Managing Director when it is above 10% of the total)
 - Reading kept against re-read: keep the last reading dated and
   marked `[unverified]` when the page cannot be read, never an empty
   guess. Over 30 days, treat as unreadable.
+## Higgsfield tiers: attempts, 2026-12-14
+The Seedance 2.5 tier rates and the 2-credit GPT Image figure were tried
+again through a browser render of the pricing page and the model docs
+(the page shows a sale banner and no per-second tiers; the docs show
+parameters, not prices). The estimate endpoint needs the account key.
+The 2026-12-10 readings stand, tagged `[unverified]`.
+
 ## Readings of 2026-12-14
 Page text saved as plain text; SHA-256 of that text; read by the Costing
 Analyst role; expiry 2027-01-13. Higgsfield estimate endpoint: not read

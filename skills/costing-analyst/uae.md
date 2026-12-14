@@ -28,3 +28,9 @@
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+Apply every line to every sheet; none is optional. Trap: assuming a
+foreign rate or VAT treatment; the UAE source of the day governs.
+Decision: a rule that conflicts with a client's brief goes to the
+Managing Director, never silently bent.
