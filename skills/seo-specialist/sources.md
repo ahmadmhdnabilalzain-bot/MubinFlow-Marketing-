@@ -67,7 +67,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/specialty/international/localized-versions
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: hreflang rules, codes, x-default
 ## S12
@@ -147,7 +147,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
 - published: 2025-12-10
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: rel sponsored, ugc and nofollow
 ## S28
@@ -251,7 +251,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: ccTLD and URL structure for international sites
 ## S42
@@ -643,7 +643,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/9049606
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: links report sampling and limits
 ## S103
@@ -659,7 +659,7 @@
 - publisher: Google Search Console Help
 - url: https://support.google.com/webmasters/answer/2648487
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: when to use disavow
 ## S105
@@ -819,7 +819,7 @@
 - publisher: Search Console Help
 - url: https://support.google.com/webmasters/answer/9044175
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: manual action types, fix and reconsideration steps, disavow use
 
@@ -828,7 +828,7 @@
 - publisher: Search Console Help
 - url: https://support.google.com/webmasters/answer/9044101
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: hacked content, malware, review steps, safe inspection
 
@@ -864,7 +864,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: drop shapes and causes, security and manual action checks
 
@@ -873,7 +873,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/essentials/spam-policies
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: hacked content types: code, page, content injection, redirects
 

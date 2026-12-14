@@ -34,8 +34,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   2026-12-14, methods, Choosing added
 - `frameworks/multi-channel-search-alignment.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `frameworks/other-engines.md`: 2 (was 1); D21: settings read 2026-12-14,
-  methods, Choosing added
+- `frameworks/other-engines.md`: 2>3 (was 1); D51: Apple Business page read
+  2026-12-14; marketplace line judgment
 - `frameworks/programmatic-seo-guardrails.md`: 2>3 (was 1); D51: spam policies,
   gen-AI guidance read 2026-12-14; error fixed
 - `frameworks/pruning-consolidation.md`: 2>3 (was 1); D51: core update, site
@@ -146,12 +146,12 @@ today, advanced methods, traps, decision rules and a Choosing part.
   Removals read 2026-12-14
 - `playbooks/monitoring-report.md`: 2>3 (was 0); D51: Search Console, AI report,
   updates page read 2026-12-14
-- `playbooks/multilingual-seo.md`: 2 (was 1); D21: settings read 2026-12-14,
-  methods, Choosing added
+- `playbooks/multilingual-seo.md`: 2>3 (was 1); D51: multi-regional page re-read
+  2026-12-14
 - `playbooks/on-page-change-set.md`: 2>3 (was 0); D51: title and snippet pages
   read 2026-12-14
-- `playbooks/penalty-security-recovery.md`: 2 (was 1); D21: settings read
-  2026-12-14, methods, Choosing added
+- `playbooks/penalty-security-recovery.md`: 2>3 (was 1); D51: manual action,
+  security, links, disavow pages read 2026-12-14
 - `playbooks/read-site-audit.md`: 2>3 (was 0); D51: redirect, soft 404, API cap
   read 2026-12-14
 - `playbooks/revenue-attribution-forecast.md`: 2 (was 1); D21: settings read

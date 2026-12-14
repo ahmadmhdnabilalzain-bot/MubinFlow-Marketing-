@@ -242,3 +242,36 @@ Expected: Load it when it enters the viewport (IntersectionObserver), not
   on a click or user action.
 
 File: seo-specialist/playbooks/javascript-rendering-diagnostics.md
+
+### Q51 (expert)
+How does Google decide a page's language, and is hreflang or lang used?
+
+Expected: From the visible text; not from lang attributes, hreflang or the
+  URL. Keep one language per page and avoid side-by-side translations.
+
+File: seo-specialist/playbooks/multilingual-seo.md
+
+### Q52 (expert)
+Disavow file limits, and why not build it from the Links report alone?
+
+Expected: 100,000 lines and 2 MB including comments; the Links report is a
+  sample with 1,000-row tables and 100,000-row exports. An advanced tool
+  that can harm the site.
+
+File: seo-specialist/playbooks/penalty-security-recovery.md
+
+### Q53 (expert)
+What three things must a reconsideration request contain?
+
+Expected: The exact issue, the steps taken to fix it, and the outcome; do
+  not resubmit before a decision; reviews take days to weeks.
+
+File: seo-specialist/playbooks/penalty-security-recovery.md
+
+### Q54 (selection)
+Does Apple Maps listing apply to a UAE client today?
+
+Expected: Apple says availability varies by country; confirm the UAE on the
+  page before promising.
+
+File: seo-specialist/frameworks/other-engines.md
