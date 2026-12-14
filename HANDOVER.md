@@ -198,6 +198,33 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 14 December, 18:30 UTC (websites by the agents)
+
+- PR #40 merged to `main` (c9b689cb8): prices, live replies, logo
+  package with cards and stamp, Arabic gate scripts.
+- Owner decisions 4ih to 4ik: mubinflow.ae is a full rework showing
+  the product family (Insurance Broker and Marketing live; Projects,
+  Legal, Event Management, F&B coming soon, each with a one-line
+  sector description); one trade licence for all; no HR product; no
+  "smartest" line; prices before VAT with +5%; agents decide copy and
+  design by best practice, the owner is not asked.
+- Marketing site (`claude/site-design`, worker on Sonnet): hero passed
+  two cold reviews (fresh agents with only the pictures); full build
+  in progress. Its earlier unreviewed full build is kept on
+  `claude/site-design-wip` (holding branch, not for merge). Next: the
+  specialist reviewers (cro, seo, arabic-editor, gulf-reader,
+  quality-reviewer), then operations-manager sign-off.
+- mubinflow.ae (`claude/mubinflow-ae-redesign`, `site-mubinflow-ae/`):
+  imported as-is, diagnosed, routes written; reworking for 4ih to
+  4ik; hero next, then the same review chain.
+- Projects product repo: `project.management` (public, read-only
+  clone at /home/user/ahmadmhdnabilalzain-bot/project.management).
+- Pack fixes queued from the web-developer's report: agent.md owner
+  rules carry stale prices and "never answers DMs"; eight-widths says
+  pictures stay out of git; hero-first assumes a fresh agent the
+  worker cannot start; no Lighthouse route in the sandbox;
+  check-lines does not cover root site folders.
+
 #### 14 December, 17:35 UTC (prices, live replies, logo package)
 
 - Owner decisions 4hn to 4hw are in LEDGER: fixed service prices,
