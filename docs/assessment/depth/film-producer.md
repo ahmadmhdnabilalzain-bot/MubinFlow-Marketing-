@@ -25,7 +25,7 @@ library/m10/index.md 1 no Choosing, no dated settings
 library/m10/playbook-event-and-animation-brief.md 2 settings not reread
 library/m10/playbook-plan-a-hybrid-film.md 2 settings not reread
 library/m10/sector-plans.md 2 settings not reread
-2>2 library/m10/uae-rates-and-drones-today.md - third attempt 14 Dec: no UAE rate or lead time readable; line stays empty
+2>2 library/m10/uae-rates-and-drones-today.md - third attempt 14 Dec: no UAE rat
 library/m10/voice-casting.md 2 settings not reread
 library/money-development/budget-lines.md 2 settings not reread
 library/money-development/concept-pitch-and-test.md 2 settings not reread

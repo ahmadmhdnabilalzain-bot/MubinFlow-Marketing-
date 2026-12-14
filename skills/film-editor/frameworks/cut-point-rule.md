@@ -1,6 +1,6 @@
 # One cut-point rule for a whole sequence
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Read when a cut "feels random", when some cuts sit on the beat and some
 on the movement, or before cutting any sequence of ten or more shots.
@@ -97,3 +97,49 @@ hold, beat... Done: every row carries a driver.
 
 Driver named for each section; every row carries it; exceptions at most
 2 in 10 and each has a reason.
+
+## Advanced method: weigh a cut before you place it
+
+A cut is weighed against six tests, in this order, and the cut that
+satisfies the most (the higher ones first) is placed; one that satisfies
+only the lowest is a candidate to remove. [judgment]
+
+1. Emotion: the cut lands where the feeling turns, not where the action
+   ends.
+2. Story: the new shot gives the viewer something new to know.
+3. Rhythm: it sits on the driver (voice, beat or action).
+4. Eye trace: the new frame holds the viewer's attention where it was.
+5. The plane of the screen: the axis of action and the direction agree.
+6. Space: the geography of the place stays readable.
+
+This is Walter Murch's published "rule of six", with the weights he gives
+it (emotion first, space last); a cut may break a lower test for a higher
+one, never the reverse. Where generated shots have no true shared space
+(the place changes between shots), test 6 drops out and test 4 carries
+the cut. The book is not held in `sources.md`, so the ordering stays
+[judgment] until it is.
+
+## Traps
+
+- Moving a cut to a beat that is a bar late because the grid says so;
+  the cut belongs on the beat the voice's last stress lands on.
+- Counting exceptions per film, not per section: a calm section and a
+  drop section are counted apart.
+- Naming "action" as the driver for a talking head.
+- Fixing a "random" cut by adding music: the driver is unchanged.
+
+## Choosing
+
+- **Voice as driver** fits an explainer, a testimonial, a founder film;
+  the music then moves in the mix, not by cuts.
+- **Beat as driver** fits a product film, a reveal, a countdown with no
+  voice; it does not fit anything with a spoken claim, which a beat cut
+  would split mid-word.
+- **Action as driver** fits a movement film (a pour, a sprint, a fight);
+  its near alternative, the beat, is rejected unless the action is itself
+  rhythmic.
+- **Three drivers in three sections** fits a calm, build, payoff film;
+  one driver with 2 in 10 exceptions fits everything shorter than 20
+  seconds.
+- **Retime to match speeds** fits a clip inside 90 to 125 per cent; a
+  different take fits anything beyond that.

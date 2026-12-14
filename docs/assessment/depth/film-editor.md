@@ -19,21 +19,21 @@ examples/sahaab-video-deliverable.md 1 no Choosing, no dated settings
 examples/sidr-recitation-cut.md 1 no Choosing, no dated settings
 examples/wahat-batch-plan.md 1 no Choosing, no dated settings
 examples/zayna-split-brief.md 1 no Choosing, no dated settings
-frameworks/action-cut-rules.md 1 no Choosing, no dated settings
+1>2 frameworks/action-cut-rules.md - Choosing, traps added; one film's numbers o
 frameworks/after-effects-and-capcut-routes.md 1 no Choosing, no dated settings
 frameworks/attention-in-the-emirates.md 1 no Choosing, no dated settings
 frameworks/cinema-master-route.md 1 no Choosing, no dated settings
 frameworks/cover-frame.md 1 no Choosing, no dated settings
-frameworks/cut-point-rule.md 1 no Choosing, no dated settings
-frameworks/cuts-and-joins.md 1 no Choosing, no dated settings
+1>2 frameworks/cut-point-rule.md - rule of six, traps, Choosing added; Murch boo
+1>2 frameworks/cuts-and-joins.md - Choosing, traps added; seat defaults not re-r
 frameworks/effects-request.md 1 no Choosing, no dated settings
 frameworks/film-brief-structure.md 1 no Choosing, no dated settings
 frameworks/generated-faults.md 1 no Choosing, no dated settings
 frameworks/nle-seats-and-routes.md 2 settings not reread
-frameworks/pace-by-platform.md 1 no Choosing, no dated settings
+1>2 frameworks/pace-by-platform.md - Choosing, traps; platform ceilings live in
 frameworks/picture-lock.md 1->2 settings, traps, Choosing added
 frameworks/picture-side-of-a-dub.md 1 no Choosing, no dated settings
-frameworks/reading-time.md 1 no Choosing, no dated settings
+1>2 frameworks/reading-time.md - Netflix limits re-dated; Choosing added; Arabic
 frameworks/reframing.md 1 no Choosing, no dated settings
 frameworks/short-film-structure.md 1 no Choosing, no dated settings
 frameworks/shot-request.md 1 no Choosing, no dated settings
@@ -53,7 +53,7 @@ library/h4/resolve-edit-page.md 2 settings not reread
 library/h4/series-edit.md 2 settings not reread
 library/h9/ffprobe-reports.md 2 settings not reread
 library/h9/index.md 1 no Choosing, no dated settings
-2>3 library/h9/interchange-reference.md - AAF run (write fails on path media), matrices, seat losses added
+2>3 library/h9/interchange-reference.md - AAF run (write fails on path media), m
 library/h9/open-desktop-editors.md 2 settings not reread
 library/h9/otio-scripting.md 2 settings not reread
 library/h9/playbook-auto-assembly.md 2 settings not reread
@@ -111,5 +111,5 @@ templates/rough-cut.md 1 no Choosing, no dated settings
 templates/video-deliverable.md 1 no Choosing, no dated settings
 tools.md 1 no Choosing, no dated settings
 uae.md 1 no Choosing, no dated settings
-0>2 frameworks/voice-handover-elevenlabs.md - new file; settings from API reference, Choosing, traps
-0>2 frameworks/code-rendered-video.md - new file; licence terms of Remotion not read
+0>2 frameworks/voice-handover-elevenlabs.md - new file; settings from API refere
+0>2 frameworks/code-rendered-video.md - new file; licence terms of Remotion not

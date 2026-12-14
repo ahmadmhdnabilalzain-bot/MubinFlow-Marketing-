@@ -1,6 +1,6 @@
 # Cuts and joins
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read to choose how one shot meets the next and to know when the join is
 wrong. Definitions of the usual cuts are in the cutting craft file of the
@@ -91,3 +91,39 @@ by side (the suite's `lookAt` at the two times):
 - Sound continuous, or a planned break.
 
 More than one visible effect in 10 seconds reads as noise. [judgment]
+
+## Settings by seat (what to set, not how to click)
+
+Read in the NLE's own manual for the version in use; the vendor pages for
+these were not re-read here, so treat them as the usual defaults
+[unverified].
+
+- A default dissolve is about one second in most editors; set it to the
+  length in frames from this file at the project rate, never by eye.
+- Audio crossfades on a J-cut or L-cut: a constant-power fade of 2 to 6
+  frames at a voice edit, longer on music; never the editor's default
+  on a voice with a breath.
+- Transitions need handles: the clip must have spare frames past its out
+  and before its in; with none, the editor repeats the last frame and a
+  freeze shows. Check the handle in frames before agreeing a dissolve.
+
+## Traps
+
+- A match cut that is only a match of colour: the shape must match.
+- An L-cut that carries the old room's reverb into a quiet new room.
+- A whip with blur in opposite directions on the two sides.
+- A freeze of a face on a half-closed eye.
+
+## Choosing
+
+- **Hard cut** fits most joins; it fails when the two shots are too
+  alike (a jump) or too different in grade.
+- **Match cut** fits two generated scenes of different light; it does not
+  fit a forced match.
+- **J or L cut** fits any voice-led change of shot; a hard cut through a
+  word is the near alternative and is rejected.
+- **Dissolve** fits time passing on filmed footage; on generated shots a
+  hard cut or a match is chosen because a dissolve doubles a fault.
+- **Dip** fits a chapter or an end card; a smash cut fits one turn and
+  is used once.
+- **Freeze** fits a payoff beat or a fault that must not move.
