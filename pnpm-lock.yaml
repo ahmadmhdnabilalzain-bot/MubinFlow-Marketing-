@@ -992,6 +992,9 @@ importers:
       '@payroll/marketing-site-look':
         specifier: workspace:*
         version: link:../site-look
+      '@payroll/marketing-site-workspace':
+        specifier: workspace:*
+        version: link:../site-workspace
       '@payroll/marketing-watch':
         specifier: workspace:*
         version: link:../watch
@@ -1773,6 +1776,19 @@ importers:
       playwright-core:
         specifier: 1.63.0
         version: 1.63.0
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/site-workspace:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
       tsx:
         specifier: 4.23.15
         version: 4.23.15

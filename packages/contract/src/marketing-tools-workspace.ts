@@ -1,0 +1,55 @@
+// `site_workspace`: the web developer writes, builds and previews a
+// site of its own, in a workspace held for one task. Who may call it,
+// what one task may use and the shape of each ask are data here. What
+// the tool answers is data, never an instruction.
+import { z } from "zod";
+
+/** The roles that may call `site_workspace`. */
+export const MARKETING_WORKSPACE_CALLERS = ["web-developer"] as const;
+
+/** What one task may use of its workspace; failed calls are counted. */
+export const MARKETING_WORKSPACE_LIMITS = {
+  callsPerTask: 400,
+  buildsPerTask: 20,
+  installsPerTask: 8,
+  previewsPerTask: 10,
+  maxPathChars: 200,
+  /** The longest file one `write` may hold, in characters. */
+  maxFileChars: 200_000,
+  maxInstallPackages: 15,
+  /** Characters of one answer (a file, a log) before it is cut. */
+  answerChars: 12_000,
+} as const;
+
+const Path = z.string().min(1)
+  .max(MARKETING_WORKSPACE_LIMITS.maxPathChars);
+
+/** One package to install: exact version, from the allowlist. */
+export const MarketingWorkspacePackage = z.strictObject({
+  name: z.string().min(1).max(100),
+  version: z.string().regex(/^\d+\.\d+\.\d+$/, "an exact version"),
+});
+
+/** `site_workspace`: one act on the task's workspace. */
+export const MarketingWorkspaceInput = z.discriminatedUnion("act", [
+  z.strictObject({ act: z.literal("write"), path: Path,
+    content: z.string().max(MARKETING_WORKSPACE_LIMITS.maxFileChars) }),
+  z.strictObject({ act: z.literal("read"), path: Path }),
+  z.strictObject({ act: z.literal("list"), dir: Path.optional() }),
+  z.strictObject({ act: z.literal("remove"), path: Path }),
+  /** Copy a starter of your skills, `<skill>/<dir>`, into the workspace. */
+  z.strictObject({ act: z.literal("seed"), from: Path,
+    to: Path.optional() }),
+  z.strictObject({ act: z.literal("install"),
+    packages: z.array(MarketingWorkspacePackage)
+      .max(MARKETING_WORKSPACE_LIMITS.maxInstallPackages) }),
+  z.strictObject({ act: z.literal("build") }),
+  z.strictObject({ act: z.literal("preview") }),
+]);
+export type MarketingWorkspaceInput = z.infer<typeof MarketingWorkspaceInput>;
+
+/** The id of a preview: `pv_` and 24 hex characters. */
+export const MARKETING_PREVIEW_ID = /^pv_[0-9a-f]{24}$/;
+
+/** A preview address: its id, then an optional path inside it. */
+export const MARKETING_PREVIEW_ADDRESS = /^(pv_[0-9a-f]{24})(\/[^\s?#]*)?$/;

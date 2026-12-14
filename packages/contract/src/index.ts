@@ -196,3 +196,4 @@ export * from "./marketing-tools-site";
 export * from "./marketing-tools-speed";
 export * from "./marketing-tools-targets";
 export * from "./marketing-tools-web";
+export * from "./marketing-tools-workspace";

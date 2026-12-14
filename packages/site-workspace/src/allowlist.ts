@@ -1,0 +1,76 @@
+// The npm packages the agent may install: exact versions, from the
+// allowlist file. GSAP is never on it (LEDGER 4dx), and a check here
+// refuses it even if the file were edited to name it.
+import list from "./allowlist.json" with { type: "json" };
+import { WorkspaceRefusal } from "./confine";
+
+export type Pkg = { name: string; version: string };
+
+/** The allowed packages and their exact versions. */
+export const ALLOWED: Readonly<Record<string, string>> = list.packages;
+
+/** Names that are never installed, whatever the file says. */
+const NEVER = /^(gsap|@gsap\/.+)$/;
+
+/** The top-level keys a `package.json` of a workspace may hold. */
+const KEYS = new Set(["name", "version", "private", "type",
+  "description", "scripts", "dependencies", "devDependencies"]);
+
+/** Refuses a package not on the allowlist or not at its version. */
+export function checkPackage(p: Pkg): void {
+  if (NEVER.test(p.name)) {
+    throw new WorkspaceRefusal("refused", `${p.name} is never used: the `
+      + "open tools take its place (Motion, Lenis, CSS scroll-driven "
+      + "animation, Theatre.js)");
+  }
+  const want = ALLOWED[p.name];
+  if (want === undefined) {
+    throw new WorkspaceRefusal("refused", `${p.name} is not on the `
+      + `allowlist: ${Object.keys(ALLOWED).join(", ")}`);
+  }
+  if (p.version !== want) {
+    throw new WorkspaceRefusal("refused", `${p.name} is allowed at `
+      + `exactly ${want}, not ${p.version}`);
+  }
+}
+
+type Manifest = { dependencies?: Record<string, unknown>;
+  devDependencies?: Record<string, unknown>; [k: string]: unknown };
+
+/** Parses a `package.json` and checks that it names only allowed
+ * packages at their versions, and no key that steers the install. */
+export function checkManifest(text: string): Manifest {
+  let m: Manifest;
+  try { m = JSON.parse(text) as Manifest; } catch {
+    throw new WorkspaceRefusal("bad-input", "package.json is not JSON");
+  }
+  if (m === null || typeof m !== "object" || Array.isArray(m)) {
+    throw new WorkspaceRefusal("bad-input", "package.json is not an object");
+  }
+  const bad = Object.keys(m).filter((k) => !KEYS.has(k));
+  if (bad.length > 0) {
+    throw new WorkspaceRefusal("refused", `package.json may not hold `
+      + `${bad.slice(0, 5).join(", ")}`);
+  }
+  for (const k of ["dependencies", "devDependencies"] as const) {
+    for (const [name, v] of Object.entries(m[k] ?? {})) {
+      checkPackage({ name, version: String(v) });
+    }
+  }
+  return m;
+}
+
+/** The manifest with the packages added, exact, each in its place. */
+export function withPackages(m: Manifest, add: Pkg[]): Manifest {
+  const dependencies = { ...(m.dependencies ?? {}) };
+  const devDependencies = { ...(m.devDependencies ?? {}) };
+  for (const p of add) {
+    checkPackage(p);
+    const dev = ["vite", "@vitejs/plugin-react", "typescript"]
+      .includes(p.name);
+    (dev ? devDependencies : dependencies)[p.name] = p.version;
+    delete (dev ? dependencies : devDependencies)[p.name];
+  }
+  return { private: true, type: "module", ...m, dependencies,
+    devDependencies };
+}
