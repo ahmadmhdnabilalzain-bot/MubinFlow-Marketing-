@@ -5,6 +5,8 @@ sets or ad groups, ads, creative files and emails. Names are the join
 key between platforms, analytics and the client's sales data. One broken
 convention costs hours of manual clean-up every month.
 
+Verified: 2026-12-14 (platform name rules re-read).
+
 ## Map
 
 - Lines 19-35: naming principles.
@@ -152,10 +154,11 @@ Pattern: `<client>_<type>_<name>_<position-or-date>_<language>`
   can move traffic between channels. Keep "shop" out of non-shopping
   names and "cross-network" out of everything except cross-network
   campaigns [S14347][judgment from the rule].
-- Meta and TikTok name length limits were not found on the pages
-  opened (the Meta campaign reference returned no length); keep names
-  under 100 characters and test an upload before a bulk build
-  [judgment].
+- Re-read 2026-12-14: Google's campaign reference repeats the rule
+  and gives no length [S19508]; Meta's campaign reference lists the
+  name as a string with no length stated [S19509]; TikTok's pages gave
+  no readable limit [unverified]. Keep names under 100 characters and
+  test an upload before a bulk build [judgment].
 
 ## Choosing
 

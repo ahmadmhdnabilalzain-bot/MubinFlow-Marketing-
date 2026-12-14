@@ -2878,3 +2878,74 @@
 - supports: Yahoo: spam rate below 0.3 percent for all senders; bulk senders
   need SPF, DKIM, DMARC, one-click unsubscribe, unsubscribes
   honoured within 2 days
+
+## S19508
+- title: Campaign (Google Ads API reference)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/reference/rpc/latest/Campaign
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign name required, no null, line feed or carriage return;
+  no length stated
+
+## S19509
+- title: Ad Campaign Group (Marketing API reference)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-group/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: name field is a string with no length limit stated
+
+## S19510
+- title: Understanding UTM tracking in Klaviyo
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115005247808
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Klaviyo UTM settings: source and medium required, five custom
+  parameters, Message type default medium since 2 June 2025, one
+  list value per recipient
+
+## S19511
+- title: Similarweb Data Methodology
+- publisher: Similarweb Support
+- url: https://support.similarweb.com/hc/en-us/articles/360001631538-Similarweb-Data-Methodology
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four sources: direct measurement, contributory network,
+  partnerships, public data extraction; modelled and cross-
+  validated, not a census
+
+## S19512
+- title: About Conversion Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12003020
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user-based and geography-based Conversion Lift, metrics
+  reported, not available to all accounts
+
+## S19513
+- title: About Conversion Lift
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/221353413010930
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Meta lift eligibility, 5,000 USD and 500 conversions guide,
+  intent-to-treat, Bayesian intervals
+
+## S19514
+- title: Implementing the BG/NBD Model for Customer Base Analysis in Excel (PDF)
+- publisher: Fader, Hardie and Lee, author's note
+- url: https://www.brucehardie.com/notes/004/bgnbd_spreadsheet_note.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: data needed per customer (x, tx, T); conditional expectation
+  equation 3; worked example giving 1.2 purchases

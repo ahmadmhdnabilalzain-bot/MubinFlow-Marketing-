@@ -1,5 +1,9 @@
 # Reading the result of each method, and what not to claim
 
+Verified: 2026-12-14 (Meta and Google lift tools, Robyn and Meridian
+read; the agency tool outputs below are our own and carry no vendor
+setting).
+
 Use after a tool has run. For each: what the output means, the first
 check, and the sentence you may write. Numbers are in AED and carry
 their interval. A range you cannot write is a result you cannot
@@ -7,11 +11,13 @@ report.
 
 ## Map
 
-- Lines 16-44: reading a mix model.
-- Lines 45-71: reading a lift test.
-- Lines 72-91: reading attribution.
-- Lines 92-116: reading an experiment.
-- Lines 117-122: one report from four tools.
+- Lines 22-50: reading a mix model.
+- Lines 51-77: reading a lift test.
+- Lines 78-97: reading attribution.
+- Lines 98-122: reading an experiment.
+- Lines 123-129: one report from four tools.
+- Lines 130-155: vendor lift tools, read today.
+- Lines 156-185: what to read first, and traps.
 
 ## Mix model (MX1)
 
@@ -120,6 +126,32 @@ When more than one tool has run, put them side by side with each
 one's question and limit. Where they disagree, the lift test outranks
 the model, and the model outranks attribution, for questions of cause
 [judgment]. Say which one you trust and why.
+
+## Vendor lift tools, read 2026-12-14
+
+- **Meta Conversion Lift** [S19513]: as a guide, the account needs a
+  campaign started in the past year with 5,000 USD or more spend and
+  at least 500 conversions on a 1-day click, 7-day click or 1-day
+  view setting; longer than 90 days, the need scales (180 days: 10,000
+  USD and 1,000 conversions). Self-serve also needs signal quality:
+  Conversions API with any event above Event Match Quality 5, or a
+  supported low-funnel or app-install source. Test and control groups
+  are randomised on eligibility to see the ad (intent to treat), so
+  the test group includes people who never saw it; lift is estimated
+  on the whole group, and intervals come from Bayesian models. Meta
+  advises against the post-test conversion window unless a holdout
+  stays. Small UAE accounts rarely reach 500 conversions: say "not
+  eligible", not "no lift".
+- **Google Conversion Lift** [S19512]: not open to all accounts; ask
+  the Google representative. Two study types: user-based (groups from
+  aggregated user attributes) and geography-based (supports offline
+  data). Reported: incremental conversions, relative lift,
+  incremental value, incremental cost per action and incremental
+  return on ad spend (user-based); incremental return, conversions,
+  value and cost (geography-based).
+- Reading rule: a vendor lift number measures that vendor's ads on
+  that vendor's users; do not add two vendors' lifts, and do not
+  compare to the model without the interval [judgment].
 
 ## Choosing what to read first
 

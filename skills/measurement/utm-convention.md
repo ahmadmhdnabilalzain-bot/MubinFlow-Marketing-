@@ -1,6 +1,6 @@
 # UTM convention
 
-Verified: 2026-12-06.
+Verified: 2026-12-14 (Meta, TikTok, Klaviyo macros and settings read).
 
 Use when tagging any link, when auditing tracking, or when traffic shows
 as direct, unassigned or split across spellings. The campaign value
@@ -216,10 +216,26 @@ therefore do not appear under Paid Social in the default groups.
   upgraded Smart+ campaigns `__ADID_V2_NAME__` and `__ADID_V2__`.
   An option adds `utm_source` and `utm_medium` automatically; turn it
   on, then check nothing doubles [S16510].
-- **Email and messaging platforms**: many add UTMs automatically;
-  check what yours adds so that nothing is overwritten or doubled
-  [unverified per platform]. Meta and TikTok are read above; read
-  your email tool's own page before relying on it.
+- **Klaviyo**, read 2026-12-14 [S19510]: set under Settings, Other,
+  UTM tracking. `utm_source` and `utm_medium` are required once
+  tracking is on; `utm_campaign`, `utm_id` and `utm_term` are
+  optional, plus up to five fully custom parameters. Since 2 June
+  2025 the default `utm_medium` is "Message type", which gives
+  `email`, `sms`, `whatsapp` or `push` per link; accounts that saved
+  their settings earlier keep the old campaign and flow values, so
+  check yours. "Automatically add UTM parameters" is not
+  retroactive. Links with click tracking off get no UTMs. When a
+  list or segment value is used and a person sits in several
+  selected audiences, only the one chosen first in the campaign
+  wizard is written. "Track links separately in each variation" adds
+  a, b, c letters (email only); to report them in GA4, send the value
+  as an event parameter and register an event-scoped custom
+  dimension first [S19510].
+- **Other email and messaging tools**: many add UTMs automatically;
+  check what yours adds so that nothing is overwritten or doubled.
+  Mailchimp's help pages for this returned "page not found" on
+  2026-12-14, so its settings are [unverified]. Read the tool's own
+  page before relying on it.
 - **Link shorteners and bio tools**: some drop parameters or add their
   own redirect. Click the live link, never trust the builder preview.
 

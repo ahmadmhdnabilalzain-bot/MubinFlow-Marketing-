@@ -1,11 +1,11 @@
 # Traffic estimates from panel tools
 
-Verified: 2026-12-10; vendor method pages tried again 2026-12-14 (see below)
+Verified: 2026-12-14 (Similarweb method page read; Semrush not found)
 
 Read when a strategist or client quotes Similarweb, Semrush or similar
 traffic numbers for a competitor, or asks to forecast from them.
-Similarweb's methodology page returned a bot wall (HTTP 403), so how it
-models data is [unverified]; the method below holds for any
+Similarweb's own methodology page was read on 2026-12-14 (below);
+Semrush's was not found. The method below holds for any
 panel-and-model tool [judgment].
 
 ## What the numbers are
@@ -46,10 +46,22 @@ panel-and-model tool [judgment].
 
 ## Read again on 2026-12-14
 
-The vendor method pages could still not be read: Similarweb's help and
-data pages returned a bot check, and the Semrush data-accuracy address
-returned "page doesn't exist". So the vendor models stay [unverified];
-the calibration method above is the safeguard.
+Similarweb's support page "Data Methodology" was read on 2026-12-14
+through a different fetch route (plain fetch returns a bot check)
+[S19511]. It names four input sources: first-party analytics that
+sites and apps choose to share (direct measurement), anonymous device
+data from the vendor's own consumer products (contributory network),
+partner data from ISPs, measurement companies and demand-side
+platforms, and public data the vendor indexes, plus census data. The
+inputs are cleaned, blended and run through machine-learning models
+that are cross-validated against the direct data [S19511]. The page
+gives no error margin and no panel size. Two consequences: a figure is
+a model output and not a count, and sites that share their own
+analytics are the best-fitted ones, so a small UAE site with no shared
+data is the weakest case [judgment from the page]. Semrush's
+data-accuracy address redirected to an unrelated help page, so
+Semrush's model stays [unverified]; the calibration method above is
+the safeguard for both.
 
 One public check exists that does not depend on a vendor: the Chrome
 UX Report includes a page or origin only if it is "sufficiently
