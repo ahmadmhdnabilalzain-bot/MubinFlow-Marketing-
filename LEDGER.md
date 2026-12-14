@@ -4998,3 +4998,17 @@ The owner's words are in
   developer app under the owner's login, and stores its token only
   through the secure credential form. Nothing is posted and no
   account setting outside the set-up is changed.
+
+### 4ib. The website is the web-developer agent's test (owner, 14 Dec)
+
+- **Owner**: the lead does not design the website. The agency's own
+  web-developer agent designs it, run through this session rather
+  than the product's API, so the owner can see how it analyses and
+  decides. The lead passes only the product's requirements.
+- **Owner**: the website is a separate project, not built on top of
+  the marketing app.
+- **Decided**: the site lives in its own folder (`site/`) with its
+  own build, outside the npm workspaces, so it can move to its own
+  repository or hosting later. The agent records its intake,
+  research, two or three routes and its choice before any code.
+  Nothing goes live without the owner's yes.
