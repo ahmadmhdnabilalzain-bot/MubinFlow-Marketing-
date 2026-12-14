@@ -956,3 +956,12 @@ figures stay from S17 and S18.
   streaming distribution, media rights excluding film, TV, radio and studio
   games on every plan but the last, "Enterprise Music"; model resale
   prohibited on self-serve plans
+## S12805
+- title: Sound Mix Specifications and Best Practices (branded content)
+- publisher: Netflix Studio Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/360001794307
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: near-field mix -27 LKFS plus or minus 2 LU dialogue-gated, true
+  peak -2 dB, ITU-R BS.1770-1, 48 kHz 24-bit LPCM; rendered in a browser

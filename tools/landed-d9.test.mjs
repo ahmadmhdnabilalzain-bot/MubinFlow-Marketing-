@@ -20,7 +20,7 @@ test('d9 music terms: only the last plan allows broadcast', () => {
 
 test('d9 sources block S12800 to S12804 is present', () => {
   const s = sd('sources.md');
-  for (let n = 12800; n <= 12804; n++) {
+  for (let n = 12800; n <= 12805; n++) {
     assert.ok(s.includes(`## S${n}\n`), `S${n}`);
   }
 });
