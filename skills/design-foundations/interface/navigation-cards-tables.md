@@ -6,7 +6,9 @@ data tables.
 Map: navigation from "Navigation"; cards from "Cards"; lists from
 "Lists"; tables from "Tables".
 
-Verified: 2026-12-14
+Verified: 2026-12-14. Read today: Miller's Law (7 plus or minus 2 as working
+memory, not a design target) [S48], Jakob's Law [S47]; MDN hover media feature
+[S77] and scroll-padding [S81]; WCAG non-text contrast [S8].
 
 ## Navigation
 

@@ -7,7 +7,9 @@ measure-leading-tracking.md) and [hierarchy](hierarchy-and-numerals.md).
 Map: the pack scale from "The scale"; ratios from "Ratios"; fluid sizes
 from "Fluid"; floors from "Floors"; faults from "Traps".
 
-Verified: 2026-12-14
+Verified: 2026-12-14. Read today from the system pages: Tailwind font-size
+(text-xs 12 px to text-9xl 128 px, text-3xl 30, text-4xl 36) [S63],
+Carbon type tokens [S56], Utopia's 1.2 at 320 px and 1.333 at 1500 px [S50].
 
 ## The scale
 
@@ -15,8 +17,9 @@ One list of sizes for every pack and agent, in CSS px at 100% zoom:
 
 12, 14, 16, 18, 20, 24, 30, 36, 48, 60, 72. [judgment]
 
-It sits between two published scales: Carbon's 12, 14, 16, 18, 20, 24,
-28 [S56] and Tailwind's 12, 14, 16, 18, 20, 24, 30, 36, 48, 60, 72 [S63].
+It sits between two published scales: Carbon's, which runs 12, 14,
+16, 18, 20, 24, 28, 32, 36, 42, 48 and on to 92 [S56], and Tailwind's
+12, 14, 16, 18, 20, 24, 30, 36, 48, 60, 72 [S63].
 Name the steps, never the pixels, in code: `--step--1` 14, `--step-0` 16
 or 18, `--step-1` 20, `--step-2` 24, `--step-3` 36, `--step-4` 48,
 `--step-5` 60 to 72. The checker in `scripts/check-scale.mjs` flags a

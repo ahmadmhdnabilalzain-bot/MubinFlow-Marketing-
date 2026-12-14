@@ -91,6 +91,8 @@ animation-range:entry 0% entry 80%}
 - Reduced motion: Keep it; it is a position cue, not decoration. [S903][S904]
 - Phone cost: scroll() timeline on scaleX; no scroll listener. [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: scroll() and view() timelines are Baseline 2026 (Chrome 115,
+  Firefox 159, Safari 26) [S17806][S17807]; guard with @supports.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 
@@ -157,6 +159,8 @@ document.querySelectorAll('.s').forEach(n=>io.observe(n));
 - Reduced motion: Full-bright text from the start. [S903][S904]
 - Phone cost: Colour paint per word; keep it under 40 words. [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: scroll() and view() timelines are Baseline 2026 (Chrome 115,
+  Firefox 159, Safari 26) [S17806][S17807]; guard with @supports.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 
@@ -189,6 +193,8 @@ background-position:0}}
 - Reduced motion: No parallax: layers sit at rest. [S903][S904]
 - Phone cost: Compositor timeline; cap at 3 layers. [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: scroll() and view() timelines are Baseline 2026 (Chrome 115,
+  Firefox 159, Safari 26) [S17806][S17807]; guard with @supports.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 
@@ -222,6 +228,8 @@ animation-range:0 400px}
 - Reduced motion: Panels stack vertically. [S903][S904]
 - Phone cost: On a phone use native swipe with scroll-snap. [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: scroll() and view() timelines are Baseline 2026 (Chrome 115,
+  Firefox 159, Safari 26) [S17806][S17807]; guard with @supports.
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 
@@ -257,6 +265,8 @@ display:block;padding:40px}}
 - Phone cost: Load 40 to 60 WebP frames, 960 px wide, about 12 KB each.
   [judgment]
 - RTL: Vertical motion is neutral; horizontal tracks reverse in RTL.
+- Support: scroll listener and canvas, widely available [S17814]; no
+  timeline needed, and scroll() cannot draw a canvas (vendor-reads.md).
 - Checked: Chromium, 2026-12-13: console clean, 60 fps (worst frame 16.8 ms),
   mid-state read, reduced state still, RTL overflow 0 px.
 
