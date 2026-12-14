@@ -4574,3 +4574,124 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: marked Baseline 2026, newly available, working across the latest
   devices and browsers since October 2026; may fail on older ones
+## S11200
+- title: Web Audio API best practices
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: create or resume the context from inside a user gesture; suspended
+  state outside one; buffer against media element loading; howler.js and
+  tone.js named
+## S11201
+- title: Autoplay guide for media and Web Audio APIs
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Autoplay
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: autoplay blocking applies to media with an active audio track;
+  video without audio or muted is not blocked
+## S11202
+- title: AudioContext
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/AudioContext
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one AudioContext recommended and reused for several sources;
+  Baseline widely available
+## S11203
+- title: AR Quick Look gallery
+- publisher: Apple Developer
+- url: https://developer.apple.com/augmented-reality/quick-look/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Quick Look shows USDZ in Safari and built-in apps; Apple Pay,
+  custom banner and audio in Quick Look; HTML model element in Safari on
+  visionOS 26
+## S11204
+- title: Using Scene Viewer to display interactive 3D models in AR
+- publisher: Google for Developers (ARCore)
+- url: https://developers.google.com/ar/develop/scene-viewer
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ARCore device, Android 7.0 or later, Play Services for AR; modes
+  ar_preferred, 3d_preferred, 3d_only, ar_only; fallback to 3D; model-viewer
+  enables it
+## S11205
+- title: model-viewer augmented reality examples; package 4.4.0
+- publisher: Google (modelviewer.dev; npm @google/model-viewer)
+- url: https://modelviewer.dev/examples/augmentedreality/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ar-modes webxr scene-viewer quick-look; ios-src usdz or reality,
+  auto-generated USDZ without animation; ar-scale fixed; ar-placement wall;
+  xr-environment; HTTPS and xr-spatial-tracking in iframes; npm licence
+  Apache-2.0 version 4.4.0
+## S11206
+- title: WebXR Device API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/WebXR_Device_API
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: limited availability, not Baseline; secure context; VR and AR
+## S11207
+- title: font-display
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: values auto, block, swap, fallback, optional and their periods;
+  Baseline since January 2020
+## S11208
+- title: clamp()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/clamp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: clamp(min, preferred, max) returns the preferred value limited to
+  the range
+## S11209
+- title: Important Defaults, TanStack Query v5
+- publisher: TanStack
+- url: https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: stale by default; refetch on mount, focus, reconnect; gcTime 5
+  minutes; 3 retries; staleTime Infinity against 'static'
+## S11210
+- title: JavaScript modules
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: type=module scripts; dynamic import() returns a promise of the
+  module namespace and works from classic scripts
+## S11211
+- title: Understanding SC 1.4.4 Resize Text (AA)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: text can be resized up to 200 percent without assistive technology
+  without loss of content or function
+## S11212
+- title: Rapier JavaScript getting started; package 0.21.0
+- publisher: Dimforge (rapier.rs; npm @dimforge/rapier3d-compat)
+- url: https://rapier.rs/docs/user_guides/javascript/getting_started_js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: compat packages embed the WASM as base64 and need an async
+  init; npm licence Apache-2.0 version 0.21.0
