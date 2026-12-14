@@ -1,6 +1,6 @@
 # KPIs: cost, revenue and retention
 
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 Use to compute cost metrics, revenue metrics and retention metrics, and
 to say what each hides. Break-even and customer-value arithmetic is in
@@ -141,7 +141,12 @@ differ by 5 percent.
 - **Unsubscribe rate** = unsubscribes / delivered. **Complaint
   (spam) rate** = complaints / delivered; Gmail asks bulk senders to
   aim for a spam rate under 0.10 percent in Postmaster Tools and never
-  reach 0.30 percent, which is the ceiling [S36].
+  reach 0.30 percent, which is the ceiling [S36][S19503]. Yahoo's own
+  page, read 2026-12-14, asks all senders to keep the spam rate below
+  0.3 percent, measured on mail delivered to the inbox, and bulk
+  senders to honour unsubscribes within 2 days [S19507]. Microsoft's
+  Outlook requirement page could not be read on 2026-12-14, so no
+  Outlook figure is claimed [unverified].
 - **WhatsApp**: delivered and read are webhook statuses per message
   (status names, per message; the pricing page read on 2026-12-14
   states that businesses are charged only for delivered messages and

@@ -1,6 +1,6 @@
 # Example: tracking build, B2B accounting firm, DIFC, 12 staff
 
-Verified: 2026-12-13. An invented business; figures are examples.
+Verified: 2026-12-14. An invented business; figures are examples.
 
 ## The business
 
@@ -29,6 +29,26 @@ phone.
 - Measurement Protocol for `qualified_lead` with the stored `client_id` and
   `session_id` from the form.
 - Attribution reported two ways: GA4 data-driven and CRM first source.
+
+## Settings read 2026-12-14
+
+- Lookback: Google's attribution page gives 90 days as the default for
+  key events other than first visit or first open, with 30 and 60
+  days as the other choices; the choice also applies to session
+  attribution [S19518]. This build uses 90 days.
+- `waitForUpdate` 500: Google's consent guide shows 500 milliseconds
+  as the wait that lets a slow banner call update before tags fire
+  [S19520]. `updateOnReturn` is our own test, not a vendor setting
+  [judgment]. Consent mode modes: [consent mode](../../gtm-consent-mode.md).
+
+## Choosing
+
+- Long sale cycle: 90 days, and the CRM source beside GA4, since
+  neither sees a 3 to 8 week cycle alone.
+- Qualified lead from the CRM: Measurement Protocol with the stored
+  client_id and session_id ([offline events](../../offline-events-to-ga4.md)).
+- Booking tool on another domain: cross-domain set before launch; if
+  it refuses the tag, measure to the click.
 
 ## Plan and checker
 

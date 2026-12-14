@@ -1,6 +1,6 @@
 # KPIs: reach, attention and engagement
 
-Verified: 2026-12-06. Platform definitions move; re-check the cited page
+Verified: 2026-12-14. Platform definitions move; re-check the cited page
 before quoting a figure to a client.
 
 Use to define, compute and compare reach, impressions, views and every
@@ -60,7 +60,8 @@ unless the definitions in this file match.
   replays excluded; 2-second views and 6-second views are separate
   counts [S14]. Do not carry ad definitions to organic analytics: the
   organic definitions were not confirmable; TikTok's video-insights
-  help page returned no content on 2026-12-14 [unverified].
+  help pages returned only the help-centre shell on two reads on
+  2026-12-14 [unverified].
 - YouTube: a view is counted when a video starts to play; low-quality
   plays are discarded and counts can be adjusted later [S26].
   Impressions click-through rate counts only views that followed a shown

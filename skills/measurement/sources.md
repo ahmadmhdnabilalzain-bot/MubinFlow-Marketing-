@@ -2796,3 +2796,215 @@
 - tier: P
 - supports: standard intraday 2 to 6 hours, daily 12 hours, processing
   can take 24 to 48 hours and reports may change
+
+## S19500
+- title: Tracking Prevention in WebKit
+- publisher: WebKit
+- url: https://webkit.org/tracking-prevention/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ITP caps: 24 hours for script cookies after link decoration, 7
+  days for script-writable storage, 7 days for cloaked response
+  cookies
+
+## S19501
+- title: Update on Plans for Privacy Sandbox Technologies, 17 Oct 2025
+- publisher: Google Privacy Sandbox
+- url: https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Chrome keeps third-party cookie choice; some Privacy Sandbox
+  APIs phased out; CHIPS and FedCM kept
+
+## S19502
+- title: User privacy and data use
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/user-privacy-and-data-use/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: definition of tracking under App Tracking Transparency and what
+  is not tracking
+
+## S19503
+- title: Email sender guidelines (re-read)
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: keep spam rate below 0.10 percent, never reach 0.30 percent or
+  higher
+
+## S19504
+- title: Pricing on the WhatsApp Business Platform (re-read)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free entry point window up to 7 days from a click-to-WhatsApp
+  ad, 1,000 free service messages a month
+
+## S19505
+- title: Analytics dimensions and metrics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11109416
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Average engagement time per active user is defined as foreground
+  or focus time
+
+## S19506
+- title: Web Vitals
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Core Web Vitals targets: LCP 2.5 seconds, INP 200 milliseconds,
+  CLS 0.1
+
+## S19507
+- title: Sender Requirements and Recommendations
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Yahoo: spam rate below 0.3 percent for all senders; bulk senders
+  need SPF, DKIM, DMARC, one-click unsubscribe, unsubscribes
+  honoured within 2 days
+
+## S19508
+- title: Campaign (Google Ads API reference)
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/reference/rpc/latest/Campaign
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign name required, no null, line feed or carriage return;
+  no length stated
+
+## S19509
+- title: Ad Campaign Group (Marketing API reference)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/reference/ad-campaign-group/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: name field is a string with no length limit stated
+
+## S19510
+- title: Understanding UTM tracking in Klaviyo
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/115005247808
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Klaviyo UTM settings: source and medium required, five custom
+  parameters, Message type default medium since 2 June 2025, one
+  list value per recipient
+
+## S19511
+- title: Similarweb Data Methodology
+- publisher: Similarweb Support
+- url: https://support.similarweb.com/hc/en-us/articles/360001631538-Similarweb-Data-Methodology
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four sources: direct measurement, contributory network,
+  partnerships, public data extraction; modelled and cross-
+  validated, not a census
+
+## S19512
+- title: About Conversion Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12003020
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user-based and geography-based Conversion Lift, metrics
+  reported, not available to all accounts
+
+## S19513
+- title: About Conversion Lift
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/221353413010930
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Meta lift eligibility, 5,000 USD and 500 conversions guide,
+  intent-to-treat, Bayesian intervals
+
+## S19514
+- title: Implementing the BG/NBD Model for Customer Base Analysis in Excel (PDF)
+- publisher: Fader, Hardie and Lee, author's note
+- url: https://www.brucehardie.com/notes/004/bgnbd_spreadsheet_note.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: data needed per customer (x, tx, T); conditional expectation
+  equation 3; worked example giving 1.2 purchases
+
+## S19515
+- title: Data retention (Google Analytics)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard property retention choices 2 or 14 months; reset on new
+  activity switch
+
+## S19516
+- title: Configuration limits (re-read)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12229528
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 30 key events, 50 event-scoped custom dimensions, 100 audiences
+  per property; retention up to 14 months
+
+## S19517
+- title: User permissions (re-read)
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6107011
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: container permission levels Read, Edit, Approve, Publish and
+  what each can do
+
+## S19518
+- title: Attribution settings (Google Analytics)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10597962
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key event lookback: 90 days default, 30 or 60 allowed;
+  acquisition events 30 days or 7; applies to session attribution
+
+## S19519
+- title: About enhanced conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9888656
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: enhanced conversions send first-party data hashed with SHA256
+
+## S19520
+- title: Consent mode for websites
+- publisher: Google Tag Platform
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: wait_for_update in milliseconds lets an asynchronous banner
+  update consent before tags fire; 500 in the example
