@@ -1,162 +1,136 @@
-# Art-directed imagery without paid AI
+# Art-directed imagery: generated photographs, graded in the page
 
-Verified: 2026-12-14. Demo: `lab/cap-imagery/` (Vite, sharp). Stills in
-`lab/cap-imagery/shots/`.
+Verified: 2026-12-14. Starter: [cap-imagery-starter.md](cap-imagery-starter.md)
+and [part 2](cap-imagery-starter-shader.md) (a Vite page, as
+code blocks to copy). Stills of the starter with
+test photographs are in `lab/cap-imagery/shots/` (lab is for the
+lead; the agent works from the starter templates and this note).
 
 ## Technique
 
-Three layers, all open tools, all reproducible from a seed:
+Two steps, no offline tooling:
 
-1. **Treat** real material (CC0 photos, real product screens) so it
-   reads as one print run: levels, duotone, halftone, riso grain, soft
-   shadow, device frame. `tools/treat.mjs`.
-2. **Generate** grounds: seeded SVG (contours, flow, guilloche, dot
-   field) and one fragment-shader ground. `tools/grounds.mjs`,
-   `src/shader-ground.js`.
-3. **Compose** section visuals: crops of the real screen, one
-   serif-italic headline, mono bracket labels, one accent colour.
+1. **Make** the photographs with `media_make`, inside the signed
+   generation plan, as editorial photography of real subjects.
+2. **Grade** them in the page at runtime. One shader per image slot
+   applies crop to a focal point, levels, a two-colour ramp, optional
+   halftone, plate ghosting and grain. The page then looks like one
+   print run whatever the raw images looked like.
+
+Layout carries the rest: one dominant image, varied scale, offset
+columns, one accent colour, big serif italic type, mono captions
+with real facts (place, date), never technique labels.
 
 ## Evidence from the references
 
-- Stripe Press: a painting is the ground, colour-shifted and grained,
-  with the object lit on top; labels are mono in square brackets; the
-  title strip is condensed italic serif [S39482][S39161].
-- Teenage Engineering: one matte white material, embossed tiles in a
-  tight grid, numbers in the corner, soft layered shadow [S39482]
-  [S39151]. Lesson: the treatment is the brand, not the subject.
-- On phone both keep the object big and crop the ground [S39482].
+Stripe Press grounds a lit object on a graded painting; labels are
+mono and factual [S39482][S39161]. Teenage Engineering lets one
+material and one lighting set define the brand [S39482][S39151]. Both
+keep the subject large on phone and crop the ground [S39482].
+Lesson: the grade is shared, the subjects differ.
 
-## Treatment pipeline (sharp, raw buffers)
+## Writing the media_make plan
 
-```js
-levels(px, 0.03, 0.97);                 // percentile stretch FIRST
-duotone(px, '#0e1a2b', '#f2ead8', 0.9); // shadow -> light ramp
-halftone(px, w, h, { cell: 9, ink, paper });  // rotated dot grid
-misregister(px, w, h, 3, 1, 0);         // riso plate offset, per channel
-grain(px, 7, 30);                       // seeded noise, 16 photo/30 riso
+The plan states, for every asset: the slot it fills, aspect ratio,
+the prompt, references, seed, number of attempts and cost estimate.
+Plan the page first, then the images:
+
+- One image per beat, never filler. A hero, a full-bleed band, one
+  portrait detail, one square: four to six assets cover a page.
+- Aspect ratios follow the slots: 16:9 hero and band, 4:5 detail, 1:1
+  plate. Ask for the frame the layout crops to, with empty space
+  where headline or quote will sit (lower left, upper third).
+- Seeds are recorded; a redo names the attempt it replaces and why.
+
+### Prompts for photoreal editorial images
+
+Write it like a photo brief, in this order: subject, place, light,
+lens and film, mood, then exclusions.
+
+- Subject and place concrete and local: "reclaimed teak boards
+  stacked against a plastered wall in a Sharjah workshop", not
+  "furniture".
+- Light named: "low side light from a high window, late afternoon,
+  soft shadow", "blue hour, no direct sun", "overcast, flat".
+- Camera named: "35 mm, shallow depth of field, fine film grain,
+  natural colour". Real lens words beat adjectives like stunning.
+- Material detail: grain, dust, wear, oil sheen, weave.
+- Exclusions in the same sentence: no people, no text, no logos, no
+  signage, no hands, no watermark.
+- Use images only as photographs of things, textures and places. Never
+  as people, customers, product proof or interface.
+- Palette-aware: ask for a restrained range (sand, ink navy, one
+  warm accent) so the grade has little to fight.
+
+Keep the same lens, light and film words across every prompt on a
+page so the set reads as one shoot.
+
+## Art direction in the page
+
+Copy the two starter templates into a Vite project. Put the finished files in
+`assets/generated/` and name each in `src/slots.json`:
+
+```json
+"hero": { "file": "hero.jpg", "look": "duotone",
+  "focus": [0.5, 0.6], "alt": "Pale dunes under a heavy sky" }
 ```
 
-Tuned: duotone gamma 0.9; halftone cell 9 px at 1600 wide, angle 0.45
-rad, gamma 1.3 before it; riso ramp `#17205a` to `#f6efe0`, plate shifts
-(+3,+1) red and (-2,+2) blue; grain 16 or 30. Seeds are fixed so
-reruns give identical pixels.
+- `look` picks a row of `src/looks.js`: `duotone` (ink to paper),
+  `accent` (ink to accent), `riso` (two plates, ghosted, more grain),
+  `halftone` (dot screen). Add a look by adding a row; values are
+  shader uniforms (levels lo/hi, gamma, dot cell, grain, plate shift).
+- `focus` is the point of the photo that must survive the crop, 0 to
+  1. Set it per slot; phone crops are tighter than desktop.
+- Use one or two looks per page. A second ground type reads as noise.
+- Missing file: the slot hides itself. Nothing stands in for it.
+- Slots create a GL context only near the viewport and release it
+  after; the page never holds more than a few at once.
+- No WebGL: CSS tones the photo (grey, multiply, lighten) so the
+  page stays one palette.
+- Reduced motion: no reveal or drift; the graded stills remain.
+- Motion is transform and opacity only: staggered reveals, a slow
+  drift (`data-par`), a hover that tilts and lifts, not a fade.
 
-Responsive output (`emit`): widths 480/960/1600, AVIF q52 effort 4 and
-WebP q78, one JPEG fallback at 1600. Real sizes here: duotone photo
-1600 AVIF about 280 KB, halftone WebP 800 KB (halftone compresses
-badly: ship it at 960 or as a CSS-sized tile).
+Tuned values: levels 0.03 to 0.97; duotone gamma 0.95; accent 1.1;
+halftone cell 6 CSS px at 45 degrees, gamma 1.0; riso plate shift
+2.5 px, grain 0.12; other grain 0.05 to 0.07.
 
-### Device frame and shadow
+## Checking the result
 
-`deviceOnGround(null, screen, { sw, radius, bezel, lift })` returns a
-transparent cut-out: bezel rect, rounded mask, layered shadow (wide
-ambient blur 0.9 x lift at 50%, tight contact blur 0.15 x lift at
-55%). Put it on any ground in CSS: the ground can then change per
-theme or be the live shader. Emit with `alpha = true` so the fallback is
-PNG.
+Run `site_check` at eight widths and read every frame: 320, 375,
+430, 768, 1024, 1280, 1440, 1920. Look for: focal point cut by the
+crop, headline on a busy area (add the gradient), a slot hidden
+because its file is missing, images soft at the widest width (ask
+for the 1536 px size or larger for full-bleed slots), halftone moire
+at odd widths (cell must be a whole CSS pixel count).
+Then compare the hero against the closest atlas page: would it sit
+there? If the photograph looks generic, redo the prompt, not the
+grade.
 
-### Crops of real screens
+## Phone and low tier
 
-`tools/crops.mjs` extracts a KPI card, the chart and a phone strip at
-2x. Crop to ONE claim (a figure, a curve), never a whole page. Layer
-CSS shadows: `0 1px 2px #0003, 0 12px 24px -6px #0003,
-0 50px 90px -20px #0006`.
-
-## Generative grounds
-
-- `contours`: 46 noise-bent rings, 1.1 px stroke, 70 KB. Calmest.
-- `flow`: 1100 noise-angle strokes, 18 steps of 7 px, every 29th
-  stroke in the accent. 300 KB: rasterise to AVIF for production.
-- `guilloche` (generator kept, dropped from the demo): reads as a star
-  pattern, which the no-placeholder rule forbids as subject matter.
-- `dotfield`: radius follows fbm; top band in accent. Reads halftone.
-- Shader ground: warped fbm, one accent contour band, 6% grain; one
-  full-screen triangle, DPR capped at 1.5, 250 B of uniforms.
-
-All take `seed`; same seed same bytes. Keep one ground per page and
-one accent; a second ground reads as noise.
-
-## Page code pattern
-
-```html
-<canvas class="ground"></canvas>
-<picture class="cover-img fallback"> ...treated AVIF, jpg... </picture>
-```
-
-```js
-const g = mountGround(canvas, { seed: 3, maxDpr: low ? 1 : 1.5 });
-if (g) cover.classList.add('gl');      // hides the fallback picture
-if (reduce || low || still) return;    // draws once, no loop
-// else rAF loop, paused by IntersectionObserver
-```
-
-## Choreography (never-list)
-
-Sections reveal with opacity, blur and translate (no layout props),
-staggered 90 ms by `--i`; crops drift on scroll with `translate`
-(`data-par` -0.03 to 0.04 of distance from centre). Hovers scale and
-rotate the image, not just fade. Reduced motion skips all of it.
-Pitfalls: IntersectionObserver ignores clip-path, so a clipped-to-zero
-element never fires; the revealed class needs equal specificity.
-Never-list check of the demo: no icon grids, no centred hero, no
-alternating rows, custom layered shadows, one accent on ink and paper,
-grain on every ground, scroll choreographed. Sections 02 and 03 are
-mosaics: one dominant image, varied spans, offset rhythm; on phone
-varied ratios and insets.
-Section 03 shows seeded grounds only behind real screen crops, never
-as label-only tiles.
-
-## Generated imagery: jobs the agent runs itself
-
-No render came back in the lab, so the demo holds no generated asset
-and no stand-in. Build reads `lab/cap-imagery/gpu-jobs/grounds/jobs.json`
-(12 items: dunes at blue hour, dune ripples, coral stone wall and arch,
-palm light and shadow, sea glass, sea surface, salt-flat cracks, lantern
-glow, woven palm, mountain haze; no people, text or logos; model
-Tongyi-MAI/Z-Image-Turbo, Apache-2.0, about 8 steps, guidance 0). Run
-them with `tools/gpu.mjs` (branch `claude/agent-toolbox`), save PNGs to
-`assets/generated/` (git-ignored), then `node tools/gpu-treat.mjs`:
-levels, duotone, accent duotone or halftone, grain, AVIF/WebP. The page
-shows section 04 only when `public/out/gpu-manifest.json` lists images.
-Record model and seed per asset in `sources.md`. Use as texture, ground
-or still life only; never as people, customers or UI.
-
-## Phone version (375)
-
-Own device cut-out (`device-phone`, 390/780 w), shown at 118vw and
-pushed down so only the top half shows; headline stays above. Compose
-section drops to one column: chart at 92%, KPI card 56%, phone strip
-42%. Tags that overlap are hidden. DPR capped at 1.5, shader at 1 on
-low tier.
-
-## Reduced motion and low tier
-
-`prefers-reduced-motion`, `?tier=low` or no WebGL: shader draws one
-frame at t=0 or the baked duotone photo is the ground (`?poster`).
-Both still show headline, device and labels, so the section stays
-designed. Shots: `page-poster-1440-*`, `page-poster-375-*`.
+Phone keeps the full-bleed hero and band, stacks the pair, and shows
+the square plate offset to the right at 72% width. Low tier or
+no WebGL gets the CSS look. Reduced motion gets stills.
 
 ## Pitfalls hit
 
-- Blur on a buffer the size of the shape clips the shadow into a hard
-  rectangle. Extend (pad) first, then blur.
-- Lossy AVIF/WebP bleed the colour of clear pixels into soft alpha
-  edges: zero RGB where alpha is 0 before encoding.
-- Percentile levels before duotone, or photos come out flat grey.
-- `composite([])` replaces the earlier composite: one call per layer.
-- Equirect previews warp near edges: crop the centre band only.
-- `mix-blend-mode: difference` on a headline over a busy ground gives
-  rainbow type; use solid ink.
-- Halftone and flow SVG are heavy; rasterise before shipping.
+- IntersectionObserver ignores clip-path: an element clipped to zero
+  never reveals. Reveal with opacity and transform.
+- The revealed class needs the same specificity as the hidden rule.
+- A grid child stretches full width unless `justify-self: start`.
+- Halftone on a dark photo goes solid: gamma 1.0 and levels first.
+- Equirect previews warp near edges; real photographs do not.
 
 ## Honest limits
 
-The sources are 1600 px previews, so full-bleed photos are soft at
-1440. For production use a 4k CC0 download. The look matches Stripe
-Press in colour logic and label system but has no lit 3D object (see
-`3d-product-screens.md`) and no painted texture.
+The stills use CC0 test photographs (Poly Haven, [S39480]), which
+are 1600 px previews, so full-bleed areas are soft. No generated
+image was available in the lab, so the real result depends on the
+prompts above. No lit 3D object here; see `3d-product-screens.md`.
 
 ## Sources
 
-[S39480] Poly Haven CC0. [S39481] sharp. [S39482] Stripe Press and
-Teenage Engineering captures. [S39161] [S39151] page studies.
+[S39480] Poly Haven CC0, test photographs only. [S39481] sharp,
+used in earlier lab work. [S39482] Stripe Press and Teenage
+Engineering captures. [S39161] [S39151] page studies.
