@@ -1646,3 +1646,15 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: Decree-Law 33 of 2021: fixed-term contracts, probation up to six
   months, 14 days notice, non-compete up to two years, work models
+
+## S14204
+- title: MoF announces updated eInvoicing administrative penalties
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/mof-announces-updated-administrative-penalties-related-to-the-uae-einvoicing-system-to-enhance-clarity-and-support-business-compliance/
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: new Cabinet Decision replacing Decision 106 of 2025: AED 5,000
+  initial then AED 5,000 a month, cap AED 50,000 in 12 months;
+  system-failure notification penalty removed; one penalty where
+  issuer and recipient are the same person
