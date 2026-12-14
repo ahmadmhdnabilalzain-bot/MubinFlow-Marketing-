@@ -31,8 +31,8 @@ Totals: 1 at 0, 33 at 1, 50 at 2, 2 at 3.
   Choosing and traps added
 - 2>2 frameworks/flow-timing.md - Braze and Klaviyo timing read; others neutral
   read
-- 2>3 frameworks/frequency-sunset.md - Klaviyo and Braze read; HubSpot cap not
-  read
+- frameworks/frequency-sunset.md
+  2>3 - Klaviyo and Braze read 2026-12-14; HubSpot cap not read
 - frameworks/health-reminders-recycled-numbers.md
   score 2: no Choosing section, no traps or failure modes
 - 1>2 frameworks/lead-source-taxonomy.md - no fresh vendor read; Choosing and
