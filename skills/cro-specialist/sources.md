@@ -2396,3 +2396,12 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: behaviour needs motivation, ability and a prompt together
+
+## S15727
+- title: Question pages
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/patterns/question-pages/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: start by asking one question per page

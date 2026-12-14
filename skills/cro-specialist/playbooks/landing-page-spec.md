@@ -70,6 +70,23 @@ from the ppc-specialist, brand rules, proof assets, legal limits.
   and cold traffic; short suits warm traffic and low price
   [judgment].
 
+## Choosing
+
+- Paid traffic from one intent: one page, one offer, one action.
+- Mixed traffic: a general page with clear routes by audience.
+- Regulated claims: the signer named before copy; claims on a checked list.
+- Bilingual: one template, two languages with equal content and a switch
+  on every page; Arabic written by the copywriter, checked by the
+  arabic-editor.
+- No developer yet: spec the page in blocks a builder can place, with
+  limits for each text slot.
+
+## More traps
+
+- A spec with no measurable goal or tracking list.
+- Copy and layout specified separately.
+- Leaving mobile and Arabic behaviour to the build.
+
 ## Failure modes
 
 - A spec that is a design brief in disguise; keep to requirements.

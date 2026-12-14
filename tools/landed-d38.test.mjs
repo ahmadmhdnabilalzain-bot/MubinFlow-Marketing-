@@ -17,6 +17,11 @@ const FILES = {
     'frameworks/survey-design', 'frameworks/message-match-and-first-screen',
     'frameworks/offers-and-dark-patterns',
     'frameworks/behaviour-models-and-evidence',
+    'playbooks/cro-audit', 'playbooks/experiment-plan',
+    'playbooks/hypotheses-and-backlog', 'playbooks/low-traffic-pages',
+    'playbooks/user-research', 'playbooks/usability-tests-and-interviews',
+    'playbooks/forms-and-lead-flows', 'playbooks/store-conversion',
+    'playbooks/landing-page-spec',
   ],
   'performance-lead': [
     'frameworks/incrementality-and-holdouts', 'frameworks/unit-economics',
@@ -31,7 +36,7 @@ const FILES = {
   ],
 };
 const IDS = {
-  'cro-specialist': [15700, 15726],
+  'cro-specialist': [15700, 15727],
   'performance-lead': [15708, 15716],
   'marketing-strategist': [15700, 15703],
 };

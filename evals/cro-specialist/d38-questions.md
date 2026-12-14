@@ -337,3 +337,55 @@ How do you read open survey answers rigorously?
 Expected answer: Code to fixed themes with a second coder on a tenth; report
 counts and a quote per theme.
 File: `frameworks/survey-design.md`
+
+### D38-Q48 (selection)
+Conversion fell on a known date: first check?
+
+Expected answer: Tracking and releases for that date before any lens.
+File: `playbooks/cro-audit.md`
+
+### D38-Q49 (selection)
+Under 100 conversions a month on a page: test or not?
+
+Expected answer: Decline a test; before and after on a bold change or five-user
+research.
+File: `playbooks/low-traffic-pages.md`
+
+### D38-Q50 (selection)
+Two ideas on one page: how run?
+
+Expected answer: In sequence; never overlapping tests on the same visitors.
+File: `playbooks/experiment-plan.md`
+
+### D38-Q51 (core)
+How many questions per page does the GOV.UK pattern start with?
+
+Expected answer: One question per page.
+File: `playbooks/forms-and-lead-flows.md`
+
+### D38-Q52 (selection)
+Service enquiry on mobile: which form shape?
+
+Expected answer: Name and phone plus one qualifying field with WhatsApp as
+alternative.
+File: `playbooks/forms-and-lead-flows.md`
+
+### D38-Q53 (expert)
+Why is a bundled change a weak test?
+
+Expected answer: It shows the bundle worked, not which part; reserve for defects
+and no-traffic pages.
+File: `playbooks/hypotheses-and-backlog.md`
+
+### D38-Q54 (selection)
+Need for a number about a segment: interviews or survey?
+
+Expected answer: A random-sample survey or a test; never five interviews.
+File: `playbooks/user-research.md`
+
+### D38-Q55 (selection)
+Arabic flow usability test: how moderated?
+
+Expected answer: In Arabic by a native moderator, not a translated English
+script.
+File: `playbooks/usability-tests-and-interviews.md`

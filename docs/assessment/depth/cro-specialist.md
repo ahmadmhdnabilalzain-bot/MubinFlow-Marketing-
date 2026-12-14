@@ -41,20 +41,17 @@ Format: path, score, what is missing.
 - playbooks/arabic-reader-review.md:
   0: no Choosing, few sources, undated, traps or rules t
 - playbooks/assess-from-outside.md: 0: no Choosing, few sources, undated
-- playbooks/cro-audit.md: 0: no Choosing, few sources, undated
+- 0>1 playbooks/cro-audit.md - method only
 - playbooks/cro-tool-build.md: 0: no Choosing, few sources, thin traps
-- playbooks/forms-and-lead-flows.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- playbooks/hypotheses-and-backlog.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- playbooks/landing-page-spec.md: 0: no Choosing, undated, thin traps
+- 0>2 playbooks/forms-and-lead-flows.md - form validators unread
+- 0>1 playbooks/hypotheses-and-backlog.md - method only
+- 0>1 playbooks/landing-page-spec.md - method only
 - playbooks/rollout-and-learning.md:
   0: no Choosing, few sources, undated, traps or rules t
 - playbooks/site-audit-fix-list.md:
   0: no Choosing, few sources, undated, traps or rules t
-- playbooks/usability-tests-and-interviews.md:
-  0: no Choosing, undated, thin traps
-- playbooks/user-research.md: 0: no Choosing, undated
+- 0>1 playbooks/usability-tests-and-interviews.md - method only
+- 0>1 playbooks/user-research.md - method only
 - playbooks/wireframe-and-component-rules.md:
   0: no Choosing, few sources, undated, traps or rules t
 - 1>2 frameworks/accessibility-for-conversion.md - no UAE legal read
@@ -95,10 +92,10 @@ Format: path, score, what is missing.
 - library/m14/playbook-prototype-round.md: 1: few sources, thin traps
 - library/m14/uae-benchmarks-refresh.md: 1: few sources
 - 1>2 playbooks/clarity-settings.md - retention limits unverified
-- playbooks/experiment-plan.md: 1: no Choosing, few sources, undated
-- playbooks/low-traffic-pages.md: 1: no Choosing, undated
+- 1>2 playbooks/experiment-plan.md - platform settings by tool unread
+- 1>2 playbooks/low-traffic-pages.md - none read today
 - playbooks/small-scale-personalisation.md: 1: no Choosing, thin traps
-- playbooks/store-conversion.md: 1: no Choosing, undated
+- 1>1 playbooks/store-conversion.md - Choosing added; no source read
 - 1>2 playbooks/test-platform-statistics.md - other platforms unread
 - tools.md: 1: no Choosing, thin traps
 - uae.md: 1: no Choosing, thin traps

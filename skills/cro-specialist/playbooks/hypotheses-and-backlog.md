@@ -132,6 +132,32 @@ Value of a booking: 80% attend x AED 140 contribution = AED 112
   removes the fear of a wrong slot. Cause: Not known: check the exit
   survey answers on that step, by next Wednesday.
 
+## Advanced use [judgment]
+
+- **Rescore monthly.** Evidence grades move as tests finish; a backlog
+  that never changes order is not being read.
+- **Bundle with care.** A bundled change tells you the bundle worked, not
+  which part; use bundles for defects and for pages with no traffic to
+  split.
+- **Keep a graveyard.** Log each result, the size and the interval, so
+  the same idea is not retried; link it to the finding.
+- **Cost includes review.** Count legal, claims and Arabic review days in
+  cost; they often exceed build time.
+
+## Choosing
+
+- Ten or more findings: score and rank; ship the top fixes now.
+- Few findings, much traffic: test the top two in sequence.
+- Cause unknown for the biggest drop: research first, not a guess test.
+- Client's own idea: write it as a hypothesis with the evidence they have;
+  if none, route to research.
+
+## More traps
+
+- Scoring confidence from the strength of the opinion.
+- A backlog sorted by cost alone.
+- Hypotheses that name no metric or segment.
+
 ## Decision points
 
 - Expected effect: take it from the client's data on similar changes,

@@ -71,6 +71,22 @@ reviews, discount history.
   many sites [S7]; samples from outside the UAE; check against UAE
   behaviour with the store's own recordings.
 
+## Choosing
+
+- Product page weak, traffic good: price clarity, delivery and returns
+  near the buy button, images and reviews.
+- Basket abandonment high: total cost up front, guest checkout, payment
+  options (see friction and wallets).
+- Mobile far below desktop: speed and tap targets before copy.
+- Low traffic store: fix defects, no tests; read before and after.
+- Cash-on-delivery heavy: refusal handling and confirmation by WhatsApp
+  before dispatch.
+
+## More traps
+
+- Optimising add-to-basket while checkout loses the sale.
+- Counting placed orders instead of delivered.
+
 ## Failure modes
 
 - Cutting checkout fields that the courier needs, causing failed
