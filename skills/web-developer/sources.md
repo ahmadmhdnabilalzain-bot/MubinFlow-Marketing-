@@ -7036,6 +7036,43 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39440
+- title: ktx2-encoder 0.6.0 README and glTF Transform plugin
+- publisher: ktx2-encoder authors (npm)
+- url: https://www.npmjs.com/package/ktx2-encoder
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: encodeToKTX2 options (isUASTC, isNormalMap, isPerceptual,
+  isSetKTX2SRGBTransferFunc, needSupercompression, enableRDO), the
+  gltf-transform ktx2() transform and its Node imageDecoder
+## S39441
+- title: glTF Transform 4.5 functions: meshopt, quantize, textureCompress
+- publisher: Don McCurdy and contributors
+- url: https://gltf-transform.dev/
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: meshopt compression, quantize, dedup, prune, weld, resample
+  and sharp-based texture resize as build-time transforms
+## S39442
+- title: three.js r187 KTX2Loader, GLTFLoader and meshopt decoder
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: setTranscoderPath, detectSupport, setMeshoptDecoder; KTX2
+  colour space read from the file's transfer function
+## S39443
+- title: Lighthouse 13.8 mobile preset
+- publisher: Google Chrome team
+- url: https://github.com/GoogleChrome/lighthouse
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: Mobile emulation, simulated slow 4G and 4x CPU slowdown;
+  LCP, CLS and TBT audits as used in the cap-perf table
 ## S39460
 - title: Observed live: lusion.co hero, scroll and ground colour
 - publisher: Lusion (observed, not copied)
