@@ -1460,3 +1460,34 @@
 - supports: video 6 to 45 s, resolutions, 500 MB, bitrate; audio 10 to 60
   s with loudness targets; eCommerce creative up to 20 ASINs, video US
   only as of June 2026
+
+## S14478
+- title: About ads in AI-powered experiences in Google Search
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/18826097
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads in AI Overviews and AI Mode in English in the United States
+  and select English-speaking markets; eligible campaign types; matching;
+  AI explainers; OpenAI help pages returned no text the same day
+
+## S14479
+- title: Spotify audio ad specs and creative guide
+- publisher: Spotify Advertising
+- url: https://ads.spotify.com/en-US/ad-specs/audio-ad-specs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: file, bitrate, loudness -16 LUFS, true peak -2.0 dBTP, script
+  length, advertiser name, long-form ads; Careem Ads page careem.com/ads
+
+## S14480
+- title: noon Brand Ads setup
+- publisher: noon Ads Support
+- url: https://adsupport.noon.com/en/articles/10696604-how-to-create-a-brand-ads-campaign
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: brand name and headline in English and Arabic; fallback to
+  English when there is no Arabic name

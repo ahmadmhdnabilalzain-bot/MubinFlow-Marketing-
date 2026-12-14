@@ -1,11 +1,24 @@
 # AI answer-surface ads: ChatGPT and Google AI Mode
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Formats here change quickly and are in beta or limited markets.
 Re-check before every buy. For visibility in AI answers (organic),
 see [ai-search](../../ai-search/SKILL.md). UAE availability of both
 products was not stated on the pages read [unverified].
+
+## Re-read 2026-12-14 [S14478]
+Google's help page on ads in AI Overviews and AI Mode answers the
+availability gap: ads there are available in English in the United
+States and select English-speaking markets, with expansion to other
+countries and languages over time; the UAE and Arabic are not named, so
+plan on no Arabic delivery until Google says otherwise. Eligible
+campaigns are Search, Shopping and Performance Max; text and Shopping
+ads appear; exact and phrase match serve only on queries with direct
+commercial intent, while AI Max, broad match, Shopping and Performance
+Max can match the AI response contextually. The OpenAI help pages for
+ChatGPT ads returned no text today, so the ChatGPT figures stay as read
+on 2026-12-10 [unverified today].
 
 ## ChatGPT Ads [S113][S114]
 
@@ -61,3 +74,32 @@ products was not stated on the pages read [unverified].
 - Uploading a 4:5 image: use 1:1 or 16:9 [S113].
 - Expecting an AI Mode report line: results come in aggregate with
   Search reporting; no split [S115].
+
+## Advanced methods
+1. **Intent split.** Write one asset set for direct commercial queries
+   (price, model, buy) and another for exploratory ones (how, why,
+   best way); the second set must explain, not shout, because
+   contextual matching sits beside a long answer [judgment].
+2. **Feed completeness.** Fix Merchant Center attributes first;
+   Shopping ads in AI surfaces take price and image from the feed
+   [S115].
+3. **Landing-page match.** For ChatGPT ads the page is part of
+   matching; make the first screen state the offer in the same words
+   as the ad [S113].
+4. **Test envelope.** Spend a capped trial, 5 percent of the search
+   budget, and judge by assisted conversions, since no split report
+   exists for AI Mode [S115][judgment].
+
+## Choosing
+- Client sells in English to expatriates and has strong Search
+  campaigns: let existing campaigns take part and watch Search
+  totals. Not a new campaign; none exists.
+- Arabic-led consumer product: skip AI answer ads for now; Arabic is
+  not named.
+- Consider ChatGPT ads only where the audience uses the product and
+  the account is in a market the page lists; UAE is not confirmed.
+
+## Traps
+- Planning an AI Mode line in the report; there is none.
+- Expecting to opt out of AI explainers; you cannot.
+- Writing keywords for ChatGPT; it matches on context.

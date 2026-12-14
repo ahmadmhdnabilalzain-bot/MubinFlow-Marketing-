@@ -1,10 +1,19 @@
 # noon Ads, talabat and Careem Ads
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 noon publishes a creative-guidelines file for Brand Ads. talabat and
 Careem publish no spec sheet an agency can read without an account.
 Treat their rows as a request list for the sales contact.
+
+## Re-read 2026-12-14 [S14480]
+noon's Brand Ads setup page now asks for the brand name and headline in
+both English and Arabic, with an English entry used for both when there
+is no Arabic name. The creative-guidelines file on Drive (S96) returned
+only its shell, so the logo, banner and video figures stay as read on
+2026-12-10. Careem's ads page lists the splash screen at 100 percent
+share of voice for 3 seconds on app launch and names no pixel or weight
+figure without the form.
 
 ## noon Brand Ads: logo [S96]
 
@@ -78,3 +87,26 @@ Treat their rows as a request list for the sales contact.
 - A discount in the brand name or headline is rejected [S96].
 - Cutting a Careem banner from a talabat file: sizes differ; wait for
   each sheet [judgment].
+
+## Advanced methods
+1. **Request-list discipline.** For talabat and Careem, send a standard
+   list: placements, sizes, weights, lengths, Arabic rules, approval
+   time, reporting fields; log the reply date in this file.
+2. **Creative reuse map.** Build one 1000 x 400 app banner and one 1600
+   x 700 desktop banner for noon; keep both free of the yellow-marked
+   zones.
+3. **Video for sound-off.** Use no audio dependence and no subtitles;
+   noon wants English text and audio.
+
+## Choosing
+- Brand with registered trademark and 3 or more SKUs: noon Brand Ads;
+  for a single SKU use Product Ads.
+- Quick commerce reach: Careem Quik units or talabat listings, only
+  after the specification sheet is in hand.
+- App launch day awareness: Careem splash screen, if the buy is
+  released by the client.
+
+## Traps
+- A discount in the brand name or headline.
+- Reusing an Amazon video.
+- Quoting Careem's audience claims without a dated statement.
