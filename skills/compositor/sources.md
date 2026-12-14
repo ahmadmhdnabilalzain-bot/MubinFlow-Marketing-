@@ -1095,3 +1095,99 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: version 2.5.0, CC BY-SA 4.0, page read: cover only
+
+## S35600
+- title: OpenEXR technical introduction (compression, half type)
+- publisher: OpenEXR (Academy Software Foundation)
+- url: https://openexr.com/en/latest/TechnicalIntroduction.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: every codec, ratios, B44 and half rules; the news page at
+  openexr.com/en/latest/news.html (3.4.0, 3.5.0, 3.5.2, 3.5.5): HTJ2K,
+  ZSTD, LJ2K, zip default 4
+
+## S35601
+- title: OpenEXR standard attributes
+- publisher: OpenEXR (Academy Software Foundation)
+- url: https://openexr.com/en/latest/StandardAttributes.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: compression list, colorInteropID, chromaticities,
+  acesImageContainerFlag, deprecated dwaCompressionLevel
+
+## S35602
+- title: Identifying the Color Space of OpenEXR Files v1.0.0 (2026-07-14)
+- publisher: ASWF Color Interop Forum
+- url: https://github.com/AcademySoftwareFoundation/ColorInterop/blob/main/Recommendations/04_OpenEXRFiles/OpenEXRFiles.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: write and read rules, data, unknown, lin_ap0_scene with ST 2065-4,
+  chromaticities table
+
+## S35603
+- title: Write node reference, Nuke 17.1v3
+- publisher: Foundry
+- url: https://learn.foundry.com/nuke/content/reference_guide/image_nodes/write.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: write ACES compliant EXR: half float, no compression,
+  chromaticities written, single-layer RGB or RGBA
+
+## S35604
+- title: Reference Gamut Compression User Guide
+- publisher: Academy of Motion Picture Arts and Sciences (ACES docs)
+- url: https://docs.acescentral.com/rgc/guides/rgc-user/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VFX pulls without it, apply in the comp, not inverted, LUT non-
+  invertible, order of operations, tracking
+
+## S35605
+- title: Reference Gamut Compression Specification
+- publisher: Academy of Motion Picture Arts and Sciences (ACES docs)
+- url: https://docs.acescentral.com/rgc/specification/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: thresholds, limits, power, transform ID, inverse, LUT shaper
+
+## S35606
+- title: Merge node reference, Nuke 17.1v3
+- publisher: Foundry
+- url: https://learn.foundry.com/nuke/content/reference_guide/merge_nodes/merge.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: operation algorithms, premultiplication, controls
+
+## S35607
+- title: Transform node reference (filter), Nuke
+- publisher: Foundry
+- url: https://learn.foundry.com/nuke/content/reference_guide/transform_nodes/transform.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: filter list and effect, clamp, black outside
+
+## S35608
+- title: Composition basics, After Effects
+- publisher: Adobe
+- url: https://helpx.adobe.com/after-effects/using/composition-basics.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: composition size 30,000 x 30,000 and three-hour limits
+
+## S35609
+- title: Working Limits, Blender 5.3 manual
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/advanced/limits.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: frames per scene, position precision, name lengths
