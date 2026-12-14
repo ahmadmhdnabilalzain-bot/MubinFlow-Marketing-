@@ -7186,3 +7186,26 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: Textureless GLSL simplex noise; MIT licence text read in
   the repository
+## S39540
+- title: Stripe home page: computed hover transitions and nav states
+- publisher: Stripe
+- url: https://stripe.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Of 400 links and buttons probed, 137 animate colour only
+  at 0.3s cubic-bezier(0.25, 1, 0.5, 1); 39 animate background, colour
+  and outline at 0.3s; a few use 0.24s and 0.4s; nav links change
+  slate to ink on hover with no movement; buttons 40px tall, radius
+  4px; no registered properties and no reduced-motion rules in the
+  linked sheets
+## S39541
+- title: Apple home page: computed link transitions
+- publisher: Apple
+- url: https://www.apple.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 227 links animate colour at 0.32s cubic-bezier(0.4, 0, 0.6,
+  1); a width bar uses 0.25s linear; a layout morph uses 1s ease-in-out;
+  hover is colour first, movement rare
