@@ -63,11 +63,14 @@ promising "no AI processing" while the agency's tools process data.
 Answer the security questionnaire from the agency's tool register, not
 from memory, and never answer yes to a control it does not run.
 
-Choosing: **agency paper** fits a client with no paper of its own and a
-simple scope. **Client paper** fits an enterprise or government buyer;
-mark the clauses that conflict with the agency's standing rules and
-redraft them (term, liability, cancellation). Neither fits a client who
-refuses to name any controller: stop and ask who owns the data.
+## Choosing the paper
+
+- **Agency paper**: fits a client with no paper of its own and a simple
+  scope. Misfit: a buyer whose procurement team requires its own terms.
+- **Client paper**: fits an enterprise or government buyer; mark the
+  clauses that conflict with the agency's standing rules and redraft
+  them (term, liability, cancellation). Misfit: a client that refuses
+  to name any controller; stop and ask who owns the data.
 
 ## Confidentiality
 

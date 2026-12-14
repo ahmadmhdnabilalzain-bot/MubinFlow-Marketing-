@@ -60,6 +60,11 @@ watch ([rate card](rate-card.md)).
 4. Never mix the rise with a scope increase in one number; show them
    apart.
 
+Trap: quoting the vendor's percentage as the price rise. A 12% move on a
+line that is a tenth of the sheet is a 1.2% rise; state the sheet's own
+percentage. A second trap: a rise sent without the smaller package beside
+it, which reads as a threat and invites a rival's quote.
+
 ## Reading inflation
 
 A client may ask whether the rise is just inflation. The central bank's
@@ -77,8 +82,8 @@ label a rate-driven rise as an inflation adjustment.
   Misfit: a client with an unchanged scope need; present both and let
   the client choose.
 - **Hold and absorb**: fits a rate rise smaller than 1% of the price,
-  which does not move AED 10 rounding; log it and re-estimate at the next
-  renewal `[judgment]`.
+  which the AED 10 rounding may absorb; log it and re-estimate at the
+  next renewal `[judgment]`.
 - **Early notice**: fits a known vendor change with a date; misfit: a
   rate that may reverse; wait for the provider's page to settle for one
   refresh, then issue.

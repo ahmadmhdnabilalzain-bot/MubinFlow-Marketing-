@@ -72,9 +72,8 @@ Topics: 84. Held: 34. Thin: 39. Missing: 11.
 - THIN: Process and tooling choice (CRM, finance, time, projects)
   (~playbooks/process-and-tooling.md, ~tools.md). Lacks: vendor-documentation
   depth on any one product
-- THIN: Client trust in AI work: disclosure, data, review
-  (~frameworks/client-honesty.md, compliance/ai-generated-content.md). Lacks: a
-  client-facing AI policy template and a security questionnaire stance
+- HELD: Client trust in AI work: disclosure, data, review
+  (~frameworks/client-ai-policy-template.md)
 
 ## 2 New business
 
@@ -97,13 +96,12 @@ Topics: 84. Held: 34. Thin: 39. Missing: 11.
   (~playbooks/tender-response.md, industry-playbooks/government.md)
 - HELD: Proposal and scope-of-work anatomy
   (~frameworks/proposal-and-sow-anatomy.md, ~templates/proposal.md)
-- THIN: Spec work and paid pitches policy (~frameworks/pitch-qualification.md).
-  Lacks: the 4A's and ANA principles worked into a fee rule
-- THIN: Procurement and vendor-onboarding forms of large UAE buyers
-  (~playbooks/tender-response.md). Lacks: supplier registration, tax
-  certificates, insurance, references
-- MISSING: Negotiation craft (anchors, concessions, trade-offs) ( ). Lacks: a
-  negotiation framework beyond price-under-pressure
+- HELD: Spec work and paid pitches policy
+  (~frameworks/procurement-and-spec-work.md)
+- HELD: Procurement and vendor-onboarding forms of large UAE buyers
+  (~frameworks/procurement-and-spec-work.md)
+- HELD: Negotiation craft (anchors, concessions, trade-offs)
+  (~frameworks/negotiation.md)
 - HELD: Pricing under pressure and discount rules
   (~frameworks/pricing-under-pressure.md)
 
@@ -118,34 +116,27 @@ Topics: 84. Held: 34. Thin: 39. Missing: 11.
   (~frameworks/ai-agency-pricing.md)
 - HELD: Media money, mark-up and transparency
   (~frameworks/media-money-and-transparency.md)
-- THIN: Value-based pricing and willingness to pay
-  (~frameworks/pricing-models.md). Lacks: buyer-value interviews and price
-  testing
-- THIN: Annual price rises and indexation (~frameworks/ai-agency-pricing.md).
-  Lacks: a rise policy and client messaging
-- THIN: Change orders and scope creep control
-  (~frameworks/proposal-and-sow-anatomy.md). Lacks: a change-order discipline
-  with the account manager's template
+- HELD: Value-based pricing and willingness to pay
+  (~frameworks/value-pricing-and-rises.md)
+- HELD: Annual price rises and indexation
+  (~frameworks/value-pricing-and-rises.md)
+- HELD: Change orders and scope creep control (~frameworks/contract-terms.md)
 
 ### Contract terms
-- MISSING: Master services agreement structure ( ). Lacks: clause-by-clause
-  reading, standard positions, UAE governing law and courts
-- MISSING: Liability caps, indemnity and insurance ( ). Lacks: professional
-  indemnity cover and cap logic
-- THIN: IP ownership, licences and AI-output rights
-  (compliance/ip-and-likeness.md, compliance/ai-generated-content.md). Lacks:
-  assignment wording, model-vendor terms, work-for-hire equivalents
-- THIN: Termination, notice and handover (~checklists/proposal-checks.md).
-  Lacks: exit-assistance terms and data return
-- THIN: Payment terms, deposits and collections
-  (~frameworks/pipeline-and-cash-flow.md, ~uae.md (payment section)). Lacks:
-  demand-letter and enforcement steps; cheque and court routes beyond the notes
-- THIN: Data processing terms with clients (compliance/data-protection.md).
-  Lacks: processor terms, sub-processor list, cross-border transfer wording
-- MISSING: Confidentiality, non-solicit and non-compete terms ( ). Lacks: what
-  UAE courts hold; staff and client clauses
-- THIN: Dispute resolution, arbitration and mediation (~uae.md (forum note)).
-  Lacks: routes and costs by forum, marked unverified
+- HELD: Master services agreement structure (~frameworks/contract-terms.md)
+- HELD: Liability caps, indemnity and insurance
+  (~frameworks/liability-and-insurance.md)
+- HELD: IP ownership, licences and AI-output rights
+  (~frameworks/ip-and-ai-output-rights.md)
+- HELD: Termination, notice and handover (~frameworks/contract-terms.md)
+- HELD: Payment terms, deposits and collections
+  (~frameworks/collections-and-disputes.md)
+- HELD: Data processing terms with clients
+  (~frameworks/data-and-confidentiality.md)
+- HELD: Confidentiality, non-solicit and non-compete terms
+  (~frameworks/data-and-confidentiality.md)
+- HELD: Dispute resolution, arbitration and mediation
+  (~frameworks/collections-and-disputes.md)
 
 ## 4 Finance
 
@@ -214,8 +205,8 @@ Topics: 84. Held: 34. Thin: 39. Missing: 11.
 - HELD: Escalation handling (~playbooks/escalation-handling.md)
 - THIN: Business continuity and disaster recovery (none in own pack;
   operations-manager holds one). Lacks: a continuity plan the MD owns
-- THIN: Insurance (professional indemnity, cyber) ( ). Lacks: cover types and
-  sums; UAE insurers
+- HELD: Insurance (professional indemnity, cyber)
+  (~frameworks/liability-and-insurance.md)
 - THIN: Conflicts of interest and category exclusivity
   (~frameworks/pricing-under-pressure.md). Lacks: a conflict check method and
   written policy
@@ -257,8 +248,8 @@ techniques are never defaults.
 - THIN: Choosing between pitch, tender and decline
   (~frameworks/pitch-qualification.md). Lacks: a recorded why-not for the
   options not taken
-- MISSING: Choosing a contract structure for a brief ( ). Lacks: fit rules
-  between fixed, retainer and framework terms
+- HELD: Choosing a contract structure for a brief
+  (~frameworks/contract-terms.md)
 
 ## Tools a top managing director uses
 

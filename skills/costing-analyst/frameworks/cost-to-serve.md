@@ -26,8 +26,8 @@ method; "Client profitability"; "Break-even"; "What to do with a loss";
 At x 5 and C = S the margin on the sheet is 80% of price. Every 10% by
 which C runs over S takes 2 points off the margin (margin = 0.8 - o / 5,
 where o is the overrun as a fraction of S). Example: a sheet of AED
-2,000 (price 10,000) with actual C of AED 2,600 leaves contribution 7,400 (74%). The overrun
-is 30% of the sheet and 6 points of margin.
+2,000 (price 10,000) with actual C of AED 2,600 leaves contribution
+7,400 (74%). The overrun is 30% of the sheet and 6 points of margin.
 
 ## Capacity rate and time equations
 

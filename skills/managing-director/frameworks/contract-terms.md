@@ -122,7 +122,7 @@ Starting point, six steps:
 3. Re-cost: the costing analyst issues a new sheet for the change only.
 4. Send: scope, price with VAT apart, effect on dates, the payment
    instruction, a one-line "work starts on payment".
-5. Approval: the named approver replies in writing; silence is not
+5. Approval: the named approver replies in writing; a missing reply is not
    approval, though the new civil law lets conduct and custom show
    consent [S5801], so never start unpaid work that could be read as
    agreed.

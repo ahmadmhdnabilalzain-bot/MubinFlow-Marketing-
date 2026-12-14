@@ -104,6 +104,12 @@ first [S1]. The agency's policy:
 - Ownership: an unpaid pitch idea stays the agency's; the paid pitch's
   assignment follows [IP and AI output](ip-and-ai-output-rights.md).
 
+When to depart: a strategic account the agency has already won may
+receive a short, unpaid working session on its own brief (one hour, no
+written deliverable); anything written or designed is paid. Trap: the
+"small" unpaid audit that becomes the strategy; the sheet x 5 line for
+it is issued before it starts.
+
 ## Choosing the response to a request for free work
 
 - **Paid pitch at the sheet x 5**: fits a buyer with a budget and a

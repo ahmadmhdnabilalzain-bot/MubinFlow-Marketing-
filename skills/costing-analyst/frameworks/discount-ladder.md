@@ -31,7 +31,9 @@ gross profit is d / (m - d); this is arithmetic, not a sourced figure.
 - A discount that cannot be recovered (d at or above m) returns infinity
   from the script: say so.
 
-Trap: the volume does not come. A client promising more work next
+When to depart: the arithmetic is shown to the client only when it asks
+why no discount is given; the answer stays "a smaller package at its own
+sheet x 5". Trap: the volume does not come. A client promising more work next
 quarter is a forecast; a discount given today is a fact. The rule keeps
 the fact out and prices the forecast when it arrives, from its own sheet.
 
