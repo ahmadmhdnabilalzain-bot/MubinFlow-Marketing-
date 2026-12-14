@@ -40,7 +40,8 @@ to drop a word.
 ## 2. Corpora
 
 - **Gumar (NYU Abu Dhabi)**. what it holds: Gulf Arabic from forum novels,
-  searchable on the site [S9903]; limits: its "Gulf" is all six GCC states,
+  searchable on the site [S9903]; size: more than 112 million words in
+  about 1 200 documents [S38930]; limits: its "Gulf" is all six GCC states,
   not the UAE alone; novels are romance and drama, so not marketing text.
 - **arabiCorpus (BYU)**. what it holds: newspapers, novels and the Quran
   [S9904]; limits: closes 1 July 2027 per its front page; not UAE-specific.

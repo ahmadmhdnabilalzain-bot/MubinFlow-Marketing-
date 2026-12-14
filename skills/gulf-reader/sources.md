@@ -822,3 +822,28 @@ Every volatile fact in this pack cites one of these.
 - supports: pre-training corpus sizes: Mix 167 GB, 17.3 billion words;
   MSA 107 GB, 12.6 billion; dialectal 54 GB, 5.8 billion; classical
   6 GB, 847 million
+
+## S38930
+- title: Gumar, the Gulf Arabic corpus; the Annotated Gumar Corpus
+- publisher: CAMeL Lab, New York University Abu Dhabi
+- url: https://nyuad.nyu.edu/en/research/centers-labs-and-projects/computational-approaches-to-modeling-language-lab/research/gumar-corpus.html
+- also: https://camel.abudhabi.nyu.edu/annotated-gumar-corpus/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: more than 112 million words, about 1,200 documents, genre
+  and audience; annotated Emirati subset of 200,000 words from eight
+  novels; the 2016 paper's 110 million figure is older
+
+## S38931
+- title: CLDR supplementalData.xml, releases 36 to 49, islamic calendar
+  eras
+- publisher: Unicode Consortium (CLDR repository)
+- url: https://raw.githubusercontent.com/unicode-org/cldr/release-48/common/supplemental/supplementalData.xml
+- also: release-36, 38, 40, 42, 43, 44, 45, 46, 47 and 49 of the same file
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: era codes absent to release 42; `code` equal to the
+  calendar name with alias `ah` from 43 to 47; `ah` and `bh` with
+  start 622-07-19 from 48; islamic-tbla one day earlier
