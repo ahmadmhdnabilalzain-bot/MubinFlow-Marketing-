@@ -21,6 +21,10 @@ client's tools (Word, PowerPoint, Google, none).
    boxes. DOCX is written with `docx` (MIT) [S7] and PPTX with
    PptxGenJS (MIT) [S8]; PDF merging with pdf-lib (MIT) [S9]. Done when
    each file opens in its app and a style change flows through.
+2a. Office templates: `.dotx`, `.xltx`, `.potx` unless macros are asked
+   for; a macro-enabled template needs its own main-part content type
+   (see [Office templates](../library/j3/office-templates.md), macro
+   section) [S40003]. Done when the extension and type match.
 3. Right-to-left in editable files: set paragraph direction and run
    language to Arabic, use a font with Arabic glyphs, check numerals and
    punctuation. Word's automatic shaping is right but fallback fonts break

@@ -6,6 +6,10 @@ notes; no mail client was run here). The data is community
 maintained, so it is a source of tier S: where a result decides a
 promise to a client, test the client's own mail.
 
+Every client and every feature, with test dates, is in
+[email client feature data](email-client-feature-data.md); it governs
+where a line below differs [S40000].
+
 Use when: a bilingual signature or mail template must work in Gmail,
 Outlook, Apple Mail, Samsung Email and Yahoo; an Arabic block flips or
 misaligns; a logo vanishes in dark mode; or the client asks "will it

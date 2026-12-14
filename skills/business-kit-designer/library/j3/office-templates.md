@@ -38,6 +38,25 @@ email signature is in
 8. Test: ask someone not in the project to write one page, one table
    and one slide; fix what they break.
 
+## Macro-enabled templates: the exact part content type
+
+The main part of the package declares its type in
+`[Content_Types].xml`; it must match the file extension. Wrong type,
+file will not open [judgment]. Verbatim from the Open XML SDK source
+[S40003]:
+- Word `.dotm`: "application/vnd.ms-word.template.macroEnabledTemplate.
+  main+xml" (written as one string, no space)
+- Excel `.xltm`: "application/vnd.ms-excel.template.macroEnabled.main+xml"
+- PowerPoint `.potm`:
+  "application/vnd.ms-powerpoint.template.macroEnabled.main+xml"
+- Without macros: Word `.dotx` "application/vnd.openxmlformats-
+  officedocument.wordprocessingml.template.main+xml"; Excel
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.
+  template.main+xml"; PowerPoint "application/vnd.openxmlformats-
+  officedocument.presentationml.template.main+xml".
+Not read: ECMA-376 itself [unverified]. Ship `.dotm` only when the
+client asks for macros; the default is `.dotx`.
+
 ## Starting points [judgment]
 
 - Body 10.5 or 11 pt Calibri-class fallback unless the brand font is
