@@ -51,10 +51,10 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
 ## D80 (2026-12-14): regulator and company pages read
 
 - 2>3 phone-numbers.md - TDRA numbering plan 5.3 and release read
-- 2>3 retail-and-delivery-platforms.md - talabat, Careem, noon pages
+- 2>2 retail-and-delivery-platforms.md - talabat, Careem, noon pages
   read; Keeta and noon Minutes unread
-- 2>3 calendar-fixed.md - GITEX 2027 from organiser post; page itself
+- 2>2 calendar-fixed.md - GITEX 2027 from organiser post; page itself
   shows 2026
 - 2>2 business-landscape.md - ADGPG and ICV read; DIFC page 429, Dubai
   portal unread
-- 2>3 media-platforms.md - VoIP rule read from TDRA Internet Guidelines
+- 2>2 media-platforms.md - VoIP rule read from TDRA Internet Guidelines
