@@ -54,6 +54,39 @@ deal sizes or handling times differ; random never, because it is not
 auditable. Depart: territory or language rules first (Arabic-speaking
 rep for an Arabic enquiry), then rotation inside the group.
 
+## Assignment settings: Zoho CRM, read 2026-12-14 [S16204]
+
+Setup > Automation > Assignment, one rule per module (Leads and eight
+other modules). What carries the agreement:
+
+- Scope: records from import, web form and API only. A lead typed in
+  by hand is not routed: say so to the sales team, or manual leads
+  sit unowned.
+- Up to 25 criteria per rule entry; entries are reordered in the list
+  view and run in that order, so the narrowest entry goes first.
+- Several users chosen in one entry means round robin. A condition
+  entry (country, product, source) sends to the named user instead.
+- Availability check: online status, shift timing or both; the online
+  status can lag by up to 5 minutes. A rep who is offline is skipped.
+- Default user: takes the record when the chosen user is unavailable,
+  deactivated or deleted. For an import it is whoever started it; for
+  the API the owner of the token; for a web form the rule's creator.
+  Name a real fallback owner, not the person who built the form.
+- Unconfirmed users never receive ownership.
+- A follow-up task can be created with the assignment: use it for the
+  first-response clock.
+
+Trap: the check lasts only as long as the fallback is a live, named
+user. A deactivated rep's records drift to the default without a
+sound; run the pool check monthly.
+
+## Assignment settings: Salesforce [unverified]
+
+The Salesforce help articles on lead assignment rules rendered empty
+on 2026-12-14 [S16206]. The earlier reading stands: assignment rules
+and queues, round robin built in a flow, Salesforce master for the
+owner. Re-read the page in a browser before quoting a limit.
+
 ## Measuring first response honestly
 
 - Clock starts at form submission (UTC stored; report in Gulf time,
@@ -106,6 +139,7 @@ the agreement is the response rule plus feedback on source quality.
 - No fallback owner: leads unassigned, SLA breach invisible.
 - An auto-reply counted as the first response: the report looks green
   while buyers wait.
+- Zoho rule ignored because the lead was entered by hand [S16204].
 - Seat lapses: a rep loses a paid seat and drops from the pool
   silently; check the pool monthly [S15100].
 - Pausing an owner's records during leave without reassigning open

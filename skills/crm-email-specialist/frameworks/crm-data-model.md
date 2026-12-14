@@ -77,6 +77,41 @@ only) are not de-duplicated by email; give them a custom unique-value
 property holding the E.164 mobile, or they will multiply [judgment].
 Companies can use a custom unique ID property instead of domain.
 
+## Zoho CRM duplicates, read 2026-12-14 [S16205]
+
+- Prevent first: mark email or mobile a unique field; a second record
+  with the same value alerts or is blocked on create.
+- Find and Merge, from one record: matching criteria with six field
+  slots, up to three records merged at a time, master record chosen
+  by you. Needs the Find and Merge permission.
+- De-duplicate, from the list view: up to three fields at a time (for
+  example Email and Company). Exact copies merge by themselves; any
+  conflict (same name and company, two phones) waits for a human to
+  pick the master. Trap: a scan on Email alone misses people entered
+  with two addresses.
+- Merge keeps the strictest consent: check the opt-out field survived.
+
+## Salesforce duplicate rules, read 2026-12-14 [S16206]
+
+Metadata API fields, as set in Setup > Duplicate Rules:
+
+- `actionOnInsert` and `actionOnUpdate`: Allow or Block. Allow with
+  `operationsOnInsert` alert shows a dialog (`alertText`, only valid
+  with Allow); report adds the event to the duplicates report. Block
+  stops the save and returns an API error.
+- API loads: an Allow rule returns an error unless the call sets
+  `allowSave` true in the DuplicateRuleHeader; a Block rule cannot be
+  passed. A bulk load needs the header or a blocked row fails.
+- `securityOption`: EnforceSharingRules means a duplicate the user
+  cannot see is not found, so the save proceeds with no message;
+  BypassSharingRules finds it. Trap: a rep with a narrow view makes
+  duplicates the rule cannot see.
+- `sortOrder` sets which rule runs first; a rule can match across
+  objects (a Lead against Contacts) through an object mapping.
+- `isActive` false means the rule does nothing: check after deploy.
+- Matching rule logic (fuzzy against exact) lives in the matching
+  rule, not here; its settings page rendered empty [unverified].
+
 ## Choosing
 
 - Under 200 contacts, no team: spreadsheet and form. Not a CRM.

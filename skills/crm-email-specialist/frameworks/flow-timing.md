@@ -64,6 +64,21 @@ unsubscribes: keep, but exclude contacts who bought in 30 days.
 - Frequency cap: flows count against the same cap as campaigns, or
   bypass it; know which, and set the flow's priority.
 
+## Vendor timing behaviour, read 2026-12-14
+
+- Braze [S16208][S16209]: the cap is checked when the user reaches the
+  Message step, before quiet hours. At cap the message is skipped, not
+  held; under cap and inside quiet hours it is held and the cap is
+  checked again at release, on the user's calendar day. A skipped
+  step lets the user continue, so a three-step flow can silently lose
+  step two. Re-eligibility counts in seconds from entry for a Canvas,
+  so a 7-day wait step plus a 7-day window is not a week of silence.
+- Klaviyo [S12104][S16207]: Smart Sending is a window per channel and
+  skipped messages are not rescheduled; the sunset final delay is
+  3 days for a daily sender and 7 to 10 for a weekly one.
+- Rule: write each platform's skip-or-hold behaviour next to the flow
+  map, and test one profile through a capped step.
+
 ## Choosing
 
 - Under 200 entrants a month: linear. Not splits: each branch would

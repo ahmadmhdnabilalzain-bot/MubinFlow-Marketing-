@@ -36,9 +36,22 @@ Where the cap lives (check each on the client's platform):
   clone to a segment of them [S12125]. Opens count, so Apple's
   automatic opens can hold a dead contact in; add a click-based
   segment as a second guard [judgment].
-- Braze: frequency capping exists but its page was not readable on the
-  day [unverified]; open the workspace's own rules and write down the
-  numbers before promising a cap.
+- Braze (read 2026-12-14 [S16208]): Settings > Frequency Capping
+  Rules, on by default for new campaigns. A rule names a channel
+  (or any channel), a tag or a prioritisation category, a count and
+  a window of minutes, days or weeks, up to 30 days; up to 15 rules
+  per workspace, each allowing up to 100 messages; rules are joined
+  by AND, so "1 push a day and 3 a week" works. It counts dispatches,
+  not variants or devices, and a multichannel dispatch counts once
+  per rule. Windows of a day or more run on the user's calendar day
+  in their time zone, so 11 pm and 12:05 am are two days. In-app
+  messages, Content Cards and Banners are not capped. Checked before
+  quiet hours: a user already at cap is skipped, not held. A capped
+  Message step still lets the user move on, so a flow does not stall
+  but loses the message. API or transactional sends use
+  `override_frequency_capping`; transactional campaigns are never
+  capped. Aborted messages do not count. Trap: tag caps look at only
+  the 500 latest tagged messages per tag.
 - A hand-kept cap: a suppression segment "received marketing in the
   last 3 days", excluded from every promotion, works on any platform.
 
@@ -104,6 +117,13 @@ complaint count under-reads [S12105]. The bulk-sender rules are in
   3 emails (never more); then a grace delay of 3 days for a daily
   sender, 7 to 10 days for a weekly one; then suppress those who did
   not react. Suppression stops email only; SMS and push stay [S12102].
+  Re-read 2026-12-14, page updated 2026-10-29 [S16207]: the same
+  numbers hold. Two operating details: people already in the segment
+  do not enter by themselves (use Add past profiles, at the
+  beginning); and Suppress current members acts only on today's
+  members, so repeat it before each campaign or call the API. A flow
+  cannot suppress as an action; it sets Unengaged = True and a
+  person suppresses that segment.
 - Klaviyo's suppression recommendation is stricter: created at least
   365 days ago and no suppression added in the last 90 days [S12102].
 - Bot clicks: security software and inbox providers click links

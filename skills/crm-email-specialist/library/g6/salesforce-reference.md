@@ -1,6 +1,6 @@
 # Salesforce reference: objects, limits, flows, when it is too much
 
-Verified: 2026-12-13
+Verified: 2026-12-13; duplicate rule settings 2026-12-14
 
 Salesforce suits large or complex firms. The agency usually works
 inside a client's org with an admin; the paid licences "need the
@@ -42,8 +42,13 @@ whether Salesforce is too heavy. Not for the licence price on the day.
    with a documented entry, exit and fault path. Trap: two flows on
    one object firing in an order nobody wrote down.
 3. **Lead routing** by assignment rules or a flow with queues; write
-   the fallback. Trap: duplicates created by web forms; match on
+   the fallback [unverified: the help page rendered empty on
+   2026-12-14]. Trap: duplicates created by web forms; match on
    email before creating.
+3a. **Duplicate rules.** Start: Allow with an alert and the report on
+   for people, Block only for system loads. API loads of an Allow
+   rule need `allowSave`. Trap: EnforceSharingRules hides duplicates
+   the user cannot see [S16206].
 4. **Marketing connection.** Salesforce Marketing Cloud and Account
    Engagement are separate products with separate prices: needs the
    owner. Not read today.
