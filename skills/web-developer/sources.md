@@ -2149,6 +2149,488 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: 4.5:1 text, 3:1 large text (18 point, 14 point bold)
+## S600
+- title: Standard "No Charge" GSAP License
+- publisher: GSAP, Webflow
+- url: https://gsap.com/standard-license
+- published: 2025-05-30
+- retrieved: 2026-12-13
+- tier: P
+- supports: permitted and prohibited uses; termination; amendments; FAQ on
+  commercial use; effective 2025-04-30
+## S601
+- title: ScrollTrigger
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/ScrollTrigger/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: pin, scrub, snap, start and end, clamp(), no scroll-jacking
+## S602
+- title: SplitText
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/SplitText/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: type, mask, autoSplit, onSplit, aria, deepSlice, SEO note
+## S603
+- title: Flip
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/Flip/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: getState, from, absolute, scale, nested, fit
+## S604
+- title: gsap.matchMedia()
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: conditions, revert on change, reduced motion example
+## S605
+- title: GSAP Eases
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Eases/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: default ease power1.out; plugin eases in EasePack
+## S606
+- title: GSAP with React: useGSAP()
+- publisher: GSAP resources
+- url: https://gsap.com/resources/React/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: useGSAP cleanup with gsap.context, scope, strict mode, SSR
+## S607
+- title: npm registry records for the libraries
+- publisher: npm, Inc.
+- url: https://registry.npmjs.org/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: versions, licence fields and last-modified dates read 2026-12-13
+## S608
+- title: Lenis README, as shipped in lenis 1.3.30
+- publisher: darkroom.engineering
+- url: https://github.com/darkroomengineering/lenis
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: settings table; GSAP sync; anchors; reduced motion default;
+  limitations
+## S609
+- title: Lenis LICENSE
+- publisher: darkroom.engineering
+- url: https://raw.githubusercontent.com/darkroomengineering/lenis/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S610
+- title: scroll() in Motion
+- publisher: Motion
+- url: https://motion.dev/docs/scroll
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scroll-linked animation, offsets, container, 3.8 KB figure
+## S611
+- title: animation-timeline
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Baseline 2026 newly available since October 2026
+## S612
+- title: View Transition API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: same-document and cross-document transitions; pseudo-elements
+## S613
+- title: Document.startViewTransition()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Baseline 2025 newly available; update callback; finished promise
+## S614
+- title: linear() easing function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/linear
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: piecewise-linear easing for springs and bounces
+## S615
+- title: prefers-reduced-motion
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Baseline widely available; reduce and no-preference
+## S616
+- title: letter-spacing
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic script expects connected letters; ligatures off when non-zero
+## S617
+- title: Animate elements on scroll with scroll-driven animations
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/css-ui/scroll-driven-animations
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scroll() and view() timelines; animation-range; timeline-scope
+## S618
+- title: Cross-document view transitions
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/web-platform/view-transitions/cross-document
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: @view-transition navigation auto; pageswap and pagereveal; same-
+  origin only; render blocking
+## S619
+- title: View transitions
+- publisher: Astro Docs
+- url: https://docs.astro.build/en/guides/view-transitions/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ClientRouter, transition:name, persist, animate; data-astro-reload
+## S620
+- title: Designing view transitions
+- publisher: Next.js Docs
+- url: https://nextjs.org/docs/app/guides/view-transitions
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ViewTransition component; Link and router.push animate; history
+  navigation does not
+## S621
+- title: Next.js 15.2
+- publisher: Vercel, Next.js blog
+- url: https://nextjs.org/blog/next-15-2
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: experimental viewTransition flag in next.config
+## S622
+- title: Building App-like Experiences with Next.js 16.3
+- publisher: Vercel, Next.js blog
+- url: https://nextjs.org/blog/building-app-like-experiences-with-nextjs-16-3
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: page-transition recipe with nav-forward and nav-back classes
+## S623
+- title: $app/navigation: onNavigate
+- publisher: SvelteKit Docs
+- url: https://svelte.dev/docs/kit/$app-navigation
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: onNavigate runs before navigation; return a promise for
+  startViewTransition
+## S624
+- title: Rive web runtime (JS)
+- publisher: Rive docs
+- url: https://rive.app/docs/runtimes/web/web-js
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Rive constructor; resizeDrawingSurfaceToCanvas; canvas-lite variant
+## S625
+- title: rive-wasm LICENSE
+- publisher: Rive
+- url: https://raw.githubusercontent.com/rive-app/rive-wasm/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S626
+- title: Lottie documentation
+- publisher: LottieFiles
+- url: https://lottiefiles.github.io/lottie-docs/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Lottie JSON format reference
+## S627
+- title: dotLottie web player
+- publisher: LottieFiles developers
+- url: https://developers.lottiefiles.com/docs/dotlottie-player/dotlottie-web/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: dotLottie web player overview
+## S628
+- title: lottie-web LICENSE
+- publisher: Airbnb, Bodymovin
+- url: https://raw.githubusercontent.com/airbnb/lottie-web/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S629
+- title: Executing UX Animations: Duration and Motion Characteristics
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/animation-duration/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: 100 ms feedback; 200 to 300 ms large changes; 500 ms drags
+## S630
+- title: Arabic Layout Requirements
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: joining, ZWJ, tatweel, kashida, justification
+## S631
+- title: Material 3 easing and duration
+- publisher: Google, Material Design
+- url: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: easing curves and duration tokens 50 to 1000 ms in four bands
+## S632
+- title: 7 Practical Animation Tips
+- publisher: Emil Kowalski
+- url: https://emilkowal.ski/ui/7-practical-animation-tips
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: ease-out for entering and leaving; UI under 300 ms; skip delay
+  once a tooltip shows
+## S633
+- title: Building Parallel Page Transitions with GSAP and React Router
+- publisher: Codrops
+- url: https://tympanus.net/codrops/2026/10/08/building-parallel-page-transitions-with-gsap-and-react-router/
+- published: 2026-10-08
+- retrieved: 2026-12-13
+- tier: X
+- supports: page summary read: one shared timeline; persistent 3D scene; inert
+  outgoing page; reduced motion
+## S634
+- title: Choreographing Kinetic Typography on Scroll with GSAP
+- publisher: Codrops
+- url: https://tympanus.net/codrops/2026/11/10/kinetic-typography-gsap/
+- published: 2026-11-10
+- retrieved: 2026-12-13
+- tier: X
+- supports: page summary read: scroll-linked text timing and easing,
+  anticipation, reduced motion
+## S635
+- title: Noto Naskh Arabic, OFL licence
+- publisher: Noto Project Authors
+- url: https://raw.githubusercontent.com/notofonts/arabic/main/OFL.txt
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: SIL Open Font Licence 1.1; font used for the Arabic render tests
+## S636
+- title: Motion LICENSE
+- publisher: Motion
+- url: https://raw.githubusercontent.com/motiondivision/motion/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S637
+- title: anime.js LICENSE
+- publisher: Julian Garnier
+- url: https://raw.githubusercontent.com/juliangarnier/anime/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S638
+- title: Locomotive Scroll LICENSE
+- publisher: Locomotive
+- url: https://raw.githubusercontent.com/locomotivemtl/locomotive-scroll/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S639
+- title: Swup LICENSE
+- publisher: Georgy Marchuk
+- url: https://raw.githubusercontent.com/swup/swup/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S640
+- title: react-spring LICENSE
+- publisher: pmndrs
+- url: https://raw.githubusercontent.com/pmndrs/react-spring/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S641
+- title: auto-animate LICENSE
+- publisher: FormKit
+- url: https://raw.githubusercontent.com/formkit/auto-animate/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S642
+- title: ScrollMagic LICENSE
+- publisher: Jan Paepke
+- url: https://raw.githubusercontent.com/janpaepke/ScrollMagic/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text; npm field lists MIT or GPL-3.0+
+## S643
+- title: AOS LICENSE
+- publisher: Michal Sajnog
+- url: https://raw.githubusercontent.com/michalsnik/aos/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S644
+- title: dotlottie-web LICENSE
+- publisher: LottieFiles
+- url: https://raw.githubusercontent.com/LottieFiles/dotlottie-web/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S645
+- title: Astro LICENSE
+- publisher: Astro
+- url: https://raw.githubusercontent.com/withastro/astro/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S646
+- title: SvelteKit LICENSE
+- publisher: Svelte
+- url: https://raw.githubusercontent.com/sveltejs/kit/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S647
+- title: View Transitions repository LICENSE
+- publisher: WICG
+- url: https://raw.githubusercontent.com/WICG/view-transitions/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: W3C Software and Document License for the spec reports
+## S648
+- title: tempus and hamo LICENSE
+- publisher: darkroom.engineering
+- url: https://raw.githubusercontent.com/darkroomengineering/tempus/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S649
+- title: DrawSVGPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: progressive stroke reveal; value describes the end state; strokes
+  only
+## S650
+- title: MotionPathPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/MotionPathPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: path, align, alignOrigin, autoRotate, start and end
+## S651
+- title: MorphSVGPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/MorphSVGPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: shape, type, smooth, curveMode, shapeIndex, convertToPath
+## S652
+- title: Observer
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/Observer/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: type, tolerance, preventDefault; wheel and touch intent
+## S653
+- title: ScrollToPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/ScrollToPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scrollTo y with offsetY; autoKill
+## S654
+- title: Draggable
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/Draggable/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: type, bounds, edgeResistance, inertia with InertiaPlugin
+## S655
+- title: InertiaPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/InertiaPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: momentum-based glide after a flick
+## S656
+- title: ScrollSmoother
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/ScrollSmoother/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: wrapper and content, smooth, effects data-speed and data-lag,
+  normalizeScroll
+## S657
+- title: ScrollTrigger.js in the gsap 3.15.1 package
+- publisher: GSAP, npm package source
+- url: https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: snap options inertia and directional read from the source
+## S658
+- title: Window: createImageBitmap()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: decode an image blob to a bitmap for canvas drawing
 
 ## S5400
 - title: CSS container queries
