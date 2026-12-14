@@ -1399,3 +1399,204 @@
 - retrieved: 2026-12-13
 - tier: P
 - supports: syntax errors that stop Google reading structured data
+
+## S9500
+- title: Tips to improve your local ranking on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7091
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: local results rest on relevance, distance and prominence; no way
+  to request or pay for better rank; prominence uses links and
+  review count and ratings; complete info, replies, photos help
+
+## S9501
+- title: Tips to get more reviews
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3474122
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: incentives for reviews are fake and misleading content; a Google
+  link or QR code may be shared; reply to reviews; keep replies
+  short, not promotional; do not share a reviewer's private data
+
+## S9502
+- title: Pagination, incremental page loading, and their impact on Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link pages with a href; unique URL per page; no first-page
+  canonical; no fragments for page numbers; rel next and prev no
+  longer used by Google; block filter and sort variants with noindex
+  or robots.txt; crawlers do not click buttons
+
+## S9503
+- title: URL structure best practices for Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/url-structure
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: non-ASCII characters should be percent encoded, with an Arabic
+  example; hyphens not underscores; URLs are case sensitive; no
+  fragments; = and & for parameters; use the audience's language
+
+## S9504
+- title: Google image SEO best practices
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/google-images
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: img src is indexed, CSS images are not; image sitemap may use
+  other domains; supported formats BMP GIF JPEG PNG WebP SVG AVIF;
+  alt text most important metadata; og:image or primaryImageOfPage
+  sets preferred image; same image URL across pages
+
+## S9505
+- title: Mobile-first indexing best practices
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/mobile/mobile-sites-mobile-first-indexing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: same content, robots meta, structured data and metadata on mobile
+  and desktop; no lazy-load of primary content on interaction; same
+  image URLs; hreflang pairs per version
+
+## S9506
+- title: Discover and your website
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/google-discover
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: eligible if indexed and policy-compliant; no special markup; large
+  images at least 1200 px wide with max-image-preview:large; avoid
+  clickbait; traffic is unpredictable; Discover report in Search
+  Console shows 16 months
+
+## S9507
+- title: The Open Graph protocol
+- publisher: ogp.me
+- url: https://ogp.me/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: og:title, og:type, og:image and og:url are the four required
+  properties; optional og:description, og:locale and alternates
+
+## S9508
+- title: Overview of Google crawlers and fetchers: HTTP caching
+- publisher: Google Search Central
+- url: https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: crawlers support heuristic caching with ETag and If-None-Match,
+  Last- Modified and If-Modified-Since; ETag preferred if both;
+  other caching directives are not supported
+
+## S9509
+- title: font-display
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: values auto, block, swap, fallback, optional and their block, swap
+  and failure periods
+
+## S9510
+- title: Prevent layout shifts and invisible text by preloading fonts
+- publisher: web.dev
+- url: https://web.dev/articles/preload-optional-fonts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link rel=preload with font-display: optional is the most effective
+  way to avoid layout jank when rendering custom fonts
+
+## S9511
+- title: HTTP caching
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cache-Control directives, heuristic caching, Vary (Accept-Language
+  and the cost of varying on many values), no-store
+
+## S9512
+- title: Intro to how structured data markup works
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: test with the Rich Results Test during development; URL Inspection
+  after launch; follow general guidelines
+
+## S9513
+- title: Chrome DevTools: Network features reference
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/devtools/network
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Network panel: throttling, request blocking, headers, disable
+  cache, response preview
+
+## S9514
+- title: Performance report (Search)
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/7042828
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: position is the topmost position a property occupied, averaged
+  across queries; impressions and clicks definitions
+
+## S9515
+- title: Consolidate duplicate URLs
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: canonical methods: rel=canonical, redirects, sitemap; canonical is
+  a signal; do not use robots.txt for canonicalisation
+
+## S9516
+- title: Robots.txt specification and use
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/robots/robots_txt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: robots.txt controls crawling, not indexing; rules per user agent;
+  paths are case sensitive
+
+## S9517
+- title: URL Inspection tool
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9012289
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: inspect the indexed version and test the live URL; rendered HTML
+  and resource errors
+
+## S9518
+- title: Apple Business Connect
+- publisher: Apple
+- url: https://www.apple.com/business/connect/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apple's route for a business to claim and edit its place card; not
+  shown in detail for the UAE on the page read
