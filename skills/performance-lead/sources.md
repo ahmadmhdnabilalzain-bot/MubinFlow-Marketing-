@@ -1072,3 +1072,26 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: exclusions work on clicks; cover conversion delay and at least 90
   per cent of affected clicks; do not remove or backfill into bidding;
   backfill for reporting after 5 days; not for Hotel and Travel
+
+## S13534
+- title: Forecasting: Principles and Practice, 3rd ed., chapter 5 The forecaster's toolbox
+- publisher: Hyndman and Athanasopoulos (OTexts)
+- url: https://otexts.com/fpp3/toolbox.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: benchmark methods (mean, naive, seasonal naive, drift) to beat;
+  prediction interval multipliers 1.28 and 1.96; spread grows with horizon;
+  bootstrap for non-normal errors; scaled errors (MASE) over percentage
+  errors; time series cross-validation on a rolling origin
+
+## S13535
+- title: Use Keyword Planner (forecasts)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7337243
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: forecasts refreshed daily from the last 7 to 10 days adjusted for
+  seasonality; depend on bid, budget, ad quality and landing page; plan weekly
+  when markets move
