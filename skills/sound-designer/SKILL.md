@@ -200,6 +200,29 @@ Role files:
 - [UAE angle](uae.md): read for Arabic registers, Ramadan and venues.
 - [Tools](tools.md): read when driving ElevenLabs or the edit suite.
 - [Sources](sources.md): read to check where a fact comes from.
+- [Sound craft index](sound-craft-index.md): read for ADR, premix, repair,
+  masking, reverb, mastering, Atmos, cinema level, metadata, podcast,
+  audio description, open tools, music sources, UAE music tariffs, chant:
+  [ADR session](playbooks/adr-session.md),
+  [dialogue premix](playbooks/dialogue-premix.md),
+  [spectral repair](playbooks/spectral-repair-and-restoration.md),
+  [audio description](playbooks/audio-description.md),
+  [podcast chain](playbooks/podcast-and-audiobook-chain.md),
+  [field recording](playbooks/field-recording.md),
+  [chant and singing](playbooks/chant-and-singing.md),
+  [masking and phase](frameworks/hearing-masking-and-phase.md),
+  [space and buses](frameworks/mix-space-and-buses.md),
+  [mastering chain](frameworks/mastering-chain.md),
+  [plugin chains](frameworks/plugin-chains.md),
+  [open tools](frameworks/audio-open-tools.md),
+  [DAW hand-over](frameworks/daw-handover-reference.md),
+  [stems and alignment](frameworks/stem-separation-and-alignment.md),
+  [synthesis](frameworks/synthesis-and-sample-sources.md),
+  [music sources](frameworks/music-sources.md),
+  [UAE music tariffs](frameworks/uae-rights-tariffs.md),
+  [Atmos and binaural](frameworks/atmos-binaural-and-downmix.md),
+  [cinema calibration](frameworks/cinema-calibration.md),
+  [file metadata](frameworks/file-metadata.md).
 
 Shared: [video-editing](../video-editing/SKILL.md) loudness;
 [video-production](../video-production/SKILL.md) captions;

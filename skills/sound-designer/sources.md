@@ -17,6 +17,17 @@ emra.ae belongs to a contractor, not a rights body. No Gulf
 broadcaster's spec is public. Spotify's ad spec page moved; its
 figures stay from S17 and S18.
 
+Not read, stated plainly (2026-12-14, unit H2): the Ministry's own
+Collective Management in Music Guide (its page did not load; the tariff
+table comes from a law firm's summary, S6910); SMPTE calibration
+standards (paywalled); the iXML specification site (did not load); the
+Dolby Atmos support articles (read as search excerpts only, S6942 and
+S6944); Pixabay, Free Music Archive, Incompetech, Musopen,
+BigSoundBank (403 or 404); Jamendo and Pro Tools, Fairlight and Logic
+pages (no text or not open); Sound on Sound ADR and field recording
+pages (410, gone). The Firecrawl search and scrape tool ran out of
+credits during the work; the remaining reads used direct fetches.
+
 ## S1
 - title: Models (speech, sound effects, music, deprecations)
 - publisher: ElevenLabs Documentation
@@ -405,3 +416,474 @@ figures stay from S17 and S18.
   the recommended zone +25 ms to -100 ms. Read from the search
   excerpts of the recommendation's text; the full PDF was not opened
   [unverified until read in full]
+
+## S6900
+- title: EBU R 128: loudness normalisation and permitted maximum level of
+  audio signals
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: programme loudness target -23 LUFS with tolerance 0.5 LU, true
+  peak ceiling -1 dBTP
+
+## S6901
+- title: Recommendation ITU-R BS.1770-5: algorithms to measure audio programme
+  loudness and true-peak audio level
+- publisher: ITU Radiocommunication Sector
+- url: https://www.itu.int/rec/R-REC-BS.1770-5-202311-I/en
+- published: 2023-11
+- retrieved: 2026-12-13
+- tier: P
+- supports: BS.1770-5 in force from 2023-11-22, free download, Arabic edition
+  listed; the algorithm itself was not opened
+
+## S6902
+- title: EBU Tech 3341: loudness metering, EBU mode
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/tech/tech3341.pdf
+- published: 2023-11
+- retrieved: 2026-12-13
+- tier: P
+- supports: momentary loudness over 400 ms blocks with 75% overlap, short-term
+  over 3 s, absolute gate -70 LUFS, relative gate -10 LU
+
+## S6903
+- title: EBU Tech 3342: loudness range descriptor
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/tech/tech3342.pdf
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: loudness range as the 10th to 95th percentile of short-term
+  loudness with a relative gate of -20 LU
+
+## S6904
+- title: EBU Tech 3285: specification of the Broadcast Wave Format (BWF)
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/tech/tech3285.pdf
+- published: 2011
+- retrieved: 2026-12-13
+- tier: P
+- supports: bext chunk fields (originator, origination date, time reference,
+  loudness value, loudness range, max momentary, max short-term, coding
+  history); version 2 adds loudness metadata
+
+## S6905
+- title: FFmpeg filters documentation (audio filters: loudnorm, ebur128,
+  sidechaincompress, adeclick, afir, silencedetect)
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: option names, ranges and defaults of the audio filters named in
+  the pack; the manual describes a newer build than the 6.1.1 used here
+
+## S6906
+- title: Loudness normalization (Spotify for Artists)
+- publisher: Spotify
+- url: https://support.spotify.com/us/artists/article/loudness-normalization/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: tracks adjusted to -14 LUFS to the ITU 1770 standard at playback;
+  negative gain applied to louder masters
+
+## S6907
+- title: Audio requirements (Apple Podcasts for Creators)
+- publisher: Apple
+- url: https://podcasters.apple.com/support/893-audio-requirements
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: stereo source required for WAV and FLAC (mono sent as two
+  identical channels), mono accepted for MP3, recommended bit-rate ranges for
+  MP3 and AAC; no loudness figure on the page
+
+## S6908
+- title: Understanding Success Criterion 1.2.5: audio description (prerecorded)
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/audio-description-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: audio description for prerecorded video is Level AA; extended
+  audio description technique G8; description covers actions, characters,
+  scene changes and on-screen text not in the main track
+
+## S6909
+- title: Understanding Success Criterion 1.2.3: audio description or media
+  alternative (prerecorded)
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/audio-description-or-media-alternative-prerecorded.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Level A choice between audio description and a media alternative
+
+## S6910
+- title: UAE Ministry of Economy and Tourism issues guide to collective
+  management of music rights
+- publisher: Reed Smith LLP
+- url: https://www.reedsmith.com/our-insights/blogs/viewpoints/102nr54/uae-ministry-of-economy-tourism-issues-guide-to-collective-management-of-music/
+- published: 2026
+- retrieved: 2026-12-13
+- tier: S
+- supports: Guide version 1.1 announced 11 August 2026; tariff matrix by
+  sector; exemptions; 25% cost cap and 10% cultural fund; the Ministry text
+  itself was not opened
+
+## S6911
+- title: UAE delays plan to charge businesses fees for playing copyrighted music
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2026/11/30/uae-delays-plans-to-charge-businesses-fees-for-playing-copyrighted-music/
+- published: 2026-11-30
+- retrieved: 2026-12-13
+- tier: S
+- supports: postponement of the music fees, reason given as more time to
+  review the rules; no new date
+
+## S6912
+- title: Bark scale
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Bark_scale
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Bark scale proposed by Zwicker in 1961, 24 bands of critical
+  bandwidth; formula for critical bandwidth not confirmed on the page text
+  read
+
+## S6913
+- title: Equal-loudness contour
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Equal-loudness_contour
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: equal-loudness contours revised in ISO 226:2003
+
+## S6914
+- title: Auditory masking
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Auditory_masking
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: simultaneous masking and temporal masking, pre-masking and post-
+  masking
+
+## S6915
+- title: Phase demystified
+- publisher: Sound on Sound
+- url: https://www.soundonsound.com/techniques/phase-demystified
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: delay between copies makes comb filtering; polarity reversal
+  cancels fully; the two are often confused
+
+## S6916
+- title: ADR: automated dialogue replacement tips and tricks
+- publisher: PremiumBeat
+- url: https://www.premiumbeat.com/blog/adr-automated-dialogue-replacement-tips-and-tricks/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: audio and visual looping, three beeps one second apart before the
+  line, short loops, same microphone as location, dead recording space then
+  add room later
+
+## S6917
+- title: Freesound FAQ
+- publisher: Freesound, Music Technology Group, Universitat Pompeu Fabra
+- url: https://freesound.org/help/faq/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: licences CC0, Attribution, Attribution Noncommercial and retired
+  Sampling+; Content ID claim explanation
+
+## S6918
+- title: CC0 1.0 Universal
+- publisher: Creative Commons
+- url: https://creativecommons.org/publicdomain/zero/1.0/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: public domain dedication text; the legal code was not read line by
+  line
+
+## S6919
+- title: Attribution 4.0 International (CC BY 4.0)
+- publisher: Creative Commons
+- url: https://creativecommons.org/licenses/by/4.0/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: attribution licence; commercial use allowed with credit
+
+## S6920
+- title: ccMixter home page
+- publisher: ccMixter
+- url: https://ccmixter.org/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: music offered under liberal licences, free to use with credit
+
+## S6921
+- title: ccMixter terms of use
+- publisher: ccMixter
+- url: https://ccmixter.org/terms
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: users must review the licence of each item before use
+
+## S6922
+- title: About SoundBible
+- publisher: SoundBible
+- url: https://soundbible.com/about.php
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: royalty-free section is Creative Commons and public domain works
+
+## S6923
+- title: Demucs README and licence
+- publisher: Meta Platforms, Inc. (repository)
+- url: https://github.com/facebookresearch/demucs
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: music source separation model (v4 hybrid transformer) installable
+  with pip; MIT licence; repository no longer maintained by its author, fork
+  named
+
+## S6924
+- title: Whisper README
+- publisher: OpenAI (repository)
+- url: https://github.com/openai/whisper
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: speech recognition model sizes including large and turbo; code and
+  weights under MIT licence
+
+## S6925
+- title: WhisperX README
+- publisher: m-bain (repository)
+- url: https://github.com/m-bain/whisperX
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: word-level timestamps by forced alignment on top of Whisper, with
+  voice activity detection
+
+## S6926
+- title: pyloudnorm README
+- publisher: Christian Steinmetz (repository)
+- url: https://github.com/csteinmetz1/pyloudnorm
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: BS.1770-4 loudness meter in Python, loudness and peak normalisation
+
+## S6927
+- title: librosa README
+- publisher: librosa developers (repository)
+- url: https://github.com/librosa/librosa
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Python package for audio and music analysis; pyin, stft and onset
+  functions are from its documentation as recalled [unverified] and were run
+  here
+
+## S6928
+- title: python-soundfile README
+- publisher: Bastian Bechtold (repository)
+- url: https://github.com/bastibe/python-soundfile
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: reading and writing sound files with libsndfile, subtype selection
+
+## S6929
+- title: Pedalboard README
+- publisher: Spotify (repository)
+- url: https://github.com/spotify/pedalboard
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Python audio effects library, hosts VST3 and Audio Unit plugins,
+  built-in compressor, limiter, reverb; GPL v3 licence badge
+
+## S6930
+- title: Montreal Forced Aligner README
+- publisher: Montreal Corpus Tools (repository)
+- url: https://github.com/MontrealCorpusTools/Montreal-Forced-Aligner
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: command-line forced alignment of speech datasets using Kaldi
+
+## S6931
+- title: Surge XT README
+- publisher: Surge Synth Team (repository)
+- url: https://github.com/surge-synthesizer/surge
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Surge 1.6 released under GPL3 and developed further by a team
+
+## S6932
+- title: Helm README
+- publisher: Matt Tytel (repository)
+- url: https://github.com/mtytel/helm
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: free cross-platform polyphonic synthesiser, standalone or plugin,
+  beta
+
+## S6933
+- title: Vital home page
+- publisher: Vital Audio
+- url: https://vital.audio/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: wavetable synthesiser with free and paid tiers
+
+## S6934
+- title: VCV Rack download page
+- publisher: VCV
+- url: https://vcvrack.com/Rack
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Rack 2 Free: free modules, open-source, community support
+
+## S6935
+- title: Cardinal README
+- publisher: DISTRHO (repository)
+- url: https://github.com/DISTRHO/Cardinal
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: included modules open source and GPLv3+ compatible; binary must be
+  GPLv3+
+
+## S6936
+- title: SuperCollider home page
+- publisher: SuperCollider community
+- url: https://supercollider.github.io/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: community project; platform for audio synthesis; licence not read
+
+## S6937
+- title: Ardour home page
+- publisher: Ardour project
+- url: https://ardour.org/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: multitrack recorder and mixer; licence and price not read
+
+## S6938
+- title: Audacity home page
+- publisher: Audacity team
+- url: https://www.audacityteam.org/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: free open source audio editor and recorder
+
+## S6939
+- title: Purchase REAPER
+- publisher: Cockos
+- url: https://www.reaper.fm/purchase.php
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: discounted licence USD 60 for individual or business with
+  commercial revenue up to USD 20,000 a year, commercial licence USD 225,
+  60-day evaluation with full function
+
+## S6940
+- title: REAPER user guide
+- publisher: Cockos
+- url: https://www.reaper.fm/userguide.php
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: user guide published on the maker's site for version 7.86
+
+## S6941
+- title: Dolby Atmos Renderer guide, software version 3.0
+- publisher: Dolby Laboratories
+- url: https://professional.dolby.com/siteassets/content-creation/dolby-atmos/dolby_atmos_renderer_guide.pdf
+- published: 2018-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: 7.1.2 bed plus up to 118 objects, 128 channels of I/O with Pro
+  Tools, loudness measured on the 5.1 re-render, binaural render mode
+  metadata; this guide is an older version
+
+## S6942
+- title: What is Binaural Render Mode and how do the settings affect my mix
+- publisher: Dolby Laboratories professional support
+- url: https://professionalsupport.dolby.com/s/article/What-is-Binaural-Render-Mode-and-how-do-the-settings-affect-my-mix
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four binaural render modes Off, Near, Mid, Far per bed channel or
+  object, stored as program-level metadata; read from a search excerpt, the
+  page itself did not load
+
+## S6943
+- title: Specifications and guidelines for titles mixed natively in 2.0
+- publisher: Netflix Studio Partner Help
+- url: https://studiopartner.netflix.net/studio/branded-specifications-mixed-2-0
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2.0 music-and-effects submix true peak -2 dBFS over a -20 dBFS
+  reference by limiting, IMF packaging
+
+## S6944
+- title: Dolby Atmos for podcast and audiobooks: example delivery specification
+- publisher: Dolby Laboratories professional support
+- url: https://professionalsupport.dolby.com/s/article/Example-Dolby-Atmos-Podcast-Delivery-Specification
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: masters as ADM BWF or IMF IAB, headphone monitoring in binaural
+  mode, binaural render mode specified per bed and object; read from a search
+  excerpt
+
+## S6945
+- title: Faust home page
+- publisher: GRAME
+- url: https://faust.grame.fr/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Faust compiles signal-processing descriptions to C++, C, LLVM,
+  WebAssembly, Rust and others
+
+## S6946
+- title: EBU Tech 3285 Supplement 5: the axml chunk
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/tech/tech3285s5.pdf
+- published: 2003
+- retrieved: 2026-12-14
+- tier: P
+- supports: an axml chunk is defined as a supplement to the Broadcast Wave
+  Format specification; its contents were not read in detail
