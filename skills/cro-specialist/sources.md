@@ -3013,3 +3013,35 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: separate country-code field
+
+## S39900
+- title: Understanding Experiment Results (sample ratio mismatch)
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/app/experiment-results
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default sample-ratio warning threshold; verbatim: "We only
+  show this warning if the p-value is less than 0.001 (customizable in
+  your Organization Settings)"
+
+## S39901
+- title: Learning log schema, tests table, decision and result
+- publisher: MubinFlow contract package (marketing-art-learning-log.ts)
+- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-/blob/main/packages/contract/src/marketing-art-learning-log.ts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: exact values; verbatim: `decision: z.enum(["adopt",
+  "repeat", "drop", "park"])` and `result: z.enum(["winner",
+  "no-difference", "inconclusive"])`
+
+## S39902
+- title: Input component, form field rules
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/docs/components/input
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: routing to the design-system form rules; values are held
+  at S37404 to S37406 with their verbatim excerpts

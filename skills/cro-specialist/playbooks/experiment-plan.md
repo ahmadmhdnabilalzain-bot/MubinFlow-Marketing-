@@ -43,13 +43,23 @@ the page under test, `performance-report` for the baseline, and
    stopping except guardrail breach; or the tool's sequential method
    with its documented limits [S19].
 8. QA the variants on phone and desktop, English and Arabic, with the
-   events firing. Done when a test conversion shows in each arm.
+   events firing. If a variant changes a form, open the design-system
+   form rules in [form design evidence](
+   ../frameworks/form-design-evidence.md) (section "Design-system
+   form rules") and the [forms playbook](forms-and-lead-flows.md)
+   first. Done when a test conversion shows in each arm.
 9. Launch; at day 3 run only the sample-ratio check and the
    guardrails, not the result ([statistics](../frameworks/test-statistics.md)).
-10. At the end date: SRM check, then the result with its interval,
-    guardrails, and segments as leads. Decision and learning go to
-    [roll-out and learning](rollout-and-learning.md).
+10. At the end date: SRM check (GrowthBook warns only below p 0.001,
+    its default [S39900]; this pack flags 0.001 to 0.01), then the
+    result with its interval, guardrails, and segments as leads.
+    Decision and learning go to
+    [roll-out and learning](rollout-and-learning.md); write the
+    decision as `adopt`, `repeat`, `drop` or `park`, never a
+    paraphrase ([decision field](
+    ../checklists/test-readout-review.md#decision-field)).
 11. Quality gate: [test read-out review](../checklists/test-readout-review.md)
+    (a form test: also the form files named in step 8)
     and the pre-handoff checklist. Send to performance-lead.
 
 ## Decision points

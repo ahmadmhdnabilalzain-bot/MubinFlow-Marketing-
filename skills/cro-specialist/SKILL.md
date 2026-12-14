@@ -49,6 +49,12 @@ copywriter, graphic-designer and ppc-specialist.
   [safe rollouts](library/f5/growthbook-rollouts-and-ramps.md) and
   [decisions, bandits, holdouts](
   library/f5/growthbook-decisions-bandits-holdouts.md).
+- "read the test result", "can we ship the winner", "the decision":
+  [read-out review](checklists/test-readout-review.md): `adopt`,
+  `repeat`, `drop`, `park`; GrowthBook SRM default p 0.001.
+- "review the form", "the form test won", "required marks": [form
+  design evidence](frameworks/form-design-evidence.md), design-system
+  form rules, then [forms playbook](playbooks/forms-and-lead-flows.md).
 - "average order value test", "orders per visitor":
   [ratio metrics](frameworks/ratio-metrics-delta-method.md).
 - "150 visits a month, can we A/B test": [low-traffic pages](
@@ -145,16 +151,15 @@ Playbooks:
 - [Roll-out](playbooks/rollout-and-learning.md): read to ship a winner.
 - [AI visitors](playbooks/ai-referred-visitors.md): read for AI sessions.
 - [Personalisation](playbooks/small-scale-personalisation.md): read first.
-- [Assess from outside](playbooks/assess-from-outside.md): read with no access.
+- [Assess from outside](playbooks/assess-from-outside.md): no access.
 - [Usability tests](playbooks/usability-tests-and-interviews.md): read to
-  plan research with no recruiting: blind task visitors, existing
-  notes, exit surveys.
+  plan research with no recruiting.
 - [Heuristic review](playbooks/heuristic-evaluation.md): read for an
-  expert review with no traffic.
-- [Wireframes](playbooks/wireframe-and-component-rules.md): read to
-  set structure and component rules.
+  expert review.
+- [Wireframes](playbooks/wireframe-and-component-rules.md): read for
+  structure.
 - [Arabic review](playbooks/arabic-reader-review.md): read for the
-  attested-usage review and the Arabic results log.
+  attested-usage review and Arabic results log.
 
 Frameworks:
 - [Behaviour models](frameworks/behaviour-models-and-evidence.md): read
@@ -163,27 +168,26 @@ Frameworks:
   for ad-to-page match, first screen.
 - [Trust and proof](frameworks/trust-and-social-proof.md): read for proof.
 - [Friction](frameworks/friction-and-anxiety.md): read to rank blockers.
-- [Prompts and overlays](frameworks/prompts-and-overlays.md): read
-  before adding, judging or testing a pop-up, slide-in or banner.
-- [Gated or open](frameworks/gated-content-decisions.md): read before gating
-  a guide, price list or webinar
-- [Form design evidence](frameworks/form-design-evidence.md): read to
-  set fields, steps, validation, errors.
+- [Prompts and overlays](frameworks/prompts-and-overlays.md): read for
+  pop-ups, slide-ins, banners.
+- [Gated or open](frameworks/gated-content-decisions.md): read to gate.
+- [Form design evidence](frameworks/form-design-evidence.md): read for
+  fields, validation, design-system form rules.
 - [Calls to action](frameworks/calls-to-action.md): read for buttons, chat.
 - [Page speed and mobile](frameworks/page-speed-and-mobile.md): read
   for speed, layout shift, tap targets.
 - [Offers and dark patterns](frameworks/offers-and-dark-patterns.md):
-  read before shaping an offer, guarantee or urgency.
+  read before an offer, guarantee or urgency.
 - [Test statistics](frameworks/test-statistics.md): read to run a test;
   variance reduction, one decision metric, guardrail thresholds.
 - [Marketplace tests](frameworks/marketplace-and-interference-tests.md):
-  read when arms share scarce supply (switchback, cluster, windows).
+  read when arms share scarce supply.
 - [Benchmarks and lead quality](frameworks/benchmarks-and-lead-quality.md):
-  read before quoting a benchmark or weighing volume against quality.
-- [Conversion counting](frameworks/conversion-counting.md): read when
-  conversions happen in chat, by phone or offline.
+  read before quoting a benchmark.
+- [Conversion counting](frameworks/conversion-counting.md): read for
+  chat, phone or offline conversions.
 - [Chats and answered rate](frameworks/chat-attribution-and-answered-rate.md):
-  read for tracked link to chat, hours layouts, labelling a sample.
+  read for tracked chat links and labelling a sample.
 - [Claims cross-check](frameworks/claims-cross-check.md): read to check the
   page's prices, free, slots and ratings against each other.
 - [Survey design](frameworks/survey-design.md): read to write surveys.
@@ -193,9 +197,9 @@ Frameworks:
 - [Arabic evidence](frameworks/arabic-rtl-evidence.md): read for Arabic.
 - [Wallet tests](frameworks/wallet-and-bnpl-tests.md): read for pay-later.
 - [Business models](frameworks/business-models-compared.md): read to
-  choose methods for lead, e-commerce or booking clients.
+  choose methods per client type.
 - [Microcopy](frameworks/microcopy-and-ux-writing.md): read for buttons,
-  labels, errors, confirmations; holds who signs brand wording.
+  labels, errors; holds who signs brand wording.
 - [Accessibility](frameworks/accessibility-for-conversion.md): read to
   check WCAG 2.2 AA basics on the money path; holds the rule for
   accessibility wording in client material.
@@ -218,15 +222,11 @@ Examples:
 - [Page spec: Sahaab](examples/landing-page-spec-sahaab-skin-clinic.md):
   a bilingual `landing-page-spec`.
 - [Low-traffic plan: Tharwa](examples/low-traffic-plan-tharwa-advisory.md):
-  improving a page that cannot be tested.
-- [Assessment: Sahaab](examples/sahaab-assessment-conversion.md): a finished
-  `assessment-conversion`.
-- [One-person site: Falak](examples/low-traffic-plan-falak-pottery.md): a
-  small site with no test.
-- [Switchback plan: Bayt Fix](examples/switchback-plan-bayt-fix.md): a
-  marketplace test on shared supply.
-- [Launch page: Rawda](examples/landing-page-spec-rawda-open-day.md): an
-  open-day registration `landing-page-spec`.
+  a page that cannot be tested.
+- [Assessment: Sahaab](examples/sahaab-assessment-conversion.md): finished.
+- [One-person site: Falak](examples/low-traffic-plan-falak-pottery.md): no test.
+- [Switchback: Bayt Fix](examples/switchback-plan-bayt-fix.md): shared supply.
+- [Launch page: Rawda](examples/landing-page-spec-rawda-open-day.md): open day.
 
 Checklists and context:
 - [Pre-handoff checklist](checklists/pre-handoff.md): read before any
