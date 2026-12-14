@@ -1,0 +1,120 @@
+# Depth scores: cro-specialist (D16)
+
+Scale 0 to 3 against LEDGER 4gt and 4gx. Script check (Choosing,
+sources, read date, traps) then a hand read of changed files; the
+script under-reads files with few citations.
+Format: path, score, what is missing.
+
+- frameworks/behaviour-models-and-evidence.md: 0: no Choosing, undated
+- frameworks/calls-to-action.md: 0: no Choosing, undated, thin traps
+- frameworks/chat-attribution-and-answered-rate.md:
+  0: no Choosing, few sources, undated
+- frameworks/claims-cross-check.md: 0: no Choosing, few sources, undated
+- frameworks/conversion-counting.md: 0: no Choosing, undated
+- frameworks/form-design-evidence.md: 1 -> 2 (deepened in D16)
+- frameworks/friction-and-anxiety.md: 0: no Choosing, undated, thin traps
+- frameworks/message-match-and-first-screen.md:
+  0: no Choosing, undated, thin traps
+- frameworks/offers-and-dark-patterns.md: 0: no Choosing, undated, thin traps
+- frameworks/survey-design.md: 0: no Choosing, undated, thin traps
+- frameworks/trust-and-social-proof.md: 0: no Choosing, undated, thin traps
+- library/examples/cro-tooling-gym.md: 0: no Choosing, few sources, thin traps
+- library/f5/page-craft-brief.md:
+  0: no Choosing, few sources, undated, traps or rules t
+- library/f5/page-craft-lamsa-fitness.md:
+  0: no Choosing, few sources, thin traps
+- library/f5/research-sprint-noor-dental.md:
+  0: no Choosing, few sources, thin traps
+- library/f5/research-sprint.md:
+  0: no Choosing, few sources, undated, traps or rules t
+- library/f5/test-build-and-launch.md:
+  0: no Choosing, few sources, undated, traps or rules t
+- library/f5/test-build-marsa-furniture.md: 0: no Choosing, few sources
+- library/j8/programme-review-sidra-logistics.md:
+  0: no Choosing, few sources, undated, traps or rules t
+- library/j8/programme-review.md:
+  0: no Choosing, few sources, undated, traps or rules t
+- library/j8/statistics-readout.md: 0: no Choosing, few sources, undated
+- library/j8/stats-readout-souq-fresh.md:
+  0: no Choosing, few sources, undated, traps or rules t
+- playbooks/arabic-reader-review.md:
+  0: no Choosing, few sources, undated, traps or rules t
+- playbooks/assess-from-outside.md: 0: no Choosing, few sources, undated
+- playbooks/cro-audit.md: 0: no Choosing, few sources, undated
+- playbooks/cro-tool-build.md: 0: no Choosing, few sources, thin traps
+- playbooks/forms-and-lead-flows.md:
+  0: no Choosing, few sources, undated, traps or rules t
+- playbooks/hypotheses-and-backlog.md:
+  0: no Choosing, few sources, undated, traps or rules t
+- playbooks/landing-page-spec.md: 0: no Choosing, undated, thin traps
+- playbooks/rollout-and-learning.md:
+  0: no Choosing, few sources, undated, traps or rules t
+- playbooks/site-audit-fix-list.md:
+  0: no Choosing, few sources, undated, traps or rules t
+- playbooks/usability-tests-and-interviews.md:
+  0: no Choosing, undated, thin traps
+- playbooks/user-research.md: 0: no Choosing, undated
+- playbooks/wireframe-and-component-rules.md:
+  0: no Choosing, few sources, undated, traps or rules t
+- frameworks/accessibility-for-conversion.md: 1: no Choosing, thin traps
+- frameworks/analytics-for-cro.md: 1: no Choosing
+- frameworks/arabic-rtl-evidence.md: 1: no Choosing, thin traps
+- frameworks/benchmarks-and-lead-quality.md: 1: no Choosing, thin traps
+- frameworks/business-models-compared.md: 1: few sources, undated
+- frameworks/gated-content-decisions.md: 1: no Choosing, thin traps
+- frameworks/microcopy-and-ux-writing.md: 1: no Choosing, thin traps
+- frameworks/prompts-and-overlays.md: 1: no Choosing, thin traps
+- frameworks/seo-split-tests.md: 1: no Choosing, thin traps
+- frameworks/session-replay-and-privacy.md: 1: no Choosing, thin traps
+- frameworks/wallet-and-bnpl-tests.md: 1: no Choosing, thin traps
+- library/examples/cro-tooling-clinic.md: 1: no Choosing, thin traps
+- library/examples/cro-tooling-shop.md: 1: no Choosing, thin traps
+- library/f5/channel-scent.md: 1: undated
+- library/f5/experiment-qa.md: 1: few sources, undated, thin traps
+- library/f5/feature-flags.md: 1: undated
+- library/f5/first-click-and-five-second.md: 1: undated
+- library/f5/headline-and-value-prop.md: 1: undated
+- library/f5/jtbd-and-language-mining.md: 1: undated
+- library/f5/merchandising-tests.md: 1: undated
+- library/f5/multivariate-and-bandits.md: 1: undated
+- library/f5/pricing-page-tests.md: 1: undated
+- library/f5/research-led-model.md: 1: undated
+- library/f5/segmentation.md: 1: few sources, undated
+- library/f5/shipping-and-delivery-messaging.md: 1: undated
+- library/f5/site-search-analysis.md: 1: undated, thin traps
+- library/f5/subscription-flows.md: 1: undated
+- library/f5/video-on-page.md: 1: undated
+- library/j8/b2b-pages.md: 1: few sources
+- library/j8/cart-recovery-on-site.md: 1: few sources
+- library/j8/listing-tests.md: 1: few sources
+- library/j8/prioritisation-models.md: 1: few sources
+- library/j8/programme-management.md: 1: few sources
+- library/j8/saas-activation.md: 1: few sources
+- library/m14/choosing-research-method.md: 1: few sources
+- library/m14/playbook-prototype-round.md: 1: few sources, thin traps
+- library/m14/uae-benchmarks-refresh.md: 1: few sources
+- playbooks/clarity-settings.md: 1: no Choosing
+- playbooks/experiment-plan.md: 1: no Choosing, few sources, undated
+- playbooks/low-traffic-pages.md: 1: no Choosing, undated
+- playbooks/small-scale-personalisation.md: 1: no Choosing, thin traps
+- playbooks/store-conversion.md: 1: no Choosing, undated
+- playbooks/test-platform-statistics.md: 1: no Choosing
+- tools.md: 1: no Choosing, thin traps
+- uae.md: 1: no Choosing, thin traps
+- frameworks/marketplace-and-interference-tests.md: 2: no Choosing
+- frameworks/page-speed-and-mobile.md: 2: no Choosing
+- frameworks/test-statistics.md: 2: no Choosing
+- library/f5/card-sorting-and-tree-tests.md: 2: none
+- library/f5/growthbook-setup.md: 2: none
+- library/j8/bayesian-reading.md: 2: few sources
+- library/j8/cuped-worked.md: 2: few sources
+- library/j8/sample-ratio-diagnosis.md: 2: none
+- library/m14/consent-and-test-branches.md: 2: none
+- library/m14/prototype-tests.md: 2: none
+- playbooks/ai-referred-visitors.md: 2: no Choosing
+- playbooks/heuristic-evaluation.md: 1 -> 3 (deepened in D16)
+- library/f5/test-engineering.md: 3: none
+- library/j8/sequential-testing.md: 3: none
+- library/m14/test-platform-reference.md: 1 -> 3 (deepened in D16)
+- playbooks/funnel-analysis.md: 1 -> 3 (deepened in D16)
+

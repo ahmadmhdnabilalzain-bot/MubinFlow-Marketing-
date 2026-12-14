@@ -1883,3 +1883,267 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: VWO documentation has moved to help.wingify.com; sections
   such as Getting Started and Settings; articles not read
+
+## S13500
+- title: Optimizely Web Experimentation JavaScript snippet
+- publisher: Optimizely
+- url: https://docs.optimizely.com/web-experimentation/docs/optimizely-web-experimentation-javascript-snippet
+- published: 2026-11-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: one-line snippet per project; never modify it; separate projects
+  for development, production and domains; place first in the head before
+  analytics code
+
+## S13501
+- title: Install the snippet as a non-blocking resource
+- publisher: Optimizely
+- url: https://docs.optimizely.com/web-experimentation/docs/install-the-snippet-as-a-non-blocking-resource
+- published: 2026-11-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: defer or async only as a last resort; harms pageview and bounce
+  metrics and integrations; flicker needs a masking rule for above-the-fold
+  tests
+
+## S13502
+- title: Site performance best practices (page flickering)
+- publisher: Optimizely
+- url: https://docs.optimizely.com/web-experimentation/docs/HnnD-site-performance-best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: snippet as first script in the head, in the server response,
+  self-hosted, synchronous, with preload and preconnect; jQuery 1.11.3 minimum
+  if used
+
+## S13503
+- title: Update traffic allocation and distribution
+- publisher: Optimizely
+- url: https://docs.optimizely.com/web-experimentation/docs/FI06-update-traffic-allocation-and-distribution
+- published: 2026-11-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: default 100 per cent allocation, equal split; do not change a live
+  test; stopping a variation differs from setting it to 0 per cent
+
+## S13504
+- title: Calculate the statistical likelihoods using Stats Engine
+- publisher: Optimizely
+- url: https://docs.optimizely.com/experimentation-strategy/docs/calculate-the-statistical-likelihoods-of-variations-using-stats-engine
+- published: 2026-11-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: results may be read while running whatever the preset sample size,
+  goals or variations; false discovery rate control and Stats Accelerator
+  named; articles beyond the overview not read
+
+## S13505
+- title: Cookies and localStorage in the snippet
+- publisher: Optimizely
+- url: https://docs.optimizely.com/web-experimentation/docs/cookies-and-localstorage-in-snippets
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first-party cookies; visitor id six months; opt-out cookie ten
+  years; session 30 minutes; script-set cookies capped at seven days under
+  Safari tracking prevention
+
+## S13506
+- title: Understanding Statistical Configuration (SmartStats)
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/hc/en-us/articles/59066061272857-Understanding-Statistical-Configuration
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sequential or fixed horizon; correction none, Bonferroni or Sidak;
+  ROPE, MDE, false positive rate and power per metric; applies to accounts not
+  on the Data Platform
+
+## S13507
+- title: Synchronous SmartCode in Wingify
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/hc/en-us/articles/58793817680409-Synchronous-SmartCode-in-Wingify
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: synchronous code runs in page order, cached with 304 responses,
+  single-page support built in; asynchronous is the default
+
+## S13508
+- title: Asynchronous SmartCode in Wingify
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/hc/en-us/articles/58793857780633-Asynchronous-SmartCode-in-Wingify
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: settings_tolerance and library_tolerance timeouts; control shows
+  if the library is late; library_tolerance only in version 2.2 and earlier
+
+## S13509
+- title: Configuring SmartCode for cookie consent
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/hc/en-us/articles/58793817111961-Configuring-Wingify-SmartCode-for-Your-Website-s-Cookie-Consent
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: consent detection, full or partial block, detection timeout,
+  pending status, cookie allow-list _wingify* for accounts from 14 June 2026
+  and _vwo* before
+
+## S13510
+- title: Estimate the duration to reach significance
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/hc/en-us/articles/59097044677785-Estimate-the-Duration-to-Get-Statistically-Significant-Results-From-Your-Test-in-Wingify
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Bayesian duration calculator; waits for 100 visitors or four hours
+  and ten base conversions; significance threshold adjustable from 95 per cent
+
+## S13511
+- title: Working of the multi-armed bandit in Wingify
+- publisher: Wingify (VWO)
+- url: https://help.wingify.com/hc/en-us/articles/58824142306585-Understand-the-Working-of-Multi-Armed-Bandit-in-Wingify
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: epsilon-greedy bandit with learned variation weights; traffic
+  split moves toward better variations
+
+## S13512
+- title: Statistical Methods Used
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/10157554451085-statistical-methods-used
+- published: 2026-11-26
+- retrieved: 2026-12-14
+- tier: P
+- supports: t-tests since 13 October 2023; confidence, test type, correction,
+  presets; dynamic and fixed power; sequential confidence sequences with
+  tuning value; Bayesian threshold; plan limits
+
+## S13513
+- title: Sample Ratio Mismatch (SRM)
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/4412567998221-what-is-srm
+- published: 2026-07-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: chi-square test flags at 99 per cent confidence; enabled in
+  project configuration; natural flag rate of 6 to 10 per cent cited from
+  Lukas Vermeer
+
+## S13514
+- title: Why the Convert code belongs in the head block
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/205159905-why-should-the-convert-experiments-code-be-included-in-the-head-block
+- published: 2026-07-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: script in the head of every page for faster switch before the
+  visitor sees a difference and truer tracking
+
+## S13515
+- title: Multi-Armed Bandit and Auto-Allocation in Convert
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/multi-armed-bandit-mab-auto-allocation-in-convert
+- published: 2026-07-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: Thompson sampling default, epsilon-greedy and UCB strategies;
+  works with frequentist and Bayesian reports
+
+## S13516
+- title: A/A Experiments
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/115000007112-a-a-experiments
+- published: 2026-07-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: original against an identical copy; no winner expected; a winner
+  signals set-up or measurement issues though chance can still give one
+
+## S13517
+- title: How to configure a website to work with Convert
+- publisher: Convert Experiences
+- url: https://support.convert.com/hc/en-us/articles/how-should-you-configure-a-web-site-to-work-with-converts-technology
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: add Convert sources to the existing content security policy
+  (script, connect, img, style); test in the console; visual editor needs
+  framing allowed
+
+## S13518
+- title: AB Tasty support home
+- publisher: Wingify (AB Tasty address)
+- url: https://support.abtasty.com/hc/en-us
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the address now serves the Wingify documentation home; no AB Tasty
+  tag or flicker article was reached
+
+## S13519
+- title: Webflow Optimize
+- publisher: Webflow
+- url: https://webflow.com/optimize
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: experiments, personalisation and AI Optimize with real-time
+  allocation and multi-variable tests; help centre and statistics pages were
+  behind a bot check
+
+## S13520
+- title: 10 Usability Heuristics for User Interface Design
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/ten-usability-heuristics/
+- published: 1994-04-24
+- retrieved: 2026-12-14
+- tier: P
+- supports: the ten heuristics, unchanged since 1994; last reviewed 30 January
+  2024; broad rules of thumb, not specific guidelines
+
+## S13521
+- title: Severity Ratings for Usability Problems
+- publisher: Nielsen Norman Group (Jakob Nielsen)
+- url: https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/
+- published: 1994-11-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: severity from frequency, impact and persistence; 0 to 4 scale;
+  rate after the hunt on the merged list; mean of three raters satisfactory,
+  single rater unreliable
+
+## S13522
+- title: How to Conduct a Heuristic Evaluation
+- publisher: Nielsen Norman Group (Moran, Gordon)
+- url: https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/
+- published: 2023-06-25
+- retrieved: 2026-12-14
+- tier: P
+- supports: three to five independent evaluators; 1 to 2 hour timebox; narrow
+  scope; two passes; hidden evaluations until done; a violation is not always
+  a defect; cannot replace user research
+
+## S13523
+- title: How Many Test Users in a Usability Study?
+- publisher: Nielsen Norman Group (Jakob Nielsen)
+- url: https://www.nngroup.com/articles/how-many-test-users/
+- published: 2012-06-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: five users for qualitative studies; at least 20 for quantitative;
+  15 per group for card sorting; 39 for stable eyetracking heatmaps
+
+## S13524
+- title: [GA4] Funnel exploration
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9327974
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open and closed funnels, order and first-run counting, up to 10
+  steps and 4 segments, direct or indirect follow, within-time limit,
+  breakdown to first value, elapsed time, next action

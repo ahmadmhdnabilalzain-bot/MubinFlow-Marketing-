@@ -1036,3 +1036,47 @@
 - tier: S
 - supports: index of the IPA effectiveness publications; the reports
   themselves were not opened today
+
+## S13530
+- title: Jobs to Be Done Theory
+- publisher: Christensen Institute
+- url: https://www.christenseninstitute.org/theory/jobs-to-be-done/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: definition as circumstances or forces that drive decisions;
+  functional, social and emotional dimensions; condominium case (anxiety of
+  giving up a dining table), milkshake case (competitor is bananas and
+  bagels), tax software case
+
+## S13531
+- title: Jobs-to-be-Done: a comprehensive guide
+- publisher: Strategyn (Tony Ulwick)
+- url: https://strategyn.com/jobs-to-be-done/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: six phases of outcome-driven innovation; the eight-step universal
+  job map; 50 to 150 desired outcomes; importance and satisfaction survey;
+  vendor-reported success rates are marketing claims
+
+## S13532
+- title: Use Keyword Planner
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7337243
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: billing needed for basic access; forecasts refreshed daily from
+  the last 7 to 10 days adjusted for seasonality; plan weekly when markets
+  move; forecast depends on bid, budget, ad quality and landing page
+
+## S13533
+- title: Refine your new keywords in Keyword Planner
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6325025
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: filters, location and language and network settings, date range
+  for seasonal trends, breakdown by platform and location

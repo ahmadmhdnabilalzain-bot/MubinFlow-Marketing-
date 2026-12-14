@@ -1038,3 +1038,60 @@ Every volatile fact in this pack carries a tag from this list.
 - tier: P
 - supports: an experiment measures whether a change moved a metric; a
   feature gate rolls out without measuring lift; layers and holdouts
+
+## S13525
+- title: About seasonality adjustments
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10369906
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: for events of 1 to 7 days, weaker past 14 days; Target CPA and
+  Target ROAS on Search, Shopping, Demand Gen, Display and all strategies on
+  Performance Max; not in Travel; manager-level scope; new client accounts do
+  not inherit
+
+## S13526
+- title: About Smart Bidding learning
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13020501
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: learning status up to 7 days from new strategy, composition change
+  or goal change; budget, target, creative and targeting changes never trigger
+  it; convergence in 1 to 2 conversion cycles
+
+## S13527
+- title: About data exclusions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10370710
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: exclusions work on clicks; cover conversion delay and at least 90
+  per cent of affected clicks; do not remove or backfill into bidding;
+  backfill for reporting after 5 days; not for Hotel and Travel
+
+## S13534
+- title: Forecasting: Principles and Practice, 3rd ed., chapter 5
+- publisher: Hyndman and Athanasopoulos (OTexts)
+- url: https://otexts.com/fpp3/toolbox.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: benchmark methods (mean, naive, seasonal naive, drift) to beat;
+  prediction interval multipliers 1.28 and 1.96; spread grows with horizon;
+  bootstrap for non-normal errors; scaled errors (MASE) over percentage
+  errors; time series cross-validation on a rolling origin
+
+## S13535
+- title: Use Keyword Planner (forecasts)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7337243
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: forecasts refreshed daily from the last 7 to 10 days adjusted for
+  seasonality; depend on bid, budget, ad quality and landing page; plan weekly
+  when markets move
