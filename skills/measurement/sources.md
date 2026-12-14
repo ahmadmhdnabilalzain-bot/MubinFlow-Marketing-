@@ -2745,3 +2745,54 @@
 - supports: 11.4 million population, 11.3 million internet users (99.0
   percent), 12.5 million social media user identities (110 percent),
   23.0 million connections (202 percent), re-read
+
+## S18015
+- title: Investigate report discrepancies
+- publisher: Google Ad Manager Help
+- url: https://support.google.com/admanager/answer/6160380
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: same date range and time zone; variances up to 20 percent
+  common with a third-party ad server; under 2 percent with the
+  Campaign Manager 360 tag creative type
+
+## S18016
+- title: Click and impression counting discrepancies
+- publisher: Google Campaign Manager 360 Help
+- url: https://support.google.com/dcm/answer/2835377
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: discrepancies with under 1,000 impressions cannot be
+  investigated; contact support while the campaign is live
+
+## S18017
+- title: Reporting discrepancies
+- publisher: Google Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/2721749
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: interface statistics for the last 48 to 72 hours are
+  preliminary; compare generated reports; align time zones
+
+## S18018
+- title: MRC Viewable Ad Impression Measurement Guidelines
+- publisher: Media Rating Council and IAB
+- url: https://www.iab.com/wp-content/uploads/2015/06/MRC-Viewable-Ad-Impression-Measurement-Guideline.pdf
+- published: 2014
+- retrieved: 2026-12-14
+- tier: P
+- supports: 50 percent of pixels in view for one continuous second
+  (display); 30 percent for ad units of 242,500 pixels or more
+
+## S18019
+- title: Data freshness (Google Analytics)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11198161
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard intraday 2 to 6 hours, daily 12 hours, processing
+  can take 24 to 48 hours and reports may change

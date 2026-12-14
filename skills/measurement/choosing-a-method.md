@@ -1,5 +1,8 @@
 # Choosing a method: mix model, lift test, attribution, experiment
 
+Verified: 2026-12-14. Data minimums re-read from the vendors' pages
+([incrementality](incrementality.md): [S18009], [S18010], [S18008]).
+
 Four tools answer four different questions. Pick by the question, not
 by which tool is newest. The tools live in `packages/mix-model` (MX1,
 `runMixModel`),
@@ -32,9 +35,13 @@ model plus at least one test to anchor it.
   [incrementality](incrementality.md).
 - **How should the whole budget be split, and where is it saturating?**
   Use the mix model (MX1): daily spend by channel against revenue.
-  It needs enough history and spend that moves. Under about 26 weeks
-  the tool says the data is too short; believe it and fall back to a
-  lift test or a pulse test. Treat the answer as a hypothesis that a
+  It needs enough history and spend that moves. The in-house tool
+  refuses under 56 days (its code) and flags short data. Vendor
+  guidance is much higher: Meridian says two
+  years of weekly data gives too few points for a national model of 26
+  parameters, and Robyn asks for at least two years [S18009][S18010].
+  Believe the tool when it says the data is too short and fall back to
+  a lift test or a pulse test. Treat the answer as a hypothesis that a
   lift test then confirms.
 - **How do the paths we can see share the credit?** Use attribution
   (AT1): Markov removal effect and Shapley value beside first, last,
@@ -62,15 +69,16 @@ matters for this decision and choose the tool that is not weak there
    of fixed rules before looking.
 4. One lift test on the channel with the most spend and the most
    doubt, usually brand search or retargeting.
-5. A mix model once there are 26 weeks or more of daily data and the
-   lift result to compare it with.
+5. A mix model once there is a long history (the tool's floor is 56
+   days; vendor guidance is two years of weekly data) and a lift
+   result to compare it with.
 
 ## When the answer is "none of them yet"
 
 - A one-city business with under 100 conversions a month: no lift
   test and no model. Run pulse tests and pre-registered page tests,
   and say the budget call rests on judgement.
-- Under 26 weeks of data and no test possible: report attribution
+- A short history and no test possible: report attribution
   as contribution, label it so, and put the first lift test in the
   plan.
 - A client wants "proof" before any data exists: decline the word.
