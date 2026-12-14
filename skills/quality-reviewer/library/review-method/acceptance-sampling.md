@@ -99,9 +99,9 @@ check.
   100 per cent and re-present it. A second draw taken only after a failure
   breaks the risks the plan promised [judgment].
 - Switching rules (the normal, tightened and reduced plans of the
-  published scheme [S21000]; their exact trigger counts are in the paid
-  standard and not read here [unverified]): after two rejects in a short
-  run, tighten
+  published scheme [S21000]; the trigger counts and the reduced-inspection
+  limit table are in [switching](../../frameworks/inspection-switching.md)
+  [S36000]): after two rejects in a short run, tighten
   (larger n or smaller c) until the supplier shows a run of passes
   [judgment]. For an agency: a maker with two returns in a month is
   sampled harder the next month.

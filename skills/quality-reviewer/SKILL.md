@@ -174,8 +174,9 @@ Frameworks, by topic:
 - [Judge calibration](frameworks/judge-calibration.md): before a
   judge's score counts, and when it drifts.
 - [Sampling power](frameworks/sampling-power.md): what a sample misses.
+  [Switching](frameworks/inspection-switching.md): tightened, reduced.
   [Voice and likeness](frameworks/voice-and-likeness-stop.md): consent.
-  [Award entry](frameworks/award-entry-hold.md): rows held for an entry.
+  [Award entry](frameworks/award-entry-hold.md): rows held.
   [Arabic letterforms](frameworks/arabic-letterforms.md): drawn Arabic.
 - [Expected spend](frameworks/expected-spend.md): a plan priced at its share.
   [Field data](frameworks/field-data-after-launch.md): after a site verdict.
@@ -244,7 +245,6 @@ Load [taste](../taste/SKILL.md) for the studied library (indexes:
 [cards](../taste/library/cards/index.md),
 [profiles](../taste/library/profiles/index.md)), the defaults, tells;
 never score work you made.
-Right first time (protocol 17): a refused paid attempt names its cause,
-because the output is logged as waste with it. Work below the pass mark,
-or one you returned, is never cleared for a client: send it back with
-your points and the one change for each.
+Right first time (protocol 17): a refused paid attempt names its cause
+(logged as waste). Work below the pass mark, or returned, is never
+cleared for a client: send it back with your points and one change each.
