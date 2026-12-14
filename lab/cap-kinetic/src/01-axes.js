@@ -1,5 +1,6 @@
 import { AXES, setAxes, fitWidth, splitChars } from './lib/axes.js';
 import { startLoop, sectionProgress } from './lib/loop.js';
+import { makeWall } from './lib/wall.js';
 import {
   ready, reduced, coarse, pinned, clamp, lerp, ease,
 } from './lib/env.js';
@@ -44,7 +45,31 @@ function proximity(chars, R) {
   });
 }
 
+/** Phone: the word is cut in two so the letters can be tall. */
+function narrowRows() {
+  const wall = document.querySelector('.wall');
+  const note = wall.querySelector('.wallnote');
+  wall.querySelectorAll('.wrow').forEach((r) => r.remove());
+  ['STRE', 'TCH', 'STRE', 'TCH', 'STRE', 'TCH'].forEach((t) => {
+    const row = document.createElement('div');
+    row.className = 'wrow';
+    row.innerHTML = `<div class="w" data-w="${t}"></div>`;
+    wall.insertBefore(row, note);
+  });
+  wall.style.setProperty('--n', 6);
+}
+
+function buildWall() {
+  if (innerWidth < 600) narrowRows();
+  const rows = [...document.querySelectorAll('.wrow .w')].map((el) => {
+    const units = splitChars(el, el.dataset.w);
+    return { el, units, scale: 1 };
+  });
+  return makeWall(rows);
+}
+
 ready(() => {
+  const wall = buildWall();
   const chars = [...splitChars($('line1')), ...splitChars($('line2'))];
   const prox = $('prox');
   if (!pointer.live) { pointer.x = 0.4; pointer.y = 0.45; }
@@ -52,6 +77,9 @@ ready(() => {
   startLoop((dt, v, t) => {
     pointer.sx = lerp(pointer.sx, pointer.x, 1 - Math.exp(-dt * 10));
     pointer.sy = lerp(pointer.sy, pointer.y, 1 - Math.exp(-dt * 10));
+    const idle = { x: 0.5 + 0.38 * Math.sin(t * 0.7),
+      y: 0.5 + 0.3 * Math.sin(t * 0.43) };
+    wall(pointer.live && !coarse ? pointer : idle);
     heroFrame(t);
     const pr = prox.getBoundingClientRect();
     if (pr.top < innerHeight && pr.bottom > 0)

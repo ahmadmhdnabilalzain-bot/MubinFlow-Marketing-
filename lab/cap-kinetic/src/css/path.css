@@ -1,12 +1,12 @@
-.road { position: relative; height: 230svh; background: var(--cream); }
+.road { position: relative; height: 300svh; background: var(--ink); }
 #roadsvg {
   position: sticky; top: 0; width: 100%; height: 100svh; display: block;
   overflow: visible;
 }
 .onpath {
-  font: 900 130px var(--serif); text-transform: uppercase;
+  font: 900 118px var(--serif); text-transform: uppercase;
   font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
-  fill: var(--tomato); word-spacing: 0.35em;
+  fill: var(--lime); word-spacing: 0.3em;
 }
 
 .stick {

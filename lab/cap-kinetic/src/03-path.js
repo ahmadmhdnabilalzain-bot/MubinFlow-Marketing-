@@ -3,25 +3,30 @@ import { startLoop, sectionProgress } from './lib/loop.js';
 import { ready, reduced, pinned, clamp } from './lib/env.js';
 
 const $ = (id) => document.getElementById(id);
-const tp = $('tp'), ring = $('ring'), road = $('road');
+const tp = $('tp'), road = $('road');
 let fillLines = [];
 
-/** The phone gets a taller curve and a smaller type size. */
-function fitRoad() {
-  const svg = $('roadsvg');
-  const tall = innerWidth < 600;
-  svg.setAttribute('viewBox', tall ? '0 0 560 1212' : '0 0 1440 800');
-  $('curve').setAttribute('d', tall
-    ? 'M-60 1150 C 260 1000, 560 900, 300 640 S 60 300, 620 120'
-    : 'M-120 560 C 240 260, 520 760, 860 460 S 1400 240, 1700 380');
-  svg.querySelector('.onpath').style.fontSize = tall ? '88px' : '130px';
+/**
+ * A clockwise spiral, outer end first. Clockwise on screen keeps the
+ * glyphs on the outer, fanning side of the bend, so letters never
+ * crowd each other (the tight S-curve of round 1 did).
+ */
+function spiral(turns = 3.1, r0 = 470, r1 = 120, step = 3) {
+  const pts = [];
+  const n = Math.round((turns * 360) / step);
+  for (let i = 0; i <= n; i++) {
+    const a = (i * step * Math.PI) / 180;
+    const r = r0 + ((r1 - r0) * i) / n;
+    const x = (500 + r * Math.cos(a)).toFixed(1);
+    pts.push(`${x} ${(500 + r * Math.sin(a)).toFixed(1)}`);
+  }
+  return `M${pts.join(' L')}`;
 }
 
 function frame(dt, velocity, t) {
   const p = pinned ?? sectionProgress(road);
   if (!reduced) {
-    tp.setAttribute('startOffset', `${(8 - p * 140 - t * 1.2).toFixed(2)}%`);
-    ring.style.setProperty('--rot', `${(p * 540 + t * 8).toFixed(1)}deg`);
+    tp.setAttribute('startOffset', (-p * 2400 - t * 14).toFixed(1));
   }
   for (const l of fillLines) {
     const r = l.getBoundingClientRect();
@@ -31,8 +36,7 @@ function frame(dt, velocity, t) {
 }
 
 ready(() => {
-  fitRoad();
-  addEventListener('resize', fitRoad);
+  $('curve').setAttribute('d', spiral());
   autoSplit($('fill'), (lines) => { fillLines = lines; });
   startLoop(frame);
 });

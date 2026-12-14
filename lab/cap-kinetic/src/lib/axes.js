@@ -19,8 +19,8 @@ export function fitWidth(el, box, base = 100) {
 }
 
 /** Wrap each character in a span (Latin only: never use for Arabic). */
-export function splitChars(el) {
-  const text = el.textContent;
+export function splitChars(el, given) {
+  const text = given ?? el.textContent;
   el.setAttribute('aria-label', text);
   el.textContent = '';
   return [...text].map((ch) => {
