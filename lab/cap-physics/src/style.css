@@ -1,22 +1,31 @@
 :root {
-  --bg: #e9edf4; --ink: #14161b; --mute: #565d6e; --acc: #2438ff;
-  --card: #ffffff; --line: #d3d9e6; --gutter: 16px;
+  --bg: #e7e0d3; --ink: #17140f; --mute: #5b5446; --acc: #e8501c;
+  --card: #f4efe4; --line: #cfc6b4; --gutter: 16px;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #101218; --ink: #eef1f7; --mute: #a3aabb; --acc: #7b8bff;
-    --card: #1a1d27; --line: #2c3142;
+    --bg: #14110d; --ink: #f1ebdd; --mute: #a89f8c; --acc: #ff7a45;
+    --card: #1f1a14; --line: #342d23;
   }
 }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); }
+html, body { margin: 0; color: var(--ink); }
+html { background-color: var(--bg); }
+/* Ground with depth: warm vignette plus film grain over everything. */
+html { background-image: radial-gradient(120% 90% at 20% 10%,
+  color-mix(in srgb, var(--bg) 70%, #fff) 0%, var(--bg) 55%,
+  color-mix(in srgb, var(--bg) 82%, #000) 100%);
+  background-attachment: fixed; }
+body::after { content: ""; position: fixed; inset: 0; z-index: 1;
+  pointer-events: none; opacity: .5; mix-blend-mode: multiply;
+  background-image: url("/grain.svg"); }
 body { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
 canvas.stage { position: fixed; inset: 0; width: 100%; height: 100%;
   display: block; touch-action: none; }
 .poster { position: fixed; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 100%; }
 .copy { position: relative; z-index: 2; padding: 28px var(--gutter);
-  max-width: 640px; pointer-events: none; }
+  max-width: 760px; pointer-events: none; }
 .copy h1 { font-size: clamp(30px, 5.2vw, 64px); line-height: 1.02;
   letter-spacing: -0.03em; margin: 0 0 12px; font-weight: 650; }
 .copy p { margin: 0; color: var(--mute); max-width: 44ch; }
@@ -25,8 +34,8 @@ canvas.stage { position: fixed; inset: 0; width: 100%; height: 100%;
 .hud { position: fixed; left: var(--gutter); bottom: 10px; z-index: 3;
   font: 11px/1.4 ui-monospace, Menlo, monospace; color: var(--mute);
   pointer-events: none; }
-.btn { font: 600 15px/1 system-ui, sans-serif; color: #fff;
-  background: var(--acc); border: 0; border-radius: 999px;
+.btn { font: 600 15px/1 system-ui, sans-serif; color: var(--bg);
+  background: var(--ink); border: 0; border-radius: 999px;
   padding: 16px 24px; min-height: 48px; cursor: pointer; }
 .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 @media (min-width: 900px) {

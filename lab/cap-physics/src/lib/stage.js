@@ -1,7 +1,7 @@
 // Renderer, fixed camera, HDRI, key/rim light with soft shadows onto a
 // back catcher. Same studio look as lab/craft-3d, trimmed for physics.
 import {
-  Color, DirectionalLight, EquirectangularReflectionMapping, Mesh,
+  DirectionalLight, EquirectangularReflectionMapping, Mesh,
   NeutralToneMapping, PCFShadowMap, PerspectiveCamera, PlaneGeometry,
   PMREMGenerator, Scene, ShadowMaterial, SRGBColorSpace, WebGLRenderer,
 } from 'three';
@@ -11,9 +11,10 @@ import { pickDpr } from './tier.js';
 const FOV = 30;
 const DIST = 24;
 
-export function makeStage(canvas, tier, bg = '#e9edf4') {
+export function makeStage(canvas, tier) {
   const renderer = new WebGLRenderer({
-    canvas, antialias: tier.msaa > 0, powerPreference: 'high-performance',
+    canvas, antialias: tier.msaa > 0, alpha: true,
+    powerPreference: 'high-performance',
   });
   renderer.outputColorSpace = SRGBColorSpace;
   renderer.toneMapping = NeutralToneMapping;
@@ -21,7 +22,6 @@ export function makeStage(canvas, tier, bg = '#e9edf4') {
   renderer.shadowMap.type = PCFShadowMap;
   renderer.shadowMap.autoUpdate = false; // we flag it per rendered frame
   const scene = new Scene();
-  scene.background = new Color(bg);
   const camera = new PerspectiveCamera(FOV, 1, 1, 80);
   camera.position.set(0, 0, DIST);
   const view = { w: 1, h: 1, hw: 1, hh: 1 };

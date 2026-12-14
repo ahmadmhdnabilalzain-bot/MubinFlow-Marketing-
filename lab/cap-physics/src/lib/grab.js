@@ -36,9 +36,9 @@ export class Grab {
 
   down(e) {
     this.aim(e);
-    const hit = this.ray.intersectObjects(this.pickables(), false)[0];
+    const hit = this.ray.intersectObjects(this.pickables(), true)[0];
     if (!hit) return;
-    this.held = this.sim.items.find((it) => it.obj === hit.object);
+    this.held = this.itemOf(hit.object);
     this.canvas.setPointerCapture(e.pointerId);
     this.plane.constant = -hit.point.z; // drag in the plane we grabbed
     this.anchor.copy(hit.point).sub(this.held.obj.position)
@@ -48,10 +48,19 @@ export class Grab {
     this.onWake();
   }
 
+  // Hit may be a child mesh of a loaded model: walk up to the item root.
+  itemOf(obj) {
+    for (let o = obj; o; o = o.parent) {
+      const it = this.sim.items.find((i) => i.obj === o);
+      if (it) return it;
+    }
+    return null;
+  }
+
   move(e) {
     this.aim(e);
     if (!this.held) {
-      const hit = this.ray.intersectObjects(this.pickables(), false)[0];
+      const hit = this.ray.intersectObjects(this.pickables(), true)[0];
       this.canvas.style.cursor = hit ? 'grab' : 'default';
       return;
     }

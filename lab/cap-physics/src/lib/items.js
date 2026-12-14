@@ -1,8 +1,8 @@
 // Pile objects: five shapes, five materials, matching Rapier colliders.
 // Geometry and collider come from one size table so they cannot drift.
 import {
-  CapsuleGeometry, LatheGeometry, Mesh, MeshPhysicalMaterial, SphereGeometry,
-  TorusGeometry, Vector2,
+  Box3, CapsuleGeometry, Group, LatheGeometry, Mesh, MeshPhysicalMaterial,
+  SphereGeometry, TorusGeometry, Vector2, Vector3,
 } from 'three';
 import { RoundedBoxGeometry } from '@add/geometries/RoundedBoxGeometry.js';
 
@@ -10,9 +10,9 @@ export function materials() {
   const m = (o) => new MeshPhysicalMaterial(o);
   return [
     m({ color: '#f4f1ea', roughness: 0.38, clearcoat: 0.6 }), // ceramic
-    m({ color: '#2438ff', roughness: 0.18, clearcoat: 1,
-      clearcoatRoughness: 0.08 }), // gloss blue
-    m({ color: '#ff6a2b', roughness: 0.62 }), // clay
+    m({ color: '#e8501c', roughness: 0.2, clearcoat: 1,
+      clearcoatRoughness: 0.08 }), // gloss orange
+    m({ color: '#b88a3a', metalness: 1, roughness: 0.32 }), // brass
     m({ color: '#c9ced8', metalness: 1, roughness: 0.28 }), // steel
     m({ color: '#14161b', roughness: 0.22, clearcoat: 1,
       clearcoatRoughness: 0.12 }), // ink
@@ -71,4 +71,59 @@ export function makeItem(kind, u, R, mat) {
   mesh.castShadow = true;
   mesh.receiveShadow = true;
   return { mesh, col };
+}
+
+// Real asset: Poly Haven Camera_01 (CC0). Normalised so its longest side
+// is 1, centred; hull points come from the body mesh (not the strap).
+export async function loadCamera(url, lowTier) {
+  const { GLTFLoader } = await import('@add/loaders/GLTFLoader.js');
+  const gltf = await new GLTFLoader().loadAsync(url);
+  const root = new Group();
+  const model = gltf.scene;
+  // The strap is a long loop with no collider: leave it out of the pile.
+  const straps = [];
+  model.traverse((o) => { if (/strap/i.test(o.name)) straps.push(o); });
+  straps.forEach((o) => o.parent.remove(o));
+  const box = new Box3().setFromObject(model);
+  const size = box.getSize(new Vector3());
+  const k = 1 / Math.max(size.x, size.y, size.z);
+  const mid = box.getCenter(new Vector3());
+  model.position.sub(mid.multiplyScalar(k));
+  model.scale.setScalar(k);
+  root.add(model);
+  root.updateMatrixWorld(true);
+  const pts = [];
+  model.traverse((o) => {
+    if (!o.isMesh) return;
+    o.castShadow = true;
+    if (lowTier && o.material.transmission) o.material.transmission = 0;
+    const a = o.geometry.attributes.position;
+    const v = new Vector3();
+    for (let i = 0; i < a.count; i += 6) {
+      v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld);
+      pts.push(v.x, v.y, v.z);
+    }
+  });
+  return { root, pts: new Float32Array(pts) };
+}
+
+export function makeCameraItem(cam, u, R) {
+  const mesh = cam.root.clone(true);
+  mesh.scale.setScalar(u * 2.1);
+  const s = u * 2.1;
+  const hull = cam.pts.map((v) => v * s);
+  return { mesh, col: R.ColliderDesc.convexHull(hull) };
+}
+
+// Instancing parts of the loaded model: one entry per mesh, with its
+// matrix in the normalised root space (instance matrix times local).
+export function cameraParts(cam) {
+  const parts = [];
+  cam.root.traverse((o) => {
+    if (o.isMesh) {
+      parts.push({ geo: o.geometry, mat: o.material,
+        local: o.matrixWorld.clone() });
+    }
+  });
+  return parts;
 }

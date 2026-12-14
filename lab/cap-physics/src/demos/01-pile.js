@@ -3,19 +3,20 @@ import { detectTier } from '../lib/tier.js';
 import {
   addLights, fitShadow, loadEnvironment, makeCatcher, makeStage,
 } from '../lib/stage.js';
-import { makeItem, materials } from '../lib/items.js';
+import {
+  loadCamera, makeCameraItem, makeItem, materials,
+} from '../lib/items.js';
 import { Grab } from '../lib/grab.js';
 import { demandLoop, note, params, rng } from '../lib/util.js';
 
 const tier = detectTier();
 const q = params();
-const kinds = ['box', 'ball', 'pill', 'coin', 'ring'];
 const canvas = document.getElementById('c');
 const isStill = q.has('still') || q.has('manual');
 
 function staticCopy() {
   document.querySelector('.copy p').textContent =
-    'A pile of glossy shapes at rest. Motion is off on this device.';
+    'A pile of cameras at rest. Motion is off on this device.';
 }
 
 if (tier.name === 'poster') {
@@ -31,7 +32,9 @@ async function boot() {
   const stage = makeStage(canvas, tier);
   await loadEnvironment(stage.renderer, stage.scene,
     '/hdr/studio_small_09_1k.hdr');
-  const app = { R, stage, sim: null, meshes: [], grab: null,
+  const cam = await loadCamera('/models/camera/Camera_01_1k.gltf',
+    tier.name === 'low');
+  const app = { R, stage, cam, sim: null, meshes: [], grab: null,
     key: addLights(stage.scene, tier), mats: materials() };
   app.render = () => render(app);
   app.wake = demandLoop((dt) => frame(app, dt));
@@ -76,7 +79,7 @@ function build(app) {
   app.sim = new Sim({ gravity: -24 });
   restDamping(app.sim);
   addBounds(app.sim, R, view, u);
-  app.meshes = spawn(app.sim, R, app.mats, scene, view, u, q);
+  app.meshes = spawn(app, u);
   app.grab = tier.reduce ? null : new Grab(app.sim, camera, canvas,
     () => app.meshes, app.wake);
   if (tier.reduce) { app.sim.advance(7); render(app); }
@@ -123,14 +126,23 @@ function addBounds(sim, R, view, u) {
   wall(0, 0, depth + t, view.hw + 2 * t, tall, t);
 }
 
-function spawn(sim, R, mats, scene, view, u, q) {
+// Two thirds real camera models, one third glossy accessories.
+function pick(app, i, size, rand) {
+  const { R, mats, cam } = app;
+  if (i % 3 !== 0) return makeCameraItem(cam, size * 1.15, R);
+  const kind = ['coin', 'pill', 'ring'][(i / 3 | 0) % 3];
+  return makeItem(kind, size * 0.8, R, mats[Math.floor(rand() * 5)]);
+}
+
+function spawn(app, u) {
+  const { sim, R, stage } = app;
+  const { view, scene } = stage;
   const rand = rng(Number(q.get('seed')) || 11);
-  const count = Number(q.get('n')) || (view.w > 700 ? 46 : 24);
+  const count = Number(q.get('n')) || (view.w > 700 ? 30 : 17);
   const meshes = [];
   for (let i = 0; i < count; i += 1) {
     const size = u * (0.82 + rand() * 0.38);
-    const { mesh, col } = makeItem(kinds[i % kinds.length], size, R,
-      mats[Math.floor(rand() * mats.length)]);
+    const { mesh, col } = pick(app, i, size, rand);
     const x = (rand() - 0.5) * (view.hw * 2 - 5 * u);
     const y = view.hh + 2 * u + i * u * 0.75;
     const body = sim.world.createRigidBody(R.RigidBodyDesc.dynamic()

@@ -1,5 +1,5 @@
-import { InstancedMesh, MeshPhysicalMaterial, Object3D, Color, SphereGeometry }
-  from 'three';
+import { InstancedMesh, Matrix4, Object3D } from 'three';
+import { cameraParts, loadCamera } from '../lib/items.js';
 import { loadRapier, Sim } from '../lib/physics.js';
 import { detectTier } from '../lib/tier.js';
 import {
@@ -11,7 +11,6 @@ import { demandLoop, note, params, rng } from '../lib/util.js';
 const tier = detectTier();
 const q = params();
 const canvas = document.getElementById('c');
-const PALETTE = ['#2438ff', '#2438ff', '#f4f1ea', '#14161b', '#ff6a2b'];
 
 if (tier.name === 'poster') {
   document.getElementById('poster').hidden = false;
@@ -57,12 +56,12 @@ async function boot() {
   const stage = makeStage(canvas, tier);
   await loadEnvironment(stage.renderer, stage.scene,
     '/hdr/studio_small_09_1k.hdr');
-  const app = { R, stage, key: addLights(stage.scene, tier), sim: null,
-    field: null, inst: null, dummies: [],
-    geo: new SphereGeometry(1, 40, 28),
-    mat: new MeshPhysicalMaterial({ roughness: 0.2, clearcoat: 1,
-      clearcoatRoughness: 0.1 }) };
-  stage.scene.add(makeCatcher(-2.4, 0.14));
+  const cam = await loadCamera('/models/camera/Camera_01_1k.gltf',
+    tier.name === 'low');
+  const app = { R, stage, parts: cameraParts(cam),
+    key: addLights(stage.scene, tier), sim: null, field: null, insts: [],
+    dummies: [] };
+  stage.scene.add(makeCatcher(-2.4, 0.2));
   app.wake = demandLoop((dt) => frame(app, dt));
   build(app);
   // One pointer listener set for the page; it follows the live field.
@@ -75,14 +74,19 @@ async function boot() {
   window.__ready = true;
 }
 
+const M = new Matrix4();
+
+// One InstancedMesh per model part, all driven by the same body poses.
 function draw(app, alpha) {
-  const { sim, dummies, inst, stage } = app;
+  const { sim, dummies, insts, parts, stage } = app;
   sim.sync(alpha);
-  dummies.forEach((o, i) => {
+  dummies.forEach((o, d) => {
     o.updateMatrix();
-    inst.setMatrixAt(i, o.matrix);
+    parts.forEach((part, k) => {
+      insts[k].setMatrixAt(d, M.multiplyMatrices(o.matrix, part.local));
+    });
   });
-  inst.instanceMatrix.needsUpdate = true;
+  for (const inst of insts) inst.instanceMatrix.needsUpdate = true;
   stage.renderer.shadowMap.needsUpdate = true;
   stage.renderer.render(stage.scene, stage.camera);
 }
@@ -95,40 +99,47 @@ function frame(app, dt) {
   return !app.field.idle;
 }
 
-function addBall(app, h, rr, color) {
+function addBody(app, h, size, rand) {
   const { R, sim } = app;
   const o = new Object3D();
-  o.scale.setScalar(rr);
+  o.scale.setScalar(size);
   app.dummies.push(o);
-  app.inst.setColorAt(app.dummies.length - 1, new Color(color));
+  const q4 = randomQuat(rand);
   const body = sim.world.createRigidBody(R.RigidBodyDesc.dynamic()
-    .setTranslation(h.x, h.y, h.z).setLinearDamping(0.4)
-    .setAngularDamping(2).lockRotations());
-  sim.world.createCollider(R.ColliderDesc.ball(rr * 0.97)
+    .setTranslation(h.x, h.y, h.z).setRotation(q4)
+    .setLinearDamping(0.4).setAngularDamping(2).lockRotations());
+  sim.world.createCollider(R.ColliderDesc.ball(size * 0.46)
     .setRestitution(0.4).setFriction(0.2), body);
   sim.add(body, o);
+}
+
+function randomQuat(rand) {
+  const u1 = rand(), u2 = rand() * 6.2832, u3 = rand() * 6.2832;
+  const a = Math.sqrt(1 - u1), b = Math.sqrt(u1);
+  return { x: a * Math.sin(u2), y: a * Math.cos(u2),
+    z: b * Math.sin(u3), w: b * Math.cos(u3) };
 }
 
 // (Re)build the cluster: first load and every resize.
 function build(app) {
   const { scene, view } = app.stage;
   app.sim?.dispose();
-  if (app.inst) scene.remove(app.inst);
+  app.insts.forEach((m) => scene.remove(m));
   app.stage.fit();
   fitShadow(app.key, view);
-  const n = Number(q.get('n')) || (view.w > 700 ? 210 : 90);
+  const n = Number(q.get('n')) || (view.w > 700 ? 54 : 28);
   const rand = rng(5);
   const { c, r } = layout(view, n);
   const hs = homes(n, c, r, rand);
   app.sim = new Sim({ gravity: 0, iterations: 4 });
-  app.inst = new InstancedMesh(app.geo, app.mat, n);
-  app.inst.castShadow = true;
   app.dummies = [];
-  for (const h of hs) {
-    addBall(app, h, r * (0.8 + rand() * 0.3),
-      PALETTE[Math.floor(rand() * PALETTE.length)]);
-  }
-  scene.add(app.inst);
+  for (const h of hs) addBody(app, h, r * 2.1 * (0.9 + rand() * 0.2), rand);
+  app.insts = app.parts.map((p) => {
+    const m = new InstancedMesh(p.geo, p.mat, n);
+    m.castShadow = true;
+    scene.add(m);
+    return m;
+  });
   app.field = new Field(app.sim, hs, Math.max(view.hw, view.hh) * 0.28);
   draw(app, 1);
 }

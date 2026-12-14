@@ -84,7 +84,7 @@ async function magnetic(page, v, base) {
   await page.mouse.move(900, 700, { steps: 8 });
   await page.waitForTimeout(900);
   console.log('released transform', await b.evaluate((e) => e.style.transform));
-  await page.mouse.move(700, 420, { steps: 5 });
+  await page.mouse.move(260, 640, { steps: 5 });
   await page.waitForTimeout(500);
   await shot(page, '03-magnetic-d-tile.png');
   await page.mouse.move(5, 5);
@@ -137,3 +137,41 @@ async function lowtier(page, v, base) {
   await shot(page, `04-cards-${v}-reduced.png`);
 }
 Object.assign(DEMOS, { lowtier });
+
+async function inertia(page, v, base) {
+  await page.goto(`${base}/06-inertia.html`);
+  await ready(page);
+  await page.waitForTimeout(400);
+  await shot(page, `06-inertia-${v}-rest.jpg`.replace('.jpg', '.png'));
+  const log = [];
+  if (v === 'd') await page.mouse.move(900, 300, { steps: 6 });
+  for (let i = 0; i < 14; i += 1) {
+    await page.mouse.wheel(0, 260);
+    await page.waitForTimeout(40);
+    log.push(await page.evaluate(() => window.__inertia.state));
+    if (i === 8) await shot(page, `06-inertia-${v}-moving.png`);
+  }
+  const peak = Math.max(...log.map((s) => Math.abs(s.skew)));
+  await page.waitForTimeout(250);
+  const lags = [];
+  for (let i = 0; i < 10; i += 1) {
+    lags.push(await page.evaluate(() => window.__inertia.state.lag));
+    await page.waitForTimeout(110);
+  }
+  console.log(v, 'peak skew deg', peak.toFixed(2), 'lag px',
+    lags.map((x) => x.toFixed(0)).join(' '));
+  await shot(page, `06-inertia-${v}-settled.png`);
+  // Hidden tab: the loop must stop and restart.
+  const r = await page.evaluate(async () => {
+    const set = (h) => {
+      Object.defineProperty(document, "hidden",
+        { value: h, configurable: true });
+      document.dispatchEvent(new Event('visibilitychange'));
+    };
+    set(true); const a = window.__inertia.loop.running;
+    set(false); const b = window.__inertia.loop.running;
+    return { whileHidden: a, afterShow: b };
+  });
+  console.log(v, 'visibility', JSON.stringify(r));
+}
+Object.assign(DEMOS, { inertia });

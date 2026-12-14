@@ -26,6 +26,7 @@ function finish() {
   run.closed = true;
   cancelAnimationFrame(run.raf);
   run.sim.dispose();
+  features.classList.add('landed');
   note('landed: world freed, cards back in flow');
 }
 
@@ -79,7 +80,7 @@ function tickOf(now) {
 
 async function start() {
   if (run) finish();
-  grid.parentElement.classList.add('drop');
+  features.classList.remove('landed');
   cards.forEach((c) => { c.classList.remove('live'); c.style.transform = ''; });
   const r = await dropCards(grid, cards);
   run = { ...r, t: 0, alpha: 1, raf: 0, closed: false, ease: null,
@@ -104,6 +105,7 @@ document.getElementById('replay').addEventListener('click', start);
 
 if (reduce || q.has('static')) {
   cards.forEach((c) => c.classList.add('live'));
+  features.classList.add('landed');
 } else if (q.has('manual')) {
   start();
 } else {

@@ -12,10 +12,13 @@ poses, push bodies with impulses inside the step, and stop stepping and
 drawing when everything sleeps. Four uses, all in `lab/cap-physics/`:
 a pile you can throw (01), a pointer-repelled cluster (02), magnetic
 buttons with a custom cursor (03), cards that fall into their layout
-slots (04). Everything has a phone path and a still or no-motion path.
+slots (04), plus a no-engine inertia page (06). Everything has a phone path and a still or no-motion path.
 
 ## Who uses it
 
+Subject matter is a real asset, never primitives: the pile and the
+cluster use Poly Haven Camera_01 (CC0, glTF) with a convex-hull
+collider; accessories are brass, steel and gloss-orange lathe parts.
 Lusion's home page shows a pile of glossy jack shapes in a rounded
 panel; its bundle holds a custom sphere solver (mouse radius 0.025,
 push 0.12, restitution 0.8, pull to the centre), not a physics engine
@@ -87,6 +90,11 @@ One size table feeds both the mesh and the collider
   (`applyImpulseAtPoint`, mass-scaled). K 110, C 17, acceleration
   clamp 520, release speed cap 32. Release keeps the velocity: the
   throw is plain physics. Drag in the plane the grab hit.
+- Two thirds of the bodies are the camera model (strap removed, longest
+  side 2.1 unit, collider = hull of every sixth body vertex), one third
+  coin, pill and ring accessories. The model is loaded with
+  `GLTFLoader` behind the physics import; on the low tier its lens
+  `transmission` is set to 0.
 - Lit like the studio look: HDRI, key and rim light, one key shadow
   map onto a `ShadowMaterial` back plane [see 3d-studio-look.md].
   `shadowMap.autoUpdate = false`, set `needsUpdate` per drawn frame.
@@ -96,11 +104,14 @@ One size table feeds both the mesh and the collider
 
 ## 02 Pointer-repelled cluster
 
-- 150 to 210 spheres in one `InstancedMesh` with per-instance colour;
-  gravity 0, rotations locked, linear damping 0.4. Homes come from a
+- 54 cameras (28 on phone): one `InstancedMesh` per model part, each
+  instance matrix = body pose x the part's local matrix; a ball
+  collider of 0.46 of the camera size; gravity 0, a random fixed
+  orientation per body with rotations locked, linear damping 0.4.
+  Homes come from a
   dart-throwing fill of an ellipsoid (best of 120 tries, spacing
-  2.15 radius); collider radius is 0.97 of the drawn radius so homes
-  never start in contact.
+  2.15 radius); the ball is slightly smaller than the spacing so homes never
+  start in contact.
 - Per step and body (`src/lib/field.js`): spring home
   `K 26, C 7.5`; inside radius R (28% of the larger half-view) add
   `PUSH 70 * (1 - d / R)^2` away from the pointer, plus the smoothed
@@ -150,6 +161,40 @@ One size table feeds both the mesh and the collider
   head script adds the `drop` class (cards start transparent) only
   when motion is allowed, so there is no flash.
 
+## 06 Weight without an engine (no physics library)
+
+One rAF loop (`src/lib/motion.js`, `src/demos/06-inertia.js`) drives a
+cursor follower with momentum, plates that trail the scroll and a
+headline skewed by scroll speed. Three pieces of maths:
+
+1. Frame-rate-independent lerp: `a = b + (a - b) * exp(-rate * dt)`.
+   The remaining distance shrinks by the same fraction per second at
+   30, 60 or 144 fps (`a += (b - a) * 0.1` per frame does not).
+   Half-life = ln 2 / rate. Follower rate 11 (about 63 ms half-life);
+   velocity smoothing rate 12.
+2. Damped spring `x'' = w^2 (target - x) - 2 z w v`, sub-stepped at
+   1/120 s (semi-implicit Euler is stable while w * h < 0.5).
+   z = 1 settles with no overshoot (`spring.js` uses the closed-form
+   SmoothDamp variant for UI values). z < 1 overshoots by
+   `exp(-pi z / sqrt(1 - z^2))`: z 0.42 gives about 23 percent.
+   Plates: `w = 9 / weight`, weights 0.45 to 0.9 (heavier = lower
+   frequency = later and longer), z 0.42. Each plate's spring chases
+   `scrollY`; its offset is `spring.x - scrollY` as a translate.
+3. Scroll velocity: `(scrollY - last) / dt`, smoothed with the lerp
+   above. Skew = clamp(v * 0.004 deg per px/s, +/-9 deg) applied as
+   `skewY` on headline lines, origin left, so a 2250 px/s flick leans
+   9 degrees and a still page is straight.
+
+Follower: position lerps to the pointer (rate 11); its speed stretches
+it along the direction of travel (`scale(1 + speed / 1600, ...)`, cap
+1.9) and a perpendicular squash keeps the area. Created only for a
+fine pointer, after the first real mouse move.
+
+Rules kept: transform only (no width, height, top, left, margin or
+padding animated); `dt` clamped to 50 ms; the loop stops on
+`visibilitychange` when hidden and restarts with a fresh clock (tested
+by dispatching the event); reduced motion starts no loop at all.
+
 ## Settings that matter
 
 - Step 1/60, solver iterations 6 (4 for the sphere field, 8 for
@@ -164,8 +209,9 @@ One size table feeds both the mesh and the collider
   when the body's linear plus angular speed is under 1.5, and force
   `sleep()` on all bodies once the top speed has stayed under 0.9
   for 0.8 s (reset only on a spike over 1.8: a resting pile jitters
-  to 0.8). Result: 46 bodies asleep after 4 s, 24 after 3 s.
-- Counts: 46 bodies desktop, 24 phone; unit size = view width / 18
+  to 0.8). Result: all bodies asleep after about 4 s.
+- Counts: 30 bodies desktop, 17 phone (cameras are about 14k
+  triangles each); unit size = view width / 18
   (desktop) or / 8 (phone) so objects stay chunky.
 - DPR and tier: reuse `tier.js` (`?tier=` forces); shadow map 1024
   high, 256 low. Software GL is detected and served the poster.
@@ -183,10 +229,12 @@ One size table feeds both the mesh and the collider
   phone jpgs baked by `tools/poster.mjs` from the settled scene, 106
   and 61 KB. Reduced motion on a GL device: the same pile is
   pre-settled with `advance(7)` and drawn once, no loop, no drag.
-- 02: 90 spheres, same field. Reduced motion or poster: cluster at
+- 02: 28 cameras, same field. Reduced motion or poster: cluster at
   rest, still.
 - 03: nothing is created for touch; buttons are plain.
 - 04: two columns, three rows, same code; `rowGap` is read from CSS.
+- 06: scroll skew and trailing plates stay on touch; the follower is
+  not created. Reduced motion: no loop, plain layout.
 
 ## Pitfalls hit
 
@@ -201,12 +249,23 @@ One size table feeds both the mesh and the collider
 - `world.free()` then any `step()` throws; cancel the frame first.
 - Quaternion passed to `setRotation` must be unit length.
 
+## Never-list check
+
+Page chrome was built to the owner's never list: warm bone ground with
+a vignette and film grain (`public/grain.svg`), ink, orange and brass
+palette, real photographic art (the camera model and stills baked from
+it) and no placeholder shapes. Cards (04) are six different surfaces
+(three photo crops, ink, orange, outlined), not an icon grid; hovers
+are a lift and tilt or a clip-path change, never a fade alone; only
+transform, opacity and clip-path animate.
+
 ## Evidence
 
 Stills in `lab/cap-physics/shots/`: `01-pile-{d,m}-settled`,
 `01-pile-d-drag|thrown|rested`, `02-repel-{d,m}-home|pushed|settled`,
 `03-magnetic-d-pulled|focus|tile`, `04-cards-{d,m}-f0..f5` (fall
-filmstrip), `*-reduced` and `*-poster` for the low paths.
+filmstrip), `06-inertia-{d,m}-rest|moving|settled`, `*-reduced` and `*-poster`
+for the low paths.
 
 ## Sources
 
