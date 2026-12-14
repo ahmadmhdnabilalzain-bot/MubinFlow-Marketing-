@@ -8,6 +8,7 @@
     {"heading": "Colours the client owns", "key": "colours"},
     {"heading": "Constraints", "key": "constraints"},
     {"heading": "Arabic", "key": "arabic"},
+    {"heading": "Check plan", "key": "checkPlan"},
     {"heading": "Trade mark note", "key": "tradeMark"}
   ],
   "headerKeys": [],
@@ -21,7 +22,8 @@
       "colours": {"$ref": "#/$defs/__schema27"},
       "constraints": {"$ref": "#/$defs/__schema28"},
       "arabic": {"$ref": "#/$defs/__schema29"},
-      "tradeMark": {"$ref": "#/$defs/__schema32"}
+      "checkPlan": {"$ref": "#/$defs/__schema32"},
+      "tradeMark": {"$ref": "#/$defs/__schema34"}
     },
     "required": [
       "business",
@@ -31,6 +33,7 @@
       "colours",
       "constraints",
       "arabic",
+      "checkPlan",
       "tradeMark"
     ],
     "additionalProperties": false,
@@ -635,16 +638,33 @@
         "additionalProperties": false
       },
       "__schema32": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema33"}
+      },
+      "__schema33": {
         "type": "object",
         "properties": {
-          "searchedBy": {"$ref": "#/$defs/__schema33"},
-          "note": {"$ref": "#/$defs/__schema34"}
+          "check": {"type": "string", "minLength": 1, "maxLength": 200},
+          "how": {"type": "string", "minLength": 1, "maxLength": 300},
+          "file": {"type": "string", "minLength": 1, "maxLength": 200},
+          "passLine": {"type": "string", "minLength": 1, "maxLength": 200},
+          "when": {"type": "string", "minLength": 1, "maxLength": 200}
+        },
+        "required": ["check", "how", "file", "passLine", "when"],
+        "additionalProperties": false
+      },
+      "__schema34": {
+        "type": "object",
+        "properties": {
+          "searchedBy": {"$ref": "#/$defs/__schema35"},
+          "note": {"$ref": "#/$defs/__schema36"}
         },
         "required": ["searchedBy", "note"],
         "additionalProperties": false
       },
-      "__schema33": {"type": "string", "const": "client"},
-      "__schema34": {"type": "string", "minLength": 1, "maxLength": 800}
+      "__schema35": {"type": "string", "const": "client"},
+      "__schema36": {"type": "string", "minLength": 1, "maxLength": 800}
     }
   }
 }

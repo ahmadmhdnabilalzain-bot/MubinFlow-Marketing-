@@ -1,6 +1,9 @@
 {
   "artifact": "composite-pass",
-  "headings": [{"heading": "Shots", "key": "shots"}],
+  "headings": [
+    {"heading": "Shots", "key": "shots"},
+    {"heading": "Alternatives rejected", "key": "rejected"}
+  ],
   "headerKeys": [],
   "body": {
     "type": "object",
@@ -9,9 +12,14 @@
         "minItems": 1,
         "type": "array",
         "items": {"$ref": "#/$defs/__schema21"}
+      },
+      "rejected": {
+        "minItems": 1,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema22"}
       }
     },
-    "required": ["shots"],
+    "required": ["shots", "rejected"],
     "additionalProperties": false,
     "$defs": {
       "__schema0": {
@@ -468,6 +476,62 @@
           "afterRef": {"type": "string", "minLength": 1, "maxLength": 160}
         },
         "required": ["shot", "work", "beforeRef", "afterRef"],
+        "additionalProperties": false
+      },
+      "__schema22": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "covers": {
+                "minItems": 1,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema23"}
+              },
+              "chosen": {"type": "string", "minLength": 1, "maxLength": 400},
+              "rejected": {
+                "minItems": 2,
+                "maxItems": 2,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema24"}
+              },
+              "reopenWhen": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": ["covers", "chosen", "rejected", "reopenWhen"],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "covers": {
+                "minItems": 1,
+                "type": "array",
+                "items": {"$ref": "#/$defs/__schema23"}
+              },
+              "notApplicable": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 300
+              }
+            },
+            "required": ["covers", "notApplicable"],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "__schema23": {"type": "string", "minLength": 1, "maxLength": 40},
+      "__schema24": {
+        "type": "object",
+        "properties": {
+          "route": {"type": "string", "minLength": 1, "maxLength": 200},
+          "why": {"type": "string", "minLength": 1, "maxLength": 300},
+          "tried": {"type": "string", "minLength": 1, "maxLength": 120}
+        },
+        "required": ["route", "why", "tried"],
         "additionalProperties": false
       }
     }

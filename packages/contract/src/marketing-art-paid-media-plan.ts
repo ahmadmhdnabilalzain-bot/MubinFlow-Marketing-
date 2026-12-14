@@ -69,6 +69,14 @@ const CampaignRow = z.strictObject({
   learningVolume: text(1, 300),
 });
 
+const Rejected = z.strictObject({
+  option: text(1, 200),
+  whyNot: text(1, 300),
+  source: text(1, 200),
+  reverseWhen: text(1, 300),
+  reviewDate: IsoDate,
+});
+
 const Structure = marketingSection({
   campaigns: marketingTable(CampaignRow, { min: 1 }),
   heldBack: marketingTable(z.strictObject({
@@ -213,6 +221,7 @@ const Rhythm = z.strictObject({
 export const MarketingPaidMediaPlanBody = z.strictObject({
   objectiveAndBreakEven: Objective,
   platformChoice: Platform,
+  rejected: marketingTable(Rejected, { min: 1 }),
   structure: Structure,
   audiences: Audiences,
   creativeAndOffer: Creative,
@@ -236,6 +245,7 @@ export type MarketingPaidMediaPlan = z.infer<typeof MarketingPaidMediaPlan>;
 export const MARKETING_PAID_MEDIA_PLAN_SECTIONS = {
   "Objective and break-even": "objectiveAndBreakEven",
   "Platform choice": "platformChoice",
+  "Options rejected": "rejected",
   "Structure": "structure",
   "Audiences": "audiences",
   "Creative and offer": "creativeAndOffer",

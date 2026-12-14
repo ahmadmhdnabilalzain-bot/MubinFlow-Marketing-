@@ -36,6 +36,32 @@
         "beforeRef": "files/rim-c0142-s1-before.png",
         "afterRef": "files/rim-c0142-s1-after.png"
       }
+    ],
+    "rejected": [
+      {
+        "covers": [
+          "s1"
+        ],
+        "chosen": {
+          "$lines": [
+            "Bench patch of the bag fold, because the fibres are read at",
+            "200 per cent and a patch holds them."
+          ]
+        },
+        "rejected": [
+          {
+            "route": "Regenerate the bag",
+            "why": "The model changed the label text on every run.",
+            "tried": "yes (3 runs)"
+          },
+          {
+            "route": "AI matte and relight",
+            "why": "The fold edge is thin paper that a model matte eats.",
+            "tried": "no"
+          }
+        ],
+        "reopenWhen": "The supplied artwork can be placed by a track."
+      }
     ]
   }
 }

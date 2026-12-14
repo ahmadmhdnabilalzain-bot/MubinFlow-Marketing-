@@ -43,7 +43,9 @@ export const planBody = (b: any) => ({ ...b, assets: [
   asset({ id: "voice-one", kind: "voice", model: "eleven_v4",
     estimate: 10_000, promptData: "A short line to be spoken.",
     settings: [{ key: "language", value: "en" }, conf()] }),
-], total: { total: 1_290_000 } });
+], rejected: [{ covers: ["still-one", "shot-one", "shot-two", "voice-one"],
+  notApplicable: "The client's file names the one route." }],
+  total: { total: 1_290_000 } });
 
 export type MkOptions = { shotLedger?: unknown; firstShot?: unknown;
   confirmed?: string; viewer?: FakeViewerOptions;

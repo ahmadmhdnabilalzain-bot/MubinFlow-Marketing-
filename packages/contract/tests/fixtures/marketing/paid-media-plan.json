@@ -202,6 +202,53 @@
         }
       ]
     },
+    "rejected": [
+      {
+        "option": "TikTok",
+        "whyNot": {
+          "$lines": [
+            "Audience fit unproved and no tested creative route at AED",
+            "25,000 a month [judgment]"
+          ]
+        },
+        "source": "Platform choice above",
+        "reverseWhen": {
+          "$lines": [
+            "Search cost per booking holds under AED 260 for 60 days and a",
+            "test reserve exists"
+          ]
+        },
+        "reviewDate": "2027-03-31"
+      },
+      {
+        "option": "LinkedIn",
+        "whyNot": {
+          "$lines": [
+            "The buyers are consumers booking a treatment, not roles at",
+            "companies [judgment]"
+          ]
+        },
+        "source": "[judgment]",
+        "reverseWhen": "The clinic adds a corporate wellness offer",
+        "reviewDate": "2027-03-31"
+      },
+      {
+        "option": "Performance Max",
+        "whyNot": {
+          "$lines": [
+            "No product feed and tracking too thin, so the signal is weak"
+          ]
+        },
+        "source": "Bidding framework",
+        "reverseWhen": {
+          "$lines": [
+            "Booked-consultation tracking has run clean for 60 days and",
+            "bookings pass 30 a month per campaign"
+          ]
+        },
+        "reviewDate": "2027-02-28"
+      }
+    ],
     "structure": {
       "campaigns": [
         {
