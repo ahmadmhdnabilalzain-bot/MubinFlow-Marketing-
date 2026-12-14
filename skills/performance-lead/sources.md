@@ -1383,3 +1383,100 @@ Every volatile fact in this pack carries a tag from this list.
 - tier: P
 - supports: invalid traffic found before the end of the billing month is
   removed from billing; credits for traffic found later; MRC accreditation
+
+## S18217
+- title: Prohibited commercial practices
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/ad-standards/deceptive-content/prohibited-commercial-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads must comply with the Community Standard; prohibits deceptive
+  pricing, unauthorised endorsements and guaranteed investment returns
+
+## S18218
+- title: Health and wellness
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bars promises of specific outcomes within a set timeframe without
+  disclaimers or qualifiers; weight-loss ads must show time taken; before and
+  after only for cosmetic products and procedures
+
+## S18219
+- title: Inauthentic Behavior
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/community-standards/inauthentic-behavior/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bars inauthentic assets used to deceive about identity or origin
+  of an audience; the page does not name engagement pods or bought followers
+  [unverified for those]
+
+## S18220
+- title: About offline conversion imports
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2998031
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: from 15 June 2026 offline conversion import and enhanced
+  conversions for leads uploads move to the Data Manager API and are blocked
+  in the Google Ads API; enhanced conversions for web and leads one setting
+  since April 2026
+
+## S18221
+- title: Conversions API for Business Messaging
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/business-messaging
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads that click to WhatsApp expose a click ID (ctwa_clid) that must
+  be sent back with the event; dataset set up first
+
+## S18222
+- title: Connect your CRM to Meta using Conversions API for CRM
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/571704773472628
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CRM sends lead stage data to Meta through a partner or directly;
+  Google Sheets also possible; lead ads in Leads Center sync
+
+## S18223
+- title: Performance Max best practices for lead generation
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13775965
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: use lead-specific goals such as Qualified Lead; reduce spam with
+  qualifying questions, reCAPTCHA and server-side validation
+
+## S18224
+- title: About Target ROAS bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268637
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Search and Shopping need at least 15 conversions in the past 30
+  days; Display 15 with values; App 10 a day or 300 in 30 days; Video Action
+  30 in 30 days; labels change from June 2026; budget-limited bidding change
+  from 17 August 2026; day spend up to 2 times average daily budget
+
+## S18225
+- title: Answering your top questions about Performance Max
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14587068
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign-level brand exclusions block branded queries including
+  misspellings and other scripts better than negative keywords; Performance
+  Max serves on Search too
