@@ -80,5 +80,24 @@ decides on spend; you do not.
 - Using an LLM label without a test and a frozen prompt.
 - Hand-reading 20 posts and calling it a share.
 
+## Choosing
+
+- A query that fails precision: fix the query first. Not a tool
+  change.
+- Sentiment fails on dialect only: keep the tool for English and
+  negative finding; hand-read Arabic. Not a new tool before a test.
+- A source the tool does not collect and the client's audience uses:
+  tell the account manager it is a tool choice for the client; add
+  the manual weekly route meanwhile. Not a workaround by scraping.
+- A margin for a hand-read share: 384 posts for 5 points, 196 for 7,
+  96 for 10 [S22]; fewer posts give counts only.
+- A vendor that lists many languages: ask for per-variety accuracy.
+  A language list is input, not accuracy.
+
+Traps: switching tool after every fail without a test; reading 20
+posts and calling it a share; a chart published because the client
+asked, with the caveat in small print. Platform access changes: see
+[platform access](platform-access.md) for what was read on 2026-12-14.
+
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

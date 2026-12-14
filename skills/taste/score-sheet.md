@@ -69,3 +69,17 @@ Brand timing: [distinctive assets][da]. Hero story, five parts:
 
 [own]: ../creative-director/frameworks/ownable-idea-and-hero-story.md
 [da]: ../creative-director/frameworks/distinctive-assets.md
+
+## Choosing
+
+- A flagship or pitch piece: all scored lines, mean 2.5 or better.
+- A routine post: lines 1, 4 or 5, 11 and 12, the rest N/A. Not all
+  thirteen lines.
+- A piece with only one language: line 5 is N/A, not 0.
+- Two scorers who differ by 2 or more on a line: read both evidence
+  lines and re-score together once. Not an average.
+- A piece with a 0: fix and re-score, never pass on the mean.
+
+Traps: a scorer who reads the route sheet first; "UNVERIFIED" turned
+into a pass; a mean pulled up by N/A lines that should have been
+scored. Scores are for judging work, not for staff.

@@ -80,5 +80,28 @@ WhatsApp, TikTok comments not covered).
 - The report states the gaps; the client can still act on the waiting
   time finding.
 
+## 6. Choosing, as the example shows it
+
+- The brand name is a common word: context block, noise terms, two
+  precision rounds. Not a bare-name query.
+- The tool failed Gulf dialect: counts for Arabic, a share for
+  English. Not one blended share.
+- The client has two rival clinics: the same tested query standard
+  for each, or the share of voice is not comparable. Not a rival
+  query written in a hurry.
+- A health claim in a post: level 2 on the first credible claim,
+  whatever the volume ([crisis thresholds](crisis-thresholds.md)).
+
+## 7. Traps in this example
+
+- Reading the illustrative figures as benchmarks. They are invented
+  to show the method; the first real job measures its own.
+- Quoting a private person's post in the report. Paraphrase; link
+  only public accounts ([privacy](privacy-and-terms.md)).
+- A recall gold set of 60 posts is small; at 60 the interval is wide
+  (63 percent is roughly 50 to 74 percent, Wilson [S22]). State it.
+- Kappa 0.66 is above the 0.60 line but not far above it; re-test
+  readers on the first 50 new posts [S14700].
+
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

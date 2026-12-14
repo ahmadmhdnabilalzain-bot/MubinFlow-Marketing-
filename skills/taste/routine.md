@@ -67,3 +67,18 @@ sentence each and skip 4. Never skip 3, 7 or the slop pass. [judgment]
 - A cold reader who had the brief: the re-read counts for nothing.
 - A fix that adds a new tell (a banned phrase swapped for its twin):
   re-run the slop file on the fix.
+
+## Choosing
+
+- A campaign idea or film: all eight steps.
+- A caption, reply or resize: steps 1 and 2 as one sentence, then 3,
+  6 and 7. Never skip 3, 7 or the slop pass.
+- A client who wants one route only: still write three and show the
+  kill note; the route is not weaker for having been tested.
+- A short deadline: cut route count to three, never the cold re-read.
+- A second round after feedback: re-run steps 6 to 8 on the changed
+  parts only.
+
+Traps: a cold reader who is told the intent; step 5 that adds scale
+instead of specificity; a kill note that says "too generic" without
+naming the pattern it resembles.

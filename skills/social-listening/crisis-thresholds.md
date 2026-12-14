@@ -89,5 +89,25 @@ fix. A tool that missed a third of negatives would have shown 25 of
 - Reading a negative share on a handful of posts.
 - Sentiment-only alerts: volume and voice also matter.
 
+## Choosing
+
+- A brand with under 5 mentions an hour: count per day and alert on
+  the 95th percentile of the daily count; the hourly rule fires on
+  noise. Not the 3-times rule.
+- A brand with steady volume and a campaign calendar: separate
+  baselines for campaign weeks. Not one 8-week mean.
+- A sector with claim risk (clinic, bank, food safety): the voice
+  signal and the level 2 rule for credible claims. Not a volume rule
+  alone.
+- A client with no night staff: level 2 pages one named on-call
+  person who can reach the client; levels 0 and 1 wait. Not a
+  rota nobody owns.
+- A tool with its own spike alert: use it as a second signal after
+  reading how it defines a spike. Not as the only alert.
+
+Traps: a rival's crisis that tags the client by name collision; a paid
+campaign that raises volume and looks like a spike; a tool outage that
+shows a drop and is read as calm.
+
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

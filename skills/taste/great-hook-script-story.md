@@ -93,5 +93,16 @@ Watch the first 3 seconds muted, then the whole film once with sound.
 Mark the second you would swipe. That second is the real opening;
 anything before it is cut or carries a reason on file.
 
+## Choosing
+
+- A 6 second ad: one contrast, expected image against actual. Not a
+  story arc.
+- A 30 to 60 second film: a low point and a clean end.
+- A series: the cold test on episode four.
+- A product demo: the fact first, then the feeling; the cover test.
+- The studies cited (fiction shapes, endings) are ideas from lab or
+  fiction work, not rules for adverts: they suit reasoning about
+  structure, not promising an effect.
+
 Guidance for marketers, not legal advice; confirm claims with
 [compliance](../compliance/SKILL.md) before publishing.

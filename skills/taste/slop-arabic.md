@@ -80,3 +80,17 @@ the note names the reader agent, not only "checked".
   dictionary.
 - Fixing a tell and altering a condition or price: figures and
   conditions stay exact. [S8]
+
+## Choosing
+
+- Gulf dialect in the brief: dialect rules, with the attested-usage
+  note. Not a Modern Standard Arabic polish.
+- Government, bank or legal text: Modern Standard Arabic, kept
+  exact, edited lightly. Not a casual rewrite.
+- A bilingual layout: write both, then check both together; never
+  translate the finished English line.
+- A product name or number in the line: leave as supplied and set it
+  correctly in the line.
+
+Traps: archaic words nobody uses; a dialect word from another Arabic
+country passed as Gulf; a back-translation used as the only check.

@@ -63,5 +63,22 @@ any tool or platform change.
   proof: tagged posts are the easy ones. Include untagged mentions.
 - Fixing recall by widening the query without re-testing precision.
 
+## Choosing
+
+- A client's own channels only: platform insights and exports; no
+  listening tool. Not a tool that infers what the platform reports.
+- A brand with an ordinary name: one core block and a short noise
+  block. A brand with a common word as its name: add a context block
+  (as in the worked example) and test precision twice.
+- A launch hashtag: test recall, because spellings drift; precision
+  is high by construction. Not the 100-hit precision first.
+- A brand under 100 hits a month: read every hit and skip sampling.
+
+Traps: a precision test on the newest 100 only; a recall gold set made
+only of the client's tagged posts; widening the query after a recall
+miss without re-reading precision. The 71 to 87 percent interval at
+100 hits is a Wilson interval; at 200 hits an 80 percent result runs
+about 74 to 85 percent [S22].
+
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
