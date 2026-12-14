@@ -221,3 +221,25 @@ fetch was refused by the session, not retried).
 - 2>2 playbooks/shopify-store-setup.md - Payments [unverified]
 - 2>3 tools.md - Meta lines read; LinkedIn line still unverified
 - 2>3 playbooks/forms-crm-whatsapp.md - wa.me format read today
+
+## D70 (2026-12-14): vendor settings read, ids S18900 to S18923
+
+Read: Webflow rate limits and pricing, Wix and Squarespace code pages,
+Framer custom code, Adobe Commerce, BigCommerce, Cloudflare Workers and
+D1 limits, Supabase RLS, PostgreSQL indexes, Next.js caching and blog,
+Telr documents and website checklists, Tabby FAQ and requirements,
+Tamara webhooks and authorise, WhatsApp Cloud API start, Let's Encrypt
+FAQ, HSTS preload, Cloudflare CNAME flattening, AWS regions, IANA .ae,
+CA/B Forum Baseline Requirements, Playwright CI. Unreadable or
+unread: Webflow paid-plan ticks (text read lost them), Framer
+placement slots, Tabby and Tamara merchant fees and requirements,
+Azure UAE regions, AWS opt-in marker.
+
+- 2>3 library/f4/serverless-and-databases.md - settings read
+- 2>3 library/f4/react-and-nextjs.md - cache settings read
+- 2>3 library/f4/testing-and-ci.md - CI settings read
+- 2>3 playbooks/monitor-and-maintain.md - certificate schedule primary
+- 2>2 playbooks/site-builders.md - Webflow code plan, Framer slots
+- 2>2 playbooks/no-code-and-cms-builds.md - same two unread
+- 2>2 playbooks/integrations-more.md - gateway fees unread
+- 2>2 playbooks/domains-dns-hosting.md - Azure, AWS opt-in unread

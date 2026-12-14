@@ -1,7 +1,8 @@
 # Testing and CI for sites
 
-Verified: 2026-12-14 (Playwright CI page read again, S18923; Vitest,
-GitHub Actions pages read 2026-12-13; Vitest run here).
+Verified: 2026-12-13 and again 2026-12-14 (Playwright CI page read
+again, S18923; Vitest, GitHub Actions pages read 2026-12-13; Vitest
+run here).
 
 Use when: a build has logic worth protecting (prices, forms, filters), a flow
 must not break (checkout, booking, lead form), or a repository needs a pipeline.

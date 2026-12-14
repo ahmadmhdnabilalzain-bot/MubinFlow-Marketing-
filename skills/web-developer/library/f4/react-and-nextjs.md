@@ -1,7 +1,8 @@
 # React and Next.js for client builds
 
-Verified: 2026-12-14 (React and Next.js documentation read; Next.js
-16.5 is the latest release on the Next.js blog that day; S18911).
+Verified: 2026-12-13 and again 2026-12-14 (React and Next.js
+documentation read; Next.js 16.5 is the latest release on its blog
+that day; S18911).
 
 Use when: a brief needs an app-like site (account area, configurator, dashboard,
 large catalogue) and the choice is React, Next.js or something lighter; or when

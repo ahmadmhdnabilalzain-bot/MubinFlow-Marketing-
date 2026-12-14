@@ -1,7 +1,8 @@
 # Serverless functions, databases and row-level security
 
-Verified: 2026-12-14 (Cloudflare Workers and D1 limits, Supabase row
-level security and PostgreSQL index pages read again; S18907 to S18910).
+Verified: 2026-12-13 and again 2026-12-14 (Cloudflare Workers and D1
+limits, Supabase row level security and PostgreSQL index pages read
+again; S18907 to S18910).
 
 Use when: a site needs small server code (a form handler, a price lookup, a
 webhook receiver) or a small database (bookings, leads, a catalogue) and the
