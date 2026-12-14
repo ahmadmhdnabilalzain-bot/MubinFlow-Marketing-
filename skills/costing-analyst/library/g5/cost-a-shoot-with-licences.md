@@ -1,0 +1,36 @@
+# Playbook: cost a shoot and its licences, brief to hand-in
+
+Verified: 2026-12-13
+
+## When to use, and when not
+
+Use when a brief has live footage, people, music, stock or print.
+Do not use for an all-generated package: use
+[estimate a package](../../playbooks/estimate-a-package.md).
+
+## Steps
+
+1. Read the brief; list deliverables, media, territory, term.
+2. Split the work: generated seconds (cost sheet) and live seconds
+   (quotes) ([hybrid](../../frameworks/hybrid-shoot-and-quotes.md)).
+3. Open the form in [structure](production-budget-structure.md);
+   one line per supplier quote, with date and validity.
+4. Permits: ask Compliance which are needed, then price from
+   [permit rates](uae-crew-and-permit-rates.md).
+5. People: session and use lines from [usage](
+   talent-usage-and-buyouts.md); creators from [fees](
+   influencer-and-creator-fees.md).
+6. Music, stock, fonts: [music](music-licence-costing.md) and
+   [stock and fonts](stock-and-font-licence-costing.md); build the
+   [chain](licence-chain-costing.md) and take the shortest term.
+7. Print and media: [print](print-runs-and-wastage.md), [OOH](
+   ooh-press-net-from-card.md), [ad spend](ad-spend-rules.md).
+8. Write contingency by scope class; run `budget-check.mjs`.
+9. Hand in: sheet total at 5 x cost for API lines; every quote
+   line at cost apart; lapse dates; reconfirm date.
+
+## Quality gate
+
+The script reports nothing; no line without a supplier and date;
+no usage without end and territory; the chain's shortest term is
+written; the hand-in names what each quote covers.

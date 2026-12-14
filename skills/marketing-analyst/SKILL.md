@@ -99,6 +99,9 @@ Task words to file:
   section and [scope](../uae-market/scope.md).
 - "test the tracking", "QA plan", "is it firing": [tracking
   audit](playbooks/tracking-audit.md), step 2.
+- "GA4 setting", "GTM", "consent mode", "key events", "BigQuery link":
+  [build playbook](../measurement/playbooks/gtm-ga4-build.md), then the
+  GA4 and GTM files it names; run `scripts/check-tracking-plan.mjs`.
 - "event list", "tag plan", "what do we track": [measurement
   plan](playbooks/measurement-plan.md), step 5.
 - "dashboard", "data health": [dashboard
@@ -216,3 +219,4 @@ Checklists and other files:
 - [UAE specifics](uae.md): read for AED, Gulf time, Ramadan, Arabic.
 - [Tools](tools.md): read for platform limits and pitfalls.
 - [Sources](sources.md): read to check a tagged fact.
+- [Stats and customers](library/g7/index.md): read for stats, segments.

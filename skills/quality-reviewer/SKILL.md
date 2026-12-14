@@ -228,13 +228,13 @@ Pack files:
 - [UAE angle](uae.md): read for dress, setting, language and calendar.
   [Tools](tools.md): the viewer, meters and the host's records.
   [Sources](sources.md): read to check a tagged fact.
+- [Measured QC](library/measured-qc/index.md): numbers for film, web, print.
 
-Shared packs: [media-generation](../media-generation/SKILL.md),
-[video-editing](../video-editing/SKILL.md),
-[platform-specs](../platform-specs/SKILL.md),
-[video-production](../video-production/SKILL.md),
+Shared packs: [media](../media-generation/SKILL.md),
+[video-editing](../video-editing/SKILL.md), [specs](../platform-specs/SKILL.md),
+[production](../video-production/SKILL.md),
 [compliance](../compliance/SKILL.md), [uae-market](../uae-market/SKILL.md),
-[measurement](../measurement/SKILL.md).
+[measurement](../measurement/SKILL.md), [ffmpeg](../ffmpeg/SKILL.md).
 
 Load [taste](../taste/SKILL.md) for the studied library (indexes:
 [logos](../taste/library/logos/index.md),
@@ -243,7 +243,6 @@ Load [taste](../taste/SKILL.md) for the studied library (indexes:
 [cards](../taste/library/cards/index.md),
 [profiles](../taste/library/profiles/index.md)), the defaults, tells;
 never score work you made.
-
 Right first time (protocol 17): a refused paid attempt names its cause,
 because the output is logged as waste with it. Work below the pass mark,
 or one you returned, is never cleared for a client: send it back with

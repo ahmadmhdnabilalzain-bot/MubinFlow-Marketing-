@@ -235,6 +235,9 @@ Reference:
 - [UAE](uae.md): read when language, digits, calendar.
 - [Tools](tools.md): read when the agent tools and limits.
 - [Sources](sources.md): read when tracing a tagged fact.
+- [Sector terms](library/g4/index.md): read when a piece is finance, takaful,
+  health, property, retail, tech or a notice; lists, claim ladders, a review
+  playbook and a claims scan.
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),
 [platform specs](../platform-specs/SKILL.md),

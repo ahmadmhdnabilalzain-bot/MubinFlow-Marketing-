@@ -17,6 +17,7 @@ skills:
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
+  - "../../skills/ffmpeg"
   - "../../skills/measurement"
   - "../../skills/media-generation"
   - "../../skills/motion-design"
@@ -3325,9 +3326,9 @@ tools:
 Read `skills/compositor/SKILL.md` to its last line, match the task's words to
 its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `blender`,
-`compliance`, `document-shapes`, `ecommerce`, `measurement`, `media-generation`,
-`motion-design`, `platform-specs`, `studio-catalogue`, `taste`, `uae-market`,
-`video-editing`, `video-production`.
+`compliance`, `document-shapes`, `ecommerce`, `ffmpeg`, `measurement`,
+`media-generation`, `motion-design`, `platform-specs`, `studio-catalogue`,
+`taste`, `uae-market`, `video-editing`, `video-production`.
 
 Then open the playbook for this task type (the Router line that names it) before
 any framework or checklist; frameworks support a playbook, they do not replace
