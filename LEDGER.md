@@ -5473,3 +5473,25 @@ The owner's words are in
   and in WebGL clear colours alike. A preloader may not hold first
   paint past the largest-contentful-paint budget, and a custom cursor
   never replaces the native one on touch or under reduced motion.
+
+### 4jh. Copy, light, wayfinding and media join the guide (owner, 14 Dec)
+
+- **Owner**: added four parts to the master web guide: copy written
+  like an editorial director (2-4 word headlines, concrete subtext,
+  bespoke microcopy, never "Learn more" or "Click here"); light and
+  glass (top edges catch light, bottom edges fall to shadow, layered
+  blur with an inner highlight); wayfinding (a clean floating header
+  of 3-4 links and one action, scroll progress or chapter index on
+  long pages, a full-screen choreographed menu); media direction (one
+  grade and mood across every image, loop and model; seamless muted
+  looping video where real-time 3D is too heavy).
+- **Decided**: binding under 4ja, folded into the 4jg checklist.
+  Settled points: a highlight such as a top edge at 15 per cent white
+  is a translucent light, not a pure white fill, so it is allowed and
+  the pure black or white check flags opaque fills only. Chapter
+  numbers are allowed as wayfinding, never as labels for a technique
+  (never-list C1). Copy is written in English and Arabic alike. Text
+  on glass, and a header in difference blend, still meet the contrast
+  ratios. The full-screen menu traps focus, closes on Escape and
+  returns focus. Looping video plays muted and inline, shows a poster
+  and pauses under reduced motion, and has a pause control.
