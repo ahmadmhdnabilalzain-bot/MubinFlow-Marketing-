@@ -31,7 +31,7 @@ checklist](../checklists/pre-handoff.md).
    confirm nothing else changed.
 7. Write the cover note, choice note first: the idea sentence, the
    default struck, routes explored and built, the pick and runner-up
-   with the reason; then what is risky or unverified and what
+   with the reason; then what is risky or not checked and what
    decisions you need.
 8. Submit. Done when the cover note and the checklist are attached.
 

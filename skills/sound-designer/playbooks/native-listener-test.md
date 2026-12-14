@@ -72,7 +72,8 @@ runs disagree on a row, score the lower.
   lowest step that works (script, dictionary, setting, voice), remake
   one thing at a time and test the same lines again.
 - Ratings differ between runs: the lower rating decides. A brief for
-  another country is outside scope: pass it to the account manager.
+  another country is declined in one sentence, with a UAE brief offered
+  instead; if pressed, escalate to your manager, reason `outside-policy`.
 - No Gemini rating available: write `voice test not run` and hold any
   paid or broadcast use. The pack never writes "sounds Emirati" and
   never tells a client a native speaker checked the voice; the client

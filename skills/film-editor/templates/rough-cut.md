@@ -80,10 +80,9 @@ dash.
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-One row per consumer: `colourist`, `sound-designer`, `compositor` (where
-the production plan declares compositing),
-`quality-reviewer`; give the timeline and the lock list; by is
-YYYY-MM-DD or a dash.
+One row per consumer: `colourist`, `sound-designer`, `compositor`,
+`quality-reviewer`; give the timeline and the lock list; no condition
+inside a row; by is YYYY-MM-DD or a dash.
 ```
 
 ## Choosing the depth of a rough cut

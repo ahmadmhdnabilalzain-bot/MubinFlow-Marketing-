@@ -50,7 +50,8 @@ shape only [S33]; the judgements and the Arabic are ours.
    line on what it showed.
 5. Show the best two ([present the routes](present-the-routes.md)),
    recommended first (`LEDGER.md` 4ea: two routes). Done when
-   `logo-routes` goes to the Creative Director with both sheets.
+   `logo-routes` goes for review to the Creative Director, its
+   signer, with both sheets.
 
 ## Decision points
 

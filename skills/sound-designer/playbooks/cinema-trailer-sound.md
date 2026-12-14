@@ -15,7 +15,7 @@ distributor's delivery sheet; the stage booking and its calibration
 sheet; the screen list (5.1 or Atmos).
 **Output:** the `sound-pass` for the trailer: a cue sheet by frame, the
 sound arc by act, the masters and stems, a run sheet, a list of what is
-declined, held or handed to a person, and the `not heard` list.
+declined, held or handed to a person, and the `not checked` list.
 
 ## Steps
 

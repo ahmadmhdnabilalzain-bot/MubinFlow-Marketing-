@@ -29,7 +29,7 @@ and a person goes live and moderates.
 4. Do permits and consent cover filming there? A mall, hotel or public
    site has its own rules and a crowd is not a release
    ([compliance](../../compliance/SKILL.md): outdoor and site permits,
-   people consent in media). Escalate, do not rule.
+   people consent in media). Escalate to the Creative Director; do not rule.
 
 ## The brief to the person on site (send a day before)
 
@@ -73,8 +73,9 @@ lands.
 5. T+60 to 75: audit with the [final film audit](
    ../checklists/final-film-audit.md); cover frame; the Arabic checked by
    automated readers.
-6. T+75 to 90: the Creative Director's sign-off and the client's approver;
-   changes limited to class A.
+6. T+75 to 90: the Creative Director's sign-off; the `account-manager`
+   takes it to the client's approver; changes limited to class A, each
+   one a new version.
 7. T+90 to 100: export, probe, loudness on the file.
 8. T+100: hand to the person who posts. Done when the file, cover, caption
    and the disclosure note are in one place.

@@ -28,9 +28,10 @@ and the name of the client's authorised user (LEDGER 4a).
 
 ## Steps
 
-1. Freeze and stop the spread (10 minutes). Tell the account lead to
-   ask the channel roles to hold anything queued that is not yet live.
-   You do not touch the scheduler. Done when the hold request is sent.
+1. Freeze and stop the spread (10 minutes). Tell each channel's owner
+   at once: `escalate`, reason `stop-rule`, `urgent: true`, with the
+   facts and a request to hold anything queued that is not yet live.
+   You do not touch the scheduler. Done when each owner is told.
 2. Open the cause before the fix (15 minutes). Read the export log for
    the font used, the template version and the machine. One cause often
    explains many files; a second cause often hides behind it. Done when
@@ -70,11 +71,12 @@ and the name of the client's authorised user (LEDGER 4a).
    Done when the table shows pass for every row and Not looked at for
    none.
 7. Hand over: files, the table, the list of what each channel role
-   must swap, and the client note. Time to swap on screens, networks
-   and printers is Not known until the operator or printer confirms.
-8. Tell the client once (see the note below). Then update the table as
-   channel roles confirm each swap. Done when every row is confirmed
-   out or marked Not known with who holds it.
+   must swap, and the client note for the `account-manager`. Time to
+   swap on screens, networks and printers is Not known until the
+   operator or printer confirms.
+8. The `account-manager` tells the client once (note below). Then
+   update the table as channel roles confirm each swap. Done when
+   every row is confirmed out or marked Not known with who holds it.
 9. Write cause and prevention, no blame (below).
 
 ## The client note
@@ -101,7 +103,7 @@ font on the export machine"), then three guards:
 
 Table complete; price error raised before lettering; no retyped copy;
 proof per file; superseded files kept; nothing published by the
-designer; unknowns listed; client note sent once.
+designer; unknowns listed; client note handed to the `account-manager`.
 
 ## Worked example
 
@@ -124,8 +126,9 @@ swaps is longer and is not yours to estimate.
 
 ## Choosing
 
-- A live asset with a wrong price or claim: take it down or pause, then
-  fix, and report. Not an edit in place with no record.
+- A live asset with a wrong price or claim: ask its channel owner to
+  take it down or pause, then fix, and report. Not an edit in place
+  with no record.
 - A fault at the printer: stop the run if it is not started; report
   cost if it is. Not a quiet reprint.
 - Several faults suspected: audit the whole set. Not only the one
@@ -138,4 +141,4 @@ swaps is longer and is not yours to estimate.
 ## Traps
 
 - Fixing the file without finding why the fault passed the check.
-- Reply to the client before the facts are checked.
+- A client note written before the facts are checked.

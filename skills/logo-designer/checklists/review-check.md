@@ -1,8 +1,11 @@
 # Checklist: reviewing a logo made by another hand
 
-Use it as the Creative Director, the Quality Reviewer or a second
-agent in a fresh context. Look at the rendered mark and its test
-sheet first, then the notes; judge what is seen, with reasons.
+Use it as the Creative Director (signer) or as a reviewer the
+catalogue names: `arabic-editor`, `gulf-reader`, and for `logo-routes`
+the Quality Reviewer. Record a review only for a task the host gives
+you. Look at the rendered mark and its test sheet first, then the
+notes; judge what is seen, with reasons. Write "not checked" for what
+you could not see or hear; an automated read-back is not a listen.
 
 ## Idea
 
@@ -44,6 +47,8 @@ sheet first, then the notes; judge what is seen, with reasons.
       each note.
 - [ ] The client signed one route before any file was built.
 - [ ] No second revision was given without a paid change order.
+- [ ] After two returns the signer decided alone; a consult carried
+      no sign-off.
 
 ## Honesty
 

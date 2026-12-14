@@ -131,5 +131,5 @@ until v3 is exported.
 |---|---|---|
 | `graphic-designer` | Resubmit; limited re-review | 2027-04-16 |
 | `copywriter` | Re-check the Arabic line in v3 | 2027-04-16 |
-| `social-media-manager` | Hold the slot until v3 is signed off | 2027-04-16 |
-| `account-manager` | Informed; client-facing after v3 | 2027-04-16 |
+| `social-media-manager` | Hold the slot for v3 | 2027-04-16 |
+| `account-manager` | Informed of the decline | 2027-04-16 |

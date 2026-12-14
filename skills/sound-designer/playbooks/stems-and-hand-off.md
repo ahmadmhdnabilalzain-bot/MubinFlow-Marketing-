@@ -20,7 +20,7 @@ Read when naming, referencing and handing over stems.
 4. Reference each by its place in the store; no file is pasted in the
    document. Record length, level and loudness of each.
 5. Write the sound-pass: voice, effects, music, mix, stems, rights,
-   what was not heard.
+   what was not checked.
 6. Hand to the `film-editor` with the cues, the offsets and anything
    that depends on the picture (a line placed after a title).
 7. For a language version: the voice stem changes, the others do not;

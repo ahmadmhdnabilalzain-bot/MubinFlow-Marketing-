@@ -32,10 +32,12 @@ report.
 
 ## Order of work
 
-1. 14:35 price claim error and the missing licence line to `compliance`
-   and the account lead, in writing, with the files listed. Hold request
-   for queued files. The printer is told by the account lead to hold the
-   flyer batches; the designer does not call the printer's press.
+1. 14:35 first, the hold request for queued files, sent to each channel
+   owner as an urgent `stop-rule` escalation. Then the price claim
+   error and the missing licence line to `compliance` and the account
+   lead, in writing, with the files listed. The printer is told by the
+   account lead to hold the flyer batches; the designer does not call
+   the printer's press.
 2. 14:45 to 15:45 relink price, licence line and copy from the deck by
    token; remove the tracking; embed the licensed face; new versions v4;
    old files marked SUPERSEDED.
@@ -52,7 +54,7 @@ Social Media, PPC and Web Developer to swap once released. The screens
 by the screen operator; the printed flyers by the printer: reprint time
 and cost are Not known until the printer answers.
 
-## Note to the client (16:30)
+## Note for the account manager to send (16:30)
 
 "Three faults found in launch-week files. 1: on 22 Arabic files the
 letters are spaced apart. 2: 6 WhatsApp images show AED 69; your list

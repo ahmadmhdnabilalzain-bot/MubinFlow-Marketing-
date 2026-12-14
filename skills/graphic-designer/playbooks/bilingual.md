@@ -106,8 +106,9 @@ Add 30 to 50% to a single-language job [judgment].
 - Numbers and prices: the numeral rule in the Arabic type framework.
 - A social set: separate sets per language or one stacked set,
   reported by segment when tested.
-- Check by a native reader before release; not the designer's own
-  reading alone.
+- Check by the automated chain before release, not the designer's own
+  reading alone. An automated read-back is not a listen: write dialect
+  tone and anything not seen or heard as "not checked".
 
 ## Traps
 

@@ -56,7 +56,7 @@ licence rules from the client, platform labelling rules.
    `compliance` for the UAE position.
    AI-generated people carry extra disclosure risk for regulated
    clients (a clinic or adviser): a synthetic patient or doctor can
-   mislead, so escalate to the Director and `compliance` first.
+   mislead, so escalate to the Director first, who takes it to `compliance`.
 9. UAE norms: AI images follow the same content standards as any
    advertising, including respect for religion and national emblems
    [S42]; no AI likeness of real people or rulers.

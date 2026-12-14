@@ -31,8 +31,9 @@ composite passes start from it and run side by side.
 ## Allowed after the lock
 
 - Replace a shot by another of exactly the same length and the same
-  join, from an accepted asset (nothing moves).
-- Change a title's text, not its timing, within its hold.
+  join, from an accepted asset (nothing moves): class A, a new version
+  built from the signed one and signed again; the passes keep their work.
+- Change a title's text, not its timing, within its hold: class A too.
 - Re-grade, re-mix and re-composite inside the passes.
 - Add a version for another platform that cuts the locked film shorter,
   as its own `rough-cut` version row; it is not a change of the master.

@@ -37,13 +37,15 @@ report among them; the claims log of the `copy-deliverable`. Template:
    disclosure each destination needs (the rules are in
    [licensing](../frameworks/licensing.md) and the compliance pack).
 6. Point to the piece's record for the cost against the estimate. A
-   cost past twice the estimate needs the managing director's release.
+   cost past twice the estimate goes to the `creative-director` first,
+   who takes it to the managing director.
 7. List what still has to pass: Arabic lettering on screen (the attested-usage
    check) and a paid broadcast spot's script read-back always; the rest by the
    rule in the inputs file.
-8. Send to the `social-media-manager` and the `arabic-editor` for
-   review, then to the `creative-director`, who scores the piece and
-   records it in a `review-decision`.
+8. Send to the reviewers the catalogue names (`social-media-manager`,
+   `arabic-editor`, `gulf-reader`, `quality-reviewer`), then to the
+   `creative-director`, who signs, scores the piece and records it in
+   a `review-decision`. After two returns the signer decides alone.
 
 ## Decision points
 

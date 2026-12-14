@@ -12,8 +12,10 @@ Arabic check, always automated and never a person's wait: OCR
 read-back, shaping check (`packages/arabic-check`), three-reader panel
 (`packages/reader-panel`), attested-usage sheet, back-translation to
 English. Residual risk (model readers can miss dialect nuance) is
-written in the review note; it is never escalated to a person. Run it
-before any other comment; a failed read-back is a stop (floor).
+written in the review note; it is never escalated to a person. An
+automated read-back is not a listen: what no reader saw or heard is
+written "not checked". Run it before any other comment; a failed
+read-back is a stop (floor).
 
 ## The stops that never ship
 
@@ -38,6 +40,9 @@ items that are really notes. Done when each stop names its ground.
 
 For the Creative Director's sign-off of a `design-deliverable`. Pass,
 fail or query each item; failing items go back with the fix named.
+Only the reviewers the catalogue names review it; record a review only
+for a task the host gives you. After two returns the signer decides
+alone.
 
 ## Strategy fit
 
@@ -80,7 +85,7 @@ fail or query each item; failing items go back with the fix named.
 
 - [ ] Exports match placements and caps; names follow the pattern.
 - [ ] Alt text present; manifest correct.
-- [ ] Cover note states risks and unverified items.
+- [ ] Cover note states risks and items not checked.
 
 Decision: sign off, sign off with changes listed, or return with the
 reason, recorded as a `review-decision`.

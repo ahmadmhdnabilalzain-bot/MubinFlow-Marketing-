@@ -100,7 +100,7 @@ and music and voice laid, or native effects only.
   the 1 to 4 kHz transient that carries it
   (`../../sound-designer/frameworks/phone-playback.md`).
 - A listen on the phone, on earphones and in a noisy room is run by
-  `audio-check` (phone-speaker profile); report `not heard` until it has run.
+  `audio-check` (phone-speaker profile); report `not checked` until it has run.
 
 ## When the standard move is wrong
 
@@ -130,7 +130,7 @@ Mini-example: a 20 s social film, native Seedance track with peak at 0
 dB, a laid voice at -14.5 LUFS, bed at -28 LUFS ducked to -31. The native
 track is dropped (audio field off on remake), the bed is set 16 dB
 under the voice, the export measures -14.2 LUFS and -1.4 dBTP, and the
-phone listen is recorded as `not heard` until `audio-check` has run it.
+phone listen is recorded as `not checked` until `audio-check` has run it.
 
 ## Choosing
 

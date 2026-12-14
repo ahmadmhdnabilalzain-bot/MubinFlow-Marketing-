@@ -42,9 +42,11 @@ the plan's destinations; the rights and AI-use records; the cost.
    manifest [S10]; a re-encode can drop it, so read the exported file
    for the manifest and write the result, or `not checked`.
 7. Cost: the piece's record; estimate and actual; a cost over twice
-   the estimate needs the managing director's release.
+   the estimate needs the managing director's release, taken to the
+   Creative Director first.
 8. List what must still pass: the attested-usage check on the Arabic lettering
-   and voice, the final listen, claim sense.
+   and voice, claim sense; the final listen is `not checked` (a read-back
+   is not a listen).
 9. Fill the template; submit to the reviewers in order.
 
 ## Decision points
@@ -52,9 +54,12 @@ the plan's destinations; the rights and AI-use records; the cost.
 - A fail you cannot fix inside the plan: stop and tell the Director; do
   not add a paid step.
 - Someone asks to send a draft to the client: a draft (`draft: true`) is
-  never the file delivered. It may be shown for review, labelled draft,
-  through the Director; whatever goes to real people waits for a
-  person's release.
+  never the file delivered. You never show the client anything: a draft
+  goes to the reviewers and the Director, labelled; the `account-manager`
+  alone shows the client a signed document, and whatever goes to real
+  people waits for a person's release.
+- The client's own words (a note on a film, a complaint) go to
+  `account-manager`, reason `other`, summary "Client's words:".
 - A measurement and the viewer disagree: the measurement wins; write both.
 - A reviewer says change: it is a new version of the film's pass or cut
   by class ([change after lock](change-after-lock.md)).
@@ -81,8 +86,8 @@ Two hours for a film with three destinations.
 ## Choosing
 
 - **A draft for review** fits the reviewers and the Director, labelled;
-  it is never the delivered file. What goes to real people waits for a
-  person's release.
+  it is never the delivered file or shown to the client by you. What goes
+  to real people waits for a person's release.
 - **Stop and tell the Director** fits a fail that cannot be fixed in the
   plan; adding a paid step alone is rejected.
 - **The measurement wins** fits a disagreement between a meter and a

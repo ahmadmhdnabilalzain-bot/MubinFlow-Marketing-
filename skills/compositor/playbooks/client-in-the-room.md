@@ -66,8 +66,10 @@ Hold the line kindly and offer an honest option every time.
    owner, hours and a due date in UAE time.
 2. Truth changes go to the `compliance` pack first; note the open claim for the
    account manager.
-3. Look changes are done within the rung; scope changes go back through
-   the change-order route of the account manager.
+3. Look changes are done within the rung; a wider scope is the
+   client's decision: the account manager takes it through the
+   change-order route. A client's note is the client's words: send it to
+   `account-manager`, reason `other`, "Client's words:".
 4. Update the pass version; send before and after; record who approved.
 
 ## Worked example (Sahaab Skin Clinic)

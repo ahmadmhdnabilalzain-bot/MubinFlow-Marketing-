@@ -37,7 +37,8 @@ mark is clear, available or registrable.
 Inkscape 1.2.2 (text to paths, plain SVG, PDF, PNG at 300 dpi), Potrace
 1.16 (four settings on one bitmap), and the master check with its
 tests. Not run: VTracer (the build was not started), Illustrator and
-Glyphs (paid; the managing-director agent settles), Figma (no account used).
+Glyphs (paid; the Managing Director settles, via the Creative
+Director), Figma (no account used).
 
 ## What could not be read
 

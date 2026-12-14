@@ -11,8 +11,8 @@ The agency edits in Blender with FFmpeg and holds no Resolve seat
 (LEDGER 4bv). Read this to brief a person who has the seat, to judge
 a cut returned from one, or to write a hand-over that survives the
 trip. Never write that you used Resolve. Free Resolve is held in
-reserve; the Studio licence is a purchase the managing-director agent settles
-under the standing rules.
+reserve; the Studio licence is a purchase the Creative Director takes to the
+managing-director agent under the standing rules.
 References are ideas (4gx).
 
 ## The pages and what each is for

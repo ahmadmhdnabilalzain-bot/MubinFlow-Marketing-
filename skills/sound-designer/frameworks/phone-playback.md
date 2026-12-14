@@ -34,8 +34,8 @@ person can hear is stated too.
 ## Checks the machine cannot make
 
 - How it sounds on a real phone speaker, in earphones and in a car:
-  read back by `packages/audio-check`; the rest stays `not heard`.
-- Whether a low effect or a sub swell reads. Say "not heard".
+  read back by `packages/audio-check`; the rest stays `not checked`.
+- Whether a low effect or a sub swell reads. Say "not checked".
 - Whether the voice sounds right, not just clear.
 
 ## Fixing for the phone
@@ -57,7 +57,7 @@ person can hear is stated too.
 - Bass-heavy effects or music: add mid harmonics so the phone can
   reproduce them; a bass-only effect fails on a phone speaker.
 - A check the machine cannot make (how it sounds in a pocket, in a
-  car): write `not heard` and offer the client a phone test.
+  car): write `not checked` and offer the client a phone test.
 
 ## Failure modes
 

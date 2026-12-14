@@ -50,5 +50,5 @@ requests, no voice request. One stage day of 8 hours is booked.
   the stage measures it. Over by 1.8 dB means the whole master down
   1.8 dB.
 - Online: 16:9 and 9:16 files made afterwards, each to its network's
-  profile (default -14 LUFS, -1 dBTP); not heard: the room and
+  profile (default -14 LUFS, -1 dBTP); not checked: the room and
   the phone, listed.

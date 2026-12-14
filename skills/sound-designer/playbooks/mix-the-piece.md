@@ -55,7 +55,7 @@ squashed to the speech rules.
 - Any request for -9 LUFS is declined: the platform lowers a loud
   file and a squash removes the craft. Mix once, fit each network
   to its own profile (`packages/delivery-profiles`).
-- Phone speaker and earphone listens are on the `not heard` list.
+- Phone speaker and earphone listens are on the `not checked` list.
 
 ## Choosing
 

@@ -8,7 +8,8 @@ The `film-producer` writes the `production-plan` for every media piece
 
 ## Trigger
 
-A `production-plan` for a still or a set of stills reaches you for review.
+The host gives you a task to review a `production-plan` for a still or
+a set of stills. Without that task, record no review.
 
 ## Inputs
 

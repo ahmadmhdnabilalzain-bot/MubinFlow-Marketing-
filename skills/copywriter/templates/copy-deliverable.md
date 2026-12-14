@@ -1,8 +1,8 @@
 # Template: copy-deliverable
 
 Artifact id `copy-deliverable`. Produced by the copywriter, reviewed by
-the SEO specialist, the paid specialist, the CRM specialist and the
-social media manager where they own the placement, signed off by the
+the SEO specialist, the paid specialist, the CRM specialist, the social
+media manager, the Arabic editor and the Gulf reader, signed off by the
 creative director. One deliverable per job; a campaign with several jobs
 is several deliverables. Fill every field; write "Not known:" and how it
 will be found, or "Not applicable:" and why, rather than leave one empty.

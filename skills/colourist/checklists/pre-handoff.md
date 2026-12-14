@@ -11,7 +11,7 @@ Each item passes or fails on evidence. Record the evidence beside it.
       gap carries a reason.
 - [ ] Across scenes the looser table holds or the change is justified.
 - [ ] Each person shown has a shade, readings and a phone-class
-      emulation check; nobody is
+      emulation check, or the row says "not checked"; nobody is
       lightened or darkened beyond correction.
 - [ ] Each product shot has a reference reading and a shift inside the
       allowed table, or is flagged.
@@ -53,3 +53,5 @@ Each item passes or fails on evidence. Record the evidence beside it.
       (library/h3/aces-2-output-ids-and-gamut.md).
 - [ ] Every claim about a platform names the page read and its date,
       or says "unverified".
+- [ ] Anything not seen or measured says "not checked", not a pass.
+- [ ] Hand-off rows hold no condition; `by` is a date or absent.

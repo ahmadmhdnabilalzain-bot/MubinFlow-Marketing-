@@ -32,8 +32,8 @@ fixes where in the script the line falls.
    time.
 4. **Disclosure position.** Spoken early and tagged by the platform
    tool; never only a hashtag.
-5. **Declined line.** Escalate to the Account Manager; never rewrite
-   around the creator.
+5. **Declined line.** Stop and say so in the task note; never
+   rewrite around the creator.
 
 ## Traps
 - Writing the creator's lines from the brand voice guide; the creator's

@@ -66,8 +66,8 @@ repeat does not repeat a failed idea.
 8. Retention: footage with people, voices and locations follows the client's
    agreement and the law ([compliance](../../compliance/SKILL.md): media
    access and retention; data protection). Do not invent a period: ask and
-   record it as a row with a delete-by date; the managing director
-   settles the deletion of live data.
+   record it as a row with a delete-by date; the Creative Director
+   takes the deletion of live data to the managing director to settle.
 
 ## Version matrix and hand-over table
 

@@ -57,7 +57,7 @@ changes in the designer's craft.
   stereotypes (everyone in kandura, desert everywhere).
 - Prayer, mosque and Quran imagery: no commercial use of Quranic
   text or mosque interiors for selling; if the client insists, escalate
-  to the Creative Director and `compliance`.
+  to the Creative Director, who takes it to `compliance`.
 - Left hand and other gestures: avoid gestures that may offend; show
   food and money with the right hand [judgment].
 - People in photographs need written consent; the persons in

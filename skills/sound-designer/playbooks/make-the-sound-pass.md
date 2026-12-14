@@ -41,7 +41,7 @@ models, seeds and `accept` rows); `creative-brief`; `brand-guidelines`;
    gap in speech is 12 dB or more.
 9. Check on the phone's terms
    ([phone playback](../frameworks/phone-playback.md)) and write what
-   was not heard ([final listen](final-listen.md)).
+   was not checked ([final listen](final-listen.md)).
 10. Name and reference the stems ([stems](stems-and-hand-off.md));
     run the [pre-hand-off check](../checklists/pre-handoff.md); hand to
     the `film-editor`.
@@ -95,7 +95,7 @@ figure [judgment]:
 Restate the real quote beside the hours offered: the hours for the
 lines, with one round and with three; the allocation, which sums to the
 hours offered; the share cut; and what is refused. A hearing or
-amplifier risk is written to the account manager and managing director.
+amplifier risk is written to the creative director, who passes it on.
 See [owner terms](../owner-terms.md).
 
 Never cut: a rights row, the `arabic-editor` read of every spoken
@@ -149,7 +149,7 @@ document; no "heard" claim is made; the read-back
 
 - Starting the mix before the voice is accepted: levels move, you remix.
 - Letting music set the cut after the lock.
-- Reporting "sounds good": say measured, or not heard.
+- Reporting "sounds good": say measured, or not checked.
 
 **Effort:** a 15 to 30 s film, about 2 to 3 hours of work plus the
 asset remakes the plan allows.
@@ -225,5 +225,5 @@ Ask before sending:
   x 5, paid first (ledger 4gg, 4ea)?
 - If I declined, is the reason one sentence, with the nearest workable
   alternative in the same reply (4gi)?
-- Is anything for a person above me going to the managing director,
+- Is anything for a person above me going to my manager first,
   not the owner?

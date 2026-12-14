@@ -2,11 +2,11 @@
 
 One per generated piece, written after the `production-plan` is signed and
 before any asset is made. It stays inside the agency. Maker:
-`generation-specialist`; reviewer: `quality-reviewer`; signer:
-`creative-director`. The host allows a paid request only for an asset of a
-signed plan and within its estimate, so a plan that omits an asset cannot
-make it. Fill every field. Where something does not apply write "Not
-applicable:" and why. Playbook: [write the generation
+`generation-specialist`; reviewers: `quality-reviewer`, `sound-designer`;
+signer: `creative-director`. The host allows a paid request only for an
+asset of a signed plan and within its estimate, so a plan that omits an
+asset cannot make it. Fill every field. Where something does not apply
+write "Not applicable:" and why. Playbook: [write the generation
 plan](../playbooks/write-the-generation-plan.md). Examples follow this
 block heading for heading.
 
@@ -20,7 +20,8 @@ block heading for heading.
 - Built from: `production-plan` v<n> (signed off, required); also
   `creative-brief`, `brand-guidelines`, `arabic-brand-sheet` v<n> where
   used
-- Reviews: `quality-reviewer`: agree | change | object, YYYY-MM-DD
+- Reviews: `quality-reviewer`, and `sound-designer` for sound: agree |
+  change | object, YYYY-MM-DD
 - Sign-off: `creative-director`, YYYY-MM-DD
 
 ## Assets
@@ -88,8 +89,12 @@ Consents, pictures awaited, clearances, decisions; owner is an agent id,
 ## Hand-off
 | To | What they do next | By |
 |----|-------------------|----|
-`quality-reviewer` (accepts each attempt against the accept rows);
-`film-editor` (receives accepted assets); `graphic-designer` (lays the
-words on pictures); `compositor`, `colourist` and `sound-designer` (take their
-assets); `creative-director`.
+| `quality-reviewer` | accepts each attempt against its accept rows | - |
+| `film-editor` | receives accepted assets | - |
+| `graphic-designer` | lays the words on pictures | - |
+| `compositor` | takes its assets | - |
+| `colourist` | takes its assets | - |
+| `sound-designer` | takes its assets | - |
+| `creative-director` | signs the plan | - |
+One row per consumer; `By` is a date or `-`; no condition inside a row.
 ```
