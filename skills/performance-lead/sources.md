@@ -915,3 +915,126 @@ Every volatile fact in this pack carries a tag from this list.
 - tier: P
 - supports: one ad set per campaign; existing customers via custom audiences;
   creative combinations; updated Jun 2026
+
+## S11340
+- title: An Analyst's Guide to MMM
+- publisher: Robyn documentation (Meta Marketing Science)
+- url: https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one independent variable per 10 observations; at least two
+  years of weekly data, 4 to 5 years if only monthly; geometric adstock
+  with one decay rate; calibrate models with lift or geo experiments
+
+## S11341
+- title: Robyn key features
+- publisher: Robyn documentation (Meta Marketing Science)
+- url: https://facebookexperimental.github.io/Robyn/docs/features/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ridge (L2) regression for collinear media; multi-objective
+  search with Nevergrad; NRMSE and DECOMP.RSSD as the two objectives;
+  Pareto-front models; Prophet for trend, season and holiday terms
+
+## S11342
+- title: Meridian: about the project and collect and organise data
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian/docs/user-guide/collect-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Bayesian MMM with priors; minimum two years of weekly data
+  for geo-level models, three for national; three years if monthly;
+  calibrate priors with past experiments; model health checks; GeoX
+  for geo experiments
+
+## S11343
+- title: Use auction insights to compare performance
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2579754
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: six statistics (impression share, overlap rate, outranking
+  share, position above rate, top of page rate, absolute top of page
+  rate); no insights when impression share is under 10 per cent;
+  segment by time and device
+
+## S11344
+- title: Healthcare and medicines
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/176031
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads run only in allowed locations; domain certification
+  gives "Eligible (limited)"; pharmaceutical manufacturers must be
+  certified; advertiser must know local law; the location table loads
+  by script and the UAE row was not readable in the text
+
+## S11345
+- title: Alcohol
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6012382
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: alcohol ads only in listed countries and only if local law
+  and industry codes are met; reservation display and TV masthead
+  formats barred; location table not readable for the UAE
+
+## S11346
+- title: Advertiser verification
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/9703665
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verification tasks about the organisation; verified data
+  shows in ad disclosures and the Ads Transparency Center; false
+  information ends verification and may suspend the account
+
+## S11347
+- title: How blends work in Data Studio (Looker Studio)
+- publisher: Google Cloud documentation
+- url: https://support.google.com/looker-studio/answer/9061420
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to five data sources in a blend; rows are grouped and
+  aggregated first, so identical rows collapse without a unique key;
+  the product is documented under the name Data Studio
+
+## S11348
+- title: Multiple testing corrections; Sequential testing
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/statistics/multiple-corrections
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: choices of no correction, Holm-Bonferroni (family-wise
+  error) and Benjamini-Hochberg (false discovery rate); sequential
+  testing only in the frequentist engine, wider intervals, safe to
+  peek
+
+## S11349
+- title: Experiments overview
+- publisher: PostHog documentation
+- url: https://posthog.com/docs/experiments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Bayesian or frequentist statistics; CUPED; running time and
+  sample size tools; holdouts; uses existing events and flags
+
+## S11350
+- title: Experiments overview
+- publisher: Statsig documentation
+- url: https://docs.statsig.com/experiments/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an experiment measures whether a change moved a metric; a
+  feature gate rolls out without measuring lift; layers and holdouts

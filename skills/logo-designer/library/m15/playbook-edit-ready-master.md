@@ -1,0 +1,70 @@
+# Playbook: hand over an edit-ready master
+
+Verified: 2026-12-14
+
+## Trigger
+
+A route is signed and the files are about to be built, or an old file
+arrives from the client and must become the master. The output is one
+SVG master, a flat one-colour SVG, the check report and a note.
+
+## Inputs
+
+The signed mark in any editable form, the colour decision, the fonts
+used and their licences
+([rights and fonts](../../frameworks/rights-and-fonts.md)), and the
+list of versions from the brief.
+
+## Steps
+
+1. Open the file in the tool that made it; list the live text, linked
+   images and effects by eye. Done when the list exists.
+2. Export a plain SVG. Run `node scripts/master-check.mjs file.svg`.
+   Done when the first report is saved.
+3. Delete hidden items; replace each effect by flat shapes; drop
+   gradients from the mark file (a flat version is required, and a
+   gradient version, if any, is a separate file).
+4. Outline all text (Inkscape `--export-text-to-path
+   --export-plain-svg` works) and look at the Arabic at 300 dpi.
+5. Name the layers by purpose (`mark`, `name-latin`, `name-arabic`,
+   `ground`) now, because outlining renames them
+   ([master and tools](editable-masters-and-tools.md)).
+6. Run the check again with `--max-colours` set to the palette size.
+   Done when the findings are empty or each is a written exception.
+7. Build the flat one-colour SVG; run the check again.
+8. Write the note: tool and version, what was outlined, exceptions,
+   fonts and licences, the native file kept (if any) and who owns the
+   tool that opens it.
+
+## Quality gate
+
+- Both SVGs pass or carry a written exception for every finding.
+- No live text, raster, hidden item or default id remains.
+- The Arabic was looked at in a picture at print size.
+- Fonts used and their licences are in the note.
+- A paid-tool native file is marked "needs the owner" or left out.
+- The note makes no claim of clearance, registration or uniqueness.
+
+## Worked example (invented)
+
+Najd Studio, a small interior-design practice in Ras Al Khaimah
+(invented). The client sends a screenshot and an old file with live
+text. Run here on a test master of the same shape: the first report
+had four findings (two live text elements, one hidden group, five
+default ids, four colours against a limit of three). After deletion
+and outlining, the report had one finding (seven default ids, renamed
+by the tool); after naming the layers it was empty at four colours,
+with a written exception: the gold of the Arabic line is the fourth
+colour and is dropped in the one-colour file. The Arabic was drawn
+left of its anchor in the first export; it was moved and looked at again.
+
+## Choosing
+
+- Edit-ready SVG master: fits any signed mark; does not fit a mark
+  that is a custom typeface (hand over the font file and its licence).
+- A native file in the client's own tool: fits a client with a
+  designer on staff; does not fit a client with none.
+- The pack's brand-kit build ([tools](../../tools.md)): fits a signed
+  decision; this playbook fits the file you receive before the decision.
+Why not the nearest alternative (4gx): sending the brand-kit output
+alone gives finished files but no master that a person can edit.

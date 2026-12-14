@@ -64,3 +64,13 @@ picks by the brief, not by habit (4gx).
 - You do not own the craft maps in this wave; leave them alone.
 - Never thin a file to make it shorter; files may pass 300 lines only
   by splitting into a linked second file in the same folder.
+
+## Time and reading (added by the lead after the first reports)
+
+- Use the time. Work until 150 minutes from your start or until no
+  file in your packs is at 0 or 1, whichever comes first. A report
+  after a few files is not done. Push after every 5 files.
+- Pages that render only in a browser (Meta, Instagram, TikTok,
+  Material and many vendor help centres):
+  `node tools/render-text.mjs <url> [--wait ms]` prints their text.
+- Score by reading the file, not by a structure count.

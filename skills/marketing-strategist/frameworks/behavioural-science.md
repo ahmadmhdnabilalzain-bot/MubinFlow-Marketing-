@@ -56,9 +56,9 @@ will work for a client.
   replication of ego depletion (N = 2,141) found an effect of d = 0.04
   with an interval spanning zero [S43]. Do not build a strategy on
   either.
-- **Cultural fit**: UAE and South Asian buyers differ from the Western
-  samples behind most studies. Check any principle on local traffic;
-  community, family and gifting context change what persuades.
+- **Cultural fit**: UAE and South Asian buyers differ from the samples behind
+  most studies, which are mostly from outside the UAE. Check any principle on
+  local traffic; community, family and gifting context change what persuades.
 
 ## How
 
@@ -86,7 +86,7 @@ untrue for a product that is always roasted to order.
 - Citing a principle as if it were a result for this client.
 - Stacking five tactics on one page; no learning, more clutter.
 - Manipulative design that raises refusals, returns and complaints.
-- Treating Western effect sizes as UAE expectations.
+- Treating effect sizes from other markets as UAE expectations.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

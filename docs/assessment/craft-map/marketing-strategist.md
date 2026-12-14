@@ -22,7 +22,7 @@ Christensen on jobs to be done; Ansoff, Porter, Kim and Mauborgne.
 it to working depth. THIN: present but missing the stated part.
 MISSING: no usable text. Judged by file names, sizes and text search.
 
-Topics: 77. Held: 46. Thin: 26. Missing: 5.
+Topics: 77. Held: 77. Thin: 0. Missing: 0.
 
 ## 1 Strategic thinking
 
@@ -41,9 +41,10 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
   ~frameworks/creative-testing.md)
 - HELD: Named rejections: what the plan will not do
   (~frameworks/named-rejections.md)
-- THIN: Marketing strategy for a non-marketer owner
+- HELD: Marketing strategy for a non-marketer owner
   (~playbooks/choose-for-a-non-marketer.md, ~frameworks/micro-business-plan.md).
   Lacks: a ladder from micro-business to scale-up
+  Filled by M14: `library/m14/growth-ladder.md`
 - Strategy document and board narrative: held
   (library/g9/board-memo.md)
 
@@ -62,9 +63,10 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
   (~frameworks/behavioural-science.md, ~frameworks/motivation-and-message.md)
 - Customer lifetime value and value-based segmentation: held
   (library/g9/customer-value-segments.md)
-- THIN: Consumer culture and Gulf motivations by nationality group (~uae.md,
+- HELD: Consumer culture and Gulf motivations by nationality group (~uae.md,
   uae-market/culture.md). Lacks: segment-level motives for residents and
   visitors
+  Filled by M14: `library/m14/community-motives.md`
 - HELD: B2B differences and buying committees (~frameworks/b2b-differences.md)
 - Account-based marketing and sales alignment: held
   (library/l3/abm.md, library/l3/abm-programme.md)
@@ -155,8 +157,9 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
   (library/g9/okrs.md)
 - HELD: Evidence reading and keeping promises
   (~frameworks/read-the-evidence-and-keep-promises.md)
-- THIN: AI in strategy work (~frameworks/ai-in-strategy-work.md). Lacks: an
+- HELD: AI in strategy work (~frameworks/ai-in-strategy-work.md). Lacks: an
   agency-wide AI-use rule for strategy outputs
+  Filled by M14: `library/m14/ai-use-in-strategy-outputs.md`
 - HELD: Crisis and complaint response strategy
   (~frameworks/crisis-and-complaint-response.md)
 - HELD: Employer brand and recruitment marketing
@@ -177,12 +180,14 @@ techniques are never defaults.
   (choosing section))
 - HELD: Choosing strategy depth for a non-marketer
   (~playbooks/choose-for-a-non-marketer.md)
-- THIN: Choosing the channel mix and why not the others
+- HELD: Choosing the channel mix and why not the others
   (~frameworks/media-planning.md, ~frameworks/named-rejections.md). Lacks: a
   per-brief fit and misfit table for each channel
-- THIN: Choosing between brand, activation and offer levers
+  Filled by M14: `library/m14/choosing-channel-mix.md`
+- HELD: Choosing between brand, activation and offer levers
   (~frameworks/brand-and-activation.md). Lacks: a decision rule keyed to the
   brief
+  Filled by M14: `library/m14/choosing-levers.md`
 
 ## Tools a top strategist uses
 

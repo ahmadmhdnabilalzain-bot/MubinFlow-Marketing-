@@ -49,7 +49,7 @@ same weekdays.
 
 Adopter groups: innovators, early adopters, early majority, late
 majority, laggards [S9807]. The chasm sits between early adopters and
-the early majority; many things stall there [S9807]. A critical mass
+the early majority; many things stall there [S9807][S12904]. A critical mass
 is the point after which spread sustains itself [S9807].
 
 The Bass model splits adopters into innovators and imitators, with a
@@ -79,6 +79,22 @@ increase first falls is the best sign that the peak is days away
 tomorrow". Gulf timing: check uae.md for the working week and the hour pattern
 before a date is promised; do not assume a peak hour [judgment].
 
+## Smoothing and backtest, read 2026-12-14 [S12903]
+
+- Single exponential smoothing weights recent points more with one
+  factor between 0 and 1; a high factor follows the series, a low one
+  smooths it [S12903]. Good for a flat level, bad for a rise or fall.
+- Double smoothing (Holt) adds a trend factor, so it can follow a
+  steady slope; triple smoothing (Holt-Winters) adds a seasonal part
+  and needs at least two full cycles of data [S12903].
+- Rule: use Holt-Winters only for a series with two or more cycles
+  (two Ramadans, two years of weekly data). For anything shorter use
+  the decay fit above; a fitted seasonal part on one cycle is a guess.
+- Backtest before trusting: hide the last 3 to 5 points, forecast
+  them, compare. If a plain "same as last week" guess does as well,
+  report the plain guess [judgment].
+- Trap: smoothing hides a one-day break; read the raw series beside it.
+
 ## Own run
 
 Using the script's series on 2026-12-14 (invented counts: 900, 640,
@@ -96,5 +112,8 @@ real UAE data; there was none to use.
   but quicker.
 - Scenarios: fit year-long plans; do not fit a ride decision. Near
   alternative: a decay window, which is the right size for a ride.
+- Holt-Winters: fits weekly series with two cycles or more; does not
+  fit a new trend. Near alternative: last year's same weeks, simpler
+  and checkable by a person.
 - No forecast: fits any series under 5 post-peak days; it is an
   answer, and the report says so.

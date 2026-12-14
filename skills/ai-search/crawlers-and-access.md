@@ -92,6 +92,66 @@ Treat it as emerging: keep named-bot rules as well [judgment].
 - ChatGPT's cloud browser signs requests with Web Bot Auth; Akamai,
   Cloudflare, HUMAN and Vercel verify it automatically [S6].
 
+## Preview controls: limiting what answers may quote
+
+Robots.txt decides who may fetch. Preview controls decide how much of
+a fetched Google page may be shown or fed to a generated answer. They
+work per page, in a meta tag or the `X-Robots-Tag` header [S12200].
+
+- `nosnippet`: no text snippet or video preview anywhere in Search,
+  and it also stops the page being a direct input to AI Overviews and
+  AI Mode [S12200]. It is the strongest and blunt: the page loses its
+  description line too.
+- `max-snippet:N`: caps characters of text snippet, and limits how
+  much may be used as direct input to AI Overviews and AI Mode.
+  `0` equals `nosnippet`; `-1` lets Google choose; an unparseable
+  number is ignored [S12200]. It does not touch image or video
+  previews.
+- `data-nosnippet` on a `span`, `div` or `section` hides only that
+  part, for example a price table a client sells separately [S12200].
+- Exception to know: content you supply as in-page structured data,
+  or under a licence with Google, keeps its own permitted use even
+  under `max-snippet` [S12200].
+- `noindex` removes the page from Search and so from its answers;
+  that is a different decision from limiting a quote.
+- `max-image-preview:large` keeps the large thumbnail eligible; set
+  it unless a rights holder says otherwise [S12200].
+
+Trap: a blanket `nosnippet` added "for AI" also strips the snippet
+that earns the click. Trap: `Google-Extended` in robots.txt does not
+change Search answers at all (see above); only these tags and
+`noindex` do.
+
+## Choosing
+
+Pick by the client's brief, not by habit [judgment].
+
+- Brief: "get cited and found, keep training out" (most UAE
+  retailers, clinics, B2B services). Block the training tokens
+  (`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`,
+  `CCBot`), allow search and user bots, add no snippet limits. Does
+  not fit a publisher whose paid text is the product.
+- Brief: "paid or licensed content, quote at most a teaser". Allow
+  search bots, set `max-snippet` to a short number and wrap premium
+  text in `data-nosnippet`; keep the page indexable. Why not
+  `nosnippet`: it removes the teaser that sells.
+- Brief: "no use at all by a given vendor". Disallow that vendor's
+  search and training bots by name, and say the cost in writing:
+  OpenAI says an opted-out site is not shown in ChatGPT answers but
+  may appear as a navigational link [S12203]. Why not a firewall
+  block alone: the bot never reads robots.txt, so the preference is
+  not recorded [S2].
+- Brief: "stop all Google answer use of one page". `nosnippet` or
+  `max-snippet:0`, not robots.txt; robots.txt `Disallow` would also
+  hide the page from Search [S12200].
+- Perplexity: allow `PerplexityBot` and publish no extra rules; it
+  is a search bot and not used for foundation-model training
+  [S12204]. Check Cloudflare Bot Fight Mode, which a WAF skip rule
+  cannot bypass [S12204].
+- Test after every change: fetch the page as each bot from a
+  logged-out client, then re-read 30 days of logs. A bot you allowed
+  and never see is blocked upstream.
+
 ## Verify in logs
 
 1. Pull 30 days of server or CDN logs.
