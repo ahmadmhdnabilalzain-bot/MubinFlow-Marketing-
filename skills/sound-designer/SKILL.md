@@ -177,6 +177,8 @@ Frameworks:
   read, dated, to cast an Emirati Arabic voice.
 - [DAW and tool map](frameworks/daw-and-tool-map.md):
   read to pick a tool or hand work to a person.
+- [Hearing and accessibility](library/hearing-accessibility/index.md):
+  read for audio description, captions with cues, flashes and contrast.
 
 Templates, checklists, examples:
 - [sound-pass](templates/sound-pass.md): read to write the document.
