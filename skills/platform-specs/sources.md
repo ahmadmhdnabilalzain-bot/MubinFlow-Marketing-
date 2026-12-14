@@ -1839,3 +1839,640 @@
 - tier: P
 - supports: post up to 3,000 characters; drafts; scheduling; who can see
   and comment settings; brand partnership toggle; posting limits
+
+## S30000
+- title: Caption Add-ons (Instagram Platform content publishing)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/content-publishing/caption-add-ons
+- published: 2026-09-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: poll 2 to 4 options of 1 to 25 characters, 200-character JSON cap;
+  comment prompt; one add-on per media; non-empty caption; feed photo,
+  carousel, Reel only, not Stories; write-once; POLL_CREATION_FAILURE and
+  PROMPT_CREATION_FAILURE
+
+## S30001
+- title: IG User media reference (Instagram Graph API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: caption add-on poll runs 3 days by default,
+  is_poll_duration_extended leaves it open; cover_url wins over thumb_offset
+  on Reels; thumb_offset default 0; story limits: no link, poll or location
+  sticker through the API
+
+## S30002
+- title: IG User stories reference (Instagram Graph API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/stories
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: only one caption is returned per story even when several exist;
+  stories last 24 hours
+
+## S30003
+- title: Understand three-minute YouTube Shorts
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/15424877
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Shorts up to 3 minutes; claimed Short over one minute blocked
+  globally, no channel penalty; Shorts Audio Library most songs 90 seconds in
+  a 3 minute Short, some 60 or 30; Audio Library tracks get no Content ID
+  claim
+
+## S30004
+- title: Music eligibility for YouTube Shorts
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/13486873
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Shorts longer than one minute with an active claim are blocked; up
+  to 90 seconds of library music in a 3 minute Short; selecting audio shows
+  the seconds covered
+
+## S30005
+- title: YouTube recommended upload encoding settings
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MP4, closed GOP of half the frame rate; channels stereo or stereo
+  plus 5.1; audio bitrates; BT.709 colour space standardisation and
+  conversions; SDR and HDR video bitrates
+
+## S30006
+- title: Videos: insert (YouTube Data API)
+- publisher: Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/videos/insert
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: omitted privacyStatus defaults to public; upload quota bucket 1
+  unit per call, 100 uploads a day and 100 a minute per project
+
+## S30007
+- title: Thumbnails: set (YouTube Data API)
+- publisher: Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/thumbnails/set
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: thumbnail 50 MiB (2 MiB for Movies category); JPEG, PNG; Shorts
+  thumbnail only after processing succeeds
+
+## S30008
+- title: Captions: insert (YouTube Data API)
+- publisher: Google for Developers
+- url: https://developers.google.com/youtube/v3/docs/captions/insert
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: caption file 20 MiB, errors above 20 and 100 MiB; name up to 150
+  UTF-8 bytes; file needs timing
+
+## S30009
+- title: Upload a video (YouTube Data API guide)
+- publisher: Google for Developers
+- url: https://developers.google.com/youtube/v3/guides/uploading_a_video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: privacyStatus defaults to public; videos from unverified API
+  projects are not restricted to private; no audit needed for public or
+  unlisted uploads
+
+## S30010
+- title: Videos locked as private
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/7300965
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a video locked as private after an unverified API service upload
+  cannot be appealed and must be re-uploaded
+
+## S30011
+- title: Content Sharing Guidelines (Direct Post)
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-sharing-guidelines
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unaudited clients post SELF_ONLY, 5 users in 24 hours, private
+  accounts; about 15 posts a day per creator; tools only for own managed
+  accounts not acceptable
+
+## S30012
+- title: Content Posting API: direct post reference
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-reference-direct-post
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: privacy_level must match creator options; cover is a frame chosen
+  by video_cover_timestamp_ms, first frame by default; no cover or caption
+  file upload; unaudited client error
+
+## S30013
+- title: Content Posting API: get started
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-get-started
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: content posted by unaudited clients is restricted to private
+  viewing mode until an audit
+
+## S30014
+- title: Reels publishing (Video API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/video-api/guides/reels-publishing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Facebook Reels closed GOP of 2 to 5 seconds
+
+## S30015
+- title: Build a query (X API search)
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/search/integrate/build-a-query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recent search query 512 characters self-serve, 4,096 enterprise;
+  long posts matched on full text in search; reposts matched on own shortened
+  text; quote post matching differs from filtered stream
+
+## S30016
+- title: Search operators (X API)
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/search/integrate/operators
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: min_likes, min_replies, min_reposts take integers in recent and
+  full-archive search; min_faves and min_retweets rejected with 400;
+  is:retweet; lang:ar
+
+## S30017
+- title: Build a rule (X API filtered stream)
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/filtered-stream/integrate/build-a-rule
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: stream rules match only the first about 280 characters of a long
+  post; note_tweet returned but not used for matching; matches quote and
+  original content
+
+## S30018
+- title: X Activity API introduction
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/activity/introduction
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: trends.new event, keyword 4 to 150 characters whole-word match,
+  optional woeid, default Worldwide
+
+## S30019
+- title: X API pay-per-use pricing
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/getting-started/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: credit-based pay-per-use, no subscriptions; per-resource read and
+  per-request write prices; 3 million post reads a month cap; first purchase
+  credit and auto-recharge match; xAI credit rates; trends.new event price
+
+## S30020
+- title: Limited-time offer templates (WhatsApp)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/limited-time-offer-templates
+- published: 2026-12-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: MARKETING only, no footer; offer text 16 characters; body 600;
+  code 15; URL button text 25; image or video header; expiration_time_ms;
+  timer hidden on web and desktop
+
+## S30021
+- title: Time-to-live (WhatsApp templates)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/time-to-live
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default TTL 10 minutes authentication, 30 days others;
+  customisable ranges per category; cleared on reclassification
+
+## S30022
+- title: Per-user marketing template message limits
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/marketing-templates/per-user-limits
+- published: 2026-06-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: wait at least 24 hours before resending after the limit; repeated
+  retries can block up to 24 hours with 131049
+
+## S30023
+- title: Template category guidelines
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/updates-to-pricing/new-template-guidelines
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: templates with unclear contents, such as only a variable or
+  Congratulations, are categorised MARKETING; mixed content is MARKETING
+
+## S30024
+- title: WhatsApp Cloud API error codes
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/cloud-api/support/error-codes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 131049 wait at least 24 hours; 131066 replaces it for quality or
+  price from March 2027; 131050 user stopped marketing
+
+## S30200
+- title: Ads Guide: video ad specs by placement
+- publisher: Meta Ads Guide
+- url: https://www.facebook.com/business/ads-guide/update/video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1440 x 2560 and 1080 x 1920 per placement; video length, file size
+  and minimum width; primary text and headline lengths; safe zone percentages
+  and the Messenger 250 px figure
+
+## S30201
+- title: Ads Guide: image ad specs by placement
+- publisher: Meta Ads Guide
+- url: https://www.facebook.com/business/ads-guide/update/image
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 9:16 image size 1440 x 2560; 30 MB; minimum width; Facebook Reels
+  1:1 overlay image; copy lengths
+
+## S30202
+- title: Design requirements for Instagram Stories ads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2222978001316177
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Help Center names 1080 x 1920 recommended and 600 x 1067 minimum
+  for Instagram Stories ads; images show 5 seconds
+
+## S30203
+- title: Best practices for minimum budgets
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/203183363050448
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily budget at least 5 times a cost per result goal; lifetime
+  budget lowering rule; late-day cuts; minimums vary by objective
+
+## S30204
+- title: About performance goals
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/355670007911605
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily budget at least 10 times the average cost of the performance
+  goal; bid cap and cost per result goal defined
+
+## S30205
+- title: About ad account spending limits
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/141820733085330
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: lifetime cap across campaigns; ads pause at the limit; not for
+  available-funds accounts; Meta daily limit; automatic monthly reset option
+
+## S30206
+- title: About campaign spending limits
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/481733105308636
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign limit stops ad sets and ads; Advantage+ campaign budget
+  lifetime budget replaces it
+
+## S30207
+- title: Set an ad account spending limit
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/203321833042958
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: admin only; 15 minutes to apply; limit cannot be below amount
+  spent
+
+## S30208
+- title: Change your ad account spending limit
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/764293677236889
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: change in Payment settings; wait about an hour after too many
+  changes; daily limit resets daily
+
+## S30209
+- title: Reset the amount spent toward your account spending limit
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1892523930869907
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reset to 0 in about 15 minutes; not offered at 0 spent; monthly
+  automatic reset option
+
+## S30210
+- title: Create a campaign spending limit in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2381321701940434
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign limit not compatible with campaign lifetime budgets;
+  saves in about 15 minutes
+
+## S30211
+- title: Marketing API Rate Limiting (updated 19 Aug 2026)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/overview/rate-limiting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: call scores and tiers; 100 QPS on mutations; one edit per object
+  per 30 seconds; 4 budget changes per hour; 10 spend-limit changes per day;
+  hourly quotas; access tier thresholds
+
+## S30212
+- title: Insights API: limits and best practices (updated 5 May 2026)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/insights/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 28-day data settling; 13-month reach rule from 10 June 2025; 10
+  async reach requests per day; data per call limit; report run id 30 days
+
+## S30213
+- title: Ad account insights reference
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/reference/ad-account/insights
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: date_preset maximum returns at most 37 months; start date cannot
+  be beyond 37 months
+
+## S30220
+- title: About responsive search ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7684791
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pinned positions that always show; Headline 2 on Display; several
+  assets per position; all-positions pinned rule; hybrid pinning advice
+
+## S30221
+- title: Responsive search ads (API guide)
+- publisher: Google for Developers
+- url: https://developers.google.com/google-ads/api/docs/responsive-search-ads/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pinned_field values; rotation among assets pinned to one position;
+  NOT_ENOUGH_AVAILABLE_ASSET_LINKS error
+
+## S30222
+- title: About Target ROAS bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268637
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: conversion requirements per campaign type including Display;
+  device -100% only adjustment; 2 times daily budget; June 2026 label change
+
+## S30223
+- title: About Target CPA bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268632
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: device adjustments change the CPA target; average target CPA;
+  evaluate 30 days with 30 conversions
+
+## S30224
+- title: About bid adjustments
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2732132
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Smart Bidding ignores manual adjustments except device; combined
+  limits +900% and -90%; ad schedule respected
+
+## S30225
+- title: Set up a custom experiment
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6261395
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign types; 5 scheduled and one running; 100 campaigns; 10,000
+  users for cookie split with audience lists; eligibility; even budget split
+
+## S30230
+- title: Lead Gen Form specifications
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a423364
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: headline 60, details 160, form image 552 x 200, 12 fields, 3
+  custom questions of 100, privacy text 2,000, 5 checkboxes of 500, thank-you
+  300
+
+## S30231
+- title: Lead Gen Form fields
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a425337
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: preselected fields count; work email validation; custom question
+  rules; checkboxes outside the 12; field renaming
+
+## S30232
+- title: Target audience size best practices
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a423690
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 300 member minimum; 50,000 suggested; 300,000 for Sponsored
+  Content and Messaging; text ads 60,000 to 400,000; Matched Audiences under
+  300
+
+## S30233
+- title: Company list targeting in Campaign Manager
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a423102
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 300 rows minimum; 300,000 companies or 20 MB; 300 matched
+  accounts; 1,000 recommended; 90-day expiry
+
+## S30234
+- title: URL tracking parameters in Campaign Manager
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a5968064
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dynamic parameter names before and after October 2025; static and
+  dynamic placement levels; double curly bracket syntax
+
+## S30235
+- title: Get started with third-party tracking for LinkedIn Ads
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a424684
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: accepted tag types; UTM tracked only in Destination URL;
+  placeholders ignored
+
+## S30240
+- title: About budgets for ads in TikTok Ads Manager (July 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/budget
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: minimum campaign and ad group budgets in US dollars; budget
+  increase limits of 40 and 30 percent every two days
+
+## S30241
+- title: Learning Phase (June 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/learning-phase
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 results or 7 days volatility; actions that disturb learning
+
+## S30242
+- title: About Spark Ads (June 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/spark-ads
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: objectives; no specification limits; 10 minute maximum; caption
+  and privacy behaviour
+
+## S30243
+- title: Create Spark Ads for Manual and Search campaigns (June 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/spark-ads-creation-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10,000 Spark Ads per account; 20 codes per batch; caption locked
+  after authorisation; private video becomes public
+
+## S30244
+- title: About Custom Audiences (November 2025)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/custom-audiences
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1,000 matched users needed to use a Custom Audience in an ad group
+
+## S30245
+- title: How to create a lead generation Custom Audience
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/lead-generation-audience
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: audience size minimum 1,000; up to 400 custom audiences per
+  account
+
+## S30246
+- title: About the Form Layout for Instant Form (April 2025)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/about-the-blank-form-template
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: display name under 60; company name under 50; component headline
+  and description lengths
+
+## S30247
+- title: Add URL parameters in TikTok Ads Manager (December 2025)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/how-to-add-url-parameters-to-your-website-url-in-tiktok-ads-manager
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: auto-attach values; Build URL parameters; Autodetect; no macro
+  list on the page
+
+## S30248
+- title: Bidding and budget solutions for TikTok auction ads (Aug 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/bidding-budget-solutions-drive-tiktok-auction-ad-performance
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ad group daily budget as target CPA times 10; page also names 10
+  and 50 conversions
+
+## S30249
+- title: Achieve CPA stability while scaling on TikTok (August 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/how-to-achieve-cpa-stability-while-scaling-spending-on-tiktok
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scale with Target Cost per Result; add ad groups on Maximum
+  Results; Hybrid Bidding
+
+## S30250
+- title: About Safe Budget Increase (September 2026)
+- publisher: TikTok Business Help Center
+- url: https://ads.tiktok.com/help/article/about-safe-budget-boost
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: extra daily budget with its own target; objectives and bidding
+  eligible; may be unavailable

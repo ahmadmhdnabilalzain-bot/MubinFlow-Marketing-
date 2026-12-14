@@ -148,12 +148,13 @@ Playbooks:
 - [Titles](playbooks/review-titles-and-graphics.md): read Arabic is on
   screen; a layout asks for stretched names (step 5a, then Marks).
 - [Lettering in motion](playbooks/review-lettering-and-subtitles-in-motion.md):
-  read when Arabic moves or is subtitled.
-- [Voice script](playbooks/review-voice-script.md): read before speech is made.
+  Arabic moves; [timed text](playbooks/review-timed-text.md): files.
+- [Voice script](playbooks/review-voice-script.md): read before speech;
+  then the [lexicon](playbooks/voice-lexicon-and-normalisation.md).
 - [Generated speech](playbooks/review-generated-speech.md):
   read when a transcript arrives.
 - [Replies](playbooks/review-replies-and-community.md):
-  read when replies or rules.
+  replies or rules; SMS: [rules](../compliance/electronic-marketing.md).
 - [Transcreated](playbooks/review-transcreated-advert.md):
   read when an advert derives from English.
 - [Crisis statement](playbooks/review-crisis-statement.md):

@@ -52,8 +52,9 @@ are in [compliance](../compliance/SKILL.md).
 - E-invoicing: pilot from 1 July 2026; businesses with AED 50 million
   or more of revenue implement from 1 January 2027, others from 1 July
   2027 [S35]. Businesses must appoint an accredited service provider
-  first: by 31 July 2026 at AED 50 million or more, by 31 March 2027
-  below that [S35]. A small agency should have a provider chosen by
+  first: by 30 October 2026 at AED 50 million or more (moved from 31
+  July 2026 by Decision 66 of 2026), by 31 March 2027 below that
+  [S30606][S30607]. A small agency should have a provider chosen by
   31 March 2027; later decisions may change dates.
 
 ## Corporate tax

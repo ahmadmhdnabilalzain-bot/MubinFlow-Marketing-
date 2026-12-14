@@ -154,7 +154,7 @@ services, B2B. Never property (4gk).
 - Responsive search ads: 3 to 15 headlines of 30 characters, up to 4
   descriptions of 90, two paths of 15; double-width characters count 2
   [S4258]. Pin only legal lines; text that must show in every ad pins to
-  headline 1, 2 or description 1 [S4258].
+  headline 1 or description 1 [S4258].
 - Two or more ads per ad group with different angles; Ad Strength
   "Good" or better [S4258]. Native Arabic, not translated
   ([Arabic copy](../frameworks/arabic-ad-copy.md)).

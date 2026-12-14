@@ -61,6 +61,32 @@ scale, and with payback horizons beyond a year. Adjust by:
   orders pay back inside 60 days, more reach can be funded from capture
   returns.
 
+## Flex: how far to move from the prior
+
+Three checks, in order, before the split is written. Each ends on a
+condition. All ranges are [judgment]; the studies above set the prior,
+not the move [S29] [S30] [S31].
+1. **Start at the prior, then name the reason to leave it.** Prior 60:40
+   (B2B 46:54). A reason is a fact from the brief: size of budget,
+   search demand, payback, sales cycle. Done when the reason is one
+   line with its source tag.
+2. **Move in steps of at most 10 points a quarter.** A split that jumps
+   30 points cannot be read: reach acts over months, capture within
+   days. Done when each step has its test and a read date six months
+   out for reach, 30 days for capture.
+3. **Hold floors.** Reach never under 15% of the budget for a client who
+   wants growth beyond current search demand, and capture never under
+   the amount that keeps brand and category search impression share at
+   its ceiling. Done when both floors are on the page as figures.
+Worked: AED 40,000 a month, a clinic with demand already in search. Prior
+60:40; the reason to leave it is that branded and category search
+impression share is 40% and cost per patient falls as spend rises, so
+capture is not saturated. Step 1: 50:50 for the quarter, capture raised
+by AED 4,000 to the point impression share reaches 70% (floor check);
+read in 30 days. Not 30:70: that fails check 2.
+When the standard move is wrong: a client with no tracking does not get
+a split at all; fix measurement first.
+
 ## Decision rules
 
 1. Confirm capture is saturated before adding reach: brand and category

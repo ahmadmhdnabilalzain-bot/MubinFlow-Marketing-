@@ -90,3 +90,13 @@ within 2 px at four frames, grain within 20 per cent. Return: sequence,
 - Handing over an edited master instead of the plate.
 - Not stating alpha type: a dark halo returns.
 - A return with no project file: nothing can be changed later.
+
+## Files and nodes (see also)
+
+- Nuke's "write ACES compliant EXR" switch locks half float and no
+  compression and allows one RGB or RGBA layer only: read
+  [OpenEXR files](../frameworks/openexr-compression-and-metadata.md).
+- Where the gamut compression goes in the graph:
+  [ACES gamut](../frameworks/aces-gamut-compression-in-comp.md).
+- Merge operations, filters, After Effects and Blender limits:
+  [merge and limits](../frameworks/merge-filters-and-app-limits.md).

@@ -70,8 +70,13 @@ The strategist writes the funnel; the analyst builds it. The settings
 that change the answer:
 - Up to 10 steps; up to 4 segments to compare [S19602].
 - Open funnel: users may enter at any step. Closed funnel: users must
-  enter at step 1. Use closed for a paid landing page, open to see how
-  people really enter [S19602].
+  enter at step 1. Use closed for "of those who started, how many
+  finished" (ranking the leaks, a paid landing page); open for "where
+  do people enter and what do they do from there" (sizing a step)
+  [S19602]. A user who skips a step drops out of every later step.
+  Never quote an open rate against a closed one. The full check is in
+  the cro-specialist playbook `playbooks/funnel-analysis.md` (plain
+  text).
 - Each step is "directly followed by" (nothing between) or "indirectly
   followed by" (other actions allowed); "Within" sets a time limit
   for the step [S19602].

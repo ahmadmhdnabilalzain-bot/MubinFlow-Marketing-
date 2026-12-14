@@ -21,7 +21,8 @@ input. An item with no input is never `pass`.
 - [ ] Nothing flashes more than three times in any second: read on
   the source or a frame-by-frame export; on a flattened export or a
   stills viewer write `not checked: flash limit` with the owner (film
-  editor), never `pass`.
+  editor), never `pass`. Tests: colourist pack file
+  `frameworks/photosensitivity-flash-tests.md` (plain text).
 
 ## Viewer
 - [ ] Every question is cited with sureness and times, or held.
@@ -53,6 +54,14 @@ input. An item with no input is never `pass`.
   length band, or `results: none yet`.
 
 ## Access and motion
+- Linked rows (packs by name; open their files in this session):
+  photosensitivity, `film-editor/library/m10/photosensitivity-check.md`
+  and `sound-designer/library/hearing-accessibility/`, where the
+  smooth-motion pattern exemption is read; sound to picture,
+  `sound-designer/playbooks/effects-to-picture.md` (per-stage limits);
+  C2PA and IPTC marks, [provenance](
+../library/review-method/provenance-check.md) and [label duty](
+../../compliance/ai-generated-content.md).
 - [ ] Meaning does not rest on sound alone (captions and titles carry
   it) or on colour alone; any on-screen image that carries meaning is
   also in the caption or alt text of the post

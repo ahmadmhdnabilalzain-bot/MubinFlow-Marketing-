@@ -38,8 +38,10 @@ searches, not from every line.
 - VAT and e-invoice layout rules: held (library/m7/einvoice-layout.md,
   playbooks/make-invoice-and-quotation.md); the field list is the Ministry's
 - Email signature: held (playbooks/make-the-email-signature.md,
-  library/m7/email-signature-clients.md)
-- vCard and QR codes: held (playbooks/make-the-vcard-and-qr.md)
+  library/m7/email-signature-clients.md); client support tables and the
+  right-to-left wrapper in library/m7/email-client-support-tables.md
+- vCard and QR codes: held (playbooks/make-the-vcard-and-qr.md); property
+  and parameter choice in library/m7/vcard-property-registry.md
 - Company stamp and seal artwork: held (playbooks/make-the-stamp-artwork.md)
 - Folders, notebooks, diaries and calendars: held
   (playbooks/make-brochures-and-folders.md, library/f2/make-diaries.md). Unit F2
@@ -92,7 +94,8 @@ searches, not from every line.
 - Finishes (foil, emboss, spot UV, die cut, lamination): held
   (library/f2/finishes-reference.md). Unit F2
 - Colour matching, spot inks and proofing: held
-  (library/f2/colour-and-proofs.md). Unit F2
+  (library/f2/colour-and-proofs.md); data set or profile by stock and
+  lamination in library/f2/print-condition-data-sets.md. Unit F2
 - Imposition, gang runs and file prep: held (library/f2/imposition.md). Unit F2
 - Sustainable print, FSC and recycled stock: held
   (library/f2/sustainable-print.md). Unit F2
@@ -111,7 +114,9 @@ searches, not from every line.
 - Bilingual editions and options: held (frameworks/bilingual-options.md,
   playbooks/set-the-bilingual-editions.md)
 - Arabic in office tools (Word, Google Slides): held
-  (library/m7/arabic-in-office-tools.md); Google Docs help not read
+  (library/m7/arabic-in-office-tools.md); Google Docs help not read;
+  Word direction elements in library/m7/word-direction-elements.md; cloud
+  fonts and embedding in library/m7/office-cloud-fonts.md
 
 ### Direction
 **Direction**
@@ -153,7 +158,9 @@ searches, not from every line.
 - Word and slide writers: held (tools.md)
 - InDesign alternatives: Scribus: held (library/m7/dtp-tools-and-dielines.md);
   Arabic untested
-- Ghostscript and PDF preflight: held (library/m7/preflight-profiles.md)
+- Ghostscript and PDF preflight: held (library/m7/preflight-profiles.md);
+  PDF/X switches, colour strategies and boxes in
+  library/m7/ghostscript-pdfx-switches.md
 
 ### Choosing
 **Choosing the approach**

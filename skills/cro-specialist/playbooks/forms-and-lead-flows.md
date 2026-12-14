@@ -134,6 +134,11 @@ automation.
 - A form that rejects valid phone formats.
 - No confirmation message or no reply promise after submit.
 
+Field display patterns (phone number display against the stored
+international form, country-code fields, dates) and the dirham sign in
+prices follow the [UAE formats pack](../../uae-market/SKILL.md); write
+the rule in the form spec by reference, not by copy.
+
 ## Failure modes
 
 - A phone field that rejects `+971` or removes the leading zero.

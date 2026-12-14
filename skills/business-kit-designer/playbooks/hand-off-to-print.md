@@ -28,13 +28,22 @@ If a proof is unsigned or a slot says `to confirm`, stop and read
 3. Colour: convert in one place with the named profile; brand CMYK values
    are a starting point, never exact. A printer that converts RGB itself
    shifts colour; supply CMYK. Done when converted values sit next to the
-   brand values.
+   brand values. Check the data set against the job: coated, uncoated,
+   laminated (FOGRA49 matt, FOGRA50 gloss film) or unknown stock; with
+   an unknown stock convert nothing yet and write "conversion pending
+   stock" [S34403][S34404]. Worked case: a matt-laminated folder on
+   coated board, printer's sheet "PSO Coated v3, matt film": use the
+   lamination profile, not the bare-sheet one; see [print condition
+   data sets](../library/f2/print-condition-data-sets.md).
 4. PDF/X flavour: ask for X-1a, X-3 or X-4. X-1a is CMYK only; X-3 and X-4
    allow colour management; X-4 allows transparency and layers and needs
    an XMP metadata stream [S5]. The brand kit marks X-3 by Ghostscript,
-   which supports X versions 1, 3 and 4 [S3]; we do not claim a validator
-   has passed the file. Done when the flavour matches the printer's ask
-   and the cover note says "marked", not "certified".
+   which supports X versions 1, 3 and 4 [S3] (its manual also warns that
+   only X-1 and X-3 are supported, so X-4 is unproven [S34409]); we do
+   not claim a validator has passed the file. Done when the flavour
+   matches the printer's ask and the cover note says "marked", not
+   "certified". Switches: see [Ghostscript PDF/X switches](
+   ../library/m7/ghostscript-pdfx-switches.md).
 5. Fonts embedded or outlined; for Arabic, outline only after the final
    shaped text is approved and keep a live copy. Done when each join and
    dot matches the live file.

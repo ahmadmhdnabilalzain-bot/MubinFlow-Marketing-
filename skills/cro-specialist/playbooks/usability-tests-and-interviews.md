@@ -120,6 +120,30 @@ emotion, hesitation and the reasons a person leaves for an hour and
 returns. The runs show where a task breaks, not how people felt. The
 second source and the live exit survey carry that gap."
 
+## Rounds inside a participant cap [S33012]
+
+Numbered check when a client or budget fixes the total number of
+participants:
+
+1. Qualitative study: test 5 per round, not the whole cap at once;
+   more people through the same round add little [S33012].
+2. Split the cap into rounds of 5, with a fix between each. A cap of 15
+   is three rounds of 5, not one of 15. Leftover under 5: add it to
+   the last round.
+3. Different audiences that behave differently each get their own
+   group: 3 to 4 per group when the experience overlaps, close to 5
+   when it does not (patients and doctors) [S33012].
+4. A study meant to give numbers needs at least 20; card sorting at
+   least 15 per user group; eyetracking heatmaps 39 [S33012]. Under
+   these a cap is a pilot: say so.
+5. No recruiting by this agent: the cap counts task-visitor runs the
+   client's authorised user arranges, or existing notes.
+
+Worked case: cap of 12, two groups (first-time buyers and returning
+buyers, Arabic-first). Three each per group for the first round
+(6 runs), fix the top problem, 6 runs again. The 12 are never one
+round of 12, and no rate is quoted from 12.
+
 ## Choosing
 
 - A flow with an unknown drop step: moderated test with five people of the

@@ -80,6 +80,34 @@ Change one thing, log it, and read the next day's delivery.
   rate, not at a rate card, and check the make-good lands in a period
   with comparable demand (not after Eid week).
 
+## Reporting over-delivery
+
+Numbered check, run before the figure goes in any report:
+1. Write planned and delivered side by side, by the named counter, for
+   the same dates in the UAE time zone, and the ratio (delivered over
+   planned).
+2. Say who pays. Fixed price or per-day rate: the client pays the same,
+   the extra is free, and the report says so. Per-impression or
+   auction spend: the extra is a cost; show spend against the
+   envelope. Google allows a day up to twice the daily budget but caps
+   the month at 30.4 times it [S1]; Meta may run a day up to 75 per
+   cent over [S2]. A month inside the cap is not a fault.
+3. Test the extra for value: frequency against the cap, the share
+   outside the target audience, and cost per qualified result on the
+   extra days against the plan's days [judgment]. Extra reach with the
+   same or worse cost per qualified result is not a gain.
+4. Name the cause (pool larger than planned, cap missing, a late
+   count, demand peak) and one action with an owner and a date.
+5. Never write "ahead of plan" as the headline; write the ratio and the
+   value test.
+Worked: 200,000 impressions sold on a per-day rate; 248,000 delivered,
+ratio 1.24. Cost to the client: unchanged. Frequency 6.1 against a cap of
+4; qualified lead cost on the extra days AED 140 against AED 95 in plan.
+Report: "delivered 124 per cent; the extra 48,000 impressions are free
+but cost more per qualified lead; ask the publisher to apply the cap of
+4 from tomorrow". Platform limits: [platform specs, ads](
+../../platform-specs/SKILL.md).
+
 ## Choosing
 
 - Under-delivering with a pool smaller than the goal: widen one filter or

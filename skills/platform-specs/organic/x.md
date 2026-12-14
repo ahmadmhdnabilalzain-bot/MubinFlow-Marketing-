@@ -2,6 +2,9 @@
 
 Verified: 2026-12-14
 
+Map: search, stream and trend alerts, from "X API: search and
+monitoring"; price and credit, from "X API pricing".
+
 ## Post text [S32]
 - Standard post: 280 characters.
 - X Premium and equivalent plans: up to 4,000 characters on mobile
@@ -54,6 +57,81 @@ seconds read on 2026-12-06 is withdrawn [S29 unverified since].
   timestamps; Android Premium 10 minutes: help pages, unreadable
   today, kept as read 2026-12-06 [S29][S30] [unverified].
 
+## X API: search and monitoring [S30015][S30016][S30017][S30018]
+Recent search is for listening; full-archive search is for history.
+- Query length: 512 characters on recent search and 1,024 on
+  full-archive for self-serve; 4,096 for Enterprise. The whole
+  percent-encoded URL must stay under about 16 KB or the call
+  returns 414 or 431; Arabic letters take several bytes each once
+  encoded, so a long Arabic OR list hits the URL cap before the
+  character cap. Split the list over several calls and de-duplicate
+  by post id [S30015].
+- Engagement thresholds: `min_likes:`, `min_replies:` and
+  `min_reposts:` take a whole number and work in recent and
+  full-archive search, alone (standalone). The web-search names
+  `min_faves:` and `min_retweets:` are rejected with 400 [S30016].
+  Example: `#Expo2020 lang:ar min_likes:50 -is:retweet`.
+- Standalone operators (keyword, phrase, `#`, `@`, `from:`, `to:`,
+  `url:`, `context:`, `conversation_id:`, the `min_` set) can stand
+  alone. Conjunction-required ones (`is:`, `has:`, `lang:`) need at
+  least one standalone operator beside them [S30015][S30016].
+  `lang:ar` is the Arabic code [S30016].
+- Do not negate a group: write `-a -b -c`, not `-(a OR b OR c)`.
+  `-is:nullcast` must always be negated. A dash binds to the one
+  operator after it; OR binds before AND, so always bracket mixed
+  OR and AND [S30015].
+- Reposts and keyword search: a repost is matched on its own
+  shortened `RT @user:` text, so a keyword that sits only deep in a
+  long original does not match the repost. Query for the original
+  post instead. Add `-is:retweet` to drop reposts, or
+  `retweets_of:` or `retweets_of_tweet_id:` to find them [S30015].
+- Long posts (over 280 characters): recent and full-archive search
+  and counts match the full text. The filtered stream matches only
+  the first about 280 characters of the `text` field; words later
+  in a long post do not trigger a stream rule, though
+  `tweet.fields=note_tweet` returns the full text of a post that
+  did match [S30015][S30017]. A listening rule on the stream can
+  therefore miss a brand name placed late in a long post: back it
+  with a recent-search sweep.
+- Quote posts: search matches the quote's own words only; the
+  stream matches the quote and the quoted post [S30015][S30017].
+- Trend alerts: the Activity API event `trends.new` fires when a new
+  trend surfaces in a place. Filter `keyword` is required, 4 to 150
+  characters, matched as whole words and ignoring case ("bit" does
+  not match "Bitcoin"); `woeid` limits the place and, when left
+  out, only Worldwide (woeid 1) trends match. Check the UAE has a
+  woeid in the Trend Locations call before promising local alerts
+  [S30018].
+
+## X API pricing [S30019]
+Read 2026-12-14 on the pricing page; prices are US dollars and the
+page says they can change, so read the Developer Console before
+quoting. The older plan names (Free, Basic, Pro) are not on the page.
+- Model: pay per use with credits bought in advance; no subscription
+  or minimum. Reads are charged per resource returned; writes per
+  request. Same resource requested again in the same UTC day is not
+  charged again (a soft guarantee).
+- Reads: post 0.005, user 0.010, DM event 0.010, followers or
+  following 0.010, list or space or community 0.005, like or mute or
+  block 0.001 per resource. Your own data (own posts, mentions,
+  followers, bookmarks) is "owned reads" at 0.001 per resource.
+- Writes: post 0.015 per request; post with a URL 0.200; DM 0.015;
+  recent counts 0.005; full-archive counts 0.010; trends 0.010.
+- Activity events delivered: post.create 0.005, trends.new 0.005,
+  follow events 0.010.
+- Cap: 3 million post reads a month on pay-per-use; above it,
+  Enterprise.
+- Free credit: a new payer earns 20 dollars of X API credit on the
+  first saved card and first purchase, and the first auto-recharge is
+  matched up to 50 dollars. Spend also earns xAI credit: 0 percent up
+  to 199 dollars a cycle, 10 percent from 200, 15 from 500, 20 from
+  1,000. There is no standing free tier on this page.
+- Cost sketch: tracking 20,000 posts a month by search is 100
+  dollars in reads; a link post costs 0.200, so a team posting links
+  through the API should know it costs 13 times a plain post.
+- Auto-recharge fires once per 5 minutes at most and pauses at zero
+  balance; set a spending limit per cycle in the console.
+
 ## Profile [S31]
 - Profile photo: JPEG, GIF or PNG, up to 2 MB, 400 x 400 advised.
 - Header: 1500 x 500 advised; about 60 px can be cropped at the top
@@ -70,8 +148,9 @@ seconds read on 2026-12-06 is withdrawn [S29 unverified since].
 - A successful media upload does not mean the Post will accept it;
   duration and size are checked again at post creation against the
   posting account's status, not the developer plan [S14405].
-- Quote posts through the API need an Enterprise plan, so a tool
-  cannot promise quote-style posts on a self-serve plan [S14406].
+- Quote posts through the API needed an Enterprise plan on the plan
+  page read earlier [S14406]; the pay-per-use page does not repeat
+  it. Treat as [unverified] and test before promising it.
 - A 4,000-character post is possible only for Premium accounts; a
   tool that tests with a Premium account will fail for a normal one.
 - A GIF cannot be combined with other media in a Post [S28].

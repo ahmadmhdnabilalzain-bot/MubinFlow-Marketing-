@@ -37,6 +37,12 @@ avoid them.
   shelf. Mock-ups: bread stamp, app icon, shop sign. Weakest point:
   the ring is busy at 32 pixels.
 
+## Check plan
+- Name reads at 24 px: test sheet against `tamar-a.svg`; 4 of 5 reads;
+  each built mark.
+- One colour on the bag stamp: true-size proof at 30 mm against the
+  stamp maker's sheet; before hand-over.
+
 ## Choice
 
 - Chosen: none yet. The one revision round is not used.

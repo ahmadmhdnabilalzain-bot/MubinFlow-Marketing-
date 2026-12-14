@@ -163,7 +163,18 @@ function fileText(id, data, ctx, root) {
     ...routerLines(id, shared), '', ...habitLines(), '', ...ownerLines(), '',
     ...roleLines(id, { ...data, callers: ctx.callers ?? [] }), '',
     ...digestLines(), ''];
-  return lines.join('\n');
+  return withStartLine(lines).join('\n');
+}
+
+// Line 3 (inside the front matter) says where the instructions start,
+// so a reader with a line limit can jump past the tool definitions.
+function withStartLine(lines) {
+  const at = lines.indexOf('## Pack router');
+  if (at < 0) throw new Error('no "## Pack router" heading in an agent');
+  const n = at + 2; // 1-based, and one comment line is inserted above
+  const note = `# INSTRUCTIONS START AT LINE ${n}: read from line ${n} to the `
+    + 'end first.';
+  return [...lines.slice(0, 2), note, ...lines.slice(2)];
 }
 
 function checkWidth(rel, text) {

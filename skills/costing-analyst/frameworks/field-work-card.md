@@ -26,11 +26,16 @@ Price = the shooter's own price + 20% (owner, 4gc). Not x 5.
 
 ## Other real-world services (owner, 4fz)
 Models, presenters, voice-over artists, food or prop stylists, drone,
-location or filming permits, travel outside Dubai, extra hours or
-sessions, a second location, items beyond the set, music or stock
-licences, printing.
+travel outside Dubai, extra hours or sessions, a second location,
+items beyond the set, printing and any other bought-in service.
 - Price = the higher end of at least three current UAE sources, each
   named and dated. Its own line. No x 5, no margin, no fee.
+- Statutory fees are the exception: permits, licences and other
+  government fees (a filming or drone permit, a location fee set by an
+  authority) are priced at the issuer's own published figure, read on
+  the issuer's page and dated. One source, no three-source rule, no
+  x 5, no margin ([apart lines](pass-through-lines.md)). A music or
+  stock licence is priced at the rights holder's own quote.
 - Influencer fees and ad spend: at cost, as before
   ([apart lines](pass-through-lines.md)). UGC creators: the 4ga tiers.
 - Items beyond the set and extra 360 videos use the shooter's own
@@ -60,6 +65,9 @@ sources dated today: AED 1,500, 1,800, 1,600. Higher end 1,800; + 20%
 = AED 2,160. Sanity check AED 2,000: within a tenth, no flag.
 A voice-over artist, 30 s Khaleeji Arabic: three dated sources, the
 higher end as its own line, nothing added.
+A filming permit (invented figure): the authority's page, read today,
+lists AED 1,000. The line is AED 1,000, issuer and date named; no
+second or third source, nothing added.
 
 ## When the standard move is wrong
 - A shooter has signed up and the client chose one: stop using the
@@ -70,9 +78,10 @@ higher end as its own line, nothing added.
   check by intake.
 
 ## Choosing
-- Shooter's price + 20% (4gc): a shoot. Other real-world services:
-  the higher of three dated UAE sources. No price: no line, and the
-  Account Manager asks for the quote.
+- Shooter's price + 20% (4gc): a shoot. Other real-world services
+  and printing: the higher of three dated UAE sources. Permits,
+  licences and government fees: the issuer's published figure. No
+  price: no line, and the Account Manager asks for the quote.
 - Does not fit: the agency's own API calls (sheet x 5).
 - Near alternative, x 5 on a supplier's quote: refused; the quote is
   already a market price.

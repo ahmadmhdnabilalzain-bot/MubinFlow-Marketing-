@@ -960,3 +960,51 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: Resolve 21 current; Studio USD 295; free version works with
   8-bit formats to 60 fps and UHD 3840 x 2160; Studio adds 10-bit to 120
   fps, resolutions beyond 4K and the Neural Engine tools
+
+## S35460
+- title: Timed Text Style Guide: Subtitle Timing Guidelines
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/360051554394-Timed-Text-Style-Guide-Subtitle-Timing-Guidelines
+- published: 2025-07-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: in-time on the first audio frame within 1 to 2 frames;
+  out-time at least half a second after the audio; shot-change
+  rules (in-time to the cut within half a second, out-time 2
+  frames before a cut, 12 frames after as last resort); 20 frame
+  minimum; 2 frame minimum gap; gaps of 3 to 11 frames closed at
+  24 fps (chaining); half second is 15 frames at 30 and 30 at 60;
+  forced narrative timing; change log last entry 2025-07-04
+
+## S35461
+- title: Cycles render settings: Sampling (Sample Subset)
+- publisher: Blender Foundation (Blender 5.3 Manual)
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/sampling.html
+- published: 2026-12-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: subset renders merge with bpy.ops.cycles.merge_images; set
+  Max Samples to the total, disable Denoise, Offset and Length per
+  machine; differing Max Samples gives incompatible noise
+
+## S35462
+- title: Cycles render settings: Motion Blur
+- publisher: Blender Foundation (Blender 5.3 Manual)
+- url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/motion_blur.html
+- published: 2026-12-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: position, shutter time, rolling shutter; no camera blur
+  for orthographic cameras; lights treated as stationary; bake
+  particles and physics
+
+## S35463
+- title: Cycles object settings: Motion Blur
+- publisher: Blender Foundation (Blender 5.3 Manual)
+- url: https://docs.blender.org/manual/en/latest/render/cycles/object_settings/object_data.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: steps = 2^(steps - 1); per-object switch affects the
+  object's own motion only; topology-changing modifiers cannot
+  render deformation blur

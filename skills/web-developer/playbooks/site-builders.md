@@ -37,6 +37,11 @@ Each block is "what you can rely on", then "what to check".
   allows 20,000 items and 40 collections, with bandwidth from 50 GB
   upward. Form file upload is capped at 10 MB. A page counts as
   "static" when it is not generated from a CMS collection. [S18901]
+- Read again 2026-12-14: the Starter CMS shows no item count, and
+  the Team platform plan lists 20,000 items and 100 collections; the
+  figures above for Starter and the CMS plan are not confirmed by
+  today's page. Use [platform limits](../frameworks/platform-limits.md)
+  for the numbers read today. [S34008]
 - Custom code: the table lists "Custom code" as a plan feature and
   shows a dash for Starter. The tick marks for the paid columns
   did not survive the text read, so which paid plan carries head

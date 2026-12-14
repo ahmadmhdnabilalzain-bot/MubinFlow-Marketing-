@@ -17,6 +17,9 @@ and why (4gx). Nothing here is a default; the brief decides.
   die cut, lamination, pass order, line sizes.
 - [Colour and proofs](colour-and-proofs.md): profiles, TAC,
   rich black, spot inks, delta E, five proof types.
+- [Print condition data sets](print-condition-data-sets.md): which
+  FOGRA set or profile for coated, uncoated, laminated and unknown
+  stock.
 - [Imposition](imposition.md): yield, schemes, gang runs,
   file boxes, free tools.
 - [Sustainable print](sustainable-print.md): FSC, claims,

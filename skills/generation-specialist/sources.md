@@ -1205,3 +1205,60 @@ automated reading and are not sources.
 - retrieved: 2026-12-14
 - tier: P
 - supports: multi-shot prompt, frames, elements, resolution, duration
+
+## S33200
+- title: Handle task failures
+- publisher: Runway
+- url: https://docs.dev.runwayml.com/errors/task-failures/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: failure code families, retry and refund rules, causes of
+  BAD_OUTPUT.01, suffix meaning
+
+## S33201
+- title: API pricing and costs
+- publisher: Runway
+- url: https://docs.dev.runwayml.com/guides/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: credit price, per-second rates, minimums, kling_4 list price
+  from 1 December 2026, reference video billing caps
+
+## S33202
+- title: Available AI models
+- publisher: Runway
+- url: https://docs.dev.runwayml.com/guides/models/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model ids, durations, Seedance 2.5 draft mode and video modes
+
+## S33203
+- title: Inputs: assets and limits
+- publisher: Runway
+- url: https://docs.dev.runwayml.com/assets/inputs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-model reference video counts, lengths, sizes and frame rates
+
+## S33204
+- title: API troubleshooting guide
+- publisher: Runway
+- url: https://docs.dev.runwayml.com/errors/troubleshooting/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: asset URL rules, 10 s fetch limit, 8000 px limit, content type rules
+
+## S33205
+- title: FFmpeg filters documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: acrossfade default 44100 samples, xfade default 1 s, loudnorm
+  defaults I -24 LRA 7 TP -2 and linear fallback

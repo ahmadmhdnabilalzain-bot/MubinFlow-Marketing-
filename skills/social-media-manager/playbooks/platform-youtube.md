@@ -97,6 +97,13 @@ own videos of the same length. [S153]
 
 ## Automation
 
+- Shorts length, claims and music rules:
+  [YouTube specs](../../platform-specs/organic/youtube.md); GOP
+  and encode: [encoding settings](../../platform-specs/encoding-settings.md).
+- Edit lists and two-pass loudnorm before upload:
+  [cutting](../../ffmpeg/cutting-and-stream-copy.md),
+  [loudnorm](../../ffmpeg/audio-loudness.md).
+
 The Data API gives each project 10,000 units a day for general
 endpoints and, as listed in current documentation, a separate bucket
 of 100 uploads a day at 1 unit each; comment writes cost 50 units.

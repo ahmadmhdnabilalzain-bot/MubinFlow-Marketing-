@@ -693,3 +693,67 @@ author. A tag in the pack points to a block here.
 - tier: P
 - supports: navigation names only (Top Ads, Trends, Commercial Music
   Library); contents not read
+
+## S34600
+- title: Explore the searches that are Trending now
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/3076011
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Trending now windows (4 hours to 7 days), refresh about every
+  ten minutes, volume buckets with growth against a predicted baseline,
+  Active and Ended status, exact-match chart against broad-match Explore
+
+## S34601
+- title: Find associated searches and What people searched for
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4355000
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Associated searches (renamed from related topics and queries),
+  top on a 0 to 100 scale, rising as growth against the previous period,
+  Breakout at 5,000 per cent, up to 25 topics and 50 queries
+
+## S34602
+- title: FAQ about Google Trends data (time zone of Explore graphs)
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UTC for ranges of 30 days or longer, viewer's local time for
+  7 days or shorter, nothing stated between
+
+## S34603
+- title: How the Google Trends Explore page uses Gemini models
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/16763742
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: side panel suggests up to eight terms, experimental, may be
+  inaccurate
+
+## S34604
+- title: Troubleshooting (Google Trends)
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/9009229
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: older text that top and rising searches need dates at least a
+  week in the past (conflicts with the newer page S34601)
+
+## S34605
+- title: About the Meta Ad Library (branded content section)
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: branded content with a paid partnership label on Facebook and
+  Instagram, created on or after 17 August 2023, search by Page or
+  Instagram profile, fields shown (date, creator, brand partner, type,
+  link); page needs a browser to render the section

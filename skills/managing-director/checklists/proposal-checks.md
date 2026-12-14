@@ -71,3 +71,4 @@ evidence; a fail blocks sending.
 
 - [ ] Validity date 30 days; version and status recorded.
 - [ ] Presented live, not emailed cold.
+- [ ] The [pre-release check](proposal-pre-release.md) is run last.

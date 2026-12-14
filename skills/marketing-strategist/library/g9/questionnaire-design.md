@@ -52,6 +52,42 @@ pilot with five people in each language before launch.
    otherwise report them together and say the mix.
 6. Do not put brand or religious sensitivities in examples.
 
+## Release gate for an Arabic questionnaire
+
+Run before any Arabic survey goes to a panel or a list. Each check
+passes on evidence, [judgment] unless a source is shown. The agency
+releases nothing to real people alone: the client's authorised user
+releases (see the pack's Acting alone).
+1. **Frozen pair.** The English and Arabic forms are frozen with version
+   and date; each question has an id in both. Done when no later edit
+   is possible without a new version.
+2. **Independent back-translation.** A reader who has not seen the
+   English translates the Arabic back; differences are listed by
+   meaning unit: number, negation, scale words, time frame, quantifier
+   ([back-translation](
+   ../../../arabic-editor/library/m1/back-translation.md)). Done when
+   every difference is settled and re-run if meaning moved.
+3. **Scale words checked by Arabic editor.** The ends and middle of each
+   scale read as balanced in Arabic; "somewhat" and "quite" are not
+   swapped by the translator. Done when the editor's note is on file.
+4. **Digits and direction.** One digit family, answer options on one
+   line on a phone, right-to-left preview of every screen. Done when
+   screenshots from a phone are on file.
+5. **Cognitive pretest in Arabic.** Five people in the Arabic version
+   say each question in their own words [S6426]. Done when no question
+   is read two ways by two people, or it is reworded and re-tested.
+6. **Same logic both languages.** Skips and quotas give the same path;
+   a test respondent runs both forms. Done when the two exports match
+   column for column.
+7. **Release.** The client's user signs the frozen forms and the date.
+Fail rule: a failed check holds the release; the form is not "nearly
+ready". Worked: the Arabic reads "كثيراً" for "somewhat" at the scale's
+fourth step, a back-translation shows "very"; fixed, retested, then
+released.
+Not read today: a primary source for the translation method (the WHO
+and survey-research translation guides were unreachable); the gate
+stands on the pack's own back-translation and pretest files.
+
 ## Tools
 
 Google Forms: free, simple, limited logic. LimeSurvey (open source,

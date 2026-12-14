@@ -29,6 +29,9 @@ product's research lists what could not be confirmed.
   a sample, not a poll [S1]. The official interface is an alpha [S3].
 - Pitfalls: non-Latin terms return data from regions that use the
   characters, so set the place [S2]; no synonyms.
+- Trending now, Explore and Top versus Rising differ in matching,
+  time zone and baseline: see
+  [Trends surfaces](frameworks/google-trends-surfaces.md).
 
 ## YouTube Data API
 
@@ -41,6 +44,9 @@ product's research lists what could not be confirmed.
 
 - Use: trending topics for a place named by a WOEID [S10].
 - Limits: whether the UAE has an id and the price are [unverified].
+- Recent-search operators, engagement thresholds and pricing are in
+  the [platform-specs](../platform-specs/SKILL.md) pack (X API
+  topic): read it before any X reading.
 
 ## TikTok Creative Center and platform lists
 
@@ -61,6 +67,9 @@ product's research lists what could not be confirmed.
   [ScrapeCreators](../scrapecreators/SKILL.md) (`ad-libraries.md`):
   the Meta Library by Page id, Google's Ads Transparency Center by
   domain. Steps in [read the Ad Library](playbooks/read-ad-library.md).
+- Branded content with a paid-partnership label is in the Library for
+  content from 17 August 2023, searched by Page or Instagram profile
+  [S34605].
 - Limits: Meta's own Ad Library API (`packages/connect-meta`) returns
   no ordinary UAE ad; an empty answer is "not given", never "no ads".
   Rival names stay in the agency's working paper.

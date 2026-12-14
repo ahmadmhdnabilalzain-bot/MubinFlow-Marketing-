@@ -230,13 +230,13 @@ Templates, examples, checklists, context:
   [Tharwa](examples/tharwa-linkedin.md) (small B2B),
   [Daleel assessment](examples/daleel-assessment-paid.md) (from outside);
   [more cases](library/examples/index.md): AI Max, Meta, incident, geo
-- [Pre-launch checklist](checklists/pre-launch.md): read before go-live;
-  [sign-off](checklists/sign-off.md): read before hand-off
-- [UAE angle](uae.md): read for language, Ramadan, sector, billing
-- [Tools](tools.md): read for reports, limits and API per platform;
-  [sources](sources.md): read to trace a tagged fact
-- [Google settings, other channels](library/l2/index.md): read for L2
-- [Rescue, scorecard, tool stack](library/m17/index.md): read for M17
+- [Pre-launch](checklists/pre-launch.md), [sign-off](checklists/sign-off.md);
+  [brief edge checks](checklists/brief-edge-checks.md): a limit, the
+  client's own figure, marginal cost, a match-type ban
+- [UAE angle](uae.md): language, Ramadan, sector, billing;
+  [Tools](tools.md): reports, limits, API; [sources](sources.md): tags
+- Libraries: [L2](library/l2/index.md) Google settings, other channels;
+  [M17](library/m17/index.md) rescue, scorecard, tool stack
 
 Shared packs: [UAE market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md),

@@ -54,6 +54,14 @@ in each font's cmap [S3]).
 - Default: write "AED 1,250" or "١٬٢٥٠ د.إ" in text. Use the symbol only
   as an SVG with an accessible name, or a font that carries it.
   Trap: an unstyled U+20C3 shows as a missing-glyph box on most devices.
+- The Central Bank's rules for the symbol (left of the number, same
+  height, baseline and weight as the digits, 12 px minimum, never
+  beside "AED", not a logo or brand mark) are in the `uae-market` pack:
+  [dirham sign](../../uae-market/dirham-sign.md) [S31000][S31008].
+- Where the symbol is an SVG: size it to the digit height (`1cap` or
+  `1em` box tuned to the font's digits), align to the baseline, give
+  it the digits' colour and an accessible name, and keep a no-break
+  space between it and the number [judgment].
 
 ## Figures in tables
 

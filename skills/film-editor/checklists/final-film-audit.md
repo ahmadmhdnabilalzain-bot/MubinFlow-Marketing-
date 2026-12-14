@@ -22,7 +22,8 @@ machine check, automated check, not applicable. A pass needs evidence.
 7. A7 Words and voice. Each on-screen line meets its hold and sits on its
    phrase. Evidence: titles sheet and phrase table.
 8. A8 Sound. The voice reads the approved words; loudness and true peak
-   are measured on each export. Evidence: strings and numbers.
+   are measured on the master before the encode and on each export.
+   Evidence: strings and numbers ([tools](../tools.md), loudness).
 9. A9 End. One call to action, held at least 24 frames. Evidence: frames.
 10. A10 Cover. Read at 120 pixels wide and at the grid crop; no claim on
     it that the film lacks. Evidence: the shrunk stills.

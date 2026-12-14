@@ -11,6 +11,10 @@ Legacy Advantage+ shopping and app campaigns cannot be created or
 duplicated through the Marketing API from v25 (19 May 2026); see
 ppc-specialist frameworks/meta-automation-controls.md.
 
+Sizes per placement (1080 x 1920 or 1440 x 2560), copy lengths and the
+fit rule: meta-placement-sizes.md. Budget rules, spending limits and API
+limits: meta-delivery-limits.md.
+
 ## Re-read 2026-12-14 [S14470]
 The Ads Guide pages for Instagram Feed video (9:16, 1080 x 1920, 1 second to 60
 minutes, 4 GB, primary text 125), Instagram Reels (9:16, 1440 x 2560, up to 15

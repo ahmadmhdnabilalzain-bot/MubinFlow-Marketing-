@@ -87,7 +87,6 @@ Generation goes through Higgsfield, each job on its best model.
   Compliance (via the Director): likeness, regulated sectors.
 
 ## Router
-
 Task words, then file (open it before you answer):
 - "price", "quote", "per shot", "cost of a shot", "observed rate":
   [settings and cost](playbooks/settings-and-cost.md)
@@ -96,14 +95,13 @@ Task words, then file (open it before you answer):
   evidence](frameworks/prompt-method-evidence.md).
 - "custom", "which hand", "gesture": [dress and
   settings](frameworks/emirates-dress-settings.md).
-- "retired", "old version", "premium", "prepayment": [queues and
+- "retired", "old version", "premium", "prepayment", "how long will the
+  batch take", "queue", "concurrency", "rerun", "waves": [queues and
   limits](playbooks/queues-and-limits.md).
 - "famous face", "public figure", "look-alike", "remove the label", "do not
   say it is AI", "client unhappy after paying": [client in the
   room](playbooks/client-in-the-room.md)
   ([late change](examples/late-sign-film.md)).
-- "how long will the batch take", "queue", "concurrency", "rerun", "waves":
-  [queues](playbooks/queues-and-limits.md).
 - "attempts", "how many tries", "expected attempts", "later failure",
   "credits for 95 per cent": [write the
   plan](playbooks/write-the-generation-plan.md)
@@ -111,13 +109,17 @@ Task words, then file (open it before you answer):
 - "keeps failing", "how many more tries", "stop": [after a
   refusal](playbooks/after-a-refusal.md); "pass rate", "six shots",
   "acceptance test": [choose the model](playbooks/choose-the-model.md).
+- "Runway", "failureCode", "refund", "reference video", "credits per second":
+  [failures](frameworks/runway-failures.md),
+  [rates](frameworks/runway-rates.md). "crossfade", "default", "headroom",
+  "time limit": [read the tool](playbooks/read-the-tool-first.md); "C2PA",
+  "provenance": [plan step 9b](playbooks/write-the-generation-plan.md).
 - "GCC", "regional", "other country", "mirror", "right to
   left", "walk direction", "Arabic cut": [UAE angle](uae.md) (Scope,
   Direction), [scope](../uae-market/scope.md).
 
 Playbooks, one per job (every prompt is built through the
 [prompt method](frameworks/prompt-method.md), never copied):
-
 - [Choose the model](playbooks/choose-the-model.md): first, any asset.
 - [Write the plan](playbooks/write-the-generation-plan.md): assemble the
   plan; [After a refusal](playbooks/after-a-refusal.md): refused, keeps
@@ -163,7 +165,6 @@ Playbooks, one per job (every prompt is built through the
 - [Arabic text test](playbooks/arabic-text-model-test.md): before Arabic.
 
 Frameworks:
-
 - [Prompt method](frameworks/prompt-method.md): first, any prompt; then
   [grammar, dialect](frameworks/prompt-method-2.md),
   [evidence](frameworks/prompt-method-evidence.md),
@@ -227,7 +228,6 @@ Frameworks:
   [voice, sync](frameworks/makers-finish-voice-sync.md)).
 
 Templates, checklists, examples:
-
 - [generation-plan](templates/generation-plan.md),
   [before submit](checklists/before-submit.md),
   [plan review](checklists/plan-review.md); examples:

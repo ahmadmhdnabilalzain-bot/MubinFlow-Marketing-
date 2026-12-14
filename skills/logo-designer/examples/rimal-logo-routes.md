@@ -108,6 +108,16 @@ Moves log: left "bean in a badge" by mining the Arabic name.
   of the name and not an empty frame. Route B is sound and suits
   the bag best; it depends on the date to be itself.
 
+## Check plan
+- Name reads at 32 px: test sheet, four grounds, against `rimal-a.svg`
+  and `rimal-b.svg`; passes at 4 of 5 reads; each built mark.
+- Arabic joins and dots at 16 px: machine Arabic check, same files;
+  zero fused dots; signed mark.
+- Text and ground pairs: kit contrast report against the palette
+  file; AA; after the kit builds.
+- Sack print at 90 mm, one colour: maker's spec sheet; before
+  hand-over; "not run" until the roaster names the printer.
+
 ## Choice
 
 - Chosen: route A. The one revision round is used. Client note: "Make

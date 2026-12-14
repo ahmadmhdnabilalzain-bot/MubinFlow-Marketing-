@@ -56,6 +56,38 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 03:30 UTC (overnight, 4gy).** Exam 2 fix wave
+  done: all 31 units (F1 to F8, A1 to A23) and a follow-up unit
+  (`docs/briefs/u-fix-e2-followup.md`) merged after the lead's checks
+  (line length, org, 57 packs validated, tool and script tests 0
+  fail, sources, agent files up to date). Lead rulings: government
+  fees priced at the issuer's figure, printing by three dated UAE
+  quotes, music and stock licences at the rights holder's quote; RSA
+  must-show text pins to headline 1 or description 1 (headline 2
+  may not show on Display). Exam keys corrected and merged in the
+  private exams repo (half marks, written and practical passes
+  apart, Arabic reading speed 20 cps adult and 17 children); round
+  results unchanged: six full passes. Unread primary sources are
+  marked [unverified] in the packs. Next: merge PR #19 when its
+  newest head is green, then re-sit the 25 failing agents on the new
+  main, mark, fix, repeat.
+
+- **14 December, 03:00 UTC (overnight, 4gy).** Exam 2: all 31 agents
+  sat (no breach) and were marked; the lead re-ran the marking check
+  on every result. Six pass both rounds (ppc-specialist,
+  marketing-strategist, managing-director, copywriter, film-editor,
+  costing-analyst); three fail the written round (performance-lead,
+  web-developer, film-producer); the rest fail the practical. Main
+  causes: facts not in the packs, method gaps, a few wrong facts in
+  packs, and agent files too long to read whole (fixed: line 3 of
+  every agent file now points to where the instructions start, PR
+  #19). Fix wave: briefs `docs/briefs/u-fix-e2.md` (shared packs F1
+  to F8) and `u-fix-e2-agents.md` (agent units A1 to A23). Merged so
+  far after the lead's checks: F1, F3, F6, F7, A2, A4, A7, A8, A11,
+  A12, A16, A21, A22, A23 (all checks clean, agent files
+  regenerated). Running: F2, F4, F5, F8 and the other agent units,
+  plus a private-repo unit fixing keys and the marking script. Next:
+  merge the rest, PR to main, then re-sit every agent that failed.
 - **14 December, 02:30 UTC (overnight, 4gy).** Merged since 02:00:
   depth units D51, D80, D82, D83, D84, D87, D90, D91, D92; every merge
   passed lines, org, 57 packs, tool and pack-script tests, gen and

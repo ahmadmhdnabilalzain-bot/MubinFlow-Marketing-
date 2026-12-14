@@ -62,9 +62,12 @@ a menu choice in Blender is not. [S515][judgment]
   and Normals on; Tangents only if a normal map is used.
 - Scene Graph: GPU Instances on for repeated parts
   (`EXT_mesh_gpu_instancing`). [S515][S514]
-- Material: Images Automatic (PNG), or WebP when no fallback is needed;
-  an image that is not PNG or JPEG is converted at export, which costs
-  time. [S515]
+- Material: Images is PNG, JPEG, WebP or None (there is no
+  "Automatic" in the current exporter): PNG when quality decides,
+  JPEG when size does, WebP only when no fallback is needed; an
+  image in another format is converted at export, which costs
+  time. [S515][S34017] See [codecs and texture modes](
+  3d-compression-2026.md).
 - Compression (Draco or Meshopt): off; the build does it.
 
 Materials: the exporter reads the Principled BSDF and writes metal-rough

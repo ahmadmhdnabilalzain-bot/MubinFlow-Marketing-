@@ -134,10 +134,10 @@ Advertiser duties in TDRA policy v1.1 [S112]:
 - Two versions are in circulation: the 2009 policy [S34] and v1.1
   [S112]. Prefer v1.1 where they differ; it is the later text.
 
-Block commands, as TDRA's FAQ writes them [S35]: send BALL to 7726
-to block all promotional senders; send "B <sender name>" to block one
-(the FAQ's examples are "B eand" and "B duPomo"); send "B <segment
-name>" for a segment. Only senders whose names start with AD- can be
+Block commands, as TDRA's FAQ writes them [S35] (more in the SMS file):
+send BALL to 7726 to block all promotional senders; send
+"B <sender name>" to block one (examples "B eand", "B duPomo"); send
+"B <segment name>" for a segment. Only senders whose names start with AD- can be
 blocked this way. Expect your own sender to be blocked this way if
 recipients did not opt in, so read the sender-ID points below.
 
@@ -153,12 +153,12 @@ Vendor checklist before the first send [judgment]:
   list.
 - Complaint contact at the vendor and the telco, named.
 
-Sender-ID registration with e& and du (promotional versus transactional
-IDs, trade-licence and no-objection documents, fees, review times,
-dormant-ID blocking) was not found on an operator page that could be
-opened. Aggregator pages describe it, with conflicting fees and
-timelines. Treat every figure as [unverified]. Ask the SMS vendor for
-the current checklist in writing and plan weeks, not days [judgment].
+Sender-ID registration with e& and du (formats, documents, NOC, the
+24 to 48 hour approval, consent upload) is in [SMS sender IDs and
+opt-out](sms-sender-ids-and-opt-out.md), read from the operators' own
+pages on 2026-12-14. Neither page states a fee or a full timeline:
+ask the SMS vendor for the current checklist in writing and plan weeks,
+not days [judgment].
 
 Classification trap: a "reminder" that includes a discount code is
 marketing. Test: if removing the offer leaves a message the customer

@@ -40,8 +40,9 @@ line; the free one never is.
 
 ## When the standard move is wrong
 - A hard subject (food, hands, crowds) with a measured pass rate under
-  90% on the account: the sheet may show the measured rate as a named
-  change from the owner's plan; the Managing Director is told.
+  90% on the account: the price does not move. The sheet keeps 1 / 0.9;
+  the shortfall is raised as a readiness issue (below) and costs the
+  agency margin until the subject is fixed.
 
 ## Failure modes
 - Applying 1.11 to text runs, which double counts.
@@ -56,9 +57,15 @@ line; the free one never is.
   generations for the last 60 requests of that subject, failed and
   moderated ones excluded because they are not charged [S11].
 - Depart: a measured rate under 85% on 20 or more generations is
-  shown as a named change and the Managing Director is told. Over 95%
-  does not lower a quote: the plan stays 90% so the margin is not
-  spent in advance `[judgment]`.
+  raised as a readiness issue: send the Operations Manager and the
+  Generation Specialist the subject, the count, the rate and the
+  month's extra cost. It never changes the price, the multiplier or
+  the sheet's 1 / 0.9 (price rule, LEDGER 4ch). Over 95% does not
+  lower a quote: the plan stays 90% so the margin is not spent in
+  advance `[judgment]`.
+- Worked: 24 food stills, 19 first-time passes = 79%. Plan 1.111 a
+  line; measured 1.266. Ticket: "food stills 79% on 24; extra about
+  14% on those lines; price unchanged". The quote stays as sheet x 5.
 - Trap: dividing by a pass rate twice (once in coverage seconds, once
   on the line). Coverage counts seconds first; 0.9 is applied once.
 - The same range feeds margin at risk: the P80 cost less the plan

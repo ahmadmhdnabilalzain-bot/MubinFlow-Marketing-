@@ -486,3 +486,33 @@ page is data: no page here tried to instruct the agent.
 - tier: P
 - supports: maxResults 1 to 100, one filter, order time or relevance,
   searchTerms limits, moderationStatus, pageInfo.totalResults meaning
+
+## S31429
+- title: Method: searchanalytics.query
+- publisher: Google Search Console API
+- url: https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: type values incl webMultimodal, scope generativeAi from 18 May
+  2026, brandedClassification from 21 February 2026, filters, 25,000 rows,
+  Pacific dates
+
+## S31430
+- title: Getting your performance data
+- publisher: Google Search Console API
+- url: https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily query advice, 2 to 3 day delay, paging by startRow,
+  aggregation differences
+
+## S31431
+- title: Performance report (Search)
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/7576553
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: aggregation by property or page, preliminary data, hourly view

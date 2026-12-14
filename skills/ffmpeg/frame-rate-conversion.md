@@ -37,6 +37,35 @@ judge.
 Trap: `-r 30` as an output option without `-fps_mode`: it picks by
 muxer (timestamps-and-variable-frame-rate.md).
 
+## fps filter versus -r
+
+Both force a constant rate by dropping or repeating frames; they do
+not end alike. Bench, 10 s of 30 fps (and 29.97 fps) testsrc, counted
+with `ffprobe -count_frames`:
+
+| Command | Frames | Duration |
+|---|---|---|
+| `-vf fps=25` | 250 | 10.00 s |
+| `-r 25` as an output option | 252 | 10.08 s |
+| `-vf fps=25:round=up` (30 fps source) | 250 | 10.00 s |
+| `-vf fps=25` (29.97 fps source) | 250 | 10.00 s |
+| `-vf fps=25:round=up` (29.97 fps source) | 251 | 10.04 s |
+| `-r 25` as an input option | 300 | 12.00 s |
+
+- `fps` defaults: `fps=25`, `round=near`, `eof_action=round`,
+  `start_time` unset, so no padding or trimming at the start (set
+  `start_time=0` to pad a late-starting picture with copies of its
+  first frame) [S30402]. Length here equalled the source.
+- `-r` as an output option gave two extra frames (80 ms) at the end
+  in this test; count frames after using it.
+- `-r` as an input option does not convert: it re-labels the source
+  frames at the new rate, so 300 frames play for 12 s and the audio
+  stays at 10 s. Never use it to change a rate.
+- Rule: use `-vf fps=N` for a rate change, then count frames
+  (`N x seconds`); use `-r` only to name the rate of an image
+  sequence input (`-framerate` is clearer).
+- The frame-count check is part of done: 10 s at 25 fps is 250.
+
 ## Blend and interpolate
 
 ```sh

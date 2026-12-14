@@ -84,6 +84,14 @@ Re-read today: 2026-12-14 [S15700]-[S15703][S15709].
   measure incremental conversions; a geography variant supports offline
   data; not available to every account [S12]. Meta offers a similar
   product; its minimum requirements were not verified [unverified].
+  Lift study design and its limits sit in the measurement pack
+  ([incrementality](../measurement/incrementality.md); how to read a
+  result: [reading test data](../measurement/reading-test-data.md)).
+- **Reach metrics** (reach, frequency, impressions, share of voice):
+  definitions and the platforms' differences are in the measurement
+  pack ([reach and engagement KPIs](
+  ../measurement/kpi-reach-engagement.md)); use them as the plan's
+  reach lines and say which definition each platform uses.
 - **Media mix modelling**: Google Meridian and Meta Robyn are open
   tools; both need about two years of weekly data (three for national
   Meridian models) [S39][S40]. Not suited to most accounts here.

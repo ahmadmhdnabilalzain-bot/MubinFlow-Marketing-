@@ -459,3 +459,50 @@ live documentation, so no publication date is shown (n.d.).
 - retrieved: 2026-12-14
 - tier: P
 - supports: swscale flags, scaling algorithms, range and matrix options
+
+## S30400
+- title: FFmpeg Codecs Documentation (prores-ks private options)
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-codecs.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: prores_ks profile names, bits_per_mb 200 to 2400 and
+  maximum 8000, `vendor` overrides the 4-byte vendor ID and `apl0`
+  would claim an Apple encoder; a bench run showed only the frame
+  header ID changes
+
+## S30401
+- title: FFmpeg Formats Documentation (mov demuxer options)
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-formats.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: `ignore_editlist` (default false; the demuxer applies edit
+  lists), `advanced_editlist` default true and its dependence on
+  `ignore_editlist`
+
+## S30402
+- title: FFmpeg Filters Documentation (defaults re-read)
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: loudnorm defaults and the linear-mode fallback rule,
+  fps (round, eof_action, start_time), drawtext build needs
+  (libfreetype, libharfbuzz, libfontconfig, libfribidi for
+  text_shaping), acrossfade, afade, fade and xfade defaults, amix and
+  sidechaincompress defaults; filter option defaults also read from
+  `ffmpeg -h filter=NAME` on 6.1.1
+
+## S30403
+- title: Apple ProRes White Paper
+- publisher: Apple
+- url: https://www.apple.com/final-cut-pro/docs/Apple_ProRes_White_Paper.pdf
+- published: 2022-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: target data rates per flavour, frame size and frame rate
+  (Mb/s and GB/hr); maximum frame size about 10 per cent over target

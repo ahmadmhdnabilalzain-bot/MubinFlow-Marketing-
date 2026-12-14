@@ -22,6 +22,18 @@ signature file.
 - [arabic-in-office-tools](arabic-in-office-tools.md): read for Word,
   Excel and slide traps.
 - [preflight-profiles](preflight-profiles.md): read to check a PDF.
+- [ghostscript-pdfx-switches](ghostscript-pdfx-switches.md): read to
+  build a PDF/X file, convert to CMYK, flatten transparency or set
+  TrimBox and BleedBox with Ghostscript.
+- [vcard-property-registry](vcard-property-registry.md): read to pick a
+  vCard property, parameter or value, a second language or an address.
+- [email-client-support-tables](email-client-support-tables.md): read
+  for Gmail, Outlook, Apple Mail support, dark mode, right-to-left
+  signature markup.
+- [office-cloud-fonts](office-cloud-fonts.md): read when a brand font
+  is missing on staff machines, for cloud fonts, builds and embedding.
+- [word-direction-elements](word-direction-elements.md): read for the
+  bidi, rtl and bidiVisual elements of a `.docx`.
 - [choosing-process-and-finish-by-item](choosing-process-and-finish-by-item.md):
   read to set process and finish per item.
 - [dtp-tools-and-dielines](dtp-tools-and-dielines.md): read for Scribus,
@@ -35,4 +47,6 @@ PDF. The signature script and its four tests. Not run: any mail
 client, Microsoft Office, Google Docs, Affinity, InDesign, Acrobat
 preflight (paid or needing the owner). Google Docs and Apple Mail
 help were not read; the caniemail support tables load by script and
-were not readable.
+were not readable then; the open data behind them was read on 14
+December 2026 (see the support tables file). Ghostscript was not
+installed for the PDF/X file, which cites the manual only.

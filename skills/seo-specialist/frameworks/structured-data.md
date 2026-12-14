@@ -30,6 +30,7 @@ page, and Google lists no special markup for its AI features. [S12203]
 - LocalBusiness: address and name are required; add opening hours,
   geo, telephone and a link to the Business Profile website URL. Helps
   consistency with the profile, with no guarantee of display. [S17035]
+  Opening hours rules are in "Opening hours past midnight" below.
 - Organization on the home page: name, logo, `sameAs` links to the
   official profiles; helps entity understanding. [S14024]
 - BreadcrumbList: at least two ListItems, each with position and name;
@@ -43,6 +44,22 @@ page, and Google lists no special markup for its AI features. [S12203]
 - Review snippets and ratings: only on pages where the review is
   genuinely about the item and the reviewer is real; self-serving
   ratings on your own business are not suitable. [judgment]
+
+## Opening hours past midnight
+
+- Hours past midnight use one `OpeningHoursSpecification` on the day
+  the shift starts: Saturday 18:00 to Sunday 03:00 is `dayOfWeek`
+  Saturday, `opens` 18:00, `closes` 03:00. Do not split it into a
+  23:59 close and a 00:00 open on the next day [S32600].
+- Open 24 hours: `opens` 00:00, `closes` 23:59. Closed all day: both
+  00:00. Seasonal or Ramadan hours: add `validFrom` and `validThrough`
+  [S32600].
+- Check, per row of the client's hours: 1. list each day as a customer
+  lives it; 2. if the close time is earlier than the open time, keep
+  one row on the start day; 3. match the Business Profile hours;
+  4. mark the changed Ramadan hours with a date range.
+- Worked case: a cafe open Thursday 18:00 to Friday 02:00 writes
+  Thursday `opens` 18:00 and `closes` 02:00, with no Friday row.
 
 ## What no longer earns anything
 

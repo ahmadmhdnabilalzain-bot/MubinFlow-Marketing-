@@ -116,8 +116,9 @@ Run these against every line of a seasonal set before tone.
   the day the committee announces. A client's "Ramadan starts on the
   1st" is not a date. [S12][S21]
 - **An Eid day or a weekday-date pair** from memory: never confirmed.
-  Check that the weekday fits the Gregorian date by arithmetic, and
-  mark the Eid day "client to confirm from the announcement".
+  Print the Gregorian date as "expected" or Hijri-only wording, never a
+  table weekday; mark it "client to confirm from the announcement".
+  Weekday arithmetic checks a Gregorian pair only.
 - **Loud, discount-first openings** ("50 per cent off, don't miss
   it!"): level 4; open with the gift or the table, then the offer.
 

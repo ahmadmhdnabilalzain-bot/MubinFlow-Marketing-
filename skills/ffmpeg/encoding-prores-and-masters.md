@@ -27,7 +27,7 @@ use `yuv422p10le` [S21]; 4444 uses `yuv444p10le` or, with alpha,
 `yuva444p10le` (run in the bench).
 
 ```sh
-ffmpeg -i in.mp4 -c:v prores_ks -profile:v 3 -vendor apl0 \
+ffmpeg -i in.mp4 -c:v prores_ks -profile:v 3 \
   -pix_fmt yuv422p10le -c:a pcm_s24le -color_primaries bt709 \
   -color_trc bt709 -colorspace bt709 -t 3 master-hq.mov
 ffprobe -v error -show_entries stream=codec_name,profile,pix_fmt \
@@ -35,9 +35,16 @@ ffprobe -v error -show_entries stream=codec_name,profile,pix_fmt \
 ```
 
 The probe prints `prores,HQ,yuv422p10le` for the video and `pcm_s24le`
-for the audio. `-vendor
-apl0` writes Apple's vendor code so that Final Cut and Premiere treat
-the file as native ProRes [S21].
+for the audio.
+
+Do not add `-vendor apl0`. `-vendor` overrides the 4-byte vendor ID
+written in every ProRes frame header, and the manual says a custom ID
+such as `apl0` "would claim the stream was produced by the Apple
+encoder" [S30400]. On the bench it changed only those 4 bytes (`Lavc`
+became `apl0`): file size, bitrate, container `vendor_id` (`FFMP`),
+`encoder` tag and every decoded frame were identical, so it adds no
+quality and no compatibility, and it makes a false claim about the
+file's origin. Rule: leave the vendor at its default.
 
 | Profile | Use |
 |---|---|
@@ -47,10 +54,11 @@ the file as native ProRes [S21].
 | 4 4444 | graphics, alpha, keyed or composited material |
 | 5 4444 XQ | only when a client's pipeline asks |
 
-Size is large and depends on the picture: the easy test source came to
-70 Mb/s (26 MB for 3 s), and busy real footage runs several times
-that [unverified]. Encode a 10 s sample of the real film and
-multiply before committing disk to a batch.
+Size is large and depends on the picture. Target rates per flavour,
+frame size and rate (including 25p), a worked storage budget and the
+bitrate check are in [ProRes data rates](prores-data-rates.md): at
+1920x1080 25p, HQ targets 184 Mb/s (83 GB an hour). Encode a 10 s
+sample of the real film and multiply before committing disk.
 Trap: ProRes from an 8-bit 4:2:0 source gains no quality; it only
 stops further loss. Do not call it "better than the source".
 
@@ -127,8 +135,8 @@ profiles from the codecs manual [S13902].
   only with alpha or an RGB source.
 - Bench check: after an RGBA input `-pix_fmt yuva444p10le` the
   probe reports 12-bit, as above; name the format on purpose.
-- `-vendor apl0` sets the vendor tag Apple software writes; this
-  pack uses it on every ProRes file.
+- `-vendor apl0` is not used: it only rewrites the frame-header
+  vendor ID and claims an Apple origin (see "ProRes with prores_ks").
 - A ProRes HQ master was 68.6 MB for 6 s of 720p, 21 times the
   CRF 23 delivery (3.17 MB) of the same source; check the disk of
   the rented machine before a batch.

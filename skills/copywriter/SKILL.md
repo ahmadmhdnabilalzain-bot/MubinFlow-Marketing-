@@ -145,7 +145,7 @@ Playbooks:
   scripts. [Creator scripts](playbooks/creator-scripts.md): creator-led.
 - [Founder scripts](playbooks/founder-led-scripts.md): founder to camera.
   [Long form](playbooks/long-form-and-podcast-scripts.md): long video, podcast.
-- [Radio](playbooks/radio-copy.md): read for :30 and :15 spots, route, flight.
+  [Radio](playbooks/radio-copy.md): :30 and :15 spots, route, flight.
   [Products](playbooks/product-descriptions.md): store copy.
 - [Seasonal copy](playbooks/seasonal-copy.md): Ramadan, Eid, National Day, week.
 - [Names and taglines](playbooks/names-and-taglines.md): naming jobs.
@@ -229,10 +229,11 @@ Template, examples, checklists:
   [promise check](examples/gym-promise-check.md),
   [radio route](examples/car-wash-radio.md).
 - [Pre-handoff](checklists/pre-handoff.md): every submission.
-  [Claims check](checklists/claims-and-policy.md): copy with claims,
-  defect hunt, two languages.
+  [Claims check](checklists/claims-and-policy.md): defect hunt, two languages.
   [Arabic review](checklists/arabic-review.md): anything with Arabic.
   [Calques](checklists/arabic-calques-and-surfaces.md): Arabic lines, greetings.
+  [Text hygiene](checklists/arabic-text-hygiene.md): "NFC", "zero hits".
+  [SMS test](checklists/sms-send-test.md): "test handset", "STOP".
 - [Offer, proof, price, strategy](g2-index.md): [files](library/g2/index.md).
 - [Site, language, practice](l8-index.md): [files](library/l8/index.md);
   [depth extensions](library/d22/index.md): second files of long playbooks.
@@ -244,7 +245,6 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md),
 [industry](../industry-playbooks/SKILL.md), [video](../video-editing/SKILL.md),
 [media](../media-generation/SKILL.md), [out-of-home](../out-of-home/SKILL.md),
 [ElevenLabs](../elevenlabs/SKILL.md) for voice and audio.
-
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
 clichés, benchmark and score sheet; [defaults](../taste/defaults.md) before a
 direction, [ai-tells](../taste/ai-tells.md) for the final pass.

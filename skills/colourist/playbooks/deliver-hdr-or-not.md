@@ -104,6 +104,28 @@ plus a viewing, roughly double the grade time [judgment].
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
 
+## HDR and photosensitivity checks
+
+Run these on every HDR master and every film with flashes; levels are
+in `../frameworks/hdr-reference-levels.md`, tests in
+`../frameworks/photosensitivity-flash-tests.md`.
+
+1. White: scope marker at 75 per cent HLG or 58 per cent PQ (203
+   cd/m2); titles and price cards at that level, not at peak. Worked
+   case: a card at 90 per cent HLG glares; pull it to 75 and re-read.
+2. Skin: each face inside its row of the level table (HLG type 3 to 4:
+   45 to 60 per cent); a face above its row on a dark skin is a
+   lifted-shadow fault, not a style.
+3. Conversion: any 100 to 203 move names its method and gamma.
+4. Flash: each strobe or flicker tested on the 20 cd/m2 rule, and on
+   the 1/17 contrast rule where the darker image is 160 cd/m2 or more;
+   spacing counted in frames at the delivery frame rate (30 fps: 11
+   frames, not 10).
+5. Duration: flashing over five seconds is listed with a warning.
+6. MaxFALL: measured on the active image, bars excluded.
+7. Metadata: the AI usage or signing request, if asked, is noted as a
+   request (`../library/h3/video-metadata-messages.md`).
+
 ## Choosing
 
 - A platform row verified and an HDR master (camera HDR sources): an

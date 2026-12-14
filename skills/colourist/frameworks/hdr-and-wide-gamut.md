@@ -6,6 +6,10 @@ Read when a source is tagged HDR, a phone clip is wide-gamut, or a
 client asks for HDR. The default for the agency's short films is SDR
 BT.709; this file says when that is not enough.
 
+Levels (203 cd/m2 white, skin, grass, HLG gamma, MaxFALL) are in
+`hdr-reference-levels.md`; flash limits in
+`photosensitivity-flash-tests.md`. Read both before an HDR delivery.
+
 ## Terms
 
 - SDR HD video is defined in BT.709 [S1]. HDR television is defined in

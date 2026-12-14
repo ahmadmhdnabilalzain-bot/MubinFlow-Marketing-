@@ -82,9 +82,12 @@ or an ad-platform customer file that holds UAE numbers.
   seventh prefix would be rejected by a six-item list [S19900].
 - Carrier lookup: needed only for deliverability debugging; use the
   messaging vendor's lookup, not the prefix.
-- Display: "+971 50 123 4567" on the web (tap to call with the
-  `tel:+971501234567` link); the local "050 123 4567" on print
-  aimed at residents.
+- Display: the Design System pattern is the country code, one
+  space, then the number: "+971 551234567", or "+971 55 1234567"
+  with the prefix split off [S31009]; marketing sheets may group
+  the rest as "+971 50 123 4567" [judgment]. Tap to call with
+  `tel:+971501234567`. The local "050 123 4567" on print aimed at
+  residents. Full rules: [dates, phones, print](dates-phones-print.md).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

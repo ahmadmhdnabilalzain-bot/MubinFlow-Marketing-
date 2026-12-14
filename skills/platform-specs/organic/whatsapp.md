@@ -3,6 +3,9 @@
 Verified: 2026-12-14 (messaging limits, per-user cap, pricing and
 sunset dates re-read 2026-12-10)
 
+Map: limited-time offers, category and time to live, from "Limited-
+time offer templates"; the per-user wait, from "Messaging limits".
+
 Limits below are for the WhatsApp Business Platform (Cloud API).
 Status and Channels have no developer spec; see the end.
 
@@ -29,6 +32,52 @@ Status and Channels have no developer spec; see the end.
 - With more than 3 buttons only two show, the rest sit behind "See
   all options". Four or more buttons, or quick reply plus another
   type, cannot be viewed on WhatsApp desktop [S46].
+
+## Limited-time offer templates [S30020]
+Page updated 2026-12-08. A limited-time offer (LTO) template shows
+an expiry and a running countdown on an offer code.
+- Category: MARKETING only. No footer component [S30020].
+- Parts, in order: optional header (image or video only, not text or
+  document), the LTO component, body, buttons [S30020].
+- LTO text (the heading above the timer): up to 16 characters, for
+  example "Expiring offer!". `has_expiration` true shows the expiry
+  [S30020].
+- Body: up to 600 characters, not 1,024; variables count, and their
+  examples count against the 600 [S30020].
+- Copy-code button: the code is up to 15 characters at send time (the
+  general copy-code button above allows 20). URL button label 25
+  characters; URL up to 2,000 with one variable at the end [S30020].
+- Expiry at send time: `expiration_time_ms`, a Unix timestamp in
+  milliseconds; required. The timer is a fixed string and turns red
+  when viewed within the last hour of the offer. After expiry the
+  copy-code button disappears [S30020].
+- Web and desktop WhatsApp show the message without the timer
+  [S30020]. Say so to a client whose buyers shop on desktop.
+- Offer expiry is not delivery time. Delivery uses the time to live
+  (TTL), below.
+
+## Template category and time to live [S30021][S30023]
+- Category: a template whose contents are unclear, for example only
+  `{{1}}` or "Congratulations!", is categorised MARKETING, as is a
+  template that mixes utility and marketing content (an order update
+  with a promotion) [S30023]. A variable-only body is therefore
+  billed at the marketing rate. Write real words around every
+  variable.
+- TTL is how long WhatsApp keeps retrying an undelivered message
+  before dropping it. Defaults: authentication 10 minutes; utility
+  and marketing 30 days (authentication templates made before
+  2024-10-23 30 days). Custom range through
+  `message_send_ttl_seconds`: authentication 30 to 900 seconds;
+  utility 30 to 43,200 (12 hours), or -1 for 30 days; marketing
+  43,200 to 2,592,000 (12 hours to 30 days), marketing only through
+  the Marketing Messages API for WhatsApp [S30021].
+- A template reclassified by an automatic category update has its
+  custom TTL cleared to null; set it again in the new range
+  [S30021].
+- For an offer that ends tonight, set the marketing TTL no longer
+  than the offer. A message delivered after the offer ended is a
+  complaint [judgment]. A message not marked delivered by the end of
+  its TTL is dropped [S30021].
 
 ## Media sizes [S47]
 - Image: JPEG, PNG or static WebP, 5 MB, 8-bit RGB or RGBA, no edge
@@ -58,6 +107,16 @@ Status and Channels have no developer spec; see the end.
 - Scaling path to 2,000: verify the business, have the partner verify
   it, or deliver 2,000 messages outside windows to unique numbers in
   30 days with high-quality templates [S58].
+- Wait after a per-user marketing limit: at least 24 hours before
+  resending that template to that user. Resending several times in
+  24 hours to a user at the limit can block further attempts to that
+  user for up to 24 hours with error 131049; other users are not
+  affected. A reply from the user opens a 24-hour service window and
+  marketing sent inside it does not count [S30022][S30024]. From
+  March 2027 error 131066 is returned when delivery fails for
+  template quality or price, and 131049 stays for the healthy-
+  engagement limit [S30024]. Error 131050 means the user stopped
+  marketing from the business: never retry [S30024].
 - Per-user marketing cap: unpublished and adaptive; marketing messages
   sent inside an open customer-service window do not count; error
   131049 means wait at least 24 hours, and repeated retries extend the

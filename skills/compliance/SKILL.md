@@ -35,9 +35,16 @@ Find the client's words, open that file first, then the pre-flight check.
   regulators](map-of-regulators.md) (settled wording at its top).
 - "VAT return", "due date", "invoice from Meta or Google",
   "reverse charge": [VAT filing](vat-filing-and-reverse-charge.md).
+- "register for VAT", "threshold", "date of supply", "simplified
+  invoice", "credit note", "zero-rated export": [VAT core
+  rules](vat-core-rules.md).
 - "is this claim allowed", "who signs off the claim", "regulator
   wording", "disputed element": [who decides a
   claim](media-content-standards.md#who-decides).
+- "sender ID", "AD-", "SMS window", "opt-out": [SMS sender IDs and
+  opt-out](sms-sender-ids-and-opt-out.md).
+- "age 21", "parent permission", "teen creator", "under 15":
+  [minors and the age rules](minors-capacity-and-age-rules.md).
 - "flag", "emblem", "the ruler's photo", "AI image of the King",
   "Bismillah on cups": [symbols and sacred
   text](national-symbols-and-sacred-text.md).
@@ -119,6 +126,9 @@ The legal map:
   SMS, email, WhatsApp or call campaign.
 - [Electronic marketing: choosing](electronic-marketing-choosing.md):
   which channel, message type and send window.
+- [SMS sender IDs and opt-out](sms-sender-ids-and-opt-out.md): read to
+  register an AD- sender ID, set the 07:00 to 21:00 window, or answer
+  a blocked or undelivered promotional text.
 - [Online content and cybercrime](online-content-cybercrime.md): read
   when moderating comments or posting about people or events.
 - [Flag, emblem, leaders and sacred text](national-symbols-and-sacred-text.md):
@@ -127,6 +137,13 @@ The legal map:
 - [VAT filing and reverse charge](vat-filing-and-reverse-charge.md):
   read for the return period, the 28-day rule and VAT on foreign
   services.
+- [VAT core rules](vat-core-rules.md): read for registration
+  thresholds, date of supply, zero-rating of services to foreign
+  clients, tax invoice contents, and credit note timing.
+- [Bank and insurer clients](central-bank-outsourcing-and-op-risk.md):
+  outsourcing and operational risk; read when a bank, insurer or
+  broker client hands the agency data or channels, or asks for a
+  regulator's no-objection or notice period.
 
 Sector rules:
 
@@ -155,6 +172,14 @@ Rights, platforms and technology:
 - [IP and likeness](ip-and-likeness.md) and
   [people and symbols](ip-and-likeness-more.md): read for music, images,
   logos, photographing people, minors, drones and national symbols.
+- [Performers and recordings](copyright-performers-and-recordings.md):
+  read for a singer, voice actor or sound recording, "making
+  available" online, and what a music or voice licence must name.
+- [Trade marks](trade-marks-uae.md): read to register a name or logo,
+  for fees, the 30-day opposition, renewal and counterfeit fines.
+- [Minors, legal age and the under-15 rule](minors-capacity-and-age-rules.md):
+  read for "must be 21", a parent's permission, a teen creator or a
+  social account under 15.
 - [Meta and Google ad policies](platform-ad-policies-meta-google.md) and
   [Google Ads and YouTube](platform-ad-policies-meta-google-more.md):
   read before building Meta, Google, Merchant Center or YouTube ads.
@@ -164,6 +189,12 @@ Rights, platforms and technology:
   read before building ads on those platforms.
 - [AI-generated content](ai-generated-content.md): read when any
   asset is made or altered by AI.
+- [Content provenance: C2PA and IPTC](content-provenance-c2pa-iptc.md):
+  read to keep or write a content credential, pick an IPTC source type
+  or label text typeset over a generated image.
+- [C2PA labels and clauses](c2pa-labels-and-clauses.md): read for an
+  exact action or assertion label, a clause number, AI disclosure
+  fields, repository receipts or the full IPTC list with retired terms.
 
 Media, privacy and rights:
 

@@ -17,7 +17,9 @@ composition; it states no safe-zone pixels, so the 150 px line stays
 ## TikTok in-feed (auction) ads [S35][S16606]
 Spark Ads (boost an organic post):
 - Caption comes from the organic post; at most 4 lines show.
-- Video MP4 or MOV; no duration restriction.
+- No ratio, size or bitrate limit, but a video over 10 minutes cannot
+  be sparked [S30242]. The caption cannot be edited after the post is
+  authorised [S30243]. More: linkedin-tiktok-forms-audiences.md.
 
 Non-Spark ads:
 - Vertical 9:16 recommended, at least 540 x 960 px.

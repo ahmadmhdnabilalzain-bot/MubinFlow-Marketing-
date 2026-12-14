@@ -142,6 +142,17 @@ date read before acting.
 - Bilingual identity: the Arabic and Latin drawn together; the logo
   designer's frameworks hold the method.
 
+## Linked shared facts
+
+- Content provenance (C2PA manifests, IPTC digital source types) for
+  AI-made or edited assets: [compliance](../compliance/SKILL.md),
+  topic content provenance; the creative side is in
+  [AI assets](frameworks/ai-asset-direction.md).
+- The dirham sign: [uae-market](../uae-market/SKILL.md), topic
+  money and the dirham sign. The UAE Design System (fonts, tokens,
+  grid, dates, phone numbers):
+  [design-foundations](../design-foundations/SKILL.md).
+
 ## More traps
 
 - A rule from another country applied as a fact here.

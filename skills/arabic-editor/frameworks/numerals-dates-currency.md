@@ -41,6 +41,9 @@ departs from it.
   version before it shows [S31]. Whether the client's platforms and
   fonts show it is untested here.
   Write the word or the form the sheet gives.
+- Code point, Central Bank placement rules, minimum size, colour and
+  font support are in the uae-market pack file `dirham-sign.md`
+  (plain text; read it before a piece shows the symbol).
 
 ## Dates
 
@@ -49,7 +52,11 @@ departs from it.
   مايو، يونيو، يوليو، أغسطس، سبتمبر، أكتوبر، نوفمبر، ديسمبر. The
   Levantine names (كانون الأول, تشرين الثاني) read as another
   country's. [judgment]
-- Never "10/12/2026": day and month swap by locale. Name the month.
+- In copy and headlines never "10/12/2026": day and month swap by
+  locale. Name the month. A numeric date is allowed only in a data
+  field or table, day first (28/09/2023 style), as the uae-market
+  pack's `dates-phones-print.md` rules [S36600]; the UAE order is
+  always day, month, year.
 - Hijri: months محرم to ذو الحجة; a month begins on a sighting, so the
   day can differ by one. [judgment] Write a Hijri date only from the
   client's own calendar or an announcement it names; otherwise name the

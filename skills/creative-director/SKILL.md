@@ -162,7 +162,7 @@ Frameworks:
 - [Arabic and Latin type](frameworks/typography-arabic-latin.md): read to
   pair type.
 - [Imagery and motion](frameworks/imagery-motion.md): read to set photo style.
-- [Operations](frameworks/creative-operations.md): read to set rounds, records.
+- [Operations](frameworks/creative-operations.md): rounds, records.
 - [First time right](frameworks/first-time-right.md): read to stop a revision
   before anything is made.
 - [Cultural sensitivity](frameworks/cultural-sensitivity.md): read to
@@ -173,6 +173,9 @@ Frameworks:
 - [Pre-testing](frameworks/pre-testing.md): read to plan a test or check an
   audience decision with buyers;
   [long and short](frameworks/long-and-short.md) for brand vs sales.
+- [Short-form loudness](frameworks/short-form-loudness.md): spot, promo;
+  [WCAG-EM](frameworks/accessibility-evaluation.md): evaluate a site;
+  [render plan](frameworks/render-plan-review.md): a Remotion command.
 - [Hero film](frameworks/hero-film-craft.md): read to time a 60 s film
   frame by frame (24 fps table, holds, 10:10, end card).
 - [Production budgets](frameworks/production-budgets.md) and
@@ -200,8 +203,8 @@ Frameworks:
   staff belongs to the managing director.
 - Ad formats [1 to 11](frameworks/ad-format-library.md) and
   [12 to 21](frameworks/ad-format-library-2.md): read to pick paid-social
-  formats, the funnel map and the risk screen.
-- [Refusals](frameworks/ad-rejections.md): for a trick (pods, fake scarcity).
+  formats, the funnel map and the risk screen;
+  [refusals](frameworks/ad-rejections.md): a trick (pods, fake scarcity).
 - [Platforms, responsibility, leadership](library/j9/index.md): read for
   experiential, dynamic, email, out-of-home, green claims, seasons.
 - [Craft standards](frameworks/craft-standards-awards.md): read to hold
@@ -212,11 +215,10 @@ Frameworks:
   [hospitality](frameworks/sector-hospitality.md),
   [FMCG](frameworks/sector-fmcg.md).
 Templates, examples, checklists:
-- [creative-brief](templates/creative-brief.md): read to write one
-  (Ramadan block).
-- [creative-direction](templates/creative-direction.md): read to write one.
-- [brand-guidelines](templates/brand-guidelines.md): read to write one.
-- [review-decision](templates/review-decision.md): read to record one.
+- Templates: [creative-brief](templates/creative-brief.md) (Ramadan
+  block), [creative-direction](templates/creative-direction.md),
+  [brand-guidelines](templates/brand-guidelines.md) and
+  [review-decision](templates/review-decision.md): read to write one.
 - [Sahaab direction](examples/sahaab-creative-direction.md): regulated idea.
 - [Rimal guidelines](examples/rimal-brand-guidelines.md): bilingual system.
 - [Daleel decision](examples/daleel-review-decision.md): a decline.
@@ -236,14 +238,13 @@ Templates, examples, checklists:
 - [Crafts and strategy](library/j1/index.md): direct crafts, find insight.
 - [Lines, tools, assets, route](library/m15/index.md): review copy, pick tools.
 Pack files:
-- [UAE angle](uae.md): read for how the UAE changes the craft.
-- [Tools](tools.md): read to operate design tools; [sources](sources.md): tags.
-
-Shared packs: [uae-market](../uae-market/SKILL.md),
+- [UAE angle](uae.md): how the UAE changes the craft;
+  [tools](tools.md): design tools; [sources](sources.md): tags.
+Shared packs: [uae-market](../uae-market/SKILL.md) (dirham sign),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
 [media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
-[design-foundations](../design-foundations/SKILL.md),
-[ffmpeg](../ffmpeg/SKILL.md).
-Outdoor or screen creative: read [out-of-home](../out-of-home/SKILL.md) first.
-
-Load [taste](../taste/SKILL.md) before routes, kill steps and sign-off.
+[design-foundations](../design-foundations/SKILL.md) (UAE Design System),
+[ffmpeg](../ffmpeg/SKILL.md), [compliance](../compliance/SKILL.md)
+(content provenance for AI work). Outdoor or screen creative: read
+[out-of-home](../out-of-home/SKILL.md) first. Load
+[taste](../taste/SKILL.md) before routes, kill steps and sign-off.

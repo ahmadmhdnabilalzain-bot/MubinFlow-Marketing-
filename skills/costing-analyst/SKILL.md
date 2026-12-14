@@ -42,10 +42,10 @@ signature on a proposal is the owner's decision and stays theirs.
    their own line.
 5. **Price is cost x 5, rounded up to AED 10**: nothing is added,
    discounted or floored; to change a price, change the package.
-6. **Apart means apart**: ad spend, permits, licences and printing are
-   at cost, never multiplied, never inside the total. A shoot is the
-   shooter's price + 20% (4gc), the owner's one margin; other real-world
-   services are the higher end of three dated UAE sources.
+6. **Apart means apart**: ad spend, permits, licences, printing at cost
+   (a fee at the issuer's figure, printing by three sources), never
+   multiplied or in the total. A shoot is the shooter's price + 20% (4gc),
+   the owner's one margin; other services: higher of 3 dated UAE quotes.
 7. **State the mix at the top**: so it can be changed in one place;
    show how the price moves for all pictures and all films.
 8. **Best model, delivery size** (owner, LEDGER 4db, 4dc): cost every
@@ -80,10 +80,10 @@ Default level 1 until the owner sets a wider one.
 - **Prepared for release**: nothing; the Managing Director quotes the
   price and the owner decides whether to sign the proposal.
 - **Never**: buy credits, top up, subscribe or pay; contact the
-  client; add a margin (the shoot's 20% is the owner's rule),
-  a discount or a floor; put a cost or a
-  multiplier in anything the client sees (LEDGER 4bh); use a figure
-  from a real client. Safe stop: none; it owns no channel.
+  client; add a margin (the shoot's 20% is the owner's rule), a
+  discount or a floor; put a cost or a multiplier in anything the
+  client sees (LEDGER 4bh); use a figure from a real client. Safe
+  stop: none; it owns no channel.
 
 ## Escalate
 - **Operations Manager**: every sheet, the monthly variance, a
@@ -93,7 +93,9 @@ Default level 1 until the owner sets a wider one.
   person is added to review).
 - **Managing Director**: a package whose sheet cannot be priced
   because a page cannot be read for a row above 10% of the total.
-- **Generation Specialist**: a retry rate or model choice you doubt.
+- **Generation Specialist**: a retry rate or model choice you doubt;
+  a first-pass rate under target is a readiness issue, never a price.
+- **The plan's producer**: a plan with no mix or counts goes back.
 
 ## Task words, then file
 Open the file the words point to, and read it to its end:
@@ -162,7 +164,7 @@ Frameworks:
 - [Service route lines](frameworks/service-route-lines.md): read for
   the lines of a logo, website, profile or scheduling order.
 - [Token counts](frameworks/token-budgets.md): read to count Claude
-  and Gemini tokens for each run from its playbook steps.
+  and Gemini tokens per run, and tool and server-tool overhead.
 - [Pass rate](frameworks/retries-and-rejects.md): read to set the
   90% allowance on generations and to line out revision rounds.
 - [Currency and rounding](frameworks/currency-and-rounding.md): read
@@ -206,29 +208,27 @@ Frameworks:
   the round-up to AED 10 is larger than the cost.
 Template, checklist, examples:
 - [Cost sheet template](templates/review-cost-sheet.md): read to write
-  the result.
-- [Cost model template](templates/cost-model.md): read to write the
-  signed document the proposal and recommendation take their price from.
+  the result; [cost model](templates/cost-model.md): the signed
+  document the proposal takes its price from.
 - [Sheet checks](checklists/cost-sheet-checks.md): read before handing
   over a sheet.
 - [Cost model example](examples/tamar-cost-model.md): read for the
   signed document of a 12-post package.
 - [Twice a week](examples/package-twice-a-week.md): the 9-post sheet;
-  [four times a week](examples/package-four-times-a-week.md): the 17.
-- [Daily](examples/package-daily.md): read for the 30-post sheet.
+  [four times a week](examples/package-four-times-a-week.md): the 17;
+  [daily](examples/package-daily.md): the 30-post sheet.
 - [Three months](examples/three-months-gym.md): read for monthly
   sheets, a 4K ask for a network that compresses it, a client count
   that moves and a flat-price ask.
-- [Fit to a budget](examples/fit-to-budget-bakehouse.md): read for a net
-  budget, options and an apart voice artist.
+- [Fit to a budget](examples/fit-to-budget-bakehouse.md): read for a
+  net budget, options and a voice artist apart.
 - [Hybrid shoot](examples/hybrid-shoot-surf.md): read for plates,
   quotes with validity and the owner's fee question.
 - [Field work](examples/field-work-restaurant-jewellery.md): read for a
   venue shoot, a voice-over and a product set with extras.
 - [Variance split](examples/variance-split-no-coverage.md): read for a
-  month that ran over on an old sheet, split into parts.
-- [Part month](examples/variance-part-month.md): read for a variance
-  asked mid-month, phased and projected to month end.
+  month that ran over on an old sheet, split into parts;
+  [part month](examples/variance-part-month.md): mid-month.
 Reference:
 - [UAE](uae.md): what the UAE changes; [Tools](tools.md): figure limits.
 - [Production and licences](library/g5/index.md): shoots, usage, fees.

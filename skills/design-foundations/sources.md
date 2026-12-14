@@ -1042,3 +1042,103 @@ script and measured with fontTools on the downloaded files.
 - tier: P
 - supports: commercial use of the fonts, OFL as the only licence for new
   additions, GitHub download for self-hosting
+
+## S31000
+- title: Guidelines for the National Currency Symbol "UAE Dirham", version 1.0
+- publisher: Central Bank of the UAE
+- url: https://www.centralbank.ae/media/e4ebcgtb/the_guidelines_for_the_national_currency_symbol_uae_dirham_english.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: left of numeral; height, baseline, weight; 12 px and 5 pt minimum;
+  clear space one third of height; black or white; no gradients; never with
+  AED; not a logo; receipts, cheques, price tags, keyboard 6 key; EPS, PNG,
+  SVG
+
+## S31005
+- title: Typography guidelines
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/guidelines/typography
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Roboto, Inter, Noto Kufi Arabic, Alexandria; fallback stacks;
+  heading and content scales; one-step decrease; weights
+
+## S31006
+- title: Layout and spacing guidelines
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/guidelines/layout-and-spacing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: breakpoints; container 1536 and 1488 px; padding; six-column grid;
+  24 px gutter; full-width rule
+
+## S31007
+- title: Colour system guidelines
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/guidelines/colour
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: core palette; ministries and authorities; primary aegold,
+  secondary camel; custom palette rules
+
+## S31008
+- title: Currency symbol pattern
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/docs/patterns/currency-symbol
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: symbol left of value, same height, baseline, weight; black or
+  white; not a logo; not on splash screens
+
+## S31011
+- title: Content guidelines
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/guidelines/content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 11 November 2026; 9am to 5:30pm; AED 1,500; British spelling;
+  numerals; Arabic written not translated
+
+## S31012
+- title: Frequently asked questions
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/resources/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: WCAG AA required, contrast 4.5:1, 3:1 large text and focus
+  indicators
+
+## S31013
+- title: Assessment criteria
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/resources/assessment-criteria
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four areas: code, user experience, accessibility, content
+  readiness
+
+## S31015
+- title: Stylesheet app.css of the UAE Design System
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/build/assets/app-B95dXK_c.css
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: font and colour token names and OKLCH values
+
+## S31016
+- title: Footer component
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/docs/components/footer
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: mandatory fixed government contact block (Tawasul) in the footer

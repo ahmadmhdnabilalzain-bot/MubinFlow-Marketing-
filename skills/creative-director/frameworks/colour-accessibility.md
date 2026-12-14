@@ -9,6 +9,9 @@ signing off assets for legibility. Skip it for the logo itself: logotype
 text is exempt from the contrast rule, though legibility still
 matters [S1].
 
+A whole site or app is evaluated by sampling, not by one pair of
+colours: [accessibility evaluation](accessibility-evaluation.md).
+
 ## Palette structure
 
 1. **Core colour(s):** one or two brand colours that carry

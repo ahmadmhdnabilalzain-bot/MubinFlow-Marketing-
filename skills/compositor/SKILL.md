@@ -167,6 +167,15 @@ Frameworks:
   before hand-off for a platform.
 - [Cinema delivery](frameworks/cinema-delivery-exr-acescg.md): read for
   a cinema job only: sizes, EXR, ACEScg.
+- [OpenEXR files](frameworks/openexr-compression-and-metadata.md): read
+  to choose an EXR compression, size a sequence, write colour tags,
+  set Nuke's ACES-compliant write, or check a returned EXR.
+- [ACES gamut compression](frameworks/aces-gamut-compression-in-comp.md):
+  read when a VFX pull has blue-light or LED artefacts, or to say where
+  the gamut compression is applied and why it is not inverted.
+- [Merge and limits](frameworks/merge-filters-and-app-limits.md): read
+  to pick a merge operation or filter, or when a comp nears a size,
+  length or layer limit in After Effects or Blender.
 - [Licensed elements](frameworks/licensed-element-log.md): read to log
   each element not shot for the job.
 - [Landmarks, the dead](frameworks/landmarks-and-the-dead.md): read

@@ -127,46 +127,47 @@ Task words, then file (client words first; open every file named):
 - "tiktok campaigns", "snapchat campaigns", "google ads build", "pmax":
   rerun `ppc-specialist/scripts/check-platform-build.mjs` on the build,
   then [review: paid](checklists/review-paid.md); no ERROR may remain.
+- "how long before we judge it", "banner went live", "consent mode",
+  "ahead of plan", "block or note", "cheaper per lead": weekly review
+  steps 3a and 3b; [over-delivery](frameworks/guaranteed-buy-pacing.md);
+  sign-off step 3a; allocation step 2a (contribution per dirham).
 - "weekly plan", "optimisation plan", "what did you do alone":
   [template](templates/optimisation-plan.md), with its "Boundaries
   this week" section ([Acting alone](#acting-alone)).
 Playbooks (one per job):
-- [Strategy review](playbooks/strategy-review.md): read on a new strategy
-- [Budget allocation](playbooks/budget-allocation.md): read to split budget
+- [Strategy review](playbooks/strategy-review.md): a new strategy;
+  [budget allocation](playbooks/budget-allocation.md): to split budget
 - [KPIs and guardrails](playbooks/kpis-and-guardrails.md): read to set targets
   and stop-losses
-- [Plan sign-off](playbooks/plan-signoff.md): read on a specialist's artifact
-- [Weekly review](playbooks/weekly-review.md): read weekly to produce
-  `optimisation-plan`
-- [Diagnosis](playbooks/underperformance-diagnosis.md): read when results miss
-- [Gate](playbooks/launch-readiness-gate.md): read before first spend
-- [Scale decision](playbooks/scale-decision.md): read to raise or cut spend
+- [Plan sign-off](playbooks/plan-signoff.md): a specialist's artifact;
+  [weekly review](playbooks/weekly-review.md): weekly `optimisation-plan`
+- [Diagnosis](playbooks/underperformance-diagnosis.md): results miss;
+  [lead quality loop](playbooks/lead-quality-loop.md): WhatsApp, phone
+- [Gate](playbooks/launch-readiness-gate.md): before first spend;
+  [scale decision](playbooks/scale-decision.md): to raise or cut spend
 - [Measurement governance](playbooks/measurement-governance.md): read for
   attribution and lift tests; tests need the three files above
 - [Performance story](playbooks/performance-story.md): read to brief the AM, MD
-- [Lead quality loop](playbooks/lead-quality-loop.md): read for WhatsApp and
-  phone leads
 - [Planted-flaw read](playbooks/planted-flaw-read.md): read to find
   flaws in a specialist's plan against its checklist
-- [Qualified lead ranking](playbooks/qualified-lead-ranking.md): read to
-  rank channels on qualified lead cost
-- [Accept or constrain automation](playbooks/accept-or-constrain-automation.md):
-  read to audit measurement and automation faults
-- [Paid and organic overlap](playbooks/paid-organic-overlap-read.md): read
-  to find queries paid should stop buying
-- [Peak-season plan](playbooks/peak-season-plan.md): read before a peak
-- [SEO and paid](playbooks/seo-paid-programme.md): read to run them together
+- [Qualified lead ranking](playbooks/qualified-lead-ranking.md): rank channels
+  on qualified lead cost
+- [Accept or constrain automation](playbooks/accept-or-constrain-automation.md)
+  : audit measurement and automation faults
+- [Paid and organic overlap](playbooks/paid-organic-overlap-read.md): queries
+  paid should stop buying; [peak season](playbooks/peak-season-plan.md);
+  [SEO and paid](playbooks/seo-paid-programme.md): to run them together
 - [Lead to revenue](playbooks/lead-to-revenue-reconciliation.md): read to
   reconcile leads, the CRM sheet and revenue
 - [Board and CMO pack](playbooks/board-and-cmo-reporting.md): read to prepare
   a board or CMO review and its questions
 - [Launch by cost per sale](playbooks/launch-funnel-cost-per-sale.md): read
   to buy a high-ticket launch by funnel stage, not lead
-- [Peak-day command](playbooks/peak-day-command.md): read when a signal breaks
-  on a sale day and someone asks for more spend
-- [Small account](playbooks/small-account.md): read for a tiny budget
-- [Vendor meetings](playbooks/platform-negotiation-brief.md): read to brief
-- [Review notes](playbooks/specialist-review-notes.md): read to coach
+- [Peak-day command](playbooks/peak-day-command.md): a signal breaks on a
+  sale day and someone asks for more spend
+- [Small account](playbooks/small-account.md): a tiny budget;
+  [vendor meetings](playbooks/platform-negotiation-brief.md): to brief;
+  [review notes](playbooks/specialist-review-notes.md): to coach
 Frameworks:
 - [Unit economics](frameworks/unit-economics.md): read for break-even and
   allowable cost
@@ -176,9 +177,8 @@ Frameworks:
 - [Allocation and pacing](frameworks/allocation-and-pacing.md): read to pace
 - [Demand creation and capture](frameworks/demand-creation-capture.md): read for
   channel roles, brand cannibalising
-- [Channel roles](frameworks/channel-roles.md): read to label every channel
-- [Creative lever](frameworks/creative-lever.md): read when results stall under
-  automation
+- [Channel roles](frameworks/channel-roles.md): label every channel;
+  [creative lever](frameworks/creative-lever.md): results stall
 - [Testing roadmap](frameworks/testing-roadmap.md): read to choose tests
 - [Automation governance](frameworks/automation-governance.md): read to accept
   or constrain automation

@@ -207,7 +207,7 @@ Manager.
 - [Field-work sign-off](examples/field-work-signoff-case.md): worked.
 ### Checklists
 - [Proposal checks](checklists/proposal-checks.md): read before a proposal
-  leaves the agency.
+  leaves the agency; then [pre-release](checklists/proposal-pre-release.md).
 - [Strategy checks](checklists/strategy-approval-checks.md): read to approve.
 - [Monthly review checks](checklists/monthly-review-checks.md): read to close.
 - [Plan and field-work checks](checklists/plan-and-field-work-checks.md):

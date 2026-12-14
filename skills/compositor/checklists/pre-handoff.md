@@ -44,6 +44,21 @@ Each item passes or fails on evidence. Mark the evidence beside it.
       (counted), a stated colour space and range.
 - [ ] Generated or altered shots are listed for the labels.
 
+## EXR files (numbered, run in order)
+
+1. Open one frame's header (`exrinfo`). Compression is lossless
+   (ZIP, ZIPS, PIZ, ZSTD or HTJ2K) for every master, plate, matte, id
+   and depth file. Fail on B44, DWA, PXR24 or LJ2K.
+2. The receiving tool read one frame of that codec today. Fail if
+   not tested.
+3. `colorInteropID` matches the package (`lin_ap1_scene` for ACEScg;
+   `data` for ids and depth; never guessed). Chromaticities and the
+   ST 2065-4 flag only on an ACES2065-1 file.
+4. RGC state is written in the return note (applied, not inverted).
+5. Worked case: a sequence tagged `lin_rec709_scene` by the tool's
+   default, in ACEScg values. Fix the tag, re-open frame 1 and the
+   last frame, and note it in the pass.
+
 ## Honest limits
 
 - [ ] Everything a tool only measured is not claimed as looked at.

@@ -827,3 +827,112 @@ and loudness are in the shared packs and are not repeated here.
 - supports: preferred minimum and maximum code values by bit depth
   (8-bit 5 to 246; 10-bit 20 to 984), out-of-gamut counted after 1 per
   cent of the image, filter coefficients, caution on legalisers
+
+## S35800
+- title: Report ITU-R BT.2408-9, Guidelines for operational practices in
+  high dynamic range television (03/2026)
+- publisher: ITU-R
+- url: https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.2408-9-2026-PDF-E.pdf
+- published: 2026-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: HDR Reference White 203 cd/m2 (58 per cent PQ, 75 per cent
+  HLG on a 1 000 cd/m2 display); Graphics White equal to it; Table 1
+  and Table 2 levels (grey card, greyscale chart, skin types, grass);
+  SDR to PQ scaling 2.03; SDR to HLG OOTF adjustment 1.15 to 1.16; HLG
+  inverse EOTF with LW 392 cd/m2 for 100 per cent SDR at 75 per cent
+  HLG; Annex 11 203 to 100 cd/m2 conversion and the optional 1/1.08
+  gamma; edition 9 is the one read (edition 8 was 11/2024)
+
+## S35801
+- title: Recommendation ITU-R BT.2100-3, Image parameter values for high
+  dynamic range television (02/2025)
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BT.2100/en
+- published: 2025-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: HLG system gamma 1.2 at 1 000 cd/m2; Note 5f formula
+  1.2 + 0.42 log10(LW/1 000) for LW 400 to 2 000 cd/m2 and the extended
+  formula 1.2 x 1.111^log2(LW/1 000) outside it; Note 5h no clipping of
+  E' outside 0 to 1 in production; edition list (3 is current)
+
+## S35802
+- title: Recommendation ITU-R BT.1702-3, Guidance for the reduction of
+  photosensitive epileptic seizures caused by television (11/2023)
+- publisher: ITU-R
+- url: https://www.itu.int/rec/R-REC-BT.1702/en
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: Guideline 1 flash definition, the 20 cd/m2 and 1/17
+  Michelson tests with the 160 cd/m2 change-over, saturated red, the
+  25 per cent area and three-flash limit, 360 ms and 334 ms spacing,
+  the five-second note, Guideline 2 patterns and Attachment 1, Annex 2
+  measurement peaks (SDR 200, HLG 1 000, PQ 10 000 cd/m2) and the
+  10-bit code values in its Notes
+
+## S35803
+- title: ACES documentation: Output Transforms, Preset Parameters and
+  Transform IDs and User Names
+- publisher: Academy of Motion Picture Arts and Sciences
+- url: https://docs.acescentral.com/system-components/transform-id-spec/
+- published: 2025-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: Transform ID string format and the URN v2.0; the TransformType
+  values (Output, InvOutput, Look, InvLook, CSC and the rest); the
+  Output name format with peak luminance and limiting and encoding
+  primaries; ACES 2 gamut and luminance presets and the creative white
+  point choice; the JMh rendering chain with gamut compression inside it
+
+## S35804
+- title: ACES documentation: Look Transform use cases, and Reference
+  Gamut Compression overview and user guide
+- publisher: Academy of Motion Picture Arts and Sciences
+- url: https://docs.acescentral.com/rgc/guides/rgc-user/
+- published: 2025-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: Look Transform as the preset full-frame step carried as CLF;
+  the Blue Light Artifact LMT replaced by the Reference Gamut
+  Compression; fixed thresholds, always on, applied directly after the
+  IDT; VFX frame pulls not baked, debayered to AP0; not inverted before
+  delivery; track what is already baked to avoid a second pass
+
+## S35805
+- title: OpenColorIO built-in config cg-config-v4.0.0_aces-v2.0_ocio-v2.5,
+  read from opencolorio 2.6.0 (PyPI)
+- publisher: Academy Software Foundation
+- url: https://opencolorio.readthedocs.io/en/latest/configurations/aces_cg.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the list of ACES 2.0 Output, InvOutput, Look and CSC transform
+  IDs the config carries, and its four ACES 2.0 view names
+
+## S35806
+- title: Recommendation ITU-T H.274 (V4) (01/2026), Versatile
+  supplemental enhancement information messages for coded video
+  bitstreams
+- publisher: ITU-T
+- url: https://www.itu.int/rec/T-REC-H.274-202601-I/en
+- published: 2026-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: clauses 8.37 (digitally signed content, hash table 34, C2PA
+  data hash binding) and 8.38 (AI usage restrictions request, Table 35,
+  syntax, persistence, no conformance duty on receivers)
+
+## S35807
+- title: Recommendation ITU-T H.265 (V11) (01/2026), High efficiency
+  video coding
+- publisher: ITU-T
+- url: https://www.itu.int/rec/T-REC-H.265-202601-I/en
+- published: 2026-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: version 11 references the H.274 messages; payload types 220
+  to 225; content light level SEI definitions of max_content_light_level
+  and max_pic_average_light_level (MaxFALL), including the letterbox
+  note

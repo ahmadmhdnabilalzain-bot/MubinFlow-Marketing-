@@ -86,6 +86,10 @@ general facts and keep only their role-specific consequences.
 - [Geography](geography.md): read when targeting locations, writing
   place names in Arabic or English, or handling addresses.
 - [Money](money.md): read when showing prices, VAT or currency.
+- [Dirham sign](dirham-sign.md): read when a price, invoice, tag or ad
+  shows the symbol (U+20C3), or a client asks if it may be used.
+- [Dates, phones, print](dates-phones-print.md): read when a date, a
+  phone display, a country-code field or a print footer is written.
 - [Arabic address forms](arabic-address-forms.md): read when writing
   Arabic "you", titles, names or CRM greetings for a Gulf audience.
 - [Digits and bidi](digits-and-bidi.md): read when numbers, prices, phone

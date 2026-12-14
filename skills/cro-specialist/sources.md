@@ -2811,3 +2811,142 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: Developer free, 2M events, unlimited seats; Pro 150 USD a
   month, 5M events; CUPED and sequential testing above Developer
+
+## S33000
+- title: Safe Rollouts
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/features/safe-rollouts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a safe rollout is a monitored ramp; default steps 1, 5,
+  10, 25, 50 percent; 50/50 split per monitored step; guardrails roll
+  back, threshold zero, sequential testing; inconclusive: ship
+
+## S33001
+- title: Ramp Schedules
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/features/ramp-schedules
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: step actions; monitored steps capped at 50 percent; SRM,
+  no-traffic, multiple-exposure responses; 6-hour refresh; 24-hour
+  grace; retry at 5 s, 10 s, 30 s, 1 min, doubling to 30 min; pause
+  after 10 failures; catch-up and lock rules
+
+## S33002
+- title: Bandits overview
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/bandits/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Thompson sampling, Bayesian engine only; 1 percent floor
+  per arm; when to use a bandit against an experiment; bias and two-
+  arm caveat
+
+## S33003
+- title: Bandit set-up
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/bandits/config
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 100 users and 40 conversions per variation before
+  updating; 15-minute minimum cadence, daily advised; decision metric
+  limits; sticky bucketing; SDK cache at one fifth of cadence
+
+## S33004
+- title: Bandit results
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/bandits/results
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: winner mark at 95 percent probability of best; 1 percent
+  reserved per variation; explore tab bias caution
+
+## S33005
+- title: Experiment Decision Framework
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/app/experiment-decisions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Clear Signals and Do No Harm criteria; target MDE default
+  10 percent; minimum runtime default 3 days; ship, roll back and
+  review conditions; goal-metric guidance
+
+## S33006
+- title: Holdouts
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/app/holdouts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: holdout size default 5 percent and equal measurement
+  group; no metrics with conversion windows; active and analysis
+  periods of 2 to 4 weeks; one holdout per project
+
+## S33007
+- title: Troubleshooting Experiments
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/kb/experiments/troubleshooting-experiments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: causes of sample ratio mismatch: decoupled assignment and
+  tracking, tracking callback, activation metric, hash attribute, mid-
+  run targeting change; re-randomised phase as the fix
+
+## S33008
+- title: Understanding Experiment Results
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/app/experiment-results
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: chi-squared sample ratio test; warning only below p 0.001,
+  customisable in organisation settings
+
+## S33009
+- title: Statistical Details
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/statistics/details
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ratio metrics: ratio of sums and the delta-method variance
+  formula
+
+## S33010
+- title: Metrics and Fact Tables
+- publisher: GrowthBook Documentation
+- url: https://docs.growthbook.io/app/metrics
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ratio metrics use the delta method; capping applies to
+  numerator and denominator separately before the ratio
+
+## S33011
+- title: [GA4] Funnel exploration
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9327974
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open and closed funnels, the five-user counting example,
+  entry once, 10 steps and 4 segments
+
+## S33012
+- title: Why you only need to test with 5 users
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-many-test-users/
+- published: 2012-06-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: 5 users per qualitative study; groups of 3 to 4 or close
+  to 5; 20 for quantitative, 15 per group for card sorting, 39 for
+  eyetracking

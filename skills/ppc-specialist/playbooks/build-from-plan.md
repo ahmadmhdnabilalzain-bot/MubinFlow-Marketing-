@@ -81,7 +81,7 @@ here than in the account.
 - Google shows at least one headline and one description, in any order
   and combination, so each line must stand alone and pass in any
   pairing; pin only text that must appear (a legal line), to headline
-  1, headline 2 or description 1 [S16914].
+  1 or description 1 [S16914].
 - Unused headlines can serve as link assets, up to 2 in the same ad;
   an unused line from a sister ad in the group can serve too, pointing
   to that ad's final URL. Write every headline as a line you would

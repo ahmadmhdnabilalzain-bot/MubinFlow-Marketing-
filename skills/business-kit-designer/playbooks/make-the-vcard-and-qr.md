@@ -57,6 +57,15 @@ confirmed, the item the code sits on.
 9. Tracking links in a code are the client's call and are disclosed to
    them first.
 
+10. Registry check: before the file ships, read each line against the
+   [vCard registry](../library/m7/vcard-property-registry.md): every
+   property and parameter must be registered [S34400]; no vCard 3.0
+   leftovers; one `ALTID` per name form. Worked case: a file carried
+   `LABEL` as a property for the office address; 4.0 removed it
+   [S34402]; it became the `LABEL` parameter on `ADR` [S34401], and
+   the street component kept the combined line. Done when each line
+   maps to a registry row.
+
 ## Sorting and the three name forms
 
 The problem: a name that begins with the Arabic definite article (Al,

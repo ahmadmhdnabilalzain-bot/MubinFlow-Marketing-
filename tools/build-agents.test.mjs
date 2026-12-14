@@ -647,3 +647,15 @@ test('every owner rule id, and the per-task block, are in each agent', () => {
     assert.ok(at('## Owner rules') < at('## Your role'));
   }
 });
+
+test('line 3 says where the instructions start, and it is right', () => {
+  const texts = [generate(fixture(), CTX)['agents/aide/agent.md'],
+    ...realAgents().map((p) => fs.readFileSync(p, 'utf8'))];
+  for (const text of texts) {
+    const lines = text.split('\n');
+    const m = new RegExp('^# INSTRUCTIONS START AT LINE (\\d+): '
+      + 'read from line \\1 to the end first\\.$').exec(lines[2]);
+    assert.ok(m, `line 3 is not the start comment: ${lines[2]}`);
+    assert.equal(lines[Number(m[1]) - 1], '## Pack router');
+  }
+});

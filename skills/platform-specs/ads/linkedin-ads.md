@@ -69,7 +69,9 @@ video ads are described as being tested and released gradually.
 - Cards cannot be edited after saving; a Lead Gen Form CTA links the
   same form for all cards.
 
-## Not covered
+## Lead Gen Form
+Audience minimums, URL tracking and the form limits re-read today are
+in linkedin-tiktok-forms-audiences.md [S30230].
 - Lead Gen Form, read 2026-12-14 [S16615][S16616]: up to 12 fields in all
   (first name, last name and email are preselected and count); up to 3
   custom questions of 100 characters, each required, multiple choice

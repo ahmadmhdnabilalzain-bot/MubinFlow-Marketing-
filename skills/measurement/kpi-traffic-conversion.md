@@ -29,6 +29,8 @@ conversion-rate variants and lead-quality metrics. Companion files:
   first visit or first open [S57].
 - **Engaged session** = a session that lasts longer than 10 seconds, or
   has a key event, or has two or more page or screen views [S55].
+  `first_visit`, `first_open` and `session_start` are excluded when
+  engaged sessions are counted, even as key events [S31401].
 - **Engaged-session rate** = engaged sessions / sessions. GA4 labels
   it "engagement rate"; the dictionary calls it engaged-session rate so
   it cannot be confused with the social engagement-rate variants (see

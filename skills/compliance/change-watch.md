@@ -1,6 +1,6 @@
 # Change watch: dated rule changes and how the pack stays current
 
-Verified: 2026-12-11. Next full review: 2027-03-10.
+Verified: 2026-12-14. Next full review: 2027-03-10.
 
 Read when a client asks "is this still the rule?", before a launch
 that leans on a dated rule, and when you are told a rule has moved.
@@ -47,6 +47,22 @@ UAE, federal and emirate
 - Federal Decree-Law 45 of 2021 (PDPL): executive regulations
   unpublished at 2026-11-25 [S29]. Files: data-protection,
   electronic-marketing. Next: 2027-01-10.
+- Age of capacity: Federal Decree-Law 25 of 2025 (Civil Transactions
+  Law) in force 1 June 2026; Art 84 sets majority at 18 Gregorian
+  years, replacing 21 Hijri; Art 149 at 15 [S30812][S30813]. Read from
+  law-firm notes, not the text [unverified against the text]. Issuer:
+  federal legislature. Files: minors-capacity-and-age-rules. Next:
+  2027-03-10.
+- Operational Risk Management Regulation, Circular 1/2026 of the
+  Central Bank, issued 3 Feb 2026, in force 14 September 2026; replaces
+  the 2018 regulation [S30817] [unverified against the circular].
+  Files: central-bank-outsourcing-and-op-risk. Next: 2027-03-10.
+- Under-15 social media resolution: Cabinet Resolution 106 of 2026,
+  announced 17 June 2026, effect on Gazette publication, then 12 months
+  for platforms [S30810][S30811]; another summary gives 30 June 2026
+  as the effect date, full compliance about 30 June 2027 [unverified].
+  Neither date was read in the Gazette. Files:
+  minors-capacity-and-age-rules, children-data. Next: 2027-03-10.
 
 Platforms and standards
 - Meta "AI info" label extended to third-party AI tools, About this ad,

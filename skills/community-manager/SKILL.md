@@ -32,6 +32,13 @@ you own the conversation after a post is live.
   [holding lines](frameworks/holding-lines.md). A child's photo or
   name: [child data](../compliance/stop-rules.md).
 - [Owned communities](library/j4/index.md): "start a group", "rota", "AMA".
+- [Collab and Live comments](frameworks/collab-and-live-comments.md): read
+  for "collab post", "who can hide", "hide my own comment", "during a
+  Live"; [after the window](frameworks/messaging-outside-the-window.md):
+  "Messenger", "tag", "one-time notification", "past 24 hours".
+- [Filter test](playbooks/test-a-keyword-filter.md): "plurals", "hide
+  by keyword", "exact match"; [retries](frameworks/idempotency-and-retries.md):
+  "timed out", "sent twice", "idempotency key".
 - [Contact hours](playbooks/write-community-rules.md): read when a
   client gives its hours, wants night or 24/7 cover, the cover is not
   funded, or the budget is part-time; "on-call", "how many agents",
@@ -141,30 +148,25 @@ Specialist.
   after a post to do outbound engagement by hand.
 - [Messages to leads](playbooks/turn-messages-into-leads.md): read for
   a message that wants to buy.
-- [Pass a matter up](playbooks/pass-a-matter-up.md): read before handing
-  anything to a person.
+- [Pass a matter up](playbooks/pass-a-matter-up.md): before handing up.
 - [Reviews](playbooks/reply-to-reviews.md): read for Google reviews.
-- [Comment crisis](playbooks/run-a-comment-crisis.md): read when volume or
-  anger spikes.
+- [Comment crisis](playbooks/run-a-comment-crisis.md): volume or anger spikes.
 - [Comments to ideas](playbooks/turn-comments-into-ideas.md): read weekly.
-- [Advocate programme](playbooks/run-an-advocate-programme.md): read to
-  build a relationship with repeat fans.
+- [Advocate programme](playbooks/run-an-advocate-programme.md): repeat fans.
 - [UGC and creators](playbooks/source-and-brief-ugc-creators.md): read to
   source, brief and manage customer or creator content.
 - [DM funnels](playbooks/run-dm-funnels-and-shop-questions.md): read
   for a keyword trigger, a link in a DM or a shop question.
 - [Write the rules](playbooks/write-community-rules.md): read to build or
   revise `community-rules`.
-- [Reply sets](playbooks/write-reply-sets-and-holding-line.md): read
-  before launch to write every reply set, greeting and holding line.
+- [Reply sets](playbooks/write-reply-sets-and-holding-line.md): before launch.
 - [Log and measure](playbooks/log-and-measure.md): read to close the week.
 
 ## Frameworks
 - [Intent classes](frameworks/intent-classes.md): read to classify an item.
 - [Response windows](frameworks/response-windows.md): read to set a window.
 - [Voice by brand](frameworks/voice-by-brand.md): read to set or keep a voice.
-- [Arabic, English, mixed](frameworks/arabic-english-mixed.md): read to
-  choose the language of a reply.
+- [Arabic, English, mixed](frameworks/arabic-english-mixed.md): reply language.
 - [Instagram controls](frameworks/instagram-controls-and-spam-folder.md):
   read to set Hidden Words, comment limits and check the spam folder.
 - [Moderation ladder](frameworks/moderation-ladder.md): read before any hide.
@@ -175,16 +177,14 @@ Specialist.
   automating or messaging.
 - [Platform steps](frameworks/platform-report-steps.md): read to reply,
   hide, delete or report on Facebook, TikTok, X, LinkedIn and the rest.
-- [Out-of-hours cover](frameworks/out-of-hours-and-night-cover.md): read
-  to set the night route for each platform.
+- [Night cover](frameworks/out-of-hours-and-night-cover.md): night routes.
 - [Holding lines](frameworks/holding-lines.md): read for approved Arabic
   and English holding lines per platform.
-- [Holding statement](frameworks/holding-statement.md): read when a
-  level 3 or 4 incident needs a public statement.
+- [Holding statement](frameworks/holding-statement.md): read for a public
+  statement in a level 3 or 4 incident.
 - [Reply faults](frameworks/reply-faults.md): read when a reply went wrong.
-- [Building a community](frameworks/building-a-brand-community.md):
-  read when a client wants its own group or channel, or one has gone
-  quiet.
+- [Building a community](frameworks/building-a-brand-community.md): a group
+  or channel wanted, or gone quiet.
 - [WhatsApp economics](frameworks/whatsapp-economics-and-policy.md),
   [message count](frameworks/whatsapp-message-count-design.md): read for
   cost, AI rules, a cheap flow.
@@ -192,10 +192,10 @@ Specialist.
   start of a level 3 or 4 incident, minute by minute.
 - [Conflicting orders](frameworks/incident-conflicting-orders.md): read
   when instructions in an incident disagree.
-- [Impersonators](frameworks/impersonators-and-fraud-accounts.md): read
-  when a fake account asks for money or bank details.
+- [Impersonators](frameworks/impersonators-and-fraud-accounts.md): a fake
+  account asks for money or bank details.
 - [Personal data in a crisis](frameworks/personal-data-in-a-crisis.md):
-  read when a thread shows other people's details.
+  a thread shows other people's details.
 - [Families script](frameworks/affected-families-script.md): read to
   write to people who fear for a relative.
 - [Religion and our own error](frameworks/religion-and-our-own-error.md):
@@ -204,8 +204,8 @@ Specialist.
   [patient enquiries](frameworks/patient-enquiries-and-privacy.md),
   [review attacks](frameworks/review-attacks-and-extortion.md): read for
   clinic reviews, "is X a patient", a wave of reviews or a money demand.
-- [Cover budget](frameworks/cover-budget-and-honest-figure.md): read to
-  split a few hours of cover and report the honest figure.
+- [Cover budget](frameworks/cover-budget-and-honest-figure.md): split a few
+  hours of cover; the honest figure.
 - [Channels, tools, insight](library/j5/index.md): read for Discord,
   Telegram, Slack, bots, tickets, coding, rumours, dialect, seasons.
 - [Pins, formats, creators](library/m11/index.md): read for "which channel".
@@ -232,12 +232,12 @@ Specialist.
 - [Sample, Farha](examples/sample-hidden-comments-farha.md): sample.
 
 ## Checklists
-- [Before sending a reply](checklists/reply-before-sending.md): read at
-  every reply.
-- [Rules review](checklists/community-rules-review.md): read before sign-off.
-- [Log review](checklists/engagement-log-review.md): read before the log goes.
-- [Moderation action](checklists/moderation-action.md): read before a hide,
-  delete, block or report.
+- [Before sending a reply](checklists/reply-before-sending.md): every reply.
+- [Rules review](checklists/community-rules-review.md): before sign-off.
+- [Log review](checklists/engagement-log-review.md): before the log goes.
+- [Moderation action](checklists/moderation-action.md): before a hide,
+  delete, block or report; the numbered checks include collab posts and
+  keyword filters.
 
 ## Root files
 - [UAE](uae.md): read for what the UAE changes.

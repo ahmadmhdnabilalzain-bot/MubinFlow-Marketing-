@@ -20,6 +20,8 @@ documentation now gives 20 minutes and 512 MB for default accounts
 [S14405].
 
 ## Instagram ([accepts](instagram.md))
+- GOP (keyframe interval) for video: closed GOP, no interval stated
+  [S38]; deliver 2 seconds closed [judgment].
 Feed image
 - Pixels: width 1080. A wider photo is sized down to 1080; one
   between 320 and 1080 wide stays as it is; under 320 is enlarged to
@@ -46,6 +48,8 @@ Reels and Stories video
 Carousel: each image follows Feed image above [S74][S38].
 
 ## Facebook ([accepts](facebook.md))
+- GOP for video: closed GOP of 2 to 5 seconds [S30014]; deliver 2
+  seconds (60 frames at 30 fps).
 - Photo pixels: no delivered size on a page read [unverified].
   Use the Instagram master (1080 wide); test on the live feed
   [judgment].
@@ -62,6 +66,8 @@ Carousel: each image follows Feed image above [S74][S38].
 - Cover and profile images: sizes are in the accepts file [S40].
 
 ## TikTok ([accepts](tiktok.md))
+- GOP for video: none published on the pages read [unverified];
+  deliver 2 seconds closed [judgment].
 - Pixels: up to 1080p HD where the Upload HD option is on; the page
   is from 2021 and says select countries [S78]. Master 1080 x 1920.
   The API accepts up to 4,096 px on a side, which is a cap [S39].
@@ -72,6 +78,8 @@ Carousel: each image follows Feed image above [S74][S38].
 - Photo mode: 1080p at most, 20 MB per image [S39].
 
 ## YouTube ([accepts](youtube.md))
+- GOP for video: closed GOP of half the frame rate, 15 frames at 30
+  fps [S30005].
 - Playback resolutions for 16:9 run from 240p to 4320p; support for
   playback between 4K and 8K was being removed [S75].
 - Upload converts to the highest resolution YouTube makes for
@@ -90,6 +98,8 @@ Carousel: each image follows Feed image above [S74][S38].
 - Colour: BT.709 for SDR; full range is converted to limited [S44].
 
 ## LinkedIn ([accepts](linkedin.md))
+- GOP for video: none published for uploads [unverified]; deliver 2
+  seconds closed [judgment]. The 2 second key frame is for Live.
 - Image: 1080 px wide recommended [S22]; delivered size not
   published [unverified]. Master 1080 [judgment].
 - Video (profile and Page): 256 x 144 up to 4096 x 2304; 10 to 60
@@ -103,6 +113,8 @@ Carousel: each image follows Feed image above [S74][S38].
   in the accepts file [S24].
 
 ## X ([accepts](x.md))
+- GOP for video: no open GOP; no interval given [S16601]; deliver 2
+  seconds closed [judgment].
 - Video: up to 1080p playback for Premium uploads; 720p playback for
   others [S81]. Master 1280 x 720 or 720 x 1280 for standard
   accounts; 1920 x 1080 only when posting from a Premium account.
@@ -117,12 +129,16 @@ Carousel: each image follows Feed image above [S74][S38].
   photo from 2:1 to 3:4 shows in full (see the accepts file) [S28].
 
 ## Snapchat ([accepts](snapchat.md))
+- GOP for video: none published on the pages read [unverified];
+  deliver 2 seconds closed [judgment].
 - Delivered size: not published [unverified]. The web upload minimum
   is 540 x 960 [S53]. Master 1080 x 1920 [judgment].
 - Re-encoding, bit rate, audio: not published [unverified]. Test:
   upload 1080 x 1920 and read the result in the app.
 
 ## Pinterest and Threads ([accepts](pinterest-threads.md))
+- GOP for video: none published on the pages read [unverified];
+  deliver 2 seconds closed [judgment].
 - Image Pin: 1000 x 1500, 2:3 recommended [S33][S34].
 - Video Pin: full-bleed 9:16 at 1080 x 1920 [S33]. A delivered size
   below that is not published [unverified].

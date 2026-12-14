@@ -145,6 +145,8 @@ Task words, then file (open it before you answer):
   [pre-hand-off](checklists/pre-handoff.md) (machine stranger test).
 - "fee", "the budget is half", "too cheap", "below cost" ->
   [open the job](playbooks/open-the-job.md) (Fee below cost).
+- "check plan", "against which file", "BIMI", "inbox logo" ->
+  [check plan](frameworks/check-plan.md).
 
 The method (read in this order on a new job):
 - [The logo method](playbooks/logo-method.md): read first; the five
@@ -217,34 +219,32 @@ Craft (read when the drawing reaches that point):
 Commercial frame and delivery:
 - [Brief and routes fields](frameworks/brief-and-routes-fields.md):
   write `logo-brief` and `logo-routes`.
-- [Revision rules](frameworks/revision-rules.md): judge feedback.
-- [File matrix](frameworks/file-matrix.md): every file and its writer.
+- [Revision rules](frameworks/revision-rules.md): judge feedback;
+  [file matrix](frameworks/file-matrix.md): every file and its writer.
 - [Colour and print](frameworks/colour-and-print.md): CMYK, Pantone,
   RAL, PDF/X, vinyl, spot to CMYK.
 - [Rights and fonts](frameworks/rights-and-fonts.md): before a face or
   any picture.
-- [Trade mark hand-over](frameworks/trade-mark-hand-over.md): the
-  client's own step; not legal advice.
+- [Trade mark hand-over](frameworks/trade-mark-hand-over.md): the client's
+  step, "filing", "fees", "opposition" (compliance pack); not legal advice.
 - [Earlier marks](frameworks/earlier-marks-and-missed-sightings.md): rank
   marks of unknown status; a rival mark missed.
-
 Templates, checklists, examples:
 - Templates: [Logo brief](templates/logo-brief.md) to write the brief,
   [Logo routes](templates/logo-routes.md) to present routes.
-- [Test sheet record](templates/review-logo-test-sheet.md): record a sheet.
-- [Pre-hand-off](checklists/pre-handoff.md): read before submitting.
-- [Review check](checklists/review-check.md): review a logo by another.
+- [Test sheet record](templates/review-logo-test-sheet.md): record a sheet;
+  [pre-hand-off](checklists/pre-handoff.md): read before submitting;
+  [review check](checklists/review-check.md): review a logo by another.
 - [Roastery routes](examples/rimal-logo-routes.md): the whole method.
 - Bakery: [brief](examples/tamar-logo-brief.md), a finished one;
   [routes](examples/tamar-logo-routes.md), the shortest.
-- [Challenge reply](examples/hasad-challenge.md): a mark challenged.
-- [Advisory routes](examples/tharwa-logo-routes.md): a revision job.
+- [Challenge reply](examples/hasad-challenge.md): a mark challenged;
+  [advisory routes](examples/tharwa-logo-routes.md): a revision job.
 - [Mark in use and risk](library/j7/index.md): signs, sound, screen, type.
-
 Role files: [UAE angle](uae.md), [Tools](tools.md), [Sources](sources.md).
 Shared: [taste](../taste/SKILL.md) (library, defaults, UAE clichés),
 [uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md) (avatar, cover sizes),
 [design-foundations](../design-foundations/SKILL.md) (type, fonts, space).
-- [Concept, strategy, families](library/j6/index.md): signs, types, fees.
-- [Words, pictures, history, masters](library/m15/index.md): voice, imagery.
+- [Concept, strategy, families](library/j6/index.md): signs, types, fees;
+  [words, pictures, history, masters](library/m15/index.md): voice, imagery.

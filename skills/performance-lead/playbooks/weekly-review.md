@@ -25,7 +25,12 @@ feed.
    three counts, one gap. A gap that moved more than 10 per cent
    since last week sends the review to tracking first [judgment].
 2. **Check pacing and anomalies.** Pacing ratio per channel; any
-   alert fired ([risk controls](../frameworks/risk-controls.md)).
+   alert fired ([risk controls](../frameworks/risk-controls.md)). A
+   channel above plan is reported with the rule in
+   [over-delivery](
+   ../frameworks/guaranteed-buy-pacing.md#reporting-over-delivery);
+   platform limits behind it are in
+   [platform specs, ads](../../platform-specs/SKILL.md).
 3. **Check data lag.** Google reports a conversion against the day of
    the click and accepts conversions up to 90 days after it, by the
    window chosen, so recent days look weak while spend is whole
@@ -34,6 +39,37 @@ feed.
    judgements for products with conversion lag, and the last
    7 days for lead-to-sale rates [judgment]. Done when each metric
    states the days it covers.
+3a. **Set the evaluation window by buying cycle.** Window =
+   the longer of 7 days and one full buying cycle (click to sale, 80th
+   percentile from the client's CRM, or the cycle the client states)
+   plus the reporting lag of step 3 [judgment]. Do not judge a change
+   before its window closes.
+   - Same-day to 3-day cycle (food, retail offers): 7 days.
+   - 4 to 14 days (considered shop purchase): 14 days.
+   - 15 to 30 days (clinic, school, home services): 30 days; read the
+     lead stage in between.
+   - Over 30 days (property, vehicles, B2B): read leads and meetings
+     at 14 days, sales at one full cycle.
+   Worked: a clinic's 80th percentile is 19 days; the budget changed on
+   day 1; day 8 shows cost per lead up 30 per cent. The window is
+   19 days plus 3 days of lag, so the week-2 read is "too early", the
+   read date is day 22, and the log says so. Leads, not sales, are read
+   at day 8.
+3b. **Read consent mode before blaming the ads.** Google reports one
+   Conversions column holding observed and modelled conversions, and
+   modelled ones can take up to 5 days to settle and are raised
+   after the event [S32801]; with consent mode on, denied-consent
+   visits are modelled only above Google's confidence thresholds
+   [S32800][S32801]. So: (1) note the date a banner or consent setting
+   changed; (2) do not compare weeks across that date; (3) hold the
+   last 5 days of Google conversions back from rate judgements;
+   (4) compare four-week totals with the business count, not days
+   [judgment]. Worked: the banner goes live Monday; platform leads fall
+   22 per cent that week while CRM leads fall 4 per cent. The gap is
+   measurement, not decay: no creative or bid change, re-read at
+   week 4. Detail: [consent and windows](
+   ../library/g1/attribution-windows-consent.md); tag set-up
+   in the [measurement pack](../../measurement/SKILL.md).
 4. **Read each channel against its guardrail.** Mark it green
    (inside target), amber (between target and floor) or red (beyond
    the floor, or a stop-loss hit).

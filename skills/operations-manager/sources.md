@@ -1164,3 +1164,72 @@
 - tier: P
 - supports: marketing site still says four categories, service and reply
   utility free, and 72 hours; it lags the developer page, which governs
+
+## S33800
+- title: Rate limits (spend limits, ramp limits, rate-limit headers)
+- publisher: Anthropic
+- url: https://platform.claude.com/docs/en/api/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: monthly spend caps Start USD 500, Build USD 1,000, Scale
+  USD 200,000, Custom none; cap 429 `rate_limit_error` with
+  `error_code` `enforced_spend_limit_reached`, no retry-after, access
+  back 00:00 UTC on the 1st; own spend limit gives 400
+  `invalid_request_error` ("You have reached your specified API usage
+  limits", or "workspace" variant); Claude Code workspace limit may give
+  429 with retry-after; ramp limit `ramp_limit_exceeded` (429, not
+  applied to Message Batches, cache reads not counted, step per minute);
+  `anthropic-ratelimit-*` headers; Rate limits and Spend limits pages
+  in the Console
+
+## S33801
+- title: Errors (status codes, request size limits, retry rules)
+- publisher: Anthropic
+- url: https://platform.claude.com/docs/en/api/errors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 413 `request_too_large`; request size maximums Messages
+  and token counting 128 MB, Batch 256 MB, Files 500 MB, error returned
+  by Cloudflare before the API; 429 covers rate limit, tier spend cap
+  and sharp increase; SDK retries 408, 409, 429 and 5xx unless
+  `x-should-retry` says otherwise; `request_id` in every error; codes
+  can grow, handle unknown by status
+
+## S33802
+- title: NIST SP 800-63-4, Digital Identity Guidelines (suite home)
+- publisher: NIST
+- url: https://pages.nist.gov/800-63-4/
+- published: 2025-07
+- retrieved: 2026-12-14
+- tier: P
+- supports: Revision 4 final, released July 2025, four volumes
+  (63, 63A identity proofing, 63B authentication, 63C federation);
+  replaces the 2017 revision 3
+
+## S33803
+- title: NIST SP 800-63-4, assurance level summaries
+- publisher: NIST
+- url: https://pages.nist.gov/800-63-4/sp800-63.html
+- published: 2025-07
+- retrieved: 2026-12-14
+- tier: P
+- supports: IAL1 to IAL3, AAL1 to AAL3, FAL1 to FAL3 definitions;
+  IAL1 repurposed as a new level; AAL3 needs a non-exportable
+  public-key authenticator with phishing resistance; low, moderate,
+  high impact map to IAL1/2/3 and AAL1/2/3, FAL1/2 and FAL2 or FAL3;
+  IAL3 needs an attended proofing agent and one biometric
+
+## S33804
+- title: Cloud Controls Matrix and CAIQ v4.1
+- publisher: Cloud Security Alliance
+- url: https://cloudsecurityalliance.org/artifacts/cloud-controls-matrix-v4-1
+- published: 2026-01-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: release v4.1 dated 27 January 2026; 207 controls in 17
+  domains; CAIQ v4.1 (STAR Level 1) is the version submitted to the
+  STAR Registry, the CAIQ inside the CCM download cannot be submitted;
+  CAIQ is yes/no questions; number of CAIQ questions not stated on the
+  page, not read

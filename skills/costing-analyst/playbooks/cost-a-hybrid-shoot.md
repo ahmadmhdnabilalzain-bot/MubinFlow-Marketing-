@@ -16,8 +16,11 @@ The quotes in hand (supplier, figure, validity); the shot list; the
    generated seconds, not its delivered seconds.
 3. Count the grade and the edit of the whole cut once. Done when one
    Claude film run is on the line.
-4. List every third-party line at cost: supplier, figure, quote date,
-   validity, lapse date. Done when none is inside the total.
+4. List every third-party line: permits and licences at the issuer's
+   figure; the production house, location and talent at the higher
+   end of three dated UAE sources, the supplier's quote being one.
+   Each with supplier, figure, quote date, validity, lapse date. Done
+   when none is inside the total and no service line is "at cost".
 5. Ask the Account Manager to reconfirm each quote the day the
    proposal goes out. Done when the ask is written.
 6. Add no contingency to the sheet or proposal (a kept-apart shoot
@@ -52,7 +55,8 @@ About an hour with the quotes in hand.
 - Fits: a piece with a shoot plus generated plates. Does not fit: a
   piece with no shoot (the post mix) or a shoot only (field-work
   playbook).
-- Supplier quotes stay at cost; the agency's work is x 5; the shoot
-  adds 20% to the shooter's price (4gc). A shoot budget kept apart
+- Permits and licences stay at the issuer's figure; services take
+  three dated sources; the agency's work is x 5; the shoot adds 20%
+  to the shooter's price (4gc). A shoot budget kept apart
   may hold a contingency line sized by the P80 range
   ([contingency](../library/m5/contingency-sizing.md)).

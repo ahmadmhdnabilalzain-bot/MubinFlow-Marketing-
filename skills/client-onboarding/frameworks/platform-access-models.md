@@ -29,6 +29,9 @@ reports a screen that does not match.
 
 ## Per platform
 
+Limits, lapse and decline states for each platform below:
+[access limits and states](access-limits-and-states.md).
+
 Meta (campaigns package only)
 - The client presses Connect, signs in on Meta's own consent page,
   says yes and picks the Page, the Instagram account and the ad

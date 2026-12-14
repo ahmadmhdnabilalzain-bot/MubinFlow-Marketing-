@@ -7,6 +7,23 @@ measure or Hijri reference. The editor checks digits against the sheet
 and the English (see the `arabic-editor` pack);
 you check how the figure reads in the market.
 
+## Not yet announced: print the Gregorian date or Hijri-only wording
+
+Rule: a religious date (Ramadan start, Eid, Arafah Day, Hijri New
+Year) that the authority has not announced is written one of two
+ways: the Gregorian date as "expected", or Hijri-only wording with no
+weekday (`1 Shawwal`, `عيد الفطر`). Never print a day taken from a
+table or calendar app ("Tuesday"), because the moon decides the day
+[S12].
+1. Is the date announced? No: do not print a weekday.
+2. Choose: Gregorian "expected" date, or Hijri-only wording.
+3. Name the source and its date; hold any weekday until the
+   announcement, then publish the second version.
+Case: `عيد الفطر يوم الثلاثاء` a week before the announcement is
+level 3: the weekday is a table day. Fix: `عيد الفطر 1 شوال`, or "Eid
+Al Fitr, expected around 20 March", with the announced version
+ready. See also [locale data](locale-data-and-nlp-releases.md).
+
 ## What the reader notices
 
 1. **Digit family.** Gulf readers see both western digits (0 to 9) and
@@ -100,8 +117,8 @@ baseline you read against.
   on a Saturday is a finding: the day off is not added.
 - Moon sighting means the date is known days before, not months. A
   campaign built on "Eid on the 20th" a month out carries the risk:
-  write the day as "expected" until the authority announces, and have
-  the line ready in two versions.
+  print the Gregorian date as "expected" or Hijri-only wording, never a
+  table weekday, until the authority announces; have two versions.
 
 ## Reading a price block
 

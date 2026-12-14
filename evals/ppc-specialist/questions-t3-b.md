@@ -37,7 +37,7 @@ What are the RSA limits and the pinning rule?
 
 Expected: 3 to 15 headlines of 30 characters, up to 4 descriptions of 90, two
 paths of 15; double-width characters count 2. Text that must show in every ad
-pins to headline position 1, 2 or description 1.
+pins to headline position 1 or description 1 (headline 2 is Search only).
 
 File: playbooks/google-ads-build.md
 

@@ -44,6 +44,33 @@ built in [S6416]. It uses no user-level data.
    (each extra unit adds less) are chosen per channel; test both
    forms, and keep defaults if unsure [S18303].
 
+## Time granularity for a short window [S35400]
+
+Read 2026-12-14 from Meta's Robyn analyst guide. Robyn's best practice
+is weekly data; daily data is acceptable with extra validation,
+because it adds variation and flexibility and also noise. Weekday
+seasonality exists only in daily data. Keep one variable to ten
+observations.
+1. Count the rows in the window: weeks if weekly, days if daily. Done
+   when the row count is on the scoping note.
+2. Divide by 10 for the number of drivers the window supports. Done
+   when the planned drivers (channels, price, promotions, holidays)
+   fit under it.
+3. If they do not fit at weekly, test daily: the guide says a recent
+   six-month window is too sparse weekly and recommends daily. Done
+   when daily rows give at least ten per driver after grouping.
+4. For daily data add the validations: gaps and zero days, weekday
+   pattern, adstock written in days, spend booked on the day it ran.
+5. State the first day of the week for any weekly model (Sunday or
+   Monday starts) before pulling data.
+Worked: Ramadan window, 30 days. Weekly: 4 rows, supports 0 drivers.
+Daily: 30 rows, supports 3 drivers (search, social, Ramadan). Still thin:
+the scoping note says "a model cannot be fitted here" and sends the
+client to a pre-post with control or a geo test. A 6-month window:
+26 weekly rows support 2 drivers; 183 daily rows support 18.
+Meridian's input-data page, read the same day, states no time
+granularity, so none is written here for it [unverified].
+
 ## Open-source options and licences
 
 Robyn (R, MIT licence) is semi-automated and built for rich

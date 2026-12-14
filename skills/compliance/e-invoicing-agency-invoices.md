@@ -31,10 +31,12 @@ and the Ministry's own news page; the dates have moved once already.
   and that agree in writing. Voluntary use is open to anyone from 1
   July 2026 and brings all the technical rules [S151].
 - Revenue of AED 50 million or more: implement by 1 January 2027
-  [S151][S153]. The deadline to appoint an ASP was 31 July 2026 and the
-  Ministry moved it to 30 October 2026 [S153]. That date has passed.
-  The amended decision text was not opened; the news page is the
-  source [unverified].
+  [S151][S153]. The deadline to appoint an ASP was 31 July 2026 and
+  Decision 66 of 2026 (6 May 2026) moved it to 30 October 2026; that
+  date has passed [S30606][S30607]. The consolidated text of Decision
+  244 read on 2026-12-14 shows 30 October 2026 and 1 January 2027 in
+  one clause [S30606]. An agency at AED 50 million or more that has
+  no provider appointed is already late: act with the accountant now.
 - Revenue under AED 50 million: appoint an ASP by 31 March 2027 and
   implement by 1 July 2027 [S151].
 - Government entities: appoint by 31 March 2027, implement by 1 October
@@ -93,6 +95,26 @@ and the Ministry's own news page; the dates have moved once already.
    producible to the Authority on request [S152]. The period was not
    read here. The Authority may share the data with other government
    or foreign bodies under treaties [S150].
+
+## Agency duties and the VAT link (read 2026-12-14)
+
+- From 1 January 2026 a registrant in the system must issue and send
+  tax invoices and credit notes as e-invoices (Decree-Law Art 65(5),
+  70(4)); failing to issue within the legal period draws an
+  administrative penalty (Art 76) [S30602].
+- A recipient in the system must keep the supplier's tax invoice in
+  e-invoice form to recover input tax (Art 55(1)(c)) [S30602]. A PDF
+  from a supplier in the system is not enough for the agency's input
+  tax; ask the supplier to send it through its provider.
+- An e-invoice is not automatically a tax invoice: Exec Reg Art 59 and
+  60 contents still apply; clauses on simplified invoices, buyer
+  invoices and similar fall away for e-invoices (Art 59(16), 60(8))
+  [S30602][S30600]. Contents and timing are in [VAT core
+  rules](vat-core-rules.md).
+- Revenue band by Decision 244: AED 50 million or more means appoint
+  by 30 October 2026 and implement by 1 January 2027; under that,
+  appoint by 31 March 2027 and implement by 1 July 2027; "Revenue" is
+  gross income in the latest accounting period [S30606].
 
 ## Contract and workflow changes a senior makes
 

@@ -32,14 +32,15 @@ clients (share USD 0.50).
 - Month 1 if all 11 posts were pictures: AED 1,020; all films:
   AED 8,850.
 
-## Apart, at cost, not multiplied (AED)
+## Apart, not multiplied (AED)
 Each with its quote date 2026-12-11, valid 14 days, lapsing
 2026-12-25; the Account Manager reconfirms the day the proposal goes
 and again if the signature comes later.
-- Production house, crew, camera, two days: 38,000
-- Drone permit: 1,400
-- Beach access: 2,200
-- Talent: 4,500
+- Production house, crew, camera, two days: 38,000 (higher end of
+  three dated sources; the supplier's quote is one of them)
+- Drone permit: 1,400 (the issuer's figure)
+- Beach access: 2,200 (three dated sources, higher end)
+- Talent: 4,500 (three dated sources, higher end)
 - Music licence, hero film: 7,800
 - Total apart: 53,900. With the agency price: 62,760 net.
 

@@ -38,7 +38,17 @@ Each item passes or fails on evidence in the sheet.
 - [ ] AED = USD x the stated rate, with the rate's date.
 - [ ] Price = AED x 5, rounded up to the next AED 10; no floor, no
       added margin, no discount.
-- [ ] Ad spend, permits, licences, printing are apart, at cost.
+- [ ] Ad spend, permits, licences, printing are apart, at cost; no
+      real-world service (crew, talent, voice, drone, travel) is "at
+      cost": each is its own line at the higher end of three dated
+      UAE sources.
+- [ ] A claude run that sends tools carries the tool-use overhead; a
+      server-tool run carries its search charges ([tokens](
+      ../frameworks/token-budgets.md)).
+- [ ] A first-pass rate under target is a readiness issue raised to
+      the Operations Manager; the price on the sheet is unchanged.
+- [ ] A plan that cannot be costed (no mix, no counts, a format with
+      no run) went back to its producer, with what is missing.
 - [ ] Each piece names its media source (client's own, AI-made, shoot);
       the plan costed is the one the agent chose or the client asked.
 - [ ] A shoot is the shooter's price + 20%, never x 5; before the

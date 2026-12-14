@@ -53,10 +53,9 @@ hours exist, say "equal weights, assumed" beside the number.
   is what was spent.
 - Schedule variance (SV) = EV minus PV; cost variance (CV) = EV minus
   AC [S33]. A negative value is behind plan or over cost.
-- The two indices are the same comparison as a ratio [unverified: the
-  index and forecast formulas below follow the PMI Practice Standard
-  for Earned Value Management, not reachable when written; S33 gives
-  the variances]. Below 1 is behind or over cost; above 1 is ahead or
+- The two indices are the same comparison as a ratio; the formulas
+  below are in the DOE guide [S34800] (the PMI Practice Standard was
+  not read). Below 1 is behind or over cost; above 1 is ahead or
   under cost:
   - Schedule performance index SPI = EV / PV.
   - Cost performance index CPI = EV / AC.
@@ -69,6 +68,10 @@ hours exist, say "equal weights, assumed" beside the number.
   - EAC = AC + bottom-up estimate of the rest (ETC): use when the
     remaining work has changed or the first two disagree widely; the
     default for conditional acceptance.
+- Give the forecast as a range and test it with TCPI(EAC); stage
+  limits and the test are in [estimate at completion](
+  estimate-at-completion.md). A package with no milestone data earns
+  a provisional value there.
 - Estimate to complete ETC = EAC - AC. Variance at completion
   VAC = BAC - EAC: negative means a forecast overspend.
 - To-complete performance index TCPI = (BAC - EV) / (BAC - AC): the

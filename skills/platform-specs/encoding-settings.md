@@ -80,6 +80,15 @@ Rules found, by destination:
 - LinkedIn Live asks for a key frame every 2 seconds; that is for
   live encoders, not file uploads [unverified for uploads].
 
+GOP by destination, for every delivery spec (re-read 2026-12-14):
+- YouTube: closed, half the frame rate; 15 frames at 30 fps, 12 or 13
+  at 25 fps [S30005].
+- Facebook Reels: closed, 2 to 5 seconds [S30014]; set 2 s.
+- Instagram: closed, no interval [S38]; set 2 s [judgment].
+- X: no open GOP, no interval [S16601]; set 2 s closed [judgment].
+- TikTok, LinkedIn video, Snapchat, Pinterest: nothing published;
+  set 2 s closed [judgment, unverified].
+
 Which wins when one master serves several destinations:
 1. Closed GOP for every destination. It is required or advised on
    all four that state a rule.

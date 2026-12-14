@@ -1243,3 +1243,165 @@ those opened again for this pack are listed.
 - tier: S
 - supports: GTIN-13 check digit is modulo 10 with alternating weights
   3 and 1; last data digit has weight 3; quiet zone is required
+
+## S34400
+- title: vCard Elements registry (properties, parameters, values)
+- publisher: IANA
+- url: https://www.iana.org/assignments/vcard-elements/vcard-elements.xhtml
+- published: 2026-01-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: every registered vCard property, parameter and value, with its
+  RFC; registration needs expert review and an RFC
+
+## S34401
+- title: RFC 9554: vCard Format Extensions for JSContact
+- publisher: IETF
+- url: https://www.rfc-editor.org/rfc/rfc9554.txt
+- published: 2024
+- retrieved: 2026-12-14
+- tier: P
+- supports: ADR and N new components; LANGUAGE property; LABEL, PHONETIC,
+  SCRIPT, SERVICE-TYPE parameters; billing and delivery address
+  types
+
+## S34402
+- title: RFC 6350: vCard Format Specification
+- publisher: IETF
+- url: https://www.rfc-editor.org/rfc/rfc6350.txt
+- published: 2011
+- retrieved: 2026-12-14
+- tier: P
+- supports: removed 3.0 features (NAME, MAILER, LABEL, CLASS properties;
+  CHARSET); TEL value and TYPE values; LANG property; LOGO and URL
+  parameters
+
+## S34403
+- title: CMYK Characterization Data
+- publisher: International Color Consortium
+- url: https://www.color.org/chardata/fogra.xalter
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: registry rows: FOGRA51 premium coated 115 g/m2, FOGRA52 uncoated
+  white, FOGRA39, FOGRA43, FOGRA49 matt laminated, FOGRA50 gloss
+  laminated, FOGRA47, FOGRA44, FOGRA53 exchange space
+
+## S34404
+- title: ICC profiles from ECI (news and downloads)
+- publisher: European Color Initiative
+- url: https://eci.org/downloads/icc_profiles_from_eci
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: FOGRA51 is ISO 12647-2:2013 printing condition 1 (premium coated),
+  FOGRA52 printing condition 5 (wood-free uncoated white); FOGRA49
+  and FOGRA50 are matt and gloss OPP lamination based on FOGRA39;
+  2020 supplement for laminated PSO Coated v3; eciCMYK and FOGRA53
+
+## S34405
+- title: Cloud fonts in Office
+- publisher: Microsoft Support
+- url: https://support.microsoft.com/en-us/office/fonts/cloud-fonts-in-office
+- published: 2025-03-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: what cloud fonts are, the optional connected experiences switch,
+  fs.microsoft.com, availability table with minimum builds, the font
+  list
+
+## S34406
+- title: Benefits of embedding custom fonts
+- publisher: Microsoft Support
+- url: https://support.microsoft.com/en-us/office/fonts/benefits-of-embedding-custom-fonts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: embedding in Word and PowerPoint: settings, advice to embed all
+  characters, TrueType or OpenType only, embeddability levels, cloud
+  fonts need no embedding
+
+## S34407
+- title: Connected experiences that download online content
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/microsoft-365-apps/privacy/connected-experiences
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cloud fonts are listed as a connected experience that downloads
+  online content, which the admin or user can switch off
+
+## S34408
+- title: Can I email: feature support data
+- publisher: Can I email (open data)
+- url: https://www.caniemail.com/api/data.json
+- published: 2026-09-16
+- retrieved: 2026-12-14
+- tier: S
+- supports: per-client support for html-dir, css-direction, text-align,
+  prefers-color-scheme, color-scheme, background-image, SVG, base64
+  images, tables, with the notes on each
+
+## S34409
+- title: High Level Devices (pdfwrite), Ghostscript 10.09.0
+- publisher: Artifex, Ghostscript docs
+- url: https://ghostscript.readthedocs.io/en/latest/VectorDevices.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PDFX switch, X-3 actions, ColorConversionStrategy values,
+  PDFSETTINGS caution, BlendConversionStrategy, box distiller
+  parameters, PDFACompatibilityPolicy
+
+## S34410
+- title: Using Ghostscript, Ghostscript 10.09.0
+- publisher: Artifex, Ghostscript docs
+- url: https://ghostscript.readthedocs.io/en/latest/Use.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UseBleedBox, UseTrimBox, UseArtBox, UseCropBox; ICC override,
+  default and output profiles; UsePDFX3Profile; NOTRANSPARENCY
+
+## S34411
+- title: bidi (paragraph and section layout), ISO/IEC 29500-1
+- publisher: Microsoft Learn, Open XML SDK
+- url: https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.bidi
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: w:bidi in pPr sets paragraph layout right to left (ind, jc, tab,
+  textDirection) and does not reorder text; in sectPr sets page
+  direction
+
+## S34412
+- title: rtl (right to left text), ISO/IEC 29500-1
+- publisher: Microsoft Learn, Open XML SDK
+- url: https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.righttolefttext
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: w:rtl on a run: complex script formatting, directionality override
+  of neutrals and weak types, not for strong left-to-right text
+
+## S34413
+- title: bidiVisual (visually right to left table), ISO/IEC 29500-1
+- publisher: Microsoft Learn, Open XML SDK
+- url: https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.bidivisual
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: w:bidiVisual in tblPr: cells stored in logical order, shown right
+  to left; borders mirror
+
+## S34414
+- title: rtlGutter, cs, jc, textDirection (ISO/IEC 29500-1)
+- publisher: Microsoft Learn, Open XML SDK
+- url: https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.gutteronright
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rtlGutter moves the binding gutter to the right; cs forces complex
+  script formatting (bCs not b); jc alignment values; textDirection
+  flow values. Sibling pages: .complexscript, .justification,
+  .textdirection
