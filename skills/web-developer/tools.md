@@ -59,8 +59,13 @@ program can do, pitfalls.
 ## Ad platform helpers
 
 - Meta: Pixel standard events; test event code in the Test Events tool;
-  Conversions API takes events up to seven days old. [S18][S20]
-  Deduplicate with `event_id` plus event name within 48 hours. [S19]
+  Conversions API takes events up to seven days old, and one older
+  event rejects the whole request; store events with
+  `physical_store` allow 62 days. Read 2026-12-14. [S18][S20][S17703]
+  Pass `eventID` as the fourth `fbq('track')` argument. [S17705]
+  Deduplicate with `event_id` plus event name (Pixel `eventID` must
+  match); the first copy is kept, and a server event is not dropped
+  unless a browser event arrived in the past 48 hours. [S19][S17704]
 - Google Ads: Conversion Linker stores click data in first-party `_gcl_*`
   cookies; enhanced conversions use SHA-256 hashed data. [S68][S17]
   Offline imports moved to the Data Manager API on 15 June 2026. [S67]

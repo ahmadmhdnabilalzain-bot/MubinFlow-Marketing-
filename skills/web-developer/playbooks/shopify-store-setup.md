@@ -1,7 +1,8 @@
 # Playbook: set up and customise a Shopify store
 
 Verified: 2026-12-14 (Shopify developer pages re-read; ids S16100
-to S16106)
+to S16106; Markets and Hydrogen S17700 to S17702; the Payments
+country page refused a read, S17707)
 
 **Trigger**: a new store, a theme change, or app, checkout or market
 changes (Rimal Roastery).
@@ -66,8 +67,9 @@ Read from Shopify's own pages on 2026-12-14.
    Done when a test cart shows the VAT-inclusive total. See
    [UAE commerce](../frameworks/gulf-commerce.md).
 2. **Payments**: Shopify Payments lists the United Arab Emirates among
-   supported countries [S79] (the page refused an automated read
-   on 2026-12-14; the 2026-12-06 reading stands [unverified]); add pay-later
+   supported countries [S79] (the page showed a bot check on
+   2026-12-14 and the render tool returned nothing; the 2026-12-06
+   reading stands [unverified] [S17707]); add pay-later
    and COD per UAE commerce.
    Done when each method completes a test order.
 3. **Theme.** Start from a maintained theme; duplicate the live theme
@@ -80,9 +82,17 @@ Read from Shopify's own pages on 2026-12-14.
    safety, performance, ease of use and usefulness, reviewed yearly; it
    is a positive signal, not proof. [S84]
 5. **Languages and markets.** Use Markets for local pricing and
-   translated content. [S82] Whether the chosen theme supports right to
-   left was not confirmed from documentation; test the theme with
-   real Arabic before buying or committing. [unverified]
+   translated content. [S82] A market is a group of buyers matched by
+   conditions (location, retail location, company location), not by
+   geography alone; markets nest and inherit from their parents, and a
+   buyer who matches several gets the most specific one. Market IDs
+   and handles are not stable identifiers for targeting: use market
+   metafields. Never show visitors the merchant's own market names.
+   Read 2026-12-14 on the developer page; the help-centre pages
+   (pricing, translation) showed a bot check [S17700][unverified].
+   Whether the chosen theme supports right to left was not confirmed
+   from documentation; test the theme with real Arabic before buying
+   or committing. [unverified]
    Follow [bilingual RTL](bilingual-rtl-pages.md).
 6. **Tracking.** Use the store's customer events or pixel settings, the
    tag manager and server-side events where planned; the thank-you
@@ -137,7 +147,9 @@ three to six days. Monthly care: two hours. [judgment]
   subscriptions, loyalty and shipping, each vetted by
   [vet an app](vet-app-or-plugin.md).
 - **Markets: one store, or two**: one store with Markets and Arabic
-  and English translations unless tax or legal entity differ.
+  and English translations unless tax or legal entity differ. For a
+  UAE-only shop, one market with two languages is enough; add a child
+  market only when price, catalogue or domain differ. [S17700]
 - **Checkout**: use checkout extensibility; never plan on
   `checkout.liquid` for the information, shipping or payment steps
   [S30].
