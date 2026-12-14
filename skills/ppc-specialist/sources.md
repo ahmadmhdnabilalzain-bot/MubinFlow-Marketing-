@@ -3366,3 +3366,14 @@
 - supports: sitelink text 25 characters (12 in double-width languages); at
   least 2 sitelinks needed to show; 6 or more with descriptions improve Ad
   strength; dynamic sitelinks
+
+## S16916
+- title: About advanced location options
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722038
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default location targeting is Presence or interest, recommended on
+  Search and Demand Gen; Presence only suits a physical-visit or restricted
+  offer; exclusion uses Presence
