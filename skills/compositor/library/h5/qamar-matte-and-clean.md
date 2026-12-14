@@ -51,3 +51,39 @@ customer must come out of the cafe plate.
 Edge on white, black and the warm wall; flicker measure on a still
 region; the headscarf edge on the worst frame at 200%; log lines for
 the model and any element.
+
+## Choosing
+
+Pick the matte by the edge and the background:
+
+- Plain, distant background and soft cloth or hair: a model first
+  pass, a trimap step, then a hand fix on held ranges. Fastest
+  honest route.
+- A hard edge and a locked camera: hand roto in few shapes. No model
+  flicker, no licence to read.
+- A screen was shot: key it. The cheapest and most exact edge.
+- Ranges the model cannot hold (arm, fast cloth): mark "held for
+  machine check" with frame ranges; never hide them in an average.
+
+Pick the clean-up by what is behind the thing:
+
+- Locked camera and a clean plate exists: patch from the plate.
+- Small flat object on a plain wall: classical inpaint after dilate.
+- Moving camera over detail: temporal fill or a tracked patch.
+- A cafe's own sign or product: leave it; a truthful mark stays.
+
+## Traps
+
+- A model matte that looks right in motion and fails on a freeze at
+  200%: always check the headscarf edge on a still.
+- Recolouring a soft cloth edge to fix a rim: the dress is shown as
+  worn. Fix the rim with light wrap, not a new colour.
+- A model's licence read once and copied: read it again today.
+- Grain missing on the patch: the patch flickers as clean against
+  noisy.
+
+## Decision rule
+
+If the pass cannot say who held which frame range (model, hand or
+held for check), the matte is not handed in. If a licence cannot be
+read today, use hand roto.
