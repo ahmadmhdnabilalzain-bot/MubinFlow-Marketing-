@@ -25,6 +25,9 @@ that touches leads, patients, customers, staff or comments.
   in the [compliance](../../compliance/SKILL.md) pack.
 
 ## Rules for the analyst
+Before you escalate an exposure, read the task history: one already
+escalated is noted with its date, not repeated
+([escalation record](escalation-record.md)).
 1. **Aggregate.** No row-level names, phone numbers, emails, WhatsApp
    numbers, addresses, Emirates ID, medical details in dashboards or
    decks. Cells with fewer than 10 people are grouped `[judgment]`.
