@@ -37,3 +37,10 @@ earlier dated reading; advanced methods are tagged judgment.
 - 2>2 store-listing.md - Play asset folds still do not render
 - 2>2 every other file - Read log added; vendor pages blocked or judgment
   methods
+
+## D81 (2026-12-14): vendor reads
+- 2>2 deep-links.md - Apple and Android verification read; routes judgment
+- 2>2 aso-keywords.md - keyword field is 100 bytes, fixed; Play unread
+- 2>2 push-and-in-app-messages.md - permission pages read; timing judgment
+- 2>2 product-page-variants.md - Play experiment limits read; Apple unread
+- 2>2 store-listing.md - 100 bytes fixed; Play folds still blank

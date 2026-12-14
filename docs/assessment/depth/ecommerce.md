@@ -39,3 +39,7 @@ earlier dated reading; advanced methods are tagged judgment.
 - 2>2 store-structure.md, referral-and-affiliate.md - Google pages read; rates
   judgment
 - 2>2 every other file - Read log added
+
+## D81 (2026-12-14): vendor reads
+- 2>2 payments.md - Stripe UAE rates read; other gateways unpublished
+- 2>2 product-feeds.md - feed limits re-read; TikTok catalogue unread
