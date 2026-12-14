@@ -1,9 +1,15 @@
 # Characters: lip sync to an ElevenLabs voice
 
 Read: 2026-12-13 from the Rhubarb Lip Sync README, the Blender 5.3 manual
-and the ElevenLabs pack. The key job written by scripts/viseme-keys.mjs was
-run with the bpy 5.3.1 module [S755]; the Rhubarb program itself was not run
-here. FFmpeg lines were run on FFmpeg 6.1.1.
+and the ElevenLabs pack; read again in full 2026-12-14, with the README
+(S728, S19012) re-read and matching (WAV or Ogg input, `pocketSphinx` the
+default, `phonetic` for other languages, dialog file ASCII or UTF-8,
+`--extendedShapes` default `GHX`). The key job written by
+scripts/viseme-keys.mjs was run with the bpy 5.3.1 module [S755] and again
+on 2026-12-14: `node --test` on viseme-keys.test.mjs passed 9 of 9 with the
+bpy module and the whole scripts group passed 24 with the official Blender
+5.3.1 binary on the path (2 skipped). The Rhubarb program itself was not
+run here: it is third-party code. FFmpeg lines were run on FFmpeg 6.1.1.
 
 Read for: making an invented character speak a script in the voice
 the film uses, in English or Arabic, in 3D or 2D. The voice itself
@@ -72,6 +78,10 @@ the near alternatives do not (LEDGER 4gx). Where none fits, say so.
   consonants and EE; C open (EH, AE); D wide open (AA); E rounded
   (AO, ER); F puckered (UW, OW, W); G upper teeth on lower lip
   (F, V); H tongue raised (L); X idle [S728].
+- The last line of a TSV result is special: its time is the end of the
+  recording, truncated to 0.01 s, and its shape is a closed mouth, X or A
+  by the `extendedShapes` setting [S19012]. A job that reads the last line
+  as a cue will key a shape at the file's end; treat it as the end marker.
 - Command: `rhubarb -f json -r phonetic -d script.txt -o cues.json
   voice.wav` [S728].
 - The result belongs to the user; the tool is MIT licensed [S729].

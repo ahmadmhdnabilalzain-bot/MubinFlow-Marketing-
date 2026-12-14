@@ -3,6 +3,12 @@
 Read: 2026-12-13; method from the character files, not yet run end
 to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
+Read in full 2026-12-14: arithmetic re-done (210 + 60 = 270 rendered frames
+at 3 s is 810 s, 0.225 h, USD 0.25, USD 0.29 with 20 per cent, AED 1.08, so
+"about AED 2" is a rounded-up budget) and the twos encode re-run on FFmpeg
+6.1.1 (12 frames a second in, 24 out); the playbook still has not been run
+end to end.
+
 Read for: a stylised explainer or story short with a flat or anime
 look. Files used: [looks](character-looks-toon-npr.md),
 [rigging](character-rigging-skinning.md),

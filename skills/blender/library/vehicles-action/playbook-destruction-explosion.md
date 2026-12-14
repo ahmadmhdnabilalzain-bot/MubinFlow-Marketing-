@@ -1,6 +1,7 @@
 # Playbook: destruction and explosion film, brief to FFmpeg
 
-Verified: 2026-12-13 (Blender 5.3.1; bakes run in the official binary).
+Verified: 2026-12-14 (read in full; arithmetic re-done; the bake figures
+it quotes are the official-binary runs in sim-caches-and-cost.md).
 
 Read for: walls, glass, towers and props breaking; fire, smoke and
 blasts; demolition explainers, fire-safety films, game trailers and
@@ -65,12 +66,20 @@ platform and length; budget in AED; compliance and safety notes
 ## FFmpeg finish
 
 ```
-ffmpeg -framerate 25 -i frames/%04d.exr -vf "format=yuv420p" \
-  -c:v libx264 -crf 17 -preset slow -movflags +faststart out.mp4
+ffmpeg -framerate 25 -i frames/%04d.png -c:v libx264 -crf 17 \
+  -preset slow -pix_fmt yuv420p -movflags +faststart out.mp4
 ```
-EXR input needs the right colour step first: render the view transform
-in Blender (AgX or ACES, colour-ocio-aces.md) so the file is already
-display-referred, or the highlights clip. Speed ramp for the break:
+Use 16-bit PNG frames for the MP4: Blender applies the scene's view
+transform (AgX or ACES, colour-ocio-aces.md) to PNG. An EXR does not carry
+it. Run on 5.3.1 with AgX set: a world of (1.0, 0.5, 0.1) at strength 4
+saved in EXR as 4.0, 2.0, 0.4 (scene-linear), and in 8-bit PNG as 0.929,
+0.835, 0.725 (viewed). FFmpeg 6.1.1 turned a linear EXR frame with a plain
+`-vf format=yuv420p` into 255, 255, 104: the orange clipped to yellow. A
+fallback for EXR is `-vf "zscale=t=linear:npl=100,tonemap=hable,
+zscale=t=bt709:m=bt709:r=tv,format=yuv420p"`, which gave 224, 168, 85; it
+is a generic curve, not AgX, so approve the look from the PNG route. Keep
+the EXR for compositing only. FFmpeg 6.1.1 has no `ocio` filter (checked
+2026-12-14). Speed ramp for the break:
 [speed-cues-and-camera.md](speed-cues-and-camera.md). Glow:
 `gblur` plus a screen blend, or the compositor.
 
@@ -109,9 +118,12 @@ Instagram: a mechanical demolition of an invented concrete block with
 a controlled dust cloud, then a tidy site and the logo.
 - Beats: 0 to 3 s build (slow dolly), 3 to 5 s the arm strikes, 5 to 8 s
   wall breaks and dust, 8 to 12 s settled site, logo.
-- Fracture: 60 pieces, concrete mass from 2,400 kg per cubic metre,
-  friction 0.8, glue threshold raised until 40 per cent of links break
-  on the strike; a gas dust domain 20 m wide at 10 cm cells, 5 s.
+- Fracture: 60 pieces, concrete mass from density (the Concrete preset
+  is 2,320 kg a cubic metre; 2,400 is a round figure), friction 0.8,
+  glue threshold raised until 40 per cent of links break on the
+  strike; a gas dust domain 20 m wide, 128 divisions (15.6 cm cells,
+  inside the 10 to 20 cm band for a plume), 5 s. An earlier line said
+  10 cm cells: that is 200 divisions, slower than the cost below.
 - Cost (example numbers): rigid body bake 3 s; dust bake 6.7 s a frame
   at 128 divisions, 125 frames = 14 min; Cycles 18 s a frame, 300
   frames = 1.5 h; total about 1.8 h, USD 2.0, plus 20% = USD 2.4, about

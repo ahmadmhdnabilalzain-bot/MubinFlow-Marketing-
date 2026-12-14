@@ -1,9 +1,20 @@
 # Characters: motion capture, retargeting and cycles
 
 Read: 2026-12-13 from the Blender 5.3 manual, MediaPipe and the
-repositories' own files. Steps marked [S755] were run with the bpy 5.3.1
-module on that day; steps marked [unverified] were not run. FFmpeg lines
-were run on FFmpeg 6.1.1.
+repositories' own files; read again in full 2026-12-14. Re-read that day: the
+LICENSE files of FreeMoCap (AGPL-3.0), MediaPipe (Apache-2.0), Retarget and
+BlendArMocap (GPL-3.0), MotionBERT (Apache-2.0), 4D-Humans and WHAM (MIT) and
+OpenPose (non-commercial research only), the SMPL licence page (academic
+research; commercial use by separate licence through Meshcapade) and the
+MediaPipe Pose Landmarker page (33 landmarks, image and 3D world
+coordinates). Re-run on bpy 5.3.1: a Cycles modifier on keys 1 to 24 gave 1.0
+at frames 12 and 35; `nla.bake` takes `only_selected`, `visual_keying`,
+`clear_constraints`, `bake_types`; `graph.euler_filter` exists; an NLA strip at
+frame 10 of a 23-frame action ended at 33 and at 56 with repeat 2. No
+third-party tool was run: BlendArMocap, FreeMoCap and the lifters were read,
+not executed. Steps marked [S755] were run with the bpy 5.3.1 module on
+2026-12-13; steps marked [unverified] were not run. FFmpeg lines were run on
+FFmpeg 6.1.1.
 
 Read for: getting believable body motion onto an invented character:
 by hand, from a library, or from a plain video of a performer (open

@@ -1,6 +1,14 @@
 # Open repositories for characters and animation (unit B3)
 
-Read: 2026-12-13. Licence files were read from the raw file at the
+Read: 2026-12-13; read again in full 2026-12-14. On that day the licence
+file of every repository below that has one was fetched again from its raw
+link (all matched the entry, including GameRig GPL-2.0, video-to-3d-mocap
+MIT, greasepencil_tools, LSCherry, HJT_Shaders, StellarToon, gacha-setup
+and BlenRig GPL-3.0, VIPER and sl-animation MIT, Rokoko LGPL-3.0, OpenPose
+non-commercial; MB-Lab still has none at four paths). GitHub's API refused
+this session, so every "last activity" date is the 2026-12-13 reading, not
+re-read. Nothing was installed or run: all the code here is third-party.
+Licence files were read from the raw file at the
 link in each source entry. Last activity is the repository's last
 push date from the GitHub search record on the same day. "Headless in
 5.3" is [unverified] for every add-on except Rigify, which was run with
@@ -67,7 +75,8 @@ Blender Studio characters (CC-BY [S736]). Check each page before use.
 - licence: CC-BY, credit needed; made for Blender 3.1 [S736]
 - last activity: 12 Nov 2021
 - gives: production rig with poses and expressions
-- headless in 5.3: a user reports the rig UI fails in 4.0 [S736]; test
+- headless in 5.3: the page now says it requires Blender 3.3 to 3.6 and
+  may break on higher versions (read 2026-12-14) [S736]; test
 - verdict: USE with credit after a 5.3 test; study its layout
 
 ## 7. GameRig
@@ -116,7 +125,8 @@ Blender Studio characters (CC-BY [S736]). Check each page before use.
 - last activity: pushed 2026-02-07
 - gives: video to body mesh
 - headless in 5.3: GPU, outside Blender
-- verdict: STUDY ONLY: SMPL terms not read
+- verdict: STUDY ONLY: the SMPL licence, read 2026-12-14, allows
+  non-commercial research and artistic use only [S19007]
 
 ## 13. WHAM
 - link: https://github.com/yohanshin/WHAM
@@ -124,7 +134,7 @@ Blender Studio characters (CC-BY [S736]). Check each page before use.
 - last activity: pushed 2024-04-18
 - gives: world-grounded video capture
 - headless in 5.3: GPU, outside Blender
-- verdict: STUDY ONLY: SMPL terms not read; stale
+- verdict: STUDY ONLY: SMPL licence is non-commercial [S19007]; stale
 
 ## 14. OpenPose
 - link: https://github.com/CMU-Perceptual-Computing-Lab/openpose
@@ -236,11 +246,13 @@ Blender Studio characters (CC-BY [S736]). Check each page before use.
 
 ## 27. CloudRig (Blender Studio)
 - link: https://gitlab.com/blender/CloudRig
-- licence: file not read (the host rate-limited the request)
+- licence: GPL-3.0, the LICENSE file read at GitLab 2026-12-14 (the earlier
+  read was rate-limited)
 - last activity: not read
 - gives: studio rig generator on top of Rigify [S757]
 - headless in 5.3: unverified
-- verdict: STUDY ONLY until its licence file is read
+- verdict: STUDY ONLY: licence now read (GPL-3.0, usable as a tool), but no
+  5.3 headless test has run, so it is not used
 
 ## 28. BlenRig
 - link: https://github.com/jpbouza/BlenRig

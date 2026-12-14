@@ -1,8 +1,15 @@
 # Characters: 2D animation and 2D in a 3D scene
 
-Read: 2026-12-13 from the Blender 5.3 manual. Steps marked [S755] were run
-with the bpy 5.3.1 module on that day; steps marked [unverified] were not
-run. FFmpeg lines were run on FFmpeg 6.1.1.
+Read: 2026-12-13 from the Blender 5.3 manual; read again in full 2026-12-14
+(the animation page S753 and the onion skinning page re-read: modes Keyframes,
+Frames and Selected, Fade,
+Show Start Frame, all as written). Re-run on bpy 5.3.1 that day: a Grease
+Pencil object with `layers.new` and `frames.new`, the per-layer onion switch,
+the Line Art object with a LINEART modifier at radius 0.0025,
+`object.lineart_bake_strokes` present, and `hide_render` keys coming out
+CONSTANT; and the FFmpeg overlay line (12 transparent frames over a
+24-frame clip gave 24). Steps marked [S755] were run with the bpy 5.3.1
+module on 2026-12-13; steps marked [unverified] were not run.
 
 Read for: drawn 2D characters made in Blender (frame by frame or
 cut-out), 2D characters placed in a 3D set, and 3D characters turned

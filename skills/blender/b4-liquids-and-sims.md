@@ -1,7 +1,23 @@
 # Liquids, smoke, soft bodies and particles for product shots
 
-Verified: 2026-12-13 (Blender 5.3 manual read the same day; no bake
-was run here; figures marked [judgment] are to be timed on the job).
+Verified: 2026-12-14 (read in full; the fluid domain, cache and soft
+body manual pages, the baking page (S812) and the goal page (S808)
+re-read; defaults read headless and a liquid bake
+run in the official Blender 5.3.1 Linux build, checksum checked,
+the same day; figures marked [judgment] are to be timed on the job).
+
+Run, official 5.3.1 binary, 4 CPU cores: a liquid inflow into a 0.25 m
+domain with a glass effector, 64 divisions, 24 frames, mesh at Upres 2
+with speed vectors, cache type All, finished in 29.5 s and wrote
+115 MB: 24 data `.vdb`, 24 mesh `.bobj.gz` and 24 config files [S621].
+The same scene at 128 divisions took 256.3 s (10.7 s a frame) and wrote
+573.6 MB (23.9 MB a frame): 8.7 times the time and 5.0 times the disk for
+doubled divisions, on this scene with the mesh at Upres 2 and no noise
+[S621].
+The PyPI `bpy` module cannot run this bake (Mantaflow raises
+`LevelsetGrid has no attribute setConst`), as the vehicles pack
+records in `library/vehicles-action/fire-smoke-explosions.md`: bake
+with the full binary.
 
 Read for: a pour, a splash, steam, a squashing pack or confetti,
 caches and their cost. Cloth and the first particle timings are in
@@ -52,9 +68,19 @@ fits and why the near alternatives do not (4gx).
 - Voxel size = longest domain side / divisions. A 0.30 m domain at
   128 divisions is 2.3 mm a voxel. [derived from S800]
 - Doubling the divisions multiplies cells by 8; with the smaller time
-  steps it also needs, cost grows by about 16 [judgment].
+  steps it also needs, cost was expected to grow by about 16 [judgment].
+  Measured 2026-12-14, 64 to 128 divisions: 29.5 s to 256.3 s, 8.7 times
+  (one small scene on 4 cores: time your own) [S621].
 - **Starting point**: 96 for look tests, 128 to 192 for a hero cup pour,
-  with upres factor 2 on the mesh [S802]. Depart upwards only if the
+  with upres factor 2 on the mesh [S802]. Defaults on 5.3.1, read
+  2026-12-14: Resolution Divisions 32 (the default cube domain; the
+  cache frame range is 1 to 250 whatever the scene range, so set
+  `cache_frame_end` or the bake runs 250 frames: run here, it kept
+  going past frame 115 until stopped), Time Scale 1.0, CFL 2.0, time
+  steps 1 to 4, adaptive steps on, FLIP ratio 0.97, Upres Factor 2,
+  smoothing 1 and 1, concavity upper 3.5 and lower 0.4, cache type
+  Replay, volume format OpenVDB, mesh format Binary Object [S40].
+  So "about 0.97" below is the default, not a tuning. Depart upwards only if the
   frame shows stepping on the surface at 100%.
 - **Trap**: a domain filled with empty room wastes cells; fit it to
   the vessel plus the splash, not the whole set.
@@ -94,7 +120,8 @@ fits and why the near alternatives do not (4gx).
 ## 5. Liquid look: mesh, spray, foam, bubbles
 
 - Mesh generator Final gives the best quality; Preview is faster but
-  less smooth [S802].
+  less smooth [S802]. In Python the enum reads `IMPROVED` (shown as Final, the
+  default) and `UNION` (shown as Preview) [S621].
 - Smoothing positive iterations round the surface and can erase small
   drops; negative iterations sharpen and give ragged outlines [S802].
   Concavity upper and lower bounds shape crests: a lower bound above
@@ -149,7 +176,10 @@ fits and why the near alternatives do not (4gx).
   average edge length and lower it if jitter shows [S807]. Raise
   Step Size Min if the body misses a fast collider [S807].
 - **Starting point**: pull 0.6 to 0.8, damp 10, goal 0.5 on a keyed pose
-  for a bounce [judgment].
+  for a bounce [judgment]. Defaults on 5.3.1: goal on at 0.7, pull
+  0.5, push 0.5, damp 0.5, bending 0, error limit 0.1, steps 10 to
+  300, self collision off, edge springs on [S40]. The default pull
+  0.5 is the manual's latex; a jelly wants more [S806].
 - **Trap**: a soft body hitting a collider at speed with default
   steps goes through it; raise the minimum steps first.
 
@@ -179,9 +209,12 @@ fits and why the near alternatives do not (4gx).
   (`three-d-simulations.md` for the same fact for cloth). Choose the
   machine by vCPU count, bake, stop it, then render on the card
   (`render-engines-and-cost.md`).
-- Example only [judgment]: a 128-division pour of 150 frames bakes in
-  about 20 to 40 minutes on 8 cores. At USD 1.09 an hour that is under
-  USD 1, but measure; fluid time is not linear.
+- Measured, official 5.3.1 binary, 4 cores, 0.25 m domain, 128
+  divisions, mesh Upres 2, no noise: 10.7 s a frame, so 150 frames is
+  about 1,600 s, 27 minutes, and 3.6 GB of cache (23.9 MB a frame). At
+  USD 1.09 an hour that is USD 0.49; the earlier estimate of 20 to 40
+  minutes on 8 cores held up. A bigger or faster pour costs more: time
+  your own 24 frames [S621].
 - Cost of render: the mesh and glass dominate; see
   `b4-product-films.md` section 4 for caustics and clamping.
 

@@ -1,7 +1,7 @@
 # Speed cues, motion blur, shake and speed ramps
 
-Verified: 2026-12-13 (Blender 5.3.1 manual and bpy 5.3.1; FFmpeg 6.1.1
-commands run here on test frames).
+Verified: 2026-12-14 (read in full; Blender 5.3.1 manual and bpy 5.3.1;
+the FFmpeg 6.1.1 commands below re-run on test clips the same day).
 
 Read for: making a car, a bullet or a debris cloud look fast, setting
 the shutter, adding camera shake, and slowing or speeding a shot.
@@ -121,7 +121,10 @@ Speed is read from the background, not the car. In order of effect:
   [a][b][c]concat=n=3:v=1[v]" -map "[v]" -r 24 out.mp4
   ```
 - Synthetic blur from high-rate frames: `tmix=frames=5` then keep
-  every fifth frame turned 360 frames into 72 (tested) [S617]. Use it
+  every fifth frame turned 360 frames into 72 (re-run 2026-12-14)
+  [S617]. The chain must end in `setpts=N/(24*TB)`: without it the
+  same command gave 359 frames, the dropped ones refilled by
+  duplication. Use it
   to build a 180 degree look from 120 fps renders, with weights "1 1
   1" for a shorter shutter.
 - Interpolation: `minterpolate` makes new frames by blending,
@@ -131,7 +134,9 @@ Speed is read from the background, not the car. In order of effect:
   wheels; it warps spokes and edges. Use it only for 1.5x or less
   on smooth clouds or text. Check frame by frame before delivery.
 - Audio during a ramp: `atempo` accepts 0.5 to 100; above 2 it skips
-  samples, so chain two instances [S617]. Best: cut sound by hand and
+  samples, so chain two instances [S617]. A 2 s sine at `atempo=3`
+  ran without error on 6.1.1, so the range is not the limit; the
+  skipped samples are [S617]. Best: cut sound by hand and
   leave the ramp silent or with a whoosh.
 - Trap: ramping a clip with burnt-in sound design. Ramp picture only
   and re-lay sound on the final timeline.

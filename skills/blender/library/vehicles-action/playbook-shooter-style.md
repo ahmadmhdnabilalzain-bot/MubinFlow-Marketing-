@@ -1,6 +1,10 @@
 # Playbook: shooter-style action film, brief to FFmpeg
 
-Verified: 2026-12-13 (Blender 5.3.1; FFmpeg 6.1.1 flags run here).
+Verified: 2026-12-14 (read in full; FFmpeg 6.1.1 flags and the split,
+gblur, blend glow chain re-run on a test clip; the flash rule re-read at WCAG
+2.2 SC 2.3.1
+(S19009: not more than three flashes in any one second, or below the
+threshold); arithmetic re-done).
 
 Read for: a game-style trailer, an arcade or laser-tag promo, a
 first-person run, an action teaser. Props are invented (blasters,
@@ -53,7 +57,9 @@ compliance notes ([compliance](../../../compliance/SKILL.md)).
 
 - Engine: EEVEE for a stylised game look (cheap, fast); Cycles when the
   brief wants photoreal smoke and glass [S618][judgment].
-- FOV: 90 degrees default (18 mm on a 36 mm sensor) [S613].
+- FOV: 90 degrees default (18 mm on a 36 mm sensor) [S613]; on a
+  vertical frame set sensor fit to Horizontal first (portrait trap in
+  [shooter-style-action.md](shooter-style-action.md)).
 - Slow motion: render at high rate; do not interpolate hit frames
   ([speed-cues-and-camera.md](speed-cues-and-camera.md)).
 - Muzzle flash light: a real light only if it must light the scene;
@@ -104,14 +110,16 @@ Al Noor Laser Arena, a fictional laser-tag venue in Sharjah. Brief: a
 15 s vertical reel, 1080 x 1920, 25 fps, first-person run through a
 neon arena with invented cyan and magenta emitters, three hits, a
 final score board.
-- Shots (375 frames): corridor run 4 s, firefight 5 s, slow-motion hit
-  2 s at 5x (render 250 frames for it), score board 4 s.
+- Shots (375 frames at playback): corridor run 4 s, firefight 5 s,
+  slow-motion hit 2 s at 5x (render 250 frames for it), score board
+  4 s.
 - Look: EEVEE, FOV 90 degrees (18 mm), tracers 60 m/s cyan and magenta,
   flash 3 frames, sparks 40 per hit, bob 3 cm at 1.9 Hz, recoil 2
   degrees over 8 frames.
-- Cost (example): EEVEE 3 s a frame; frames: 125 + 125 + 250 + 100 =
-  600; 1,800 s, 0.5 h, USD 0.55, plus 20% USD 0.66, about AED 3
-  rounded up. [judgment]
+- Cost (example): EEVEE 3 s a frame; frames rendered: 100 + 125 + 250 +
+  100 = 575 (the earlier line said 125 for the 4 s run and 600 in all;
+  4 s at 25 fps is 100); 1,725 s, 0.48 h, USD 0.52, plus 20% USD 0.63,
+  AED 2.3, so budget AED 3. [judgment]
 - Why this fits: a bright stylised look on a small budget, so EEVEE
   with emissive streaks fits; Cycles volumes would cost far more for a
   look the brief does not ask for.

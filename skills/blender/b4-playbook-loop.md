@@ -1,7 +1,11 @@
 # Playbook: abstract and satisfying loop
 
-Verified: 2026-12-13 (a design from the manual and the B4 files; the
-worked example is a calculation, not a render).
+Verified: 2026-12-14 (read in full; the worked example is a calculation,
+not a render; re-done: 120 BPM at 24 fps is 12 frames a beat, 16 beats
+is 192 frames, 8 s; 384 s is 0.107 h, USD 0.116, with 20 per cent
+0.14, AED 0.51). FFmpeg 6.1.1 run today: the `ssim` filter on two
+identical frames prints All:1.000000, and `-stream_loop 2 -c copy` of
+a 1 s clip gave 3.0 s.
 
 Read for: a silent or music-timed loop for daily posting, from brief
 to FFmpeg finish. Methods: `b4-abstract-loops.md`; the line:
@@ -73,7 +77,7 @@ timed to a 120 BPM bed, 1080 x 1920.
 
 ## Choosing
 
-Deepened 2026-12-14.
+Deepened 2026-12-14, read in full.
 
 - A loop for replay or a screen wall: periodic motion, every
   property a function of frame with integer cycles; not keyframes
