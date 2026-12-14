@@ -50,3 +50,41 @@ the work and refund the rest; we are not renewing."
   refund; terms restated; month on schedule; no concession made.
 - Do not offer a discount, a credit or a shorter month.
 - Renewal is answered with the next month's delivery plan, not a price.
+
+## How to use the terms in a live exchange
+
+Say the term in one sentence, then the alternative: what the client
+can have instead. Every decline names an alternative, in line with the
+agency's rule that nothing is escalated to the owner. For example, a
+request to cancel a prepaid service: the term is that payment in
+advance is final; the alternative is to move the remaining work to
+later dates inside the signed scope, or to buy an add-on at cost
+sheet x 5 before work starts. The managing-director agent settles any
+case that the terms do not decide.
+
+## Advanced method: the written restatement
+
+When a budget or hours are cut, write a two-column restatement: the
+hours or cost the work needs, and the hours offered. Send it before
+work starts. The restated quote is the record; it prevents a round
+being absorbed into a reserve later.
+
+## Traps
+
+- A goodwill credit given to keep a client.
+- A vague feedback point accepted as the revision round.
+- A second version treated as part of the first round.
+- Answering a threat to leave in the thread.
+- A concession no one wrote down.
+
+## Choosing
+
+- A refund request on a standalone service: the term and an
+  alternative of scope, timing or format. Not a refund and not a
+  discount.
+- A vague revision point: ask for the specific points before the
+  round starts. Not start work.
+- A full rework: a change order at cost sheet x 5 paid first. Not
+  absorbed.
+- A threat to dispute: raise in writing with the account manager and
+  the managing director. Not a reply in the thread.

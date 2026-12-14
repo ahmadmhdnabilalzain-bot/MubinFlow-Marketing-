@@ -87,3 +87,36 @@ before the Creative Director signs the brief.
 
 [hl]: ../../copywriter/frameworks/verbal-hooks-retention.md
 [pn]: ../../creative-director/frameworks/platform-native-creative.md
+
+## Platform facts for the direction (read 2026-12-14)
+
+- Realistic AI picture, voice or footage needs a label on YouTube and
+  TikTok [S15006][S15007]; direction says so before the shoot.
+- A watermark from another tool makes the post unoriginal on
+  Instagram [S15003]; deliver clean masters.
+- Captions on and safe areas set for the tightest platform
+  ([retention](../frameworks/retention-engineering.md)).
+
+## Advanced method: the shot-list priority
+
+Every shot list has three tiers: must (the film does not exist without
+it), should and could. Direct the must shots first, then the should
+shots, with B-roll for every claim. At wrap, check the musts on the
+monitor before the talent leaves. A shot list with no tiers gives the
+director no way to cut on the day.
+
+## Traps
+
+- Specifying a look the tool cannot produce.
+- A script with no spoken test.
+- No B-roll for a claim.
+- A voice-over cloned from a real person without consent.
+- A drone shot with no cleared route.
+
+## Choosing (additional)
+
+- A talking head: tight frame, two angles if possible, captions.
+  Not a wide static.
+- A process film: let the action carry it. Not narration over
+  nothing.
+- A client crew: a one-page spec. Not a long document.

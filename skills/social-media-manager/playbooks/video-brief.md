@@ -71,3 +71,38 @@ reviewed caption plan.
 ## Effort
 
 One to two hours per brief.
+
+## Platform facts to put in the spec (read 2026-12-14)
+
+- The length that reaches non-followers on Instagram is up to 3
+  minutes; third-party sources report longer upload ceilings that
+  differ (15 to 20 minutes), so the brief states 3 minutes as the
+  reach length and checks the upload limit in the app on the day.
+- Realistic AI picture, voice or footage in the brief means a label on
+  YouTube and TikTok [S15006][S15007]; say so in the brief and log it.
+- Do not plan a trial reel for a verdict; it shows a test audience
+  [S144].
+
+## Advanced method: the brief test
+
+A new editor reads the brief and answers five questions without
+asking: what is the one message, what is in the first frame, what must
+be shown in each beat, what claim needs proof, what is the master
+spec. Any question they cannot answer is a gap in the brief, fixed
+before the shoot, not after the first cut.
+
+## Traps
+
+- A brief with a hook but no payoff.
+- A master spec missing safe areas for the tightest platform.
+- A claim in the script with no approver named.
+- Music not cleared for the platforms listed.
+- Two messages in one brief.
+
+## Choosing (additional)
+
+- A talking head with a claim: a script check by the approver before
+  the shoot. Not after the cut.
+- A product demo: show the use in frame one. Not a teaser.
+- A length question: shorter than 60 seconds unless the story needs
+  more. Not padding to reach 3 minutes.

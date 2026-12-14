@@ -126,3 +126,36 @@ write a bar for a type the account will not make.
 ## Worked example
 
 [Mahd Nursery Furniture](../examples/social-study-mahd.md).
+
+## Platform limits on the study (read 2026-12-14)
+
+- Public counts only; insights (reach, saves, audience) are not public
+  and Instagram's keep 90 days [S157]. The sheet marks each rival
+  number as public or derived.
+- Originality: a rival whose feed is mostly reposts is not a bar to
+  beat; Instagram does not recommend such accounts [S15003].
+- Label practice: record whether a rival labels its creator posts
+  [S15005]; unlabelled rivals are a risk to copy, not a model.
+
+## Advanced method: the bar
+
+From the five rivals' last 30 posts take the median public engagement
+per format and the best single post per format. The bar is the median
+plus the best post's structure, never the best post's numbers alone. A
+bar from the best posts only sets a target the client cannot repeat.
+
+## Traps
+
+- A rival chosen by name, not by line of business.
+- Followers used as a proxy for results.
+- Stills from the wrong posts.
+- A rival with bought engagement in the set.
+- A study stale after 90 days.
+
+## Choosing (additional)
+
+- A package client at daily posting: the whole study. Not a quick
+  look.
+- A rival with a very different scale: swap it. Not note it.
+- A new account: the study sets the baseline bar for the first 90
+  days.

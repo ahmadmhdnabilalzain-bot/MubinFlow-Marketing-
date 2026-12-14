@@ -95,3 +95,37 @@ window light, lavalier, three hook takes. Dr Reem reviews the finished
 cut before the Creative Director signs; no outcome promises.
 
 [pn]: ../../creative-director/frameworks/platform-native-creative.md
+
+## Platform and consent facts (read 2026-12-14)
+
+- A realistic AI face or voice of a person is labelled on YouTube and
+  TikTok [S15006][S15007]; a regulated person (doctor, adviser) is
+  never synthesised.
+- A creator on camera: the paid partnership label and the brand's
+  approval of the first tag apply [S15005].
+- Written consent from every identifiable person; a guardian's for a
+  child.
+
+## Advanced method: the three-take direction
+
+Ask the person for three takes of the first line: natural, slower,
+and with the claim only. Choose by the first three seconds on the
+phone. Give one note at a time, in their own words; never read them
+the script line by line. A first line chosen on the monitor, not on
+the call sheet, is a better hook.
+
+## Traps
+
+- A face the audience cannot hear (accent or language mismatch).
+- A script that sounds read.
+- Consent not written.
+- A regulated claim improvised on camera.
+- The face with no release for later paid use.
+
+## Choosing (additional)
+
+- Trust and authority: the client's own face. Not a model.
+- How-to and behind the scenes: a willing staff member. Not forced.
+- Reach with a new audience: a creator under contract. Not a favour.
+- A reluctant face: a voice-over with B-roll. Not a stiff camera
+  read.
