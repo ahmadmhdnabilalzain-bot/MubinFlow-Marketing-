@@ -1690,3 +1690,26 @@ Every volatile fact in this pack carries a tag from this list.
 - tier: S
 - supports: [unverified] page returned not found on read; a search listing
   says Chris Goward designed PIE to rank test target areas
+
+## S32800
+- title: About consent mode
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10000067
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: basic mode uses a general conversion model, advanced mode an
+  advertiser-specific model; pings carry consent state; modelling fills
+  measurement gaps
+
+## S32801
+- title: About modeled online conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10081327
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the Conversions column holds observed and modelled
+  conversions; modelled conversions can take up to 5 days to stabilise
+  and values are raised retroactively for several days; modelled
+  conversions appear only above Google's confidence thresholds

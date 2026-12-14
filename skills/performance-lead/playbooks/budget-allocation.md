@@ -21,6 +21,22 @@ Managing Director.
    envelope matches the client's written approval.
 2. **Compute targets per channel** from allowable CPA and break-even
    ([unit economics](../frameworks/unit-economics.md)).
+2a. **Compare channels on contribution, not on cost per lead.**
+   For each channel write: qualified results x contribution per result
+   (its own close rate and order value, from the CRM) minus spend, then
+   divide by spend. Done when every channel is on the same stage and
+   the same dates, with the business-side count
+   ([blended against platform](../frameworks/blended-vs-platform.md);
+   metrics in the [measurement pack](../../measurement/SKILL.md)).
+   Worked: Search AED 4,000 spend, 40 leads, 25 per cent close, 10
+   sales at AED 900 contribution: 9,000 - 4,000 = 5,000, or 1.25 per
+   dirham. Meta AED 3,000, 100 leads, 8 per cent close, 8 sales: 7,200 -
+   3,000 = 4,200, or 1.40 per dirham. Cost per lead (AED 100 against
+   30) ranks Meta first by a wide margin, cost per sale (400 against
+   375) barely, contribution per dirham shows the true gap: the next
+   dirham goes to Meta only if its marginal step holds above 1.0
+   ([marginal returns](../frameworks/marginal-returns.md)). Platform
+   limits: [platform specs, ads](../../platform-specs/SKILL.md).
 3. **Pick the method.** With two or more months of channel data use
    marginal-return allocation; otherwise role-based shares
    ([allocation and pacing](../frameworks/allocation-and-pacing.md)).

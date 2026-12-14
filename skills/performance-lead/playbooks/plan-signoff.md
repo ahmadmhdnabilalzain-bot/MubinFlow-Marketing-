@@ -27,6 +27,24 @@ with the reasons.
    that fails here returns without a craft review.
 3. **Run the checklist.** Each item passes or fails on evidence. Done
    when every item has a mark and a note for each fail.
+3a. **Sort every failed line: block or note.** Number each fail and
+   put it through three questions in order [judgment]:
+   1. Does it break a fact, a rule (policy, law, platform limit), a
+      figure with no basis, or harm the client? Then it blocks.
+   2. Does it stop your own department delivering what the document
+      commits it to (a target below break-even, a budget above its
+      line, tracking not passed)? Then it blocks.
+   3. Otherwise it is a note: craft, taste, a better option. A note is
+      listed once and never holds the sign-off.
+   Count blocks and notes in the decision line. Do not promote a note
+   to a block because there are many of them, or because the build is
+   not how you would do it. Worked: a Google build (1) has two brand
+   campaigns that share a budget with non-brand (note; pooled budget
+   is allowed), (2) bids a target CPA of AED 190 against an allowable
+   AED 150 (block: figure above break-even), (3) has 11 headlines where
+   15 are allowed (note), (4) misses the tracking pass (block). Decision:
+   return, two blocks listed, two notes. Platform limits:
+   [platform specs, ads](../../platform-specs/SKILL.md).
 4. **Check the numbers.** Recompute the arithmetic of one claim per
    section (forecast, target, saving). Done when you have recomputed
    at least three numbers.
