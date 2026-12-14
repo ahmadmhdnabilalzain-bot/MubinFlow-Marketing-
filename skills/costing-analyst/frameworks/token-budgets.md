@@ -5,7 +5,8 @@ the playbook the agent runs, never guessed, and priced at the
 published rate ([rate card](rate-card.md)). Model: the one in
 `org/runtime.json` after LEDGER 4hg: Sonnet 5.5 (USD 2 in, 10 out per
 million) for every agent, Opus 5.5 (4 / 20) for Generation
-Specialist, Sound Designer and Graphic Designer [S1]. The USD figures
+Specialist, Sound Designer, Graphic Designer and Managing Director
+likewise Opus [S1]. The USD figures
 in "Runs counted" and "Posts and months" below are at Fable 5.2
 (8 / 40), superseded 2026-12-14: re-price the counted tokens at the
 agent's model. The token counts stand.

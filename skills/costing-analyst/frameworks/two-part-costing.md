@@ -9,7 +9,8 @@ Copy the stored figure per package from
 [agent work average](average-agent-work.md): the agents' talk to
 reach the quote and to make the package, priced at the models of
 `org/runtime.json` (Sonnet 5.5 for every agent; Opus 5.5 for the
-agents that write the final generation prompt, [token
+Managing Director and the agents that write the final generation
+prompt, [token
 counts](token-budgets.md)). Do not recount playbook characters.
 
 ## Part two, generation, per piece by its kind

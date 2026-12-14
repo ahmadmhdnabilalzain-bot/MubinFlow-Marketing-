@@ -1,7 +1,7 @@
 {
-  "note": "Sonnet; Opus for final-prompt writers (LEDGER 4hg, not 4be).",
+  "note": "Sonnet; Opus: managing-director, prompt writers (4hg).",
   "models": {
-    "managing-director": "claude-sonnet-5-5",
+    "managing-director": "claude-opus-5-5",
     "account-manager": "claude-sonnet-5-5",
     "client-onboarding": "claude-sonnet-5-5",
     "marketing-strategist": "claude-sonnet-5-5",

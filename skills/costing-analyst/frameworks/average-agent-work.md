@@ -39,6 +39,9 @@ rate ([currency](currency-and-rounding.md)) and added to part two.
   decides whether they fold into it; until then the Operations
   Manager is told the gap on every sheet.
 - Tool and server-tool overhead, and any extra round: a change order.
+- The Managing Director's quote sign-off (Opus, LEDGER 4hg): no run
+  of it is counted yet, so it adds no tokens here; the first
+  lean-flow log supplies it.
 - The Opus runs (Generation Specialist, Sound Designer, Graphic
   Designer, LEDGER 4hg): at Opus 5.5, USD 4 in and 20 out per million
   [S1], a counted film run is USD 0.397 and a picture run 0.325.

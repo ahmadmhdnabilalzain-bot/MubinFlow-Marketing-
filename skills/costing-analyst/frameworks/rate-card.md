@@ -15,9 +15,11 @@ size, never 4K without a written brief (4dc).
 ## Claude (Anthropic API)
 - Claude Sonnet 5.5, per million tokens: input USD 2, output USD 10,
   2026-12-14 [S1]. The model `org/runtime.json` gives every agent
-  except the three that write generation prompts (LEDGER 4hg).
+  except the Managing Director and the three that write generation
+  prompts (LEDGER 4hg).
 - Claude Opus 5.5: input USD 4, output USD 20, 2026-12-14 [S1]. The
-  model of Generation Specialist, Sound Designer, Graphic Designer.
+  model of Managing Director, Generation Specialist, Sound
+  Designer, Graphic Designer.
 - Claude Fable 5.2, input USD 8, output USD 40, 2026-12-14 [S1];
   superseded: no agent runs it after LEDGER 4hg, never priced.
 - 2026-12-14, reference, not used [S1]: Haiku 5.5 0.10 / 0.50 up to
