@@ -1,6 +1,6 @@
 # KPIs: traffic and conversion
 
-Verified: 2026-12-06. Analytics products rename metrics often; re-check
+Verified: 2026-12-14. Analytics products rename metrics often; re-check
 the cited page before quoting.
 
 Use to define sessions, engaged sessions, click-through rate, the
@@ -165,7 +165,8 @@ of results.
 - **Core Web Vitals**: Largest Contentful Paint 2.5 seconds or less,
   Interaction to Next Paint 200 milliseconds or less, Cumulative Layout
   Shift 0.1 or less, each at the 75th percentile of page loads, split by
-  mobile and desktop [S40].
+  mobile and desktop [S40]. The targets were read again on web.dev
+  on 2026-12-14: 2.5 seconds, 200 milliseconds and 0.1 [S19506].
 - Speed matters to conversion, but the size of the effect is from case
   studies, not a law; do not promise a lift from a speed fix.
 
@@ -206,8 +207,11 @@ Google's engagement pages [S14343][S14344]:
   make the figures more accurate [S14344].
 - Most reports do not show engagement rate and bounce rate by default;
   an Editor or Administrator adds them to a detail report [S14344].
-- The average formula stays [unverified]: the pages define the time,
-  not total time divided by active users.
+- Average engagement time per active user: Google's metric list
+  defines it only as the average time the app was in the foreground
+  or the site had focus, and prints no division [S19505]. Treat it
+  as total engaged time over active users, and check it against an
+  export before quoting a formula to a client [judgment].
 
 ## Choosing
 

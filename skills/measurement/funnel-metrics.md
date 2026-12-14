@@ -4,6 +4,9 @@ Use when deciding which metric judges a campaign, how long to wait
 before judging it, and which metrics warn early. Do not judge a
 bottom-funnel campaign on top-funnel metrics, or the reverse.
 
+Verified: 2026-12-14 (GA4 funnel and engagement pages, MRC viewability
+and Meta WhatsApp pricing read; definitions below say which is which).
+
 Formulas for each metric are in the KPI files:
 [reach and engagement](kpi-reach-engagement.md),
 [traffic and conversion](kpi-traffic-conversion.md),
@@ -110,3 +113,32 @@ Traps: a closed funnel with the wrong first step shows near-zero
 and gets blamed on the site; a funnel on a custom event with a
 different name per page; reading a step-to-step rate as a
 conversion rate without the open or closed setting stated.
+
+## Where each stage metric's definition comes from
+
+Read 2026-12-14. A vendor definition is quoted from the vendor's page;
+an agency rule is marked [judgment] and may be changed by the brief.
+
+- Viewable impression (display): 50 percent of pixels in view for one
+  continuous second; 30 percent for ad units of 242,500 pixels or
+  more [S18018]. Video has its own rule; read it before quoting.
+- Engaged session: more than 10 seconds, or a key event, or 2 or more
+  page or screen views [S14344]. Scroll depth, pages per session and
+  the funnel steps are GA4 events you configure; they have no
+  vendor-set threshold.
+- Funnel exploration limits (10 steps, 4 segments, open or closed):
+  [S14328].
+- WhatsApp click-to-chat start: a click on a click-to-WhatsApp ad
+  opens the free entry point window for up to 7 days once you answer
+  [S19504]; the start itself is an ad-platform result, not a GA4 key
+  event unless you create one.
+- Thumb-stop (3-second) rate, hold rate and share of voice: agency
+  ratios built from the platforms' own view counts [judgment]; see
+  [reach and engagement](kpi-reach-engagement.md) for the counts.
+- Leading-metric test (eight weekly points) and the primary plus
+  guardrail rule: agency rules [judgment], not vendor settings.
+
+Choosing: quote a vendor definition when a client compares to a
+platform screen; quote the agency rule only when the report names it
+as ours. If two stage metrics disagree, report the vendor-defined one
+first and the ratio second.

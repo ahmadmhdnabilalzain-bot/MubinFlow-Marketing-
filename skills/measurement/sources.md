@@ -2796,3 +2796,85 @@
 - tier: P
 - supports: standard intraday 2 to 6 hours, daily 12 hours, processing
   can take 24 to 48 hours and reports may change
+
+## S19500
+- title: Tracking Prevention in WebKit
+- publisher: WebKit
+- url: https://webkit.org/tracking-prevention/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ITP caps: 24 hours for script cookies after link decoration, 7
+  days for script-writable storage, 7 days for cloaked response
+  cookies
+
+## S19501
+- title: Update on Plans for Privacy Sandbox Technologies, 17 Oct 2025
+- publisher: Google Privacy Sandbox
+- url: https://privacysandbox.google.com/blog/update-on-plans-for-privacy-sandbox-technologies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Chrome keeps third-party cookie choice; some Privacy Sandbox
+  APIs phased out; CHIPS and FedCM kept
+
+## S19502
+- title: User privacy and data use
+- publisher: Apple Developer
+- url: https://developer.apple.com/app-store/user-privacy-and-data-use/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: definition of tracking under App Tracking Transparency and what
+  is not tracking
+
+## S19503
+- title: Email sender guidelines (re-read)
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: keep spam rate below 0.10 percent, never reach 0.30 percent or
+  higher
+
+## S19504
+- title: Pricing on the WhatsApp Business Platform (re-read)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free entry point window up to 7 days from a click-to-WhatsApp
+  ad, 1,000 free service messages a month
+
+## S19505
+- title: Analytics dimensions and metrics
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/11109416
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Average engagement time per active user is defined as foreground
+  or focus time
+
+## S19506
+- title: Web Vitals
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Core Web Vitals targets: LCP 2.5 seconds, INP 200 milliseconds,
+  CLS 0.1
+
+## S19507
+- title: Sender Requirements and Recommendations
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Yahoo: spam rate below 0.3 percent for all senders; bulk senders
+  need SPF, DKIM, DMARC, one-click unsubscribe, unsubscribes
+  honoured within 2 days
