@@ -2342,3 +2342,39 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: dir in markup; logical properties; dir=auto and bdi
+
+## S15721
+- title: Button
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/components/button/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sentence-case action wording; one default button; alignment
+
+## S15722
+- title: Cart Abandonment Rate: 50 Statistics (2026)
+- publisher: Baymard Institute
+- url: https://baymard.com/lists/cart-abandonment-rate
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 70.22% average; reasons distribution; 12 to 14 element checkout
+
+## S15723
+- title: Brand guidelines, Google Pay API
+- publisher: Google for Developers
+- url: https://developers.google.com/pay/api/web/guides/brand-guidelines
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: official button; exact name; primary option; guest checkout
+
+## S15724
+- title: What is Tabby?
+- publisher: Tabby
+- url: https://docs.tabby.ai/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BNPL in UAE and KSA; online, in-store, pay-next-month
