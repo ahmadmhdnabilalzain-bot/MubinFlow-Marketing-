@@ -1427,3 +1427,36 @@
   and bitrate ladder (page displayvideo/answer/14175098); Amazon
   streaming TV minimums (advertising.amazon.com streaming-tv-prime-
   video-ads page)
+
+## S14475
+- title: Uploaded display ad specifications
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722096
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 150 KB image limit; HTML5 ZIP 600 KB and 40 files; HTML5
+  access gate; regional size table
+
+## S14476
+- title: Microsoft responsive search ads; Apple Ads creative assets and
+  placements
+- publisher: Microsoft Learn; Apple Ads
+- url: https://ads.apple.com/app-store/h/help/design-your-own-ads-with-creative-assets
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apple 3:2 1920 x 1280 to 3840 x 2560; 91 and 90 countries;
+  Microsoft 3 to 15 headlines and 2 to 4 descriptions (learn.microsoft.com
+  responsivesearchad page)
+
+## S14477
+- title: Amazon Ads specs: Sponsored Brands video, audio, eCommerce
+- publisher: Amazon Ads
+- url: https://advertising.amazon.com/resources/ad-specs/sponsored-brands-video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video 6 to 45 s, resolutions, 500 MB, bitrate; audio 10 to 60
+  s with loudness targets; eCommerce creative up to 20 ASINs, video US
+  only as of June 2026
