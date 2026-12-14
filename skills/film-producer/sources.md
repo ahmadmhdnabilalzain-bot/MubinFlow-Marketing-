@@ -332,3 +332,24 @@ the files of the units that cite them.
 - tier: P
 - supports: the home page presents film production services in Abu Dhabi; no
   rate or lead time on it
+
+## S12710
+- title: ALEXA 35 and ALEXA Mini LF technical pages
+- publisher: ARRI
+- url: https://www.arri.com/en/camera-systems/cameras/alexa-35
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sensor size, photosites, frame-rate range, dynamic range and
+  EI range of the ALEXA 35; the Mini LF figures are on
+  https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf
+
+## S12720
+- title: General Solar Position Calculations
+- publisher: NOAA Global Monitoring Laboratory
+- url: https://gml.noaa.gov/grad/solcalc/solareqns.PDF
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the fractional-year, equation-of-time and declination
+  formulae used for the sun-height table in light-design

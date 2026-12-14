@@ -1,0 +1,113 @@
+# Depth scores: film-editor
+
+Scored 2026-12-14 by structure: Choosing,
+dated sources. Scale 0 to 3. Path is inside the pack.
+
+SKILL.md 1 no Choosing, no dated settings
+checklists/caption-check.md 1 no Choosing, no dated settings
+checklists/final-film-audit.md 1 no Choosing, no dated settings
+checklists/passes-and-lock-check.md 1 no Choosing, no dated settings
+checklists/rights-scope-check.md 1 no Choosing, no dated settings
+checklists/rough-cut-check.md 1 no Choosing, no dated settings
+examples/daleel-rough-cut.md 1 no Choosing, no dated settings
+examples/najd-trailer-cut.md 1 no Choosing, no dated settings
+examples/rahaal-live-fix.md 1 no Choosing, no dated settings
+examples/reference-the-fall-cut.md 1 no Choosing, no dated settings
+examples/rimal-rough-cut.md 1 no Choosing, no dated settings
+examples/rimal-video-deliverable.md 1 no Choosing, no dated settings
+examples/sahaab-video-deliverable.md 1 no Choosing, no dated settings
+examples/sidr-recitation-cut.md 1 no Choosing, no dated settings
+examples/wahat-batch-plan.md 1 no Choosing, no dated settings
+examples/zayna-split-brief.md 1 no Choosing, no dated settings
+frameworks/action-cut-rules.md 1 no Choosing, no dated settings
+frameworks/after-effects-and-capcut-routes.md 1 no Choosing, no dated settings
+frameworks/attention-in-the-emirates.md 1 no Choosing, no dated settings
+frameworks/cinema-master-route.md 1 no Choosing, no dated settings
+frameworks/cover-frame.md 1 no Choosing, no dated settings
+frameworks/cut-point-rule.md 1 no Choosing, no dated settings
+frameworks/cuts-and-joins.md 1 no Choosing, no dated settings
+frameworks/effects-request.md 1 no Choosing, no dated settings
+frameworks/film-brief-structure.md 1 no Choosing, no dated settings
+frameworks/generated-faults.md 1 no Choosing, no dated settings
+frameworks/nle-seats-and-routes.md 2 settings not reread
+frameworks/pace-by-platform.md 1 no Choosing, no dated settings
+frameworks/picture-lock.md 1->2 settings, traps, Choosing added
+frameworks/picture-side-of-a-dub.md 1 no Choosing, no dated settings
+frameworks/reading-time.md 1 no Choosing, no dated settings
+frameworks/reframing.md 1 no Choosing, no dated settings
+frameworks/short-film-structure.md 1 no Choosing, no dated settings
+frameworks/shot-request.md 1 no Choosing, no dated settings
+frameworks/sound-off.md 1 no Choosing, no dated settings
+frameworks/speed-and-time.md 1->2 settings, traps, Choosing added
+frameworks/trailer-sound-request.md 1 no Choosing, no dated settings
+frameworks/trailer-structure.md 1->2 settings, traps, Choosing added
+library/h4/bins-and-selects.md 2 settings not reread
+library/h4/documentary-edit.md 2 settings not reread
+library/h4/final-cut-reference.md 2 settings not reread
+library/h4/grade-in-the-edit.md 2 settings not reread
+library/h4/index.md 1 no Choosing, no dated settings
+library/h4/montage-and-match.md 2 settings not reread
+library/h4/multicam-method.md 2 settings not reread
+library/h4/premiere-and-ae-reference.md 2 settings not reread
+library/h4/resolve-edit-page.md 2 settings not reread
+library/h4/series-edit.md 2 settings not reread
+library/h9/ffprobe-reports.md 2 settings not reread
+library/h9/index.md 1 no Choosing, no dated settings
+library/h9/interchange-reference.md 2 settings not reread
+library/h9/open-desktop-editors.md 2 settings not reread
+library/h9/otio-scripting.md 2 settings not reread
+library/h9/playbook-auto-assembly.md 2 settings not reread
+library/h9/playbook-conform-by-otio.md 2 settings not reread
+library/h9/playbook-scripted-cutdown.md 2 settings not reread
+library/h9/scene-and-shot-detection.md 2 settings not reread
+library/h9/scripted-editing.md 2 settings not reread
+library/m10/alternatives-rejected.md 2 settings not reread
+library/m10/content-credentials-handoff.md 2 settings not reread
+library/m10/dialogue-premix.md 2 settings not reread
+library/m10/ffmpeg-for-the-edit.md 2 settings not reread
+library/m10/index.md 1 no Choosing, no dated settings
+library/m10/music-fitting.md 2 settings not reread
+library/m10/photosensitivity-check.md 2 settings not reread
+library/m10/playbook-premix-dialogue-and-music.md 2 settings not reread
+library/m10/playbook-seasonal-cutdown.md 2 settings not reread
+library/m10/seasonal-cutdowns.md 2 settings not reread
+library/m10/tool-route-choice.md 2 settings not reread
+library/m10/upscale-and-interpolate.md 2 settings not reread
+playbooks/ai-assisted-post.md 1 no Choosing, no dated settings
+playbooks/auto-captions.md 1->2 settings, traps, Choosing added
+playbooks/batch-from-a-template.md 1 no Choosing, no dated settings
+playbooks/build-the-rough-cut.md 1 no Choosing, no dated settings
+playbooks/captions-by-shape.md 1 no Choosing, no dated settings
+playbooks/change-after-lock.md 1 no Choosing, no dated settings
+playbooks/choose-takes.md 1 no Choosing, no dated settings
+playbooks/clean-frames-and-shot-request.md 1 no Choosing, no dated settings
+playbooks/close-out-and-archive.md 1 no Choosing, no dated settings
+playbooks/cut-a-recitation.md 1 no Choosing, no dated settings
+playbooks/cut-a-trailer.md 1 no Choosing, no dated settings
+playbooks/cut-an-action-sequence.md 1 no Choosing, no dated settings
+playbooks/cut-creator-style.md 1 no Choosing, no dated settings
+playbooks/cut-for-continuity.md 1 no Choosing, no dated settings
+playbooks/cut-to-voice-and-music.md 1 no Choosing, no dated settings
+playbooks/deliver-the-film.md 1 no Choosing, no dated settings
+playbooks/drive-the-edit-suite.md 1 no Choosing, no dated settings
+playbooks/fine-cut-and-lock.md 1 no Choosing, no dated settings
+playbooks/fix-a-live-film.md 1 no Choosing, no dated settings
+playbooks/hand-over-to-a-person.md 1 no Choosing, no dated settings
+playbooks/hide-generated-faults.md 1 no Choosing, no dated settings
+playbooks/keep-generated-sources.md 1 no Choosing, no dated settings
+playbooks/one-source-many-angles.md 1 no Choosing, no dated settings
+playbooks/review-and-brief-another-editor.md 1 no Choosing, no dated settings
+playbooks/review-claims-and-samples.md 1 no Choosing, no dated settings
+playbooks/sacred-script-in-frame.md 1 no Choosing, no dated settings
+playbooks/same-day-event-edit.md 1 no Choosing, no dated settings
+playbooks/split-a-two-language-brief.md 1 no Choosing, no dated settings
+playbooks/take-in-from-generation.md 1 no Choosing, no dated settings
+playbooks/take-in-the-assets.md 1 no Choosing, no dated settings
+playbooks/take-in-the-passes.md 1 no Choosing, no dated settings
+playbooks/versions-and-cover.md 1 no Choosing, no dated settings
+playbooks/words-and-captions.md 1 no Choosing, no dated settings
+playbooks/write-a-film-brief.md 1 no Choosing, no dated settings
+templates/rough-cut.md 1 no Choosing, no dated settings
+templates/video-deliverable.md 1 no Choosing, no dated settings
+tools.md 1 no Choosing, no dated settings
+uae.md 1 no Choosing, no dated settings
