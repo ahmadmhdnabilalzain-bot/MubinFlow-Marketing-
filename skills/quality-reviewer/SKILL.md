@@ -175,6 +175,7 @@ Frameworks, by topic:
   judge's score counts, and when it drifts.
 - [Sampling power](frameworks/sampling-power.md): what a sample misses.
   [Switching](frameworks/inspection-switching.md): tightened, reduced.
+  [Plans](frameworks/inspection-tables.md): code letters, Ac/Re.
   [Voice and likeness](frameworks/voice-and-likeness-stop.md): consent.
   [Award entry](frameworks/award-entry-hold.md): rows held.
   [Arabic letterforms](frameworks/arabic-letterforms.md): drawn Arabic.
@@ -227,8 +228,7 @@ Checklists:
 
 Pack files:
 - [UAE angle](uae.md): read for dress, setting, language and calendar.
-  [Tools](tools.md): the viewer, meters and the host's records.
-  [Sources](sources.md): read to check a tagged fact.
+  [Tools](tools.md): viewer, meters, records. [Sources](sources.md): facts.
 - [Measured QC](library/measured-qc/index.md): numbers for film, web, print.
 - [Review method](library/review-method/index.md): plans, tests, claims, files.
 

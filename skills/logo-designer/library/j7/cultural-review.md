@@ -17,8 +17,9 @@ Rule: one pass per lens, each with a verdict (pass, change, stop).
    Gulf pronunciation, and in Latin; double readings; a rude word in
    either language. Done when each reading is written.
 2. Symbols that are barred or handled with care: flags, state emblems,
-   religious symbols and the words "Concession", "Registered" or
-   "Copyright" are refusal grounds for registration [S8305]; a leader's
+   religious symbols and the words "franchise", "registered" or
+   "copyright" (and similar) are refusal grounds for registration
+   [S38203, Art 3(15)]; a leader's
    likeness, a Quran verse or a divine name are not mark material
    ([national symbols and sacred text][ns]).
 3. Shapes read as something else: a cross, a crescent plus star, a

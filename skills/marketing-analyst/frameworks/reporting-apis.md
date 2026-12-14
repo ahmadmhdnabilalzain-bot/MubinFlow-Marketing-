@@ -44,7 +44,10 @@ number is late or truncated. Operating detail per tool is in
   console export stops at 1,000 rows [S124]. Keep your own
   daily copy; a 16-month window is widely reported but not confirmed
   on an opened page [unverified].
-- **Google Business Profile Performance API.** Daily series by
+- **Google Business Profile Performance API.** Full metric table,
+  deprecation dates and the v4 to v1 mapping:
+  [google-data](../../google-data/business-profile-performance-api.md).
+  Daily series by
   `fetchMultiDailyMetricsTimeSeries` over a start and end date;
   impressions (desktop and mobile, Search and Maps) count once per
   user per day; call, website, messaging and direction clicks and

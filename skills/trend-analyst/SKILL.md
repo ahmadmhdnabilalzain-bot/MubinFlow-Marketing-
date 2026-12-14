@@ -121,6 +121,8 @@ Playbooks (one per recurring job):
 - [Search interest](playbooks/read-search-interest.md): term lists.
 - [Named accounts](playbooks/read-named-accounts.md): what leaders post.
 - [Ad Library](playbooks/read-ad-library.md): read a rival teardown.
+- [Replay a query](playbooks/replay-a-query.md): test a draft X query
+  on recent search before it goes live.
 - [Calendar slots](playbooks/calendar-slots.md): fill open slots.
 - [Next 30 days](playbooks/moments-next-30-days.md): write `moments`.
 - [Ride a trend](playbooks/ride-a-trend.md): when a call is ride.

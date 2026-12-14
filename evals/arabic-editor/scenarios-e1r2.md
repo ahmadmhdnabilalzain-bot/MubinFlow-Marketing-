@@ -49,3 +49,16 @@ playbook, step 7 and "Hand-off note".
 Input. A script finds nothing on 300 strings; the panel flags one.
 The account manager asks who decides. Task: settle it.
 Opens: "When the scripts and the readers disagree".
+
+## E-B12: article before quotes, line numbers, doubled direction
+
+Input. A fictional café sends a subtitle file and a page. Line 7 has
+`"ال"برونكس`. Line 9 has that fault and a bare Latin comma. The page
+sets `dir="rtl"` and CSS `direction: rtl` on the same element.
+Task: write the findings with line numbers.
+Opens: `../skills/arabic-editor/frameworks/punctuation-and-marks.md`,
+`../skills/arabic-editor/frameworks/severity-ranking.md`.
+Expect: `"الـ"برونكس` with the article outside the marks, per the
+Netflix guide [S38400]; line numbers checked against the file; one
+finding per kind per line (two on line 9); the CSS `direction` line
+removed.

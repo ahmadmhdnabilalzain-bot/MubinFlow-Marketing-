@@ -12,6 +12,9 @@ another role's) before sign-off.
 - [ ] Totals reconcile across pages; tile and table figures match.
 - [ ] Metric definitions unchanged from last report, or the change is
       flagged with before and after.
+- [ ] Campaign, source and medium values normalised to lower case
+      before campaigns are compared
+      ([case check](../frameworks/reporting-tool-limits.md)).
 - [ ] Time windows equal length; holidays aligned.
 - [ ] Platform-reported and analytics results labelled apart.
 - [ ] Lagged outcomes flagged; the last days not over-read.

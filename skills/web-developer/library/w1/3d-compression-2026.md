@@ -19,21 +19,50 @@ choosing a codec or an export setting; the measured sizes are in
 
 [S34010][S34011][S34012][S34013][S34014][S34015][S34021]
 
-## Meshopt: EXT today, KHR when ratified
+## Meshopt: two names, one decision
 
-- `KHR_meshopt_compression` is a Release Candidate. It keeps the
-  EXT bitstream as version 0 and adds version 1 (better ratio) and
-  a colour filter. It may not sit on the same buffer view or buffer
-  as `EXT_meshopt_compression`. [S34012]
-- Rule: deliver `EXT_meshopt_compression` until the KHR page says
-  ratified and the client's viewer reads it. three.js 0.187.0 reads
-  both; the Blender exporter offers a choice of either. Never mix
-  the two in one file. [S34012][S34017][S34020][judgment]
+| Item | EXT_meshopt_compression | KHR_meshopt_compression |
+|---|---|---|
+| Khronos status, 2026-12-14 | Complete, Ratified | Release Candidate |
+| First three.js tag that reads it | r122 | r183 |
+| Bitstream header byte | `0xa0` (version 0) | `0xa1` (version 1) or `0xa0` |
+| Filters | NONE, OCTAHEDRAL, QUATERNION, EXPONENTIAL | those plus COLOR |
+| Modes | ATTRIBUTES, TRIANGLES, INDICES | the same |
+
+[S39100][S39101][S39102]
+
+- Version 0 in the KHR extension is byte for byte the EXT bitstream;
+  version 1 adds control modes and channel modes for a better ratio.
+  The KHR extension may not share a buffer view or a buffer with the
+  EXT one. [S39100]
+- three.js: the decoder bundled at r182 is built from meshoptimizer
+  0.22; from r183 it is built from 1.0 and has the colour filter
+  (1.1 at r187). A viewer older than r183 fails on a KHR file; the
+  0.187.0 package reads both. [S39102][S39103][S34020]
+- gltfpack writes EXT with `-c` or `-cc` and KHR with `-ce khr` or
+  `-cz`. [S39112]
+
+Decide in this order (worked case below):
+1. Name the oldest viewer that must open the file: its three.js tag
+   (or other loader) and its decoder build.
+2. Below r183, or any loader not confirmed for KHR: deliver EXT.
+   Never ship KHR on a "should work".
+3. At r183 or later on every viewer and a measured gain: KHR with
+   version 1, only if the client accepts in writing that a Release
+   Candidate may still change; otherwise EXT.
+4. Never both extensions in one file; never one buffer view for both.
+5. Re-read the Khronos status when the build is made. Ratified moves
+   the default to KHR; the loader row in step 1 still decides.
+
+Worked case: a configurator pinned to three r160 and a marketing page
+on r187 share one file. Step 1 gives r160, step 2 gives EXT. The
+file is built once as EXT; the r187 page reads it without change.
+
 - Filters (mode 0, attributes only): octahedral for normals and
   tangents in 4 or 8 bytes; quaternion for rotations in 8 bytes;
   exponential for floats in 4 bytes; colour (KHR only) in 4 or 8
   bytes. Triangle and index modes take no filter. `byteStride` of
-  attribute data must divide by 4 and be 256 or less. [S34011][S34012]
+  attribute data must divide by 4 and be 4 to 256. [S39100][S34011]
 - A file that must have no uncompressed copy uses a placeholder
   buffer of the full uncompressed length (a `byteLength` only),
   at index 1 or above in a GLB. [S34011]
@@ -80,6 +109,38 @@ choosing a codec or an export setting; the measured sizes are in
 - Texture budget in memory: 1024 x 1024 RGBA decodes to 4 MiB, 5.3
   MiB with mips; KTX2 transcoded to a GPU block format is about
   1.3 MiB. [S34016][judgment, arithmetic]
+
+## KTX2 at run time: what each Basis mode becomes
+
+three.js r187 `KTX2Loader` picks the first supported target in this
+order; the choice is per device, so one file gives different GPU
+formats on a phone and a desktop. [S39104]
+
+| Order | ETC1S (colour) | UASTC (detail, non-colour) |
+|---|---|---|
+| 1 | ETC2 (RGB, or RGBA with alpha) | ASTC 4x4 |
+| 2 | ETC1 | BC7 (BPTC) |
+| 3 | BC7 (BPTC) | ETC2 |
+| 4 | BC1 / BC3 (S3TC) | ETC1 |
+| 5 | PVRTC (power of two only) | BC1 / BC3 |
+| last | RGBA32, uncompressed | RGBA32, uncompressed |
+
+- Phones: current Apple and most Android GPUs report ASTC and ETC2,
+  so ETC1S colour maps become ETC2 and UASTC maps become ASTC.
+  Desktops usually report BC7 and S3TC only, so both modes become
+  BC7 (ETC1S falls to BC7 as it has no ETC2). [S39104][judgment]
+- ETC1S is never sent to ASTC by this loader (priority infinite).
+  [S39104]
+- Non-colour data (normal, packed occlusion-roughness-metalness):
+  Khronos says an engine should transcode UASTC non-colour data to
+  uncompressed RGBA when ASTC or BC7 is missing, to avoid artefacts.
+  The r187 loader has no non-colour test in its choice, so a UASTC
+  normal map on an ETC2-only device is transcoded to ETC2. Check that
+  case on the oldest phone; if it bands, ship that map as PNG or JPEG
+  beside the KTX2. [S39105][S39104][judgment]
+- Uncompressed RGBA32 is 4 bytes a pixel in memory: 1024 x 1024 is
+  4 MiB, 5.3 MiB with mips; a block format is about a quarter or
+  less of that. [S34016][judgment, arithmetic]
 
 ## Blender exporter: image format (corrects older advice)
 

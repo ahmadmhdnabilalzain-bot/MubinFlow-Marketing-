@@ -12,7 +12,8 @@ when finance wants progress set against spend.
 Earned value is the budget of the work that is complete, claimed on
 objective evidence, not on effort spent or time passed [S33]. A
 package whose progress is only "time passed" (level of effort) has no
-objective measure and earns by the calendar [S33]. So:
+objective measure and earns by the calendar [S33]; its share limit is in
+[estimate at completion](estimate-at-completion.md). So:
 
 1. Every deliverable has acceptance criteria and a named acceptor
    ([scope and acceptance](../playbooks/scope-and-acceptance.md)).

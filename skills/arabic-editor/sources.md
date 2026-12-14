@@ -1112,3 +1112,14 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: a displayed date is always day, month, year; example
   28/09/2023; ISO 8601 only for logs, proof and OCR
+
+## S38400
+- title: Arabic Timed Text Style Guide (quotation marks, brackets)
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: kashida on the article before double quotation marks or
+  brackets; the article stays outside the marks; one platform's
+  house rule, not a law

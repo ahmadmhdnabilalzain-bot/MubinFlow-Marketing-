@@ -132,8 +132,10 @@ Exposure time = (shutter angle / 360) / frame rate. [S-p1-16]
 
 ## Shutter and flicker, computed 2026-12-14
 
-Pulse-period rule, PWM fixtures and camera ceilings:
-[camera-specs-and-flicker.md](camera-specs-and-flicker.md).
+Pulse-period rule and PWM fixtures: [flicker-and-tlci.md](flicker-and-tlci.md);
+camera ceilings: [camera-specs-and-flicker.md](camera-specs-and-flicker.md).
+Frame-rate and timebase sums:
+[frame-rate-arithmetic.md](frame-rate-arithmetic.md).
 
 Exposure time = (angle / 360) / frame rate. Under 50 Hz mains the light
 pulses at 100 Hz, so a flicker-free exposure is a whole multiple of

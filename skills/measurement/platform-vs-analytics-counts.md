@@ -16,8 +16,9 @@ the [data-quality checklist](data-quality-checklist.md).
   or has 2 or more page or screen views; `first_visit`, `first_open`
   and `session_start` do not count even as key events [S31401]. It is
   a property of a visit, not of an ad.
-- **GA4 engaged-view window**: the key event lookback keeps
-  engaged-view at 3 days [S64].
+- **GA4 engaged-view window**: default 3 days, any whole 1 to 30 days
+  since 11 August 2026; click-through any whole 1 to 90 [S37004]. See
+  [GA4 attribution settings](ga4-attribution-settings.md).
 - **Google Ads engaged view**: a viewer watched a skippable in-stream
   video ad for 10 seconds (or all of it if shorter) without clicking,
   then converted; default window 3 days, range 1 to 30; view-through

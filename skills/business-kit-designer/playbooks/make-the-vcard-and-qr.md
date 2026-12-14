@@ -76,7 +76,9 @@ exists for this: it carries the string used for sorting, and without
 it a sorting algorithm can file the card in the wrong place
 [S2, RFC 6350 section 5.9, read].
 1. Put the structured name in `N` (family; given; additional; prefix;
-   suffix) and add `SORT-AS` to it; the standard allows the parameter
+   suffix: five components, four semicolons; RFC 9554 adds two more,
+   see [the registry](../library/m7/vcard-property-registry.md)) and
+   add `SORT-AS` to it; the standard allows the parameter
    on `N` and on `ORG` (sections 6.2.2 and 6.6.4), and the section on
    `FN` does not list it, so the sort key goes on `N` [S2, read].
    Its value is a comma-separated list with as many or fewer elements

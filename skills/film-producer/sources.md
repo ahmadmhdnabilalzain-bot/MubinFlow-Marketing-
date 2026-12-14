@@ -459,3 +459,94 @@ the files of the units that cite them.
   content, Branded content, Brand partnership; 60-day default
   authorisation; label shows Paid partnership; TikTok One projects
   switch it on
+
+## S38800
+- title: ALEXA 35 camera page and technical data
+- publisher: ARRI
+- url: https://www.arri.com/en/camera-systems/cameras/alexa-35
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: max fps per format, codec and drive including the
+  anamorphic ProRes rows; base body ProRes to 60 fps; licence list and
+  terms (7 days, 30 days, a year, permanent); Compact Drive Express
+  (ProRes only); operating -20 to +45 C; the body replaced by the
+  ALEXA 35 Xtreme
+
+## S38801
+- title: ALEXA 35 Xtreme camera page and technical data
+- publisher: ARRI
+- url: https://www.arri.com/en/camera-systems/cameras/alexa-35-xtreme
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 0.75 to 660 fps; max fps per format and codec (ARRIRAW,
+  ARRICORE, ProRes 4444) on 1 TB and 2 TB drives; Sensor Overdrive
+  (11 stops, EI 1600); operating -20 to +45 C, and -20 to +40 C above
+  120 fps or above 90 fps in 4.6K and 3.3K; pre-record up to five
+  minutes; licences incl. High Frame Rate SDI
+
+## S38802
+- title: ALEXA Mini LF camera page (re-read for the temperature range)
+- publisher: ARRI
+- url: https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 0.75 to 90 fps; per-format maxima; operating -20 to +45 C;
+  shutter 5.0 to 356 degrees; no pre-record
+
+## S38803
+- title: EBU R 128 (2023): Audio loudness normalisation and permitted
+  maximum level
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: -23.0 LUFS target; +-1.0 LU where not practical (live);
+  +-0.2 LU for QC; true peak -1 dBTP, +-0.3 dB; revision history
+
+## S38804
+- title: EBU R 128 s1: Loudness parameters for short-form content
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128s1.pdf
+- published: 2020-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: -23.0 LUFS, +-0.2 LU in QC; maximum short-term -18.0 LUFS,
+  +0.2 LU in QC; true peak -1 dBTP, +-0.3 dB; no loudness range limit;
+  short-form up to about 2 minutes
+
+## S38805
+- title: EBU Tech 3355: TLCI-2012 and TLMF-2013 (method for assessing
+  the colorimetric properties of luminaires)
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/tech/tech3355.pdf
+- published: 2017-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: Qa definition (k = 3.16, p = 2.4, 18 patches); Qa 50 for a
+  daylight fluorescent tube; Figure 4 labels of the film-style and the
+  live multi-camera scales (read from the chart, positions approximate)
+
+## S38806
+- title: ASC Media Hash List: reference implementation and ascmhl tool
+- publisher: ASC Motion Imaging Technology Council
+- url: https://ascmitc.github.io/mhl/
+- published: 2022-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: hash formats md5, sha1, xxh128, xxh3, xxh64, c4; commands
+  create, diff, flatten, info, verify; flags -v, -h, -n, -dr, -i, -ii,
+  -sf and creator-info flags. Exit codes 0, 10, 11, 21 and the sha256
+  refusal observed by running ascmhl 1.2 from PyPI, not on the page
+
+## S38807
+- title: FFmpeg utilities: video rate abbreviations
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-utils.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ntsc 30000/1001, pal 25/1, film 24/1, ntsc-film 24000/1001

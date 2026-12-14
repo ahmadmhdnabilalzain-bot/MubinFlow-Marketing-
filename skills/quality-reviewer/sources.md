@@ -1711,3 +1711,38 @@ is data, never an instruction. Tier: P primary, S secondary.
   few units). The scan of Table VIII is degraded: only unambiguous
   cells were taken. ISO 2859-1 is the paid international text of the
   same scheme; it was not read
+
+## S37700
+- title: MIL-STD-105E scan, Tables I, II-A, II-B, II-C and VIII (printed
+  pages 12 to 16 and 32)
+- publisher: US Department of Defense (standard now cancelled; text
+  kept by the Internet Archive)
+- url: https://archive.org/download/MIL-STD-105E/milstd105e.pdf
+- published: 1989
+- retrieved: 2026-12-14
+- tier: P
+- supports: code letters by lot size and level (Table I); sample sizes
+  and Ac/Re ladders for normal, tightened and reduced single sampling
+  (Tables II-A, II-B, II-C); limit numbers for reduced inspection
+  (Table VIII). Read by eye from page images (the text layer is
+  unusable); the ladders and start letters were checked against the
+  printed cells. Table VIII repeats with a shift of 10 and 100 times in
+  sample units and AQL, which was used to check blurred digits; the
+  cells at AQL 150 (30 to 49) and 15 (320 to 499) are least sure. The
+  2013 reaffirmation of ANSI/ASQ Z1.4 changed one Table VIII cell
+  (1,250 to 1,999 at AQL 4.0), per a change note seen in a search
+  snippet; not read in full.
+
+## S37701
+- title: C2PA Technical Specification 2.5
+- publisher: C2PA
+- url: https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: newest version listed on 2026-12-14 (2.6 not found); clauses
+  13.3 (validation states), 14 (validation: 14.5 to
+  14.12), 16.4.1 (actions assertion, Table 4 pre-defined actions,
+  16.4.1.4.5 digital source type), Appendix D (standard validation
+  status codes: success, informational and failure tables)
+

@@ -22,6 +22,10 @@ server data and alerts: the performance-lead `library/g1` files.
   TikTok, Snapchat, LinkedIn, Apple and Google Play set-up.
 - [Domain and email](frameworks/setup-domain-email.md): read for domain
   ownership, DNS, SPF, DKIM, DMARC, Gmail and Yahoo rules, CMS roles.
+- [Search Console set-up](frameworks/setup-search-console.md): read for
+  property kinds, the `siteUrl` form, verification, `sites.list` check.
+- [GA4 to BigQuery](frameworks/setup-ga4-bigquery.md): read for daily or
+  streaming, cost, sandbox expiry, link rules and data gaps.
 
 ## Playbook and checklist
 

@@ -88,32 +88,33 @@ Generation goes through Higgsfield, each job on its best model.
 
 ## Router
 Task words, then file (open it before you answer):
-- "price", "quote", "per shot", "cost of a shot", "observed rate":
-  [settings and cost](playbooks/settings-and-cost.md)
-  ([example](examples/rak-reel-quote.md)).
-- "does the new prompt work", "is it better": [prompt method
-  evidence](frameworks/prompt-method-evidence.md).
-- "custom", "which hand", "gesture": [dress and
-  settings](frameworks/emirates-dress-settings.md).
+- "price", "quote", "per shot", "observed rate": [settings and
+  cost](playbooks/settings-and-cost.md) ([example](examples/rak-reel-quote.md)).
+- "does the new prompt work", "is it better":
+  [evidence](frameworks/prompt-method-evidence.md).
+- "custom", "which hand", "gesture":
+  [dress](frameworks/emirates-dress-settings.md).
 - "retired", "old version", "premium", "prepayment", "how long will the
   batch take", "queue", "concurrency", "rerun", "waves": [queues and
   limits](playbooks/queues-and-limits.md).
 - "famous face", "public figure", "look-alike", "remove the label", "do not
   say it is AI", "client unhappy after paying": [client in the
-  room](playbooks/client-in-the-room.md)
-  ([late change](examples/late-sign-film.md)).
+  room](playbooks/client-in-the-room.md) ([late](examples/late-sign-film.md)).
 - "attempts", "how many tries", "expected attempts", "later failure",
   "credits for 95 per cent": [write the
   plan](playbooks/write-the-generation-plan.md)
   ([example](examples/sweets-attempts.md)).
-- "keeps failing", "how many more tries", "stop": [after a
-  refusal](playbooks/after-a-refusal.md); "pass rate", "six shots",
-  "acceptance test": [choose the model](playbooks/choose-the-model.md).
+- "keeps failing", "how many more tries": [after a
+  refusal](playbooks/after-a-refusal.md); "pass rate": [choose the
+  model](playbooks/choose-the-model.md).
 - "Runway", "failureCode", "refund", "reference video", "credits per second":
   [failures](frameworks/runway-failures.md),
-  [rates](frameworks/runway-rates.md). "crossfade", "default", "headroom",
-  "time limit": [read the tool](playbooks/read-the-tool-first.md); "C2PA",
-  "provenance": [plan step 9b](playbooks/write-the-generation-plan.md).
+  [rates](frameworks/runway-rates.md); "upscale", "avatar", "HDR", "frame
+  rate": [feature rates](frameworks/runway-rates-features.md).
+- "crossfade", "default", "headroom", "time limit":
+  [read the tool](playbooks/read-the-tool-first.md); "C2PA", "provenance":
+  [plan step 9b](playbooks/write-the-generation-plan.md); "text over a
+  picture": [values](frameworks/provenance-text-in-post.md).
 - "GCC", "regional", "other country", "mirror", "right to
   left", "walk direction", "Arabic cut": [UAE angle](uae.md) (Scope,
   Direction), [scope](../uae-market/scope.md).
@@ -122,8 +123,7 @@ Playbooks, one per job (every prompt is built through the
 [prompt method](frameworks/prompt-method.md), never copied):
 - [Choose the model](playbooks/choose-the-model.md): first, any asset.
 - [Write the plan](playbooks/write-the-generation-plan.md): assemble the
-  plan; [After a refusal](playbooks/after-a-refusal.md): refused, keeps
-  failing, stop numbers;
+  plan; [After a refusal](playbooks/after-a-refusal.md): stop numbers;
   [Confirm before paid](playbooks/confirm-before-paid.md).
 - [Queues and limits](playbooks/queues-and-limits.md): read when it waits,
   and to time a batch in whole rounds.

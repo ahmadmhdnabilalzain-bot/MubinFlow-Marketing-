@@ -695,3 +695,23 @@
   every other month; level of effort earns by time, no schedule variance,
   keep under 10% of a control account. A technical standard, not a UAE
   rule: used as a method. Not read: the PMI Practice Standard.
+
+## S37900
+- title: DOE Earned Value Management System Implementation Guide (V2.0),
+  Guideline 27 (EAC), Guideline 12 (level of effort), Guideline 7
+  (earned value techniques), item 6.B.3 (leads and lags)
+- publisher: US Department of Energy
+- url: https://www.energy.gov/sites/prod/files/2016/08/f33/DOE%20EVMSIH%20V2%200_08302016_FINAL.pdf
+- published: 2016-08-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: TCPI(EAC) = (BAC - EV) / (EAC - AC), within +/- 0.1 of
+  cumulative CPI (also worded "within 10%"), review at 0.05, valid above
+  15% complete; trend EACs within 10% of each other; LOE earns by time,
+  SV always 0, LOE WP budget at most 10% of a mostly discrete control
+  account (general rule), no discrete and LOE mixing in a work package,
+  never a predecessor of discrete work; leads and lags minimised and
+  justified, lags over 22 days need justification, neither used to
+  manipulate dates; negative lags discouraged; constraints only on the
+  end deliverable. A US technical standard, used as a method, not a
+  UAE rule. The 5-day agency threshold is [judgment].

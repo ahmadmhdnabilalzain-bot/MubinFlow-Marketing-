@@ -25,21 +25,70 @@ write any of them. Do not copy them here.
   Nice classification, one application per class; the term is ten
   years and renewable [S16].
 - Fees exist and changed in a 2025 decision; sources disagree on the
-  figures, so none is quoted [S17].
+  figures, so quote none as current; the late-fee rule is below
+  [S17].
 - Whether an Arabic-script mark and its transliteration are treated as
   one mark in examination was not found: ask the client's agent
   [unverified].
 
 ## Reading attempt, 14 Dec 2026
 
-The government service page on registering a trade mark rendered only
-a chat label, so none of the facts above was re-read today. The WIPO
-Nice page did render: a new version of the classification is issued
-each year, NCL 13-2026 entered into force on 1 January 2026, and an
-advance text of NCL 13-2027 is out [S13408]. So the class list in the
-note names the version it was taken from. They stay as dated at the first read
-and the client's agent confirms each against the official source of
-the day. The note says "read on the date shown", never "current".
+The ministry's service page was read again today as plain text
+[S38204] and the federal law text was opened [S38203]. The Executive
+Regulation was not opened. The WIPO Nice page rendered: NCL 13-2026
+entered into force on 1 January 2026, and an advance text of NCL
+13-2027 is out [S13408]. So the class list in the note names the
+version it was taken from. The note says "read on the date shown",
+never "current".
+
+## When a certificate can issue from prior use
+
+Rule: the certificate follows registration, not use. Under the law
+text, legal effect starts on the filing date and the owner is given
+the certificate [S38203, Art 17(1)]; whoever registers is taken as
+owner [Art 18(1)]. No article read gives a certificate for a mark on
+the strength of use alone. Whether the Executive Regulation adds a
+route is not read: [unverified]; ask the client's agent.
+
+What prior use does give, in the text read:
+
+- An earlier user may apply to deregister a later registration
+  within five years of its date, unless they agreed to the use
+  [Art 18(2)].
+- After five years of registration and use without proceedings the
+  registrant's ownership cannot be disputed, unless bad faith
+  [Art 18(1)].
+- A geographical indication cannot be registered where it would
+  confuse with a mark whose rights came from bona fide use in the
+  State [Art 43(2)].
+
+Check, in order: 1. Ask the client whether the name has been used
+before and since when. 2. Ask for dated proof (invoices, shop
+photos). 3. Write the date and the proof list in the note as the
+client's statement. 4. Write "prior use may matter; the agent
+decides". Never write "you own it by use". Worked case: Rimal
+Roastery has traded under its name since 2019 and never filed. A
+rival files in 2026. The note says the five-year window under Art
+18(2) is the client's agent's question, with the 2019 invoices kept.
+
+## A fee total includes fines and late fees
+
+Rule: any total quoted in the note is the sum of the fees and every
+late fee or fine still due, never the fee table alone.
+Late fees on the ministry's service page [S38204]: publication paid
+more than 30 days after the acceptance decision, AED 100 a month,
+at most AED 1,000 a year; registration paid more than 30 days
+after the objection period ends, AED 1,000 a month, at most AED
+10,000 a year; any part of a month counts as a month. The page
+shows AED 750 + 750 + 5,000 = 6,500 per class, "last published
+figure": the 2025 Cabinet decision may have changed it (compliance
+pack). Steps: 1. List each fee step reached and its date. 2. Add
+the late months for each. 3. Add any fine. 4. Show the total as
+parts and sum, with the date read.
+
+Worked case: filing 750; publication paid two months late, 750 +
+200 = 950; registration paid one month late, 5,000 + 1,000 = 6,000.
+Total 750 + 950 + 6,000 = AED 7,700, against 6,500 on the table.
 
 ## Choosing
 

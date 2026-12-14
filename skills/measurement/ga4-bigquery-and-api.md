@@ -14,6 +14,35 @@ Sections in order: why link; the link steps; export types and limits;
 what the export lacks; schema habits; query patterns; Measurement
 Protocol; failure modes.
 
+## Export types at a glance, read 2026-12-14 [S37005][S37006]
+
+| Type | Property | Daily event limit | Arrives |
+|---|---|---|---|
+| Daily | standard | 1 million | mid-afternoon, may slip |
+| Daily | 360 | 20 billion | mid-afternoon, may slip |
+| Fresh daily | 360 Normal, Large | none stated | by 5 am, hourly |
+| Streaming | standard, 360 | none | minutes, best effort |
+
+- Streaming: USD 0.05 per GB, about 600,000 events per GB (event
+  size varies). It omits `traffic_source.name`, `.source` and
+  `.medium` for new users; existing users' values need about 24
+  hours, so take attribution from the daily table [S37005].
+- Fresh daily is a 360 option only; a standard property cannot select
+  it [S37006][S37008]. It needs billing on in Cloud.
+- Late events: the daily table is updated up to 2 calendar days plus
+  today after its date (table 20220101 changes through 20220104);
+  later arrivals are not recorded, except a reprocessing fix.
+  `event_original_occurrence_timestamp` marks events ingested after
+  72 hours [S37005][S37007].
+- Over 1 million a day, repeatedly: the daily export pauses and the
+  missed days are not reprocessed; an invalid payment method also
+  stops it, with no re-export [S37006].
+- Event size: no per-event size limit appears on the export pages.
+  Collection limits apply before export: 25 parameters, 100
+  characters a value, 100,000 events per user per day [S37012].
+- Interface against export: no modelling, thresholding or Google
+  signals in the export; last click observed [S37005].
+
 ## Why link
 
 - The export holds raw, unsampled events that you own; BigQuery access
@@ -48,7 +77,7 @@ Protocol; failure modes.
 - Daily: all raw events of the previous day, typically mid-afternoon in
   the property's time zone, later at times; standard properties up to
   1 million events a day [S4107].
-- Fresh daily: same schema, faster [S4107].
+- Fresh daily: same schema, faster, 360 only [S37006].
 - Streaming: current-day data with no volume limit but billed at USD
   0.05 per GB; about 600,000 events to the GB; it leaves out new-user
   and new-session traffic source data [S4107].

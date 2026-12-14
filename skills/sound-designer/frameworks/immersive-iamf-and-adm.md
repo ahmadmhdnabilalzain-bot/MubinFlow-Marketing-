@@ -3,8 +3,34 @@
 Read when a client or platform asks for an immersive master, or a file
 arrives with ADM metadata. Read [spatial and delivery
 formats](spatial-and-delivery-formats.md) first for whether spatial is
-worth it. Sources read 2026-12-14. ITU-R BS.2088 and BS.2076 did not
-load; the chunk facts below are from the EBU ADM guide. [S35008]
+worth it. Sources read 2026-12-14: ITU-R BS.2088-2 (11/2025) and
+BS.2076-3 (02/2025) in full. [S38700] [S38701]
+
+## Exact values
+
+| Item | Value | Source |
+|---|---|---|
+| `info_type` | 8-bit mask, bit 0 is the LSB | S35010 |
+| bit 0 / 1 / 2 | true peak / anchored loudness / live | S35010 |
+| bit 3 / 4 | momentary loudness / loudness range | S35010 |
+| bits 5 to 7 | reserved | S35010 |
+| signed values | Q7.8 fixed point, 16 bit | S35010 |
+| `loudness_range` | 6-bit unsigned integer, LU (0 to 63) | S35010 |
+| anchor_element | 0 unknown, 1 dialogue, 2 album | S35010 |
+| BW64 chunks | `ds64` `JUNK` `axml` `bxml` `sxml` `chna` | S38700 |
+| `axml` | XML 1.0 or later, UTF-8 text | S38700 |
+| `bxml` / `sxml` | compressed XML / serialised XML, UTF-8 | S38700 |
+| `chna` size | `ckSize` = 4 + 40 x N, N at least numUIDs | S38700 |
+| common IDs | last four hex digits 0x0FFF or less | S38700 |
+| custom IDs | 0x1000 and above, defined in the XML | S38700 |
+| ADM `version` absent | read as ITU-R BS.2076-0 | S38701 |
+| ADM `version` now | `ITU-R_BS.2076-3` | S38701 |
+
+Q7.8 means the stored integer divided by 256: -23.0 LUFS is stored as
+-5888. Test: a file reports `integrated_loudness` -5632; -5632 / 256 =
+-22.0 LUFS. A `loudness_range` of 9 reads as 9 LU, never 9/256.
+`info_type` 0b00010101 (21) carries true peak, live flag and range;
+without bit 0 no `true_peak` field is stored. [S35010]
 
 ## IAMF (Immersive Audio Model and Formats), v2.0.0
 
@@ -46,9 +72,25 @@ load; the chunk facts below are from the EBU ADM guide. [S35008]
 
 ## BW64 and ADM
 
-- BW64 (ITU-R BS.2088) is the successor of RF64 (EBU Tech 3306), so
-  files over 4 GB are covered. It adds two chunks: `axml` (the ADM
-  metadata as XML) and `chna` (channel allocation). [S35008]
+- BW64 (ITU-R BS.2088, editions 2015, 2019, 2025; BS.2088-2 is in
+  force) is the successor of RF64 (EBU Tech 3306 v2, 2018, which
+  defers to BS.2088 and drops RF64's 18-position channel mask), so
+  files over 4 GB are covered. New chunks: `ds64` (64-bit sizes; a
+  `JUNK` chunk at least 28 bytes may be rewritten as `ds64` when a
+  recording passes 4 GB, and 'RIFF' becomes 'BW64'), `axml` (ADM
+  XML), `bxml` (compressed XML), `sxml` (serial ADM XML) and `chna`
+  (channel allocation). XML is UTF-8. An `axml`, `bxml` or `sxml`
+  may follow the `data` chunk. Legacy `bext` and `ubxt` content
+  should be carried as XML. [S38700] [S38703]
+- ADM `audioFormatExtended` `version` absent means the metadata is
+  read as BS.2076-0; write `ITU-R_BS.2076-3` today. [S38701]
+- ADM `profile` has three required attributes: `profileName`,
+  `profileVersion` (for example 1.0.0) and `profileLevel` (for
+  example 1). Several profiles bind to the most constrained parts of
+  each. [S38701]
+- Objects `cartesian` is 0 (spherical azimuth, elevation, distance)
+  by default; 1 means X, Y, Z. DirectSpeakers state it explicitly.
+  Do not read X, Y, Z as angles. [S38701]
 - `chna` layout: chunk id `chna`, size, `numTracks`, `numUIDs`, then
   one 40-byte record per ID: track index (starts at 1), audioTrackUID
   (`ATU_` plus 8 hex), audioTrackFormatID (`AT_` plus 8 hex, `_` and

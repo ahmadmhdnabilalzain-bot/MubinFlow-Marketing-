@@ -1,8 +1,8 @@
 # Risk controls: caps, alerts and the change log
 
 Verified: 2026-12-14 (Google bidding pages read 2026-12-14 [S15710][S15717];
-budget pages re-read the same day [S18200][S18208]; the Meta account
-spending-limit page did not open, so that line stays [unverified].)
+budget pages re-read the same day [S18200][S18208]; the Meta ad account
+`spend_cap` fields read in the API reference [S39009].)
 
 Use this when setting up a client account, after any spend anomaly,
 and in the weekly review. The aim is that no single mistake can cost
@@ -20,11 +20,12 @@ more than one day of a stated limit.
    week [S18200]. Set daily budgets with that overshoot in mind, and keep the
    account-level payment threshold or prepaid balance at or below the
    monthly cap.
-   An account spending limit is a lifetime cap, not a monthly one:
-   when it is reached, delivery stops and does not restart until a
-   person edits it, removes it or resets the amount spent [judgment,
-   from help summaries; confirm in the account; page unread
-   [unverified]]. Set it at the plan
+   An account spending limit (`spend_cap`) is a lifetime cap, not a
+   monthly one: at the cap all delivery stops and stays stopped until a
+   person raises it, deletes it or resets `amount_spent`; a new cap
+   counts only spend made after it is set [S39009]
+   ([spend cap rules](../library/l1/api-versions-and-spend-cap.md)).
+   Set it at the plan
    plus a margin, diarise a date to raise it, and read a sudden
    zero-spend alert as a possible cap first.
 2. **Anomaly alerts.** Alert the Performance Lead when any of these

@@ -102,7 +102,8 @@ reports are not sampled.
   not interact, then converted; "All conversions" adds secondary and
   view-through [S90].
 - **Windows**: Google Ads click-through default 30 days (up to 90),
-  engaged-view default 3 days, view-through default 1 day [S68]. Meta
+  engaged-view default 3 days (1 to 30), view-through default 1 day
+  [S68][S37004]. Meta
   windows are in [attribution](attribution.md).
 
 ### Conversion-rate variants

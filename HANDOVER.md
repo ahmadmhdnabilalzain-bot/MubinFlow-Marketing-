@@ -56,6 +56,29 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 04:35 UTC (overnight, 4gy).** Exam 2 re-sit (e2-r2)
+  marking done: of the 25 who sat, 8 pass and 17 fail (one of them
+  on the written round only; the rest on the practical). The
+  earlier "8 counting re-sat written rounds" was a running count;
+  this is the final one. Second fix wave
+  (`docs/briefs/u-fix-e2r2.md`, `u-fix-e2r2-agents.md`): 22 units,
+  21 merged to the integration branch after the lead's checks, one
+  still running; exam key corrections in the private repo are in
+  their final checks. Next: merge the last unit, PR to main, then
+  re-sit the 17 (e2-r3).
+
+- **14 December, 04:05 UTC (overnight, 4gy).** PR #19 (exam 2
+  fix wave) merged to main at b4ebce01. Exam 2 re-sit (e2-r2) of
+  the 25 agents that failed: all sat on that commit (three re-sat
+  both rounds, the rest the practical only), all 0 audit breaches.
+  Marking in the private exams repo: 20 of 25 marked so far, 7
+  newly pass (8 counting re-sat written rounds), every written round
+  passes, 13 still fail the practical. Lead rulings: task marks
+  round down to the nearest 0.5; a task's anchor ladder governs
+  where it is not stale. Next: mark the last 5, then a second fix
+  wave from the markers' causes (packs only; workers never see the
+  exam), then re-sit the failures.
+
 - **14 December, 03:30 UTC (overnight, 4gy).** Exam 2 fix wave
   done: all 31 units (F1 to F8, A1 to A23) and a follow-up unit
   (`docs/briefs/u-fix-e2-followup.md`) merged after the lead's checks

@@ -51,6 +51,41 @@ for acknowledgement [S19].
 6. Fix or work around; verify by observing the system.
 7. Close: record the timeline, cause, effect, fix, and follow-ups.
 
+## Order of recovery (fix, test, then outward) [judgment]
+
+Use after containment, before anything is sent, posted or re-run.
+
+1. Least privilege first. Cut access to the minimum that stops the
+   harm: revoke the token, drop the role to viewer, pause the one
+   automation. Widen only the step that needs it, and log each grant.
+   Done when the access list shows no broader right than the fix needs.
+2. Name the cause and write the fix. A re-run on an unfixed cause
+   repeats the incident. Done when the cause is one written line.
+3. Test the fix in a sandbox or on one internal item: a test
+   workspace, a draft, an unpublished post, a key with its own low
+   spend limit. Done when the test passed and its output is saved.
+4. Only then re-run outward: replay the queue (replay check below),
+   republish, restore the wider role. One item first, then the rest.
+5. Restore access in reverse order, narrowest last, and record who
+   approved each grant.
+
+Worked case: a caption queue of 400 stopped on a 429 with
+`error.details.error_code` `enforced_spend_limit_reached` (see
+[API limits](../frameworks/api-limits-and-errors.md)). Step 1: pause
+the queue and revoke the key the loop used. Step 2: cause is the tier
+cap; access returns 00:00 UTC on the 1st, or on a tier rise the
+Managing Director approves. Step 3: after access returns, send one
+caption with a new key limited to one workspace with its own spend
+limit; it passes. Step 4: replay the still-valid items, 20 a minute.
+Wrong order: re-running all 400 at once on the old key at 00:01.
+
+Client is a bank or insurer changing a critical operation (a new tool,
+vendor or workflow in its channel)? The change needs the Central Bank
+notice and no-objection steps first: read
+[bank and insurer clients](
+../../compliance/central-bank-outsourcing-and-op-risk.md)
+and tell the account manager; operations never contacts the regulator.
+
 ## By type
 
 **Outage:** check the platform status page and the vendor's

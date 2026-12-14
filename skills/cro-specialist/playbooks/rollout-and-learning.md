@@ -15,10 +15,12 @@ the shipped page, `optimisation-plan` for what is next.
    SRM passed, stopping rule followed, primary metric result with
    interval, guardrails fine. Done when the performance-lead signs it
    off.
-2. Decide: ship, do not ship, or iterate. Rules:
+2. Decide: `ship`, `do not ship` or `re-test` (rules in the [read-out
+   checklist](../checklists/test-readout-review.md)). Rules:
    - Win on primary, no guardrail breach: ship to 100%.
    - Loss: keep the control; record why the hypothesis failed.
-   - Flat: keep the simpler version or the cheaper to maintain.
+   - Flat: keep the simpler version or the cheaper to maintain; `re-test`
+     only if the sample could not see the planned effect.
    - Any guardrail breach: do not ship; investigate.
 3. Hand to the web-developer a clean implementation of the winner
    (not the test code). Done when the production page matches the

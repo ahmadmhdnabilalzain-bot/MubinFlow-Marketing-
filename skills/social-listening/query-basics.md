@@ -26,7 +26,9 @@ and the joined query returns posts you can read.
   proximity such as `brand NEAR/5 crisis`; exact syntax differs by
   vendor [S2]. Read the tool's own help page before copying a query.
 - Quote every multi-word name. Group every OR list in parentheses; an
-  unbracketed OR binds before AND on the X API [S6].
+  unbracketed OR binds before AND in X search from 4 December 2026
+  (AND came first before), but AND before OR in its filtered stream
+  [S37221].
 - Negation cannot stand alone and groups cannot be negated on the X
   API; write `-a -b -c`, not `-(a OR b OR c)` [S6].
 - Language filter: the X API has `lang:` [S6]. Filter by language

@@ -67,7 +67,11 @@ failure.
 ## How to write a finding
 
 One finding per issue, in this shape:
-- Where: the piece, the line or frame, the quoted words.
+- Where: the piece, the line or frame, the quoted words. Check the
+  line number against the file itself, not a pasted excerpt or a
+  count from memory. One finding per kind per line: two kinds on
+  one line are two findings; the same kind twice on one line is one
+  finding that quotes both words.
 - Level: 1 to 5, with its name.
 - What is wrong: one sentence, with the rule or sheet entry.
 - Fix: the corrected Arabic, with a gloss.

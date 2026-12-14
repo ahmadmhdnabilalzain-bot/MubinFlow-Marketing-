@@ -62,6 +62,34 @@ Whether to gate the asset at all comes first:
 8. Thank-you state: say what happens next and when, and offer a
    WhatsApp route for urgent cases.
 
+## Design-system form rules and WCAG 3.3.8
+
+Read 2026-12-14 [S37404] [S37405] [S37406] [S37403]. Where a client
+site follows the UAE Design System, the form spec cites these by
+reference (see [UAE formats](../../uae-market/dates-phones-print.md)):
+
+| Rule | Value in the source |
+|---|---|
+| Label element | native label, `for` wired by `aegov-form-field` |
+| Label colour | `aeblack-600` (primary, secondary); 800 and 500 |
+| Required marker | `*` in `aered-600`, `aria-hidden`, hidden "(required)" |
+| Optional marker | "(optional)" in `aeblack-400`, `font-normal` |
+| Real requirement | `is-required` on the control, not the marker alone |
+| Autocomplete | set `autocomplete` (`name`, `email`, `tel`) |
+| Country code | its own field, +971 default, never empty |
+
+Not stated on those pages: the field fill colour and the label font
+weight as numbers. Do not invent them; take them from the client's
+build or the design-foundations pack and say which [judgment].
+
+WCAG 2.2 SC 3.3.8 Accessible Authentication (Minimum), level AA [S37403]:
+"A cognitive function test (such as remembering a password or solving
+a puzzle) is not required for any step in an authentication process
+unless that step provides at least one of the following: Alternative,
+Mechanism, Object Recognition, Personal Content." A mechanism includes
+password-manager entry and copy and paste. Check: paste and autofill
+work on every login, one-time-code and account field.
+
 ## Worked mini-example
 
 Daleel Home Care quote form with 14 fields. Fields used in the first

@@ -187,7 +187,7 @@ Specialist.
   or channel wanted, or gone quiet.
 - [WhatsApp economics](frameworks/whatsapp-economics-and-policy.md),
   [message count](frameworks/whatsapp-message-count-design.md): read for
-  cost, AI rules, a cheap flow.
+  cost, AI rules, a cheap flow, template category and block API.
 - [Incident run sheet](frameworks/incident-run-sheet.md): read at the
   start of a level 3 or 4 incident, minute by minute.
 - [Conflicting orders](frameworks/incident-conflicting-orders.md): read
@@ -236,8 +236,8 @@ Specialist.
 - [Rules review](checklists/community-rules-review.md): before sign-off.
 - [Log review](checklists/engagement-log-review.md): before the log goes.
 - [Moderation action](checklists/moderation-action.md): before a hide,
-  delete, block or report; the numbered checks include collab posts and
-  keyword filters.
+  delete, block or report; the numbered checks include collab posts,
+  keyword filters and the block API.
 
 ## Root files
 - [UAE](uae.md): read for what the UAE changes.

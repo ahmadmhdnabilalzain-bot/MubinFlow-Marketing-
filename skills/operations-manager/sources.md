@@ -1233,3 +1233,45 @@
   STAR Registry, the CAIQ inside the CCM download cannot be submitted;
   CAIQ is yes/no questions; number of CAIQ questions not stated on the
   page, not read
+
+## S38600
+- title: Rate limits (spend limits, reaching the cap, own limits)
+- publisher: Anthropic
+- url: https://platform.claude.com/docs/en/api/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tier caps Start USD 500, Build USD 1,000, Scale USD 200,000
+  per month, Custom none; cap response HTTP 429 `rate_limit_error`
+  with `details.error_code` `enforced_spend_limit_reached`, never a
+  `retry-after`, access back 00:00 UTC on the 1st; own limit gives
+  HTTP 400 `invalid_request_error`, message starts "You have reached
+  your specified API usage limits" (workspace variant), states when
+  access resumes, raise or remove to restore; Request tier increase
+  on the Console Rate limits page
+
+## S38601
+- title: Errors (shapes, error codes, SDK error types)
+- publisher: Anthropic
+- url: https://platform.claude.com/docs/en/api/errors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: error JSON `type`, `error.type`, `error.message`,
+  `request_id`; code at `error.details.error_code`; Managed Agents
+  spend 429 carries no code; SDK retries 408, 409, 429, 5xx twice by
+  default; class per status in Python, TypeScript, C#, Go, Java and
+  PHP tabs (413 `ContentTooLargeError`; 429 `RateLimitError`; code
+  class `EnforcedSpendLimitReachedError`); Ruby tab not read
+
+## S38602
+- title: Handle errors (catch by kind, error codes, streams)
+- publisher: Anthropic
+- url: https://platform.claude.com/docs/en/api/handle-errors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Python `anthropic.EnforcedSpendLimitReachedError` caught
+  before `RateLimitError`; attributes `status_code`, `type`,
+  `api_message`, `error_code`, `details`, `request_id`; a stream error
+  event arrives as `APIStatusError` with `error_code`

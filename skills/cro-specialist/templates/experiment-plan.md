@@ -95,7 +95,8 @@ found, or "Not applicable:" and why.
 
 ## Read-out
 - Result: counts, interval, sample-ratio outcome (after the test).
-- Decision and date; who ships it.
+- `Decision: ship | do not ship | re-test`, date, who ships it; rules
+  in the [read-out checklist](../checklists/test-readout-review.md).
 - Learning in one sentence, filed in the learning log.
 
 ## Open items

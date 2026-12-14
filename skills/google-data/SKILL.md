@@ -121,4 +121,7 @@ the sample size and the figures' limits.
   Google adapter calls, refuses and does not yet support.
 - [Search Console API](search-console-api.md): read when organic query, page,
   device, branded split, AI feature or Lens figures are asked for.
+- [Business Profile Performance API](business-profile-performance-api.md):
+  read when calls, directions, website clicks or listing impressions
+  are asked for, or old "insights" fields must be mapped.
 - [Sources](sources.md): read when a claim needs checking.

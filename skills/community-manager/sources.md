@@ -1331,3 +1331,34 @@ bot wall), so the law's articles were not read there.
   [unverified]; only the Graph API rules are written. Meta's dedicated
   one-time notification page loaded as an empty shell: its rules rest
   on S32405 only
+
+## S38940
+- title: Template categorization (WhatsApp Business Platform)
+- publisher: Meta
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-categorization
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: utility, marketing and authentication tests; mixed and unclear
+  content as marketing; automatic category updates, notice, review and misuse
+  ladder; page updated 2026-12-03
+
+## S38941
+- title: Block users (WhatsApp Business Platform)
+- publisher: Meta
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/block-users/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: block, unblock, list; 24-hour, 1,000 and 64,000 limits; error codes
+  139100 to 139103, 130429, 131021, 131047; page updated 2026-06-26
+
+## S38942
+- title: Comment moderation (Instagram Platform)
+- publisher: Meta
+- url: https://developers.facebook.com/documentation/instagram-platform/comment-moderation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: endpoints for hide, delete, disable and reply; permissions per login
+  type; collaborators read only; page updated 2026-12-08

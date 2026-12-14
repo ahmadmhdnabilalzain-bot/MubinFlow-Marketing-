@@ -1640,7 +1640,7 @@ Every source used in this pack. Tags such as [S12] point here.
 - title: MoF announces updated eInvoicing administrative penalties
 - publisher: Ministry of Finance
 - url: https://mof.gov.ae/en/news/mof-announces-updated-administrative-penalties-related-to-the-uae-einvoicing-system-to-enhance-clarity-and-support-business-compliance/
-- published: 2026-12-14
+- published: 2026-10-30
 - retrieved: 2026-12-14
 - tier: P
 - supports: new Cabinet Decision replacing Decision 106 of 2025: AED 5,000
@@ -2313,3 +2313,66 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: Circular 1/2026 issued 3 February 2026, in force
   14 September 2026; 4, 24 and 72 hour notices; 30-day change notice;
   annual Board review; rulebook text refused access
+
+## S37100
+- title: Cabinet Decision No. 173 of 2026, revised violations and
+  administrative penalties (note)
+- publisher: Crowe UAE (adviser; the decision text was not opened)
+- url: https://www.crowe.com/ae/news/new-violations-and-administrative-penalties
+- published: 2026-11-02
+- retrieved: 2026-12-14
+- tier: S
+- supports: Decision 173 of 2026 repeals Decision 106 of 2025; AED 100 per
+  e-invoice and per e-credit note, AED 5,000 a calendar month; AED 250 a
+  day for late notice of registered-data changes, AED 5,000 a month;
+  implementation AED 5,000 plus AED 5,000 a month, AED 50,000 in 12
+  months; system-failure items absent from the annexed table
+
+## S37101
+- title: UAE issues new e-invoicing penalties under Cabinet Decision
+  No. 173 of 2026
+- publisher: Sovos (adviser)
+- url: https://sovos.com/regulatory-updates/global-vat/uae-issues-new-e-invoicing-penalties-under-cabinet-decision-no-173-of-2026/
+- published: 2026-11
+- retrieved: 2026-12-14
+- tier: S
+- supports: same four violations and amounts as S37100; in force the
+  day after Official Gazette publication; second source for S37100
+
+## S37102
+- title: Ministerial Decision No. 197 of 2026, amendments to the
+  Electronic Invoicing System (comparison with Decision 243 of 2025)
+- publisher: Crowe UAE (adviser; the decision text was not opened)
+- url: https://www.crowe.com/ae/news/amendments-to-the-uae-electronic-invoicing-system
+- published: 2026-10-21
+- retrieved: 2026-12-14
+- tier: S
+- supports: Art 12 (system-failure notice within 2 business days)
+  repealed and the definition deleted, in force 1 October 2026; Art 6(5)
+  now 14 business days; Art 11 retention without "within the State"
+
+## S37103
+- title: CBUAE Operational Risk Regulation: a guide for financial
+  institutions
+- publisher: Citadel365 (adviser)
+- url: https://citadel365.com/wp-content/uploads/2026/09/CBUAEs-Operational-Risk-Regulation-A-Guide-for-Financial-Institutions.pdf
+- published: 2026-09
+- retrieved: 2026-12-14
+- tier: S
+- supports: Circular 1/2026 Art 4 (annual Board review; Board revisits
+  continuity and recovery plans at least every three years), Art 12
+  (testing, rollback plan, independent external expert, 30 calendar
+  days' notice, written non-objection), Art 13 (third parties); the
+  rulebook text itself returned 403 or was unreachable today
+
+## S37104
+- title: UAE Central Bank Operational Risk Management Regulation
+- publisher: Crowe UAE (adviser)
+- url: https://www.crowe.com/ae/news/uae-central-bank-operational-risk-management-regulation
+- published: 2026-09
+- retrieved: 2026-12-14
+- tier: S
+- supports: annual Board review of risk appetite and tolerance for
+  disruption; continuity and recovery plans tested at least annually for
+  Critical Operations; effective date reported as one month after
+  Gazette publication (notice CBUAE/BIS-RD/2026/4047 of 24 July 2026)

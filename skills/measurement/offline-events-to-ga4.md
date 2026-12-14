@@ -31,6 +31,9 @@ platforms. Keep the click identifiers and consent rules in
    [S4001]. Backdating does not extend the 24-hour session window or
    the 48-hour join to client-side events [S4001].
 
+Purchases sent by import or protocol de-duplicate against the tag by
+`transaction_id`: rules in [import and de-dup](ga4-import-and-dedup.md).
+
 Choose the protocol when the CRM can call an endpoint, the CSV when a
 person uploads weekly. Both only work if the identifier was stored.
 

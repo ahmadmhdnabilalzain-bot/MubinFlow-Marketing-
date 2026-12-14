@@ -794,3 +794,25 @@ Every source used in this pack, retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: 2025-06-10 parameters ignored; reach limit for old breakdowns
+
+## S37600
+- title: Ledger 4fs and 4ft, client previews, silence approves
+- publisher: MubinFlow owner decisions (repository LEDGER.md)
+- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-/blob/main/LEDGER.md
+- published: 2026-12-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: first preview at least five days before due; 48 hours;
+  revision back in 24 hours; 24 hours on the final preview; silence
+  is approval; a final "no" takes the piece off, no refund
+
+## S37601
+- title: Ledger 4ea, 4ga and 4gb, free revision, reshoot, refunds
+- publisher: MubinFlow owner decisions (repository LEDGER.md)
+- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-/blob/main/LEDGER.md
+- published: 2026-12-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: one free revision on clear feedback; reshoot is a change
+  order paid first; the one full refund (a creator who does not
+  respond in 3 working days) goes to the paying client

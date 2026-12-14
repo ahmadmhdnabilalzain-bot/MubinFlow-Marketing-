@@ -2950,3 +2950,66 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - supports: 5 users per qualitative study; groups of 3 to 4 or close
   to 5; 20 for quantitative, 15 per group for card sorting, 39 for
   eyetracking
+
+## S37400
+- title: Experiment Decision Framework
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/app/experiment-decisions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: minimum experiment runtime default 3 days; strict thresholds
+
+## S37401
+- title: Bandit set-up
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/bandits/config
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 100 users, 40 conversions, 15 minute cadence, cache max-age
+
+## S37402
+- title: Understanding Experiment Results
+- publisher: GrowthBook documentation
+- url: https://docs.growthbook.io/app/experiment-results
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SRM chi-squared test, warning below p 0.001
+
+## S37403
+- title: WCAG 2.2, SC 3.3.8 Accessible Authentication (Minimum)
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2023-10-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: success criterion text, level AA
+
+## S37404
+- title: Label component
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/docs/components/label
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: label colour tokens, required and optional markers
+
+## S37405
+- title: Input component
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/docs/components/input
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: input types, autocomplete guidance
+
+## S37406
+- title: Contact number pattern
+- publisher: UAE Design System (TDRA)
+- url: https://designsystem.gov.ae/docs/patterns/contact-number
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: separate country-code field

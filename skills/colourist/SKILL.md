@@ -165,7 +165,8 @@ Frameworks:
   read when a source or screen is not plain SDR.
 - [HDR reference levels](frameworks/hdr-reference-levels.md):
   read for 203 cd/m2 white, skin and grass levels in HLG and PQ,
-  graphics white, HLG system gamma, 100 to 203 conversion, MaxFALL.
+  graphics white, HLG system gamma and the room step, 100 to 203
+  conversion, MaxFALL.
 - [Photosensitivity flash tests](frameworks/photosensitivity-flash-tests.md):
   read before a film with strobes, flicker, fast cuts, patterns or
   saturated red leaves you; spacing by frame rate, HDR contrast test.
@@ -182,10 +183,12 @@ Frameworks:
   read for log curves, ACES, Resolve modes, tags, HDR trims, tone
   maps, memory colours, night looks and delivery limits.
 - [ACES 2.0 IDs and gamut](library/h3/aces-2-output-ids-and-gamut.md):
-  read to name an output transform, handle VFX pulls and returns
-  (RGC), or replace a legacy look; EXR is the compositor's pack.
+  read to name an output transform, tone scale values, gamut
+  compression exponent, VFX pulls and returns (RGC), or replace a
+  legacy look; EXR is the compositor's pack.
 - [Video metadata messages](library/h3/video-metadata-messages.md):
-  read for H.265 and H.274 AI usage and signed-content messages.
+  read for H.265 and H.274 AI usage and signed-content messages
+  (DSCI and DSCS fields, hash types, digest start).
 - [Tools and hand-off depth](library/m8/index.md): read for Resolve
   nodes and Studio tools, OCIO and FFmpeg recipes, measuring in code,
   grade round trips, probes and rejected alternatives.

@@ -10,6 +10,43 @@ for a regulated claim without client approval; never without a permit check.
 Goal and budget, `content-pillars`, product or service, the client's
 approvers, compliance notes, the [UAE file](../uae.md).
 
+## Paid creator posts: values and checks
+
+One creator post is one published post with its own settings. A
+setting on one post does not carry to the creator's next post. [S38000]
+[S38001][S38002]
+
+| Item | Instagram | TikTok |
+|---|---|---|
+| Disclosure setting | Paid partnership label | "Disclose commercial content" |
+| Paid choice | Tag the brand | "Branded content", not "Your brand" |
+| Label shown | "Paid partnership with" + brand | "Paid partnership" |
+| Brand approves | First tag sends a request | Brand tag, "Brand partnership" |
+| Boost | "Allow brand partner to boost" | Authorisation, 60 days |
+| Other route | Ad code, 2 advertisers | TikTok One sets it |
+
+Checks, in order, for every creator post:
+
+1. One post, one row in the log: creator, post link, platform.
+2. The creator turns the disclosure setting on for that post, in the
+   app, before publishing. Done when the label shows on the live post.
+3. Instagram: a brand not yet approved shows the label without its
+   name; a refused request removes the label. Check the live post
+   shows the brand name before counting it as disclosed.
+4. Boost or ads: the creator switches "Allow brand partner to boost"
+   on that post, or shares a partnership ad code. A code works for up
+   to 2 advertisers at a time. Without either, the brand cannot run
+   the post as an ad.
+5. TikTok: note the authorisation date; the default period is 60 days,
+   so diarise the renewal before paid use runs out.
+6. Contract: usage rights list each post, its boost window and each
+   code. Rights for one post never cover another.
+
+Worked case: a creator posts a reel on Monday and a TikTok on Tuesday.
+Two rows. Reel: label on, brand name showing, boost toggle on. TikTok:
+branded content on, authorisation 60 days from Tuesday. The reel's
+toggle says nothing about the TikTok; Tuesday's post needs its own.
+
 ## Steps
 
 1. Define the job: reach, trust or action; the metric; the budget cap.
@@ -49,10 +86,11 @@ approvers, compliance notes, the [UAE file](../uae.md).
    first in the caption and on the video, as the compliance pack's
    media content standards file says (no official wording is
    prescribed there; the word is the agency's rule [judgment]).
-   Meta: the paid partnership label, switched on by the creator or by
-   the brand's partnership approval. TikTok: the commercial content
-   disclosure setting. [S87] YouTube: the paid promotion disclosure in
-   Studio. [S44] Disclosure sits close to the claim, in the video
+   Meta: the paid partnership label, set by the creator on each post,
+   with the brand's approval. TikTok: the commercial content
+   disclosure setting, set per post (checks above). [S87]
+   YouTube: the paid promotion disclosure in Studio. [S44]
+   Disclosure sits close to the claim, in the video
    itself for video [judgment]. Read each platform's page again before
    quoting a label name; they change.
 9. Publish, then measure with a tracked link or code; compare with the

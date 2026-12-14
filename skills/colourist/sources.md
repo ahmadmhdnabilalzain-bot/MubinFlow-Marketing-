@@ -936,3 +936,58 @@ and loudness are in the shared packs and are not repeated here.
   to 225; content light level SEI definitions of max_content_light_level
   and max_pic_average_light_level (MaxFALL), including the letterbox
   note
+
+## S38900
+- title: ACES documentation, Output Transforms, Tone Mapping
+- publisher: Academy Software Foundation / AMPAS (ACES Central)
+- url: https://docs.acescentral.com/system-components/output-transforms/technical-details/tone-mapping/
+- published: 2025-09-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: tone scale requirements (S-shaped, slope below 1.55,
+  presets 48, 100, 108 and 1 000 nit) and the table of display
+  luminance for ACES 0, 0.18, 1.0 and 2.0 at peaks 100 to 4 000 nit
+
+## S38901
+- title: ACES documentation, Output Transforms, Gamut Compression
+- publisher: Academy Software Foundation / AMPAS (ACES Central)
+- url: https://docs.acescentral.com/system-components/output-transforms/technical-details/gamut-compression/
+- published: 2025-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: compression curve with threshold, limit and exponent;
+  exponent p 1.0 in ACES 2.0 against 1.2 in the RGC; threshold
+  max(0.75, boundaryM/reachM); gamma 1.14; smoothness 0.12; cusp
+  factor 1 + 0.27 x smoothness; analytical threshold factor 0.3
+
+## S38902
+- title: ACES documentation, Reference Gamut Compression specification
+- publisher: Academy Software Foundation / AMPAS (ACES Central)
+- url: https://docs.acescentral.com/rgc/specification/
+- published: 2025
+- retrieved: 2026-12-14
+- tier: P
+- supports: RGC limits 1.147, 1.264, 1.312; thresholds 0.815, 0.803,
+  0.880; exponent 1.2; how the values were chosen
+
+## S38903
+- title: Report ITU-R BT.2408-9, section 3.2 and Table 5 (03/2026)
+- publisher: ITU-R
+- url: https://www.itu.int/dms_pub/itu-r/opb/rep/R-REP-BT.2408-9-2026-PDF-E.pdf
+- published: 2026-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: HLG display gamma adjustment by environment (-0.05 to
+  +0.08), 0.03 just visible, PLUGE black set-up, nominal peak advice
+
+## S38904
+- title: Recommendation ITU-T H.274 (V4), clause 8.37 DSC SEI messages
+  (01/2026)
+- publisher: ITU-T
+- url: https://www.itu.int/rec/T-REC-H.274-202601-I/en
+- published: 2026-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: DSCI and DSCS syntax and semantics, Table 34 hash types
+  with block and digest sizes, digest initialisation, verification
+  period, key source rules, implicit substream association

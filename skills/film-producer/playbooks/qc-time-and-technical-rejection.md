@@ -17,6 +17,31 @@ times; the approval log (who approved what, when, on which version);
 the delivery spec. Loudness and caption figures are not here: read
 `video-editing` (`loudness-standards.md`, `export-and-delivery.md`).
 
+## Short-form loudness numbers (EBU R 128 s1)
+
+Source [S38804] (August 2020), with R 128 [S38803] (November 2023
+edition); both in [sources](../sources.md), read 2026-12-14. Short-form
+is a programme up to about 2 minutes, typically under 30 s: adverts,
+promos, trailers, interstitials. Longer pieces follow R 128 itself.
+
+| Measure | Target or limit | QC tolerance |
+|---|---|---|
+| Programme loudness (integrated) | -23.0 LUFS | +-0.2 LU |
+| Maximum short-term loudness | -18.0 LUFS (+5.0 LU) | +0.2 LU |
+| Maximum true peak | -1 dBTP | +-0.3 dB |
+| Loudness range | not specified | none |
+
+Rules: 1. Normalise the whole mix, not the voice alone. 2. A target
+lower than -23.0 is allowed on purpose and must be indicated, so no
+one raises it. 3. Meter to ITU-R BS.1770 with EBU Tech 3341. 4. R 128
+itself allows +-1.0 LU only where -23.0 is not practical, such as live
+programmes [S38803]; a finished spot has no such case. 5. A
+broadcaster's own spec can be lower: its figure governs.
+Worked case, a 30 s spot read at -22.7 LUFS, short-term max -17.9,
+true peak -0.8 dBTP: loudness off by 0.3 LU (over 0.2): fail; short-
+term max is under -17.8 (-18.0 + 0.2): pass; peak under -0.7: pass.
+Fix: gain -0.3 dB, then re-read all three. Done when all three pass.
+
 ## Part A: is the window enough?
 
 1. QC minutes per file = runtime x passes + fixed checks. Starting

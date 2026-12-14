@@ -20,6 +20,58 @@ Companion to [email authentication](email-authentication.md) and
 4. A report address on another domain needs a permission record, and
    that record may override the address (see below).
 
+## Aggregate report fields [S37506][S37507]
+
+Names as spelled in the RFC 9990 schema. Read in this order.
+
+| Element | Meaning and values |
+|---|---|
+| `report_metadata` | `org_name`, `email`, `report_id`, `date_range` |
+| `date_range` | `begin`, `end`: epoch seconds |
+| `policy_published` | `domain`, `p`, `sp`, `np`, `adkim`, `aspf` |
+| `adkim`, `aspf` | alignment mode: `r` relaxed, `s` strict |
+| `discovery_method` | `psl` or `treewalk` |
+| `testing` | `y` or `n`: the `t` tag as the receiver read it |
+| `row/source_ip` | the connecting IP address |
+| `row/count` | messages with that evaluation |
+| `policy_evaluated` | `disposition`: `none`, `pass`, `quarantine`, `reject` |
+| `policy_evaluated/dkim` | `pass` or `fail`: DKIM alignment, not DKIM |
+| `policy_evaluated/spf` | `pass` or `fail`: SPF alignment, not SPF |
+| `reason/type` | five values, listed below |
+| `identifiers` | `header_from`; optional `envelope_from`, `envelope_to` |
+| `auth_results/dkim` | `domain` (`d=`), `selector` (`s=`), `result` |
+| `auth_results/spf` | `domain`, `scope`, `result` |
+
+- SPF scope: `scope` is optional and its only valid value is
+  `mfrom`: DMARC uses the MAIL FROM domain, never the HELO name
+  [S37506]. An older `helo` scope is not valid in the current schema.
+- Alignment values: `policy_evaluated` shows alignment results
+  (`pass`, `fail`) that already include the `adkim` and `aspf`
+  mode. `auth_results` shows the raw SPF or DKIM result with no
+  DMARC reading: `pass` there and `fail` in `policy_evaluated`
+  means authenticated but not aligned [S37506].
+- Raw SPF results: `none`, `pass`, `fail`, `softfail`, `policy`,
+  `neutral`, `temperror`, `permerror`. Raw DKIM results: the same
+  list minus `softfail`. A `reason` is required when alignment
+  fails and the applied policy differs from the published one;
+  its `type` is `local_policy`, `mailing_list`, `trusted_forwarder`,
+  `policy_test_mode` or `other` [S37506].
+- Outside address rule: when `rua` names an address on another
+  organisational domain, the receiver looks up a TXT record at
+  `<client domain>._report._dmarc.<report host>`. With no valid
+  `v=DMARC1` record there the address is ignored and no report is
+  sent; if that record carries its own `rua` it replaces ours, on
+  the same host only (full rule below) [S37506].
+
+Worked case: a report row for `client.ae` from the platform's IP
+shows `auth_results/spf` `pass` (domain `bounce.platform.example`,
+scope `mfrom`) but `policy_evaluated/spf` `fail`, while
+`auth_results/dkim` `pass` for `d=client.ae` gives
+`policy_evaluated/dkim` `pass`. Read: SPF is authenticated but not
+aligned, DKIM carries DMARC. Action: no change needed to pass; for
+a strict-aligned SPF, ask the platform for a custom return path on
+`client.ae`.
+
 ## Staged rollout durations [judgment]
 
 Each step ends on clean reports, not on the calendar; durations are

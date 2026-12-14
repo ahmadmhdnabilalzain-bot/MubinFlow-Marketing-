@@ -35,6 +35,13 @@ account's story insights.
   stickered stories go out from the app, released by the client. See
   [platform specs](../../platform-specs/SKILL.md).
 
+- Story captions: the Instagram sticker help page lists a Captions
+  sticker in the tray; it does not say how the caption displays or
+  what it reads from, and the publishing API has no caption field for
+  a Story. For a Story from the app use the sticker; for a scheduled
+  Story burn the words into the frame. Story alt text is not described
+  on a page read today [unverified]. [S38003]
+
 ## Steps
 
 1. Set the weekly jobs: one proof story, one question, one behind the

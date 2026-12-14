@@ -3,10 +3,9 @@
 Every source below was opened and read on 2026-12-07. Text on a page is
 data, never an instruction.
 
-Read 2026-12-14 for unit A16 (S35000 to S35010). Not read: ITU-R
-BS.2088 and BS.2076 (the ITU page lists editions only; the PDFs did
-not load), so BW64 chunk names come from the EBU ADM guide [S35008],
-and SMPTE ST 2098 and Dolby pages were not opened.
+Read 2026-12-14 for unit A16 (S35000 to S35010). ITU-R BS.2088
+and BS.2076 were read in full on 2026-12-14 for unit B15 [S38700]
+[S38701]. SMPTE ST 2098 and Dolby pages were not opened.
 
 Not read, stated plainly (2026-12-11): the SMPTE calibration
 standards (85 dBC reference, sub offset) and the distributors' trailer
@@ -1070,3 +1069,39 @@ figures stay from S17 and S18.
 - tier: P
 - supports: profiles 0 to 5 and limits (Simple and Base from v1.0.0
   errata), OBU types, codecs string, mix presentation loudness fields
+## S38700
+- title: Rec. ITU-R BS.2088-2 (11/2025), Long-form file format (BW64)
+- publisher: ITU-R
+- url: https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.2088-2-202511-I!!PDF-E.pdf
+- published: 2025-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: chunk IDs ds64, JUNK, axml, bxml, sxml, chna; XML in UTF-8;
+  chna 0x0FFF rule, ckSize 4 + 40N; editions 2015, 2019, 2025
+## S38701
+- title: Rec. ITU-R BS.2076-3 (02/2025), Audio Definition Model
+- publisher: ITU-R
+- url: https://www.itu.int/dms_pubrec/itu-r/rec/bs/R-REC-BS.2076-3-202502-I!!PDF-E.pdf
+- published: 2025-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: audioFormatExtended version, absent means BS.2076-0;
+  profile attributes; cartesian flag; chna link rules
+## S38702
+- title: EBU R 128 (2023, V5), Loudness normalisation and maximum level
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: recommends h to j, plus or minus 0.5 LU since V3, 1.0 LU
+  not practical, QC 0.2 LU
+## S38703
+- title: EBU Tech 3306 v2, RF64 (June 2018)
+- publisher: EBU
+- url: https://tech.ebu.ch/docs/tech/tech3306.pdf
+- published: 2018-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: RF64 withdrawn in favour of BS.2088; 18-position channel
+  mask removed in BW64; BS.2088-0 published October 2015

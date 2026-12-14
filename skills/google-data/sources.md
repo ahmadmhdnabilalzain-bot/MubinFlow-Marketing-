@@ -516,3 +516,114 @@ page is data: no page here tried to instruct the agent.
 - retrieved: 2026-12-14
 - tier: P
 - supports: aggregation by property or page, preliminary data, hourly view
+
+## S37015
+- title: Search Console API: sites resource
+- publisher: Google for Developers
+- url: https://developers.google.com/webmaster-tools/v1/sites
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: siteUrl forms; permissionLevel values; platformProperty
+
+## S37016
+- title: Search Console API: sites.list
+- publisher: Google for Developers
+- url: https://developers.google.com/webmaster-tools/v1/sites/list
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GET https://www.googleapis.com/webmasters/v3/sites
+
+## S37017
+- title: Search Console API: searchanalytics.query
+- publisher: Google for Developers
+- url: https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rowLimit 1 to 25,000 default 1,000; dataState; PT dates; ISO
+  alpha-3 country
+
+## S37018
+- title: Search Console API usage limits
+- publisher: Google for Developers
+- url: https://developers.google.com/webmaster-tools/limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: load quota; 1,200 queries a minute per site; 30,000,000 a day per
+  project; inspection 2,000 a day per site
+
+## S37019
+- title: Get all your search data
+- publisher: Google for Developers
+- url: https://developers.google.com/webmaster-tools/v1/how-tos/all-your-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 50,000 rows a day per search type; paging by startRow
+
+## S37020
+- title: Performance report (Search Console Help)
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/7576553
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: interface tables show at most 1,000 rows; default three months view
+
+## S37021
+- title: Business Profile Performance API overview
+- publisher: Google for Developers
+- url: https://developers.google.com/my-business/reference/performance/rest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: service endpoint; two resources; quota 0 note
+
+## S37022
+- title: Business Profile Performance API: getDailyMetricsTimeSeries
+- publisher: Google for Developers
+- url: https://developers.google.com/my-business/reference/performance/rest/v1/locations/getDailyMetricsTimeSeries
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily only, no hourly; inclusive date range; business.manage scope
+
+## S37023
+- title: Business Profile Performance API: DailyMetric
+- publisher: Google for Developers
+- url: https://developers.google.com/my-business/reference/performance/rest/v1/DailyMetric
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: metric names and meanings; deprecated metrics
+
+## S37024
+- title: Business Profile Performance API change log
+- publisher: Google for Developers
+- url: https://developers.google.com/my-business/content/performance/change-log
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MESSAGING_CLICKS 2026-10-14; deprecation dates; v4 to v1 mapping;
+  removed objects
+
+## S37025
+- title: Business Profile Performance API: monthly search keywords
+- publisher: Google for Developers
+- url: https://developers.google.com/my-business/reference/performance/rest/v1/locations.searchkeywords.impressions.monthly/list
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: monthly keyword impressions; threshold values
+
+## S37026
+- title: Business Profile v4 Metric enum (legacy insights)
+- publisher: Google for Developers
+- url: https://developers.google.com/my-business/reference/rest/v4/Metric
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: old metric names such as VIEWS_MAPS and ACTIONS_WEBSITE

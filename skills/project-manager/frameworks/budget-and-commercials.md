@@ -73,9 +73,17 @@ pack's 2 per cent tolerance; name it, do not re-derive it.
   person's.
 - A UAE tax invoice shows the supplier's tax registration number and
   must be accurate; the Federal Tax Authority runs a TRN verification
-  service and an e-invoicing programme with legal deadlines [S28].
-  Check the client's current e-invoicing phase with finance and the
-  FTA pages; do not state deadlines from memory [unverified].
+  service [S28].
+- E-invoicing: the dates, who is in which phase, the administrative
+  penalties after go-live and what to do in a system outage are in
+  [e-invoicing: what changes for an agency's invoices](
+  ../../compliance/e-invoicing-agency-invoices.md); that file governs
+  and is re-checked there. Do not quote a date or an amount from this
+  pack. In a plan: add a go-live milestone on the finance owner's
+  calendar, a parallel-run task, and a risk line "invoice not issued,
+  sent or stored in the system" with the finance owner as owner. A
+  late or missed e-invoice is a cost risk to the agency, never to the
+  client's budget line.
 - Payment terms: chase with the Account Manager at due date plus 3
   working days [judgment]; escalate to the Operations Manager at 14
   days late; pausing work for non-payment is the Managing Director's

@@ -155,7 +155,7 @@ Playbooks:
 - [Scope and estimate](playbooks/scope-and-estimate.md): read for scope, hours.
 - [Tracking](playbooks/tracking-implementation.md): read for tags, events.
 - [Forms, CRM, WhatsApp](playbooks/forms-crm-whatsapp.md): read for forms.
-- [Pre-launch QA](playbooks/pre-launch-qa.md): read before going live.
+- [Pre-launch QA](playbooks/pre-launch-qa.md): before live; run order, 2.2.2.
 - [Automated UX checks](playbooks/automated-ux-checks.md): read for scans.
 - [WordPress](playbooks/wordpress-build-maintain.md): read for WordPress.
 - [Shopify](playbooks/shopify-store-setup.md): read when a Shopify store.
@@ -219,7 +219,7 @@ Frameworks:
 - [Spam](frameworks/form-spam-controls.md), [A/B](frameworks/ab-test-hooks.md),
   [staging](frameworks/staging-and-rollback.md), [pipeline](
   frameworks/delivery-pipeline-policy.md): read before live.
-- [Platform limits](frameworks/platform-limits.md): 429, plan caps, imports.
+- [Platform limits](frameworks/platform-limits.md): 429, caps, locales.
 - [Schema, redirects](frameworks/structured-data-redirects.md): read for them.
 - [UAE commerce](frameworks/gulf-commerce.md): read for payments, COD.
 - [Auto-fix limits](frameworks/auto-fix-limits.md): read for a live change.
@@ -244,7 +244,7 @@ Templates, examples, checklists, reference:
 - [Design foundations](../design-foundations/SKILL.md): type, fonts, UI.
 - [Engineering](library/f4/index.md) [quality depth](library/j10/index.md)
 - [Motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.
-- [Real-time 3D](library/w1/index.md), [codecs, KTX2](
+- [Real-time 3D](library/w1/index.md), [codecs, meshopt, KTX2](
   library/w1/3d-compression-2026.md); [teardowns](library/w3/index.md).
 - [Rich sites](w4-index.md) [files](library/rich/index.md) [repos](repos-w4.md)
 - [Interactive features](library/m13/index.md): AR, sound, type, data, physics.

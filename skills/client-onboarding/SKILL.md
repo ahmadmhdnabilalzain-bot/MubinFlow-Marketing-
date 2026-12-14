@@ -233,17 +233,17 @@ Checklists:
 Reference:
 - [UAE angle](uae.md): read for licence, permits, languages, calendar,
   invoicing and message norms.
-- [Tools](tools.md): read when using forms, drives, project tools
-  or any platform API.
+- [Tools](tools.md): read for forms, drives, project tools, APIs.
 - [Sources](sources.md): read to check a source behind a tag.
-- [G1 index](g1-index.md): read for platform set-up and the tracking audit:
+- [G1 index](g1-index.md): read for set-up and the tracking audit:
   [Google](frameworks/setup-google.md), [Meta](frameworks/setup-meta.md),
   [other platforms](frameworks/setup-other-platforms.md),
   [domain and email](frameworks/setup-domain-email.md),
+  [Search Console](frameworks/setup-search-console.md),
+  [GA4 to BigQuery](frameworks/setup-ga4-bigquery.md),
   [set-up playbook](playbooks/platform-setup-and-audit.md),
-  [tracking audit](checklists/tracking-audit.md),
-  [Marsa Dental](examples/g1-setup-marsa-dental.md),
-  [Zaitoon Bakery](examples/g1-setup-zaitoon-bakery.md); DNS script
-  `scripts/dns-auth-check.mjs`.
+  [tracking audit](checklists/tracking-audit.md), examples
+  [Marsa](examples/g1-setup-marsa-dental.md) and
+  [Zaitoon](examples/g1-setup-zaitoon-bakery.md); DNS script.
 - [Intake risk and discovery](library/l4/index.md): read for due
   diligence, conflicts, data migration, workshops, brand audit, 90-day plan.

@@ -72,9 +72,29 @@ check the minimum before promising a lookalike [unverified].
 
 ## 4. LinkedIn
 
+- Page roles to request, exact [S37809]: super admin (everything,
+  including manage admins and edit Page; stays with the client);
+  content admin (post, boost, post jobs, events, messages, analytics;
+  no admin management or Page edit); analyst (view and export
+  analytics only). Ask for content admin for the agency's posting
+  user and analyst for a reporting-only user.
+- Paid media roles, added on the Manage admins screen, Paid media
+  admins tab [S37810][S37811]: Sponsored Content poster admin (create
+  and edit Sponsored Content, sponsor Page posts in Campaign Manager,
+  create direct sponsored content that does not show on the Page);
+  Lead Gen Forms manager (download leads in Campaign Manager);
+  Landing Pages admin (landing pages and their leads in Recruiter).
+  They can be given without a Campaign Manager ad account.
 - Campaign Manager account created by the client owner for the
-  company Page; the Page needs a Page admin who accepts the agency as
-  Sponsored Content poster or admin as the task needs [S5609].
+  company Page. Sponsored Content ads can only be made on behalf of a
+  Page through a Campaign Manager ad account [S37809].
+- Adding someone: the super admin does it (Settings, Manage admins);
+  the person must be a 1st, 2nd or 3rd-degree connection and follow
+  the Page, with a verified account [S37811][S37812]. When it fails:
+  pending requests unanswered, an unverified account, the Page's
+  admin limit (it varies by Page and counts all roles), or the daily
+  limit (wait 24 hours) [S37812]. A super admin of the parent Page
+  is not made admin of a Showcase Page automatically [S37811].
 - Insight Tag: Measure, Signals manager, Insight Tag, then the
   install route: copy, send to a developer or tag manager [S5609]. Use
   straight quotes when pasting, place it once in the global footer

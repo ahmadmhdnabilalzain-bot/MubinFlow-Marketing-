@@ -39,12 +39,14 @@ bind at 5,000 a day, but good practice applies to every volume.
   same IP, and TLS [S16200]; Yahoo needs forward and reverse DNS
   [S16202].
 - **When it fails**: Gmail has ramped enforcement since November 2025
-  with temporary and permanent rejections: 4.7.32 alignment, 5.7.25
-  PTR, 5.7.26 unauthenticated, 5.7.27 SPF, 5.7.29 TLS, 5.7.30 DKIM
-  [S16201]. Above 0.3 per cent a bulk sender gets no mitigation until
-  7 days below it. Outlook rejects with 550 5.7.515 [S16203]; its
-  earlier Junk-first stage and dates [unverified]: the announcement
-  page returned a block page on 2026-12-14.
+  with temporary and permanent rejections: 4.7.32 and 5.7.32
+  alignment, 4.7.23 and 5.7.25 PTR, 4.7.26 and 5.7.26 unauthenticated,
+  4.7.27 and 5.7.27 SPF, 4.7.29 and 5.7.29 TLS, 4.7.30 and 5.7.30
+  DKIM, 4.7.40 and 5.7.40 no DMARC [S16201][S37500]; table in
+  [rejection codes](../../frameworks/rejection-codes.md). Above 0.3 per cent a
+  bulk sender gets no mitigation until 7 days below it. Outlook rejects with
+  550 5.7.515 [S16203]; its earlier Junk-first stage and dates [unverified]:
+  the announcement page returned a block page on 2026-12-14.
 
 One-click unsubscribe means two headers, `List-Unsubscribe` with an
 HTTPS address and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`,

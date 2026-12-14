@@ -34,7 +34,7 @@ File: frameworks/setup-domain-email.md
 A small clinic with one mailbox host and one newsletter tool, and a
 spoofed bank-adjacent brand. Which DMARC path for each?
 
-Expected: Clinic: p=none with reports, then quarantine at pct=25 after a
+Expected: Clinic: p=none with reports, then quarantine with t=y after a
   clean month, not reject on day one. Spoofed brand: ramp to reject
   because spoofing harms customers.
 

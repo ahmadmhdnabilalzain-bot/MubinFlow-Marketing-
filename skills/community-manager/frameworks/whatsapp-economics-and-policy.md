@@ -5,6 +5,47 @@ S16900 to S16903).
 Prices change on the first day of a quarter, so re-read the rate card
 before a client sees a number.
 
+## Template category from content (Meta, updated 2026-12-03) [S38940]
+
+Meta sets the category from what the template says, not from what you
+pick. Two tests make a template utility; it must pass both [S38940]:
+
+1. Non-promotional: no promotional or persuasive intent.
+2. Specific to or requested by the user (their order, account,
+   service, transaction), or essential or critical to them (safety,
+   public service, disruption, fraud, recall, legal notice).
+
+Rules that decide the category [S38940]:
+
+- Marketing: any mixed content (an order update with a promo, a survey
+  with promotional content); any template whose content is unclear
+  (only `{{1}}` or "Congratulations!"); awareness, sales, retargeting
+  (even when the user asked), app promotion, relationship building.
+- Utility: opt-in confirmation, order and transaction updates, account
+  alerts, a feedback survey tied to a named order or interaction (a
+  generic survey is not utility), continuing a conversation the user
+  asked to move to WhatsApp. No upsell, cross-sell, offer or renewal
+  push inside it.
+- Authentication: one-time passcodes only, with the library template,
+  a copy-code or one-tap button, no URLs, media or emoji, parameters
+  up to 15 characters. A utility or marketing template that carries a
+  passcode is rejected 1 day after notice (from 2026-12-01).
+- A utility template judged marketing is approved as marketing (since
+  2025-04-09; `allow_category_change` is now the default behaviour).
+  Review can be asked within 60 days of creation or of the change.
+- Recheck of approved templates: utility that should be marketing gets
+  1 day notice (`template_category_update` webhook, `correct_category`
+  field); after a warning for misuse there is no notice. API check:
+  `GET /<WABA_ID>/message_templates?fields=category,correct_category`;
+  a mismatch is applied on the first day of the next month.
+- Misuse ladder: warning; utility volume rate-limited (error `131064`,
+  7 days minimum); utility restriction (7 days, 30 for repeats);
+  portfolio restriction (30 days).
+- Worked case: "Your order {{1}} is on its way. Get 10% off your next
+  order" is mixed content: marketing. Split it: one utility template
+  for the dispatch, one marketing template for the offer, sent only
+  to people who opted in to marketing.
+
 ## When to use
 
 Use before a client switches on WhatsApp replies, when a monthly bill

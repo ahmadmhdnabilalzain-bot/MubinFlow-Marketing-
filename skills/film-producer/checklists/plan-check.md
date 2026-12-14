@@ -43,6 +43,20 @@ written in Open items.
 8. Each task has an agent or a person and an owner. Evidence: the
    Who does what table.
 
+## Camera, light and delivery
+11. Every camera line names format, codec, drive, fps and the installed
+    licence; an Xtreme row above 120 fps names the ambient against
+    +40 C. Evidence: the camera rows (`camera-specs-and-flicker.md`).
+12. Every artificial-light shot has P, F, n, angle and E in periods, or
+    "unknown, test"; every fixture has a TLCI Qa or a chart frame.
+    Evidence: the light rows (`flicker-and-tlci.md`).
+13. Rates are ratios with a slow factor; conforms name the runtime
+    change. Evidence: the rate rows (`frame-rate-arithmetic.md`).
+14. Short-form masters carry -23.0 LUFS, short-term max -18.0, true
+    peak -1 dBTP with the QC tolerances; offload copies carry an
+    ascmhl generation; each deliverable has a synthetic-elements and
+    a label cell. Evidence: the QC and disclosure rows.
+
 ## Score
 9. The plan score is shown with evidence for each line. Evidence: the
    score table and its gates.

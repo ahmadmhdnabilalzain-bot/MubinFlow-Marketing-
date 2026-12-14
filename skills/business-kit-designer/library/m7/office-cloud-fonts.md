@@ -1,8 +1,9 @@
 # Office cloud fonts: policy, minimum builds, and what to embed
 
 Verified: 2026-12-14 (Microsoft's "Cloud fonts in Office", last
-updated 12 March 2025 on the page, and "Benefits of embedding custom
-fonts" read today; no Office program was run here).
+updated 12 March 2025 on the page, "Benefits of embedding custom
+fonts", and the two Microsoft Learn privacy-control pages read today;
+no Office program was run here).
 
 Use when: a client's staff will edit a Word, PowerPoint or Excel
 template, a brand font is not on their machines, a template renders
@@ -11,8 +12,52 @@ manager's laptop". Not for: the template build (see [office
 templates](../j3/office-templates.md)); the direction traps (see [Arabic
 in Office tools](arabic-in-office-tools.md)).
 
-Map: the rule from "The policy"; the builds from "Minimum builds"; the
-Arabic fonts from "In the list"; the decision from "Choose".
+Map: the switch values from "The admin switch"; the rule from "The
+policy"; the builds from "Minimum builds"; the Arabic fonts from "In
+the list"; the decision from "Choose".
+
+## The admin switch
+
+Cloud fonts are listed as a connected experience that downloads online
+content [S34407], so that is the setting an administrator changes
+[S38302][S38303]. Exact values:
+- Windows, cloud fonts: registry key
+  `HKCU\Software\Policies\Microsoft\office\16.0\common\privacy`,
+  value `DownloadContentDisabled`, type DWORD, 1 = enabled, 2 =
+  disabled [S38302]. Group Policy name: "Allow the use of connected
+  experiences in Office that download online content".
+- Windows, all connected experiences: same key, `DisconnectedState`,
+  DWORD, 1 = enabled, 2 = disabled; disabled also switches cloud fonts
+  off [S38302].
+- Mac, cloud fonts: preference domain `com.microsoft.office`, key
+  `OfficeExperiencesDownloadingContentPreference`, type Boolean, TRUE =
+  enabled, FALSE = disabled [S38303].
+- Mac, all connected experiences: same domain, key
+  `ConnectedOfficeExperiencesPreference`, Boolean; FALSE also switches
+  cloud fonts off [S38303].
+Rules:
+1. To turn cloud fonts off on Windows write 2, not 1 [S38302]. Trap:
+   Microsoft's sample .reg file on the same page writes
+   `dword:00000001` for every value, while its table above defines 1
+   as enabled. The table governs, because it states what each value
+   means; the sample is an illustration [S38302].
+2. If the value is not set, the experience is on [S38302][S38303]. A
+   missing font on one machine therefore means one of: the value is
+   set to disabled, the host is blocked, or the app is below the
+   minimum build.
+3. On Mac, a user signed in with a work or school account, and a user
+   of Office LTSC Standard for Mac 2024, cannot turn the experience off
+   in Preferences, Privacy; only the preference does. Other users can
+   [S38303].
+4. The user's own route on Windows is File, Account, Manage Settings,
+   Optional connected experiences [S34405]. The Learn page governs for
+   an administrator, the support page for a user; both are Microsoft's.
+
+Worked case (invented): five laptops at a clinic show Calibri in place
+of Dubai. Check order: app build against "Minimum builds"; `fs.microsoft.
+com` reachable; then read `DownloadContentDisabled` on one laptop. It is
+2, set by the IT contractor's script. Ask the client's IT to delete the
+value or set 1; restart Word. If the IT policy must stay, embed the font.
 
 ## The policy
 

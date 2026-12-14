@@ -1,0 +1,84 @@
+# Playbook: the preview clock
+
+## Trigger
+A piece is due; a preview is out, a client has answered, or has not.
+Every hour below is an elapsed clock hour counted from the minute the
+preview shows in the client's app [S37600]. Times are the product's
+rules, not examples.
+
+## The clock (read first)
+
+| Step | Who | Limit | No reply |
+|---|---|---|---|
+| First preview out | agency | at least 5 days before due | n/a |
+| First answer | client | 48 hours | approval |
+| Revision back | agency | 24 hours from the revision ask | n/a |
+| Final preview answer | client | 24 hours | approval |
+
+- The second preview is final. A final "no" takes the piece off the
+  schedule; no refund [S37600].
+- Silence at either client step is approval; the piece goes out as it
+  stands [S37600].
+- One free revision per piece, on clear workable feedback [S37601].
+
+## Numbered checks (run in order)
+1. **Which preview?** First or final. Done when the log names it.
+2. **Inside the window?** Compare the client's message time with the
+   window's end. Done when both times are in the log.
+3. **Class of the answer.** Approve; clear workable change (the free
+   revision); rework or new direction (change order); reshoot (change
+   order); unclear (questions back). One class per point.
+4. **Same class given earlier?** Look in the log. A point already
+   used as the free revision is not free again; a point that undoes an
+   earlier written approval is a change request: show the approval,
+   ask what changed ([feedback rounds](feedback-rounds.md)).
+5. **A "no" on the first preview** is feedback: ask what to change,
+   in one message; the 48 hours keep running. A "no" with no workable
+   point by the end of the window is silence: approval.
+6. **A final "no" inside the final window** takes the piece off the
+   schedule on the minute it arrives. No refund, no new clock, no
+   second revision. Tell the client in writing what happens next.
+7. **A "no" after the window closed** does not reopen it: silence
+   already approved. If the piece has not gone out, tell the client
+   the approval stands and offer a change order for a new piece.
+8. **Feedback on the final preview** is not a second free revision.
+   Offer a change order (paid first) or the piece as it stands; the
+   24 hours keep running while the client chooses.
+9. **A reshoot is asked.** Write the change order
+   ([present the plan](present-the-plan-and-field-work.md)). Unpaid:
+   nothing is booked and no work starts; the clock is not paused. If
+   the window closes unpaid, the piece goes as it stands. Send one
+   reminder, from the template, before the window ends.
+10. **Record and confirm** every step in writing the same day.
+
+## Worked case
+Piece due Thursday 24 December 2026. First preview shows Saturday 19
+December 10:00 (five days before). Window ends Monday 21 December
+10:00. On Sunday 20 December 15:00 the client writes "change the second
+line": a clear workable point, so the free revision (check 3). The
+revision shows Monday 21 December 12:00, inside the 24 hours; it is
+final. Window ends Tuesday 22 December 12:00. On Tuesday 09:00 the
+client writes "no" (check 6): the piece comes off the schedule at
+09:00, no refund; we confirm in writing and offer a new piece as a
+change order. Had the client written "also reshoot the cover" on
+Tuesday 09:00, that is check 9: a change order, unpaid by 12:00, so
+the piece goes as it stands. Had the client written "no" on Tuesday
+13:00, that is check 7.
+
+## Refunds and credits
+- A refund goes to the client that paid, on the operator's word,
+  through the payment provider; never to a person (a contact, a
+  creator, a manager) and never as cash or a favour [S37601].
+- No refund exists for a final "no", cancelled work or a lost slot.
+- The one full refund: a UGC creator who does not respond within 3
+  working days; the paying client is refunded in full, the creator
+  gets a warning [S37601].
+- Do not offer a credit, voucher or discount; a credit note is only
+  the correcting invoice document, issued to the client's company
+  ([chase payment](../library/g8/chase-payment.md)).
+
+## Linked facts
+- Meta insights breakdowns and async report jobs (quota): the
+  platform-specs pack, `../platform-specs/SKILL.md`, insights.
+- Purchase de-duplication and transaction IDs: the measurement pack,
+  `../measurement/SKILL.md`, de-duplication.

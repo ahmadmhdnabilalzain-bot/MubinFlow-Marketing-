@@ -369,3 +369,13 @@
 - supports: Federal Decree Law 45 of 2021 in force 2 January 2022;
   consent default with exceptions; rights to correct and restrict;
   cross-border transfer rules; the text is in Arabic only
+
+## S37221
+- title: Build a query
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/search/integrate/build-a-query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 16 KB URL cap, OR before AND from 4 Dec 2026, stream differences,
+  reposts, long posts, quotes

@@ -70,9 +70,14 @@ Circular No. 14/2021, dated 31 May 2021, addressed to all banks
   (5.9).
 - Enforcement: supervisory action, fines, removal of managers; the
   Central Bank may require an arrangement to end (Art 11).
-The regulation sets no fixed day count for the notice of non-objection;
-it only says "prior". Ask the client's compliance team for its own
-lead time and put it in the timeline.
+Circular 14/2021, read in full on 2026-12-14, sets no fixed day count
+for the notice of non-objection, no parallel-run, testing or
+independent-review step, and no review interval for the outsourcing
+policy: the Board approves the policy (Art 2.5.1) and nothing more
+[S37]. The annual Board review is in Circular 1/2026 Art 4 for risk
+appetite, tolerance and continuity plans [S37103]; a separate
+interval for the outsourcing policy was not found. Ask the client's
+compliance team for its own lead time and put it in the timeline.
 
 ## 2. Operational Risk Management Regulation (Circular 1/2026)
 
@@ -87,18 +92,36 @@ text [unverified against the circular].
 - New operational resilience framework: identify critical operations;
   map people, technology, data, facilities and third-party
   dependencies for each.
-- Board duties: approve and review at least annually the risk appetite
-  and tolerance, disruption tolerances and the written continuity plan.
-  Management reports actual or expected breaches of risk limits to the
-  Board. Banks and (re)insurers submit an annual report on internal
-  controls to the Board and the Central Bank.
+- Board duties (Art 4): approve and review at least annually the risk
+  appetite and tolerance, the tolerance for disruption and the
+  continuity and recovery plans [S37103][S37104]. The plans' review
+  may go to a committee, but the Board itself revisits them at least
+  every three years [S37103]. Management reports actual or expected
+  breaches of limits to the Board. Banks and (re)insurers submit an
+  annual report on internal controls (Art 5) [S37103].
 - Incident notice: within 4 hours of a material event affecting a
   critical operation; a summary within 24 hours; high-risk incidents
   notified within 72 hours under the Board-approved classification.
-- Change notice: for material changes to critical operations, notify
-  the Central Bank at least 30 calendar days before, give an external
-  expert's report and obtain written no-objection first.
-- Outsourcing: the institution keeps enough in-house expertise and may
+- Change notice (Art 12) [S37103][S30817]: a material change to a
+  critical operation, or one that could materially affect customers,
+  needs these in order:
+  1. Pre-implementation testing and a rollback plan.
+  2. Assessment of the change and its controls by an independent
+     external expert.
+  3. Notice to the Central Bank with the expert's report at least 30
+     calendar days before go-live.
+  4. The Central Bank's written no-objection before go-live (Art
+     12.5).
+  The 2018 regime had no change-notice rule [S37103]. No parallel-run
+  step appeared in any text read; ask the client if it requires one.
+- Continuity and recovery plans are tested at least annually for
+  critical operations (Art 11) [S37103][S37104].
+- Outsourcing (Art 13) [S37103]: risk assessment and due diligence
+  first; the Central Bank's no-objection before outsourcing anything
+  that could significantly affect critical operations if disrupted;
+  audit and inspection rights and Central Bank on-site examination in
+  the contract; an exit plan with the time and cost to replace the
+  provider. The institution keeps enough in-house expertise and may
   not lean too far on outsourcing; the Central Bank can require an
   arrangement or an over-dependent critical operation to end.
 - Data: the Master System of Record stays in the UAE even when the
@@ -147,7 +170,8 @@ by" the Central Bank [S30816]. State only what the contract says.
 
 - The Gazette publication date of Circular 14/2021, and so the day it
   took effect.
-- The text of Circular 1/2026 and its transition terms.
+- The text of Circular 1/2026, its transition terms and any
+  parallel-run duty.
 - Any CBUAE rulebook text for insurers' outsourcing.
 Ask the client's compliance lead for the circulars it relies on and
 cite those, not this file, in a contract.

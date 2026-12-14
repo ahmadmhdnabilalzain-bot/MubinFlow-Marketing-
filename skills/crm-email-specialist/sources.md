@@ -2465,3 +2465,92 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: delay action types, including day of week and time of day
+## S37500
+- title: Email sender guidelines: SMTP error reference (Gmail)
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/3726730
+- published: 2026-12-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gmail 4xx and 5xx codes: 4.7.23, 4.7.24, 4.7.26 to 4.7.30, 4.7.32,
+  4.7.40, 5.7.24 to 5.7.30, 5.7.32, 5.7.40 with their texts; no 4.7.31
+## S37501
+- title: Email sender guidelines (Gmail)
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Spam rate under 0.10 and never 0.30; one-click unsubscribe
+  headers; 4.7.28 quota handling, 10 minutes; 550 5.7.1 and IPv6 PTR errors
+## S37502
+- title: SMTP Error Codes
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/smtp-error-codes/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Yahoo 421, 451, 553, 554 classes, PH and TS texts, policy
+  rejections including header too big, never retry 5xx
+## S37503
+- title: Sender Requirements and Recommendations
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Spam rate under 0.3 per cent counted on inbox mail; one-click
+  unsubscribe; unsubscribe within 2 days
+## S37504
+- title: RFC 5322 Internet Message Format
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc5322.txt
+- published: 2008-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: Section 2.1.1 line limits 998 MUST and 78 SHOULD; section 2.2.3
+  folding
+## S37505
+- title: RFC 2047 MIME Part Three: message header extensions
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc2047.txt
+- published: 1996-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: Encoded-word at most 75 characters; header line with encoded-words
+  at most 76
+## S37506
+- title: RFC 9990 DMARC Aggregate Reporting
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc9990.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: Report schema elements, alignment r and s, SPF scope mfrom only,
+  reason types, section 4 verifying external destinations
+## S37507
+- title: RFC 9989 DMARC
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc9989.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: Obsoletes RFC 7489; tags, t=y testing, no pct
+## S37508
+- title: BIMI Internet-Draft, version 15
+- publisher: IETF Datatracker
+- url: https://datatracker.ietf.org/doc/draft-brand-indicators-for-message-identification/
+- published: 2026-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: BIMI tags v, l, a, lps, avp; declination; DMARC enforcement and
+  pct=100 conditions
+## S37509
+- title: Set up BIMI (Gmail)
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/10911320
+- published: 2026-12-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gmail BIMI needs VMC or CMC PEM; p quarantine or reject, pct=100;
+  SVG Tiny PS, 96 pixels, 32 KB

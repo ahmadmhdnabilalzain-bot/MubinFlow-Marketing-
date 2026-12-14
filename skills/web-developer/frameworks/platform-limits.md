@@ -7,6 +7,38 @@ vendor can lower limits without notice; a 429 is the final word.
 Prices are as listed by the vendor in dollars; confirm the dirham
 price at checkout. [judgment]
 
+## The limits that decide a job (read 2026-12-14)
+
+| Platform | Limit | Value |
+|---|---|---|
+| Shopify REST | scope of the bucket | per app, per store |
+| Shopify REST | bucket and refill | 40, 2 a second; x10 on Plus |
+| Shopify GraphQL | nodes per connection page | 250 at most |
+| Shopify orders | history an app sees | last 60 days |
+| Shopify orders | for older orders | `read_all_orders` scope |
+| Shopify lists | deepest page walk | 25,000 objects |
+| WooCommerce REST | default page size | 10 (`per_page`) |
+| Webflow Data API | records per list call | `limit` 100 |
+| Webflow Localize | locales counted | secondary only |
+| Webflow Localize Essential | locales, words | 3; 10,000 per locale a month |
+| Webflow Localize Advanced | locales, words | 10; 50,000 per locale a month |
+| Framer | bandwidth add-on | $50 per 100 GB, 2 TB max |
+| Framer | extra editor | $20 a month |
+
+[S39106][S39107][S39108][S39109][S39110][S39113] Prices in dollars.
+
+**Order backfill rule.** Loading past orders into a tracking or CRM
+job: 1. Ask for the oldest order date. Shopify older than 60 days
+needs `read_all_orders`, which the store owner must approve for the
+app; without it the job silently stops at 60 days. 2. Page by cursor
+at `first: 250`, never above. 3. Past 25,000 orders, use a bulk
+operation, not pages. 4. Pace to the bucket (REST 2 a second).
+Worked case: 18,000 orders at 250 a page is 72 calls; the same job
+on WooCommerce at the default `per_page` of 10 is 1,800 calls, so set
+`per_page` and read `X-WP-TotalPages`. Its page states no maximum:
+raise it step by step and keep the largest value that does not fail.
+[S39106][S39107][S39113][judgment, arithmetic]
+
 ## Shopify: API limits by plan
 
 Most limits are a leaky bucket: each request adds marbles, the
@@ -75,26 +107,55 @@ stays under the rate. [S34000]
 
 ## Webflow: API, plan and locale caps
 
-- Data API: 60 requests a minute on Starter and Basic site plans,
-  120 on CMS, eCommerce and Business, custom on Enterprise. The
-  pricing page now names Premium, which the limit page does not
-  list: confirm its figure before a job. One successful site publish
-  a minute. Per API key. `Retry-After` is typically 60 s. [S34007]
-- The Team platform plan lists: 20,000 CMS items, 100 collections,
-  100 fields (20 reference) per collection, 500 static pages, a
-  content-management API of 600 requests a minute, cache TTL for the
-  delivery API of 2 minutes, and unlimited form submissions. [S34008]
-- Localize: Team includes 2 locales. Localize Essential: up to 3
-  locales and 10,000 words a month; Localize Advanced: up to 10
-  locales and 50,000 words a month. Both cover CMS, static pages
-  and localised SEO. Arabic plus English is one extra locale: count
-  words of both languages' new content, not only the source. [S34008]
-- Not read today: CMS item and collection caps of the Premium site
-  plan, the 301 redirect cap and field caps by site plan (the help
-  centre refused the read). Do not quote them; read the live plan
-  table first. [S34008]
+Two Webflow pages disagree on plan names. The pricing page (read
+2026-12-14) lists site plans Starter, Basic and Premium; the Data API
+rate-limit page still lists Starter and Basic, CMS, eCommerce and
+Business. The pricing page governs the plan, the developer page
+governs the rate limit and is not yet updated for Premium: confirm
+Premium's figure from the `X-RateLimit-Limit` header. [S39108][S39109]
+
+- Data API: 60 requests a minute on Starter and Basic, 120 on CMS,
+  eCommerce and Business, custom on Enterprise. 429 carries
+  `Retry-After`, typically 60 s; every reply has `X-RateLimit-Limit`
+  and `X-RateLimit-Remaining`. One successful publish a minute. Per
+  API key. List calls: `limit` at most 100. [S34007][S39109]
+- Site plans (yearly price): Starter free, 2 static pages, 50 CMS
+  items, 20 collections, 1 GB; Basic $15, 300 static pages, 10 GB,
+  no CMS; Premium $25, 40 collections, 20,000 CMS items, 50 GB.
+  Premium bandwidth steps, yearly price a month: 100 GB $20, 150 GB
+  $40, 200 GB $60, 300 GB $100, 400 GB $140, 500 GB $174, 750 GB
+  $274, 1 TB $374, 1.5 TB $574, 2 TB $774, 2.5 TB $974. [S39108]
+- Platform plan Team ($2,500 a month, annual contract): 500 static
+  pages, 100 collections, 100 fields with 20 reference fields per
+  collection, 600 CMS API requests a minute, 2 locales included.
+  [S34008][S39108]
+- Workspace seats, yearly price: full $39, limited $15, free viewers
+  $0; Team includes 5 full and 5 limited seats. [S39108]
+- Localize, price per locale a month (yearly; monthly): Essential $9
+  ($12), up to 3 locales, 10,000 words per locale a month; Advanced
+  $29 ($35), up to 10 locales, 50,000 words per locale a month. The
+  primary locale is not counted. Both cover CMS, static pages and
+  localised SEO. [S39108]
+- Locale flag: `GET /v2/sites/{id}` returns `locales.primary` and
+  `locales.secondary[]`, each with `id`, `cmsLocaleId`, `enabled`,
+  `subdirectory`, `tag`. Count only `secondary`. CMS calls take
+  `cmsLocaleId`, not `id`. Whether a locale with `enabled: false`
+  still counts against the cap is not stated: ask before disabling
+  one to save money. [S39109]
+- Arabic plus English: Arabic is the secondary locale, one locale;
+  Essential at one locale is $9 a month. Word caps are per locale, so
+  an Arabic copy of 8,000 words fits Essential once and is exhausted
+  by a second pass; translate once, then edit by hand.
+  [S39108][judgment, arithmetic]
+- Not stated on the pricing page: the 301 redirect count and the
+  field caps for Basic and Premium (the redirect row shows no number).
+  The help centre refused an automated read today. Do not quote a
+  figure; read the live plan table first. [S39108]
 
 ## Framer: caps and add-on arithmetic
+
+Site plan prices a month: Basic $10, Pro $30, shown at the billing
+cycle chosen at checkout. Page caps match the earlier read. [S39110][S34009]
 
 | Cap | Basic | Pro | Ceiling with add-ons |
 |---|---|---|---|
@@ -102,23 +163,28 @@ stays under the rate. [S34000]
 | CMS collections | 2 | 10, then $40 per 10 | 40 |
 | CMS items | 1,000 | 2,500, then $20 per 10,000 | 40,000 |
 | Automations | 3 | 10 | custom |
-| Bandwidth | 50 GB | 100 GB, then $6 per 10 GB | 2 TB |
+| Bandwidth | 50 GB | 100 GB | 2 TB |
 
-Free: 10 collections, 1,000 pages, one free locale, 5 MB uploads.
-[S34009]
-
+- Bandwidth: past the plan, overage is $6 per 10 GB; the add-on is
+  $50 per 100 GB, 2 TB at most, a lower rate. At 100 GB over the
+  plan, overage is $60 and the add-on $50: buy the add-on once usage
+  is steady. [S39110][judgment, arithmetic]
+- Seats: 10 editors on Basic and Pro; extra editors $20 a month;
+  viewers free. [S39110]
+- Free plan: 10 collections, 1,000 pages, one free locale, 5 MB
+  uploads, 5 GB bandwidth, 1 automation. [S39110]
 - Locales: up to 20, $20 per locale a month, paid from credits and
-  the plan bill. [S34009]
+  the plan bill. [S39110]
 - Site redirects are listed under Pro, not Basic; the count is not
-  shown on the page. Static
-  files: 50 (500 with Advanced Hosting). Advanced Hosting adds up
-  to 6 rewrites, 6 firewall rules and custom Permissions-Policy,
-  Referrer-Policy and X-Frame-Options headers. [S34009]
+  shown on the page. Static files: 50 (500 with Advanced Hosting).
+  Advanced Hosting adds up to 6 rewrites, 6 firewall rules and custom
+  Permissions-Policy, Referrer-Policy and X-Frame-Options headers.
+  [S39110]
 - Worked add-on: 400 products with four filter collections needs 5
   collections: Basic (2) fails, Pro (10) passes with no add-on. A
   catalogue of 6,000 items on Pro: 2,500 plus one pack (10,000) is
   12,500, enough, cost one $20 pack. A site of 450 pages: 150 plus
-  3 packs of 100 = 450, $60 over the plan price. [S34009]
+  3 packs of 100 = 450, $60 over the plan price. [S39110]
 - The page gives ceilings, not the total at each pack; where a
   number lands on a ceiling (40,000 items needs 4 packs, but 2,500
   plus 40,000 would pass 40,000), confirm in the purchase dialogue.

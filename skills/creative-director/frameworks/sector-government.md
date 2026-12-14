@@ -1,10 +1,88 @@
 # Government: sector creative judgement
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (design system 4.0.4, national policy)
+[S38910][S38911][S38912][S38913]
 
 Load for ministries, authorities, municipalities, public-benefit
 campaigns and any work that carries a state symbol. The agency is a
 guest in someone else's identity here. Rules live in compliance.
+
+## UAE Design System defaults and national policy (federal work)
+
+Read when the client is a federal entity or the brief says "follow
+the UAE Design System". A private client is not bound; use it as a
+reference. Fonts and tokens are in `design-foundations`; these are the
+layout and colour defaults a creative director checks (design system
+4.0.4, TDRA) [S38910].
+
+- Breakpoints (min width): xs 480, sm 640, md 768, lg 1024, xl 1280, 2xl 1536 px
+- Approach: mobile first, start at 320 px, fluid layout
+- Container: `aegov-container`, one per section, never one wrapper
+- Container side padding: 12 px below 640; 20 at sm; 14 at md; 24 at lg and up
+- Container maximum: 1536 px, inner content 1488 px, centred
+- Grid: 6 columns (1/6 = 16.667%), 4 and 3 columns by width; 12 only for large
+  screens
+- Gutter: 24 px (`gap-6`) on large screens; 16 px (`gap-4`) smaller
+- Spacing unit: 0.25rem (4 px); steps of 2 px to 16 px, then 4 px to 48 px
+- Between blocks, sections: 32 to 48 px; 48 to 96 px
+- Direction: logical properties (`ps-`, `me-`, `text-start`); Arabic mirrors
+- Primary, secondary: `color-primary` aegold, `color-secondary` camel
+- Support colours: `color-primary-support` camel, `color-secondary-support`
+  desert
+- Neutrals: environment `whitely` (50 to 500 only), `slate`; text AE Black
+- Ministries: core palette fixed, no exceptions
+- Authorities: core palette recommended; may swap the primary colour
+- Own palette: add as a new colour, ramp 50 to 950, never replace one
+- AE Gold `#B68A35`: not a component background; use `#90702a`
+- Contrast: 4.5:1 text, 3:1 large text and graphics (WCAG 2.2 AA)
+- Gradient: same tonality (950 to 50); never UAE Green to UAE Gold
+- Background pattern: not on the home page above the footer section; inner pages
+  only above 4.5:1; about 8% darker than the ground
+
+- Full-width sections only for a hero or a campaign site; keep text in
+  a container. Lines get too long from 2 500 px [S38910].
+- Check a campaign landing page against the table before sign-off;
+  a creative that breaks a row goes back with the row named.
+
+National Digital Accessibility Policy (TDRA, March 2024) [S38911]
+[S38912]:
+
+- Applies to: federal ministries, authorities, institutions; semi-government
+  entities, contractors and service providers; others encouraged (Article 3)
+- Minimum: public service sites meet WCAG 2.1 AA (Article 10, Annex 1)
+- Protected: people of determination; senior citizens, aged 60 or over (Article
+  1)
+- Involvement: no decision without them (Article 4)
+- Officer: each federal entity names a Digital Accessibility Officer (Article 6,
+  Annex 2)
+- Statement: policy and statement on sites and apps (Article 12)
+- Journeys: several channels; accessibility info in service cards (Article 11)
+- Indicators: entities train staff (sign language included) and report; TDRA
+  reviews yearly through the Digital Government Enablers Indicators (Articles 6,
+  8, 14)
+
+Sign language for service videos [S38911][S38913]:
+
+1. Which: important prerecorded video, such as service guides; the
+   policy feature maps to WCAG 1.2.6 (Level AAA), sign-language
+   interpretation of prerecorded audio in synchronised media.
+2. How: an interpreter in the video stream (technique G54), or a
+   synchronised interpreter video the player overlays or shows in
+   another viewport (G81).
+3. Beside it, not instead of it: captions (1.2.2, A), audio
+   description (1.2.5, AA) and a transcript.
+4. The interpreter is a person fluent in the signing language of the
+   audience; a Deaf reviewer approves the cut. The policy and the
+   source give no minimum frame size or length: say "not stated".
+5. Packaging: allow a picture-in-picture area that stays clear of
+   captions and the logo; deliver a clean version and a signed version.
+
+Worked case: a ministry's 90-second "renew your licence" guide. The
+brief lists captions only. Add: signed overlay (G81) as a second file,
+audio description track, transcript on the page; state that 1.2.6 is
+AAA and that the policy names sign language as a feature, not a
+percentage of videos. Note: the policy PDF itself was not opened;
+articles are as quoted by the design system's accessibility page.
 
 ## What the client buys
 

@@ -100,6 +100,9 @@ an error rate under 15% on the last 500 calls [S30211].
 
 ## Reporting limits
 
+Breakdown mixes, async report jobs and header fields:
+[meta-insights-breakdowns.md](meta-insights-breakdowns.md).
+
 - Insights refresh every 15 minutes and stop changing 28 days after
   being reported; data can move for a couple of days after an ad ends
   [S30212].

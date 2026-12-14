@@ -757,3 +757,63 @@ author. A tag in the pack points to a block here.
   Instagram, created on or after 17 August 2023, search by Page or
   Instagram profile, fields shown (date, creator, brand partner, type,
   link); page needs a browser to render the section
+
+## S38500
+- title: Trends by WOEID
+- publisher: X API documentation
+- url: https://docs.x.com/x-api/trends/trends-by-woeid
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: endpoint; max_trends 1 to 50, default 20;
+  tweet_count over 24 hours, floor 1,000, up to 10 min old;
+  location fields
+
+## S38501
+- title: Trend Locations
+- publisher: X API documentation
+- url: https://docs.x.com/x-api/trends/trend-locations/introduction
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GET /2/trends/locations, whole list, a few hundred
+  places; refresh daily at most
+
+## S38502
+- title: X API pay-per-usage pricing
+- publisher: X API documentation
+- url: https://docs.x.com/x-api/getting-started/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: trends 0.010; counts recent 0.005; post read 0.005
+  a resource; prices can change
+
+## S38503
+- title: Personalized trends
+- publisher: X API documentation
+- url: https://docs.x.com/x-api/trends/personalized-trends/introduction
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GET /2/users/personalized_trends; user token; user
+  location and interests
+
+## S38504
+- title: Search Posts
+- publisher: X API documentation
+- url: https://docs.x.com/x-api/posts/search/introduction
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recent search covers the last 7 days
+
+## S38505
+- title: Search Recent Posts and Counts
+- publisher: X API documentation
+- url: https://docs.x.com/x-api/posts/search-recent-posts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: max_results 10 to 100; start_time within 7 days;
+  sort_order; granularity minute, hour, day

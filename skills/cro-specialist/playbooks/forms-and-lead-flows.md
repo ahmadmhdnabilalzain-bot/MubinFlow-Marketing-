@@ -145,6 +145,13 @@ the rule in the form spec by reference, not by copy.
 - Email-only confirmation to customers who live on WhatsApp.
 - Leads arriving where no one watches (a shared inbox).
 
+## Form checklist: design-system rules
+
+Labels, required and optional markers, autocomplete, the separate
+country-code field and SC 3.3.8 for any login step: see
+[design-system form rules](
+../frameworks/form-design-evidence.md#design-system-form-rules-and-wcag-338).
+
 ## What to check first when completions are low
 
 Form start rate against completion rate; the field with the most

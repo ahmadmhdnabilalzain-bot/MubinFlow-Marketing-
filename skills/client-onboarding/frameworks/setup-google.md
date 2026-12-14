@@ -97,20 +97,22 @@ container adds a place for something to break and no benefit.
 
 ## 5. Search Console
 
-- search.google.com/search-console: add a Domain property and verify
-  by one DNS TXT record at the registrar when the registrar is in the
-  wizard's list [S12155]. It covers every subdomain and both
-  protocols [S12155].
-- Use a URL-prefix property with the HTML tag or the GA4/Tag Manager
-  method only when the registrar login is unreachable.
-- Add the agency as a user (Full or Restricted) and keep the owner
-  with the client. The verification token must stay in DNS for good:
-  removing it drops verification.
-- Two verified owners, not one: if every verified owner loses access,
-  every user loses the property. A verified owner can be removed by
+Exact forms, verification rules, limits and the `sites.list` check are
+in [Search Console set-up](setup-search-console.md); in short:
+- Add a Domain property (`sc-domain:client.ae`) and verify by one DNS
+  record when the registrar is reachable [S37800]. It covers every
+  subdomain and both protocols [S37801].
+- Use a URL-prefix property (HTML tag, HTML file, GA4 or Tag Manager)
+  only when the registrar login is unreachable; it misses other
+  subdomains.
+- Add the agency as Full user and keep ownership with the client. The
+  verification token must stay in place for good: removing it drops
+  verification [S37800].
+- Two owners, not one: if every verified owner loses access, every
+  user loses the property [S37800]. A verified owner is removed by
   deleting that owner's token, which is how to cut a former agency
-  [S12155]. A site on WordPress, Wix or Shopify may have a built-in
-  verification route: read the host's own help first [S12155].
+  [S37802]. A site on WordPress, Wix or Shopify may have a built-in
+  verification route: read the host's own help first [S37800].
 Choosing: Domain property fits when the registrar is reachable and
 the client wants all subdomains (booking, shop, blog). URL prefix fits
 a single path or a platform that gives no DNS access (hosted builders),
@@ -148,6 +150,9 @@ home address. Hide the address and set service areas.
   link shows "linked" on both sides.
 - Ads to Search Console: organic and paid query reports side by side.
 - Ads to Merchant Center: shopping and PMax feed.
+- GA4 to BigQuery: a separate link with its own choices (daily or
+  streaming, cost, sandbox expiry): see
+  [GA4 to BigQuery](setup-ga4-bigquery.md).
 - Data Manager (Ads, Tools, Data manager): where first-party data
   from files, BigQuery or a CRM is connected once and activated for
   conversion import and audiences [S5603].

@@ -42,11 +42,33 @@ product's research lists what could not be confirmed.
 
 ## X trends by place
 
-- Use: trending topics for a place named by a WOEID [S10].
-- Limits: whether the UAE has an id and the price are [unverified].
-- Recent-search operators, engagement thresholds and pricing are in
-  the [platform-specs](../platform-specs/SKILL.md) pack (X API
-  topic): read it before any X reading.
+| Item | Exact value [S38500][S38501] |
+| :- | :- |
+| Place list | `GET /2/trends/locations`, no parameters, whole list |
+| Trends for a place | `GET /2/trends/by/woeid/:woeid` |
+| `max_trends` | 1 to 50, default 20 |
+| `trend.fields` | `trend_name`, `tweet_count` |
+| `tweet_count` | posts in the last 24 hours, reposts included |
+| Count floor | field left out under 1,000 posts; up to 10 min old |
+| `meta.location` | `woeid`, `name`, `country`, `country_code`, |
+| | `place_type` (`town`, `country`, `supername`), `parent_id` |
+| Worldwide | `woeid` 1; a country's `parent_id` is 1 |
+| Cost | 0.010 US dollars a request [S38502] |
+
+- A WOEID is a Yahoo! Where On Earth ID (first read S10, replaced by
+  the pages above) [S10]. The docs list eight "common"
+  ones and none is in the UAE. Never write a UAE id from memory: call
+  `trends/locations` once, find `country_code` `AE`, store the
+  `woeid` of the country and of each emirate listed, refresh daily
+  at most. No `AE` row means the UAE is "not read" there [S38501].
+- A trend with no `tweet_count` has under 1,000 posts: say "below
+  1,000", never zero. Personalized trends (`/2/users/
+  personalized_trends`) need a user token and follow that user's
+  place and interests: not a UAE reading [S38503].
+- Before quoting a draft query's volume, replay it:
+  [replay a query](playbooks/replay-a-query.md).
+- Operators, thresholds and the full price list are in the
+  [platform-specs](../platform-specs/SKILL.md) pack (X API topic).
 
 ## TikTok Creative Center and platform lists
 

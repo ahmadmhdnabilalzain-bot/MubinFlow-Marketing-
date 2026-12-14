@@ -55,7 +55,9 @@ rule allows, so claimed totals normally exceed real totals.
 
 - **GA4 key event lookback**: 30 days by default for acquisition events
   (option 7), 90 days by default for other key events (options 30 or
-  60); engaged-view stays at 3 days [S64].
+  60); the engaged-view window is separate: default 3 days, any whole
+  1 to 30 since 11 August 2026 [S37004]; settings and table in
+  [GA4 attribution settings](ga4-attribution-settings.md).
 - **Google Ads**: click-through default 30 days (up to 90); engaged-view
   default 3 days (range 1 to 30); view-through default 1 day (range 1 to
   30) [S68]. An engaged view means a viewer watched a skippable in-stream

@@ -1,7 +1,7 @@
 # HDR reference levels
 
 Verified: 2026-12-14 against ITU-R BT.2408-9 (03/2026) [S35800] and
-BT.2100-3 (02/2025) [S35801].
+BT.2100-3 (02/2025) [S35801]; HLG surround step [S38903].
 
 Read before you set diffuse white, skin, a title or a lower third in
 HDR, convert between 100 and 203 cd/m2, or write a MaxFALL value.
@@ -59,6 +59,35 @@ Fitzpatrick classes, used only to name who was sampled.
   move away from the 203 white level can lose detail in a static
   HDR-to-SDR down-map: check skin and text in the derived SDR
   [S35800].
+
+## HLG surround: the gamma step (BT.2408-9 section 3.2, Table 5)
+
+Set the display system gamma for the nominal peak first (the formula
+in "HLG system gamma" below), then add a step for the room. Typical
+gamma adjustment by environment [S38903]:
+
+| Environment | Lux | Screen surround cd/m2 | Gamma step |
+|---|---|---|---|
+| Office, sunny day | 130 | 25 | -0.05 |
+| Office, cloudy day | 75 | 15 | -0.04 |
+| Edit suite | 50 | 10 | -0.02 |
+| Grading suite | 25 | 5 | 0.00 |
+| Production gallery, dark grading suite | 3 | 0.5 | +0.08 |
+
+- A step of 0.03 is just visible to an expert side by side, so no
+  step is needed in most critical rooms [S38903].
+- Use a step for a bright room (news) or a very dark grade room
+  [S38903]. Lux is measured square to the screen; the luminance
+  assumes a surround of about 60 per cent reflectance [S38903].
+- Black is set after gamma: lift control and the BT.814 PLUGE, until
+  the negative stripes vanish and the positive ones stay [S38903].
+- Nominal peak need not equal the monitor peak; 1 000 cd/m2 works
+  well in typical production rooms [S38903].
+- Pass rule: write system gamma, the step and the room as one line,
+  for example "HLG LW 1 000, gamma 1.20, step 0.00, grading suite".
+  Worked case: a grading suite at LW 1 000 reads 1.20 with step
+  0.00. A sunny-day office reads 1.20 - 0.05 = 1.15: good for a
+  note on a client's screen, never for sign-off.
 
 ## Graphics white in display light
 
