@@ -57,7 +57,7 @@ and secret; it keeps request id, model, status, timestamps, cost and
 billing records. At the default seven days the files go but the prompt
 and parameters stay with the record [S20].
 
-## Re-read on 2026-12-14 [S14618]
+## Re-read on 2026-12-14 [S14619]
 
 - `Hf-Expires-After` is part of the idempotency fingerprint: a retry
   of the same submit must send the same value, or the key no longer

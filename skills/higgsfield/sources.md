@@ -1003,3 +1003,12 @@ Every source below was opened and read on 2026-12-10.
 - retrieved: 2026-12-14
 - tier: P
 - supports: URL rules, rotation, signature entries, deletion, artefacts
+
+## S14619
+- title: File uploads, billing and retention (API docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/file-uploads
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: upload route, types, Hf-Expires-After and the idempotency key
