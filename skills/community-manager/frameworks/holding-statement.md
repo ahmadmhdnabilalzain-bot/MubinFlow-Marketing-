@@ -55,3 +55,40 @@ Confirmed fact: two reports received, batch being checked. Statement:
 batch now. If you have had a reaction, please message us privately and
 see a doctor if you are unwell. We will update this post by 16:00
 today." Not stated: cause, "safe", numbers beyond two, refunds.
+
+## Where it goes and how it behaves (read 2026-12-14)
+
+- One pinned statement beats many replies: pin where the platform
+  allows ([pin features][pf]); an edit keeps the thread and the time
+  stamp shows the update.
+- On YouTube blocked words and links also apply to Community posts
+  [S15050], so a filter set for the incident can hide replies to the
+  statement; check before posting.
+- Arabic and English are two posts or two paragraphs of the same
+  facts; the Arabic is read by the Arabic Editor before posting.
+
+## Advanced method: the fact ledger
+
+Before drafting, list each fact with who confirmed it, when, and
+whether it can be stated. A sentence in the statement maps to one
+ledger row. If a sentence has no row it is deleted. The ledger stays
+with the log; the statement is a view of it.
+
+## Traps
+
+- A time given for an update that the team cannot meet.
+- "Out of an abundance of caution", which reads as admission.
+- A route for affected people that is a public comment.
+- An emoji in a safety statement.
+
+## Choosing
+
+- Level 3 or 4 with facts confirmed: the four-sentence statement. Not
+  silence.
+- No fact confirmed yet: "We are aware and checking; update by <time>".
+  Not a guess at cause.
+- A press-involved incident: counsel's wording through the Account
+  Manager. Not this statement.
+- A small post error: a correction, not this template.
+
+[pf]: ../library/m11/posts-pins-and-starters.md

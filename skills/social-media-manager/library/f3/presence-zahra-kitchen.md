@@ -85,3 +85,19 @@ reels plan.
 Platform file named, nearest alternative answered, all facts dated
 or sourced, access owned by the client, owner decision listed, rules
 in two languages, stop rule present. Passed.
+
+## Notes on the example
+
+The platform was chosen against three options with capacity four hours
+a week and a goal in boxes a week. Copy the method: write the case,
+name the nearest alternative and why not, set a 30-day pilot with one
+deciding metric and an exit number, check live facts on the day
+(Live needs a public account with 1,000 followers [S15008]; trial
+reels need 200 on a professional account [S144]).
+
+## Choosing (additional)
+
+- A home brand with four hours a week: one platform and a pilot. Not
+  three.
+- A fee or creator in the plan: client approval through the account
+  manager first.

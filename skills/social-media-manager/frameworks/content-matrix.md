@@ -64,3 +64,40 @@ stories and the carousel slot goes to a reach format.
 - Everything is an offer: reach falls. Detect: three offers in a row
   with falling views.
 - Series without an owner stall. Name the owner in the calendar.
+
+## Platform limits that shape the matrix (read 2026-12-14)
+
+- A new format costs learning posts, but a platform may also restrict
+  what shows: Instagram's recommendation eligibility looks at 30 days
+  of originality [S15003], so a month made mostly of reshares fails
+  the matrix whatever the pillars say.
+- Read every cell with the platform's own insights, kept to 90 days
+  [S157], so audit monthly. A reach cell that reaches only followers
+  is a trust cell.
+
+## Advanced method: the cell audit
+
+After each month, lay out pillar by format as a grid. For each cell
+with at least three posts, record median reach to non-followers and
+saves per reach. Keep cells above the account median on their job,
+rebuild one below, and leave empty cells empty unless the pillar needs
+them. Three posts is the floor; one post is a story, not a result.
+
+## Traps
+
+- A pillar that is a topic ("coffee") rather than a promise.
+- Four pillars for a one-person production team.
+- A series with a fixed day but no fixed first line, so it cannot be
+  recognised in the feed.
+- Copying the mix from a competitor with a different sales cycle.
+
+## Choosing
+
+- Under 10,000 followers: three pillars, one new format a month. Not
+  five pillars.
+- A team that films once a month: batch two pillars from one shoot.
+  Not weekly new formats.
+- A trust-heavy purchase: shift to trust cells early. Not 50 per cent
+  reach by default.
+- A brand with one strong face: make the series around the person.
+  Not around the logo.

@@ -2298,3 +2298,161 @@ page was opened.
 - tier: P
 - supports: bulk delete up to 100 comments; reconsider prompt; blocking
   effects
+
+## S15000
+- title: Add Multi-language features to your videos
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/13338784?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: multi-language audio tracks per video or Short, own dub
+  uploaded (no auto-creation), Advanced features access, desktop
+  Studio only, localised thumbnails for long-form, translated titles
+  feed search
+
+## S15001
+- title: Expanding Translations to More Languages (Reels)
+- publisher: Instagram Creators (Meta)
+- url: https://creators.instagram.com/blog/meta-ai-translations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Meta AI voice translation and lip sync for reels, toggle
+  before publishing, preview and approve, views by language; page lists
+  English, Hindi, Portuguese, Spanish and Indian languages, Arabic not
+  named on the page read
+
+## S15002
+- title: Translate your own video titles and descriptions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/6289575?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-language title and description added in Studio under
+  Languages; shown by viewer language and used in search
+
+## S15003
+- title: Original content guidelines
+- publisher: Instagram Creators (Meta)
+- url: https://creators.instagram.com/original-content-guidelines/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unoriginal reels, photos and carousels not recommended;
+  watermarks, borders and speed changes are low-effort edits;
+  eligibility returns when most of 30 days of posts are original;
+  Account Status check and appeal
+
+## S15004
+- title: Share your Instagram posts to Facebook
+- publisher: Instagram Help
+- url: https://help.instagram.com/797182937605779
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sharing reels to Facebook from the app only, same Accounts
+  Center, per reel or all future reels
+
+## S15005
+- title: How to use the paid partnership label to tag organic branded
+  content on Instagram
+- publisher: Instagram Help
+- url: https://help.instagram.com/android-app/1109894795810258
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: label required in feed, stories, live, reels; first tag
+  sends a request to the brand; label shows without brand name until
+  approved; denial removes the label; brand needs a professional account
+
+## S15006
+- title: Disclosing use of altered or synthetic content
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/14328491
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: disclose realistic altered or synthetic content at upload;
+  label placement by format; labels may be applied by YouTube; repeat
+  non-disclosure risks removal or loss of partner programme
+
+## S15007
+- title: About AI-generated content
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: realistic AI images, audio and video must be labelled;
+  creator toggle or text; C2PA content credentials read from other
+  platforms
+
+## S15008
+- title: Go live on Instagram
+- publisher: Instagram Help
+- url: https://help.instagram.com/292478487812558
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: public account with 1,000 followers or more can start a
+  Live; Practice mode does not notify anyone; replay and Live Archive;
+  saved video excludes comments, likes and viewers
+
+## S15009
+- title: Choose live encoder settings, bitrates, and resolutions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2853702?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: speed test of upload before choosing quality; RTMP or
+  RTMPS; constant bitrate; AAC or MP3 audio; bitrate ranges by codec,
+  resolution and frame rate in a table read on the day; no low-latency
+  option at 4K
+
+## S15010
+- title: Impersonation Accounts
+- publisher: Instagram Help
+- url: https://help.instagram.com/446663175382270
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an account pretending to be you or someone you know can be
+  reported through the Help Center impersonation route
+
+## S15011
+- title: Post-level permissioning (Partnership Ads)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/partnership-ads/post-level-permissioning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: brands can restrict who may tag them in the paid
+  partnership label and keep an approved-creator list; creators give
+  permission per post to promote organic branded content as
+  partnership ads
+
+## S15012
+- title: Judging (evaluation and scoring criteria)
+- publisher: Effie Worldwide
+- url: https://effie.org/judging/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three judging rounds (first, final, grand); four scores per
+  case from the Effie Framework, weighted toward results; a category
+  can have zero or several winners; written case and creative work
+  both judged
+
+## S15013
+- title: How to recover and secure a hacked Instagram profile
+- publisher: Instagram Help
+- url: https://help.instagram.com/149494825257596
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: instagram.com/hacked route; secure-my-account link in the
+  email-change message; login link by email or text; support request
+  and identity check on a mobile device; steps vary by account type

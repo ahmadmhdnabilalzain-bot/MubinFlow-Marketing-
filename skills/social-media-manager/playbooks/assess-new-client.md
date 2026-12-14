@@ -234,3 +234,37 @@ Each of these passes on evidence:
 
 Each profile once and one look at the link target; up to twelve posts
 and the latest reviews read; an assessment of two to four pages.
+
+## What the public view can and cannot show (read 2026-12-14)
+
+- Public reading shows posts, comments and visible counts; it does not
+  show insights, which need admin access and hold only 90 days on
+  Instagram [S157]. The assessment says "not seen" for reach, saves and
+  audience figures and asks for the screenshots, dated.
+- Instagram's Account Status shows reach limits from originality and
+  other rules [S15003]; ask the client's admin for it in the first
+  call. A flat account may be a limited one.
+- A creator or partner label on the client's posts is visible
+  [S15005]; count unlabelled paid-looking posts as a risk.
+
+## Advanced method: the two-column sheet
+
+For every finding write what was seen and what is not known. A finding
+with an empty second column is checked again; a long second column
+becomes the data request to the client. The sheet is the honest
+boundary of a public read.
+
+## Traps
+
+- Judging performance from follower counts.
+- Treating a profile behind a sign-in wall as empty.
+- Competitor numbers from third-party tools stated as fact.
+- A recommendation before access is connected.
+- Promising results in the assessment.
+
+## Choosing (additional)
+
+- No access yet: a public read with a data request. Not a plan.
+- Access given: the full social study. Not the assessment again.
+- A client with a rival list: five rivals by the study rules. Not the
+  client's favourites.

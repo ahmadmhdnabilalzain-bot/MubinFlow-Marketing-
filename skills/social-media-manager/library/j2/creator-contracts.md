@@ -70,3 +70,39 @@ State in the brief why the choice fits and why the nearest does not.
 Permit number filed; deliverables and dates; approval step; label and UAE
 disclosure; each usage right priced; ad-access type and period; exclusivity
 period; payment terms with VAT; lawyer sign-off recorded.
+
+## Platform mechanics each clause must match (read 2026-12-14)
+
+- Disclosure: the paid partnership label is required on organic
+  branded content; the brand's account must approve the creator's
+  first tag, and a denial removes the label [S15005]. Write "creator
+  tags the brand account by <date>; brand approves by <date>" into the
+  clause.
+- Ad access: a brand may promote a creator's post as a partnership ad
+  only with the creator's per-post permission, and it can restrict
+  who may tag it with an approved-creator list [S15011]. The usage
+  clause names the post, the permission and the period; a lapse
+  triggers the takedown clause.
+
+## Advanced method: the clause-to-platform check
+
+After signing, list each clause and the platform action that enforces
+it (label, approved tag, permission, takedown). A clause with no
+action is wishful; add the date and the person who performs it.
+Review the sheet at post go-live, not at signing.
+
+## Traps
+
+- Paid use priced in the fee but not given a platform permission.
+- A permit number filed without checking the listing.
+- A morality clause with no definition.
+- Exclusivity with no category or end date.
+- Payment due before the post is live and labelled.
+
+## Choosing (additional)
+
+- A single organic post: short form, label and approval clauses. Not
+  the full set.
+- A creator who will be in paid ads: ad access and rights clauses with
+  periods. Not organic-only terms.
+- A creator without a permit: no contract; no paid work.

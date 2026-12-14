@@ -50,3 +50,28 @@ Dates move with the moon or the government; confirm each on the day.
 
 Failure modes: a cheerful auto-reply during mourning; no Eid away
 message; sale-day answers still missing; dates guessed.
+
+## Advanced method: the posture sheet
+
+One page per period: dates confirmed on the day, hours, tone, strictness
+(what is hidden, what is held), the holding lines for the period, the
+named cover and the call tree. Written a week before and signed by the
+client. After the period, a two-line review: what the posture got
+right, what it missed. The sheet is the record that the posture was
+chosen, not drifted into.
+
+## Traps
+
+- Last year's dates for a moving holiday.
+- Offers that ignore the fasting hours.
+- Jokes about fasting.
+- Strictness left up after the match.
+- No holiday cover and no away message.
+
+## Choosing (additional)
+
+- Ramadan: quieter tone, evening cover. Not the usual hours.
+- A national day: refer anything about the state to a person. Not a
+  casual reply.
+- A big sale: answer bank first. Not new replies on the day.
+- A final or big match: strictness up for the window. Not all week.

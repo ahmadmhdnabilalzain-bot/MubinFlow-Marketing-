@@ -127,3 +127,37 @@ and hold ([religion](religion-and-our-own-error.md)).
 
 | Line | Language | Platforms | Read by | Approved by | Ends |
 |---|---|---|---|---|---|
+
+## Platform limits on a line (read 2026-12-14)
+
+- Outside the 24-hour window WhatsApp allows only approved templates
+  [S5][S15054]; write the holding template at set-up.
+- A private reply to a comment is one message within seven days [S3];
+  the holding line is that message, so it names a time.
+- Automation must give a route to a person [S4].
+
+## Advanced method: the line test
+
+Before release read each line aloud as the person who wrote the
+complaint. If it sounds like a brush-off, rewrite until it names a
+time and a person's role. Test the Arabic with the Arabic Editor and
+the English with a colleague who is not on the account; both must say
+what happens next.
+
+## Traps
+
+- "Soon" instead of a time.
+- A line sent when the window has closed.
+- An emoji on a safety line.
+- The same line to a complaint and to a question.
+- A line that states a cause.
+
+## Choosing
+
+- An out-of-hours DM: the general holding line with a morning time.
+  Not an answer.
+- A safety line: add "contact a doctor or emergency services". Not a
+  general one.
+- A comment: a short public line and a private route. Not a long
+  reply.
+- A new platform: write its line before launch. Not reuse another's.

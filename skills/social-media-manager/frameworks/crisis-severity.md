@@ -95,3 +95,46 @@ minutes: acknowledgement, a named person, a phone number, a promise
 of a visit today. Pin nothing; do not argue the fault. Resolve by
 phone; once the customer agrees, ask if they would update the post.
 Detail on tone is in the [crisis playbook](../playbooks/crisis.md).
+
+## Platform routes at each level (read 2026-12-14)
+
+- Impersonation of the client's account: report it through the
+  platform's impersonation route (Instagram's Help Center has one)
+  [S15010]; save the account URL, a screenshot with the time and the
+  client's proof of ownership first. The route sets no response time,
+  so rate level 3 until it is removed and tell the client so. The
+  detail is in the community pack's [impersonators][imp].
+- A post error: edit or delete is a decision with the client contact;
+  a deleted post leaves screenshots, so correct in a pinned comment
+  or a follow-up where a delete would look like hiding.
+
+## Advanced method: the rating record
+
+Every rating is one line in the incident log: time, level, trigger
+(from the list), count of reposts and comments, who was told, next
+look. A rating without its trigger is not a rating. After the incident
+the log is read once with the client: which level moved first, and how
+long the gap between trigger and alert was. That gap is the metric.
+
+## Traps
+
+- Rating by tone of the loudest comment, not by the count and the
+  repost source.
+- Lowering after one quiet check.
+- Waiting for a second trigger at level 4.
+- Letting a scheduled post go out during an incident because it was
+  approved last week.
+- Deleting evidence while cleaning the page.
+
+## Choosing
+
+- A wrong price on a post: level 2. Correct inside 2 hours and note
+  it. Not a statement.
+- A creator partner in trouble: level 3. Pause shared content, call
+  the Account Manager. Not a public defence.
+- A press query: level 4. No reply from the team; route to the
+  managing director. Not a quick "no comment".
+- A first illness report: level 2 and a log; a second in seven days:
+  level 3. Not a public reply naming the cause.
+
+[imp]: ../../community-manager/frameworks/impersonators-and-fraud-accounts.md

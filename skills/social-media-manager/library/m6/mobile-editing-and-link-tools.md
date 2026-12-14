@@ -63,3 +63,36 @@ State in the brief why the choice fits and why the nearest does not.
 
 Feature confirmed on the day; Arabic proofed; watermark absent; master
 and reframes named; licence for audio recorded.
+
+## Not read, and what to do (2026-12-14)
+
+CapCut's commercial-use and music pages returned server errors when
+read today, so no licence or feature claim is made for them. Before a
+client uses a mobile editor for branded work: read its current terms
+for commercial use and its music licence, record the date and the
+free-tier limits, and use only the platform's commercial audio library
+or cleared audio.
+
+## Advanced method: the export check
+
+Before publishing a mobile edit, check four things on the exported
+file on a phone: no tool watermark or end card (it makes the post
+unoriginal for recommendations [S15003]); Arabic captions joined and
+in order; safe areas respected for the tightest platform; sound level
+against voice. Keep the project file with the master.
+
+## Traps
+
+- A free-tier watermark found at publish.
+- Auto Arabic captions published without a proof read.
+- Library music not cleared for a business account.
+- Three separate edits for three ratios.
+- A link-in-bio page that is not mobile-first.
+
+## Choosing (additional)
+
+- A client person editing a quick cut: a mobile editor with a build
+  sheet. Not a finished campaign.
+- Broadcast finishing: the film editor and colourist packs. Not this.
+- A link page: up to five links on Instagram itself [S168];
+  a tool only if more are needed.

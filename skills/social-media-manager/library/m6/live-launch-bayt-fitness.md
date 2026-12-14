@@ -12,3 +12,19 @@ live with the coach and a Q and A.
   3 hours, report 2: 26 hours, one person at 87 per cent, flagged; a
   second person added for the week.
 - Result record: panel terms and windows noted; replay posted day two.
+
+## Notes on the example
+
+A live was chosen over a reel because the Q and A would be lost, and the
+nearest misfit (a carousel) was named. Settings were read from the
+platform: YouTube takes RTMP or RTMPS, constant bitrate and AAC or MP3
+audio with a bitrate by resolution and frame rate [S15009]; an
+Instagram Live needs a public account with 1,000 followers or more
+[S15008]. The capacity sum flagged one person at 87 per cent and
+added a second.
+
+## Choosing (additional)
+
+- A 40-minute live with a Q and A: a live, then cut reels. Not reels
+  only.
+- A load above 85 per cent: add a person. Not extend hours.

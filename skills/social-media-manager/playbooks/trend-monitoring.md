@@ -67,3 +67,28 @@ only the Account Manager's sign-off.
 ## Effort
 
 One hour a week plus rides.
+
+## Advanced method: the weekly three
+
+Keep to three suggestions a week, each with item, why now, what we
+post, owner, deadline, risk and the fit-test answers. A week with no
+item that passes sends nothing; a long list teaches the team to
+ignore the report. Keep a log of rides with the result against median
+and retire trend types that failed three times.
+
+## Traps
+
+- Reading only the platform's trend page and missing local creators.
+- Paying for a listening tool before checking Arabic coverage [S8][S9].
+- Joining on a restricted sound [S88].
+- A trend suggestion that arrives after the trend's window.
+- Posting outside a released calendar without the fast lane.
+
+## Choosing
+
+- A fast-moving consumer account: daily scan, fast lane. Not a weekly
+  scan.
+- A regulated client: format trends with true content, or skip. Not
+  audio trends.
+- A trend tied to tragedy, politics or religion: skip. Not adapt.
+- A trend needing a voice change: skip. Not rework the voice.

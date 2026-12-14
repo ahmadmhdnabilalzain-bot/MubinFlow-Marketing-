@@ -70,3 +70,39 @@ The brief, the dated facts, the operating sheet and the pilot log
 go to the account manager; the quality reviewer reads the gate. A
 worked run is in the
 [Zahra Kitchen example](presence-zahra-kitchen.md).
+
+## Live facts already read (2026-12-14), to re-check on the day
+
+- Instagram Live: public account, 1,000 followers or more; Practice
+  mode available [S15008].
+- Instagram trial reels: 200 followers on a professional account
+  [S144].
+- Partnership ads: per-post creator permission and an approved-creator
+  list [S15011]; paid partnership label with brand approval of the
+  first tag [S15005].
+- Scheduling: up to 25 posts a day, 30 days ahead on a public account
+  [S145].
+Treat each as a dated line in the brief, never as a standing fact.
+
+## Advanced method: the exit line
+
+Write, in the brief, the 30-day pilot's single deciding metric and the
+number below which the platform is parked, before the pilot begins.
+At day 30 the decision is read from the log, not argued. A presence
+with no exit line becomes a standing cost.
+
+## Traps
+
+- Opening a platform file without a case for it.
+- A fee, a creator or a Lens booked before client approval.
+- Access set up after the first post.
+- A pilot with no log.
+- Facts copied from an older brief without a date.
+
+## Choosing (additional)
+
+- A platform scoring high in strategy with capacity: this playbook,
+  one platform per run. Not two together.
+- A platform with a fee or a creator: client approval first. Not a
+  pilot on credit.
+- Meta access only: the Business Suite map. Not a full presence run.

@@ -23,3 +23,18 @@ Hour 24: 31 mentions, no growth; abuse hidden, one competitor-like
 account reported. Log closed. Seasonal posture
 ([seasonal](seasonal-moderation.md)): evenings covered.
 Failure modes avoided: repeating the claim, replying to each repost.
+
+## Notes on the example
+
+Level 3 at hour 0 because the claim touches health; the check used the
+client's own records, and the correction names one checkable fact. The
+comment "my cousin was sick" gets an invitation to message, not an
+argument. Copy the sequence (log, call, check, one correction, recount),
+not the wording; the dates and hours of Ramadan are confirmed on the
+day [S8000 is not used here].
+
+## Choosing (additional)
+
+- A health claim in Ramadan: level 3 and the client by phone. Not
+  wait for the morning queue.
+- Under 20 mentions without a health word: answer in thread.

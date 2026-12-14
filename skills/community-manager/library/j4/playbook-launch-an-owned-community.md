@@ -90,3 +90,27 @@ Instagram followers and about 400 repeat customers.
 - **Pilot with 20 members for 30 days** fits a doubtful client. Why not
   a public launch: a failed one is public.
 - **Reply improvements only** fits when step 1 says no.
+
+## Advanced method: the go or no-go in writing
+
+Write the five-point test answers with evidence (who needs it, what
+they do there, who staffs it, what it costs, what the client does with
+what it learns). Any point with no evidence is a no, with a named
+alternative (a Group on an existing platform, a newsletter, a comment
+programme). A community opened without a no-go test becomes a quiet
+room six weeks later.
+
+## Traps
+
+- Opening before a person releases it.
+- Choosing a platform before the purpose.
+- No named staff for the first month.
+- A weekly habit not written.
+- Health numbers chosen after launch.
+
+## Choosing (additional)
+
+- A client with repeat purchase and capacity: an owned community.
+  Not a page.
+- A client with no staff time: a comment programme. Not a space.
+- A support need: a forum with trust levels. Not a chat group.

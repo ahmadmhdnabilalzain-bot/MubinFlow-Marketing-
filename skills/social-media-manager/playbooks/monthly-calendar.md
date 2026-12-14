@@ -164,3 +164,27 @@ post has an Arabic caption checked by automated readers.
 ## Effort
 
 One to two days a month per client.
+
+## Advanced method: the calendar stress read
+
+Before sign-off count three things: pieces against the sizing, expert
+hours against review slots, and posts per day against the platform's
+scheduling limits (Instagram holds up to 25 a day and 30 days ahead on
+a public account [S145]). A calendar that passes the sizing but not
+the expert hours is cut by slots, not by review. Mark each slot
+banked or live, and mark the dates that move with the moon.
+
+## Traps
+
+- A calendar built without last month's report.
+- Fixed dates copied from last year.
+- Two posts with the same promise in one week.
+- A slot with no owner or no asset status.
+- A reactive slot missing.
+
+## Choosing (additional)
+
+- A month with a campaign: the campaign's idea first, then pillars.
+  Not pillars first.
+- A month with no campaign: one idea for the month. Not a filler.
+- A tight team: fewer slots, same quality. Not more with less review.

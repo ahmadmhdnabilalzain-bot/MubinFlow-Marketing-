@@ -789,3 +789,93 @@ bot wall), so the law's articles were not read there.
 - tier: P
 - supports: bulk delete up to 100 comments; reconsider prompt; blocking
   effects
+
+## S15050
+- title: Moderate your Community
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/15739725?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: managing moderators add moderators, manage blocked words,
+  hide users, hold posts; standard moderators hide users and hold
+  posts; moderators added in Studio on desktop; hiding applies to the
+  whole channel; blocked words and links carry to Community posts
+
+## S15052
+- title: Original content guidelines
+- publisher: Instagram Creators (Meta)
+- url: https://creators.instagram.com/original-content-guidelines/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reposting others' content without material edits is not
+  recommended to new audiences; Meta advises resharing to followers or
+  to stories to credit the creator
+
+## S15053
+- title: How to use the paid partnership label to tag organic branded
+  content on Instagram
+- publisher: Instagram Help
+- url: https://help.instagram.com/android-app/1109894795810258
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid partnership label required on branded content; brand
+  must approve the first tag; denial removes the label
+
+## S15054
+- title: Pricing on the WhatsApp Business Platform
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: per-message charging by category since 1 July 2025;
+  business-to-user messages only; non-template replies only inside the
+  24-hour window; rate cards effective 1 October 2026; free entry-point
+  window and free monthly service tier
+
+## S15055
+- title: Conversation Routing for Instagram
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/messenger-platform/instagram/features/conversation-routing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Handover Protocol no longer supported for Instagram;
+  businesses migrated to Conversation Routing; several connected apps
+  coordinated, one designated to respond; routing for Click-to-Direct
+
+## S15056
+- title: Defining SLA policies
+- publisher: Zendesk Support
+- url: https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SLA metrics first reply, next reply, periodic update,
+  requester wait, agent work time, total resolution; calendar or
+  business hours per priority; first reply clock runs from ticket
+  creation to the first public agent comment or autoreply
+
+## S15057
+- title: Bot API, sendPoll
+- publisher: Telegram
+- url: https://core.telegram.org/bots/api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: poll question 1 to 300 characters; open_period 5 to
+  2628000 seconds or a close_date, not both
+
+## S15058
+- title: Guild scheduled event resource
+- publisher: Discord Developer Documentation
+- url: https://discord.com/developers/docs/resources/guild-scheduled-event
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event types stage, voice and external; a voice event ends a
+  few minutes after the last user leaves; external events start and end
+  at their scheduled times

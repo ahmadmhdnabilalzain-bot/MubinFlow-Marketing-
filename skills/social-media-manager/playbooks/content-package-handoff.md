@@ -57,3 +57,36 @@ data; the README says the agency does not post.
   posting is the scheduling service, bought apart.
 
 Effort: 45 minutes per month of content.
+
+## Platform facts to put in the pack (read 2026-12-14)
+
+- The agency does not post on this package, so the pack states, per
+  platform, what the client must do that the agency would have done:
+  set the cover frame, add the paid partnership label where a creator
+  or partner is involved [S15005], apply the AI label where realistic
+  AI is in the piece [S15006][S15007], and schedule inside the
+  platform's limits [S145].
+- A watermark added by another tool makes the post unoriginal for
+  recommendations [S15003]: tell the client to publish from the files,
+  not from a re-export.
+
+## Advanced method: the cold-read test
+
+Hand the folder to someone who did not make it and ask them to post
+week one from it alone. Anything they ask about is added to the
+hand-off note. A pack the client can post without a call is finished.
+
+## Traps
+
+- Files named so they sort differently in two tools.
+- A caption in one language only.
+- A reel with no cover frame chosen.
+- A claim with no proof note.
+- No note of what the client must disclose.
+
+## Choosing (additional)
+
+- A client who says "just send files": this hand-off. Not posting.
+- A client who asks the agency to post: the scheduling service as a
+  separate service with its own price. Not a free extra.
+- A package with a creator piece: the label step spelled out.

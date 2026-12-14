@@ -62,3 +62,30 @@ over-extracted", built to be sent. Result is read after 48 hours.
   audience; see [Instagram](../playbooks/platform-instagram.md).
 - Comparing a 12-second and a 60-second reel by raw seconds.
 - Using the survey's quote as a platform rule in a client document.
+
+## Advanced method: the denominator and the length band
+
+Group the last 20 reels into length bands (for example under 15
+seconds, 15 to 30, over 30). Compute the three medians per band, not
+across all. A reel is read only against its band. Re-compute the bands
+quarterly, because the account's mix drifts.
+
+## Traps
+
+- Reading the scorecard at 6 hours: sends and watch time settle over
+  days; read at 48 hours and again at 7 days.
+- A boosted reel scored with organic medians.
+- Like rate on views for one reel and on viewers for the next.
+- Calling a 3 per cent like rate good without the band median.
+- Reading a reel that was reshared by a large account as the
+  account's own pull.
+
+## Choosing
+
+- A reel for awareness: read send rate and non-follower reach first.
+  Not like rate.
+- A reel for a service enquiry: read watch time and profile visits.
+  Not sends alone.
+- A trial or test reel: read for the hook only. Not the whole card.
+- A very short loop: watch time as a share of length can pass 100 per
+  cent; use the platform's own retention curve.

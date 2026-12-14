@@ -65,3 +65,25 @@ seven over the shifts one person can take, not the workload alone.
   mentor without scenarios passes on habits.
 - **A video call at the shift change** fits an incident only; why not
   by default: it costs the hour and leaves no record.
+
+## Advanced method: the scenario bank
+
+Keep a bank of 20 real scenarios with names removed, each with the
+right class, action and note. Draw five for each training step. A new
+moderator who fails a scenario repeats the step. Review the bank each
+quarter and add one scenario per real mistake. The bank is the
+agency's memory of what went wrong.
+
+## Traps
+
+- A handover by chat.
+- Shadowing with a hidden action.
+- A mentor who approves without reading.
+- Promotion by days, not by scenarios.
+- A scenario that identifies a real person.
+
+## Choosing (additional)
+
+- A new volunteer: read, shadow, draft. Not act on day one.
+- A round-the-clock space: a written note at each change. Not a call.
+- A fault repeated: back a step. Not a warning.

@@ -23,79 +23,79 @@ Deepened in unit D1 (before to after, re-scored after the edit):
 
 Scores of the other files, lowest first:
 
-- frameworks/ai-prompt-cards-social.md: 0: no source, no Choosing, thin traps
-- frameworks/bilingual-posting.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/content-matrix.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/creator-scoring.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/funnel-content.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/localisation.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/repurposing.md: 0: no vendor source, no Choosing
-- frameworks/staff-authored-content.md: 0: no source, no Choosing, thin traps
-- library/f3/build-platform-presence.md: 0: no source, no Choosing, thin traps
-- library/f3/craft-a-short-post.md: 0: no vendor source, no Choosing, thin traps
-- library/f3/craft-fanar-optics.md: 0: no vendor source, no Choosing, thin traps
-- library/j2/creator-deal-hayat-clinic.md: 0: no source, no Choosing, thin traps
-- library/j2/plan-the-strategy-layer.md: 0: no source, no Choosing, thin traps
-- library/j2/run-a-creator-deal.md: 0: no vendor source, no Choosing, thin traps
-- library/j2/yearly-plan-qamar-gifts.md: 0: no source, no Choosing, thin traps
-- library/m6/accounts-handover-dar-clinic.md: 0: no source, no Choosing, thin tr
-- library/m6/live-launch-bayt-fitness.md: 0: no source, no Choosing, thin traps
-- owner-terms.md: 0: no vendor source, no Choosing
-- playbooks/content-package-handoff.md: 0: no source, no Choosing, thin traps
-- playbooks/content-system-and-batching.md: 0: no vendor source, no Choosing
-- playbooks/creator-and-ugc-programme.md: 0: no source, no Choosing, thin traps
-- playbooks/listening-to-ideas.md: 0: no vendor source, no Choosing, thin traps
-- playbooks/live-and-event-coverage.md: 0: no source, no Choosing, thin traps
-- playbooks/production-vendors-and-budget.md: 0: no source, no Choosing, thin tr
-- playbooks/repurposing-flywheel.md: 0: no vendor source, no Choosing
-- playbooks/weekly-report.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/angle-log.md: 1: no vendor source, no Choosing
-- frameworks/award-craft.md: 1: no Choosing, thin traps
-- frameworks/campaign-idea.md: 1: no vendor source, no Choosing
-- frameworks/creator-media-kit.md: 1: no Choosing, thin traps
-- frameworks/crisis-severity.md: 1: no vendor source, no Choosing, thin traps
-- frameworks/engagement-tactics.md: 1: no Choosing, thin traps
-- frameworks/launch-sequence.md: 1: no vendor source, no Choosing
-- frameworks/ranking-signals.md: 1: no Choosing, thin traps
-- frameworks/reels-scorecard.md: 1: no Choosing, thin traps
-- frameworks/response-matrix.md: 1: no vendor source, no Choosing
-- frameworks/retention-analytics.md: 1: no source, no Choosing, thin traps
-- frameworks/retention-engineering.md: 1: no Choosing, thin traps
-- frameworks/series.md: 1: no vendor source, no Choosing
-- frameworks/social-seo.md: 1: no Choosing, thin traps
-- frameworks/studied-social.md: 1: no vendor source, no Choosing
-- frameworks/trend-forecasting.md: 1: no Choosing, thin traps
-- library/f3/audio-clips.md: 1: no vendor source, thin traps
-- library/f3/presence-zahra-kitchen.md: 1: no Choosing, thin traps
-- library/j2/ambassador-programmes.md: 1: no vendor source, thin traps
-- library/j2/creator-contracts.md: 1: no vendor source, thin traps
-- library/j2/new-platform-test.md: 1: no vendor source
-- library/j2/rate-cards.md: 1: no vendor source, thin traps
-- library/j2/voice-chart.md: 1: no vendor source
-- library/j2/yearly-arc.md: 1: no vendor source
-- library/m6/account-recovery.md: 1: no vendor source
-- library/m6/inbox-suites-and-care-handoff.md: 1: no vendor source
-- library/m6/mobile-editing-and-link-tools.md: 1: no vendor source
-- library/m6/run-a-live-event.md: 1: no vendor source, thin traps
-- library/m6/secure-and-hand-over-accounts.md: 1: no vendor source, thin traps
-- library/m6/shoot-logistics.md: 1: no vendor source
-- playbooks/assess-new-client.md: 1: no vendor source, no Choosing
-- playbooks/brand-collaborations.md: 1: no Choosing, thin traps
-- playbooks/direct-the-video.md: 1: no Choosing, thin traps
-- playbooks/instagram-account-stages.md: 1: no Choosing, thin traps
-- playbooks/monthly-calendar.md: 1: no vendor source, no Choosing
-- playbooks/on-camera-direction.md: 1: no vendor source, no Choosing
-- playbooks/paid-social-creative.md: 1: no Choosing, thin traps
-- playbooks/platform-strategy.md: 1: no Choosing, thin traps
-- playbooks/platform-whatsapp.md: 1: no Choosing, thin traps
-- playbooks/platform-x.md: 1: no Choosing, thin traps
-- playbooks/profile-and-search.md: 1: no Choosing, thin traps
-- playbooks/schedule-and-publish.md: 1: no Choosing, thin traps
-- playbooks/signoff-workflow.md: 1: no vendor source, no Choosing, thin traps
-- playbooks/social-study.md: 1: no vendor source, no Choosing
-- playbooks/stories.md: 1: no Choosing, thin traps
-- playbooks/trend-monitoring.md: 1: no Choosing, thin traps
-- playbooks/video-brief.md: 1: no Choosing, thin traps
+- 0>2 frameworks/ai-prompt-cards-social.md - Meta AI label rule unread
+- 0>3 frameworks/bilingual-posting.md - Arabic dub on Meta unread beyond page
+- 0>2 frameworks/content-matrix.md - no platform mix guidance exists
+- 0>2 frameworks/creator-scoring.md - TikTok marketplace page unread; permit
+- 0>2 frameworks/funnel-content.md - no platform funnel data read
+- 0>2 frameworks/localisation.md - no per-platform Arabic tool read
+- 0>3 frameworks/repurposing.md - TikTok and YouTube Shorts rules unread
+- 0>2 frameworks/staff-authored-content.md - LinkedIn employee posting rules
+- 0>2 library/f3/build-platform-presence.md - vendor pages partly unreadable
+- 0>2 library/f3/craft-a-short-post.md - vendor pages partly unreadable
+- 0>2 library/f3/craft-fanar-optics.md - example; no vendor source
+- 0>2 library/j2/creator-deal-hayat-clinic.md - example; no vendor source
+- 0>2 library/j2/plan-the-strategy-layer.md - example; no vendor source
+- 0>2 library/j2/run-a-creator-deal.md - example; no vendor source
+- 0>2 library/j2/yearly-plan-qamar-gifts.md - example; no vendor source
+- 0>2 library/m6/accounts-handover-dar-clinic.md - example; no vendor source
+- 0>2 library/m6/live-launch-bayt-fitness.md - example; no vendor source
+- 0>2 owner-terms.md - vendor pages partly unreadable
+- 0>2 playbooks/content-package-handoff.md - vendor pages partly unreadable
+- 0>2 playbooks/content-system-and-batching.md - other schedulers unread
+- 0>2 playbooks/creator-and-ugc-programme.md - TikTok authorisation unread
+- 0>2 playbooks/listening-to-ideas.md - no vendor listening limits read
+- 0>2 playbooks/live-and-event-coverage.md - TikTok LIVE own page unread;
+- 0>2 playbooks/production-vendors-and-budget.md - UAE day rates unread
+- 0>2 playbooks/repurposing-flywheel.md - none further
+- 0>2 playbooks/weekly-report.md - other platforms insight windows unread
+- 1>2 frameworks/angle-log.md - no vendor source exists
+- 1>2 frameworks/award-craft.md - Cannes kit not re-read
+- 1>2 frameworks/campaign-idea.md - no vendor source exists
+- 1>2 frameworks/creator-media-kit.md - TikTok kit fields unread
+- 1>2 frameworks/crisis-severity.md - other platforms report routes unread
+- 1>2 frameworks/engagement-tactics.md - benchmarks not re-read
+- 1>2 frameworks/launch-sequence.md - paid platform launch tools unread
+- 1>2 frameworks/ranking-signals.md - none; sources S59 onward not re-read
+- 1>2 frameworks/reels-scorecard.md - second-hand quote remains
+- 1>2 frameworks/response-matrix.md - tool limits by platform not re-read
+- 1>2 frameworks/retention-analytics.md - TikTok analytics unread
+- 1>2 frameworks/retention-engineering.md - TikTok retention report unread
+- 1>2 frameworks/series.md - no vendor source exists
+- 1>2 frameworks/social-seo.md - platform search pages not re-read
+- 1>2 frameworks/studied-social.md - no vendor source exists
+- 1>2 frameworks/trend-forecasting.md - trend surfaces unread
+- 1>2 library/f3/audio-clips.md - vendor pages partly unreadable
+- 1>2 library/f3/presence-zahra-kitchen.md - example; no vendor source
+- 1>2 library/j2/ambassador-programmes.md - vendor pages partly unreadable
+- 1>2 library/j2/creator-contracts.md - vendor pages partly unreadable
+- 1>2 library/j2/new-platform-test.md - vendor pages partly unreadable
+- 1>2 library/j2/rate-cards.md - vendor pages partly unreadable
+- 1>2 library/j2/voice-chart.md - vendor pages partly unreadable
+- 1>2 library/j2/yearly-arc.md - vendor pages partly unreadable
+- 1>2 library/m6/account-recovery.md - vendor pages partly unreadable
+- 1>2 library/m6/inbox-suites-and-care-handoff.md - vendor pages partly
+- 1>2 library/m6/mobile-editing-and-link-tools.md - CapCut pages unreadable
+- 1>2 library/m6/run-a-live-event.md - vendor pages partly unreadable
+- 1>2 library/m6/secure-and-hand-over-accounts.md - vendor pages partly
+- 1>2 library/m6/shoot-logistics.md - vendor pages partly unreadable
+- 1>2 playbooks/assess-new-client.md - vendor pages partly unreadable
+- 1>2 playbooks/brand-collaborations.md - none further
+- 1>2 playbooks/direct-the-video.md - vendor pages partly unreadable
+- 1>2 playbooks/instagram-account-stages.md - none further
+- 1>2 playbooks/monthly-calendar.md - vendor pages partly unreadable
+- 1>2 playbooks/on-camera-direction.md - vendor pages partly unreadable
+- 1>2 playbooks/paid-social-creative.md - TikTok steps unreadable
+- 1>2 playbooks/platform-strategy.md - no platform weights read
+- 1>2 playbooks/platform-whatsapp.md - none further
+- 1>2 playbooks/platform-x.md - X video guidance unread
+- 1>2 playbooks/profile-and-search.md - none further
+- 1>2 playbooks/schedule-and-publish.md - tool limits by vendor unread
+- 1>2 playbooks/signoff-workflow.md - vendor pages partly unreadable
+- 1>2 playbooks/social-study.md - vendor pages partly unreadable
+- 1>2 playbooks/stories.md - none further
+- 1>2 playbooks/trend-monitoring.md - trend surfaces unreadable
+- 1>2 playbooks/video-brief.md - vendor pages partly unreadable
 - frameworks/ai-production.md: 2: no Choosing
 - frameworks/api-limits.md: 2: no Choosing
 - frameworks/brand-safety.md: 2: no Choosing

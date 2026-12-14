@@ -40,3 +40,17 @@ are not shown to be there.
 ## Not done
 
 No survey of fame and uniqueness: it needs the owner's budget.
+
+## Notes on the example
+
+The tree names which arrows are assumed and which were tested ("DMs
+lead to orders", tested the year before). Bursts sit ahead of the
+client's own sales rises, and dates for moving holidays come from the
+calendar files on the day. Copy the method (tree, tested arrows,
+bursts against sales), not the figures, which are invented.
+
+## Choosing (additional)
+
+- A gifting shop with seasonal peaks: bursts ahead of peaks and a
+  base between. Not monthly bursts.
+- Two writers: a voice chart with sample lines. Not a style note.

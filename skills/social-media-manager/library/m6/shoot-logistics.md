@@ -62,3 +62,26 @@ State in the brief why the choice fits and why the nearest does not.
 
 Call sheet sent twice; permits and consents attached; shot list ranked;
 audio checked; backup done on site; plan B named.
+
+## Advanced method: the plan B table
+
+Fill one table before the day: risk (heat, rain, a talent who does not
+arrive, a venue that says no, a battery failure, a permit paper
+missing), the signal that tells you, the action, and who decides.
+Send it with the call sheet. A shoot with a call sheet and no plan B
+fails the day the first risk happens.
+
+## Traps
+
+- A call time given without wrap time.
+- A shot list with no priority.
+- A drone on the kit list with no cleared route.
+- Children in frame without written guardian consent.
+- Food shots in public daytime in Ramadan.
+
+## Choosing (additional)
+
+- A crew shoot in summer: early or late slots and shade. Not midday.
+- A private venue: written permission and hours. Not a verbal yes.
+- A public site: the permit chain first. Not book then ask.
+- A phone clip at the desk: skip this file.

@@ -50,3 +50,28 @@ reply, the reach, the date.
 Trap: repeating the claim so a search finds it. Failure modes: no
 proof; replying in anger; correcting before checking; a second
 correction nobody approved.
+
+## Advanced method: the correction ledger
+
+For each rumour keep: first seen time, source type (customer,
+competitor, impersonator), mention count at 6 hours, the one checkable
+fact used, who confirmed it and when, where it was posted, and the
+count after 24 hours. The ledger shows whether corrections stop
+spread and keeps the facts used in one place. A fact not in the ledger
+is not used.
+
+## Traps
+
+- Repeating the false claim in the headline.
+- Arguing under each repost.
+- Correcting a claim the client has not checked.
+- A reply that sounds like a legal threat.
+- Missing a coordination pattern in identical wording.
+
+## Choosing (additional)
+
+- Under 20 mentions: answer in thread. Not a post.
+- Over 20: a post and a pinned reply with the one fact. Not a
+  statement.
+- A health, money or safety threat: level 3. Not a correction.
+- A true complaint: a complaint reply. Not a correction.

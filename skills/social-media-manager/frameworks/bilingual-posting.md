@@ -58,3 +58,42 @@ about owner-level topics (corporate tax registration deadlines for
 family firms), in a second paragraph with Arabic subtitles on the
 video. Review at 90 days: Arabic summaries drew 22% of comments, so
 they stay on owner topics only.
+
+## Platform controls for two languages (read 2026-12-14)
+
+- YouTube: one video can carry several audio tracks, each uploaded by
+  you (no auto-creation; Advanced features access; desktop Studio
+  only). Titles and descriptions are added per language and are used
+  in search; long-form videos take a thumbnail per language [S15000]
+  [S15002]. A separate-channel split is not needed for audio.
+- Instagram and Facebook: Meta's voice translation with lip sync is
+  switched on per reel before publishing, with an approve step and a
+  views-by-language breakdown. The page read lists English, Spanish,
+  Portuguese, Hindi and several Indian languages, not Arabic, so do
+  not plan an Arabic dub of an English reel on it; recheck before each
+  plan [S15001].
+- Elsewhere there is no per-viewer language switch: the one-caption or
+  two-post rules above are the only tools.
+
+## Traps
+
+- Planning an auto-dub on a platform that does not list Arabic.
+- Two accounts for a client who cannot staff two inboxes: the
+  second goes quiet within weeks and signals neglect.
+- Judging language by the profile name; read the audience insight.
+- The Arabic caption below the fold of an English-first post, so
+  Arabic readers see only English before "more".
+- Splitting the data: report both languages' posts together for the
+  KPI, and per language for diagnosis.
+
+## Choosing
+
+- 90% of followers read one language: that language only. Not a
+  bilingual caption that doubles length for 10%.
+- Even split, one video voice: one post, voice language first,
+  second language in captions. Not two posts that halve reach each.
+- Premium or medical brand whose tone differs by language: two posts
+  a few hours apart. Not one caption in two registers.
+- YouTube with a real Arabic audience and a budget: Arabic audio
+  track plus Arabic title. Not subtitles alone.
+- No budget for a second inbox: one account. Not two.

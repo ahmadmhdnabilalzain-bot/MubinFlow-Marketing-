@@ -60,3 +60,38 @@ A Rimal giveaway post drew 600 "done" comments; the keyword list
 hid 140 for the word "free". Complaints about censorship followed. Fix:
 remove "free" from the list for that post, restore the 140, add a
 pinned line: "Every entry counts. One comment per person."
+
+## Platform facts behind the fixes (read 2026-12-14)
+
+- Hiding is a setting with a scope: on YouTube hiding a user applies
+  to the whole channel, not one post [S15050]; on TikTok a restricted
+  comment shows only to its writer until approved, and up to 100
+  comments can be deleted in one action [S12022]; on Instagram a
+  restricted person's comments are visible only to them until approved
+  [S12021]. Name the scope in the log before an over-hiding complaint.
+- A "reply loop" is possible only where an automation can reply to a
+  reply: cap it in the tool, not only in the rule.
+
+## Advanced method: fault coding
+
+Tag every reviewed reply with one fault from the catalogue or "none".
+After a month, count by fault and by drafter or tool. A fault that
+appears in more than 3 of 50 reviewed replies gets a rule change; a
+fault from one tool gets a tool fix. The catalogue gains a line only
+when a new sign, cause and fix are written together.
+
+## Traps
+
+- Fixing a fault by adding a longer template.
+- Counting a reply as fine because nobody complained.
+- Reviewing only the replies that got a reaction.
+
+## Choosing
+
+- A reply that drew a worse comment: find the fault, rewrite for the
+  person. Not apologise twice.
+- A fault from a machine reply: route its class to a person. Not a
+  better-worded template.
+- A bad week with no fault pattern: read the class mix and window
+  misses first. Not a rule rewrite.
+- Two faults in one reply: fix the first by the table, log both.

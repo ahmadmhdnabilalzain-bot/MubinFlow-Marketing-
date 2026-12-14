@@ -62,3 +62,31 @@ A staged plan inside `assessment-social`.
 ## Effort
 
 Two hours at each review.
+
+## Advanced method: the stage gate
+
+Move a client up a stage only when the data allows: 13 weeks of reach
+and follows logged, a median set, and one cadence kept for the whole
+period. An account that skipped the baseline weeks cannot tell which
+change worked. Follower thresholds are gates, not goals: trial reels
+need 200 followers on a professional account [S144], and Live needs
+1,000 on a public account [S15008].
+
+## Traps
+
+- Promising a follower number.
+- Moving to outbound engagement tactics before the profile converts.
+- Reading a trial reel as a verdict [S144].
+- Treating the survey ranking as a platform rule [S173].
+- Changing cadence and format together.
+
+## Choosing
+
+- Under 1,000 followers: profile, three pillars, a kept cadence. Not
+  collaborations.
+- Past 1,000: warm-up engagement, one collab a quarter, weekly story
+  question. Not an overhaul.
+- Reach flat, followers flat: mix, then hook, then account status.
+  Not a new strategy.
+- A client with a number demand: a baseline-based range. Not a
+  promise.

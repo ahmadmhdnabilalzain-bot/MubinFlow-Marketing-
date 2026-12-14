@@ -91,3 +91,29 @@ pass the [noise rule](social-metrics.md#noise-and-the-sample-floor));
 never widen B's promise: wider appeal bought
 A its reach without the value. Test one hook change at a time, read
 it after the read date. A is entertainment: keep one a month.
+
+## Advanced method: the four-step line
+
+For each of the top five and bottom five posts write one line: hook
+rate, average watch share, saves and shares per reach, profile or link
+action, and the outcome (tracked). A post strong at attention and
+weak at interest tells you the content is watchable but the next step
+is missing; a post weak at attention but strong at interest tells you
+the few who stayed were the right ones. Read steps, not one number.
+
+## Traps
+
+- Attribution claimed for a sale from a post with no tracked link.
+- A rate on the wrong denominator.
+- Reading 28-day figures on 7-day-old posts.
+- Mixing paid and organic reach in the ladder.
+- Instagram insights past 90 days are not recoverable [S157].
+
+## Choosing
+
+- A brand awareness job: attention and value steps. Not outcomes.
+- A booking job: interest and outcome steps with tracked links. Not
+  views.
+- A client who asks for one number: the step that matches the job.
+  Not the biggest.
+- No tracking possible: WhatsApp keyword or a code. Not a guess.

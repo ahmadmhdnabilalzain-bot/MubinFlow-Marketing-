@@ -51,3 +51,28 @@ not fit a client with no audience (build one first, see the
 regulated client without a compliance read. Near alternative: paid
 creator content; it costs money and needs the owner, and it does not
 build a space.
+
+## Advanced method: the consent route per format
+
+Each format in the plan names its consent route before the month: how
+the member says yes, in writing, for what use, where the record sits.
+A format with no consent route is dropped from the plan. Instagram
+advises resharing members' content to followers or to stories, which
+credits the creator, over a feed repost without material edits
+[S15052].
+
+## Traps
+
+- A repost with no permission on record.
+- A prompt with a right answer.
+- Posting member photos with a child's face.
+- A creator taking part with no label [S15053].
+- Counting posts, not members who posted first time.
+
+## Choosing (additional)
+
+- A space with active members: one anchor and one rotating format.
+  Not five formats.
+- No space yet: the chooser first. Not a plan on an empty room.
+- A client wanting member content for ads: paid-use consent in
+  writing. Not organic consent.

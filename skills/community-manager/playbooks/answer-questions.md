@@ -61,3 +61,40 @@ Reply in the thread, a log row, and a FAQ change request when needed.
 ## Effort
 
 Two minutes a question; ten minutes to add a FAQ line with the client.
+
+## Where the answer may live (read 2026-12-14)
+
+- Public answers to facts go in the thread; WhatsApp answers sit inside
+  the 24-hour service window, after which only a template can start a
+  message [S5]. Check the window before promising "we will message
+  you tomorrow".
+- A private reply to a comment is allowed once, to the commenter, and
+  only within the platform's window [S3]; use it for price and case
+  detail, not for facts anyone may read.
+- The business profile on Google answers location and hours
+  questions; if the FAQ and the profile differ, fix the profile first.
+
+## Advanced method: answer-first, FAQ-feed
+
+Every answer is logged with its FAQ line id. At the weekly review rank
+FAQ ids by use; the top five become a pinned comment, a highlight or a
+caption line, which removes the question at source. A line used 10
+times in a week with no pinned answer is a content gap, sent to the
+social manager.
+
+## Traps
+
+- The FAQ date is fresh but the client changed the price yesterday.
+- Answering in a language the person did not use.
+- A "yes" to delivery without the emirate.
+- An answer longer than the question.
+
+## Choosing
+
+- A fact the FAQ holds: answer in public, one next step. Not a DM.
+- A price not in the public list: move to private, with a named person.
+  Not "from AED" from memory.
+- A fact the FAQ lacks: ask the client contact and hold with a line.
+  Not guess.
+- A question that hides a health or legal matter: the matters-of-law
+  route. Not a fact reply.

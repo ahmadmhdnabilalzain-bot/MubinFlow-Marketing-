@@ -70,3 +70,33 @@ we test everything else on your account."
 - Chasing a hack that the platform patches within weeks.
 - Letting a one-off viral post rewrite the strategy: wait for three
   repeats.
+
+## Advanced method: the claim register
+
+Keep one register for the agency: claim, who made it, platform source
+or "none", test run (date, posts, result), verdict (holds, fails,
+untested). A client's claim is looked up here first, and only an
+"untested" claim spends posts. This stops the same hack being tested
+twice and shows which "rules" the platforms themselves state.
+
+## Traps
+
+- Reading a platform's list of inputs as a ranking order: the pages
+  name signals, not weights.
+- Quoting a press interview as a platform page; tag it second-hand.
+- Reading a drop in reach as a penalty: check the publishing log, the
+  insight definition and the originality status first (Instagram's
+  Account Status shows reach limits [S15003]).
+- Testing a claim on one post.
+
+## Choosing
+
+- A client demands a posting hack: ask for the platform page; if none,
+  register it as untested and run a six-post test. Not a calendar
+  built on it.
+- Reach falls on Instagram after a run of reshares: check originality
+  and Account Status [S15003]. Not the hashtag count.
+- A competitor's viral post: read its watch-through shape where known.
+  Not copy its caption.
+- A platform announces a change: re-read its page and date the file.
+  Not carry last year's belief.

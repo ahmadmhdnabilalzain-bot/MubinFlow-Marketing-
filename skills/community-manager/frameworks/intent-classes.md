@@ -204,3 +204,28 @@ before you report a number.
 
 Worked case:
 [a surge after a product fault](../examples/copied-post-surge-zahra.md).
+
+## Advanced method: the confusion check
+
+Every month sample 30 classified items and have a second person class
+them blind. Where the two disagree more than one time in ten, the
+class definition is rewritten with the signals that decided it. Keep
+a pair list of confusions (praise with a sting, buying intent in a
+complaint, a rumour inside a question) and use it to train new
+drafters. Class errors become reply errors one step later.
+
+## Traps
+
+- Classing by keyword.
+- Reading the comment without the post it sits under.
+- A sarcastic "great service" classed as praise.
+- A mixed-language item classed by the language the drafter reads.
+- An emergency classed as a complaint because the customer was polite.
+
+## Choosing
+
+- Praise with a question in it: the question's class, answer both.
+  Not praise only.
+- Praise with a sting: complaint. Not praise.
+- Two intents in one item: the more costly one first. Not the easier.
+- A class not in the table: the client contact. Not a guess.

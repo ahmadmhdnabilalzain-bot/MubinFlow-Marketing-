@@ -62,3 +62,34 @@ Abu Dhabi", Arabic "تنظيف مكيفات ابوظبي" and "AC leaking water"
 technician says the question in the first sentence; on-screen text
 repeats it; the caption starts with it; the Arabic version is a
 separate post (see [bilingual](bilingual-posting.md)).
+
+## Advanced method: the term ledger
+
+Per client keep a ledger: term, language and spelling, platform, post
+that targets it, rank at day 14 and day 60 from a clean phone, and
+whether the post earned views from search. Terms that rank for no
+post in 60 days are dropped or moved to a better format (a longer
+YouTube video with chapters instead of a reel). Rank is read on a
+phone with a clean account and the UAE region set; a team account is
+personalised and misleads.
+
+## Traps
+
+- One spelling of a transliterated word. Customers type both
+  "laser" and "lazer", and Arabic with and without hamza forms.
+- A city missing from the name field for a local service.
+- Treating a hashtag as a search term on a platform where search
+  reads caption and spoken words.
+- Keyword lines pasted as a block: reads as spam and lowers watch
+  time.
+
+## Choosing
+
+- A local service that people search before booking: all five spots,
+  city in the name field. Not hashtag-led.
+- A pure entertainment brand: skip the term work, write for the hook.
+  Not keywords in comedy.
+- Mixed-language audience: terms per language in separate posts or
+  separate paragraphs. Not one mixed line.
+- YouTube for the same question: a long video with chapters named as
+  the question. Not a reel alone.

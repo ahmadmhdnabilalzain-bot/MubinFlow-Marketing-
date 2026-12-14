@@ -125,3 +125,34 @@ Worked case: [Nadra Optics](../examples/cover-hours-nadra-optics.md).
 - A median shown alone; the evening hides in the 90th percentile.
 - Three hours spread as 25 minutes a day.
 - Adding hours without finding which class misses.
+
+## Platform facts that affect the figure (read 2026-12-14)
+
+- Hidden comments stay in the platform's counts [S12020][S37], so the
+  figure uses the log's rows, not platform totals.
+- A WhatsApp reply outside the 24-hour window needs a template
+  [S5][S15054]; a late first response there may be unanswerable at all,
+  and the figure notes it.
+
+## Advanced method: the range
+
+Report the share inside window with its count, and the figure with a
+range where a sample was used (see the rates script). A target is
+stated as a goal, never as a promise. When the cover hours cannot
+reach the target, state the figure the hours can reach and what hours
+would reach the target, in numbers.
+
+## Traps
+
+- A headline percentage from an auto reply's clock.
+- A mean first response.
+- A figure from fewer than 30 items given as a rate.
+- A promise tied to cover that is not funded.
+- Changing the window to improve the figure.
+
+## Choosing (additional)
+
+- A few hours of cover a week: the honest figure and the gap. Not a
+  headline percentage.
+- A client who wants one number: the share inside window per class.
+- A sample under 30: counts, indicative.

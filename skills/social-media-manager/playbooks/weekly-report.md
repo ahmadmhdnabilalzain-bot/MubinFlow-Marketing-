@@ -73,3 +73,38 @@ Every metric in the report is tied to a decision or removed.
 ## Effort
 
 One to two hours a week per client.
+
+## Platform reading rules (read 2026-12-14)
+
+- Instagram insights reach back 90 days only and audience figures
+  need reach over 100 [S157]; export weekly so no week is lost, and use
+  the same view every week. A definition
+  change on a platform date must be noted in the report before any
+  comparison across it [S38].
+- Live and replay numbers differ: a saved Live carries video only, not
+  its comments, likes or viewers, so export those during the week
+  [S15008].
+
+## Advanced method: the changes ledger
+
+Keep one table across weeks: change made, date, signal that judges it,
+verdict date. The report's decide step reads this ledger first, so a
+change is judged on its own date and not re-argued every Monday.
+Two changes at once in one slot cannot be separated; make one.
+
+## Traps
+
+- Week-over-week on a holiday week (Eid, National Day); compare with
+  the four-week median and mark the holiday.
+- Boost-lifted posts compared with organic ones.
+- A metric added because the platform now shows it.
+
+## Choosing
+
+- A client who reads one page: a three-line summary with the job
+  metric, one change and one decision. Not the full table.
+- A report after a platform change: lead with the change. Not a
+  performance story.
+- Ten metrics available: report those tied to a decision this week.
+  Not all of them.
+- A quiet week: say so and hold the plan. Not a new idea to fill space.

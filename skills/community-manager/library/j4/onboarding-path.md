@@ -64,3 +64,28 @@ Avoid prayer times and Friday midday for the human reply sweep.
   steps, less joining.
 - **A challenge or course**: fits a skill community. Why not a
   customer-care space: it adds work members did not ask for.
+
+## Advanced method: the activation read
+
+Each week count joiners, joiners who posted or reacted by day 7, and
+joiners who got a human reply inside 24 hours. Compare activation
+between those who got a reply and those who did not. A gap shows the
+human reply is the lever; no gap shows the welcome or question needs
+change. Discourse's trust levels use the same logic: small limits and
+rights earned by reading and replying [S8000].
+
+## Traps
+
+- A welcome with a wall of rules.
+- A second nudge at day 4 and a third at day 6.
+- A welcome in the wrong language.
+- No human reply to a first post.
+- Counting joins as activation.
+
+## Choosing (additional)
+
+- A new community: the 24-hour and seven-day path. Not a long course.
+- Activation under 20 per cent: fix the first question and the human
+  reply first. Not more content.
+- A mixed-language group: the welcome in the joiner's language. Not
+  English by default.

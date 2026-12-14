@@ -59,3 +59,26 @@ State in the brief why the choice fits and why the nearest does not.
 
 Bursts tied to the client's sales months; dates taken from the UAE calendar on
 the day; a rest rule; content ready four weeks ahead.
+
+## Advanced method: the arc against last year's sales
+
+Plot last year's monthly sales and the planned bursts on one line. A
+burst should start one to two weeks before a rise and a base should
+hold between bursts. Compare after the year: did each burst lift the
+base afterwards, or only the burst weeks? Bursts that lift only their
+own weeks are re-planned or merged with the next. Dates come from the
+calendar files on the day; Ramadan, Eid and National Day move.
+
+## Traps
+
+- A burst every month.
+- Resting with no base at all.
+- Fixing Ramadan dates from last year.
+- A summer quiet quarter with nothing planned.
+- Bursts sized without the client's stock or capacity.
+
+## Choosing (additional)
+
+- A seasonal business: two bursts and a base. Not four.
+- A client with steady sales: three to four bursts at known peaks.
+- A small budget: one burst and a base. Not three thin bursts.

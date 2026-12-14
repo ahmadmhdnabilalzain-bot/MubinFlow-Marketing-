@@ -109,3 +109,30 @@ dated; the Arabic Editor's review recorded.
 ## Effort
 
 One day to set up; half a day per quarterly review.
+
+## Advanced method: the rules test
+
+Before the Account Manager signs, run the rules against 30 real past
+items: for each, can a drafter find the class, handler, window and
+pattern in under a minute? Items with no match are the missing rows;
+items with two matches are the conflicts. Rules that pass 28 of 30 are
+signed; the rest are fixed first.
+
+## Traps
+
+- A default setting (client or agents) never chosen.
+- Keyword lists with no Arabic spellings.
+- Windows the client cannot staff.
+- Moderation rules without numbers, so "by rule" cannot be cited.
+- Phone numbers copied from a previous client.
+
+## Choosing
+
+- A client who wants to handle replies: record it and classify and log
+  only. Not send.
+- A small client: eight classes, short windows kept. Not the full
+  table.
+- A regulated client: health, law and money routes first. Not
+  moderation lists first.
+- A new channel: add its out-of-hours line and class limits before it
+  opens.
