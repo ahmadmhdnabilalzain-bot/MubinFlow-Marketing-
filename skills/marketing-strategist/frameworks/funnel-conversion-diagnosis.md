@@ -1,6 +1,7 @@
 # Funnel and conversion diagnosis
 
-Verified: 2026-12-10. Step 3b of the
+Verified: 2026-12-14 (GA4 funnel exploration help read that day
+[S19602]; speed lines keep their 2026-12-10 reading). Step 3b of the
 [situation analysis](../playbooks/situation-analysis.md). The strategist
 finds where demand is lost and sets the agenda; the CRO specialist
 tests, the web developer builds, the analyst measures.
@@ -63,6 +64,41 @@ number. Any input not in the brief is labelled "Assumption:" and
 replaced when the client gives it. Each CRO test carries a guardrail
 (for example, no fall in booking quality or in show-up).
 
+## Building the funnel in GA4 (read 2026-12-14 [S19602])
+
+The strategist writes the funnel; the analyst builds it. The settings
+that change the answer:
+- Up to 10 steps; up to 4 segments to compare [S19602].
+- Open funnel: users may enter at any step. Closed funnel: users must
+  enter at step 1. Use closed for a paid landing page, open to see how
+  people really enter [S19602].
+- Each step is "directly followed by" (nothing between) or "indirectly
+  followed by" (other actions allowed); "Within" sets a time limit
+  for the step [S19602].
+- A user counts only in steps done in order, and only once per date
+  range: the first run is reported [S19602]. Repeat buyers are
+  therefore under-counted; read it as first-time conversion.
+- A breakdown (for example device category) attributes the user to the
+  first value seen, so a phone visitor who books on a laptop shows as
+  phone [S19602].
+- "Show elapsed time" gives the average gap between steps in the
+  report [S19602]; use it for lead-to-booking delay.
+- GA4 sees web events only. Calls and WhatsApp taps are not steps
+  unless they are sent as events [judgment].
+
+## Choosing
+
+- Closed funnel: fits one landing page and one ad; does not fit a site
+  where people arrive deep.
+- Open funnel: fits learning where entry really happens; hides which
+  step the ad should fix.
+- Directly followed by: fits a tight checkout; too strict for a
+  considered purchase over days.
+- Indirectly followed by plus Within: fits a booking journey over days.
+- No funnel tool: fits a site under a few hundred visits a month; use
+  a call log and a weekly count.
+Why not the others: a default funnel hides entry and repeat buyers.
+
 ## Failure modes
 
 - Judging on bounce rate alone. Fix: use event conversion; GA4 now
@@ -70,6 +106,9 @@ replaced when the client gives it. Each CRO test carries a guardrail
 - Fixing the homepage when ads land on a form. Fix: trace by landing
   page.
 - Ignoring the phone. Fix: call tracking, if absent, is the first fix.
+- Reading step drop-off as lost people when a step is an event that
+  never fired. Fix: check the tag first (the measurement pack).
+- Comparing an open and a closed funnel as if the same.
 
 ## Worked example: Sahaab Skin Clinic
 

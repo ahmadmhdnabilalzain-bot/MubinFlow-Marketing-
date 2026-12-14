@@ -1282,3 +1282,26 @@
 - tier: P
 - supports: five forces named; framework describes an industry and how
   value is divided; first described by Porter in 1979 HBR article
+
+## S19602
+- title: [GA4] Funnel exploration
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9327974
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open and closed funnels; up to 10 steps; directly or
+  indirectly followed by; Within time frame; breakdown; elapsed time;
+  up to 4 segments; a user enters the funnel once
+
+## S19603
+- title: Practical Guide to Controlled Experiments on the Web: Listen to
+  Your Customers not to the HiPPO
+- publisher: Kohavi, Henne and Sommerfield, KDD 2007 (author's copy)
+- url: https://exp-platform.com/Documents/GuideControlledExperiments.pdf
+- published: 2007
+- retrieved: 2026-12-14
+- tier: P
+- supports: sample size n = (4 r sigma / delta)^2 at 95 per cent
+  confidence and 90 per cent power; A/A tests; ramp-up; primacy and
+  newness effects; analyse only users who could see the change
