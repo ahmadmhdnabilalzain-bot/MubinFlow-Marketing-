@@ -1,6 +1,8 @@
 # Lifetime value and payback
 
-Verified: 2026-12-10; vendor value pages re-read 2026-12-14 [S15710]. Use this when a target CPA sits above the first
+Verified: 2026-12-10; Target ROAS help re-read 2026-12-14 [S15710].
+
+Use this when a target CPA sits above the first
 order's contribution, when the client asks "what is a customer worth",
 when CRM or email weight enters the goal path, or when a creation
 channel needs the cash to wait. Definitions (LTV, CAC, payback) are in
