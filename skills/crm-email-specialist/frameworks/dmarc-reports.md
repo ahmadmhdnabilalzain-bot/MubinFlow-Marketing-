@@ -89,9 +89,12 @@ our own code [S116].
 Google (read 2026-12-14): bulk senders must publish DMARC, and the
 authenticating domain must be the domain in the From header [S15101].
 A report address in another domain needs a permission record at that
-domain. Tags worth knowing: `p`, `sp`, `pct` (share of failing mail the
-policy applies to), `adkim` and `aspf` (relaxed `r` by default, strict
+domain. Tags worth knowing: `p`, `sp`, `np`, `t` (testing: `y` asks the
+receiver to apply one level below the policy; there is no `pct` in
+RFC 9989 [S31200]), `adkim` and `aspf` (relaxed `r` by default, strict
 `s`), `rua` (aggregate), `ruf` (failure copies, rarely sent) and `fo`.
+Full list and discovery rules:
+[email authentication](email-authentication.md).
 Relaxed alignment lets `mail.example.ae` align with `example.ae`; strict
 does not, so keep relaxed unless a reason is written.
 

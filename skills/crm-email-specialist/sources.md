@@ -2259,3 +2259,112 @@
 - supports: Subject limit 255 characters; with an active auto-response rule
   SuppliedEmail is required when creating a case by API; assignment rules
   apply only when the call sets the header option
+## S31200
+- title: RFC 9989 Domain-based Message Authentication, Reporting, and
+  Conformance (DMARC)
+- publisher: IETF (RFC Editor)
+- url: https://www.rfc-editor.org/rfc/rfc9989.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: DMARC tags and defaults, t tag replacing pct (Appendix A.6),
+  np and psd, alignment, DNS tree walk with eight-query limit, 550 5.7.1
+## S31201
+- title: RFC 9990 and RFC 9991 (DMARC aggregate and failure reports)
+- publisher: IETF (RFC Editor)
+- url: https://www.rfc-editor.org/rfc/rfc9990.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: both obsolete RFC 7489 (headers read; report formats not read
+  in full); rfc9991.txt is the failure-report companion
+## S31202
+- title: Email sender guidelines
+- publisher: Google Gmail Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: all-sender and 5,000-a-day requirements, one-click, spam rate
+  0.10 and 0.30, DKIM 1024 bits, 5.7.26, 4.7.28, 421 4.7.0, 550 5.7.1
+## S31203
+- title: Email sender guidelines FAQ
+- publisher: Google Gmail Help
+- url: https://support.google.com/a/answer/14229414
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: permanent bulk status, enforcement from November 2025, error
+  codes 4.7.23 to 4.7.32 and 5.7.25 to 5.7.30, 48-hour unsubscribe, one
+  aligned identifier is enough
+## S31204
+- title: Sender requirements and recommendations
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Yahoo bulk rules, DMARC p=none minimum, two-day unsubscribe,
+  0.3 per cent complaints, DKIM 1024 bits
+## S31205
+- title: Yahoo Sender Hub FAQs
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/faqs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no published bulk volume threshold; CFL enrolment
+## S31206
+- title: SMTP error codes
+- publisher: Yahoo Sender Hub
+- url: https://senders.yahooinc.com/smtp-error-codes/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 421 and 451 temporary, 553 and 554 permanent, do not retry 5xx
+## S31207
+- title: Strengthening email ecosystem: Outlook's new requirements for
+  high-volume senders
+- publisher: Microsoft Defender for Office 365 blog
+- url: https://techcommunity.microsoft.com/blog/microsoftdefenderforoffice365blog/strengthening-email-ecosystem-outlook%E2%80%99s-new-requirements-for-high%E2%80%90volume-senders/4399730
+- published: 2025-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: over 5,000 a day; SPF, DKIM, DMARC p=none; 5 May 2025 Junk;
+  550 5.7.515; rejection start date not announced in the post. The
+  Microsoft Learn page could not be read today.
+## S31208
+- title: Brand Indicators for Message Identification (BIMI), draft 15
+- publisher: IETF Datatracker
+- url: https://datatracker.ietf.org/doc/draft-brand-indicators-for-message-identification/
+- published: 2026-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: record tags l, a, lps, avp; DMARC enforcement, pct and sp
+  rules; empty-tag declination; still a draft
+## S31209
+- title: Creating BIMI SVG Logo Files
+- publisher: BIMI Group
+- url: https://bimigroup.org/creating-bimi-svg-logo-files/
+- published: 2020-08-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: SVG P/S (tiny-ps, version 1.2), square, solid, 32 kilobytes
+## S31210
+- title: Add your logo to email messages with BIMI
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/10911320
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VMC or CMC, PEM file, p quarantine or reject, pct 100, 96 pixel
+  minimum, 32 KB, trade mark 6 to 12 months
+## S31211
+- title: Add a BIMI TXT record to your domain
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/10911321
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gmail shows BIMI only via PEM; host default._bimi; TTL 3600;
+  up to 48 hours

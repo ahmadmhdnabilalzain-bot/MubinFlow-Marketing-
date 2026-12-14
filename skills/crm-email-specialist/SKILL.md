@@ -166,6 +166,10 @@ performance lead has the sign-off request with checks attached.
 - [Authentication and DMARC reports](frameworks/dmarc-reports.md): read
   to check SPF, DKIM, DMARC or to read an aggregate report; parked
   domain, subdomain policy, can they still spoof us, policy to reject
+- [Email authentication](frameworks/email-authentication.md): read for
+  DMARC as now specified (no `pct`; `t=y`), strict or relaxed alignment,
+  the DNS query limit, BIMI, Gmail, Yahoo and Outlook rules, rejection
+  codes, the DNS order
 - [Frequency and sunset](frameworks/frequency-sunset.md): read for caps
 - [Queue, stale rules](frameworks/message-queue-and-stale-rules.md): read when
   welcome, newsletter, cart and order messages collide with a cap

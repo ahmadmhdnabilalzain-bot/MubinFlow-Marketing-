@@ -26,7 +26,9 @@ access).
 2. Meet bulk-sender rules before you reach them. Gmail treats a sender
    of 5,000 or more messages a day to Gmail as bulk, and the status is
    permanent [S1][S2]. Yahoo and Outlook.com ask the same trio of
-   SPF, DKIM and DMARC with at least p=none [S3][S4]. Done when the
+   SPF, DKIM and DMARC with at least p=none [S3][S4]; rejection codes
+   and enforcement dates are in
+   [email authentication](../frameworks/email-authentication.md). Done when the
    domain passes the list in step 3 even though volume is below 5,000.
 3. Set one-click unsubscribe on marketing mail: a `List-Unsubscribe`
    HTTPS URL plus `List-Unsubscribe-Post: List-Unsubscribe=One-Click`,
@@ -68,9 +70,10 @@ access).
 10. Reconcile the send log when you audit one: sent must equal the
     columns, and a residual is a finding. Read
     [send-log reconciliation](send-log-reconciliation.md).
-11. Consider BIMI only after DMARC is at quarantine or reject with
-    pct=100 and a logo certificate is in hand [S42]. It is a trust cue,
-    not a placement fix.
+11. Consider BIMI only after DMARC is at quarantine or reject (no
+    `pct` below 100) and a logo certificate is in hand [S31210]. It is
+    a trust cue, not a placement fix. Rules, record and SVG:
+    [email authentication](../frameworks/email-authentication.md).
 
 ## Decision points
 
@@ -78,13 +81,16 @@ access).
   half of the list at once, then find the cause (source, frequency,
   content) before resuming.
 - DMARC to p=reject: only after reports show every legitimate sender
-  passes; stage via none, then quarantine with pct 10, 50, 100.
-  [judgment]
+  passes; stage via none, then quarantine with `t=y`, then quarantine,
+  then reject with `t=y`, then reject. There is no `pct` in the current
+  specification [S31200] [judgment].
 - Outlook.com: non-compliant mail goes to Junk, with rejection
   announced for later [S4]; treat a sudden Outlook drop as an
   authentication fault first.
-- DMARC specification: RFC 7489 is marked obsolete by newer RFCs; read
-  the current ones before quoting details to a client [S37].
+- DMARC specification: RFC 9989 (May 2026) replaced RFC 7489; quote it,
+  with RFC 9990 and 9991 for reports [S31200] [S31201]. Tags, discovery
+  and the eight-query limit are in
+  [email authentication](../frameworks/email-authentication.md).
 
 ## Quality gate
 
