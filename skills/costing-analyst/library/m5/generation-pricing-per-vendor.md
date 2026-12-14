@@ -9,7 +9,7 @@ needs dollars. A credit has no dollar value until a plan sets it.
 ## Credit to dollars: Higgsfield, read 2026-12-14 [S10402]
 
 Price per credit = plan price / credits a month. US dollar prices
-as offered in the United States; the agency's own page governs.
+as the vendor page showed them; the UAE price may differ.
 
 | Plan | Credits | Monthly | per credit | Annual (per month) | per credit |
 | --- | --- | --- | --- | --- | --- |

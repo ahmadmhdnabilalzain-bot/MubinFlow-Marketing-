@@ -420,8 +420,8 @@ Every volatile fact in this pack cites one of these.
 - retrieved: 2026-12-14
 - tier: P
 - supports: plan prices and credits a month, monthly and annual billing, seats
-  on business plans, unlimited and free-generation rules, prices shown for the
-  United States and may differ by region
+  on business plans, unlimited and free-generation rules, prices shown are
+  the page default and may differ for the UAE
 
 ## S10403
 - title: Gemini Developer API pricing
