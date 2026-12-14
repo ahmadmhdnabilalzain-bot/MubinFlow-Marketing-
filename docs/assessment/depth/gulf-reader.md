@@ -1,0 +1,81 @@
+# Depth scores: gulf-reader
+
+Scored 2026-12-14 (unit D19) against LEDGER 4gt and 4gx.
+Score 0 to 3; each entry: score, path, then what is missing.
+The list is the state before this unit; see the last section.
+Scores come from file signals (Choosing, traps, dated sources,
+decision rules); only the files deepened were read in full. 3 meets
+the bar; 0 to 1 is deepened. Examples, checklists and templates are
+not scored.
+
+- 0 frameworks/address-and-honorifics.md
+ lacks Choosing,traps,dated src
+- 0 frameworks/attested-usage.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/dialect-markers-by-country.md
+ lacks Choosing,traps,dated src,rules
+- 1 frameworks/emirati-markers.md
+ lacks Choosing,dated src,rules
+- 1 frameworks/humour-and-wordplay.md
+ lacks Choosing,dated src
+- 0 frameworks/names-and-transliteration.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/numerals-and-dates.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/ramadan-and-eid-tone.md
+ lacks Choosing,traps,dated src
+- 0 frameworks/register-by-audience-and-channel.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/sector-readings.md
+ lacks Choosing,traps,dated src,rules
+- 0 frameworks/sensitivities.md
+ lacks Choosing,traps,dated src
+- 0 frameworks/words-that-shift-meaning.md
+ lacks Choosing,traps,dated src,rules
+- 0 library/g11/example-read-nakhla-eid-adha.md
+ lacks Choosing,traps,dated src,rules
+- 1 library/g11/playbook-read-a-culture-line.md
+ lacks traps,dated src,rules
+- 3 library/g4/heritage-and-identity.md
+- 3 library/g4/islamic-calendar-tone.md
+- 0 library/g4/read-a-sector-line.md
+ lacks Choosing,traps,dated src,rules
+- 0 library/g4/sector-and-culture-reads.md
+ lacks Choosing,traps,dated src,rules
+- 2 library/g4/sector-word-lists-1.md
+ lacks dated src
+- 2 library/g4/sector-word-lists-2.md
+ lacks dated src
+- 2 library/g4/values-and-imagery.md
+ lacks dated src
+- 1 library/l10/panel-and-split-verdicts.md
+ lacks traps,dated src
+- 1 library/l10/read-a-voice-over.md
+ lacks traps,dated src,rules
+- 1 library/l10/read-hashtags-and-handles.md
+ lacks traps,dated src,rules
+- 1 library/l10/slang-table.md
+ lacks traps,dated src,rules
+- 1 library/l10/translated-and-light-fixes.md
+ lacks traps,dated src,rules
+- 1 library/l10/usage-check-recipes.md
+ lacks traps,dated src,rules
+- 0 library/l10/worked-reads.md
+ lacks Choosing,traps,dated src,rules
+- 1 playbooks/mark-findings-and-unsure.md
+ lacks Choosing,dated src,rules
+- 0 playbooks/read-a-crisis-reply-set.md
+ lacks Choosing,traps,dated src,rules
+- 1 playbooks/read-a-piece.md
+ lacks Choosing,dated src
+- 0 playbooks/read-what-a-gulf-audience-says.md
+ lacks Choosing,traps,dated src,rules
+- 0 playbooks/work-with-the-editor.md
+ lacks Choosing,traps,dated src,rules
+- 0 tools.md
+ lacks Choosing,traps,dated src,rules
+- 0 uae.md
+ lacks Choosing,traps,dated src,rules
+
+## Deepened in this unit (score before to after)
+
