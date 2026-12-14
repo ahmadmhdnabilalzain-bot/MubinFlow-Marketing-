@@ -102,6 +102,5 @@ Re-read 2026-12-14 [S17418]:
 - Extension uses only the last 10 seconds; a character who left
   earlier must be named again in the prompt.
 - Extension appends only; no prepending or middle edits.
-- Editing images with minors is blocked in the EEA, Switzerland and
-  the UK; certain recognisable people are not supported.
+- Certain recognisable people are not supported in image edits.
 - An uploaded video to edit must be 15 seconds or less.

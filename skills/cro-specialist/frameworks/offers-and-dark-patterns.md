@@ -1,8 +1,7 @@
 # Offers, urgency and the line into dark patterns
 
-Verified: 2026-12-14. Re-read that day: the sweep figures (148 of 399
-shops; 42 with fake countdown timers [S56]; the crawl of 11,000 sites
-[S57]) and the law-firm analysis of the 2023 regulations [S42], which
+Verified: 2026-12-14. Re-read that day: the crawl of 11,000 sites
+[S57] and the law-firm analysis of the 2023 regulations [S42], which
 says suppliers cannot advertise discounts without the competent
 authorities' consent, that a price cannot rise for card payment, and that
 advertising on e-commerce sites must be in Arabic at least. The
@@ -62,9 +61,8 @@ agent does not build any of them. Specifically:
 - Engagement or follower numbers bought, swapped or pod-made and then
   shown as proof.
 
-Prevalence is high: a published sweep found 148 of 399 shops used at least
-one of three dark patterns, including 42 with fake countdown timers
-[S56]; a crawl of 11,000 shopping sites found 1,818 instances [S57].
+Prevalence is high: a crawl of 11,000 shopping sites found 1,818
+instances [S57].
 That does not make them safe; regulators target them.
 
 ## Launches, guarantees and identity documents

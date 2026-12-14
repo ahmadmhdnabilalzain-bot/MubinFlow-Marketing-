@@ -44,8 +44,7 @@ X, Pinterest, Snapchat, Google Business. Then the route-wide limits.
 - Content moderation is stricter through the API than in the app
   [S25].
 - No edit of a published post; analytics are limited [S9][S25].
-- Direct messages are replies only, on accounts registered outside
-  the EEA, Switzerland and the UK [S25]. The agency does not answer
+- Direct messages are replies only [S25]. The agency does not answer
   messages anyway (4gj).
 
 ## LinkedIn

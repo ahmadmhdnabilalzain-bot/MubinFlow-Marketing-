@@ -147,7 +147,7 @@ File: playbooks/paid-media-plan.md
 ### Q19 (expert)
 The TikTok Ad Library shows nothing for a UAE client. What do you write?
 
-Expected: Not covered: the library holds EEA, Switzerland and UK ads only
+Expected: Not covered: the library does not hold ads shown in the UAE
   [S18814].
 
 File: playbooks/assess-from-outside.md

@@ -17,9 +17,6 @@ Pages: [S12][S3][S6][S1][S10].
   and annotate input and output after it is detached from the account.
   The terms say not to send sensitive, confidential or personal
   information to them [S12].
-- In the EEA, Switzerland and the UK, paid-service data terms apply to
-  all services; making API clients available to users there needs paid
-  services only [S12].
 - Omni and Nano Banana 3 list no free-tier calls, but the Omni pricing
   row still shows the free-tier data use as "Yes". Rule: never use a key
   on the free tier for client material; check the project is billed

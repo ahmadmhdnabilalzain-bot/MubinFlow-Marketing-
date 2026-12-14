@@ -101,8 +101,8 @@ pixel is installed or missing.
   the UK and EU, so a UAE advertiser's ended ads are not there
   [S18813]. Age-restricted ads are hidden from people not logged in
   [S18813].
-- TikTok Ad Library: covers ads shown in the EEA, Switzerland and the
-  UK only, so a UAE advertiser is not in it; write "not covered", never
+- TikTok Ad Library: does not cover ads shown in the UAE, so a UAE
+  advertiser is not in it; write "not covered", never
   "nothing found" [S18814].
 - Google Ads Transparency Center: search by advertiser or website name,
   filter by serving region and date [S18815]. Whether a UAE-only

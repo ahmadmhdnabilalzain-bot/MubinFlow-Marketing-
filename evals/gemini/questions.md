@@ -75,12 +75,9 @@ appended to the end, using the last 10 s as context.
 File: `omni-edit-extend.md`
 
 ### Q11
-What can Omni not do with an uploaded film where someone speaks, and where is
-editing uploads unavailable?
+What can Omni not do with an uploaded film where someone speaks?
 
 Expected answer: It cannot extend it with added dialogue (unless silent).
-Editing or extending uploaded film is unavailable in the EEA, Switzerland and
-the UK.
 File: `omni-edit-extend.md`
 
 ### Q12
