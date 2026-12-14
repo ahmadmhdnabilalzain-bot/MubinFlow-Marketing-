@@ -54,12 +54,11 @@ Use at least two of these; one source alone is a guess.
   repairs, and any offer with a clear saving.
 - Put the lead in the hook, headline or first seconds; put the other
   in the proof. A message that opens with both says neither.
-- In the IPA databank analysis, emotional campaigns produced much
-  stronger long-term business effects, and rational campaigns stronger
-  short-term ones [S49]. Treat this as a reason to split a plan between
-  brand and activation ([brand vs activation](brand-and-activation.md)),
-  not as a UAE measurement; the data is mostly UK and mostly large
-  brands. [judgment]
+- In the IPA databank analysis, emotional campaigns produced much stronger
+  long-term business effects, and rational campaigns stronger short-term ones
+  [S49]. Treat this as a reason to split a plan between brand and activation
+  ([brand vs activation](brand-and-activation.md)), not as a UAE measurement;
+  the data is mostly from outside the UAE and mostly large brands. [judgment]
 - Emotional does not mean dramatic. In a regulated sector the
   emotion is reassurance and dignity, not fear, and never an outcome
   claim the regulator restricts ([compliance](../../compliance/SKILL.md)).

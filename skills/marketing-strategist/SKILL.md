@@ -243,8 +243,8 @@ Checklists and reference:
 - [Recommendation](checklists/review-recommendation.md): read to review it.
 - [UAE](uae.md): read for segments, calendar, platforms, benchmarks.
 - [Tools](tools.md): research tools; [sources](sources.md): fact origins.
-- [B2B, retail, PR, loyalty](library/l3/index.md): read for L3 methods.
-- [Brand and research toolkit](library/g9/index.md): read for G9 methods.
+- [M14 index](library/m14/index.md): read for ladder, channel mix, levers.
+- [L3 index](library/l3/index.md), [G9 index](library/g9/index.md): read.
 
 Load [taste](../taste/SKILL.md) for the category-benchmark method before
 routes.

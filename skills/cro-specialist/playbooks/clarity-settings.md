@@ -41,9 +41,9 @@ the person who can edit the site, and the question to answer.
 ## 3. Consent and cookies
 
 - Decision rule: with Consent Mode on, Clarity sets cookies only after
-  a valid consent signal [S4205]. It is on by default for visits from
-  the EEA, UK and Switzerland; those visits need a signal for full
-  features from 31 October 2025 [S4205].
+  a valid consent signal [S4205]. It is on by default for the regions
+  the vendor names, which do not include the UAE; those visits need a
+  signal for full features from 31 October 2025 [S4205].
 - UAE use: this is the vendor's rule for those regions; for UAE
   visitors, use the client's consent banner and the privacy notice the
   client approves. No claim of legal compliance is made here.
