@@ -3377,3 +3377,197 @@
 - supports: default location targeting is Presence or interest, recommended on
   Search and Demand Gen; Presence only suits a physical-visit or restricted
   offer; exclusion uses Presence
+
+## S18800
+- title: About callout assets
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6079510
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: callout text 25 characters (12 double-width); up to 10 can show;
+  account, campaign or ad group level; a more granular level stops higher
+  levels serving; scheduling; no cost to add; dynamic callouts on by default
+
+## S18801
+- title: Callout asset requirements
+- publisher: Google Ads advertising policies
+- url: https://support.google.com/adspolicy/answer/6084196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: callout text may not repeat within a callout or from other
+  callouts, ad text or sitelink text in the same ad group, campaign or
+  account; no punctuation or symbols that only draw attention
+
+## S18802
+- title: Sitelink asset requirements
+- publisher: Google Ads advertising policies
+- url: https://support.google.com/adspolicy/answer/1054210
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: same link text on more than one sitelink not allowed even with
+  different destinations; sitelink URLs should match the final URL domain,
+  with limited third-party exceptions; no attention-only symbols
+
+## S18803
+- title: SitelinkAsset (Google Ads API v26 reference)
+- publisher: Google for Developers
+- url: https://developers.google.com/google-ads/api/reference/rpc/v26/SitelinkAsset
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link text 1 to 25 characters; description1 and description2 each
+  1 to 35 characters and both set or neither; up to 6 schedules a day, 42 in
+  total
+
+## S18804
+- title: About applying recommendations automatically; Manage auto-apply
+  recommendations
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10279006
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: account level only; bundles Maintain your ads and Grow your
+  business; budget never raised; list includes add broad match keywords,
+  Search partners, targeting expansion, Display expansion and bidding
+  targets; Add responsive search ads removed from auto-apply 26 Jan 2026;
+  History tab, change history and weekly email show what was applied;
+  untick and Save to turn off (answer 10276359)
+
+## S18805
+- title: About the Google Search Network; Search partners: definition
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722047
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: new Search campaigns include Search partners by default; opt out
+  in the campaign Networks setting; partner clicks do not affect Quality
+  Score; clicks may not be highly targeted; site exclusions; site names not
+  shown except Performance Max (answer 2616017 defines partners)
+
+## S18806
+- title: About Search Partner Network full placement reporting
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17078188
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: site-level placement report in the Content suitability report;
+  listed only at 5 or more impressions, or any click, video view or
+  conversion; reachable through the API
+
+## S18807
+- title: About Display Expansion on Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7193800
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: old setup used unspent budget with a 50% allocation; from
+  October 2026 priority tiers High or Low and an optional daily budget cap;
+  from February 2027 Search campaigns with Display Expansion move to channel
+  prioritization; keep today's behaviour with Display at Low priority and a
+  50% cap
+
+## S18808
+- title: Use ad rotation
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/112876
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: two settings, Optimize and Do not optimize; Smart Bidding uses
+  Optimize automatically; Do not optimize not advised for most advertisers
+
+## S18809
+- title: Enable, pause, or remove a campaign
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2404259
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pause is temporary and stops charges; remove is permanent;
+  resuming a campaign does not resume ad groups or keywords paused
+  separately; bulk status edit; ads may not run at once after resume
+
+## S18810
+- title: Geo targets and language codes (Google Ads API data tables)
+- publisher: Google for Developers
+- url: https://developers.google.com/google-ads/api/data/geotargets
+- published: 2026-10-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: geo target 2784 is United Arab Emirates (country, code AE) in the
+  2026-10-06 CSV; cities such as Abu Dhabi 1000010; language table gives
+  Arabic 1019 and English 1000
+
+## S18811
+- title: About Quality Score for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2404197
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three components, expected CTR, ad relevance, landing page
+  experience, each rated against advertisers on the same search over 90
+  days; a diagnostic, not an auction input and not a KPI
+
+## S18812
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/lcp
+- published: 2019-08-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: good LCP is 2.5 seconds or less at the 75th percentile of page
+  loads, split by mobile and desktop; page last updated 2025-09-04
+
+## S18813
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: contains all active ads across Meta technologies, searchable by
+  anyone for any term or Page; age-restricted ads hidden from minors and
+  logged-out people; inactive ads shown only for social issue, election or
+  political ads, and ads delivered to the UK and EU
+
+## S18814
+- title: Commercial Content Library
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/account-and-privacy/personalized-ads-and-data/commercial-content-library
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ad Library covers ads shown in the EEA, Switzerland and the UK
+  only; ads appear within about 24 hours; an ad with one view is kept one
+  year after its last view; shows first and last shown, reach range, location
+
+## S18815
+- title: About advertiser verification (My Ad Center)
+- publisher: Google My Ad Center Help
+- url: https://support.google.com/My-Ad-Center-Help/answer/12155361
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ads Transparency Center searches by advertiser or website name,
+  filtered by serving region and date; advertisers are identity-verified
+  and ads carry a name and location disclosure
+
+## S18816
+- title: Effie Worldwide home page
+- publisher: Effie Worldwide
+- url: https://effie.org/
+- published: 2024-02-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: Effie Insights is the database of award-winning effectiveness
+  cases, built on the Effie Framework; its pages offer a demo request and
+  "browse examples", and state no free access, so a full case may need a
+  subscription (effie.org/effie-insights, read 2026-12-14)

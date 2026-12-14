@@ -24,7 +24,10 @@ owns page changes, and you own the brief for them.
 5. Action: one main action (call, WhatsApp, form) matches the ad's
    call to action. For leads by phone and WhatsApp in the UAE, the
    click-to-call and WhatsApp buttons sit above the fold.
-6. Speed: loads in under 3 seconds [judgment].
+6. Speed: the main content paints in 2.5 seconds or less for 75 per
+   cent of mobile visits, which is Google's "good" Largest Contentful
+   Paint [S18812]. Read the field figure in the page speed tool, not
+   one lab run on office wifi.
 7. Consistent proof: ratings and review counts match what the ad
    claims.
 
@@ -34,6 +37,22 @@ owns page changes, and you own the brief for them.
 - Use responsive search ads with 15 headlines and 4 descriptions
   where you have distinct angles; pin only when a legal line must
   show [S26].
+
+## Read on the vendor page, 2026-12-14
+
+- Google rates landing page experience as one of three Quality Score
+  parts (with expected click rate and ad relevance), each as above
+  average, average or below average against advertisers on the same
+  search over 90 days. It is a diagnostic: do not set it as a target
+  or add it to the report as a result [S18811].
+- A responsive search ad takes up to 15 headlines of 30 characters and
+  4 descriptions of 90; any headline can show with any description, so
+  every line must still match the page [S16914].
+- Callout text may not repeat the ad text, sitelink text or another
+  callout in the same group, campaign or account, so a promise cannot
+  be said twice to rescue the match [S18801]. Limits are in
+  [tools](../tools.md).
+- Good LCP is 2.5 seconds or less at the 75th percentile [S18812].
 
 ## Policy fit
 
@@ -64,4 +83,8 @@ form, and an emergency number shown during dispatcher hours only.
   UAE. A form first: fits high-ticket enquiries that need qualifying.
 - Dynamic insertion: fits a large, clean catalogue; does not fit a
   small account where one wrong name costs trust.
+- A speed target of 2.5 seconds (field data): fits any paid landing
+  page. A lab score alone does not fit; a page can pass in the lab and
+  fail on UAE mobile networks [judgment]; the page defines the target
+  on field data at the 75th percentile [S18812].
 - Arabic ad on an English page: never; hold the ad until the page exists.
