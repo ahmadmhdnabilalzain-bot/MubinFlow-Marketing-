@@ -235,8 +235,10 @@ the "quick" check passes (about 11 minutes).
     `skills/web-developer/templates/`, linked from
     `library/craft/index.md` (a11y has a recipe only). Blender
     scripts ship as real `.py` files; starters may hold `.py`.
-- Checks on the final tree: `npm run check` green; validate-pack 57
-  of 57; line length ok.
+- Checks on the final tree: CI (quick, package-tests) green;
+  validate-pack 57 of 57; line length ok. Local `npm run check`
+  stops at the five pilot tests that already fail on `main` (open
+  item 7); the packages after it ran green on CI only.
 - Changed on the way: the agent file cap is 1300 lines, because every
   agent carries every tool's schema; the runner test reads the model
   from the agent file (4hg); a dead one-unit test was removed.
