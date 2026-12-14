@@ -198,6 +198,15 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 07:50 UTC (exam 3 pinned).** U-org-7 merged; PR #24
+  merged the preparation to main as `5577a4e1`, the exam 3 pin. The
+  private re-key units H1 to H3 (`mubinflow-exams`
+  `exam3/PREP-E3-H.md`) are running against it. Follow-ups: 10
+  contract tests in `packages/contract` fail on templates whose new
+  headings have no schema field (they failed before U-org-7 too); the
+  five new package routes are marked not available until the gate.
+  Next: merge H1 to H3, build the sitting branch, sit exam 3.
+
 - **14 December, 07:15 UTC (exam 3 preparation).** All seven private
   units (P-A to P-G) merged on `mubinflow-exams` main; the validator
   and loop checks pass. Public units merged on the integration
