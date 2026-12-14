@@ -20,15 +20,13 @@ in [CRM platforms](crm-platforms-uae.md).
 
 ## 2. Data residency: the first question
 
-- Braze runs clusters in the US, the EU, Australia and Indonesia; no
-  UAE cluster is listed [S107]. The cluster is fixed by the account;
-  the onboarding manager says which one [S107].
-- MoEngage has six data centres: US (DC-01, DC-04), EU (DC-02), India
-  (DC-03), Singapore (DC-05, closed to new onboarding) and Indonesia
-  (DC-06); none in the UAE [S108]. Data captured in a workspace cannot
-  be moved to another data centre; sign up in the right one first
-  [S108]. Every API call must use the host of the account's data
-  centre [S108].
+- Braze lists no UAE cluster [S107]. The cluster is fixed by the
+  account; the onboarding manager says which one and where it is
+  [S107]; get that answer in writing.
+- MoEngage lists no UAE data centre [S108]. Data captured in a
+  workspace cannot be moved to another data centre, so the choice is
+  made at sign-up, in writing [S108]. Every API call must use the host
+  of the account's data centre [S108].
 - So a client whose contract demands UAE-hosted data cannot have either. Say so
   in writing before any trial starts, and leave the claim out and ask the client
   for their lawyer's written answer ([compliance](../../compliance/SKILL.md)
