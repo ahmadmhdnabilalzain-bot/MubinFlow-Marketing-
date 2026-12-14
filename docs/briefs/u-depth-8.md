@@ -210,6 +210,17 @@ date and `[unverified]`, and your report lists the page.
   reach (S15240, S15241, S15242, S15243, S15245) and the logo-designer
   [judgment] items D72 lists; ppc library/l2 Google account settings
   against the Display Expansion changes D69 read (S18800+).
+- D87 (S20600+): web-developer files D70 left at 2 (f4 modern-css,
+  pwa-and-offline, typescript-for-sites, wordpress-theme-code; j10
+  csp-and-hardening, secrets-and-config, screen-reader-tests;
+  playbooks pre-launch-qa, integrations, security-basics). Where a
+  landed test pins a Verified date, add the new date beside it.
+- D88 (S20700+): design-foundations font files D73 left at 2 (fonts
+  choose-by-register, pairings-tested and the four catalogue files):
+  per-family licence and metrics read from Google Fonts or the
+  foundry.
+- D89 (S20800+): continue D81: platform-specs, app-marketing and
+  ecommerce files still at 2; D81 reached only seven.
 
 ## One fact, one place
 
