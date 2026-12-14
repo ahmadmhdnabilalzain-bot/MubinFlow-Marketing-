@@ -1,6 +1,9 @@
 # Worked example: alert sheet and a tracking break, Rawda Motors (fictional)
 
-Verified: 2026-12-13. A used-car dealer in Dubai, Meta lead ads at AED 300 a
+Verified: 2026-12-14 (platform settings from [S18200] the Meta day cap of 175
+per cent, [S18235] the transfer's 24-hour schedule, [S5610] event-ID
+pairing; the dealer is fictional). A used-car dealer in Dubai, Meta lead ads
+at AED 300 a
 day, sales closed in the showroom, uploaded weekly from the CRM. Files
 used: [alert rules](alert-rules.md),
 [conversion set-up by platform](conversion-setup-by-platform.md),
@@ -8,7 +11,8 @@ used: [alert rules](alert-rules.md),
 
 ## The sheet (provisional until day 14)
 
-- PACE: alert above 1.75 times budget (AED 525), warn at 450.
+- PACE: alert above 1.75 times budget (AED 525), Meta's own day cap [S18200],
+  warn at 450.
 - NO RESULTS: on, under 1 per cent chance of zero.
 - COST SPIKE: on, 1.5 times the median and modified z over 3.5.
 - TRACKING BREAK: on, clicks within 30 per cent and results at 30 per

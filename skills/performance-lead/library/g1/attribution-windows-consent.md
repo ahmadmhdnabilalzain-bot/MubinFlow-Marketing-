@@ -1,6 +1,7 @@
 # Attribution windows and consent modelling
 
-Verified: 2026-12-13. Read when platform numbers must be compared, a
+Verified: 2026-12-14 (read today: [S18237], [S18238], [S5604], [S5605]). Read
+when platform numbers must be compared, a
 window must be chosen, a sale cycle is long, or a consent banner
 changes what the platforms report. Models and incrementality are in
 [blended against platform](../../frameworks/blended-vs-platform.md) and
@@ -17,9 +18,13 @@ The window is how long after an ad touch the platform will still give
 that ad credit for a conversion, counted separately for clicks and for
 views. Longer windows give more conversions, never more sales: the
 same sale is simply claimed for longer, and by several platforms.
-Meta's default is a 7-day click and 1-day view window, and it counts
-view-through [S13]. Google's click-through default is 30 days, and its
-window can be set from 1 to 90 days (ppc-specialist `attribution`).
+Meta's standard model offers click-through 1-day or 7-day, view-through
+1-day and engage-through 1-day [S18237]; the page names no default, so
+read the ad set. Google's default window is 30 days and the click window
+can be set from 1 to 30, 60 or 90 days for Search and Display, with
+engaged-view and view-through from 1 to 30 days [S18238]. Meta results
+across ad sets with different attribution models are not comparable in
+the Campaign Overview table [S18237].
 
 ## 2. Choose a window from the sales cycle
 
@@ -35,7 +40,8 @@ Depart from the rule when the platform's optimiser needs fast signals:
 optimise to an earlier event (lead) with a short window, and report the
 sale on the long window in the client's own record.
 Trap: changing the window mid-flight and comparing before and after.
-The numbers move because of the setting, not the ads. Record the date
+The numbers move because of the setting, not the ads. Google applies a
+changed window to later conversions only [S18238]. Record the date
 of any change and compare like with like.
 
 ## 3. Lag arithmetic (do it once per client)
@@ -55,8 +61,8 @@ campaign is judged on leads, with sales imported on the 30-day setting.
 
 - Different windows mean different counts: write each platform's
   setting beside its figure in the report.
-- View-through inflates: Meta's 1-day view counts people who never
-  clicked [S13]. Report click-only beside it for decisions.
+- View-through inflates: Meta's 1-day view-through counts people who never
+  clicked [S18237]. Report click-only beside it for decisions.
 - Cross-platform totals double count a sale credited by two platforms.
   Use the client's own record as the total and the platforms as shares
   of attribution (blended against platform).

@@ -1,6 +1,8 @@
 # Worked example: conversion plan for a clinic's lead route (fictional)
 
-Verified: 2026-12-13. Marsa Dental Studio (see the onboarding example): Google
+Verified: 2026-12-14 (settings from [S5600] enhanced conversions, [S5603] Data
+Manager, [S18201] learning guide, [S18237] and [S18238] windows; the clinic
+is fictional). Marsa Dental Studio (see the onboarding example): Google
 Search bookings and Meta lead ads, about 25 leads and 6 bookings a month.
 Files used: [conversion set-up by platform](conversion-setup-by-platform.md),
 [attribution windows and consent](attribution-windows-consent.md).
@@ -39,7 +41,9 @@ the tags on choice; checked by denying and watching network calls.
 
 ## Choosing, written down
 
-Why not optimise to bookings on Meta: 6 a month never exits learning. Why
+Why not optimise to bookings on Meta: 6 a month never exits learning (Meta's
+guide is about 50 results in the week after
+an edit [S18201]). Why
 offline upload despite the small number: each upload row is a sale the
 bidder otherwise never sees, and the clinic's average value justifies a
 weekly twenty minutes. Why not a server container: 25 leads a month do not

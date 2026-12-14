@@ -620,16 +620,6 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: set the default consent state before tags and update on the
   visitor's choice
 
-## S5606
-- title: BigQuery Data Transfer Service for Google Ads
-- publisher: Google Cloud Documentation
-- url: https://cloud.google.com/bigquery/docs/google-ads-transfer
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: daily transfers; refresh window up to 30 days; backfill; date-
-  partitioned tables; Google Ads API v26 reports
-
 ## S5610
 - title: Handling Duplicate Pixel and Conversions API Events
 - publisher: Meta for Developers
@@ -1546,3 +1536,27 @@ Every volatile fact in this pack carries a tag from this list.
 - tier: P
 - supports: daily export of raw unsampled events; standard properties up to 1
   million events a day; streaming export; sandbox charges beyond limits
+
+## S18237
+- title: About attribution models and attribution settings
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2198119873776795
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: models standard, incremental, custom; standard settings
+  click-through 1-day or 7-day, view-through 1-day, engage-through 1-day;
+  results across ad sets with different models cannot be compared in the
+  Campaign Overview table
+
+## S18238
+- title: About conversion windows
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3123169
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default window 30 days; click-through window 1 to 30, 60 or 90
+  days for Search and Display; engaged-view and view-through 1 to 30 days; a
+  change applies to future conversions only; time lag report capped at the
+  window
