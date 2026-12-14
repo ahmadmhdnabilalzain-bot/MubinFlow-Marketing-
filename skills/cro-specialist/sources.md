@@ -1296,7 +1296,7 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - title: B2B vs. B2C websites: key UX differences
 - publisher: Nielsen Norman Group
 - url: https://www.nngroup.com/articles/b2b-vs-b2c/
-- published: n.d.
+- published: 2016-05-29
 - retrieved: 2026-12-14
 - tier: P
 - supports: five differences: long decisions, integration and regulatory
@@ -1306,7 +1306,7 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - title: Onboarding tutorials vs. contextual help
 - publisher: Nielsen Norman Group
 - url: https://www.nngroup.com/articles/onboarding-tutorials/
-- published: n.d.
+- published: 2023-02-12
 - retrieved: 2026-12-14
 - tier: P
 - supports: tutorials interrupt, are often skipped and forgotten; pull
@@ -2739,3 +2739,65 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: 20 methods on three axes; combine methods; say against do
+
+## S20400
+- title: RICE: Simple prioritization for product managers
+- publisher: Intercom (Sean McBride)
+- url: https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/
+- published: 2018-01-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: reach, impact (3, 2, 1, 0.5, 0.25), confidence (100, 80, 50
+  percent), effort in person-months; score is reach x impact x
+  confidence / effort; scores are not hard rules
+
+## S20401
+- title: Hotjar pricing and plans
+- publisher: Hotjar (Contentsquare)
+- url: https://www.hotjar.com/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Free plan, 5% of sessions up to 10k, replays kept 1 month;
+  Growth, Pro, Enterprise
+
+## S20402
+- title: PostHog pricing
+- publisher: PostHog
+- url: https://posthog.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free monthly tier on every product; first 1M events free;
+  usage stops at the free limit
+
+## S20403
+- title: GrowthBook FAQ and pricing
+- publisher: GrowthBook
+- url: https://www.growthbook.io/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Starter free for three users, unlimited flags and
+  experiments; Pro up to 30 users with sequential tests, CUPED, sticky
+  bucketing, URL split tests
+
+## S20404
+- title: Mark events as key events (GA4 help)
+- publisher: Google
+- url: https://support.google.com/analytics/answer/13128484
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 30 key events standard, 50 in Analytics 360; purchase marked
+  by default; Ads personalisation marks more
+
+## S20405
+- title: Clarity FAQ
+- publisher: Microsoft
+- url: https://learn.microsoft.com/en-us/clarity/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no traffic limits or sampling; 30-day retention, favourites
+  and random sample 9 months; nine automatic smart event types
