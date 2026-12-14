@@ -69,29 +69,26 @@ missing is stated.
   `crm-email-specialist/frameworks/subject-lines.md`
 - Email design, layout and dark mode: **held**.
   `crm-email-specialist/frameworks/email-design.md`
-- HTML email coding and client quirks: **thin**.
-  `crm-email-specialist/frameworks/email-design.md` (128 lines); no
-  client-by-client rendering table, no MJML or ghost-table reference
-- Accessibility and plain-text versions: **thin**.
-  `compliance/digital-accessibility.md`; no email-specific accessibility rules
-  (alt text, contrast, reading order)
-- Arabic and right-to-left email: **thin**. `uae-market/digits-and-bidi.md`; no
-  RTL email build rules (dir attributes, mirrored layout, Outlook)
+- HTML email coding and client quirks: **held**.
+  `crm-email-specialist/library/g6/email-client-rendering.md`,
+  `crm-email-specialist/library/g6/mjml-build.md`
+- Accessibility and plain-text versions: **held**.
+  `crm-email-specialist/library/g6/accessible-email.md`
+- Arabic and right-to-left email: **held**.
+  `crm-email-specialist/library/g6/rtl-email-build.md`
 - Copy for email and CTAs: **held**.
   `crm-email-specialist/playbooks/email-campaign.md`
 - Testing: A/B, small lists, holdouts: **held**.
   `crm-email-specialist/frameworks/testing-small-lists.md`
 - Campaign build sheets and QA: **held**.
   `crm-email-specialist/templates/email-campaign.md`, `checklists/pre-send.md`
-- Send time and timezone strategy: **thin**.
-`crm-email-specialist/frameworks/flow-timing.md`; no send-time method (Ramadan,
-  Friday, Gulf time)
+- Send time and timezone strategy: **held**.
+  `crm-email-specialist/library/g6/send-time-method.md`
 - Newsletter and content programmes: **thin**.
   `crm-email-specialist/playbooks/email-campaign.md`; no editorial calendar or
   newsletter-growth method
-- Transactional and service email: **thin**. Named in
-  `crm-email-specialist/frameworks/b2b-long-cycle-nurture.md`; no transactional
-  and service email rules
+- Transactional and service email: **held**.
+  `crm-email-specialist/library/g6/transactional-and-newsletter.md`
 ### Deliverability
 
 **Technical**
@@ -99,30 +96,27 @@ missing is stated.
 - SPF, DKIM, DMARC and BIMI: **held**.
   `crm-email-specialist/playbooks/deliverability.md`,
   `frameworks/dmarc-reports.md`
-- Bulk sender rules (Google, Yahoo, Microsoft): **thin**.
-`crm-email-specialist/playbooks/deliverability.md`; Google, Yahoo and Microsoft
-  thresholds not set out line by line
+- Bulk sender rules (Google, Yahoo, Microsoft): **held**.
+  `crm-email-specialist/library/g6/bulk-sender-thresholds.md`
 - Domain and IP warm-up and volume ramp: **held**.
   `crm-email-specialist/frameworks/volume-ramp.md`
 - Sender reputation, postmaster tools and blocklists: **held**.
   `crm-email-specialist/playbooks/incident-misend-deliverability.md`
 - Bounces, complaints and list hygiene: **held**.
   `crm-email-specialist/frameworks/stop-rules.md`
-- Spam filters, content and engagement signals: **thin**.
-  `crm-email-specialist/playbooks/deliverability.md`; no content-filter and
-  engagement-signal model
-- Inbox placement and seed testing: **thin**.
-  `crm-email-specialist/playbooks/deliverability.md`; no seed-list and
-  placement-test method
+- Spam filters, content and engagement signals: **held**.
+  `crm-email-specialist/library/g6/spam-filter-model.md`
+- Inbox placement and seed testing: **held**.
+  `crm-email-specialist/library/g6/inbox-placement-tests.md`
 - Mail privacy protection and metrics after it: **held**.
   `crm-email-specialist/frameworks/metrics-after-mpp.md`
 - DMARC reports and monitoring: **held**.
   `crm-email-specialist/frameworks/dmarc-reports.md`
 - Misend incidents and containment: **held**.
   `crm-email-specialist/playbooks/incident-misend-deliverability.md`
-- Sending infrastructure (ESP, SMTP, dedicated IP): **thin**.
-`crm-email-specialist/frameworks/crm-platforms-uae.md`; no ESP selection, shared
-  against dedicated IP and SMTP relay rules
+- Sending infrastructure (ESP, SMTP, dedicated IP): **held**.
+  `crm-email-specialist/library/g6/esp-and-ip-choice.md`,
+  `crm-email-specialist/library/g6/esp-reference.md`
 ### Messaging
 
 **Channels**
@@ -133,9 +127,8 @@ missing is stated.
   `crm-email-specialist/frameworks/whatsapp-cost-model.md`
 - SMS, sender IDs and UAE rules: **held**.
   `crm-email-specialist/playbooks/sms-marketing.md`
-- RCS, push and in-app messages: **thin**.
-  `crm-email-specialist/frameworks/platform-braze-moengage.md`; push and RCS not
-  set out as channels
+- RCS, push and in-app messages: **held**.
+  `crm-email-specialist/library/g6/push-and-rcs.md`
 - DM funnels (Instagram, Messenger): **held**.
   `crm-email-specialist/playbooks/dm-funnels.md`,
   `frameworks/dm-platform-limits.md`
