@@ -1,5 +1,8 @@
 # Playbook: hand off to print
 
+Verified: 2026-12-14 (Wikipedia pages on ISO 216, cards, bleed and
+envelopes read today; not the ISO text).
+
 ## Trigger
 
 A printed item is signed off and the client chose a printer or a sign
@@ -103,3 +106,18 @@ A couple of hours per item once the sheet is in hand.
   approved. Misfit: a job still taking edits; send live fonts and
   keep the outlined copy for the last round.
 - Tender back-timing: any hard hour. Misfit: a routine reorder.
+
+## Sourced figures and traps
+
+- Bleed is the extension of colour past the trim line; 3 mm is the
+  usual standard, 2 to 5 mm by printer, 6.35 mm extra on large-format
+  posters, and about 6 mm for die-cut shapes because the sheet moves
+  in the cut [S15815]. Use the printer's own number.
+- A and C series sizes share the 1 to root 2 ratio: an A4 sheet folded
+  once is A5 and fits a C5 envelope; unfolded it fits C4 [S15813].
+  DL is the long envelope that takes an A4 folded in three [S15816]
+  [judgment: the folding].
+- Trap: a file built to the trim only; the printer adds nothing for
+  you and a white edge shows after cutting [S15815].
+- Trap: a different bleed from the printer's: rebuild, do not crop
+  (see the decision points).

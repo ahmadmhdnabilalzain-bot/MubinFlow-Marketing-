@@ -1125,3 +1125,42 @@ those opened again for this pack are listed.
 - supports: always-show right-to-left controls setting; Docs paragraph
   and table column-order direction; Sheets sheet and cell direction
   and auto-flip; Slides paragraph direction
+
+## S15813
+- title: International standard paper sizes (ISO 216)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/ISO_216
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: A, B and C series, 1 to root 2 ratio, A4 210 by 297 mm, C series
+  for envelopes, A4 folds to A5 fits C5
+
+## S15814
+- title: Business card
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Business_card
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: no standard size; 85 by 55 mm common in Western Europe; payment
+  card 85.60 by 53.98 mm; bleed example
+
+## S15815
+- title: Bleed (printing)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Bleed_(printing)
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: metric bleed 2 to 5 mm, standard about 3 mm, large format extra
+  6.35 mm, die-cut 6 mm
+
+## S15816
+- title: Envelope
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Envelope
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: DL from DIN Lang, 1920s origin; envelope size families
