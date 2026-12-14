@@ -4940,3 +4940,15 @@ The owner's words are in
   single stamp file in 4hu. The standard size the agent quotes comes
   from a cited UAE printer source, not from memory. A QR code needs
   the link from the client and is tested before hand-over.
+
+### 4hw. Fill in the obvious details; stamp needs the licence (owner, 14 Dec)
+
+- **Owner**: the stamp needs the client's trade licence, so the
+  agent asks for it. Standing rule: the owner will not list every
+  detail; the lead and the agents work out the usual requirements
+  of a UAE job themselves, cross-check them, and ask the client.
+- **Decided**: before the stamp, the agent asks for a copy of the
+  trade licence and takes the trade name (English and Arabic), the
+  licence number and the emirate from it, then asks the shape. No
+  licence, no stamp. Each deliverable's playbook carries a "what
+  the client must give" list, checked against a cited source.
