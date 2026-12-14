@@ -427,3 +427,12 @@ aistudio.google.com.
 - retrieved: 2026-12-14
 - tier: P
 - supports: omni durations, references, edit, extend, uri delivery, limits
+
+## S14615
+- title: Audio transcription (Gemini Transcribe 1)
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/transcribe
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: modes, diarisation, word times, vocabulary, voice editing
