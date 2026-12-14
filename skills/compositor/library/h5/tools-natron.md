@@ -1,7 +1,9 @@
 # Natron: the free open node compositor
 
-Verified: 2026-12-14. Re-read from the project's 2.5 documentation
-[S15400 to S15403]; FFmpeg steps run here (FFmpeg 6.1.1).
+Verified: 2026-12-14
+
+Re-read today from the project's 2.5 documentation [S15400] [S15401]
+[S15402] [S15403]; FFmpeg steps run here (FFmpeg 6.1.1).
 
 When you need X, read from the line of Y:
 - What Natron does well and where it stops: "What it does well" and
