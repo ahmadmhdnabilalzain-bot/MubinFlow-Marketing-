@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# Brief: depth review, eighth wave (units D42 to D55; 4gt, 4gw, 4gx)
+# Brief: depth review, eighth wave (units D42 to D59; 4gt, 4gw, 4gx)
 
 Your kickoff message names your unit. Lead:
 `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch `claude/u-depth-<d..>`
@@ -89,6 +89,21 @@ date and `[unverified]`, and your report lists the page.
   files at 2 in their score tables. Leave the four higgsfield apps
   files at 0 (they need a connector this unit does not have). No
   paid call, no account.
+
+- D56 (S17500+): copywriter and marketing-analyst, continuing D22:
+  the 31 files its report lists as still at 0 or 1 (in the D22
+  sections of their tables), then re-score the main lists, which
+  still show files the D5 unit raised. Over 300 lines: extend
+  through `library/d22/` as D22 did.
+- D57 (S17600+): video-editing and media-generation files at 2 with
+  no dated vendor reading (the D26 sections list them). Premiere and
+  Resolve help pages may refuse; try the render tool.
+- D58 (S17700+): web-developer, continuing D42: Shopify Markets,
+  Hydrogen versions, the Meta and WhatsApp lines in tools.md, and
+  Shopify Payments countries; then the pack's other files at 2.
+- D59 (S17800+): motion-design catalogue kind files and the older
+  tool files (HyperFrames, Revideo, editly versions read from their
+  registries), and design-foundations files at 2 with no vendor page.
 
 ## Owner wording (4gi)
 
