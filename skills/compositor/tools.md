@@ -169,3 +169,6 @@ Name the tool in the pass with its version. If the version is not
 read, tag its behaviour [unverified]. If the job needs a function
 the tool lacks (deep, stereo, Cryptomatte), change the tool before
 starting, not after the first render.
+
+Vendor settings read on 14 December 2026, with source ids, are in
+[vendor read, December 2026](vendor-read-2026-12.md).

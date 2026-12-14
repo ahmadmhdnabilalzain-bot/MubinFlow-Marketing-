@@ -13,3 +13,8 @@ with "## Choosing" and a decision rule against generating pixels (LEDGER
 - [code-rendered-video-remotion](code-rendered-video-remotion.md):
   Remotion, its licence, rules of the code, rendering, when code beats
   generated pixels.
+
+## Vendor read
+
+- [vendor-read-2026-12](vendor-read-2026-12.md): Higgsfield, Gemini,
+  ElevenLabs, Runway and Kling settings read on 14 December 2026.

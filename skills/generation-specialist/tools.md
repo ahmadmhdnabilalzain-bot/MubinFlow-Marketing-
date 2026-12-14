@@ -127,3 +127,6 @@ Pick the tool by the asset and the job:
 Name the tool and the call in the plan. A call the plan does not name
 is not made. A tool the page says does nothing (the last section) is
 not promised to a client.
+
+Vendor settings read on 14 December 2026, with source ids, are in
+[vendor read, December 2026](library/d35/vendor-read-2026-12.md).
