@@ -6,6 +6,7 @@ import { createChat } from './chat.js';
 import { createView } from './view.js';
 import { createComposer } from './composer.js';
 import { stopSpeaking } from './voice.js';
+import { paintStage } from './stage.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -37,6 +38,7 @@ function paint() {
   $('input').placeholder = t.placeholder;
   $('input').setAttribute('aria-label', t.placeholder);
   $('mic').setAttribute('aria-label', t.mic);
+  paintStage($('stage'), locale);
 }
 
 let opener = null;
