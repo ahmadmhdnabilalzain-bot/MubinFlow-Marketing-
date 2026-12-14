@@ -56,6 +56,12 @@ back-translation and two dated UAE sources are on the sheet.
 - Recommendation: route A. It is the only route that is not a
   monogram in a square, and it passes without a small form.
 
+## Check plan
+- Revised mark at 16 px: test sheet against `tharwa-r2.svg`; the
+  counter stays open; the signed mark.
+- Lockup at 80 px wide: bilingual small check against `tharwa-r2.svg`;
+  both orders hold; after the revision.
+
 ## Choice
 
 - Chosen: route A. The one revision round is used. Client note:

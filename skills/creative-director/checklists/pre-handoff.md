@@ -26,6 +26,14 @@ evidence.
 - [ ] Rights line complete ([rights](../playbooks/rights-clearance.md)).
 - [ ] Cultural review recorded ([cultural](cultural-review.md)).
 
+- [ ] A delivery spec names loudness (spot: programme, maximum
+  short-term, true peak), and a code-built render has its command
+  reviewed ([short-form loudness](../frameworks/short-form-loudness.md),
+  [render plan](../frameworks/render-plan-review.md)).
+- [ ] A site or app sign-off cites a sampled evaluation
+  ([WCAG-EM](../frameworks/accessibility-evaluation.md)), never a
+  compliance claim.
+
 ## Creative brief
 
 - [ ] The proposition is 20 words or fewer and states one claim.

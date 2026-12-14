@@ -8,6 +8,11 @@ Use it to write the one-page note that goes with the final mark. The
 search and registration are the client's own steps. This is not legal
 advice. We make no claim the mark is registrable, available or unique.
 
+Filing facts (the office, fees, publication, the opposition window,
+decision periods, fines) are kept in the compliance pack: read
+[compliance](../../compliance/SKILL.md), topic trade marks, before you
+write any of them. Do not copy them here.
+
 ## What the sources say
 
 - The law is Federal Decree-Law No. 36 of 2021 on Trademarks, in

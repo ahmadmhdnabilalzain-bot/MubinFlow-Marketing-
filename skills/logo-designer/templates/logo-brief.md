@@ -38,6 +38,12 @@ director`. The discovery answers for a logo sold alone.
 - Each Arabic line with two dated public sources (the attested-usage
   check), and how Arabic and Latin pair; or why Arabic does not apply
 
+## Check plan
+- A table: check, how, against which file, pass line, when; one row
+  for each use above and each file to be built; rows not yet runnable
+  say which step builds the file ([check plan](../frameworks/
+  check-plan.md))
+
 ## Trade mark note
 - The search is the client's own step, not ours; not legal advice; no
   claim that a mark is available, unique or registrable

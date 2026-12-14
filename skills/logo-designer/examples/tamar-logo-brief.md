@@ -56,6 +56,11 @@ ground. No wheat or crescent cliches.
   records.
 - Pairing: Arabic and Latin share a baseline and a stroke weight.
 
+## Check plan
+- Shop sign, bag stamp, favicon: one row each, with the sheet or
+  proof that checks it, the file it runs against and the pass line;
+  the favicon and stamp files are built after signing.
+
 ## Trade mark note
 
 We do not search or register marks. The client, or an adviser they

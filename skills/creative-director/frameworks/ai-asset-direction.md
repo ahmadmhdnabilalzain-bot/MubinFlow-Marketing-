@@ -72,6 +72,11 @@ date read before acting.
 
 ## Disclosure and labels
 
+Provenance data (C2PA manifests and IPTC digital source types) is
+set out in the [compliance](../../compliance/SKILL.md) pack, topic
+content provenance; do not restate it here.
+
+
 - Meta labels AI content it detects or that people disclose, so
   absence of a label proves nothing [S47].
 - TikTok requires creators to label realistic AI-generated content and
