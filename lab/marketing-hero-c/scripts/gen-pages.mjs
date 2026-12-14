@@ -2,7 +2,8 @@
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { content } from '../src/content.mjs';
 import { posterSvg } from './gen-poster.mjs';
-import { esc, beat, rosterSection, pricesSection }
+import { esc, beat, nums, workSection, rosterSection,
+  pricesSection }
   from './page-parts.mjs';
 
 const cfg = JSON.parse(readFileSync('site.config.json', 'utf8'));
@@ -69,7 +70,7 @@ function page(c) {
     </div>
    </div>
    ${beats}
-   <div class="beat" data-beat="4" aria-hidden="true">
+   <div class="beat" data-beat="5" aria-hidden="true">
     <p class="kicker"><span>31</span></p>
     <h2>${esc(c.closeH)}</h2>
     <p class="lede">${esc(c.closeP)}</p>
@@ -78,6 +79,8 @@ function page(c) {
      <a class="btn btn-ghost" href="#prices">${esc(c.prices)}</a></div>
    </div>
   </div>
+  ${nums(c)}
+  ${workSection(c)}
   <footer class="rail">
    <ul class="areas" aria-label="${esc(c.areasLabel)}">${areas}</ul>
   </footer>

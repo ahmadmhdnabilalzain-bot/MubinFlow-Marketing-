@@ -139,3 +139,47 @@ Lighthouse 12.6.1, emulated phone, 4x CPU, slow 4G, headless Chromium,
 - The poster does not show the deliverable cards.
 - The tours are long because software rendering is slow.
 - The sign-up URL is a placeholder.
+
+## Round three (cold review: FIX, 6/10)
+
+Changes, in the reviewer's order:
+
+1. Voids: giant outlined Plex Mono numerals (01, 02, 03, 31) fill the
+   lower-left of every beat on desktop. A new "Example work" beat sits
+   between Make and Decide. No frame in the 25-step series on desktop,
+   English phone or Arabic phone has an empty half (`frames.mjs`).
+2. Cards are now drawn in a second pass, after the glass, so they get
+   no bloom or refraction: crisp. Texture is 2x. Card text is fitted
+   to the card. Cards fade before the viewport edge. The parked card
+   is opaque, larger on top, and released after the Decide beat.
+3. Example work: a post, an ad and a logo pack as real HTML (crisp),
+   each about a third of the viewport high on desktop, in both
+   languages, each tagged "Example" / "مثال". No client is implied.
+4. Close: "31 specialists. Your final say." plus Start, with the 31
+   numeral on desktop. The phone close shows the line and Start above
+   the scene.
+5. Type signature: Plex Mono numerals and kickers, and a Plex Serif
+   italic "decide" in the English Decide headline.
+6. States: hover, focus-visible ring and pressed for Start, See the
+   prices, Approve and Revise: `shots/states-buttons-en-1440.png`.
+7. Poster: the SVG poster now shows cards; reduced motion pins it to
+   the first screen. `shots/poster-en-1440.jpg`, `poster-ar-375.jpg`.
+
+Measured (Lighthouse 12.6.1 phone profile, localhost, 3 runs):
+- /en/ LCP 1500, 1503, 1505 ms; CLS 0.0000; TBT 7, 0, 0 ms.
+- /ar/ LCP 1805, 1881, 1876 ms; CLS 0.0003; TBT 13, 0, 0 ms.
+- LCP element: the lede paragraph. These TBT figures are far below
+  round two because the Chrome build differs; compare with care.
+- `?scene=force` run: TBT is meaningless (software GL on the CPU).
+- Overflow: 0 px, 8 widths x 2 languages x 3 scroll spots, run after
+  the last source edit (the last edit was a poster opacity rule and
+  a line wrap; overflow was re-run on that build).
+- Lines: 0 over 80 characters, no file over 300 lines.
+- Arabic: text-hygiene CLEAN; dialect-markers no blocking marker.
+
+Weak points now: never run on a real GPU; the reference sites were not
+captured; the in-scene cards sit in front of the glass, so the gate no
+longer refracts them (a deliberate trade for crispness); the example
+cards are HTML, so on phones they are small at 320 px; the tours were
+recorded before the final poster tweak and run slow on software GL;
+frames were sampled by scroll position, not by video time.

@@ -30,10 +30,18 @@ export const content = {
           + 'voice, in English and Arabic.',
         l: ['Social posts and reels', 'Ads, with replies',
           'Logos and web pages'] },
+      { n: '02', k: 'Make', h: 'Here is what they make.', w: 1,
+        p: 'Example pieces, drafted by the agents in English and '
+          + 'Arabic: a post, an ad and a logo pack.' },
       { n: '03', k: 'Approve', h: 'You decide.',
         p: 'Every piece waits at the gate. Approve it and it goes '
           + 'out. Revise it and it goes back.' },
     ],
+    work: { tag: 'Example', post: ['Instagram', 'Weekend offer',
+      'Two for one, Friday to Sunday', 'Order now'],
+      ad: ['Paid ad', 'Open late. Close to you.', 'Visit today'],
+      logo: ['Logo package', 'Brand name', 'Mark, colours, '
+        + 'stationery'] },
     closeH: '31 specialists. Your final say.',
     closeP: 'Nothing is published until you press approve.',
     pricesEyebrow: 'Prices',
@@ -91,10 +99,19 @@ export const content = {
           + 'التجارية، بالعربية والإنجليزية.',
         l: ['منشورات اجتماعية وفيديوهات قصيرة', 'إعلانات مع الردود',
           'شعارات وصفحات ويب'] },
+      { n: '02', k: 'الإنتاج', h: 'هذا ما ينتجونه.', w: 1,
+        p: 'أمثلة من عمل الوكلاء بالعربية والإنجليزية: منشور '
+          + 'وإعلان وحزمة شعار.' },
       { n: '03', k: 'الاعتماد', h: 'والقرار قرارك.',
         p: 'كل قطعة تنتظر عند البوابة. إن اعتمدتها نُشرت، '
           + 'وإن طلبت تعديلها عادت إليهم.' },
     ],
+    work: { tag: 'مثال', post: ['إنستغرام', 'عرض نهاية الأسبوع',
+      'اثنان بسعر واحد، من الجمعة إلى الأحد', 'اطلب الآن'],
+      ad: ['إعلان مدفوع', 'نفتح حتى وقت متأخر. قريبون منك.',
+        'زرنا اليوم'],
+      logo: ['باقة الشعار', 'اسم العلامة', 'الشعار والألوان '
+        + 'والقرطاسية'] },
     closeH: '31 مختصًا، والكلمة الأخيرة لك.',
     closeP: 'لا يُنشر شيء قبل أن تضغط «اعتماد».',
     pricesEyebrow: 'الأسعار',

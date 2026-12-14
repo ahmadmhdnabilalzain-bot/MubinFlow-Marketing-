@@ -2,8 +2,33 @@ import { roster } from '../src/roster.mjs';
 
 export const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
+const head = (h, i, c) => (i === 3 && c.lang === 'en'
+  ? esc(h).replace('decide', '<i class="serif">decide</i>') : esc(h));
+
+export const nums = (c) => [...c.beats.map((b) => (b.w ? '' : b.n)),
+  '31'].map((n, i) => (n ? `<span class="num" data-beat="${i + 1}" `
+  + `aria-hidden="true">${n}</span>` : '')).join('');
+
+export function workSection(c) {
+  const w = c.work; const t = `<span class="wk-tag">${esc(w.tag)}</span>`;
+  const [pk, ph, pl, pb] = w.post; const [ak, ah, ab] = w.ad;
+  const [lk, ln, ls] = w.logo;
+  return `<div class="work" data-beat="3" aria-hidden="true">
+  <figure class="wk wk-post">${t}<p class="wk-k">${esc(pk)}</p>
+   <p class="wk-h">${esc(ph)}</p><p class="wk-s">${esc(pl)}</p>
+   <span class="wk-b">${esc(pb)}</span></figure>
+  <figure class="wk wk-ad">${t}<p class="wk-k">${esc(ak)}</p>
+   <p class="wk-h">${esc(ah)}</p><i class="wk-sun"></i>
+   <span class="wk-b">${esc(ab)}</span></figure>
+  <figure class="wk wk-logo">${t}<p class="wk-k">${esc(lk)}</p>
+   <div class="wk-marks"><i class="wk-sq"><b></b></i>
+   <i class="wk-ring"></i></div><p class="wk-n">${esc(ln)}</p>
+   <p class="wk-s">${esc(ls)}</p>
+   <div class="wk-bc"><i></i><i></i></div></figure></div>`;
+}
+
 export const beat = (b, i, c) => {
-  const panel = i === 2 ? `<div class="approve" id="approve">
+  const panel = i === 3 ? `<div class="approve" id="approve">
    <p class="ap-k"><span class="dot"></span>${esc(c.approveK)}</p>
    <p class="ap-t">${esc(c.approveT)}</p>
    <div class="ap-b"><button type="button" class="btn btn-primary"
@@ -16,8 +41,8 @@ export const beat = (b, i, c) => {
     `<li>${esc(x)}</li>`).join('')}</ul>` : '';
   return `<div class="beat" data-beat="${i + 1}" aria-hidden="true">`
     + `<p class="kicker"><span>${b.n}</span> ${esc(b.k)}</p>`
-    + `<h2>${esc(b.h)}</h2><p class="lede">${esc(b.p)}</p>${list}${panel}`
-    + '</div>';
+    + `<h2>${head(b.h, i, c)}</h2><p class="lede">${esc(b.p)}</p>`
+    + `${list}${panel}</div>`;
 };
 
 export function rosterSection(c) {

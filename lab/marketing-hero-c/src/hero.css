@@ -1,4 +1,4 @@
-.stage{position:relative;height:400vh;height:400svh}
+.stage{position:relative;height:480vh;height:480svh}
 .frame{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;
  background:var(--ink);isolation:isolate}
 .poster,.scrim,#scene{position:absolute;inset:0;width:100%;height:100%}
@@ -83,7 +83,7 @@ h1 em{font-style:normal;color:var(--mint)}
  margin-inline-start:var(--pad);width:min(92vw,620px)}
 .rm .beat{opacity:1;visibility:visible;transform:none;margin-top:3rem}
 .rm .beat[data-beat="0"]{margin-top:0}
-.rm .beat[data-beat="4"]{display:none}
+.rm .beat[data-beat="5"]{display:none}
 .rm #scene{display:none}
 
 @media (max-aspect-ratio:1/1){

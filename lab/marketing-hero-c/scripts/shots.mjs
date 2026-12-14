@@ -86,6 +86,7 @@ if (mode === 'one') {
       (document.querySelector('.stage').offsetHeight - innerHeight) * k), f);
     await pg.waitForTimeout(5500);
   }
-  await pg.screenshot({ path: process.argv[6] || 'shots/_one.png' });
+  await pg.screenshot({ path: process.argv[6] || 'shots/_one.png',
+    fullPage: !!process.env.FULL });
 }
 await b.close();

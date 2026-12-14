@@ -15,6 +15,7 @@ const KEY = [
   { f: 0, e: 0.7, g: 0.0 },
   { f: -0.005, e: 0.9, g: 0.2 },
   { f: -0.01, e: 1.2, g: 0.5 },
+  { f: -0.01, e: 1.0, g: 0.4 },
   { f: -0.02, e: 0.95, g: 1.0 },
   { f: -0.02, e: 0.8, g: 1.0 },
 ];
@@ -53,8 +54,8 @@ export function createScene(canvas, gl, opts) {
   scene.add(strands);
   strands.renderOrder = 0;
   const set = makeCards(labels, dir < 0);
-  set.group.renderOrder = 2;
-  scene.add(set.group);
+  const cardScene = new Scene();
+  cardScene.add(set.group);
   const dust = makeDust(520, 1.6);
   dust.renderOrder = 1;
   scene.add(dust);
@@ -109,7 +110,7 @@ export function createScene(canvas, gl, opts) {
   const cur = { f: 0, e: 0.7, g: 0, s: 0 };
   let tgt = KEY[0];
   function ease(dt) {
-    const i = Math.min(4, state.beat);
+    const i = Math.min(5, state.beat);
     tgt = KEY[i];
     const k = 1 - Math.exp(-dt * 2.6);
     for (const n of ['f', 'e', 'g']) cur[n] = lerp(cur[n], tgt[n], k);
@@ -170,6 +171,9 @@ export function createScene(canvas, gl, opts) {
     renderer.render(scene, cam);
     renderer.setRenderTarget(null);
     renderer.render(qScene, qCam);
+    renderer.autoClear = false;
+    renderer.render(cardScene, cam);
+    renderer.autoClear = true;
     adapt(ms);
   }
   // Frame-time guard: drop the pixel ratio, then give up to the poster.

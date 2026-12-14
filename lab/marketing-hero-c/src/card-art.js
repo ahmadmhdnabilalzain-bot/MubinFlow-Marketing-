@@ -8,7 +8,9 @@ function rr(c, x, y, w, h, r) {
 }
 function text(c, t, x, y, size, color, weight, rtl) {
   const f = rtl ? '"Plex Arabic","Plex Sans"' : '"Plex Sans"';
-  c.font = `${weight || 600} ${size}px ${f}, sans-serif`;
+  let z = size;
+  do { c.font = `${weight || 600} ${z}px ${f}, sans-serif`; z -= 2; }
+  while (c.measureText(t).width > W - 80 && z > 14);
   c.fillStyle = color; c.direction = rtl ? 'rtl' : 'ltr';
   c.textAlign = rtl ? 'right' : 'left';
   c.fillText(t, rtl ? W - x : x, y);
