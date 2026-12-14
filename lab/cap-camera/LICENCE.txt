@@ -1,0 +1,8 @@
+Assets in this lab
+- public/hdr/studio_small_09_1k.hdr: Poly Haven, author Sergej
+  Majboroda, CC0 1.0. https://polyhaven.com/a/studio_small_09
+- public/screens/*.jpg: self-made demo dashboards (neutral content,
+  generated from lab HTML, see ../craft-3d/tools/screens).
+- public/stills/*.jpg: renders of this lab's own scenes.
+- All code in src/ is ours; Theatre.js is Apache-2.0, three.js and
+  postprocessing are MIT, Lenis is MIT.
