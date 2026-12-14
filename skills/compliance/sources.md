@@ -1036,7 +1036,7 @@ Every source used in this pack. Tags such as [S12] point here.
 - publisher: OpenAI
 - url: https://openai.com/policies/ad-policies/
 - published: 2026-12-09
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: barred and gated ad categories, housing and jobs,
   destination rules, placement

@@ -265,5 +265,28 @@ file, public figure rule [S101], and a possible UAE approval issue
 (see section 1). Offer a synthetic, non-identifiable barista labelled
 as such, or a real photoshoot.
 
+## Choosing
+
+Choose the label route by what the asset shows, not by the tool.
+- Fully generated person, place or event that looks real: visible
+  label on the asset, plus the platform toggle where one exists [S101].
+- Only grammar, resizing, colour or background clean-up: no label
+  [S101][S108]; still log the tool in the record.
+- Real person's face or voice: written AI-specific consent first;
+  without it, offer a non-identifiable synthetic person or a shoot.
+- UAE leader, flag, landmark of state or public figure: stop; no
+  generator choice fixes it [judgment].
+- Health or finance result image: use photographed, consented results
+  in the sector file, never a generated result [S104].
+- Product feed images from a generator: keep the IPTC value and the
+  structured attribute for text [S131][S132].
+
+Traps
+- Treating SynthID or a content credential as the visible label.
+- Reusing one label wording across Meta, TikTok and Google; each page
+  is read on the launch day.
+- Stripping metadata to avoid the Meta label: it detects by signal.
+- Believing "no UAE rule found" means "no UAE rule".
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

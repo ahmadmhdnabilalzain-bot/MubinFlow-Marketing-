@@ -107,5 +107,27 @@ Open items still to read at the primary source
   session; Google and Microsoft help pages on AI-answer ads; Meta help
   on Advantage+ generative features for finance and health ads.
 
+## Choosing
+
+Pick the check by what the client is about to rely on.
+- A launch leans on a dated rule (e-invoicing, music fees, permits):
+  open the source on the day, not on the next-check date; a launch
+  inside 30 days of a next-check date gets the check first
+  [judgment].
+- A rule that is "postponed with no new date" (music fees [S156]): plan
+  as if the old date may return; state the client's exposure in
+  writing and do not call it cancelled.
+- A rule known only from press (the 1 Feb 2026 permit date): keep it
+  [unverified] and do not put it in a client deadline.
+- A new rule seen in news: open the primary page; if it cannot be
+  opened, log the address tried and leave the line as it was, marked.
+
+Traps
+- Moving a next-check date without opening the page: the date then
+  lies. Move it only after a read.
+- Changing a pack line but not its Verified date and tag in the same
+  edit.
+- Telling a client "no change" when the page was only unavailable.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

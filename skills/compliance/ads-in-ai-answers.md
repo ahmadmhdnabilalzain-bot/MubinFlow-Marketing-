@@ -1,6 +1,6 @@
 # Ads inside AI assistants and AI search
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (policy page re-read; sections 2 and 3 2026-12-10)
 
 Read before planning, briefing or approving any buy that shows an ad
 inside an AI answer: ChatGPT, Google AI Overviews and AI Mode, Bing AI
@@ -125,6 +125,32 @@ Rimal Roastery wants a ChatGPT ad for gift hampers linking to its
 WhatsApp chat. Hampers are a consumer good, so the category is open
 [S127]. The chat link is not: use the hamper page and keep WhatsApp as
 a contact option on it [S127]. Ask OpenAI for UAE eligibility first.
+
+## Choosing
+
+Re-read 2026-12-14: OpenAI Ad policies, "Updated: December 9, 2026",
+v1.8; barred categories, the no-Instagram and no-chat-link destination
+rule and the market clause match section 1 [S127]. Google and
+Microsoft help pages stay unread [unverified].
+
+Pick the route by the brief, not by what is new.
+- Brand awareness for a consumer product, no sensitive category: ask
+  for ChatGPT ads only after OpenAI's written reply names the UAE.
+  Until then, buy answer visibility through the ai-search pack
+  (content and feeds) instead [judgment].
+- Lead generation to a WhatsApp chat: the destination fails OpenAI's
+  rule. Build a reviewable page with the form first, chat as a contact
+  option [S127].
+- Health, finance, legal, jobs or property: do not plan ChatGPT. Use
+  search and social, where the sector files apply [S8900].
+- Existing Google or Bing campaigns: AI placements ride on them. Check
+  the opt-out and the asset label setting before extending, and keep
+  the client informed that placement is not steerable [S128][S109].
+
+Traps
+- Treating "available in all markets" as "approved for your category".
+- Reusing an approved creative on another surface without a new review.
+- Quoting a rep's "coming soon" as a plan [judgment].
 
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

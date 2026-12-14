@@ -4,8 +4,8 @@ Verified: 2026-12-06
 
 Load before drafting, scheduling or approving any unsolicited or
 promotional message sent to a UAE phone number or inbox. Scope: the
-channels a marketer controls. Personal-data consent in general sits in
-the personal-data file; here only what bears on sending.
+channels a marketer controls. Consent in general: personal-data file;
+here only sending. [Choosing](electronic-marketing-choosing.md).
 
 ## 1. Which instrument applies (check in this order)
 

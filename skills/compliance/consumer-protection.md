@@ -284,5 +284,17 @@ Result: ad held until the permit number is in hand.
 - The client wants Arabic left out of consumer material.
 - A regulator letter or complaint has arrived.
 
+## Choosing
+
+Pick the strictness by the sale route, not the headline [judgment].
+- Platform or app sale: all-in price, period, conditions, Arabic
+  line, proofs on file; the operator may share the duty (1a).
+- Own premises: price on item, permit reference for discounts (Art 31);
+  lighter wording only here.
+- "Was/now": 30 days of real "was" price on file, else none [S12].
+- Guarantee or "money back": write window and claim route (Art 12).
+- COD fee, return window, VAT display, basic goods: open; hold. Never
+  stack an extra discount on a permitted one.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
