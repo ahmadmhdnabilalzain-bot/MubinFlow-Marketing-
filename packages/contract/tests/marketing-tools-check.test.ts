@@ -21,6 +21,14 @@ describe("site_check input", () => {
     expect(ok({ address: "https://site.example/", path: "/x" })).toBe(false);
   });
 
+  it("keeps a preview path on the preview", () => {
+    const ok = (path: string) => MarketingSiteCheckInput.safeParse(
+      { preview: "pv_abc1", path }).success;
+    expect(ok("/about")).toBe(true);
+    expect(ok("//evil.example/")).toBe(false);
+    expect(ok("/\\evil.example")).toBe(false);
+  });
+
   it("takes only the eight widths", () => {
     const ok = (w: number[]) => MarketingSiteCheckInput.safeParse(
       { preview: "pv_abc1", widths: w }).success;

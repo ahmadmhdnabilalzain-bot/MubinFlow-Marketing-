@@ -48,7 +48,7 @@ export const MarketingSiteCheckInput = z.strictObject({
   address: z.string().min(8).max(MARKETING_CHECK_LIMITS.maxAddressChars)
     .optional(),
   /** A page of the preview, from its root; "/" if unset. */
-  path: z.string().max(300).regex(/^\/[^\s]*$/).optional(),
+  path: z.string().max(300).regex(/^\/(?![\/\\])[^\s\\]*$/).optional(),
   lang: z.enum(["en", "ar"]).optional(),
   widths: z.array(Width).min(1).max(MARKETING_SITE_WIDTHS.length)
     .optional(),

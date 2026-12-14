@@ -58,12 +58,19 @@ async function target(env: MarketingToolEnv, i: MarketingSiteCheckInput,
     if (!r.ok) return marketingToolNo(r.code === "not-yours"
       ? "other-client" : r.code === "not-ready" ? "not-ready"
         : "no-such-document", r.message.slice(0, 300));
-    const u = new URL(i.path ?? "/", r.baseUrl);
-    if (!/^https?:$/.test(u.protocol)) {
+    const base = new URL(r.baseUrl);
+    if (!/^https?:$/.test(base.protocol)) {
       return marketingToolNo("internal", "the preview is not served");
     }
+    if (i.path && (i.path.startsWith("//") || i.path.includes("\\"))) {
+      return marketingToolNo("site-refused", "a bad path");
+    }
+    const u = new URL(i.path ?? "/", base);
+    if (u.origin !== base.origin) {
+      return marketingToolNo("site-refused", "the path left the preview");
+    }
     return { url: u.href, shown: `${i.preview}${i.path ?? "/"}`,
-      local: true, kind: "preview" };
+      local: true, kind: "preview", hosts: [base.hostname] };
   }
   const a = marketingSiteAddressCheck(i.address as string);
   if (!a.ok) return marketingToolNo("site-refused", a.why);

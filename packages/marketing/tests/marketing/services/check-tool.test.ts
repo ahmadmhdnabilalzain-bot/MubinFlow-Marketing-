@@ -95,6 +95,24 @@ describe("site_check on a preview", () => {
       expect(a.message).toMatch(/^not-your-document/);
     });
 
+  it("keeps the page on the preview, whatever the path", async () => {
+    const log: SiteCheckOptions[] = [];
+    const { env } = await rig("web-developer", preview(log));
+    for (const path of ["//evil.example/", "/\\evil.example"]) {
+      const a = ask(await marketingToolCheck(env,
+        { preview: "pv_abc1", path }));
+      expect(a.message).toMatch(/^site-refused/);
+    }
+    expect(log).toHaveLength(0);
+  });
+
+  it("pins the guard to the preview host", async () => {
+    const log: SiteCheckOptions[] = [];
+    const { env } = await rig("web-developer", preview(log));
+    await marketingToolCheck(env, { preview: "pv_abc1" });
+    expect(log[0]!.hosts).toEqual(["127.0.0.1"]);
+  });
+
   it("refuses another client's preview and an unknown one", async () => {
     const { env } = await rig("web-developer", preview());
     expect(ask(await marketingToolCheck(env, { preview: "pv_other" }))
