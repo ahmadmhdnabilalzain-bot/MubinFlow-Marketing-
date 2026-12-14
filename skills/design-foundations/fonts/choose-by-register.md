@@ -77,3 +77,31 @@ set. All are OFL 1.1 [S3]. Picks are judgment from rendering
   Arabic body face and one Arabic title face at most.
 - A font picked because it is on the client's old print material:
   check the licence first ([licences](licences-in-practice.md)).
+
+## Choosing
+
+When the register list and the brief disagree, the brief wins; use the
+list for the first candidate only. [judgment]
+
+- One family that carries both scripts (Noto Sans and Noto Sans Arabic,
+  IBM Plex Sans and IBM Plex Sans Arabic, Readex Pro, Cairo): fits
+  product UI, forms and anything bilingual where one voice is
+  wanted, and it halves the file budget. Does not fit a luxury or
+  editorial brief, whose character needs a serif or display face.
+- Two chosen faces (Arabic body and a Latin that matches its cap
+  height): fits brand sites and campaigns. Needs the alef-to-cap
+  test in [pairing](../type/arabic-latin-pairing.md); does not fit a
+  project with no time to test both scripts.
+- A display face for the name and a quiet sans for text: fits a
+  restaurant, retail or luxury client. Keep the display face to four
+  words or fewer; text in it fails.
+- The client's own font: use it when they own the licence for web and
+  app. If they hold only a print licence, propose the nearest
+  catalogue match and show both on a phone before they choose.
+- Variable against static files: variable fits a family used in three
+  or more weights; static files fit one or two weights and are
+  smaller. Measure the WOFF2 bytes before choosing.
+
+Phone check for every pick: render the price, the phone number and the
+longest Arabic word at 360 px; if the face cannot hold 16 px body there
+with a readable counter, pick the next face.

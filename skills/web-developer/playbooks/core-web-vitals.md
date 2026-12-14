@@ -1,6 +1,6 @@
 # Playbook: improve Core Web Vitals
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 **Trigger**: a field report shows a vital outside "good", a client
 complains of slowness (Sahaab's mobile site), or an ad page's bounce is high.
@@ -125,21 +125,72 @@ re-test. Done when the lab run shows the four parts and the sum is
 
 ## INP
 
-INP is good at 200 ms or less and poor above 500 ms. [S2]
-- Find long tasks in the performance panel while clicking the real
-  controls (menu, accordion, form).
-- Remove or defer third-party scripts; tag managers loading many tags are
-  a common cause. [judgment]
-- Split heavy handlers; yield to the browser between steps.
+INP is good at 200 ms or less and poor above 500 ms, at the 75th
+percentile. [S2][S12300] One interaction is three parts, so name the
+part before any fix: input delay (the main thread is busy when the
+tap lands), processing duration (the handlers run) and presentation
+delay (the browser then has to draw the next frame). [S12302]
+
+Input delay: the main thread is busy when the tap lands (script
+parse and run at load, timers, overlapping taps). First fix: defer
+and split scripts, remove tags.
+
+Processing duration: one handler does everything. First fix: run
+only the visual update, defer the rest.
+
+Presentation delay: a huge DOM or heavy layout. First fix:
+`content-visibility: auto` on off-screen blocks, shrink the DOM.
+
+- Find the slow interaction first: click the real controls (menu,
+  accordion, filter, form) with the performance panel recording, then
+  read the three parts of the worst one. Done when one interaction
+  and one part are named.
+- Yield between steps of a long handler so the browser can paint,
+  and run the code that shows the result first, everything else
+  after the next frame. [S12302]
+- Remove or defer third-party scripts; tag managers loading many
+  tags are a common cause. [judgment]
+- Trap: yielding everywhere "to be safe" splits work that must stay
+  together, such as a cart total and its label. Yield after the
+  visual update, not before it. [judgment]
+- Trap: a low INP in the lab. The lab does not tap; only field data
+  or a scripted interaction run shows it. Say which you used.
 
 ## CLS
 
 - Set `width` and `height` or `aspect-ratio` on every image, embed
-  and ad slot. [S6]
-- Reserve space for banners (consent, offers) so they push nothing
-  down after load.
-- Font swap shifts: size-adjusted fallback or `font-display: optional`
-  for non-critical text. [S8]
+  and ad slot. [S6][S12303]
+- Reserve space for banners (consent, offers) and late content with a
+  `min-height`, so nothing is pushed down after load. When the late
+  item has no fixed size, reserve the most likely size and accept
+  some blank space: a gap costs less than a shift. [S12303]
+- Font swap shifts: size-adjusted fallback (`size-adjust`) or
+  `font-display: optional` for non-critical text. [S8][S12303]
+- Animate with `transform`, never by changing `top`, `height` or
+  `margin`, which move neighbours and count as shifts. [S12303]
+- Keep pages eligible for the back-forward cache, so a return
+  visit restores the page with no shifts. [S12303]
+- A 3D or scroll-story page: the canvas gets a fixed ratio box from
+  the first paint, with the poster inside it, so scene start-up
+  never shifts text. [judgment]
+
+## Choosing
+
+- **Fix the largest LCP part first** when LCP is the failing vital:
+  it moves the number most for one change. Near alternative: a new
+  image format on its own; wrong when load delay or first byte is
+  the large part, since a smaller file starts no sooner.
+- **INP work before LCP work** when LCP is already good and the
+  brief is a store, a filter or a configurator, where taps are the
+  experience. Wrong for a static landing page: no taps, no INP.
+- **CLS work first** when a banner, late font or ad slot is visible
+  in the video of the load; it is usually the cheapest of the three.
+- **Edge caching versus image work** for a distant origin: choose
+  caching when first byte is over about 40% of LCP; choose images
+  when load duration is. Never both in one release: you cannot tell
+  which moved the number.
+- **Field first, lab second** for a page with traffic; **lab only**
+  for a page not yet live, and say so in the report.
 
 ## Typical gains per step
 

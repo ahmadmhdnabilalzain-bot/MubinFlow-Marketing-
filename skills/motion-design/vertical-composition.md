@@ -145,3 +145,39 @@ inside the zone; the bottom band's luminance; at quarter size
 - A floor with a hard edge at the interface boundary.
 - A scrim so heavy it dulls the palette.
 - A symmetric layout with the weight at the top.
+
+## Choosing
+
+Pick the layout recipe by the brief. [judgment]
+
+- Hero up, words low: fits a product or a person that must be seen
+  first (food, a pack, a face), with a short line and a price or
+  action. Does not fit a long Arabic line; it needs a taller block
+  than the lower zone gives.
+- Words up, hero low: fits a headline-led offer, a question or a
+  statement hook, where the words are the reason to stop. Does not
+  fit a piece that may appear in a profile grid, because the grid
+  crop starts near y 420 and the hook must start at 440 or lower.
+- Split field: fits a before and after, two options or a price
+  against a product. Does not fit a single hero; the line cuts it.
+- Ghost hero: fits a large product mark behind a short line when the
+  message is words. Does not fit small type or a busy picture; text
+  contrast drops below 7:1.
+- Full-bleed picture with a scrim: fits footage, where the ground is
+  not under your control. Does not fit a drawn piece, which can build
+  its own ground and keep the palette clean.
+- One rule for the choice: the thing the viewer must read goes where
+  the zone is quietest; the thing they must feel goes behind the
+  interface band.
+
+Traps: judging balance on a frame with the floor on (the floor
+fakes weight at the bottom); testing at full size only (check at 270
+by 480, where the hook must still read); an Arabic and a Latin line
+sized to the same pixels (the Arabic reads smaller; measure with the
+loaded font, as the example does).
+
+Source for the luminance bound used above: the contrast ratio is
+`(L1 + 0.05) / (L2 + 0.05)` and white has L = 1, so 4.5:1 against
+white needs the ground at or below `1.05 / 4.5 - 0.05 = 0.183`; run
+here in Node (0.1833). The W3C contrast page defines both terms
+[S12515].

@@ -606,3 +606,51 @@ author. A tag in the pack points to a block here.
 - tier: S
 - supports: participant observation, thick description, reflexivity, emic and
   etic views (excerpt read)
+
+## S12900
+- title: FAQ about Google Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sampling, 0 to 100 scaling, low volumes shown as 0, special
+  characters and Google-product searches filtered, added noise, not a poll
+
+## S12901
+- title: Compare Trends search terms
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4359550
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 8 groups of 50 terms, no match for spelling variants, + joins terms
+  across scripts
+
+## S12902
+- title: Use music and sound effects from the Audio Library
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/3376882
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: royalty-free library, filters, Creative Commons credit in
+  description, monetisation allowed, other libraries not covered
+
+## S12903
+- title: Exponential smoothing
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Exponential_smoothing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: smoothing factor, Holt linear, Holt-Winters seasonal (excerpt read)
+
+## S12904
+- title: Diffusion of innovations
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Diffusion_of_innovations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: adopter categories and the chasm (excerpt read)
