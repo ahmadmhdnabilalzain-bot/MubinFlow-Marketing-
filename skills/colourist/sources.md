@@ -710,3 +710,82 @@ and loudness are in the shared packs and are not repeated here.
 - tier: P
 - supports: -show_streams, -show_entries and JSON output used to read colour
   tags
+
+## S10700
+- title: OpenColorIO tutorial, baking LUTs
+- publisher: Academy Software Foundation
+- url: https://opencolorio.readthedocs.io/en/latest/tutorials/baking_luts.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ociobakelut with an input space, an output space or a display
+  and view; shaper spaces and why a linear input needs one; allocation
+  based shapers are format dependent; test a baked LUT on a chart
+
+## S10701
+- title: ociobakelut, ociocheck, ociochecklut, ociomakeclf, ocioconvert
+  help output, opencolorio 2.6.0 (PyPI wheel)
+- publisher: Academy Software Foundation
+- url: https://pypi.org/project/opencolorio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the options and bake formats each tool prints; the built-in
+  config ocio://default; run here, not only read
+
+## S10702
+- title: FFmpeg filters documentation (colour and analysis filters)
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: option names and ranges of colorbalance, colorcorrect,
+  colorlevels, colortemperature, eq, curves, selectivecolor, lut3d,
+  haldclut, colorspace, zscale, signalstats, vectorscope, waveform
+
+## S10703
+- title: DaVinci Resolve 20 Reference Manual, July 2025 (chapters 139,
+  143 to 145, 149, 161 and 163)
+- publisher: Blackmagic Design
+- url: https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_20_Reference_Manual.pdf
+- published: 2025-07
+- retrieved: 2026-12-14
+- tier: P
+- supports: Magic Mask v2 (clicks, tracking, paint fixes, Studio only);
+  node editing; serial, parallel and layer mixers, Key Output Gain;
+  ColorTrace matching by reel and timecode; Resolve FX OpenColorIO
+  (CDL, colour space, file transform); Noise Reduction and Color
+  Stabilizer settings; the list of Studio only Resolve FX
+
+## S10704
+- title: DaVinci Resolve and Resolve Studio product pages
+- publisher: Blackmagic Design
+- url: https://www.blackmagicdesign.com/products/davinciresolve/studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free edition limits (8-bit formats, up to UHD at 60 fps),
+  Studio price 295 US dollars, Studio extras; Dolby Vision grading
+  controls free to use but advanced trims need a separate Dolby licence
+
+## S10705
+- title: ArgyllCMS home page and dispcal documentation
+- publisher: Graeme Gill
+- url: https://www.argyllcms.com/doc/dispcal.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open display calibration and profiling tools, version 3.5.0
+  (4 Feb 2026), AGPL licence for the tools, supported colorimeters and
+  spectrometers, colorimeter correction matrices
+
+## S10706
+- title: Krita manual, a guide to colour management
+- publisher: Krita Foundation
+- url: https://docs.krita.org/en/general_concepts/colors/color_managed_workflow.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: two colour systems, ICC through lcms2 and OCIO for LUTs;
+  device, working and look spaces; matrix shaper and cLUT profiles

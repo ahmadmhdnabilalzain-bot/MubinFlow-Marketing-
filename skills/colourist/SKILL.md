@@ -175,6 +175,9 @@ Frameworks:
 - [Colour pipeline reference](library/h3/index.md):
   read for log curves, ACES, Resolve modes, tags, HDR trims, tone
   maps, memory colours, night looks and delivery limits.
+- [Tools and hand-off depth](library/m8/index.md): read for Resolve
+  nodes and Studio tools, OCIO and FFmpeg recipes, measuring in code,
+  grade round trips, probes and rejected alternatives.
 
 Template, examples, checklists:
 
