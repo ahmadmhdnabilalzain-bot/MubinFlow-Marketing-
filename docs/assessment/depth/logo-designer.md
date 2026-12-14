@@ -123,3 +123,11 @@ Before>after, path, what is still missing for a 3.
 
 Not scored (artifact shells, checklists, examples, scripts): templates
 are parsed hand-off shapes and were left as they are.
+
+## D54 (14 Dec 2026)
+
+- 2>3 frameworks/arabic-calligraphic-styles.md - W3C alreq read [S17305]
+- 2>3 frameworks/marks-that-scale.md - Google favicon page read [S17300]
+- 2>3 frameworks/lettering-and-letterforms.md - kerning pages read
+- 2>2 frameworks/optical-correction.md - overshoot read; numbers judgment
+- 2>3 library/m15/gulf-identity-cases.md - Central Bank guideline read [S17306]

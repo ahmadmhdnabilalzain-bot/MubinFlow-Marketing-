@@ -1283,3 +1283,15 @@
 - tier: P
 - supports: a lockup is a fixed arrangement of elements; size, spacing and
   position are part of it
+## S17300
+- title: About A/B testing for Meta Ads
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1738164643098669
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an A/B test splits the audience so nobody sees both
+  versions; start from a hypothesis before choosing the variable;
+  variables include image, text, audience, placement; Meta advises
+  against informal tests by switching ad sets on and off, which
+  gives inefficient delivery and unreliable results
