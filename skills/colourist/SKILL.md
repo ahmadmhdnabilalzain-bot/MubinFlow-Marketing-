@@ -172,6 +172,9 @@ Frameworks:
 - [Arabic and bilingual](frameworks/arabic-and-bilingual.md):
   read when text sits on the grade or versions exist in two languages,
   or for an Arabic title or caption whose letters look broken.
+- [Colour pipeline reference](library/h3/index.md):
+  read for log curves, ACES, Resolve modes, tags, HDR trims, tone
+  maps, memory colours, night looks and delivery limits.
 
 Template, examples, checklists:
 
