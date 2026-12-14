@@ -320,3 +320,24 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - supports: YouTube formats: skippable skip after 5 s, CPV bills at 30 s; non-
   skippable up to 60 s, target CPM; bumper 6 s; Masthead by
   reservation; TrueView views rename
+
+## S14203
+- title: How pricing works with Spotify ads
+- publisher: Spotify Advertising
+- url: https://ads.spotify.com/en-US/pricing/
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ads Manager auction, daily and lifetime budgets, bid strategies;
+  minimum campaign budget 250 in local currency (Australian help
+  page)
+
+## S14204
+- title: Anghami grows audio ad business in the region three-fold in one year
+- publisher: Communicate Online
+- url: https://communicateonline.me/news/anghami-grows-audio-ad-business-in-the-region-three-fold-in-one-year/
+- published: 2017-01-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: Anghami sells audio ads and sponsored mood and activity playlists;
+  vendor-reported growth

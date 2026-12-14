@@ -44,6 +44,22 @@ licensing and press law are in [compliance](../compliance/SKILL.md).
 6. Done when the order lists dates, positions, sizes, tear sheets
    and digital reports.
 
+## Choosing
+
+- Print display: fits a notice that must be seen by a named,
+  older or official audience (tender, property launch, recruitment);
+  not a fit for a promotion that ends within days of the copy date.
+- Publisher digital (premium display, native): fits a brand wanting
+  credibility with a stable audience; not a fit when the seller
+  cannot give an ad-server log and viewability, since it is then an
+  unmeasured buy.
+- Advertorial: fits an expert story the publisher will label as paid;
+  not a fit for a medical or financial claim until the compliance
+  file for that category clears the wording.
+- Rule: if the seller quotes only "reach" with no unit or date, ask
+  for the audit certificate; if none exists, buy by cost per
+  verified action, not by reach [judgment].
+
 ## Judgement calls
 
 - A print ad in Arabic and English: buy the Arabic title for Arabic
