@@ -50,8 +50,8 @@ Daleel). Keep the two products apart.
   billed at the country rate from the 1,001st; the allowance does not
   roll over. [S149] Read 14 Dec 2026 on the UAE card: service AED
   0.0576 a delivered message, utility 0.0576, marketing 0.2115,
-  unchanged on 1 January 2027 [S16901][S16902]. Record the date read and keep the rate a symbol
-  in the cost line. The developer page and the card agree that service
+  unchanged on 1 January 2027 [S16901][S16902]. Record the date read
+  and keep the rate a symbol in the cost line. The developer page and the card agree that service
   is charged; the consumer site lags [S16900][S16903]. See
   [WhatsApp specs](../../platform-specs/organic/whatsapp.md).
 - Utility messages sent inside an open service window were free from
