@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GPU particles: morph</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<picture>
+  <source media="(max-width: 700px)"
+    srcset="/posters/01-particles-375.jpg">
+  <img class="poster" src="/posters/01-particles.jpg" alt="" width="1440"
+    height="900">
+</picture>
+<canvas class="stage" id="c" aria-hidden="true"></canvas>
+<div class="copy">
+  <div class="tag">01 / FBO particles</div>
+  <h1><span data-count>65,536</span> points, one draw call.</h1>
+  <p>Curl-noise flow morphs a sphere into a word, then into a camera
+    sampled from a glTF mesh. State lives in textures.</p>
+</div>
+<div class="chips" role="group" aria-label="Shape">
+  <button data-shape="0" aria-pressed="true">Sphere</button>
+  <button data-shape="1" aria-pressed="false">Word</button>
+  <button data-shape="2" aria-pressed="false">Product</button>
+</div>
+<div class="hud" data-note></div>
+<script type="module" src="/src/demos/01-particles.js"></script>
+</body>
+</html>

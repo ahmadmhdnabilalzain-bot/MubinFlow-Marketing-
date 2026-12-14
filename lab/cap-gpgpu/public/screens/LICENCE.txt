@@ -1,0 +1,3 @@
+dashboard-desktop.jpg: self-made fictional dashboard ("Harbor", no real
+data or client), rendered from lab/craft-3d/tools/screens/dashboard.html.
+Free to reuse inside this repository.
