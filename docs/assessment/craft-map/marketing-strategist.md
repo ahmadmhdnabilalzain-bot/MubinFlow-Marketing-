@@ -31,11 +31,10 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
   (~frameworks/strategy-kernel.md, ~frameworks/derive-the-plan.md)
 - HELD: Situation analysis (market, company, customer, rivals)
   (~playbooks/situation-analysis.md)
-- THIN: Classic strategy tools (SWOT, PESTLE, five forces, Ansoff)
-  (~playbooks/situation-analysis.md). Lacks: named tools with when-not-to-use
-  rules
-- MISSING: Category design and blue-ocean moves ( ). Lacks: a method to find
-  uncontested space and test it
+- Classic strategy tools (SWOT, PESTLE, five forces, Ansoff): held
+  (library/g9/strategy-tools.md)
+- Category design and blue-ocean moves: held
+  (library/g9/category-design.md)
 - HELD: Deciding under uncertainty (~frameworks/decide-under-uncertainty.md)
 - HELD: Growth models and growth levers (~frameworks/growth-models.md)
 - HELD: Test-and-learn programmes (~frameworks/test-and-learn.md,
@@ -45,9 +44,8 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
 - THIN: Marketing strategy for a non-marketer owner
   (~playbooks/choose-for-a-non-marketer.md, ~frameworks/micro-business-plan.md).
   Lacks: a ladder from micro-business to scale-up
-- THIN: Strategy document and board narrative (~playbooks/strategy-document.md,
-  ~templates/marketing-strategy.md). Lacks: executive-summary craft and decision
-  memos for boards
+- Strategy document and board narrative: held
+  (library/g9/board-memo.md)
 
 ### Market and customer understanding
 - HELD: Market sizing and sanity checks (~frameworks/market-sizing.md)
@@ -56,16 +54,14 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
 - HELD: Jobs to be done (~frameworks/jobs-to-be-done.md)
 - HELD: Audience knowledge and Gulf audience research
   (~frameworks/gulf-audience-research.md, ~frameworks/audience-knowledge.md)
-- THIN: Research design: survey, interview, sampling, panel
-  (~frameworks/research-methods.md). Lacks: sample-size tables, questionnaire
-  writing, bias controls, Arabic fielding
-- MISSING: Quantitative research methods: conjoint, MaxDiff, price sensitivity (
-  ). Lacks: what each answers and a small-sample rule
+- Research design: survey, interview, sampling, panel: held
+  (library/g9/sampling.md, library/g9/questionnaire-design.md)
+- Quantitative research methods: conjoint, MaxDiff, price sensitivity: held
+  (library/g9/price-research.md)
 - HELD: Behavioural science and message motivation
   (~frameworks/behavioural-science.md, ~frameworks/motivation-and-message.md)
-- THIN: Customer lifetime value and value-based segmentation
-  (measurement/ltv-and-cac-uncertainty.md). Lacks: a segment-value method for a
-  small client
+- Customer lifetime value and value-based segmentation: held
+  (library/g9/customer-value-segments.md)
 - THIN: Consumer culture and Gulf motivations by nationality group (~uae.md,
   uae-market/culture.md). Lacks: segment-level motives for residents and
   visitors
@@ -79,39 +75,35 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
 - HELD: Brand building versus activation (~frameworks/brand-and-activation.md)
 - HELD: Positioning and messaging (~playbooks/positioning-messaging.md)
 - HELD: Naming (~playbooks/naming.md)
-- THIN: Brand architecture and extensions (~playbooks/positioning-messaging.md).
-  Lacks: house-versus-branded rules, sub-brand tests
-- THIN: Brand purpose, values and identity brief
-  (~frameworks/brand-and-activation.md). Lacks: identity prism or equivalent,
-  brand platform output
-- THIN: Brand tracking and health measures
-  (~frameworks/brand-and-activation.md). Lacks: tracker design,
-  mental-availability measures, cost for a small client
-- THIN: Distinctive assets and consistency
-  (~frameworks/brand-and-activation.md). Lacks: asset audit method
+- Brand architecture and extensions: held
+  (library/g9/brand-architecture.md)
+- Brand purpose, values and identity brief: held
+  (library/g9/brand-platform.md)
+- Brand tracking and health measures: held
+  (library/g9/brand-tracking.md)
+- Distinctive assets and consistency: held
+  (library/g9/distinctive-assets.md)
 - HELD: Product concept testing (~playbooks/product-concept.md,
   ~frameworks/concept-generation-and-validation.md)
-- THIN: New product and service development (~playbooks/product-concept.md).
-  Lacks: stage-gate, launch readiness, pilot design
-- THIN: Offer and pricing strategy (~frameworks/offer-pricing.md,
-  ~frameworks/offer-timing-and-live-pricing.md). Lacks: price research and price
-  architecture
+- New product and service development: held
+  (library/g9/new-offer-stage-gate.md)
+- Offer and pricing strategy: held
+  (library/g9/price-research.md, ~frameworks/offer-pricing.md)
 - HELD: Thought leadership and partners
   (~frameworks/thought-leadership-and-partners.md)
-- THIN: Tone of voice and verbal identity strategy (~examples/ only). Lacks: a
-  method for a voice guide before copy begins
-- MISSING: Sustainability and ESG claims strategy ( ). Lacks: claims rules,
-  evidence, UAE regulator stance
-- THIN: Cause, community and social-impact marketing
-  (~frameworks/events-and-sponsorship.md). Lacks: brief and measure
+- Tone of voice and verbal identity strategy: held
+  (library/g9/voice-strategy.md)
+- Sustainability and ESG claims strategy: held
+  (library/g9/claims-and-cause.md)
+- Cause, community and social-impact marketing: held
+  (library/g9/claims-and-cause.md)
 
 ## 3 Channel and media strategy
 
 - HELD: Media planning: reach, frequency, share of search
   (~frameworks/media-planning.md)
-- THIN: Media mix modelling and marketing effectiveness
-  (~frameworks/media-planning.md, measurement/attribution.md). Lacks: MMM
-  scoping, data needs, small-client alternatives
+- Media mix modelling and marketing effectiveness: held
+  (library/g9/mmm-scoping.md)
 - HELD: Incrementality and budget cuts
   (~frameworks/incrementality-and-budget-cuts.md)
 - HELD: Organic and paid together (~frameworks/organic-and-paid.md)
@@ -157,16 +149,14 @@ Topics: 77. Held: 46. Thin: 26. Missing: 5.
 - HELD: Launch with an uncertain date (~playbooks/launch-with-uncertain-date.md)
 - HELD: Geo tests and power (~frameworks/geo-test-power.md)
 - HELD: Effectiveness case (~playbooks/effectiveness-case.md)
-- THIN: Marketing budgeting method (share-of-market rule, zero-based)
-  (~frameworks/forecast-peak-budget.md). Lacks: top-down versus bottom-up method
-  with benchmarks
+- Marketing budgeting method (share-of-market rule, zero-based): held
+  (library/g9/budgeting-method.md)
 - HELD: Competitor analysis and watch (~playbooks/competitor-analysis.md,
   ~playbooks/competitor-watch.md)
 - MISSING: Marketing operating model: team, agency roster, martech stack ( ).
   Lacks: in-house versus agency, tool stack choice, skills map
-- THIN: Agile marketing, OKRs and planning rhythm
-  (~frameworks/meeting-craft.md). Lacks: OKR method and sprint cadence for
-  marketing
+- Agile marketing, OKRs and planning rhythm: held
+  (library/g9/okrs.md)
 - HELD: Evidence reading and keeping promises
   (~frameworks/read-the-evidence-and-keep-promises.md)
 - THIN: AI in strategy work (~frameworks/ai-in-strategy-work.md). Lacks: an

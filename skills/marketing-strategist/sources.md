@@ -633,3 +633,243 @@
 - tier: S
 - supports: a sample of those who passed a filter misleads about the
   whole group; the returning-aircraft case
+## S6400
+- title: Sample size determination
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Sample_size_determination
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: Cochran formula n = z2 p(1-p) / e2; 1.96 at 95 percent; p of 0.5
+  is the cautious value; finite population correction
+## S6401
+- title: Van Westendorp's Price Sensitivity Meter
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Van_Westendorp%27s_Price_Sensitivity_Meter
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: four price questions, cumulative curves, intersections, introduced
+  1976
+## S6402
+- title: Conjoint analysis
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Conjoint_analysis
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: attributes and levels, choice-based designs, hierarchical Bayes
+  for individual utilities
+## S6403
+- title: MaxDiff
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/MaxDiff
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: best and worst choice from a set, implied paired comparisons
+## S6404
+- title: Porter's five forces analysis
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Porter%27s_five_forces_analysis
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: three horizontal and two vertical forces; industry-level
+  profitability
+## S6405
+- title: Ansoff matrix
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Ansoff_matrix
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: penetration, product development, market development,
+  diversification
+## S6406
+- title: PEST analysis
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/PEST_analysis
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: political, economic, social, technological factors; PESTLE adds
+  legal and environment
+## S6407
+- title: SWOT analysis
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/SWOT_analysis
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: strengths, weaknesses, opportunities, threats; criticised as
+  static and bias-prone
+## S6408
+- title: Blue Ocean Strategy
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Blue_Ocean_Strategy
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: strategy canvas; four actions: eliminate, reduce, raise, create
+## S6409
+- title: Objectives and key results
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Objectives_and_key_results
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: one objective with 3 to 5 key results; 0.7 for aspirational, 1.0
+  for committed
+## S6410
+- title: Brand architecture
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Brand_architecture
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: monolithic, endorsed and individual brand structures
+## S6411
+- title: Zero-based budgeting
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Zero-based_budgeting
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: every expense justified each period; Pyhrr, 1970s
+## S6412
+- title: Customer lifetime value
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Customer_lifetime_value
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: margin over churn as a lifetime; discounting of future cash flows
+## S6413
+- title: Cause marketing
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Cause_marketing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: cause-related marketing as a for-profit and non-profit
+  partnership; checkout donations
+## S6414
+- title: Greenwashing
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Greenwashing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: unsupported or misleading environmental claims
+## S6415
+- title: Acquiescence bias
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Acquiescence_bias
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: tendency to agree; agree-disagree items inflate agreement
+## S6416
+- title: Marketing mix modeling
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Marketing_mix_modeling
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: regression on aggregate time series; adstock, diminishing returns,
+  carry-over
+## S6417
+- title: Brand equity
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Brand_equity
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: customer-based and financial views of brand value
+## S6418
+- title: Thematic analysis
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Thematic_analysis
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: coding transcripts into themes; phases of analysis
+## S6419
+- title: Category design
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Category_design
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: creating and framing a new category
+## S6420
+- title: RFM (market research)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/RFM_(market_research)
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: recency, frequency, monetary value; bands from business rules
+## S6421
+- title: Robyn: semi-automated MMM (README)
+- publisher: Meta Marketing Science, GitHub
+- url: https://github.com/facebookexperimental/Robyn
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: open-source MMM in R, MIT licence, ridge regression, adstock and
+  saturation
+## S6422
+- title: Meridian: MMM framework (README)
+- publisher: Google, GitHub
+- url: https://github.com/google/meridian
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: open-source Bayesian MMM, aggregated data, geo-level encouraged,
+  calibration with experiments
+## S6423
+- title: PyMC-Marketing (README)
+- publisher: PyMC Labs, GitHub
+- url: https://github.com/pymc-labs/pymc-marketing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: open-source Python MMM and customer lifetime value models, Apache
+  2.0
+## S6424
+- title: The Four Dimensions of Tone of Voice
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/tone-of-voice-dimensions/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: formal-casual, serious-funny, respectful-irreverent, matter-of-
+  fact-enthusiastic
+## S6425
+- title: User Interviews 101
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/user-interviews/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: interview guide, open questions, leading questions damage validity
+## S6426
+- title: Writing Survey Questions
+- publisher: Pew Research Center
+- url: https://www.pewresearch.org/our-methods/u-s-surveys/writing-survey-questions/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: double-barrelled questions, acquiescence, order effects, pretesting
+## S6427
+- title: Is Guidance on Green Marketing and Greenwashing Coming to the UAE?
+- publisher: Bird & Bird
+- url: https://www.twobirds.com/en/insights/2024/uae/is-guidance-on-green-marketing-and-greenwashing-coming-to-the-uae
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: no specific UAE green-marketing rules; Federal Law 15 of 2020 on
+  consumer protection and the 2018 Advertising Guide apply; fines AED 10,000
+  to 2,000,000
