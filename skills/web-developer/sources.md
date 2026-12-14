@@ -7036,3 +7036,31 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39480
+- title: Poly Haven licence (CC0)
+- publisher: Poly Haven
+- url: https://polyhaven.com/license
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: All Poly Haven assets are CC0; free for any use, no credit
+## S39481
+- title: sharp: high performance Node.js image processing
+- publisher: sharp (Lovell Fuller and contributors)
+- url: https://sharp.pixelplumbing.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: resize, composite blend modes, blur, AVIF and WebP output
+## S39482
+- title: Studied captures: Stripe Press and Teenage Engineering (imagery)
+- publisher: the site owners
+- url: https://press.stripe.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Stripe Press: public-domain painting grounds colour-shifted
+  with grain behind a lit book, mono bracket labels, condensed italic
+  serif ticker; Teenage Engineering: one white matte material, embossed
+  relief tiles, soft shadows, numbers in mono; phone keeps the object
+  large and crops the ground

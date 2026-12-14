@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Art-directed imagery lab</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="preload" as="image" href="/out/device-desktop-960.avif"
+  media="(min-width: 700px)" type="image/avif">
+</head>
+<body>
+<header class="bar mono"><span>HARBOR / STUDIO</span>
+  <span>[ IMAGERY LAB ]</span></header>
+
+<section class="cover" id="cover">
+  <canvas class="ground" aria-hidden="true"></canvas>
+  <picture class="cover-img fallback">
+    <source type="image/avif" srcset="/out/dunes-duotone-960.avif 960w,
+      /out/dunes-duotone-1600.avif 1600w" sizes="100vw">
+    <img src="/out/dunes-duotone.jpg" alt="" width="1600" height="900">
+  </picture>
+  <h1>Numbers that<br><em>travel well.</em></h1>
+  <p class="mono tag">[ 01 ] SHADER GROUND + REAL SCREEN</p>
+  <figure class="dev">
+    <picture>
+      <source media="(max-width: 699px)" type="image/avif"
+        srcset="/out/device-phone-390.avif 390w, /out/device-phone-780.avif 780w"
+        sizes="80vw">
+      <source type="image/avif" srcset="/out/device-desktop-960.avif 960w,
+        /out/device-desktop-1600.avif 1600w" sizes="60vw">
+      <img src="/out/device-desktop.png" width="1600" height="900"
+        alt="Dashboard showing leads, cost per lead and booked calls">
+    </picture>
+  </figure>
+</section>
+
+<section class="treat">
+  <h2 class="mono">[ 02 ] ONE PHOTO, FOUR TREATMENTS</h2>
+  <ul class="grid">
+    <li><img src="/out/dunes-duotone-960.webp" alt="" loading="lazy"
+      width="960" height="540"><span class="mono">DUOTONE</span></li>
+    <li><img src="/out/dunes-duoaccent-960.webp" alt="" loading="lazy"
+      width="960" height="540"><span class="mono">ACCENT DUOTONE</span></li>
+    <li><img src="/out/dunes-halftone-960.webp" alt="" loading="lazy"
+      width="960" height="540"><span class="mono">HALFTONE</span></li>
+    <li><img src="/out/dunes-riso-960.webp" alt="" loading="lazy"
+      width="960" height="540"><span class="mono">RISO</span></li>
+  </ul>
+</section>
+
+<section class="grounds">
+  <h2 class="mono">[ 03 ] SEEDED GROUNDS</h2>
+  <ul class="grid g4">
+    <li style="background:url(/grounds/contours.svg) center/cover">
+      <span class="mono">CONTOURS · SEED 41</span></li>
+    <li style="background:url(/grounds/flow.svg) center/cover">
+      <span class="mono">FLOW · SEED 7</span></li>
+    <li style="background:url(/grounds/guilloche.svg) center/cover">
+      <span class="mono lt">GUILLOCHE · SEED 3</span></li>
+    <li style="background:url(/grounds/dotfield.svg) center/cover">
+      <span class="mono">DOTFIELD · SEED 19</span></li>
+  </ul>
+</section>
+
+<section class="compose" id="compose">
+  <h2 class="mono">[ 04 ] COMPOSED CROPS</h2>
+  <div class="stage">
+    <p class="big">AED 46<br><em>per lead.</em></p>
+    <img class="c1" src="/out/crop-chart-1440.webp" alt="Leads per week chart"
+      loading="lazy" width="1440" height="284">
+    <img class="c2" src="/out/crop-kpi-744.webp" alt="Cost per lead card"
+      loading="lazy" width="744" height="262">
+    <img class="c3" src="/out/crop-phone-585.webp" alt="Phone view"
+      loading="lazy" width="585" height="500">
+    <span class="dot" aria-hidden="true"></span>
+  </div>
+</section>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
