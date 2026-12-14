@@ -65,3 +65,24 @@ Site works but looks old: redesign?
 
 Expected answer: Fix speed, mobile and forms first; redesign only if tests fail.
 File: `frameworks/redesign-or-not.md`
+
+### D38-Q46 (expert)
+Why read Auction insights with care for naming rivals?
+
+Expected answer: It shows who competes, not their spend, and nothing under 10
+per cent impression share.
+File: `tools.md`
+
+### D38-Q47 (selection)
+Sizing a search-led market: which tools and in what order?
+
+Expected answer: Keyword Planner ranges by emirate and language, then Trends for
+shape.
+File: `tools.md`
+
+### D38-Q48 (core)
+Which tool shows how the client appears in organic results?
+
+Expected answer: Search Console impressions and position by query and canonical
+URL.
+File: `tools.md`

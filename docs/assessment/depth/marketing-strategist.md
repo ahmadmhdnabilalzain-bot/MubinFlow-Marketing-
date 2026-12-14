@@ -121,7 +121,7 @@ Format: path, score, what is missing.
 - library/m14/playbook-channel-mix-decision.md: 1: few sources, thin traps
 - playbooks/competitor-watch.md: 1: no Choosing
 - playbooks/market-read-traffic.md: 1: no Choosing, thin traps
-- tools.md: 1: no Choosing, thin traps
+- 1>2 tools.md - ad library pages unread
 - uae.md: 1: no Choosing, thin traps
 - frameworks/brand-and-activation.md: 2: no Choosing
 - frameworks/creator-programme.md: 2: no Choosing

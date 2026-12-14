@@ -61,7 +61,7 @@ Format: path, score, what is missing.
 - 1>1 playbooks/scale-decision.md - Choosing added; no source read
 - playbooks/specialist-review-notes.md: 1: no Choosing, thin traps
 - 1>1 playbooks/weekly-review.md - Choosing added; no source read
-- tools.md: 1: no Choosing, thin traps
+- 1>2 tools.md - Meta tools pages unread
 - uae.md: 1: no Choosing, thin traps
 - frameworks/allocation-and-pacing.md: 2: no Choosing
 - frameworks/seasonality-auction.md: 1 -> 3 (deepened in D16)

@@ -97,7 +97,7 @@ Format: path, score, what is missing.
 - playbooks/small-scale-personalisation.md: 1: no Choosing, thin traps
 - 1>1 playbooks/store-conversion.md - Choosing added; no source read
 - 1>2 playbooks/test-platform-statistics.md - other platforms unread
-- tools.md: 1: no Choosing, thin traps
+- 1>2 tools.md - vendor pages for paid tools unread
 - uae.md: 1: no Choosing, thin traps
 - frameworks/marketplace-and-interference-tests.md: 2: no Choosing
 - 2>3 frameworks/page-speed-and-mobile.md - none

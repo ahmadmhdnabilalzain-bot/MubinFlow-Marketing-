@@ -133,3 +133,23 @@ What does a cash-on-delivery store do before dispatch?
 
 Expected answer: Confirm by WhatsApp to cut refusals.
 File: `playbooks/store-conversion.md`
+
+### D38-Q92 (expert)
+Which free tool shows heatmaps with no traffic minimum and which masking methods
+does it offer?
+
+Expected answer: Microsoft Clarity; mode, element and attribute masking.
+File: `tools.md`
+
+### D38-Q93 (selection)
+Measuring leads and offline outcomes: which tools?
+
+Expected answer: GA4 key events with the right counting method plus GCLID import
+and enhanced conversions for leads.
+File: `tools.md`
+
+### D38-Q94 (selection)
+Which page speed source decides: lab or field?
+
+Expected answer: Field data; lab tools only catch regressions.
+File: `tools.md`

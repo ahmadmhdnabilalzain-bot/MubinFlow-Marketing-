@@ -4,6 +4,8 @@ Verified: 2026-12-06. Prices change and are not recorded here; read the
 vendor's page on the day and tell the performance-lead before any spend
 (spending money is the owner's decision).
 
+Re-read today: 2026-12-14 [S15700]-[S15717].
+
 ## Analytics: Google Analytics 4
 
 - Use for: funnels, segments, events, key events.
@@ -99,6 +101,29 @@ vendor's page on the day and tell the performance-lead before any spend
 - WhatsApp click-to-chat links with prefilled text [S45]; Meta
   click-to-WhatsApp ads need a Page linked to a number [S46]; call
   tracking is a vendor service, chosen with the ppc-specialist.
+
+## Choosing the tool
+
+- Behaviour question on a small site: Clarity (free; masking by mode,
+  element or attribute [S15707]; heatmaps need no minimum traffic but
+  need a few hundred sessions to read [S4203]).
+- Measuring leads: GA4 key events with the right counting method
+  [S15700][S15706]; offline outcomes by GCLID import and enhanced
+  conversions for leads [S15705].
+- Running a test: GrowthBook or the client's platform with the engine
+  chosen and written down [S4206]; sequential if the client will peek.
+- Page speed: PageSpeed Insights for field data; lab tools for
+  regressions only [S15717].
+- Accessibility checks: automated tools find some defects; keyboard and
+  screen-reader passes find the rest ([accessibility](
+  frameworks/accessibility-for-conversion.md)).
+- Survey: an on-site tool with exit or scroll trigger on a key page, or
+  the first WhatsApp message after an enquiry.
+
+## More traps
+
+- Installing three tools that all load before the banner.
+- Buying a paid tier to solve a counting problem.
 
 ## site_look (the agency's own tool)
 

@@ -176,3 +176,23 @@ What does an alert at 1.5 times budget protect against?
 
 Expected answer: A Google day of up to 2 times budget before it lands.
 File: `frameworks/risk-controls.md`
+
+### D38-Q64 (expert)
+A strategy shows Limited: where do you look first?
+
+Expected answer: The status cause (inventory, bid limits, budget, bidding
+strategy), then search terms and lost share.
+File: `tools.md`
+
+### D38-Q65 (selection)
+Brand and non-brand split inside Performance Max: which reports?
+
+Expected answer: Channel performance and search term reports before any verdict.
+File: `tools.md`
+
+### D38-Q66 (core)
+Which attribution rule do you state for each source in a decision?
+
+Expected answer: The model and window each source uses; one source of truth per
+decision.
+File: `tools.md`
