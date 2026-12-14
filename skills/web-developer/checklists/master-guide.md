@@ -38,8 +38,11 @@ How you check, with your own tools only:
   0.15 to 0.2); light ground like `#F8F9FA` or `#F4F2ED` (L about 0.95
   to 0.98); text on dark L about 0.93 to 0.96 ([colour tokens](
   ../frameworks/colour-tokens-oklch.md) failure modes).
-- Check: `site_workspace` search for each form above in styles and
-  scene code (`setClearColor`, `scene.background`, `clearColor`): zero.
+- Only opaque fills are banned: a translucent highlight (white at 10 to
+  15 percent alpha, better a tinted near-white token at that alpha) is
+  allowed (G46).
+- Check: `site_check` `pure-black-white`; `site_workspace` search of
+  styles and scene code (`setClearColor`, `scene.background`): zero.
 
 ### G3. Tinted neutrals
 - Do: every grey, border and shadow carries 2 to 5 percent of the brand
@@ -51,16 +54,19 @@ How you check, with your own tools only:
 - Do: body text at least 4.5 to 1 against its ground; large text, UI
   icons and control edges at least 3 to 1; measured on the worst crop
   for text over a picture. Say "meets the WCAG contrast ratio".
-- Check: `site_check` contrast on every pair used; any pair under the
-  ratio fails (3.8 to 1 body text fails). Pictures for text over images.
+- Check: `site_check` `text-contrast` on every pair used; any pair
+  under the ratio fails (3.8 to 1 body text fails). Pictures for text
+  over images, glass (G47) and a difference-blend header (G48).
 
 ### G5. Three text tones
-- Do: three text tokens: primary (headings, body) 90 to 100 percent of
-  full contrast; secondary (subtitles, labels) 65 to 75; muted
-  (captions, placeholders) 45 to 55. The G4 floor wins: if a muted tone
-  falls under 4.5 to 1 at its size, raise it until it meets the floor.
-- Check: three tokens exist and are used by role, never one grey for all;
-  `site_check` contrast on each tone over each surface.
+- Do: three text tokens, set as tone levels, not contrast ratios:
+  primary (headings, body) 90 to 100 percent; secondary (subtitles,
+  labels) 65 to 75; muted (captions, placeholders) 45 to 55. Secondary
+  or muted text that carries meaning (labels, captions, placeholders,
+  metadata) still reaches 4.5 to 1, or 3 to 1 when it counts as large
+  text. When a tone falls below that ratio, the ratio wins: raise it.
+- Check: three tokens exist, used by role; `site_check` `text-contrast`
+  on each tone over each surface; a placeholder at 3 to 1 fails.
 
 ### G6. Semantic colours only for feedback
 - Do: success emerald or sage, warning amber or warm gold, error
@@ -135,8 +141,8 @@ How you check, with your own tools only:
 ### G15. Paragraph measure
 - Do: running text 55 to 75 characters a line, set with
   `max-inline-size: 65ch` (never above 75ch), in both languages.
-- Check: CSS: every paragraph container is capped at 75ch or less; a
-  picture's longest line counted by eye: a 90ch line fails.
+- Check: `site_check` `measure`; CSS: every paragraph container is
+  capped at 75ch or less; a 90ch line fails.
 
 ### G16. Negative space
 - Do: at least 30 percent of the viewport stays empty (no text, image or
