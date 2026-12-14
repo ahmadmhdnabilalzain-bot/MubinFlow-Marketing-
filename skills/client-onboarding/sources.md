@@ -729,3 +729,90 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: over 5,000 a day; 5 May 2025 Junk; 550 5.7.515
+
+## S36200
+- title: Manager Accounts (MCC): About account limits for manager accounts
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7526520
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 85,000 non-manager accounts cap; active-account cap by highest
+  monthly spend of last 12 months (50 under USD 10,000; 2,500 from
+  10,000 to under 500,000); top manager level; no spend = 50
+
+## S36201
+- title: Manager Accounts (MCC): About Google Ads manager accounts
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6139186
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 20 Google Ads accounts per email address, managers included;
+  monthly invoicing needs a manager account; client admin can unlink
+
+## S36202
+- title: Manager Accounts (MCC): About ownership of client accounts
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7456532
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one owner manager per client account; linking gives no ownership;
+  client admin turns it on; owner powers; client can always unlink;
+  removal needs one client admin
+
+## S36203
+- title: Managing users and permissions (Tag Manager)
+- publisher: Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6107011
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: account Admin or User; container no access, read, edit, approve,
+  publish; at least 2 administrators; sole-admin lock-out; Google
+  accounts only
+
+## S36204
+- title: Add, remove or change property owners and users (Search Console)
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/7687615
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: at least one verified owner; 100 non-owner users; 500 verified
+  plus delegated owners cap; delegated owner needs no token; group
+  email not allowed; removed owner token can regain access
+
+## S36205
+- title: Collaborations (Shopify developer docs)
+- publisher: Shopify Dev Docs
+- url: https://shopify.dev/docs/apps/build/stores/collaborations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: two pending requests per store; ten per organisation; organisation
+  30 days old; 4-digit request code; statuses; decline cannot be
+  cleared by requester; 90-day expiry
+
+## S36206
+- title: Facebook Login for Business
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/facebook-login/facebook-login-for-business/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: configuration of token type, assets and permissions; all
+  permissions must be granted or none; user token versus business
+  integration system user token; revoke paths
+
+## S36207
+- title: Manage Business Profile owners and managers
+- publisher: Business Profile Help
+- url: https://support.google.com/business/answer/3403100
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: several owners, one primary; managers cannot add or remove users;
+  primary cannot leave before transfer; Google Groups not allowed;
+  seven-day wait for new users

@@ -47,6 +47,26 @@ Output: `access-checklist` using
 9. Record exceptions and offboarding steps. Done when every non-
    standard grant is explained.
 
+## Check the limits before you ask
+
+1. For each row, read its platform in
+   [access limits and states](../frameworks/access-limits-and-states.md).
+2. Count what the limit counts: Google Ads accounts per email (20)
+   and the manager's active-account cap (50 with no spend); Search
+   Console non-owners (100); Shopify pending requests (2 on the
+   store).
+3. Name a second admin on the client side for Google Ads, Tag Manager
+   and Search Console (at least 2 for Tag Manager); a one-admin
+   account is a blocker, not a note.
+4. Say the all-or-nothing rule before Meta Connect: one permission
+   declined means none granted.
+5. Record each pending, declined or expired state on the row with
+   the date; a declined Shopify request is not re-sent.
+Done when every row names its limit check and its state.
+Worked: Google Ads row "link sent 12 Dec, waiting"; checked: the
+client user holds standard access, only admin accepts; row now says
+"blocked: needs admin, name asked 15 Dec".
+
 ## When a client offers a password
 
 Decline in one sentence and point to the Connect button.

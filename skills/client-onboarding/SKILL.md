@@ -176,6 +176,8 @@ Frameworks:
   when auditing what brand material exists and its quality.
 - [Platform access models](frameworks/platform-access-models.md): read
   before requesting access to any platform.
+- [Access limits and states](frameworks/access-limits-and-states.md):
+  read when a request waits, lapses or is declined.
 - [Data protection at intake](frameworks/data-protection-at-intake.md):
   read when a client shares customer data, or before an NDA.
 - [Enterprise onboarding](frameworks/enterprise-onboarding.md): read
@@ -211,10 +213,9 @@ Examples:
 - [Onboarding pack: Rimal Roastery](examples/rimal-onboarding-pack.md):
   read for a finished welcome, set-up walk-through and setup.
 - [Triage: Tharwa Advisory](examples/tharwa-triage.md): read for a
-  qualify-with-conditions decision and its reasoning.
+  qualify-with-conditions decision.
 - [Visibility baseline: Sahaab](examples/visibility-baseline-worked.md):
   read for search and AI-search baseline, and who pulls what.
-
 - [Launch path: Sidra Gardens](examples/regulated-launch-worked.md):
   read for a permit-gated launch worked backward.
 - [Blocked account: Barari Fitness](examples/blocked-account-worked.md):
