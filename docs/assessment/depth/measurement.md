@@ -22,7 +22,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
 - `ga4-conversions-audiences.md`: 3 (was 2); D24: audiences and key events re-
   read
 - `ga4-data-settings.md`: 3 (was 2); D24: retention and attribution re-read
-- `ga4-property-setup.md`: 2 (was 2); no Choosing; one row unverified
+- `ga4-property-setup.md`: 3 (was 2); D46: enhanced measurement read,
+  Choosing added
 - `ga4-recommended-events.md`: 3 (was 1); D24: page re-read, parameters,
   Choosing, traps
 - `gtm-consent-mode.md`: 3 (was 2); D24: consent guide re-read, Choosing added
@@ -37,8 +38,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   email rules not re-read
 - `kpi-reach-engagement.md`: 2 (was 1); D24: Instagram read; TikTok organic
   page empty
-- `kpi-traffic-conversion.md`: 2 (was 1); D24: engagement read; Meta CTR
-  definition unread
+- `kpi-traffic-conversion.md`: 2 (was 2); D46: Meta CTR and clicks read;
+  average engagement time formula still unverified
 - `library/examples/index.md`: 2 (was 2); index only
 - `library/examples/tracking-build-b2b.md`: 2 (was 2); worked example; no
   Choosing
@@ -74,7 +75,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
 - `test-statistics.md`: 2 (was 2); no Choosing; one threshold unsourced
 - `tracking-stack.md`: 3 (was 2); D46: LinkedIn, TikTok click ids read,
   Choosing and traps added; call-tracking setup varies by provider
-- `unit-economics.md`: 2 (was 1); D24: card fee read; BNPL fees unread
+- `unit-economics.md`: 3 (was 2); D46: Tabby pricing read, no list
+  rate; Tamara page empty
 - `utm-convention.md`: 2 (was 2); D46: Meta, TikTok macros read;
   Choosing added; email tools unread, so held at 2
 

@@ -2506,3 +2506,42 @@
 - tier: P
 - supports: click window 1 to 90 days and view window 1 to 30 days
   for Search, Shopping and Display, set per conversion action
+
+## S16514
+- title: CTR (link click-through rate)
+- publisher: Meta Business Help Centre
+- url: https://en-gb.facebook.com/business/help/877711998984611
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link CTR is link clicks divided by impressions
+
+## S16515
+- title: Know the difference between "Clicks (all)" and "Link clicks"
+- publisher: Meta Business Help Centre
+- url: https://en-gb.facebook.com/business/help/674769555983979
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link click examples, clicks (all) includes likes, shares,
+  profile and expand clicks
+
+## S16516
+- title: Enhanced measurement events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9216061?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: form_start and form_submit triggers and parameters, scroll
+  at 90 percent, site search query keys, file download regex
+
+## S16517
+- title: How does pricing work for Tabby?
+- publisher: Tabby help centre, UAE
+- url: https://tabby.ai/en-AE/help-business/about-tabby/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: variable commission set per merchant plus fixed fee per
+  order, both include gateway charges, contract states them

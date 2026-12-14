@@ -176,9 +176,13 @@ AED 45 per booked job.
   On an order of AED 120 that is AED 4.48, 3.7 per cent of the order,
   which moves break-even ROAS. Use the fee on the client's own
   contract, not the list rate [judgment].
-- Buy-now-pay-later and cash-on-delivery: the provider's page did not
-  show fees on 2026-12-14 (Tabby's business page held none); take the
-  rate from the client's agreement [unverified].
+- Buy-now-pay-later: Tabby's help page, read 2026-12-14 [S16517],
+  gives no list rate: the price is a variable commission set per
+  merchant by industry and profile, plus a fixed fee per successful
+  order, both including gateway charges, and the contract states
+  them. So take both from the client's agreement and model the fee as
+  percentage plus fixed amount, as for cards. Cash on delivery has no
+  provider page; use the courier's contract.
 - Value added tax: use order value without it in the denominator of
   every margin and ROAS figure; the rate and rules are in the
   [compliance pack](../compliance/SKILL.md), not here.

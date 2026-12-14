@@ -39,3 +39,13 @@ read 2026-12-14.
     default plus two [S16511].
 11. [expert] Google Ads Search click and view window ranges per
     conversion action? Answer: click 1 to 90, view 1 to 30 [S16513].
+12. [selection] A client compares Meta CTR (all) of 3.1 percent with a
+    Google CTR of 2.4. What first? Answer: use link CTR; clicks (all)
+    include likes, shares and profile clicks [S16514][S16515].
+13. [expert] Which GA4 enhanced events fire on forms and with what
+    parameters, and how do they reach a report? Answer: `form_start`,
+    `form_submit`; `form_id`, `form_name`, `form_destination`; custom
+    dimensions needed [S16516].
+14. [selection] A shop asks for the Tabby fee for the margin model.
+    Source and shape? Answer: the contract: variable commission plus
+    fixed fee per order, gateway included [S16517].
