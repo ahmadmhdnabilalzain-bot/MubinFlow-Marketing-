@@ -144,3 +144,25 @@ pictures? Why not the other?
 Expected answer: Use the client's own pictures or a shoot; a generated plate of
 a named place is a substitution the file forbids. A generated plate is only for
 an invented setting. File: `playbooks/product-and-place-fidelity.md`.
+### GD19 (core)
+What is the Veo 3.1 status on the Gemini API read on 2026-12-11?
+
+Expected answer: Shut down on 22 October 2026; the Omni route is the Gemini API
+route, and a Veo 3.1 request on the Gemini key is refused. File:
+`frameworks/makers-video.md`.
+
+### GD20 (expert)
+A client wants a 2.39:1 film straight from a video model. Answer?
+
+Expected answer: No model here takes 2.39:1; the ratio lists run 21:9 to 9:16
+with adaptive. Generate at the nearest listed ratio and crop in the edit; a
+ratio written in a prompt loses to the field. File: `frameworks/makers-
+video.md`.
+
+### GD21 (selection)
+Brief: a clip with two reference videos and three voices. Kling 4.0, MiniMax H3
+or Happy Wan? Why not the others?
+
+Expected answer: Kling 4.0 (5 reference videos and 3 voices stated). Happy Wan
+and MiniMax name no such counts on the pages read; MiniMax H3 fits an open-
+weight or self-hosted need instead. File: `frameworks/makers-video.md`.

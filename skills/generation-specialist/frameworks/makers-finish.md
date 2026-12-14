@@ -8,7 +8,7 @@ promises a Gulf-quality result: every Arabic claim below is untested.
 - Dubbing, voice changer, isolator and lip-sync:
   [makers-finish-voice-sync.md](makers-finish-voice-sync.md).
 
-## Choose by the job
+## Choosing (by the job)
 
 - Product cut-out with alpha: Bria RMBG 3.0 via its API (USD 0.018 a
   picture per Bria's blog, an estimate) or Photoroom `/v1/segment`

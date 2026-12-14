@@ -64,24 +64,24 @@ frameworks/makers-finish-cutout.md | 1
   needs: Choosing, source ids
 frameworks/makers-finish-voice-sync.md | 1
   needs: Choosing, source ids
-frameworks/makers-finish.md | 1
-  needs: Choosing, decision rule, source ids
+frameworks/makers-finish.md | 2 (was 0, read)
+  deepened D12: Choosing heading, by the job
 frameworks/makers-picture-gpt.md | 3 (was 0, read)
   deepened D12: Choosing, traps, rules
 frameworks/makers-picture-nano-banana.md | 3 (was 0, read)
   deepened D12: Choosing, traps, rules
 frameworks/makers-picture-seedream-soul.md | 1
   needs: Choosing, source ids
-frameworks/makers-picture.md | 1
-  needs: Choosing, source ids
+frameworks/makers-picture.md | 2 (was 0, read)
+  deepened D12: Choosing heading, by the job
 frameworks/makers-video-alibaba-flux.md | 1
   needs: Choosing, source ids
 frameworks/makers-video-google-grok.md | 1
   needs: Choosing, source ids
 frameworks/makers-video-kling-minimax.md | 1
   needs: Choosing, source ids
-frameworks/makers-video.md | 1
-  needs: Choosing, source ids
+frameworks/makers-video.md | 2 (was 1, read)
+  deepened D12: Choosing by brief
 frameworks/model-facts.md | 1
   needs: Choosing, traps, decision rule
 frameworks/picture-lessons.md | 1
