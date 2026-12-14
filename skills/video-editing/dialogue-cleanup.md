@@ -139,3 +139,55 @@ without written consent (video-production ai-video.md).
 - Normalising before cleaning: noise rises with the gain.
 - Judging by the waveform only: the viewer's report or speech-to-text read-back
   confirms and on a phone speaker.
+
+## Filter settings read from the vendor (2026-12-14)
+
+FFmpeg's filter reference, read today [S14500]; these are the defaults and
+ranges, then what was measured here with FFmpeg 6.1.1 (the test tone and
+noise are synthetic, so they show direction, not a verdict on real speech).
+
+- `highpass`: frequency default 3000 Hz, 2 poles (12 dB per octave, 6 dB
+  per pole per octave). Trap: calling it with no frequency removes the
+  voice. Run here: a 1 kHz tone fell 19.4 dB with the default; with
+  `f=90` it fell 0.0 dB. Always write `f=` (80 to 110 Hz for voice).
+- `afftdn`: `nr` (reduction, 0.01 to 97 dB, default 12), `nf` (noise
+  floor, -80 to -20 dB, default -50), `tn` tracking off by default, `om`
+  output modes (`o` filtered, `n` the noise alone). Use `om=n` to hear what
+  is being removed. Run here, white noise with a 100 Hz hum, RMS -43.9 dB:
+  nr 6 gave -47.7, nr 12 gave -49.6, nr 24 gave -50.6, nr 40 gave -50.7:
+  past 12 dB the gain is under 1 dB while the artefacts grow. Setting `nf`
+  too high (-30 against a true floor near -45) took 10.5 dB off the
+  total, which is the speech being eaten; measure the floor first.
+- `bandreject` (notch) at 100 Hz, Q 30: took 0.9 dB off the mixed
+  signal, so a hum 30 dB under the noise is not worth a notch; fix the
+  loudest component first.
+- `adeclick`: window 10 to 100 ms (default 55), overlap 50 to 95 per
+  cent (75), threshold 1 to 100 (2; lower finds more clicks), burst 0 to
+  10 (2). Raise the threshold if words lose their edges.
+- `deesser`: `i` intensity 0 to 1 (default 0, so it does nothing until
+  set), `m` ducking amount (0.5), `f` frequency content kept (0.5), `s=e`
+  to listen to the removed sibilance.
+- `anlmdn` (non-local means): strength default 0.00001, patch 2 ms,
+  research 6 ms, smooth 11; slow, for steady hiss on a voice stem.
+- `arnndn` (a neural denoiser) needs a model file; `mix=-1` plays the
+  removed noise. Model files are a download: `needs the owner` to approve
+  one for client audio.
+- `silenceremove`: thresholds default to 0 (digital silence), so room
+  noise is never "silent" unless `start_threshold` and `stop_threshold` are
+  set in dB, such as -50dB.
+
+## Choosing
+
+- Steady hiss under a voice: `afftdn` at 12 dB with a measured floor; use
+  `anlmdn` only if the result still hisses and time allows.
+- Hum with harmonics: narrow notches at 50, 100, 150 Hz, one at a time,
+  each checked; not a broad cut.
+- Clicks and mouth noise: `adeclick` on the voice stem alone; a manual
+  repair of a single flagged click beats a global pass on a clean take.
+- Heavy music or traffic under speech: no filter saves it; re-record or
+  cover with text (the "cannot be saved" list above).
+- A neural denoiser: only where the owner has approved the model file and
+  the voice is checked after; it can invent artefacts on Arabic fricatives
+  [judgment].
+- A quiet noise floor and a loud client: do nothing; processing a clean
+  clip makes it worse.

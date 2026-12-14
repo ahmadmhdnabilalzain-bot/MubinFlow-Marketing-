@@ -134,3 +134,55 @@ Compression turns down the loud parts so quiet parts can be heard.
 - Over-processing one clip so it sounds from another room: apply the
   same chain to clips of one scene and `viewer-or-check` the match
   by ear.
+
+## Filter settings read from the vendor, and what they did here
+
+Read today from FFmpeg's filter reference (2026-12-14) [S14500]; runs
+with FFmpeg 6.1.1 on synthetic stems (a voice stand-in of two tones
+gated on and off, pink noise as music), so the figures show how the
+controls behave, not a finished mix.
+
+- `acompressor` and `sidechaincompress`: `threshold` is a linear
+  amplitude from 0.00097563 to 1 (default 0.125, about -18 dBFS), not
+  decibels. Convert: 0.05 is -26 dB, 0.02 is -34 dB, 0.01 is -40 dB.
+  `ratio` 1 to 20 (2), `attack` 0.01 to 2000 ms (20), `release` 0.01 to
+  9000 ms (250), `knee` 1 to 8 (2.83), `makeup` 1 to 64 linear (1),
+  detection RMS by default, `link` average. `sidechaincompress` adds
+  `level_sc` (0.015625 to 64) and `mix` (0 to 1) and has no "range"
+  control: the depth of the duck is whatever threshold and ratio give.
+- Run here, voice -15.4 LUFS, music -26.7 LUFS, ratio 6, attack 80 ms,
+  release 450 ms: threshold 0.05 ducked the music 11.4 dB (to -38.1,
+  a 22.7 dB gap under speech); 0.02 ducked 18 dB; 0.01 ducked 23 dB.
+  Raising it: 0.1 gave a 17.7 dB gap and 0.2 a 13.0 dB gap, which is
+  where this pack's 12 to 18 dB table sits for this pair of levels. A
+  lower threshold digs deeper because more of the voice exceeds it.
+  Measure after the pass; do not trust the setting.
+- `loudnorm`: `I` -70 to -5 (default -24), `LRA` 1 to 50 (7), `TP` -9 to 0
+  (-2); the filter upsamples to 192 kHz in dynamic mode; two passes with
+  `measured_*` and `linear=true` keep the dynamics only if the target LRA
+  is not below the source and the gain does not push the peak over TP,
+  otherwise it falls back to dynamic. Run here: a -17.8 LUFS mix aimed at
+  -14 landed at -14.7 (single pass) and -13.7 (two-pass linear), against
+  an independent `ebur128` read. The filter's own meter differed from
+  `ebur128` by 0.3 LU, so verify with a second meter [S14501].
+- `alimiter`: `limit` is linear (default 1), `attack` 5 ms, `release` 50
+  ms, `level` auto-normalises to 0 dB unless set to 0 or disabled;
+  upsample 2x or 4x first. Run here: `limit=0.89` (-1 dBFS) gave a true
+  peak of -0.6 dBFS, so set the limit 0.5 dB lower than the ceiling, or
+  measure with `ebur128=peak=true`.
+
+## Choosing
+
+- Voice with a musical bed and a side-chain available: `sidechaincompress`
+  with the threshold set from the measured gap; a fixed -18 dB cut is
+  cruder and pumps on pauses.
+- No side-chain (a timeline editor): keyframes from the transcript times
+  (the method above), because they follow the words not the level.
+- Target-based delivery (a platform asks for -14 LUFS): two-pass
+  `loudnorm` only when the dynamics fit; otherwise set gain by hand and
+  limit, then measure.
+- Short advert for broadcast: the short-form limits in
+  [loudness-standards.md](loudness-standards.md); `loudnorm` LRA is not
+  the target there.
+- A stereo master for phones: check the mono sum before limiting; a
+  limiter hides phase trouble but does not fix it.

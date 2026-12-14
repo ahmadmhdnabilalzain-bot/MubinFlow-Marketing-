@@ -25,7 +25,7 @@ the worker before and after deepening.
 | daw-control-names.md | 2 | 2 | no Choosing |
 | diagnosis-picture.md | 1 | 1 | no Choosing, no dated source |
 | diagnosis-sound.md | 1 | 1 | no Choosing, no dated source |
-| dialogue-cleanup.md | 1 | 1 | no Choosing, no dated source |
+| dialogue-cleanup.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
 | export-and-delivery.md | 2 | 2 | no Choosing |
 | feedback-notes.md | 2 | 2 | no Choosing |
 | final-check.md | 1 | 1 | no Choosing, no dated source |
@@ -38,17 +38,17 @@ the worker before and after deepening.
 | long-form.md | 1 | 1 | no Choosing, no dated source |
 | loudness-standards.md | 3 | 3 | none by marks |
 | media-management.md | 2 | 2 | no Choosing |
-| mixing-and-loudness.md | 1 | 1 | no Choosing, no dated source |
+| mixing-and-loudness.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
 | motion-and-titles.md | 1 | 1 | no Choosing, no dated source |
 | motion-numbers.md | 1 | 1 | no Choosing, no dated source |
 | music-direction.md | 1 | 1 | no Choosing, no dated source |
-| music-editing.md | 1 | 1 | no Choosing, no dated source |
+| music-editing.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
 | music-led-and-synthesised-sound.md | 1 | 1 | no Choosing, no dated source |
 | problem-solving.md | 1 | 1 | no Choosing, no dated source |
 | rhythm-by-format.md | 1 | 1 | no Choosing, no dated source |
 | scoring-sheet.md | 1 | 1 | no Choosing, no dated source |
 | sound-design.md | 1 | 1 | no Choosing, no dated source |
-| sound-finishing.md | 1 | 1 | no Choosing, no dated source |
+| sound-finishing.md | 1 | 3 | re-read; vendor reading 2026-12-14, runs |
 | storytelling.md | 1 | 1 | no Choosing, no dated source |
 | structure.md | 1 | 1 | no Choosing, no dated source |
 | sync-and-multicam.md | 1 | 1 | no Choosing, no dated source |
