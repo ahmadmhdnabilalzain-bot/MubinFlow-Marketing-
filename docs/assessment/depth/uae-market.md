@@ -57,3 +57,4 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
   shows 2026
 - 2>2 business-landscape.md - ADGPG and ICV read; DIFC page 429, Dubai
   portal unread
+- 2>3 media-platforms.md - VoIP rule read from TDRA Internet Guidelines

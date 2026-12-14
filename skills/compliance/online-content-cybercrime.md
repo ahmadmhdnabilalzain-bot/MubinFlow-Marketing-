@@ -181,6 +181,29 @@ one neutral reply offering a private call, alert Faisal and Dr Reem, and the
 client's lawyer answers in writing before any statement. The medical complaint
 is for the regulator and the clinic's process, not the comment thread.
 
+## 9. Website blocking: TDRA's categories (read 2026-12-14)
+
+TDRA's Internet Guidelines page lists 19 categories of content that
+licensed internet providers block; its English text is not an official
+translation, so cite the Arabic for law [S19926]. Several fall on a
+client's marketing site or landing page, not only on its posts:
+- Health advertisements that break Cabinet resolutions, unlicensed
+  supplements, weight-loss and cosmetic pills or creams, and
+  prescription medicine offered without a prescription [S19926].
+- Promoting investment funds, stocks, currencies or metals without a
+  licence, and collecting donations without a licence [S19926].
+- Commodities needing a licence when promoted without authority,
+  including liquor, tobacco, real estate and "universities,
+  educational institutes and nurseries" [S19926]. Read the last two
+  with the property and education files: the licence comes first.
+- Medical records, diagnosis or treatment content, and private
+  addresses or phone numbers (the privacy category) [S19926].
+The page asks website owners for a privacy policy, a way to reach the
+administration, secure handling of sensitive data and, for pages with
+user content, an abuse policy and a report form [S19926]. A blocked
+page cannot be fixed by the agency: it is a request to TDRA through its
+block-and-unblock service, made by the client [S19926][judgment].
+
 ## Choosing
 
 Pick the action by what the content is and who is named [judgment].
@@ -197,6 +220,9 @@ Pick the action by what the content is and who is named [judgment].
   source; if the official line differs, drop the post (Art 52).
 - Rulers, religion, national symbols, politics, satire: do not publish
   (Art 25).
+- A landing page that sits in a TDRA category (section 9): get the
+  licence or authority approval first; do not move the page abroad to
+  avoid a block [judgment].
 - An authority's order: comply inside the stated period; asking for
   review does not pause it (Art 62, 64).
 

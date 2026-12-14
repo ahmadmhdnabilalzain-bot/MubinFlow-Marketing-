@@ -168,3 +168,5 @@ Choosing part. 0 = thin and unsourced. Format: path, score now
   and dated
 - 2>3 platform-ad-policies-meta-formats.md - Meta health page re-read;
   timeframe rule corrected
+- 2>2 online-content-cybercrime.md - TDRA blocking categories read and
+  added (section 9); English text is not official

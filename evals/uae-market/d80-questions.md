@@ -82,3 +82,13 @@ Expected: A trade licence, tax certificate, bank letter with IBAN,
   Advanced Technology; certified firms gain advantage by score.
 
 File: business-landscape.md
+
+### Q9 (selection)
+A client wants a "call us on WhatsApp voice" journey. Answer.
+
+Expected: No. TDRA says voice and video calls are VoIP, a regulated
+  activity; its allowed list names Teams, Zoom, BOTIM and others, not
+  WhatsApp. Offer WhatsApp chat plus a phone number and re-read the
+  list before naming any app.
+
+File: media-platforms.md

@@ -2039,3 +2039,17 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: abuse-monitoring logs up to 30 days; Zero Data Retention and
   Modified Abuse Monitoring need approval; per-endpoint application
   state retention; Responses API stores 30 days by default
+
+## S19926
+- title: Internet Guidelines (prohibited content categories)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority (TDRA)
+- url: https://tdra.gov.ae/en/about/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: 19 categories ISPs block, including health advertising against
+  Cabinet resolutions, unlicensed supplements and weight-loss products,
+  unlicensed investment promotion and donations, liquor, tobacco,
+  real estate and educational institutes promoted without
+  authorisation; English text is not an official translation

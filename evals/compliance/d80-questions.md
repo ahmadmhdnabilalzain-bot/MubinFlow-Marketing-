@@ -89,3 +89,14 @@ Expected: Do not run it. The media regulator says all vape advertising
   opened, so name no fine.
 
 File: restricted-categories.md
+
+### Q10 (expert)
+A client's landing page offers unlicensed weight-loss pills. Who can
+unblock it once ISPs block it, and what is the agency's role?
+
+Expected: TDRA's categories cover unlicensed supplements and
+  weight-loss products; unblocking is a request to TDRA through its
+  block and unblock service, made by the client. The agency does not
+  move the page abroad; the licence comes first.
+
+File: online-content-cybercrime.md
