@@ -2848,3 +2848,14 @@ page was opened.
 - supports: comment moderation None, Basic, Strict, Hold all; held up
   to 60 days; hidden users, blocked words and link blocking apply to
   all videos; approved users bypass filters
+## S20310
+- title: Adam Mosseri on Instagram: ranking breakdown, connected and
+  unconnected reach
+- publisher: Adam Mosseri, head of Instagram (own account)
+- url: https://www.instagram.com/mosseri/reel/DFFyRp-pINJ
+- published: 2025-01-21
+- retrieved: 2026-12-14
+- tier: P
+- supports: top three ranking signals are watch time, likes and sends;
+  check average watch time, likes per reach and sends per reach; likes
+  slightly more important for connected, sends for unconnected
