@@ -24,6 +24,15 @@ accepted at the first attempt falls below the target.
 The reviewer's counts and refusal rows for the period, the plans, the
 host's routing data.
 
+## Choosing
+
+- Fewer than 20 assets of a kind: report the count and do not conclude.
+- A cluster on one model: change the routing row, with date and
+  evidence.
+- A cluster across models: change the shot design or the references.
+- Near alternative: judge by the ranking board; it only says whether a
+  model was updated, the project's own record decides.
+
 ## Steps
 
 1. Pull the period's assets and their first-attempt result. Done when there

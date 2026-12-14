@@ -126,10 +126,10 @@ playbooks/aerial-drone-and-time-lapse.md | 1
   needs: Choosing, decision rule, source ids
 playbooks/ai-characters-across-shots.md | 1
   needs: Choosing, decision rule
-playbooks/arabic-text-model-test.md | 1
-  needs: Choosing, decision rule
-playbooks/audit-first-attempt.md | 1
-  needs: Choosing, decision rule
+playbooks/arabic-text-model-test.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/audit-first-attempt.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/bulk-programme.md | 1
   needs: Choosing, decision rule, source ids
 playbooks/client-in-the-room.md | 1
@@ -138,12 +138,12 @@ playbooks/composite-or-generate.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
 playbooks/crowd-people-and-contact.md | 1
   needs: Choosing, decision rule, source ids
-playbooks/design-a-shot.md | 1
-  needs: Choosing, source ids
-playbooks/film-from-a-still.md | 1
-  needs: Choosing, decision rule
-playbooks/film-from-words.md | 1
-  needs: Choosing, traps, decision rule
+playbooks/design-a-shot.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/film-from-a-still.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/film-from-words.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/layered-poster.md | 1
   needs: Choosing, decision rule, source ids
 playbooks/mascot-held-across-clips.md | 2 (was 1, read)
@@ -152,34 +152,34 @@ playbooks/match-generated-to-live.md | 1
   needs: Choosing, decision rule
 playbooks/match-reencoded-delivery.md | 1
   needs: Choosing, decision rule
-playbooks/people-and-consent.md | 1
-  needs: Choosing, decision rule
+playbooks/people-and-consent.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/photo-request-and-clock.md | 1
   needs: Choosing, decision rule, source ids
-playbooks/picture-prompt.md | 1
-  needs: Choosing, decision rule
+playbooks/picture-prompt.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/place-same-room-and-walkthrough.md | 1
   needs: Choosing, decision rule, source ids
 playbooks/product-and-place-fidelity.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
-playbooks/queues-and-limits.md | 1
-  needs: Choosing, decision rule
+playbooks/queues-and-limits.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/series-identity-drift.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
 playbooks/shot-plan-from-reports.md | 1
   needs: Choosing, decision rule, source ids
-playbooks/small-budget-film.md | 1
-  needs: Choosing, decision rule, source ids
-playbooks/speech-to-camera.md | 1
-  needs: Choosing, decision rule
+playbooks/small-budget-film.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/speech-to-camera.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/stall-plan-no-photographs.md | 1
   needs: Choosing, decision rule
-playbooks/talking-head-lip-sync.md | 1
-  needs: Choosing, decision rule, source ids
-playbooks/trailer-plates.md | 1
-  needs: Choosing, decision rule
-playbooks/write-the-generation-plan.md | 1
-  needs: Choosing, source ids
+playbooks/talking-head-lip-sync.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/trailer-plates.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/write-the-generation-plan.md | 2 (read, was 1)
+  deepened D12: Choosing added
 tools.md | 1
   needs: Choosing, decision rule
 uae.md | 1
@@ -206,18 +206,18 @@ library/open-generation/lora-training.md | 2
   needs: Choosing
 library/open-generation/open-models-and-hosting.md | 2
   needs: Choosing
-playbooks/after-a-refusal.md | 2
-  needs: Choosing
+playbooks/after-a-refusal.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/batch-variants-and-localisation.md | 2
   needs: Choosing
-playbooks/choose-the-model.md | 2
-  needs: Choosing
-playbooks/make-a-full-film.md | 2
-  needs: Choosing
-playbooks/references-and-consistency.md | 2
-  needs: Choosing
-playbooks/settings-and-cost.md | 2
-  needs: Choosing
+playbooks/choose-the-model.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/make-a-full-film.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/references-and-consistency.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/settings-and-cost.md | 2 (read, was 1)
+  deepened D12: Choosing added
 library/m9/alternatives-in-the-plan.md | 3
   needs: source ids
 library/m9/release-watch.md | 3

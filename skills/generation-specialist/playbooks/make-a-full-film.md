@@ -77,6 +77,16 @@ own product pictures (their website or files: that is the real product,
     continuity: see the film editor's
     `cut-for-continuity` playbook.
 
+## Choosing
+
+- Still first, then film from the approved still: every shot where the
+  look must hold.
+- Chain by frames for two or three shots, then reset from a fresh still.
+- Trained identity: any character in more than one scene.
+- Product pixels composited, never drawn.
+Near alternative: one long text-to-video take; fails on drift and
+cannot be repaired in the edit, so not for a film over a few beats.
+
 ## Planning the money and the time
 
 Source: `docs/research/ai-film-2.md` (BKFILM master guide, pp. 10 to 12).

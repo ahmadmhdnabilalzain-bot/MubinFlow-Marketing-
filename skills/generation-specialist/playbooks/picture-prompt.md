@@ -40,6 +40,15 @@ anatomy](../frameworks/picture-prompt-anatomy.md).
 7. Run the [pre-submit check](../checklists/before-submit.md). Done when it
    passes on evidence.
 
+## Choosing
+
+- Spec order: GPT Image 2.6 and other layout-heavy routes.
+- Narrative order: a stylised or cartoon piece on Nano Banana.
+- Reference first: any real product, place or person; composite named
+  as the fall-back.
+- Near alternative: edit an accepted picture; right when one thing
+  changes and the rest must stay.
+
 ## Decision points
 
 - No draft first: no smaller-size or Flash trial on client work; Flare
