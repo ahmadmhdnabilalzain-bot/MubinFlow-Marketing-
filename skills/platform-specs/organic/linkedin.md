@@ -50,9 +50,14 @@ unchanged since 2026-12-06.
   supersedes it [S23].
 
 ## Text limits
-- Post character limit: not on a page read [unverified]. Test method:
-  paste 3,500 characters into the composer, note where it stops
-  accepting text, and where "see more" folds on desktop and phone.
+- Post character limit: 3,000 characters; drafts save across devices
+  and posts can be scheduled from the composer; Page super admins and
+  content admins can post from the homepage; LinkedIn may limit post
+  volume per member or Page by trust signals, and may reduce reach for
+  automation-tool posting. Post settings: who sees (Anyone,
+  Connections only, Group), who comments (Anyone, Connections only,
+  Off), Brand Partnership toggle. [S20800] Where "see more" folds on
+  desktop and phone is not on the page: test it.
 - Arabic posts fold by rendered lines, not characters, and shorter
   lines wrap more often: put the hook in the first line and the
   fold point in the test [judgment].
@@ -86,6 +91,7 @@ unchanged since 2026-12-06.
 ## Read log 2026-12-14
 Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S22]
-[S14409] [S23] [S21] [S24].
+[S14409] [S23] [S21] [S24] [S20800] (read 2026-12-14 with the
+render tool).
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

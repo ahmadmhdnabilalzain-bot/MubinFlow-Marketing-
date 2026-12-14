@@ -44,3 +44,8 @@ earlier dated reading; advanced methods are tagged judgment.
 - 2>2 push-and-in-app-messages.md - permission pages read; timing judgment
 - 2>2 product-page-variants.md - Play experiment limits read; Apple unread
 - 2>2 store-listing.md - 100 bytes fixed; Play folds still blank
+
+## D89 (2026-12-14): vendor reads
+- 2>2 google-app-campaigns.md - playable specs, billing and window read
+- 2>3 store-review-privacy.md - Apple optional-disclosure test and Play
+  form rules both read

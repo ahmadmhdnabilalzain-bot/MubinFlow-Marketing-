@@ -31,6 +31,13 @@ Google surfaces. Google Ads policy rules live in
   automatically and appear in reporting. [S24]
 - Custom details pages (Android: a custom store listing) can be linked
   to a campaign. [S24][S28]
+- HTML5 and playable assets: .zip up to 5 MB and 512 files, up to 20
+  zips per ad group, UTF-8, responsive, an orientation meta tag
+  (portrait, landscape or both), explicit end tags; sound only after
+  the first tap. Billed per engagement (first interaction or click),
+  and an install within 30 days of an engagement counts. Not served
+  in pre-registration or engagement campaigns; AMPHTML not
+  supported. [S20801]
 - Images with "Download" or "Install" laid over them may be
   disapproved: seen in a search summary, not on the page read.
   [unverified]
@@ -122,6 +129,6 @@ date read before acting.
 ## Read log 2026-12-14
 Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S25] [S24]
-[S28] [S14430].
+[S28] [S14430] [S20801].
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

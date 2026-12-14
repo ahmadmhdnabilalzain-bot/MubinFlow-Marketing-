@@ -63,3 +63,6 @@ earlier dated reading; advanced methods are tagged judgment.
 - 2>2 quick-reference.md, delivery-ceilings.md, encoding-settings.md,
   organic/ceilings-organic.md - X and carousel figures aligned
 - 2>2 every other file - Read log added; pages fetched and checked, see file
+
+## D89 (2026-12-14): vendor reads
+- 2>2 organic/linkedin.md - post limit 3,000 read; fold point unread
