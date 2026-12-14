@@ -11,28 +11,28 @@ Format: path, score now (was), gap.
   no Choosing
 - `adapter.md` (read): 2 (was 1);
   few sourced settings; no traps
-- `bulk-and-pagination.md`: 1 (was 1);
-  no Choosing; no traps
+- `bulk-and-pagination.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `credits-and-costs.md` (read): 2 (was 1);
   no traps
 - `errors-and-recovery.md`: 2 (was 2);
   no Choosing
-- `facebook.md`: 1 (was 1);
-  few sourced settings; no Choosing
-- `how-the-api-works.md`: 1 (was 1);
-  no Choosing; no traps
+- `facebook.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
+- `how-the-api-works.md` (read): 2 (was 1);
+  no traps
 - `instagram.md`: 2 (was 2);
   no Choosing
-- `integrations.md`: 1 (was 1);
-  no Choosing; no traps; advanced methods thin
+- `integrations.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `linkedin.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
 - `other-platforms.md` (read): 2 (was 2);
   no traps
 - `reading-the-data.md`: 2 (was 2);
   no Choosing
-- `recipes-community.md`: 1 (was 1);
-  no Choosing; no traps
+- `recipes-community.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `recipes-competitors.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
 - `recipes-trends.md` (read): 3 (was 1);
@@ -43,9 +43,9 @@ Format: path, score now (was), gap.
   no Choosing
 - `tiktok.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
-- `uae-use.md` (read): 1 (was 1);
-  no Choosing; no traps
-- `x-twitter.md` (read): 1 (was 1);
-  few sourced settings; no Choosing; no traps; advanced methods thin
+- `uae-use.md` (read): 2 (was 1);
+  no traps
+- `x-twitter.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `youtube.md`: 2 (was 2);
   no Choosing

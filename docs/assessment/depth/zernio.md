@@ -23,10 +23,10 @@ Format: path, score now (was), gap.
   no Choosing
 - `errors-and-retries.md`: 2 (was 2);
   no Choosing
-- `examples-b2b-gym.md`: 1 (was 1);
-  no Choosing; no traps
-- `examples-cafe-clinic.md`: 1 (was 1);
-  no Choosing; no traps
+- `examples-b2b-gym.md` (read): 2 (was 1);
+  no traps
+- `examples-cafe-clinic.md` (read): 2 (was 1);
+  no traps
 - `facebook-posting.md`: 2 (was 2);
   no Choosing
 - `instagram-posting.md`: 2 (was 2);
@@ -37,8 +37,8 @@ Format: path, score now (was), gap.
   no Choosing
 - `other-platforms-posting.md`: 2 (was 2);
   no Choosing
-- `playbook-schedule-a-month.md`: 0 (was 0);
-  unsourced; no Choosing
+- `playbook-schedule-a-month.md` (read): 3 (was 0);
+  none found; settings re-read 2026-12-14
 - `posting-request.md`: 2 (was 2);
   no Choosing
 - `pricing-and-cost.md`: 2 (was 2);

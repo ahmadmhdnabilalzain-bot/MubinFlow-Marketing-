@@ -41,10 +41,10 @@ Format: path, score now (was), gap.
   no traps
 - `speech-generation.md`: 2 (was 2);
   no Choosing
-- `synthid.md`: 1 (was 1);
-  no Choosing; no traps
-- `terms-and-rights.md`: 1 (was 1);
-  no Choosing; no traps
+- `synthid.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
+- `terms-and-rights.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `thinking-and-output.md`: 2 (was 2);
   no Choosing
 - `viewer-method.md`: 3 (was 3);

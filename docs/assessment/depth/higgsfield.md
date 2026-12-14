@@ -11,14 +11,14 @@ Format: path, score now (was), gap.
   none found; settings re-read 2026-12-14
 - `api-lifecycle.md` (read): 2 (was 1);
   no traps
-- `apps-genjutsu-and-studios.md`: 0 (was 0);
-  unsourced; no Choosing
-- `apps-marketing-studio-presets.md`: 0 (was 0);
-  unsourced; no Choosing
-- `apps-match-cut-tracelab.md`: 0 (was 0);
-  unsourced; no Choosing
-- `apps-viral-presets.md`: 0 (was 0);
-  unsourced; no Choosing
+- `apps-genjutsu-and-studios.md`: 1 (was 0);
+  connector reading 2026-12-11; not re-read
+- `apps-marketing-studio-presets.md`: 1 (was 0);
+  connector reading 2026-12-11; not re-read
+- `apps-match-cut-tracelab.md`: 1 (was 0);
+  connector reading 2026-12-11; not re-read
+- `apps-viral-presets.md`: 1 (was 0);
+  connector reading 2026-12-11; not re-read
 - `catalogue-picture.md`: 2 (was 2);
   no traps; advanced methods thin
 - `catalogue-video.md`: 2 (was 2);
@@ -43,16 +43,16 @@ Format: path, score now (was), gap.
   no Choosing
 - `mcp-and-console.md` (read): 2 (was 1);
   no traps
-- `operations-and-changes.md`: 1 (was 1);
-  no Choosing; no traps
+- `operations-and-changes.md` (read): 2 (was 1);
+  no traps
 - `other-picture-models.md`: 2 (was 2);
   no Choosing
 - `other-video-models.md`: 2 (was 2);
   no Choosing
 - `pricing-and-estimates.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
-- `print-size.md`: 0 (was 0);
-  unsourced; no Choosing; no traps; advanced methods thin
+- `print-size.md` (read): 2 (was 0);
+  unsourced; no traps
 - `prompting-picture.md` (read): 2 (was 1);
   no traps
 - `prompting-video.md` (read): 2 (was 1);
@@ -69,8 +69,8 @@ Format: path, score now (was), gap.
   no Choosing
 - `soul-models.md`: 2 (was 2);
   no Choosing
-- `terms-and-ownership.md`: 1 (was 1);
-  no Choosing; no traps
+- `terms-and-ownership.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `uae-use.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
 - `wan-and-happy-horse.md`: 3 (was 3);

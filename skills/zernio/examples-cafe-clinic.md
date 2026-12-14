@@ -130,3 +130,17 @@ hours 7 am to 11 pm daily, and the address.
   details is safer than free text.
 - Check at month end: replies sent, each against the confirmed text;
   zero outside it.
+
+## Choosing, as the examples show
+
+- Café or clinic as the pattern: the café (Example 1) for a consumer
+  month with reels, offers and several platforms; the clinic for a
+  sober, regulated month where captions come from the client's
+  approved text only.
+- Replies on or off: off by default; on only after the client's yes
+  to named details (Example 3), by a new connect that adds the comments
+  scope.
+- Draft first or queue at once: the first post as a draft, read back
+  against the artwork, then the rest.
+- What not to copy: the counts, prices and times, which are the
+  invented clients' and the ladder's on the day.

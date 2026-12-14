@@ -53,5 +53,5 @@ Format: path, score now (was), gap.
   none found; settings re-read 2026-12-14
 - `voices.md`: 2 (was 2);
   no traps
-- `worked-examples.md`: 1 (was 1);
-  no Choosing; no traps
+- `worked-examples.md` (read): 2 (was 1);
+  no traps
