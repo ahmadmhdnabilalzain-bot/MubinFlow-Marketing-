@@ -832,3 +832,40 @@
 - supports: Federal Decree-Law 25 of 2025 in force 1 June 2026; Articles 121,
   122, 224 and 340 as cited; framework terms join later contracts; consent by
   conduct or custom; the portal page (S5800) returned 403 today
+## S9412
+- title: Set goals with OKRs
+- publisher: Google re:Work
+- url: https://rework.withgoogle.com/en/guides/set-goals-with-okrs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three to five objectives, about three key results each;
+  annual and quarterly cycle; grade 0.7 as good, 1.0 as too easy
+## S9414
+- title: Scenario planning
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Scenario_planning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: scenarios change mindsets about the outside world before
+  strategy; used at Shell; critics say it is subjective
+## S9415
+- title: Richard Rumelt
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Richard_Rumelt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: good strategy identifies key facts and problems and
+  coordinates a focused response. The three-part kernel (diagnosis,
+  guiding policy, coherent action) is from the book, marked [judgment]
+## S9416
+- title: Postmortem culture: learning from failure (SRE book ch. 15)
+- publisher: Google SRE
+- url: https://sre.google/sre-book/postmortem-culture/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: blameless review assumes good intent; a culture of learning
+  from failure, used here for culture and for the agency's own errors

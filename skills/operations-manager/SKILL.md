@@ -222,6 +222,7 @@ read client assurance.
 - [Tools](tools.md): read for each ops tool and its API.
 - [Sources](sources.md): read to check a cited fact.
 - [Security, AI ops, admin](g12-index.md): [files](library/g12/index.md).
+- [Improvement and service](library/l5/index.md): lean, SPC, causes, KPIs.
 
 Shared: [uae-market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md), [measurement](../measurement/SKILL.md).

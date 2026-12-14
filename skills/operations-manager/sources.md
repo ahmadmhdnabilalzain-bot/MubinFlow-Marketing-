@@ -767,3 +767,128 @@
 - supports: Federal Decree Law 45 of 2021 on personal data protection, in
   force 2 January 2022; Federal Decree Law 34 of 2021 on rumours and
   cybercrimes
+## S9400
+- title: 6.3.1 What are control charts?
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: centre line, upper and lower control limits; 3 sigma limits
+  about 0.00135 per side for a normal process; limits are a risk choice
+## S9401
+- title: 6.3.2.1 Shewhart X-bar and R and S control charts
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc321.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: subgroup charts; range chart for samples of 10 or fewer
+## S9402
+- title: Shewhart individuals control chart
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Shewhart_individuals_control_chart
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: limits are the average plus or minus 2.66 times the average
+  moving range; moving range chart
+## S9403
+- title: Western Electric rules
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Western_Electric_rules
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: four zone rules; rule 1 fires once in about 370 points by
+  chance; eight in a row on one side
+## S9404
+- title: Process capability index
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Process_capability_index
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Cp and Cpk; recommended minimum 1.33 for an existing process
+  and 1.67 for a safety-critical one
+## S9405
+- title: Value stream mapping
+- publisher: Lean Enterprise Institute (lexicon)
+- url: https://www.lean.org/lexicon-terms/value-stream-mapping/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: current-state and future-state maps; material and
+  information flow; lead time defined as one piece start to finish
+## S9406
+- title: Muda (waste)
+- publisher: Lean Enterprise Institute (lexicon)
+- url: https://www.lean.org/lexicon-terms/muda/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: muda as wasteful practice to remove; waiting as a waste.
+  The page does not list the categories: the list in the pack is the
+  Toyota tradition, marked [judgment]
+## S9407
+- title: 5 Whys
+- publisher: Lean Enterprise Institute (lexicon)
+- url: https://www.lean.org/lexicon-terms/5-whys/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ask why repeatedly to reach the root cause; use on gap-from-
+  standard problems; five is not the point
+## S9408
+- title: Ishikawa diagram
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Ishikawa_diagram
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: cause-and-effect diagram, causes grouped into categories on
+  the main branches, built by brainstorming
+## S9409
+- title: DMAIC
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/DMAIC
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: define, measure, analyse, improve, control
+## S9410
+- title: Postmortem culture: learning from failure (SRE book ch. 15)
+- publisher: Google SRE
+- url: https://sre.google/sre-book/postmortem-culture/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: blameless postmortem; triggers set before an incident:
+  user-visible downtime, any data loss, on-call intervention
+## S9411
+- title: Example error budget policy (SRE workbook)
+- publisher: Google SRE
+- url: https://sre.google/workbook/error-budget-policy/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: halt changes when the four-week budget is spent; a postmortem
+  when one incident uses over a set share; escalation when parties
+  disagree
+## S9412
+- title: Set goals with OKRs
+- publisher: Google re:Work
+- url: https://rework.withgoogle.com/en/guides/set-goals-with-okrs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three to five objectives, about three key results each;
+  annual and quarterly cycle; grade 0.7 as good, 1.0 as too easy
+## S9413
+- title: Little's law
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Little%27s_law
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: L = lambda W for a stationary system
