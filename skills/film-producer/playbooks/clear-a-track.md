@@ -1,6 +1,6 @@
 # Playbook: clear a song when a rights holder is missing or says no
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -103,3 +103,25 @@ replacement is named; nothing says "cleared" on our word.
 ## Effort
 
 Two hours to the first decision; days for replies.
+
+## Traps
+
+- Clearing the composition and forgetting the recording: two rights, two
+  holders (sync and master), both named in writing.
+- Treating a family's silence as agreement.
+- A "no known holder" claim with no trace sheet.
+- Keeping the song in the cut while waiting: the cut uses the
+  replacement until every holder has agreed.
+
+## Choosing
+
+- **Proceed** fits all holders agreed in writing with sync and master
+  named; the sign-off is the client's, not the agency's.
+- **Swap to the replacement** fits any refusal or an untraceable holder at
+  the clear-by date; tell the client the same day with one sentence of
+  reason and the cost of the swap to the cut.
+- **A library or commissioned track** fits a tight date; **a wait for the
+  holders** fits a song the film is built on, with a replacement already
+  named.
+- **The client's lawyer in writing** is the only answer to "use it
+  anyway"; the agency plans the replacement.

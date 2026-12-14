@@ -1,6 +1,6 @@
 # Playbook: write or return a film brief
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -75,3 +75,14 @@ naming each missing field and the frame it belongs to.
 ## Effort
 
 Forty minutes for a 15 s film; ten to return a brief that fails.
+
+## Choosing
+
+- **Return a brief with no arrival** to the Creative Director with a
+  one-line ending you propose; inventing it silently is rejected.
+- **Cut a line, not the arrival** when the length does not hold the
+  voice.
+- **The venue's own shot** fits a place that is real; a stock shot is the
+  last idea, named as such.
+- **Sizes, voice sync and sound in the brief** from the start; blocks of
+  equal time are rewritten to the shape of the idea.

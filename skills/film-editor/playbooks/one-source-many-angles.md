@@ -1,6 +1,6 @@
 # Playbook: one source, many angles
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -66,3 +66,13 @@ asked-for shot.
 ## Effort
 
 30 minutes for a film built from three clips.
+
+## Choosing
+
+- **Crop at the shot's own scale** fits a source at or above delivery
+  size; **ask for an enlarged version** fits a crop that would upscale,
+  when the service is connected [S19].
+- **One person, one angle per scene** fits a face; cutting between two
+  separately generated angles of a face is never chosen.
+- **A true long take** fits a "long take" feel; cutting to hide drift is
+  rejected: shorten it.

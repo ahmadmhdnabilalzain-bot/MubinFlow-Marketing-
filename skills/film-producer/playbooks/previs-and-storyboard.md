@@ -1,6 +1,6 @@
 # Playbook: previs and storyboard
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -154,3 +154,19 @@ plan changes before any paid call.
 
 Rung 1 to 2: 15 minutes per scene. Rung 4: 45 minutes. Rung 5: 2 hours
 per move.
+
+## Traps
+
+- Previs frames that look better than the film can: the client expects
+  the previs.
+- Previs spend that exceeds the shot's own risk.
+- A likeness invented for a real place or product.
+
+## Choosing
+
+- **Boards** fit a simple sequence; **an animatic** fits timing; **a
+  rendered previs** fits a stunt, a composite or a geography-heavy move.
+- **Skip the rung** fits a shot cheaper than its previs.
+- **Cut shots, not seconds** fits an animatic over the brief.
+- **The client's own photographs** fit a real place or product; an
+  invented likeness is never used.

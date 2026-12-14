@@ -1,6 +1,6 @@
 # Reading time and timing words with the voice
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Read to time any words that appear on screen: a headline, a caption, a
 price, a legal line, a name. How a title is styled and set in Arabic
@@ -96,3 +96,37 @@ release.
   locked cut every time.
 - A label that reads "hook" the way the editor named it, in the file name
   or the frame: strip working labels before export.
+
+## Settings read today (Netflix timed-text guides)
+
+- 42 characters a line, two lines at most, adult speed up to 20
+  characters a second and children's up to 17 [S12701].
+- An event is on screen for 5/6 of a second at least and 7 seconds at
+  most [S12702]. Read 14 characters a second on a phone [judgment]; the
+  television limit is a ceiling, not the target.
+- Arabic line length is not given by the English guide; 24 to 28 here is
+  the pack's own rule [judgment].
+
+## Traps
+
+- Applying a television ceiling of 20 characters a second to a vertical
+  film read on a phone with the sound off.
+- A line that is long enough for the word hold but not for the characters
+  (an Arabic line with long compound words).
+- Holding by the voice: a fast voice shortens the hold below reading time.
+- Timing a bilingual line by its shorter language.
+
+## Choosing
+
+- **The word hold** fits short titles and prices; **the character hold**
+  fits long Arabic words; the longest of the two and the 20-frame floor
+  is used and written in the row.
+- **Burn-in** fits a vertical social film with a silent viewer; a
+  **caption file** fits a film with a platform caption track and a viewer
+  who may resize; both fit a film that goes to both.
+- **Phrase timing from silence** fits a draft; recogniser timing (see
+  [auto-captions](../playbooks/auto-captions.md)) fits any dense line;
+  cutting the hold is never the fix.
+- **One language on screen, one in the file** fits most UAE social films;
+  two on screen fits only a brief that says so, with the longer hold plus
+  0.5 s.

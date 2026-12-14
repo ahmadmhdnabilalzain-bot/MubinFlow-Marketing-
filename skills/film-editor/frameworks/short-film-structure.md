@@ -1,6 +1,6 @@
 # Structure of a short vertical film
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read when you plan the order of a film, write the `structure` field of a
 `rough-cut`, or judge whether a cut opens, turns and ends well. The
@@ -108,3 +108,21 @@ Rimal Roastery (fictional), 22 seconds, 528 frames at 24 fps.
 
 Murch puts emotion before technical continuity [S14]; the turn is where
 the emotion is, so it is placed first and the rest is fitted around it.
+
+## Traps
+
+- Five parts in a six-second film: the hook is the film.
+- A turn that is a cut, not a change of information.
+- An ending that repeats the hook and teaches nothing.
+- A long logo hold at the end that a muted viewer reads as dead air.
+
+## Choosing
+
+- **Hook, turn, payoff, call** fits a film of 15 to 30 seconds with one
+  idea; **hook and payoff only** fits a bumper of 6 seconds.
+- **A second turn** fits 45 to 60 seconds with a real reason; the near
+  alternative is two films.
+- **A loop** fits a film for a screen or a platform that repeats; it
+  does not fit a film with a claim at the end.
+- **A story shape** fits a brand film; **a list shape** fits a product
+  film with several features, each on one shot.

@@ -42,3 +42,15 @@ Results that need ears or a moving picture are `viewer confirmed` when
 `viewer-frames` reports it with the frame ids, otherwise
 `held for machine check`. Arabic lettering and the speech-to-text
 read-back of a paid spot are always `automated check`.
+
+## Choosing
+
+- **Run the audit on the files in the `video-deliverable`**, before review;
+  a pass on the timeline alone does not count, and a pass needs evidence.
+- **Use the result words as written** (pass, fail, not checked, viewer
+  confirmed, held for machine check, automated check, not applicable);
+  never claim a check that was not made.
+- **A measurement and a viewer that disagree**: the measurement wins and
+  both are written.
+- **Fails go back by class** (picture, sound, grade, text): see
+  [change after lock](../playbooks/change-after-lock.md).

@@ -1,6 +1,6 @@
 # Playbook: dialogue and action coverage
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -151,3 +151,22 @@ attempt risk: master 1 point, insert 0, over-the-shoulder rows 2 each.
 ## Effort
 
 30 to 60 minutes per exchange; double for a bilingual scene.
+
+## Traps
+
+- One clip for Arabic and English: mouth shapes differ and the lengths
+  differ.
+- A generated mouth for a real person who has a recording.
+- A contact shot (handshake, pour, hug) promised as one generated clip.
+- A master shot for a 9:16 short that only shows the place.
+
+## Choosing
+
+- **Own recording of a real speaker** fits any real person; **a generated
+  mouth** fits an invented speaker or a short extension they agreed to.
+- **Each language its own track** fits any bilingual dialogue; the longer
+  language sets the shot length.
+- **A stills sequence, a filmed take, or the moment before and after**
+  fits a contact shot; a single generated contact shot fits none.
+- **Skip the master, open on a medium close** fits a 9:16 short; a master
+  fits a 16:9 scene that needs the place.

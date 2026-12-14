@@ -1,6 +1,6 @@
 # Playbook: take in the passes
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -89,3 +89,14 @@ The conformed timeline and drafts, the pass log for the
 ## Effort
 
 45 minutes for three passes.
+
+## Choosing
+
+- **A change after lock** fits a pass that needs a picture change; the
+  pass does not move the picture (see [change after
+  lock](change-after-lock.md)).
+- **The sound designer owns the music edit**; you move no picture.
+- **Deliver without a late pass** only with the Director's agreement and
+  with the missing pass named in the document.
+- **Conform each pass to the locked frame list** and probe it before it
+  enters: length in frames, rate, shot ids.

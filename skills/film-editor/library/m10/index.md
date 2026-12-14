@@ -1,6 +1,6 @@
 # Film editor, wave six: index (unit M10)
 
-Verified: 2026-12-14. Sources S10900 to S10904 are in
+Verified: 2026-12-14
 [sources](../../sources.md). Each method states a rule, a starting
 point, when to depart, the trap and a "Choosing" part (4gx). UAE only;
 no foreign figure is used.
@@ -40,3 +40,12 @@ quality reviewer's `c2pa-sniff.mjs`. Tools read through `curl` and a
 text strip: the Firecrawl search had no credits. Not run: `arnndn` (no
 model file), model upscalers, C2PA signing and verification, any editor
 window. Paid tools: none used.
+
+## Choosing
+
+- **A voice or music fix**: dialogue premix, then music fitting.
+- **A source too small or too slow**: upscale and interpolate.
+- **A seasonal set of cuts**: seasonal cut-downs and its playbook.
+- **Flashing or credentials questions**: photosensitivity check; content
+  credentials hand-off.
+- **Which seat for a brief**: tool route choice.

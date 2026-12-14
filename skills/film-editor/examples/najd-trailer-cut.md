@@ -120,3 +120,13 @@ garbled lettering is never kept.
 ## Return to the Director
 
 The 35 s, why 45 does not cut, the requests, and the open licence row.
+
+## Choosing: why these cuts
+
+- **Count clean frames first** (out minus in plus one): the cut is built
+  from windows, not from clip lengths.
+- **A beat driver** fits a 96 BPM licensed track with no voice; a
+  spoken trailer would be voice-led (see [cut-point
+  rule](../frameworks/cut-point-rule.md)).
+- **The licence's media and dates** bound where the trailer may run: a
+  version outside them waits for a new row.

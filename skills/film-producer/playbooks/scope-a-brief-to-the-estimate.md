@@ -1,6 +1,6 @@
 # Playbook: scope a many-piece brief against the estimate
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -108,3 +108,23 @@ the master shots and lines it reuses; the remainder is written.
 ## Effort
 
 Thirty minutes with the storyboard open.
+
+## Traps
+
+- Calling a new line "editing": a cut-down reads an existing line, a new
+  line is new work with its own count.
+- Counting pieces, not new pictures, lines and shapes.
+- Spare of 10 per cent that is all in the cheapest class.
+- Promising the extra piece before the host's priced estimate.
+
+## Choosing
+
+- **Accept and lock** fits a sum inside the estimate with 10 per cent
+  spare [judgment]; **accept with fallbacks** fits a thinner spare only
+  when the three riskiest steps have a free fallback.
+- **Fewer bumpers on existing hero lines** is the first offer when the
+  sum is over; **one shape recomposed with a tighter crop** is second; **a
+  priced extra estimate** is third. Trimming attempts is never offered.
+- **"Just editing"** is right for cut-downs and wrong for new lines and
+  new compositions; say so with the counts.
+- **A change of scope after lock** is priced before any work.

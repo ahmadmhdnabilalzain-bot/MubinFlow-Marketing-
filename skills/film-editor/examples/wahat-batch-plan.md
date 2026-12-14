@@ -66,3 +66,13 @@ Automating is right. Checking one in ten by eye is not a check this pack
 makes: every file is read by machine, the report says what was measured
 and what was not, and no person has looked at a tenth. The generated hero
 is mood only. The release is the client's authorised user's.
+
+## Choosing: why code or the suite
+
+- **Count first**: 180 files at 2.5 minutes is 7.5 hours on one seat; two
+  seats are asked for, not assumed.
+- **A fixed layout with 30 rows and three shapes** is the case where a
+  sheet-driven render beats hand work; a handful of rows with new footage
+  would be cut in the timeline (see [code-rendered
+  video](../frameworks/code-rendered-video.md)).
+- **Hold a bad row, build the rest**: a price error never reaches a file.

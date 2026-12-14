@@ -1,6 +1,6 @@
 # Cover frame
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read to choose and test a cover (the still shown in a profile grid, a
 search result or before a film plays). Cover sizes and crops are in
@@ -60,3 +60,26 @@ film is, who it is for and why to press, at about 120 pixels wide.
 2. Is it the film's best frame or its first? Try the turn's frame.
 3. Does it differ from the client's other covers in colour and subject?
 4. Is the promise on it the film's promise? Change the four words last.
+
+## Traps
+
+- A cover frame that is the first frame of the film: a title card or
+  black.
+- Four words on a cover that the grid crop cuts to two.
+- A different face on the cover from the one in the film (a generated
+  cover of a generated person): the viewer notices.
+- A cover that promises a shot the film does not contain.
+
+## Choosing
+
+- **A frame from the locked cut** fits a film whose best frame is
+  clean; **a made still** fits a film with no clean frame; it goes
+  through the same checks as any asset.
+- **Words on the cover** fit a film that needs a hook in a grid; **no
+  words** fits a brand with a strong image and a platform that adds its
+  own text.
+- **One cover for all platforms** fits when the safe area is the
+  smallest crop; **a cover per platform** fits when the grids differ
+  (3:4 against 4:5 against 1:1).
+- **Test small first**: a cover that fails at 120 pixels wide is
+  replaced, not sharpened.

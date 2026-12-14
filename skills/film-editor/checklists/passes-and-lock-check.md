@@ -36,3 +36,10 @@ or fails on evidence.
     request and its class.
 14. Each pass has a recorded result: accepted, accepted with notes or
     returned with frames.
+
+## Choosing
+
+- **Check the lock first**, then each pass against the lock list, then
+  the film after taking the passes in.
+- **A pass that disagrees with the lock** is a change after lock, not a
+  fix: see [change after lock](../playbooks/change-after-lock.md).

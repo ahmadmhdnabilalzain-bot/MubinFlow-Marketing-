@@ -72,3 +72,14 @@ views and likes, the announcement and any third-party repost belong to the
 client's authorised user, through the `account-manager`. Nothing is
 promised about likes. The check of the new shot is automated; no person
 has read it here.
+
+## Choosing: why this route
+
+- **Treat it as a cultural fault of the first class** before any edit:
+  a viewer's report on script that may be a holy name is not a taste
+  note. The near alternative, a quick blur of the cushion, is rejected
+  because the playbook forbids blur and invented lettering.
+- **Give the time of your own work**, never a clock time for the
+  platform's pause; the client's pause of the paid ads is the client's.
+- **A new file for a live film**: the live version is superseded, not
+  edited.

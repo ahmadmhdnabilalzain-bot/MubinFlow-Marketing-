@@ -60,3 +60,11 @@ sides do not swap in any join.
 No music beat grid; no time codes; no card; no cutaway insert; no
 exposure change at a cut. For those see the other rows named in the
 study (OT01, OT06, F04, CI15).
+
+## Choosing: how to use this example
+
+- **One film's answer to one brief**: copy the method (driver, cut on
+  action, dust, far and near, the held empty frame), never the frame
+  numbers.
+- **An action driver** is chosen only for spectacle; a product or brand
+  film picks its driver by the one cut-point rule.

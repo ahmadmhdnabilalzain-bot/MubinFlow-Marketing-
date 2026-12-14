@@ -1,6 +1,6 @@
 # Playbook: cut a film to a recitation
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -89,3 +89,17 @@ voice is untouched; the rights row is met.
 ## Effort
 
 Two to three hours for a 90 s film of eight lines.
+
+## Choosing
+
+- **Shots of 96 to 240 frames, a change every 2 to 4 seconds** fits a
+  recitation judged by its lines; **a 1.5 second grid** is refused, with
+  the reason, and a separate short film that is not the poem is offered.
+- **Tighten the gaps and lead-in** fits a shorter version; **change the
+  voice speed** is never chosen: 110 per cent turns 90 s into 81.8 s, not
+  75.
+- **Cut the whole text in every version** fits a rights row that says "the
+  whole, no excerpt without approval"; any shorter piece is a draft until
+  the approval comes through the `account-manager`.
+- **The one shot of a thing** fits a line that names it, used inside its
+  window at the key word.

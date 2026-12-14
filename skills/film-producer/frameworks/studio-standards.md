@@ -1,6 +1,6 @@
 # Studio standards
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Use to judge a plan, before it goes to the Creative Director, against
 what a major studio's producer and head of marketing would call
@@ -139,3 +139,22 @@ the estimate. Verdict: pass if the sum and the rights table exist.
 - A cut-down that is its own edit with its own music: it breaks gate 6.
 - A claim of "cinema quality" in client copy: say what was made (24 fps,
   the file size, the mix) and no more.
+
+## Choosing
+
+- **The eight gates in full** fit a hero film or a cinema trailer; a
+  same-day social piece runs the gates it can and records the rest as
+  `not checked`.
+- **The film's own rating** fits any film with a band card; a platform's
+  limits come from [platform-specs](../../platform-specs/SKILL.md), not
+  from this file.
+- **Craft ratios** are planning starts [judgment]; the estimate and the
+  brief override them.
+- **Picture and sound numbers** fit a delivery spec; where a client's
+  spec differs, the client's wins and is written in the plan.
+
+## Traps
+
+- Applying a cinema number to a social film.
+- Quoting a running time as a standard when it is a studio habit.
+- Treating a gate as a signature: a gate is a check with a result.

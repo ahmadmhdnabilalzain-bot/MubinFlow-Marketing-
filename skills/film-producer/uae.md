@@ -1,6 +1,6 @@
 # UAE angle
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 What the UAE changes in a film plan. General facts live in the shared
 packs; this file keeps the consequences for the producer. Rules of law
@@ -120,3 +120,19 @@ version. [judgment]
   assume a Western release day [judgment].
 - One shoot day for a tower plus a beach plus a street: three
   operators, three consents, three lead times.
+
+## Choosing
+
+- **A generated shot** fits a street, a skyline or a crowd that would
+  need a permit and has no truth claim; **a filmed shot** fits a place
+  that must be real; only the filmed shots go on the permit table.
+- **Start the application 10 working days ahead** is the starting point
+  [judgment]; the issuing body's own written time replaces it (no UAE
+  lead time could be read from a primary page; see [UAE rates and
+  drones](library/m10/uae-rates-and-drones-today.md)).
+- **Blue or golden hour** fits an exterior; **shade, interior or night**
+  fits midday.
+- **Expose for the white** fits kandura, abaya or ghutra in frame; one
+  exposure for all skins is rejected.
+- **The operator's written consent** is needed for a mall, hotel, tower
+  or beach whatever the public permit says.

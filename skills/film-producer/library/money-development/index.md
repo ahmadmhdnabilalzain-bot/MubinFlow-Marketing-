@@ -1,6 +1,6 @@
 # Producer money, shoot craft and development: index
 
-Verified: 2026-12-14. Unit H6 (LEDGER 4gs, 4gt, 4gx). Sources S7300
+Verified: 2026-12-14
 to S7303 are in [sources](../../sources.md). Costing of shoots and
 licences is in the `costing-analyst` pack, library/g5: named, not
 repeated. UAE only; no foreign figure is used.
@@ -49,3 +49,12 @@ repeated. UAE only; no foreign figure is used.
 
 Script: `../../scripts/sun-times.mjs` and its test. Questions:
 `evals/film-producer/money-development-questions.md` and `-2.md`.
+
+## Choosing
+
+- **Pricing a job**: quote a shoot, then budget lines and the UAE rate
+  table (built from quotes, not memory).
+- **Scheduling**: stripboard, then schedule and float; place and hour
+  from the shoot windows and the recce.
+- **Risk**: contingency and insurance, set safety and offload.
+- **An idea not yet approved**: develop a concept, treatment, look book.

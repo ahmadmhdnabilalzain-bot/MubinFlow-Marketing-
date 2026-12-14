@@ -1,6 +1,6 @@
 # Playbook: review another editor's cut and brief an editor
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -99,3 +99,16 @@ a further round is a change order at the cost sheet x 5, paid first.
 
 ## Effort
 A review is an hour for a 20 s film; a brief is thirty minutes.
+
+## Choosing
+
+- **Checks first, taste second**: the measures that need no taste come
+  before story, pace, hook, end and brand fit.
+- **Must fix, should fix, could try** sort every note; each names a
+  frame or a time and a change, never "feels slow".
+- **Say what is good, specifically**; when the picture cannot be seen,
+  write "not seen: the picture" and never invent praise.
+- **Review against the brief**; with no brief, say what you reviewed
+  against.
+- **You review and brief; the Creative Director leads**: hiring and
+  terms belong to the `managing-director` and the `account-manager`.

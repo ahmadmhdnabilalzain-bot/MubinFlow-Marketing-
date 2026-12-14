@@ -1,6 +1,6 @@
 # Tools
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 What the Producer-Director reads, what it plans around, and what each
 tool lets a program do. The producer orders no paid call: the
@@ -142,3 +142,25 @@ is wrong for a shoot.
   the route to film or composite before sign-off.
 - It does not clear a film, a track or a face. The rights table and
   the client's release do (LEDGER 4a).
+
+## Choosing a route for a shot
+
+- **Generate** fits scenery, mood, product-free moments and a shot the
+  model's length range holds; **film** fits a real person, a real
+  product label, lettering or a place that must be true.
+- **A model by length and ratio** (a 3 to 30 s range against 4, 6 or 8 s
+  and 16:9 or 9:16 only, from the snapshot of 2026-12-10) fits a plan
+  that has read the snapshot this week; a model named from memory is
+  rejected because the list changes.
+- **A scope 2.39:1 frame cut from 16:9** fits a plan that has priced the
+  loss of pixels (74 per cent kept) and set the safe area in the row.
+- **Greybox previs in Blender** fits layout and lens; a look reference
+  never comes from it.
+- **FFmpeg** fits a free check and a draft; the delivered cut is made in
+  the finishing engine.
+
+## Traps
+
+- Planning to a model that has since changed.
+- Reading a loudness measure as a target.
+- Sending a greybox as a look reference.

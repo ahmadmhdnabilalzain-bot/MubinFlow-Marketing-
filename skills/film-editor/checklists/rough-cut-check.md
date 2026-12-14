@@ -54,3 +54,13 @@ with its frames.
     Evidence: `Timeline` and `Draft`.
 22. Every asset used has a rights record. Evidence: the manifest rows.
 23. No claim of compliance, certification or acceptance is written.
+
+## Choosing
+
+- **Run every item** for a film that goes to the Director; a same-day
+  event film runs the opening, words and record items and writes the
+  rest as `not checked`.
+- **Fail is fixed or written in Open items with frames**; a pass with no
+  evidence is a fail.
+- **Run it before the Director's review**, not after: a signed cut is a
+  lock.

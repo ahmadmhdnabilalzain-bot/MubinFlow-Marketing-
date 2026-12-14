@@ -1,6 +1,6 @@
 # Action cut rules: six decisions
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 Read to cut a fight, a crash, a chase or any sequence where something
 big moves and the cut must carry it: a trailer's action stretch, a
@@ -139,3 +139,26 @@ within 0.25 s; the hit is on the cut frame or after it for five, and
 before it for the cut during the swing. No part of the film is quieter
 than -26 dB RMS. For tolerances on a beat-driven sequence see
 [cut to voice and music](../playbooks/cut-to-voice-and-music.md).
+
+## Traps across the six rules
+
+- Using all six on a product film: the devices belong to spectacle.
+- Measuring a cut in seconds when the sound is measured in frames.
+- A carried element that is a different colour in two shots.
+- Copying the reference's numbers: they are one film's, not a rule.
+
+## Choosing
+
+- **Cut on action** fits any movement the next shot finishes; **cut in
+  an obscuring element** fits the two joins where light or scale change
+  most; neither fits a join between two calm shots.
+- **Carry a particle** fits a sequence with one place and one element;
+  a sound or a light change fits a change of place.
+- **Far and near** fits a film about size or threat; a film with one
+  place and no geography stays near and puts a measure in frame.
+- **A hit that outruns the frame** fits a fast, unreadable object; a
+  product or a face must stay readable, so the cut goes to the result.
+- **The held empty frame** fits a film that ends on the action; a film
+  that ends on a card puts the empty frame (12 frames or more) before it.
+- **A fixed 2 second grid** fits a calm montage; it fails on an action
+  that needs 3 seconds, so cut on named actions instead.

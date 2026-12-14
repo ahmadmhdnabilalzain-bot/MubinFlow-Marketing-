@@ -64,9 +64,49 @@ Run here: build in Python, write, read back, compare.
 - A clip with no available range in its media reference wrote to XML but
   failed to read back (`'NoneType' object has no attribute 'start_time'`).
 
-Not run: AAF (the adapter was listed but no file was written or read)
-and FCPXML (a separate adapter not in the batteries-included set [S7600])
-[unverified]; do not promise either from this pack.
+Run later the same day (same cut, same tool versions):
+
+- AAF write failed on a hand-built timeline: `Cannot find mob ID for
+  clip`. The adapter writes clips whose media came from an AAF; a clip
+  with only a file path has no mob id. Read side: it reads files made by
+  an NLE. So "write an AAF from the cut" is not a route here; the
+  Pro Tools seat is served by the sound designer's own export of a
+  session, or by the NLE's own AAF export [S14901].
+- EDL kept the 2x speed change as an `M2` line in this run and the marker
+  as a `LOC` comment; the audio track was not written at all.
+- FCP 7 XML wrote and read both tracks and the 01:00:00:00 start; the
+  retime was gone on read-back. The track names came back empty.
+
+## What each adapter claims (vendor feature matrices)
+
+| Feature | AAF [S14901] | FCPXML [S14902] | FCP 7 XML, EDL |
+|---|---|---|---|
+| Several video tracks | read, write | yes | XML yes; EDL one list each |
+| Audio tracks | read, write | yes | XML yes; EDL by event only |
+| Gaps | read, write | yes | EDL becomes a time jump |
+| Markers | read, write | yes | yes |
+| Transitions | read, write | no | dissolve yes |
+| Speed, linear | read only | no | EDL M2 yes; XML lost here |
+| Effects, colour decision list | no | no | no |
+| Image sequences | no | n/a | not measured |
+
+The FCPXML adapter is outside the batteries-included set; install it
+apart [S14900][S14902].
+
+## What each seat keeps and drops between editors
+
+- **Resolve to Premiere or the reverse**: carry FCP 7 XML for cuts and
+  tracks; expect lost retimes, nested sequences flattened and effects
+  dropped. List every retime by hand in the note [S14900].
+- **Any NLE to a colourist**: EDL plus a reference render; the grade
+  works per shot and needs source in and out and reel names only.
+- **Any NLE to a Pro Tools mixer**: the NLE's AAF, with the media rules
+  (embedded or linked, handle length) agreed first; an OTIO file does not
+  reach Pro Tools [unverified].
+- **To the compositor**: an image sequence or a clip with a frame list;
+  an EDL for the range; no effect travels.
+- **Archive**: `.otio` plus the media list and a frame-numbered render;
+  never the only copy as XML.
 
 ## Checks before a hand-over
 
@@ -86,5 +126,7 @@ and FCPXML (a separate adapter not in the batteries-included set [S7600])
   EDL for those: it drops audio tracks and keeps no names.
 - FCP 7 XML: fits multi-track cuts into Resolve or Premiere; why not for
   speed changes: it lost the retime in this run, so list retimes by hand.
-- AAF: fits a sound mixer on Pro Tools; why not by default: it was not
-  run here and needs embedded or linked media rules agreed first.
+- AAF: fits a sound mixer on Pro Tools, written by the NLE; why not from
+  OTIO: the write failed here on path-only media, and it drops effects.
+- FCPXML: fits a Final Cut seat; why not for cuts with transitions or
+  retimes: the adapter lists neither.

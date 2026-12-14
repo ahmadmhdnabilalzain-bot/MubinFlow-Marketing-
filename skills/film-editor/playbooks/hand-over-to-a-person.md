@@ -1,6 +1,6 @@
 # Playbook: hand over to a person in an editing application
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -111,3 +111,15 @@ person's version only for a project file they will build.
 
 ## Effort
 Medium: a morning for a first hand-over, an hour once the template exists.
+
+## Choosing
+
+- **OTIO, EDL or XML** by the application: see [interchange
+  reference](../library/h9/interchange-reference.md); the loss list goes
+  in the note.
+- **Package the cut** fits a person who will change it; **a reference
+  render only** fits a person who will review.
+- **Give the project file back** fits a client who asks and a licence row
+  that allows it.
+- **Check what returns** by clip count, duration and first and last
+  source in-points before it enters the film.
