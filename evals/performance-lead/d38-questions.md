@@ -1,4 +1,4 @@
-# D38 questions: performance-lead depth wave 7
+# D38 questions 1: performance-lead depth wave 7
 
 Technical questions with keys (4gs). Core, expert, selection (4gx).
 
@@ -165,3 +165,53 @@ Which role labels a search campaign on generic terms and brand terms?
 Expected answer: Capture for generic, close for brand; label per campaign, not
 per platform.
 File: `frameworks/channel-roles.md`
+
+### D38-Q25 (core)
+What makes a guaranteed buy's delivery ratio fall outside tolerance?
+
+Expected answer: Below 0.85 or above 1.10 triggers action.
+File: `frameworks/guaranteed-buy-pacing.md`
+
+### D38-Q26 (expert)
+What counts toward a make-good value?
+
+Expected answer: Extra days or credit at the contracted rate, in comparable
+demand weeks.
+File: `frameworks/guaranteed-buy-pacing.md`
+
+### D38-Q27 (core)
+Define payback in months.
+
+Expected answer: Fully loaded CAC over monthly contribution per customer.
+File: `frameworks/ltv-and-payback.md`
+
+### D38-Q28 (selection)
+Capacity-bound business: what sets the target?
+
+Expected answer: Payback of one job; not LTV while the diary is full.
+File: `frameworks/ltv-and-payback.md`
+
+### D38-Q29 (core)
+Name the three jobs of a channel.
+
+Expected answer: Capture, creation, closing.
+File: `frameworks/channel-roles.md`
+
+### D38-Q30 (expert)
+Why judge closing channels on incremental sales?
+
+Expected answer: They reap what others sowed and look efficient.
+File: `frameworks/channel-roles.md`
+
+### D38-Q31 (core)
+Name a case when not to call a lift test.
+
+Expected answer: A line under about a tenth of spend or a decision already made.
+File: `frameworks/when-to-call-a-lift-test.md`
+
+### D38-Q32 (expert)
+A null lift result: what must you state?
+
+Expected answer: The smallest lift the test could see; not "the channel does
+nothing".
+File: `frameworks/when-to-call-a-lift-test.md`

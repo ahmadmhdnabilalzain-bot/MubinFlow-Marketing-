@@ -1,7 +1,7 @@
 // Proves the D38 depth work landed: Choosing sections, sources, evals.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 
 const rd = (p) => readFileSync(p, 'utf8');
 const FILES = {
@@ -56,9 +56,11 @@ test('own source ids exist in each pack', () => {
 });
 
 test('evals and score tables exist', () => {
-  const n = (p) => (rd(p).match(/^### D38-Q/gm) || []).length;
+  const n = (d) => readdirSync(d).filter((f) => f.startsWith('d38-'))
+    .map((f) => (rd(`${d}/${f}`).match(/^### D38-Q/gm) || []).length)
+    .reduce((a, b) => a + b, 0);
   for (const [pack, list] of Object.entries(FILES)) {
-    assert.ok(n(`evals/${pack}/d38-questions.md`) >= list.length * 2, pack);
+    assert.ok(n(`evals/${pack}`) >= list.length * 2, pack);
     assert.match(rd(`docs/assessment/depth/${pack}.md`), /^- \d>\d /m);
     assert.ok(existsSync(`docs/assessment/depth/${pack}.md`));
   }

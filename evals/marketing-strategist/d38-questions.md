@@ -1,4 +1,4 @@
-# D38 questions: marketing-strategist depth wave 7
+# D38 questions 1: marketing-strategist depth wave 7
 
 Technical questions with keys (4gs). Core, expert, selection (4gx).
 
