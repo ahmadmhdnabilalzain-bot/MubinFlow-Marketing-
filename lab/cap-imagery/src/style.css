@@ -100,3 +100,11 @@ h2.mono { padding: 24px 0 16px; }
   .mosaic li:nth-child(3) { aspect-ratio: 1; margin-right: 10%; }
   .mosaic li:nth-child(4) { aspect-ratio: 5 / 4; margin-left: 6%; }
 }
+
+/* Real screen crops sitting on a seeded ground. */
+.grounds .grid li { display: grid; place-items: center; }
+.grounds .grid img.on { position: static; width: 78%; height: auto;
+  object-fit: contain; border-radius: 10px;
+  box-shadow: 0 1px 2px #0003, 0 14px 28px -8px #0004,
+    0 40px 70px -18px #0006; }
+.m2 li:nth-child(4) img.on { width: 60%; }

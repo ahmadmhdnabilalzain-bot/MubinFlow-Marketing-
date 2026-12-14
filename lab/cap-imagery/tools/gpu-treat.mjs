@@ -1,11 +1,11 @@
-// Grade the returned GPU renders: node tools/gpu-treat.mjs <dir-of-pngs>
+// Grade generated renders: node tools/gpu-treat.mjs [dir-of-pngs]
+// Default dir assets/generated (git-ignored). Jobs: gpu-jobs/grounds.
 // Renders are textures only: levels, grade, grain, then AVIF/WebP.
 import fs from 'node:fs';
-import sharp from 'sharp';
 import { loadRaw, toSharp, emit } from './lib/io.mjs';
 import { duotone, grain, levels, halftone } from './lib/ops.mjs';
 
-const DIR = process.argv[2] || '../gpu-renders/cap-imagery/grounds';
+const DIR = process.argv[2] || 'assets/generated';
 const INK = '#0e1a2b', PAPER = '#f2ead8', ACCENT = '#ff5a36';
 // id -> grade. 'photo' keeps colour but pulls it toward the palette.
 const PLAN = {
@@ -32,4 +32,5 @@ for (const [id, p] of Object.entries(PLAN)) {
     p.w > 1000 ? [960, 1536] : [480, 768]));
   console.log('graded', id);
 }
-void sharp;
+fs.writeFileSync('public/out/gpu-manifest.json',
+  JSON.stringify(manifest.map((m) => m.name)));

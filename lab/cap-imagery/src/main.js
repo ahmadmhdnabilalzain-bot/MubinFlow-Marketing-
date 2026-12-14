@@ -42,3 +42,18 @@ function choreograph() {
   tick();
 }
 choreograph();
+
+// Generated textures appear only when graded renders exist; no stand-ins.
+fetch('/out/gpu-manifest.json').then((r) => (r.ok ? r.json() : []))
+  .catch(() => []).then((names) => {
+    if (!names.length) return;
+    const sec = document.getElementById('generated');
+    const ul = sec.querySelector('ul');
+    names.slice(0, 4).forEach((n) => {
+      const li = document.createElement('li');
+      li.innerHTML = `<img src="/out/${n}-960.webp" alt="" loading="lazy">`
+        + `<span class="mono">${n.replace('gpu-', '')}</span>`;
+      ul.append(li);
+    });
+    sec.hidden = false;
+  });

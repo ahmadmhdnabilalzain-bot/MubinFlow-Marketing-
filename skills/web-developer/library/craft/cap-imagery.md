@@ -67,7 +67,8 @@ CSS shadows: `0 1px 2px #0003, 0 12px 24px -6px #0003,
 - `contours`: 46 noise-bent rings, 1.1 px stroke, 70 KB. Calmest.
 - `flow`: 1100 noise-angle strokes, 18 steps of 7 px, every 29th
   stroke in the accent. 300 KB: rasterise to AVIF for production.
-- `guilloche`: 64 curves of two summed sines. Banknote feel.
+- `guilloche` (generator kept, dropped from the demo): reads as a star
+  pattern, which the no-placeholder rule forbids as subject matter.
 - `dotfield`: radius follows fbm; top band in accent. Reads halftone.
 - Shader ground: warped fbm, one accent contour band, 6% grain; one
   full-screen triangle, DPR capped at 1.5, 250 B of uniforms.
@@ -99,8 +100,25 @@ Pitfalls: IntersectionObserver ignores clip-path, so a clipped-to-zero
 element never fires; the revealed class needs equal specificity.
 Never-list check of the demo: no icon grids, no centred hero, no
 alternating rows, custom layered shadows, one accent on ink and paper,
-grain on every ground, scroll choreographed. Weak spot: sections 02 and
-03 are uniform tile grids; vary tile sizes in production.
+grain on every ground, scroll choreographed. Sections 02 and 03 are mosaics: one dominant image,
+varied spans, offset rhythm; on phone varied ratios and insets.
+Section 03 shows seeded grounds only behind real screen crops, never
+as label-only tiles.
+
+## Generated imagery: jobs the agent runs itself
+
+No render came back in the lab, so the demo holds no generated asset
+and no stand-in. Build reads `lab/cap-imagery/gpu-jobs/grounds/jobs.json`
+(12 items: dunes at blue hour, dune ripples, coral stone wall and arch,
+palm light and shadow, sea glass, sea surface, salt-flat cracks, lantern
+glow, woven palm, mountain haze; no people, text or logos; model
+Tongyi-MAI/Z-Image-Turbo, Apache-2.0, about 8 steps, guidance 0). Run
+them with `tools/gpu.mjs` (branch `claude/agent-toolbox`), save PNGs to
+`assets/generated/` (git-ignored), then `node tools/gpu-treat.mjs`:
+levels, duotone, accent duotone or halftone, grain, AVIF/WebP. The page
+shows section 04 only when `public/out/gpu-manifest.json` lists images.
+Record model and seed per asset in `sources.md`. Use as texture, ground
+or still life only; never as people, customers or UI.
 
 ## Phone version (375)
 
