@@ -437,16 +437,6 @@ the files of the units that cite them.
 - supports: paid promotion setting adds a label at the start; age and
   country restrictions in YouTube Studio; legal duty stays with creator
 
-## S34206
-- title: TikTok branded content policy (not readable)
-- publisher: TikTok Support
-- url: https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/branded-content-policy
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: P
-- supports: nothing: the page returned an error; see S36601 and S36602
-  for the TikTok disclosure facts, read later
-
 ## S36601
 - title: About the Commercial Content Disclosure setting for creators
 - publisher: TikTok for Business Help Center
