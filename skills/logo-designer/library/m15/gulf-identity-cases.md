@@ -48,6 +48,12 @@ the day.
    or from a vector the designer draws and labels; never from a lookalike
    glyph. The Arabic abbreviation د.إ and "Dh" are in use as well
    [S11408]; the brief fixes which.
+   The Central Bank's own guideline (read 14 Dec 2026) sets the rules
+   a lockup must keep: clear space of a third of the symbol's height;
+   no smaller than 5 pt in print or 12 px on screen; black or white
+   first, brand colours in marketing only, no gradients or effects;
+   placed left of the numeral at the text's height; never beside
+   "AED" [S17306].
 
 ## The reading method
 

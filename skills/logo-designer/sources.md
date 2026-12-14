@@ -1256,3 +1256,15 @@ thin the sentence also carries `[unverified]`.
   Diwani in the 18th century as a fast chancery hand, compact and dark,
   graphic when enlarged, popular in contemporary lettering and in the
   Mashriq for everyday writing; not to be confused with Riqa'
+## S17306
+- title: Dirham Currency Symbol Guideline, version 1.0
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/media/w3ansspi/dirham_currency_symbol_guidelines_en_21-may.pdf
+- published: 2025
+- retrieved: 2026-12-14
+- tier: P
+- supports: symbol is a letter D with two flag-inspired horizontal bars,
+  pointed terminals from Thuluth and Diwani; clear space one third of
+  its height; minimum 5 pt print, 12 px screen; black or white first,
+  brand colours in marketing only, no gradients or effects; left of the
+  numeral; height equal to the text; never with "AED" together
