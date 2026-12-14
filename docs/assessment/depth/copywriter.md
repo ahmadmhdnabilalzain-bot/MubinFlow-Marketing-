@@ -256,3 +256,42 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: labour law advert clauses not opened
 - playbooks/press-and-announcements.md: 1 to 2
   left: media content standards page empty
+
+## Deepened in unit D56 (score before to after, read 2026-12-14)
+- frameworks/copy-rejections.md: 1 to 3
+  left: Meta misleading-claims page did not open (UAE rows in compliance)
+- frameworks/copy-patterns-at-scale.md: 1 to 3
+  left: Meta Advantage+ text-improvement toggle page not found
+- tools.md: 1 to 3
+  left: Klaviyo, Mailchimp editor limits unread; site_look is own tool
+- playbooks/edit-proof-self-check.md: 1 to 3
+  left: CIEP and BS marks unread
+- playbooks/arabic-copy-and-transcreation.md: 1 to 2
+  left: no Arabic expansion rate read (W3C gives European only)
+- playbooks/founder-led-scripts.md: 1 to 2
+  left: no primary speech-rate page; LinkedIn page unreadable [unverified]
+- playbooks/micro-budget-business.md: 1 to 3
+  left: GBP name limit not on page [unverified]
+- playbooks/assess-new-client.md: 1 to 2
+  left: method file, no vendor settings; Choosing added
+- playbooks/mentoring-and-editing-writers.md: 1 to 2
+  left: method file, no vendor settings; Choosing added
+- playbooks/brand-platform-and-launch-film.md: 0 to 2
+  left: speech pace still pack figure bounded by BBC page
+- library/l8/l8-store-listing-rasid.md: 0 to 3
+  left: none
+- library/l8/site-copy.md: 1 to 3
+  left: none beyond own-tool limits
+- library/l8/billboard-and-speech.md: 1 to 2
+  left: no primary speech-rate page
+- library/g2/g2-paid-social-rimal.md: 1 to 2
+  left: TikTok help empty, Reels 44 [unverified]
+- library/g2/g2-marketplace-rimal.md: 0 to 2
+  left: noon rules need a seller account [unverified]
+
+Still 0 or 1 after D56: frameworks/voice-of-customer already 2; library
+g2 g2-message-house, g2-offer-frames, message-house, competitor-message-map,
+copy-learning-log, insight-and-tension; l8 brochure-deck-packaging,
+case-study-and-white-paper, defend-and-concede, ghostwriting,
+l8-board-and-lockup-sahaab, l8-case-study-najm. All are worked examples or
+method files with invented data and no vendor setting to read.

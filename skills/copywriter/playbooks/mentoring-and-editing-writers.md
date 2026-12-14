@@ -139,6 +139,17 @@ Quote the line, give the reason, give the rewrite, then the praise:
 - Praise: caption three, the line "قهوة الخميس" sounds like a person,
   keep that.
 
+## Choosing
+
+- A fault that is wrong (a false claim, a wrong figure, broken
+  grammar): fix it and log it against the writer.
+- A fault that is taste: offer it as a suggestion and keep their
+  voice ([wrong or taste](#wrong-or-taste-the-test)).
+- The same fault twice in a row: add it to the writer's fault log and
+  give one exercise, not a rewrite.
+- A translator's text: check meaning and register against the brief
+  before polishing style.
+
 ## Quality gate
 
 - Level of edit stated; faults triaged; at most three priorities.

@@ -1745,3 +1745,14 @@
 - supports: translated text normally expands; short strings expand most
   (up to 10 characters 200 to 300 per cent, over 70 about 130 per cent,
   IBM figures for European languages); no Arabic rate given
+## S17521
+- title: Product title requirements and guidelines (Amazon Seller Central)
+- publisher: Amazon
+- url: https://sellercentral.amazon.ae/help/hub/reference/external/GYTR6SYGFA5E3EQC
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: titles at most 75 characters including spaces; no promotional
+  phrases; no !, $, ?, _, {, }, ^ characters; no all capitals; the page's
+  own applies-to line read United States, so confirm the category on the
+  live form
