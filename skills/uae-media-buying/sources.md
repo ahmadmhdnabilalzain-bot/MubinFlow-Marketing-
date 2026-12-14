@@ -363,3 +363,26 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - supports: Brand Lift minimum budget by country, as of 15 September 2026;
   UAE row English (en_US) USD 22,000; default for unlisted countries
   USD 15,000; highest requirement applies across several countries
+
+## S18408
+- title: Dubai Out of Home Advertising Manual, Edition No. 2 (2024)
+- publisher: RTA and Dubai Municipality (copy hosted by Mada Media)
+- url: https://api.madamedia.com/uploads/OOH_Advertising_Manual_2024_ff76265db6.pdf
+- published: 2024
+- retrieved: 2026-12-14
+- tier: P
+- supports: Table 42 sign content rules; digital sign parameters (10
+  second hold, one second change, 8 fixed messages a day, no cascading
+  frames); Decree No. 6 of 2020 reference. Read with pdftotext; the
+  RTA-hosted copy would not parse
+
+## S18409
+- title: Dubai introduces new guidelines for outdoor ads (and trade note)
+- publisher: Gulf News (17 Oct 2026); LexisNexis (23 Oct 2026)
+- url: https://gulfnews.com/uae/dubai/dubai-introduces-new-guidelines-for-outdoor-ads-across-the-emirate-1.500714177
+- published: 2026-10-17
+- retrieved: 2026-12-14
+- tier: S
+- supports: the Advertising Content Regulation Guidelines are obtained
+  through the Municipality call centre 800900; scope as the Municipality
+  states it; no text published online
