@@ -9,7 +9,7 @@ podcast sign-off, an app start, a lobby, a call hold, a voice assistant. A
 sonic logo is a short sound that stands for the brand, as the mark
 does. The UAE trade mark law lists sound marks among the types that can
 be registered [S8305]; a sound logo is a sound that identifies
-commercial origin [S8320]. Whether a given sound can be registered is
+commercial origin [S8320][S19116]. Whether a given sound can be registered is
 the client's agent's question, not ours.
 
 ## The method

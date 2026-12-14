@@ -131,3 +131,13 @@ are parsed hand-off shapes and were left as they are.
 - 2>3 frameworks/lettering-and-letterforms.md - kerning pages read
 - 2>2 frameworks/optical-correction.md - overshoot read; numbers judgment
 - 2>3 library/m15/gulf-identity-cases.md - Central Bank guideline read [S17306]
+
+## D72 (14 Dec 2026)
+
+- 2>3 library/m15/gulf-identity-cases.md - UAE portal, BIE read [S19109]
+- 2>3 library/m15/identity-history.md - IBM, CGH, Wolff Olins read
+- 2>2 library/j6/mark-types.md - Merriam-Webster, Google Fonts read
+- 2>3 library/j6/brand-elements.md - Met essay read [S19106]
+- 2>3 frameworks/marks-for-making.md - Foilco, Zebra read; dots [judgment]
+- 2>2 frameworks/arabic-lettering.md - alreq read; hands [judgment]
+- 2>2 library/j6/positioning-for-designers.md - McGraw Hill pages only

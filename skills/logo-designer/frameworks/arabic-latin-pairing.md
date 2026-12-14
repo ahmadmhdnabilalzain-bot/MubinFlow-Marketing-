@@ -124,7 +124,7 @@ stay open; a Diwani try closes them and is dropped.
 - Monolinear type keeps one thickness, including at joins [S15204]. A
   monolinear Arabic (modern Kufic, geometric) pairs with a monolinear
   Latin by construction; a contrast Arabic does not.
-- Arabic type is drawn from the calligraphic hands [S15207]; a pair
+- Arabic type is drawn from the calligraphic hands [S15207][S19119]; a pair
   should name the hand.
 
 ## Decision rule by the brief

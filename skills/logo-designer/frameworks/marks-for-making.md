@@ -25,8 +25,8 @@ and proved, never quoted to a client as a fact.
    proved is stated as a norm and says so.
 
 Source of the physics: foil is transferred by a heated die through a
-carrier film, so fine gaps close and fine lines break [S34]; a thermal
-head prints a grid of dots at a fixed pitch [S36].
+carrier film, so fine gaps close and fine lines break [S34][S19118]; a thermal
+head prints a grid of dots at a fixed pitch [S36][S19117].
 
 ## Master units
 
@@ -150,7 +150,7 @@ gap at least 1.6 units (0.45 mm) [norm, confirm].
 ## Arabic dots
 
 Dots carry words. Without them خيط reads as حيط, so the pair must
-survive every maker [S35].
+survive every maker [S35][judgment].
 
 - Size: 1.1 to 1.3 of the stem width. With a stem of 5 units, a dot
   is 5.5 to 6.5 units. On the foil master, 6 units is 1.68 mm. A

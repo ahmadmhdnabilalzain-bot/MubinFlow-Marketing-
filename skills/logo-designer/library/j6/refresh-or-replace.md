@@ -6,7 +6,7 @@ Verified: 2026-12-14
 
 Use it when a client with a living mark asks for "a new logo", and
 before any drawing: it decides how much of the old mark is kept.
-Rebranding changes some or all identity elements [S8213]; the choice
+Rebranding changes some or all identity elements [S8213][S19104]; the choice
 of how many is the work.
 
 ## Rule
@@ -46,7 +46,7 @@ fit: replace. In between: evolve.
 On 24 February 2022 a UAE operator replaced the name Etisalat with
 e& to signal a move from telecom to a technology and investment group;
 on 6 October 2026 it announced a return to Etisalat in the UAE and
-abroad, and the cost of the change was not disclosed [S8214]. Read it
+abroad, and the cost of the change was not disclosed [S8214][S19112]. Read it
 as a lesson in equity: a name and mark with long recognition can be
 the asset, and a four-year change can be a cost. Read once, in one
 public source; the reason for the reversal was not read here

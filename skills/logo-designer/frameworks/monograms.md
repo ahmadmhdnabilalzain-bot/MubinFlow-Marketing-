@@ -12,7 +12,7 @@ mark, not a replacement for it.
 ## Terms
 
 A monogram overlaps or combines two or more letters into one symbol;
-a row of separate initials is a cypher, not a monogram [S27]. Keep the
+a row of separate initials is a cypher, not a monogram [S27][S19102]. Keep the
 two words apart in the brief: clients ask for "a monogram" when they
 mean either.
 
@@ -89,7 +89,7 @@ the small form widens it by 1 unit.
 - A monogram overlaps or combines letters into one motif; separate
   initials are a cypher. Its oldest uses are marks on coins, an artist's
   signature and an owner's mark on goods, which is why it still reads
-  as a sign of origin [S15209].
+  as a sign of origin [S15209][S19102].
 - A logomark alone suits an avatar; the logotype stays a separate fixed
   form [S15203]. The monogram is the logomark of a long name.
 - Apple allows a first-letter mnemonic in an icon but warns against

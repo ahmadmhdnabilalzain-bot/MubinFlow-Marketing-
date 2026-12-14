@@ -18,29 +18,30 @@ Rule: cite a precedent only for the decision it teaches. Each move
 below ends in a decision.
 1. Identity as a system. A corporate identity is a title, a logo and
    supporting devices gathered in guidelines that fix palettes,
-   typefaces and layouts [S11409]. Decision: a logo job without those
+   typefaces and layouts [S11409][S19115]. Decision: a logo job without those
    rules is half a job; offer the short guidelines
    ([short guidelines](../../playbooks/short-guidelines.md)).
 2. The modernist corporate mark. Paul Rand's IBM logo (1956) was "not
    just an identity but a basic design philosophy" for the company; in
    1972 he added stripes to make the mark lighter, in an eight-stripe
    and a thirteen-stripe version, the finer for refined uses such as
-   executive stationery [S11410]. Decision: draw a bold and a fine
+   executive stationery [S11410][S19113]. Decision: draw a bold and a fine
    version of the same mark
    ([responsive families](../j6/responsive-families.md)).
 3. Identity for institutions. Saul Bass drew the Bell System mark in
-   1969 and AT&T's first globe in 1983 [S11411]; Chermayeff and Geismar,
+   1969 and AT&T's first globe in 1983 [S11411][judgment]; Chermayeff and
+   Geismar,
    founded 1957 as Brownjohn, Chermayeff & Geismar, built marks for
-   Mobil, Chase, PBS and others [S11412]. Decision: a big institution
+   Mobil, Chase, PBS and others [S11412][S19114]. Decision: a big institution
    can carry a plain mark only because the system around it is large.
    A small client with a plain mark and no system has a template.
 4. The consultancy. Wolff Olins began in London in 1965 as a
-   consultancy that specialises in corporate identity [S11413].
+   consultancy that specialises in corporate identity [S11413][S19115].
    Decision: sell the thinking before the drawing; the pack's
    positioning file does that
    ([positioning](../j6/positioning-for-designers.md)).
 5. State and heritage emblems. The UAE emblem was adopted on 9
-   December 1973 and modified in 2008 [S11406]; see
+   December 1973 and modified in 2008 [S11406][S19109]; see
    [Gulf identity cases](gulf-identity-cases.md). Decision: emblems are
    not logos; never borrow their elements.
 6. The screen and the glyph. A currency now has a symbol designed to

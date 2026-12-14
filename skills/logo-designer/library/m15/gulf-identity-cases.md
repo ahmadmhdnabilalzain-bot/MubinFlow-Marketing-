@@ -23,22 +23,23 @@ the day.
    a golden falcon holding a disc with the flag and seven stars, seven
    tail feathers for the seven emirates, and a red scroll with the
    federation's name in Kufic script. Before 22 March 2008 the disc was
-   red and showed an Arab sailboat inside a chain [S11406]. Lesson: a
+   red and showed an Arab sailboat inside a chain [S11406][S19109]. Lesson: a
    state emblem is changed by the state and the old one lingers on old
    signs; a client with government work keeps both versions in the
    archive and the file names say which is current.
 2. Emblem and wordmark are two things. Each of the seven emirates has
-   its own coat of arms or wordmark logo, and some have both [S11406].
+   its own coat of arms or wordmark logo, and some have both [S11406][S19109].
    Lesson: ask which of the two the entity uses where; a letterhead may
    carry the coat of arms while a campaign carries the wordmark.
 3. An identity echoed in a building. The UAE pavilion at Expo 2020 was
    shaped like a falcon in flight, the official symbol of the UAE, and
    an oculus at the roof's apex mirrors the form of the Expo 2020 logo
-   [S11407]. Lesson: a mark with a strong geometric centre can be built;
+   [S11407][S19111]; the logo drew on a 4,000-year-old ring found near
+   Dubai [S19110]. Lesson: a mark with a strong geometric centre can be built;
    test whether the mark survives a change of scale to a ceiling.
 4. Event to legacy. After the six months of the Expo the site became a
    development, earlier branded District 2020 and now Expo City Dubai,
-   with its own logo [S11407]. Lesson: for an event client ask what
+   with its own logo [S11407][judgment]. Lesson: for an event client ask what
    the mark becomes on the last day; a date in the mark ages it.
 5. A symbol made for type. In March 2025 the Central Bank of the UAE
    announced a dirham symbol: two horizontal lines with curved ends,

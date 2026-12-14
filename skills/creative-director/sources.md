@@ -1295,3 +1295,26 @@
   variables include image, text, audience, placement; Meta advises
   against informal tests by switching ad sets on and off, which
   gives inefficient delivery and unreliable results
+
+## S19150
+- title: Little, John D. C. (biography and 1961 paper)
+- publisher: INFORMS
+- url: https://www.informs.org/Explore/History-of-O.R.-Excellence/INFORMS-Award-Namesakes/Little-John-D.-C
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Little's Law L = lambda W: average number in a queueing system
+  equals average arrival rate times average wait; proved in Operations
+  Research 9(3), 1961, 383-401
+
+## S19151
+- title: The Science and Magic of Brand Architecture (2019)
+- publisher: American Marketing Association
+- url: https://www.ama.org/marketing-news/the-science-and-magic-of-brand-architecture/
+- published: 2019-12-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: brand architecture is the organisational strategic framework of
+  a brand's complete offering; portfolio architecture covers brands and
+  sub-brands. Branded house and house of brands are not named on it
+  [judgment]

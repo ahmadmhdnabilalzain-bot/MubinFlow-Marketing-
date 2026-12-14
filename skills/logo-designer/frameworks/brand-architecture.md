@@ -107,15 +107,15 @@ group keeps its mark under pattern 2 until its owner decides.
 
 - The literature names three levels: corporate or umbrella brand,
   endorsed brand or sub-brand, and individual product brand; and two
-  poles, the branded house and the house of brands [S15208]. The
+  poles, the branded house and the house of brands [S15208][S19120]. The
   master-led pattern above is the branded house; "parent alone" is its
   corporate level; where each company keeps its own look and the group
-  hides, it is a house of brands. Endorsed sits between [S15208].
+  hides, it is a house of brands. Endorsed sits between [S15208][S19120].
 - The same source says an architecture is largely the legacy of past
-  management decisions [S15208]. Read what exists before drawing; the
+  management decisions [S15208][S19120]. Read what exists before drawing; the
   mark system must live with the 14 names the client already has.
 - The endorsement should add credibility to the sub-brand in the
-  customer's eyes [S15208]: if it does not, do not endorse.
+  customer's eyes [S15208][S19120]: if it does not, do not endorse.
 - A lockup's size, spacing and position are fixed parts of it [S15202]:
   every pattern is a lockup with a stated clear space.
 

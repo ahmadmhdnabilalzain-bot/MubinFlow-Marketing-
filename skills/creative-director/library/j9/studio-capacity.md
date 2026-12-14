@@ -30,7 +30,7 @@ cent is late by design.
 
 ## Method 3: Little's law for lead time
 
-- Rule: work in progress = throughput x lead time [S8503]. So lead time
+- Rule: work in progress = throughput x lead time [S8503][S19150]. So lead time
   = work in progress / throughput. With 6 jobs open and 3 finished a
   week, a job waits about 2 weeks. Cut open jobs to cut waiting.
 - Starting point: set a limit on open jobs per maker (2 to 3).

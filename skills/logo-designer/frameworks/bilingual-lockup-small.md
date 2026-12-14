@@ -28,7 +28,7 @@ and body) and gives the lockup rules and the measures to run.
    one axis, with equal clear space above and below.
 2. One stem. Match the Arabic stem to the Latin stem with
    `matchWeights` (within 5 percent); never match the point size
-   [S26].
+   [S26][judgment].
 3. Counter against counter. The smallest Arabic counter (a bowl, a
    loop) and the smallest Latin counter must both stay open at 80 px
    wide, by the measure below.

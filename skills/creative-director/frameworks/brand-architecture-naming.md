@@ -85,12 +85,12 @@ dated search note, Arabic transliteration fixed as "Rimal".
 
 - The literature names three levels (corporate or umbrella brand,
   endorsed brand or sub-brand, individual product brand) and two poles,
-  the branded house and the house of brands [S15244]. Here "hybrid" is
+  the branded house and the house of brands [S15244][S19151]. Here "hybrid" is
   the case between them, where the rule must be written.
-- An architecture is largely the legacy of past decisions [S15244]:
+- An architecture is largely the legacy of past decisions [S15244][S19151]:
   read the client's existing names, licences and marks first.
 - The endorsement is meant to add credibility to the sub-brand
-  [S15244]; if the master name does not, do not endorse.
+  [S15244][S19151]; if the master name does not, do not endorse.
 - Names, letters, drawings, shapes and colours can be registered
   [S36]; UAE filing runs through the ministry, with a clearance search
   and a Nice class [S25]; the agent files.

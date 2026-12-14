@@ -89,7 +89,7 @@ approval on record before release
   then reconciles opposing notes and revisions climb.
 - Work-in-progress limit of three live concepts per maker: fits a small
   team; Little's law says average lead time equals work in progress
-  divided by throughput [S8503], so a lower limit shortens waits.
+  divided by throughput [S8503][S19150], so a lower limit shortens waits.
 - Status in the header, not the file name: fits all; the file name
   carries the asset id only.
 - Weekly 20-minute review: fits a team with several live assets; not a
