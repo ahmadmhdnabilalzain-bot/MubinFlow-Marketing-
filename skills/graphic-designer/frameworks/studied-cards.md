@@ -1,5 +1,7 @@
 # Studied cards: judging a small printed piece
 
+Verified: 2026-12-14
+
 Use for a business card inside an identity or campaign job, and for
 any small piece that is handed over and kept: a voucher, a loyalty
 card, a swing tag, an invitation, a menu card, a thank-you slip. The
@@ -155,3 +157,20 @@ painted the brand green. B is stronger: each side has one job, the
 finish budget goes to one place, few facts, and Arabic has its own
 side at equal weight. A is the navy-and-gold default with a bar
 chart, three finishes and Arabic as a caption.
+
+## Choosing
+
+- Starting a card job: open the client's category and one distant
+  category. Not only the nearest.
+- A card that must be kept: open the studies that give each side one
+  job. Not a pattern that spends on both sides.
+- A study that fits the brief too neatly: it is the default; strike it.
+- A client who wants a copy: show the move it makes, not the surface.
+- Near alternative: reading the pattern index only; it costs the
+  detail of why a card works.
+
+## Traps
+
+- Copying the surface of a study.
+- Judging by one study: the set holds a range of moves.
+- Reading the studies as a proof of the client's sales.

@@ -127,3 +127,21 @@ in the image; verify after the build.
 
 Is the failing part something the platform cannot do? Change the design
 to what the medium holds before asking for a workaround.
+
+## Choosing
+
+- A page that must reflow: design with real content and breakpoints.
+  Not fixed line breaks.
+- An effect the browser cannot do cheaply (heavy blur, large
+  animated shadows): ask the developer before signing off.
+- A custom font: ask for named fallbacks with matched metrics and
+  an Arabic face loaded with the page.
+- A no-code builder: design to its blocks. Not beyond them.
+- Near alternative: an image for a complex shape; it costs
+  accessibility and weight.
+
+## Traps
+
+- A design with text baked into the image.
+- Hover-only states, which touch screens never show.
+- Full-screen video heroes on UAE mobile networks without a poster.

@@ -1,5 +1,7 @@
 # Studied social and campaign work: what to open, how to judge
 
+Verified: 2026-12-14
+
 Use for a post, carousel, offer graphic, launch, event or campaign
 set, at the start to read the field and again when choosing between
 candidates. The studies live in the shared taste pack at
@@ -170,3 +172,20 @@ per slide, the price set large on slide 1 and the amber kept for the
 order line on slide 5. B is stronger: one thing per frame, a recipe
 with one variable, the accent kept for the action, the price early.
 A has better single pictures and no set.
+
+## Choosing
+
+- A post or offer: open the nearest two and one from another row.
+- A launch or event: open studies that set a series. Not single
+  posts.
+- Choosing between candidates: read the six questions beside the
+  studies (see make first, then filter).
+- A feed not read in the studies: the captures are web campaign and
+  offer pages; their feeds were not read, so do not cite feed results.
+- Near alternative: the ten patterns on the index; it costs depth.
+
+## Traps
+
+- Taking a web page layout as a feed asset without reframing.
+- Copying a brand's offer device when the client's offer differs.
+- Reading these as performance evidence; they are craft studies.

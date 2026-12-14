@@ -111,3 +111,20 @@ still says "Skip a delivery"; recorded with date.
 Compare the design with the live product side by side at 100%. Any
 difference in label, figure or feature is a defect; fix it before
 touching style.
+
+## Choosing
+
+- A real screen of the live product: use it, dated. Not a
+  re-imagined screen that shows more than the product does.
+- A product in design: label it as a mock-up. Not a shipping claim.
+- Abstract app background: fine if nobody reads it as the product.
+- A screen with personal data: invent data or use consented
+  examples. Not a real customer's record.
+- Near alternative: a short screen recording from `video-editing`; it
+  costs file weight but shows the real flow.
+
+## Traps
+
+- A screen cropped so a missing step looks absent from the flow.
+- A screenshot of an old version after a redesign.
+- A phone frame that is the wrong shape for the target platform.
