@@ -1,18 +1,45 @@
-# Hero lab C: one gate, 31 strands
+# Hero lab C, round two: one gate, 31 strands, real work
 
 ## The concept in 5 lines
 
-1. The hero shows the product's one promise as a single object: **a
-   glass gate**. 31 strands, one per specialist, enter it as tangled,
-   restless work and leave it as 31 straight, orderly lines.
-2. Nothing leaves the gate until the client approves; scrolling moves
-   the story through plan, make, approve, and the gate stamps a tick.
-3. The headline is real HTML text and the first thing painted; the
-   scene is a lazy layer that arrives after it.
-4. The idea is the brand line made visible: "31 specialists. Your
-   final say." The count is literal, the gate is the final say.
-5. The same geometry is a static SVG poster (the fallback), so the
-   page is complete before, and without, WebGL.
+1. A glass gate. 31 strands, one per specialist, enter it as tangled
+   work and leave it as 31 straight lines.
+2. Real deliverables ride the strands through the gate: a post, an
+   ad, a logo pack, a website page, an SEO and GEO card. They enter
+   as dim drafts and leave lit, with a tick.
+3. Plan, Make, Decide. At "You decide." the post card parks at the
+   gate and a real Approve / Revise panel appears. Approve flares the
+   gate, snaps the strands straight, stamps a tick and releases the
+   card. Revise kicks it back.
+4. The headline is real HTML text, painted first. The scene is a lazy
+   layer that arrives after it, with a designed poster underneath.
+5. Under the story: the 31 roles by name (from `org/org.json`), and a
+   prices band with the real price rows. No VAT anywhere (LEDGER 4io).
+
+## What changed in round two
+
+- GSAP removed (4dx). Lenis smooths the scroll; `src/scroll.js` maps
+  it to a progress value and the five beats. Magnetic buttons are plain
+  pointer code.
+- Text column locked: copy sits in one column (40 vw), the strands and
+  cards fade in from the column's edge, so nothing runs behind text.
+- No voids: the stage is 400 svh, every beat has a headline, a list
+  and a scene element, and the closing line holds to the end. A beat
+  swap is a 0.22 s hide, then a 0.55 s show, never a held dim state.
+- Scene: textured deliverable cards (canvas textures, drawn in code),
+  520 depth particles with parallax, an idle camera drift plus pointer
+  parallax, a frosted refraction pass with edge blur and chromatic
+  split, a shockwave ring and 3x bloom at the approve moment, and
+  strands that snap straight on approve.
+- Phone: one short sentence, both buttons above the fold, the gate
+  placed from the measured text height, the slab sized to the width so
+  it is never cut. At 320 px the buttons sit above the gate.
+- The "31" bar is gone. The five service areas stay on wide screens,
+  at 13 px and up, in AA contrast. Arabic body copy is larger (about
+  19 px), white, and shorter.
+- Hero price note removed. Copy follows `site/content` on
+  `origin/claude/site-design`: "SEO and GEO" (4ip), price rows as on
+  the site.
 
 ## Why it beats the obvious routes
 
@@ -30,44 +57,28 @@
 
 ## Techniques
 
-- three.js 0.178, raw (no R3F) (src/scene.js): One scene, no React cost.
-- 31 ribbons built in the vertex shader (src/shaders.js): Constant pixel
-  width, no CPU per frame, 13.7k vertices.
-- Render target, then one glass pass (src/gate.glsl.js): Refraction, chromatic
-  split and bloom in one fullscreen shader.
-- Bloom from the mip chain (`textureLod`) (same): Glow without a
-  post-processing library.
-- SDF glass slab, rim light, sweep, tick stamp (same): Looks like material,
-  costs a few maths ops.
-- Pointer bends the strands, hover and click pulse the gate (`scene.js`,
-  `main.js`): the visitor touches the work.
-- GSAP ScrollTrigger drives the 5 beats (src/scroll.js): Scroll story over a
-  sticky frame, no pinning jank.
-- Lenis smooth scroll, magnetic buttons (src/scroll.js): Feel, loaded on first
-  intent only.
-- Adaptive pixel ratio, frame-time guard (scene.js): Steps down, then falls
-  back to the poster.
-- Portrait mode turns the flow vertical (shader uniform `uPortrait`): the gate
-  is a horizontal bar on a phone.
-- RTL mirrors the flow (uniform `uDir`, CSS): Real right-to-left, not a
-  flipped screenshot.
-- One generator for both languages (scripts/gen-pages.mjs): `/en/` and `/ar/`
-  from one content file.
+- three.js 0.178, raw (`scene.js`): one scene, no React cost.
+- 31 ribbons built in the vertex shader (`shaders.js`).
+- Render target, then one glass pass (`gate.glsl.js`): refraction,
+  frosted edge blur, chromatic split, mip-chain bloom, shockwave.
+- Deliverable cards as canvas textures (`card-art.js`, `cards.js`).
+- Depth particles (`dust.js`), camera drift and pointer parallax.
+- Lenis and an own progress map (`scroll.js`), no GSAP.
+- Adaptive pixel ratio, frame-time guard, poster fallback.
+- Portrait turns the flow vertical (`uPortrait`); RTL mirrors it
+  (`uDir`).
+- One generator for both languages (`scripts/gen-pages.mjs`).
 
-Palette: ink #10151c, paper #f4f6f8, viridian #0b6b57 (light
-surfaces), mint #4fbfa3 (dark-mode accent), grey ramp. The shader
-colours are mint and paper only. Wordmarks are copied unaltered from
-`origin/claude/site-design` (`public/brand/`). Type: IBM Plex Sans and
-IBM Plex Sans Arabic, self-hosted woff2 (latin 400/600, arabic 400/600),
-two preloaded per language.
+Palette: ink #10151c, paper #f4f6f8, viridian #0b6b57, mint #4fbfa3,
+grey ramp. Wordmarks copied unaltered from `origin/claude/site-design`.
+Type: IBM Plex Sans and IBM Plex Sans Arabic, self-hosted.
 
 ## Configurable pieces
 
-- Sign-up URL: `site.config.json` (`signupUrl`), or the `SIGNUP_URL`
-  environment variable at build time. The value there is a placeholder.
-- Prices link goes to `#prices`, the section under the hero.
-- URL flags for testing: `?scene=force` (run the scene on a software
-  renderer), `?scene=off` (poster only).
+- Sign-up URL: `site.config.json` or `SIGNUP_URL` at build time (a
+  placeholder value).
+- Test flags: `?scene=force` runs the scene on a software renderer,
+  `?scene=off` shows the poster.
 
 ## Fallback ladder
 
@@ -83,72 +94,3 @@ two preloaded per language.
    layout (the three beats are listed under the hero).
 5. No JavaScript: the page is the poster plus all text and both buttons.
 
-## Measured numbers
-
-Method: `skills/web-developer/playbooks/measure-in-sandbox.md`.
-Lighthouse 12.6.1, emulated phone (Moto G Power, 4x CPU slowdown,
-simulated slow 4G), headless Chromium 1243 from `/opt/pw-browsers`,
-`vite preview` on localhost, three runs each. Lab numbers, not field.
-
-- `/en/`, poster path: LCP 1285, 1303, 1280 (median 1285) ms; CLS 0.0000; TBT
-  62, 58, 78.
-- `/ar/`, poster path: LCP 1730, 1726, 1727 (median 1727) ms; CLS 0.0002; TBT
-  14, 389, 144.
-- `/en/?scene=force`, scene loaded: LCP 1325, 1296, 1289 ms; CLS 0.0001; TBT
-  see below.
-- `/ar/?scene=force`, scene loaded: LCP 1809 (1 run) ms; CLS 0.0002; TBT see
-  below.
-
-- The LCP element is the paragraph under the headline in every run:
-  text, not the canvas. Gate: 2.5 s. Passed with margin on both
-  languages. CLS gate 0.1: passed (at most 0.0002).
-- Arabic LCP is about 0.45 s later than English: the Arabic face
-  (about 43 KB) is the long pole; the swap is metric-matched, so CLS
-  stays at 0.0002.
-- **TBT with the scene running is 89 to 140 s in this sandbox.** That
-  is SwiftShader, a CPU software renderer, drawing every frame on the
-  main thread under 4x throttling. It says nothing about a real GPU
-  and is reported only so nobody reads the poster-path TBT as the
-  scene's. Production never takes this path: a software renderer is
-  detected and gets the poster (that is why the default rows above
-  have a low TBT). TBT on a real phone GPU is **unmeasured**.
-- First-load transfer (EN): HTML 6.6 KB gz, CSS 2.5 KB gz, JS 1.7 KB
-  gz, two fonts 46 KB. After load and on first intent: `scroll.js`
-  (GSAP, ScrollTrigger, Lenis) 50 KB gz. Only if the device passes the
-  gate: `scene.js` (three.js, tree-shaken) 120 KB gz.
-- Scene cost, by construction: 31 ribbons, 13,702 vertices, 13,640
-  triangles, one render target (full size, mipmapped), two draw calls
-  a frame. Pixel ratio capped at 1.75 (1.5 on coarse pointers).
-- Arabic: `text-hygiene.mjs` returned CLEAN, `dialect-markers.mjs`
-  returned "avoid 0; gulf support 0; no blocking marker".
-
-## Files
-
-- `shots/en-<w>.jpg`, `shots/ar-<w>.jpg` for w in 320, 375, 414, 768,
-  1024, 1280, 1440, 1920 (first screen, scene running).
-- `shots/motion-1440.webm` (9.5 s), `shots/motion-375.webm` (7.8 s):
-  scroll through all five beats with a pointer sweep. Recorded on a
-  software renderer, so the frame rate in the video is low (about 10
-  fps); on a GPU it runs at the display rate.
-- `scripts/shots.mjs` reproduces all of them (`stills`, `video`).
-
-## Honest weak points
-
-- Never run on a real GPU or a real phone. Every frame here came from
-  SwiftShader. Frame time, heat and battery on a mid Android phone are
-  unknown; the adaptive pixel ratio and the poster fallback are the
-  safety net, not a measurement.
-- The glass is faked (a signed-distance slab, refraction by offsetting
-  the scene texture), not a physical transmission material. It reads as
-  glass from a distance; close up it is a capsule with a bright rim.
-- At 320 px the buttons sit on top of the gate. Readable, not elegant.
-- The reduced-motion layout works but is plainer than the scene by
-  design; the poster slab is close to, not identical with, the live one.
-- Only a hero and a prices band exist. There is no second section that
-  carries the pitch past the first screen.
-- The sign-up URL is a placeholder (`site.config.json`).
-- The pack's motion rule says GSAP is not used (LEDGER 4dx); the brief
-  for this lab asked for ScrollTrigger, so it is used here.
-- A shared preview on port 4173 was in use by another process at the
-  start; this project previews on 4373. One `pkill` of a preview on
-  4173 was run before that was clear.

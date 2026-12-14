@@ -1,50 +1,59 @@
 import Lenis from 'lenis';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { state } from './state.js';
 
-gsap.registerPlugin(ScrollTrigger);
-const CUT = [0, 0.2, 0.42, 0.64, 0.84];
+// Beat starts as a share of the stage scroll. No GSAP: Lenis smooths
+// the scroll and this file maps it to a 0..1 progress.
+const CUT = [0, 0.18, 0.4, 0.62, 0.84];
 
 export function initScroll(frame) {
   const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
-  gsap.ticker.lagSmoothing(0);
+  const loop = (t) => { lenis.raf(t); requestAnimationFrame(loop); };
+  requestAnimationFrame(loop);
 
   const beats = [...frame.querySelectorAll('.beat')];
   const stage = frame.parentElement;
+  const box = document.getElementById('approve');
+  function reset() {
+    state.approved = false;
+    if (!box) return;
+    box.classList.remove('is-done');
+    box.querySelector('.ap-done').hidden = true;
+  }
   let shown = -1;
   function show(i) {
     if (i === shown) return;
     shown = i; state.beat = i;
+    if (i < 3) reset();
     beats.forEach((b, k) => {
       const on = k === i;
       b.classList.toggle('is-on', on);
       b.setAttribute('aria-hidden', on ? 'false' : 'true');
     });
   }
-  ScrollTrigger.create({
-    trigger: stage, start: 'top top', end: 'bottom bottom',
-    onUpdate: (s) => {
-      const p = s.progress; state.p = p;
-      let i = 0;
-      CUT.forEach((c, k) => { if (p >= c) i = k; });
-      show(i);
-    },
-  });
+  function update() {
+    const r = stage.getBoundingClientRect();
+    const span = Math.max(1, r.height - innerHeight);
+    const p = Math.min(1, Math.max(0, -r.top / span));
+    state.p = p;
+    let i = 0;
+    CUT.forEach((c, k) => { if (p >= c) i = k; });
+    show(i);
+  }
+  lenis.on('scroll', update);
+  addEventListener('scroll', update, { passive: true });
+  update();
 
-  // Magnetic buttons.
   if (matchMedia('(hover: hover)').matches) {
     frame.querySelectorAll('.btn').forEach((b) => {
-      const mx = gsap.quickTo(b, 'x', { duration: 0.5, ease: 'power3' });
-      const my = gsap.quickTo(b, 'y', { duration: 0.5, ease: 'power3' });
       b.addEventListener('pointermove', (e) => {
         const r = b.getBoundingClientRect();
-        mx((e.clientX - r.left - r.width / 2) * 0.22);
-        my((e.clientY - r.top - r.height / 2) * 0.3);
+        const x = (e.clientX - r.left - r.width / 2) * 0.2;
+        const y = (e.clientY - r.top - r.height / 2) * 0.3;
+        b.style.transform = `translate(${x}px,${y}px)`;
       });
-      b.addEventListener('pointerleave', () => { mx(0); my(0); });
+      b.addEventListener('pointerleave', () => {
+        b.style.transform = '';
+      });
     });
   }
   document.querySelectorAll('a[href^="#"]').forEach((a) => {

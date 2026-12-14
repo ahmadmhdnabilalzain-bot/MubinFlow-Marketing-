@@ -35,25 +35,29 @@ async function video(b, w, h, lang, name) {
     isMobile: w < 800, hasTouch: w < 800 });
   const pg = await ctx.newPage();
   await pg.goto(`${BASE}/${lang}/?scene=force`);
-  await pg.waitForTimeout(1000);
-  // Wall-clock scroll and pointer sweep in the page: 5 s, any fps.
-  await pg.evaluate(() => new Promise((done) => {
+  await pg.waitForTimeout(900);
+  // Wall-clock scroll from a to b over ms, with a pointer sweep.
+  const run = (a, z, ms) => pg.evaluate(([a, z, ms]) => new Promise((ok) => {
     const fr = document.querySelector('.frame');
-    const total = document.querySelector('.stage').offsetHeight
+    const tot = document.querySelector('.stage').offsetHeight
       - innerHeight;
     const t0 = performance.now();
     const ease = (k) => k * k * (3 - 2 * k);
     (function step(n) {
-      const k = Math.min(1, (n - t0) / 5000);
-      scrollTo(0, total * ease(k));
-      fr.dispatchEvent(new PointerEvent('pointermove', {
-        bubbles: true, clientX: innerWidth * (0.5 + 0.25 * Math.sin(k * 9)),
-        clientY: innerHeight * (0.5 + 0.2 * Math.cos(k * 7)),
-      }));
-      if (k < 1) requestAnimationFrame(step); else done();
+      const k = Math.min(1, (n - t0) / ms);
+      scrollTo(0, tot * (a + (z - a) * ease(k)));
+      fr.dispatchEvent(new PointerEvent('pointermove', { bubbles: true,
+        clientX: innerWidth * (0.5 + 0.25 * Math.sin(k * 6)),
+        clientY: innerHeight * (0.55 + 0.15 * Math.cos(k * 5)) }));
+      if (k < 1) requestAnimationFrame(step); else ok();
     }(t0));
-  }));
-  await pg.waitForTimeout(400);
+  }), [a, z, ms]);
+  await run(0, 0.72, 4200);
+  await pg.waitForTimeout(500);
+  await pg.click('#btn-approve').catch(() => {});
+  await pg.waitForTimeout(2200);
+  await run(0.72, 1, 1800);
+  await pg.waitForTimeout(300);
   const v = pg.video();
   await ctx.close();
   await v.saveAs(`shots/${name}.webm`);
@@ -64,6 +68,7 @@ if (mode === 'stills') await stills(b);
 if (mode === 'video') {
   await video(b, 1440, 900, 'en', 'motion-1440');
   await video(b, 375, 812, 'en', 'motion-375');
+  await video(b, 375, 812, 'ar', 'motion-375-ar');
 }
 if (mode === 'one') {
   const ctx = await b.newContext({ viewport: { width: +process.argv[3],

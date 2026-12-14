@@ -1,16 +1,16 @@
 // GLSL for the strand ribbons and the glass gate pass.
 export const strandVert = /* glsl */ `
 uniform float uTime, uGate, uEnergy, uHalf, uAcross, uDir, uPortrait;
-uniform float uWidth;
+uniform float uWidth, uSnap, uSpan;
 uniform vec2 uPtr, uRes;
 attribute vec2 aUS;
 attribute vec4 aA, aB, aC;
-varying float vU, vSide, vW, vPh, vSp, vZ;
+varying float vU, vSide, vW, vPh, vSp, vZ, vF;
 
 vec3 flow(float x) {
   float s = aC.x;
   float yo = (s - .5) * .95;
-  float yc = (s - .5) * 1.1 + uEnergy * (
+  float yc = (s - .5) * 1.1 + uEnergy * (1. - uSnap) * (
     aA.x * sin(aA.y * x + aA.z + uTime * aA.w)
     + aB.x * sin(aB.y * x + aB.z + uTime * aB.w));
   float w = smoothstep(uGate - .45, uGate + .02, x);
@@ -37,12 +37,13 @@ void main() {
   vU = aUS.x; vSide = aUS.y; vPh = aC.w; vSp = aC.z;
   vW = smoothstep(uGate - .45, uGate + .02, x);
   vZ = flow(x).z;
+  vF = smoothstep(uGate - uSpan, uGate - uSpan + .6, x);
 }`;
 
 export const strandFrag = /* glsl */ `
 precision highp float;
 uniform float uTime, uPulse, uIntro;
-varying float vU, vSide, vW, vPh, vSp, vZ;
+varying float vU, vSide, vW, vPh, vSp, vZ, vF;
 
 void main() {
   float edge = 1. - smoothstep(.4, 1., abs(vSide));
@@ -56,7 +57,7 @@ void main() {
   b *= 1. - smoothstep(uIntro - .14, uIntro, vU * .92);
   float hot = clamp(pk * .6 + vW * .3 + wave * .6 + uPulse * vW, 0., 1.);
   vec3 col = mix(vec3(.31, .75, .64), vec3(.957, .965, .973), hot);
-  gl_FragColor = vec4(col * b * edge, 1.);
+  gl_FragColor = vec4(col * b * edge * vF, 1.);
 }`;
 
 export const quadVert = /* glsl */ `

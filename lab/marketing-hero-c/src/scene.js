@@ -7,19 +7,21 @@ import { state } from './state.js';
 import { buildStrands } from './strand-geo.js';
 import { strandVert, strandFrag, quadVert } from './shaders.js';
 import { gateFrag } from './gate.glsl.js';
+import { makeCards, stepCards } from './cards.js';
+import { makeDust } from './dust.js';
 
 // Gate position along the flow per beat, and how hard the strands work.
 const KEY = [
-  { f: 0, e: 0.7, g: 0.0, s: 0 },
-  { f: -0.02, e: 0.9, g: 0.2, s: 0 },
-  { f: -0.045, e: 1.2, g: 0.5, s: 0 },
-  { f: -0.07, e: 0.95, g: 1.0, s: 1 },
-  { f: -0.07, e: 0.8, g: 1.0, s: 1 },
+  { f: 0, e: 0.7, g: 0.0 },
+  { f: -0.005, e: 0.9, g: 0.2 },
+  { f: -0.01, e: 1.2, g: 0.5 },
+  { f: -0.02, e: 0.95, g: 1.0 },
+  { f: -0.02, e: 0.8, g: 1.0 },
 ];
 const lerp = (a, b, t) => a + (b - a) * t;
 
 export function createScene(canvas, gl, opts) {
-  const { dir, onFail, keep } = opts;
+  const { dir, onFail, keep, labels } = opts;
   const coarse = matchMedia('(pointer: coarse)').matches;
   let dpr = Math.min(devicePixelRatio || 1, coarse ? 1.5 : 1.75);
   const renderer = new WebGLRenderer({
@@ -40,6 +42,7 @@ export function createScene(canvas, gl, opts) {
     uPortrait: { value: 0 }, uWidth: { value: 2 },
     uPtr: { value: new Vector2(9, 9) }, uRes: { value: new Vector2(1, 1) },
     uPulse: { value: 0 }, uIntro: { value: 0 },
+    uSnap: { value: 0 }, uSpan: { value: 1 },
   };
   const strands = new Mesh(buildStrands(), new ShaderMaterial({
     uniforms: U, vertexShader: strandVert, fragmentShader: strandFrag,
@@ -48,12 +51,20 @@ export function createScene(canvas, gl, opts) {
   }));
   strands.frustumCulled = false;
   scene.add(strands);
+  strands.renderOrder = 0;
+  const set = makeCards(labels, dir < 0);
+  set.group.renderOrder = 2;
+  scene.add(set.group);
+  const dust = makeDust(520, 1.6);
+  dust.renderOrder = 1;
+  scene.add(dust);
 
   const G = {
     tScene: { value: rt.texture }, uRes: U.uRes, uAsp: { value: 1.6 },
     uGate: U.uGate, uDir: U.uDir, uPortrait: U.uPortrait,
     uTime: U.uTime, uPulse: U.uPulse, uGlow: { value: 0 },
     uStamp: { value: 0 }, uScroll: { value: 0 }, uIntro: U.uIntro,
+    uFlare: { value: 0 }, uSlab: { value: 0.8 },
   };
   const quad = new Mesh(new PlaneGeometry(2, 2), new ShaderMaterial({
     uniforms: G, vertexShader: quadVert, fragmentShader: gateFrag,
@@ -81,11 +92,18 @@ export function createScene(canvas, gl, opts) {
     U.uAcross.value = portrait ? Math.min(1, asp * 1.35) : 1;
     U.uWidth.value = Math.max(1.6, 1.5 * dpr) * (portrait ? 1 : 1.05);
     G.uAsp.value = asp;
-    base = 0.66;
+    base = 0.7;
+    const c = document.querySelector('.copy').getBoundingClientRect();
+    let edge;
     if (portrait) {
-      const c = document.querySelector('.copy').getBoundingClientRect();
-      base = Math.min(0.86, Math.max(0.72, (c.bottom + 76) / h));
+      base = Math.min(0.88, Math.max(0.6, (c.bottom + 70) / h));
+      edge = c.bottom / h;
+    } else {
+      edge = dir > 0 ? c.right / w : 1 - c.left / w;
     }
+    U.uSpan.value = Math.max(0.5, (base - edge) * 2 * U.uHalf.value);
+    G.uSlab.value = portrait ? Math.min(0.8, asp * 0.86) : 0.8;
+    dust.material.uniforms.uPx.value = 5 * dpr * (h / 900 + 0.4);
   }
 
   const cur = { f: 0, e: 0.7, g: 0, s: 0 };
@@ -94,7 +112,7 @@ export function createScene(canvas, gl, opts) {
     const i = Math.min(4, state.beat);
     tgt = KEY[i];
     const k = 1 - Math.exp(-dt * 2.6);
-    for (const n of ['f', 'e', 'g', 's']) cur[n] = lerp(cur[n], tgt[n], k);
+    for (const n of ['f', 'e', 'g']) cur[n] = lerp(cur[n], tgt[n], k);
     const half = U.uHalf.value;
     const ptrX = state.ptr.on ? state.ptr.x : 0;
     const sc = U.uPortrait.value ? 0.5 : 1;
@@ -102,24 +120,28 @@ export function createScene(canvas, gl, opts) {
     U.uGate.value = (f * 2 - 1) * half;
     U.uEnergy.value = cur.e;
     G.uGlow.value = cur.g;
+    cur.s = lerp(cur.s, state.approved ? 1 : 0, 1 - Math.exp(-dt * 5));
     G.uStamp.value = cur.s;
     G.uScroll.value = state.p;
   }
 
-  function pointer() {
-    const half = U.uHalf.value;
+  function pointer(t) {
     const p = state.ptr;
-    if (!p.on) { U.uPtr.value.set(9, 9); return; }
-    const asp = w / h;
-    const wx = p.x * asp; const wy = p.y;
-    const port = U.uPortrait.value;
-    const along = port ? -wy : wx * dir;
-    const across = port ? wx : wy;
-    U.uPtr.value.set(along, across / Math.max(0.5, U.uAcross.value));
-    cam.position.x = lerp(cam.position.x, p.x * 0.06, 0.05);
-    cam.position.y = lerp(cam.position.y, p.y * 0.04, 0.05);
+    const px = p.on ? p.x : 0; const py = p.on ? p.y : 0;
+    if (p.on) {
+      const asp = w / h; const port = U.uPortrait.value;
+      const wx = p.x * asp;
+      const along = port ? -p.y : wx * dir;
+      const across = port ? wx : p.y;
+      U.uPtr.value.set(along, across / Math.max(0.5, U.uAcross.value));
+    } else U.uPtr.value.set(9, 9);
+    // Idle drift plus pointer parallax.
+    const tx = Math.sin(t * 0.21) * 0.07 + px * 0.1;
+    const ty = Math.cos(t * 0.17) * 0.045 + py * 0.06;
+    cam.position.x = lerp(cam.position.x, tx, 0.04);
+    cam.position.y = lerp(cam.position.y, ty, 0.04);
     cam.lookAt(0, 0, 0);
-    void half;
+    dust.material.uniforms.uTime.value = t;
   }
 
   let raf = 0; let last = 0; let visible = true; let t = 0;
@@ -135,7 +157,15 @@ export function createScene(canvas, gl, opts) {
     U.uIntro.value = (1 - Math.pow(1 - k, 3)) * 1.2;
     state.pulse *= Math.exp(-dt * 1.8);
     U.uPulse.value = state.pulse;
-    ease(dt); pointer();
+    state.flare *= Math.exp(-dt * 0.9);
+    state.snap *= Math.exp(-dt * 1.3);
+    state.kick *= Math.exp(-dt * 3);
+    G.uFlare.value = state.flare;
+    U.uSnap.value = Math.min(1, state.snap * 1.4);
+    ease(dt); pointer(t);
+    stepCards(set, { dt, t, gate: U.uGate.value, half: U.uHalf.value,
+      dir, portrait: U.uPortrait.value > 0.5, across: U.uAcross.value,
+      state, span: U.uSpan.value });
     renderer.setRenderTarget(rt);
     renderer.render(scene, cam);
     renderer.setRenderTarget(null);

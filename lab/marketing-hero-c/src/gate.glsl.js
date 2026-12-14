@@ -5,7 +5,7 @@ precision highp float;
 uniform sampler2D tScene;
 uniform vec2 uRes;
 uniform float uAsp, uGate, uDir, uPortrait, uTime, uPulse, uGlow, uStamp;
-uniform float uScroll, uIntro;
+uniform float uScroll, uIntro, uFlare, uSlab;
 varying vec2 vUv;
 
 vec2 toFlow(vec2 p) {
@@ -19,7 +19,7 @@ float gate(vec2 q) {
   vec2 d = q - vec2(uGate, 0.);
   float a = .05;
   d = mat2(cos(a), -sin(a), sin(a), cos(a)) * d;
-  return box(d, vec2(.115, .8), .1);
+  return box(d, vec2(.115, uSlab), .1);
 }
 float seg(vec2 p, vec2 a, vec2 b) {
   vec2 pa = p - a, ba = b - a;
@@ -41,12 +41,14 @@ void main() {
   float gin = smoothstep(.3, .85, uIntro);
   float inside = (1. - smoothstep(-.004, .004, d)) * gin;
   float depth = clamp(-d / .115, 0., 1.);
-  float k = pow(1. - depth, 2.) * .14 * inside;
+  float k = pow(1. - depth, 2.) * .11 * inside;
   vec2 off = -nw * k / vec2(uAsp * 2., 2.);
   vec3 c;
-  c.r = texture2D(tScene, vUv + off * 1.18).r;
+  c.r = texture2D(tScene, vUv + off * 1.06).r;
   c.g = texture2D(tScene, vUv + off).g;
-  c.b = texture2D(tScene, vUv + off * .82).b;
+  c.b = texture2D(tScene, vUv + off * .94).b;
+  vec3 fr = textureLod(tScene, vUv + off * 1.1, 2.4).rgb;
+  c = mix(c, fr, smoothstep(.55, 0., depth) * inside * .55);
 
   vec3 bl = vec3(0.);
   vec2 px = 14. / uRes;
@@ -56,7 +58,7 @@ void main() {
   bl += textureLod(tScene, vUv + vec2(px.x, -px.y), 3.).rgb * .15;
   bl += textureLod(tScene, vUv - vec2(px.x, -px.y), 3.).rgb * .15;
   bl += textureLod(tScene, vUv, 6.).rgb * .6;
-  c += bl * (.55 + .5 * uGlow + .6 * uPulse);
+  c += bl * (.42 + .4 * uGlow + .5 * uPulse + 1.9 * uFlare);
 
   vec3 mint = vec3(.31, .75, .64), paper = vec3(.957, .965, .973);
   float rim = pow(1. - depth, 3.) * inside;
@@ -65,8 +67,12 @@ void main() {
   float band = exp(-pow((dot(g, vec2(.78, .62)) - sweep) / .045, 2.));
   c = mix(c, c * .86 + vec3(.012, .04, .034), inside);
   float ol = smoothstep(.008, .0, abs(d + .004)) * gin;
-  c += paper * rim * .34 + paper * band * .2 * inside + paper * ol * .4;
-  c += mint * exp(-max(d, 0.) * 11.) * (.05 + .08 * uGlow + .1 * uPulse) * gin;
+  c += paper * rim * (.4 + 1.2 * uFlare);
+  c += paper * band * .2 * inside + paper * ol * .4;
+  float halo = .05 + .08 * uGlow + .1 * uPulse + .5 * uFlare;
+  c += mint * exp(-max(d, 0.) * 11.) * halo * gin;
+  float rg = length(g) - (1. - uFlare) * 1.6;
+  c += mint * exp(-pow(rg / .06, 2.)) * uFlare * .7;
 
   vec2 ctr = mix(vec2(uGate * uDir, 0.), vec2(0., -uGate), uPortrait);
   vec2 s = (p - ctr) * 11.;

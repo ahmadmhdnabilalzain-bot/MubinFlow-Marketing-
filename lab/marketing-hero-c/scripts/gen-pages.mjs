@@ -2,12 +2,12 @@
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { content } from '../src/content.mjs';
 import { posterSvg } from './gen-poster.mjs';
+import { esc, beat, rosterSection, pricesSection }
+  from './page-parts.mjs';
 
 const cfg = JSON.parse(readFileSync('site.config.json', 'utf8'));
 const signup = process.env.SIGNUP_URL || cfg.signupUrl;
 const poster = posterSvg();
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-
 const fontLinks = (c) => {
   const f = c.lang === 'ar'
     ? ['ibm-plex-sans-arabic-arabic-600', 'ibm-plex-sans-arabic-arabic-400',
@@ -17,16 +17,9 @@ const fontLinks = (c) => {
     + `href="/fonts/${n}-normal.woff2" crossorigin>`).join('\n  ');
 };
 
-const beat = (b, i) => `<div class="beat" data-beat="${i + 1}" `
-  + `aria-hidden="true"><p class="kicker"><span>${b.n}</span> `
-  + `${esc(b.k)}</p><h2>${esc(b.h)}</h2><p class="lede">${esc(b.p)}</p>`
-  + '</div>';
-
 function page(c) {
-  const ticks = Array.from({ length: 31 },
-    (_, i) => `<i style="--i:${i}"></i>`).join('');
   const areas = c.areas.map((a) => `<li>${esc(a)}</li>`).join('');
-  const beats = c.beats.map(beat).join('');
+  const beats = c.beats.map((b, i) => beat(b, i, c)).join('');
   return `<!doctype html>
 <html lang="${c.lang}" dir="${c.dir}">
 <head>
@@ -39,13 +32,15 @@ function page(c) {
   <link rel="alternate" hreflang="ar" href="${cfg.origin}/ar/">
   <link rel="icon" href="/brand/favicon.svg">
   ${fontLinks(c)}
-  <script>try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)
-    document.documentElement.classList.add('rm')}catch(e){}</script>
+  <script>var d=document.documentElement;d.classList.add('js');
+  try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)
+    d.classList.add('rm')}catch(e){}</script>
   <script type="module" src="/src/main.js"></script>
   <noscript><style>.stage{height:auto}.frame{position:relative}
   </style></noscript>
 </head>
-<body data-signup="${signup}">
+<body data-signup="${signup}"
+ data-cards="${esc(JSON.stringify(c.cards)).replace(/\"/g, '&quot;')}">
 <a class="skip" href="#prices">${esc(c.skip)}</a>
 <main>
 <section class="stage" id="top" aria-label="${esc(c.stageLabel)}">
@@ -72,7 +67,6 @@ function page(c) {
       fill="none" stroke="currentColor" stroke-width="1.8"/></svg></a>
      <a class="btn btn-ghost" href="#prices">${esc(c.prices)}</a>
     </div>
-    <p class="from">${esc(c.from)}</p>
    </div>
    ${beats}
    <div class="beat" data-beat="4" aria-hidden="true">
@@ -86,20 +80,11 @@ function page(c) {
   </div>
   <footer class="rail">
    <ul class="areas" aria-label="${esc(c.areasLabel)}">${areas}</ul>
-   <div class="meter" aria-hidden="true"><b>31</b>
-    <div class="ticks">${ticks}</div></div>
   </footer>
  </div>
 </section>
-<section class="prices" id="prices">
- <div class="wrap">
-  <p class="eyebrow dark">${esc(c.pricesEyebrow)}</p>
-  <h2>${esc(c.pricesH)}</h2>
-  <p class="lede">${esc(c.pricesP)}</p>
-  <div class="cta"><a class="btn btn-solid" href="${signup}">
-   <span>${esc(c.start)}</span></a></div>
- </div>
-</section>
+${rosterSection(c)}
+${pricesSection(c, signup)}
 </main>
 <footer class="foot"><div class="wrap">
  <img src="/brand/mubinflow-wordmark-ink.svg" alt="MubinFlow"

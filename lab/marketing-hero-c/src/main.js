@@ -48,6 +48,26 @@ function onIntent(fn) {
   setTimeout(run, 6000);
 }
 
+function cardLabels() {
+  try { return JSON.parse(document.body.dataset.cards); } catch (e) {
+    return ['', '', '', '', '', '', ''];
+  }
+}
+
+function wireApprove() {
+  const box = document.getElementById('approve');
+  if (!box) return;
+  const done = box.querySelector('.ap-done');
+  document.getElementById('btn-approve').addEventListener('click', () => {
+    state.approved = true; state.flare = 1; state.snap = 1;
+    state.pulse = 1; box.classList.add('is-done'); done.hidden = false;
+  });
+  document.getElementById('btn-revise').addEventListener('click', () => {
+    state.kick = 1; state.pulse = 0.6;
+  });
+}
+wireApprove();
+
 async function boot() {
   const dir = root.dir === 'rtl' ? -1 : 1;
   const gl = openContext();
@@ -56,7 +76,7 @@ async function boot() {
   if (!gl) return;
   const m = await import('./scene.js');
   const scene = m.createScene(canvas, gl, {
-    dir, keep: q === 'force',
+    dir, keep: q === 'force', labels: cardLabels(),
     onFail: () => root.classList.remove('live'),
   });
   root.classList.add('live');
@@ -74,3 +94,11 @@ canvas.addEventListener('pointerdown', () => { state.pulse = 1; });
 document.querySelectorAll('.btn-primary').forEach((b) => {
   b.addEventListener('pointerenter', () => { state.pulse = 0.85; });
 });
+
+// Roster rows rise in once, when the section comes into view.
+const rosterEl = document.getElementById('team');
+if (rosterEl && 'IntersectionObserver' in window) {
+  new IntersectionObserver((es, ob) => {
+    if (es[0].isIntersecting) { rosterEl.classList.add('in'); ob.disconnect(); }
+  }, { threshold: 0.15 }).observe(rosterEl);
+} else if (rosterEl) rosterEl.classList.add('in');

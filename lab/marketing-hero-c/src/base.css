@@ -22,7 +22,7 @@
 
 :root{
  --ink:#10151c;--paper:#f4f6f8;--viridian:#0b6b57;--mint:#4fbfa3;
- --g100:#e6eaee;--g300:#b9c1ca;--g500:#7b8691;--g700:#3a444f;
+ --g100:#e6eaee;--g200:#d3d9df;--g300:#b9c1ca;--g500:#7b8691;--g700:#3a444f;
  --g800:#232b35;
  --pad:clamp(20px,5vw,88px);
  --font:"Plex Sans","Plex Fallback",system-ui,sans-serif;
@@ -61,8 +61,9 @@ img{display:block}
 [dir=rtl] .btn:hover svg{transform:scaleX(-1) translateX(4px)}
 .btn-primary{background:var(--mint);color:var(--ink)}
 .btn-primary:hover{background:var(--paper)}
-.btn-ghost{border-color:rgba(244,246,248,.32);color:var(--paper)}
-.btn-ghost:hover{border-color:var(--paper);background:rgba(244,246,248,.08)}
+.btn-ghost{border-color:rgba(244,246,248,.6);color:var(--paper);
+ background:rgba(16,21,28,.55)}
+.btn-ghost:hover{border-color:var(--paper);background:rgba(244,246,248,.14)}
 .btn-solid{background:var(--viridian);color:var(--paper)}
 .btn-solid:hover{background:var(--ink)}
 .btn:active{transform:scale(.97)}
