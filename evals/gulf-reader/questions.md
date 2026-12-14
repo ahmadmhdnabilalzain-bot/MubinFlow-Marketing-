@@ -35,7 +35,8 @@ No. A wrong group of address (masculine to a women-only programme) is
 level 2. Files: frameworks/address-and-honorifics.md.
 
 ### Q7
-What does the UAE Media Council's standard require on religion and
+What does the National Media Authority's standard (the former UAE
+Media Council's) require on religion and
 strife?
 Respect for the Divine Entity, Islamic beliefs, monotheistic
 religions and other beliefs; no sectarian, regional or tribal strife.

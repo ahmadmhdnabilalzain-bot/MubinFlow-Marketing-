@@ -1733,3 +1733,37 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: taxable and exempt persons keep corporate tax records at least
   seven years after the end of the tax period
+
+## S18400
+- title: National Media Authority home page
+- publisher: National Media Authority (UAE)
+- url: https://nma.gov.ae/en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the regulator's own site names itself the National Media
+  Authority; its news items from October 2026 name its head as head of
+  the National Media Authority; no page names the Media Council as
+  current
+
+## S18401
+- title: UAE Government issues Federal Decree-Law establishing NMA
+- publisher: National Media Authority (WAM)
+- url: https://www.nma.gov.ae/en/office-news/uae-government-issues-federal-decree-law-establishing-organising-national-media-authority
+- published: 2025-12-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: the Authority replaces the UAE Media Council, the National
+  Media Office and WAM in functions, rights and obligations; sets
+  content standards; observes content in free zones; licensing and
+  regulations proposed to Cabinet
+
+## S18402
+- title: Federal Decree by Law Establishing the NMA (record, re-read)
+- publisher: UAE Legislation portal (UAE Government)
+- url: https://uaelegislation.gov.ae/en/legislations/3943
+- published: 2025-09-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: issued 30 Sep 2025, effective 1 Jan 2026, Official Gazette
+  No 808, state Active; Arabic text prevails over the English
