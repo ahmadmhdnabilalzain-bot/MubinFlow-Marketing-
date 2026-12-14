@@ -13,6 +13,13 @@ fit for `trend-watch` or a creative brief.
 
 - It lists all active ads across Meta technologies, and active public
   branded content that carries a paid-partnership label [S22].
+- Branded content in the Library is searchable by Page or by Instagram
+  profile (pick Facebook or Instagram and a date range). It shows the
+  creator, the brand partner, the post type, the date and a link, for
+  content made on or after 17 August 2023 [S34605]. It shows no spend,
+  reach or targeting: "not given", never zero. A creator post without
+  the paid-partnership label is absent, so absence is not proof of no
+  deal.
 - Anyone can search it by term, name or Page, and download searches
   when logged in to Facebook and agreeing to its terms [S22].
 - Ads with age-restricted content, such as alcohol or gambling, are not

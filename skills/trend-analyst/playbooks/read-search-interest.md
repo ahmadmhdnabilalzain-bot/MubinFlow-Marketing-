@@ -25,9 +25,9 @@ Arabic and English; the season.
    for the rate; the same weeks last year for a fixed season, the
    same days from the moon event for Ramadan or Eid. Done when each
    term has a ratio, a season note and a verdict.
-5. Convert hours to Gulf time if you used hourly data; charts of 7
-   days or fewer use the viewer's local time and longer use UTC
-   [S1].
+5. Convert to Gulf time (UTC+4): charts of 7 days or shorter use the
+   viewer's browser time, 30 days or longer use UTC, and 7 to 30 days
+   is not stated [S34602]. Done when the zone is in the saved row.
 6. Write "below the floor" for terms at or near 0; do not infer.
 
 ## Decision points
@@ -74,6 +74,10 @@ Arabic and English; the season.
 - Export a chart as CSV from the chart's Download button; credit
   reused data "Data source: Google Trends" and never cite it with
   Google Ads data [S12907].
+
+- Trending now, Explore and Top versus Rising are different
+  surfaces with different matching: read
+  [Google Trends surfaces](../frameworks/google-trends-surfaces.md).
 
 ## Traps
 
