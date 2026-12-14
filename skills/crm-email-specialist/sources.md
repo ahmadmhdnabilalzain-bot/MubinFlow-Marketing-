@@ -1466,3 +1466,13 @@
 - supports: test size and duration; send-time test goes to 100 per cent;
   personalized variations need 400,000 profiles; MPP opens counted in open
   tests
+
+## S12124
+- title: How to identify iOS15 Mail Privacy Protection opens
+- publisher: Klaviyo Help Center
+- url: https://help.klaviyo.com/hc/en-us/articles/4416791883163
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Apple Privacy Open flag from 2021-11-20; segment conditions for
+  engaged and unengaged; two-inbox note

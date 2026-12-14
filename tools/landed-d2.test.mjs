@@ -7,7 +7,8 @@ const PACKS = ['crm-email-specialist', 'account-manager', 'client-onboarding'];
 const DEEPENED = {
   'crm-email-specialist': ['frameworks/frequency-sunset.md',
     'frameworks/list-growth-optin.md', 'frameworks/dynamic-content.md',
-    'frameworks/testing-small-lists.md'],
+    'frameworks/testing-small-lists.md',
+    'frameworks/metrics-after-mpp.md'],
   'account-manager': ['library/g8/client-satisfaction.md',
     'frameworks/working-with-pm.md', 'library/g8/renewal.md'],
   'client-onboarding': ['frameworks/setup-domain-email.md',
@@ -44,9 +45,9 @@ test('D2 evals: at least 3 questions per deepened file', () => {
   }
 });
 
-test('D2 sources S12100 to S12123 and S12150 to S12172 are cited', () => {
+test('D2 sources S12100 to S12124 and S12150 to S12172 are cited', () => {
   const crm = read('skills/crm-email-specialist/sources.md');
-  for (let i = 12100; i <= 12123; i++) {
+  for (let i = 12100; i <= 12124; i++) {
     if (i >= 12113 && i <= 12119) continue;
     assert.ok(crm.includes(`## S${i}\n`), `S${i} missing`);
   }

@@ -7,7 +7,7 @@ dated read, sources, length); the scan can miss weak content in a long
 file and flatter a short one, so treat 2 and 3 as "not yet looked at".
 The files marked "deepened" were read in full and re-scored.
 
-Totals: 1 at 0, 34 at 1, 45 at 2, 2 at 3.
+Totals: 1 at 0, 33 at 1, 50 at 2, 2 at 3.
 
 - frameworks/b2b-long-cycle-nurture.md
   score 1: no Choosing section, no dated vendor read, few cited sources, short
@@ -48,7 +48,7 @@ Totals: 1 at 0, 34 at 1, 45 at 2, 2 at 3.
 - frameworks/message-queue-and-stale-rules.md
   score 1: no Choosing section, few cited sources
 - frameworks/metrics-after-mpp.md
-  score 1: no Choosing section, few cited sources, short
+  score 2: was 1 (read); deepened. Missing: HubSpot, Mailchimp fields unread
 - frameworks/platform-braze-moengage.md
   score 2: no Choosing section
 - frameworks/platform-klaviyo-mailchimp.md

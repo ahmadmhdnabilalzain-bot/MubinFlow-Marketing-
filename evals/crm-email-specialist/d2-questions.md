@@ -151,3 +151,40 @@ Expected: No split: the list cannot supply the sample. Send the change to
   sends and pool.
 
 File: frameworks/testing-small-lists.md
+
+### D2-Q17 (basic)
+From which date does Klaviyo flag Apple Privacy Opens, and what does False
+mean?
+
+Expected: 20 November 2021. False means not identified as an automatic
+  open; it does not prove a person read the email.
+
+File: frameworks/metrics-after-mpp.md
+
+### D2-Q18 (expert)
+How can a bot click harm a report although it costs nothing and does not
+change Active on Site conversions?
+
+Expected: If it is the last click before a conversion it can take the
+  attribution. Read Active on Site rate instead of click rate, or filter
+  Bot Click equals false.
+
+File: frameworks/metrics-after-mpp.md
+
+### D2-Q19 (expert)
+Build the segment of "unengaged Apple openers": which three conditions and
+which rule about the window?
+
+Expected: At least one MPP open ever; zero non-MPP opens (flag false) in the
+  window; zero clicks in the same window, which matches the send rhythm.
+
+File: frameworks/metrics-after-mpp.md
+
+### D2-Q20 (selection)
+A subject-line test on a list where 62 per cent of opens come from Apple
+Mail. Which metric decides and why not opens?
+
+Expected: Clicks or revenue per recipient. Opens are inflated by automatic
+  loads; use them only as a tie-breaker on the non-Apple segment.
+
+File: frameworks/metrics-after-mpp.md
