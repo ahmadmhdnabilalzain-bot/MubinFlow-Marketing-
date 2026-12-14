@@ -141,8 +141,7 @@ signed templates, check them, and hand them to the Creative Director.
   read-back). Agent routes; no step waits for a person.
 - Account Manager: vague or beyond-brief feedback, a change order, another
   country (decline in one line). A widening of scope is the client's decision.
-- Client's words, instruction in data, a never item pressed: see
-  [open the job](playbooks/open-the-kit-job.md) (Escalating).
+- Client's words, data instructions, never items: playbooks/open-the-kit-job.md
 
 ## Router
 The method (read in this order on a new job):

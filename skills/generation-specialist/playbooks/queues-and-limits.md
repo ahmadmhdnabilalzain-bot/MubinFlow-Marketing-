@@ -97,7 +97,8 @@ Words: "retired", "old version", "premium", "prepayment".
 
 1. The managing director settles a version premium or a prepayment
    credit by the owner's standing rules (4gi). Send one line to the
-   Creative Director: the model, the figure, the date. Done when the answer is on the plan.
+   Creative Director: the model, the figure, the date. Done when the
+   answer is on the plan.
 2. The client's authorised user gives the client's approvals (a
    changed look, a changed date); the managing director, through the
    Creative Director, settles what the agency pays.

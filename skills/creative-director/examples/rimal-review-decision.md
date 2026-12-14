@@ -126,4 +126,4 @@ Reviewer: the Arabic editor. Date: 2027-02-13. Outcome: no concerns.
 |---|---|---|
 | `copywriter` | Keep the roast-date line in the March scripts | 2027-02-20 |
 | `graphic-designer` | File v2 as the approved master | 2027-02-15 |
-| `social-media-manager` | Schedule D1 once Layla has released it | 2027-02-16 |
+| `social-media-manager` | Prepare D1 for scheduling | 2027-02-16 |

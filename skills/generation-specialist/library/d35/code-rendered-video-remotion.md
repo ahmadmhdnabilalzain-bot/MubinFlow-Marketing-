@@ -37,7 +37,8 @@ Read 2026-12-14 [S15413, S15414]:
 - You may not copy or sell a derivative of Remotion itself [S15413].
 - A licence is a spend. Whether the agency needs one depends on its
   size; the Creative Director takes it to the managing-director agent,
-  which settles it before any render for a client. Nothing is bought in this pack.
+  which settles it before any render for a client. Nothing is bought in
+  this pack.
 
 ## Rules of the code
 

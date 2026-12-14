@@ -3,10 +3,10 @@
 One per generated piece, written after the `production-plan` is signed and
 before any asset is made. It stays inside the agency. Maker:
 `generation-specialist`; reviewers: `quality-reviewer`, `sound-designer`;
-signer: `creative-director`. The host allows a paid request only for an asset of a
-signed plan and within its estimate, so a plan that omits an asset cannot
-make it. Fill every field. Where something does not apply write "Not
-applicable:" and why. Playbook: [write the generation
+signer: `creative-director`. The host allows a paid request only for an
+asset of a signed plan and within its estimate, so a plan that omits an
+asset cannot make it. Fill every field. Where something does not apply
+write "Not applicable:" and why. Playbook: [write the generation
 plan](../playbooks/write-the-generation-plan.md). Examples follow this
 block heading for heading.
 

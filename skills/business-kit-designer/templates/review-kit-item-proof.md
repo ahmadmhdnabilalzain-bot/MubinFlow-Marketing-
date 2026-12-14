@@ -31,9 +31,9 @@ passes or fails on evidence.
 
 ## Editable source and checks
 - Source opens in the target app and keeps styles: <pass | fail>
-- QR decoded and scanned on two phones: <pass | not used>
-- vCard opens on both phone families: <pass | not used>
-- Email signature tested in three mail apps: <pass | not used>
+- QR decoded and scanned on two phones: <pass | not checked | not used>
+- vCard opens on both phone families: <pass | not checked | not used>
+- Email signature tested in three mail apps: <pass | not checked | not used>
 
 ## Open items
 - <what still stands between this item and the Creative Director>

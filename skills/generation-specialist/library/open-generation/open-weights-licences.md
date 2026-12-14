@@ -4,9 +4,8 @@ Read before a model is chosen, and again before delivery, because a
 licence differs between code and weights and changes by version. This is
 a reading aid, not legal advice and not a claim of compliance; the
 managing-director agent settles when a licence is unclear (asked through
-the Creative Director). Read
-2026-12-14. Tags: [S#] source; [judgment] pack rule; [unverified] not
-read in full.
+the Creative Director). Read 2026-12-14. Tags: [S#] source; [judgment]
+pack rule; [unverified] not read in full.
 
 ## What was run, and what was not
 
@@ -60,7 +59,8 @@ date above; re-read at each job.
    and a service. A LoRA on a licensed base inherits the base's terms.
 5. Log: model, version, file, date read, clause, decision, who decided.
 6. When unclear or the row says hold: the Creative Director takes it to
-   the managing-director agent, which settles before any paid GPU time (money and legal exposure).
+   the managing-director agent, which settles before any paid GPU time
+   (money and legal exposure).
 
 Trap: "open" and "free for commercial work" are different claims. Trap:
 a community fine-tune carries its base model's licence, and often adds
@@ -83,8 +83,9 @@ amended on 11 November 2026 [S7413].
 Read the licence of the exact weights file on the day, not the
 code's. If the licence cannot be read, or is non-commercial and the
 job is paid, the model is not in the plan: the hosted route or a
-shoot is. If it is unclear after reading, the managing-director agent
-settles it before the first run.
+shoot is. If it is unclear after reading, the Creative Director
+takes it to the managing-director agent, which settles it before the
+first run.
 
 ## Traps
 

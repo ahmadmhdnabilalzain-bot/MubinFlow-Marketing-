@@ -27,6 +27,6 @@ invented.
 Quote: Wadi Shams reel, 14 kept shots at AED 46.67 = AED 653.38. One
 free revision, on the agency, no revision line.
 
-Note to the Creative Director, for the managing director: observed cost per accepted shot is AED
-14.00 against the rule's AED 9.33; the gap of AED 65.33 is ours. The
-shots to redesign are 3, 7 and 11 (water and hands).
+Note to the Creative Director, for the managing director: observed cost
+per accepted shot is AED 14.00 against the rule's AED 9.33; the gap of
+AED 65.33 is ours. The shots to redesign are 3, 7 and 11 (water and hands).

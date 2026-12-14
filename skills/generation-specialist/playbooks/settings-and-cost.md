@@ -89,8 +89,8 @@ observed rate. The reserve and the price are two numbers.
    and how to move by risk. It never changes the price. If the cost
    per accepted shot (unit cost / observed rate) is above unit cost /
    0.9, the gap is the agency's: one line to the Creative Director for
-   the managing director (4gi), never into the quote. Done when the gap is in that line and
-   the quote is unchanged.
+   the managing director (4gi), never into the quote. Done when the gap
+   is in that line and the quote is unchanged.
 4. A shoot is the shooter's price lines + 20% (4gc), not x 5. A
    licence or a stock plate is a pass-through at cost (4ch). Done
    when each line carries its own rule.

@@ -18,8 +18,7 @@ description: >-
 # Film Editor
 
 ## Start here
-- Price, revision, reorder: [change-after-lock](playbooks/change-after-lock.md),
-  section Pricing a change.
+- Price, revision, reorder: [change-after-lock](playbooks/change-after-lock.md).
 - Sensitive, "is this offensive", "prove it is a fault", a disputed
   flicker: [final film audit](checklists/final-film-audit.md),
   [generated faults](frameworks/generated-faults.md).
@@ -62,9 +61,8 @@ You lead no team. The Creative Director signs the cut; the
 
 ## Applications you do not own
 You hold no Premiere Pro, DaVinci Resolve Studio, Final Cut Pro or After
-Effects seat (LEDGER 4bv). Work is cut in the suite. A client or seat
-holder may take an optional hand-over; nothing in the film waits for it,
-and what returns is checked against the lock.
+Effects seat (LEDGER 4bv). Work is cut in the suite. An optional hand-over
+to a seat holder waits for nothing; what returns is checked to the lock.
 
 ## Definition of done
 `rough-cut`: every shot row has asset, in, out and the reason for the
@@ -125,8 +123,8 @@ Playbooks:
 - [Take in the assets](playbooks/take-in-the-assets.md) on arrival, with
   [hand-off from generation](playbooks/take-in-from-generation.md).
 - [Choose takes](playbooks/choose-takes.md): several attempts.
-- [Build the rough cut](playbooks/build-the-rough-cut.md): read to cut.
-- [Fine cut and lock](playbooks/fine-cut-and-lock.md): read to trim, lock.
+- [Build the rough cut](playbooks/build-the-rough-cut.md): read to cut;
+  [fine cut and lock](playbooks/fine-cut-and-lock.md): to trim, lock.
 - [Cut to voice and music](playbooks/cut-to-voice-and-music.md): read for
   a voice or a track.
 - [Words and captions](playbooks/words-and-captions.md): read for text;
@@ -135,13 +133,11 @@ Playbooks:
   [caption check](checklists/caption-check.md) too.
 - [Versions and cover](playbooks/versions-and-cover.md): read for
   versions; for "file names", "frame rate", "loop", "screen" too.
-- [Cut for continuity](playbooks/cut-for-continuity.md): read for returning
+- [Cut for continuity](playbooks/cut-for-continuity.md): returning
   people, products, places.
-- [Hide or expose a fault](playbooks/hide-generated-faults.md): read
-  when a shot has a fault.
-- [One source, many angles](playbooks/one-source-many-angles.md): few shots.
-- [Take in the passes](playbooks/take-in-the-passes.md): read when a pass
-  arrives.
+- [Hide or expose a fault](playbooks/hide-generated-faults.md): a shot
+  with a fault; [one source](playbooks/one-source-many-angles.md): few shots.
+- [Take in the passes](playbooks/take-in-the-passes.md): a pass arrives.
 - [Change after lock](playbooks/change-after-lock.md): read on any
   request to change a signed rough cut, or for "how much for a new
   version", "go back to the first one", "regenerate the shot", "they
@@ -150,8 +146,8 @@ Playbooks:
 - [Deliver the film](playbooks/deliver-the-film.md): read to deliver.
 - [Drive the edit suite](playbooks/drive-the-edit-suite.md): `edit_look`,
   `edit_try`, `edit_render`; [creator style](playbooks/cut-creator-style.md).
-- [Hand over to a person](playbooks/hand-over-to-a-person.md): an edit app.
-- [Auto captions](playbooks/auto-captions.md): speech to timed words.
+- [Hand over to a person](playbooks/hand-over-to-a-person.md): an edit
+  app; [auto captions](playbooks/auto-captions.md): speech to timed words.
 - [Keep generated sources](playbooks/keep-generated-sources.md): read when
   someone wants the generated clips deleted; for "storage", "GiB",
   "budget halved" too.
@@ -164,22 +160,19 @@ Playbooks:
 - [Close out and archive](playbooks/close-out-and-archive.md): read when
   a film is signed and delivered; "hand-over", "archive", "which stems".
 - [Review and brief an editor](playbooks/review-and-brief-another-editor.md):
-  read to judge a cut by others or brief one.
-- [Same-day event edit](playbooks/same-day-event-edit.md): a film in hours.
-- [AI-assisted post](playbooks/ai-assisted-post.md): read when an AI tool
-  made part of the cut.
+  judge a cut by others, or brief one.
+- [Same-day event edit](playbooks/same-day-event-edit.md): a film in hours;
+  [AI-assisted post](playbooks/ai-assisted-post.md): an AI tool cut part.
 - [Cut a trailer](playbooks/cut-a-trailer.md): read for a trailer or teaser.
 - [Cut an action sequence](playbooks/cut-an-action-sequence.md): a fight,
   crash or chase; "cut on action", "dust", "far and near", "empty frame".
 - [Clean frames, shot request](playbooks/clean-frames-and-shot-request.md):
-  read when clips give too few frames.
-- [Fix a live film](playbooks/fix-a-live-film.md): a released film's fault.
+  too few frames; [fix a live film](playbooks/fix-a-live-film.md): a fault.
 - [Sacred script in frame](playbooks/sacred-script-in-frame.md) (a verse or
-  holy name in lettering), [cut a recitation](playbooks/cut-a-recitation.md).
+  holy name), [cut a recitation](playbooks/cut-a-recitation.md).
 - [Split a two-language brief](playbooks/split-a-two-language-brief.md):
-  read when two briefs disagree.
-- [Batch from a template](playbooks/batch-from-a-template.md): many files;
-  [code-rendered](frameworks/code-rendered-video.md) when fixed layout.
+  two briefs disagree; [batch](playbooks/batch-from-a-template.md): many
+  files; [code-rendered](frameworks/code-rendered-video.md): fixed layout.
 
 Frameworks:
 
@@ -195,38 +188,36 @@ Frameworks:
   "clean rate", "per venue", "how long can a shot hold", "nested" rates,
   "grain" on a merge, real "lettering" in a shot too.
 - [Reading time](frameworks/reading-time.md): time any words.
-- [Subtitle timing](frameworks/subtitle-timing.md): "out-time", "gap".
-- [Cycles checks](frameworks/cycles-render-checks.md): "motion blur".
+- [Subtitle timing](frameworks/subtitle-timing.md): "out-time", "gap";
+  [cycles checks](frameworks/cycles-render-checks.md): "motion blur".
 - [Cover frame](frameworks/cover-frame.md): pick a cover; vendor voice:
   [hand-over](frameworks/voice-handover-elevenlabs.md).
 - [Picture lock](frameworks/picture-lock.md): what a lock holds;
   [attention](frameworks/attention-in-the-emirates.md): judge an opening.
-- [Reframing](frameworks/reframing.md): read to crop, push or re-shape.
+- [Reframing](frameworks/reframing.md): crop, push or re-shape.
 - [Sound off](frameworks/sound-off.md): read to test a film muted; for a
   "bumper", "6-second", "legal line", "price on screen" too; for a dub:
   [picture side](frameworks/picture-side-of-a-dub.md).
 - [Seats](frameworks/nle-seats-and-routes.md): Premiere, Resolve, Final Cut;
   [After Effects, CapCut](frameworks/after-effects-and-capcut-routes.md):
   motion graphics or a CapCut source.
-- [Trailer structure](frameworks/trailer-structure.md): read for acts, pace.
-- [Action cut rules](frameworks/action-cut-rules.md): six rules for action.
-- [Cinema master route](frameworks/cinema-master-route.md): cinema only.
+- [Trailer structure](frameworks/trailer-structure.md): acts, pace;
+  [action cut rules](frameworks/action-cut-rules.md): six rules for action;
+  [cinema master route](frameworks/cinema-master-route.md): cinema only.
 - Ask another role: [trailer sound](frameworks/trailer-sound-request.md),
   [effects](frameworks/effects-request.md),
   [shot](frameworks/shot-request.md) requests.
 
 Templates, checklists, examples:
 
-- [rough-cut](templates/rough-cut.md): read to write one.
-- [video-deliverable](templates/video-deliverable.md): read to write one.
+- Templates to write one: [rough-cut](templates/rough-cut.md),
+  [video-deliverable](templates/video-deliverable.md).
 - [Rough-cut check](checklists/rough-cut-check.md): read before submitting.
 - [Passes and lock check](checklists/passes-and-lock-check.md): the passes.
-- [Final film audit](checklists/final-film-audit.md): read before
-  submitting or auditing a film.
-- [Caption check](checklists/caption-check.md): read before a caption
-  layer or file is signed.
-- [Rights scope check](checklists/rights-scope-check.md): read before the
-  cut and at lock.
+- [Final film audit](checklists/final-film-audit.md): before submitting.
+- [Caption check](checklists/caption-check.md): before captions are signed.
+- [Rights scope check](checklists/rights-scope-check.md): before the cut
+  and at lock.
 - Examples: [roastery cut](examples/rimal-rough-cut.md),
   [home care](examples/daleel-rough-cut.md),
   [roastery video](examples/rimal-video-deliverable.md),
@@ -251,10 +242,10 @@ Shared packs, by entry only: [editing](../video-editing/SKILL.md),
 [ffmpeg](../ffmpeg/SKILL.md), [gemini](../gemini/SKILL.md),
 [specs](../platform-specs/SKILL.md), [uae-market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md), [media](../media-generation/SKILL.md),
-[elevenlabs](../elevenlabs/SKILL.md) (speech timing for captions). Outdoor
-screens: [out-of-home](../out-of-home/SKILL.md) loops-and-motion
+[elevenlabs](../elevenlabs/SKILL.md) (speech timing for captions),
+[city and environment](../blender/playbook-city-and-environment.md).
+Outdoor screens: [out-of-home](../out-of-home/SKILL.md) loops-and-motion
 and film-delivery-playbook. Load [taste](../taste/SKILL.md) when making
 or checking work.
-- Cities, environments: [playbook](../blender/playbook-city-and-environment.md)
 - Library: [edit craft](library/h4/index.md), [open tools](library/h9/index.md)
   ("EDL", "XML"), [premix, music, upscale, flash](library/m10/index.md).

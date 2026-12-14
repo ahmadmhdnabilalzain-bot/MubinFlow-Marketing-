@@ -1,8 +1,8 @@
 # Checklist: reviewing a kit someone else made
 
-For the Creative Director, the quality reviewer or another agent
-in a fresh context. Start from the data sheet, not from the
-pictures.
+For the reviewers the catalogue names (`arabic-editor`, `gulf-reader`,
+`quality-reviewer`) and the Creative Director who signs. Start from
+the data sheet, not from the pictures.
 
 ## Read the sheet first
 
@@ -33,3 +33,4 @@ pictures.
 - A point the brief does not support goes to the account manager as
   scope, not back to the maker.
 - A point on a governed fact goes to the confirm gate, not to a rewrite.
+- After two returns the Creative Director, who signs, decides alone.

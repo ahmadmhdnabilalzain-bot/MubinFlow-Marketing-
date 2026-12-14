@@ -82,7 +82,8 @@ Each old human step has an automated replacement:
 - A person compares the print with the sheet: a character-level
   comparison by script, every field, controls included.
 - A person scans the code: decode in code, then the proof scan log on
-  two phones; the log is the evidence.
+  two phones; the log is the evidence. A scan nobody did is written
+  "not checked", never "scanned".
 Risk that remains is written in the hand-off note, never escalated to
 a person.
 
