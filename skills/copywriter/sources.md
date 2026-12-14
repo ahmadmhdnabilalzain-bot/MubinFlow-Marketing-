@@ -1188,3 +1188,67 @@
 - tier: P
 - supports: account name 20 characters maximum; ad text up to 100 English
   characters, 4 to 60 recommended so it is not truncated
+## S9700
+- title: App Store Connect: platform version information
+- publisher: Apple Developer
+- url: https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: promotional text 170 characters; description 4,000
+  characters, plain text; keywords 100 bytes, not repeating app or
+  company name; what's new 4,000 characters
+## S9701
+- title: Create and set up your app: store listing limits
+- publisher: Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/9859152
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: app name 30, short description 80, full description 4,000
+  characters; repetitive or irrelevant keywords can lead to suspension
+## S9702
+- title: Understanding Success Criterion 3.1.5: Reading Level
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/reading-level.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Level AAA; text needing more than lower secondary reading
+  ability needs a simpler version or supplement
+## S9703
+- title: A to Z of GOV.UK style
+- publisher: GOV.UK content and publishing guidance
+- url: https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: avoid negative contractions, front-load, bullets, sentence
+  case, numbered steps for processes, plain English for legal content
+## S9704
+- title: Creative Effectiveness Lions
+- publisher: Cannes Lions
+- url: https://www.canneslions.com/awards/lions/creative-effectiveness
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: judging weights 25 per cent idea, 25 per cent strategy,
+  50 per cent impact and results
+## S9705
+- title: Effie Awards judging overview and entry guide
+- publisher: Effie Worldwide
+- url: https://effie.org/judging/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: four scoring sections (challenge and objectives, insights
+  and strategy, bringing the idea to life, results); the weights were
+  read in a search summary of the entry guide, not in the guide itself
+## S9706
+- title: Understanding Success Criterion 3.1.3: Unusual Words
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/unusual-words.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Level AAA; define jargon, idioms and unusual terms
