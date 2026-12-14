@@ -91,7 +91,8 @@ Route by the client's words first:
 - "how far along are we", "what percent", "cost performance",
   "forecast to finish", "which rule do we count", "client said fine
   subject to...": [progress and earned value](
-  frameworks/progress-and-earned-value.md).
+  frameworks/progress-and-earned-value.md); "range", "will the budget
+  hold": [estimate at completion](frameworks/estimate-at-completion.md).
 - "it was green until launch", "why did nobody say": [reporting
   culture](frameworks/reporting-culture.md).
 - "the client said something different in an email", "two documents
