@@ -7,8 +7,8 @@ const SoftMirror = {
   name: 'SoftMirror',
   uniforms: {
     color: { value: null }, tDiffuse: { value: null },
-    textureMatrix: { value: null }, blur: { value: 0.012 },
-    strength: { value: 0.32 }, radius: { value: 7 },
+    textureMatrix: { value: null }, blur: { value: 0.03 },
+    strength: { value: 0.12 }, radius: { value: 7 },
     bg: { value: new Color('#e9edf4') },
   },
   vertexShader: /* glsl */`
@@ -28,14 +28,14 @@ const SoftMirror = {
           uv + vec2(cos(a), sin(a)) * r * blur).rgb); // clamp fireflies
       }
       acc /= 24.0;
-      float fade = smoothstep(1.0, 0.15, length(vP) / radius);
+      float fade = smoothstep(0.85, 0.05, length(vP) / radius);
       gl_FragColor = vec4(mix(bg, acc, strength * fade), 1.0);
       #include <colorspace_fragment>
     }`,
 };
 
 export function makeFloor({ size = 16, res = 512, bg = '#e9edf4',
-  strength = 0.32, blur = 0.012 } = {}) {
+  strength = 0.12, blur = 0.03 } = {}) {
   const floor = new Reflector(new CircleGeometry(size / 2, 64), {
     textureWidth: res, textureHeight: res, shader: SoftMirror,
     clipBias: 0.003,

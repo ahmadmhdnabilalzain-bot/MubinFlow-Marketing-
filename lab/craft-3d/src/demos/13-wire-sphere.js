@@ -1,43 +1,89 @@
-// Generative wireframe sphere (the Fabric pattern): CPU-displaced edges.
+// Wireframe sphere (the Fabric pattern): latitude-longitude wire, even
+// 1 px lines, displaced in the vertex shader, faded with depth.
 import {
-  Color, IcosahedronGeometry, LineBasicMaterial, LineSegments, Scene,
-  PerspectiveCamera, WebGLRenderer, WireframeGeometry, SRGBColorSpace,
+  BufferAttribute, BufferGeometry, Color, LineSegments, PerspectiveCamera,
+  Scene, ShaderMaterial, WebGLRenderer, SRGBColorSpace,
 } from 'three';
 import { detectTier, pickDpr } from '../lib/tier.js';
 import { note } from '../lib/run.js';
 
 const tier = detectTier();
+const low = tier.name === 'low';
 const canvas = document.getElementById('c');
-const renderer = new WebGLRenderer({ canvas, antialias: tier.msaa > 0 });
+const renderer = new WebGLRenderer({ canvas, antialias: true });
 renderer.outputColorSpace = SRGBColorSpace;
-renderer.setPixelRatio(pickDpr(tier, innerWidth, innerHeight));
-renderer.setSize(innerWidth, innerHeight, false);
 const scene = new Scene();
-scene.background = new Color('#f2efe8');
-const camera = new PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 50);
-camera.position.set(0, 0, innerWidth < 700 ? 13 : 8.5);
-// Detail 6 on phones, 12 on desktop: segment count is the budget.
-const base = new IcosahedronGeometry(1.6, tier.name === 'low' ? 6 : 12);
-const geo = new WireframeGeometry(base);
-const rest = geo.attributes.position.array.slice();
-const line = new LineSegments(geo, new LineBasicMaterial({
-  color: '#ff5a1f', transparent: true, opacity: 0.85 }));
+const BG = '#f2efe8';
+scene.background = new Color(BG);
+const camera = new PerspectiveCamera(32, 1, 0.1, 50);
+
+// Meridians and parallels as short segments on a unit sphere.
+const MER = low ? 28 : 40, PAR = low ? 18 : 26, STEP = low ? 64 : 128;
+const pts = [];
+const at = (lat, lon) => [Math.cos(lat) * Math.cos(lon), Math.sin(lat),
+  Math.cos(lat) * Math.sin(lon)];
+for (let m = 0; m < MER; m++) {
+  const lon = (m / MER) * Math.PI * 2;
+  for (let i = 0; i < STEP / 2; i++) {
+    const a = -Math.PI / 2 + (i / (STEP / 2)) * Math.PI;
+    const b = -Math.PI / 2 + ((i + 1) / (STEP / 2)) * Math.PI;
+    pts.push(...at(a, lon), ...at(b, lon));
+  }
+}
+for (let p = 1; p < PAR; p++) {
+  const lat = -Math.PI / 2 + (p / PAR) * Math.PI;
+  for (let i = 0; i < STEP; i++) {
+    pts.push(...at(lat, (i / STEP) * Math.PI * 2),
+      ...at(lat, ((i + 1) / STEP) * Math.PI * 2));
+  }
+}
+const geo = new BufferGeometry();
+geo.setAttribute('position', new BufferAttribute(new Float32Array(pts), 3));
+const mat = new ShaderMaterial({
+  transparent: true, depthWrite: false,
+  uniforms: { t: { value: 0 }, ink: { value: new Color('#e8431a') },
+    near: { value: 8 }, far: { value: 11 } },
+  vertexShader: /* glsl */`
+    uniform float t; uniform float near, far; varying float vFade;
+    void main() {
+      vec3 p = position;
+      // Smooth low-frequency swell: radius moves a few percent only.
+      float k = 1.0 + 0.05 * sin(p.x * 2.0 + t) * cos(p.y * 1.7 - t * 0.8)
+        + 0.03 * sin(p.z * 2.6 + t * 0.6);
+      vec4 mv = modelViewMatrix * vec4(p * k * 1.6, 1.0);
+      // Depth fade: the far side of the wire dims to a quiet ghost.
+      vFade = mix(0.16, 1.0, smoothstep(far, near, -mv.z));
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: /* glsl */`
+    uniform vec3 ink; varying float vFade;
+    void main() { gl_FragColor = vec4(ink, vFade); }`,
+});
+const line = new LineSegments(geo, mat);
+line.rotation.z = 0.35;
 scene.add(line);
-const pos = geo.attributes.position;
-const noise = (x, y, z, t) =>
-  Math.sin(x * 2.1 + t) * Math.cos(y * 1.7 - t * 0.8)
-  + Math.sin(z * 2.6 + t * 0.6) * 0.6;
+
+function fit() {
+  renderer.setPixelRatio(Math.max(pickDpr(tier, innerWidth, innerHeight),
+    Math.min(2, devicePixelRatio)));
+  renderer.setSize(innerWidth, innerHeight, false);
+  camera.aspect = innerWidth / innerHeight;
+  const wide = camera.aspect > 1.1;
+  camera.position.set(0, 0, wide ? 9 : 14.5);
+  // Wide: copy sits left, sphere right. Narrow: copy on top, sphere low.
+  line.position.set(wide ? 2.1 : 0, wide ? 0 : -1.5, 0);
+  mat.uniforms.near.value = camera.position.z - 1.8;
+  mat.uniforms.far.value = camera.position.z + 1.8;
+  camera.updateProjectionMatrix();
+}
+addEventListener('resize', fit);
+fit();
 let n = 0;
 renderer.setAnimationLoop((now) => {
   const t = now / 1000;
-  for (let i = 0; i < pos.count; i++) {
-    const x = rest[i * 3], y = rest[i * 3 + 1], z = rest[i * 3 + 2];
-    const k = 1 + 0.12 * noise(x, y, z, t);
-    pos.setXYZ(i, x * k, y * k, z * k);
-  }
-  pos.needsUpdate = true;
+  mat.uniforms.t.value = t;
   line.rotation.y = t * 0.12;
   renderer.render(scene, camera);
   if (++n === 3) window.__ready = true;
-  note(`${pos.count / 2} edges | ${tier.name}`);
+  note(`${pts.length / 6} edges | ${tier.name}`);
 });

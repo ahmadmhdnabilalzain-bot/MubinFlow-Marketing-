@@ -4,7 +4,7 @@ import { Color, MeshPhysicalMaterial, MeshStandardMaterial } from 'three';
 
 export const PALETTE = {
   ink: '#16181d', paper: '#f3efe6', steel: '#c4c8d0', blue: '#2438ff',
-  glass: '#dfeaff',
+  glass: '#dfeaff', gold: '#e2b04a',
 };
 
 export function materialSet({ transmissionScale = 1 } = {}) {
@@ -28,6 +28,13 @@ export function materialSet({ transmissionScale = 1 } = {}) {
     ink: new MeshPhysicalMaterial({
       color: PALETTE.ink, metalness: 0, roughness: 0.42,
       clearcoat: 0.8, clearcoatRoughness: 0.18,
+    }),
+    // Foil: gold stamp. Metalness 1, lit by the HDRI. A front-facing
+    // flat reflects the dark studio wall, so a faint warm emissive keeps
+    // the gold from going black.
+    foil: new MeshStandardMaterial({
+      color: PALETTE.gold, metalness: 1, roughness: 0.3,
+      envMapIntensity: 3, emissive: '#b07a18', emissiveIntensity: 0.75,
     }),
     // Accent paint: saturated colour, satin finish.
     blue: new MeshPhysicalMaterial({

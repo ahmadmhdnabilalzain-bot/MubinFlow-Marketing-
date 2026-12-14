@@ -44,15 +44,17 @@ no pointer, so tilt on `deviceorientation` with consent or on tap.
 ## 3. Generative wireframe sphere (Fabric), demo 13
 
 ```js
-const geo = new WireframeGeometry(new IcosahedronGeometry(1.6, 12));
-const rest = geo.attributes.position.array.slice();
-// per frame, per vertex: k = 1 + 0.12 * noise(x, y, z, t)
-pos.setXYZ(i, x * k, y * k, z * k); pos.needsUpdate = true;
+// 40 meridians + 26 parallels as short segments on a unit sphere,
+// swelled in the vertex shader (about 5%), faded with view depth:
+float k = 1.0 + 0.05 * sin(p.x * 2.0 + t) * cos(p.y * 1.7 - t * 0.8);
+vFade = mix(0.16, 1.0, smoothstep(far, near, -mv.z));
 ```
 
-Lines are unlit by nature, so `LineBasicMaterial` is allowed here; the
-no-Basic rule is for lit props. Detail 12 on desktop, 6 on phones.
-Move the noise to a vertex shader above about 20,000 vertices.
+A latitude-longitude wire stays even and crisp at 1 px; the old
+icosphere with 12% noise read as a blob [judgment]. Lines are unlit,
+so a `ShaderMaterial` is allowed; the no-Basic rule is for lit props.
+Segments 64 on phones, 128 on desktop. Park the sphere right of the
+copy on desktop and below it on a phone.
 
 ## 4. Frosted panel stacks (Umbrel), demo 14
 
@@ -77,7 +79,9 @@ Render offline (`tools/clay.mjs`): matte `MeshStandardMaterial`
 (`#efeee9`, roughness 0.88), environment 0.45, key 2.8, black ground,
 no floor mirror. Ship six 640 px jpg files in a strict CSS grid with
 lower-case mono labels. No WebGL on the page, so the page costs
-images only. Phone: two columns.
+images only. Desktop: size each image to `(100svh - 168px) / 2` with
+`object-fit: contain`, so all six tiles fit one 1440x900 viewport.
+Phone: two columns.
 
 ## Failure it prevents
 

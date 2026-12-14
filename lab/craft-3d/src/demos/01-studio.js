@@ -5,6 +5,8 @@ import { materialSet, assertMaterialSet } from '../lib/materials.js';
 import { buildStillLife, centre } from '../lib/hero.js';
 import { makeFloor } from '../lib/floor.js';
 import { run, note } from '../lib/run.js';
+import { fitBelowCopy } from '../lib/fit.js';
+import { Vector3 } from 'three';
 
 const tier = detectTier();
 const stage = makeStage(document.getElementById('c'), tier);
@@ -23,8 +25,10 @@ shadows.position.y = 0.004;
 shadows.hide = [floor];
 scene.add(shadows);
 
-camera.position.set(0.6, 3.1, 9.6);
-camera.lookAt(centre);
+const dir = new Vector3(0.06, 0.3, 1).normalize();
+const layout = () => fitBelowCopy(camera, hero, centre, dir);
+layout();
+addEventListener('resize', layout);
 
 run(renderer, (t) => {
   hero.rotation.y = Math.sin(t * 0.3) * 0.12;

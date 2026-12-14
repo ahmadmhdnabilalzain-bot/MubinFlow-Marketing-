@@ -19,6 +19,12 @@
     aspect-ratio: 1; }
   figcaption { padding: 8px 10px; color: #9a9a95; }
   @media (max-width: 699px) { .grid { grid-template-columns: 1fr 1fr; } }
+  /* Desktop: all six tiles fit one viewport. Page chrome (padding,
+     header, gaps, captions) is about 168px; two rows share the rest. */
+  @media (min-width: 700px) {
+    figure img { height: calc((100svh - 168px) / 2); aspect-ratio: auto;
+      object-fit: contain; background: #0a0a0a; }
+  }
 </style>
 </head>
 <body>

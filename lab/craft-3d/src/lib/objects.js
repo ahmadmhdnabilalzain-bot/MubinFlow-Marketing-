@@ -21,7 +21,7 @@ export function makeBook(m, emblemPath) {
   g.add(mesh(slab(W, H, 0.06, 0.03), m.blue, 0, 0, -T / 2));
   g.add(mesh(slab(0.1, H, T + 0.06, 0.05), m.blue, -W / 2 + 0.05, 0, 0));
   g.add(mesh(slab(W - 0.2, H - 0.1, T - 0.04, 0.012), m.paper, 0.05, 0, 0));
-  const mark = mesh(fromSvgPath(emblemPath, 0.8, 0.03, 0.012), m.satin);
+  const mark = mesh(fromSvgPath(emblemPath, 0.8, 0.02, 0.01), m.foil);
   mark.position.set(0.05, 0.35, T / 2 + 0.03);
   g.add(mark);
   const ribbon = mesh(cable([[0.4, H / 2 - 0.05, 0], [0.45, 0.6, -0.1],
@@ -58,7 +58,7 @@ export function makeSeal(m, emblemPath) {
   g.add(mesh(lathe, m.ink));
   // The impression: a lacquered wax disc with the emblem raised on it.
   const wax = mesh(puck(0.78, 0.1, 0.04), m.blue, 0.2, 0, 1.75);
-  const star = mesh(fromSvgPath(emblemPath, 0.8, 0.05, 0.018), m.blue);
+  const star = mesh(fromSvgPath(emblemPath, 0.8, 0.05, 0.018), m.foil);
   star.rotation.x = -Math.PI / 2;
   star.position.set(0.2, 0.1, 1.75);
   g.add(wax, star);

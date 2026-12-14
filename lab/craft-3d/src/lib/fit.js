@@ -61,3 +61,12 @@ export function toPx(r, w, h) {
   return { left: ((r.x0 + 1) / 2) * w, right: ((r.x1 + 1) / 2) * w,
     top: ((1 - r.y1) / 2) * h, bottom: ((1 - r.y0) / 2) * h };
 }
+
+// Fit `object` into the free band under the .copy block, so text never
+// sits over or under a 3D object. Call on load and on resize.
+export function fitBelowCopy(camera, object, target, dir, opts = {}) {
+  const copy = document.querySelector('.copy').getBoundingClientRect();
+  const top = 1 - (2 * (copy.bottom + 12)) / innerHeight;
+  return fitObject(camera, object, target, dir,
+    { margin: 0.02, ...opts, band: [-0.92, top] });
+}

@@ -28,6 +28,9 @@ paper: new MeshStandardMaterial({
 ink: new MeshPhysicalMaterial({
   color: '#16181d', roughness: 0.42,
   clearcoat: 0.8, clearcoatRoughness: 0.18 }),
+foil: new MeshStandardMaterial({
+  color: '#e2b04a', metalness: 1, roughness: 0.3, envMapIntensity: 3,
+  emissive: '#b07a18', emissiveIntensity: 0.75 }),
 ```
 
 Consistency test (throws in development):
@@ -49,6 +52,9 @@ Mark studio furniture (floor shader, shadow decal) `userData.unlit`.
   behind it, or there is nothing to refract.
 - Satin metal: metalness 1, roughness 0.3 to 0.45. Below 0.2 it
   mirrors the HDRI and looks chrome [judgment].
+- Foil (gold stamp): metalness 1, roughness 0.3. A flat face looking
+  at the camera mirrors the dark studio wall and goes black, so add a
+  faint warm emissive; the bevel then catches the HDRI [judgment].
 - Paper: roughness 0.9 or more, metalness 0, no clearcoat.
 - Lacquer and paint: clearcoat 0.5 to 0.8, clearcoat roughness
   0.18 to 0.25.
