@@ -1,0 +1,2393 @@
+{
+ "sheetsById": {
+  "path": {
+   "staticOverrides": {
+    "byObject": {}
+   },
+   "sequence": {
+    "type": "PositionalSequence",
+    "length": 8.600000000000001,
+    "subUnitsPerUnit": 30,
+    "tracksByObject": {
+     "camera": {
+      "trackIdByPropPath": {
+       "[\"t\"]": "k_t_",
+       "[\"fov\"]": "k_fov_",
+       "[\"range\"]": "k_range_",
+       "[\"bokeh\"]": "k_bokeh_",
+       "[\"env\"]": "k_env_",
+       "[\"keyI\"]": "k_keyI_",
+       "[\"keyAz\"]": "k_keyAz_",
+       "[\"lamp\"]": "k_lamp_",
+       "[\"pos\",\"x\"]": "k_pos_x_",
+       "[\"aim\",\"x\"]": "k_aim_x_",
+       "[\"fp\",\"x\"]": "k_fp_x_",
+       "[\"pos\",\"y\"]": "k_pos_y_",
+       "[\"aim\",\"y\"]": "k_aim_y_",
+       "[\"fp\",\"y\"]": "k_fp_y_",
+       "[\"pos\",\"z\"]": "k_pos_z_",
+       "[\"aim\",\"z\"]": "k_aim_z_",
+       "[\"fp\",\"z\"]": "k_fp_z_",
+       "[\"keyC\",\"r\"]": "k_keyC_r_",
+       "[\"bgC\",\"r\"]": "k_bgC_r_",
+       "[\"keyC\",\"g\"]": "k_keyC_g_",
+       "[\"bgC\",\"g\"]": "k_bgC_g_",
+       "[\"keyC\",\"b\"]": "k_keyC_b_",
+       "[\"bgC\",\"b\"]": "k_bgC_b_"
+      },
+      "trackData": {
+       "k_t_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"t\"]",
+        "keyframes": [
+         {
+          "id": "k_t__0",
+          "position": 0,
+          "value": 0,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_t__1",
+          "position": 0.8,
+          "value": 0,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_t__2",
+          "position": 2.6,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_t__3",
+          "position": 3.4000000000000004,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_t__4",
+          "position": 5.2,
+          "value": 2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_t__5",
+          "position": 6,
+          "value": 2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_t__6",
+          "position": 7.800000000000001,
+          "value": 3,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_t__7",
+          "position": 8.600000000000001,
+          "value": 3,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_fov_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"fov\"]",
+        "keyframes": [
+         {
+          "id": "k_fov__0",
+          "position": 0,
+          "value": 30,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fov__1",
+          "position": 0.8,
+          "value": 30,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fov__2",
+          "position": 2.6,
+          "value": 30,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fov__3",
+          "position": 3.4000000000000004,
+          "value": 30,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fov__4",
+          "position": 5.2,
+          "value": 32,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fov__5",
+          "position": 6,
+          "value": 32,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fov__6",
+          "position": 7.800000000000001,
+          "value": 30,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fov__7",
+          "position": 8.600000000000001,
+          "value": 30,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_range_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"range\"]",
+        "keyframes": [
+         {
+          "id": "k_range__0",
+          "position": 0,
+          "value": 6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_range__1",
+          "position": 0.8,
+          "value": 6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_range__2",
+          "position": 2.6,
+          "value": 1.4,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_range__3",
+          "position": 3.4000000000000004,
+          "value": 1.4,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_range__4",
+          "position": 5.2,
+          "value": 1.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_range__5",
+          "position": 6,
+          "value": 1.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_range__6",
+          "position": 7.800000000000001,
+          "value": 1.8,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_range__7",
+          "position": 8.600000000000001,
+          "value": 1.8,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_bokeh_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"bokeh\"]",
+        "keyframes": [
+         {
+          "id": "k_bokeh__0",
+          "position": 0,
+          "value": 1.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bokeh__1",
+          "position": 0.8,
+          "value": 1.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bokeh__2",
+          "position": 2.6,
+          "value": 6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bokeh__3",
+          "position": 3.4000000000000004,
+          "value": 6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bokeh__4",
+          "position": 5.2,
+          "value": 5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bokeh__5",
+          "position": 6,
+          "value": 5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bokeh__6",
+          "position": 7.800000000000001,
+          "value": 3.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bokeh__7",
+          "position": 8.600000000000001,
+          "value": 3.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_env_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"env\"]",
+        "keyframes": [
+         {
+          "id": "k_env__0",
+          "position": 0,
+          "value": 0.9,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_env__1",
+          "position": 0.8,
+          "value": 0.9,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_env__2",
+          "position": 2.6,
+          "value": 0.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_env__3",
+          "position": 3.4000000000000004,
+          "value": 0.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_env__4",
+          "position": 5.2,
+          "value": 0.25,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_env__5",
+          "position": 6,
+          "value": 0.25,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_env__6",
+          "position": 7.800000000000001,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_env__7",
+          "position": 8.600000000000001,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_keyI_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"keyI\"]",
+        "keyframes": [
+         {
+          "id": "k_keyI__0",
+          "position": 0,
+          "value": 2.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyI__1",
+          "position": 0.8,
+          "value": 2.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyI__2",
+          "position": 2.6,
+          "value": 3.4,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyI__3",
+          "position": 3.4000000000000004,
+          "value": 3.4,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyI__4",
+          "position": 5.2,
+          "value": 1.6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyI__5",
+          "position": 6,
+          "value": 1.6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyI__6",
+          "position": 7.800000000000001,
+          "value": 2.6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyI__7",
+          "position": 8.600000000000001,
+          "value": 2.6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_keyAz_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"keyAz\"]",
+        "keyframes": [
+         {
+          "id": "k_keyAz__0",
+          "position": 0,
+          "value": 2.24,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyAz__1",
+          "position": 0.8,
+          "value": 2.24,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyAz__2",
+          "position": 2.6,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyAz__3",
+          "position": 3.4000000000000004,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyAz__4",
+          "position": 5.2,
+          "value": 3.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyAz__5",
+          "position": 6,
+          "value": 3.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyAz__6",
+          "position": 7.800000000000001,
+          "value": 0.4,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyAz__7",
+          "position": 8.600000000000001,
+          "value": 0.4,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_lamp_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"lamp\"]",
+        "keyframes": [
+         {
+          "id": "k_lamp__0",
+          "position": 0,
+          "value": 0,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_lamp__1",
+          "position": 0.8,
+          "value": 0,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_lamp__2",
+          "position": 2.6,
+          "value": 0,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_lamp__3",
+          "position": 3.4000000000000004,
+          "value": 0,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_lamp__4",
+          "position": 5.2,
+          "value": 14,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_lamp__5",
+          "position": 6,
+          "value": 14,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_lamp__6",
+          "position": 7.800000000000001,
+          "value": 0,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_lamp__7",
+          "position": 8.600000000000001,
+          "value": 0,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_pos_x_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"pos\",\"x\"]",
+        "keyframes": [
+         {
+          "id": "k_pos_x__0",
+          "position": 0,
+          "value": 0.6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_x__1",
+          "position": 0.8,
+          "value": 0.6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_x__2",
+          "position": 2.6,
+          "value": 1.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_x__3",
+          "position": 3.4000000000000004,
+          "value": 1.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_x__4",
+          "position": 5.2,
+          "value": 1.3,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_x__5",
+          "position": 6,
+          "value": 1.3,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_x__6",
+          "position": 7.800000000000001,
+          "value": 4.4,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_x__7",
+          "position": 8.600000000000001,
+          "value": 4.4,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_aim_x_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"aim\",\"x\"]",
+        "keyframes": [
+         {
+          "id": "k_aim_x__0",
+          "position": 0,
+          "value": 0.3,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_x__1",
+          "position": 0.8,
+          "value": 0.3,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_x__2",
+          "position": 2.6,
+          "value": -0.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_x__3",
+          "position": 3.4000000000000004,
+          "value": -0.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_x__4",
+          "position": 5.2,
+          "value": 1.9,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_x__5",
+          "position": 6,
+          "value": 1.9,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_x__6",
+          "position": 7.800000000000001,
+          "value": 2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_x__7",
+          "position": 8.600000000000001,
+          "value": 2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_fp_x_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"fp\",\"x\"]",
+        "keyframes": [
+         {
+          "id": "k_fp_x__0",
+          "position": 0,
+          "value": 0.3,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_x__1",
+          "position": 0.8,
+          "value": 0.3,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_x__2",
+          "position": 2.6,
+          "value": -0.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_x__3",
+          "position": 3.4000000000000004,
+          "value": -0.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_x__4",
+          "position": 5.2,
+          "value": 1.15,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_x__5",
+          "position": 6,
+          "value": 1.15,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_x__6",
+          "position": 7.800000000000001,
+          "value": 2.6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_x__7",
+          "position": 8.600000000000001,
+          "value": 2.6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_pos_y_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"pos\",\"y\"]",
+        "keyframes": [
+         {
+          "id": "k_pos_y__0",
+          "position": 0,
+          "value": 2.7,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_y__1",
+          "position": 0.8,
+          "value": 2.7,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_y__2",
+          "position": 2.6,
+          "value": 1.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_y__3",
+          "position": 3.4000000000000004,
+          "value": 1.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_y__4",
+          "position": 5.2,
+          "value": 1.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_y__5",
+          "position": 6,
+          "value": 1.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_y__6",
+          "position": 7.800000000000001,
+          "value": 2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_y__7",
+          "position": 8.600000000000001,
+          "value": 2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_aim_y_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"aim\",\"y\"]",
+        "keyframes": [
+         {
+          "id": "k_aim_y__0",
+          "position": 0,
+          "value": 0.95,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_y__1",
+          "position": 0.8,
+          "value": 0.95,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_y__2",
+          "position": 2.6,
+          "value": 0.9,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_y__3",
+          "position": 3.4000000000000004,
+          "value": 0.9,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_y__4",
+          "position": 5.2,
+          "value": 0.8,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_y__5",
+          "position": 6,
+          "value": 0.8,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_y__6",
+          "position": 7.800000000000001,
+          "value": 1.05,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_y__7",
+          "position": 8.600000000000001,
+          "value": 1.05,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_fp_y_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"fp\",\"y\"]",
+        "keyframes": [
+         {
+          "id": "k_fp_y__0",
+          "position": 0,
+          "value": 0.95,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_y__1",
+          "position": 0.8,
+          "value": 0.95,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_y__2",
+          "position": 2.6,
+          "value": 0.9,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_y__3",
+          "position": 3.4000000000000004,
+          "value": 0.9,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_y__4",
+          "position": 5.2,
+          "value": 0.55,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_y__5",
+          "position": 6,
+          "value": 0.55,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_y__6",
+          "position": 7.800000000000001,
+          "value": 1.1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_y__7",
+          "position": 8.600000000000001,
+          "value": 1.1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_pos_z_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"pos\",\"z\"]",
+        "keyframes": [
+         {
+          "id": "k_pos_z__0",
+          "position": 0,
+          "value": 11.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_z__1",
+          "position": 0.8,
+          "value": 11.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_z__2",
+          "position": 2.6,
+          "value": 4.7,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_z__3",
+          "position": 3.4000000000000004,
+          "value": 4.7,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_z__4",
+          "position": 5.2,
+          "value": 4.4,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_z__5",
+          "position": 6,
+          "value": 4.4,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_z__6",
+          "position": 7.800000000000001,
+          "value": 2.9,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_pos_z__7",
+          "position": 8.600000000000001,
+          "value": 2.9,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_aim_z_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"aim\",\"z\"]",
+        "keyframes": [
+         {
+          "id": "k_aim_z__0",
+          "position": 0,
+          "value": 0.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_z__1",
+          "position": 0.8,
+          "value": 0.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_z__2",
+          "position": 2.6,
+          "value": 0.45,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_z__3",
+          "position": 3.4000000000000004,
+          "value": 0.45,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_z__4",
+          "position": 5.2,
+          "value": 0.6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_z__5",
+          "position": 6,
+          "value": 0.6,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_z__6",
+          "position": 7.800000000000001,
+          "value": -0.1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_aim_z__7",
+          "position": 8.600000000000001,
+          "value": -0.1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_fp_z_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"fp\",\"z\"]",
+        "keyframes": [
+         {
+          "id": "k_fp_z__0",
+          "position": 0,
+          "value": 0.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_z__1",
+          "position": 0.8,
+          "value": 0.2,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_z__2",
+          "position": 2.6,
+          "value": 0.45,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_z__3",
+          "position": 3.4000000000000004,
+          "value": 0.45,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_z__4",
+          "position": 5.2,
+          "value": 0.7,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_z__5",
+          "position": 6,
+          "value": 0.7,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_z__6",
+          "position": 7.800000000000001,
+          "value": -0.1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_fp_z__7",
+          "position": 8.600000000000001,
+          "value": -0.1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_keyC_r_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"keyC\",\"r\"]",
+        "keyframes": [
+         {
+          "id": "k_keyC_r__0",
+          "position": 0,
+          "value": 0.87,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_r__1",
+          "position": 0.8,
+          "value": 0.87,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_r__2",
+          "position": 2.6,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_r__3",
+          "position": 3.4000000000000004,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_r__4",
+          "position": 5.2,
+          "value": 0.55,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_r__5",
+          "position": 6,
+          "value": 0.55,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_r__6",
+          "position": 7.800000000000001,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_r__7",
+          "position": 8.600000000000001,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_bgC_r_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"bgC\",\"r\"]",
+        "keyframes": [
+         {
+          "id": "k_bgC_r__0",
+          "position": 0,
+          "value": 0.9137,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_r__1",
+          "position": 0.8,
+          "value": 0.9137,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_r__2",
+          "position": 2.6,
+          "value": 0.9373,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_r__3",
+          "position": 3.4000000000000004,
+          "value": 0.9373,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_r__4",
+          "position": 5.2,
+          "value": 0.1059,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_r__5",
+          "position": 6,
+          "value": 0.1059,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_r__6",
+          "position": 7.800000000000001,
+          "value": 0.949,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_r__7",
+          "position": 8.600000000000001,
+          "value": 0.949,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_keyC_g_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"keyC\",\"g\"]",
+        "keyframes": [
+         {
+          "id": "k_keyC_g__0",
+          "position": 0,
+          "value": 0.91,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_g__1",
+          "position": 0.8,
+          "value": 0.91,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_g__2",
+          "position": 2.6,
+          "value": 0.74,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_g__3",
+          "position": 3.4000000000000004,
+          "value": 0.74,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_g__4",
+          "position": 5.2,
+          "value": 0.66,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_g__5",
+          "position": 6,
+          "value": 0.66,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_g__6",
+          "position": 7.800000000000001,
+          "value": 0.94,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_g__7",
+          "position": 8.600000000000001,
+          "value": 0.94,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_bgC_g_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"bgC\",\"g\"]",
+        "keyframes": [
+         {
+          "id": "k_bgC_g__0",
+          "position": 0,
+          "value": 0.9294,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_g__1",
+          "position": 0.8,
+          "value": 0.9294,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_g__2",
+          "position": 2.6,
+          "value": 0.8784,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_g__3",
+          "position": 3.4000000000000004,
+          "value": 0.8784,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_g__4",
+          "position": 5.2,
+          "value": 0.1373,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_g__5",
+          "position": 6,
+          "value": 0.1373,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_g__6",
+          "position": 7.800000000000001,
+          "value": 0.9137,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_g__7",
+          "position": 8.600000000000001,
+          "value": 0.9137,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_keyC_b_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"keyC\",\"b\"]",
+        "keyframes": [
+         {
+          "id": "k_keyC_b__0",
+          "position": 0,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_b__1",
+          "position": 0.8,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_b__2",
+          "position": 2.6,
+          "value": 0.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_b__3",
+          "position": 3.4000000000000004,
+          "value": 0.5,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_b__4",
+          "position": 5.2,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_b__5",
+          "position": 6,
+          "value": 1,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_b__6",
+          "position": 7.800000000000001,
+          "value": 0.8,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_keyC_b__7",
+          "position": 8.600000000000001,
+          "value": 0.8,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       },
+       "k_bgC_b_": {
+        "type": "BasicKeyframedTrack",
+        "__debugName": "[\"bgC\",\"b\"]",
+        "keyframes": [
+         {
+          "id": "k_bgC_b__0",
+          "position": 0,
+          "value": 0.9569,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_b__1",
+          "position": 0.8,
+          "value": 0.9569,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_b__2",
+          "position": 2.6,
+          "value": 0.8157,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_b__3",
+          "position": 3.4000000000000004,
+          "value": 0.8157,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_b__4",
+          "position": 5.2,
+          "value": 0.2588,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_b__5",
+          "position": 6,
+          "value": 0.2588,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_b__6",
+          "position": 7.800000000000001,
+          "value": 0.8667,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         },
+         {
+          "id": "k_bgC_b__7",
+          "position": 8.600000000000001,
+          "value": 0.8667,
+          "handles": [
+           0.5,
+           1,
+           0.5,
+           0
+          ],
+          "connectedRight": true
+         }
+        ]
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "definitionVersion": "0.4.0",
+ "revisionHistory": []
+}

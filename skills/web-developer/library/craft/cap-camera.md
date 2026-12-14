@@ -4,8 +4,9 @@ Verified: 2026-12-14
 
 When you need X, read from the line of Y: path and Theatre setup under
 "Minimal code"; the phone rule under "Portrait: the void rule"; the
-no-motion version under "Reduced motion". Lab: `lab/cap-camera/`
-(Vite, three r187, @theatre/core 0.7.2, postprocessing, Lenis).
+no-motion version under "Reduced motion". Starter code:
+`skills/web-developer/templates/cap-camera-starter/` (seed it with
+`site_workspace`; Vite, three r187, @theatre/core 0.7.2, Lenis).
 
 ## Technique
 
@@ -24,13 +25,13 @@ backdrop colour. One scrub moves the lens, the focus and the light.
 - Ground colour changes per chapter (light, sand, dusk, cream); copy
   colour follows it by luminance so contrast never drops.
 
-Three demos in the lab:
+Three builds of the same rig:
 
-1. `01-path`: four chapters on one scroll, eased holds, focus pulls,
+1. Path: four chapters on one scroll, eased holds, focus pulls,
    a light change per chapter. Keys authored, exported as JSON.
-2. `02-reveal`: dolly in, orbit, settle on the marble bust, the object
+2. Reveal: dolly in, orbit, settle on the marble bust, the object
    filling the frame so its surface reads.
-3. `03-portrait`: the same path re-framed per chapter for a phone.
+3. Portrait: the same path re-framed per chapter for a phone.
 
 The subjects are real: four CC0 Poly Haven glTF objects (ceramic vase,
 brass vase, brass diya lantern, marble bust) with their own PBR maps,
@@ -49,8 +50,9 @@ media when the film never changes.
 
 ## Authoring and export
 
-Keys live in `src/rig/chapters.js`, one readable row per chapter.
-`node tools/author.mjs` writes `public/state/camera.json` in the
+Keys live in `src/rig/chapters.js` of the starter, one readable row
+per chapter. After editing the table, run the starter's `author`
+script through `site_workspace` (it writes `public/state/camera.json`) in the
 Theatre project-state format [S39462]. Open any page with `?studio`
 in dev: `@theatre/studio` loads by dynamic import behind
 `import.meta.env.DEV`, so production ships core only. In Studio drag
@@ -142,7 +144,7 @@ Rule: **on a phone, the empty band between the copy and the object may
 not exceed a third of the viewport, and the two voids together stay
 under 0.42.** A width-bound object (a wide set, a laptop, a row of
 cards) otherwise floats in the middle of a tall empty screen: the
-failure in `lab/craft-3d/shots/03-objects-375.jpg`.
+failure of a row of objects floating mid-screen on a phone.
 
 Method, run per chapter on resize (`src/rig/frame.js`):
 
@@ -174,7 +176,8 @@ const p = frameSubject(probe, parts, centre, view,
 document.body.dataset.frame = JSON.stringify(report);  // for tests
 ```
 
-Measured in the lab with `tools/check.mjs` (16 chapter checks at
+Measured on the reference build, by reading the framer's report at four
+phone sizes (16 chapter checks at
 320x640, 375x812, 414x896 and 768x1024): all pass; worst bottom void
 0.33. At 375 the top/bottom voids were 0.03/0.30, 0.02/0.06, 0.02/0.05,
 0.00/0.33. A script that fails the build when `ok` is false belongs in
@@ -188,15 +191,15 @@ The page around the canvas must pass the same list. Built in
 - Grain: a 128px noise tile, `soft-light`, jittered in steps.
 - Entrance: a curtain that scales away, mega letters that rise one by
   one, nav links that unmask in order. HTML first: nothing waits for
-  WebGL (T5). Captures add `?still`, which switches transitions off.
+  WebGL (T5). Stills for review add `?still=N`, which switches transitions off.
 - Mega type: 21vw "OBJECTS" with `mix-blend-mode: difference` over the
   canvas, drifting with scroll progress through a CSS variable.
 - Nav: square 46px links, a `scaleY` fill on hover and focus (never a
   colour fade alone), a visible focus ring; a cursor dot and magnetic
   links on fine pointers only.
 - Lenis drives the camera; no GSAP anywhere (T1).
-- Not pills (D3), not tracked-caps labels (S4); the chapter counter is
-  plain "1 / 4".
+- Not pills (D3), not tracked-caps labels (S4); a chapter counter, if used,
+  is plain "1 / 4", never a label like "01 Buttons".
 
 ## Reduced motion and low tier
 
@@ -222,14 +225,15 @@ The page around the canvas must pass the same list. Built in
   shader together, or the floor shows as a pale patch on the dark one.
 - Copy colour must follow the backdrop; light text on cream fails.
 - Theatre Studio in the production bundle: keep the import behind
-  `import.meta.env.DEV`. The lab build is 779 KB (204 KB gzip) with
+  `import.meta.env.DEV`. The reference build is 779 KB (204 KB gzip) with
   three, Theatre core and postprocessing, and holds no Studio code.
 - SwiftShader renders depth of field slowly (tens of seconds a
   frame at 1440): capture at the high tier on desktop and the low tier on phone.
 - Not verified: opening the authored JSON in Studio (it needs a
-  visible browser; the lab loaded it in core and read every track).
+  visible browser; the build loaded it in core and read every track).
 - A still exported with the copy on it shows the text twice under
-  reduced motion; export stills with `?bare`. Hide the copy with
+  reduced motion; export stills with `?bare`,
+  captured with `site_look`. Hide the copy with
   `visibility: hidden`, never `display: none`: the portrait framer
   measures the copy block, and a stills pass that removes it frames
   the set up under no copy, then sits under the text on the phone.
