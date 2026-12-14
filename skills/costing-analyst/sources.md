@@ -702,3 +702,15 @@ Every volatile fact in this pack cites one of these.
 - supports: Pro plan USD 20 a month for 50,000 emails, extra USD 0.90
   per 1,000; Scale USD 90 for 100,000; Free 3,000 a month
 
+## S35499
+- title: WhatsApp Business Platform pricing, list rates in USD
+- publisher: Meta
+- url: https://developers.facebook.com/docs/whatsapp/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cost per message in USD effective 1 October 2026, United
+  Arab Emirates: marketing 0.0576, utility 0.0157, authentication
+  0.0157, authentication-international 0.051, service 0.0157; read
+  from the page's USD list-rates file; rates rise from 1 January 2027
+

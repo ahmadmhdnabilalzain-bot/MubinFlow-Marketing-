@@ -103,21 +103,23 @@ Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
 - Monthly base: Fable 18.27; mix 4.57.
 - Monthly rework, x1.5 runs on the * tasks [estimate]: Fable 8.21; mix 2.05.
 - Resend Pro, 50,000 emails a month [S35498]: USD 20.00
-- WhatsApp Business messages, Meta's UAE rates [unverified]: USD 0.00
-- Monthly Claude with rework: Fable 26.48; mix 6.62; fees 20.00.
+- WhatsApp: 4 marketing sends x 1,000 contacts x 0.0576 [S35499]: USD 230.40
+- WhatsApp: 500 utility messages x 0.0157 [S35499]: USD 7.85
+- Monthly Claude with rework: Fable 26.48; mix 6.62; fees 258.25.
 One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Lifecycle map, flows and consent set-up*: crm specialist S, 6 x 0.618 = 3.71
 - Templates, 6*: graphic des. O, 6 x 0.590 = 3.54
 - One-off base: Fable 7.25; mix 2.70.
 - One-off rework, x1.5 runs on the * tasks [estimate]: Fable 3.62; mix 1.35.
 - One-off Claude with rework: Fable 10.87; mix 4.05; fees 0.00.
-- **Monthly total**: Fable worst case USD 46.48 (AED 171); 4hg mix USD 26.62
-  (AED 98).
+- **Monthly total**: Fable worst case USD 284.73 (AED 1,046); 4hg mix USD
+  264.87 (AED 973).
 - **One-off**: Fable USD 10.87 (AED 40); mix USD 4.05 (AED 15).
 - Email: Resend Pro USD 20 a month for 50,000 emails [S35498, read
-  2026-12-14]; Brevo Business USD 18 is the cheaper read. WhatsApp: Meta bills
-  per message by category and country; the page names the UAE and an increase
-  to its marketing rate on 1 Oct 2026 but the rate sits in a CSV not read
-  here: `[unverified]`, read before use. Zernio bills the number only. Files:
-  crm-email-specialist `email-campaign`, `whatsapp-marketing`,
-  `lead-nurture-renewal`. [estimate]
+  2026-12-14]; Brevo Business USD 18 is the cheaper read. WhatsApp, Meta's UAE
+  list rates per message, effective 1 Oct 2026 [S35499]: marketing 0.0576,
+  utility 0.0157, authentication 0.0157, service 0.0157. The list is 1,000
+  contacts and 500 utility messages a month [estimate]: the fee scales with
+  the contact list. Meta announces higher rates from 1 Jan 2027. Zernio bills
+  the number only. Files: crm-email-specialist `email-campaign`,
+  `whatsapp-marketing`, `lead-nurture-renewal`. [estimate]

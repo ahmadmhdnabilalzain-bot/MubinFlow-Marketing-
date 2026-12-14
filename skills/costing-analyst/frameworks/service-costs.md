@@ -44,7 +44,8 @@ the named playbooks until the first lean-flow log replaces it.
 OpenAI web search USD 10 per 1,000 calls plus tokens [S35495];
 Perplexity web search USD 0.0025 a call [S35496]; DataForSEO Google
 SERP from USD 0.0006 a SERP [S35497]; Resend Pro USD 20 a month for
-50,000 emails [S35498]; Zernio Inbox 10,000 messages included [S23].
+50,000 emails [S35498]; WhatsApp UAE per message, marketing 0.0576
+[S35499]; Zernio Inbox 10,000 messages included [S23].
 See [rate card](rate-card.md).
 
 Sections 4 to 6b are in [service costs, part 2](service-costs-2.md).
@@ -195,4 +196,4 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 | 4 Paid ads | 178.88 (74.56) | 72.49 (25.13) | 11.55 (9.20) | 2.89 (2.30) |
 | 5 Community | 63.95 (32.75) | 15.99 (8.19) | 5.71 (3.81) | 1.43 (0.95) |
 | 6a Website | - (-) | - (-) | 39.23 (25.21) | 11.50 (6.73) |
-| 6b Email, WA | 46.48 (18.27) | 26.62 (4.57) | 10.87 (7.25) | 4.05 (2.70) |
+| 6b Email, WA | 284.73 (18.27) | 264.87 (4.57) | 10.87 (7.25) | 4.05 (2.70) |
