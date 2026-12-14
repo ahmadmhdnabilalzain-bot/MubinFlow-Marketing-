@@ -56,6 +56,25 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 02:30 UTC (overnight, 4gy).** Merged since 02:00:
+  depth units D51, D80, D82, D83, D84, D87, D90, D91, D92; every merge
+  passed lines, org, 57 packs, tool and pack-script tests, gen and
+  sources. PR #17 merged to main (cf23c904); PR #18 open for the rest.
+  UAE-only sweep: vendor lines naming the EU, EEA or UK (compliance,
+  gemini, marketing-analyst, copywriter, ppc, cro, zernio) rewritten
+  for UAE clients. Corrections read from the source: Instagram
+  carousel cap 20 items and 5 hashtags; Facebook Pages API schedules
+  10 minutes to 30 days; LinkedIn Live must be scheduled since 22 June
+  2026; WebAIM 2026 survey replaces 2024; Shopify Buy Button and
+  Hydrogen claims reversed; UAE mobile numbers are 05 plus any digit;
+  talabat and Careem ownership dated; Gulf News weekend print ended
+  June 2023; Blender: EXR is scene-linear (not the display view),
+  simulation cache range defaults to 1-250, portrait lenses need a
+  horizontal sensor fit. Exam 2 started at 02:21 for all 31 agents:
+  public commit 394551ff pinned, 11 sitters (Sonnet, no web), marking
+  per agent as each hand-in lands. Next: mark, fix causes, re-sit
+  failures; then exam 3 (owner told first).
+
 - **14 December, 02:00 UTC (overnight, 4gy).** Merged since 01:30:
   depth units D20-D22, D26, D27, D31, D33, D38, D39, D41-D44, D46-D79,
   D81, D85, D88, D89; every merge passed lines, org, 57 packs, 1683
