@@ -4928,3 +4928,15 @@ The owner's words are in
   client's trade licence, and delivered as a vector file ready for a
   stamp maker. Making the physical stamp is not included. The
   costing analyst adds it to the logo cost line with the cards.
+
+### 4hv. Card details asked; stamp in blue and black (owner, 14 Dec)
+
+- **Owner**: the card's details are the client's choice, and the
+  agent asks before drafting: one face or two, a QR code or not,
+  the language, and the size. The agent states the standard size
+  and the client approves it or gives their own.
+- **Owner**: the stamp is delivered in two versions, blue and black.
+- **Decided**: replaces the fixed faces and language in 4ht and the
+  single stamp file in 4hu. The standard size the agent quotes comes
+  from a cited UAE printer source, not from memory. A QR code needs
+  the link from the client and is tested before hand-over.
