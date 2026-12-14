@@ -22,8 +22,9 @@ In the logo package the cards start after the client confirms the logo,
 and nothing is drafted until these are answered. The client chooses;
 the agent never assumes. The agency makes the cards
 ready for three names (LEDGER 4hx, 4hy) and hands over the editable
-template, so the client or any print shop adds the next names; no
-extra name is charged ([editable sources](deliver-editable-sources.md)).
+template, so the client or any print shop adds the next names
+([editable sources](deliver-editable-sources.md)). A name the agency
+prepares beyond three is AED 10 (4hz).
 1. One face or two. Done when the answer is on the data sheet.
 2. QR code or not. If yes, ask for the link and who owns it; test the
    code on two phones before hand-over. Done when the link is on the
