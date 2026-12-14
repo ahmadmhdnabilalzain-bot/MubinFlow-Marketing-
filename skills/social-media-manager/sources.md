@@ -2219,3 +2219,52 @@ page was opened.
 - tier: P
 - supports: permutation test of a statistic; null that samples come
   from one distribution; method used in the slot simulation
+
+## S12015
+- title: Post and share updates
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a528176
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3,000 characters; drafts; scheduling; comment controls;
+  posting limits and verification; inauthentic activity limits
+
+## S12016
+- title: LinkedIn Page admin roles permissions
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a550647
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: super admin, content admin, analyst; permissions list
+
+## S12017
+- title: Manage a newsletter on LinkedIn
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a517925
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five newsletters; two-week wait; no emoji in title;
+  subscriber invitation
+
+## S12018
+- title: Prohibited software and extensions
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a1341387
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bots, crawlers, extensions and AI agents that automate
+  are barred; official APIs allowed
+
+## S12019
+- title: ArabicNormalizer (Lucene analysis common 9.9.0)
+- publisher: Apache Lucene
+- url: https://lucene.apache.org/core/9_9_0/analysis/common/org/apache/lucene/analysis/ar/ArabicNormalizer.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: hamza alef to bare alef; teh marbuta to heh; dotless yeh to
+  yeh; harakat and tatweel removed

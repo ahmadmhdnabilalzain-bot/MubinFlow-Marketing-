@@ -4,116 +4,121 @@ Scale 0 to 3 against LEDGER 4gt. Scored 2026-12-14 from structure
 (sources cited, dated reading, Choosing, traps, size) plus spot reads;
 files under 2 were opened.
 
-- frameworks/ai-prompt-cards-social.md: 0: vendor settings, sources; Choosing se
-- frameworks/bilingual-posting.md: 0: vendor settings, sources; Choosing section
-- frameworks/content-matrix.md: 0: vendor settings, sources; Choosing section; t
-- frameworks/creator-scoring.md: 0: vendor settings, sources; Choosing section
-- frameworks/engagement-tactics.md: 0: vendor settings, sources; Choosing sectio
-- frameworks/format-by-kpi.md: 0: vendor settings, sources; Choosing section; tr
-- frameworks/funnel-content.md: 0: vendor settings, sources; Choosing section; t
-- frameworks/localisation.md: 0: vendor settings, sources; Choosing section; tra
-- frameworks/repurposing.md: 0: vendor settings, sources; Choosing section; date
-- frameworks/social-seo.md: 0: vendor settings, sources; Choosing section; traps
-- frameworks/staff-authored-content.md: 0: vendor settings, sources; Choosing se
-- frameworks/trend-forecasting.md: 0: vendor settings, sources; Choosing section
-- library/f3/build-platform-presence.md: 0: vendor settings, sources; Choosing s
-- library/f3/craft-a-short-post.md: 0: vendor settings, sources; Choosing sectio
-- library/f3/craft-fanar-optics.md: 0: vendor settings, sources; Choosing sectio
-- library/j2/creator-deal-hayat-clinic.md: 0: vendor settings, sources; Choosing
-- library/j2/plan-the-strategy-layer.md: 0: vendor settings, sources; Choosing s
-- library/j2/run-a-creator-deal.md: 0: vendor settings, sources; Choosing sectio
-- library/j2/yearly-plan-qamar-gifts.md: 0: vendor settings, sources; Choosing s
-- library/m6/accounts-handover-dar-clinic.md: 0: vendor settings, sources; Choos
-- library/m6/live-launch-bayt-fitness.md: 0: vendor settings, sources; Choosing
-- owner-terms.md: 0: vendor settings, sources; Choosing section
-- playbooks/competitor-and-benchmark-watch.md: 0: vendor settings, sources; Choo
-- playbooks/content-package-handoff.md: 0: vendor settings, sources; Choosing se
-- playbooks/content-system-and-batching.md: 0: vendor settings, sources; Choosin
-- playbooks/creator-and-ugc-programme.md: 0: vendor settings, sources; Choosing
-- playbooks/direct-the-video.md: 0: vendor settings, sources; Choosing section
-- playbooks/inbox-and-dms.md: 0: vendor settings, sources; Choosing section; dat
-- playbooks/listening-to-ideas.md: 0: vendor settings, sources; Choosing section
-- playbooks/live-and-event-coverage.md: 0: vendor settings, sources; Choosing se
-- playbooks/paid-social-creative.md: 0: vendor settings, sources; Choosing secti
-- playbooks/platform-facebook.md: 0: vendor settings, sources; Choosing section
-- playbooks/platform-gbp.md: 0: vendor settings, sources; Choosing section
-- playbooks/platform-linkedin.md: 0: vendor settings, sources; Choosing section
-- playbooks/platform-snapchat.md: 0: vendor settings, sources; Choosing section
-- playbooks/platform-threads.md: 0: vendor settings, sources; Choosing section
-- playbooks/platform-tiktok.md: 0: vendor settings, sources; Choosing section; t
-- playbooks/production-vendors-and-budget.md: 0: vendor settings, sources; Choos
-- playbooks/repurposing-flywheel.md: 0: vendor settings, sources; Choosing secti
-- playbooks/schedule-and-publish.md: 0: vendor settings, sources; Choosing secti
-- playbooks/trend-monitoring.md: 0: vendor settings, sources; Choosing section
-- playbooks/video-brief.md: 0: vendor settings, sources; Choosing section; traps
-- playbooks/weekly-report.md: 0: vendor settings, sources; Choosing section; tra
-- frameworks/ai-production.md: 1: vendor settings, sources; Choosing section; da
-- frameworks/angle-log.md: 1: vendor settings, sources; Choosing section; dated
-- frameworks/award-craft.md: 1: Choosing section; traps, depth
-- frameworks/best-time-to-post.md: 1: Choosing section; traps, depth
-- frameworks/campaign-idea.md: 1: vendor settings, sources; Choosing section; da
-- frameworks/creator-media-kit.md: 1: Choosing section; traps, depth; thin
-- frameworks/crisis-severity.md: 1: vendor settings, sources; Choosing section
-- frameworks/hashtags-and-keywords.md: 1: Choosing section; traps, depth
-- frameworks/launch-sequence.md: 1: vendor settings, sources; Choosing section
-- frameworks/proof-and-holdout.md: 1: vendor settings, sources; Choosing section
-- frameworks/ranking-signals.md: 1: Choosing section; traps, depth
-- frameworks/reels-scorecard.md: 1: Choosing section; traps, depth
-- frameworks/response-matrix.md: 1: vendor settings, sources; Choosing section
-- frameworks/retention-analytics.md: 1: vendor settings, sources; Choosing secti
-- frameworks/retention-engineering.md: 1: Choosing section; traps, depth
-- frameworks/series.md: 1: vendor settings, sources; Choosing section; dated rea
-- frameworks/social-metrics.md: 1: Choosing section; traps, depth
-- frameworks/sonic-branding.md: 1: vendor settings, sources; traps, depth; dated
-- frameworks/studied-social.md: 1: vendor settings, sources; Choosing section; d
-- library/f3/audio-clips.md: 1: vendor settings, sources; traps, depth
-- library/f3/presence-zahra-kitchen.md: 1: Choosing section; traps, depth
-- library/j2/ambassador-programmes.md: 1: vendor settings, sources; traps, depth
-- library/j2/creator-contracts.md: 1: vendor settings, sources; traps, depth
-- library/j2/new-platform-test.md: 1: vendor settings, sources
-- library/j2/rate-cards.md: 1: vendor settings, sources; traps, depth
-- library/j2/voice-chart.md: 1: vendor settings, sources
-- library/j2/yearly-arc.md: 1: vendor settings, sources
-- library/m6/account-recovery.md: 1: vendor settings, sources
-- library/m6/inbox-suites-and-care-handoff.md: 1: vendor settings, sources
-- library/m6/mobile-editing-and-link-tools.md: 1: vendor settings, sources
-- library/m6/run-a-live-event.md: 1: vendor settings, sources; traps, depth; thi
-- library/m6/secure-and-hand-over-accounts.md: 1: vendor settings, sources; trap
-- library/m6/shoot-logistics.md: 1: vendor settings, sources
-- playbooks/assess-new-client.md: 1: vendor settings, sources; Choosing section
-- playbooks/boost-handoff.md: 1: vendor settings, sources; Choosing section; dat
-- playbooks/brand-collaborations.md: 1: Choosing section; traps, depth
-- playbooks/carousel-and-thumbnail-brief.md: 1: vendor settings, sources; Choosi
-- playbooks/instagram-account-stages.md: 1: Choosing section; traps, depth
-- playbooks/monthly-calendar.md: 1: vendor settings, sources; Choosing section
-- playbooks/on-camera-direction.md: 1: vendor settings, sources; Choosing sectio
-- playbooks/platform-instagram.md: 1: Choosing section; traps, depth
-- playbooks/platform-pinterest.md: 1: Choosing section; traps, depth
-- playbooks/platform-strategy.md: 1: vendor settings, sources; Choosing section
-- playbooks/platform-whatsapp.md: 1: Choosing section; traps, depth
-- playbooks/platform-x.md: 1: vendor settings, sources; Choosing section; traps,
-- playbooks/platform-youtube.md: 1: Choosing section; traps, depth
-- playbooks/profile-and-search.md: 1: Choosing section; traps, depth
-- playbooks/signoff-workflow.md: 1: vendor settings, sources; Choosing section
-- playbooks/social-study.md: 1: vendor settings, sources; Choosing section; date
-- playbooks/stories.md: 1: Choosing section; traps, depth
+Deepened in unit D1 (before to after, re-scored after the edit):
+
+- playbooks/platform-youtube.md: 1 to 3
+- playbooks/platform-gbp.md: 0 to 3
+- playbooks/platform-linkedin.md: 0 to 2
+- frameworks/best-time-to-post.md: 1 to 3
+- frameworks/hashtags-and-keywords.md: 1 to 2
+- frameworks/social-metrics.md: 1 to 2
+- frameworks/format-by-kpi.md: 0 to 2
+- frameworks/hooks.md: 2 to 2
+
+Scores of the other files, lowest first:
+
+- frameworks/ai-prompt-cards-social.md: 0: no vendor source, no Choosing
+- frameworks/bilingual-posting.md: 0: no vendor source, no Choosing
+- frameworks/content-matrix.md: 0: no vendor source, no Choosing
+- frameworks/creator-scoring.md: 0: no vendor source, no Choosing
+- frameworks/engagement-tactics.md: 0: no vendor source, no Choosing
+- frameworks/funnel-content.md: 0: no vendor source, no Choosing
+- frameworks/localisation.md: 0: no vendor source, no Choosing
+- frameworks/repurposing.md: 0: no vendor source, no Choosing
+- frameworks/social-seo.md: 0: no vendor source, no Choosing, thin traps
+- frameworks/staff-authored-content.md: 0: no vendor source, no Choosing
+- frameworks/trend-forecasting.md: 0: no vendor source, no Choosing
+- library/f3/build-platform-presence.md: 0: no vendor source, no Choosing
+- library/f3/craft-a-short-post.md: 0: no vendor source, no Choosing
+- library/f3/craft-fanar-optics.md: 0: no vendor source, no Choosing
+- library/j2/creator-deal-hayat-clinic.md: 0: no vendor source, no Choosing
+- library/j2/plan-the-strategy-layer.md: 0: no vendor source, no Choosing
+- library/j2/run-a-creator-deal.md: 0: no vendor source, no Choosing
+- library/j2/yearly-plan-qamar-gifts.md: 0: no vendor source, no Choosing
+- library/m6/accounts-handover-dar-clinic.md: 0: no vendor source
+- library/m6/live-launch-bayt-fitness.md: 0: no vendor source, no Choosing
+- owner-terms.md: 0: no vendor source, no Choosing
+- playbooks/competitor-and-benchmark-watch.md: 0: no vendor source
+- playbooks/content-package-handoff.md: 0: no vendor source, no Choosing
+- playbooks/content-system-and-batching.md: 0: no vendor source
+- playbooks/creator-and-ugc-programme.md: 0: no vendor source, no Choosing
+- playbooks/direct-the-video.md: 0: no vendor source, no Choosing
+- playbooks/inbox-and-dms.md: 0: no vendor source, no Choosing
+- playbooks/listening-to-ideas.md: 0: no vendor source, no Choosing
+- playbooks/live-and-event-coverage.md: 0: no vendor source, no Choosing
+- playbooks/paid-social-creative.md: 0: no vendor source, no Choosing
+- playbooks/platform-facebook.md: 0: no vendor source, no Choosing
+- playbooks/platform-snapchat.md: 0: no vendor source, no Choosing
+- playbooks/platform-threads.md: 0: no vendor source, no Choosing
+- playbooks/platform-tiktok.md: 0: no vendor source, no Choosing
+- playbooks/production-vendors-and-budget.md: 0: no vendor source
+- playbooks/repurposing-flywheel.md: 0: no vendor source, no Choosing
+- playbooks/schedule-and-publish.md: 0: no vendor source, no Choosing
+- playbooks/trend-monitoring.md: 0: no vendor source, no Choosing
+- playbooks/video-brief.md: 0: no vendor source, no Choosing, thin traps
+- playbooks/weekly-report.md: 0: no vendor source, no Choosing
+- frameworks/ai-production.md: 1: no vendor source, no Choosing
+- frameworks/angle-log.md: 1: no vendor source, no Choosing
+- frameworks/award-craft.md: 1: no Choosing, thin traps
+- frameworks/campaign-idea.md: 1: no vendor source, no Choosing
+- frameworks/creator-media-kit.md: 1: no Choosing, thin traps
+- frameworks/crisis-severity.md: 1: no vendor source, no Choosing
+- frameworks/launch-sequence.md: 1: no vendor source, no Choosing
+- frameworks/proof-and-holdout.md: 1: no vendor source, no Choosing
+- frameworks/ranking-signals.md: 1: no Choosing, thin traps
+- frameworks/reels-scorecard.md: 1: no Choosing, thin traps
+- frameworks/response-matrix.md: 1: no vendor source, no Choosing
+- frameworks/retention-analytics.md: 1: no vendor source, no Choosing
+- frameworks/retention-engineering.md: 1: no Choosing, thin traps
+- frameworks/series.md: 1: no vendor source, no Choosing
+- frameworks/sonic-branding.md: 1: no vendor source, thin traps
+- frameworks/studied-social.md: 1: no vendor source, no Choosing
+- library/f3/audio-clips.md: 1: no vendor source, thin traps
+- library/f3/presence-zahra-kitchen.md: 1: no Choosing, thin traps
+- library/j2/ambassador-programmes.md: 1: no vendor source, thin traps
+- library/j2/creator-contracts.md: 1: no vendor source, thin traps
+- library/j2/new-platform-test.md: 1: no vendor source
+- library/j2/rate-cards.md: 1: no vendor source, thin traps
+- library/j2/voice-chart.md: 1: no vendor source
+- library/j2/yearly-arc.md: 1: no vendor source
+- library/m6/account-recovery.md: 1: no vendor source
+- library/m6/inbox-suites-and-care-handoff.md: 1: no vendor source
+- library/m6/mobile-editing-and-link-tools.md: 1: no vendor source
+- library/m6/run-a-live-event.md: 1: no vendor source, thin traps
+- library/m6/secure-and-hand-over-accounts.md: 1: no vendor source
+- library/m6/shoot-logistics.md: 1: no vendor source
+- playbooks/assess-new-client.md: 1: no vendor source, no Choosing
+- playbooks/boost-handoff.md: 1: no vendor source, no Choosing
+- playbooks/brand-collaborations.md: 1: no Choosing, thin traps
+- playbooks/carousel-and-thumbnail-brief.md: 1: no vendor source
+- playbooks/instagram-account-stages.md: 1: no Choosing, thin traps
+- playbooks/monthly-calendar.md: 1: no vendor source, no Choosing
+- playbooks/on-camera-direction.md: 1: no vendor source, no Choosing
+- playbooks/platform-instagram.md: 1: no Choosing, thin traps
+- playbooks/platform-pinterest.md: 1: no Choosing, thin traps
+- playbooks/platform-strategy.md: 1: no vendor source, no Choosing
+- playbooks/platform-whatsapp.md: 1: no Choosing, thin traps
+- playbooks/platform-x.md: 1: no vendor source, no Choosing, thin traps
+- playbooks/profile-and-search.md: 1: no Choosing, thin traps
+- playbooks/signoff-workflow.md: 1: no vendor source, no Choosing
+- playbooks/social-study.md: 1: no vendor source, no Choosing
+- playbooks/stories.md: 1: no Choosing, thin traps
 - frameworks/api-limits.md: 2: Choosing section
 - frameworks/brand-safety.md: 2: Choosing section
-- frameworks/hooks.md: 2: Choosing section
 - frameworks/rejected-tactics.md: 2: Choosing section
-- library/f3/accessibility-settings.md: 2: vendor settings, sources
-- library/f3/humour-and-memes.md: 2: vendor settings, sources
-- library/f3/pacing-models.md: 2: vendor settings, sources
-- library/f3/snap-lenses.md: 2: vendor settings, sources
-- library/f3/story-arcs.md: 2: vendor settings, sources
-- library/j2/budget-split.md: 2: vendor settings, sources
+- library/f3/accessibility-settings.md: 2: no vendor source
+- library/f3/humour-and-memes.md: 2: no vendor source
+- library/f3/pacing-models.md: 2: no vendor source
+- library/f3/snap-lenses.md: 2: no vendor source
+- library/f3/story-arcs.md: 2: no vendor source
+- library/j2/budget-split.md: 2: no vendor source
 - library/j2/distinctive-assets.md: 2: traps, depth
-- library/j2/kpi-tree.md: 2: vendor settings, sources
+- library/j2/kpi-tree.md: 2: no vendor source
 - library/m6/audience-model.md: 2: method depth, advanced sources
-- library/m6/capacity-model.md: 2: vendor settings, sources
-- library/m6/choose-route-and-format.md: 2: vendor settings, sources
-- library/m6/live-settings-and-encoders.md: 2: vendor settings, sources
-- library/m6/sector-approvals.md: 2: vendor settings, sources
+- library/m6/capacity-model.md: 2: no vendor source
+- library/m6/choose-route-and-format.md: 2: no vendor source
+- library/m6/live-settings-and-encoders.md: 2: no vendor source
+- library/m6/sector-approvals.md: 2: no vendor source
 - playbooks/community-management.md: 2: Choosing section
 - playbooks/creator-collaboration.md: 2: Choosing section
 - playbooks/crisis.md: 2: Choosing section
