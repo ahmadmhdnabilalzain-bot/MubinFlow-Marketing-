@@ -78,4 +78,15 @@ not scored.
  lacks Choosing,traps,dated src,rules
 
 ## Deepened in this unit (score before to after)
+- frameworks/numerals-and-dates.md: 0 to 3
+  left: federal week text on portal unread
+- frameworks/names-and-transliteration.md: 0 to 2
+  left: passport and licence rules unread
+- frameworks/ramadan-and-eid-tone.md: 0 to 3
+  left: media-authority ad rules unread
+- frameworks/register-by-audience-and-channel.md: 0 to 2
+  left: no UAE reader study found
+- frameworks/attested-usage.md: 0 to 2
+  left: UAE corpus tools not found
 
+Still 0 or 1 after this pass: every other file marked 0 or 1 above.

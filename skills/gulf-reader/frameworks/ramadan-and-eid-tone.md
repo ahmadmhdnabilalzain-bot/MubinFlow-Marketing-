@@ -121,7 +121,7 @@ Run these against every line of a seasonal set before tone.
 - **Loud, discount-first openings** ("50 per cent off, don't miss
   it!"): level 4; open with the gift or the table, then the offer.
 
-## The month in four beats, for a seasonal set (re-read 2026-12-14)
+## The month in five beats, for a seasonal set (re-read 2026-12-14)
 
 The government portal's Ramadan page was read again for the rhythm of
 the month; each beat has a different tone, and a set that treats the

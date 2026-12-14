@@ -123,6 +123,42 @@ graphic designer, fixes it. The creative director wants it passed
 the director overrule the print page, so both positions, with the
 printer's sheet, go to the operations manager by role.
 
+## The arithmetic behind a hold [judgment]
+
+A hold is a bet on the cost of waiting against the cost of a late
+fault. Write both before choosing.
+- Cost of waiting: media days idle, plus the maker's wait, for the
+  length of the hold.
+- Cost of a late fault: the chance the item is wrong, times the cost
+  of finding it after release (the pull, the remake, the media run
+  that was wasted); the finished-film figure is three to five times
+  the attempt-stage figure ([severity](
+  ../frameworks/severity-and-the-budget.md)).
+- Worked (invented): a spot for a clinic runs from Monday; the
+  read-back of the final export is missing on Friday; AED 40,000
+  of media is booked for a week. A one-day hold costs about AED 5,700 of
+  idle days. A wrong figure in the voice-over, found on Tuesday,
+  costs the pull and a remake, about AED 40,000 or more, and the
+  chance of one in an unread spot is not small (see
+  [sampling power](../frameworks/sampling-power.md) for what a skipped
+  read can miss). Hold, and run the read-back on Friday.
+- Reverse: a minor cast in one still of forty, release Monday. A
+  hold costs a day for a fault the grade will absorb: pass and note.
+
+## Choosing
+
+- Fault found, one change cures it: refuse, with the change. Not a
+  hold: a hold says "I do not know", a refusal says "I know".
+- No fault found, a critical input missing: hold, with the check named
+  so the hold can be lifted.
+- No fault found, a minor input missing: pass and record the gap.
+- Two runs disagree: hold, settle on the evidence at the timecode.
+- Fault known, deadline pressing, signer wants release: the refusal
+  stays on record; the signer's release is theirs, and the record
+  says so ([independence](../frameworks/independence.md)).
+Near alternative to a hold, "pass pending": it is a pass that hides a
+hold; do not write it.
+
 ## Decision points
 - A hold that outlasts the piece's slot goes to the operations manager
   with the cost of waiting.

@@ -150,4 +150,21 @@ not scored.
  lacks Choosing,traps,dated src
 
 ## Deepened in this unit (score before to after)
+- frameworks/judge-calibration.md: 1 to 3
+  left: no UAE-specific panel data
+- frameworks/accessibility-rows.md: 1 to 3
+  left: platform alt-text limits unread
+- frameworks/website-standard.md: 0 to 3
+  left: field data needs the client's site
+- frameworks/sampling-power.md: 0 to 3
+  left: paid ISO 2859 tables unread
+- frameworks/severity-and-the-budget.md: 0 to 3
+  left: UAE cost figures not sourced
+- frameworks/the-critique.md: 0 to 3
+  left: no study of reviewer anchoring read
+- frameworks/independence.md: 0 to 2
+  left: IESBA text itself unread, secondary
+- playbooks/hold-or-release.md: 1 to 2
+  left: cost figures invented, no source
 
+Still 0 or 1 after this pass: every other file marked 0 or 1 above.
