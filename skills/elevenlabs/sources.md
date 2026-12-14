@@ -479,3 +479,12 @@ date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: sound effect parameters, retention, regions, defaults
+
+## S14617
+- title: Create speech with timing (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: character alignment returned with the audio
