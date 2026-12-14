@@ -34,6 +34,9 @@ HDR10+, HDR Vivid and Hybrid Log-Gamma [S7010]. In short:
   alongside Dolby Vision [S7010]; HDR Vivid is named by Resolve and not
   covered here beyond its name [S7010].
 
+The PQ and HLG signal definitions sit in ITU-R BT.2100; version 3
+(02/2025) is the one in force [S7018].
+
 A phone's playback list shows what reaches viewers: an iPhone 15 Pro
 plays Dolby Vision, HDR10 and HLG [S7016].
 

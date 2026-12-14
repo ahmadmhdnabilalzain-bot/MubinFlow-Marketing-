@@ -97,9 +97,14 @@ with all four tags `unknown`; a tagged one reported tv, bt709, bt709,
 bt709; an x265 PQ file reported tv, bt2020nc, smpte2084, bt2020; an
 HLG file reported tv, bt2020nc, arib-std-b67, bt2020.
 
-The script `../../scripts/tag-check.mjs` takes that JSON and flags:
-a missing tag, a mixed set (a PQ transfer with bt709 primaries), HDR
-tags on 8-bit pixels, and full range on a delivery file.
+The script `../../scripts/colour-check.mjs tags -` takes that JSON on
+standard input and flags: a missing tag, a mixed set (a PQ transfer
+with bt709 primaries), HDR tags on 8-bit pixels, and full range on a
+delivery file. Run here on real ffprobe output: the x265 PQ file passed
+("tags ok"); the untagged file listed all four missing tags; the
+bitstream-retagged 8-bit file was flagged "HDR tags on yuv420p pixels
+(need 10-bit)", which is the mislabelling described above. Its tests
+are `../../scripts/colour-check.test.mjs`.
 
 ## Choosing
 

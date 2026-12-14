@@ -33,8 +33,8 @@ Plan template, one row per beat:
 
 Rules [judgment]:
 - Limit to three hue families for a short film; one is the brand's.
-- Change of hue between acts of at least 30 degrees, or a change of
-  saturation of at least 15 points, if the viewer is to feel a turn.
+- Change between acts of at least 30 degrees of hue, 15 points of
+  saturation or 30 points of value, if the viewer is to feel a turn.
 - Within one scene keep the mean hue inside 15 degrees from shot to
   shot (that is a match, `../../playbooks/match-shots.md`).
 - Tie the arc to the story, not to the clock: a film that gets cooler
