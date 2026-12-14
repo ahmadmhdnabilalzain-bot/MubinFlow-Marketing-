@@ -533,3 +533,69 @@
 - tier: P
 - supports: adding a payment method in Billing settings and setting it
   as the primary payment method
+## S6700
+- title: VAT registration (mandatory and voluntary thresholds)
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/Vat/Vat.Topics/registration.for.vat.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: mandatory registration threshold AED 375,000 of taxable supplies
+  and imports, also when expected in the next 30 days; voluntary threshold AED
+  187,500; threshold not applicable to foreign businesses
+## S6701
+- title: Corporate Tax in the UAE
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/en/public-finance/tax/corporate-tax/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree-Law 47 of 2022; Taxable Persons register and get a
+  registration number; return within 9 months of period end; qualifying free
+  zone person 0% only on qualifying income; ministry warns to rely on its and
+  the FTA publications only
+## S6702
+- title: Payment of wages
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/payment-of-wages
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: salaries for the previous month due on the first day of each
+  Gregorian month; at least 85 per cent of wages due must be transferred on
+  time; staged measures after the due date
+## S6703
+- title: restic README
+- publisher: restic project (GitHub)
+- url: https://raw.githubusercontent.com/restic/restic/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: encrypted backup program; BSD 2-Clause licence; losing the
+  repository password means the data is irrecoverable
+## S6712
+- title: ERPNext licence
+- publisher: Frappe (GitHub)
+- url: https://raw.githubusercontent.com/frappe/erpnext/develop/license.txt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GNU General Public License v3
+## S6713
+- title: Value Added Tax
+- publisher: UAE Ministry of Finance
+- url: https://mof.gov.ae/en/public-finance/tax/vat/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: mandatory threshold AED 375,000 and voluntary AED 187,500 restated
+## S6714
+- title: Personal Data Protection Law
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree Law 45 of 2021 on personal data protection, in
+  force 2 January 2022; Federal Decree Law 34 of 2021 on rumours and
+  cybercrimes

@@ -221,6 +221,7 @@ Manager.
 - [UAE angle](uae.md): read for licences, VAT, tax, payment, procurement.
 - [Tools](tools.md): read when using finance, CRM, proposal, dashboards.
 - [Sources](sources.md): read to check a tagged fact.
+- [Agency finance and security](g12-index.md): [files](library/g12/index.md).
 
 Shared: [UAE market](../uae-market/SKILL.md), [compliance](
 ../compliance/SKILL.md), [measurement](../measurement/SKILL.md),
