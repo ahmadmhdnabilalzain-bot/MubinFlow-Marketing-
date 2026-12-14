@@ -148,6 +148,9 @@ Playbooks:
 - [Plan the deliverables](playbooks/plan-the-deliverables.md): read to
   list every destination, duration and version, and to settle the
   critical path column, the master's size and each row's price basis.
+- [Storage and disclosure](playbooks/storage-and-disclosure.md): read for
+  "how many drives", "storage budget", "data rate", "paid partnership",
+  "#ad", "paid promotion".
 - [Design coverage](playbooks/design-coverage.md): read to cover a scene.
 - [Dialogue and action coverage](playbooks/dialogue-and-action-coverage.md):
   read for speech, movement and chase scenes.
@@ -199,6 +202,9 @@ Frameworks:
   colour temperature and mood.
 - [Angle and meaning](frameworks/angle-and-meaning.md): read to choose
   shot size and angle, and the 180-degree rule.
+- [Camera specs, flicker, licences](frameworks/camera-specs-and-flicker.md):
+  read for "max fps", "open gate", "raw", "licence", "shutter", "flicker",
+  "LED wall", "PWM", "TLCI", "operating temperature".
 - [Format and look](frameworks/format-and-look.md): read to set sensor,
   aspect ratio, frame rate and shutter.
 - [Takes and attempt budget](frameworks/takes-and-attempt-budget.md): read
