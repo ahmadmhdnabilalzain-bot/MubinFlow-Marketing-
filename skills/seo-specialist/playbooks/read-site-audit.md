@@ -5,6 +5,8 @@ Trigger: the client's public site has been audited with
 `assess-from-outside` needs facts. Output: a fix list inside
 `seo-audit` ([template](../templates/seo-audit.md)).
 
+Verified: 2026-12-14.
+
 Inputs: `audit.json` and `audit.md`; the client's goals and markets
 from `client-brief`; Search Console access if the client gave it.
 
@@ -19,14 +21,14 @@ facts a crawl can see; it cannot see traffic, rankings or intent.
   fault; one in a 2019 article is a tidy-up.
 - **Soft 404s**: a page that answers 200 but says "not found" or has
   almost no content. Google may treat these as errors, so the page may
-  not be indexed [S5]. Open each one: a thin but real page is a
+  not be indexed [S12214]. Open each one: a thin but real page is a
   content job, an empty template is a status-code job.
 - **Orphan pages**: pages the sitemap or analytics knows and no link
   reaches. An orphan is only a problem if it should rank; a retired
   campaign page is fine. Ask what the page is for before you link it.
 - **Redirect chains and loops**: more than one hop, or a cycle. A
   chain slows the visitor and may be dropped by a crawler after about
-  10 hops [S5][S12]. A loop is a live fault: fix it first.
+  10 hops [S12214][S17041]. A loop is a live fault: fix it first.
 - **Hreflang**: see [hreflang pairs](hreflang-pairs.md).
 
 A site larger than the crawl limit is sampled. Say "sampled" and never

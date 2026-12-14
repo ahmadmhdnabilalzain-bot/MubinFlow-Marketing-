@@ -5,6 +5,8 @@ release or update. Inputs: `optimisation-plan`, `measurement-plan`, `qa-report`,
 Search Console, analytics, rank tracker, change log, `seo-change-set` decision
 rules. Output: `ranking-report` ([template](../templates/ranking-report.md)).
 
+Verified: 2026-12-14.
+
 ## Setup (once)
 
 1. Define the tracked keyword set from the `keyword-map`: 30 to 150
@@ -119,7 +121,7 @@ Monthly report 3 to 6 hours; weekly monitoring 30 minutes [judgment].
 - Brief: retailer in a peak season. Weekly during the window, daily
   indexing and 5xx alerts around a release.
 - Brief: after a core update. Wait for the rollout to finish plus a
-  week before attributing a change [S32].
+  week before attributing a change [S17039].
 - Brief: executive reader. One page: clicks, non-brand split,
   conversions, what changed, what next
   ([executive](../frameworks/executive-seo-communication.md)).

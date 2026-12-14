@@ -177,3 +177,62 @@ Bilingual PDFs: which hreflang method?
 Expected: The `Link:` HTTP header, the only method for non-HTML files.
 
 File: seo-specialist/playbooks/hreflang-pairs.md
+
+### Q22 (expert)
+How long does "Validate fix" take in Page indexing, and how do you speed
+it?
+
+Expected: Up to about two weeks, sometimes much longer. Submit a sitemap of
+  only the affected important pages, filter the report by it, then
+  request validation.
+
+File: seo-specialist/playbooks/first-90-days.md
+
+### Q23 (expert)
+Which redirect codes does Google treat as strong and weak signals, and
+how many hops does it follow?
+
+Expected: 301 and 308 strong; 302 and 307 weak. Up to 10 hops; the URL
+  Inspection tool follows none.
+
+File: seo-specialist/playbooks/seo-audit-run.md
+
+### Q24 (expert)
+Robots file limits Google enforces?
+
+Expected: 500 KiB, content after is ignored; cached up to about 24 hours.
+
+File: seo-specialist/playbooks/seo-audit-run.md
+
+### Q25 (selection)
+Which title sources and rules go in a change set?
+
+Expected: Distinct, concise title in the page's script, brand at one end;
+  Google may rewrite per query, so a changed title in results does not
+  prove the tag failed.
+
+File: seo-specialist/playbooks/on-page-change-set.md
+
+### Q26 (expert)
+A page returns 200 with an error message. What does Google report?
+
+Expected: A soft 404; fix by status code if gone, by content if a real
+  thin page.
+
+File: seo-specialist/playbooks/read-site-audit.md
+
+### Q27 (expert)
+Search Console API row cap for a big site's page export?
+
+Expected: 50,000 rows per day per search type, so the export is partial;
+  say so in the fix list.
+
+File: seo-specialist/playbooks/read-site-audit.md
+
+### Q28 (selection)
+Core update just ended. When do you attribute a change?
+
+Expected: Wait a full week after it completes, then compare with the week
+  before it began rolling out.
+
+File: seo-specialist/playbooks/monitoring-report.md

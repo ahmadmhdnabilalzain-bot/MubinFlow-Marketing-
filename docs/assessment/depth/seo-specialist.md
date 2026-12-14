@@ -120,8 +120,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   2026-12-14, methods, Choosing added
 - `playbooks/digital-pr-data-studies.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `playbooks/first-90-days.md`: 2 (was 0); D21: pace settings read 2026-12-14,
-  Choosing added
+- `playbooks/first-90-days.md`: 2>3 (was 0); D51: pace settings re-read
+  2026-12-14; Verified line added
 - `playbooks/governance-and-training.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
 - `playbooks/hreflang-pairs.md`: 2>3 (was 1); D51: localized-versions, multi-
@@ -144,22 +144,22 @@ today, advanced methods, traps, decision rules and a Choosing part.
   2026-12-14, methods, Choosing added
 - `playbooks/migration-protection.md`: 2 (was 1); D21: settings read 2026-12-14,
   methods, Choosing added
-- `playbooks/monitoring-report.md`: 2 (was 0); D21: settings read 2026-12-14,
-  methods, Choosing added
+- `playbooks/monitoring-report.md`: 2>3 (was 0); D51: Search Console, AI report,
+  updates page read 2026-12-14
 - `playbooks/multilingual-seo.md`: 2 (was 1); D21: settings read 2026-12-14,
   methods, Choosing added
-- `playbooks/on-page-change-set.md`: 2 (was 0); D21: settings read 2026-12-14,
-  methods, Choosing added
+- `playbooks/on-page-change-set.md`: 2>3 (was 0); D51: title and snippet pages
+  read 2026-12-14
 - `playbooks/penalty-security-recovery.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `playbooks/read-site-audit.md`: 2 (was 0); D21: redirect and soft 404 rules
-  read 2026-12-14, Choosing added
+- `playbooks/read-site-audit.md`: 2>3 (was 0); D51: redirect, soft 404, API cap
+  read 2026-12-14
 - `playbooks/revenue-attribution-forecast.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
 - `playbooks/search-console-settings.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `playbooks/seo-audit-run.md`: 2 (was 0); D21: settings read 2026-12-14,
-  methods, Choosing added
+- `playbooks/seo-audit-run.md`: 2>3 (was 0); D51: indexing, redirect, robots,
+  sitemap pages read 2026-12-14
 - `playbooks/seo-tool-build.md`: 2 (was 0); D21: robots, sitemap, property
   limits read, Choosing added
 - `playbooks/site-move-redirects.md`: 2 (was 1); D3: settings read 2026-12-14,

@@ -5,6 +5,8 @@ Trigger: signed client, access granted. Inputs: `client-brief`,
 `marketing-strategy`. Outputs: `seo-audit`, `keyword-map`, first
 `seo-change-set`, first `ranking-report`.
 
+Verified: 2026-12-14.
+
 The order below follows one rule: remove what stops crawling and
 indexing, then match pages to demand, then build authority. Authority
 work on a site that cannot be indexed is wasted money.
@@ -76,7 +78,8 @@ clusters, crawl errors, review velocity. Do not promise a ranking.
   week 1, not week 3 [S14011].
 - Indexing fixes: "Validate fix" runs up to about two weeks or
   longer, so a fix shipped after day 60 may not be confirmed by day
-  90 [S14000].
+  90. To speed one up, submit a sitemap of only the affected important
+  pages, filter the report by it, then request validation [S14000].
 - Redirects shipped in the first change set: 301 or 308 for moves,
   and test chains with a crawler (10 hops followed, Inspection tool
   none) [S14006].
