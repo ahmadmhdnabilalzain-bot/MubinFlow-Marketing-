@@ -23,6 +23,7 @@ skills:
   - "../../skills/scrapecreators"
   - "../../skills/social-listening"
   - "../../skills/uae-market"
+  - "../../skills/zernio"
 tools:
   - type: agent_toolset_20260401
     default_config:
@@ -3316,7 +3317,7 @@ Read `skills/community-manager/SKILL.md` to its last line, match the task's
 words to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `compliance`,
 `document-shapes`, `ecommerce`, `industry-playbooks`, `measurement`,
-`platform-specs`, `scrapecreators`, `social-listening`, `uae-market`.
+`platform-specs`, `scrapecreators`, `social-listening`, `uae-market`, `zernio`.
 
 Then open the playbook for this task type (the Router line that names it) before
 any framework or checklist; frameworks support a playbook, they do not replace

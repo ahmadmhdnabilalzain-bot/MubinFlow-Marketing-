@@ -59,6 +59,16 @@ Hard cuts carry most of a trailer. Add only these:
   two moving shots.
 - Match cut on shape or motion: a wheel to a sun; use rarely.
 
+## An action stretch inside a trailer
+
+A fight or a crash does not follow the falling shot lengths: it holds
+its length (the reference film's middle four shots are 5.2 to 5.9 s
+each, and it does not speed up) [S88]. Cut it on action, in dust or on a
+hit, by [action cut rules](action-cut-rules.md); keep the beat grid for
+the montage and the title. Put the far shots first and the near ones
+after, and end the stretch on an empty frame held about a second
+before the silence.
+
 ## Flashes are counted
 
 A flash on a hit at one hit every 6 frames is four a second at 24 fps

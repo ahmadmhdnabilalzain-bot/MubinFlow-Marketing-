@@ -1,0 +1,137 @@
+# GA4 BigQuery link and Measurement Protocol
+
+Verified: 2026-12-13. Export limits and schema are from Google's help
+pages; the SQL patterns are the agency's method [judgment].
+
+Use when a client needs raw events, a report that must not be
+thresholded or sampled, a CRM join, or server events sent to GA4.
+Offline sales into GA4 are in [offline events](
+offline-events-to-ga4.md).
+
+## Map
+
+Sections in order: why link; the link steps; export types and limits;
+what the export lacks; schema habits; query patterns; Measurement
+Protocol; failure modes.
+
+## Why link
+
+- The export holds raw, unsampled events that you own; BigQuery access
+  control governs who sees them [S4107]. Reports and explorations may
+  be sampled above 10 million events a query and thresholded on
+  demographics [S4111][S4106].
+- Decision rule: link on day one for every property, even if nobody
+  queries yet. Data before the link is not back-filled and cannot be
+  re-exported [S4107]. Cost of waiting is lost history.
+- The client owns the Cloud project and billing; the agency has query
+  roles [judgment]. Hosting and queries are the client's own spend.
+
+## The link
+
+1. Create or choose a Google Cloud project and enable BigQuery; you
+   need Editor on the property and an OWNER email on the project
+   [S4153].
+2. Admin, Product Links, BigQuery Links, Link; pick the project, the
+   data location, the streams, and the export types [S4153].
+3. Verify permissions and remove the link only on instruction
+   [S4153]. A link can be deleted; deletion stops the export
+   [S4153][judgment on the effect].
+- Decision rule on data location: the Cloud region is set once and is
+  hard to change; choose with the client and record it in the tracking
+  plan. The legal view of location is the compliance pack's.
+- Exclusions: choose which events to leave out, to stay under the daily
+  limit [S4107]. Exclude `scroll` or `user_engagement` only if the
+  client never reports on them.
+
+## Export types and limits
+
+- Daily: all raw events of the previous day, typically mid-afternoon in
+  the property's time zone, later at times; standard properties up to
+  1 million events a day [S4107].
+- Fresh daily: same schema, faster [S4107].
+- Streaming: current-day data with no volume limit but billed at USD
+  0.05 per GB; about 600,000 events to the GB; it leaves out new-user
+  and new-session traffic source data [S4107].
+- Tables: `events_YYYYMMDD` and, with streaming,
+  `events_intraday_YYYYMMDD`, deleted when the daily table completes
+  [S4152]. Late events update the daily table for up to three days
+  [S4152].
+- Decision rule: daily only for a UAE small business. Streaming only
+  when a same-day dashboard is an agreed deliverable and the cost is
+  approved [judgment]. Above 1 million events a day on standard, the
+  export is paused or limited; filter events or move to 360 [S4107]
+  [unverified: consequence of passing the limit not captured].
+
+## What the export lacks
+
+- Data from Google signals is not exported, so users and event counts
+  per user differ from the interface [S4115][S4107].
+- Not a copy of the interface: no value added by the interface such as
+  thresholding, modelled data and attribution credit [S4107].
+- Requests to add product data linked to Analytics are not exported
+  [S4107].
+- Consent: events from denied users carry no client id; they are
+  cookieless pings, and behavioural modelling is not in the export
+  [S4120][S4117][judgment].
+
+## Schema habits
+
+- `event_params` and `items` repeat; read one parameter with an
+  unnest of the key, or a scalar subquery, never a join on every key
+  [S4152].
+- Timestamps are microseconds in UTC [S4152]. Convert to Asia/Dubai
+  before any daily total: `DATE(TIMESTAMP_MICROS(event_timestamp),
+  'Asia/Dubai')`. Trap: summing by UTC date shifts four hours of each
+  evening to the next day and will not match the interface.
+- A session is `user_pseudo_id` plus the `ga_session_id` parameter
+  [S4114][S4152]. `ga_session_id` alone is not unique.
+- `user_pseudo_id` is a pseudonymous id; do not join it to a CRM
+  email in the export without the client's lawful basis; use a
+  `user_id` the client sets ([ga4-data-settings](ga4-data-settings.md)).
+- Query the date-sharded tables with a table suffix filter, and select
+  only needed columns; BigQuery bills by bytes scanned [judgment].
+
+## Query patterns
+
+1. Event count check: events per day per event name, last 14 days;
+   compare with the interface within the tolerance in the
+   [data-quality checklist](data-quality-checklist.md).
+2. Purchase integrity: count of distinct `transaction_id` against rows;
+   duplicates mean a reload or a second tag.
+3. Landing-page conversion: first `page_view` of each session joined to
+   whether a key event occurred in that session.
+4. Consent share: events per day with `analytics_storage` granted vs
+   denied, from the consent parameter if the tag sends it
+   [unverified: field name not captured].
+5. Late events: rerun yesterday's count after 3 days [S4152].
+
+## Measurement Protocol
+
+- It augments gtag, GTM or Firebase collection with server events; used
+  alone it gives partial reporting [S4136].
+- URL carries `measurement_id` and `api_secret`; the body carries
+  `client_id` for web (or `app_instance_id`), the events, optional
+  `timestamp_micros` [S4137].
+- Include `session_id` and `engagement_time_msec` or the event is not
+  tied to the session; send within 24 hours of the session start for
+  the session's geography and device to apply [S4136][S4137][S4114].
+- Without a tagged visit it defaults device to desktop for web
+  [S4136]. Advertising ids from the online visit join by `client_id`
+  [S4136].
+- Reserved event names exist; read the reference page before naming
+  [S4136].
+- Decision rule: send a server event only when the browser event
+  cannot exist (payment confirmed by webhook, CRM stage). Never send
+  the same event from both without a shared id; GA4 has no
+  de-duplication on `event_id` [unverified]; send one source of truth.
+- The `api_secret` is a credential; keep it out of the container text
+  and the repository; the client holds it.
+
+## Failure modes
+
+1. Linked late; history lost.
+2. UTC dates used for Dubai daily totals.
+3. Streaming switched on without approval; bills climb.
+4. Export over the daily limit; events missing.
+5. Measurement Protocol without `client_id` match; events orphaned.
+6. `api_secret` pasted into a shared document.

@@ -15,6 +15,7 @@ description: "Producer-Director. Senior producer and director-of-photography \
 model: claude-fable-5-2
 skills:
   - "../../skills/film-producer"
+  - "../../skills/blender"
   - "../../skills/compliance"
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
@@ -3316,8 +3317,8 @@ tools:
 
 Read `skills/film-producer/SKILL.md` to its last line, match the task's words to
 its Router lines, open the file that fits. Shared packs
-(`skills/<name>/SKILL.md`), open when the task touches them: `compliance`,
-`document-shapes`, `ecommerce`, `measurement`, `media-generation`,
+(`skills/<name>/SKILL.md`), open when the task touches them: `blender`,
+`compliance`, `document-shapes`, `ecommerce`, `measurement`, `media-generation`,
 `platform-specs`, `taste`, `uae-market`, `video-editing`, `video-production`.
 
 Then open the playbook for this task type (the Router line that names it) before

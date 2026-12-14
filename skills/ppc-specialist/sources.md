@@ -2002,3 +2002,623 @@
 - tier: P
 - supports: GCLID kept 90 days; conversions with personal data for enhanced
   conversions no older than 63 days
+
+## S4201
+- title: Available bidding strategies
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/bidding-strategies
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: two strategies: target cost per result and maximum results; target
+  cost needs Conversion optimisation goal; actual CPA can run slightly above
+  or below target
+
+## S4202
+- title: Best practices for bidding strategies
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/best-practices-for-bidding-strategies
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: daily budget 10 times the average daily CPA of the last 7 days;
+  budget at least 10 times the CPA bid; raise budget by at least 20% at a time
+  after learning; raise bid 20% when budget is under-used; do not cut the bid
+  at once
+
+## S4203
+- title: Tips for hybrid bidding for performance auction
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/tips-for-hybrid-bidding-for-performance-auction
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: switch bid strategy after 5 conversions and 3 days; set the target
+  to the 3-day average CPA
+
+## S4204
+- title: Budget and bidding FAQs
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/budget-and-bidding-faq
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: minimum budget USD 50 a campaign and USD 20 an ad group; bids at
+  ad group level; low target CPA under-spends
+
+## S4205
+- title: About Smart+ Web Campaigns
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/about-smart-plus-web-campaigns
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Sales objective with Website destination; Smart+ on by default and
+  can be switched off; audience limited to gender, location, language; no
+  mixing Spark and non-Spark ads; up to 30 extra videos or images with
+  catalogue
+
+## S4206
+- title: Learning phase
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/learning-phase
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: volatility falls after about 25 results or 7 days; pausing, edits
+  and unreasonable budget re-trigger learning
+
+## S4207
+- title: How to choose the right objective
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/choose-right-objective?lang=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: three categories and the eight objectives: Reach, Traffic, Video
+  views, Community interaction, Branded Mission, App promotion, Lead
+  generation, Sales
+
+## S4208
+- title: About event deduplication
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/event-deduplication?lang=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: same event and event_id from pixel and Events API: first kept;
+  48-hour window; pixel-with-API merge after 5 minutes
+
+## S4209
+- title: About Events API
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/events-api
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: pixel plus Events API with deduplication recommended; pixel or
+  Events API is a prerequisite of web conversions; match keys
+
+## S4210
+- title: Get started with Events API
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/getting-started-events-api?lang=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: partner or direct integration; second channel beside the pixel;
+  access token; web diagnostics
+
+## S4211
+- title: Standard events and parameters
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/standard-events-parameters?lang=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: predefined event codes such as AddPaymentInfo; avoid sensitive
+  data in events
+
+## S4212
+- title: TikTok auction in-feed ads specifications
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/tiktok-auction-in-feed-ads?redirected=1
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 9:16 at 540x960 or more, 16:9, 1:1; mp4 or mov; up to 10 minutes;
+  500 MB; bitrate 516 kbps or more; caption 4 lines; Arabic right-to-left safe
+  zone files; profile image 98x98 under 50 KB
+
+## S4213
+- title: Ad format and functionality
+- publisher: TikTok Advertising Policies
+- url: https://ads.tiktok.com/resources/help/article/tiktok-ads-policy-ad-format-and-functionality
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: landing page rules; e-commerce details; lead ads need a privacy
+  policy; sensitive data not collected by lead forms without written consent
+
+## S4214
+- title: About custom audiences
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/custom-audiences
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 1,000 matched users needed; uses: retarget, exclude, lookalike seed
+
+## S4215
+- title: About Spark Ads
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/spark-ads
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Spark objectives; 10-minute video cap; 10,000 Spark Ads per
+  account; engagement credited to the organic post; un-authorise before
+  deleting
+
+## S4216
+- title: Ad targeting dimensions
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/ad-targeting
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: OR within a dimension, AND across dimensions; targeting set at ad
+  group level
+
+## S4217
+- title: About Smart Targeting
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/smart-targeting?lang=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: expands beyond interest and audience settings; never beyond age,
+  gender, location; not on Pangle or Global App Bundle
+
+## S4218
+- title: Best practices for targeting
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/best-practices-for-targeting
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: broad audiences over 80% of users show -15% CPA and +20%
+  conversion rate on TikTok's figures; narrow audiences slow learning
+
+## S4219
+- title: About targeting for your upgraded Smart+ experience
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/about-targeting-for-your-upgraded-smart-experience
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: automatic targeting with audience controls (location, minimum age
+  18 to 25, languages, exclusions) and audience suggestions; switching to
+  custom targeting may limit delivery
+
+## S4220
+- title: Lead generation objective
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/lead-generation-objective?lang=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: instant form, website or direct message destinations
+
+## S4221
+- title: Best practices for Smart+ lead generation campaigns
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/best-practices-for-smart-lead-generation-campaigns
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: budget at least 10 times average daily CPA; no major edits for 7
+  days; dayparting
+
+## S4222
+- title: About interest targeting
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/resources/help/article/interest-targeting
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: interest categories; users hold many interests; conversions
+  counted once in billing
+
+## S4230
+- title: Ad squads
+- publisher: Snap for Developers
+- url: https://developers.snap.com/marketing-api/Ads-API/ad-squads
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: fields, optimisation goals, bid strategies AUTO_BID,
+  LOWEST_COST_WITH_MAX_BID, TARGET_COST; MIN_ROAS deprecated 10 February 2025;
+  daily budget minimum 5,000,000 micro; AED minimum bid 10,000 micro; default
+  delivery window SWIPE_28DAY_VIEW_1DAY; placement_v2 positions
+
+## S4231
+- title: Campaigns
+- publisher: Snap for Developers
+- url: https://developers.snap.com/marketing-api/Ads-API/campaigns
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: objective_v2 types AWARENESS_AND_ENGAGEMENT, SALES, TRAFFIC,
+  APP_PROMOTION, LEADS; objective to optimisation goal table
+
+## S4232
+- title: Bid estimate
+- publisher: Snap for Developers
+- url: https://developers.snap.com/marketing-api/Ads-API/bid-estimate
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: bid meaning per goal: impressions bid is a cap; other goals treat
+  the bid as a goal that can be exceeded
+
+## S4233
+- title: Conversions API
+- publisher: Snap for Developers
+- url: https://developers.snap.com/marketing-api/Conversions-API/Introduction
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: version 3; events up to 37 days old; pixel with CAPI recommended
+
+## S4234
+- title: Deduplication
+- publisher: Snap for Developers
+- url: https://developers.snap.com/marketing-api/Conversions-API/Deduplication
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 48-hour window; pixel client_dedup_id matches CAPI event_id;
+  transaction_id with order_id for purchases; placeholder ids break dedup;
+  allow 24 hours to refresh
+
+## S4235
+- title: Rate limits
+- publisher: Snap for Developers
+- url: https://developers.snap.com/marketing-api/Ads-API/rate-limits
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 20 requests a second per app, 10 per token; HTTP 429
+
+## S4236
+- title: Targeting
+- publisher: Snap for Developers
+- url: https://developers.snap.com/marketing-api/Ads-API/targeting
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: demographics, interests, locations, segments, smart audience
+  expansion options
+
+## S4237
+- title: Snapchat ad objectives
+- publisher: Snapchat for Business
+- url: https://forbusiness.snapchat.com/advertising/objectives
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: funnel stages and ad formats per objective
+
+## S4238
+- title: Streamlined ad objectives
+- publisher: Snapchat for Business
+- url: https://forbusiness.snapchat.com/blog/ads-manager-objectives
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: five objectives: Awareness and Engagement, Traffic, Leads, App
+  Promotion, Sales
+
+## S4239
+- title: 10 ways to optimise your Snapchat Ads campaigns
+- publisher: Snapchat for Business
+- url: https://forbusiness.snapchat.com/blog/10-ways-to-optimize-your-snapchat-ads-campaigns
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: pixel first; broad always-on campaign; audience insights; Advanced
+  Create; goal-based bidding
+
+## S4240
+- title: Snapchat ad formats and specs
+- publisher: Snapchat for Business
+- url: https://forbusiness.snapchat.com/advertising/ad-formats/single-image-or-video-ads
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: single image or video 9:16, 1080x1920, 3 to 180 seconds, mp4 mov
+  jpg png
+
+## S4250
+- title: Performance Max campaigns specs and format requirements
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091269?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: headlines 30 characters (3 to 15), long headlines 90 (1 to 5),
+  descriptions 90 (2 to 5), business name 25, images 1.91:1 square 4:5 up to
+  20, 5 MB
+
+## S4251
+- title: Build an asset group
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10724492?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: asset group is one theme or audience; surfaces; final URL
+  expansion on by default; text customisation
+
+## S4252
+- title: Best practices for asset groups in Performance Max
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14528220?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: up to 15 headlines, 5 descriptions, 20 images, 5 videos per asset
+  group
+
+## S4253
+- title: About keyword matching options
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7478529?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: broad, phrase, exact; Smart Bidding with broad; priority of exact
+  keywords over Performance Max
+
+## S4254
+- title: About negative keywords
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2453972
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: negatives do not match close variants; account-level negatives;
+  add plurals and synonyms
+
+## S4255
+- title: About Target CPA bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268632
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: evaluate over 30 days with at least 30 conversions; spend up to 2
+  times daily budget; August 2026 bidding change for budget-limited campaigns
+
+## S4256
+- title: About Target ROAS bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6268637
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: conversion values needed; 15 conversions in 30 days for Search;
+  Demand Gen 50 in 35 days; June 2026 renaming
+
+## S4257
+- title: About Smart Bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7065882
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: strategies, auction-time signals, June 2026 renaming
+
+## S4258
+- title: About responsive search ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7684791
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 3 to 15 headlines of 30 characters, up to 4 descriptions of 90,
+  pinning rules, Ad Strength
+
+## S4259
+- title: About enhanced conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9888656
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: SHA-256 hashed first-party data for web and for leads
+
+## S4260
+- title: Set up enhanced conversions for web using the Google tag
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13258081?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: methods of sending user-provided data; GA-imported goals not
+  supported
+
+## S4261
+- title: Configure Google Tag Manager for enhanced conversions for leads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/11347292?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: web and leads merged into one setting April 2026; offline import
+  and leads uploads move to the Data Manager API from 15 June 2026; send GCLID
+
+## S4262
+- title: About Demand Gen campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13695777?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: surfaces YouTube, Discover, Gmail, Display; formats; lookalike
+  segments; channel controls; sensitive category limits
+
+## S4263
+- title: About Google Ads Editor
+- publisher: Google Ads Editor Help
+- url: https://support.google.com/google-ads/editor/answer/2484521?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: download, edit offline, upload; bulk changes
+
+## S4264
+- title: Import a CSV file
+- publisher: Google Ads Editor Help
+- url: https://support.google.com/google-ads/editor/answer/30564?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Account menu, Import; changes held as proposals until posted
+
+## S4265
+- title: About Performance Max
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10724817
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: goals, asset groups, search themes, brand exclusions, channel
+  prioritisation, URL expansion
+
+## S4266
+- title: About video assets for Performance Max
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14528532?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: video asset requirements
+
+## S4267
+- title: About image assets for Performance Max
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14530211?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: image content in the centre 80%, size limits
+
+## S4268
+- title: About conversion value rules
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10518330?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: rules multiply conversion value by place, audience or device and
+  steer Smart Bidding in real time
+
+## S4269
+- title: About value based bidding for Demand Gen
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/15209611?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: max conversion value and Target ROAS in Demand Gen
+
+## S4270
+- title: Bidding options and strategies
+- publisher: TikTok for Business blog
+- url: https://ads.tiktok.com/business/en/blog/why-bidding-matters
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: cost cap and maximum delivery meanings; cost cap with the
+  suggested bid for reach and views
+
+## S4271
+- title: Smart+ AI performance solution
+- publisher: TikTok for Business blog
+- url: https://ads.tiktok.com/business/en/blog/smart-plus-ai-performance-solution
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Smart+ modules switch on or off by module; manual placement choice
+  inside Smart+; Smart+ for Traffic; 29% CPA gain is TikTok's closed-beta
+  figure
+
+## S4272
+- title: About Customer Match
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6379332?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: membership expires after 540 days; list stays eligible with 100
+  members added or updated in that window
+
+## S4273
+- title: About primary and secondary conversion actions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/11461796?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: primary actions drive bidding and reporting; secondary are
+  observed only
+
+## S4274
+- title: About attribution models
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6259715?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: last click against data-driven credit
+
+## S4275
+- title: Consent mode reference
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13802165?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ad_storage, ad_user_data, ad_personalization consent types
+
+## S4276
+- title: About Smart Bidding learning
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13020501?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: learning status after structural change lasts up to 7 days; ads
+  keep serving; budget, target and creative edits do not trigger it
+
+## S4277
+- title: About bid strategy statuses
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6263057?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: four limiting factors; conversion actions needed for conversion-
+  based strategies
+
+## S4278
+- title: About video campaign objectives
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10197127?hl=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: video views, ad sequence and other YouTube objectives; formats
+  shown

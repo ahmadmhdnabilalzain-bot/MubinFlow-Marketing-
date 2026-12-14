@@ -18,6 +18,7 @@ skills:
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
   - "../../skills/elevenlabs"
+  - "../../skills/ffmpeg"
   - "../../skills/gemini"
   - "../../skills/higgsfield"
   - "../../skills/measurement"
@@ -3327,7 +3328,7 @@ tools:
 Read `skills/generation-specialist/SKILL.md` to its last line, match the task's
 words to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `blender`,
-`compliance`, `document-shapes`, `ecommerce`, `elevenlabs`, `gemini`,
+`compliance`, `document-shapes`, `ecommerce`, `elevenlabs`, `ffmpeg`, `gemini`,
 `higgsfield`, `measurement`, `media-generation`, `motion-design`,
 `platform-specs`, `studio-catalogue`, `taste`, `uae-market`, `video-production`.
 

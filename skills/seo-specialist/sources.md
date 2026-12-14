@@ -1171,3 +1171,231 @@
 - supports: affiliate links qualified with rel sponsored; sites failing to
   qualify may receive manual actions and algorithmic action; sponsored and
   guest posts made primarily to gain links
+
+## S4201
+- title: Performance report (Search results): overview and basic setup
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/7576553
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: metrics, dimensions, search types web text and multimodal image
+  video news, hourly daily weekly monthly granularity, default 3 months
+
+## S4202
+- title: URL Inspection tool
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9012289
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: indexed result against live test, Google-selected canonical only in
+  indexed data, request indexing, daily per-property inspection limit, what is
+  not tested
+
+## S4203
+- title: Page indexing report
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/7440203
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: indexed and not indexed, reasons table, 1,000 example URLs, validate
+  fix takes about two weeks, validate by sitemap
+
+## S4204
+- title: Removals and SafeSearch reports tool
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9689846
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: temporary removal for 180 days, does not stop crawling, outdated
+  content, clear snippet, history for 6 months, owners only
+
+## S4205
+- title: Crawl Stats report
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9679690
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: root-level properties only, redirect hops counted as requests,
+  subdomain visibility, host status, response and file type
+
+## S4206
+- title: Sitemaps report
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/7451001
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: sitemap errors, 50MB uncompressed limit, no nested indexes, full
+  URLs in an index, processing status
+
+## S4207
+- title: Add a website or platform property
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/34592
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: domain against URL-prefix property, 1,000 properties per account,
+  DNS-only verification for domain properties
+
+## S4208
+- title: Search Console API usage limits
+- publisher: Google Search Central
+- url: https://developers.google.com/webmaster-tools/limits
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Search Analytics load quota 10 minutes and 1 day, 1,200 QPM per site
+  and user, URL inspection 2,000 QPD and 600 QPM per site
+
+## S4209
+- title: Query your search analytics data
+- publisher: Google Search Central
+- url: https://developers.google.com/webmaster-tools/v1/how-tos/search_analytics
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: rowLimit, startRow paging in batches of 25,000, dimension filter
+  groups
+
+## S4210
+- title: Indexing API quota
+- publisher: Google Search Central
+- url: https://developers.google.com/search/apis/indexing-api/v3/quota-pricing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 200 publish requests a day per project, 180 metadata requests a
+  minute, 380 requests a minute, free
+
+## S4211
+- title: Ask Google to recrawl your URLs
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: recrawl takes days to weeks, quota on individual URL requests,
+  repeat requests do not speed it, sitemap for many URLs
+
+## S4212
+- title: About PageSpeed Insights
+- publisher: Google for Developers
+- url: https://developers.google.com/speed/docs/insights/v5/about
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: lab against field data, CrUX 28-day window, page then origin
+  fallback, 75th percentile, Core Web Vitals pass rule, Lighthouse score bands
+
+## S4213
+- title: Lighthouse performance scoring
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/lighthouse/performance/performance-scoring
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: weighted average of metric scores: FCP 10, Speed Index 10, LCP 25,
+  TBT 30, CLS 25 percent
+
+## S4214
+- title: SEO Spider configuration
+- publisher: Screaming Frog
+- url: https://www.screamingfrog.co.uk/seo-spider/user-guide/configuration/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: crawl, extraction, limits, rendering, advanced, robots, speed,
+  include and exclude, custom search and extraction, API integrations, PageSpeed
+  API limits
+
+## S4215
+- title: URL Submission
+- publisher: Bing Webmaster Tools
+- url: https://www.bing.com/webmasters/help/url-submission-62f2860b
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: IndexNow recommended, 10,000 URLs per domain per day, quota resets
+  midnight UTC
+
+## S4216
+- title: Why IndexNow
+- publisher: Bing Webmaster Tools
+- url: https://www.bing.com/indexnow
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: IndexNow submits a URL change once to participating engines
+
+## S4217
+- title: Use Keyword Planner
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7337243
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: discover new keywords, get search volume and forecasts, billing
+  setup needed, low-volume and sensitive keywords not shown
+
+## S4218
+- title: About bulk data export to BigQuery
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/12918484
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: daily export of performance data to BigQuery
+
+## S4219
+- title: Reports at a glance
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9133276
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: each report, what it is for and who uses it
+
+## S4220
+- title: Data anomalies in Search Console
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/6211453
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: dated list of logging and classification changes, including 5
+  December 2026 branded-query classification
+
+## S4221
+- title: Webmaster Guidelines
+- publisher: Bing Webmaster Tools
+- url: https://www.bing.com/webmasters/help/webmaster-guidelines-30fba23a
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: discovery, sitemaps, and eligibility for Copilot and grounding; same
+  crawl and index foundation
+
+## S4222
+- title: Intro to how structured data markup works
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: structured data helps Google understand a page; test with
+  the Rich Results Test; JSON-LD is the recommended format
+
+## S4223
+- title: Unparsable structured data report
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/9166415
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: syntax errors that stop Google reading structured data

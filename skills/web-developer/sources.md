@@ -2433,3 +2433,1031 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: glTF and GLB import; loaders fetched by dynamic import on first
   use
+
+## S600
+- title: Standard "No Charge" GSAP License
+- publisher: GSAP, Webflow
+- url: https://gsap.com/standard-license
+- published: 2025-05-30
+- retrieved: 2026-12-13
+- tier: P
+- supports: permitted and prohibited uses; termination; amendments; FAQ on
+  commercial use; effective 2025-04-30
+## S601
+- title: ScrollTrigger
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/ScrollTrigger/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: pin, scrub, snap, start and end, clamp(), no scroll-jacking
+## S602
+- title: SplitText
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/SplitText/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: type, mask, autoSplit, onSplit, aria, deepSlice, SEO note
+## S603
+- title: Flip
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/Flip/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: getState, from, absolute, scale, nested, fit
+## S604
+- title: gsap.matchMedia()
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/GSAP/gsap.matchMedia()/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: conditions, revert on change, reduced motion example
+## S605
+- title: GSAP Eases
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Eases/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: default ease power1.out; plugin eases in EasePack
+## S606
+- title: GSAP with React: useGSAP()
+- publisher: GSAP resources
+- url: https://gsap.com/resources/React/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: useGSAP cleanup with gsap.context, scope, strict mode, SSR
+## S607
+- title: npm registry records for the libraries
+- publisher: npm, Inc.
+- url: https://registry.npmjs.org/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: versions, licence fields and last-modified dates read 2026-12-13
+## S608
+- title: Lenis README, as shipped in lenis 1.3.30
+- publisher: darkroom.engineering
+- url: https://github.com/darkroomengineering/lenis
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: settings table; GSAP sync; anchors; reduced motion default;
+  limitations
+## S609
+- title: Lenis LICENSE
+- publisher: darkroom.engineering
+- url: https://raw.githubusercontent.com/darkroomengineering/lenis/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S610
+- title: scroll() in Motion
+- publisher: Motion
+- url: https://motion.dev/docs/scroll
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scroll-linked animation, offsets, container, 3.8 KB figure
+## S611
+- title: animation-timeline
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Baseline 2026 newly available since October 2026
+## S612
+- title: View Transition API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: same-document and cross-document transitions; pseudo-elements
+## S613
+- title: Document.startViewTransition()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Document/startViewTransition
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Baseline 2025 newly available; update callback; finished promise
+## S614
+- title: linear() easing function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/easing-function/linear
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: piecewise-linear easing for springs and bounces
+## S615
+- title: prefers-reduced-motion
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Baseline widely available; reduce and no-preference
+## S616
+- title: letter-spacing
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/letter-spacing
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Arabic script expects connected letters; ligatures off when non-zero
+## S617
+- title: Animate elements on scroll with scroll-driven animations
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/css-ui/scroll-driven-animations
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scroll() and view() timelines; animation-range; timeline-scope
+## S618
+- title: Cross-document view transitions
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/web-platform/view-transitions/cross-document
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: @view-transition navigation auto; pageswap and pagereveal; same-
+  origin only; render blocking
+## S619
+- title: View transitions
+- publisher: Astro Docs
+- url: https://docs.astro.build/en/guides/view-transitions/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ClientRouter, transition:name, persist, animate; data-astro-reload
+## S620
+- title: Designing view transitions
+- publisher: Next.js Docs
+- url: https://nextjs.org/docs/app/guides/view-transitions
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ViewTransition component; Link and router.push animate; history
+  navigation does not
+## S621
+- title: Next.js 15.2
+- publisher: Vercel, Next.js blog
+- url: https://nextjs.org/blog/next-15-2
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: experimental viewTransition flag in next.config
+## S622
+- title: Building App-like Experiences with Next.js 16.3
+- publisher: Vercel, Next.js blog
+- url: https://nextjs.org/blog/building-app-like-experiences-with-nextjs-16-3
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: page-transition recipe with nav-forward and nav-back classes
+## S623
+- title: $app/navigation: onNavigate
+- publisher: SvelteKit Docs
+- url: https://svelte.dev/docs/kit/$app-navigation
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: onNavigate runs before navigation; return a promise for
+  startViewTransition
+## S624
+- title: Rive web runtime (JS)
+- publisher: Rive docs
+- url: https://rive.app/docs/runtimes/web/web-js
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Rive constructor; resizeDrawingSurfaceToCanvas; canvas-lite variant
+## S625
+- title: rive-wasm LICENSE
+- publisher: Rive
+- url: https://raw.githubusercontent.com/rive-app/rive-wasm/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S626
+- title: Lottie documentation
+- publisher: LottieFiles
+- url: https://lottiefiles.github.io/lottie-docs/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Lottie JSON format reference
+## S627
+- title: dotLottie web player
+- publisher: LottieFiles developers
+- url: https://developers.lottiefiles.com/docs/dotlottie-player/dotlottie-web/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: dotLottie web player overview
+## S628
+- title: lottie-web LICENSE
+- publisher: Airbnb, Bodymovin
+- url: https://raw.githubusercontent.com/airbnb/lottie-web/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S629
+- title: Executing UX Animations: Duration and Motion Characteristics
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/animation-duration/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: 100 ms feedback; 200 to 300 ms large changes; 500 ms drags
+## S630
+- title: Arabic Layout Requirements
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: joining, ZWJ, tatweel, kashida, justification
+## S631
+- title: Material 3 easing and duration
+- publisher: Google, Material Design
+- url: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: easing curves and duration tokens 50 to 1000 ms in four bands
+## S632
+- title: 7 Practical Animation Tips
+- publisher: Emil Kowalski
+- url: https://emilkowal.ski/ui/7-practical-animation-tips
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: ease-out for entering and leaving; UI under 300 ms; skip delay
+  once a tooltip shows
+## S633
+- title: Building Parallel Page Transitions with GSAP and React Router
+- publisher: Codrops
+- url: https://tympanus.net/codrops/2026/10/08/building-parallel-page-transitions-with-gsap-and-react-router/
+- published: 2026-10-08
+- retrieved: 2026-12-13
+- tier: X
+- supports: page summary read: one shared timeline; persistent 3D scene; inert
+  outgoing page; reduced motion
+## S634
+- title: Choreographing Kinetic Typography on Scroll with GSAP
+- publisher: Codrops
+- url: https://tympanus.net/codrops/2026/11/10/kinetic-typography-gsap/
+- published: 2026-11-10
+- retrieved: 2026-12-13
+- tier: X
+- supports: page summary read: scroll-linked text timing and easing,
+  anticipation, reduced motion
+## S635
+- title: Noto Naskh Arabic, OFL licence
+- publisher: Noto Project Authors
+- url: https://raw.githubusercontent.com/notofonts/arabic/main/OFL.txt
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: SIL Open Font Licence 1.1; font used for the Arabic render tests
+## S636
+- title: Motion LICENSE
+- publisher: Motion
+- url: https://raw.githubusercontent.com/motiondivision/motion/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S637
+- title: anime.js LICENSE
+- publisher: Julian Garnier
+- url: https://raw.githubusercontent.com/juliangarnier/anime/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S638
+- title: Locomotive Scroll LICENSE
+- publisher: Locomotive
+- url: https://raw.githubusercontent.com/locomotivemtl/locomotive-scroll/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S639
+- title: Swup LICENSE
+- publisher: Georgy Marchuk
+- url: https://raw.githubusercontent.com/swup/swup/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S640
+- title: react-spring LICENSE
+- publisher: pmndrs
+- url: https://raw.githubusercontent.com/pmndrs/react-spring/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S641
+- title: auto-animate LICENSE
+- publisher: FormKit
+- url: https://raw.githubusercontent.com/formkit/auto-animate/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S642
+- title: ScrollMagic LICENSE
+- publisher: Jan Paepke
+- url: https://raw.githubusercontent.com/janpaepke/ScrollMagic/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text; npm field lists MIT or GPL-3.0+
+## S643
+- title: AOS LICENSE
+- publisher: Michal Sajnog
+- url: https://raw.githubusercontent.com/michalsnik/aos/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S644
+- title: dotlottie-web LICENSE
+- publisher: LottieFiles
+- url: https://raw.githubusercontent.com/LottieFiles/dotlottie-web/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S645
+- title: Astro LICENSE
+- publisher: Astro
+- url: https://raw.githubusercontent.com/withastro/astro/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S646
+- title: SvelteKit LICENSE
+- publisher: Svelte
+- url: https://raw.githubusercontent.com/sveltejs/kit/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S647
+- title: View Transitions repository LICENSE
+- publisher: WICG
+- url: https://raw.githubusercontent.com/WICG/view-transitions/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: W3C Software and Document License for the spec reports
+## S648
+- title: tempus and hamo LICENSE
+- publisher: darkroom.engineering
+- url: https://raw.githubusercontent.com/darkroomengineering/tempus/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MIT licence text
+## S649
+- title: DrawSVGPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/DrawSVGPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: progressive stroke reveal; value describes the end state; strokes
+  only
+## S650
+- title: MotionPathPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/MotionPathPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: path, align, alignOrigin, autoRotate, start and end
+## S651
+- title: MorphSVGPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/MorphSVGPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: shape, type, smooth, curveMode, shapeIndex, convertToPath
+## S652
+- title: Observer
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/Observer/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: type, tolerance, preventDefault; wheel and touch intent
+## S653
+- title: ScrollToPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/ScrollToPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scrollTo y with offsetY; autoKill
+## S654
+- title: Draggable
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/Draggable/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: type, bounds, edgeResistance, inertia with InertiaPlugin
+## S655
+- title: InertiaPlugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/InertiaPlugin/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: momentum-based glide after a flick
+## S656
+- title: ScrollSmoother
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/ScrollSmoother/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: wrapper and content, smooth, effects data-speed and data-lag,
+  normalizeScroll
+## S657
+- title: ScrollTrigger.js in the gsap 3.15.1 package
+- publisher: GSAP, npm package source
+- url: https://cdn.jsdelivr.net/npm/gsap@3.15.1/ScrollTrigger.js
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: snap options inertia and directional read from the source
+## S658
+- title: Window: createImageBitmap()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/createImageBitmap
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: decode an image blob to a bitmap for canvas drawing
+
+## S5400
+- title: CSS container queries
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: container-type inline-size containment, named containers
+## S5401
+- title: @layer
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@layer
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: layer order, unlayered precedence, important reversal, 2022
+## S5402
+- title: :has()
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/:has
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: parent selection, non-forgiving list, no nesting, 2023
+## S5403
+- title: Subgrid
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_grid_layout/Subgrid
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: track inheritance, line numbers restart, since September 2023
+## S5404
+- title: CSS nesting
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_nesting
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: browser-parsed nesting, specificity note
+## S5405
+- title: CSS anchor positioning
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_anchor_positioning
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: anchor-name, position-area, fallbacks
+## S5406
+- title: TSConfig reference
+- publisher: TypeScript (Microsoft)
+- url: https://www.typescriptlang.org/tsconfig/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: strict, noUncheckedIndexedAccess, verbatimModuleSyntax
+## S5407
+- title: Narrowing
+- publisher: TypeScript handbook
+- url: https://www.typescriptlang.org/docs/handbook/2/narrowing.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: type narrowing
+## S5408
+- title: You might not need an Effect
+- publisher: React documentation
+- url: https://react.dev/learn/you-might-not-need-an-effect
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: effects synchronise with external systems
+## S5409
+- title: Server Components
+- publisher: React documentation
+- url: https://react.dev/reference/rsc/server-components
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: server components, async components
+## S5410
+- title: Caching
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/caching
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: revalidation, cache components defaults in new apps
+## S5411
+- title: Server and Client Components
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/getting-started/server-and-client-components
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: server by default, use client boundary
+## S5412
+- title: Data security
+- publisher: Next.js documentation
+- url: https://nextjs.org/docs/app/guides/data-security
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: server functions, data access layer, return public fields
+## S5413
+- title: Islands architecture
+- publisher: Astro documentation
+- url: https://docs.astro.build/en/concepts/islands/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: client directives, partial hydration
+## S5414
+- title: Template directives reference
+- publisher: Astro documentation
+- url: https://docs.astro.build/en/reference/directives-reference/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: client:load, idle, visible, media, only
+## S5415
+- title: Content collections
+- publisher: Astro documentation
+- url: https://docs.astro.build/en/guides/content-collections/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: loader and schema, build-time validation
+## S5416
+- title: $state
+- publisher: Svelte documentation
+- url: https://svelte.dev/docs/svelte/$state
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: deep reactive proxies, class instances not proxied
+## S5417
+- title: Page options
+- publisher: SvelteKit documentation
+- url: https://svelte.dev/docs/kit/page-options
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: prerender, ssr, csr, hydration, inheritance
+## S5418
+- title: Building for production
+- publisher: Vite documentation
+- url: https://vite.dev/guide/build
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: default target Baseline Widely Available, build.target es2015 floor
+## S5419
+- title: Env variables and modes
+- publisher: Vite documentation
+- url: https://vite.dev/guide/env-and-mode
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: VITE_ prefix exposed to client code
+## S5420
+- title: npm ci
+- publisher: npm documentation
+- url: https://docs.npmjs.com/cli/v10/commands/npm-ci
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: lock file required, errors on mismatch, removes node_modules
+## S5421
+- title: npm audit
+- publisher: npm documentation
+- url: https://docs.npmjs.com/cli/v10/commands/npm-audit
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: audit-level, fix applies remediations
+## S5422
+- title: Best practices
+- publisher: Playwright documentation
+- url: https://playwright.dev/docs/best-practices
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: test isolation, role locators, do not test third parties
+## S5423
+- title: Visual comparisons
+- publisher: Playwright documentation
+- url: https://playwright.dev/docs/test-snapshots
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: per-platform baselines, maxDiffPixels, threshold
+## S5424
+- title: Continuous integration
+- publisher: Playwright documentation
+- url: https://playwright.dev/docs/ci
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: install with-deps, Docker image, workers 1 in CI
+## S5425
+- title: Getting started
+- publisher: Vitest documentation
+- url: https://vitest.dev/guide/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Vite-powered test framework
+## S5426
+- title: Security hardening for GitHub Actions
+- publisher: GitHub Docs
+- url: https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: least privilege, pin to commit SHA, pull_request_target risk
+## S5427
+- title: Workflow syntax for GitHub Actions
+- publisher: GitHub Docs
+- url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: permissions, concurrency, timeout-minutes
+## S5428
+- title: Liquid reference
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/api/liquid
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Shopify extensions to Liquid
+## S5429
+- title: Sections
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/storefronts/themes/architecture/sections
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 25 sections per template, 50 blocks per section
+## S5430
+- title: Section schema
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/storefronts/themes/architecture/sections/section-schema
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: max_blocks, presets, settings
+## S5431
+- title: Theme blocks
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/storefronts/themes/architecture/blocks
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: nested blocks, 300 theme block limit
+## S5432
+- title: Hydrogen
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/storefronts/headless/hydrogen
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: headless storefront starts from React Router or Next.js
+## S5433
+- title: API rate limits
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/api/usage/rate-limits
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Storefront buyer traffic not rate-limited, Admin cost buckets
+## S5434
+- title: Theme Check
+- publisher: Shopify developer documentation
+- url: https://shopify.dev/docs/storefronts/themes/tools/theme-check
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: theme linter
+## S5435
+- title: Global settings and styles (theme.json)
+- publisher: WordPress Theme Handbook
+- url: https://developer.wordpress.org/themes/global-settings-and-styles/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: theme.json configures editor and front end
+## S5436
+- title: Escaping data
+- publisher: WordPress developer resources
+- url: https://developer.wordpress.org/apis/security/escaping/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: escape late, esc_html, esc_attr, esc_url
+## S5437
+- title: Block metadata (block.json)
+- publisher: WordPress Block Editor Handbook
+- url: https://developer.wordpress.org/block-editor/reference-guides/block-api/block-metadata/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: block.json fields, apiVersion 3
+## S5438
+- title: Nonces
+- publisher: WordPress developer resources
+- url: https://developer.wordpress.org/apis/security/nonces/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 12 to 24 hour effective lifetime, not authentication
+## S5439
+- title: Concepts
+- publisher: Payload documentation
+- url: https://payloadcms.com/docs/getting-started/concepts
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: collections, globals, fields, hooks, access control, localization
+## S5440
+- title: Receive Stripe events in your webhook endpoint
+- publisher: Stripe documentation
+- url: https://docs.stripe.com/webhooks
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: raw body for signature, quick 2xx
+## S5441
+- title: Best practices for using webhooks
+- publisher: GitHub Docs
+- url: https://docs.github.com/en/webhooks/using-webhooks/best-practices-for-using-webhooks
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: respond with 2XX within 10 seconds
+## S5442
+- title: The Idempotency-Key HTTP Header Field (draft)
+- publisher: IETF
+- url: https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: header semantics, 422 on key reuse with other payload
+## S5443
+- title: RFC 9110 HTTP Semantics, idempotent methods
+- publisher: IETF
+- url: https://www.rfc-editor.org/rfc/rfc9110.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: idempotent methods
+## S5444
+- title: Row Level Security
+- publisher: Supabase documentation
+- url: https://supabase.com/docs/guides/database/postgres/row-level-security
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: enable RLS, service_role bypass
+## S5445
+- title: Indexes introduction
+- publisher: PostgreSQL documentation
+- url: https://www.postgresql.org/docs/current/indexes-intro.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: what an index does
+## S5446
+- title: D1 limits
+- publisher: Cloudflare documentation
+- url: https://developers.cloudflare.com/d1/platform/limits/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 10 GB paid, 500 MB free database size
+## S5447
+- title: Workers limits
+- publisher: Cloudflare documentation
+- url: https://developers.cloudflare.com/workers/platform/limits/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 10 ms free CPU, 30 s default paid, 128 MB per isolate
+## S5448
+- title: Authentication Cheat Sheet
+- publisher: OWASP
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 8 and 15 character thresholds, generic errors
+## S5449
+- title: Session Management Cheat Sheet
+- publisher: OWASP
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: HttpOnly, renew id on privilege change
+## S5450
+- title: Password Storage Cheat Sheet
+- publisher: OWASP
+- url: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Argon2id 19 MiB, 2 iterations, 1 parallelism
+## S5451
+- title: NIST SP 800-63B-4 Authentication and Authenticator Management
+- publisher: NIST
+- url: https://pages.nist.gov/800-63-4/sp800-63b.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 15 character single-factor minimum, 64 character maximum allowed
+## S5452
+- title: RFC 9700 Best Current Practice for OAuth 2.0 Security
+- publisher: IETF
+- url: https://www.rfc-editor.org/rfc/rfc9700.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: exact redirect matching, PKCE, implicit grant
+## S5453
+- title: Web Authentication API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Web_Authentication_API
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: passkeys, origin-bound signatures, phishing resistance
+## S5454
+- title: UAE PASS developer documentation
+- publisher: UAE PASS
+- url: https://docs.uaepass.ae/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: onboarding path and staging environment
+## S5455
+- title: MJML documentation
+- publisher: MJML
+- url: https://documentation.mjml.io/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: mj-section, mj-column compile to responsive HTML
+## S5456
+- title: Email sender guidelines
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: SPF or DKIM, 5,000 per day bulk rules, one-click, spam rate 0.3%
+## S5457
+- title: Email sender guidelines FAQ
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/14229414
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: spam rate threshold 0.3%
+## S5458
+- title: Gmail CSS support
+- publisher: Google for Developers
+- url: https://developers.google.com/workspace/gmail/design/css
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: supported CSS in Gmail
+## S5459
+- title: Can I email
+- publisher: Can I email
+- url: https://www.caniemail.com/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: HTML and CSS support tables for email clients
+## S5460
+- title: OWASP Top 10 for LLM Applications 2025
+- publisher: OWASP GenAI Security Project
+- url: https://genai.owasp.org/llm-top-10/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: LLM01 prompt injection, LLM02 sensitive information disclosure
+## S5461
+- title: Tool use overview
+- publisher: Anthropic documentation
+- url: https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: tool_use stop reason, tool_result, client tools
+## S5462
+- title: Streaming messages
+- publisher: Anthropic documentation
+- url: https://docs.claude.com/en/api/messages-streaming
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: event types, ping events
+## S5463
+- title: Mitigate jailbreaks and prompt injections
+- publisher: Anthropic documentation
+- url: https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: layered guardrails, input screening
+## S5464
+- title: Using service workers
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API/Using_Service_Workers
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: HTTPS required, install, activate, fetch lifecycle
+## S5465
+- title: Web app manifest
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Progressive_web_apps/Manifest
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: manifest members, display, display_override
+## S5466
+- title: Caching strategies overview
+- publisher: Chrome for Developers (Workbox)
+- url: https://developer.chrome.com/docs/workbox/caching-strategies-overview
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: cache only, network only, cache first, stale-while-revalidate
+## S5467
+- title: Default cache behavior
+- publisher: Cloudflare documentation
+- url: https://developers.cloudflare.com/cache/concepts/default-cache-behavior/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: caches by file extension, not HTML or JSON by default
