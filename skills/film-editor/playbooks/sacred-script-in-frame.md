@@ -1,6 +1,6 @@
 # Playbook: sacred script in frame
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -52,3 +52,17 @@ shot out, or take the script out of the shot.
 ## Effort
 
 20 minutes to look and class; the rest as the fix.
+
+## Choosing
+
+- **Take the script out of the shot** fits a generated wall, banner or
+  carpet where the lettering is invented: an accepted attempt without
+  script first, a reframe second (no blur), another shot third, a request
+  fourth.
+- **The client's own artwork set by the compositor, read by the
+  `arabic-editor` and approved in writing** fits a brand that wants
+  lettering on the wall; new generated calligraphy is never chosen.
+- **Say what was done and measured**, never that it is correct, approved
+  or sanctioned.
+- **Look at covers and stills too**: script survives in a frame the
+  platform picks.

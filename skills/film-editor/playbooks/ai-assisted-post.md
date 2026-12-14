@@ -1,6 +1,6 @@
 # Playbook: AI-assisted post, with judgment
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -101,3 +101,17 @@ that needs it; `compliance` rules on the wording.
 
 ## Effort
 Thirty minutes a film plus the viewer's report.
+
+## Choosing
+
+- **Use the AI piece** fits a piece that is looked at, measured, judged
+  for fit and logged; raw shipping is never chosen.
+- **Rough cut from a transcript** fits an interview or a talk; it does not
+  fit a film whose meaning sits in the picture, where a cut by words
+  changes the meaning.
+- **A denoise or upscale** fits a source with real detail; it does not
+  fit a face (waxy skin) or lettering (smear): check at 100 per cent.
+- **Long to short by AI** fits a clip whose meaning stands alone; claims
+  keep their qualifiers or the clip is not used.
+- **Name the tool and the date in the log**: a result from a tool version
+  that changes cannot be repeated.

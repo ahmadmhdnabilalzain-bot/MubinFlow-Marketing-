@@ -112,12 +112,13 @@ only the lowest is a candidate to remove. [judgment]
 5. The plane of the screen: the axis of action and the direction agree.
 6. Space: the geography of the place stays readable.
 
-This is Walter Murch's published "rule of six", with the weights he gives
-it (emotion first, space last); a cut may break a lower test for a higher
-one, never the reverse. Where generated shots have no true shared space
-(the place changes between shots), test 6 drops out and test 4 carries
-the cut. The book is not held in `sources.md`, so the ordering stays
-[judgment] until it is.
+This follows Walter Murch's "rule of six" (emotion first, space last); a
+cut may break a lower test for a higher one, never the reverse. The
+source held here ([S14]) supports only that emotion comes before
+technical continuity; the full order and weights are not read from the
+book, so they stay [judgment]. Where generated shots have no true shared
+space (the place changes between shots), test 6 drops out and test 4
+carries the cut.
 
 ## Traps
 

@@ -1,6 +1,6 @@
 # Playbook: keep generated sources with the delivered master
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -112,3 +112,12 @@ a record; no deletion made before the managing director has settled it.
 ## Effort
 
 An hour a film once the timelines are open.
+
+## Choosing
+
+- **Keep all sources** fits a film that claims to be "fully generated" or
+  has a disputed fault; **keep the used sources only** fits a tight
+  budget with no claim.
+- **Move to the cheaper, slower tier** before deleting anything.
+- **Hand a copy to the client** when they ask; the licence row says what
+  they may do with it.

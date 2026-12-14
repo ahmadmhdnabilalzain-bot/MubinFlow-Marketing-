@@ -129,3 +129,49 @@ All shots become rushed and the grid moves; drop the weakest shot.
   Which wins and what do you do?
 The final is the truth; look at the joins again.
 `film-editor/playbooks/drive-the-edit-suite.md`
+
+### D23 (selection) A client says "fully AI-generated" but one shot has a
+  licensed stock plate. Is the claim true?
+No: one real photograph, stock plate or filmed insert ends the claim for
+the whole film. Word what is true; the client releases.
+`film-editor/playbooks/review-claims-and-samples.md`
+
+### D24 (expert) A generated wall shows invented calligraphy. Order of fixes?
+An accepted attempt without script; a reframe with no blur; another shot of
+the same length; a request via the Director. Never new generated
+calligraphy; never say it is approved.
+`film-editor/playbooks/sacred-script-in-frame.md`
+
+### D25 (selection) Two stakeholders disagree on price and language. One
+  film, a merge, or two?
+Two named versions; the end card has two separable ends (with and without
+price) so the decision costs one swap. No merge, one language per version.
+`film-editor/playbooks/split-a-two-language-brief.md`
+
+### D26 (expert) A 90 second recitation must become 75 seconds. Speed up the
+  voice?
+No: 110 per cent gives 81.8 s, and the voice is never changed. Tighten the
+gaps and lead-in down to the minimums (24 frames each) and say the
+shortest length that holds them.
+`film-editor/playbooks/cut-a-recitation.md`
+
+### D27 (selection) 216 versions of one layout, or 8? Timeline or code?
+216: code-rendered with data from a sheet; 8 with footage: a template in
+the editor. Judgment, ten is a rough line.
+`film-editor/playbooks/batch-from-a-template.md`
+
+### D28 (expert) A sale row has was_price equal to price. What does the batch
+  do?
+No saving badge; a saving is computed as 1 - price / was_price, never
+typed; price above was_price is a data error and the row is held.
+`film-editor/playbooks/batch-from-a-template.md`
+
+### D29 (selection) A pass needs a longer shot. What now?
+A change after lock: a new version, with cost said first; the pass does not
+move the picture.
+`film-editor/playbooks/take-in-the-passes.md`
+
+### D30 (expert) A realistic generated person speaks in the first person
+  for a regulated client. Allowed?
+No. An obvious character with no claim to be real is allowed and labelled.
+`film-editor/playbooks/cut-creator-style.md`

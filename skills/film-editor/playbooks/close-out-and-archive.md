@@ -1,6 +1,6 @@
 # Playbook: close out a film and archive it
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -119,3 +119,16 @@ counts 432 frames, and the last still matches D1.
 
 ## Effort
 An hour a film with the manifest scripted; a restore test adds ten minutes.
+
+## Choosing
+
+- **Archive the project, stems, sources and the log** fits any film that
+  may be re-versioned; **archive the master only** fits a film that will
+  never change, which is rare.
+- **Hash every file rendered in this session**; a cell with no render
+  reads `not computed: no render in this session`, and a hash is never
+  invented.
+- **Move used sources to a cheaper tier** fits a tight space; deleting
+  them first is rejected because it removes the check of a claim.
+- **A flat OTIO plus a render with burnt timecode** fits the project
+  record (see [interchange](../library/h9/interchange-reference.md)).

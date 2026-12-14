@@ -1,6 +1,6 @@
 # Playbook: batch versions from a template
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -58,3 +58,24 @@ languages and ratios. Number of files = rows x languages x ratios.
 ## Effort
 
 Plan in an hour; the render time as step 1.
+
+## Traps
+
+- Typing the saving instead of computing it.
+- A generated packshot: the product is never generated.
+- A hold shortened to fit a long name.
+- Spot-checking 216 files; the check is by machine on every file.
+
+## Choosing
+
+- **A timeline template** fits fewer than about ten versions of a layout
+  with footage; **code-rendered video** (see [code-rendered
+  video](../frameworks/code-rendered-video.md)) fits dozens of rows with
+  a fixed layout and data in a sheet.
+- **Hold the row** fits a price error, a missing real packshot or a hold
+  that does not fit; **build now** fits the rows that pass, in the sale's
+  priority order.
+- **A longer card in a new template version** fits many rows too long;
+  shortening the hold is the rejected alternative.
+- **One seat** fits a batch of a few hours; more seats fit a batch whose
+  render minutes exceed the window, said in step 1.

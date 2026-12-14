@@ -1,6 +1,6 @@
 # Playbook: clean frames and the shot request
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -61,3 +61,13 @@ and a frame; nothing is looped.
 ## Effort
 
 20 minutes for a ledger and a request.
+
+## Choosing
+
+- **Close the gap by choice and speed** fits a gap under 5 per cent of
+  the picture; **ask for a shot** fits more.
+- **One request grouped by look** fits several slots without shots; one
+  request per slot costs more attempts.
+- **Keep the cut short and the money** fits a cut that works short.
+- **Name the fault, the frames and the look** in every request; "make it
+  better" is rejected.
