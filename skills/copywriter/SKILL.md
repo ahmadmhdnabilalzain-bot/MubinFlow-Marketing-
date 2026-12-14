@@ -229,7 +229,7 @@ Template, examples, checklists:
   [promise check](examples/gym-promise-check.md),
   [radio route](examples/car-wash-radio.md).
 - [Pre-handoff](checklists/pre-handoff.md): every submission.
-  [Claims check](checklists/claims-and-policy.md): claims, defects.
+  [Claims check](checklists/claims-and-policy.md): defect hunt, two languages.
   [Arabic review](checklists/arabic-review.md): anything with Arabic.
   [Calques](checklists/arabic-calques-and-surfaces.md): Arabic lines, greetings.
   [Text hygiene](checklists/arabic-text-hygiene.md): "NFC", "zero hits".
