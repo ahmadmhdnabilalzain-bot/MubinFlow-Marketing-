@@ -142,6 +142,8 @@ Playbooks (one per recurring job):
   creator posts as themes.
 - [Set a trend](playbooks/set-a-trend.md): owned formats, creator
   collaborations, standing lanes.
+- [Call at the edge](playbooks/call-at-the-edge.md): a row one step
+  from a rule; ride, adapt or drop; the client's ranking clause.
 
 Task words to files (a client's wording):
 
@@ -156,6 +158,11 @@ Task words to files (a client's wording):
   [rights](frameworks/rights-in-trends.md).
 - "the data source is cut", "budget cut on tools", "is it rising":
   [what rising means](frameworks/what-rising-means.md).
+- "trending now", "top or rising", "breakout", "UTC or local",
+  "the Trends page changed":
+  [Trends surfaces](frameworks/google-trends-surfaces.md).
+- "ride or adapt or drop", "it is at 1.9", "the client ranks by
+  reach": [call at the edge](playbooks/call-at-the-edge.md).
 - "is it safe to use", "test the phrase", "move to amber", "poll Gulf
   readers": [the reader panel](frameworks/sensitivity-screen.md).
 
@@ -186,6 +193,9 @@ Frameworks (domain knowledge):
   read when an export changed its query or sampling, a window is
   shorter than the rest, a client asks when to join, or a quarter of
   rides needs a verdict and a fund.
+- [Google Trends surfaces](frameworks/google-trends-surfaces.md): read
+  when "trending now", "top or rising", the time zone of a chart or a
+  changed Trends page comes up.
 - [Sources and limits](frameworks/sources-and-limits.md): a gap.
 - [Public figures](frameworks/reading-public-figures.md): `public_read`.
 - [Language and search](frameworks/language-and-search.md): terms.
