@@ -15,8 +15,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,dated src,rules
 - 2 frameworks/british-house-style.md
   left: Arabic-script style, UAE client guides unread
-- 1 frameworks/claim-research.md
-  lacks Choosing,dated src,rules
+- 2 frameworks/claim-research.md
+  left: maximum ages are working figures
 - 1 frameworks/copy-patterns-at-scale.md
   lacks Choosing,dated src,rules
 - 1 frameworks/copy-rejections.md
@@ -32,12 +32,12 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,rules
 - 2 frameworks/opening-situation.md
   left: no stylometry source read
-- 1 frameworks/persuasion-and-manipulation.md
-  lacks Choosing,traps,rules
+- 2 frameworks/persuasion-and-manipulation.md
+  left: official consumer text blocked; executive regulation unread
 - 2 frameworks/policy-safe-wording.md
   left: UAE location rows not opened; Meta not re-read
-- 1 frameworks/proofreader-marks-and-error-count.md
-  lacks Choosing,dated src,rules
+- 2 frameworks/proofreader-marks-and-error-count.md
+  left: CIEP and BS marks unread
 - 2 frameworks/readability-scanning-microcopy.md
   lacks Choosing,rules
 - 2 frameworks/regulated-wording-by-regulator.md
@@ -52,8 +52,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,traps,rules
 - 2 frameworks/social-search-words.md
   lacks Choosing,traps
-- 1 frameworks/specificity-proof-claims.md
-  lacks Choosing,dated src,rules
+- 2 frameworks/specificity-proof-claims.md
+  left: sector evidence lists unread
 - 2 frameworks/static-ad-copy-formats.md
   left: Meta and TikTok pages not read
 - 2 frameworks/testing-copy.md
@@ -234,3 +234,11 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: finance and tax regulator documents not re-read
 - frameworks/policy-safe-wording.md: 1 to 2
   left: UAE location rows not opened; Meta not re-read
+- frameworks/persuasion-and-manipulation.md: 1 to 2
+  left: official consumer text blocked; executive regulation unread
+- frameworks/claim-research.md: 1 to 2
+  left: maximum ages are working figures
+- frameworks/specificity-proof-claims.md: 1 to 2
+  left: sector evidence lists unread
+- frameworks/proofreader-marks-and-error-count.md: 1 to 2
+  left: CIEP and BS marks unread

@@ -128,3 +128,101 @@ Expected: something earlier: ask the medical director for its approved
   allowed on Google, so route to the compliance pack before wording.
 
 File: frameworks/policy-safe-wording.md Google healthcare policy
+
+### Q41
+What penalty does the UAE portal's consumer page state for misleading
+prices or false data in advertising?
+
+Expected: imprisonment up to two years and a fine up to AED 2 million,
+  as the page states (the adviser confirms application) [S14119].
+
+File: frameworks/persuasion-and-manipulation.md UAE portal
+
+### Q42 (expert)
+A client wants a countdown that restarts daily. Answer with a true
+alternative.
+
+Expected: false urgency is manipulation and risks misleading-claim
+  rules; offer a real deadline (Eid delivery cut-off), a real limit
+  (batch size) or a risk reducer; escalate via the Account Manager.
+
+File: frameworks/persuasion-and-manipulation.md Decision rules
+
+### Q43 (selection)
+New brand with no reviews: social proof, authority or reciprocity?
+
+Expected: lead with a specific fact and reciprocity (a useful guide);
+  authority only with a consenting credentialed person; no invented
+  proof.
+
+File: frameworks/persuasion-and-manipulation.md Choosing
+
+### Q44
+Name the maximum ages used in the stale-claim sweep for price and rule.
+
+Expected: price 1 day, rule 30 days (working figures, judgment).
+
+File: frameworks/claim-research.md Stale-claim sweep
+
+### Q45 (expert)
+A claim is true for the client's best customer. Can it be the headline?
+
+Expected: no; presenting an improbable result as likely is barred
+  [S14114]; print the typical figure with basis, label best case.
+
+File: frameworks/claim-research.md Platform wording on improbable results
+
+### Q46 (selection)
+A competitor's capability is known only from a launch announcement:
+what source do you accept?
+
+Expected: a live demonstration or approved material on the current
+  version for this region; an announcement is not proof.
+
+File: frameworks/claim-research.md Choosing
+
+### Q47
+What does the UAE portal say about invoices?
+
+Expected: dated, in Arabic, other languages optional [S14119].
+
+File: frameworks/specificity-proof-claims.md Rules re-checked
+
+### Q48 (expert)
+A headline says "no hidden fees" and a footnote lists a priced extra.
+What do you do?
+
+Expected: the footnote contradicts the headline; remove or reword the
+  claim; align both languages; flag the ad for change.
+
+File: frameworks/specificity-proof-claims.md Traps
+
+### Q49 (selection)
+Thin proof, client will honour it: guarantee or third-party badge?
+
+Expected: a written risk reversal; a badge needs a real third party.
+
+File: frameworks/specificity-proof-claims.md Choosing
+
+### Q50
+3 class 1 and 5 class 2 errors in 640 words: rate?
+
+Expected: 8 errors, 12.5 per 1,000 words.
+
+File: frameworks/proofreader-marks-and-error-count.md Methods
+
+### Q51 (expert)
+When do you use a second reader?
+
+Expected: prices, licence lines and regulated wording; double reading
+  or copy holding [S14120].
+
+File: frameworks/proofreader-marks-and-error-count.md Choosing
+
+### Q52 (selection)
+A 12-word caption and a price table: how much proofreading each?
+
+Expected: caption: scan with one read aloud; table: full comparison
+  read against the fact sheet with a second reader.
+
+File: frameworks/proofreader-marks-and-error-count.md Choosing

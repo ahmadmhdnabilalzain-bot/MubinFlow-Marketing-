@@ -1525,3 +1525,23 @@
 - supports: healthcare policy sections, eligible limited label,
   location-specific rules, speculative and experimental treatments and cell or
   gene therapies, restricted drug terms, certification
+## S14119
+- title: Consumer protection (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Law 15 of 2020 as amended by Federal Decree Law 5 of 2023,
+  covers mainland and free zones, declared price, Arabic invoice, penalty for
+  misleading prices and false data, complaint routes
+## S14120
+- title: Proofreading
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Proofreading
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: proofreading compares proof against copy, copy holding and double
+  reading, scanning, checklists never comprehensive, difference from copy
+  editing
