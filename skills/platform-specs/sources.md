@@ -1406,3 +1406,24 @@
 - tier: P
 - supports: video file, codec, length, ratio and thumbnail limits;
   four-emoji rule; in-stream ads in gradual release
+
+## S14473
+- title: Snapchat ad formats and specifications (re-read)
+- publisher: Snap Inc.
+- url: https://forbusiness.snapchat.com/en-US/resources/advertising-guides/ad-specs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: same figures as S14410; TikTok ads help page returned no text
+
+## S14474
+- title: YouTube video ad specs and connected TV specs
+- publisher: Google Ads Help; Display and Video 360 Help; Amazon Ads
+- url: https://support.google.com/google-ads/answer/17091270
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: YouTube in-feed and Masthead text limits, thumbnails; CTV VAST
+  and bitrate ladder (page displayvideo/answer/14175098); Amazon
+  streaming TV minimums (advertising.amazon.com streaming-tv-prime-
+  video-ads page)

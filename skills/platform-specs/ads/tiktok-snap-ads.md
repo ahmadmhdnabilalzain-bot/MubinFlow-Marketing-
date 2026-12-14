@@ -1,6 +1,15 @@
 # TikTok and Snapchat ads
 
-Verified: 2026-12-06
+Verified: 2026-12-14
+
+## Re-read 2026-12-14 [S14410][S14473]
+Snapchat's ad format page was re-read: Sponsored Snaps, single image or
+video ads and Story ads at 9:16, 720 x 1280, brand 25 characters,
+headline 34 maximum; Sponsored Snaps add a chat message up to 500
+characters and a branded chat background at 1080 x 1920. TikTok's
+ads help page for video specifications returned no text today, so the
+TikTok figures below are as read on 2026-12-06 and need a fresh read
+before a buy [unverified today].
 
 ## TikTok in-feed (auction) ads [S35]
 Spark Ads (boost an organic post):
@@ -55,3 +64,34 @@ Safe zone:
   re-cut 9:16 [S35].
 - Putting a CTA in the caption's @ or link form fails; captions take
   no links or hashtags [S35].
+
+## Advanced methods
+1. **Spark Ads pipeline.** Post organically first, wait for the post to
+   show real engagement, then boost the best 20 percent as Spark Ads;
+   keep the caption inside four lines because only four show [S35].
+2. **Hook by second.** Cut three first-3-second openings per concept;
+   judge by hold rate to 6 seconds before spending on the rest
+   [judgment].
+3. **Snap length rule.** Keep Story and single-video ads near 6 to 10
+   seconds for reach and 15 to 30 for consideration; the platform
+   accepts 3 to 180 seconds [S37][judgment].
+4. **Sponsored Snap flow.** Plan the reply: a chat message, an
+   auto-response and a person to answer within the hour.
+
+## Choosing
+- Brand film with creators: Spark Ads from the creator's post. Not a
+  Non-Spark upload that hides the creator.
+- Direct offers to young audiences in the UAE: Snapchat single video or
+  Sponsored Snap with a clear reply path. Not a 60-second TV cut.
+- Arabic audience: use the right-to-left safe-zone templates for
+  TikTok [S35]; on Snapchat keep 150 px clear top and bottom.
+- Awareness with a skip rule: Commercials, non-skippable first 6
+  seconds, only when the creative can win those seconds [S37].
+
+## Traps
+- Links, @ symbols or hashtags in a Non-Spark caption.
+- A 16:9 TV spot uploaded as-is.
+- Profile photo over 50 KB or with the mark outside the central 66 x 66
+  px.
+- Assuming the Snap safe zone covers Collection ads; it is larger at the
+  bottom [unverified].
