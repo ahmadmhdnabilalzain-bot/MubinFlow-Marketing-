@@ -1,4 +1,4 @@
-# Custom GLSL shaders: gradient, liquid, fluid, blob
+# Custom GLSL shaders: gradient, liquid, fluid, glass
 
 Verified: 2026-12-14
 
