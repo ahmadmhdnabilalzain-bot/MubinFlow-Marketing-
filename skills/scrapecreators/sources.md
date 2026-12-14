@@ -330,3 +330,12 @@ its coverage with [unverified].
 - retrieved: 2026-12-14
 - tier: P
 - supports: duplicates warning, region is proxy only, sort and date options
+
+## S14624
+- title: API keys and credits; Response codes; Rate limits; Data storage
+- publisher: Scrape Creators
+- url: https://docs.scrapecreators.com/api-keys-and-credits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key credit limit, two 402 cases, balance call, storage controls

@@ -1,6 +1,6 @@
 # TikTok
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## Endpoints
 
@@ -99,3 +99,35 @@ language and region-tagged search, and say it is an inference.
   fixed through the cursor chain; success is not guaranteed. [S8]
 - Arabic captions arrive as UTF-8; do not strip or transliterate
   them; keep the original beside any English gloss.
+
+## Traps
+
+- Reading a short feed page as "the account posted little": the feed
+  can omit posts; count only from tracked post URLs.
+- Using `region` as a country filter: it sets the proxy only
+  ([S14614]); a UAE creator's posts are not filtered by it.
+- Adding `download_media=true` to every video call: 10 credits each
+  when media is found; fetch media only for the few the client will
+  use, and never keep a creator's video beyond the task's need.
+- Counting `user_count` on a sound as unique creators.
+- Treating an empty comments page as an error: it costs 0 and ends
+  the chain.
+
+## Choosing
+
+- One rival's performance this month: profile (1) plus profile videos
+  (1 a page, `sort_by` latest) and a refresh of tracked posts by
+  video info; skip comments and transcripts unless the brief needs
+  words.
+- What people say under a rival's post: comments, 1 credit a page with
+  data, deduped by `cid`; read the language mix before quoting.
+- What a rival's video says: native captions through `get_transcript`
+  (free in the base price) before the AI transcript, which costs 1 to
+  10 credits a minute.
+- Where a rival's audience lives: audience countries only at 26
+  credits and only when a decision turns on it (above); otherwise
+  infer and say so.
+- A trend: see [trend recipes](recipes-trends.md); not the profile
+  endpoints.
+- Not suited: person-level tracking of private individuals or minors;
+  keep to public business and creator accounts and the terms file.
