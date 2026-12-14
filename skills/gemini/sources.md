@@ -436,3 +436,12 @@ aistudio.google.com.
 - retrieved: 2026-12-14
 - tier: P
 - supports: modes, diarisation, word times, vocabulary, voice editing
+
+## S14621
+- title: API troubleshooting guide
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/troubleshooting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sampling parameters ignored, free-tier checks, retry advice
