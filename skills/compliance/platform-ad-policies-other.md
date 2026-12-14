@@ -41,6 +41,8 @@ Financial services
   audience to 18 and over [S103].
 - UAE entry: allowed on those conditions. Crypto ads need a trade
   licence that permits "financial virtual business" [S103].
+- Re-read 2026-12-14: page dated September 2026, UAE entry unchanged
+  [S18403].
 - Crypto exchange and custodial wallet ads often need a TikTok sales
   representative and an application [S103].
 - Prohibited in the general list: get-rich-quick offers, pyramid
