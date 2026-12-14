@@ -23,8 +23,8 @@ changes what you do.
   Titles and counts only; delete or refresh after 30 days [S4]. It
   does not separate Shorts or sounds [unverified].
 - **Trending topics on X.** One endpoint gives trending topics for a
-  place by its WOEID [S10]. Whether the UAE or Dubai has one is
-  [unverified]: check before use.
+  place by its WOEID [S38500]; the place list is a separate call
+  [S38501]. Find the UAE row there; see [tools](../tools.md).
 - **Hashtags, sounds and creators on TikTok.** The platform's Creative
   Center shows trending hashtags by industry and time, with trendline
   and regional popularity [S7]. Whether the UAE is a region on it is

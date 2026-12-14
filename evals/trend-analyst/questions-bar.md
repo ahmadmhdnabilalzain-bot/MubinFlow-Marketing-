@@ -68,3 +68,16 @@ Search ratio 1.6 with four days above the earlier mean, and the posts
 rule met by 4 accounts: rising? No: one rule met (search 0.4 short),
 so `watch`, a sign; the figure to move it is search at 2.0 or more
 with three days above. File: `frameworks/what-rising-means.md`.
+
+### QB-X1
+How does the analyst find the UAE place id for X trends, and what does
+a trend with no `tweet_count` mean? Call `GET /2/trends/locations`,
+find `country_code` `AE`, store its `woeid`; no id is written from
+memory. No `tweet_count` means under 1,000 posts in 24 hours, not
+zero. File: `tools.md`.
+
+### QB-X2
+Before a draft X query becomes an alert, what is run and what are the
+go and fix tests? Counts on the last 7 days (0.005 US dollars), then a
+20-post read marked on or off topic; precision under 0.8 is `fix`.
+File: `playbooks/replay-a-query.md`.
