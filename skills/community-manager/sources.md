@@ -835,3 +835,26 @@ bot wall), so the law's articles were not read there.
   business-to-user messages only; non-template replies only inside the
   24-hour window; rate cards effective 1 October 2026; free entry-point
   window and free monthly service tier
+
+## S15055
+- title: Conversation Routing for Instagram
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/messenger-platform/instagram/features/conversation-routing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Handover Protocol no longer supported for Instagram;
+  businesses migrated to Conversation Routing; several connected apps
+  coordinated, one designated to respond; routing for Click-to-Direct
+
+## S15056
+- title: Defining SLA policies
+- publisher: Zendesk Support
+- url: https://support.zendesk.com/hc/en-us/articles/4408829459866-Defining-SLA-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SLA metrics first reply, next reply, periodic update,
+  requester wait, agent work time, total resolution; calendar or
+  business hours per priority; first reply clock runs from ticket
+  creation to the first public agent comment or autoreply

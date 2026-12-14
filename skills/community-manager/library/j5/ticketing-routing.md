@@ -48,3 +48,38 @@ reply, not the mean.
 
 Failure modes: tickets per message; no owner on a matter; clocks never
 reported; personal data pasted into notes.
+
+## Settings read from the vendor (2026-12-14)
+
+Zendesk's SLA policies offer six measures (first reply, next reply,
+periodic update, requester wait, agent work time, total resolution),
+set per priority in calendar or business hours; the first-reply clock
+runs from ticket creation to the first public agent comment or an
+autoreply [S15056]. Two traps follow. An autoreply stops the first-
+reply clock, so it hides a missing human answer: report first human
+reply, not first reply. Business-hours clocks do not know UAE
+holidays unless the schedule is set, so Eid and National Day are
+added by hand.
+
+## Advanced method: the clock audit
+
+Each month take ten tickets that met their SLA and ten that did not.
+Read the thread and ask who actually answered and when. If an
+autoreply closed the clock on several, change the metric. A clock
+that is green because of the autoreply is not a service.
+
+## Traps
+
+- Reporting the mean first reply: one night skews it.
+- A ticket per message instead of per matter.
+- Personal data pasted into ticket notes.
+- Round-robin routing for press or a VIP.
+- No holiday schedule for Eid.
+
+## Choosing (additional)
+
+- Two or more people answering and a missed reply has a price: a
+  ticket system. Not a sheet.
+- WhatsApp and Instagram both in play: one system with a language
+  field. Not two inboxes.
+- A client with 25 contacts a week: a shared sheet. Not a licence.

@@ -55,3 +55,39 @@ release to a real person. Read
 Trap: a bot that loops its menu three times. Failure modes: no
 transcript passed; hand-off outside hours with no promise; the bot
 answering a complaint.
+
+## Platform rules read on 2026-12-14
+
+- On Instagram, Meta no longer supports the old Handover Protocol:
+  businesses were migrated to Conversation Routing, which designates
+  which connected app responds to a message [S15055]. A bot plus a
+  human inbox is therefore set up as two apps with routing, and the
+  transfer back to a person is a routing action, not a flag in the
+  bot.
+- WhatsApp: free text only inside the 24-hour window, templates
+  outside it [S5][S15054]; automation needs a route to a human [S4].
+  So a hand-off at 23:00 to a person who starts at 09:00 is a
+  template, written in advance.
+
+## Advanced method: the transcript test
+
+Pick twenty hand-offs. For each, can the person start without asking
+anything the customer already said? Count the asked-again items. Any
+hand-off with one is a fault in the pass-through fields, not in the
+person. Fix fields until the count is zero for three weeks.
+
+## Traps
+
+- A bot that says it is a person.
+- Routing configured for one app and a second app answers too.
+- A closed-hours hand-off that says "soon".
+- A reset of the bot's 24-hour pause on every message.
+- A bot reading a health or money word and answering.
+
+## Choosing (additional)
+
+- A client under 30 enquiries a day: a person and an answer bank. Not
+  a bot.
+- A client with a human inbox and a bot app: Conversation Routing on
+  Instagram. Not a flag in the bot [S15055].
+- A WhatsApp flow after hours: an approved template. Not free text.

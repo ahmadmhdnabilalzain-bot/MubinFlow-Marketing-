@@ -44,3 +44,35 @@ See [platform steps](../../frameworks/platform-report-steps.md).
 Trap: collecting a birthdate to "check" age. Failure modes: giveaway
 needing a child's details; public replies naming a child; waiting a
 day on a level 3.
+
+## Platform facts (read 2026-12-14)
+
+Instagram puts teens aged 13 to 17 on protective defaults and limits
+messages to accounts they follow or have connected with [S39]. So a
+brand cannot usually start a conversation with a teen account by DM,
+and a reply to a comment is the one way in. A brand that wants to
+reach a teen privately must not look for a workaround: move the matter
+to a guardian-run route.
+
+## Advanced method: the minor-signal checklist
+
+Score each thread on the signs (school, year group, age in bio,
+parents named, school-hour posting, request to meet or send a photo).
+Two or more signs means treat the account as a minor's: no data
+requests, no DM first, hand-up if a risk sign appears. Record the
+count of signs, not the person's details.
+
+## Traps
+
+- Asking for an age to decide.
+- A giveaway needing an address or phone.
+- A thank-you DM sent first to a teen account.
+- Hiding a risk thread from the client to avoid trouble.
+- Publicly quoting a young person's comment.
+
+## Choosing (additional)
+
+- A youth brand with a support need: a guardian-run route on the site.
+  Not a DM thread.
+- A thread with a risk sign: level 3, report through the platform's
+  steps. Not a quiet hide.

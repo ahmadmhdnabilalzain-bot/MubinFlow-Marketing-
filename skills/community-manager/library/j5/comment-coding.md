@@ -53,3 +53,36 @@ if over 10 percent [judgment], stop automating that code.
 
 Trap: coding the loudest 20 comments. Failure modes: no code book;
 one coder; a kappa never computed; shares without counts.
+
+## Reading the agreement figure (method note)
+
+Cohen's kappa is read on a standard scale: below 0.2 slight, 0.2 to
+0.4 fair, 0.4 to 0.6 moderate, 0.6 to 0.8 substantial, above 0.8
+near-perfect (Landis and Koch, 1977). The rule here (0.6 or more
+before full coding) sits at the edge of substantial. For a code with
+few examples in the sample, kappa can be low even when percent
+agreement is high; look at the pair that confuses, not only the
+figure.
+
+## Advanced method: drift check
+
+Re-code ten of last month's items blind each month. If your own
+agreement with last month falls below 0.7, the code book has drifted;
+fix the near-miss lines and re-run the sample. Never change codes in
+the middle of a month's coding.
+
+## Traps
+
+- A latest-50 sample.
+- Two coders who talk before coding.
+- A second list of codes beside the intent classes.
+- Reporting shares with no counts.
+- Quoting a comment that identifies a person.
+
+## Choosing (additional)
+
+- Under 300 items a month: read them all, no kappa. Not a coding
+  project.
+- Over 300: code book, 50-item sample, kappa. Not a keyword count.
+- Arabic and English mixed: one code book, two languages of
+  examples. Not two books.
