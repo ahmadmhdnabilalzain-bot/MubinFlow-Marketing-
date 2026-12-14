@@ -671,3 +671,99 @@
 - retrieved: 2026-12-11
 - tier: P
 - supports: a timeout does not prove no side effect; idempotent retries; jitter
+## S6702
+- title: Payment of wages
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/payment-of-wages
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: salaries for the previous month due on the first day of each
+  Gregorian month; at least 85 per cent of wages due must be transferred on
+  time; staged measures after the due date
+## S6703
+- title: restic README
+- publisher: restic project (GitHub)
+- url: https://raw.githubusercontent.com/restic/restic/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: encrypted backup program; BSD 2-Clause licence; losing the
+  repository password means the data is irrecoverable
+## S6704
+- title: Langfuse README
+- publisher: Langfuse (GitHub)
+- url: https://raw.githubusercontent.com/langfuse/langfuse/main/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: traces, evaluates and tracks usage and cost of LLM applications;
+  self-host by Docker Compose or Helm; MIT licence except the ee folders
+## S6705
+- title: promptfoo LICENSE
+- publisher: promptfoo (GitHub)
+- url: https://raw.githubusercontent.com/promptfoo/promptfoo/main/LICENSE
+- published: 2025
+- retrieved: 2026-12-14
+- tier: P
+- supports: MIT licence
+## S6706
+- title: n8n LICENSE.md
+- publisher: n8n (GitHub)
+- url: https://raw.githubusercontent.com/n8n-io/n8n/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: source under the Sustainable Use License, not an open-source
+  licence; files marked .ee. need an Enterprise licence
+## S6707
+- title: Vaultwarden LICENSE and README
+- publisher: Vaultwarden (GitHub)
+- url: https://raw.githubusercontent.com/dani-garcia/vaultwarden/main/LICENSE.txt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GNU Affero GPL v3; server compatible with Bitwarden clients, for
+  self-hosting
+## S6708
+- title: Uptime Kuma LICENSE
+- publisher: Uptime Kuma (GitHub)
+- url: https://raw.githubusercontent.com/louislam/uptime-kuma/master/LICENSE
+- published: 2021
+- retrieved: 2026-12-14
+- tier: P
+- supports: MIT licence
+## S6709
+- title: SOPS LICENSE
+- publisher: SOPS (GitHub)
+- url: https://raw.githubusercontent.com/getsops/sops/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Mozilla Public License 2.0
+## S6710
+- title: KeePassXC README
+- publisher: KeePassXC (GitHub)
+- url: https://raw.githubusercontent.com/keepassxreboot/keepassxc/develop/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: offline password manager; GPL licence (2 or 3)
+## S6711
+- title: rclone COPYING
+- publisher: rclone (GitHub)
+- url: https://raw.githubusercontent.com/rclone/rclone/master/COPYING
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MIT licence
+## S6714
+- title: Personal Data Protection Law
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree Law 45 of 2021 on personal data protection, in
+  force 2 January 2022; Federal Decree Law 34 of 2021 on rumours and
+  cybercrimes
