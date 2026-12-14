@@ -5334,3 +5334,17 @@ The owner's words are in
   benchmarks. Stopped when idle; total spend capped at 8 USD of the
   9.33 USD prepaid balance. A larger machine or more spend goes back
   to the owner.
+
+### 4iy. Lab visuals scored 1 out of 10 (owner, 14 Dec)
+
+- **Owner**: "The pictures are horrible. 1 out of 10 for me", on the
+  layout-system demo shots (flat arches, suns and waves in bento
+  tiles).
+- **Decided**: hand-drawn placeholder art (CSS or SVG blobs, arches,
+  suns, waves, star patterns, label-only tiles) is banned in every
+  lab, recipe and build. Every visual is real: art-directed generated
+  imagery, Blender renders, live WebGL, or real product interface.
+  Lead review is now side by side with the matching Eleken or Lapa
+  reference at the same viewport. Work that would not sit on that
+  reference site's page goes back, however clean its code. The lead's
+  own lenient pass ("sections good") was wrong and is withdrawn.
