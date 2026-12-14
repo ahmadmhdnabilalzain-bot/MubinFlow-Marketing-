@@ -7427,3 +7427,37 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: animate(element, keyframes, options) and its finished promise
+## S39500
+- title: Observed live: lusion.co first frame (depth and light)
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Rendered objects in a rounded frame, lit, overlapping at
+  several depths, motion blur-free; used as the depth bar
+## S39501
+- title: CSS scroll-driven animations
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: animation-timeline scroll() and view(); @supports guard
+## S39502
+- title: DepthOfField effect (postprocessing)
+- publisher: pmndrs
+- url: https://pmndrs.github.io/postprocessing/public/docs/class/src/effects/DepthOfFieldEffect.js~DepthOfFieldEffect.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: world focus distance and range, bokeh scale
+## S39504
+- title: Blender Python API (bpy) and Cycles
+- publisher: Blender Foundation
+- url: https://docs.blender.org/api/current/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bpy as a pip module, Cycles visible_camera ray flag, Sky
+  Texture node, film transparent, OpenImageDenoise

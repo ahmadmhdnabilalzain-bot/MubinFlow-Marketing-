@@ -1,0 +1,44 @@
+/* One accent on a dusk ground. System fonts only (no bundled files). */
+:root {
+  --ground: #130c08;
+  --ink: #f6ead8;
+  --muted: #cdb49c;
+  --accent: #ffb978;
+  --on-art: #26140b; /* text over the sand renders */
+  --on-art-accent: #8a3410;
+  --sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --gutter: clamp(16px, 4vw, 56px);
+}
+* { box-sizing: border-box; }
+html { background: var(--ground); color-scheme: dark; }
+body {
+  margin: 0; background: var(--ground); color: var(--ink);
+  font: 16px/1.5 var(--sans); -webkit-font-smoothing: antialiased;
+}
+a { color: var(--accent); }
+.mono {
+  font: 500 12px/1.4 var(--mono); letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex;
+  justify-content: space-between; gap: 16px; padding: 14px var(--gutter);
+  mix-blend-mode: difference; color: #fff;
+}
+.nav a { color: inherit; text-decoration: none; }
+.after {
+  padding: 18vh var(--gutter) 22vh; max-width: 1100px; margin: 0 auto;
+}
+.after h2 {
+  font-size: clamp(32px, 6vw, 72px); line-height: 1; margin: 0 0 24px;
+  letter-spacing: -0.02em;
+}
+.after p { max-width: 56ch; color: var(--muted); }
+
+/* Grain over every ground: no flat lifeless background. */
+body::after {
+  content: ""; position: fixed; inset: 0; z-index: 20;
+  pointer-events: none; opacity: 0.07; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
