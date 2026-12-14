@@ -1842,3 +1842,32 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: geo-split lift, minimum detectable iROAS, feasibility status high
   medium low, budget recommendation, higher budget than user-based
+## S14139
+- title: BigQuery Export (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9358801
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard property daily export limit 1 million events, daily
+  export mid-afternoon in property time zone, streaming best effort,
+  events_intraday staging table, user attribution may lag 24 hours
+## S14140
+- title: VAT (Federal Tax Authority)
+- publisher: UAE Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/vat.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: page lists VAT at 5% (AED); VAT basis to be stated on every
+  revenue figure
+## S14141
+- title: Public holidays (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Eid Al Fitr 1 to 3 Shawwal (4 days), Eid Al Adha 10 to 12 Dhu Al
+  Hijjah, Hijri New Year, National Day 2 and 3 December, Islamic holidays by
+  moon sighting, page dated 29 Oct 2026

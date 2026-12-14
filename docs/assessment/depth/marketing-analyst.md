@@ -106,10 +106,10 @@ deepened. Examples, checklists and templates are not scored.
 - 2 library/l7/mmm-run-guide.md
   lacks traps,dated src
 - 3 library/l7/pipelines-and-scheduling.md
-- 1 library/l7/playbook-ecommerce-report.md
-  lacks traps,dated src,rules,depth
-- 1 library/l7/playbook-warehouse-build.md
-  lacks traps,dated src,rules,depth
+- 2 library/l7/playbook-ecommerce-report.md
+  left: VAT rules page text unread beyond rate
+- 2 library/l7/playbook-warehouse-build.md
+  left: export schema page not read in full
 - 3 library/l7/python-recipes.md
 - 2 library/l7/report-data-protection.md
   lacks traps,dated src,depth
@@ -145,8 +145,8 @@ deepened. Examples, checklists and templates are not scored.
   left: no platform-side lag pages read
 - 1 tools.md
   lacks Choosing,traps,rules
-- 1 uae.md
-  lacks Choosing,traps,rules
+- 2 uae.md
+  left: working-week page unread; peg page blocked
 
 ## Deepened in this unit (score before to after)
 
@@ -235,3 +235,9 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: Meta lift page not re-read; peg not re-read
 - playbooks/effectiveness-case.md: 1 to 2
   left: awards bodies' rules unread
+- library/l7/playbook-warehouse-build.md: 1 to 2
+  left: export schema page not read in full
+- library/l7/playbook-ecommerce-report.md: 1 to 2
+  left: VAT rules page text unread beyond rate
+- uae.md: 1 to 2
+  left: working-week page unread; peg page blocked

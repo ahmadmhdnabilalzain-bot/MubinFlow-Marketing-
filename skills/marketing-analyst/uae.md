@@ -102,3 +102,45 @@ Verified: 2026-12-06. Broader market, culture and calendar facts are in
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Calendar page re-read 2026-12-14 [S14141]
+The government portal's public holidays page (dated 29 October 2026)
+lists Eid Al Fitr from 1 to 3 Shawwal (four days where the month has 30
+days, the 30th counting as a holiday), Eid Al Adha from 10 to 12 Dhu Al
+Hijjah, the Hijri New Year, and National Day on 2 and 3 December, and
+says Islamic holidays follow moon sighting [S14141]. So every Ramadan
+and Eid date in a plan is a forecast until announced.
+Run today: from 14 December 2026 to the forecast start of Ramadan on 8
+February 2027 is 56 days, and the forecast date sits 355 days after 18
+February 2026, so each year the month moves 10 to 11 days earlier.
+
+## Decision rules
+1. **Align by event, not by date**; store the event table (start, end,
+   source, status forecast or announced) beside the data.
+2. **Mark the 1 January 2022 week break** in multi-year series and
+   compare weekday patterns within one regime.
+3. **Time zone Asia/Dubai** on every account; pull times carry "GST".
+4. **AED with a VAT basis** beside every money figure; dollar-billed
+   spend converted at the stated peg.
+5. **Ramadan hours**: re-cut by hour of day before judging a drop.
+6. **Forecast dates carry a re-check date** about two weeks before the
+   month.
+
+## Traps
+- Last year's Ramadan dates reused by calendar date.
+- A weekday pattern read across the 2022 change.
+- A drop in July read as lost demand when residents are away.
+- A US-time ad account placing late orders on the next day.
+- A Eid of three days planned when the month had 30 days.
+
+## Choosing
+- Event-aligned baseline: fits any seasonal client; a same-date
+  baseline fits only a fixed-date event such as National Day.
+- Client-specific summer index: fits hospitality and retail; a country
+  index fits nothing.
+- Announced dates: replace forecasts as soon as published; before
+  that, plan with a range of one or two days and note it.
+Choose the comparison by what moves the demand: the moon, the date or
+the school year.
+
+Sources: [S53], [S54], [S55], [S14141].
