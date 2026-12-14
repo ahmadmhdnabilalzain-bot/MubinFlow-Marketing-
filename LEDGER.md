@@ -4871,3 +4871,12 @@ The owner's words are in
   price is the talent's price x 1.2 for every talent line, ad-use
   rights included as their own line at the same 20%. The talent's
   payout stays a pass-through (4ga, 4gb, 4gc otherwise unchanged).
+
+### 4hq. Paid ads with replies at AED 3,000; no email (owner, 14 Dec)
+
+- **Owner**: paid ads management is one service at AED 3,000 a
+  month, daily comment and DM replies included. Email marketing is
+  not offered for now, like WhatsApp (4ho).
+- **Decided**: replaces 4ho's ads 2,500, replies 800 and email 1,000
+  lines. Ad spend stays apart (4hn). Cost about AED 892 a month at
+  worst case, margin about 70%.
