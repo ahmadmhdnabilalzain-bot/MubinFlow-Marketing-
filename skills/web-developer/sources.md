@@ -7038,6 +7038,8 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
   studio_small_09 (1k hdr 1,615,248 bytes)
 ## S39460
 - title: Observed live: lusion.co hero, scroll and ground colour
+## S39300
+- title: Observed live: lusion.co hero in software GL
 - publisher: Lusion (observed, not copied)
 - url: https://lusion.co/
 - published: n.d.
@@ -7162,3 +7164,25 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: Each package ships the SIL Open Font License 1.1 text; the
   "full" Latin file of Roboto Flex and Fraunces carries every axis; Noto
   Sans Arabic ships wght and wdth (read from the installed packages)
+- supports: Hero is a glossy 3D cluster in a rounded frame with a
+  prismatic refractive streak near the pointer; loader counter before
+  it; phone gets a 375x812 full-viewport canvas
+## S39301
+- title: Observed live: unicorn.studio hero scenes
+- publisher: Unicorn Studio (observed, not copied)
+- url: https://www.unicorn.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Hero shows five framed shader scenes: iridescent pink,
+  blue and orange gradient films with heavy grain on a near-black
+  ground; on phone four small canvases about 145 px wide
+## S39302
+- title: webgl-noise: simplex noise 3D (Ashima Arts, Stefan Gustavson)
+- publisher: Ashima Arts
+- url: https://github.com/ashima/webgl-noise
+- published: 2011
+- retrieved: 2026-12-14
+- tier: P
+- supports: Textureless GLSL simplex noise; MIT licence text read in
+  the repository
