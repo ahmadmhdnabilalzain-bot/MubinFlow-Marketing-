@@ -5440,3 +5440,15 @@ The owner's words are in
   Every trained capability is audited for a production path; any gap
   is built into the platform, not worked around by the lead. The
   proof of mastery is a build the agent runs itself on that path.
+
+### 4jf. Permanent GPU storage approved (owner, 14 Dec)
+
+- **Owner**: "Yea i approve", in answer to 60 GB of permanent Runpod
+  storage in EU-RO-1 at about 5.40 USD a month, with the RTX PRO 4000
+  there at 0.57 USD an hour.
+- **Decided**: a 60 GB Standard network volume in EU-RO-1 holds the
+  image model and Blender for the agent's GPU service, so no run
+  reinstalls them. It bills monthly until deleted; deleting it is the
+  owner's call. EUR-IS-2 cannot hold network volumes. GPU time stays
+  inside the 8 USD cap. The volume id lives in platform config, not
+  in this public file.
