@@ -109,6 +109,24 @@ content, the agreed crawl window, Search Console and PageSpeed keys.
 - Crawl Stats counts each redirect hop as a request, so a crawler
   that follows chains shows what Google sees [S14017].
 
+## Sizing a crawl of a client-rendered site
+
+- Google fetches the HTML, then every referenced script and style
+  separately; each fetch stops at 2MB [S32606]. Pages with a 200
+  status wait in a render queue that can take longer than seconds
+  [S32607]. A link-only crawl of a script-built menu finds nothing,
+  so take the route list from the sitemap, the API or logs.
+- Size it in three steps. 1: pilot 100 routes (about 10 per
+  template) rendered; record seconds per URL and fetches per URL.
+  2: time = routes x seconds / threads, plus 25 per cent for
+  retries [judgment]. 3: if it exceeds one off-peak night, split
+  by template and run on separate nights.
+- Worked case: 12,000 routes, pilot median 6 s, 5 threads:
+  12,000 x 6 / 5 = 14,400 s = 4 h; with 25 per cent, 5 h. On a
+  fragile host at 2 threads: 12 h, so three nights by template.
+- Check: the plan states routes, seconds per URL, threads, hours and
+  the per-resource 2MB limit before the crawl runs.
+
 ## Advanced methods
 
 1. Two-pass audit. Pass 1 text only, all URLs, at 2 to 3 threads;

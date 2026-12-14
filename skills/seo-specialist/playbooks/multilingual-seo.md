@@ -63,6 +63,15 @@ the US. [S41] See [UAE](../uae.md) for `.ae` notes.
     Search Console properties per language folder for separate
     reporting.
 
+## Translated results in Google
+
+Google can show an English or Arabic result with a translated title
+and snippet to a user in another listed language; the click opens a
+machine-translated page [S32604]. Check Search appearance in Search
+Console ([settings](search-console-settings.md), section 11) before
+reading Arabic impressions on an English page as proof the Arabic page
+is not needed or works. Arabic is written, never machine translated.
+
 ## Translation versus localisation: rule
 
 Machine translation to create pages at scale without review is a risk:

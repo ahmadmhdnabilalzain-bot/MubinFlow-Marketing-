@@ -117,6 +117,13 @@ exception.
   filter at home). The Arabic title uses the term customers type, not a
   literal translation of the English.
 
+## Video upload API facts
+
+Thumbnail and caption file caps, upload quotas and API limits for the
+video platforms are held in the platform-specs pack, not here: read
+[platform specs](../../platform-specs/SKILL.md) (topic: video platform
+upload APIs) before an upload plan, and name the figure you used.
+
 ## Link with Google data
 
 - A video on the client's own page counts as page content; its watch

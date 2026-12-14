@@ -2878,3 +2878,118 @@
 - tier: P
 - supports: Maps listing, Custom Actions and Apple Ads on Maps; feature and
   service availability varies by country and region
+
+## S32600
+- title: Local business structured data (late night hours)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/local-business
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: hours past midnight use one OpeningHoursSpecification (opens
+  18:00, closes 03:00 on the start day); 24 hours is opens 00:00
+  closes 23:59; closed all day is both 00:00; seasonal hours use
+  validFrom and validThrough
+
+## S32601
+- title: URL Inspection API: index.inspect
+- publisher: Google Search Central
+- url: https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the API gives the status of the version in the Google index only;
+  the indexability of a live URL cannot be tested; siteUrl is the
+  property (URL prefix or sc-domain:)
+
+## S32602
+- title: Usage limits, Search Console API
+- publisher: Google Search Central
+- url: https://developers.google.com/webmaster-tools/limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: URL inspection quota 2,000 queries a day and 600 a minute per
+  site, 10,000,000 a day and 15,000 a minute per project; Search
+  Analytics 1,200 a minute per site and user; page last updated
+  2025-08-28
+
+## S32603
+- title: UrlInspectionResult reference
+- publisher: Google Search Central
+- url: https://developers.google.com/webmaster-tools/v1/urlInspection.index/UrlInspectionResult
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: result holds indexStatusResult, ampResult, mobileUsabilityResult
+  and richResultsResult
+
+## S32604
+- title: Translated results in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/translated-results
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: title link and snippet translated into 21 languages including
+  Arabic and English; Google hosts no translated page; measured with
+  the Search appearance filter; opt out with notranslate; page last
+  updated 2025-12-10
+
+## S32605
+- title: Google Ads API: Metrics
+- publisher: Google Ads API
+- url: https://developers.google.com/google-ads/api/reference/rpc/latest/Metrics
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: search impression share, top and absolute top impression share,
+  click share and exact match share are reported from 0.1 to 1; any
+  value below 0.1 is reported as 0.0999; page last updated
+  2026-12-07
+
+## S32606
+- title: Googlebot
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/googlebot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Googlebot crawls the first 2MB of a supported file and 64MB of a
+  PDF; each resource referenced in the HTML is fetched separately
+  under the same limit; the page's own summary line still says 15MB,
+  the body text says 2MB; page last updated 2026-02-03
+
+## S32607
+- title: Understand JavaScript SEO basics
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pages with a 200 status go to a render queue that can take longer
+  than a few seconds; rendering may be skipped when the page has
+  noindex in the original code; a JavaScript-injected noindex may
+  not be read; blocked pages and files are not rendered
+
+## S32608
+- title: Remove information from Google (permanent removal)
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/remove-information
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the Removals tool lasts about 6 months; permanent routes are
+  removing the content, a password, or noindex; noindex blocks
+  Google only, users and engines without noindex can still open the
+  page; robots.txt is not a block; page last updated 2025-12-10
+
+## S32609
+- title: Use auction insights to compare performance
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2579754
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the auction insights report shows no insights when impression
+  share is below 10%

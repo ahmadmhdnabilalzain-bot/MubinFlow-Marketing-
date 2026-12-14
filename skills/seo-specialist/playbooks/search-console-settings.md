@@ -137,6 +137,35 @@ the launch or change date, and the question being asked.
 - Trap: re-running last month's full pull daily until quota stops.
 
 
+## 10. URL Inspection API: what it can and cannot do
+
+- Can: return the indexed version's status for a URL in a property you
+  hold: `indexStatusResult`, `ampResult`, `mobileUsabilityResult`,
+  `richResultsResult` [S32601][S32603]. Send `inspectionUrl` and
+  `siteUrl` (the property: a URL prefix, or `sc-domain:example.com`).
+- Cannot: test a live URL. Only the version in the Google index is
+  available, so a fix made today does not show; use the tool's live
+  test by hand for that [S32601][S4202].
+- Limits: 2,000 requests a day and 600 a minute per site; 10,000,000 a
+  day and 15,000 a minute per project [S32602]. Plan 20 URLs per
+  template, never a full site, and stop on the first quota error.
+- Check: before reporting "fixed", say whether the data is indexed or
+  live. Worked case: 40 URLs after a release; the API still shows
+  the old canonical, so report "not yet recrawled", not "failed".
+
+## 11. Translated results (Search appearance filter)
+
+- Google may translate a result's title link and snippet into 21
+  languages, Arabic and English among them; the page opens through
+  machine translation and Google hosts no translated page [S32604].
+- Measure it with the Search appearance filter in the Performance
+  report; do not add it to ordinary clicks without saying so [S32604].
+- Control: nothing to opt in; `notranslate` opts out of every Google
+  translation feature, so use it only on a client decision [S32604].
+- Trap: an English page gets Arabic-language impressions through
+  translation. It is not a sign the Arabic page works
+  ([multilingual](multilingual-seo.md)).
+
 ## Read again from Google, 2026-12-14
 
 - Crawl Stats is "aimed at advanced users"; a site with fewer than
