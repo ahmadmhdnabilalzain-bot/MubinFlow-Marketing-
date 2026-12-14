@@ -1,5 +1,7 @@
 # Playbook: review creative and sign off or decline
 
+Verified: 2026-12-14
+
 ## Trigger
 
 A `copy-deliverable`, `design-deliverable` or `video-brief` is
@@ -94,6 +96,30 @@ source log, the `creative-brief`, the
   Never sign off with unresolved rights questions.
 - A client-supplied asset that fails: say so politely with the
   specific criterion and an alternative.
+
+## Who decides
+
+One person decides, the rest advise. In DACI terms the approver is
+one named role, not a group; the driver gathers the facts and keeps
+the date; contributors advise without a vote; the informed are told
+after [S13406]. Here: the creative director approves; the maker and the
+platform expert contribute; the account manager is informed. Note
+the source's own limits: its 25 per cent success figure is the
+vendor's claim, not tested here [S13406].
+Starting point: if two people must sign (rights and idea), name both
+and the order, never "the team" [judgment].
+
+## Choosing
+
+- Sign off: every gate passes. Fits a piece that met the brief and
+  carries a rights line. Why not "with changes" to be kind: it lets
+  an unreviewed fix reach the client.
+- Sign off with changes: fits only mechanical defects (typo, crop,
+  contrast). Does not fit a hierarchy or idea fault; why not: the fix
+  changes what the viewer sees and needs a second look.
+- Decline: fits a failed criterion that changes idea, hierarchy or
+  risk. Near alternative, a call to rework the brief: pick it when
+  the fault was in the brief, and say so.
 
 ## Quality gate
 

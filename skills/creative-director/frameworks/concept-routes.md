@@ -1,5 +1,7 @@
 # Concept routes: distinct ideas from one brief
 
+Verified: 2026-12-14
+
 ## When to use it
 
 Use it when a signed-off `creative-brief` needs an idea, or when a
@@ -134,6 +136,22 @@ days.
 - "Coffee for every mood" fails the swap test and gate 1; dropped.
 - Choose A and C: A carries the proof, C makes a series that does not
   need a shoot each time.
+
+## Choosing
+
+- Three routes, two shown with a view: fits a client who must choose
+  and a brief with one clear tension. Near alternative, one route
+  defended: fits a small budget or a mandated idea; why not otherwise:
+  the client has nothing to compare and tests the idea on taste.
+- Five or more routes: fits a naming or a platform search with a
+  panel. Why not for a campaign: the client cannot compare more than
+  three [judgment].
+- A route chosen by the kill test: pick the one whose cheapest kill
+  test can be run before the quote; if two tie, pick the one whose
+  minimum still carries the device (section 4).
+- Recall testing alone: fits a late route that must be safe. Why not
+  as the first filter: it rewards the cliché (see the last failure
+  mode).
 
 ## Failure modes
 
