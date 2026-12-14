@@ -44,3 +44,19 @@ what was not read or not run; next review.
 ## Misfit
 
 Do not run it whole for a single social post; use steps 6 and 7 only.
+
+## Choosing
+
+- Signs or a stand: map zones and run the size check. Not a layout
+  first.
+- A print run with brand colour: proof by the colour stakes (see
+  print vendor and proofs).
+- A flow with a price: the compliance route first.
+- A seasonal campaign: the seasonal codes file; keep the master.
+- Near alternative: handing the whole job to the vendor; it costs
+  control of colour and legibility.
+
+## Traps
+
+- Skipping the vendor brief for a colour-critical run.
+- Handing off before the check script ran.

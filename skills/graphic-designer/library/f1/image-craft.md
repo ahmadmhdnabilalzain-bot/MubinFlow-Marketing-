@@ -1,5 +1,7 @@
 # Playbook: image craft, from brief to hand-in
 
+Verified: 2026-12-14
+
 ## Trigger
 
 A piece needs a photograph prepared or directed, an illustration, an
@@ -92,3 +94,20 @@ with the images, the layered sources, and the hand-in note.
 One photograph: 20 to 40 minutes of retouch. A style of six
 illustrations: one to two days. A 30 icon set: one to two days. One
 mockup: one hour [judgment].
+
+## Choosing
+
+- A photograph to prepare: retouch honestly (see retouching). Not a
+  change that alters what the product is.
+- An icon set: draw on one grid and one stroke. Not mixed sources.
+- A pattern: construct on a unit and test the repeat. Near
+  alternative: a licensed pattern; check the licence.
+- A mockup: only to show; mark it as a mockup (see mockups).
+- A client photo that is poor: say so and plan a reshoot. Not a
+  filter.
+
+## Traps
+
+- Icons that pass at 64 px and fail at 24.
+- A mockup shown as the real product.
+- Retouch that smooths texture the clinic or product is judged on.

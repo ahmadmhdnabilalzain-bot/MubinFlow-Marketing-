@@ -34,3 +34,19 @@ also wants a Ramadan look on the signs and the app card.
 ## Gap
 
 Authority rules were not read; the walk used a paper mock-up.
+
+## Choosing
+
+- This example fits: a two-floor clinic with named destinations. It
+  does not fit a campus with many buildings; use the wayfinding file's
+  zone method.
+- Names: the word patients use. Not a block code.
+- Fire and exit signs: supplied by the fire consultant, never
+  designed here.
+- A Ramadan skin: on the sign family's colour and a graphic. Not new
+  sign shapes.
+
+## Traps
+
+- Different words in Arabic and English for one place.
+- Digits mixed between rooms.
