@@ -72,3 +72,17 @@ For a second axis (consumption against talk, four classes), see
   best-known creator leaves it.
 - Leaving it on the list: a thing that moved to Fade stays in
   `rising` and the client posts late. Re-read every row each week.
+
+## Traps
+
+- Staging by the client's own feed: place the thing on the field's
+  curve, not on how often the client saw it.
+- Calling Seed "Rise" because a creator the team likes posted it.
+- Treating Return as the old item: it restarts at Seed.
+
+## Choosing
+
+- Sound: stage it daily; window 5 to 21 days; ride in Rise only.
+- Format: stage it weekly; 4 to 10 weeks; a standing lane may fit.
+- News subject: stage by the hour; mostly `pass`; screen first.
+- Season: stage by the calendar; plan, do not ride.

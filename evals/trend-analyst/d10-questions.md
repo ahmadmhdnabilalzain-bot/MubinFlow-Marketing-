@@ -37,3 +37,33 @@ Keys follow each question. E = expert, S = selection.
     weekly for four weeks.
 17. (S) Private person's face is the joke. Key: pass or recreate with
     a consenting actor; harm to a person ranks first.
+
+## Second pass (S12905 to S12907)
+
+18. When is the UAE National Day holiday, and can it move if it meets
+    a weekend? Key: 2 and 3 December; it is not moved (Cabinet
+    Resolution 27 of 2024) [S12905].
+19. (E) Eid Al Fitr falls after a 30-day Ramadan. How many days off?
+    Key: 1 to 3 Shawwal plus day 30 of Ramadan, 4 days [S12905].
+20. (S) Brief: post on Eid day, 12 days out. Key: window with
+    three-day slack; finalise after the moon announcement.
+21. Where do YouTube viewers' search terms show? Key: Analytics "How
+    viewers find your video" [S12906].
+22. (E) Why test search rank from a clean account? Key: personalised
+    results; a follower sees the post first.
+23. (S) Place-led clinic brief for captions. Key: emirate or area
+    term first in the first line, not a global hashtag.
+24. How do you cite Trends data? Key: "Data source: Google Trends";
+    not together with Google Ads [S12907].
+25. (E) Joining two Trends exports: allowed? Key: each is scaled on
+    its own peak; rescale on an overlap or do not join.
+26. (S) Series with a query change and a sampling change in one week.
+    Key: bracket; `watch`; re-run the query over the old weeks.
+27. (S) Brief for a health client's weekly watch. Key: add the second
+    screen to each row; expect more `passed` rows.
+28. (E) A holiday meets a Friday. Does a rival's "double day" post
+    stand? Key: no transfer; check the date against the page.
+29. (S) Quiet week, no rising thing. Key: send the short note with
+    `watch`; do not pad.
+30. (E) Daily scan: one-day jump on a niche Arabic term. Key: noise
+    on low queries [S12900]; a sign at most, never an alert.

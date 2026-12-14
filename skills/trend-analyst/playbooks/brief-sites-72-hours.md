@@ -103,3 +103,19 @@ Al Ain confirms `yes` at hour 20. Had it stayed silent past Tue
 ## Effort
 
 60 minutes to write the pack and sheet; the rest is the sites'.
+
+## Traps
+
+- One brief that names a branch's staff without their consent.
+- Sites with different languages given the same text.
+- A site sheet with no per-site "by" hour.
+
+## Choosing
+
+- Sites with one owner and one voice: one pack, one sheet.
+- Sites with local managers: a standing lane with limits, so each
+  can act without a new release.
+- Sites in a regulated field: central claims, local photos; never
+  local claims.
+- A ride whose window is under 72 hours: send the site sheet in the
+  same hour as the pack, or pass.

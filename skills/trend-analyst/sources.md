@@ -654,3 +654,42 @@ author. A tag in the pack points to a block here.
 - retrieved: 2026-12-14
 - tier: S
 - supports: adopter categories and the chasm (excerpt read)
+
+## S12905
+- title: Public holidays
+- publisher: UAE Government portal
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: 2026-10-29
+- retrieved: 2026-12-14
+- tier: P
+- supports: list of public holidays, moon sighting for Islamic dates, no
+  transfer under Cabinet Resolution 27 of 2024
+
+## S12906
+- title: Tips for video descriptions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/12948449
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: description matched to search, first lines shown, 5000 characters,
+  search terms report
+
+## S12907
+- title: Export, embed, and cite Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365530
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CSV export, citation text, not cited with Google Ads
+
+## S12908
+- title: TikTok One creative site navigation
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: navigation names only (Top Ads, Trends, Commercial Music
+  Library); contents not read

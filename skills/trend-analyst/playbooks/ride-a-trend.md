@@ -53,3 +53,19 @@ The row; the client's strategy and voice; the speed chain.
 ## Effort
 
 45 minutes to write; the rest is the chain's.
+
+## Traps
+
+- Handing over a pack with no release hour.
+- A sound that is cleared for organic and boosted later.
+- Adding the brand's logo to a format whose point is the plain look.
+
+## Choosing
+
+- Sound ride: cleared sound or substitute named, by hour in 2 to 5
+  days.
+- Format ride: make from a template; standing lane if released.
+- Subject ride: `calendar` unless the screen is clear and the window
+  is real.
+- No person to release: prepare it so release is one action; never
+  post.
