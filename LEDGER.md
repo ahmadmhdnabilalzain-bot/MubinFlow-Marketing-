@@ -4736,3 +4736,38 @@ The owner's words are in
   nine shots of five seconds, two and a half takes a shot on average:
   about 120 seconds generated. Pictures: Nano Banana 3 at 4K (USD
   0.113) is dearer than GPT Image 2.6 (0.098), so it is used.
+
+### 4hj. Fixed prices for the two packages (owner, 14 Dec)
+
+- **Owner**: package 1 is AED 5,000 a month; package 2 is AED 8,000
+  a month.
+- **Decided**: these are the quoted prices for the two social-media
+  packages of 4hi. They replace times five (4ch) for these packages;
+  the costing analyst still works out the cost of each client's plan,
+  to show the margin, not to set the price.
+- **Lead's reading (technical)**: on the 4hi cost estimate (AED 2,175
+  and 4,255 a month) the prices are about 2.3 and 1.9 times cost. The
+  costing analyst flags any plan whose cost passes half the price, so
+  the owner sees it before the quote goes out. Cinematic footage is
+  most of the cost, so it is the line to watch.
+- **Open, owner's**: whether the prices include VAT. Until the owner
+  says, they are shown before VAT.
+
+### 4hk. Quote on the worst case; test a cheaper footage model (owner, 14 Dec)
+
+- **Owner**: the quote stays on the worst case (Seedance 2.5 at USD 1
+  a second, 4hi). For making the footage, a cheaper Alibaba model may
+  match or beat Seedance. Before choosing, run the same prompt on both
+  (a 15-second sample) and learn where each is stronger; the agency
+  may use a mix.
+- **Decided**: costing and prices stay as 4hi and 4hj. The footage
+  model is chosen per shot after the test, not before. No sample is
+  generated until the owner says go.
+- **Lead's reading (technical)**: the Alibaba model is HappyHorse 1.1,
+  listed at about USD 0.13 to 0.28 a second at 1080p by resellers
+  (no official sheet read yet). One prompt cannot show where each
+  model wins, so the test is a short set: one shot per kind of risk
+  (physics, people and hands, a product from a reference picture,
+  Gulf street and Arabic signage, camera movement, a two-shot scene
+  kept consistent), plus the owner's 15-second piece; two takes each
+  on both models, scored blind against one sheet.
