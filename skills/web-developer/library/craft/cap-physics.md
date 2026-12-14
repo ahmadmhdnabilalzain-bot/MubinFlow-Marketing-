@@ -3,16 +3,18 @@
 Verified: 2026-12-14
 
 When you need X, read from the line of Y: the loop is under "Minimal
-code"; the numbers are under "Settings"; one section per demo follows.
+code"; the numbers are under "Settings"; one section per use follows.
 
 ## Technique
 
 Run a Rapier world on a fixed 1/60 s step, draw it with interpolated
 poses, push bodies with impulses inside the step, and stop stepping and
-drawing when everything sleeps. Four uses, all in `lab/cap-physics/`:
+drawing when everything sleeps. Four uses, with working code in the starter
+`templates/cap-physics-starter/` (copy it with `site_workspace` act
+`seed`, then `install`, `build`, `preview`):
 a pile you can throw (01), a pointer-repelled cluster (02), magnetic
 buttons with a custom cursor (03), cards that fall into their layout
-slots (04), plus a no-engine inertia page (06). Everything has a
+slots (04), plus a no-engine inertia page (inertia). Everything has a
 phone path and a still or no-motion path.
 
 ## Who uses it
@@ -39,7 +41,8 @@ a device]. A worker needs a message per frame and a second copy of
 the poses; it pays off only above about 250 bodies (median over 2 ms
 on desktop). Rule: main thread up to 150 bodies; above, move the
 `Sim` class into a worker and post a `Float32Array` of poses.
-`tools/shoot.mjs bench` reprints the table.
+To re-measure, wrap `world.step()` in `performance.now()` for 240
+steps on the real pile and read the median and p95.
 
 ## Minimal code
 
@@ -76,7 +79,7 @@ One size table feeds both the mesh and the collider
 `LatheGeometry` plus `roundCylinder`; ring = `TorusGeometry` plus a
 `convexHull` of every fifth vertex.
 
-## 01 Pile you can throw
+## Pile you can throw
 
 - Camera at z 24, fov 30. Walls sit at 0.97 of the visible half width
   on the z = 0 plane, the floor at the bottom edge, and two thin slab
@@ -103,7 +106,7 @@ One size table feeds both the mesh and the collider
 - Keyboard and AT: a real "Shake the pile" button applies an upward
   impulse to every body; the canvas has `role="img"` and a label.
 
-## 02 Pointer-repelled cluster
+## Pointer-repelled cluster
 
 - 54 cameras (28 on phone): one `InstancedMesh` per model part, each
   instance matrix = body pose x the part's local matrix; a ball
@@ -124,7 +127,7 @@ One size table feeds both the mesh and the collider
 - Touch has no hover: one scripted sweep at load shows the effect;
   touch drag then repels while the finger is down.
 
-## 03 Magnetic buttons and custom cursor
+## Magnetic buttons and custom cursor
 
 - Magnetic (`src/lib/magnetic.js`): inside `0.5 + 0.8` of the larger
   side from the centre, target = 0.32 x pointer offset, capped at
@@ -141,11 +144,11 @@ One size table feeds both the mesh and the collider
   forced-colors; reduced motion switches the pull off and the ring
   lag to zero. Both layers are `aria-hidden` with no pointer events.
 
-## 04 Cards that fall into place
+## Cards that fall into place
 
 - The cards are real list items in the real grid and never leave
   flow. The physics only adds a `transform` offset from the slot
-  (`src/lib/dropper.js`, `src/demos/04-cards.js`). 1 unit = 100 px.
+  (`src/lib/dropper.js`, `cards.js`). 1 unit = 100 px.
 - Colliders: card size, padded by half the CSS gap in y so stacks land
   on the grid; no x padding, so a tilted card cannot wedge between
   lane walls (this jammed two columns at first). Floor at the lowest
@@ -162,9 +165,9 @@ One size table feeds both the mesh and the collider
   head script adds the `drop` class (cards start transparent) only
   when motion is allowed, so there is no flash.
 
-## 06 Weight without an engine (no physics library)
+## Weight without an engine (no physics library)
 
-One rAF loop (`src/lib/motion.js`, `src/demos/06-inertia.js`) drives a
+One rAF loop (`src/lib/motion.js`, `the page script`) drives a
 cursor follower with momentum, plates that trail the scroll and a
 headline skewed by scroll speed. Three pieces of maths:
 
@@ -222,19 +225,20 @@ by dispatching the event); reduced motion starts no loop at all.
 
 ## Phone and low-tier versions
 
-- 01: 24 bodies, unit width/8, shadow 256, no MSAA. Touch drag works
+- Pile: 17 to 24 bodies, unit width/8, shadow 256, no MSAA. Touch drag works
   (`touch-action: none` on a full-screen stage). Embedded in a
   scrolling page, use `touch-action: pan-y` and start a drag only
   after a 150 ms hold, or the stage steals scroll.
 - Poster tier (no WebGL, software GL): `<picture>` with desktop and
-  phone jpgs baked by `tools/poster.mjs` from the settled scene, 106
+  phone jpgs baked from the settled scene (`site_look` or `web_capture` of
+  the page with copy hidden, then `media_render` to jpg), 106
   and 61 KB. Reduced motion on a GL device: the same pile is
   pre-settled with `advance(7)` and drawn once, no loop, no drag.
-- 02: 28 cameras, same field. Reduced motion or poster: cluster at
+- Cluster: 28 instances, same field. Reduced motion or poster: cluster at
   rest, still.
-- 03: nothing is created for touch; buttons are plain.
-- 04: two columns, three rows, same code; `rowGap` is read from CSS.
-- 06: scroll skew and trailing plates stay on touch; the follower is
+- Buttons: nothing is created for touch; buttons are plain.
+- Cards: two columns, three rows, same code; `rowGap` is read from CSS.
+- Inertia: scroll skew and trailing plates stay on touch; the follower is
   not created. Reduced motion: no loop, plain layout.
 
 ## Pitfalls hit
@@ -260,13 +264,12 @@ it) and no placeholder shapes. Cards (04) are six different surfaces
 are a lift and tilt or a clip-path change, never a fade alone; only
 transform, opacity and clip-path animate.
 
-## Evidence
+## Verify
 
-Stills in `lab/cap-physics/shots/`: `01-pile-{d,m}-settled`,
-`01-pile-d-drag|thrown|rested`, `02-repel-{d,m}-home|pushed|settled`,
-`03-magnetic-d-pulled|focus|tile`, `04-cards-{d,m}-f0..f5` (fall
-filmstrip), `06-inertia-{d,m}-rest|moving|settled`, `*-reduced` and `*-poster`
-for the low paths.
+Check the page at eight widths with `site_check`, look at the settled
+and mid-motion frames with `site_look`, and confirm after a throw that
+the loop goes idle (no frames while everything sleeps). Test with the
+tab hidden, reduced motion on, and a touch device.
 
 ## Sources
 
