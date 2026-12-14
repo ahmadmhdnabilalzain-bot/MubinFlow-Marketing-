@@ -2119,3 +2119,197 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: Table 1 items 1 to 15 and Table 3 items 1 to 6 penalty amounts;
   tables amended effective 14 April 2026
+
+## S30800
+- title: TDRA FAQs (promotional SMS, 7726 block codes, Kashif caller ID)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority (TDRA)
+- url: https://tdra.gov.ae/en/FAQs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 07:00 to 21:00 window, free unsubscribe, 24-hour complaint
+  rule, BALL, UALL, GET, Help and sender and sector block codes, sector
+  names, complaint steps, Kashif caller name (25 characters, mandatory
+  for private companies)
+
+## S30801
+- title: Regulatory Policy: Unsolicited Electronic Communications v1.1
+- publisher: TDRA
+- url: https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/cellular-phone-spam-regulatory-policy-English.ashx
+- published: 2022-06-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arts 7.3 to 7.4 consent requests, 8.8 and 8.9 AD- code and
+  seven classes, 8.11 recycled numbers, 9.2.4 to 9.2.8 contract duties,
+  10.1 to 10.3 records and three working days, 12.3 suspension, 13
+  government exemption
+
+## S30802
+- title: Etisalat (e&) Consent Management Service policy
+- publisher: Emirates Telecommunications Group (e&)
+- url: https://www.etisalat.ae/en/system/wst/assets/docs/business/general/etisalat-consent-management-service-policy.pdf
+- published: 2024-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: sender ID formats, categories, unique IDs across operators,
+  NOC template, documents, 24 to 48 hour approval, consent file fields
+  and limits, scrub checks, cessation and porting rules
+
+## S30803
+- title: Enterprise SMS Portal (du)
+- publisher: Emirates Integrated Telecommunications Company (du)
+- url: https://www.du.ae/business/managedservices/enterprisesmsportal
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: brands must register promotional sender IDs and upload
+  consent; documents and 30-day licence validity; no fee now, 30 days'
+  notice; transactional IDs stay on the existing process
+
+## S30804
+- title: Federal Decree-Law 38 of 2021 on Copyrights and Neighbouring
+  Rights (English translation)
+- publisher: UAE Ministry of Economy and Tourism (hosting a Lexis
+  Middle East translation)
+- url: https://www.moet.gov.ae/documents/20121/376326/copyright.pdf/1b4d5d16-8e3c-6012-afa8-56cd4eb008da?t=1645596129916
+- published: 2021-09-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arts 1, 7, 9, 16 to 20, 29(6), 32 to 37, 39 to 43, 53;
+  unofficial translation, not the portal text
+
+## S30805
+- title: Federal Decree-Law 36 of 2021 on Trademarks (English text)
+- publisher: FAOLEX (FAO), copy of the federal text
+- url: http://faolex.fao.org/docs/pdf/uae241644E.pdf
+- published: 2021-09
+- retrieved: 2026-12-14
+- tier: S
+- supports: Arts 3, 4, 12, 13, 15, 16, 17, 21, 22, 49 to 52, 57, 61:
+  30-day and 90-day clocks, objection window, ten-year term, fines
+
+## S30806
+- title: Trademark Registration (service page)
+- publisher: Ministry of Economy and Tourism (MoET)
+- url: https://www.moet.gov.ae/en/w/trademark-registration-1
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AED 750 file, 750 publication, 5,000 registration; 90-day
+  decision; 45 working day average; bulletin twice a month; 30-day
+  objection; late-fee fines; documents for foreign owners
+
+## S30807
+- title: MoET introduces trademark service fees (press release)
+- publisher: MoET
+- url: https://www.moet.gov.ae/en/-/ministry-of-economy-and-tourism-introduces-trademark-service-fees-as-part-of-efforts-to-enhance-uae-s-appeal-for-national-and-international-brands-and-support-sme-owners
+- published: 2025-10-21
+- retrieved: 2026-12-14
+- tier: P
+- supports: 28 services, per-class fees, one-day examination AED 2,250,
+  renewal fees, grievance fees, SME 50 per cent reduction
+
+## S30808
+- title: Executive Regulation of the New Trademark Law
+- publisher: Mondaq (law firm article)
+- url: https://www.mondaq.com/trademark/1215306/executive-regulation-of-the-new-trademark-law
+- published: 2022
+- retrieved: 2026-12-14
+- tier: S
+- supports: ER Art 7 appeal period 30 days, ER Art 11 six-month renewal
+  grace; Cabinet Resolution 57 of 2022 text itself not opened
+
+## S30809
+- title: Intellectual Property Legislations (MoET)
+- publisher: MoET
+- url: https://www.moet.gov.ae/en/intellectual-property-legislations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: summaries of the trade mark and copyright laws; renewal
+  within six months after expiry and a further three months
+
+## S30810
+- title: Children's digital safety
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/social-affairs/Priority-groups/children/Childrens-digital-safety
+- published: 2026-11-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cabinet Resolution 106 of 2026 minimum age 15 and barred
+  features; under-13 data conditions; age verification duty
+
+## S30811
+- title: UAE to ban social media platforms for under 15s
+- publisher: Pinsent Masons (Out-Law)
+- url: https://www.pinsentmasons.com/out-law/news/uae-ban-social-media-platforms-under-15s
+- published: 2026-06
+- retrieved: 2026-12-14
+- tier: S
+- supports: announced 17 June 2026; effect on Gazette publication; 12
+  month compliance period
+
+## S30812
+- title: Legal Capacity, Minors and Judicial Protection under the New
+  UAE Civil Code
+- publisher: Afridi and Angell (law firm inBrief)
+- url: https://afridi-angell.com/wp-content/uploads/2026/06/inBrief-Legal-Capacity-Minors-and-Judicial-Protection-under-the-New-UAE-Civil-Code.pdf
+- published: 2026-06-10
+- retrieved: 2026-12-14
+- tier: S
+- supports: in force 1 June 2026; Art 84 age 18; Art 85 age 7; Art 149
+  age 15 property management by court; Art 158; text itself not opened
+
+## S30813
+- title: Change in the UAE's age of legal capacity and what it means for
+  consumer facing businesses
+- publisher: Clyde and Co (law firm)
+- url: https://www.clydeco.com/en/insights/2026/01/change-in-the-uae-s-age-of-legal-capacity
+- published: 2026-01
+- retrieved: 2026-12-14
+- tier: S
+- supports: age of majority 21 to 18; Federal Decree-Law 25 of 2025;
+  effect on terms and onboarding; written before the date was published
+
+## S30814
+- title: C2PA Technical Specification 2.5
+- publisher: Coalition for Content Provenance and Authenticity
+- url: https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html
+- published: 2026-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2.3.13 and 2.3.14 binding definitions, 8.8 redaction,
+  11.3.3 update manifests, 12.2 bindings, 16.4 actions and digital
+  source types, 16.8 AI disclosure, appendix F history
+
+## S30815
+- title: Digital Source Type (IPTC NewsCodes vocabulary, JSON export)
+- publisher: IPTC
+- url: https://cv.iptc.org/newscodes/digitalsourcetype/
+- published: 2024-10-23
+- retrieved: 2026-12-14
+- tier: P
+- supports: 20 terms with definitions and retired dates
+
+## S30816
+- title: Outsourcing Regulation for Banks, Circular 14/2021
+- publisher: Central Bank of the UAE
+- url: https://www.centralbank.ae/media/vvcmsuph/2021-05-31-outsourcing-reg-final_1.pdf
+- published: 2021-05-31
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arts 1.2, 1.9, 2.5, 3, 5, 6, 7, 8, 9, 11, 13: no-objection,
+  Board approval, register, data in the UAE, effect one month after
+  Gazette publication
+
+## S30817
+- title: UAE Central Bank raises the bar on operational risk
+- publisher: Trowers and Hamlins (law firm)
+- url: https://www.trowers.com/insights/2026/september/uae-central-bank-raises-the-bar-on-operational-risk
+- published: 2026-09-28
+- retrieved: 2026-12-14
+- tier: S
+- supports: Circular 1/2026 issued 3 February 2026, in force
+  14 September 2026; 4, 24 and 72 hour notices; 30-day change notice;
+  annual Board review; rulebook text refused access
