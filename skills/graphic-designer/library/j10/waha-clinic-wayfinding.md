@@ -1,0 +1,36 @@
+# Example: Al Waha Clinic, wayfinding and Ramadan skin (fictional)
+
+Verified: 2026-12-14. Al Waha Clinic is an invented two-floor clinic in
+Abu Dhabi. No real client.
+
+## Brief
+
+Patients get lost between reception, radiology and pharmacy. The clinic
+also wants a Ramadan look on the signs and the app card.
+
+## What was done
+
+1. Journeys: three entrances, nine destinations; four decision points.
+2. Names: "Radiology" not "Block C"; same word in Arabic and English on
+   every sign; Western digits for room numbers, set once.
+3. Family: identification, directional, information; exit and fire
+   signs marked "supplied by the fire consultant".
+4. Sizes: `sign-size-check.mjs` on the schedule. The corridor sign at
+   10 m with 60 mm text failed (needs 83 mm); raised to 90 mm.
+5. Paper walk: a first-time visitor found radiology without help after
+   one sign was moved up a corridor.
+6. Ramadan: the same signs kept; a removable accent layer (lantern line
+   and a gold rule) on the app card only; dates read from the
+   government page on the day with a window; no verse used.
+7. Approvals: landlord and authority sign rules listed as "to get".
+
+## Why the near options were not used
+
+- Not a new sign set for Ramadan: it costs the clinic and confuses
+  patients; a layer on the app card does the job.
+- Not a digital directory: no one on staff would update it.
+- Not restyled exit signs: they follow the standard.
+
+## Gap
+
+Authority rules were not read; the walk used a paper mock-up.
