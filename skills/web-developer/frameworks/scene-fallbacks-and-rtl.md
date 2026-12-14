@@ -38,7 +38,11 @@ before the build, not a fallback found at QA. [judgment]
 
 1. **Detect by capability first, user agent second.** User-agent
    strings are imitated and change; test the feature, not the brand.
-   [S244] Run the WebGL probe, `navigator.connection.saveData`,
+   [S244] Test WebGL by creating the real canvas context once and handing it
+   to the renderer (a throwaway probe context costs main-thread time;
+   built and measured in [loading order](
+   ../library/rich/loading-order.md), section 9), and read
+   `navigator.connection.saveData`,
    `deviceMemory` and `hardwareConcurrency` where present, and a
    first-second frame-time probe. Use the user-agent only as an extra
    vote: social apps add their own name to it (Instagram, a Facebook
@@ -46,8 +50,10 @@ before the build, not a fallback found at QA. [judgment]
    [judgment] Done when the page picks the tier with the user-agent
    header removed.
 2. **The tier is poster plus short video, never WebGL.** The first
-   paint is the poster image (the LCP element, `fetchpriority="high"`,
-   about 60 to 90 KB in AVIF with a WebP fallback). A muted
+   paint is the poster image (`fetchpriority="high"`; a poster that covers
+   the whole viewport is excluded from LCP, so the reported element is
+   usually the headline: [S847], measured in [loading order](
+   ../library/rich/loading-order.md), section 2; about 60 to 90 KB in AVIF with a WebP fallback). A muted
    `playsinline` loop of 1.5 MB or less (H.264 first, AV1 where the
    view plays it) starts after load. No Lenis, no scroll-jacking, no
    canvas. A web view shares memory with a feed that is already

@@ -165,7 +165,7 @@ number is only that audit; it is not a conformance claim.
    run" in the `qa-report`.
 6. List what was checked; never write that the site meets WCAG.
 
-## Which approach fits which brief
+## Fits and does not fit
 
 - **`aria-hidden` canvas** fits a decorative hero; **`role="img"` with a
   live label** fits a product preview; a **canvas with focusable parts**

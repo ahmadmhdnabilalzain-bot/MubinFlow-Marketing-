@@ -176,7 +176,7 @@ covering poster is not counted ([loading order](loading-order.md),
 section 2). Depart when the headline is part of the scene and not
 HTML: it must still exist as HTML for readers and search.
 
-## Which approach fits which brief
+## Fits and does not fit
 
 - **System stack for Arabic body, subset face for display**: fits a
   brand that accepts a system face for reading; does not fit a brand

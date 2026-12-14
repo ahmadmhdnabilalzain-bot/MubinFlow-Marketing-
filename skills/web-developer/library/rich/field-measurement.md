@@ -177,7 +177,7 @@ configurator; compile the visible set and the first likely change.
   memory regression ([threads and budgets](threads-and-budgets.md)).
 - `fps` median under 40 on a rung: lower that rung's pixel ratio.
 
-## Which approach fits which brief
+## Fits and does not fit
 
 - **Own beacon** fits a site with consent for measurement and a
   collector the agency runs; **CrUX and Lighthouse only** fit a low-traffic

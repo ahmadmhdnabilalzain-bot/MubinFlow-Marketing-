@@ -153,7 +153,7 @@ URL.
    (needs an account the client owns; not run here).
 5. Run `rich-site-check.mjs` on each template.
 
-## Which approach fits which brief
+## Fits and does not fit
 
 - **Static generation** fits a menu, catalogue or studio site that
   changes by release; **server rendering** fits live prices or stock;

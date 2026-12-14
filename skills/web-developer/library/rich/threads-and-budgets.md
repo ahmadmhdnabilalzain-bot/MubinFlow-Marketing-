@@ -195,7 +195,7 @@ the old; the second visit loses the context.
 4. Low-power mode and a data saver set: the page reaches the poster
    rung ([loading order](loading-order.md)).
 
-## Which approach fits which brief
+## Fits and does not fit
 
 - **Pixel-ratio cap** fits every scene; the cap value depends on how
   much the visitor zooms (1.5 idle for a menu, 2 for a close-up product).
