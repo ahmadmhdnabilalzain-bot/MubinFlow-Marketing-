@@ -5181,3 +5181,18 @@ The owner's words are in
   never passed on as VAT. Clients' own VAT on their own products is
   their matter and unchanged. If the business registers for VAT
   later, the owner says so and this entry is replaced.
+
+### 4ip. The search service is called SEO and GEO (owner, 14 Dec)
+
+- **Owner**: "it's not called AI search. There's a terminology for
+  it. So SEO is one, and the second is ... GEO".
+- **Decided**: the 1,500 a month service is named "SEO and GEO" on
+  every page, offer, quote and checkout. SEO is search engine
+  optimisation (Google and other search engines); GEO is generative
+  engine optimisation (being named and cited in AI answers such as
+  chat assistants and AI overviews). The first mention on a page
+  spells both out in plain words; AEO (answer engine optimisation)
+  is treated as part of GEO, not a separate service. Internal pack
+  ids such as `ai-search` stay as they are; only words a client reads
+  change. Arabic: the Latin acronyms SEO and GEO stay, with a plain
+  Arabic explanation, chosen by the arabic-editor.
