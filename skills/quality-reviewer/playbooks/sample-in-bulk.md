@@ -36,6 +36,13 @@ accept rows, the batch's money, and the reference sheet.
    cause by code ([share](first-attempt-share.md)).
 7. **Write one review of the batch** with a line per asset and one
    fix list by code.
+8. **Record the switch state per class** when the same maker delivers
+   again: read the plan from the [tables](../frameworks/inspection-tables.md)
+   by lot size, level and AQL; after a rejected lot apply the
+   [switching rules](../frameworks/inspection-switching.md), for
+   example two of five lots rejected moves that class to tightened
+   (worked cases there). Done when the record says normal, tightened
+   or reduced for each class.
 
 ## Detection power
 What a sample of a given size can miss, and the sizes that see a

@@ -33,6 +33,8 @@ QC](../measured-qc/index.md); nothing here repeats it.
   grades, run, qualify or refuse, the record.
 - [Provenance check](provenance-check.md): manifests, bindings,
   validation states, what a file can prove.
+- [C2PA validation](c2pa-validation.md): clauses, status codes as
+  spelled, action and source-type fields, run-time check list.
 
 ## Playbooks
 
