@@ -1853,3 +1853,45 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: both resolutions issued 16 Apr 2025, effective 29 May 2025,
   Gazette 798, state Active; annex table text not served and the
   download links returned 403 (Cloudflare)
+
+## S18412
+- title: Gambling and games (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6018017?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE online gaming (lotteries, internet gaming, sports
+  wagering) needs a GCGRA licensed operator; offline gambling promotion
+  prohibited where illegal, UAE in that list
+
+## S18413
+- title: Alcohol (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6012382?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: alcohol runs only in listed locations; a campaign targeting
+  only unlisted locations is disapproved; mixed targeting is "Eligible
+  (limited)"; the location list is a separate page
+
+## S18414
+- title: Dangerous products or services (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6014299?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tobacco and tobacco components not allowed; warning at least
+  7 days before suspension for this policy
+
+## S18415
+- title: Healthcare and medicines (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/176031?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no UAE entry; prescription drug terms and manufacturers
+  depend on location; unauthorised pharmacies egregious
