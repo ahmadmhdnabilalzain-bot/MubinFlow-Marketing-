@@ -1,6 +1,7 @@
 # ACES 2.0 output transforms, IDs, gamut compression, looks
 
-Verified: 2026-12-14 [S35803][S35804][S35805]
+Verified: 2026-12-14 [S35803][S35804][S35805][S38900][S38901]
+[S38902]
 
 Read to name an ACES 2.0 output transform in a pass or an AMF, to
 handle VFX pulls and returns, or to replace a legacy look. Encodings
@@ -61,6 +62,46 @@ Rule: the ID goes in the grade-pass beside the view name; "ACES 2.0
 SDR" alone is not a hand-off: three IDs share the Rec.709, 100 nit
 limit and differ only in encoding (BT.1886, gamma 2.2, sRGB).
 
+## Values: tone scale and gamut compression (ACES 2.0)
+
+Tone scale on J (the Michaelis-Menten based curve) gives these
+display luminances in cd/m2 for a scene value, by display peak
+[S38900]:
+
+| Peak (cd/m2) | ACES 0 | ACES 0.18 | ACES 1.0 | ACES 2.0 |
+|---|---|---|---|---|
+| 100 | 0.000 | 10.000 | 45.757 | 63.988 |
+| 500 | 0.000 | 13.193 | 89.098 | 158.949 |
+| 1 000 | 0.000 | 14.512 | 106.564 | 205.783 |
+| 2 000 | 0.000 | 15.747 | 121.664 | 248.779 |
+| 4 000 | 0.000 | 16.824 | 133.883 | 284.433 |
+
+- Design limits: log-log slope through 18 per cent grey below 1.55
+  (the ACES 1 mid-slope); presets for 48, 100, 108 and 1 000 nit
+  [S38900]. Grey 0.18 lands at 10 cd/m2 on a 100 nit display.
+- Gamut compression runs in a hue slice of M against J; the curve
+  has threshold t, limit l and exponent p [S38901]. The ACES 2.0
+  exponent is p = 1.0 (a scaled, offset Reinhard curve); the 1.2 of
+  ACES 1.3 RGC was found unnecessary here [S38901].
+- Threshold: t = max(0.75, boundaryM / reachM); it was a constant
+  0.75 first. The limit maps the AP1 reach gamut to the display
+  boundary [S38901].
+- Other constants: boundary gamma 1.14 for the lower hull (upper hull
+  from a hue table); smoothness 0.12; cusp M scaled by
+  1 + 0.27 x smoothness; analytical threshold lerp(cuspJ, Jmax, 0.3)
+  [S38901]. Do not retype them into a grade: they are the
+  transform's inside.
+- Grade-pass rule: write the exponent and thresholds only when a
+  claim depends on them, and name the source edition. A tool that
+  offers its own "gamut compress" strength on top of an ACES 2 view
+  is a second compression: switch one off.
+
+Worked case: a client asks "why is the gold lower than in the old
+look?". Answer: tone scale on J at 100 nit puts scene 1.0 at about
+46 cd/m2; with ACES 2 the saturated gold is bent by compression at
+p = 1.0 where ACES 1.3 clipped a channel. The fix is a look, not a
+change of transform.
+
 ## What changed inside an output transform
 
 ACES 2 translates ACES RGB to a JMh space (a simplified Hellwig 2022
@@ -76,7 +117,20 @@ The Reference Gamut Compression (RGC), from ACES 1.3, heals out-of-
 gamut values (bright saturated LED sources): a technical correction
 with fixed thresholds, not a look [S35804]. In the OCIO config it is
 `Look.Academy.ReferenceGamutCompress.a2.v1` with an `InvLook` form
-[S35805]. Rules [S35804]:
+[S35805]. RGC constants (ACES 1.3, kept in 2.0 as a look) [S38902]:
+
+| Channel | Threshold t | Limit l |
+|---|---|---|
+| Cyan (red) | 0.815 | 1.147 |
+| Magenta (green) | 0.803 | 1.264 |
+| Yellow (blue) | 0.880 | 1.312 |
+
+Exponent p = 1.2 [S38902]. Limits are chosen so the encoding gamuts
+of the cinema cameras with official ACES IDTs compress inside AP1;
+thresholds come from the ColorChecker 24 patches in ACEScg; p is a
+tuned average with no objective measure [S38902].
+
+Rules [S35804]:
 
 1. Apply it directly after the input transform, before scaling,
    grading or other finishing.
