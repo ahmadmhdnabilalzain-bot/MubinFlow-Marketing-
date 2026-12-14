@@ -40,10 +40,11 @@ CatmullRom rail [S39600][S39601][S39604][S39605].
 ## Swap the subject
 
 - Another glyph: change `char` in `GlyphSubject` (`Scene.tsx`). The
-  starter ships one OFL display font as three.js typeface file; any
-  other OFL face must be supplied in that same form (converted typeface file) in
-  `public/fonts`, with its licence file beside it, and `GLYPH_FONT`
-  pointed at it [S39606][S39607].
+  starter ships one OFL display face as a three.js typeface file
+  (`public/fonts/glyph-display.typeface.json`). Another OFL face
+  arrives as a typeface file the agent makes with its own tools, kept
+  in `public/fonts` with its licence file and set in `GLYPH_FONT`; if
+  it cannot make one, keep the shipped face [S39606][S39607].
 - A logo or a model: replace `GlyphSubject` with a glTF mesh (see
   [glTF assets](3d-gltf-assets.md)) or an `ExtrudeGeometry` from an
   SVG outline; keep the material (`GlassMaterial` or `BrushedMetal`)

@@ -116,9 +116,9 @@ const geo = useGlyph(GLYPH_FONT, '&',
   { size: 5, depth: 0.85, bevel: 0.11 });
 ```
 
-Fonts are three.js typeface file (`public/fonts`). Convert any OFL
-font once with `node tools/font-to-typeface.mjs in.ttf out.typeface`
-(needs `npm i --no-save opentype.js@1.3.4`; not a dependency). Holes
+Fonts are three.js typeface JSON files (`public/fonts`, name them
+`*.typeface.json`); the starter ships one OFL display face. Another face
+must be supplied in the same JSON form. Holes
 and counters come from `Font.generateShapes`. `crease` sets the facet
 angle for normals.
 Keep each font's licence file beside it in `public/fonts`.
@@ -134,7 +134,8 @@ over the fixed still.
 
 - Black canvas: open the console; check `public/hdr` loads (404s).
 - Slow: add `?quality=low`; if that is fast, the cost is glass or post.
-- Glyph missing: the typeface file must load (Network tab) and contain the char.
+- Glyph missing: the typeface file must load (Network tab)
+  and contain the character.
 - Type misaligned in Arabic: lines are declared, not measured; edit
   `copy.ts` so each line is short.
 - Software GL gives 1 to 10 fps: judge fps on real hardware.
