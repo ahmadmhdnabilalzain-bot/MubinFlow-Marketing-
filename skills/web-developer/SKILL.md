@@ -32,7 +32,7 @@ Read the [never list](checklists/anti-patterns.md) first, then
   L4 Boxed-in monotony; L5 Flat colour-block bands; L6 Tiny pill buttons;
   L7 Voids and covered content; L8 Breaks at some width;
   S1 Default library look; S2 Cliché AI palette; S3 Flat surfaces;
-  S4 Edgeless glass, tell ornament; S5 Unreadable text; S6 Emoji, stock icons;
+  S4 Edgeless glass, ornament habit; S5 Unreadable text; S6 Emoji, stock icons;
   I1 Hand-drawn placeholder art; I2 Generic stock visuals;
   I3 No side-by-side review; I4 Placeholder, broken frames;
   I5 3D with no job or light; I6 Another maker's work; M1 Static scroll;
