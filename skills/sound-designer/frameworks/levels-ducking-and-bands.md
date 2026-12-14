@@ -154,6 +154,10 @@ Each line is the owner of the number, read from its own page today.
   number from the platform's own specification or call it "not
   confirmed". Never quote a figure from memory.
 
+The R 128 supplements in full (dialogue loudness, radio and streaming
+ranges, room level, dialnorm, the -2 dBTP re-encode ceiling) are in
+[broadcast loudness documents](broadcast-loudness-documents.md).
+
 A UAE broadcaster or cinema chain writes its own delivery sheet; its
 number overrides every line above (see the broadcaster-spec-intake
 playbook).

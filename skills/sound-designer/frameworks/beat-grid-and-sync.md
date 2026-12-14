@@ -81,6 +81,32 @@ reads a grid from a file in `src/audio.ts`. The research note
 - A picture frame rate change: re-derive the grid at the new rate;
   scaling the old frame numbers fails.
 
+## Limits in a broadcast chain (EBU R 37)
+
+Read before a master goes to a broadcaster or station. The 45 ms and
+125 ms above say when a viewer notices; these say what a chain may
+spend. Sound before picture is "early", after is "late". [S35007]
+
+- Per stage (our export, a station's ingest, each hop): within 5 ms
+  early to 15 ms late. [S35007]
+- At the output meant for emission, end to end: at most 40 ms early
+  and 60 ms late. [S35007]
+- Measured on the blip (1 kHz tone, one frame) and flash (white
+  field, one frame) of a clock header; keep them in files. Keep
+  sound and picture coincident in the file: never advance or retard
+  the sound for a later stage's delay. [S35007]
+- A finished file whose measured offset is inside the end-to-end
+  range needs no correction, even if over 15 ms late: leave it, write
+  the figure on the delivery note and tell the next stage how much of
+  the 60 ms it has used. A file outside it is fixed at the source
+  edit, by moving sound, never by a retime. [S35007] [judgment]
+- Our own stage: read the offset of the export against the 5 and 15
+  ms limits; over them is our fault, under them is correct.
+- Frames: at 25 fps one frame is 40 ms, so a one-frame error already
+  reaches the whole early limit; at 30 fps 33.3 ms. A shift is made
+  in samples (1 ms is 48 samples at 48 kHz), not in whole frames.
+  [judgment]
+
 ## Failure modes
 
 - A tempo read as half or double: every cut seems off by a half beat.
