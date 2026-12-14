@@ -65,46 +65,46 @@ today, advanced methods, traps, decision rules and a Choosing part.
 - `library/examples/seo-tooling-home-services.md`: 2 (was 0); D21: sitemap and
   report limits read, Choosing, traps added
 - `library/l6/arabic-url-design.md`: 2 (was 2); advanced methods thin
-- `library/l6/brand-mentions.md`: 1 (was 1); few sourced settings; advanced
-  methods thin
-- `library/l6/category-page-craft.md`: 1 (was 1); few sourced settings; advanced
-  methods thin
+- `library/l6/brand-mentions.md`: 2 (was 1); D21: settings read 2026-12-14,
+  methods, Choosing added
+- `library/l6/category-page-craft.md`: 2 (was 1); D21: settings read 2026-12-14,
+  methods, Choosing added
 - `library/l6/devtools-rich-results-workflow.md`: 2 (was 2); advanced methods
   thin
 - `library/l6/discover-and-news.md`: 2 (was 2); advanced methods thin
 - `library/l6/edge-seo.md`: 2 (was 2); advanced methods thin
 - `library/l6/image-font-script-recipes.md`: 2 (was 2); advanced methods thin
-- `library/l6/local-pack-and-citations.md`: 1 (was 1); few sourced settings;
-  advanced methods thin
-- `library/l6/local-pack-weighting.md`: 1 (was 1); few sourced settings;
-  advanced methods thin
+- `library/l6/local-pack-and-citations.md`: 2 (was 1); D21: settings read
+  2026-12-14, methods, Choosing added
+- `library/l6/local-pack-weighting.md`: 2 (was 1); D21: settings read
+  2026-12-14, methods, Choosing added
 - `library/l6/mobile-first-parity.md`: 2 (was 2); advanced methods thin
 - `library/l6/open-graph-and-sharing.md`: 2 (was 2); advanced methods thin
 - `library/l6/pagination-and-urls.md`: 2 (was 2); advanced methods thin
-- `library/l6/rank-tracking-design.md`: 1 (was 1); few sourced settings;
-  advanced methods thin
+- `library/l6/rank-tracking-design.md`: 2 (was 1); D21: settings read
+  2026-12-14, methods, Choosing added
 - `library/l6/reviews-for-seo.md`: 2 (was 2); advanced methods thin
-- `library/l6/screaming-frog-reference.md`: 1 (was 1); few sourced settings;
-  advanced methods thin
-- `library/l6/service-area-pages.md`: 1 (was 1); few sourced settings; advanced
-  methods thin
-- `library/l6/technical-recipes-brief.md`: 1 (was 1); few sourced settings;
-  advanced methods thin
-- `library/l6/uae-citation-directories.md`: 1 (was 1); few sourced settings;
-  advanced methods thin
-- `library/l6/vendor-scorecard.md`: 1 (was 1); few sourced settings; advanced
-  methods thin
+- `library/l6/screaming-frog-reference.md`: 1 (was 1); D21: vendor page blocked,
+  not re-read; methods added
+- `library/l6/service-area-pages.md`: 2 (was 1); D21: settings read 2026-12-14,
+  methods, Choosing added
+- `library/l6/technical-recipes-brief.md`: 2 (was 1); D21: settings read
+  2026-12-14, methods, Choosing added
+- `library/l6/uae-citation-directories.md`: 2 (was 1); D21: settings read
+  2026-12-14, methods, Choosing added
+- `library/l6/vendor-scorecard.md`: 2 (was 1); D21: settings read 2026-12-14,
+  methods, Choosing added
 - `library/s3/bigquery-for-seo.md`: 2 (was 2); advanced methods thin
-- `library/s3/demand-forecasting.md`: 1 (was 1); few sourced settings; advanced
-  methods thin
+- `library/s3/demand-forecasting.md`: 2 (was 1); D21: settings read 2026-12-14,
+  methods, Choosing added
 - `library/s3/google-trends-craft.md`: 2 (was 2); advanced methods thin
-- `library/s3/log-analyser-tools.md`: 1 (was 1); few sourced settings; advanced
-  methods thin
+- `library/s3/log-analyser-tools.md`: 2 (was 1); D21: settings read 2026-12-14,
+  methods, Choosing added
 - `library/s3/python-for-seo.md`: 2 (was 2); advanced methods thin
-- `library/s3/question-mining.md`: 1 (was 1); few sourced settings; advanced
-  methods thin
-- `library/s3/research-depth-brief.md`: 1 (was 1); few sourced settings;
-  advanced methods thin
+- `library/s3/question-mining.md`: 2 (was 1); D21: settings read 2026-12-14,
+  methods, Choosing added
+- `library/s3/research-depth-brief.md`: 2 (was 1); D21: settings read
+  2026-12-14, methods, Choosing added
 - `library/s3/scaled-content-policy.md`: 2 (was 2); advanced methods thin
 - `playbooks/assess-from-outside.md`: 2 (was 0); D21: robots and sitemap facts
   read, Choosing added
@@ -172,7 +172,11 @@ today, advanced methods, traps, decision rules and a Choosing part.
   2026-12-14, methods, Choosing added
 - `playbooks/update-and-spam-watch.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
-- `tools.md`: 1 (was 1); no Choosing section; no traps; advanced methods thin
-- `uae.md`: 1 (was 1); no Choosing section; no traps; advanced methods thin
+- `tools.md`: 2 (was 1); D21: limits re-read 2026-12-14, Choosing, traps added
+- `uae.md`: 2 (was 1); D21: figures re-read 2026-12-14, Choosing, traps added
+- `library/d21/log-file-analysis-methods.md`: 2 (was 0); D21: new split file,
+  bot rules read 2026-12-14, a run, methods, Choosing
+- `library/d21/migration-protection-methods.md`: 2 (was 0); D21: new split
+  file, move settings read 2026-12-14, methods, Choosing
 
-Files: 92. At 0 or 1 now: 16.
+Files: 94. At 0 or 1 now: 1.

@@ -2649,3 +2649,54 @@
 - tier: P
 - supports: includingRegex and excludingRegex in RE2 syntax; rowLimit 1
   to 25,000, default 1,000; startRow zero-based; final data by default
+
+## S14075
+- title: Digital 2026: The United Arab Emirates
+- publisher: DataReportal
+- url: https://datareportal.com/reports/digital-2026-united-arab-emirates
+- published: 2026
+- retrieved: 2026-12-14
+- tier: X
+- supports: 11.3 million internet users end 2025, 99.0 per cent; 23.0
+  million cellular connections; 12.5 million social identities October
+  2025
+
+## S14076
+- title: Usage statistics of content languages for websites
+- publisher: W3Techs
+- url: https://w3techs.com/technologies/overview/content_language
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: English 49.5 per cent, Arabic 0.7 per cent of sites with a
+  known content language
+
+## S14077
+- title: Managing multi-regional and multilingual sites
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: signals for target locale: ccTLD, hreflang, server location;
+  URL structure options with pros and cons; do not adapt content by IP
+
+## S14078
+- title: Googlebot
+- publisher: Google Search Central
+- url: https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Googlebot for Search crawls the first 2 MB of a supported
+  file and 64 MB of a PDF; each rendering resource has its own limit
+
+## S14079
+- title: Overview of Google crawlers and fetchers
+- publisher: Google Search Central
+- url: https://developers.google.com/crawling/docs/crawlers-fetchers/overview-google-crawlers
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default 15 MB file limit for Google crawlers; projects may
+  set smaller or larger limits
