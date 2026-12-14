@@ -789,3 +789,15 @@ bot wall), so the law's articles were not read there.
 - tier: P
 - supports: bulk delete up to 100 comments; reconsider prompt; blocking
   effects
+
+## S15050
+- title: Moderate your Community
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/15739725?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: managing moderators add moderators, manage blocked words,
+  hide users, hold posts; standard moderators hide users and hold
+  posts; moderators added in Studio on desktop; hiding applies to the
+  whole channel; blocked words and links carry to Community posts

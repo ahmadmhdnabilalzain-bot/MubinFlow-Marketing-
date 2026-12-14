@@ -83,3 +83,42 @@ time, and every promise owned by a named person.
 ## Effort
 
 The first hour is yours entirely; after that, shifts of 30 minutes an hour.
+
+## Platform tools for the first hour (read 2026-12-14)
+
+- Hold or hide at scale: YouTube blocked words and links hold new
+  comments for review and carry to Community posts; managing
+  moderators can add words [S15050]. TikTok allows deleting up to 100
+  comments at once [S12022]. On Instagram a comment can be hidden from the
+  person's view [S12020]. Use tools only for the written rule: a keyword
+  filter that hides criticism turns a complaint into a censorship
+  story.
+- Do not delete the post that started it without the client's yes;
+  save the evidence first.
+
+## Advanced method: the one-line-per-30-minutes record
+
+Every 30 minutes the log carries one line: level, comment count since
+the last look, new reposts, replies sent (count only), what the
+Account Manager has said. The post-incident review reads this log
+whole; an incident with gaps in the record is rebuilt from memory,
+which is how blame starts.
+
+## Traps
+
+- Replying to each angry comment with the statement.
+- A keyword filter set on the incident word, which hides the
+  affected customers who need help.
+- Leaving a scheduled automated reply on.
+- Answering a journalist in a comment thread.
+
+## Choosing
+
+- A post error with under 20 reactions: correct and pin. Not a crisis
+  run.
+- A shared complaint with a screenshot: one public reply, private
+  route for the person. Not thread-by-thread replies.
+- A safety report twice: level 3, stop automation. Not "we are looking
+  into it" in each thread.
+- A surge of copy-pasted comments: coordinated; count and keep out of
+  the customer count. Not answer each.
