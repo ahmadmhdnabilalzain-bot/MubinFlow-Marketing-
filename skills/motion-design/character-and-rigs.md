@@ -1,5 +1,7 @@
 # Two-dimensional character and object animation, and rigs
 
+Verified: 2026-12-14
+
 Read when a mascot, an icon, a hand-drawn object or an explainer
 character moves. The principles are in
 [principles-as-numbers.md](principles-as-numbers.md); this file
@@ -132,3 +134,38 @@ From sampled frames and difference scores:
 - A character walking with feet sliding (planted foot must hold its
   position while the body moves).
 - Lottie expressions that flicker in a renderer.
+
+## Read today
+
+The Lottie specification's home page names the format a JSON schema
+with layers, shapes and assets and a community governance policy
+(lottie.github.io/lottie-spec, read 2026-12-14 [S12519]). It does not
+state a size or frame-rate budget, so the pack's weight limits stay
+judgment ([reduced motion](reduced-motion-and-lottie-weight.md)).
+
+## Choosing
+
+Pick the character method by scope and delivery. [judgment]
+
+- Limited animation (poses and holds): fits a mascot or an explainer
+  of under 60 seconds. It is the cheapest style that still looks
+  designed. Does not fit a close-up acting scene.
+- A rigged character: fits a figure that appears in six or more shots
+  or in a reusable pack. Costs a day to rig. Does not fit a single
+  hero shot.
+- Frame by frame: fits a mark or an object that must have its own
+  hand. Does not fit anything over 10 seconds.
+- Lottie: fits web and app delivery of a short loop with
+  flat vector shapes. Does not fit textures, blurs or long scenes;
+  use video.
+- Rive: fits a character that reacts to input (state machine). Does
+  not fit a one-way loop.
+- Code rig: fits a brand with exact geometry and no tool licence.
+  Does not fit hand-drawn expression.
+- Lip sync: use mouth shapes only for a speaking character close
+  enough to read; otherwise a bob and a hold passes.
+
+Traps: a rig built before the model sheet is approved; a loop whose
+first and last frames differ; Lottie with raster images; a mouth
+set for English only in an Arabic piece (check the shapes against
+Arabic sounds).

@@ -1158,3 +1158,42 @@ pages refused automated access; every Adobe fact is tagged
 - tier: P
 - supports: 4.5:1 for normal text; contrast ratio and relative
   luminance definitions
+
+## S12516
+- title: Understanding SC 1.4.11 Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UI components and graphics need 3:1 against adjacent colours
+
+## S12517
+- title: mix-blend-mode
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/mix-blend-mode
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: blends an element with the content behind it in the same stacking
+  context; Baseline widely available since January 2020
+
+## S12518
+- title: Understanding SC 2.3.1 Three Flashes or Below Threshold
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one second, or below the flash
+  thresholds
+
+## S12519
+- title: Lottie Specs, home
+- publisher: Lottie Animation Community
+- url: https://lottie.github.io/lottie-spec/latest/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: format is a JSON schema of composition, layers, shapes and
+  assets under a community governance policy

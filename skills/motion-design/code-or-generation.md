@@ -1,5 +1,7 @@
 # Code or generation: how a shot is made
 
+Verified: 2026-12-14
+
 Read when a shot could be drawn in code, filmed or asked of a
 generation service. The route is the agent's choice for the job. Code
 (the studio, HTML5 Canvas, SVG, Three.js, WebGL and GLSL, HyperFrames,
@@ -146,3 +148,29 @@ a reference and a fallback to the still.
   action.
 - A generated clip left at its own grade next to client footage.
 - Deciding by taste rather than by the job.
+
+## Choosing
+
+Pick the route per shot, not per piece. [judgment]
+
+- Code (SVG, canvas, HTML, Remotion): fits type, interfaces,
+  diagrams, data, logos and anything with exact geometry or text in
+  two scripts. Does not fit organic light, skin or fabric.
+- Footage or a client photograph with light motion (push-in, parallax
+  from a layered still): fits a product or place the client owns.
+  Does not fit a subject with no clean source.
+- Generation: fits a texture, a background or a mood plate that is
+  not the product and carries no text. Never for the product, a
+  face of a real person, a logo or Arabic text; check the licence
+  and the platform's label rule for generated media.
+- A lit 3D model: fits a product that must turn or be shown from
+  many sides. Costs modelling time; see the 3D literacy file.
+- Mixed: a coded frame over a plate. The default for adverts: the
+  words are code, the picture is real.
+- Decision order: code if exact; footage if real; model if it must
+  turn; generation only for what nobody sees closely.
+
+Traps: generation for text; one generated clip stretched to a
+15-second piece; a coded shot with no light that reads cheap
+([depth and richness](depth-and-richness.md)); a licence read once and
+trusted for every later clip.
