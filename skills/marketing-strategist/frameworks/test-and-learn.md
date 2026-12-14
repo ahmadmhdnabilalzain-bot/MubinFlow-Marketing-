@@ -1,6 +1,7 @@
 # Test-and-learn agenda, assumptions and risk log
 
-Verified: 2026-12-06.
+Verified: 2026-12-14 (Kohavi's controlled-experiments guide read that
+day [S19603]; other lines keep 2026-12-06).
 
 ## When to use
 
@@ -31,6 +32,46 @@ small to read, and use before-and-after with care instead.
   Creative tests (hook, angle, proof, cover, length) and their record:
   [creative testing](creative-testing.md).
 - Do not peek and stop early on a good day; run to the stop date.
+
+## Rules from the primary text (read 2026-12-14)
+
+Kohavi, Henne and Sommerfield set out the practice behind web A/B
+tests [S19603]:
+- Sample size, rough rule at 95 per cent confidence and 90 per cent
+  power: n = (4 x r x sigma / delta)^2, where r is the number of
+  variants, sigma the standard deviation of the metric and delta the
+  smallest difference you want to detect. The authors say the factor
+  4 may overstate by 25 per cent for large n [S19603].
+- Because of the square, a lift four times bigger needs 16 times
+  fewer users: their example falls from under 500,000 users (5 per
+  cent change in a 5 per cent conversion rate) to 30,400 (20 per cent
+  change) [S19603]. Worked once here: sigma = sqrt(0.05 x 0.95) =
+  0.218, delta = 0.01, r = 2 gives (8 x 0.218 / 0.01)^2 = about
+  30,400 in total.
+- Rimal's case (2.5 per cent, 20 per cent relative lift): sigma = 0.156,
+  delta = 0.005, so n is about 62,400 in total by this rule. The
+  16,800 per arm above comes from the measurement pack's own settings;
+  state which settings you used.
+- Analyse only the users who could see the change (those who reached
+  checkout, for a checkout change); others add noise [S19603].
+- Run an A/A test (two identical versions) to check the tool: it
+  should show no difference about 95 times in 100 [S19603].
+- Ramp up: start with a small share of traffic and widen it, so a bad
+  version is caught on few people [S19603].
+- Primacy and newness effects pull in opposite directions; run
+  several weeks and, if possible, compare new users only [S19603].
+
+## Choosing
+
+- A/B test: fits a page or message with enough traffic for the sample
+  above; does not fit a low-volume account.
+- A/A check: fits a new tool or a new tag set-up; skip for a tool the
+  analyst already validated.
+- Directional test (big change, low volume): fits small accounts;
+  claim only a large gap.
+- Before and after: last resort; say seasonality and promotions can
+  explain the move.
+Why not the others: a small-sample "win" is mostly noise.
 
 ## Incrementality
 
@@ -88,3 +129,5 @@ inconclusive and retest with email traffic.
 - Declaring winners on a few conversions.
 - Ignoring novelty and day-of-week effects: run full weeks.
 - Never closing the test log.
+- Testing a change on all visitors when only a step's users see it.
+- Skipping the A/A check after changing the tag set-up.

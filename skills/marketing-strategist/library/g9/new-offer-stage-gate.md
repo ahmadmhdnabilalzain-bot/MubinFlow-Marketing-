@@ -4,6 +4,9 @@ Use when a client has an idea for a new offer and money is limited. Not
 for testing a single concept (read
 [product concept](../../playbooks/product-concept.md)).
 
+Verified: 2026-12-14 (Stage-Gate International overview read that day
+[S19604]).
+
 Decision rule: spend a little at each stage and move on only when the
 gate's evidence is in; the first gate is cheap so most ideas die there.
 
@@ -20,6 +23,21 @@ gate's evidence is in; the first gate is cheap so most ideas die there.
 5. Post-launch review at 90 days against the pilot's numbers.
 Each gate ends in one of: go, go with a fix, hold, stop. A stop is a
 success when it saves the later spend.
+
+## What the source defines (read 2026-12-14)
+
+Cooper's model has a discovery step and five stages: concept, build the
+business case, development, testing and validation, launch [S19604].
+A gate comes before each stage and has three parts: deliverables from
+the stage just done, criteria (readiness and business value), and an
+output of go, kill, hold or recycle that also fixes the budget, people,
+timeline and next gate date [S19604]. Gates look forward and commit
+resources; they are not status meetings [S19604]. The page says the
+flow is iterative, not a straight line [S19604].
+
+This file is the small-client version: our four gates fold the five
+stages [judgment]. A full five-stage model suits a manufacturer; a
+clinic or tutoring client needs the pilot gate, not prototypes.
 
 ## Pilot design
 
@@ -40,13 +58,18 @@ staff trained; supply or capacity confirmed; legal and licence points
 confirmed by the client's adviser; claims register done; tracking in
 place; support route (who answers a complaint, how fast); the messages
 in Arabic and English; a stop condition.
-Trap: launching because the date was announced.
+Trap: launching because the date was announced. Other traps: a gate
+that only reviews status and commits no money or people; a go with no
+budget attached (approval without resources) [S19604]; no kill or
+hold ever recorded, which means the gate is decoration.
 
 ## Choosing
 
 - Full stage-gate: fits a costly or regulated offer; does not fit a
   low-cost menu change a client can try for a week.
 - Fast pilot with a success line: fits most small clients.
+- Gate output: use go, kill, hold or recycle as in the source; "go with a
+  fix" is a go whose fix is a dated task.
 - Concept test only: fits an offer that cannot be sold in small lots.
 Why not the others: a big launch without a pilot bets the year on a
 guess.

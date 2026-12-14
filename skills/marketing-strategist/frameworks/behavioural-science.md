@@ -1,6 +1,8 @@
 # Consumer psychology and behavioural science
 
-Verified: 2026-12-06.
+Verified: 2026-12-14 (BIT's EAST page and the Behaviour Change Wheel
+paper read that day [S9206][S9208]); the nudge and replication
+lines keep their 2026-12-06 reading.
 
 ## When to use
 
@@ -28,6 +30,20 @@ will work for a client.
   form fields, faster reply, clearer price), clarity of the offer and
   credible proof usually beat clever framing
   [judgment]. Fix these first.
+
+## Two frames to organise the ideas (read 2026-12-14)
+
+- EAST: make the behaviour Easy, Attractive, Social, Timely. The Behavioural
+  Insights Team first published it in 2014 and revised it in 2024
+  after the replication debates, keeping the four principles and adding
+  new examples [S9206]. Use it as a checklist of where to look, not as
+  evidence that a tactic works.
+- COM-B: behaviour needs capability, opportunity and motivation; find
+  which one is missing before choosing a tactic [S9208]. Most
+  "persuasion" briefs are really capability or opportunity gaps
+  (the person cannot find the form, cannot pay the way they want).
+  The campaign playbook has the detail
+  ([behaviour change](../library/l3/behaviour-change-campaigns.md)).
 
 ## Principles: how to apply, where oversold
 
@@ -81,12 +97,27 @@ directional test, which can show a large gap (say 50% relative) but not
 a 15% lift, and say so in the result. A countdown timer was rejected as
 untrue for a product that is always roasted to order.
 
+## Choosing
+
+- EAST: fits a page, message or flow review in an hour; does not
+  diagnose why people do not act at all.
+- COM-B: fits a behaviour the client wants more of (attend, renew,
+  pay); needs a few interviews.
+- A single named principle (scarcity, anchoring): fits only a test
+  already motivated by a diagnosed barrier.
+- No principle, fix friction first: fits almost every small client.
+Why not the others: a principle picked first looks for a problem.
+
 ## Failure modes
 
 - Citing a principle as if it were a result for this client.
 - Stacking five tactics on one page; no learning, more clutter.
 - Manipulative design that raises refusals, returns and complaints.
 - Treating effect sizes from other markets as UAE expectations.
+- Counting a nudge as proof because the framework is well known:
+  EAST is a guide for practitioners, not a result [S9206].
+- Applying a principle to a capability gap (people who cannot, not
+  will not) [S9208].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

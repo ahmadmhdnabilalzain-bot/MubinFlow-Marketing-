@@ -1,6 +1,7 @@
 # Seasonality planning
 
-Verified: 2026-12-06.
+Verified: 2026-12-14 (forecasting textbook pages read that day
+[S19608]; the UAE calendar lines keep their earlier readings).
 
 ## When to use
 
@@ -32,6 +33,33 @@ weather. Skip only for steady-demand businesses, and confirm that from
    capacity note.
 5. **Prepare the peaks early.** Landing pages, offers, stock and
    approvals are ready two to four weeks before the peak.
+
+## What the textbook says (read 2026-12-14)
+
+- A seasonal pattern has a fixed, known period (a year, a week); a
+  cycle rises and falls with no fixed length, and people confuse the
+  two [S19608].
+- The seasonal naive method sets each forecast to the last value from
+  the same season (next February equals last February). The authors
+  use simple methods as benchmarks: any model you build must beat
+  them [S19608]. So: before building an index model, compare it with
+  "same month last year"; if it does not beat that, use that.
+- Ramadan and Eid are tied to the Islamic calendar and move about 11
+  days earlier in the Gregorian year [judgment, from the
+  uae-market pack's calendar]; a month index treats them as a fixed
+  month and smears the peak. Treat them as dated events, laid over the
+  index, not as part of it.
+
+## Choosing
+
+- Same month last year (seasonal naive): fits stable demand with one
+  clean year; the default benchmark.
+- Month index over 24 months: fits two or more years of data; needs
+  the events lifted out first.
+- Event overlay: fits Ramadan, Eid, sales and festivals; always on top.
+- Search-shape proxy: fits under 12 months of data; label it.
+Why not the others: a model that cannot beat last year's month adds
+cost without skill.
 
 ## UAE calendar reference
 

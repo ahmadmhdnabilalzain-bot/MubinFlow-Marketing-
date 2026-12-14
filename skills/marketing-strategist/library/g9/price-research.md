@@ -4,6 +4,9 @@ Use when a client asks "what should we charge" or needs tiers. Not for
 live offers and sale timing (read
 [offer pricing](../../frameworks/offer-pricing.md)).
 
+Verified: 2026-12-14 (Sawtooth Software's Van Westendorp page read that
+day [S19605]).
+
 Decision rule: set the research method by the question: a band
 (price meter), the best mix of features (conjoint), a ranking (MaxDiff),
 or behaviour (a test). A client with under 100 buyers gets
@@ -24,14 +27,33 @@ interviews and a trial, not conjoint.
    and levels; the analysis gives the value of each [S6402]. Choice
    designs handle price well; keep to 4 to 6 attributes and 3 or 4
    levels, or respondents tire. 200 or more respondents. Paid software
-   is common; needs the owner. Hierarchical Bayes gives individual
-   values for segments [S6402].
+   is common; the managing-director agent settles the spend.
+   Hierarchical Bayes gives individual values for segments [S6402].
 4. MaxDiff: show sets of items; respondents pick best and worst; the
    spread ranks features or messages [S6403]. Good to rank 12 to 20
    items; it does not give price.
 5. A/B or pilot price test: the strongest evidence; see
    [new offer stage-gate](new-offer-stage-gate.md).
 6. Interviews on value: what they pay now and why.
+
+## What the price-meter source says (read 2026-12-14)
+
+- Ask four things in this order: so cheap you doubt the quality; cheap
+  enough to feel a bargain; getting expensive but still considered; so
+  expensive you would not buy [S19605]. Wording matters; keep it as is.
+- The method suits a new-to-the-world offer with no set prices. For an
+  established product, Sawtooth says monadic pricing and above all
+  conjoint are usually better [S19605].
+- Weaknesses it names: the line-crossing reading is "largely criticized
+  and discredited as lacking good theory"; there is no competitive
+  context; it does not predict purchase or volume [S19605].
+- Fix: the Newton-Miller-Smith extension (1993) adds two purchase
+  intent questions. Because people overstate intent, discount it: a
+  common set is 75 per cent of "definitely", 25 per cent of "probably"
+  and 10 per cent of "might or might not" buy [S19605]. Treat these
+  as starting factors from the source, not UAE data.
+- Read the crossings as a range to test, then price-test inside it
+  [judgment].
 
 ## Price architecture
 
@@ -53,6 +75,9 @@ interviews and a trial, not conjoint.
 - Conjoint: fits a product with trade-offs (speed, size, brand);
   does not fit a service sold on trust.
 - MaxDiff: fits ranking benefits to feature; not price.
+- Price meter with the purchase-intent extension: fits a new offer
+  where volume matters to the sum; the plain meter shows tolerance
+  only.
 - Interviews plus a trial: fits a small client with few buyers.
 Why not the others: stated prices run high or low; the trial shows
 behaviour.

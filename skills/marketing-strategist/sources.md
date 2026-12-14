@@ -1260,3 +1260,133 @@
 - tier: P
 - supports: four questions eliminate, reduce, raise, create; canvas axes:
   factors and offering level
+
+## S19600
+- title: Barcelona Principles 3.0
+- publisher: AMEC (International Association for the Measurement and
+  Evaluation of Communication)
+- url: https://amecorg.com/2020/07/barcelona-principles-3-0/
+- published: 2020-07-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: seven principles; SMART goals as prerequisite; outputs,
+  outcomes and impact; AVEs are not the value of communication
+
+## S19601
+- title: The Five Forces
+- publisher: Institute for Strategy and Competitiveness, Harvard
+  Business School
+- url: https://www.isc.hbs.edu/strategy/business-strategy/pages/the-five-forces.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five forces named; framework describes an industry and how
+  value is divided; first described by Porter in 1979 HBR article
+
+## S19602
+- title: [GA4] Funnel exploration
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9327974
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open and closed funnels; up to 10 steps; directly or
+  indirectly followed by; Within time frame; breakdown; elapsed time;
+  up to 4 segments; a user enters the funnel once
+
+## S19603
+- title: Practical Guide to Controlled Experiments on the Web: Listen to
+  Your Customers not to the HiPPO
+- publisher: Kohavi, Henne and Sommerfield, KDD 2007 (author's copy)
+- url: https://exp-platform.com/Documents/GuideControlledExperiments.pdf
+- published: 2007
+- retrieved: 2026-12-14
+- tier: P
+- supports: sample size n = (4 r sigma / delta)^2 at 95 per cent
+  confidence and 90 per cent power; A/A tests; ramp-up; primacy and
+  newness effects; analyse only users who could see the change
+
+## S19604
+- title: The Stage-Gate Model: An Overview
+- publisher: Stage-Gate International (Robert G. Cooper)
+- url: https://www.stage-gate.com/blog/the-stage-gate-model-an-overview/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: discovery plus five stages; gate deliverables, criteria and
+  outputs (go, kill, hold, recycle); gates are forward-looking
+  resource decisions; readiness and value criteria
+
+## S19605
+- title: Van Westendorp Pricing Model: Definition, How It Works,
+  Examples, and More
+- publisher: Sawtooth Software
+- url: https://sawtoothsoftware.com/resources/blog/posts/van-westendorp-pricing-sensitivity-meter
+- published: 2024-03-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: four questions as asked; crossings; limits (no competitive
+  context, not predictive); Newton-Miller-Smith purchase-intent
+  extension and discount factors 75, 25 and 10 per cent
+
+## S19606
+- title: Forecasting: Principles and Practice (3rd ed.), chapter 6,
+  Judgmental forecasts
+- publisher: Hyndman and Athanasopoulos, OTexts (open textbook)
+- url: https://otexts.com/fpp3/judgmental.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: anchoring bias; five principles (set the task clearly,
+  systematic approach, document and justify, evaluate, separate
+  forecasters from users); Delphi (5 to 20 experts, anonymous, two or
+  three rounds, equal weights); forecasting by analogy; structured
+  analogy
+
+## S19607
+- title: From Nobel Prize to Project Management: Getting Risks Right
+- publisher: Bent Flyvbjerg, Project Management Journal 37(3), 2006
+  (author's copy, arXiv 1302.3642)
+- url: https://arxiv.org/abs/1302.3642
+- published: 2006-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: inside and outside view; optimism bias and strategic
+  misrepresentation; reference class forecasting in three steps
+
+## S19608
+- title: Forecasting: Principles and Practice (3rd ed.), time series
+  patterns (chapter 2) and simple forecasting methods (chapter 5)
+- publisher: Hyndman and Athanasopoulos, OTexts (open textbook)
+- url: https://otexts.com/fpp3/simple-methods.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: seasonal naive method (forecast equals the same period last
+  year); simple methods as benchmarks; seasonal pattern has a fixed and
+  known period while a cycle does not (chapter 2 text read at
+  https://otexts.com/fpp3/seasonal-plots.html)
+
+## S19609
+- title: The 2020 Scrum Guide
+- publisher: Ken Schwaber and Jeff Sutherland (scrumguides.org)
+- url: https://scrumguides.org/scrum-guide.html
+- published: 2020-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: sprints are fixed length of one month or less; inspect
+  and adapt at least every calendar month; no change that endangers
+  the sprint goal; only the product owner may cancel a sprint;
+  forecasts do not replace empiricism
+
+## S19610
+- title: About the Meta Ad Library
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/2405092116183307
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ad Library holds all active ads and active paid-partnership
+  branded content; anyone may search; age-restricted ads hidden from
+  minors and logged-out users; report and API cover political ads and
+  EU and UK delivery; downloads need a login

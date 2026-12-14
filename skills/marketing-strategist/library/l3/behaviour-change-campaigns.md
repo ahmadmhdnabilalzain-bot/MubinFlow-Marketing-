@@ -5,6 +5,9 @@ company running a public-interest campaign (road safety, health,
 saving, recycling). Not for selling a product (read
 [brand and activation](../../frameworks/brand-and-activation.md)).
 
+Verified: 2026-12-14 (Michie and colleagues, Behaviour Change Wheel
+paper, read that day [S9208]).
+
 Decision rule: define the behaviour in one verb a person can do, find
 what stops it, then pick the tool that removes that barrier; awareness
 alone rarely changes behaviour.
@@ -43,6 +46,38 @@ alone rarely changes behaviour.
 8. **Procurement note.** Public bodies buy through tender rules; the
    agency prepares to the tender and the client confirms terms. No
    claim of compliance is made here.
+
+## What the source defines (read 2026-12-14)
+
+- Capability is a person's psychological and physical capacity to do
+  the behaviour; opportunity is everything outside the person that
+  makes it possible; motivation is the brain processes that energise
+  and direct behaviour [S9208]. The three interact and each can be
+  changed by an intervention.
+- Nine intervention functions, as the paper defines them [S9208]:
+  education (more knowledge); persuasion (communication that stirs
+  feeling or action); incentivisation (expectation of reward);
+  coercion (expectation of punishment or cost); training (skills);
+  restriction (rules that cut the opportunity); environmental
+  restructuring (change the physical or social setting); modelling
+  (an example to copy); enablement (more means or fewer barriers).
+- Seven policy categories sit round them: communication and marketing,
+  guidelines, fiscal, regulation, legislation, environmental and social
+  planning, service provision [S9208]. An agency controls the first
+  only; the rest belong to the client or the regulator.
+- The authors found 19 earlier frameworks and none covered all nine
+  functions, which is why the wheel exists [S9208].
+
+## Traps from the source
+
+- Reading COM-B as a survey score: it is a diagnosis to pick a
+  function, not a measure to report [judgment].
+- Using persuasion for a capability gap: that function targets
+  motivation. Match the function to the missing component.
+- Counting an incentive as free: it creates an expectation of reward,
+  which the client must honour and fund.
+- Coercion (cost or penalty) belongs to the client's authority, never
+  to an agency's message [judgment].
 
 ## Choosing
 
