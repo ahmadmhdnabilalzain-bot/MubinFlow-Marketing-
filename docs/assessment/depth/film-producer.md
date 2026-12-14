@@ -4,7 +4,7 @@ Scored 2026-12-14 by structure: Choosing,
 dated sources. Scale 0 to 3. Path is inside the pack.
 
 1>2 SKILL.md - short Choosing added
-checklists/plan-check.md 1 no Choosing, no dated settings
+1>2 checklists/plan-check.md - Choosing added
 examples/daleel-production-plan.md 1 no Choosing, no dated settings
 examples/rimal-production-plan.md 1 no Choosing, no dated settings
 examples/tharwa-production-plan.md 1 no Choosing, no dated settings

@@ -48,3 +48,13 @@ written in Open items.
    score table and its gates.
 10. No claim of compliance, certification or regulator acceptance.
     Evidence: a search of the plan text.
+
+## Choosing
+
+- **Return the plan** when the average is under the bar or any line is at
+  3 or below; the pass mark is 90 for the leading piece and 85 for the
+  rest, and the recorded score is the `creative-director`'s.
+- **Run the money and rights items before the frame items**: a plan with
+  no estimate or no consent row is stopped, whatever its frames.
+- **A regulated client** adds the client's release; the check never says
+  cleared.

@@ -69,3 +69,21 @@ No: none could be read from a primary page (three attempts). Ask the
 licensed house or authority in writing, enter the dated answer, and never
 use a foreign rate.
 `film-producer/library/m10/uae-rates-and-drones-today.md`
+
+### D13 (selection) A shot shows a real product label and a steam plate over
+  it. Generate, film or composite?
+Film the label; generate the steam and composite it over the real cup.
+The product is never invented by a model.
+`film-producer/tools.md`
+
+### D14 (expert) A scope 2.39:1 frame is cut from a 16:9 generated frame.
+  What does it cost?
+74 per cent of the pixels (803 of 1080 rows at 1920 wide); set the safe
+area in the shot row.
+`film-producer/tools.md`
+
+### D15 (selection) A shot needs a mall interior. Generate or film?
+Generate when there is no truth claim and no permit is wanted; film when the
+place must be real. The operator's written consent is needed for a filmed
+mall whatever public permit exists.
+`film-producer/uae.md`
