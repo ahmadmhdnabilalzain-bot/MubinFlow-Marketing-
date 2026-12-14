@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# Brief: depth review, eighth wave (units D42 to D50; 4gt, 4gw, 4gx)
+# Brief: depth review, eighth wave (units D42 to D55; 4gt, 4gw, 4gx)
 
 Your kickoff message names your unit. Lead:
 `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch `claude/u-depth-<d..>`
@@ -65,6 +65,30 @@ date and `[unverified]`, and your report lists the page.
   1 July 2026; rates from 1 January 2027): read Meta's own pricing
   page and bring every pack that prices WhatsApp in line, the
   costing-analyst rate card included.
+
+- D51 (S17000+): seo-specialist and ai-search files at 2 (D21 left
+  every file there). Read Google Search Central, Search Console
+  help, Bing Webmaster and the AI answer engines' own pages so the
+  methods carry sources. Screaming Frog refuses automated reads:
+  keep S4214 with `[unverified]`.
+- D52 (S17100+): gulf-reader and quality-reviewer, continuing D44:
+  the files still at 0 or 1 in their D37 lists, then the 2s. Write
+  evals for every file you raise (D44 wrote none).
+- D53 (S17200+): graphic-designer and business-kit-designer,
+  continuing D39: business-kit playbooks without a Verified date,
+  j3 and f2 library files, and the graphic 2s that cite no vendor
+  or standard page. helpx.adobe.com and docs.midjourney.com refuse
+  curl; try the render tool, then mark `[unverified]`.
+- D54 (S17300+): logo-designer and creative-director 2s. Replace
+  Wikipedia-only sources with a primary page (type foundry, standard,
+  platform help) where one reads. Rename "the owner decides" in
+  logo-designer playbooks/when-a-mark-is-challenged.md,
+  frameworks/earlier-marks-and-missed-sightings.md, library/m15,
+  and creative-director library/m15 and library/j1.
+- D55 (S17400+): elevenlabs, gemini, higgsfield and scrapecreators
+  files at 2 in their score tables. Leave the four higgsfield apps
+  files at 0 (they need a connector this unit does not have). No
+  paid call, no account.
 
 ## Owner wording (4gi)
 
