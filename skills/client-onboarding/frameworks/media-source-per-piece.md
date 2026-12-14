@@ -65,3 +65,18 @@ added at their own price."
 - Assuming AI-made content when the client's material is thin.
 - Using a photo the client has no right to.
 - Promising the free revision covers a reshoot: it never does.
+
+## Choosing
+
+- Client has good own footage: use it after the rights check.
+- No own media, simple product: a short shoot or stock; stock only
+  where authenticity is not the point.
+- Real-world service (restaurant, clinic): field work, with the redo
+  rule agreed first.
+- Generated imagery: only where a real image is not needed and the
+  platform's rules allow it.
+
+## Traps
+
+- Costing before the source per piece is decided.
+- Stock for a local, trust-led brand.

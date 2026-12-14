@@ -83,3 +83,12 @@ anywhere; the strategist and analyst can see which assets are live.
   (history cannot be recovered), then ads, then site, then social.
 
 Effort: 2 hours spread over a week; chase time dominates.
+
+## Choosing
+
+- Content package: no access step.
+- Campaigns package: Connect on the link screen with the client's own
+  sign-in; roles by least privilege.
+- Platform with a waiting period for new users: invite in week one.
+- Client unable to find the settings: give a screen-by-screen path and
+  offer the account manager's help; do not take a password.

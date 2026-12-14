@@ -48,3 +48,10 @@ Jargon; one re-ask; a derived choice presented as the client's own.
 
 ## Effort
 About 30 minutes for a thin intake.
+
+## Choosing
+
+- Client says "you decide": offer two options with a recommendation and
+  ask for a yes.
+- Client uses wrong terms: reflect them back in plain words.
+- Client overwhelmed: one question per message.

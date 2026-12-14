@@ -123,3 +123,12 @@ does not change a rule.
 Effort: 2 to 4 hours for the first 24 hours.
 
 See the [worked example](../examples/blocked-account-worked.md).
+
+## Choosing
+
+- Platform restriction with a stated policy reason: appeal through the
+  platform's form with evidence; do not open a new account to evade it.
+- Asset held by a former agency: the ownership route first; ads wait.
+- Client has a fixed day: show what can run on other assets or channels
+  while the appeal runs; never promise the restore date.
+- Logins offered: decline once and use the platform's sharing route.
