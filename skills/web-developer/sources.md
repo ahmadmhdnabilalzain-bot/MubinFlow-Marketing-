@@ -4957,3 +4957,192 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: Makani is a 10-digit building-entrance code with a lookup
   site and app; the head-office page prints a P.O. box and a Makani
   number
+## S16100
+- title: Shopify API versioning: release schedule
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/versioning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a new stable version every three months at 5pm UTC on the first
+  day of the quarter; each stable version supported at least 12
+  months, accessible until the 16th of the same month a year on;
+  2026-10 is the latest stable, 2027-01 a release candidate; an
+  inaccessible version falls forward to the oldest accessible stable
+## S16101
+- title: Checkout upgrade and deprecations
+- publisher: Shopify
+- url: https://shopify.dev/docs/apps/build/checkout
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: checkout.liquid unsupported for the Information, Shipping and
+  Payment steps; checkout.liquid and additional scripts sunset for
+  Thank you and Order status on 2025-08-28; script tags sunset there
+  on 2025-08-28 for Plus and 2026-08-26 for non-Plus
+## S16102
+- title: Theme sections and JSON templates
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/themes/architecture/sections
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a JSON template or section group renders up to 25 sections and
+  each section up to 50 blocks
+## S16103
+- title: Theme performance best practices
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/themes/best-practices/performance
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Theme Store entry needs an average Lighthouse performance score of
+  at least 60 across home, product and collection pages
+## S16104
+- title: Theme performance: the Shopify platform
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/themes/best-practices/performance/platform
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the Shopify CDN is backed by Cloudflare; files through it are
+  minified and compressed with Brotli and gzip
+## S16105
+- title: Built for Shopify requirements
+- publisher: Shopify
+- url: https://shopify.dev/docs/apps/launch/built-for-shopify/requirements
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an app must not reduce the storefront Lighthouse performance score
+  by more than ten points; checkout carrier-rate checks need 1000
+  requests in 28 days with p95 of 500 ms or less
+## S16106
+- title: Shopify API rate limits
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: limits are per API and per plan; a leaky-bucket model with a
+  restore rate; figures are on each API's page
+## S16107
+- title: Google Analytics collection and configuration limits
+- publisher: Google
+- url: https://support.google.com/analytics/answer/9267744
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event name 40 characters; 25 parameters per event; parameter value
+  100 characters (page_title 300, page_referrer 420, page_location
+  1,000); 25 user properties; 2,000 sessions and 100,000 events per
+  user per day; no cap on distinct event names for web streams
+## S16108
+- title: Google Analytics custom dimensions and metrics
+- publisher: Google
+- url: https://support.google.com/analytics/answer/10075209
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard property: 25 user-scoped, 50 event-scoped and 10 item-
+  scoped custom dimensions, 50 custom metrics, 5 calculated metrics
+## S16109
+- title: Google Analytics data retention
+- publisher: Google
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user-level data and key events kept 2 or 14 months on a standard
+  property; age, gender and interest data always 2 months; longer
+  periods are 360 only
+## S16110
+- title: Measurement Protocol sending events
+- publisher: Google
+- url: https://developers.google.com/analytics/devguides/collection/protocol/ga4/sending-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: post body under 130 kB; at most 25 events per request, 25
+  parameters per event and 25 user properties; events backdated up
+  to 72 hours
+## S16111
+- title: GA4 DebugView
+- publisher: Google
+- url: https://support.google.com/analytics/answer/7201382
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the seconds stream lists events from the last 60 seconds and the
+  minutes stream the last 30 minutes
+## S16112
+- title: Tag Manager API limits and quotas
+- publisher: Google
+- url: https://developers.google.com/tag-platform/tag-manager/api/v2/limits-quotas
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10,000 requests per project per day and 0.25 queries per second
+  per project; an over-quota call returns 403; higher quota by
+  request
+## S16113
+- title: Cloudflare default cache behaviour
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/cache/concepts/default-cache-behavior/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cache is by file extension, not MIME type; HTML and JSON are not
+  cached by default; default edge TTL 120 minutes for 200, 206 and
+  301, 20 for 302 and 303, 3 for 404 and 410; cacheable file limit
+  512 MB on Free, Pro and Business
+## S16114
+- title: Cloudflare cache responses (CF-Cache-Status)
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/cache/concepts/cache-responses/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CF-Cache-Status values HIT, MISS, NONE/UNKNOWN, EXPIRED, STALE,
+  BYPASS, REVALIDATED, UPDATING, DYNAMIC; Age is set on HIT, STALE
+  and UPDATING only
+## S16115
+- title: Cloudflare Page Rules
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/rules/page-rules/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default page rule count 3 Free, 20 Pro, 50 Business, 125
+  Enterprise; rules need proxied DNS records; order sets priority
+## S16116
+- title: Cloudflare cache rule settings
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/cache/how-to/cache-rules/settings/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: edge TTL options: respect origin or default, bypass without a
+  header, or ignore the header; browser TTL options bypass, respect
+  origin or override; per-status TTLs
+## S16117
+- title: Cloudflare purge and Polish and Images
+- publisher: Cloudflare
+- url: https://developers.cloudflare.com/cache/how-to/purge-cache/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: purge by URL, hostname, tag, prefix or everything on every plan;
+  purge API limits 5 per minute on Free, 5 per second on Pro, 10 on
+  Business, 50 on Enterprise; Polish lossless cuts about 21% on
+  average; Images Free allows 5,000 unique transformations a month
+## S16118
+- title: Cloud region lists for the UAE
+- publisher: AWS, Microsoft, Google
+- url: https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AWS me-central-1 is Middle East (UAE), 3 zones, opt-in required;
+  Azure lists UAE North (Dubai) and UAE Central (Abu Dhabi); the
+  Google Cloud locations page names no UAE region
