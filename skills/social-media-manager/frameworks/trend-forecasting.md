@@ -56,7 +56,7 @@ weekly `social-report`.
   between Emirati, Levantine and Egyptian Arabic, and the audience is mixed. Use
   the register the audience uses.
 - Do not borrow another market's meme without testing: a joke that
-  works in the UK or the US often lands wrong here.
+  works in another market often lands wrong here.
 - Never use a tragedy, a conflict or a national symbol as a hook.
 
 ## Speed rule

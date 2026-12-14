@@ -2024,3 +2024,44 @@ page was opened.
 - supports: ad code entered at ad level; turning code off blocks new ads,
   running ads continue; archiving does not remove access; read as search
   excerpt
+
+## S10500
+- title: Choose live encoder settings, bitrates, and resolutions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2853702
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: auto-detected resolution; bitrate ranges by codec and
+  resolution; no low latency at 4K; test before going live; read with
+  curl and a text strip
+
+## S10501
+- title: Understand audience retention in YouTube Analytics
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9314415
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: intro, top moments, spikes, dips; 60 seconds and 100 views;
+  new, casual and regular viewers; subscribers and non-subscribers
+
+## S10502
+- title: LinkedIn Page analytics
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a547077
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: analytics types; paid plan needed for audience segments,
+  leader and engager insights
+
+## S10503
+- title: Turn on 2-Step Verification
+- publisher: Google Account Help
+- url: https://support.google.com/accounts/answer/185839
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: prompts help against SIM swap; never share codes; new phone
+  number may take up to 7 days to be trusted

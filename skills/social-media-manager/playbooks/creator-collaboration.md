@@ -63,9 +63,9 @@ approvers, compliance notes, the [UAE file](../uae.md).
 
 - Gifted product only: still disclose as a relationship. [judgment]
 - Fee basis: pay for deliverables and expected views; avoid
-  pay-per-follower. Cost bands in one 2026 survey show most UGC under
-  US$500 and about 55% of nano creators under US$500; use as context
-  only, not a rate card. [S15]
+  pay-per-follower. Foreign cost bands are not a UAE rate card: build
+  the fee from the UAE creator's own rate and the
+  [rate-card method](../library/j2/rate-cards.md). [judgment]
 - Fraud: 56.5% of respondents in that survey reported fake or bot
   followers as an issue. [S15] Vet before paying.
 - Content will be boosted: get paid usage rights and partnership ad

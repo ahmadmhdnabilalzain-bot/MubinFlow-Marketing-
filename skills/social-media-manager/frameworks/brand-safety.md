@@ -14,10 +14,10 @@ and when choosing where a brand's content and comments appear.
   requires the commercial content disclosure and may remove or
   restrict undisclosed posts. [S87] YouTube adds a paid promotion label
   at the start of the video. [S44]
-- US regulator guidance (non-UAE, as general practice) says
-  disclosure must be clear, close to the claim, not behind "more", in
-  the video itself for video, and use words such as "ad" or
-  "sponsored"; platform tools alone are not enough. [judgment]
+- Method [judgment]: disclosure must be clear, close to the claim, not
+  behind "more", in the video itself for video, and use words such as
+  "ad" or "partnership"; platform tools alone are not enough. Get the
+  UAE wording on the day from the UAE file.
 - UAE: see the [UAE file](../uae.md) for the permit, the legacy
   "Advertisement" wording and sector rules. [S108]
 
