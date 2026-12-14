@@ -1,0 +1,40 @@
+# Kinetic starter
+
+A one-page studio site built on kinetic type: a full-screen type wall
+with a pointer lens, line-by-line reveals, velocity-reactive marquee
+rows, a lead-and-side work layout and a large closing link. Read the
+recipe `library/craft/cap-kinetic.md` first; this folder is the code it
+describes.
+
+## Use it
+
+Copy the folder into the client's workspace with `site_workspace`, then
+change only the content and brand tokens:
+
+- Copy: `index.html` (every `REPLACE:` marker) and the phrases in
+  `src/wall.js`. Keep British spelling, write real words, no filler.
+- Tokens: the colour and font variables at the top of `src/css/base.css`
+  (`--ink`, `--cream`, `--tomato`, `--blue`, `--pink`, `--lime`, fonts).
+  Give each band its own ground; do not leave one flat colour.
+- Images: the two slots in `index.html` read `assets/generated/work-lead`
+  and `work-two`. Fill them with `media_make` from the prompts in
+  `jobs.json` (rewrite each `REPLACE:` prompt for the client, same
+  `{id, prompt, width, height, seed}` shape). Output goes in
+  `public/assets/generated/` and stays out of git. Never draw shapes as
+  stand-ins; an empty slot is a dark box until the real image exists.
+- Check with `site_check` at all eight widths, including 375, and with
+  reduced motion on.
+
+## Files
+
+- `src/lib/`: `env` (flags), `loop` (one clock for Lenis and every
+  animation), `split` (words to masked lines, re-split on width),
+  `reveal` (Motion line reveal), `marquee` (velocity-reactive rows).
+- `src/wall.js`: the two-layer type wall and its lens.
+- `src/css/`: `base` (tokens, bar, grain), `wall`, `sections`, `fonts`.
+- `public/fonts/`: Fraunces and Roboto Flex variable fonts (OFL, see
+  `LICENCES.md`).
+
+Versions are pinned exactly (lenis 1.3.30, motion 15.0.2, vite 8.4.3).
+No GSAP. `innerHTML` is used only on the fixed phrase list in
+`src/wall.js`; never put client or visitor text through it.
