@@ -1390,3 +1390,16 @@
   branded content; anyone may search; age-restricted ads hidden from
   minors and logged-out users; report and API cover political ads and
   EU and UK delivery; downloads need a login
+
+## S35400
+- title: An Analyst's Guide to MMM
+- publisher: Meta (Robyn documentation)
+- url: https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: weekly data is best practice, daily acceptable with extra
+  validation; weekday seasonality only with daily data; one
+  independent variable per ten observations; a recent six-month
+  window is too sparse weekly and daily is recommended; state the
+  week's start day before pulling data

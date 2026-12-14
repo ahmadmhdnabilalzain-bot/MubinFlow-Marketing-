@@ -7,6 +7,11 @@ plan with gates inside the `marketing-strategy` and the `roadmap-90d`.
 Worked example:
 [Sidra Padel Club](../examples/launch-uncertain-date-marjan-dunes.md).
 
+Launch law (announcing an opening, a date, an offer or a pre-sale, and
+what may be said before a licence is issued) is the compliance pack's
+topic: open [compliance](../../compliance/SKILL.md) and ask for the
+launch-claims rules before any announcement line is written.
+
 ## Trigger
 
 An opening (hotel, clinic, restaurant, store, venue, product) whose
