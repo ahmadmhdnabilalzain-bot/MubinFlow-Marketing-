@@ -33,6 +33,23 @@ test('1. each topic file has the method parts, cost and FFmpeg', () => {
   }
 });
 
+test('1a. every topic lists its methods with the four parts', () => {
+  for (const f of TOPICS) {
+    const t = read(`${DIR}/${f}`);
+    const block = t.split('## Methods at a glance')[1];
+    assert.ok(block, `${f} methods`);
+    const entries = block.split('\n## ')[0].split('\n- **').slice(1);
+    assert.ok(entries.length >= 3, `${f} has ${entries.length} methods`);
+    for (const e of entries) {
+      const flat = e.replace(/\s+/g, ' ');
+      for (const w of ['Decision rule:', 'Default:', 'Depart when:',
+        'Trap:']) {
+        assert.ok(flat.includes(w), `${f}: ${flat.slice(0, 30)} ${w}`);
+      }
+    }
+  }
+});
+
 test('1b. the lip sync file links the ElevenLabs pack', () => {
   assert.match(read(`${DIR}/character-lipsync.md`), /elevenlabs\//);
 });
