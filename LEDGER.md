@@ -4687,6 +4687,9 @@ The owner's words are in
 - **Owner**: every agent runs Sonnet; only the agents that write the
   final prompt sent to a generation model run Opus. This replaces the
   lead's "highest model for every role" (4be, runtime.json).
+- **Owner, same day**: the top senior (the managing director) runs
+  Opus too. So Opus: the managing director and the agents that write
+  the final generation prompt; every other agent Sonnet.
 - **Lead's reading (technical)**: the agents' average is measured
   from run logs of the lean flow (4he), not from the exam-3 loop runs,
   whose extra rounds would inflate it; it is stored, dated and
