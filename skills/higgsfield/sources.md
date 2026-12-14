@@ -994,3 +994,12 @@ Every source below was opened and read on 2026-12-10.
 - retrieved: 2026-12-14
 - tier: P
 - supports: concurrency, queue limit, 429 and 503 bodies, polling
+
+## S14618
+- title: Webhooks and webhook security (API docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/enterprise/webhook-security
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: URL rules, rotation, signature entries, deletion, artefacts
