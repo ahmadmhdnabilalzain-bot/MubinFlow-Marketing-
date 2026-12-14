@@ -46,11 +46,13 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   video-production/plan-scoring.md, film-producer/templates/production-plan.md.
 - T02 Audience and one-message hierarchy: HELD. video-production/structure.md,
   decision-frameworks.md.
-- T03 Treatment writing: THIN. format-methods-campaigns.md "Choosing a
+- T03 Treatment writing: HELD. format-methods-campaigns.md "Choosing a
+  Now: library/money-development/treatment.md.
   treatment" picks an approach; no treatment document form or method.
 - T04 Script formats (voice-over, presenter, scene, dialogue): HELD.
   video-production/script-formats.md (12 formats).
-- T05 Concept pitch and testing before spend: THIN. finding-the-idea.md judges
+- T05 Concept pitch and testing before spend: HELD. finding-the-idea.md judges
+  Now: library/money-development/concept-pitch-and-test.md.
   two ideas; no pitch-deck form, no test-the-concept method.
 **Format**
 
@@ -60,7 +62,8 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   video-editing/export-and-delivery.md.
 - T08 Cinema trailer and teaser planning: HELD.
   playbooks/plan-a-cinema-trailer.md, frameworks/studio-standards.md.
-- T09 Series and episodic planning: THIN. Only mentions; no series bible,
+- T09 Series and episodic planning: HELD. Only mentions; no series bible,
+  Now: library/money-development/series-bible.md.
   episode grid, cadence or cast-continuity plan.
 - T10 Brand film against performance video: HELD.
   video-production/performance-creative.md, format-methods-campaigns.md.
@@ -68,12 +71,15 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 
 **Schedule**
 
-- T11 Production schedule and critical path: THIN.
+- T11 Production schedule and critical path: HELD.
+  Now: library/money-development/schedule-and-float.md.
   playbooks/compress-the-chain.md; no dependency chart, float or resource
   levelling.
-- T12 Shoot-day order, stripboard, day-out-of-days: THIN.
+- T12 Shoot-day order, stripboard, day-out-of-days: HELD.
+  Now: library/money-development/stripboard-and-call-sheet.md.
   video-production/preproduction.md; no stripboard or cast-day method.
-- T13 Post schedule and lock dates: THIN. video-editing/cut-stages.md; no
+- T13 Post schedule and lock dates: HELD. video-editing/cut-stages.md; no
+  Now: library/money-development/schedule-and-float.md.
   post-house time model per stage.
 - T14 Delivery-date back-planning: HELD. scripts/trigger-date.mjs,
   durations-and-versions.md.
@@ -81,33 +87,41 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   playbooks/compress-the-chain.md.
 **Budget**
 
-- T16 Line-item budget, top sheet, above and below the line: THIN. tools.md cost
+- T16 Line-item budget, top sheet, above and below the line: HELD. tools.md cost
+  Now: library/money-development/budget-lines.md.
   sheet, scripts/price-lines.mjs, budgets-and-roles.md (four tiers); no full
   AICP-style line list or fringes.
-- T17 Contingency, insurance and completion cover: MISSING. One passing mention
+- T17 Contingency, insurance and completion cover: HELD. One passing mention
+  Now: library/money-development/contingency-and-insurance.md.
   in uae.md; no method or amounts.
 - T18 Attempt and take budgets for generated work: HELD.
   frameworks/takes-and-attempt-budget.md.
 - T19 Estimate scoping to the brief: HELD.
   playbooks/scope-a-brief-to-the-estimate.md.
-- T20 Payment terms, deposits, overage and kill fees: THIN. SKILL.md states the
+- T20 Payment terms, deposits, overage and kill fees: HELD. SKILL.md states the
+  Now: library/money-development/talent-and-buyout-terms.md.
   price rules; no contract-term craft.
 - T21 UAE day rates and usage fees by role: THIN. budgets-and-roles.md roles
+  Method in library/money-development; no UAE figure found: still thin.
   only; no dated UAE rate table.
 **Crew**
 
-- T22 Crew roles and department hierarchy: THIN. budgets-and-roles.md "Roles in
+- T22 Crew roles and department hierarchy: HELD. budgets-and-roles.md "Roles in
+  Now: library/money-development/crew-and-vendors.md.
   a shoot"; short.
-- T23 Shortlisting and briefing a vendor or shooter: THIN.
+- T23 Shortlisting and briefing a vendor or shooter: HELD.
+  Now: library/money-development/crew-and-vendors.md.
   film-producer/tools.md "A shoot"; no vendor scorecard.
 - T24 Briefing a director of photography, lens plan: HELD.
   frameworks/camera-and-lens-language.md.
-- T25 Casting and talent agreements: MISSING. No casting method or talent
+- T25 Casting and talent agreements: HELD. No casting method or talent
+  Now: library/money-development/talent-and-buyout-terms.md.
   contract terms.
 - T26 Voice casting and direction: THIN.
   video-production/capture-sound-and-voice.md; casting lives in the sound pack,
   not loaded here.
-- T27 Running several vendors and desks at once: MISSING. compositor pack has
+- T27 Running several vendors and desks at once: HELD. compositor pack has
+  Now: library/money-development/crew-and-vendors.md.
   it; not loaded by the producer.
 ### Pre-production
 
@@ -116,7 +130,8 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 - T28 Storyboards and shot lists: HELD.
   video-production/storyboards-and-shot-lists.md.
 - T29 Previs and animatics: HELD. playbooks/previs-and-storyboard.md.
-- T30 Look book and mood boards: MISSING. Not taught as a deliverable or method.
+- T30 Look book and mood boards: HELD. Not taught as a deliverable or method.
+  Now: library/money-development/look-book.md.
 - T31 Light design and lighting plan: HELD. frameworks/light-design.md,
   video-production/light.md.
 - T32 Production design, art direction, props: HELD.
@@ -132,14 +147,17 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   frameworks/angle-and-meaning.md.
 **Location**
 
-- T37 Location scouting and recce: MISSING. No recce method, sheet or sun-path
+- T37 Location scouting and recce: HELD. No recce method, sheet or sun-path
+  Now: library/money-development/recce-and-sun-windows.md.
   check.
 - T38 Permits and film-office approvals: HELD.
   video-production/permits-and-consent.md (permit table),
   compliance/advertiser-and-creator-permits.md.
 - T39 Drone and aerial rules: THIN. permits-and-consent.md "Drones"; no dated
+  Method in library/money-development; no UAE figure found: still thin.
   lead times or zone detail.
-- T40 Heat, humidity, dust, sun windows by month: THIN.
+- T40 Heat, humidity, dust, sun windows by month: HELD.
+  Now: library/money-development/uae-shoot-windows.md.
   camera-movement-and-lenses.md "UAE's practical problems"; no monthly
   shoot-window table.
 - T41 Ramadan, prayer times, holiday scheduling: HELD. film-producer/uae.md,
@@ -150,12 +168,15 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 
 **Set**
 
-- T43 Set management, call sheets, set protocol: THIN. preproduction.md; no
+- T43 Set management, call sheets, set protocol: HELD. preproduction.md; no
+  Now: library/money-development/stripboard-and-call-sheet.md.
   call-sheet form or radio protocol.
-- T44 Health, safety and risk assessment: MISSING. No method; passing mentions
+- T44 Health, safety and risk assessment: HELD. No method; passing mentions
+  Now: library/money-development/set-safety-and-offload.md.
   only.
 - T45 Continuity and script supervision: HELD. video-production/continuity.md.
-- T46 Data offload, verification and backup (DIT): THIN.
+- T46 Data offload, verification and backup (DIT): HELD.
+  Now: library/money-development/set-safety-and-offload.md.
   video-editing/media-management.md ingest; no on-set offload and checksum
   routine.
 - T47 Capture format, codec, frame-rate policy: HELD.
@@ -201,7 +222,8 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 **Clearance**
 
 - T63 Music licensing and clearance: HELD. playbooks/clear-a-track.md.
-- T64 Talent buy-outs, term, territory, usage: THIN.
+- T64 Talent buy-outs, term, territory, usage: HELD.
+  Now: library/money-development/talent-and-buyout-terms.md.
   video-production/ugc-and-rights.md; no paid-talent buy-out structure.
 - T65 Location, trademark, artwork clearance: THIN. production-design.md,
   compliance/ip-and-likeness.md; no clearance log method.
@@ -242,7 +264,8 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 - T76 Route: generate, shoot or hybrid for this brief: HELD.
   video-production/ai-video.md (when AI helps), worked-decisions.md (generate or
   shoot).
-- T77 Treatment fit and the alternatives rejected: THIN.
+- T77 Treatment fit and the alternatives rejected: HELD.
+  Now: library/money-development/treatment.md.
   video-production/format-methods-campaigns.md "Choosing a treatment"; the
   production-plan template has no why-not-alternatives field.
 - T78 Format and length fit to platform and viewer: HELD.

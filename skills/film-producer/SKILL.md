@@ -172,6 +172,8 @@ Playbooks:
 - [Clear a track](playbooks/clear-a-track.md): read when a client wants to
   clear a song, a publisher closed, a writer's family says no or an heir
   or rights holder cannot be found.
+- [Money, shoot craft and development](library/money-development/index.md):
+  read to quote a shoot, schedule and call-sheet it, or write a treatment.
 
 Frameworks:
 
