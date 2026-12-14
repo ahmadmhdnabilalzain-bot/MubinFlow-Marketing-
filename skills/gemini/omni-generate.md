@@ -111,3 +111,18 @@ recognisable people cannot be uploaded or edited anywhere [S1].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Re-read 2026-12-14 [S17418]: 3 to 15 seconds, default 10; portrait
+or landscape only; first and last frame needs 10 seconds or less;
+up to 6 reference images; videos of 11 to 15 seconds take one
+reference video, shorter ones up to three.
+
+- A 15-second portrait reel: text to video, 15s, 9:16.
+- Two characters that must look the same: reference images, up to 3
+  each for 2 characters.
+- A start and end frame: keep it to 10 seconds or less or the call
+  fails with an invalid argument error.
+- Not suited: a 30-second one-shot; build it by extending 3 to 10
+  seconds a turn.

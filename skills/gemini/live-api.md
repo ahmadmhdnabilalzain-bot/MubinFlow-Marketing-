@@ -126,3 +126,15 @@ setup so the system prompt stays on the server [S35].
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Re-read 2026-12-14 [S17415][S17421]: a client silent for 120
+seconds closes the socket with code 1008 and no warning.
+
+- A spoken shop assistant: Live, with compression and resumption on.
+- A finished ad voice-over: not Live; use TTS or ElevenLabs.
+- A kiosk idle for long periods: do not hold a session open; open one
+  per visitor.
+- Not suited: a client who needs repeatable takes; Live cannot
+  re-run one deterministically.

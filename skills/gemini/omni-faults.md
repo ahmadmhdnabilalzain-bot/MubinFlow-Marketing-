@@ -93,3 +93,15 @@ date read before acting.
   other languages [S1].
 - Stop and escalate after two named-cause takes (4dt): a third blind
   take is the habit, not the method [judgment].
+
+## Traps
+
+Re-read 2026-12-14 [S17418]:
+
+- Two frames and a duration over 10 seconds: invalid argument error.
+- Extension uses only the last 10 seconds; a character who left
+  earlier must be named again in the prompt.
+- Extension appends only; no prepending or middle edits.
+- Editing images with minors is blocked in the EEA, Switzerland and
+  the UK; certain recognisable people are not supported.
+- An uploaded video to edit must be 15 seconds or less.

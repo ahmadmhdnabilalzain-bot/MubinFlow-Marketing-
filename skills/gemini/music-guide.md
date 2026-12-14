@@ -99,3 +99,19 @@ instruments, then structure, then vocals or "instrumental".
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Re-read 2026-12-14 [S17412]: Lyria 3 Clip makes 30-second clips;
+Lyria 3.5 makes a song of a couple of minutes, MP3 or WAV; no
+multi-turn editing; results vary between calls with one prompt.
+
+- A 30-second reel bed or loop: Clip.
+- A full jingle with verse and chorus: Lyria 3.5 with section tags
+  and lyrics separate from direction.
+- A cue that must be edited or exact: not Gemini; use
+  [ElevenLabs music](../elevenlabs/music-api.md).
+- Artist-voice or copyrighted-lyrics prompts are blocked by the
+  safety filters [S17412].
+- Real-time Lyria shuts down on 15 December 2026; start no work on
+  it [S17412].
