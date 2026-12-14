@@ -17,6 +17,8 @@ export function makeStage(canvas, tier, { bg = '#07090f', fov = 40 } = {}) {
     renderer.setPixelRatio(stage.dpr);
     renderer.setSize(w, h, false);
     stage.w = w; stage.h = h;
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
     // Pixels per world unit at distance 1, for point sizes.
     stage.px = (h * stage.dpr) / (2 * Math.tan(MathUtils.degToRad(fov / 2)));
     stage.hooks.forEach((fn) => fn(stage));

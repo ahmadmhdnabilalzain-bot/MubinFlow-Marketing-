@@ -142,3 +142,34 @@ function fit(out, box_, turn) {
   }
   return out;
 }
+
+// A picture as a plane of points. Particle i takes pixel i of the image
+// resampled to w x h cells (w * h <= n; spares repeat random pixels).
+// Positions fill a unit square: scale it with uScale to any screen size.
+// Returns positions, 8-bit colours and a stagger that sweeps left to
+// right with some randomness, so the picture assembles as a wave.
+export function image(img, n, seed = 6) {
+  const aspect = img.naturalWidth / img.naturalHeight;
+  const w = Math.floor(Math.sqrt(n * aspect));
+  const h = Math.floor(n / w);
+  const cv = document.createElement('canvas');
+  cv.width = w;
+  cv.height = h;
+  const ctx = cv.getContext('2d', { willReadFrequently: true });
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(img, 0, 0, w, h);
+  const px = ctx.getImageData(0, 0, w, h).data;
+  const r = rng(seed);
+  const pos = new Float32Array(n * 4);
+  const col = new Uint8Array(n * 4);
+  const sweep = new Float32Array(n * 4);
+  for (let i = 0; i < n; i += 1) {
+    const k = i < w * h ? i : Math.floor(r() * w * h);
+    const x = k % w;
+    const y = Math.floor(k / w);
+    pos.set([(x + 0.5) / w - 0.5, 0.5 - (y + 0.5) / h, 0, 0.5], i * 4);
+    col.set([px[k * 4], px[k * 4 + 1], px[k * 4 + 2], 255], i * 4);
+    sweep[i * 4] = 0.55 * r() + 0.45 * (x / w);
+  }
+  return { pos, col, sweep, w, h };
+}

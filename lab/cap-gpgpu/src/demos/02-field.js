@@ -25,50 +25,76 @@ function lights(scene, renderer) {
   return glow;
 }
 
-async function main() {
-  if (tier.name === 'poster') return showPoster(tier.gpu ? 'software' : 'nogl');
-  const stage = makeStage(canvas, tier, { fov: 34 });
+// Plane of the tilted field in world space, for pointer picking.
+function makePicker(group, pointer, field, glow) {
+  const plane = new Plane();
+  const normal = new Vector3(0, 0, 1);
+  const local = new Vector3();
+  const lvel = new Vector3();
+  const inverse = group.quaternion.clone().invert();
+  const glowAt = new Vector3(0, 0.4, 1.4);
+  return (dt, t) => {
+    group.updateMatrixWorld(true);
+    plane.setFromNormalAndCoplanarPoint(
+      normal.clone().applyQuaternion(group.quaternion), group.position);
+    pointer.plane = plane;
+    pointer.update(dt, t);
+    local.copy(pointer.world);
+    group.worldToLocal(local);
+    lvel.copy(pointer.vel).applyQuaternion(inverse);
+    field.uniforms.uPointer.value.copy(local);
+    field.uniforms.uPointerVel.value.copy(lvel);
+    glow.position.copy(pointer.world).add(glowAt);
+  };
+}
+
+function buildField(stage) {
   const { renderer, scene, camera } = stage;
-  const glow = lights(scene, renderer);
   const view = fitCamera(camera, stage.w / stage.h, { w: 9, h: 5 }, 1.0);
   camera.position.set(0, 2.2, view.dist * 1.02);
   camera.lookAt(0, 0, 0);
-  const count = tier.name === 'low' ? 5200 : 14400;
-  const aspect = stage.w / stage.h;
-  const W = view.w * 1.35, H = view.h * 1.9;
-  const field = makeField(renderer, { count: tier.size ? count : 0,
-    aspect: W / H, w: W, h: H, half: tier.half });
+  const W = view.w * 1.35;
+  const H = view.h * 1.9;
+  const field = makeField(renderer, { aspect: W / H, w: W, h: H,
+    count: tier.name === 'low' ? 5200 : 14400, half: tier.half });
   const group = new Group();
   group.rotation.x = TILT;
   group.add(field.mesh);
   scene.add(group);
   field.step(1 / 60);
-  const pointer = makePointer(canvas, camera);
-  const plane = new Plane();
-  const local = new Vector3();
-  const lvel = new Vector3();
-  const update = (dt, t) => {
-    group.updateMatrixWorld(true);
-    plane.setFromNormalAndCoplanarPoint(new Vector3(0, 0, 1)
-      .applyQuaternion(group.quaternion), group.position);
-    pointer.plane = plane;
-    pointer.update(dt, t);
-    local.copy(pointer.world);
-    group.worldToLocal(local);
-    lvel.copy(pointer.vel).applyQuaternion(group.quaternion.clone().invert());
-    field.uniforms.uPointer.value.copy(local);
-    field.uniforms.uPointerVel.value.copy(lvel);
-    glow.position.copy(pointer.world).add(new Vector3(0, 0.4, 1.4));
-    field.step(dt);
-  };
-  const render = () => renderer.render(scene, camera);
-  document.querySelector('[data-count]').textContent =
-    field.count.toLocaleString('en');
-  note.textContent = `tier ${tier.name} | ${field.count.toLocaleString('en')}`
-    + ` instances | ${field.cols} x ${field.rows}`;
-  window.__api = { step: stepper(update, render), pointer, field, update };
-  if (isStill()) { render(); revealCanvas(canvas); window.__ready = true; return; }
-  startLoop(canvas, (dt, t) => { update(dt, t); render(); });
+  return { field, group };
+}
+
+function hud(field) {
+  const n = field.count.toLocaleString('en');
+  document.querySelector('[data-count]').textContent = n;
+  note.textContent = `tier ${tier.name} | ${n} instances | `
+    + `${field.cols} x ${field.rows}`;
+}
+
+async function main() {
+  if (tier.name === 'poster') {
+    return showPoster(tier.gpu ? 'software' : 'nogl');
+  }
+  const stage = makeStage(canvas, tier, { fov: 34 });
+  const glow = lights(stage.scene, stage.renderer);
+  const { field, group } = buildField(stage);
+  const pointer = makePointer(canvas, stage.camera);
+  const pick = makePicker(group, pointer, field, glow);
+  const update = (dt, t) => { pick(dt, t); field.step(dt); };
+  const render = () => stage.renderer.render(stage.scene, stage.camera);
+  hud(field);
+  window.__api = { step: stepper(update, render), pointer, field };
+  if (tier.reduce) {
+    // One designed frame: a dent left by a fixed pointer, then still.
+    pointer.auto = true;
+    pointer.path = (t) => [-0.7 + t, 0.2 - t * 0.15];
+    window.__api.step(70);
+  } else if (isStill()) {
+    render();
+  } else {
+    startLoop(canvas, (dt, t) => { update(dt, t); render(); });
+  }
   revealCanvas(canvas);
   window.__ready = true;
 }

@@ -7,8 +7,12 @@
 <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
-<img class="poster" src="/posters/01-particles.jpg" alt="" width="1440"
-  height="900">
+<picture>
+  <source media="(max-width: 700px)"
+    srcset="/posters/01-particles-375.jpg">
+  <img class="poster" src="/posters/01-particles.jpg" alt="" width="1440"
+    height="900">
+</picture>
 <canvas class="stage" id="c" aria-hidden="true"></canvas>
 <div class="copy">
   <div class="tag">01 / FBO particles</div>

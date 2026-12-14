@@ -23,6 +23,15 @@
   ]
  },
  {
+  "name": "01d-midmorph",
+  "page": "01-particles",
+  "steps": [
+   "window.__api.step(150)",
+   "window.__api.go(1,true)",
+   "window.__api.step(62)"
+  ]
+ },
+ {
   "name": "02a-field",
   "page": "02-field",
   "steps": [
@@ -34,6 +43,34 @@
   "page": "02-field",
   "steps": [
    "window.__api.step(2)"
+  ]
+ },
+ {
+  "name": "03a-scatter",
+  "page": "03-assemble",
+  "steps": [
+   "window.__api.state.forced=0.0; window.__api.step(120)"
+  ]
+ },
+ {
+  "name": "03b-gather",
+  "page": "03-assemble",
+  "steps": [
+   "window.__api.state.forced=0.3; window.__api.step(150)"
+  ]
+ },
+ {
+  "name": "03c-assembled",
+  "page": "03-assemble",
+  "steps": [
+   "window.__api.state.forced=0.6; window.__api.step(220)"
+  ]
+ },
+ {
+  "name": "03d-live",
+  "page": "03-assemble",
+  "steps": [
+   "window.__api.state.forced=0.9; window.__api.step(240)"
   ]
  }
 ]

@@ -25,9 +25,8 @@ export function makeParticles(renderer, opts) {
   gpu.setVariableDependencies(velVar, [posVar, velVar]);
   const cfg = { ...DEFAULTS, ...opts.sim };
   const vu = velVar.material.uniforms;
-  const seed = new Float32Array(size * size * 4);
-  const rand = rng(9);
-  for (let i = 0; i < seed.length; i += 4) seed[i] = rand();
+  // Per-particle stagger: random by default, or supplied (a sweep).
+  const seed = opts.seed || randomSeed(size);
   Object.assign(vu, {
     tFrom: { value: floatTexture(from, size, size) },
     tTo: { value: floatTexture(to, size, size) },
@@ -62,6 +61,13 @@ export function makeParticles(renderer, opts) {
   };
   api.step(1 / 60, 0);
   return api;
+}
+
+function randomSeed(size) {
+  const seed = new Float32Array(size * size * 4);
+  const rand = rng(9);
+  for (let i = 0; i < seed.length; i += 4) seed[i] = rand();
+  return seed;
 }
 
 function buildPoints(size, opts) {

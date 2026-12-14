@@ -28,15 +28,18 @@ for (const s of SIZES) {
     page.on('pageerror', (e) => console.log(shot.name, 'ERR', e.message));
     page.on('console', (m) => m.type() === 'error'
       && console.log(shot.name, 'console', m.text().slice(0, 200)));
-    await page.goto(`${BASE}/${shot.page}.html?tier=${s.tier}&still=1`
+    const tier = process.env.TIER || s.tier;
+    await page.goto(`${BASE}/${shot.page}.html?tier=${tier}&still=1`
       + `${shot.query || ''}`);
     await page.waitForFunction('window.__ready === true',
-      null, { timeout: 90000 }).catch(() => console.log(shot.name, 'not ready'));
+      null, { timeout: 90000 })
+      .catch(() => console.log(shot.name, 'not ready'));
     for (const step of shot.steps || []) {
-      await page.evaluate(step);
+      await page.evaluate(step).catch(() => {});
     }
-    await page.waitForTimeout(500);
-    const file = `shots/${shot.name}-${s.w}.jpg`;
+    await page.waitForTimeout(1300);
+    const sfx = process.env.SUFFIX || '';
+    const file = `shots/${shot.name}${sfx}-${s.w}.jpg`;
     await page.screenshot({ path: file, type: 'jpeg', quality: 86 });
     console.log('shot', file);
     await page.close();
