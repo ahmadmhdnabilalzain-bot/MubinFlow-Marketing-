@@ -1,9 +1,69 @@
 # AI provider limits and errors (spend, ramp, size)
 
-Verified: 2026-12-14. Read when a run, a caption job or a speech job
+Verified: 2026-12-14 (re-read against the Claude docs that day).
+Read when a run, a caption job or a speech job
 fails with 400, 413 or 429, or before a burst of bulk work. Figures are
 for the Claude API [S33800][S33801]; speech vendor codes are in the
 [ElevenLabs errors](../../elevenlabs/errors-and-recovery.md) file.
+
+## Spend-limit error: exact values [S38600][S38601]
+
+| Item | Value |
+|---|---|
+| Tier cap reached | HTTP 429, `error.type` `rate_limit_error` |
+| JSON path of the code | `error.details.error_code` |
+| Code value | `enforced_spend_limit_reached` |
+| `retry-after` header | absent: never on this 429 |
+| Own limit reached | HTTP 400, `invalid_request_error` |
+| Own limit message | "You have reached your specified API usage limits..." |
+| Workspace limit message | "...specified workspace API usage limits" |
+| Message states | the date access resumes (tier cap: 00:00 UTC, the 1st) |
+| Claude Code workspace limit | may give 429, with `retry-after` |
+| Managed Agents spend 429 | no code: the message alone tells |
+
+Body: `{"type":"error","error":{"type":"rate_limit_error","message":
+"...","details":{"error_code":"enforced_spend_limit_reached"}},
+"request_id":"req_..."}`. Match on the code, never on the message. On
+Managed Agents the code is absent and the message must not be matched
+in code: stop on any 429 without `retry-after` [S38601][judgment].
+
+SDK class per SDK (the narrow class is caught before the broad one;
+RateLimitError also catches the code class) [S38601][S38602]:
+
+- Python: code `anthropic.EnforcedSpendLimitReachedError`; 429
+  `RateLimitError`; 400 `BadRequestError`; all `APIStatusError`.
+- TypeScript: code `Anthropic.EnforcedSpendLimitReachedError`; 429
+  `RateLimitError`; 400 `BadRequestError`; all `APIError`.
+- Java: code `com.anthropic.models.
+  EnforcedSpendLimitReachedException`; 429 `RateLimitException`; 400
+  `BadRequestException`; all `AnthropicServiceException`.
+- C#: code `Anthropic.Models.
+  AnthropicEnforcedSpendLimitReachedException`; 429
+  `AnthropicRateLimitException`; 400 `AnthropicBadRequestException`;
+  all `AnthropicApiException`.
+- PHP: code `Anthropic\EnforcedSpendLimitReachedException`; 400
+  `BadRequestException`; 429 and the base class not read.
+- Go: no class. Test `apierr.ErrorCode() ==
+  anthropic.ErrorCodeEnforcedSpendLimitReached`, or
+  `apierr.StatusCode` 429 or 400, after `errors.As(err, &apierr)`.
+
+Python reads `e.error_code`, `e.type`, `e.api_message`, `e.status_code`,
+`e.request_id`. Java `errorCode()` and `type()` return an Optional. A
+stream error event arrives as `APIStatusError` (Python) or `APIError`
+(TypeScript) with HTTP 200: read `error_code`, not the status [S38602].
+Ruby and the PHP parts marked "not read" were not opened.
+
+Recovery path (the tier cap and our own limit differ):
+1. Tier cap, 429 code `enforced_spend_limit_reached`: all requests of
+   the organisation stop until 00:00 UTC on the 1st, or at once on a
+   higher tier. Stop the loop (the SDK retries 429 twice, and a cap
+   never clears), pause every queue, tell the Managing Director.
+   A tier rise is requested on the Console Rate limits page, "Request
+   tier increase" [S38600]. The Managing Director decides any extra spend.
+2. Our own limit, 400: no retry. Raise or remove the limit under
+   Spend limits in the Console (never above the tier cap) [S38600].
+3. After access returns, replay the queue as in the
+   [replay check](../playbooks/incident-response.md).
 
 ## Which error is it (read the code, not the status)
 
@@ -15,7 +75,8 @@ for the Claude API [S33800][S33801]; speech vendor codes are in the
   limit. Retry after the wait.
 - 400 `invalid_request_error`, "reached your specified API usage
   limits": the limit we set ourselves. No retry: raise it.
-- 413 `request_too_large`: body over the size cap. No retry: split.
+- 413 `request_too_large`: body over the size cap. No retry: split
+  (SDK class `ContentTooLargeError` in Python and TypeScript).
 
 Codes can be added: an unknown code is handled by its status [S33801].
 
