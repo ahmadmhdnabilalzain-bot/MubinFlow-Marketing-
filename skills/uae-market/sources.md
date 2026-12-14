@@ -885,3 +885,58 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
   Almarai, IBM Plex Sans Arabic, Noto Sans Arabic, Readex Pro,
   Amiri, El Messiri, Noto Kufi Arabic, Noto Naskh Arabic; Changa,
   Reem Kufi, Mada, Lalezar OFL
+
+## S19900
+- title: Regulatory Policy, National Numbering Plan, version 5.3
+- publisher: Telecommunications Regulatory Authority (TDRA)
+- url: https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/National-Number-Plan-pdf.ashx
+- published: 2015-06-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: mobile format 0 5 Z plus 7 digits; fixed 0 Y plus 7 digits;
+  area codes 2, 3, 4, 6, 7, 9; blocks of 10,000 to 100,000 numbers; no
+  prefix-to-operator table
+
+## S19901
+- title: TDRA: 1.7 million mobile numbers ported between service providers
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/media/press-release/2021/tdra-1-7-million-mobile-numbers-ported-between-service-providers
+- published: 2021-10-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: portability covers 050, 052, 054, 055, 056, 058; approvals
+  under an hour for most requests; revert within 3 working days or a
+  month
+
+## S19902
+- title: Talabat Holding plc statement on the voluntary public takeover offer
+  for Delivery Hero SE by Uber
+- publisher: talabat (press release, via ent.news copy)
+- url: https://ent.news/2026/7/853.pdf
+- published: 2026-07-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: Delivery Hero holds 80 per cent of talabat; Uber takeover offer
+  for Delivery Hero expected to complete in second half of 2027; talabat
+  listing unchanged; over 7 million monthly customers, December 2025
+
+## S19903
+- title: e& completes sale of 12.5% stake in Careem Technologies to Uber
+- publisher: Aletihad
+- url: https://en.aletihad.ae/news/business/4683642/e--completes-sale-of-12-5--stake-in-careem-technologies-to-u
+- published: 2026-08-06
+- retrieved: 2026-12-14
+- tier: S
+- supports: sale completed, e& 37.53 per cent from 31 July 2026; Careem
+  Technologies runs food, grocery, wallet; put and call options 2031-2032
+
+## S19904
+- title: noon Food partner page (commissions, onboarding)
+- publisher: noon
+- url: https://food-partners.noon.com/
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 per cent commission shown against a 30 per cent industry
+  average; 0 per cent on self-pickup; go-live within 48 hours; 26,000
+  partners and 4 million shoppers claimed by noon; document checklist

@@ -1,6 +1,6 @@
 # UAE phone numbers: formats and validation
 
-Verified: 2026-12-14
+Verified: 2026-12-14 
 
 Read when building a lead form, an SMS or WhatsApp list, a CRM import
 or an ad-platform customer file that holds UAE numbers.
@@ -8,18 +8,23 @@ or an ad-platform customer file that holds UAE numbers.
 ## Facts
 
 - UAE numbers are 8 or 9 digits after the country code +971 [S92].
-  The 2006 national numbering plan lists area codes 2 (Abu Dhabi), 3
-  (Al Ain), 4 (Dubai), 6, 7 and 9, and mobile numbers in the 05X range
-  [S92]. The plan was written before later ranges were released and was
-  not re-read against a current regulator table [unverified].
+  TDRA's Numbering Plan, version 5.3 of 3 June 2015, read 2026-12-14,
+  sets mobile as 0 + 5 + Z + 7 digits (Z is any digit 0 to 9) and
+  fixed lines as 0 + Y + 7 digits, Y being 2 Abu Dhabi, 3 Al Ain,
+  4 Dubai, 6 Sharjah, Ajman and Umm Al Quwain, 7 Ras Al Khaimah, 9
+  Fujairah [S19900]. The second digit of a fixed number runs 2 to 8
+  [S19900]. Fixed numbers may be dialled without 0Y inside the same
+  area [S19900]. The 2015 version is the latest on TDRA's site
+  that was opened; a newer one may exist [unverified].
 - Mobile numbers are dialled in full, with the leading 0, inside the
   country; callers from abroad drop the 0 [S92].
 - A mobile number therefore appears as 05X XXX XXXX, +971 5X XXX XXXX,
   or 00971 5X XXX XXXX. All three are the same line.
 - The first digits did tell the original operator in 2006: 50 was
-  Etisalat's and 55 was du's allocation [S92]. Number portability and
-  newer ranges mean the prefix no longer proves the carrier today
-  [unverified]. Never segment, price or message on the prefix.
+  Etisalat's and 55 was du's allocation [S92]. The 2015 plan names no
+  operator for any 05Z block; it allocates blocks of 10,000 to
+  100,000 numbers [S19900]. Never segment, price or message on the
+  prefix.
 
 ## Read today (2026-12-14): portability makes the prefix useless
 
@@ -27,10 +32,12 @@ or an ad-platform customer file that holds UAE numbers.
   million numbers have been ported, and fixed (2021) and 800
   toll-free portability followed [S14204]. The condition TDRA states
   is that bills are paid and the line is not disconnected [S14204].
-- A press guide lists the portable mobile prefixes as 050, 052, 054,
-  055, 056 and 058 and says porting usually takes one to two working
-  days [S14205]. The guide is a news source (tier S); the TDRA
-  numbering-plan page itself could not be opened today.
+- TDRA's own release lists the portable prefixes as 050, 052, 054,
+  055, 056 and 058; most requests were approved in under an hour
+  (October 2021), and a customer may revert within 3 working days or
+  within a month [S19901]. A press guide says porting usually takes
+  one to two working days [S14205]; prefer TDRA's figure and treat
+  any timing as dated 2021.
 - Carrier-to-prefix lists on number-tool sites disagree with each
   other; treat them as unreliable [judgment].
 - Consequence: a prefix says who first held the number, not who serves
@@ -70,6 +77,9 @@ or an ad-platform customer file that holds UAE numbers.
   form where a wrong number costs nothing. Library rules lag new
   ranges, so accept anything it marks "possible" but flag it
   rather than rejecting it.
+- Prefix whitelist: build it from "05" plus any digit, never from a
+  list of six prefixes; the plan leaves Z open to 0 to 9, so a
+  seventh prefix would be rejected by a six-item list [S19900].
 - Carrier lookup: needed only for deliverability debugging; use the
   messaging vendor's lookup, not the prefix.
 - Display: "+971 50 123 4567" on the web (tap to call with the

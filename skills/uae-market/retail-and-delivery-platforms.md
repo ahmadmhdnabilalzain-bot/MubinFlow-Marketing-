@@ -1,6 +1,6 @@
 # Retail and delivery platforms
 
-Verified: 2026-12-10. Read when a client sells food, grocery or goods
+Verified: 2026-12-14 (ownership, noon rates). Reach: 2026-12-10. Read when a client sells food, grocery or goods
 that shoppers order through an app, or when a plan must say which
 platform owns the customer. Ownership and promises change; this file
 dates each one. Store build, fees, listings and marketplace ads sit
@@ -24,16 +24,21 @@ Food and grocery delivery:
   and convenience marketplace in the region, in eight markets including
   the UAE. Its investor page gave over 6 million active customers,
   65,000 partners and 119,000 riders for September 2024, across all
-  eight markets, not the UAE alone [S86]. The group parent is Delivery
-  Hero [unverified on a page opened for this file].
+  eight markets, not the UAE alone [S86]. Delivery Hero holds 80 per
+  cent of talabat; on 16 July 2026 Delivery Hero agreed that Uber will
+  make a takeover offer for it, expected to complete in the second half
+  of 2027, and talabat says its listing and strategy do not change
+  [S19902]. Talabat reported over 7 million monthly customers in
+  December 2025 [S19902].
 - **Deliveroo**: DoorDash completed its acquisition and Deliveroo UAE
   became part of DoorDash; the app and services stay in place [S88].
 - **Careem**: in June 2026 e& announced the sale of 12.5 per cent of
   Careem Technologies (the non-ride-hailing business) to Uber, taking
   e& from 50.03 to 37.53 per cent; Uber owns the ride-hailing business
-  outright [S87]. Whether the sale has closed: not confirmed
-  [unverified]. Treat Careem food and grocery as a live channel whose
-  owner is changing.
+  outright [S87]. The sale completed, effective 31 July 2026 (reported
+  6 August 2026) [S19903]. Options let e& sell and Uber buy the rest
+  between December 2031 and January 2032 [S19903]. Treat Careem food
+  and grocery as a live channel whose owner is changing again.
 - **Keeta**: Meituan's international delivery brand. Launched in Dubai
   in September 2025 and, in its own anniversary advertorial, reached all
   seven emirates within 90 days [S89]. Company-sourced; no independent
@@ -42,8 +47,12 @@ Food and grocery delivery:
   Amazon announced Amazon Now, 15-minute delivery of everyday essentials
   from micro-fulfilment centres across the UAE, free for Prime members
   on orders above AED 25, plus 2-hour delivery for thousands of items
-  [S85]. noon's fast-delivery and food arms: details not verified
-  [unverified]; see `ecommerce` for noon fees and ads.
+  [S85]. noon Food's own partner page (read 2026-12-14) shows a 25 per
+  cent commission against a "30 per cent industry average", 0 per cent
+  on self-pickup, go-live within 48 hours of document approval, and
+  claims 26,000 partners and 4 million shoppers; these are noon's
+  figures [S19904]. noon Minutes: not read [unverified]; see
+  `ecommerce` for noon marketplace fees and ads.
 
 Retail chains run their own apps and also sit on the aggregators;
 chain ownership was not researched here [unverified].
@@ -52,8 +61,10 @@ chain ownership was not researched here [unverified].
 
 - Reach in a neighbourhood at the moment of hunger, and a ready payment
   and delivery layer; in exchange a commission and a promotion fee the
-  platform sets. Fee rates are not public on a page read for this file:
-  get them from the client's contract, never from memory.
+  platform sets. Only noon Food publishes a rate (25 per cent on
+  delivery, 0 per cent on pickup, a payment fee may be added) [S19904];
+  for the others get the rate from the client's contract, never from
+  memory, and never quote noon's published rate as a market norm.
 - Search and ranking inside the app are paid media: a listing's
   position depends on promoted slots, ratings and delivery time. Treat
   the app as a channel with its own cost per order.
@@ -74,8 +85,8 @@ chain ownership was not researched here [unverified].
    share against the margin on the average basket before agreeing.
 4. Name the owner in any report ("DoorDash-owned Deliveroo", "Uber part
    owns Careem's app business") only with this file's date beside it.
-5. Re-read ownership and launch dates every quarter: three of the five
-   moved in the last twelve months [S87][S88][S89].
+5. Re-read ownership and launch dates every quarter: four of the five
+   moved in the last twelve months [S87][S88][S89][S19902].
 
 Lead and listing platforms that rent a client's demand (portals, travel,
 jobs, clinics) are in industry-playbooks lead-platforms.md, through the
@@ -110,13 +121,17 @@ Pick the channel plan from the client's order share by app
   list.
 - Discount decision: model platform fee and promo share against the
   margin of the average basket; do not copy a rival's offer.
-- Fee rates: from the client's contract only; none was read.
+- Fee rates: from the client's contract; the one published rate is
+  noon Food's [S19904], a company page, not a market average.
+- Self-pickup: on noon Food it carries no commission [S19904]; a
+  pickup offer in an owned channel competes with that, so price it.
 - Report naming: owner and date beside it ("DoorDash-owned Deliveroo,
   read 2026-12-10") [S88].
 - Orders fall: listing open and in range, ratings, delivery time,
   rival promotion week, item prices, stock; then creative.
 
-Re-read ownership each quarter; three of five moved in a year.
+Re-read ownership each quarter; four of five moved in a year (Uber
+now sits behind Careem and, if its offer completes, talabat).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
