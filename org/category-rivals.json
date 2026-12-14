@@ -1,0 +1,79 @@
+{
+  "note": "Top five accounts per category in Dubai; the bar for every emirate.",
+  "market": "Dubai",
+  "staleAfterDays": 45,
+  "refreshedBy": "trend-analyst",
+  "signedBy": "marketing-strategist",
+  "categories": [
+    {
+      "category": "restaurants-and-cafes",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "real-estate",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "clinics-and-dental",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "beauty-and-salons",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "fitness-and-wellness",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "fashion-and-retail",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "hotels-and-hospitality",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "automotive",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "education-and-training",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    },
+    {
+      "category": "professional-services",
+      "accounts": [],
+      "readOn": null,
+      "signedBy": null,
+      "pending": "Built on first use by the trend-analyst."
+    }
+  ]
+}

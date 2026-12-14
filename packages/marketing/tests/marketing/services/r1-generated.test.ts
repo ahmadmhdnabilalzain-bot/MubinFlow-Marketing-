@@ -101,10 +101,8 @@ describe("a generated picture and a generated film of three shots", () => {
     const ds = await docs(r);
     const by = (a: string) => one(ds, VIDEO_KEY, a)?.envelope.reviews
       .map((x) => x.by);
-    expect(by("production-plan")).toEqual(expect.arrayContaining([
-      "social-media-manager", "generation-specialist", "film-editor"]));
-    expect(by("generation-plan")).toEqual(expect.arrayContaining([
-      "quality-reviewer", "sound-designer"]));
+    expect(by("production-plan")).toEqual([]);
+    expect(by("generation-plan")).toEqual(["quality-reviewer"]);
     expect(by("video-deliverable")).toEqual(expect.arrayContaining([
       "quality-reviewer", "social-media-manager"]));
     expect(one(ds, VIDEO_KEY, "video-deliverable")?.envelope.author)

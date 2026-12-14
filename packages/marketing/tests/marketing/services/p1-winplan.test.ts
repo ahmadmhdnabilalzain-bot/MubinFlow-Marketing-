@@ -50,7 +50,8 @@ async function rig() {
 describe("the win plan", () => {
   it("is needed by the recommendation, and needs the nine "
     + "assessments, not the dossier", () => {
-    const need = (id: string) => (MARKETING_LIFECYCLE as any)[id].needs
+    const need = (id: string) => [...(MARKETING_LIFECYCLE as any)[id].needs,
+      ...((MARKETING_LIFECYCLE as any)[id].needsWhen ?? [])]
       .map((n: any) => n.artifact);
     expect(need("agency-recommendation")).toContain("win-plan");
     expect(need("win-plan")).not.toContain("research-dossier");

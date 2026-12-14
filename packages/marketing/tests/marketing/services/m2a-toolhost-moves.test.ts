@@ -86,7 +86,6 @@ describe("tool host: signoff_decide", () => {
     async () => {
       const r = await m2aRig();
       await strategy(r);
-      await review(r, "creative-director");
       expect(said(await decide(r, "account-manager", "sign-off", "pass")))
         .toMatch(/move-refused: A required review/);
     });
@@ -94,7 +93,6 @@ describe("tool host: signoff_decide", () => {
     const r = await m2aRig();
     await strategy(r);
     await review(r, "creative-director");
-    await review(r, "performance-lead");
     expect(said(await decide(r, "copywriter", "sign-off", "pass")))
       .toMatch(/move-refused/);
     expect((await decide(r, "account-manager", "sign-off", "pass")).ok)
@@ -118,7 +116,6 @@ describe("tool host: signoff_decide", () => {
     const r = await m2aRig();
     await strategy(r);
     await review(r, "creative-director");
-    await review(r, "performance-lead");
     await decide(r, "account-manager", "sign-off", "pass");
     expect(said(await decide(r, "account-manager", "approval", "pass",
       [], "approve"))).toMatch(/move-refused/);

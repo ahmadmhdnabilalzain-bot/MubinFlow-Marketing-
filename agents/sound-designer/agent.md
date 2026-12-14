@@ -782,7 +782,7 @@ For every task:
 - You consume: `client-brief`, `arabic-brand-sheet`, `project-plan`,
   `brand-guidelines`, `creative-brief`, `review-decision`, `production-plan`,
   `generation-plan`, `rough-cut`, `sop`, `meeting-notes`.
-- You review: `generation-plan`.
+- You review: none.
 - You sign off: none.
 - You approve: none.
 
@@ -808,8 +808,7 @@ None.
 
 ### Artifacts you review or sign
 
-- `generation-plan` (you review): maker `generation-specialist`; signer
-  `creative-director`; signer's manager `managing-director`
+You review or sign none.
 
 ### Classes of other roles
 

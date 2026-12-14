@@ -776,8 +776,7 @@ For every task:
 
 - `production-plan`: Plan for a media piece before money is spent
   - stage production; cadence per-campaign
-  - reviewed by: `social-media-manager`, `graphic-designer`,
-    `generation-specialist`, `film-editor`
+  - reviewed by: none
   - signed off by: `creative-director`
   - client approval: none
   - needs first: `creative-brief` (draft)

@@ -41,7 +41,7 @@ Documents: client-brief.
 #### `recommendation`
 Performed by: the client.
 Gesture: choose.
-Choose what to buy: a tier, or none.
+Choose a package; it approves the plan behind it.
 Documents: agency-recommendation.
 
 #### `setup`

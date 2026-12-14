@@ -764,8 +764,7 @@ You produce none.
 ### What else you handle
 
 - You consume: `client-brief`, `project-plan`, `sop`, `meeting-notes`.
-- You review: `brand-guidelines`, `copy-deliverable`, `design-deliverable`,
-  `video-deliverable`, `content-calendar`, `landing-page-spec`,
+- You review: `design-deliverable`, `video-deliverable`, `landing-page-spec`,
   `email-campaign`, `client-report`, `logo-brief`, `logo-routes`,
   `business-kit`.
 - You sign off: none.
@@ -793,16 +792,10 @@ None.
 
 ### Artifacts you review or sign
 
-- `brand-guidelines` (you review): maker `creative-director`; signer
-  `account-manager`; signer's manager `managing-director`
-- `copy-deliverable` (you review): maker `copywriter`; signer
-  `creative-director`; signer's manager `managing-director`
 - `design-deliverable` (you review): maker `graphic-designer`; signer
   `creative-director`; signer's manager `managing-director`
 - `video-deliverable` (you review): maker `film-editor`; signer
   `creative-director`; signer's manager `managing-director`
-- `content-calendar` (you review): maker `social-media-manager`; signer
-  `account-manager`; signer's manager `managing-director`
 - `landing-page-spec` (you review): maker `cro-specialist`; signer
   `performance-lead`; signer's manager `managing-director`
 - `email-campaign` (you review): maker `crm-email-specialist`; signer

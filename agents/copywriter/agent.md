@@ -781,8 +781,7 @@ For every task:
   - released: no, this kind of document is never released
 - `copy-deliverable`: Written content: captions, ads, articles, emails
   - stage production; cadence per-campaign
-  - reviewed by: `seo-specialist`, `ppc-specialist`, `crm-email-specialist`,
-    `social-media-manager`, `arabic-editor`, `gulf-reader`
+  - reviewed by: `arabic-editor`
   - signed off by: `creative-director`
   - client approval: unless-standing
   - needs first: `creative-brief` (draft); `creative-direction` (signed-off);

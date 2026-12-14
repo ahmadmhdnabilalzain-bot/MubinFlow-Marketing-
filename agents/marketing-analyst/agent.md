@@ -780,7 +780,7 @@ For every task:
     other; the signer and reviewers are reached by the sign-off route, not a
     Hand-off row)
   - feeds: none
-  - versions: v1 before the strategy; v2 after it
+  - versions: v1 after the client accepts; v2 after the strategy and the budget
   - released: no, this kind of document is never released
 - `learning-log`: What the agency learned for a client in a period
   - stage optimisation; cadence monthly
@@ -858,7 +858,7 @@ For every task:
   `experiment-plan`, `landing-page-build`, `qa-report`, `lifecycle-map`,
   `email-campaign`, `social-report`, `ranking-report`, `paid-report`,
   `lifecycle-report`, `sop`, `meeting-notes`.
-- You review: `competitor-watch`, `campaign-build`, `paid-report`.
+- You review: `campaign-build`, `paid-report`.
 - You sign off: none.
 - You approve: none.
 
@@ -891,8 +891,6 @@ None.
 
 ### Artifacts you review or sign
 
-- `competitor-watch` (you review): maker `marketing-strategist`; signer
-  `account-manager`; signer's manager `managing-director`
 - `campaign-build` (you review): maker `ppc-specialist`; signer
   `performance-lead`; signer's manager `managing-director`
 - `paid-report` (you review): maker `ppc-specialist`; signer `performance-lead`;

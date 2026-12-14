@@ -779,8 +779,9 @@ For every task:
   - reviewed by: none
   - signed off by: none
   - client approval: none
-  - needs first: `proposal` (draft); `client-brief` (signed-off);
-    `access-checklist` (signed-off); `onboarding-pack` (signed-off)
+  - needs first: `agency-recommendation` (signed-off, client approved);
+    `client-brief` (signed-off); `access-checklist` (signed-off);
+    `onboarding-pack` (signed-off)
   - hands off to: `project-manager`, `account-manager`, `managing-director` (one
     Hand-off row for each, and no other; the signer and reviewers are reached by
     the sign-off route, not a Hand-off row)

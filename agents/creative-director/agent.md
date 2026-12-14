@@ -787,7 +787,7 @@ For every task:
 
 - `brand-guidelines`: Brand identity guidelines
   - stage production; cadence once
-  - reviewed by: `arabic-editor`, `gulf-reader`
+  - reviewed by: `arabic-editor`
   - signed off by: `account-manager`
   - client approval: always
   - needs first when the client did not buy a logo alone: `marketing-strategy`

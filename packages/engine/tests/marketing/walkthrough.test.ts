@@ -267,9 +267,14 @@ describe("walk: a released calendar with a video slot and a picture slot",
       expect(stuck({ skipSignOff: "production-plan" }))
         .not.toContain("video-deliverable");
     });
-    it("starts no deliverable when the plan's reviewer is skipped", () => {
-      expect(stuck({ skipReview: { artifact: "production-plan",
-        by: "social-media-manager" } })).not.toContain("video-deliverable");
+    it("signs no deliverable when its reviewer is skipped", () => {
+      const w = walkPieces({ language: "both", alter: { skipReview: {
+        artifact: "video-deliverable", by: "quality-reviewer" } } });
+      const v = w.docs.find((d, i) => w.keys[i] === VIDEO
+        && d.envelope.artifact === "video-deliverable");
+      expect(v?.envelope.status).toBe("in-review");
+      expect(w.waiting.map((x) => `${x.kind} ${x.artifact}`))
+        .not.toContain("client-approve video-deliverable");
     });
     it("asks the client for nothing before the video is signed", () => {
       const w = walkPieces({ language: "both",
@@ -332,10 +337,8 @@ describe("walk: a generated picture and a generated film of three shots",
       const doc = (a: string) => walked().docs.find((d, i) =>
         walked().keys[i] === VIDEO && d.envelope.artifact === a);
       const by = (a: string) => doc(a)?.envelope.reviews.map((r) => r.by);
-      expect(by("production-plan")).toEqual(expect.arrayContaining([
-        "social-media-manager", "generation-specialist", "film-editor"]));
-      expect(by("generation-plan")).toEqual(expect.arrayContaining([
-        "quality-reviewer", "sound-designer"]));
+      expect(by("production-plan")).toEqual([]);
+      expect(by("generation-plan")).toEqual(["quality-reviewer"]);
       for (const a of ["grade-pass", "sound-pass", "composite-pass"]) {
         expect(doc(a)?.envelope.signOff, a).toBeUndefined();
         expect(doc(a)?.envelope.status, a).toBe("draft");

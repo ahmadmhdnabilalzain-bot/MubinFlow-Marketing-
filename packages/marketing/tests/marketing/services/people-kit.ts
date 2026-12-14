@@ -4,7 +4,7 @@
 // shapes (M2a stores the real ones), and the three services.
 import { readFileSync } from "node:fs";
 import {
-  MARKETING_LIFECYCLE, marketingPayloadHash,
+  MARKETING_ARTIFACTS, MARKETING_LIFECYCLE, marketingPayloadHash,
 } from "@payroll/contract";
 import { marketingPlan, marketingQueue, marketingSwitches } from
   "../../../src/marketing";
@@ -33,6 +33,15 @@ export const PLAN_DOCS = ["budget-allocation", "creative-direction",
   "content-calendar", "community-rules", "lifecycle-map",
   "paid-media-plan"] as const;
 
+/** The fixture's reviews, one by each reviewer the catalogue now names
+ * (the shared fixtures are not ours to edit, so this is in memory). */
+function reviewsFor(name: string, reviews: any[]): any[] {
+  const want = MARKETING_ARTIFACTS.find((a) => a.id === name)?.reviewers;
+  if (want === undefined || reviews.length === 0) return reviews;
+  return want.map((by) => reviews.find((r) => r.by === by)
+    ?? { ...reviews[0], by });
+}
+
 /** The nth stored document of a fixture, signed off and dated. */
 export function document(name: string, client: string, more = {}) {
   const d = expand(JSON.parse(readFileSync(new URL(`${name}.json`, DIR),
@@ -40,7 +49,8 @@ export function document(name: string, client: string, more = {}) {
   const { release: _r, clientApproval: _c, ...env } = d.envelope;
   const day = "2026-12-05";
   const envelope = { ...env, client, status: "signed-off", date: day,
-    reviews: env.reviews.map((r: any) => ({ ...r, date: day })),
+    reviews: reviewsFor(name, env.reviews)
+      .map((r: any) => ({ ...r, date: day })),
     signOff: env.signOff && { ...env.signOff, date: day },
     approval: undefined, ...more };
   if (envelope.approval === undefined) delete envelope.approval;
