@@ -70,7 +70,7 @@ Findings inside `research-dossier`
 
 - Questions of intent read as demand: re-ask as past behaviour.
 - A Dubai panel standing for all emirates: report as Dubai only.
-- Translation that reads as Egyptian or Levantine to Gulf readers:
+- Translation that reads as another region's dialect to UAE readers:
   run the gulf-reader's attested-usage check
   (`../../gulf-reader/frameworks/attested-usage.md`).
 - Fieldwork overlapping Ramadan evenings or Eid: recruit lower.

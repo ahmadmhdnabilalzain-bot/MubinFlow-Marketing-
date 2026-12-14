@@ -83,8 +83,20 @@ still missing; link what is held.
   out-of-home, taste (`library/profiles/`, `library/logos/`) and
   copywriter. No new topics.
 
-There is no M12. ppc-specialist and trend-analyst are not in this
-wave: other units are editing them.
+- M17 (S11600+): `ppc-specialist-2.md` unit P3 (the three topics
+  still THIN after L2). Pack: ppc-specialist. Plus the UAE sweep.
+- M18 (S11700+): the UAE sweep alone for trend-analyst (for example
+  `playbooks/read-ad-library.md`, `frameworks/rights-in-trends.md`,
+  `sources.md`). A line telling the agent to decline a foreign
+  comparison is a correct decline: keep it. No new topics.
+- M19: sound-designer holds two audio-description pages,
+  `library/hearing-accessibility/audio-description.md` and
+  `library/sound-craft/audio-description.md`. Merge them into the
+  first: keep every distinct fact, run note, source and example once;
+  delete the second; repoint every link, eval `File:` line and
+  landed test; update the craft map line. No new sources.
+
+There is no M12.
 
 ## The UAE sweep
 

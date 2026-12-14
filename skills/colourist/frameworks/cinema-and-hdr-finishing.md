@@ -84,3 +84,18 @@ Re-read after the move; the engine's power acts in its own space.
 - "Passes" written for a master no one has projected.
 - Generated shots stretched into a cinema master by inverse tone
   mapping.
+
+## Choosing
+
+- A cinema screen: a separate render at cinema levels, checked against
+  the cinema's spec sheet. Not the social master re-labelled.
+- An HDR wall: an HDR master with metadata. Not an SDR file stretched.
+- A film that also goes to social: keep the SDR grade the master for
+  those, and make the cinema render its own. Not one file for both.
+- No spec sheet: ask for one, or say the render is unproved. Not an
+  assumed figure.
+
+Traps: cinema levels leaked into a web export; a trim written before
+the grade was locked.
+
+Reopen if: the venue or the spec sheet changes.

@@ -998,3 +998,161 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: WebXR needs a secure context; browser support varies
+## S11420
+- title: How Users Read on the Web
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-users-read-on-the-web/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 79 per cent always scanned; concise text 58 per cent, scannable 47
+  per cent, combined 124 per cent better usability (an English web
+  study); users detested promotional writing
+## S11421
+- title: The Four Dimensions of Tone of Voice
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/tone-of-voice-dimensions/
+- published: 2016-07-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: four spectrums: formal-casual, serious-funny, respectful-
+  irreverent, matter-of-fact-enthusiastic
+## S11422
+- title: Writing for Translation, Mailchimp Content Style Guide
+- publisher: Mailchimp
+- url: https://styleguide.mailchimp.com/writing-for-translation/
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: register differs by language and informal text can offend; active
+  voice; repeat verbs; local references do not travel
+## S11423
+- title: Writing for Accessibility, Mailchimp Content Style Guide
+- publisher: Mailchimp
+- url: https://styleguide.mailchimp.com/writing-for-accessibility/
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: avoid directional language that needs the layout; nested headers;
+  descriptive links
+## S11424
+- title: Plans and pricing
+- publisher: Figma
+- url: https://www.figma.com/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Starter free with unlimited drafts; Professional full seat 16 USD
+  a month; unlimited free viewers who can comment, inspect and
+  export; prices in USD, read 2026-12-14
+## S11425
+- title: Export static designs from Figma
+- publisher: Figma Learn
+- url: https://help.figma.com/hc/en-us/articles/360040028114-Export-from-Figma
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: export layers, frames, slices and the whole file on all plans if
+  the owner allows copying; Copy as SVG
+## S11426
+- title: Pricing
+- publisher: Miro
+- url: https://miro.com/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Free: three editable boards; Starter 8 USD and Business 20 USD per
+  member per month billed yearly
+## S11427
+- title: Pricing
+- publisher: Frame.io
+- url: https://frame.io/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Free 0 USD, 2 members, 2 GB, 2 projects; Pro 15 USD and Team 25
+  USD per member per month; reviewers by share link without signing
+  up
+## S11428
+- title: Penpot README
+- publisher: Penpot (GitHub)
+- url: https://raw.githubusercontent.com/penpot/penpot/develop/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open source under MPL 2.0; self-hosting; works with SVG, CSS, HTML
+  and JSON
+## S11429
+- title: Excalidraw README
+- publisher: Excalidraw (GitHub)
+- url: https://raw.githubusercontent.com/excalidraw/excalidraw/master/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MIT licensed whiteboard; export to PNG and SVG; open .excalidraw
+  JSON file
+## S11430
+- title: About and pricing
+- publisher: Are.na
+- url: https://www.are.na/about
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Guest free up to 200 blocks; Premium 7 USD a month or 70 USD a
+  year with unlimited blocks
+## S11431
+- title: License information and Terms of Use
+- publisher: Adobe Stock
+- url: https://stock.adobe.com/license-terms
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Standard licence: up to 500,000 copies; viewer cap for broadcast
+  and ads; no stand-alone distribution; transfer to a client; higher
+  tiers for more
+## S11432
+- title: CC0 1.0 Universal deed
+- publisher: Creative Commons
+- url: https://creativecommons.org/publicdomain/zero/1.0/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: public domain dedication; commercial use without asking; trade
+  mark, patent and others' rights not affected
+## S11433
+- title: Can I use images of landmarks and notable buildings?
+- publisher: Unsplash Help Center
+- url: https://help.unsplash.com/en/articles/2612326-unsplash-license
+- published: 2025-08-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: the user must ensure a use does not infringe trade marks or
+  copyright such as a building's design
+## S11434
+- title: Voice and Tone, Mailchimp Content Style Guide
+- publisher: Mailchimp
+- url: https://styleguide.mailchimp.com/voice-and-tone/
+- published: 2023
+- retrieved: 2026-12-14
+- tier: P
+- supports: voice stays the same, tone changes with the reader's state of mind
+## S13405
+- title: Design Critiques: Encourage a Positive Culture to Improve Products
+- publisher: Nielsen Norman Group (Sarah Gibbons)
+- url: https://www.nngroup.com/articles/design-critiques/
+- published: 2016-10-23
+- retrieved: 2026-12-14
+- tier: P
+- supports: a critique needs a scope, agreed objectives and conversation, not
+  command; round robin or quotas; rotate the facilitator; reframe
+  opinion as goal; pitfalls
+## S13406
+- title: DACI: A Decision-Making Framework
+- publisher: Atlassian Team Playbook
+- url: https://www.atlassian.com/team-playbook/plays/daci
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one approver decides; driver gathers and sets the date; contributors
+  advise without a vote; informed are told after; the McKinsey 25 per
+  cent figure is the vendor's claim

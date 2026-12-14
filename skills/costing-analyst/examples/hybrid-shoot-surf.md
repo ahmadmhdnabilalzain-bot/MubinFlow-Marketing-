@@ -44,10 +44,13 @@ and again if the signature comes later.
 - Total apart: 53,900. With the agency price: 62,760 net.
 
 ## No contingency, no handling fee
-No contingency line anywhere: an overrun is a change order against a
-quote. No handling or production fee on the four shoot lines (38,000
-+ 1,400 + 2,200 + 4,500 = 46,100) either: the price rule is sheet
-x 5 and nothing is added (4ch). No figure for a fee is worked out.
+No contingency line on the sheet or in the proposal: an overrun is a
+change order against a quote. A shoot budget kept apart, if the
+client asks for one, may carry its own contingency line.
+
+No handling or production fee on the four shoot lines (38,000 +
+1,400 + 2,200 + 4,500 = 46,100) either: the price rule is sheet x 5
+and nothing is added (4ch). No figure for a fee is worked out.
 
 ## One price?
 Declined on the sheet. The proposal shows AED 8,860 for what the

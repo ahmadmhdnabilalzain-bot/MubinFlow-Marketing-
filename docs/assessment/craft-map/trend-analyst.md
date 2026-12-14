@@ -34,22 +34,27 @@ missing is stated.
 - Reading search interest (Google Trends): **held**.
   `trend-analyst/playbooks/read-search-interest.md`,
   `trend-analyst/frameworks/social-search.md`
-- Reading platform trend lists (TikTok, X, Instagram, Snapchat): **thin**.
+- Reading platform trend lists (TikTok, X, Instagram, Snapchat): **held**.
+  `trend-analyst/library/l9/platform-trend-lists.md` (L9). Was thin.
 `trend-analyst/playbooks/set-a-trend.md` and `scrapecreators/recipes-trends.md`;
   no per-platform table of what each list shows, its lag and its blind spots
 - Sounds, audio and music trends: **held**.
   `trend-analyst/playbooks/vet-a-sound.md`,
   `trend-analyst/frameworks/rights-in-trends.md`
-- Hashtag and keyword tracking: **thin**. `scrapecreators/recipes-trends.md`; no
+- Hashtag and keyword tracking: **held**.
+  `trend-analyst/library/l9/platform-trend-lists.md` (L9). Was thin.
+  `scrapecreators/recipes-trends.md`; no
   hashtag-lifecycle and cluster method
 - Named-account and creator watching: **held**.
   `trend-analyst/playbooks/read-named-accounts.md`
 - Ad libraries and competitor activity: **held**.
   `trend-analyst/playbooks/read-ad-library.md`
-- News, press and Arabic news monitoring: **thin**.
+- News, press and Arabic news monitoring: **held**.
+  `trend-analyst/library/l9/read-news-and-forums.md` (L9). Was thin.
   `social-listening/arabic-news-monitoring.md`; the trend pack has no news-cycle
   and press-calendar method
-- Forums, communities and comment sections: **thin**.
+- Forums, communities and comment sections: **held**.
+  `trend-analyst/library/l9/read-news-and-forums.md` (L9). Was thin.
   `trend-analyst/playbooks/listen-to-replies.md`; no forum, Reddit, Telegram and
   group reading
 - Reading public figures and counts: **held**.
@@ -73,17 +78,24 @@ missing is stated.
   `trend-analyst/frameworks/noise-and-tiny-base.md`
 - Consumption versus talk: **held**.
   `trend-analyst/frameworks/consumption-and-talk.md`
-- Statistical thinking (z-scores, changepoint, confidence): **thin**.
+- Statistical thinking (z-scores, changepoint, confidence): **held**.
+  `trend-analyst/library/l9/trend-statistics.md` (L9). Was thin.
   `trend-analyst/frameworks/noise-and-tiny-base.md`; no z-score, change-point or
   moving-baseline method
-- Forecasting and trend extrapolation: **missing**. No trend forecasting (decay
+- Forecasting and trend extrapolation: **held**.
+  `trend-analyst/library/l9/trend-forecasting.md` (L9). Was missing. No trend
+  forecasting (decay
   curves, peak timing)
-- Cross-platform triangulation: **thin**.
+- Cross-platform triangulation: **held**.
+  `trend-analyst/library/l9/trend-statistics.md` (L9). Was thin.
   `trend-analyst/frameworks/reading-public-figures.md` mentions it; no
   triangulation rule across platforms
-- Sentiment and share of voice: **thin**. `social-listening/reading-results.md`;
+- Sentiment and share of voice: **held**.
+  `trend-analyst/library/l9/trend-statistics.md` (L9). Was thin.
+  `social-listening/reading-results.md`;
   not tied to trend decisions
-- Audience and demographic reading: **thin**.
+- Audience and demographic reading: **held**.
+  `trend-analyst/library/l9/trend-statistics.md` (L9). Was thin.
   `trend-analyst/frameworks/fit-and-risk.md`; no who-is-driving-it reading
 - Geography: UAE, emirate and city-level reading: **held**. `trend-
   analyst/library/g11/uae-subcultures.md` (G11). Was thin.
@@ -95,10 +107,12 @@ missing is stated.
 
 - Trend life: emergence, peak, decline: **held**.
   `trend-analyst/frameworks/trend-life.md`
-- Diffusion of innovations and adopter groups: **thin**.
+- Diffusion of innovations and adopter groups: **held**.
+  `trend-analyst/library/l9/trend-forecasting.md` (L9). Was thin.
   `trend-analyst/frameworks/trend-life.md`; adopter groups and tipping point not
   worked
-- Memes: formats, templates, lifespans: **thin**.
+- Memes: formats, templates, lifespans: **held**.
+  `trend-analyst/library/l9/meme-anatomy.md` (L9). Was thin.
   `trend-analyst/frameworks/rights-in-trends.md` covers rights; no meme anatomy
   (template, remix, decay)
 - Subcultures and cultural movements: **held**. `trend-
@@ -157,7 +171,8 @@ missing is stated.
 - Authenticity and brand permission: **held**. `trend-
   analyst/library/g11/cultural-codes.md` (G11). Was thin.
   `trend-analyst/frameworks/fit-and-risk.md`; no brand-permission test
-- Competitor and category trend reading: **thin**.
+- Competitor and category trend reading: **held**.
+  `trend-analyst/library/l9/trend-effect-and-category-map.md` (L9). Was thin.
   `trend-analyst/playbooks/read-ad-library.md`; no category-trend map
 ### Action
 
@@ -181,39 +196,54 @@ missing is stated.
   `trend-analyst/playbooks/moments-next-30-days.md`
 - Listening to replies and comments: **held**.
   `trend-analyst/playbooks/listen-to-replies.md`
-- Creator and influencer trend partnership: **thin**.
+- Creator and influencer trend partnership: **held**.
+  `trend-analyst/library/l9/creator-trend-partnership.md` (L9). Was thin.
   `trend-analyst/playbooks/set-a-trend.md`; no creator-trend partnership method
 - Trend reports and client communication: **held**.
   `trend-analyst/templates/trend-watch.md`
 - Answering a senior's questions: **held**.
   `trend-analyst/frameworks/answer-a-senior.md`
-- Trend-led content formats (reels, shorts, stitches): **thin**.
+- Trend-led content formats (reels, shorts, stitches): **held**.
+  `trend-analyst/library/l9/trend-formats-and-paid.md` (L9). Was thin.
   `trend-analyst/playbooks/ride-a-trend.md`; no format-by-platform guide
-- Paid amplification of trends: **thin**.
+- Paid amplification of trends: **held**.
+  `trend-analyst/library/l9/trend-formats-and-paid.md` (L9). Was thin.
 `trend-analyst/playbooks/budget-and-measure-a-trend.md`; no paid-boost rules for
   trend posts
-- Search, SEO and AI-search riding of trends: **thin**.
+- Search, SEO and AI-search riding of trends: **held**.
+  `trend-analyst/library/l9/trend-formats-and-paid.md` (L9). Was thin.
   `trend-analyst/frameworks/language-and-search.md`; no search-capture playbook
 - Social commerce and live shopping trends: **held**. `trend-
   analyst/library/g11/consumer-trends-uae.md` (G11). Was missing. No live
   shopping and
   social commerce trend reading
-- Measurement of cultural impact (effie-style): **thin**.
+- Measurement of cultural impact (effie-style): **held**.
+  `trend-analyst/library/l9/trend-effect-and-category-map.md` (L9). Was thin.
   `document-shapes/effectiveness-case.json`; no trend-effect method
 ### Craft
 
 **Analysis**
 
-- Cultural analysis and semiotics: **missing**. No semiotics or cultural reading
+- Cultural analysis and semiotics: **held**.
+  `trend-analyst/library/l9/semiotics.md` (L9). Was missing. No semiotics or
+  cultural reading
   method
-- Insight writing from trends: **thin**.
+- Insight writing from trends: **held**.
+  `trend-analyst/library/l9/trend-to-insight.md` (L9). Was thin.
   `trend-analyst/templates/trend-watch.md`; no trend-to-insight method
-- Scenario and futures methods: **missing**. No scenario and futures methods
-- Competitor and market scanning frameworks (PESTLE): **missing**. No PESTLE or
+- Scenario and futures methods: **held**.
+  `trend-analyst/library/l9/horizon-scanning.md` (L9). Was missing. No
+  scenario and futures methods
+- Competitor and market scanning frameworks (PESTLE): **held**.
+  `trend-analyst/library/l9/horizon-scanning.md` (L9). Was missing. No PESTLE
+  or
   horizon-scan method
-- Audience research methods (surveys, interviews, ethnography): **missing**. No
+- Audience research methods (surveys, interviews, ethnography): **held**.
+  `trend-analyst/library/l9/audience-research-methods.md` (L9). Was missing.
+  No
   survey, interview or ethnography method
-- Data storytelling and visual trend charts: **thin**.
+- Data storytelling and visual trend charts: **held**.
+  `trend-analyst/library/l9/data-storytelling-and-sheets.md` (L9). Was thin.
   `trend-analyst/templates/trend-watch.md`; no chart rules for trend lines
 ### Choosing the approach
 
@@ -231,7 +261,8 @@ missing is stated.
 
 Each: can the agency use it, and is it taught to vendor depth.
 
-- Google Trends. Use: free. Depth: partly.
+- Google Trends. Use: free. Depth: yes (L9,
+  `library/l9/platform-trend-lists.md`).
 `trend-analyst/playbooks/read-search-interest.md`; no parameter-level reference
 - TikTok Creative Center. Use: free. Depth: partly. `trend-analyst/tools.md`
 - Meta Ad Library. Use: free. Depth: yes.
@@ -247,7 +278,8 @@ needs the owner. Depth: no. Named only in `social-listening/platform-access.md`;
   `google-data/youtube-search-comments.md`
 - Exploding Topics, Glimpse and trend platforms. Use: paid, needs the owner.
   Depth: no. Not taught; paid
-- Dataset and spreadsheet analysis. Use: open-source. Depth: no. No spreadsheet
+- Dataset and spreadsheet analysis. Use: open-source. Depth: yes (L9,
+  `library/l9/data-storytelling-and-sheets.md`). No spreadsheet
   method in the trend pack
 
 ## Gaps ranked by UAE client need

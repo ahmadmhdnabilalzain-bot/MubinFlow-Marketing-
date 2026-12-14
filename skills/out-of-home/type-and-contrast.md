@@ -39,14 +39,11 @@ working rules to confirm in a site test.
 ## Brightness is the owner's, not yours
 
 You do not set the nits. Ask the owner what day and night levels it
-runs and whether they are sensor-controlled. For reference only, a UK
-industry code based on the Institution of Lighting Professionals'
-PLG05 limits large displays (over 10 square metres) to 300 candelas
-per square metre between sunset and sunrise, and 600 for 10 square
-metres and below, with daytime levels set to keep the ad clear and
-legible; it requires a system that follows sunrise and sunset through
-the year [S18][S19]. That is a UK code, not UAE law. No UAE brightness
-figure was found [unverified]. At night, a high-contrast frame that
+runs and whether they are sensor-controlled. Method: ask for the day and night
+levels in candelas per square metre (nits), whether a sensor or a
+sunrise and sunset schedule moves them, and whether the owner has a
+written limit. No UAE brightness figure was found [unverified]; quote
+no foreign figure. At night, a high-contrast frame that
 was fine in sun can glare; ask whether a dimmer version is needed.
 
 ## Colour and file notes

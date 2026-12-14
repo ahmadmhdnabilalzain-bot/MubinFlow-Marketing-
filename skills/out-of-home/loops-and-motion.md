@@ -8,10 +8,9 @@ IAB's primer defines three levels: static; subtle motion (fades,
 partial motion at the edges, slow movement); full motion (video or
 rendered graphics) [S11]. It says subtle motion exists because rules
 for billboards seen by drivers often prohibit video and full motion
-[S11]. A UK code says roadside displays carry no moving images unless
-consent is granted, that static images change no faster than every 5
-seconds (8 to 12 seconds being usual), and that the transition between
-ads takes no longer than 1 second [S18]. UK figures, as reference only.
+[S11]. Roadside owners usually set a minimum hold time and a
+maximum transition time; ask the owner for both and design to them
+[judgment].
 
 For the UAE, the Dubai content guidelines address animations and
 promotional displays [S1], and Dubai shopfront signs must be static
@@ -62,7 +61,7 @@ digital screens are typically silent [S21]. Rules:
 - Avoid flashes, strobing and rapid cuts: they distract drivers and
   tire people in venues [judgment]; do not exceed three flashes in
   any second [judgment, from general accessibility practice].
-- Fades between frames only where the owner permits them [S18].
+- Fades between frames only where the owner permits them [judgment].
 
 ## Failure modes
 

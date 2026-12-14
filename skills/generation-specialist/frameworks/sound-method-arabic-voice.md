@@ -168,7 +168,7 @@ Read 2026-12-11 from `docs/benchmarks/makers/finish-eleven.md` and
   the speaker and can carry the source accent into the new language, so
   an English accent can ride into the Arabic. Lower it, then listen.
 - Dubbing tags: v1 lists `ar` only; v2 lists `ar` and `ar-EG`
-  (Egyptian). No Gulf tag exists; a Gulf dub is untested until a native
+  (a non-Gulf locale). No Gulf tag exists; a Gulf dub is untested until a native
   listener passes it.
 - Higgsfield also offers video dubbing (ElevenLabs or Seed Audio 1.5,
   30 languages including `ara`). Its credit cost: not found; get the

@@ -637,3 +637,32 @@ Every source used in this pack, retrieved on the date shown.
 - supports: hardship is Article 224 of the new law (Federal Decree-Law 25 of
   2025, in force 1 June 2026); penalty clauses Article 340; old article
   numbers were not mapped (Mayer Brown page blocked today)
+## S11000
+- title: Sharing and permissions settings in Notion
+- publisher: Notion Help
+- url: https://www.notion.com/help/sharing-and-permissions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: access levels (full access, can edit, can edit content, can
+  comment, can view); guests are people outside the workspace; general
+  access can be limited to invited people; public links can expire
+## S11001
+- title: Share and manage access to files and folders
+- publisher: Google Drive Help
+- url: https://support.google.com/drive/answer/2494822
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: viewer, commenter, editor; folder inheritance (a file cannot
+  be less open than its parent folder); restricted link access; expiry
+  dates on work and school accounts
+## S11002
+- title: Intake (in-app)
+- publisher: Plane Docs
+- url: https://docs.plane.so/core-concepts/intake
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Intake is off by default per project; guests may submit work
+  items; only project admins accept, decline, snooze or mark duplicate

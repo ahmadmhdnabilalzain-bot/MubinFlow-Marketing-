@@ -68,3 +68,11 @@ higher end as its own line, nothing added.
   the market-rate route above.
 - A client's own footage needs no line, only a quality and rights
   check by intake.
+
+## Choosing
+- Shooter's price + 20% (4gc): a shoot. Other real-world services:
+  the higher of three dated UAE sources. No price: no line, and the
+  Account Manager asks for the quote.
+- Does not fit: the agency's own API calls (sheet x 5).
+- Near alternative, x 5 on a supplier's quote: refused; the quote is
+  already a market price.

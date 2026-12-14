@@ -60,3 +60,15 @@ a stale rate; an estimate changed after the client has seen it.
 
 ## Effort
 About thirty minutes for a new inquiry, ten for a change order.
+
+## Choosing
+- Fits: a standalone service paid in full before work starts, with
+  every scope variable known. Does not fit: a monthly package
+  ([estimate a package](estimate-a-package.md)) or a client who has
+  not given counts (ask; do not price).
+- Near alternative, a quoted range from a thin inquiry: refused; a
+  range is a different class of estimate
+  ([classes](../library/m5/estimate-classes.md)) and the price is a
+  single figure the client pays.
+- Change order against re-estimate: work already past the estimate is
+  a change order raised before the work is done, never a new total.

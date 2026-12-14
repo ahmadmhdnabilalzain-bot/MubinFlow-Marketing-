@@ -77,3 +77,19 @@ installed version's manual before relying on a name [unverified].
 - A LUT made for one space applied in a different working space.
 - Assuming a Blender view transform is a creative look and leaving it
   on in a delivery render.
+
+## Choosing
+
+- A finished grade for a client: Resolve Studio where the host passes
+  it. Not the draft engine: it is for checking only.
+- A grade inside a 3D scene or a Blender-made film: Blender with its
+  colour management (OpenColorIO). Not a second look in Resolve.
+- A check or a draft sheet: the draft engine, marked as a draft. Not a
+  signed final.
+- A look that needs a local grade or skin protection: Resolve; the
+  default engine refuses them (secondary-grading.md).
+
+Traps: a sheet from the draft engine offered as final; settings
+copied across engines without the space.
+
+Reopen if: an engine version changes.

@@ -1,6 +1,6 @@
 # Claim words: what each needs on file before it runs
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Use before any ad, caption or page goes to a regulator, an editor or the
 client. A claim word is one that asserts a fact the reader will rely on.
@@ -61,3 +61,20 @@ releases evidence; for a regulated sector, the regulator's approval comes
 first ([bilingual tests and KHDA](bilingual-tests-and-khda.md), and the
 [regulated ads](regulated-ads-routing.md) file). Checked by automated
 readers for form and counts; never described as checked by a person.
+
+## Traps
+
+1. Checking the English word and missing the Arabic form, or the
+   Eastern digit form.
+2. Evidence on file but not dated, so it expires unseen.
+3. A claim moved from the ad to the caption or page to avoid the check.
+4. A creator's script that adds a claim the client never approved.
+
+## Choosing
+
+- Refuse the line: fits a claim with no evidence or a guarantee the
+  client does not control. Rewrite to a fact: fits a claim with partial
+  evidence (replace "best" with the dated, sourced rank).
+- A dated evidence sheet per client: fits any regulated sector.
+  A single check at launch only: does not fit a long flight; re-check
+  each month and at every new text.

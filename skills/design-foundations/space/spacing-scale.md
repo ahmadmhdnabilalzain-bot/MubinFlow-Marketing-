@@ -6,7 +6,7 @@ cramped, loose or uneven. Pair with [grids and widths](grids-and-widths.md).
 Map: the scale from "Scale"; use by role from "Roles"; rhythm from
 "Rhythm"; faults from "Traps".
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Scale
 
@@ -77,3 +77,53 @@ a `--page-pad` token and two `min-width` queries.
 - Equal space everywhere: no grouping, so the page reads as a list.
 - Fixed `height` on text containers: the user's text size or Arabic's
   taller lines will overflow. Use `min-block-size`.
+
+## Fluid space (advanced)
+
+Space can scale between two widths with `clamp()`, which resolves as
+`max(MIN, min(VAL, MAX))` [S12501]. Run here (Node for the maths, Chromium
+at 320, 390, 768, 1280 and 1920): section space 48 to 128 px
+over 320 to 1280 px is `clamp(3rem, 1.33rem + 8.33vw, 8rem)`; it read
+48, 53.8, 85.3, 127.9 and 128 px. A 16 to 32 px page gap is
+`clamp(1rem, 0.67rem + 1.67vw, 2rem)`; it read 16.1, 17.2, 23.5, 32
+and 32 px. Rules:
+
+- Always mix a `rem` part with the `vw` part, never `vw` alone, so a
+  browser text-size setting still moves the value; Utopia warns that
+  clamp can change the maximum under text zoom, so test at 200 per
+  cent before shipping [S12502].
+- Fluid space suits section and page spacing (large, many steps).
+  Small steps (4 to 16 px) stay fixed: a 1 px drift between phones
+  is invisible and only makes the checker harder to read.
+- Name the pair, not the step: `--space-section` is "3rem to 8rem".
+  Run here: `check-scale.mjs` flagged `gap: 13px` and ignored a
+  `clamp()` value, so check both ends of a clamp by hand.
+
+## Choosing
+
+Pick by the brief, not by habit. [judgment]
+
+- 4 px base (the default): fits product screens, dashboards, forms
+  and most sites; it gives 12, 20 and 28 px steps that an 8 px base
+  cannot. Does not fit a client whose system is already on 5 px or 8
+  px: map to theirs, because two scales in one file never agree.
+- 8 px base only: fits a small, strict system (a landing page, a
+  deck) where fewer steps stop argument. Costs: 12 px gaps vanish,
+  so tight controls look blunt. Near alternative: 4 px with the odd
+  steps (12, 20) banned for that job.
+- 5 px (GOV.UK style) [S51]: fits a client already on it or a
+  content-heavy public service page. Does not fit anything handed to a
+  designer on 4 or 8 px tokens.
+- Fixed steps by breakpoint: fits a page with two or three layouts
+  that you test by hand. Fluid `clamp()` space: fits a long
+  editorial or marketing page that runs from 320 to 1920 px and has
+  five or more big gaps. Does not fit dense UI: its controls must
+  keep the same size on every phone.
+- Step jumps at a breakpoint (token fixed, step chosen) beat a second
+  set of tokens when a client edits the stylesheet: fewer names.
+
+## Test
+
+Run the checker, then resize 320 to 1600 px: no gap may fall off the
+list and the gap between groups must stay at 1.5 times the gap inside
+one. Done when both hold at 360 and 1440 px.

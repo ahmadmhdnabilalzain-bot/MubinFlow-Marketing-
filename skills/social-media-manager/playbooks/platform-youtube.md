@@ -29,6 +29,41 @@ explainers) or wants search-driven discovery; or wants Shorts.
   subscriptions, likes, dislikes, "not interested" and surveys; AI-made
   video can be recommended as widely as other video. [S40]
 
+## Settings reference (read 2026-12-14)
+
+Vendor values, each read on the Help page named. Re-read before
+quoting a limit to a client.
+
+- Shorts: up to 3 minutes, up to 1080p, title up to 100 characters;
+  the default privacy for creators aged 13 to 17 is private. [S12000]
+- Thumbnails: ask for 3840 x 2160 (video) or 2160 x 3840 (Shorts),
+  minimum width 640 px (video) or minimum height 640 px (Shorts), JPG
+  or PNG, under 50 MB. A vertical video with a 16:9 thumbnail is
+  replaced by an auto 4:5 image on home, explore and subscriptions;
+  the 16:9 still shows on the watch feed and non-mobile. There is a
+  daily upload limit that varies by channel history. [S12001]
+- Chapters: the description lists at least three timestamps in
+  ascending order, the first at 00:00, each chapter 10 seconds or
+  longer. Manual chapters override automatic ones; a channel with an
+  active strike gets no automatic chapters. [S12002]
+- End screens: last 5 to 20 seconds, up to four elements (16:9); the
+  video must be 25 seconds or more, not set as made for kids, mobile
+  web or 360 video; viewers can hide them. [S12003]
+- Captions: upload a file, type along, paste a transcript for
+  auto-timing, or use automatic captions, which publish in the video's
+  default language only. Auto-timing is not advised past an hour or with
+  poor audio. [S12004]
+- Live: vertical streams go live in both 16:9 and 9:16 by default from
+  the Control Room; the vertical is a centre crop, a second stream key
+  feeds a separate vertical layout from an encoder, and the vertical
+  format cannot be added after the stream starts. The streamer must be
+  16 or older. [S12005]
+- Comments: None, Basic, Strict or Hold all; held comments stay in
+  Studio for 60 days; subscribers-only comments carry a minimum
+  subscription time of any, 1 hour, 1 day or 1 week and cannot be set
+  channel-wide. Approved users skip every filter; hidden users also
+  cannot create clips. [S12006]
+
 ## The hook and the first 30 seconds
 
 Long form: the report's "Intro" is the share still watching after 30
@@ -76,6 +111,45 @@ of 100 uploads a day at 1 unit each; comment writes cost 50 units.
   million qualified views in 90 days [S38]) for a local service
   business; it is not the goal.
 
+## Advanced methods
+
+- Retention reading. Open the audience retention report (see
+  [retention analytics](../frameworks/retention-analytics.md)) and
+  mark three points per video: the 30-second value, the first dip and
+  the end. Rule: fix the cause of the first dip in the next video, not
+  the last. Start with the opening that repeats the title. Depart when
+  the video is under a minute, where the curve is a Short's. Trap:
+  comparing a 3-minute explainer with a 20-minute tour.
+- Thumbnail and title test. Change one element at a time and wait for
+  a full week of impressions before reading click-through; judge it
+  against the channel's own median for the same format [judgment].
+  Trap: re-uploading the thumbnail daily hits the upload limit and
+  resets the read.
+- Chapters as search surface. Name each chapter with the phrase a
+  viewer would type, in the language they type it, because chapter
+  titles show in the player and the transcript. [S12002]
+- Live as two products. Plan the 16:9 stream for the room and a
+  9:16 layout for the feed; pick one hero framing that survives a
+  centre crop, or pay for the second stream key. [S12005]
+- Shorts counting. Report "views" and "engaged views" apart: the
+  first counts every start or replay, the second is the old rule. [S12000]
+
+## Choosing
+
+- Search-led service (clinic, school, property): long-form with
+  chapters. Not Shorts: they reach strangers, not the buyer who types
+  a question.
+- Launch or event inside a week: Shorts plus a vertical live. Not
+  long-form: it needs weeks to rank.
+- Talk, panel or podcast: one long video, chapters, three clips as
+  Shorts. Not Shorts only: the search value is lost.
+- Sensitive topic or a wave of abuse: Hold all, blocked words, hold
+  links. Not None or Basic: the first insult shows before anyone looks.
+- Live from an event with a team: an encoder and two stream keys. Not
+  phone live: it cannot send a separate vertical layout.
+- One person, no team: one long-form a month, no Shorts. Weekly Shorts
+  alone burn the hours without a sale.
+
 ## Quality gate
 
 Pre-publish checklist plus title, thumbnail, captions, end screen.
@@ -83,6 +157,8 @@ Pre-publish checklist plus title, thumbnail, captions, end screen.
 ## Failure modes
 
 - Landscape clips posted as Shorts with black bars: shoot vertical.
+- A 16:9 thumbnail on a vertical video: the feed shows a crop; test
+  the 4:5 crop before upload. [S12001]
 - Disclosure missed on a sponsored video: repeated non-disclosure can
   bring labels, removal or partner suspension. [S43]
 

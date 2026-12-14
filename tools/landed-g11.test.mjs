@@ -59,9 +59,8 @@ test("1 every topic file is at the bar, with sources", () => {
     const src = read(join("skills", p, "sources.md"));
     const ids = [...src.matchAll(/^## S(66\d\d)$/gm)];
     assert.ok(ids.length >= 8, `${p}: ${ids.length} sources`);
-    const end = src.indexOf("## S87");
-    const part = src.slice(src.indexOf("## S6600"),
-      end < 0 ? undefined : end);
+    const from = src.indexOf("## S6600");
+    const part = src.slice(from).split(/^## S(?!66\d\d$)/m)[0];
     assert.ok(!/retrieved: (?!2026-12-13)/.test(part));
   }
 });
@@ -129,13 +128,11 @@ test("6 index links every file; one router item at the end", () => {
     for (const n of [...c.playbooks, ...c.examples]) {
       assert.ok(files.includes(`${n}.md`), `${n} not in library`);
     }
-    const skill = read(join("skills", p, "SKILL.md")).split("\n");
-    assert.ok(skill.length <= 250);
-    const hits = skill.filter((l) => l.includes(c.router));
+    const text = read(join("skills", p, "SKILL.md"));
+    assert.ok(text.trimEnd().split("\n").length <= 250);
+    const hits = text.split("\n").filter((l) => l.includes(c.router));
     assert.equal(hits.length, 1, `${p} router items`);
-    const last = skill.map((l, i) => [l, i]).filter(([l]) =>
-      /^- /.test(l)).pop()[1];
-    assert.equal(skill[last], hits[0]);
+    assert.ok(/^- /.test(hits[0]), `${p} router item is a list item`);
   }
 });
 

@@ -103,6 +103,24 @@ line, the measured mix on the export, the reserve. If the cut leaves
 a film without one of these, say which film and send the choice to
 the Creative Director. Tell the client what changes and what is kept.
 
+## Choosing
+
+- A 15 to 30 s social film with one voice: run all ten steps; the
+  budget block only when a sound budget is stated. Fits most briefs.
+- A brief that is only a sound fix on a finished film: do not run
+  the whole pass. Use [fix a bad sound](fix-a-bad-sound.md) or
+  [repair dialogue](repair-dialogue.md); the full pass adds hours the
+  brief did not buy.
+- A sound-only spot: [radio and audio spot](radio-and-audio-spot.md);
+  steps 2 and 5 of this pass do not apply (no picture to fit).
+- A dubbed Arabic version of a film: [dub an Arabic
+  film](dub-an-arabic-film.md); the pass holds only the ledger.
+- A cinema trailer: [cinema trailer sound](cinema-trailer-sound.md);
+  its loudness is a room, not a LUFS figure.
+- A budget under about AED 2,000 for several films: reuse one bed
+  and one cast voice (cut order above) rather than thinning the mix
+  or the rights row. Thinning the check fits no brief.
+
 ## Decision points
 
 - A line overruns its slot by more than 4 per cent: ask the copywriter

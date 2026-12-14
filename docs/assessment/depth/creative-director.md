@@ -1,0 +1,105 @@
+# Depth scores: creative-director
+
+Scale 0 to 3 against LEDGER 4gt. Scored 2026-12-14 from structure
+(sources cited, Choosing, traps) plus spot reads. Before deepening.
+
+- frameworks/ad-format-library-2.md: 0: no src, Choosing, traps
+- frameworks/ad-format-library.md: 0: no src, Choosing, traps
+- frameworks/ad-rejections.md: 1: no src, Choosing
+- frameworks/ai-asset-direction.md: 1: no src, Choosing
+- frameworks/brand-architecture-naming.md: 0: no src, Choosing, traps
+- frameworks/campaign-systems.md: 1: no src, Choosing
+- frameworks/coaching-makers.md: 1: no src, Choosing
+- frameworks/colour-accessibility.md: 0 -> 2: deepened, 14 Dec
+- frameworks/concept-routes.md: 0 -> 2: deepened, 14 Dec
+- frameworks/craft-standards-awards.md: 0: no src, Choosing, traps
+- frameworks/creative-operations.md: 1: no src, Choosing
+- frameworks/critique-method.md: 1 -> 2: deepened, 14 Dec
+- frameworks/cultural-sensitivity.md: 1: no src, Choosing
+- frameworks/distinctive-assets.md: 0: no src, Choosing, traps
+- frameworks/first-time-right.md: 0: no src, Choosing, traps
+- frameworks/freelancers-studios-talent.md: 0: no src, Choosing, traps
+- frameworks/handling-client-notes.md: 1: no src, Choosing
+- frameworks/hero-film-craft.md: 1: no src, Choosing
+- frameworks/honest-picture.md: 0: no src, Choosing, traps
+- frameworks/idea-evaluation.md: 0: no src, Choosing, traps
+- frameworks/imagery-motion.md: 0: no src, Choosing, traps
+- frameworks/logo-identity.md: 0: no src, Choosing, traps
+- frameworks/long-and-short.md: 0: no src, Choosing, traps
+- frameworks/minimum-line-widths.md: 0: no src, Choosing, traps
+- frameworks/ownable-idea-and-hero-story.md: 1: no src, Choosing
+- frameworks/platform-native-creative.md: 1: no src, Choosing
+- frameworks/pre-testing.md: 0: no src, Choosing, traps
+- frameworks/production-budgets.md: 1: no src, Choosing
+- frameworks/production-quotes.md: 1: no src, Choosing
+- frameworks/ramadan-copy.md: 0: no src, Choosing, traps
+- frameworks/ramadan-image.md: 0: no src, Choosing, traps
+- frameworks/ramadan-phases.md: 0: no src, Choosing, traps
+- frameworks/ramadan-sound.md: 0: no src, Choosing, traps
+- frameworks/reference-analysis.md: 0: no src, Choosing, traps
+- frameworks/scope-and-automated-review.md: 0: no src, Choosing, traps
+- frameworks/sector-fmcg.md: 0: no src, Choosing, traps
+- frameworks/sector-government.md: 0: no src, Choosing, traps
+- frameworks/sector-hospitality.md: 0: no src, Choosing, traps
+- frameworks/sector-luxury.md: 0: no src, Choosing, traps
+- frameworks/signoff-dates-and-fixed-slots.md: 1: no src, Choosing
+- frameworks/single-minded-proposition.md: 0: no src, Choosing, traps
+- frameworks/small-budget-ideas.md: 0: no src, Choosing, traps
+- frameworks/story-structures.md: 0: no src, Choosing, traps
+- frameworks/typography-arabic-latin.md: 0: no src, Choosing, traps
+- library/j1/brief-a-craft-direction.md: 1: no src, traps
+- library/j1/cgi-vfx-direction.md: 2: none found
+- library/j1/effectiveness-case.md: 1: no src, traps
+- library/j1/insight-mining.md: 2: none found
+- library/j1/motion-direction.md: 2: none found
+- library/j1/packaging-direction.md: 2: no src
+- library/j1/photo-direction.md: 2: no src
+- library/j1/positioning-and-platform.md: 1: no src, traps
+- library/j1/retail-environment-direction.md: 2: no src
+- library/j1/set-and-suite-practice.md: 2: no src
+- library/j1/sonic-direction.md: 2: none found
+- library/j9/choosing.md: 1: no src, Choosing
+- library/j9/creative-ethics.md: 2: no src
+- library/j9/creative-technology.md: 2: none found
+- library/j9/dynamic-creative.md: 2: no src
+- library/j9/email-web-app-direction.md: 2: no traps
+- library/j9/experiential-ideas.md: 2: no src
+- library/j9/green-claims.md: 2: no src
+- library/j9/hiring-and-culture.md: 2: no src
+- library/j9/media-neutral-ideation.md: 2: no src
+- library/j9/ooh-cinema-direction.md: 2: no src
+- library/j9/partnership-ideas.md: 2: no src
+- library/j9/playbook-platform-brief.md: 0: no src, Choosing, traps
+- library/j9/representation.md: 2: no src
+- library/j9/sector-codes-health-finance.md: 1: no src, traps
+- library/j9/sector-codes-property-auto.md: 2: no src
+- library/j9/sector-codes-retail.md: 1: no src, traps
+- library/j9/studio-capacity.md: 2: no src
+- library/j9/uae-season-codes.md: 1: no src, traps
+- library/m15/asset-libraries-and-ai.md: 2: none found
+- library/m15/copy-direction.md: 2: none found
+- library/m15/design-and-whiteboard-tools.md: 2: none found
+- library/m15/playbook-line-review.md: 1: no src, traps
+- library/m15/playbook-route-for-brief.md: 1: no src, traps
+- library/m15/playbook-tools-and-asset-record.md: 1: no src, traps
+- library/m15/review-and-annotation.md: 2: no src
+- library/m15/route-choice.md: 2: no src
+- playbooks/brand-guidelines.md: 0: no src, Choosing, traps
+- playbooks/brand-voice-messaging.md: 0: no src, Choosing, traps
+- playbooks/brief-a-creator.md: 0: no src, Choosing, traps
+- playbooks/client-presentation.md: 0: no src, Choosing, traps
+- playbooks/consistency-governance.md: 0: no src, Choosing, traps
+- playbooks/creative-brief.md: 1: no src, Choosing
+- playbooks/creative-crisis.md: 0: no src, Choosing, traps
+- playbooks/creative-direction.md: 0: no src, Choosing, traps
+- playbooks/creative-testing.md: 0: no src, Choosing, traps
+- playbooks/meeting-creative-review.md: 0: no src, Choosing, traps
+- playbooks/meeting-ideas.md: 0: no src, Choosing, traps
+- playbooks/pitch-and-defend-an-idea.md: 0: no src, Choosing, traps
+- playbooks/production-direction.md: 0: no src, Choosing, traps
+- playbooks/ramadan-and-eid-creative.md: 0: no src, Choosing, traps
+- playbooks/review-decision.md: 0 -> 2: deepened, 14 Dec
+- playbooks/rights-clearance.md: 0: no src, Choosing, traps
+- playbooks/strategy-brand-review.md: 0: no src, Choosing, traps
+- tools.md: 0: no src, Choosing, traps
+- uae.md: 0: no src, Choosing, traps

@@ -68,3 +68,20 @@ Files in the grade folder and the `grade-pass`.
 ## Effort
 
 15 minutes.
+
+## Choosing
+
+- A change after the film is signed: a new version of the pass and a
+  new `video-deliverable` step. Not an edit in place.
+- A swapped shot or re-cut: re-review the changed shots, the shot on
+  each side of each changed cut and every shot that shares a node,
+  LUT or look version. Not the changed shot alone.
+- An editor who wants a regrade for a platform: refuse; the export
+  differs. Not a second grade.
+- Files for another engine: the CDL, the LUT with its space named, and
+  the pass. Not the project file alone.
+
+Traps: a count that does not match its list; a LUT with no space
+named.
+
+Reopen if: the engine or edition changes.

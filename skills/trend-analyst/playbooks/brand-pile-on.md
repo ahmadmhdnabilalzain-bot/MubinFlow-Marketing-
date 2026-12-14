@@ -91,3 +91,19 @@ Alert in 15 minutes; each read 20 minutes.
 Worked example: [Lamsa Furniture](../examples/brand-pile-on-lamsa.md).
 Answering a senior who orders a ride:
 [answer a senior](../frameworks/answer-a-senior.md).
+
+## Traps
+
+- Replying in the first hour with a joke: the pile-on grows.
+- Counting a quote-post as support; read the reply, not the count.
+- Standing down on a quiet hour; use the written stand-down figure.
+
+## Choosing
+
+- Format mocks the brand's ad: hold the ad, read for 24 hours, no
+  reply by default; a person decides any statement.
+- Accusation of a real fault: route to the Account Manager as a
+  crisis, not a trend; facts first.
+- A rival's pile-on that touches the client: not ours; do not join.
+- A joke the brand owns (self-aware): only with a named person's
+  release and the five fit tests passed.

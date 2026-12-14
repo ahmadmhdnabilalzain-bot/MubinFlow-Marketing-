@@ -77,3 +77,19 @@ character skin table, the product table, and the frames returned.
 ## Effort
 
 Thirty minutes for the target and tables; fifteen a scene after.
+
+## Choosing
+
+- A film with a real named place and hour: grade to a reference photo
+  or a measured reading of that hour. Not to "cinematic".
+- A recurring AI character: store the face reference and grade each
+  appearance to it. Not by eye per shot.
+- "Warm premium": ask for the reference frame and write warm as a
+  number. Not a stock teal-and-orange.
+- A shot in the wrong hour: send it back. Not a grade into the right
+  hour.
+
+Traps: a look that serves the brief word, not the place; a reference
+from another country (UAE only).
+
+Reopen if: the place, hour or character changes.

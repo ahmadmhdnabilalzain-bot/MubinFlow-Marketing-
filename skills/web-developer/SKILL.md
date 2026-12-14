@@ -243,8 +243,8 @@ Templates, examples, checklists, reference:
 - [UAE specifics](uae.md): read for Arabic, phones, VAT, .ae.
 - [Tools](tools.md): what a tool can do; [Sources](sources.md): tags [S..].
 - [Design foundations](../design-foundations/SKILL.md): type, fonts, UI.
-- [Engineering index](library/f4/index.md): read for code, APIs, auth.
+- [Engineering](library/f4/index.md) [quality depth](library/j10/index.md)
 - [Motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.
 - [Real-time 3D](library/w1/index.md); [award teardowns](library/w3/index.md).
-- [Quality depth](library/j10/index.md): read for CSP, caching, readers.
 - [Rich sites](w4-index.md) [files](library/rich/index.md) [repos](repos-w4.md)
+- [Interactive features](library/m13/index.md): AR, sound, type, data, physics.

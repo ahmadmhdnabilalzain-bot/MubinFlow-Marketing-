@@ -109,6 +109,18 @@ width and height of 100%. Text for the section stays in the HTML.
 - Trap: a sequence with no poster state under reduced motion. The
   last frame must tell the whole story alone.
 
+## Choosing
+
+- **Image sequence on canvas**: a short move of 60 frames or fewer
+  that the visitor paces (a product spin, a dish unwrapping).
+  Frame-exact on every phone and no model needed.
+- **Scrubbed video**: a long film; heavier to seek smoothly.
+- **Live 3D**: the visitor rotates the object by hand.
+- **Poster plus looped video**: a tight image budget on phones; the
+  fallback rung for the other three.
+- Decide by who controls the move and the phone image budget.
+  [judgment]
+
 ## Fits and does not fit
 
 Fits: A short move of 60 frames or fewer that the visitor paces: a product

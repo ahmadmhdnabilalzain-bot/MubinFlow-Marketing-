@@ -73,3 +73,13 @@ print spec in the hand-off note.
 
 A one-page sheet: half a day; brochure of 8 pages: three to four days;
 a folder or roll-up: one day each beyond the shared layout.
+
+## Choosing
+
+- One-page capability sheet: a cold enquiry answered in one view.
+  Misfit: a meeting that needs the story, which takes a brochure.
+- Saddle-stitched 8 pages: a short brochure. Misfit: 48 or more
+  pages, which is perfect bound with spine width from the printer.
+- Folder with pocket: a tender or a client meeting. Misfit: a mailing,
+  where weight and cost count.
+- Roll-up: an event stand. Misfit: a long-term sign; use a board.

@@ -121,3 +121,22 @@ lower contrast. Dr Reem (who signs off claims) and Faisal see stills
 on phone. Dr Reem picks A: B warms skin 5 degrees and the clinic
 cannot imply a result with colour (keep-the-product-true). The
 Account Manager records the choice; the version is `look-v1`.
+
+## Choosing
+
+- A client who reviews on a phone or a laptop in the meeting: show the
+  before-and-after sheet and the stored frames, then play. Not the
+  film alone: they judge the screen, not the grade.
+- One approver named in the stakeholder map: take their note, record
+  it in the app. Not the loudest voice in the room.
+- Two stakeholders who give opposite notes: the approver decides; the
+  rest is recorded as a note. Not a middle grade nobody asked for.
+- A note that breaks skin or the product: reply with the numbers and
+  one safe alternative. Not a refusal without a number.
+- A taste-only note ("warmer"): make it one step, versioned
+  (`look-v2`). Not an edit to the signed look.
+
+Traps: approval by chat only; changing the look during the call;
+showing a sheet from the draft engine as a final.
+
+Reopen if: the approver changes, or the delivery spec does.

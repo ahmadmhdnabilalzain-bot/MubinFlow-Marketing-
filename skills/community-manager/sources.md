@@ -696,3 +696,66 @@ bot wall), so the law's articles were not read there.
 - supports: nothing. Their help centres were not read as text this
   session (script-rendered or login-bound). Everything the library says
   about them is judgment, marked, and every paid one needs the owner
+## S11003
+- title: Pin features of Instagram, Facebook, YouTube, Telegram
+- publisher: platform help centres
+- url: https://help.instagram.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: nothing. The pin pages were not read as text this session
+  (script-rendered or the ids I tried returned no page). Pin advice in the
+  library is judgment, marked, and the admin screen is checked on the day
+
+## S12006
+- title: Learn about comment settings
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9483359
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: None, Basic, Strict, Hold all; held 60 days; subscribers
+  only with minimum time; approved and hidden users; blocked words and
+  links
+
+## S12007
+- title: Manage customer reviews
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3474050
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verified profile replies; reply review up to 30 days; reply
+  shows as the business; reviewer notified and may edit; edit or delete
+  a reply
+
+## S12008
+- title: Tips to get more reviews and write better replies
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7035772
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: short replies, no identical thanks, not promotional,
+  negative review tips, incentives prohibited
+
+## S12009
+- title: Report inappropriate reviews on your Business Profile
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/4596773
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: report only policy violations; evaluation takes days;
+  Reviews Management Tool; extortion scam route
+
+## S12010
+- title: Prohibited and restricted content, Maps user generated content
+- publisher: Google Maps User Generated Content Policy Help
+- url: https://support.google.com/contributionpolicy/answer/7400114
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fake engagement, incentives, conflict of interest, multiple
+  accounts, review gating, on-premises pressure, harassment, personal
+  information

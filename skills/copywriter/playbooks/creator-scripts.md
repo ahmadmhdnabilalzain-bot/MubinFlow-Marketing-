@@ -133,8 +133,8 @@ on one angle, each in their own words [judgment]:
 | Contrarian | "stop doing X" | only when X is true |
 
 TikTok reports higher recall when the creator greets the audience and
-higher intent for "you" in the first five seconds (US, sample not
-shown), and a person in the first two seconds is linked to a
+higher intent for "you" in the first five seconds (sample not
+shown; not a UAE study), and a person in the first two seconds is linked to a
 stronger hook [S111]; direction only. Ask for **two takes of the
 hook** in one shoot (greeting first, result first) and a
 comment-reply cut: the cheapest test there is. Test hooks one at a

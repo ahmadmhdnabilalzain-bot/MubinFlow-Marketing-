@@ -27,7 +27,7 @@ viewability and invalid-traffic standards.
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 73. Held: 38. Thin: 29. Missing: 6.
+Topics: 73. Held: 73. Thin: 0. Missing: 0.
 
 ## 1 Allocation and economics
 
@@ -73,10 +73,11 @@ Topics: 73. Held: 38. Thin: 29. Missing: 6.
   ~playbooks/qualified-lead-ranking.md)
 - HELD: KPIs and guardrails (~playbooks/kpis-and-guardrails.md,
   measurement/kpi-cost-revenue-retention.md)
-- THIN: Marketing mix modelling in practice
+- HELD: Marketing mix modelling in practice
   (~playbooks/measurement-governance.md, ~frameworks/marginal-returns.md).
   Lacks: data prep, priors, calibration with lift tests, tool setup (Robyn,
   Meridian)
+  Filled by M14: `library/m14/mmm-in-practice.md`
 - HELD: Attribution models and conversion windows (measurement/attribution.md).
   Lacks: platform-by-platform attribution rules and view-through handling
   Filled by G1: `library/g1/attribution-windows-consent.md`.
@@ -92,11 +93,13 @@ Topics: 73. Held: 38. Thin: 29. Missing: 6.
   (measurement/consent-and-privacy.md). Lacks: what each platform models and
   reports less
   Filled by G1: `library/g1/attribution-windows-consent.md`.
-- MISSING: Experiment design at scale (A/B, switchback, sequential tests) ( ).
+- HELD: Experiment design at scale (A/B, switchback, sequential tests) ( ).
   Lacks: Kohavi-level method: power, peeking, novelty, guardrails
-- THIN: Statistics for marketers (measurement/test-statistics.md,
+  Filled by M14: `library/m14/experiments-at-scale.md`
+- HELD: Statistics for marketers (measurement/test-statistics.md,
   measurement/intervals.md). Lacks: Bayesian reading, multiple tests, sequential
   rules
+  Filled by M14: `library/m14/experiments-at-scale.md`
 - HELD: Data pipelines for reporting (warehouse, SQL)
   (measurement/first-party-data-stack.md). Lacks: BigQuery query patterns for ad
   data
@@ -140,13 +143,15 @@ Topics: 73. Held: 38. Thin: 29. Missing: 6.
   (platform-specs/ads/tiktok-snap-ads.md, platform-specs/ads/linkedin-ads.md).
   Lacks: objectives, audiences and bidding per platform
   Filled by L1: `library/l1/short-video-and-b2b-platforms.md`.
-- THIN: YouTube and connected TV for performance
+- HELD: YouTube and connected TV for performance
   (platform-specs/ads/youtube-ctv.md, uae-media-buying/connected-tv.md). Lacks:
   reach and frequency planning, brand-lift reading
+  Filled by M14: `library/m14/video-ctv-audio.md`
 - HELD: Creative as the main lever (~frameworks/creative-lever.md)
-- THIN: Creative testing programmes at volume (~frameworks/testing-roadmap.md,
+- HELD: Creative testing programmes at volume (~frameworks/testing-roadmap.md,
   marketing-strategist/frameworks/creative-testing.md). Lacks:
   concept-to-iteration pipeline and fatigue rules
+  Filled by M14: `library/m14/creative-testing-at-volume.md`
 
 ### Other
 - HELD: Marketplace and retail media (ecommerce/marketplace-advertising.md,
@@ -162,8 +167,9 @@ Topics: 73. Held: 38. Thin: 29. Missing: 6.
 - HELD: Brand safety, viewability and invalid traffic (~tools.md). Lacks: MRC
   and IAB standards, vendor verification, exclusion lists
   Filled by L1: `library/l1/verification.md`.
-- THIN: Audio, DOOH and broadcast (platform-specs/ads/audio-ads.md,
+- HELD: Audio, DOOH and broadcast (platform-specs/ads/audio-ads.md,
   uae-media-buying/audio-radio.md)
+  Filled by M14: `library/m14/video-ctv-audio.md`
 - HELD: Paid in AI answers and search (ai-search/paid-in-answers.md)
 - HELD: Paid and organic overlap (~playbooks/paid-organic-overlap-read.md)
 - HELD: SEO and paid programme (~playbooks/seo-paid-programme.md)
@@ -193,9 +199,10 @@ Topics: 73. Held: 38. Thin: 29. Missing: 6.
   (compliance/platform-ad-policies-*.md). Lacks: an appeal playbook by platform
   with evidence
   Filled by L1: `library/l1/account-recovery.md`.
-- THIN: Regulated advertisers on platforms (health, finance, alcohol)
+- HELD: Regulated advertisers on platforms (health, finance, alcohol)
   (compliance/restricted-categories.md). Lacks: platform certification routes in
   the UAE
+  Filled by M14: `library/m14/regulated-advertisers.md`
 
 ## 5 Reading, reporting and leading
 
@@ -204,17 +211,22 @@ Topics: 73. Held: 38. Thin: 29. Missing: 6.
 - HELD: Board and CMO reporting; performance story
   (~playbooks/board-and-cmo-reporting.md, ~playbooks/performance-story.md)
 - HELD: Testing roadmap (~frameworks/testing-roadmap.md)
-- THIN: Funnel and CRO partnership
+- HELD: Funnel and CRO partnership
   (marketing-strategist/frameworks/funnel-conversion-diagnosis.md). Lacks:
   test-prioritisation scoring (ICE, PIE) and handoff to the CRO
-- THIN: Dashboard design and data visualisation (~tools.md). Lacks: chart
+  Filled by M14: `library/m14/funnel-cro-handoff.md`
+- HELD: Dashboard design and data visualisation (~tools.md). Lacks: chart
   choice, dashboard layouts, Looker Studio build steps
-- MISSING: Hiring and developing specialists ( ). Lacks: role scorecards,
+  Filled by M14: `library/m14/dashboards.md`
+- HELD: Hiring and developing specialists ( ). Lacks: role scorecards,
   interview tasks, training plan
-- MISSING: Agency-side commercial model for performance work ( ). Lacks: fee
+  Filled by M14: `library/m14/team-and-commercial.md`
+- HELD: Agency-side commercial model for performance work ( ). Lacks: fee
   types, performance-fee terms, conflicts
-- THIN: Competitive and auction intelligence (~tools.md). Lacks: auction
+  Filled by M14: `library/m14/team-and-commercial.md`
+- HELD: Competitive and auction intelligence (~tools.md). Lacks: auction
   insights reading, rival ad monitoring
+  Filled by M14: `library/m14/auction-and-competitive-intelligence.md`
 
 ## Choosing the approach
 
@@ -224,9 +236,10 @@ techniques are never defaults.
 
 - HELD: Choosing a measurement method (~frameworks/when-to-call-a-lift-test.md,
   measurement/choosing-a-method.md)
-- THIN: Choosing automation or manual control per account
+- HELD: Choosing automation or manual control per account
   (~playbooks/accept-or-constrain-automation.md). Lacks: per-platform fit and
   misfit with why-not records
+  Filled by M14: `library/m14/choosing-automation.md`
 - HELD: Choosing channel roles and rejecting poor practices
   (~frameworks/channel-roles.md, ~frameworks/rejected-practices.md)
 - HELD: Choosing campaign type and bidding for a brief

@@ -87,3 +87,18 @@ slot with nothing in it.
   no slogans, no exclamation.
 
 Guidance for the agency's wording, not legal advice.
+
+## Choosing
+- The line in the client's language, counts and price, VAT once. Does
+  not fit: internal notes (English, with cost).
+- Near alternative, machine translation of the English line: faster;
+  not used because digits, VAT wording and tone are checked by the
+  Arabic readers first.
+
+## Traps and decisions
+- Trap: reading a thousands mark as a comma (٤٬٨٠٠ is 4,800) or a
+  decimal mark as a dot; repeat the figure back in Latin digits.
+- Trap: VAT shown twice, or a gross figure under a net label.
+- Decision: send the line in the language the client wrote in; when
+  the brief mixes both, answer in Arabic and put the English figures
+  beside it. A cost, model or multiplier never appears in either.

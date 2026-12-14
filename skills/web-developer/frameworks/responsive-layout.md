@@ -4,7 +4,7 @@ Use when designing or reviewing layouts across phone, tablet and
 desktop, in both directions of text. The markup and CSS rules live in
 [HTML and CSS](html-css-foundations.md); this file decides the layout.
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## What a senior decides, in order
 
@@ -69,6 +69,41 @@ Verified: 2026-12-10
   the mobile page, so hidden primary content hurts ranking. [S142]
 - Hamburger menu on desktop: hides the navigation that converts.
 
+## Container or viewport query: how to set it
+
+Declare the context on the wrapper, then ask it: `container-type:
+inline-size` makes the wrapper a size container, `container-name`
+lets a rule target one by name, and `@container (min-width: 30rem)`
+applies rules to its children. [S12312] Rules:
+
+- Query the container for components (card, form block, price table),
+  the viewport only for page-level shells (header, grid columns).
+- Name the container once the page has two or more; an unnamed query
+  matches the nearest one and breaks when someone adds a wrapper.
+- Trap: an element cannot query itself; the rule styles descendants,
+  so the container needs a child to style. [judgment]
+- Trap: `container-type: size` also needs a set height, because the
+  element stops sizing from its content; use `inline-size` unless the
+  design needs both axes.
+- Trap: a container query that changes the container's own width loops.
+  Keep what you change inside the container. [judgment]
+
+## Choosing
+
+- **Media (viewport) queries**: the page shell, navigation, one-off
+  landing pages. Fits every brief; wrong for a card reused in a
+  sidebar and a main column.
+- **Container queries**: a design system, a product card used in a
+  grid and a drawer, a configurator panel. Wrong where a client's
+  browser list lacks support; check the client's analytics first.
+  Near alternative: `clamp()` fluid values, which need no query.
+- **Fluid only (`clamp()`, `fr`, `minmax()`)**: type and spacing that
+  change smoothly. Wrong for a layout that must change shape.
+- **Adaptive (separate arrangement)**: a data table to cards, a mega
+  menu to a drawer. Keep these to two or three.
+- Decide by reuse: one place, use a media query; many places, use a
+  container query. [judgment]
+
 ## How this agent gets the result
 
 - Screens: `site_look` with `view` set to `desktop` and `mobile`
@@ -83,7 +118,13 @@ Verified: 2026-12-10
 
 - Desktop layout shrunk, not rebuilt, so the primary action sits
   below three screens on phone. Catch: first screen at 390 by 844.
-- Hero `100vh` cut by the browser toolbar; use `100svh`.
+- Hero `100vh` cut by the browser toolbar; use `100svh`. The vendor
+  reference says every default viewport unit (`vh`, `vw`) equals its
+  large version today (`lvh`), so `vh` is the one the toolbar hides.
+  Use `svh` for a hero that must show whole, `dvh` for a panel that
+  should follow the toolbar as it moves, `lvh` for a backdrop that may
+  sit under it. `dvh` changes while scrolling, so never put layout
+  that must stay still inside it. [S12311]
 - Horizontal scroll at 320 px caused by one wide element. Catch: the
   320 px test.
 - Arabic layout that mirrors a carousel's controls but not its order.

@@ -142,3 +142,14 @@ is stated as expected; each opportunity names `needs`.
 - A forecast "from the market". Fix: delete it.
 
 Effort: about two hours; six to eight looks. Stop at three opportunities.
+
+## Choosing
+
+- Outside assessment: fits a signed client with no ad account shared
+  yet, or a prospect's first call. Does not fit a client who can
+  share exports; use the [audit](audit.md), which sees spend.
+- Ad library read: fits finding who else buys the client's queries.
+  It cannot show the client's own spend; an empty library proves
+  nothing.
+- Three opportunities and stop: fits the two-hour effort. A full plan
+  does not fit, because the figures it needs sit inside an account.

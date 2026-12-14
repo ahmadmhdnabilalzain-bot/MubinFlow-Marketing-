@@ -39,9 +39,10 @@ The brief month by month; the written spec lines (sizes, 4K); the
   from a smaller package; no discount is given (4ch)
   ([price rule](
   ../frameworks/price-rule.md)).
-- A page that cannot be read: leave that price empty, tag the row
-  `[unverified]` with reason and date; the month's sheet is
-  incomplete, not priced or issued; tell the Operations Manager, and
+- A page that cannot be read: the row keeps its last dated reading,
+  tagged `[unverified]` with reason and date (a row never read stays
+  empty and the month's sheet is incomplete, not priced or issued);
+  tell the Operations Manager, and
   the Managing Director when the row is over 10% of the total
   ([refresh](refresh-rate-card.md)). Where the provider publishes
   no rate for the tier asked (4K, a landscape cut), keep the derived,
@@ -63,3 +64,12 @@ One average price for the whole period; the monthly prices averaged;
 
 ## Effort
 About an hour for three months; a change of mix, ten minutes a month.
+
+## Choosing
+- Fits: two or more months whose mix changes (launch, campaign,
+  season). Does not fit: a steady month repeated; one sheet times the
+  months is fine when each month is the same.
+- Round each month, sum the months: the client pays each month's
+  price. Near alternative, round once on the summed cost: up to AED 10
+  a month cheaper; shown as a note, not used.
+- A month 30 days after the card is re-read before issue; name which.

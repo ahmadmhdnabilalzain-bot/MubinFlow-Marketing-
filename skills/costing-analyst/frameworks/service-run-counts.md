@@ -69,3 +69,11 @@ line.
 - Leaving out the review, Arabic or reader runs of a Gulf client.
 - Adding a fourth route line or a provider fee.
 - Applying 1 / 0.9 to the text runs.
+
+## Choosing
+- A counted run: use it. A playbook with no counted run: the nearest
+  counted run of the same agent, tagged `[unverified]` until counted.
+- A page count: a site is fixed runs plus pages x the per-page run;
+  a repeated template is one build plus copy and still each.
+- Near alternative, a flat price per page: ignores Arabic runs and
+  review; not chosen.

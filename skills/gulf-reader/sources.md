@@ -495,3 +495,98 @@ Every volatile fact in this pack cites one of these.
   Friday 2 January 2026 the Friday sermon and prayer is at 12.45pm, about
   30 minutes earlier than the 1.15pm time standardised in 2022 (full page
   read; page updated 9 January 2026)
+
+## S9900
+- title: Arabic Timed Text Style Guide
+- publisher: Netflix Backlot Help Center
+- url: https://backlothelp.netflix.com/hc/en-us/articles/215517947
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 42 characters per line; reading speed up to 20 characters per
+  second (adult) and 17 (children's); hashtag text is transliterated,
+  translated or left as the symbol; numbers and currency spelled out in
+  places (full page read)
+
+## S9901
+- title: camel_tools.dialectid
+- publisher: CAMeL Tools documentation (CAMeL Lab, NYU Abu Dhabi)
+- url: https://camel-tools.readthedocs.io/en/stable/api/dialectid.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: identifies 25 Arabic city dialects plus Modern Standard Arabic;
+  label table has Doha, Muscat, Riyadh and Jeddah as Gulf and no UAE city;
+  not available on Windows (full page read)
+
+## S9902
+- title: Arabic Dialect Identification in the Wild (Salameh, Bouamor,
+  Habash 2018, "Fine-Grained Arabic Dialect Identification")
+- publisher: ACL Anthology, COLING 2018
+- url: https://aclanthology.org/C18-1113.pdf
+- published: 2018
+- retrieved: 2026-12-14
+- tier: P
+- supports: exact-city accuracy of 67.9% for sentences of about 7 words
+  (abstract and results read)
+
+## S9903
+- title: Gumar, the Gulf Arabic corpus
+- publisher: CAMeL Lab, New York University Abu Dhabi
+- url: https://camel.abudhabi.nyu.edu/gumar/?page=about&lang=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a Gulf Arabic corpus drawn from online forum novels (about 1,200
+  documents), searchable on the site; its "Gulf" covers all six Gulf
+  Cooperation Council states, not the UAE alone (about page read)
+
+## S9904
+- title: arabiCorpus
+- publisher: Brigham Young University, College of Humanities
+- url: https://arabicorpus.byu.edu/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: searchable newspaper, novel and Quran sections; the page says
+  the site will be taken down on 1 July 2027 (front page read)
+
+## S9905
+- title: Search operators that can refine web searches
+- publisher: Google Search Help
+- url: https://support.google.com/websearch/answer/2466433
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: quotation marks for an exact phrase; site: with no space after
+  the colon; minus to exclude a word (relevant excerpts read)
+
+## S9906
+- title: Build a query (search Posts)
+- publisher: X Developer Platform documentation
+- url: https://docs.x.com/x-api/posts/search/integrate/build-a-query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: lang: filter, -is:retweet and has:media operators, OR grouping
+  and a worked build-up of a query (excerpts read; Arabic code not tested)
+
+## S9907
+- title: Language and region support, text to speech
+- publisher: Microsoft Learn (Azure AI Speech)
+- url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support?tabs=tts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: locale ar-AE (Arabic, United Arab Emirates) with two standard
+  voices, ar-AE-FatimaNeural and ar-AE-HamdanNeural (table read)
+
+## S9908
+- title: Arabic chat alphabet (Arabizi)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Arabic_chat_alphabet
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Latin letters and numerals used for informal dialect; varies by
+  dialect; used first by youth and now also in advertising (lead read)

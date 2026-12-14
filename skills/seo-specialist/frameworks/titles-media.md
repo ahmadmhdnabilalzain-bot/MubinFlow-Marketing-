@@ -114,3 +114,30 @@ the bidirectional order can move the brand to the other end.
 - Titles that are identical across language versions. Detect: crawl
   duplicates across `/ar/` and `/en/`.
 - Truncated brand names on mobile: shorten the brand suffix.
+
+
+## What Google reads to build the title link (read 2026-12-14)
+
+Sources, in the page's own words [S12209]: the `<title>` element, the
+main visual title, headings such as H1, `og:title`, large prominent
+text, other page text, anchor text on and to the page, and WebSite
+structured data. A rewrite happens when the title is half empty
+(`| Site Name`), obsolete, repeated boilerplate, or in another script
+than the page. Updates need a recrawl: days to weeks [S12209].
+Rules to apply: one distinct title per page, brand once at the start
+or end, the same language and script as the page, no price text that
+goes stale. Request a recrawl after a change; do not edit again
+within the week.
+
+## Choosing
+
+- Brief: rewrite 300 titles. Template formula plus a hand-written set
+  for the top 20 pages; test one template group against a control.
+- Brief: Arabic titles truncating. Measure rendered width; cut the
+  qualifier, then the place, never the main phrase.
+- Brief: Google rewrites our titles. Align H1 and title, remove
+  boilerplate; do not fight it page by page.
+- Brief: image-heavy store. Compress and size before alt-text work;
+  LCP gains pay first.
+- Brief: video content. Host on a page where the video is the main
+  content with a valid thumbnail; YouTube is a separate asset.

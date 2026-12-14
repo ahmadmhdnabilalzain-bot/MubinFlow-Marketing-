@@ -59,6 +59,19 @@ it sits on, never a word count.
 4. Under by more than 8 per cent: lengthen a gap or add a breath at
    an idea break; never stretch a word.
 
+## Choosing
+
+- A line too long for its slot: cut words first, then ask for a
+  cutaway, then a faster read of at most 8 per cent. Never a larger
+  speed change; the voice rushes.
+- A slow brand (heritage, medical): pace 2.2 to 2.5 words a second
+  and longer pauses; a young brand can sit near 3. Match the brand,
+  not the clock.
+- A breath: keep it at a line start when it is natural, trim it when
+  it falls on a number or a name; never remove every breath.
+- A language version: re-time from the new script; Arabic runs
+  longer than English for the same idea.
+
 ## Failure modes
 
 - Reading speed set for English, applied to Arabic: Arabic ends early

@@ -244,6 +244,37 @@ the example, in USD micros, and stand for the host's own estimate calls.
 - rr-s2, the cup lifts with a distorted hand: trigger, hand row refused;
   fall-back, drop the lift; keep the lights and the stillness.
 
+## Alternatives rejected
+
+- rr-still-1, rr-still-3a, rr-still-3b: Chosen: GPT Image 2.6 edit
+  because the box must stay unchanged.
+  - Rejected 1: Soul 2.0. Why: it builds a new look and does not hold a
+    supplied box. Tried: no.
+  - Rejected 2: a composite of the box photograph on a generated plate.
+    Why: light and shadow would need a bench day not in the schedule.
+    Tried: no.
+  - Reopen when: a bench day is booked.
+- rr-s1, rr-s2, rr-s3: Chosen: Seedance 2.5 from a still because the
+  still fixes the first frame.
+  - Rejected 1: text to video. Why: the box would be drawn again each
+    run. Tried: no.
+  - Rejected 2: a still with a pan on the bench. Why: the brief asks
+    for steam and a hand. Tried: no.
+  - Reopen when: the brief drops the hand.
+- rr-still-2: Chosen: Soul 2.0 because the person is new and from text.
+  - Rejected 1: GPT Image 2.6. Why: it gave a stiffer figure from
+    behind in the first test. Tried: yes (1 frame).
+  - Rejected 2: a supplied photograph of a person. Why: none cleared
+    for this use. Tried: no.
+  - Reopen when: a consent id is on file.
+- rr-voice-1, rr-music-1: Chosen: ElevenLabs because the voice and
+  the music stay in one licence.
+  - Rejected 1: a second voice host. Why: a second licence to read for
+    no gain. Tried: no.
+  - Rejected 2: library music. Why: the cue length and the film's cut
+    would not match. Tried: no.
+  - Reopen when: the client names a track.
+
 ## Total
 - Total: 6420000, within the reserve of 9000000
 - Over the reserve: Not applicable:

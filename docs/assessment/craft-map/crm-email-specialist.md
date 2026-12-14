@@ -4,7 +4,7 @@ Unit M2 (4gt, 4gw). Packs read: `crm-email-specialist`, `app-marketing`,
 `compliance`, `document-shapes`, `ecommerce`, `industry-playbooks`,
 `measurement`, `platform-specs`, `taste`, `uae-market`.
 
-Topics: 75. Held: 49. Thin: 24. Missing: 2.
+Topics: 75. Held: 51. Thin: 23. Missing: 1.
 
 ## Sources the map is built from
 
@@ -132,11 +132,12 @@ missing is stated.
 - DM funnels (Instagram, Messenger): **held**.
   `crm-email-specialist/playbooks/dm-funnels.md`,
   `frameworks/dm-platform-limits.md`
-- Chatbots and AI replies: **thin**.
-  `crm-email-specialist/frameworks/chatbots-ai-replies.md`; no bot design, flow
-  and handover method
-- Voice, call-centre and callbacks: **missing**. No call-centre, callback and
-  voice-agent method
+- Chatbots and AI replies: **held**.
+  `crm-email-specialist/frameworks/chatbots-ai-replies.md`,
+  `crm-email-specialist/library/e3/chatbot-voice-callback.md`
+- Voice, call-centre and callbacks: **held**.
+  `crm-email-specialist/library/e3/chatbot-voice-callback.md` (callback and
+  WhatsApp calling; no phone-menu build, which needs the owner)
 - Message queues and stale rules: **held**.
   `crm-email-specialist/frameworks/message-queue-and-stale-rules.md`
 - Opt-in capture and list growth: **held**.

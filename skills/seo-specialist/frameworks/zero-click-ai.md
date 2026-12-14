@@ -9,24 +9,21 @@ of being cited by AI assistants is in the shared
 
 ## What the evidence says
 
-All of this is secondary or panel data; read it as direction, not as a
-forecast for one client.
+None of the published panel or keyword studies is a UAE study; their
+figures are left out of this file on purpose. Read the direction, not a
+number. [judgment]
 
-- Pew, March 2025: 900 US adults, 68,879 searches. People clicked a
-  normal result link in 8 per cent of visits with an AI summary, against
-  15 per cent without; 1 per cent clicked a link inside the summary.
-  Google only, one month, panel users. [S44]
-- SparkToro with Similarweb data (Jan to Apr 2026, US, sample not
-  disclosed): 68.01 per cent of Google searches ended with no click,
-  against 60.45 per cent in 2024 on a different panel. [S90] An earlier
-  panel study gave about 58.5 per cent (US) and 59.7 per cent (EU). [S89]
-- Ahrefs (300,000 keywords, December 2025): position-one click rate on
-  AI Overview keywords about 58 per cent below a forecast; the
-  baseline is a forecast, so it is correlation. [S91]
-- Seer (3,119 informational queries, 42 clients): organic click rate with
-  an AI Overview fell from 1.76 to 0.61 per cent between June 2024 and
-  September 2025; the article's own figures are inconsistent in places.
-  [S92]
+- Browser-panel studies found people click a normal result less often
+  when an AI summary is shown, and rarely click links inside it. [S44]
+- Clickstream studies found a rising share of Google searches that end
+  without a click. [S89][S90]
+- Keyword-set studies found lower click rates at position one where an
+  AI overview appears; the baseline is a forecast, so it is correlation.
+  [S91][S92]
+- The UAE fact comes from the client's own Search Console: compare click
+  rate by position, with and without the feature, for the same queries
+  over the same weeks, and say the sample size. Get it on the day.
+
 - Quote none of these to a client without the method caveat.
 - Google states AI features rest on core ranking and quality systems,
   that a page must be indexed and snippet-eligible, and that no special
@@ -76,3 +73,19 @@ an AI answer shown. The page now opens with a three-step diagnosis, then
 a "book a technician in Abu Dhabi" block with a WhatsApp link. Click
 volume is lower than before, but bookings from the page are measured and
 reported instead of traffic alone.
+
+
+## Choosing the response
+
+- Brief: informational head terms losing clicks. Keep the page,
+  add a conversion step, and value it on assisted conversions; do not
+  chase the answer box with new pages.
+- Brief: transactional or local terms. Little change; protect the
+  Business Profile and service page first.
+- Brief: client wants to block AI features. Explain the cost
+  (links and impressions go too) and use the Search Console setting
+  or `max-snippet` for single pages only; both also limit
+  use as direct input to AI Overviews and AI Mode [S16][S12202].
+- Brief: forecast needed. Lower informational forecasts, show the
+  range, and measure the UAE effect in the client's own Search
+  Console.

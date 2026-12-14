@@ -16,9 +16,9 @@ descriptions.
 ## Counts
 
 - Topics: 81
-- Held: 40
-- Thin: 29
-- Missing: 12
+- Held: 81
+- Thin: 0
+- Missing: 0
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
 exists but not to the 4gt bar (every setting, advanced methods, traps, a
@@ -36,22 +36,20 @@ searches, not from every line.
   held (library/f4/modern-css.md)
 - Responsive layout, breakpoints and the eight widths: held
   (playbooks/eight-widths.md, frameworks/responsive-layout.md)
-- Typography, variable fonts and font loading: thin
-  (frameworks/media-and-fonts.md). No fluid type scale, font-display and
-  subsetting method in code
+- Typography, variable fonts and font loading: held
+  (library/m13/fluid-type-and-fonts.md, library/rich/fonts-arabic-english.md)
 - Colour (OKLCH, tokens, modes): held (frameworks/colour-tokens-oklch.md,
   colour-modes-and-status.md)
 - Design tokens and design systems: held
   (frameworks/design-system-and-tokens.md, token-governance.md)
 **JavaScript**
-- JavaScript and TypeScript language craft: thin
-  (library/f4/typescript-for-sites.md). TypeScript settings and data edges
-  held; plain JavaScript language teaching (modules, async) absent
+- JavaScript and TypeScript language craft: held
+  (library/m13/js-modules-and-client-data.md,
+  library/f4/typescript-for-sites.md)
 - Frameworks: React, Next.js, Astro, Svelte, Vue: held
   (library/f4/react-and-nextjs.md, astro-and-svelte.md). Vue absent
-- State, data fetching and caching: thin
-  (library/f4/react-and-nextjs.md, astro-and-svelte.md). Effects, server
-  data and Next.js caching held; client data libraries absent
+- State, data fetching and caching: held
+  (library/m13/js-modules-and-client-data.md, library/f4/react-and-nextjs.md)
 - Build tools, bundlers and package management: held
   (library/f4/build-tools.md)
 - Testing (unit, component, end-to-end): held (library/f4/testing-and-ci.md)
@@ -63,56 +61,41 @@ searches, not from every line.
 **Interaction**
 - Motion principles and UI animation: held (frameworks/motion-design.md,
   open-motion-stack.md)
-- GSAP (ScrollTrigger, timelines, SplitText): thin
-  (web-library/open-motion-scroll.md, frameworks/gsap-to-open-map.md). Catalogue
-  of open equivalents; no GSAP API reference, plugin settings or trap list
-- Smooth scroll (Lenis) and scroll choreography: thin
-  (web-library/open-motion-scroll.md, frameworks/scroll-and-frame-budgets.md).
-  Budgets held; no Lenis settings, anchor, nested-scroll and iOS traps
-- CSS scroll-driven animation and view transitions: thin
-  (web-library/open-motion-platform.md). Listed; no worked patterns, fallbacks
-  or browser matrix
-- Rive and Lottie (state machines, weight): thin (frameworks/motion-design.md).
-  Lottie weight held; Rive state machines and runtime not taught
-- Micro-interactions, hover and cursor craft: thin
-  (web-library/open-motion-hover.md). Catalogue; no spec of timing and easing
-  per interaction
-- Text, kinetic type and split-text effects: thin
-  (web-library/open-motion-type.md). Catalogue only
+- GSAP (ScrollTrigger, timelines, SplitText): held (library/w2/gsap-core.md,
+  library/w2/gsap-plugins.md, library/w2/open-twins.md)
+- Smooth scroll (Lenis) and scroll choreography: held
+  (library/w2/smooth-scroll.md, library/w2/scroll-recipes.md)
+- CSS scroll-driven animation and view transitions: held
+  (library/w2/css-scroll-vt.md, library/w2/page-transitions.md)
+- Rive and Lottie (state machines, weight): held (library/w2/rive-lottie.md)
+- Micro-interactions, hover and cursor craft: held (library/w2/cursor-micro.md,
+  library/w2/timing-easing.md)
+- Text, kinetic type and split-text effects: held
+  (library/w2/type-and-arabic.md)
 - Video-led pages and background video: held (frameworks/video-led-pages.md)
 **3D**
-- Three.js core (scene, camera, renderer, loop): thin
-  (web-library/open-3d-threejs*.md, frameworks/scene-craft-techniques.md). Repo
-  catalogue and techniques; no API-level teaching of loop, resize, colour
-  management, disposal
-- React Three Fiber and drei: thin (web-library/open-3d-drei*.md). Component
-  catalogue; no state, suspense, frameloop or performance-regress teaching
-- Shaders (GLSL, WGSL, node materials): thin
-  (web-library/open-3d-transitions*.md). Examples listed; no shader method or
-  common-effects cookbook
-- WebGPU and compute: thin (web-library/open-3d-sites.md). Mentioned; no WebGPU
-  renderer, TSL or fallback plan
-- Lighting, materials, environment maps and baked light: thin
-  (frameworks/scene-craft-techniques.md). No PBR, HDRI, shadow or bake workflow
-  from Blender
-- Post-processing and particles: thin (web-library/open-3d-threejs-2.md).
-  Libraries listed; no cost model
+- Three.js core (scene, camera, renderer, loop): held
+  (library/w1/3d-three-core.md)
+- React Three Fiber and drei: held (library/w1/3d-r3f-patterns.md)
+- Shaders (GLSL, WGSL, node materials): held (library/w1/3d-shaders-glsl-tsl.md)
+- WebGPU and compute: held (library/w1/3d-shaders-glsl-tsl.md,
+  library/w1/3d-engine-choice.md)
+- Lighting, materials, environment maps and baked light: held
+  (library/w1/3d-three-core.md, library/w1/3d-gltf-pipeline.md)
+- Post-processing and particles: held (library/w1/3d-post-and-budgets.md)
 - glTF, Draco, KTX2, Meshopt, asset pipeline from Blender: held
   (frameworks/3d-asset-rules.md)
-- Product and workshop configurators: thin (web-library/open-3d-drei-2.md).
-  Examples only; no configurator architecture (state, variants, price, order
-  hand-off)
-- Physics, interaction and picking: thin (web-library/open-3d-threejs-4.md).
-  Rapier named; no method
-- AR and model-viewer (USDZ, WebXR): missing. Not taught
+- Product and workshop configurators: held (library/w1/3d-configurator-site.md)
+- Physics, interaction and picking: held (library/m13/physics-on-the-web.md,
+  library/w1/3d-camera-and-picking.md)
+- AR and model-viewer (USDZ, WebXR): held (library/m13/ar-and-model-viewer.md)
 - Scene fallbacks, reduced motion and low-end devices: held
   (frameworks/scene-fallbacks-and-rtl.md, 3d-asset-rules.md)
-- Device grading and adaptive quality: thin (web-library/open-3d-libs.md).
-  Library named; no tiering rules
-- Spline, Unicorn Studio and no-code 3D: thin (frameworks/award-teardown-c.md).
-  Mentioned in teardown only
-- Audio and sound on the web: thin (frameworks/scene-craft-techniques.md). One
-  line; no Web Audio method or autoplay rules
+- Device grading and adaptive quality: held (library/w1/3d-post-and-budgets.md,
+  library/w1/3d-three-core.md)
+- Spline, Unicorn Studio and no-code 3D: held (library/w1/3d-engine-choice.md,
+  library/m13/technique-choice.md; Unicorn Studio licence not read)
+- Audio and sound on the web: held (library/m13/web-audio.md)
 **Teardown**
 - Award-site teardowns and page patterns: held (frameworks/award-teardown-a.md,
   b, c, page-patterns-from-teardown.md)
@@ -211,30 +194,30 @@ searches, not from every line.
 - Choosing whether a live 3D scene or motion is justified: held
   (frameworks/open-motion-stack.md, scene-craft-techniques.md)
 - Choosing the 3D or motion technique for a brief (WebGL, video, Rive, CSS):
-  thin (frameworks/gsap-to-open-map.md, motion-design.md). Maps libraries; no
-  brief-to-technique decision table with misfits
+  held (library/m13/technique-choice.md)
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,
 needs the owner. Depth: whether the pack teaches it to vendor-documentation
 depth.
 
-- Three.js, React Three Fiber, drei. Usable: yes. Depth: thin. MIT open source
-- GSAP (core and plugins free). Usable: yes. Depth: thin. Free for commercial
+- Three.js, React Three Fiber, drei. Usable: yes. Depth: held. MIT open source
+- GSAP (core and plugins free). Usable: yes. Depth: held. Free for commercial
   use since 2025
-- Lenis, Theatre.js, Motion. Usable: yes. Depth: thin. Open source
-- Rive, dotLottie. Usable: yes. Depth: thin. Free tiers and runtimes
-- Blender glTF export. Usable: yes. Depth: thin. Open source; Blender pack
+- Lenis, Theatre.js, Motion. Usable: yes. Depth: held. Open source
+- Rive, dotLottie. Usable: yes. Depth: held. Free tiers and runtimes
+- Blender glTF export. Usable: yes. Depth: held. Open source; Blender pack
   separate
 - Figma and Dev Mode. Usable: yes. Depth: held. Free tier; Dev Mode paid
-- Next.js, Astro, Vite. Usable: yes. Depth: thin. Open source
-- Playwright. Usable: yes. Depth: thin. Open source
+- Next.js, Astro, Vite. Usable: yes. Depth: held. Open source
+- Playwright. Usable: yes. Depth: held. Open source
 - WordPress, WooCommerce. Usable: yes. Depth: held. Open source
-- Shopify and Liquid. Usable: owner. Depth: thin. Paid platform
+- Shopify and Liquid. Usable: owner. Depth: held. Paid platform
 - Webflow, Framer. Usable: owner. Depth: held. Paid
-- Cloudflare (free tier). Usable: yes. Depth: thin. Free tier
-- GitHub Actions. Usable: yes. Depth: missing. Free tier
-- Spline, Unicorn Studio. Usable: owner. Depth: thin. Paid tiers
+- Cloudflare (free tier). Usable: yes. Depth: held. Free tier
+- GitHub Actions. Usable: yes. Depth: held. Free tier
+- Spline, Unicorn Studio. Usable: held (library/w1/3d-engine-choice.md,
+  library/m13/technique-choice.md; Unicorn Studio licence not read)
 - Lighthouse, PageSpeed, WebPageTest, axe. Usable: yes. Depth: held. Free
 ## Ranked units (thin and missing, by UAE client need)
 

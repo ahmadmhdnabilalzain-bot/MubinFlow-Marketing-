@@ -57,6 +57,18 @@ the two sources' own pages again before a real delivery. [S20][S21]
 5. A generated sound that is stereo-only has no objects. Tell the
    client that an "immersive" claim is not honest for it.
 
+## Choosing
+
+- Social, web, streaming ads, UAE radio: stereo checked in mono. A
+  spatial mix fits none of these and costs a second mix.
+- A music release for a service that plays Atmos: spatial from
+  multitracks; a stereo file "made Atmos" does not fit.
+- A cinema booking: the 5.1 print master, or Atmos only if the
+  booking says so. A venue showroom with a known array: a mix to
+  that array, tested in the room.
+- A client who wants it "because it sounds premium": offer a careful
+  stereo mix and state the price of the second mix.
+
 ## Delivery formats by destination (summary)
 
 - Social and streaming ads: stereo, loudness from the platform's own

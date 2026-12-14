@@ -86,3 +86,22 @@ and the graded-frame teal differ by 11 degrees after the look. The
 note to the designer gives the graded-frame hex for the Reel
 thumbnail and the sheet hex for the logo; the web hero poster is
 exported sRGB and the two patches are compared at 6 degrees.
+
+## Choosing
+
+- Brand flat graphics (logos, bars, type): the brand hex, delivered as
+  sRGB with the profile embedded. Not the graded frame: the frame is
+  photographed light.
+- Photographed product in stills: the graded frame, matched to the
+  reference swatch. Not the hex: the product is not a flat colour.
+- Web hero beside a film: export tagged BT.709, check in two
+  browsers. Not a file you have not opened in a browser.
+- A seasonal accent: a named variant of the look, base unchanged.
+  Not an edit to the base.
+- Work inside Figma, Canva or Adobe tools: send the designer a spec
+  and judge the exports. Not a file you cannot see.
+
+Traps: a hex that was sampled from a compressed grab; stills exported
+untagged; a thumbnail graded apart from the film.
+
+Reopen if: the brand palette changes.

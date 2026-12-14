@@ -26,3 +26,11 @@ Not seen: a page behind a sign-in (GoodFirms) was not read.
    Report the placement to the Managing Director.
 
 Guidance for the agency's pricing, not legal or tax advice.
+
+## Choosing
+- Use a range to place a package, not to set a price: the price is
+  cost x 5. A benchmark from a page a vendor sells against is tier X.
+- Match scope first (posts, platforms, languages, films); then place
+  "above, inside or below" with both figures and units.
+- Near alternative, a rival's rate card: only when public and dated;
+  none is read here. Never move the price toward a benchmark.

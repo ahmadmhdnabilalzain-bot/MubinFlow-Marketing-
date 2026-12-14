@@ -25,7 +25,7 @@ account leadership, client health and retention.
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 65. Held: 59. Thin: 6. Missing: 0.
+Topics: 65. Held: 65. Thin: 0. Missing: 0.
 
 ## 1 Brief and request handling
 
@@ -127,9 +127,9 @@ Topics: 65. Held: 59. Thin: 6. Missing: 0.
   ~checklists/dashboard-review.md)
 - HELD: Regulated launch handling (~playbooks/regulated-launch.md)
 - HELD: Onboarding review (~checklists/onboarding-review.md)
-- THIN: Crisis communication with the client (~frameworks/bad-news-recovery.md,
-  marketing-strategist/frameworks/crisis-and-complaint-response.md). Lacks: a
-  client-side crisis desk method and approvals clock
+- HELD: Crisis communication with the client (~frameworks/bad-news-recovery.md,
+  ~library/m11/client-crisis-desk.md,
+  ~library/m11/playbook-run-a-client-crisis-desk.md)
 - HELD: Invoicing queries and overdue-payment conversations
   (~library/g8/chase-payment.md, ~library/g8/invoicing-queries)
 - HELD: Contract awareness: SLAs, IP, liability as the client sees them
@@ -138,10 +138,10 @@ Topics: 65. Held: 59. Thin: 6. Missing: 0.
 ## 6 Leading and tools
 
 - HELD: Team leadership of specialists (~playbooks/team-leadership.md)
-- THIN: Time and capacity conversations with the PM
-  (~frameworks/working-with-pm.md). Lacks: utilisation-aware promising
-- THIN: Client portal, shared workspace and reporting hygiene (~tools.md).
-  Lacks: vendor-level setup of a client workspace
+- HELD: Time and capacity conversations with the PM
+  (~frameworks/working-with-pm.md, ~library/m11/capacity-promising.md)
+- HELD: Client portal, shared workspace and reporting hygiene (~tools.md,
+  ~library/m11/client-workspace.md)
 - HELD: CRM and account notes discipline
   (~library/g8/crm-log.md)
 - HELD: Industry fluency: reading a client's sector economics
@@ -157,16 +157,14 @@ Does the pack teach how to pick between options for a given brief
 (fit, misfit, why not the alternatives)? Rule: `LEDGER.md` 4gx,
 techniques are never defaults.
 
-- THIN: Choosing how to present or escalate by client type
-  (~playbooks/escalation-talks.md). Lacks: a fit table by client size, sector
-  and decision style
+- HELD: Choosing how to present or escalate by client type
+  (~library/m11/choosing-by-client-type.md)
 - HELD: Offering options with a recommendation
   (~playbooks/recommend-after-assessment.md)
-- THIN: Choosing a report format by audience (~playbooks/monthly-report.md).
-  Lacks: options per reader with why-not
-- THIN: Choosing the scope option in a change
-  (~frameworks/negotiation-scope.md). Lacks: a trade-off table with rejected
-  options recorded
+- HELD: Choosing a report format by audience
+  (~library/m11/choosing-report-format.md)
+- HELD: Choosing the scope option in a change
+  (~library/m11/choosing-scope-option.md)
 
 ## Tools a top account manager uses
 

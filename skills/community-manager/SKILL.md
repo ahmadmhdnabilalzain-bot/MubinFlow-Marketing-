@@ -200,15 +200,15 @@ Specialist.
   write to people who fear for a relative.
 - [Religion and our own error](frameworks/religion-and-our-own-error.md):
   read when a post uses scripture or a scholar is named, at any hour.
-- [Clinic review replies](frameworks/clinic-review-replies.md),
-  [patient enquiries](frameworks/patient-enquiries-and-privacy.md): read
-  for clinic reviews and any "is X a patient" question.
-- [Review attacks and extortion](frameworks/review-attacks-and-extortion.md):
-  read for a wave of reviews or a demand for money.
+- [Clinic reviews](frameworks/clinic-review-replies.md),
+  [patient enquiries](frameworks/patient-enquiries-and-privacy.md),
+  [review attacks](frameworks/review-attacks-and-extortion.md): read for
+  clinic reviews, "is X a patient", a wave of reviews or a money demand.
 - [Cover budget](frameworks/cover-budget-and-honest-figure.md): read to
   split a few hours of cover and report the honest figure.
 - [Channels, tools, insight](library/j5/index.md): read for Discord,
   Telegram, Slack, bots, tickets, coding, rumours, dialect, seasons.
+- [Pins, formats, creators](library/m11/index.md): read for "which channel".
 
 ## Templates
 - [engagement-log](templates/engagement-log.md): read to log a week.

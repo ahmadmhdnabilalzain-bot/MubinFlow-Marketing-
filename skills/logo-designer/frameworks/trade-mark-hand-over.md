@@ -1,6 +1,6 @@
 # Framework: the trade mark hand-over
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -24,6 +24,26 @@ advice. We make no claim the mark is registrable, available or unique.
 - Whether an Arabic-script mark and its transliteration are treated as
   one mark in examination was not found: ask the client's agent
   [unverified].
+
+## Reading attempt, 14 Dec 2026
+
+The government service page on registering a trade mark returned an
+empty shell and the WIPO Nice page returned no text, so none of the
+facts above was re-read today. They stay as dated at the first read
+and the client's agent confirms each against the official source of
+the day. The note says "read on the date shown", never "current".
+
+## Choosing
+
+- The one-page note and stop: fits every logo job; the sale is a
+  mark, not a filing. Why not a search report: we do not search the
+  register and must not look as if we did.
+- A referral to the client's own agent or lawyer: fits a client who
+  plans to file, or whose field is crowded. Near alternative, an
+  offer to file for them: contacts an authority and takes money, so
+  it needs the owner and a licensed UAE agent.
+- Naming classes: fits when the brief names the goods or services.
+  Why not guess: the wrong class gives false comfort.
 
 ## The step, as the client sees it
 

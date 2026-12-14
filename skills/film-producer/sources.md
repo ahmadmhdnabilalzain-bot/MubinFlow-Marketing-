@@ -199,3 +199,157 @@ the files of the units that cite them.
 - supports: the sunrise and sunset method (0.833 degrees refraction
   at the horizon), accuracy within a minute below 72 degrees latitude
   and the caution that observed values vary
+
+## S10900
+- title: DCP-o-matic users' manual, contents and Introduction
+- publisher: Carl Hetherington (DCP-o-matic)
+- url: https://dcpomatic.com/manual/html/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the tool list (make, verify, play DCPs, KDMs, disk writer) and
+  that DCP-o-matic is free and open source under the GNU GPL
+
+## S10901
+- title: DCP-o-matic manual, chapter 7, DCP settings
+- publisher: Carl Hetherington (DCP-o-matic)
+- url: https://dcpomatic.com/manual/html/ch07.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ISDCF naming, content type, SMPTE as the default standard,
+  container, 2K unless 4K is worth it, JPEG2000 bandwidth 50 to 250 Mbit/s
+  with most commercial DCPs at 75 to 125, encodes taking hours
+
+## S10902
+- title: DCP-o-matic manual, chapter 12, Frame rates
+- publisher: Carl Hetherington (DCP-o-matic)
+- url: https://dcpomatic.com/manual/html/ch12.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: only 24 fps and 48 kHz guaranteed on all DCI projectors; 25, 30,
+  48, 50, 60 often supported; a 25 fps source in a 24 fps DCP runs slower with
+  audio resampled
+
+## S10903
+- title: DCP-o-matic manual, chapter 19, Verifying DCPs
+- publisher: Carl Hetherington (DCP-o-matic)
+- url: https://dcpomatic.com/manual/html/ch19.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the verifier reports errors, Bv2.1 errors and warnings; errors
+  include hash mismatches, missing asset-map files, SMPTE and Interop mixed,
+  audio not 24-bit, a frame over 250 Mbit/s
+
+## S10904
+- title: DCP-o-matic manual, chapter 20, Writing DCPs to disks
+- publisher: Carl Hetherington (DCP-o-matic)
+- url: https://dcpomatic.com/manual/html/ch20.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: network transfer preferred where possible; ext2 is the only drive
+  format guaranteed in all cinemas; the Disk Writer tool
+
+## S10905
+- title: DCP-o-matic manual, chapter 10, Encryption
+- publisher: Carl Hetherington (DCP-o-matic)
+- url: https://dcpomatic.com/manual/html/ch10.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an encrypted DCP needs a KDM per cinema to play; encryption uses a
+  symmetric key and public-key delivery
+
+## S10906
+- title: DCP-o-matic manual, chapter 6, section Video
+- publisher: Carl Hetherington (DCP-o-matic)
+- url: https://dcpomatic.com/manual/html/ch06s04.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: content padded to the container ratio; DCI Flat is 1.85:1 and
+  1998x1080 for 2K
+
+## S10907
+- title: C2PA Technical Specification (Content Credentials)
+- publisher: Coalition for Content Provenance and Authenticity
+- url: https://spec.c2pa.org/specifications/specifications/2.1/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the first action is c2pa.created or c2pa.opened; one hard binding
+  (c2pa.hash.*) per manifest; manifests list ingredients;
+  trainedAlgorithmicMedia as digital source type in an example
+
+## S10908
+- title: Blender manual: Animation and the GPL
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/animation/introduction.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Blender is free software under the GPL with 3D animation chapters
+  including keyframes and armatures
+
+## S10909
+- title: OpenToonz home page
+- publisher: Dwango and Digital Video
+- url: https://opentoonz.github.io/e/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2D animation production software; source under the New BSD
+  licence; customised by Studio Ghibli
+
+## S10910
+- title: OBS Studio quick start guide
+- publisher: OBS Project
+- url: https://obsproject.com/kb/quick-start-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scenes built from sources such as images, text, video and webcam;
+  an auto-configuration wizard
+
+## S10911
+- title: Storyboarder
+- publisher: Wonder Unit
+- url: https://wonderunit.com/storyboarder/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a free storyboarding tool released as open source
+
+## S10913
+- title: twofour54 home page
+- publisher: twofour54
+- url: https://twofour54.com/en/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the home page presents film production services in Abu Dhabi; no
+  rate or lead time on it
+
+## S12710
+- title: ALEXA 35 and ALEXA Mini LF technical pages
+- publisher: ARRI
+- url: https://www.arri.com/en/camera-systems/cameras/alexa-35
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sensor size, photosites, frame-rate range, dynamic range and
+  EI range of the ALEXA 35; the Mini LF figures are on
+  https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf
+
+## S12720
+- title: General Solar Position Calculations
+- publisher: NOAA Global Monitoring Laboratory
+- url: https://gml.noaa.gov/grad/solcalc/solareqns.PDF
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the fractional-year, equation-of-time and declination
+  formulae used for the sun-height table in light-design

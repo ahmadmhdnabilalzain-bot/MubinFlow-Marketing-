@@ -1252,3 +1252,91 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: Level AAA; define jargon, idioms and unusual terms
+
+## S12410
+- title: About responsive search ads (Google Ads Help)
+- publisher: Google
+- url: https://support.google.com/google-ads/answer/7684791
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: RSA limits 15 headlines of 30, 4 descriptions of 90, paths 15;
+  pinning rules
+
+## S12411
+- title: Title attribute (Merchant Center Help)
+- publisher: Google
+- url: https://support.google.com/merchants/answer/6324415
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: title 1 to 150 characters; no promotional text; variants in title
+
+## S12412
+- title: Description attribute (Merchant Center Help)
+- publisher: Google
+- url: https://support.google.com/merchants/answer/6324468
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: description 1 to 5,000 characters; product only; consistent with
+  landing page
+
+## S12413
+- title: Template fundamentals (WhatsApp Business Platform)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three categories, 100 creations an hour, names, language, parameters
+
+## S12414
+- title: Template components (WhatsApp Business Platform)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/whatsapp/business-management-api/message-templates/components/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: header 60, body 1,024, footer 60, buttons 10, URL buttons 2,
+  labels 25
+
+## S12415
+- title: How users read on the web
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-users-read-on-the-web/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 79 per cent scan, 16 read word by word; concise +58, scannable
+  +47, objective +27, combined +124 per cent usability
+
+## S12416
+- title: F-shaped pattern for reading web content
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content-discovered/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 232 users eyetracked; first two paragraphs carry the message;
+  start lines with information words
+
+## S12417
+- title: Instagram Ranking Explained
+- publisher: Instagram (Meta)
+- url: https://about.instagram.com/blog/announcements/instagram-ranking-explained
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the interactions each surface predicts (Feed, Stories, Explore,
+  Reels); what lowers reel reach; Account Status; caption words hidden
+
+## S12418
+- title: Thematic analysis of qualitative data
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/thematic-analysis/
+- published: 2022-08-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: coding, descriptive and interpretive codes, themes across
+  sources, software, journaling and affinity methods compared

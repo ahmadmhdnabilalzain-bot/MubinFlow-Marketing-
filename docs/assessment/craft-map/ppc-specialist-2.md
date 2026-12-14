@@ -10,9 +10,8 @@ Continues ppc-specialist.md.
   `ppc-specialist/playbooks/tracking-check.md`, `trafficking-and-tag-qa.md`
 - Conversion signals and enhanced conversions: **held**.
   `ppc-specialist/frameworks/conversion-signals.md`, `google-lead-signals.md`
-- Offline conversion import and CRM sync: **thin**.
-  `ppc-specialist/frameworks/google-lead-signals.md`; no step-by-step import for
-  Google and Meta
+- Offline conversion import and CRM sync: **held**.
+  `ppc-specialist/library/l2/offline-conversion-import.md`
 - Attribution models and windows: **held**.
   `ppc-specialist/frameworks/attribution.md`
 - Platform versus analytics discrepancies: **held**.
@@ -48,8 +47,8 @@ Continues ppc-specialist.md.
   `ppc-specialist/playbooks/launch-72h.md`
 - Post-campaign review: **held**.
   `ppc-specialist/playbooks/post-campaign-review.md`
-- Rescue of failing accounts: **thin**. `ppc-specialist/playbooks/audit.md`; no
-  triage playbook for an inherited failing account
+- Rescue of failing accounts: **held**.
+  `ppc-specialist/library/m17/rescue-an-account.md`
 ### Policy
 
 **Policy**
@@ -78,8 +77,8 @@ Continues ppc-specialist.md.
   `ppc-specialist/frameworks/make-goods.md`
 - Rep meetings and media negotiation: **held**.
   `ppc-specialist/checklists/rep-meeting-brief.md`
-- Agency scorecards and benchmarks: **thin**. `measurement/benchmarks.md`; no
-  agency-versus-in-house scorecard in the PPC pack
+- Agency scorecards and benchmarks: **held**.
+  `ppc-specialist/library/m17/agency-scorecard.md`
 - WhatsApp message costs: **held**.
   `ppc-specialist/frameworks/whatsapp-message-costs.md`
 - API automation and bulk edits: **held**.
@@ -94,36 +93,40 @@ Continues ppc-specialist.md.
   `ppc-specialist/frameworks/automation-controls.md`, `bidding.md`
 - Choosing test design for the budget: **held**.
   `ppc-specialist/frameworks/test-sample-arithmetic.md`
-- Recording why other options were rejected: **thin**. Plan template; no why-not
-  field
+- Recording why other options were rejected: **held**.
+  `ppc-specialist/library/m17/options-rejected-record.md`
 
 ## Tools of a top practitioner
 
 Each: can the agency use it, and is it taught to vendor depth.
 
-- Google Ads and Editor. Use: free. Depth: partly.
-`ppc-specialist/playbooks/google-search.md`; Editor bulk operations not set out
+- Google Ads and Editor. Use: free. Depth: yes.
+  `ppc-specialist/library/l2/google-editor-and-planners.md`
 - Meta Ads Manager and Business Suite. Use: free. Depth: yes.
   `ppc-specialist/playbooks/meta-campaign-build.md`
-- Google Merchant Center. Use: free. Depth: partly.
-  `ppc-specialist/playbooks/pmax-shopping.md`
+- Google Merchant Center. Use: free. Depth: yes.
+  `ppc-specialist/library/l2/merchant-center-feed.md`
 - Google Tag Manager and GA4. Use: free. Depth: partly.
   `ppc-specialist/playbooks/tracking-check.md`
-- TikTok, Snapchat and LinkedIn Ads Managers. Use: free. Depth: partly.
-  `ppc-specialist/playbooks/tiktok-snapchat.md`, `linkedin.md`
+- TikTok, Snapchat and LinkedIn Ads Managers. Use: free. Depth: yes.
+  `ppc-specialist/library/l2/tiktok-ads-reference.md`,
+  `snapchat-ads-reference.md`, `linkedin-reference.md`
 - Google Ads scripts and API. Use: free. Depth: partly.
   `ppc-specialist/frameworks/api-automation.md`
 - Meta Marketing API. Use: free. Depth: partly.
   `ppc-specialist/frameworks/api-automation.md`
-- Optmyzr, Adalysis, Madgicx. Use: paid, needs the owner. Depth: no. Paid; needs
+- Optmyzr, Adalysis, Madgicx. Use: paid, needs the owner. Depth: partly (choice
+  rules, not hands-on). `ppc-specialist/library/m17/paid-tool-stack.md`; needs
   the owner
-- Supermetrics and Funnel.io. Use: paid, needs the owner. Depth: no. Paid; needs
+- Supermetrics and Funnel.io. Use: paid, needs the owner. Depth: partly (choice
+  rules, not hands-on). `ppc-specialist/library/m17/paid-tool-stack.md`; needs
   the owner
 - Looker Studio. Use: free. Depth: no. Not in the PPC pack; see
   `marketing-analyst`
 - Meta Ad Library and Google Ads Transparency Center. Use: free. Depth: partly.
   `ppc-specialist/playbooks/meta-creative-formats.md`
-- Keyword Planner, Reach Planner. Use: free. Depth: no. Not taught
+- Keyword Planner, Reach Planner. Use: free. Depth: yes.
+  `ppc-specialist/library/l2/google-editor-and-planners.md`
 
 ## Gaps ranked by UAE client need
 

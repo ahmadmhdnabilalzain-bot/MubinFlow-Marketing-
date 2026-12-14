@@ -236,4 +236,6 @@ Checklists, context:
 - [Zernio](../zernio/SKILL.md): read when a client asks what access we
   hold on its accounts, or what scheduling costs.
 - [Gulf craft, growth, money](g8-index.md): [files](library/g8/index.md).
+- [Crisis desk, capacity, workspace](library/m11/index.md): read for a
+  crisis clock, a date promise, a client space, report or scope choice.
 - [Sources](sources.md): read to check where a fact comes from.

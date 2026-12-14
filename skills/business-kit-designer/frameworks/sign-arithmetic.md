@@ -68,3 +68,24 @@ A hex is a screen value and cannot specify a film [judgment].
    from a primary source [unverified].
 4. If it cannot be reached, the client chooses in writing: shift the
    process colour toward the master, or print the spot.
+
+## Traps
+
+- Outlining Arabic before the shaping is final turns a later correction
+  into a redraw; outline last (see the signage playbook).
+- A drop shadow or outline stroke on thin Arabic strokes closes the
+  counters at distance; if the sign needs a shadow, cut it as a
+  separate layer.
+- Optical parity changes with the face: re-measure when the Arabic
+  face changes, never carry the 1.15 across faces [judgment].
+
+## Choosing
+
+- Parity by measurement: a bilingual fascia or vehicle door. Misfit: an
+  Arabic-only sign, where only the reading distance matters.
+- Signed film swatch: any vinyl, wrap or paint job. Misfit: a pure
+  screen job, where the hex is the master.
+- Spot to process: offset print with a brand ink. Misfit: a vinyl cut,
+  which has no CMYK step.
+- Mock-up at distance: every fascia. Misfit: none; skip only when the
+  maker has produced this exact artwork before.

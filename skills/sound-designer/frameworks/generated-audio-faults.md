@@ -69,6 +69,19 @@ is the generation specialist's to estimate, inside the signed plan.
 - **A familiar tune.** Cure: change the prompt; never ship a piece a
   listener can name.
 
+## Choosing
+
+- A speech fault: change the input first (script, number as words,
+  name alias), then the setting, then the model. A model swap is a
+  new voice, so it fits only when the fault is the model's (long
+  flat reads, numbers).
+- A music fault (vocals in a spoken spot, dense mids): re-prompt
+  sparser and set instrumental; EQ cannot fix a dense bed.
+- An effect with a hidden voice or music: remake with a shorter,
+  plainer prompt; do not mask it in the mix.
+- A seed repeat to fix a fault: fits only when the same input is
+  kept; a changed script gives a new take whatever the seed.
+
 ## What to check first when a result is bad
 
 1. Is the input the problem: script, name, number, prompt? Fix it.

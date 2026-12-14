@@ -31,3 +31,8 @@ The chain's shortest term is the music: social licence only, valid
 for the flight; the club's later TV idea needs an upgrade, noted
 as an option with a price on request. `budget-check.mjs` reports
 nothing once the usage lines carry an end and territory.
+
+## Choosing
+Use for a film with talent, music, stock and print chained by their
+shortest term; not for an all-generated film. Trap: its 10% contingency
+belongs to the kept-apart shoot budget, never to the agency sheet.

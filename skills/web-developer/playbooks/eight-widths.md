@@ -8,6 +8,8 @@ material sheet and the idea in one sentence.
 **Output**: eight pictures per page per language, with notes, linked
 from the [`qa-report`](../templates/qa-report.md).
 
+Verified: 2026-12-14
+
 ## The widths
 
 320, 375, 414, 768, 1024, 1280, 1440 and 1920 CSS px. [judgment]
@@ -82,6 +84,24 @@ The eight are where you look, not where you switch.
   [judgment]
 - **A 3D scene or film is too heavy for the small widths.** Serve the
   poster there ([fallbacks](../frameworks/scene-fallbacks-and-rtl.md)).
+
+## Choosing
+
+- **Eight widths, both languages** (this playbook): any page a client
+  pays to promote, a configurator, a scroll story, a rebuilt home page.
+  Does not fit an internal page nobody reaches from search or ads.
+- **Three widths (375, 768, 1280)**: a small change to a handed-on page
+  whose layout did not move, such as a copy edit. Near alternative:
+  full set; too slow for a one-line fix. Say in the report that only
+  three were looked at.
+- **Real device check**: needed when touch, viewport units or the
+  toolbar decide the design (a full-height hero, a fixed bar). The
+  agent has none; write UNVERIFIED on those items instead of
+  passing them from an emulated run.
+- **Script scan only**: never for sign-off; it finds overflow and
+  clipping, not a design that weakened at 1024.
+- Decide by what changed: layout or type changed means all eight; copy
+  only means three. [judgment]
 
 ## Quality gate
 

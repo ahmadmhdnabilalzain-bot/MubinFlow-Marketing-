@@ -27,12 +27,11 @@ its variants.
    28 m). Size the side for 10 m and the rear for the gap; the rear
    gets the larger letters and the shorter message (name and number).
 2. Letter height. Take the maker's own table first. Without one, name
-   the rule used and show the arithmetic. A road-sign rule of about 30 ft
-   of reading distance per inch of letter height is 9 m per 2.5 cm
-   [S78]; a research figure for drivers with good vision is up to 40 ft
-   per inch; a conservative shop rule is 1 inch per 10 ft. Convert:
-   height in mm = distance in m x 2.78 (30 ft per inch), x 2.08 (40), x
-   8.33 (1 per 10 ft). Show the range, choose the larger for a name
+   the rule used and show the arithmetic. The pack's floor is 25 mm of
+   letter height per 3 m of reading distance, 1.5 times that for a
+   moving viewer [judgment]; the imperial road-sign rules in [S78] are not
+   used: height in mm = distance in m x 8.33, x 12.5
+   for a moving viewer. Show the range, choose the larger for a name
    that must be read, and mark the choice as judgment. Done when the
    letter size is a number with its rule.
 3. Fit. A letter height must fit the panel, the template's keep-clear
@@ -108,3 +107,14 @@ One to three days for a fleet and a facade.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Side and rear graphics: a fleet on a small budget. Misfit: a client
+  whose brand needs colour to carry the vehicle; compare a wrap.
+- Full wrap: a few vehicles, a long hire period. Misfit: a large
+  fleet, where it fails the budget.
+- Letters cut from vinyl: a name and number in flat colour. Misfit: a
+  photo or a gradient, which prints on film.
+- Facade within a landlord limit: the limit sets the width. Misfit: a
+  drawing's full width ignoring the limit.

@@ -41,6 +41,35 @@ unlinked mentions, fixing broken links to the client.
    the best equivalent).
 8. Report links won and the page lifted, not outreach volume.
 
+## Link attributes: what to set and when
+
+Google asks site owners to qualify outbound links [S12206]:
+
+- `rel="sponsored"`: paid placements, sponsorships and affiliate
+  links; Google prefers it for paid links.
+- `rel="ugc"`: links in comments, forum posts and reviews.
+- `rel="nofollow"`: any link you do not want to vouch for, when the
+  other values do not apply.
+- Values combine (`rel="ugc nofollow"`).
+
+Practice for the client's own pages: mark every paid and affiliate
+link `sponsored`; run a monthly crawl for unmarked outbound links in
+partner and sponsor pages. For links the client earns, ask nothing
+about attributes; an editor decides.
+
+## Choosing the tactic
+
+- Brief: has data or an expert. Digital PR with a data asset; best
+  durable return. Does not fit: no spokesperson.
+- Brief: local business. Chamber, association, supplier, sponsor and
+  local news links first. Why not national outreach: low relevance.
+- Brief: brand with press mentions but no links. Reclaim unlinked
+  mentions; cheapest links there are.
+- Brief: new site, no assets. Fix content and profiles; link
+  building waits. Why not paid links: spam policy [S26].
+- Brief: competitor has 300 links from directories. Do not copy;
+  check whether the links move their rank before matching any.
+
 ## UAE angle
 
 Relationships matter; PR in English and Arabic reaches different

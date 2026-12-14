@@ -1488,3 +1488,139 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-14
 - tier: P
 - supports: 4.5:1 text and 3:1 large text ratios
+
+## S10600
+- title: Screenshot specifications
+- publisher: Apple, App Store Connect Help
+- url: https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: required sets, 1 to 10 screenshots, formats, no alpha, pixel
+  sizes, scaling
+
+## S10601
+- title: Add preview assets to showcase your app
+- publisher: Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/9866151
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: phone 2 to 8 shots, 320 to 3,840 px, 8 MB; tablets; text and alt-
+  text advice
+
+## S10602
+- title: Proximity Principle in Visual Design
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/gestalt-proximity/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: proximity and common region as grouping principles
+
+## S10603
+- title: Variable fonts guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_fonts/Variable_fonts_guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five registered axes, custom axes, font-variation-settings rules
+
+## S10604
+- title: Getting started with the Google Fonts API
+- publisher: Google Fonts developers
+- url: https://developers.google.com/fonts/docs/getting_started
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: serving variable families and axis ranges
+
+## S10605
+- title: Arabic and Hebrew features in InDesign
+- publisher: Adobe Help Center
+- url: https://helpx.adobe.com/indesign/using/arabic-hebrew.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: World-Ready Paragraph Composer for Arabic (page returned 403 to
+  the fetch tool; read as a search summary only)
+
+## S10606
+- title: Canva Relaunches Affinity as Free All-in-One Design App
+- publisher: MacRumors
+- url: https://www.macrumors.com/2025/10/31/canva-relaunches-affinity-free-app/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: one free app with Vector, Pixel and Layout; Canva account needed;
+  AI tools need a paid plan
+
+## S10607
+- title: FLUX.1 [dev] Non-Commercial License
+- publisher: Black Forest Labs, Hugging Face
+- url: https://huggingface.co/black-forest-labs/FLUX.1-dev/blob/main/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: non-commercial scope, what is not non-commercial, outputs
+
+## S10608
+- title: Advertising content guidelines launched
+- publisher: Dubai Municipality
+- url: https://www.dm.gov.ae/advertising-content-guidelines-launched/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 17 October 2026 launch; scope of the content guidelines
+
+## S10609
+- title: Advertising Permit service
+- publisher: Dubai Development Authority
+- url: https://dda.gov.ae/planning-development/advertising-and-events/advertising-services/advertising-permit
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4 working days; required scaled drawing, material spec and mock-up
+
+## S13200
+- title: PDF/X
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/PDF/X
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: ISO 15930 parts and flavours (X-1a, X-3, X-4, X-5, X-6),
+  one identification string per file, output intent and page boxes,
+  forbidden active content
+
+## S13201
+- title: Overprinting
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Overprinting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: knockout against overprint, PostScript knocks out by
+  default, black text overprint, trapping, large areas need trap or
+  rich black
+
+## S13202
+- title: Rich black
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Rich_black
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: typical, cool and warm rich black mixes, 240 per cent
+  rule of thumb, black swatch depends on profile and tool
+
+## S13203
+- title: Dot gain
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Dot_gain
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: definition and 30 to 50 per cent example, causes, paper
+  absorbency, optical gain as a separate effect

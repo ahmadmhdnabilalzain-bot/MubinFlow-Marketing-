@@ -4,7 +4,7 @@ Use when a model, a texture or an environment will be loaded by a
 website, whoever made it. Memory, not download size, is what kills
 phones; the rules below aim at both.
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## The rules
 
@@ -56,6 +56,54 @@ convert to KTX2 (it calls the `toktx` tool; read that tool's licence
 in the build: Apache-2.0 per project [unverified]). [S212]
 Keep the source `.blend` and the PNG sources. Done when the build
 prints before and after sizes and every line is inside budget.
+
+### The commands, from the tool's own reference
+
+`@gltf-transform/cli` 4.5.0 lists these commands: `inspect`,
+`validate`, `optimize`, `draco`, `meshopt`, `weld`, `reorder`,
+`resize`, `etc1s`, `uastc`, `webp`. [S12306] Method, in order:
+
+1. `gltf-transform inspect model.glb` first. Its report says whether
+   the scene is geometry-heavy, texture-heavy or has too many draw
+   calls, so you fix the real cost and not a guess.
+2. `gltf-transform validate model.glb`: stop on any error.
+3. One step: `gltf-transform optimize in.glb out.glb --compress draco
+   --texture-compress webp`. The vendor says the defaults may not suit
+   every scene and lists `optimize -h` for the options. [S12306]
+4. For a hero scene, run the steps one at a time instead (`weld`,
+   `resize`, then `draco` or `meshopt`, then `uastc` for data maps and
+   `etc1s` for colour), so each saving is visible and each loss can be
+   judged by eye. Run `inspect` again and write both reports into the
+   hand-off.
+
+Trap: WebP textures shrink the download but not the memory use: the
+GPU holds them decompressed, while KTX2 stays compressed there. A
+model that downloads fast and still crashes a phone has WebP textures.
+[judgment] Trap: Draco decodes in a worker at load; on a weak phone the
+decode can cost more time than the bytes saved, so time both on a
+real mid-range handset when one is available, and say when it was an
+emulated run. [judgment]
+
+## Choosing
+
+- **Draco**: a still, high-polygon product model whose geometry bytes
+  dominate. Does not fit animated skinned models; meshopt handles
+  animation data too, and decodes quickly. [S12306]
+- **Meshopt**: models with animation or morph targets, many small
+  parts, or a need to start fast. Near alternative Draco: smaller on
+  some static meshes, so test both and keep the smaller file.
+- **KTX2 (ETC1S for colour, UASTC for data maps)**: any scene whose
+  GPU memory matters, which is every phone scene. Near alternative
+  WebP: fine for a flat plane or a background image, wrong for the
+  textures of a 3D model. [S218][S12306]
+- **Bake and one light**: a product on a plain stage, a menu dish, a
+  vehicle in a studio. Does not fit a scene the visitor walks
+  through, where baked light breaks as the camera moves; there use
+  light probes and a small number of lights, and accept the cost.
+- **One model, swapped materials**: colour and trim options. Does
+  not fit a configurator whose options change the shape (wheels,
+  roof): load those as separate small parts, never a second whole
+  model. [judgment]
 
 ## Free checks before the model is accepted
 

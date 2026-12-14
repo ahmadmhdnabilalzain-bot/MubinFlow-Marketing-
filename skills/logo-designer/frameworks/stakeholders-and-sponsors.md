@@ -1,6 +1,6 @@
 # Framework: stakeholders, sponsors and the one approver
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -17,6 +17,31 @@ One approver signs. Everyone else is routed to them.
    forwarded, and not acted on.
 3. The approver's release, not a vote of the room, ends a round
    (`LEDGER.md` 4a).
+
+## The roles, read 14 Dec 2026
+
+The DACI play names four roles: a driver who gathers the facts and
+keeps the date, one approver who decides, contributors who advise
+with a voice and no vote, and the informed who are told afterwards
+[S13405]. Map it: the Account Manager drives, the client's named
+approver decides, the board and sponsor contribute through the
+approver, the staff are informed. The source says the approver must
+be one person, which is rule 1 above. Its quoted 25 per cent gain is
+the vendor's own claim; do not repeat it to a client.
+
+## Choosing
+
+- One approver plus a decision sheet: fits a board of 3 or more, or a
+  family firm. Near alternative, a room vote: why not, a vote ends no
+  round (`LEDGER.md` 4a) and rewards the loudest.
+- Two named signatories: fits a joint venture where each owns half;
+  record the order of signing. Why not by default: two versions,
+  one deadline.
+- Sponsor lockup rule in the guidelines: fits any paid sponsor. Does
+  not fit a sponsor who wants the mark changed; that is a revision
+  note through the approver, or a refusal.
+- Spelling by count: fits a name with 2 or more Latin forms in use.
+  Why not taste: the count is checkable.
 
 ## A board of many
 

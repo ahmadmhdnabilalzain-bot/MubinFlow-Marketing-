@@ -54,6 +54,9 @@ the account manager to the venue; the method for the answers is
   loudness -23.0 LUFS, maximum short-term loudness -18.0 LUFS,
   maximum true peak -1 dBTP, loudness range not applicable.
   Tolerances: 0.2 LU on loudness, 0.3 dB on peak. [S25][S26]
+  Re-read today on the EBU pages: the same figures stand, and the
+  full R 128 (2023) adds the plus or minus 1.0 LU live allowance and
+  a lower target "on purpose" flagged. [S12800][S12801]
   This is a European recommendation; a UAE station may use another
   figure. Whether a given UAE broadcaster follows it is not
   confirmed. [unverified]
@@ -86,6 +89,23 @@ time 5 working days (as told by the buyer, written back). Masters:
 (1) station WAV at -23.0; (2) Spotify MP3 44.1 kHz 256 kbps at
 -16 LUFS, -2 dBTP; (3) Anghami WAV 30 s, loudness open, hold until
 answered. The 45-second request is cut to 30 s, not sped up.
+
+## Choosing
+
+- A station that sends a sheet: use the sheet, whatever it says; fill
+  the 14 questions only for rows it leaves blank.
+- A station that sends nothing and a deadline near: make the -23.0
+  LUFS, -1 dBTP master as an assumption, say so, and keep the stems
+  so a second master takes minutes. Do not send the social master:
+  it would be rejected or turned down.
+- Spotify or Anghami: Spotify has a written sheet (-16 plus or minus
+  1.5, -2 dBTP); Anghami's limits are unread, so ask, and hold.
+- A venue screen: one more row, not a conversion. Ask for its refresh
+  rate first; picture cadence decides the delivery frame rate and
+  the sound follows the picture. Playing the online cut at another
+  rate fails: pitch and running time both move.
+- A venue with no controller access: accept judder on pans and list
+  those shots; do not re-time audio to hide it.
 
 ## Refresh cadence on a venue screen
 

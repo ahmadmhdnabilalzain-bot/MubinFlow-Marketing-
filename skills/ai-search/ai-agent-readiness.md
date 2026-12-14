@@ -30,8 +30,10 @@ status plainly and avoid promising adoption.
   2026-07-28 [S32]. A client builds an MCP server only when it has an
   API worth exposing [judgment].
 - **UCP (Google)**: agentic checkout on AI Mode and Gemini; Native
-  checkout works through APIs, MCP or A2A; US, Canada and Australia
-  eligibility, select merchants [S33][S34].
+  checkout works through APIs, MCP or A2A; eligibility is limited to
+  select merchants and markets. UAE availability was not shown in the
+  sources: check the day's Google documentation before promising it
+  [S33][S34][judgment].
 - **OpenAI commerce**: browser use follows the existing site flow;
   a plugin exposes structured actions; ChatGPT Wallet and Sign in with
   ChatGPT support account and payment steps where available [S8].
@@ -40,6 +42,31 @@ status plainly and avoid promising adoption.
   opened for this pack, so no further claim is made.
 - Other agent protocols: none found on 2026-12-06 beyond the above;
   search was limited to the sources in this pack.
+
+## Testing a page as an agent sees it
+
+Google names three views an agent uses: a screenshot, the DOM and the
+accessibility tree [S35]. Run all three on the booking or checkout
+path: (1) a screenshot at phone width in a throttled run, (2) the
+rendered DOM with scripts on and off, (3) the accessibility tree from
+the browser's developer tools or Playwright's `ariaSnapshot`. Fail if
+a control has no name in the tree, if a price exists only as an
+image, or if a modal hides the form. Fix before any protocol work.
+
+## Choosing
+
+- Brief: lead-generation site (clinic, law, B2B). Forms with labels,
+  real buttons, no CAPTCHA wall on the form. Why not MCP or UCP:
+  nothing to transact.
+- Brief: UAE shop on a hosted platform. Feeds, product text, stable
+  checkout; watch UCP eligibility because UAE is not listed [S34].
+  Why not building an agent API: the platform owns checkout.
+- Brief: custom booking system with an API. Do the checklist, then
+  consider a read-only MCP server (hours, availability); no writes
+  until authentication and confirmation are designed.
+- Brief: "be ready for agents" with no specific task. Do the
+  accessibility fixes: they serve screen readers, agents and
+  conversion, and no protocol is lost.
 
 ## Decision rule
 

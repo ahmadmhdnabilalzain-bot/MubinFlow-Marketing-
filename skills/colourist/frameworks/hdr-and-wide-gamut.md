@@ -154,3 +154,22 @@ numbers are in [cinema and HDR finishing](cinema-and-hdr-finishing.md).
   full-white title is far brighter in a lobby than on a phone (keep
   titles under 90 per cent).
 - Never tag the SDR file as HDR to make the wall switch mode.
+
+## Choosing
+
+- SDR short films (the default): BT.709, limited range. Not HDR for
+  its own sake.
+- A camera HDR source with a verified platform row: an HDR master with
+  metadata, checked by a person. Not an SDR master with an HDR tag.
+- A phone HLG clip in a generated film: convert once to SDR and match
+  the others. Not an HDR delivery with mixed sources.
+- A wide-gamut source going to SDR: map the gamut yourself. Not the
+  platform's own conversion (YouTube converts BT.2020 without an HDR
+  transfer to 8-bit BT.709 [S13001]).
+- An SDR master on an HDR wall: the section above; an inverse tone map
+  is an invention, so say what it did.
+
+Traps: a platform row not read; conversion twice; HDR graded on an SDR
+screen.
+
+Reopen if: a platform row is verified or its page changes.

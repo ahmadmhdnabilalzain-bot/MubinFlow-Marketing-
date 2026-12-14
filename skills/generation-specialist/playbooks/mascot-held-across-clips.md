@@ -80,6 +80,21 @@ signs it before work. If the artwork is a person's likeness, see
 - Two mascots in one shot: a sheet each, named; split the shot if they
   swap colour.
 
+## Choosing
+
+- Sheet references only: fits one or two clips; does not fit a
+  campaign, where the drift table fails by the fourth clip.
+- Higgsfield Element: fits a mascot in many clips on a model that takes
+  Elements; does not fit a route whose model cannot take one, and Soul
+  ID is built for people, so test it first.
+- LoRA on RunPod: fits a model with no Element route or a volume that
+  repays the setup; does not fit a short job, since training and
+  hosting cost more than the clips (the open-models file gives the
+  formula).
+- Near alternative: a composite of the artwork (see [composite or
+  generate](composite-or-generate.md)); right when the mascot is flat
+  and the move is a slide, wrong when it turns.
+
 ## Output
 
 The mascot sheet, the model sheet, the identity id, shot rows with

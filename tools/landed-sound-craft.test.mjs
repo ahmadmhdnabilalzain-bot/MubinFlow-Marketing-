@@ -14,9 +14,10 @@ const read = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 const pack = (p) => read(`skills/sound-designer/${p}`);
 
 const PLAYBOOKS = ['adr-session', 'dialogue-premix',
-  'spectral-repair-and-restoration', 'audio-description',
+  'spectral-repair-and-restoration',
   'podcast-and-audiobook-chain', 'field-recording', 'chant-and-singing']
-  .map((n) => `library/sound-craft/${n}.md`);
+  .map((n) => `library/sound-craft/${n}.md`)
+  .concat(['library/hearing-accessibility/audio-description.md']);
 const FRAMEWORKS = ['hearing-masking-and-phase', 'mix-space-and-buses',
   'mastering-chain', 'plugin-chains', 'audio-open-tools',
   'daw-handover-reference', 'stem-separation-and-alignment',
@@ -88,7 +89,9 @@ test('6: the index links every file; one Router item holds it', () => {
   const idx = pack('library/sound-craft/index.md');
   for (const f of ALL) {
     const b = path.basename(f);
-    assert.ok(idx.includes(`(${b})`), `index lacks ${b}`);
+    const link = f.includes('sound-craft/') ? `(${b})`
+      : `(../hearing-accessibility/${b})`;
+    assert.ok(idx.includes(link), `index lacks ${b}`);
   }
   const skill = pack('SKILL.md');
   assert.ok(skill.split('\n').length <= 250);

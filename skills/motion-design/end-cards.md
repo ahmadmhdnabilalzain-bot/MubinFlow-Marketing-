@@ -132,3 +132,25 @@ Shortfall bands: up to 24 frames, trim the previous hold; 25 to 60, option
 - Two calls to action.
 - A lockup the size of a footer.
 - A card that is half the picture empty.
+
+## Choosing
+
+Pick by the brief; the picks are judgment. [judgment]
+
+- One action card (line, button shape, URL or number): fits a single
+  offer and a cold audience. Does not fit a piece with two audiences.
+- Two-line card (offer, then proof): fits a considered purchase such as
+  property or a clinic. Costs the second line's reading time; keep
+  the total under the ceiling in "How long the card may be".
+- Logo-only card: fits brand work with a warm audience. Does not fit
+  performance briefs, where the action must be on screen.
+- Number or QR on screen: fits an out-of-home or in-store loop where no
+  link can be tapped. Does not fit a phone feed, where a tap target
+  or a pinned link serves better.
+- Animated card against a held still: hold a still when the copy is
+  long; animate only the ground (see [holds](
+  holds-and-ambient-motion.md)).
+
+Traps: a button shape that is not tappable (the viewer tries); the card
+placed under the platform's bottom interface band; an Arabic line that
+fits only because the font fell back to a default.

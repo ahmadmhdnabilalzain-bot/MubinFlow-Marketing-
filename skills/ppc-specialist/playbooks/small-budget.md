@@ -1,6 +1,6 @@
 # Playbook: a very small monthly budget
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -93,3 +93,20 @@ waits on a second van or longer hours before it waits on money.
 The owner's own ad account and payment method (the agent never takes a card
 or login); Business Profile link; prices; areas; hours; the WhatsApp
 number; the how-did-you-find-us log; the written monthly cap.
+
+## Traps
+
+1. Splitting AED 2,000 over four platforms.
+2. Letting automation run with no history.
+3. Judging in week one on 20 clicks.
+4. Spending the reserve to chase a bad month.
+
+## Choosing
+
+- One Search campaign: fits a local service with active search demand
+  and a phone or WhatsApp route. Does not fit a visual product with
+  little search; there one Meta line may fit, with a 30-day read.
+- Manual bids or maximise conversions with a click ceiling: fit under
+  30 conversions a month. Target return on ad spend does not fit.
+- Platform credit bundles: never fit; they force spend before the
+  test shows a result.

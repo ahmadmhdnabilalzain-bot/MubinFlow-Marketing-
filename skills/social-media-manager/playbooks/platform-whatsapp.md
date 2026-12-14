@@ -62,8 +62,8 @@ Daleel). Keep the two products apart.
   to offer AI technology as the primary function, as Meta decides.
   [S150] A business's own assistant for its customers is not that.
   [judgment]
-- Meta's own business agent costs USD 2.00 per million tokens, about
-  4 to 5 US cents a message. [S149] With no payment method, service
+- Meta's own business agent is priced per million tokens on Meta's own
+  page; read the UAE price on the day. [S149] With no payment method, service
   messages are delivered only within the free 1,000. [S149] The economics
   sit in the community manager's WhatsApp pricing framework.
 - Rule of thumb: design replies to land inside the 24-hour window and

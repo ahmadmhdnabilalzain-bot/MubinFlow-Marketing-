@@ -222,7 +222,7 @@ author. A tag in the pack points to a block here.
 - tier: P
 - supports: active ads of any Page shown; paid-partnership branded content
   included; no results or spend for commercial ads; Report and API for
-  political and EU ads
+  political ads
 
 ## S23
 - title: Gulf Arabic
@@ -369,3 +369,327 @@ author. A tag in the pack points to a block here.
 - tier: P
 - supports: elders and guests served first, poured with the right hand, a
   shaken cup signals enough; served at weddings and gatherings
+
+## S9800
+- title: NIST e-Handbook 6.3.2.4 EWMA control charts
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc324.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: EWMA_t = lambda*Y_t + (1-lambda)*EWMA_t-1; lambda usually 0.2 to
+  0.3; variance about lambda/(2-lambda) of the series variance; limits at k = 3
+  sigma; sensitive to small drift where a single-point rule is not (page read in
+  full)
+
+## S9801
+- title: NIST e-Handbook 6.3.2.3 CUSUM control charts
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc323.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cumulative sum of deviations from the in-control mean; better than
+  single-point charts for shifts of 2 sigma or less; drifts upward when the mean
+  shifts (page read in full)
+
+## S9802
+- title: NIST e-Handbook 6.4.3.1 Single exponential smoothing
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section4/pmc431.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: smoothed value weights past points by exponentially falling weights;
+  first value matters most when alpha is small; try several starts (page read in
+  full)
+
+## S9803
+- title: NIST e-Handbook 1.3.5.17 Detection of outliers
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an outlier may be bad data or a real extreme; do not delete without
+  a cause (excerpt read)
+
+## S9804
+- title: Explore results by region
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4355212
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: regional map shades by share of searches for the leading term;
+  popularity is relative to all searches at that time and place; metros only for
+  some countries; an unshaded region does not mean no interest (excerpt read)
+
+## S9805
+- title: Compare Trends search terms (re-read for quotes and filters)
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4359550
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a term returns matches in any order; a phrase in quotes returns the
+  exact phrase only; topics group a concept across languages; location and
+  period can be changed for each compared term (page read in full)
+
+## S9806
+- title: Writing survey questions
+- publisher: Pew Research Center
+- url: https://www.pewresearch.org/our-methods/u-s-surveys/writing-survey-questions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pretest; open versus closed questions change answers; primacy and
+  recency order effects; double-barrelled questions;
+  agree-disagree acquiescence; social desirability; keep wording for
+  comparison over time. Method only: its figures are not UAE (excerpt read)
+
+## S9807
+- title: Diffusion of innovations
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Diffusion_of_innovations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Rogers adopter categories: innovators, early adopters, early
+  majority, late majority, laggards; critical mass; the chasm between early
+  adopters and early majority (excerpt read)
+
+## S9808
+- title: Bass diffusion model
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Bass_diffusion_model
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: adopters are innovators or imitators; coefficients p (innovation)
+  and q (imitation) set speed and timing of adoption (excerpt read)
+
+## S9809
+- title: Exponential decay
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Exponential_decay
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: decay constant; mean lifetime; half-life as the time for a quantity
+  to fall by half; mean lifetime about 1.44 half-lives (excerpt read)
+
+## S9810
+- title: About Know Your Meme
+- publisher: Know Your Meme
+- url: https://knowyourmeme.com/about
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: researches and documents memes and viral phenomena; entries are
+  submitted by members and confirmed by editorial staff; sections for memes,
+  events, people, sites, subcultures (page read in full)
+
+## S9811
+- title: Meme
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Meme
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Dawkins's unit of culture spread by imitation; replication, mutation
+  and survival; Shifman on internet memes: no two instances are the same, all
+  are mimicry and remix (excerpt read)
+
+## S9812
+- title: Semiotics
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Semiotics
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: study of signs and meaning; signifier and signified; code;
+  denotation and connotation; encoding and decoding (excerpt read)
+
+## S9813
+- title: Roland Barthes
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Roland_Barthes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Mythologies: ordinary cultural items read as myths; denotation and
+  connotation as two orders of meaning (excerpt read)
+
+## S9814
+- title: Scenario planning
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Scenario_planning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: scenarios are alternative futures, not forecasts; factors must be
+  genuinely variable and predictable ones go in the introduction; driving
+  forces; Shell's use; critics call it heuristic and unexamined (excerpt read)
+
+## S9815
+- title: Horizon scanning
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Horizon_scanning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: systematic examination of threats, opportunities and developments at
+  the margins of current planning; weak signals, trends, wild cards (excerpt
+  read)
+
+## S9816
+- title: PEST analysis
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/PEST_analysis
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: political, economic, social and technological factors; extended
+  forms PESTLE, STEEP and STEEPLE add legal and environmental (excerpt read)
+
+## S9817
+- title: Futures toolkit for policymakers and analysts
+- publisher: GOV.UK, Government Office for Science
+- url: https://www.gov.uk/government/publications/futures-toolkit-for-policy-makers-and-analysts
+- published: 2024
+- retrieved: 2026-12-14
+- tier: P
+- supports: a toolkit of futures tools for working under uncertainty; sits
+  beside a brief guide to foresight and a trend deck; only the landing page
+  read, the 117-page PDF was not
+
+## S9818
+- title: About Spark Ads
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/help/article/spark-ads
+- published: 2026-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads built on organic posts; own account posts or creators' posts
+  with authorisation code; engagement is credited to the organic post; videos up
+  to 10 minutes can be sparked; up to 10,000 Spark Ads an ad account; paid
+  likes, shares, comments counted within 1 day of a paid view (page read in
+  full)
+
+## S9819
+- title: Google Discover
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/google-discover
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: timely, story-led content; no misleading titles; large images at
+  least 1200 px wide with max-image-preview:large (excerpt read)
+
+## S9820
+- title: Cohort effect
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Cohort_effect
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: a cohort effect is a difference tied to when a group was born or
+  came of age, apart from age itself (excerpt read)
+
+## S9821
+- title: Ethnography
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Ethnography
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: participant observation, thick description, reflexivity, emic and
+  etic views (excerpt read)
+
+## S12900
+- title: FAQ about Google Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sampling, 0 to 100 scaling, low volumes shown as 0, special
+  characters and Google-product searches filtered, added noise, not a poll
+
+## S12901
+- title: Compare Trends search terms
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4359550
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 8 groups of 50 terms, no match for spelling variants, + joins terms
+  across scripts
+
+## S12902
+- title: Use music and sound effects from the Audio Library
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/3376882
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: royalty-free library, filters, Creative Commons credit in
+  description, monetisation allowed, other libraries not covered
+
+## S12903
+- title: Exponential smoothing
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Exponential_smoothing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: smoothing factor, Holt linear, Holt-Winters seasonal (excerpt read)
+
+## S12904
+- title: Diffusion of innovations
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Diffusion_of_innovations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: adopter categories and the chasm (excerpt read)
+
+## S12905
+- title: Public holidays
+- publisher: UAE Government portal
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: 2026-10-29
+- retrieved: 2026-12-14
+- tier: P
+- supports: list of public holidays, moon sighting for Islamic dates, no
+  transfer under Cabinet Resolution 27 of 2024
+
+## S12906
+- title: Tips for video descriptions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/12948449
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: description matched to search, first lines shown, 5000 characters,
+  search terms report
+
+## S12907
+- title: Export, embed, and cite Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365530
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: CSV export, citation text, not cited with Google Ads
+
+## S12908
+- title: TikTok One creative site navigation
+- publisher: TikTok for Business
+- url: https://ads.tiktok.com/business/creativecenter/inspiration/popular/hashtag/pc/en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: navigation names only (Top Ads, Trends, Commercial Music
+  Library); contents not read

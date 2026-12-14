@@ -1,6 +1,6 @@
 # Framework: the motion and generative hand-off
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -59,6 +59,33 @@ is not part of the sale and is quoted separately.
 - Nothing in motion is judged by the test sheet alone: the still
   frames of the reveal, at 16 px and in one colour, are tested too.
 
+## Where the animated mark will be seen
+
+Rules read on 14 Dec 2026, to hand over with the master:
+
+- Motion that starts by itself, runs over five seconds and sits beside
+  other content needs a way to pause, stop or hide it [S13402].
+  Starting point: a reveal of 3 seconds or less that ends on the
+  still, which stays inside the rule [judgment: the rule is about
+  duration; the five seconds is the standard's].
+- Motion triggered by the visitor can be switched off, and the
+  reduce-motion setting should be honoured [S13403]. The note tells
+  the web team: under that setting, show the still, not the reveal.
+- A logo is exempt from contrast rules, but a logo that works as a
+  button or link is a control, and its visible parts need 3:1
+  against the ground [S13401]. State the ground colours the mark was
+  tested on.
+
+## Choosing
+
+- Still master only: fits most logo sales; a mark that never moves
+  needs nothing more. Why not add motion: it is quoted apart.
+- Motion-ready master (this file): fits a client who knows a reveal
+  is coming. Near alternative, a finished reveal: it is the motion
+  designer's quote, not ours.
+- Generative rule set: fits a brand whose idea is the rule. Why not
+  for a plain mark: the tests cost more than the logo.
+
 ## Worked mini-example
 
 Sakan Homes (invented): the master has 9 named parts of one repeated
@@ -71,3 +98,5 @@ the founder's wish is recorded and routed.
 - A master with live text or a mask: motion breaks it.
 - A reveal that ends on a slightly different mark.
 - Motion promised in the logo sale because it was asked for warmly.
+- A looping reveal on a page with no pause control [S13402].
+- No reduced-motion fallback named in the note [S13403].

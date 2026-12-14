@@ -34,3 +34,14 @@ Do not use for an all-generated package: use
 The script reports nothing; no line without a supplier and date;
 no usage without end and territory; the chain's shortest term is
 written; the hand-in names what each quote covers.
+
+## Choosing
+- Fits: a shoot with licensed music, stock or talent. Does not fit:
+  all-generated work with no licence (the post mix). A licence-only
+  request: [check a quote](check-a-supplier-quote.md) and the chain.
+- Contingency belongs to this kept-apart shoot budget, never to the
+  agency cost sheet; size it by scope class (5% known, 10% mixed, 15%
+  open) or by the P80 range
+  ([simulation](../m5/cost-simulation.md)) [judgment].
+- Near alternative, one lump for the whole shoot: not comparable
+  across bids; not chosen.

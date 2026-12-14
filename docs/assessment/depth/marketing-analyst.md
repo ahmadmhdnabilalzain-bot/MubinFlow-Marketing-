@@ -1,0 +1,165 @@
+# Depth scores: marketing-analyst
+
+Scored 2026-12-14 (unit D5) against LEDGER 4gt and 4gx.
+Score 0 to 3; each entry: score, path, then what is missing.
+The list is the state before this unit; see the last section.
+Scores come from file signals (Choosing, traps, dated sources, decision
+rules); only the files deepened were read in full. 3 meets the bar; 0 to 1 is
+deepened. Examples, checklists and templates are not scored.
+
+- 1 frameworks/analysis-traps.md
+  lacks Choosing,dated src,rules
+- 1 frameworks/analytics-data-model.md
+  lacks Choosing,traps,rules
+- 2 frameworks/baselines-seasonality.md
+  lacks traps,rules
+- 2 frameworks/brand-measurement.md
+  lacks Choosing,rules
+- 0 frameworks/brand-perception-tracking.md
+  lacks Choosing,traps,dated src,rules
+- 0 frameworks/chart-choice.md
+  lacks Choosing,traps,dated src,rules,depth
+- 0 frameworks/cohort-ltv-funnel.md
+  lacks Choosing,traps,dated src,rules
+- 1 frameworks/consent-and-privacy.md
+  lacks Choosing,traps,rules
+- 0 frameworks/creative-test-reading.md
+  lacks Choosing,traps,dated src,rules
+- 2 frameworks/dashboard-tool.md
+  lacks Choosing,rules
+- 1 frameworks/data-cleaning-decisions.md
+  lacks Choosing,dated src,rules
+- 1 frameworks/data-quality-checks.md
+  lacks Choosing,dated src,rules
+- 0 frameworks/incident-note-format.md
+  lacks Choosing,traps,dated src,rules,depth
+- 0 frameworks/insight-writing.md
+  lacks Choosing,traps,dated src,rules
+- 1 frameworks/list-health-and-deliverability.md
+  lacks Choosing,traps,rules
+- 0 frameworks/llm-assisted-analysis.md
+  lacks Choosing,traps,dated src,rules,depth
+- 2 frameworks/media-mix-incrementality.md
+  lacks Choosing,traps
+- 1 frameworks/mix-model-spec.md
+  lacks Choosing,traps,rules
+- 0 frameworks/opportunity-sizing.md
+  lacks Choosing,traps,dated src,rules
+- 1 frameworks/personal-data-reports.md
+  lacks Choosing,traps,rules
+- 2 frameworks/platform-vs-analytics.md
+  lacks Choosing,traps
+- 0 frameworks/report-completeness.md
+  lacks Choosing,traps,dated src,rules
+- 1 frameworks/reporting-apis.md
+  lacks Choosing,traps,rules
+- 0 frameworks/retired-metrics.md
+  lacks Choosing,traps,dated src,rules,depth
+- 2 frameworks/signal-vs-noise.md
+  lacks Choosing,traps
+- 1 frameworks/spreadsheet-methods.md
+  lacks Choosing,traps,rules
+- 0 frameworks/sql-and-bigquery.md
+  lacks Choosing,traps,dated src,rules (before this pass)
+- 0 frameworks/staged-budget-format.md
+  lacks Choosing,traps,dated src,rules,depth
+- 1 frameworks/stakeholder-challenge.md
+  lacks Choosing,dated src,rules
+- 3 library/g7/anomaly-detection.md
+- 2 library/g7/app-cohorts.md
+  lacks traps,dated src,depth
+- 3 library/g7/arabic-name-matching.md
+- 3 library/g7/arabic-reporting.md
+- 2 library/g7/basket-analysis.md
+  lacks traps,dated src,depth
+- 3 library/g7/bayesian-reading.md
+- 3 library/g7/causal-methods.md
+- 3 library/g7/descriptive-statistics.md
+- 3 library/g7/multiple-comparisons.md
+- 2 library/g7/organic-analytics.md
+  lacks traps,dated src,depth
+- 0 library/g7/playbook-causal-readout.md
+  lacks Choosing,traps,dated src,rules,depth
+- 0 library/g7/playbook-customer-analytics.md
+  lacks Choosing,traps,dated src,rules,depth
+- 0 library/g7/playbook-statistics-readout.md
+  lacks Choosing,traps,dated src,rules,depth
+- 3 library/g7/power-by-metric.md
+- 3 library/g7/promotion-lift.md
+- 3 library/g7/propensity-churn.md
+- 3 library/g7/regression.md
+- 3 library/g7/response-curves.md
+- 3 library/g7/segmentation-rfm.md
+- 3 library/g7/share-of-search.md
+- 3 library/g7/social-influencer-lift.md
+- 3 library/l7/bigquery-cost-and-schema.md
+- 2 library/l7/clarity-setup.md
+  lacks traps,dated src,depth
+- 2 library/l7/duckdb-local-analysis.md
+  lacks traps,dated src,depth
+- 2 library/l7/ecommerce-reporting-pack.md
+  lacks traps,dated src,depth
+- 2 library/l7/gtm-reference.md
+  lacks traps,dated src,depth
+- 2 library/l7/looker-blends.md
+  lacks traps,dated src,depth
+- 2 library/l7/mmm-run-guide.md
+  lacks traps,dated src
+- 3 library/l7/pipelines-and-scheduling.md
+- 1 library/l7/playbook-ecommerce-report.md
+  lacks traps,dated src,rules,depth
+- 1 library/l7/playbook-warehouse-build.md
+  lacks traps,dated src,rules,depth
+- 3 library/l7/python-recipes.md
+- 2 library/l7/report-data-protection.md
+  lacks traps,dated src,depth
+- 1 playbooks/anomaly-alerts.md
+  lacks Choosing,dated src
+- 0 playbooks/attribution-incrementality.md
+  lacks Choosing,traps,dated src,rules
+- 0 playbooks/dashboard-build.md
+  lacks Choosing,traps,dated src,rules
+- 1 playbooks/data-collection.md
+  lacks Choosing,traps,rules
+- 0 playbooks/deep-dive.md
+  lacks Choosing,traps,dated src,rules
+- 1 playbooks/effectiveness-case.md
+  lacks Choosing,traps,rules
+- 1 playbooks/experiment-analysis.md
+  lacks Choosing,traps,dated src
+- 1 playbooks/forecast-and-pacing.md
+  lacks Choosing,dated src,rules
+- 1 playbooks/measurement-method.md
+  lacks Choosing,dated src,rules
+- 1 playbooks/measurement-plan.md
+  lacks Choosing,traps,dated src
+- 0 playbooks/monthly-client-report.md
+  lacks Choosing,traps,dated src,rules
+- 0 playbooks/monthly-learning-log.md
+  lacks Choosing,traps,dated src,rules
+- 1 playbooks/report-automation.md
+  lacks Choosing,dated src,rules
+- 1 playbooks/tracking-audit.md
+  lacks Choosing,dated src,rules
+- 1 playbooks/weekly-analysis.md
+  lacks Choosing,dated src,rules
+- 1 tools.md
+  lacks Choosing,traps,rules
+- 1 uae.md
+  lacks Choosing,traps,rules
+
+## Deepened in this unit (score before to after)
+
+- frameworks/sql-and-bigquery.md: 0 to 2
+  left: other engines' pricing editions, slots
+- playbooks/experiment-analysis.md: 1 to 2
+  left: other platforms' statistics engines
+- frameworks/cohort-ltv-funnel.md: 0 to 2
+  left: vendor LTV model docs not read
+- frameworks/chart-choice.md: 0 to 2
+  left: tool-specific chart settings
+
+- playbooks/tracking-audit.md: 1 to 2
+  left: no BigQuery or Tag Manager settings read
+
+Still 0 or 1 after this pass: every other file marked 0 or 1 above.

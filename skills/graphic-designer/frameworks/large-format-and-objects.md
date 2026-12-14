@@ -108,3 +108,35 @@ Fin 6 m high, roadside panel 12 x 36 ft (3.66 x 10.97 m), first sight
 0.25 m) take 1.17 m, a third of 3.66 m. Copy: five words in each
 language. Fin: vector at 1:10, three colours listed, drawdown sample
 asked, registration and flag zones left empty and labelled.
+
+## Traps and decision rules
+
+- The 1 inch per 30 feet rule comes from a university extension guide
+  [S114]; the outdoor-media source gives no letter-height table at
+  all, only seven words and four to five seconds [S110]. Treat 2.78
+  mm per metre as a floor for a still reader, never a spec; the media
+  owner's own table replaces it the day it arrives.
+- Decision rule: if the sum does not fit the panel, cut words first,
+  then drop a line, then shorten the Arabic by rewording with the
+  copywriter; shrinking the letter below the floor is last and needs
+  the client told in writing.
+- Trap: checking contrast on a screen. Backlit and sunlit panels shift
+  it; a pale tint behind white type fails at noon.
+- Trap: two logos or two taglines to please two stakeholders. One idea
+  per panel; the second goes on the next site.
+- Trap: a picture that needs the viewer to read a small caption. Move
+  it into the headline or drop it.
+
+## Choosing
+
+- Roadside bulletin or facade: size by distance and speed, seven
+  words, floor figure then the media owner's table. Misfit: a
+  pedestrian shelter read at 2 m, which allows more words.
+- Pedestrian poster or shelter: size from 2 to 3 m and allow 15 to 25
+  words [judgment]. Misfit: a driver's view.
+- Painted object: vector at scale, spot list, signed drawdown. Misfit:
+  a printed wrap, which is a film job (see sign arithmetic in the
+  business-kit pack and "One brand colour for vinyl" in print basics).
+- Story or card from the same art: rebuild the layout, do not shrink
+  the billboard. Misfit: shrinking, which drops the text under the
+  floor.

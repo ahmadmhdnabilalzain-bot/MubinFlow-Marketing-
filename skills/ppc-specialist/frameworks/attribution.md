@@ -1,6 +1,6 @@
 # Attribution settings and why platforms disagree
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Use when the platform report, analytics and the client's records give
 different numbers. Definitions of models live in the
@@ -15,7 +15,7 @@ different numbers. Definitions of models live in the
   minimum [S40].
 - Google windows: click-through default 30 days (1 to 90); engaged-view
   default 3 days; view-through default 1 day [S41].
-- Meta: the click and view windows are listed in the attribution file
+- Meta: the windows are in the section below and in the attribution file
   of the [measurement pack](../../measurement/SKILL.md); use that list.
   Results are not comparable across ad sets with different settings
   [S5].
@@ -63,3 +63,53 @@ the CRM shows 9 booked discovery calls from LinkedIn sources. Report
 9 as the result, 14 as platform-reported, and say the gap of 56% is
 mostly form submissions that never booked. Fix by importing booked
 calls as the optimisation event.
+
+## Changing the model: what moves (read 2026-12-14)
+
+- Data-driven is the default for most Google conversion actions and
+  every action is eligible; 200 conversions and 2,000 interactions in
+  30 days is advice, not a gate [S13300].
+- After a change expect fractional conversions, a dip in the newest
+  days (credit arrives with a time lag) and credit shifting between
+  campaigns [S13301]. Wait out "Avg. days to conversion" in the path
+  metrics report before judging.
+- Bids and targets must follow the model. Add "Conversions (current
+  model)" and "Cost / conv. (current model)", exclude the newest two
+  weeks, take the percentage change in cost per conversion and move
+  each campaign's Target CPA by that same percentage. Google's own
+  example: 1.25 to 0.89 is a 29% fall, so lower the target 29%
+  [S13301]. For Target ROAS use the value columns the same way.
+- Skipping this step bids too low on the lower-funnel brand campaign
+  and too high on the upper-funnel campaign (Google's own case).
+
+## Meta's own settings (read 2026-12-14)
+
+- Three models: standard, incremental and custom. Standard windows are
+  1-day or 7-day click, 1-day view and 1-day engage-through (any
+  non-link click, or a video played 5 seconds) [S13304]. Older
+  accounts may still show prior click and engage definitions.
+- Results in the overview table cannot be compared across ad sets with
+  different models; use the compare-attribution-settings feature, or
+  the external tool [S13304]. Set one model per test.
+- iOS 14 and later app campaigns report 1-day or 7-day click, or
+  Apple's SKAdNetwork; not every setting is offered [S13304].
+
+## Traps
+
+1. Switching model and target in two steps, so a month of data is
+   unreadable. Change both on one date and write the date down.
+2. Comparing a data-driven month with a last-click month in a report.
+3. Reading fractional conversions as tracking errors.
+4. Using the platform's longest window to flatter a short sales cycle.
+
+## Choosing
+
+- Data-driven, default: fits accounts with steady conversions and
+  several touches (search plus video plus Demand Gen). Does not fit an
+  account under about 30 conversions a month; there it adds noise.
+- Last click: fits a tiny account, a one-touch brand search build, or
+  a test that needs the same count as the record. Hides upper funnel.
+- Platform view against the client's record: always report both; use
+  the record for money decisions.
+- Window: 7-day click for impulse purchase; 30 days or longer for
+  clinics, education and B2B [judgment].

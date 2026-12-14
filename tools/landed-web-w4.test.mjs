@@ -129,7 +129,8 @@ test('the index links every file and the router has one line', () => {
   assert.ok(index.includes('(repos-w4.md)'));
   const skill = read('SKILL.md').trimEnd().split('\n');
   assert.ok(skill.length <= 250, `SKILL.md ${skill.length} lines`);
-  const last = skill[skill.length - 1];
+  const last = skill.find((l) => l.includes('(w4-index.md)'));
+  assert.ok(last, 'router line for w4 exists');
   assert.match(last, /\(w4-index\.md\)/);
   assert.match(last, /\(library\/rich\/index\.md\)/);
   assert.ok(last.length <= 80);

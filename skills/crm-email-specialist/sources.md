@@ -1225,3 +1225,75 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: UAE site data stored outside the UAE; region move on request
+
+## S10100
+- title: Language plural rules (CLDR charts, Arabic)
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/cldr/charts/47/supplemental/language_plural_rules.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic cardinal categories zero, one, two, few (3 to 10 mod
+  100), many (11 to 99 mod 100), other (100 to 102 and the rest)
+
+## S10101
+- title: Personal names around the world
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-personal-names
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: names differ in order, parts and word forms; one Arabic
+  example of a chain of name parts; design forms without assuming a
+  given and a family name
+
+## S10102
+- title: Public holidays
+- publisher: UAE Government portal
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays
+- published: 2026-10-29
+- retrieved: 2026-12-14
+- tier: P
+- supports: holiday list for public and private sectors; Eid al-Fitr 1 to
+  3 Shawwal (4 days if Ramadan has 30); Arafah 9, Eid al-Adha 10 to 12
+  Dhu al-Hijjah; National Day 2 and 3 December; Islamic dates by moon
+  sighting; a holiday is not moved when it meets another or the weekend
+
+## S10103
+- title: WhatsApp Business Calling API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/calling
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user-initiated calls free; business-initiated calls billed
+  apart; needs Cloud API number and a 2,000 recipients daily limit; the
+  UAE is not on the excluded list for business-initiated calls
+
+## S10104
+- title: Business-initiated calls
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/calling/business-initiated-calls
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the user grants call permission to the business number;
+  permission can be declined or revoked
+
+## S10105
+- title: Interactive reply buttons messages
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-reply-buttons-messages
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 3 reply buttons, label 20 characters, body 1,024
+
+## S10106
+- title: bdi element
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/bdi
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: bdi is the HTML bidirectional isolate element

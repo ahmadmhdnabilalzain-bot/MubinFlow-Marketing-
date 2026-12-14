@@ -2634,3 +2634,611 @@
   Limited Access, Advanced Access is now Full Access); the platform-wide
   permission levels standard and advanced access are unrelated; Full access
   threshold 500 calls in 15 days; limited access is for development only
+## S9100
+- title: About campaign settings
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1704395?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: each campaign setting and its meaning; learning phase advice
+## S9101
+- title: Choose your location and language settings
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/1722072?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: location and language set-up; bulk change steps; language reach
+## S9102
+- title: About responsive search ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7684791?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: asset counts and limits; pin positions; enhanced flexibility;
+  averages
+## S9103
+- title: About Ad Strength for responsive search ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9921843?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ratings; factors; not used for Ad Rank; keyword in one headline
+## S9104
+- title: Best practices for creating effective responsive search ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9023565?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: unique final URLs; four images; Smart Bidding pairing; AI Overviews
+  list
+## S9105
+- title: About sitelink assets
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375416?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 character text; 2 minimum; 6 desktop and 8 mobile; 6 sitelinks
+  advice
+## S9106
+- title: About callout assets
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6079510?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 character text; up to 10 shown
+## S9107
+- title: Boost your ads with multiple assets
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7507884?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: asset types by goal; 4 sitelinks and 3 images advice
+## S9108
+- title: About image assets for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9566341?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: eligibility, ratios, 5120 KB limit, no overlays, 20 images
+## S9109
+- title: About lead form assets
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9423234?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: requirements; delivery options; 30 day download and 60 day storage
+## S9110
+- title: Lead form requirements
+- publisher: Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/9472930?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: spend threshold; barred categories; affiliates not allowed
+## S9111
+- title: Measure calls from ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6095882?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: call reporting requirements; recording limited to US and Canada
+## S9112
+- title: Exclude placements at the account level
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7331110
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: account level override; Search partners since 2024; limits;
+  subdomains
+## S9113
+- title: Set content exclusions for Display campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7444288?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: labels, types, keywords, themes; exact match; incomplete coverage
+## S9114
+- title: Google Display Ads campaigns have a new home in Demand Gen
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17051545?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: migration timeline; tool; 42 days of history; no revert
+## S9115
+- title: Set up an App campaign for installs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12575501?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: minimum text assets; video hosting; asset counts
+## S9116
+- title: Best practices for App campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/14104492
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: budget to bid ratios; in-app action choice; ad strength; 50,000
+  installs
+## S9117
+- title: Use Keyword Planner
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7337243?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ideas, volumes, cost, forecasts; billing needed; estimate caveat
+## S9118
+- title: About Reach Planner
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9427120?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: forecast metrics; regional availability; view counting change
+## S9119
+- title: Import a CSV file
+- publisher: Google Ads Editor Help
+- url: https://support.google.com/google-ads/editor/answer/30564?hl=en-GB
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Editor import and export; proposed changes; revert
+## S9120
+- title: Set up offline conversions using Google Click ID (GCLID)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7012522?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: auto-tagging; click ID capture; data sources; 4 to 6 hour wait
+## S9121
+- title: Offline conversion imports FAQs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10029210?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 90 and 63 day windows; dedup key; time zone and order errors
+## S9122
+- title: Enhanced conversions for leads implementation checklist
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/16782203?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: terms; secondary first; normalisation; SHA-256; E.164
+## S9123
+- title: Set up your attribute rules
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/14994083?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: add-on; rule steps; cascading; supplemental and regional sources
+## S9124
+- title: Product data specification
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/7052112?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: title and description limits; price and VAT rule; identifiers;
+  images
+## S9125
+- title: Set up custom attributes to use in attribute rules
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/14992797?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: custom attributes keep a value while changing another
+## S9126
+- title: How to upload your products to Merchant Center
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/7439882?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: upload methods; auto-sync; manual methods stop auto-sync
+## S9127
+- title: Google Ads Import
+- publisher: Microsoft Advertising API (Microsoft Learn)
+- url: https://learn.microsoft.com/en-us/advertising/guides/google-ads-import?view=bingads-13
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: credential ID; import options; schedule choices; review advice
+## S9128
+- title: Create a line item
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/2891312?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: line item types; creation steps; 24 hours; creative approval
+## S9129
+- title: Create an insertion order
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/2696705?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: objectives, KPIs, strategies; shared budget and dates
+## S9130
+- title: Manage your deals
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/6224774?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: deal limits; sync fix; permissioning
+## S9131
+- title: Use Floodlight optimization for YouTube and Demand Gen
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/12863891?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: advertiser-level setting; engaged-view; auto-tagging
+## S9132
+- title: Lead generation ad objective
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a422440
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: formats; bidding; qualified leads goal
+## S9133
+- title: Lead Gen Form specifications
+- publisher: LinkedIn Marketing Solutions Help
+- url: https://www.linkedin.com/help/lms/answer/a423364
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: headline 60; details 160; fields; checkboxes; no extra cost
+## S9134
+- title: LinkedIn Ads Guide
+- publisher: LinkedIn Marketing Solutions
+- url: https://business.linkedin.com/advertise/ads/ads-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: format specs for image, video, carousel, event, document, job
+## S9135
+- title: Making the Most of Your Budget
+- publisher: LinkedIn Marketing Solutions
+- url: https://business.linkedin.com/advertise/ads/best-practices/maximize-your-budget
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: daily and lifetime minimums; dynamic group budget; USD and EUR
+  defaults
+## S9136
+- title: Budget and Bidding FAQs
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/budget-and-bidding-faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: stalled spend and bid advice; minimum budgets in search listing
+## S9137
+- title: About Smart+ Web Campaigns
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/about-smart-plus-web-campaigns
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Smart+ Web settings, placements, ad formats
+## S9138
+- title: Best practices Smart+ Web
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/best-practices-for-smart-plus-web-campaigns?lang=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: budget multiples; 7 days; 15 percent bid edits; 30 percent budget
+## S9139
+- title: Smart+ Lead Generation Campaigns
+- publisher: TikTok Ads Manager Help
+- url: https://ads.tiktok.com/help/article/about-smart-plus-lead-generation-campaigns
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: lead locations, goals, bids, age and dayparting
+## S9140
+- title: Bidding Strategies Overview
+- publisher: Snapchat Business Help Center
+- url: https://businesshelp.snapchat.com/s/article/bidding-strategies?language=en_US
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Auto-Bid, Target Cost, Max Bid; learning phase 1 to 7 days
+## S9141
+- title: Goal Based Bidding by Objective
+- publisher: Snapchat Business Help Center
+- url: https://businesshelp.snapchat.com/s/article/goal-basedbidding?language=en_US
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: goals by objective; view definitions
+## S9142
+- title: Updates to Ads Manager Objectives
+- publisher: Snapchat Business Help Center
+- url: https://businesshelp.snapchat.com/s/article/objectives-overview?language=en_US
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five objectives and their formats; mapping from the old twelve
+## S9143
+- title: Pinterest Performance+
+- publisher: Pinterest Business Help
+- url: https://help.pinterest.com/en/business/article/pinterest-performance-plus
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: automation, ad groups, budgets, targeting
+## S9144
+- title: Select a campaign objective
+- publisher: Pinterest Business Help
+- url: https://help.pinterest.com/en/business/article/campaign-objectives
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: objectives and optimisation events
+## S9145
+- title: Set and edit your bid
+- publisher: Pinterest Business Help
+- url: https://help.pinterest.com/en-gb/business/article/set-your-bid
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: custom and Performance+ bids; bid floors by country
+## S9146
+- title: Create shopping ads
+- publisher: Pinterest Business Help
+- url: https://help.pinterest.com/en/business/article/shopping-ads
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: catalogue, product groups, shopping ad types
+## S9147
+- title: Standard Campaigns
+- publisher: Reddit Ads Help Center
+- url: https://business.reddithelp.com/s/article/Set-up-a-Reddit-Ads-Campaign
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign structure; sales budget and split guidance
+## S9148
+- title: About the Conversions API
+- publisher: Reddit Ads Help Center
+- url: https://business.reddithelp.com/s/article/Conversions-API
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: server events; seven days; dedup with the Pixel
+## S9149
+- title: About Audience Targeting
+- publisher: Reddit Ads Help Center
+- url: https://business.reddithelp.com/s/article/Overview-Reddit-Ads-Audience-and-Targeting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: interest, community, keyword targeting and languages
+## S9150
+- title: Handling Duplicate Pixel and Conversions API Events
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/deduplicate-pixel-and-server-events
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event ID and name; fbp and external ID; 48 hours
+## S9151
+- title: Best Practices - Conversions API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: IDs together; matched events only for attribution; refresh fbp and
+  fbc
+## S9152
+- title: Dataset Quality API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/dataset-quality-api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: EMQ meaning; coverage, dedup, value, delay and issue types
+## S9153
+- title: Server Event Parameters
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api/parameters/server-event
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: server event fields and customer information keys
+## S9154
+- title: Campaign objectives (X Ads)
+- publisher: X Business
+- url: https://business.x.com/en/advertising/campaign-types
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: objectives and formats; read through search summary because the page
+  blocked automated reading
+## S9156
+- title: Optimized Targeting (X Ads)
+- publisher: X Help Center
+- url: https://help.x.com/en/business-and-advertising/optimized-targeting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default behaviour of optimised targeting; read through search
+  summary
+## S9157
+- title: About responsive search ads campaign level text assets
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/13548268
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: campaign level headlines and descriptions; not in ad strength
+## S9158
+- title: Set up a dynamic remarketing campaign
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7688468
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: feed attachment; automated or manual targeting; feed type rule
+## S9159
+- title: About Exclusions: exclude audience segments
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2549058
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: audience exclusions by campaign type; first-party data only
+## S11600
+- title: Manage access to your Google Ads account
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6372672
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: invite, remove, edit access; one admin risks tag access;
+  Admin level needed for monthly invoicing or credit line
+## S11601
+- title: About applying recommendations automatically
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10279006
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: auto-apply opt-in list; eligibility checked daily;
+  budget raising not included; opted-in items in Manage and History
+## S11602
+- title: Optmyzr pricing and plans
+- publisher: Optmyzr
+- url: https://www.optmyzr.com/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: plans tiered by monthly ad spend; 14-day free trial;
+  prices shown in USD or EUR
+## S11603
+- title: Adalysis pricing and plans
+- publisher: Adalysis
+- url: https://adalysis.com/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: price set by ad spend in USD, converted from other currencies;
+  30-day free trial; all features in all plans
+## S11604
+- title: Supermetrics pricing
+- publisher: Supermetrics
+- url: https://supermetrics.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: monthly or yearly billing; extras priced for destinations, users,
+  data sources, ad accounts
+## S11605
+- title: Funnel plans and pricing
+- publisher: Funnel
+- url: https://funnel.io/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Data Hub billed annually; 14-day free trial;
+  650+ connectors; priced in USD
+## S11606
+- title: About data sources (Looker Studio documentation)
+- publisher: Google Cloud Documentation
+- url: https://support.google.com/looker-studio/answer/6268208
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: connectors and data sources are documented;
+  the page names the product Data Studio
+
+## S13300
+- title: About data-driven attribution
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6394265?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: every conversion action is eligible for data-driven
+  attribution; 200 conversions and 2,000 interactions in 30 days
+  recommended, not a minimum; it is the default for most actions
+
+## S13301
+- title: Best practices for managing attribution model changes
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9203352?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fractional credit, time lag, credit shifts; adjust Target CPA
+  by the percentage change in cost per conversion (current model)
+
+## S13302
+- title: About Performance Max campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10724817?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: exact match Search outranks Performance Max; search themes
+  rank with phrase and broad; brand exclusions and negative keywords;
+  Final URL expansion; channel prioritisation tiers
+
+## S13303
+- title: Frequency caps (Display & Video 360)
+- publisher: Display & Video 360 Help
+- url: https://support.google.com/displayvideo/answer/2696786?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: insertion order cap binds line items; lifetime caps ended,
+  30 days maximum; YouTube auction caps respected, guaranteed best effort
+
+## S13304
+- title: About attribution models and attribution settings
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/460276478298895
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard, incremental and custom models; standard windows
+  1-day or 7-day click, 1-day view, 1-day engage; results not comparable
+  across models
+
+## S13305
+- title: About creative fatigue recommendations in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1346816142327858
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Creative limited and Creative fatigue statuses; recommended
+  fixes; not available for sales objective before the ad set is active

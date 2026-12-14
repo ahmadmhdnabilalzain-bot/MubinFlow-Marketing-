@@ -190,3 +190,21 @@ Sahaab Skin Clinic launch film, 16:9 master and a 9:16 crop. In the
 band of 55 to 70 (shade 3), so it stays; the bright window is
 cropped out and the median drops 4 points; no second look. The
 caption sits above the platform bar and covers no brand colour.
+
+## Choosing
+
+- One film in 16:9, 9:16 and 1:1: one grade, several exports; check
+  the grade survives each crop. Not three grades.
+- A safe area that hides a key colour: ask the Film Editor to move the
+  graphic. Not a regrade.
+- A same-day event or launch: correct, match, the stored look at 0.8
+  strength [judgment]; refuse unmeasured generated or product shots.
+  Not a full pass in a rush.
+- Phone clips from many people: match to one hero; send back a clip
+  that fails by more than 300 K [judgment]. Not a grade for each.
+- Changing light mid-clip: grade by scene. Not the clip.
+
+Traps: a rushed pass that claims all checks; per-ratio looks left in
+the archive.
+
+Reopen if: a ratio or placement is added.

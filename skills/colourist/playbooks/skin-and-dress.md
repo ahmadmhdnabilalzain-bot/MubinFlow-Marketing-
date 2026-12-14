@@ -158,3 +158,26 @@ The `skin` section of the `grade-pass`.
 ## Effort
 
 10 minutes per person per scene.
+
+## Choosing
+
+- One face, the light is even: balance on the face, no window. Not a
+  window: its edge is a risk for no gain.
+- A face in worse light than the room (backlit, a side lamp): a soft
+  window up to 6 points of level, tracked. Not a global lift: it
+  greys the face and clips the wall.
+- A face under a spiky LED or tube: balance on the neutral, a keyed
+  secondary on the lit area, then re-read the line; past 10 degrees,
+  a retake. Not a stronger move: weak reds cannot be restored.
+- A white dress or ghutra beside a face: the clip rule first, the face
+  second (white dress section). Not the face first: the cloth clips.
+- Two people of very different shades: one window each, each against
+  its own band. Not an average.
+- A wish to "improve" a face: decline (keep-the-product-true.md). Not
+  a quiet smoothing.
+
+Traps: a tracked window whose edge shows on a phone at full brightness;
+a window moved on the first frame and not the last; a skin key that
+catches wood or sand.
+
+Reopen if: the light changes mid-shot, or the cast changes.

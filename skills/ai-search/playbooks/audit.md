@@ -66,6 +66,18 @@ recommendation Firm, Research or Plausible per the
 
 ## Failure modes
 
-- Testing from a US IP and missing UAE answers.
+- Testing from a non-UAE IP and missing UAE answers.
 - Treating one run as the baseline.
 - Auditing the home page only.
+
+
+## Choosing the depth
+
+- Brief: first contact, one day. Steps 1 to 3 (access, firewall,
+  eligibility) and a 10-prompt pilot; say what was not checked.
+- Brief: retained client quarterly. Full steps plus delta against the
+  last audit.
+- Brief: sudden drop in AI referrals. Steps 1 and 2 first and compare
+  30-day logs; a firewall rule change is the commonest cause.
+- Why not start with content: a blocked bot or unindexed page makes
+  content work invisible.

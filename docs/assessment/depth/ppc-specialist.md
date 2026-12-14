@@ -1,0 +1,151 @@
+# Depth scores: ppc-specialist (D14, 2026-12-14)
+
+Scale 0 to 3 against LEDGER 4gt. Scores are from a script that counts a Choosing
+Before this pass every file marked * scored 0 or 1; scores shown are after.
+
+
+Files at 1 or lower after this pass are worked examples, templates or glossaries
+
+- SKILL.md: 0 (all three absent)
+- library/examples/fanar-tracking-incident.md: 0 (all three absent)
+- library/examples/khayal-geo-test.md: 0 (all three absent)
+- library/examples/mirsal-sidra-heights.md: 0 (all three absent)
+- library/examples/rakan-small-budget.md: 0 (all three absent)
+- library/examples/rimal-meta-concepts.md: 0 (all three absent)
+- library/examples/tamkeen-bilingual-institute.md: 0 (all three absent)
+- templates/assessment-paid.md: 0 (all three absent)
+- templates/campaign-build.md: 0 (all three absent)
+- templates/paid-media-plan.md: 0 (all three absent)
+- templates/paid-report.md: 0 (all three absent)
+- examples/daleel-assessment-paid.md: 1 (all three absent)
+- examples/rimal-report.md: 1 (all three absent)
+- frameworks/ad-ops-glossary.md: 1 (Choosing, traps absent)
+- library/examples/daleel-ai-max-test.md: 1 (Choosing, traps absent)
+- library/examples/google-build-clinic.md: 1 (Choosing, traps absent)
+- library/examples/google-build-home-services.md: 1 (Choosing, traps absent)
+- library/examples/google-build-shop.md: 1 (Choosing, traps absent)
+- library/examples/meta-build-cafe.md: 1 (Choosing, traps absent)
+- library/examples/meta-build-clinic.md: 1 (Choosing, traps absent)
+- library/examples/meta-build-gym.md: 1 (Choosing, traps absent)
+- library/examples/meta-build-home-services.md: 1 (Choosing, traps absent)
+- library/examples/meta-build-salon.md: 1 (Choosing, traps absent)
+- library/examples/meta-build-shop.md: 1 (Choosing, traps absent)
+- library/examples/snapchat-build-gym.md: 1 (Choosing, traps absent)
+- library/examples/tiktok-build-cafe.md: 1 (Choosing, traps absent)
+- library/examples/tiktok-build-salon.md: 1 (Choosing, traps absent)
+- library/l2/example-fikra-payroll-channels.md: 1 (Choosing, traps absent)
+- library/l2/example-tilal-tiles-google.md: 1 (Choosing, traps absent)
+- library/m17/example-noor-scorecard.md: 1 (traps, sources absent)
+- playbooks/assess-from-outside.md*: 2 (Choosing, sources absent)
+- examples/daleel-build.md: 2
+- examples/sahaab-plan.md: 2
+- examples/tharwa-linkedin.md: 2
+- frameworks/account-health-scorecard.md: 2
+- frameworks/api-automation.md: 2
+- frameworks/auction.md: 2
+- frameworks/automation-controls.md: 2
+- frameworks/bilingual-tests-and-khda.md: 2
+- frameworks/break-even.md*: 2
+- frameworks/channel-rejections.md: 2
+- frameworks/fraud-response-ladder.md: 2
+- frameworks/google-scaling-rules.md: 2
+- frameworks/invalid-traffic.md: 2
+- frameworks/media-maths.md: 2
+- frameworks/message-match.md*: 2
+- frameworks/meta-lead-routes.md: 2
+- frameworks/meta-retargeting-ladder.md: 2
+- frameworks/pause-and-start.md*: 2
+- frameworks/regulated-ads-routing.md: 2
+- frameworks/structure.md: 2
+- frameworks/test-sample-arithmetic.md: 2
+- library/l2/example-marjan-movers-calls.md: 2
+- library/m17/agency-scorecard.md: 2
+- library/m17/example-sama-rescue.md: 2
+- library/m17/options-rejected-record.md: 2
+- playbooks/audit.md*: 2
+- playbooks/build-from-plan.md*: 2
+- playbooks/craft-comparison.md*: 2
+- playbooks/disapproval.md: 2
+- playbooks/launch-72h.md: 2
+- playbooks/marketplace-ooh-linkups.md: 2
+- playbooks/media-flowchart.md*: 2
+- playbooks/meta.md: 2
+- playbooks/optimisation.md: 2
+- playbooks/paid-media-plan.md*: 2
+- playbooks/search-term-waste-review.md*: 2
+- playbooks/testing.md: 2
+- playbooks/tracking-check.md: 2
+- tools.md: 2
+- uae.md: 2
+- frameworks/arabic-ad-copy.md: 3
+- frameworks/attribution.md*: 3
+- frameworks/audiences.md: 3
+- frameworks/bidding.md: 3
+- frameworks/billing.md: 3
+- frameworks/brand-bidding.md*: 3
+- frameworks/break-even-incremental-share.md*: 3
+- frameworks/claim-words.md*: 3
+- frameworks/conversion-signals.md: 3
+- frameworks/delivery-pacing.md: 3
+- frameworks/discrepancies.md: 3
+- frameworks/frequency-placements.md*: 3
+- frameworks/geo-test-design.md: 3
+- frameworks/google-lead-signals.md: 3
+- frameworks/guardrails.md*: 3
+- frameworks/incrementality.md*: 3
+- frameworks/insertion-order.md: 3
+- frameworks/make-goods.md: 3
+- frameworks/match-negatives.md: 3
+- frameworks/meta-automated-rules.md: 3
+- frameworks/meta-automation-controls.md: 3
+- frameworks/meta-bid-and-budget.md: 3
+- frameworks/meta-settings-that-conflict.md*: 3
+- frameworks/seasonal-shape.md: 3
+- frameworks/trademark-policy.md: 3
+- frameworks/whatsapp-message-costs.md: 3
+- library/l2/app-campaigns.md: 3
+- library/l2/display-and-remarketing.md: 3
+- library/l2/dv360-reference.md: 3
+- library/l2/google-account-campaign-settings.md: 3
+- library/l2/google-assets-reference.md: 3
+- library/l2/google-editor-and-planners.md: 3
+- library/l2/google-settings-audit.md: 3
+- library/l2/linkedin-reference.md: 3
+- library/l2/local-call-lead-assets.md: 3
+- library/l2/merchant-center-feed.md: 3
+- library/l2/meta-capi-quality.md: 3
+- library/l2/microsoft-ads-import.md: 3
+- library/l2/offline-conversion-import.md: 3
+- library/l2/other-channel-test-brief.md: 3
+- library/l2/pinterest-x-reddit.md: 3
+- library/l2/rsa-assets-and-ad-strength.md: 3
+- library/l2/signal-quality-sprint.md: 3
+- library/l2/snapchat-ads-reference.md: 3
+- library/l2/tiktok-ads-reference.md: 3
+- library/m17/paid-tool-stack.md: 3
+- library/m17/rescue-an-account.md: 3
+- playbooks/ai-max-and-search-automation.md: 3
+- playbooks/creator-spark-partnership-ads.md: 3
+- playbooks/demand-gen-youtube.md: 3
+- playbooks/direct-publisher-buys.md: 3
+- playbooks/google-ads-build.md: 3
+- playbooks/google-ads-pmax-demand-gen-build.md: 3
+- playbooks/google-policy-and-verification-uae.md: 3
+- playbooks/google-search.md: 3
+- playbooks/high-ticket-launch.md: 3
+- playbooks/linkedin.md: 3
+- playbooks/meta-account-setup.md: 3
+- playbooks/meta-andromeda.md: 3
+- playbooks/meta-campaign-build.md: 3
+- playbooks/meta-creative-formats.md: 3
+- playbooks/pmax-shopping.md: 3
+- playbooks/post-campaign-review.md: 3
+- playbooks/programmatic.md: 3
+- playbooks/small-budget.md*: 3
+- playbooks/snapchat-campaign-build.md: 3
+- playbooks/spam-leads-fake-forms.md: 3
+- playbooks/tiktok-campaign-build.md: 3
+- playbooks/tiktok-snapchat.md: 3
+- playbooks/tracking-incident-and-overspend.md: 3
+- playbooks/trafficking-and-tag-qa.md: 3
+- playbooks/whatsapp-lead-forms.md: 3

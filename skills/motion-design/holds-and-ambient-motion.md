@@ -115,3 +115,34 @@ on every frame; measured series shows no frame under 0.001: pass.
   stop on a hold): use linear or a loop.
 - A hold that pulses in luminance beyond 2 per cent a second.
 - Stacking all six: a hold that competes with its own message.
+
+## Choosing
+
+Pick by the brief; the picks are judgment. [judgment]
+
+- Slow push-in (1.00 to 1.04): fits any hold with a hero, because it
+  adds depth and no flash risk. Does not fit a hold where the hero
+  sits on a pixel-aligned grid (a table, a screen): the scale blurs
+  the edges. Near alternative: drift on the ground only.
+- Drift: fits a textured floor or a pattern ground. Does not fit a flat
+  colour (nothing to see move); use light or breathing.
+- Breathing (scale 1.000 to 1.006): fits a product or a mark held for
+  more than a second. Does not fit text, which must stay pixel-still.
+- Turn: fits a stamp, a dial or a ring that already turns in the
+  piece. Does not fit a piece where nothing else rotates.
+- Light sweep: fits a premium or glass look. Does not fit a regulated
+  or calm brand at restraint level 1; use the push-in only.
+- Particles: fits a festive or warm brief. Does not fit finance,
+  health or legal pieces, where motes read as dust.
+- A fully static declared hold up to 15 frames: fits a title or price
+  that must be read without a competing move. Past 15 frames add one
+  of the above, or cut the hold shorter.
+- Reduced-motion variant: drop every ambient move, declare the holds
+  and keep them under 15 static frames; where the reading time is
+  longer, shorten the copy, not the check ([reduced motion](
+  reduced-motion-and-lottie-weight.md)).
+
+Traps: ambient motion on the text being read; two ambient moves
+stacked until the hold is busy; a push-in that grows past 4 per cent
+and crops the frame's edge copy; testing the series on small frames,
+where a 0.2 px shift disappears.

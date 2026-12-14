@@ -22,8 +22,8 @@ competitors and category terms in Arabic and English.
   `../../scrapecreators/SKILL.md` and `packages/listening`, and where
   neither reaches a surface, mark it "not available". [judgment]
 - Paid listening tools exist (Brandwatch, Meltwater and others); check
-  Arabic coverage before buying: Brandwatch's product page lists five
-  European languages in its selector and no Arabic [S8]; Meltwater
+  Arabic coverage before buying: Brandwatch's product page lists no
+  Arabic in its language selector [S8]; Meltwater
   offers an Arabic interface but the page does not list Arabic search
   coverage. [S9]
 - Meta Content Library is for academic and non-profit researchers, not

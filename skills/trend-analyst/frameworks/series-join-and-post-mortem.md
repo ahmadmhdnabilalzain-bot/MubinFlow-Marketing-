@@ -157,3 +157,28 @@ Worked case: AED 18,000 for a quarter after rides at 1.8 (beat), 0.9
 AED 5,000 and a reserve of AED 3,000; the miss was speed, so the type
 stays and the chain is cut by one day before the next release; review
 Wed 15:00 Gulf.
+
+## Saving the series: export and citation, read 2026-12-14 [S12907]
+
+- A Trends chart exports as CSV; save it with its query, region and
+  date, because the sample changes on re-run [S12900].
+- Reused Trends data is credited "Data source: Google Trends"; do not
+  cite it together with Google Ads data, a different source [S12907].
+
+## Traps
+
+- Joining a fresh Trends export to an old one: each is its own 0 to
+  100 scale. Rescale by an overlap period, or do not join.
+- Treating an index of 100 as "big": it is the peak of that query.
+- Post-mortem on three rides of three types: one ride proves nothing.
+
+## Choosing
+
+- Rebuild by re-running the query: fits a Trends or listening series
+  you can still query; does not fit a closed export. Use the bracket.
+- Bracket: fits a one-off export with two changes on one date; gives
+  a `watch`, never a ride.
+- Time the join in Rise: fits a feed format; a sound past Peak is a
+  `pass`; a season is a `calendar` call.
+- Tranche fund: fits a quarter with 3 or more called rides; with
+  fewer, set no fund and decide per ride.

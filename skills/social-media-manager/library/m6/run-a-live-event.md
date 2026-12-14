@@ -1,0 +1,34 @@
+# Playbook: run a live event from brief to replay
+
+Verified: 2026-12-14
+
+## Trigger
+
+A client asks for a live or event coverage. Uses the
+[live settings](live-settings-and-encoders.md),
+[shoot logistics](shoot-logistics.md) and
+[sector approvals](sector-approvals.md) files. The agent plans; people run.
+
+## Steps
+
+1. Choose the format with [choose route and format](choose-route-and-format.md).
+2. Approvals: book the sector review and the permit chain.
+3. Write the settings sheet and the call sheet.
+4. Rehearse on the venue network; fix audio.
+5. Name host, moderator, operator and the stop word.
+6. Go live; moderator logs questions and issues.
+7. Within 24 hours: replay, three clips, one report.
+8. Hand-in: settings sheet, call sheet, log, report.
+
+## Quality gate
+
+Approvals stored; rehearsal done; backup named; replay posted; report
+states the panel term and window for each figure.
+
+## Choosing
+
+Use this playbook for a live of an hour or less with a team of two or
+more; it fits an event with a date. It does not fit a casual phone live,
+where the app alone is enough; the nearest alternative, the
+live-and-event playbook, is the short form and is why this one adds the
+technical sheet.

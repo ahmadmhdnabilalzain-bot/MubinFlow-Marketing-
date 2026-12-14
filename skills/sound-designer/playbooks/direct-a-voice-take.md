@@ -45,6 +45,21 @@ duration, in the `voice` rows.
 Transcript check per line is stored; each take's seed and settings are
 recorded; the film's voice reads as one voice.
 
+## Choosing
+
+- One request per line when lines are separate beats; one per two or
+  three sentences when the line must breathe as one. A whole script
+  in one request fits only a flat long read and costs the remake of
+  everything for one bad word.
+- A flat take: first rewrite the sentence, then lower stability by
+  0.1, then add a voice-quality tag. Volume or capitals do not fit.
+- A name that fails twice: dictionary alias, then respell; never a
+  third paid attempt (the plan's attempts row rules).
+- A take 5 per cent long: ask for a cut word; speed is the last
+  resort and stays within 0.9 to 1.1.
+- A matching set of lines made on different days: send previous and
+  next text or request ids; a seed alone does not hold the voice.
+
 ## Failure modes
 
 - Judging by the first ten seconds.

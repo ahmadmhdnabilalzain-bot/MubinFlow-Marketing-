@@ -271,8 +271,8 @@ date read before acting.
 ## 8. Planning habits that fit the UAE week
 
 - For the working week and Friday, read the UAE market pack (its
-  working-week file). Sprout's best-time study used a US-style
-  schedule, so do not copy its times. [S12] Test slots on the
+  working-week file). Sprout's best-time study was not built on the UAE week,
+  so do not copy its times. [S12] Test slots on the
   account's data.
 - Friday midday prayer time: avoid scheduling promotional posts in the
   hour around it [judgment]; the audience is moving.

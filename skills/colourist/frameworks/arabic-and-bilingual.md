@@ -140,3 +140,20 @@ what no flame lights.
    the measure and the cure.
 4. Never grade out the breathing of the face light that the candle
    motivates.
+
+## Choosing
+
+- Arabic and English versions of one film: one look, one grade; only
+  the title ground may differ. Not two looks: the brand drifts.
+- A title on a busy graded wall: compute the contrast from the ratio
+  (above) and give the designer both sides of the fix. Not a grade
+  that goes dark under every title.
+- A thin Arabic letterform (hairline strokes): judge it on the phone
+  model at half brightness. Not on the master.
+- A colour for type that the grade cannot save: the designer's call, a
+  plate or another colour. Not a recoloured title by the colourist.
+
+Traps: a ratio computed on codes, not linear light; a pass signed on
+the English version only.
+
+Reopen if: the type, plate or brand colour changes.

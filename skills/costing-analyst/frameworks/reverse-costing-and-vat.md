@@ -89,3 +89,9 @@ rate card: re-read at 30 days.
   price, not the arithmetic.
 
 Guidance for the agency's pricing, not legal or tax advice.
+
+## Choosing
+- Gross figure: back out VAT first, then the ceiling. Net figure:
+  straight to the ceiling. Unclear: ask.
+- Near alternative, scaling the whole package by the ratio of
+  budget to price: breaks the price rule; reduce counts instead.

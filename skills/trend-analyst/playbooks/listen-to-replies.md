@@ -69,3 +69,20 @@ requests go to Faisal through the community manager. `by Fri 2026-12-18
 ## Effort
 
 30 minutes a ride; 15 for the weekly read.
+
+## Traps
+
+- Quoting a commenter by name or handle; keep counts and themes.
+- Reading only the top replies; sample the newest too.
+- Counting a bot burst as a theme.
+
+## Choosing
+
+- A live ride: read replies at 24 hours and 7 days; themes with
+  counts only.
+- A rising format: read creator posts, not only comments; the
+  makers show how it is used.
+- A sensitive subject: screen replies first, store nothing, report a
+  count.
+- Arabic and English threads: read both; one is not a sample of the
+  other.

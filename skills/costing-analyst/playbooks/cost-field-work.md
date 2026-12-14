@@ -50,3 +50,10 @@ reshoot inside the free revision; a client shown the 20%.
 
 ## Effort
 About 45 minutes with the sources readable.
+
+## Choosing
+- Fits: any piece with a shoot or real-world service. Does not fit:
+  all-generated packages (the post mix).
+- Three dated UAE sources, higher end; no source: no line, asked.
+- Near alternative, one rate for every venue: simpler, wrong in a
+  mall against a studio; not chosen.

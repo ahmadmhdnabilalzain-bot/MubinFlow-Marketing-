@@ -54,3 +54,21 @@ A new `grade-pass` version and a short reply.
 ## Effort
 
 15 to 30 minutes.
+
+## Choosing
+
+- A refusal with a measure (shot, row, number): fix the measure and
+  re-measure. Not a reply with a new look.
+- A note that conflicts with an earlier sign-off: say so and ask the
+  Director to rule. Not a silent change.
+- Two refusals on one shot: a take problem; ask for a retake. Not a
+  third grade.
+- A refusal that asks for a stronger look: check the product guard
+  first. Not the look first.
+- A refusal that is taste only: version it as `look-v2`. Not an edit
+  to the signed pass.
+
+Traps: fixing the shot named and breaking its neighbour; no
+re-sheet after the change.
+
+Reopen if: the refusal's reason is withdrawn.

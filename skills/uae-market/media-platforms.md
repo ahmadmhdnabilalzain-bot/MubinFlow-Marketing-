@@ -86,8 +86,8 @@ number [judgment].
 - UAE viewers watch about 5.01 hours of TV a day in Ramadan against
   3.04 in the rest of the year (one trade article, data year unclear)
   [S37].
-- Ramadan ad spend for UAE is estimated near US$240m for 2026, from one
-  economist's estimate [unverified].
+- Ramadan ad spend for UAE is estimated near AED 880m for 2026, from
+  one economist's estimate, converted at the dirham peg [unverified].
 
 Buying routes outside social and search (outdoor, screens, connected TV,
 radio, retail media, press) are in the

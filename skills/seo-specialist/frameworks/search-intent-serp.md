@@ -53,6 +53,33 @@ out why a page does not rank. Do this before writing or optimising.
   official sources dominate. Build only if you can add practical
   steps and keep it updated; cite the authority.
 
+## Featured snippets: what you can and cannot do
+
+A page cannot be marked for a featured snippet. To opt out of it only,
+lower `max-snippet` step by step; Google gives no minimum length. To
+opt out of every snippet use `nosnippet`, which also beats
+`data-nosnippet` [S12212].
+
+## Choosing the page type from what the results show
+
+- Mostly service or product pages (6 or more of the top 10):
+  transactional or commercial intent. Build a service or category
+  page; a guide will not take the slot.
+- Mostly guides and lists: informational. Build the guide, then link
+  to the service page. A hard-sell page loses.
+- Map pack on top: local. Fix the Business Profile before content
+  ([local](../playbooks/local-seo.md)).
+- Mixed (guides and service pages together): mixed intent. Build the
+  page type the client can do best and test a second page for the
+  other intent; do not merge them into one page.
+- Official body or marketplace on top: skip the term, target a
+  narrower one.
+- Arabic results differ from English ones: two clusters, two pages.
+- AI answer on top: judge the term by clicks seen in Search Console
+  for it, not volume; Google says its AI features rely on core
+  ranking, so a page that ranks is the page that can be linked
+  [S12203].
+
 ## Failure modes
 
 - Writing a 2,000-word guide for a transactional term. Detect: the

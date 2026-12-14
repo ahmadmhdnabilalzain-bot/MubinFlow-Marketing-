@@ -40,6 +40,20 @@ director signs voice and mix.
 - A mixdown for broadcast: the specification's file type and the
   automated final read-back.
 
+## Choosing
+
+- Four stems and a mixdown (voice, music, effects, bed): the default;
+  fits any film an editor may re-cut or re-language.
+- More stems (split effects, split music): only when a dub or a cinema
+  deliverable asks for an M&E and a split. Extra stems cost a
+  re-measure each.
+- Mixdown only: never for a client's editor. It fits a one-off post
+  made by the same person.
+- Broadcast mixdown: its own file from the stems, per the station's
+  sheet.
+- A language version: ship the new voice stem and say which stems are
+  common; do not re-export the lot.
+
 ## Failure modes
 
 - Stems that do not start at 0: the film editor's timeline drifts.

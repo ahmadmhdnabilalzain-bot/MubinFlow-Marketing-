@@ -24,7 +24,7 @@ Seedream 5.5 and Soul in
 Source: OpenAI, Google and BytePlus pages and the Higgsfield catalogue,
 read 2026-12-11. Prices in US dollars.
 
-## Choose by the job
+## Choosing (by the job)
 
 - Edit that must leave the rest alone: use Nano Banana 3's hard mask
   (black pixels are kept) or GPT Image 2.6's markup edit. Avoid
@@ -50,7 +50,7 @@ read 2026-12-11. Prices in US dollars.
 
 ## Arabic inside a picture
 
-- Not proven for any of the four. Google names ar-EG (Egyptian) among
+- Not proven for any of the four. Google names one non-Gulf locale (ar-EG) among
   best-performing languages; BytePlus accepts Arabic prompts; OpenAI
   and Higgsfield name no Arabic. No maker states that drawn letters join
   and run right to left correctly. Gulf dialect: not found anywhere.

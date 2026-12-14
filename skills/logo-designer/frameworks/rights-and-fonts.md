@@ -1,6 +1,6 @@
 # Framework: rights, fonts and generated images
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -42,6 +42,40 @@ Tell the client: a mark is drawn, not set, and a licence for print
 does not cover an altered logo. Write one licence line for each
 face used; a face used only as proportion reference is named as such.
 
+## What the open licence says, read 14 Dec 2026
+
+The OFL FAQ [S13400] is the model most free faces use. Facts that
+decide a logo job:
+
+- Logos, signage and any graphic made with an OFL face need no extra
+  licence, and the artwork stays the client's; no acknowledgement is
+  required [S13400, 1.1 to 1.1.2].
+- The font itself cannot be sold alone, and a changed font must stay
+  under the OFL [S13400, 1.6, 3.3]. A logo drawn from its outlines is
+  artwork, not a font; never ship the font file as "the logo".
+- A name the author reserved (a Reserved Font Name) cannot name a
+  modified face. Any rebuild that changes font data or shaping code
+  counts as modified [S13400, 5.9]. A WOFF copy is safe only if the
+  font data is unchanged apart from compression [S13400, 2.2.1].
+- Check each face's own licence file: the FAQ explains the model,
+  not the face. A face may carry another licence or an added clause.
+- Not read: the vendor pages of paid foundries; their end-user
+  agreements differ and are asked for in writing [unverified].
+
+## Choosing
+
+- Face with an OFL or like licence: draw the mark from outlines and
+  keep the licence file. Fits a client who must own and reproduce
+  the artwork freely. Near alternative, a paid face with a logo
+  clause: only when the idea needs that cut, and the clause is in
+  writing; why not by default: it adds cost and a tie to a vendor.
+- A face with a print or web licence only: use as proportion
+  reference and redraw. Why not set it as the mark: the licence
+  covers text, not altered artwork.
+- A custom-drawn letterform: fits a mark that must be ownable and
+  registrable; costs the most time. Why not for a small job: the
+  budget rarely covers the drawing and the tests.
+
 ## How
 
 1. List every face used with its licence text before drawing.
@@ -60,3 +94,6 @@ redrawn with the cleared face, the tests re-run, and the swap logged.
 - Delivering the live font file where the licence allows outlines
   only.
 - A hand-over line that says "unique".
+- Reading the FAQ and calling a face cleared: the face's own licence
+  file decides.
+- Shipping a rebuilt or renamed copy of an OFL face as if original.

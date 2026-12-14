@@ -62,3 +62,13 @@ three calendar months), ten active clients, rate USD 1 = AED 3.6725:
 - Charging the full plan to the first client.
 - Forgetting the share when the client count changes: re-estimate on
   every join or leave ([refresh](../playbooks/refresh-rate-card.md)).
+
+## Choosing
+- Equal share across active clients: the default for the plan fee.
+- Measured share: a client driving most of the traffic.
+- Whole months started: flat plans. Prorated by use: usage meters.
+  One month count for every flat line; never mixed.
+- Near alternative, a share by revenue: it makes a big client carry
+  more cost for the same use; not chosen.
+- Rate to read, 2026-12-14 [S9]: Workers Paid USD 5 a month; 10
+  million requests and 30 million CPU ms included.

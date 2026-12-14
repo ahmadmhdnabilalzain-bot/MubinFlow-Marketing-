@@ -93,3 +93,33 @@ references.
 ## Effort
 
 45 minutes for a new look; 10 for a continued one.
+
+## Choosing
+
+Pick the carrier of the look from the brief, not from habit.
+
+- A look that is a tint, a contrast and a saturation move, for one
+  film: CDL only (slope, offset, power, saturation). Not a LUT: a LUT
+  hides what moved and cannot be switched part by part.
+- A look that needs hue-against-hue shifts, a film print curve or the
+  same result on three tools: one LUT after the CDL, 33 points
+  (cdl-and-lut-discipline.md). Not 65 points: it is slower and shows no
+  gain for a graded look in 8-bit delivery [judgment].
+- A series of films with one brand: a stored look version with three
+  reference frames, graded to readings. Not the same LUT on new footage
+  from a new model or camera: it will not land the same way.
+- A film-stock look: the four-move stack above, each at its ceiling.
+  Not a "35 mm" preset at 100 per cent: halation on product and skin.
+- A brand with a strict colour (a fixed brand gold, a clinic's cool
+  white): look strength under 100 per cent and a window off the brand
+  colour. Not a global push.
+- A client who says "make it pop": raise contrast and mid saturation
+  inside the limits and show the numbers. Not a global saturation
+  raise: reds clip first and bleed in 4:2:0.
+
+Traps: a look that cannot be seen after the platform re-encode;
+a look built before the correction; a look tested on one screen;
+a look strength that is not written as a number.
+
+Reopen if: the delivery space changes, the camera or model changes, or
+the brand guide changes its palette.

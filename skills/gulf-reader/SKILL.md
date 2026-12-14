@@ -196,4 +196,6 @@ pack holds spelling, registers, numerals and the severity levels;
 
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
 clichés, benchmark and score sheet.
+- [Media reads, slang and evidence](library/l10/index.md): read for
+  voice-overs, subtitles, hashtags, slang, usage recipes and panel ties.
 - [Culture and values](library/g11/index.md): heritage, imagery, Hajj.
