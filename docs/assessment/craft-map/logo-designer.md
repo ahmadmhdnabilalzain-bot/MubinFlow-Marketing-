@@ -32,36 +32,30 @@ searches, not from every line.
 - Opening the job and the brief: held (playbooks/open-the-job.md,
   templates/logo-brief.md)
 - Reading the field and competitor marks: held (playbooks/read-the-field.md)
-- Brand strategy inputs (positioning, archetypes, values): thin
-  (playbooks/open-the-job.md). Takes strategy as input; no positioning or
-  archetype method for a designer
-- Audience and market research for marks: thin (playbooks/read-the-field.md). No
-  audience or cultural-reading method beyond the field scan
+- Brand strategy inputs (positioning, archetypes, values): held
+  (library/j6/positioning-for-designers.md)
+- Audience and market research for marks: held
+  (library/j6/positioning-for-designers.md)
 - Stakeholders and sponsors: held (frameworks/stakeholders-and-sponsors.md)
-- Fees, scope and pricing a logo job: thin (playbooks/open-the-job.md). Scope
-  held; no fee models or value pricing
+- Fees, scope and pricing a logo job: held (library/j6/fees.md)
 **Architecture**
 - Brand architecture (master, endorsed, sub-brands): held
   (frameworks/brand-architecture.md)
-- Redesign, evolution and refresh decisions: missing. No rule for when to
-  refresh, evolve or replace a mark
-- Mergers, partnerships and co-branding marks: thin
-  (frameworks/brand-architecture.md). Partner lockups touched; no merger or
-  sponsor co-brand method
-
+- Redesign, evolution and refresh decisions: held
+  (library/j6/refresh-or-replace.md)
+- Mergers, partnerships and co-branding marks: held
+  (library/j6/co-brand-marks.md)
 ### Concept
 **Ideation**
 - Concept writing and routes: held (playbooks/write-the-concepts.md,
   build-two-routes.md)
-- Sketching, thumbnails and divergent exploration: thin
-  (playbooks/build-two-routes.md). Two-route rule; no sketching volume or
-  exploration method
-- Semiotics, symbolism and metaphor: missing. No sign, symbol or metaphor method
+- Sketching, thumbnails and divergent exploration: held
+  (library/j6/sketching-method.md)
+- Semiotics, symbolism and metaphor: held (library/j6/semiotics.md)
 - Beyond the literal (negative space, hidden forms): held
   (frameworks/beyond-the-literal.md)
-- Mark types (wordmark, lettermark, emblem, pictorial, abstract, mascot): thin
-  (frameworks/what-the-library-teaches.md). No typology with use rules; mascots
-  untouched
+- Mark types (wordmark, lettermark, emblem, pictorial, abstract, mascot): held
+  (library/j6/mark-types.md, library/j6/mascots.md)
 - Monograms: held (frameworks/monograms.md)
 - Presenting routes: held (playbooks/present-the-routes.md)
 - Judging a mark: held (frameworks/judging-a-mark.md)
@@ -85,11 +79,11 @@ searches, not from every line.
   (frameworks/marks-that-scale.md)
 - Marks for making (embroidery, engraving, stamp, emboss): held
   (frameworks/marks-for-making.md)
-- Responsive and adaptive logo systems: thin (frameworks/logo-system.md). One
-  framework; no breakpoint rules for a responsive family
+- Responsive and adaptive logo systems: held (library/j6/responsive-families.md)
 - Motion hand-off and animated logos: held (frameworks/motion-hand-off.md)
 - Sonic logos and audio identity: missing. Not taught
-- Graphic elements, patterns and brand illustration: missing. Not taught
+- Graphic elements, patterns and brand illustration: held
+  (library/j6/brand-elements.md)
 - Signage, vehicle and large-format application: thin
   (frameworks/marks-that-scale.md). Four mentions; no livery or facade method
 - Earlier marks and missed sightings: held
@@ -115,13 +109,13 @@ searches, not from every line.
 - When a mark is challenged: held (playbooks/when-a-mark-is-challenged.md)
 - When a step fails: held (playbooks/when-a-step-fails.md)
 - Logo method as a whole: held (playbooks/logo-method.md)
-- Case-study and portfolio writing: missing. Not taught
+- Case-study and portfolio writing: held (library/j6/case-studies.md)
 - Naming and tagline lockups with the mark: missing. No naming or tagline
   method; strapline lockup rules absent
 - Verbal identity and voice alongside the mark: missing. Not taught
 - Imagery and photography direction for an identity: missing. Not taught
-- Dark mode, reversed and one-colour variants: thin (frameworks/file-matrix.md,
-  marks-that-scale.md). One line each; no variant rules by background
+- Dark mode, reversed and one-colour variants: held
+  (library/j6/variants-by-background.md)
 - Stationery, social and application mock-ups: thin (playbooks/open-the-job.md).
   Mentions only; no mock-up method
 
@@ -151,13 +145,11 @@ searches, not from every line.
 
 ### Choosing
 **Choosing the approach**
-- Choosing mark type and routes for a brief: thin
-  (playbooks/build-two-routes.md, frameworks/judging-a-mark.md). Judging held;
-  no brief-to-mark-type rule
+- Choosing mark type and routes for a brief: held (library/j6/mark-types.md)
 - Choosing Arabic style and Latin pairing: held
   (frameworks/arabic-calligraphic-styles.md, arabic-latin-pairing.md)
-- Choosing system depth (single mark, family, full system): thin
-  (frameworks/logo-system.md, brand-architecture.md). No scale-to-budget rule
+- Choosing system depth (single mark, family, full system): held
+  (library/j6/responsive-families.md)
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,

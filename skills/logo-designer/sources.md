@@ -377,3 +377,207 @@ thin the sentence also carries `[unverified]`.
 - tier: P
 - supports: the origin of the Wilson score interval; cited by NIST on
   the page of S40, not opened here [unverified]
+
+## S8200
+- title: Understanding Success Criterion 1.4.3: Contrast (Minimum)
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: text that is part of a logo or brand name has no contrast
+  requirement (read in full)
+
+## S8201
+- title: Understanding Success Criterion 1.4.11: Non-text Contrast
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: logos are exempt, yet as a best practice a logo that acts as a
+  control should have a variant with enough contrast (read in full)
+
+## S8202
+- title: prefers-color-scheme
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-color-scheme
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the media feature detects a light or dark request; it works inside
+  SVG
+
+## S8203
+- title: Design adaptive icons (Android)
+- publisher: Android Developers
+- url: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: layers are 108 x 108 dp; a logo is at least 48 dp and at most 66 dp,
+  as the inner 66 dp shows in the mask; a monochrome layer for themed icons
+
+## S8204
+- title: How to Favicon in 2021: six files that fit most needs
+- publisher: Evil Martians
+- url: https://evilmartians.com/chronicles/how-to-favicon-in-2021-six-files-that-fit-most-needs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: an SVG favicon can carry a prefers-color-scheme rule; the Apple
+  touch icon is 180 x 180 px
+
+## S8205
+- title: symbol element (SVG)
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/symbol
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a symbol is a template instantiated by use and has its own viewBox
+
+## S8206
+- title: Responsive Logos (concept by Joe Harrison, 2014)
+- publisher: responsivelogos.co.uk
+- url: https://responsivelogos.co.uk/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: the origin of the idea that a logo reduces by screen size; the page
+  is script-driven so only its text was read, the demonstration was not seen
+
+## S8207
+- title: Peirce's Theory of Signs
+- publisher: Stanford Encyclopedia of Philosophy
+- url: https://plato.stanford.edu/entries/peirce-semiotics/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the division of signs into icons, indexes and symbols
+
+## S8208
+- title: Semiotics for Beginners: Modality and Representation
+- publisher: Daniel Chandler, Aberystwyth University (hosted copy)
+- url: https://www.cs.princeton.edu/~chazelle/courses/BIB/semio2.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: iconic signs are highly motivated; symbolic signs are unmotivated
+  and need an agreed convention learned
+
+## S8209
+- title: Logo
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Logo
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: logo forms: abstract or figurative, wordmark and logotype terms
+
+## S8210
+- title: Mascot
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Mascot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: a mascot represents a group with a common public identity or a
+  product as a fictional spokesperson
+
+## S8211
+- title: Jungian archetypes (section on marketing)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Jungian_archetypes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: twelve archetypes proposed for branding; the criticism that they
+  abstract myths from cultural context
+
+## S8212
+- title: Positioning (marketing)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Positioning_(marketing)
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: positioning as an organised system for finding a window in the mind
+
+## S8213
+- title: Rebranding
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Rebranding
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: rebranding as a change of identity elements; the vocabulary of
+  evolution and revolution
+
+## S8214
+- title: e& (company)
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/E&
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: a UAE operator changed its name to e& on 24 February 2022 and
+  announced a return to Etisalat on 6 October 2026; the cost is undisclosed
+
+## S8215
+- title: Co-branding
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Co-branding
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: parallel and ingredient co-branding; joint venture or composite
+  branding
+
+## S8216
+- title: Value-based pricing
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Value-based_pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: pricing by estimated value as against cost
+
+## S8217
+- title: Value added tax (VAT)
+- publisher: UAE Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/vat.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VAT calculator on the page shows 5 per cent
+
+## S8218
+- title: The Design Council Framework for Innovation (Double Diamond)
+- publisher: Design Council
+- url: https://www.designcouncil.org.uk/our-resources/framework-for-innovation/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the process of discover, define, develop, deliver: diverge then
+  converge, twice
+
+## S8219
+- title: Islamic geometric patterns
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Islamic_geometric_patterns
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: patterns are constructed on grids needing only ruler and compass;
+  they can frame calligraphy
+
+## S8220
+- title: Structure: the symbol element (SVG 2)
+- publisher: W3C
+- url: https://www.w3.org/TR/SVG2/struct.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: symbol defines graphical templates instantiated by use, not rendered
+  directly

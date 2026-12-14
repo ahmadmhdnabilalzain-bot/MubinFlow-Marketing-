@@ -165,10 +165,9 @@ The method (read in this order on a new job):
   when the client's feedback arrives.
 - [Accept and build](playbooks/accept-and-build.md): read once the
   client signs a route: decision data, files, checks.
-- [Short guidelines](playbooks/short-guidelines.md): read to write
-  the four to eight page guidelines of a logo-only sale.
-- [Hand over](playbooks/hand-over.md): read to assemble the
-  delivery, licences, rights line and trade mark note.
+- [Short guidelines](playbooks/short-guidelines.md) and
+  [hand over](playbooks/hand-over.md): read to write the guidelines of
+  a logo-only sale, then assemble delivery, licences, rights line.
 - [When a step fails](playbooks/when-a-step-fails.md): read at any
   failure, retry, second route or escalation.
 - [When a mark is challenged](playbooks/when-a-mark-is-challenged.md):
@@ -248,3 +247,4 @@ Shared: [taste](../taste/SKILL.md) (library, defaults, UAE clichés),
 [uae-market](../uae-market/SKILL.md), [compliance](../compliance/SKILL.md),
 [platform-specs](../platform-specs/SKILL.md) (avatar, cover sizes),
 [design-foundations](../design-foundations/SKILL.md) (type, fonts, space).
+- [Concept, strategy, families](library/j6/index.md): signs, types, fees.
