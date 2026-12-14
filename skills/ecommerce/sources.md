@@ -528,3 +528,23 @@
 - supports: title 150, description 5,000; 500 x 500 image minimum from
   2027-01-31; up to 10 additional images; handling and transit time in
   business days (page https://support.google.com/merchants/answer/6324484)
+
+## S14454
+- title: Merchant listing (Product, Offer) structured data
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/merchant-listing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Product and Offer markup, merchant return policy and shipping
+  details properties for merchant listing eligibility
+
+## S14455
+- title: Value Added Tax in the UAE
+- publisher: Ministry of Finance, UAE
+- url: https://mof.gov.ae/en/public-finance/tax/vat/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VAT 5 percent since 2018-01-01; mandatory registration above
+  AED 375,000; voluntary registration from AED 187,500

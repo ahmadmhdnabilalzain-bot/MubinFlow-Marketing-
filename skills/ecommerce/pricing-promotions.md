@@ -1,5 +1,7 @@
 # Pricing and promotions
 
+Verified: 2026-12-14.
+
 Read when setting prices, bundles, thresholds or discount depth.
 Rimal Roastery numbers: AED 138 average order, contribution AED 53.59
 (38.8 per cent, share 0.3883) before advertising.
@@ -16,6 +18,12 @@ Rimal Roastery numbers: AED 138 average order, contribution AED 53.59
 - Compute margin on the ex-VAT price: a AED 105 tag is AED 100 net.
 - Price points: end in 5 or 9 for impulse lines; round numbers for
   premium gifts. [judgment]
+
+## Re-read 2026-12-14 [S14455]
+
+The Ministry of Finance page still gives VAT at 5 per cent, mandatory
+registration above AED 375,000 and voluntary registration from AED
+187,500; the figures were confirmed today [S14455].
 
 ## The contribution arithmetic of a discount
 
@@ -71,3 +79,32 @@ their fixture values (the card fee would fall a little; ignored).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Advanced methods
+1. **Elasticity from your own data.** Compare orders in weeks with
+   different discount depths on the same product, controlling for
+   seasonality with the same weeks last year; a ratio of extra orders
+   to discount points gives a working elasticity [judgment].
+2. **Margin-floor rule.** Block any offer that takes contribution
+   below the floor set by finance, in the promotion tool itself.
+3. **Price tests.** Test price on new products with a holdout region
+   or random visitor split, never by changing price for everyone and
+   comparing weeks [judgment].
+4. **Anchoring with bundles.** Show the single price beside the
+   bundle price; the bundle should win by 8 to 12 per cent [judgment].
+
+## Choosing
+- Clearing aged stock: markdown with a stop date, off the feed and
+  ads when sold. Not a sitewide sale.
+- Winning new customers: first-order offer against lifetime value
+  ([retention](retention.md)). Not a standing 10 per cent for all.
+- Raising basket size: free-delivery threshold and bundles. Not a
+  percentage discount on everything.
+- Gifting season: bundles and gift wrap at full margin, not deep
+  discounts.
+
+## Traps
+- Computing break-even on the discounted price instead of the original
+  contribution share.
+- A "was" price never actually charged.
+- Stacking coupon, pay-later and ad offer on one order.

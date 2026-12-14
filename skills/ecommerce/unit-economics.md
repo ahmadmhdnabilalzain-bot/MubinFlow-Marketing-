@@ -1,5 +1,7 @@
 # Store KPIs and unit economics
 
+Verified: 2026-12-14.
+
 KPI names and definitions, and the method (contribution, break-even,
 payback, lifetime value), live in the unit economics file of the
 [measurement](../measurement/SKILL.md) pack. This file applies the
@@ -44,6 +46,25 @@ Replace the card fee with the referral and fulfilment fees of the
 channel ([marketplace listings](marketplace-listings.md)); add the
 pay-later merchant fee from the provider's rate card ([payments](payments.md)).
 
+## Advanced methods
+1. **Cohort contribution.** Track contribution by first-order month at
+   30, 60 and 90 days, after refusals and returns; payback is the day
+   cumulative contribution passes acquisition cost [judgment].
+2. **Sensitivity table.** Vary conversion, average order and refusal
+   rate by 10 per cent each and show the contribution after ads; the
+   largest swing is the first thing to protect.
+3. **Channel contribution.** Subtract the channel's referral,
+   fulfilment and pay-later fees before comparing with ads.
+4. **Cash view.** Add payout timing: card settles in days, pay later
+   upfront, marketplace on a cycle; plan stock purchases on cash.
+
+## Choosing
+- Direct store with ads: MER and contribution after ads. Not return
+  on ad spend alone.
+- Marketplace seller: contribution after referral, fulfilment and
+  advertising cost of sale.
+- Subscription: churn and lifetime value, then payback.
+
 ## Reading results
 
 1. Check the contribution model first when profit is poor, before
@@ -64,3 +85,8 @@ pay-later merchant fee from the provider's rate card ([payments](payments.md)).
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Traps
+- Treating an assumed AED 138 net-of-VAT average order as measured.
+- Comparing a blended MER with a platform-reported return on spend.
+- Ignoring refused-order cost in the contribution line.
