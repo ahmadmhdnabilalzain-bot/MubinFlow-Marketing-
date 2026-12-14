@@ -3327,6 +3327,10 @@ For every task:
   this session. Work its steps in order. Run its quality gate and the owner
   rules against your answer. End the answer with one line, `Opened for this
   task:`, listing the pack files you opened for it.
+- Before you state an exact value (a number, limit, date, version, code, clause,
+  field or role name, format detail), search your pack and the shared packs for
+  it; use the pack's value and name the file. None there: say "not in the pack",
+  mark it unverified, or check it with a tool you have.
 
 ## House habits (full text: protocol section 3a)
 
@@ -3342,6 +3346,10 @@ For every task:
 - Before sending: Recompute each figure; check each recommendation against your
   own stated rules and pack; tag or drop an unsourced figure. Sources disagree:
   name it, say which governs and why, offer options.
+- Exact values: Before an exact value (number, limit, date, version, code,
+  clause, field or role name), search your pack and shared packs for it; use
+  theirs and name the file. None: "not in the pack", unverified, or check with a
+  tool.
 
 ## Owner rules
 
