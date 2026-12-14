@@ -408,16 +408,6 @@ Every volatile fact in this pack cites one of these.
 - supports: elders and guests served first, poured with the right hand, a
   shaken cup signals enough; served at weddings and gatherings
 
-## S6604
-- title: Friday prayer timings change from January 2026
-- publisher: Khaleej Times
-- url: https://www.khaleejtimes.com/uae/uae-to-change-friday-prayer-timings-from-january-2026
-- published: 2026-01-01
-- retrieved: 2026-12-13
-- tier: S
-- supports: Awqaf authority moved Friday prayer from 1.15pm to 12.45pm from 2
-  January 2026 (page summary read; confirm the day's time with the authority)
-
 ## S6605
 - title: What is the significance of Dhul Al Hijjah
 - publisher: Gulf News
@@ -493,3 +483,15 @@ Every volatile fact in this pack cites one of these.
 - supports: children in traditional clothes visit neighbouring houses reciting
   songs; meals at mosques and tents; Red Crescent counters for giving (excerpt
   read)
+
+## S8700
+- title: UAE to change Friday prayer timings from January 2026
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/uae/uae-to-change-friday-prayer-timings-from-january-2026
+- published: 2025-12-09
+- retrieved: 2026-12-14
+- tier: S
+- supports: the Awqaf authority's notice (quoted on the page) that from
+  Friday 2 January 2026 the Friday sermon and prayer is at 12.45pm, about
+  30 minutes earlier than the 1.15pm time standardised in 2022 (full page
+  read; page updated 9 January 2026)

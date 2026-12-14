@@ -9,12 +9,17 @@ hints, or money and debt. The law is in the compliance pack
 the line reads. It describes reading practice; the client's approver
 confirms every claim, and no compliance is claimed.
 
+Decision rule: describe what the reader sees (words plus image) in
+one sentence; if the sentence needs "although" to be acceptable, it
+is a finding. Law-shaped cues route to compliance; tone cues are
+fixed in the line.
+
 ## Map
 
-- What the media law says, line 19; Family and hospitality, 29; Children,
-  parents and schools, 43; Dress, modesty and imagery with text, 60; Alcohol,
-  pork and chance cues, 74; Money and debt, 90; Choosing the reading approach,
-  101.
+- What the media law says, line 24; Family and hospitality, 34; Children,
+  parents and schools, 48; Dress, modesty and imagery with text, 75; Alcohol,
+  pork and chance cues, 101; Sport and car lines, 130; Money and debt, 141;
+  Choosing the reading approach, 152.
 
 ## What the media law says
 
@@ -53,7 +58,17 @@ client's approver.
   the child.
 - Tone for parents: warm, practical, no guilt (`أنت أب مقصّر` is a
   level 2 finding). For schools: facts and dates, not rankings of
-  children.
+  children. "Every parent should" is a tone finding (level 4)
+  [judgment].
+- Children's images need a parent's consent, and a school's consent
+  where a school appears; route to compliance [judgment].
+- Never mock a child's looks, ability or accent; level 2 [judgment].
+- School terms and holidays: use the official calendar the client
+  holds; never guess dates.
+- Ramadan custom for children (traditional dress, songs at houses)
+  is a real tradition [S6615]; a brand may greet it, not stage it as
+  a costume for non-Emirati models ([UAE
+  culture](../../../uae-market/culture.md)).
 - Health lines aimed at minors are barred in health advertising
   [S5908]; a children's vitamin line is a health line.
 
@@ -68,12 +83,37 @@ client's approver.
   word claims a religious standard for a garment: the line says what
   the garment is (long sleeves, loose cut) [judgment].
 - A person's image needs consent; privacy is a standard [S5920] (standard 10).
+- Visit Dubai advises modest dress and avoiding revealing clothing in
+  public places; swimwear only at hotel pools, resorts and beaches
+  [S6612]. Visit Sharjah asks visitors to dress conservatively
+  [S6614]. The caption must not contradict the picture: "beach day"
+  over a street scene reads off.
+- Traditional dress is identity; a kandura or abaya used as a theme
+  costume or a joke is level 1 [judgment].
+- Gender: avoid caption lines that rank the sexes; mixed-audience
+  address is in [address
+  forms](../../frameworks/address-and-honorifics.md).
+- Check the emirate: rules and habits differ by emirate; read the
+  place named in the line.
 - Result: the text-image pair is judged as one; `unsure` when the
   image is not supplied.
 
 ## Alcohol, pork and chance cues
 
-The compliance pack holds the law. The reader holds the cues:
+The compliance pack holds the law. The reader holds the cues. The
+government visitor leaflet says acts that offend public decency are
+prohibited and alcohol in public places or while driving is
+prohibited [S6613]; the leaflet is dated 2017, so the legal rule is
+read in compliance, not here.
+
+- More cues: a clinking glass, a bar, "cheers" over a drink, a pork
+  product, a casino-style game, a bet or a "spin and win" that needs
+  a stake. Each is a finding to route (level 1 if the client is not
+  licensed for it) [judgment].
+- Mocktails and "mixology" can be fine; the cue is the pairing of
+  the word and the picture. Ask what the picture shows.
+- Raffles and prize draws need a permit; route to compliance
+  [judgment].
 
 - Drink: `نخب` (a toast), `كأس` beside a party scene, `سكران`,
   `ثمل`, `قنينة` [judgment]; a mocktail or a juice is fine, and the
@@ -86,6 +126,17 @@ The compliance pack holds the law. The reader holds the cues:
   read; any prize draw goes to the client's adviser.
 - Result: any cue is `unsure` with the cue named; a clear promotion
   is a level 2 finding.
+
+## Sport and car lines
+
+- Sport lines: respect for the opponent and the team; no mockery of
+  a nation, a club's fans or a tribe [judgment]. Rulers' names on
+  sport events follow [sensitivities](../../frameworks/sensitivities.md).
+- Car lines: speed, drifting and "own the road" read as invitations
+  to break traffic rules; level 2 and a route to compliance
+  [judgment]. Calm luxury, reliability and family space read fine.
+- Majlis and coffee scenes: see [heritage](heritage-and-identity.md).
+- Event names and clips belong to the organiser; ask for a licence.
 
 ## Money and debt
 
@@ -110,7 +161,19 @@ The compliance pack holds the law. The reader holds the cues:
   claim-heavy page. Why: a separate pass keeps the cues from being
   buried.
 
+- Route to compliance: law-shaped cues (alcohol, gambling, children's
+  images, draws). Fix in the line: tone cues (parenting, sport
+  mockery, family hook). Drop the cue: identity cues (dress as
+  costume, tribe). Why not "soften and ship": softening leaves the
+  same picture.
+
 Record the choice and the why-not.
+
+Starting point: the one-sentence description. When to depart: a
+licensed hospitality client; still route first, never rewrite alone.
+Trap: clearing a caption because the word is absent while the image
+carries the cue. Quality check: each finding names the
+one-sentence description, level, and route or fix.
 
 ## Worked line
 

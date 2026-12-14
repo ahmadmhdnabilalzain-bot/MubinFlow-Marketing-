@@ -41,33 +41,41 @@ Done when each cell has a yes, a no or "cannot say from text". A "yes"
 in cells 2, 4 or 5, or a "cannot say" in any, is a finding or
 `unsure`; never a pass from memory.
 
-## Sector prompts [unverified]
+## Sector prompts
 
 Each prompt is a place to look, not a verdict; the attested-usage
-check and the sector's own approver settle it.
+check and the sector's own approver settle it. The word lists, with
+their sources, are in [sector word lists
+1](../library/g4/sector-word-lists-1.md) and [sector word lists
+2](../library/g4/sector-word-lists-2.md).
 - **Health and dental.** The line as a claim (cure, guarantee, "no
-  pain"), a word of the trade used as a joke (the Arabic for pulling a
-  tooth is also a term in family law), or a body word. Health lines
-  are never passed: the result is `refused-risky` and the line is
-  avoided or left out ([SKILL](../SKILL.md), "Never").
-- **Finance.** A word for "profit" and a word for "interest" are not
-  interchangeable: the interest word carries a religious reading in
-  Islamic finance, so a line for a sharia-compliant product must use
-  the word its product document uses. No claim of compliance is made
-  here; the client's approver names the term.
-- **Property.** A word for "own" or "king" reads as a promise of
-  title or as a royal reference; a blessing next to a property is a
-  sales tag ([sensitivities](sensitivities.md)).
+  pain"), a word of the trade used as a joke, or a body word. Health
+  lines are never passed: the result is `refused-risky` and the line
+  is avoided or left out ([SKILL](../SKILL.md), "Never"). Words for
+  people and the claim ladder:
+  [health and disability](../library/g4/sector-word-lists-1.md).
+- **Finance.** The interest word beside an Islamic product reads as
+  the forbidden word (level 2), and `ربا` is never written in an
+  advert; a line for a sharia-compliant product uses the word its
+  product document uses, and no claim of compliance is made here
+  ([finance and money](../library/g4/sector-word-lists-1.md)).
+- **Property.** `ملكية حرة` and `تملّك` read as a promise of title,
+  `عائد` never beside `مضمون`, and a blessing next to a unit or a
+  price is a sales tag ([property](../library/g4/sector-word-lists-1.md),
+  [sensitivities](sensitivities.md)).
 - **Beauty.** A word for "whitening" or "lightening" reads as a claim
-  and as colourism; check it with the compliance pack's health and
-  cosmetics rules.
-- **Food and drink.** A word of pleasure or mood can carry the slang
-  for an intoxicant in some ears ([words that shift](
-  words-that-shift-meaning.md), `كيف`). Alcohol and pork rules are in
-  the compliance pack.
-- **Cars and speed.** A word for "fast" or "danger" in a road-safety
-  setting reads as a promotion of risk; check the road-safety rule in
-  the compliance pack.
+  and as colourism [judgment]; check it with the compliance pack's
+  [food, supplements and cosmetics](
+  ../../compliance/food-supplements-cosmetics.md) rules.
+- **Food and drink.** A word of pleasure or mood (`كيف`, `نشوة`) can
+  carry the reading of an intoxicant; alcohol and pork cues are in
+  [values and imagery](../library/g4/values-and-imagery.md), the law
+  in the compliance pack ([food](../library/g4/sector-word-lists-1.md),
+  [words that shift](words-that-shift-meaning.md)).
+- **Cars and speed.** A line that celebrates speed or drifting reads
+  as promoting risk; `تفحيط` is the Gulf word for street drifting
+  [judgment]. See [automotive](../library/g4/sector-word-lists-2.md)
+  and the road-safety rule in the compliance pack.
 
 ## What the result is
 
@@ -86,9 +94,9 @@ check and the sector's own approver settle it.
 
 Hayyak Dental (fictional), caption for a UAE audience: the pun
 turns on a word that means both "pulling" in the clinic sense and a
-word of family law [unverified]. Grid: 1 clinic extraction (the
-author's meaning); 2 a procedure term, so the line is a health
-line; 3 no slang found; 4 yes, a legal term of marriage; 5 no;
+word of family law [judgment]; a native reader confirms it. Grid: 1
+clinic extraction (the author's meaning); 2 a procedure term, so the
+line is a health line; 3 no slang found; 4 yes, a legal term of marriage; 5 no;
 6 cannot say. Result: cell 4 yes, so level 2 in the editor's ladder;
 the health line is not passed in any case, so the verdict is
 `refused-risky`. Fix: a plain line about the consultation, with no

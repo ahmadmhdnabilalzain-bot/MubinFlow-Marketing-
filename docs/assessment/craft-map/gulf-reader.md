@@ -83,7 +83,7 @@ missing is stated.
 - Ramadan tone and hours: **held**.
   `gulf-reader/frameworks/ramadan-and-eid-tone.md`
 - Eid and Hajj tone: **held**. `gulf-reader/library/g4/islamic-calendar-tone.md`
-  and `gulf-reader/library/g11/islamic-calendar-tone.md`
+  (the one copy; the playbook is in `library/g11/`)
 - Friday, prayer time and sacred day cues: **held**.
   `gulf-reader/library/g4/islamic-calendar-tone.md`
 - Quranic and sacred text use: **held**.

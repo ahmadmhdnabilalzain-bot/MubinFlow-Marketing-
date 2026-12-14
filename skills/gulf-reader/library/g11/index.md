@@ -1,16 +1,17 @@
 # Culture and values: index (unit G11, gulf-reader)
 
 Read this file to find the right culture reading. Older files stay in
-[SKILL.md](../../SKILL.md).
+[SKILL.md](../../SKILL.md). The three culture files live in
+[library/g4](../g4/index.md), one set only.
 
 ## Frameworks
 
-- [Heritage, history and identity](heritage-and-identity.md): read
+- [Heritage, history and identity](../g4/heritage-and-identity.md): read
   when a line uses heritage, the majlis, family values or speaks to
   Emiratis and residents.
-- [Values and imagery](values-and-imagery.md): read when a line
+- [Values and imagery](../g4/values-and-imagery.md): read when a line
   touches sport, cars, children, dress, drink or games of chance.
-- [Hajj and the Islamic calendar](islamic-calendar-tone.md): read in
+- [Hajj and the Islamic calendar](../g4/islamic-calendar-tone.md): read in
   Dhul Hijjah, on Arafat Day, at Eid al-Adha, and for Friday and
   prayer cues.
 

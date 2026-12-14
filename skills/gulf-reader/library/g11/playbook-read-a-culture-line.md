@@ -15,9 +15,9 @@ or fix and a date check; unsure items are marked unsure.
 1. Take the piece as a reader would: words, then image, then both.
 2. Cue sweep (10 minutes): heritage, family, children, sport and
    cars, dress, drink and games, calendar and prayer. Use
-   [heritage-and-identity](heritage-and-identity.md),
-   [values-and-imagery](values-and-imagery.md) and
-   [islamic-calendar-tone](islamic-calendar-tone.md).
+   [heritage-and-identity](../g4/heritage-and-identity.md),
+   [values-and-imagery](../g4/values-and-imagery.md) and
+   [islamic-calendar-tone](../g4/islamic-calendar-tone.md).
 3. Date check: every date or time claim against the authority of the
    day; Friday prayer time never from memory.
 4. Level each cue: 1 offence, 2 safety or law-shaped, 3 cultural
