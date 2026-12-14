@@ -211,6 +211,25 @@ Choosing: loudness is on every paid film; hum and noise are checked when a
 voice-over was recorded or cleaned, not for a generated voice, whose noise
 floor is synthetic and needs only the silence check.
 
+## Choosing
+
+- A social film for a phone: loudness against the platform's own page,
+  black and freeze at the defaults [S18614], sync within the phone-only
+  window below.
+- A broadcast or cinema delivery: the sheet from the buyer governs; the
+  EBU figures are the fallback [S17110].
+- A film with a gap in sound: `silencedetect` with `d` near 0.3 s; the
+  default 2 s hides a dropout [S18614].
+- A suspected freeze that is a long hold: read the frames before you
+  refuse; a held title is not a fault.
+
+## Traps
+
+- The defaults moved or differ by build; read the current page
+  [S18614] and `ffmpeg -h filter=<name>`.
+- Black reported as freeze as well: the trap in section 3.
+- Measuring a proxy file instead of the export.
+
 ## 7. What a measure cannot tell you
 
 Black, freeze, levels, loudness and sync are faults. None reads a wrong

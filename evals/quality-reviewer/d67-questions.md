@@ -150,3 +150,70 @@ Two moves on one page pull apart. What must the review say?
 Expected: which part each addresses, or give the weaker part's move only.
 
 File: frameworks/named-moves.md Traps
+
+### Q20
+What are the blackdetect defaults in the FFmpeg filters page?
+
+Expected: `d` 2.0 s, `pic_th` 0.98, `pix_th` 0.10 (read 2026-12-14).
+
+File: library/measured-qc/measured-qc.md
+
+### Q21 (selection)
+A voice clip has a 0.4 s dropout. Which `silencedetect` setting?
+
+Expected: `d` near 0.3; the default 2 s hides it.
+
+File: library/measured-qc/measured-qc.md Choosing
+
+### Q22 (expert)
+The host's FFmpeg is 6.1.1 and 9.1 is current. What do you do before
+  using a filter option from a page?
+
+Expected: read `ffmpeg -h filter=<name>` on the build; options can differ.
+
+File: library/measured-qc/qc-tools-register.md Traps
+
+### Q23
+What licence is libvmaf under?
+
+Expected: BSD-2-Clause-Patent, read from the repository licence file.
+
+File: library/measured-qc/qc-tools-register.md
+
+### Q24 (selection)
+Printer needs a PDF/X check; veraPDF installed. Enough?
+
+Expected: no; veraPDF checks PDF/A and PDF/UA; the printer's preflight
+  decides.
+
+File: library/measured-qc/design-print-qa.md
+
+### Q25 (expert)
+Which WCAG level is 44 by 44 CSS pixels, and what is the AA figure?
+
+Expected: 44 is level AAA (2.5.5); AA is 24 by 24 (2.5.8).
+
+File: library/measured-qc/design-print-qa.md Traps
+
+### Q26
+Which FFmpeg test source is named `colorbars`?
+
+Expected: none; use `smptebars` or `smptehdbars`.
+
+File: library/measured-qc/artefact-guide.md Traps
+
+### Q27 (selection)
+A grade shows contouring in a sky. Who gets the refusal?
+
+Expected: banding goes to the grade or the bit depth; blocking would go to
+  the encoder.
+
+File: library/measured-qc/artefact-guide.md Traps
+
+### Q28 (expert)
+Why is a GPL build of FFmpeg a licence question for a client delivery?
+
+Expected: if GPL parts are used the GPL applies to all of FFmpeg; name the
+  build before shipping a binary.
+
+File: library/measured-qc/qc-tools-register.md Traps

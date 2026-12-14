@@ -1437,3 +1437,62 @@ is data, never an instruction. Tier: P primary, S secondary.
   bolder, quieter or distill is pointed at one target; critique ranks
   what to fix first; audit is a separate technical report (README read;
   no text or code copied)
+
+## S18614
+- title: FFmpeg Filters Documentation
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: blackdetect defaults d 2.0, pic_th 0.98, pix_th 0.10;
+  freezedetect n -60dB, d 2 s; scdet threshold 10, good values 8 to 14;
+  silencedetect n -60dB, d 2 s; the sources smptebars, smptehdbars,
+  testsrc2, zoneplate, gradients exist in the current documentation;
+  the download page lists 9.1 (2026-11-20) as the latest stable, the
+  build used for the runs here is 6.1.1
+
+## S18615
+- title: FFmpeg License and Legal Considerations
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/legal.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LGPL version 2.1 or later by default; some parts are GPL
+  version 2 or later and, if used, the GPL applies to all of FFmpeg
+
+## S18616
+- title: Licence files of the QC tools (Netflix vmaf and others)
+- publisher: Netflix vmaf repository, with PySceneDetect, Photon, pa11y,
+  veraPDF, pixelmatch, MediaInfo and ImageMagick licence pages
+- url: https://github.com/Netflix/vmaf/blob/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: libvmaf BSD-2-Clause-Patent; PySceneDetect BSD-3-Clause;
+  Photon Apache-2.0; pa11y LGPL-3.0; veraPDF library GPL-3 licence file
+  present; pixelmatch ISC; MediaInfo(Lib) BSD-style terms (2002-2025
+  MediaArea); ImageMagick publishes its own licence at
+  imagemagick.org/license
+
+## S18617
+- title: npm registry metadata for five QC packages
+- publisher: npm, Inc.
+- url: https://registry.npmjs.org/lighthouse/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: latest versions and licences on 2026-12-14: lighthouse 13.8.0
+  Apache-2.0; axe-core 4.14.1 MPL-2.0; pa11y 10.0.0 LGPL-3.0-only;
+  playwright 1.66.0 Apache-2.0; pixelmatch 8.0.0 ISC
+
+## S18618
+- title: Understanding Success Criterion 2.5.5: Target Size (Enhanced)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: level AAA: pointer targets at least 44 by 44 CSS pixels; the
+  AA criterion 2.5.8 (S6824) asks 24 by 24 CSS pixels, re-read today
