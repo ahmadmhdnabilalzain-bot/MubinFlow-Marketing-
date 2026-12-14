@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.scratch/
+*.blend1
+blender/__pycache__/
+# regenerable intermediates (bake maps as png, pre-compression glb)
+public/models/*.baked.glb
+public/models/*.meshopt.glb
+public/models/*.ao.png
+public/models/*.light.png
+blender/sources/*.baked.blend

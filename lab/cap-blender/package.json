@@ -1,0 +1,21 @@
+{
+  "name": "cap-blender-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Scripted Blender products to glTF for the web-developer pack",
+  "scripts": {
+    "dev": "vite --port 4751",
+    "build": "vite build",
+    "models": "node tools/compress.mjs",
+    "shots": "node tools/shoot.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "4.3.0",
+    "meshoptimizer": "1.1.1",
+    "vite": "8.4.3"
+  }
+}

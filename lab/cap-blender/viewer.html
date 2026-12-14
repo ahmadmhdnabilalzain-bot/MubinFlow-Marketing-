@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scripted product viewer</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/viewer.css">
+</head>
+<body>
+<canvas class="stage" id="c"></canvas>
+<img class="poster" id="poster" alt="" hidden>
+<div class="split" id="split" hidden><i></i></div>
+<div class="copy">
+  <div class="tag" id="tag">Blender to glTF</div>
+  <h1 id="title">Modelled, baked, shipped.</h1>
+  <p id="lede">Scripted in bpy, compressed, lit by the studio.</p>
+</div>
+<div class="side left" id="lab-l"></div>
+<div class="side right" id="lab-r"></div>
+<div class="hud" data-note></div>
+<script type="module" src="/src/demos/viewer.js"></script>
+</body>
+</html>
