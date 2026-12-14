@@ -46,7 +46,7 @@ Verified: 2026-12-13
   scene budget by tier; its test is beside it. Run
   `node skills/web-developer/scripts/rich-site-check.mjs page.html`.
 - [Libraries with licences and verdicts](repos-w4.md).
-- Sources S800 to S851 in [sources](sources.md).
+- Sources S800 to S852 in [sources](sources.md).
 - Questions with keys: `evals/web-developer/w4-questions.md`.
 
 ## The rule that runs through all of it

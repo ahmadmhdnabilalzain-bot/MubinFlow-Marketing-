@@ -132,7 +132,7 @@ File: library/rich/fonts-arabic-english.md
 
 ### Q19 [Expert]
 A phone reports ratio 3. What does capping do, in numbers?
-Expected: Cost followed pixels (about 25 ms per megapixel in software
+Expected: Cost followed pixels (20 to 26 ms per megapixel in software
   rendering). Ratio 3 draws nine times the pixels of 1 (2.96 million
   against 0.33 million). Cap 1.5 mid, 2 flagship.
 File: library/rich/threads-and-budgets.md
@@ -154,7 +154,7 @@ File: library/rich/threads-and-budgets.md
 ### Q22 [Expert]
 When do you move the renderer to a worker, and what must you relay?
 Expected: When the scene is the main experience and the main thread has
-  work you cannot remove. Measured 207 against 51 frames over ten 300 ms
+  work you cannot remove. Measured 208 against 52 frames over ten 300 ms
   blocks. Relay pointer and resize by message, keep the poster fallback,
   read the worker's own trace thread.
 File: library/rich/threads-and-budgets.md

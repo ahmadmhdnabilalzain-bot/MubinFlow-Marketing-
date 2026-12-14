@@ -44,9 +44,9 @@ test('each method has a rule, was built and run, cites sources', () => {
   }
 });
 
-test('sources S800 to S851 are listed, dated and tiered', () => {
+test('sources S800 to S852 are listed, dated and tiered', () => {
   const src = read('sources.md');
-  for (let n = 800; n <= 851; n++) {
+  for (let n = 800; n <= 852; n++) {
     const m = src.match(new RegExp(`## S${n}\\n([\\s\\S]*?)(?=\\n## S|$)`));
     assert.ok(m, `S${n} is listed`);
     assert.match(m[1], /retrieved: 2026-12-13/, `S${n}`);
@@ -54,7 +54,7 @@ test('sources S800 to S851 are listed, dated and tiered', () => {
   }
   const cited = new Set(METHODS.concat(PLAYBOOKS).flatMap((f) =>
     [...read(f).matchAll(/\[S(8\d\d)\]/g)].map((m) => m[1])));
-  for (const id of cited) assert.ok(Number(id) <= 851, `S${id} exists`);
+  for (const id of cited) assert.ok(Number(id) <= 852, `S${id} exists`);
 });
 
 test('libraries carry licence, activity and a verdict', () => {

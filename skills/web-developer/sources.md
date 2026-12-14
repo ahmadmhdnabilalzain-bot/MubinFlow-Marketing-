@@ -2565,3 +2565,11 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: P
 - supports: targets at least 24 by 24 CSS pixels
+## S852
+- title: The Big List of three.js Tips and Tricks
+- publisher: Discover three.js (practitioner book site)
+- url: https://discoverthreejs.com/tips-and-tricks/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: limit pixel ratio on mobile; fewer draw calls; instancing

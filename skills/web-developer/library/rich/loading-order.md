@@ -111,8 +111,8 @@ new IntersectionObserver(([e]) => e.isIntersecting && setSeen(true),
 
 Built result: server HTML 239 bytes for the shell (poster and
 headline, no canvas); client shell 65 KB gzip; scene chunk 249 KB gzip
-(three.js and R3F), requested 25 ms after hydration when the hero was
-visible; hydration logged no errors. R3F 9.8.2 with three 0.187 logs a
+(three.js and R3F), requested 35 ms after the shell script when the hero
+was visible; hydration logged no errors. R3F 9.8.2 with three 0.187 logs a
 deprecation warning for `THREE.Clock`; it is the library's, not the
 page's. Re-test when versions move.
 
@@ -124,15 +124,14 @@ into the shell; check the bundle report before launch. [S822]
 
 ## 5. The module waterfall (three.js 0.187)
 
-Since version 0.187 `three.module.js` imports `three.core.js`. Loaded
-unbundled the second file is found only after the first has been
-fetched and parsed. Built, throttled: `three.module.js` at 679 ms,
-`three.core.js` at 4149 ms; the scene went live at 12.8 s. A
-`modulepreload` for `three.core.js` in the document head started it
-at 197 ms and the scene went live at 12.3 s, but it fought the poster
-for the link (poster LCP 504 to 564 ms). Injecting the preload links
-at idle, after `load`, gave no waterfall and no fight (live at 12.5
-s).
+In version 0.187 (not in 0.170) `three.module.js` imports `three.core.js`.
+Loaded unbundled the second file is found only after the first has been fetched
+and parsed. Built, throttled: `three.module.js` at 679 ms, `three.core.js` at
+4149 ms; the scene went live at 12.8 s. A `modulepreload` for `three.core.js` in
+the document head started it at 197 ms and the scene went live at 12.3 s, but it
+fought the poster for the link (the poster was reported at 564 ms, against 504
+ms with no preload). Injecting the preload links at idle, after `load`, gave no
+waterfall and no fight (live at 12.5 s).
 
 Default: bundle the scene (one chunk) and let the bundler order it.
 Unbundled: inject `modulepreload` for every module of the scene at

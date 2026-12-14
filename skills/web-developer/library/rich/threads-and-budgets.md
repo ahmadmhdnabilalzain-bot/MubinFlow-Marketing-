@@ -25,15 +25,18 @@ timed with a read-back to force completion):
 
 | Pixel ratio | Pixels | ms per frame | ms per megapixel |
 |-------------|--------|--------------|------------------|
-| 1 | 329,160 | 8.9 | 27.1 |
-| 1.5 | 740,610 | 17.8 | 24.1 |
-| 2 | 1,316,640 | 30.2 | 23.0 |
-| 3 | 2,962,440 | 79.6 | 26.9 |
+| 1 | 329,160 | 8.4 | 25.6 |
+| 1.5 | 740,610 | 15.2 | 20.5 |
+| 2 | 1,316,640 | 27.1 | 20.6 |
+| 3 | 2,962,440 | 66.9 | 22.6 |
 
-The cost per megapixel stayed near 25 ms, so frame time followed pixel
+The cost per megapixel stayed between 20 and 26 ms, so frame time followed pixel
 count: ratio 3 drew nine times the pixels of ratio 1. A real GPU is far
 faster, but fill-bound scenes (full-screen shaders, large transparent
 layers, post-processing) scale the same way.
+
+A practitioner list advises capping at 2 or 3 on phones [S852]; this pack
+caps lower because the cost is square in the ratio and the loss is slight.
 
 Default: `renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5))` on the mid
 tier and 2 on the flagship tier (the tiers are in [scene
@@ -104,8 +107,8 @@ In `worker.js`, `new THREE.WebGLRenderer({ canvas })` with the
 transferred canvas, size set by message, and `self.requestAnimationFrame`
 for the loop. Built, three.js 0.187 in a module worker (the module was
 imported by URL, no import map): ten taps each blocking the main thread
-300 ms; frames drawn over the same period: 51 with the scene on the
-main thread, 207 with it in the worker. No errors logged.
+300 ms; frames drawn over the same period: 52 with the scene on the
+main thread, 208 with it in the worker. No errors logged.
 
 Decision rule: use a worker when the scene is the page's main
 experience and the main thread also runs things you cannot remove
