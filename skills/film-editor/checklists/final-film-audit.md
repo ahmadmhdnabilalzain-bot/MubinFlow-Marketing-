@@ -42,7 +42,8 @@ machine check, automated check, not applicable. A pass needs evidence.
 Results that need ears or a moving picture are `viewer confirmed` when
 `viewer-frames` reports it with the frame ids, otherwise
 `held for machine check`. Arabic lettering and the speech-to-text
-read-back of a paid spot are always `automated check`.
+read-back of a paid spot are always `automated check`. Sound nobody
+heard is `not checked`: an automated read-back is not a listen.
 
 ## Choosing
 

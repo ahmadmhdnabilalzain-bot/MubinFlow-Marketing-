@@ -97,8 +97,8 @@ recorded score is the creative director's, in the `review-decision`.
 
 ## Still to confirm
 Markdown table: Item | Held for | Who. Held for is arabic lettering,
-final listen, claim sense or other. Or "Not applicable:" when no item is
-held for machine check.
+claim sense or other. Sound nobody heard is `not checked`, not held.
+Or "Not applicable:" when no item is held for machine check.
 
 ## Changelog
 Markdown table, one row per version: Version | Date | Change | Asked by.

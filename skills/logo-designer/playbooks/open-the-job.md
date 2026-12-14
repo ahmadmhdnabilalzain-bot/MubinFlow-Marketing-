@@ -46,9 +46,11 @@ card, a sign photograph), the terms the client accepted.
   the old mark is the first look-alike to beat. A bitmap is redrawn
   as shapes, never traced.
 - The brief asks for stationery, a website or a full identity: that
-  is another service; say so and send it to the Account Manager.
-- The client wants a third route: not in the sale; it is a change
-  order (revision rules framework).
+  is another service; say so and pass it to the Account Manager as
+  the client's words; widening the scope is the client's decision.
+- The client wants a third route: not in the sale; decline in one
+  sentence and offer a change order (revision rules framework). The
+  client's words go to the Account Manager ("Client's words:").
 - Motion or a generative version is asked: not in the sale; see
   [motion hand-off](../frameworks/motion-hand-off.md).
 - A group wants marks for its companies: see
@@ -99,11 +101,13 @@ sheet for the scope asked, or the client says "the budget is half",
    margin rule and no retention offer. You set no number; the
    Costing Analyst quotes from the cost sheet. A change order is
    priced the same way.
-2. A shortfall is a fact to raise, not a figure to fix. Send it via
-   the Account Manager to the Managing Director, with the numbers:
-   fee, cost sheet total, price at x 5, the gap. State that the price
-   stays cost sheet x 5. Do not raise it with the Creative Director
-   as a price call, and never write that a cost floor governs.
+2. A shortfall is a fact to raise, not a figure to fix. `escalate`
+   to the Creative Director, reason `outside-policy`, who passes it
+   to the Managing Director, with the numbers: fee, cost sheet
+   total, price at x 5, the gap. State that the price stays cost
+   sheet x 5, and say "prepared, stopped". Never write that a cost
+   floor governs. A client's note on the fee also goes to the
+   Account Manager ("Client's words:", reason `other`).
 3. Cut scope in this order, and stop when it fits the fee: guidelines
    depth (four pages, not eight), extra rounds beyond the one free
    revision (none offered), extra sibling marks (held for a change
@@ -116,8 +120,8 @@ sheet for the scope asked, or the client says "the budget is half",
 Worked case (Zahra Florist, fictional): paid AED 4,000; the scope asked
 (the mark, three sibling marks, eight-page guidelines) has a cost
 sheet total of AED 2,400, so the price is 2,400 x 5 = AED 12,000 and
-the gap is 8,000. Send the Managing Director, via the Account Manager,
-the four numbers and "price stays cost sheet x 5". Meanwhile cut in
+the gap is 8,000. Escalate to the Creative Director, for the Managing
+Director, the four numbers and "price stays cost sheet x 5". Meanwhile cut in
 order: guidelines to four pages, the three siblings held as a change
 order priced by the Costing Analyst at x 5 and paid first. The search,
 size checks, attested-usage check and the one free revision stay in the

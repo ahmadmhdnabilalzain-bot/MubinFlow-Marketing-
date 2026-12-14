@@ -2,8 +2,8 @@
 
 ## Trigger
 
-`design-deliverable` and `brand-guidelines` are signed by the
-Creative Director and approved by the client.
+`design-deliverable` is signed by the Creative Director and
+`brand-guidelines` by the Account Manager; the client approves.
 
 ## Inputs
 
@@ -32,10 +32,11 @@ framework.
    when it ends with the not-legal-advice line.
 6. Add the Arabic sheet: the attested-usage sheet, with its links
    and dates, never described as a native or a person's check.
-7. Send through the Account Manager as a hand-over message that lists
-   what is in the folder, what the one revision covered, and how to
-   ask for more (change order). Done when the client confirms
-   receipt and opens a file.
+7. Request `hand-over-logo-files` with `release_request`, naming the
+   `ref` of the file set; the message lists what is in the folder,
+   what the one revision covered, and how to ask for more (change
+   order). Prepared, stopped: a person releases. Done when the
+   client confirms receipt and opens a file.
 8. Close the job record and send the `service-update` closing line.
    Done when the record shows delivered and the revision used.
 

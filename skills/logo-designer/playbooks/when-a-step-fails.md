@@ -20,9 +20,10 @@ The failing step, what was tried, the job record.
    small form, a stacked lockup, the nearest master file for a format
    the kit cannot write. Done when the second route passes or is
    recorded as failed.
-4. If both fail, escalate to the managing director through the
-   Creative Director: what was tried, the evidence, the two next options and
-   the cost of each. Done when the message is sent.
+4. If both fail, `escalate` to the Creative Director, reason
+   `outside-policy`, who passes it to the Managing Director: what was
+   tried, the evidence, the two next options and the cost of each.
+   Done when the message is sent.
 5. Keep the client informed through the Account Manager with a plain
    line and a new date. Never promise what the escalation has not
    settled.
@@ -66,9 +67,9 @@ Minutes to write; the fix sets the rest.
   Manager sends the reminder.
 - Replace the font: fits a licence that forbids logo use; re-run the
   tests.
-- Hand to the managing director agent: fits a failure that touches fee,
-  scope or a promise; that agent settles and the decline names an
-  alternative.
+- Hand to the Creative Director, who passes it to the Managing
+  Director: fits a failure that touches fee, scope or a promise; the
+  decline names an alternative.
 
 ## What the sources add, read 14 Dec 2026
 

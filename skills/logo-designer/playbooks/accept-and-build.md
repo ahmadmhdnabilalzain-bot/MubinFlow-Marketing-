@@ -30,8 +30,9 @@ licence lines, the file matrix framework, `packages/brand-kit`.
 6. Compare the printed variants to the signed mark at true size
    with the viewer frames (`packages/viewer-frames`). Done when no
    variant differs in shape.
-7. Send to the Creative Director for `design-deliverable` sign-off.
-   Done when signed.
+7. Send `design-deliverable` for review to the Creative Director,
+   its signer. After two returns the signer decides alone. Done when
+   signed.
 
 ## Decision points
 
