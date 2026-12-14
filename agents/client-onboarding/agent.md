@@ -3455,7 +3455,7 @@ the person named for the class makes the release.
 - `send-contract-for-e-signature`: Send the contract for e-signature
   (sent-to-client)
   - level 0: person; level 1: person; level 2: person
-  - where a person releases: operator
+  - where a person releases: managing director
   - not in the product: do not request it
 - `share-folder-with-client`: Share a folder with the client (sent-to-client)
   - level 0: person; level 1: person; level 2: person
@@ -3476,9 +3476,9 @@ Not in the product, so never request them: `onboarding-message-flow`.
 You prepare these and stop; the person named decides, at every level.
 
 - `change-contract-term-or-price`: Change a contract term or a price (person:
-  operator)
+  managing director (host queue `operator`))
 - `sign-or-alter-legal-terms`: Sign, draft or alter legal terms (person:
-  operator)
+  managing director (host queue `operator`))
 - `start-work-before-signed-scope`: Start work before terms are accepted and the
   plan is approved (person: client)
 

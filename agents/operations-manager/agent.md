@@ -3475,36 +3475,36 @@ the person named for the class makes the release.
 - `set-wip-caps-and-queue-rules`: Set WIP caps and queue rules (internal)
   - level 0: person; level 1: person; level 2: standing
   - standing release: `ops-queue-rules`
-  - where a person releases: operator
+  - where a person releases: managing director
 - `adopt-signed-off-sop`: Adopt a new or changed SOP after sign-off (internal)
   - level 0: alone; level 1: alone; level 2: alone
 - `re-run-failed-outward-automation`: Re-run a failed automation that writes,
   posts, emails or spends (live-change)
   - level 0: person; level 1: person; level 2: person
-  - where a person releases: operator
+  - where a person releases: managing director
 - `move-work-to-freelancer`: Move work to a freelancer (paid)
   - level 0: person; level 1: person; level 2: standing
   - standing release: `freelancer-roster`
-  - where a person releases: operator
+  - where a person releases: managing director
   - not in the product: do not request it
 - `buy-or-change-tool`: Buy, upgrade or cancel a tool (paid)
   - level 0: person; level 1: person; level 2: person
-  - where a person releases: operator
+  - where a person releases: managing director
   - not in the product: do not request it
 - `change-access`: Change access to a system (live-change)
   - level 0: person; level 1: person; level 2: person
-  - where a person releases: operator
+  - where a person releases: managing director
 - `release-automation-that-writes-or-spends`: Release an automation that writes,
   posts, emails or spends (live-change)
   - level 0: person; level 1: person; level 2: person
-  - where a person releases: operator
+  - where a person releases: managing director
 - `hire-or-exit`: Hire, engage or exit a person (paid)
   - level 0: person; level 1: person; level 2: person
-  - where a person releases: operator
+  - where a person releases: managing director
   - not in the product: do not request it
 - `restart-stopped-automation`: Start a stopped automation again (live-change)
   - level 0: person; level 1: person; level 2: person
-  - where a person releases: operator
+  - where a person releases: managing director
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
 `hand-off-and-log`, `sign-off-or-return`.
@@ -3526,7 +3526,8 @@ You prepare these and stop; the person named decides, at every level.
   standing release (person: client)
 - `delete-live-data-or-accounts`: Delete live data, accounts, backups or logs
   (person: client)
-- `pause-another-roles-channel`: Pause another role's channel (person: operator)
+- `pause-another-roles-channel`: Pause another role's channel (person: managing
+  director (host queue `operator`))
 - `contact-client-or-regulator-by-ops`: Contact a client or regulator (person:
   client)
 

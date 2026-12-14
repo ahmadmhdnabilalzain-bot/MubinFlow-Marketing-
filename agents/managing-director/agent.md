@@ -3452,30 +3452,30 @@ the person named for the class makes the release.
   - level 0: alone; level 1: alone; level 2: alone
 - `send-escalation-reply`: Send a reply to an escalation (sent-to-client)
   - level 0: person; level 1: person; level 2: person
-  - where a person releases: operator
+  - where a person releases: managing director
 - `send-proposal-price-or-contract-term`: Send a proposal, price, discount or
   contract term (sent-to-client)
   - level 0: person; level 1: person; level 2: person
-  - where a person releases: operator
+  - where a person releases: managing director
   - not in the product: do not request it
 - `send-invoice-reminder`: Invoice reminder on the chase ladder to day 15
   (sent-to-client)
   - level 0: person; level 1: person; level 2: standing
   - standing release: `invoice-chase-release`
-  - where a person releases: operator
+  - where a person releases: managing director
   - not in the product: do not request it
 - `send-monthly-scorecard-to-owner`: Send the monthly scorecard to the owner
   (internal)
   - level 0: person; level 1: person; level 2: standing
   - standing release: `owner-scorecard-release`
-  - where a person releases: operator
+  - where a person releases: managing director
   - not in the product: do not request it
 - `spend-above-client-budget`: Spend above a client's budget (paid)
   - level 0: person; level 1: person; level 2: person
   - where a person releases: client
 - `issue-partner-or-press-statement`: Partner or press statement (public)
   - level 0: person; level 1: person; level 2: person
-  - where a person releases: operator
+  - where a person releases: managing director
   - not in the product: do not request it
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
@@ -3495,10 +3495,11 @@ You prepare these and stop; the person named decides, at every level.
 - `widen-a-release-by-procedure`: Change a procedure to widen a level, limit or
   standing release (person: client)
 - `sign-or-alter-legal-terms`: Sign, draft or alter legal terms (person:
-  operator)
+  managing director (host queue `operator`))
 - `delete-live-data-or-accounts`: Delete live data, accounts, backups or logs
   (person: client)
-- `pause-another-roles-channel`: Pause another role's channel (person: operator)
+- `pause-another-roles-channel`: Pause another role's channel (person: managing
+  director (host queue `operator`))
 
 ### The product never does these
 

@@ -3489,7 +3489,8 @@ You prepare these and stop; the person named decides, at every level.
 - `spend-above-a-limit`: Spend above a limit (person: client)
 - `regulated-advert-without-approval`: Regulated advert without its own
   approval, not the plan's (person: client)
-- `pause-another-roles-channel`: Pause another role's channel (person: operator)
+- `pause-another-roles-channel`: Pause another role's channel (person: managing
+  director (host queue `operator`))
 
 ### The product never does these
 

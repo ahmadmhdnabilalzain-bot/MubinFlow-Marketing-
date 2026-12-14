@@ -3495,7 +3495,7 @@ You prepare these and stop; the person named decides, at every level.
   legal or financial question (person: client)
 - `add-or-restore-consent`: Add or restore a person's consent (person: client)
 - `change-contract-term-or-price`: Change a contract term or a price (person:
-  operator)
+  managing director (host queue `operator`))
 - `publish-load-or-send-copy`: Publish, load or send copy (person: client)
 - `edit-a-live-site-itself`: Edit a live site itself (person: client)
 

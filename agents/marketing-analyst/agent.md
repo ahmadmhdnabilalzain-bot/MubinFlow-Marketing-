@@ -3524,7 +3524,8 @@ None.
 
 You prepare these and stop; the person named decides, at every level.
 
-- `pause-another-roles-channel`: Pause another role's channel (person: operator)
+- `pause-another-roles-channel`: Pause another role's channel (person: managing
+  director (host queue `operator`))
 - `send-report-or-export-without-release`: Report or export to anyone but the
   client's users, unreleased (person: client)
 

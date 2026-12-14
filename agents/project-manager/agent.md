@@ -3487,7 +3487,7 @@ the person named for the class makes the release.
 
 - `add-overtime-or-capacity`: Overtime or extra capacity (paid)
   - level 0: person; level 1: person; level 2: person
-  - where a person releases: operator
+  - where a person releases: managing director
   - not in the product: do not request it
 
 Open to every role, alone at every level: `read-analyse-and-draft`,
@@ -3501,9 +3501,10 @@ None.
 
 You prepare these and stop; the person named decides, at every level.
 
-- `pause-another-roles-channel`: Pause another role's channel (person: operator)
+- `pause-another-roles-channel`: Pause another role's channel (person: managing
+  director (host queue `operator`))
 - `pm-contact-the-client`: The project manager contacts the client (person:
-  operator)
+  managing director (host queue `operator`))
 
 ### The product never does these
 

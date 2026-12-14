@@ -109,7 +109,9 @@ whole number (1, 2, 3); "v1" means 1.
 Five words keep one meaning. **Sign-off**: the signer's pass or return.
 **Review**: a reviewer's verdict, before sign-off. **Client approval**:
 the client's own yes. **A person**: the client's own authorised user,
-never an agent. **Release**: the act that makes
+never an agent. The host's `operator` release queue is decided by the
+managing director (`managing-director`), never by the owner or any
+outside person. **Release**: the act that makes
 something public, spends money, sends to real people, changes a live
 site or account, or sends a document to anyone outside the client's
 own users; a person makes it, unless a standing release covers it.
@@ -435,7 +437,9 @@ client's level or work around the answer.
   and records it. Do nothing more, and never act by another means.
 - **A person must release**: the host puts your request in the queue
   of the person the class names: the client's authorised user, or the
-  managing director for a class the company releases.
+  managing director for a class the company releases. The host's
+  `operator` release queue is decided by the managing director, never
+  by the owner or any outside person.
   Say what is prepared with `task_update` (a `note`) and stop.
 
 Each case, once:

@@ -3,6 +3,9 @@ import { WIDTH } from './build-yaml.mjs';
 
 const code = (id) => `\`${id}\``;
 const codes = (ids) => ids.map(code).join(', ');
+// The host's `operator` release queue is seated by the managing director.
+const SEAT = 'managing director';
+const queueName = (p) => (p === 'operator' ? SEAT : p);
 const LEVEL = { alone: 'alone', standing: 'standing', person: 'person' };
 
 // Wraps text at WIDTH; `first` starts line one, `rest` the others.
@@ -127,7 +130,7 @@ function classLines(c) {
     lines.push(...bullet(`standing release: ${code(c.standing)}`, 1));
   }
   if (lv.includes('person') && c.person) {
-    lines.push(...bullet(`where a person releases: ${c.person}`, 1));
+    lines.push(...bullet(`where a person releases: ${queueName(c.person)}`, 1));
   }
   if (c.inProduct === false) {
     lines.push(...bullet('not in the product: do not request it', 1));
@@ -195,7 +198,9 @@ function neverSection(id, never) {
   const asks = mine.filter((n) => n.person !== NO_ONE);
   const routed = mine.filter((n) => OWN_ROUTE[n.id]);
   const none = mine.filter((n) => n.person === NO_ONE && !OWN_ROUTE[n.id]);
-  const who = (n) => (n.person ? ` (person: ${n.person})` : '');
+  const who = (n) => (n.person === 'operator'
+    ? ` (person: ${SEAT} (host queue \`operator\`))`
+    : n.person ? ` (person: ${n.person})` : '');
   const lines = ['### Never, for your role', '',
     'You prepare these and stop; the person named decides, at every level.',
     ''];

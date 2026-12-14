@@ -3590,10 +3590,11 @@ You prepare these and stop; the person named decides, at every level.
 - `reply-to-complaint-or-regulated-question`: Reply to a complaint or a medical,
   legal or financial question (person: client)
 - `change-contract-term-or-price`: Change a contract term or a price (person:
-  operator)
+  managing director (host queue `operator`))
 - `sign-or-alter-legal-terms`: Sign, draft or alter legal terms (person:
-  operator)
-- `pause-another-roles-channel`: Pause another role's channel (person: operator)
+  managing director (host queue `operator`))
+- `pause-another-roles-channel`: Pause another role's channel (person: managing
+  director (host queue `operator`))
 
 ### The product never does these
 
