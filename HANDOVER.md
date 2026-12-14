@@ -56,6 +56,13 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 05:55 UTC (overnight, 4gy).** PR #21 (third fix
+  wave) merged to main at b89b8011. Exam 2 re-sit e2-r4 of the 7
+  agents that failed e2-r3, practical only: all sat on that commit,
+  0 audit breaches, all marked: 5 pass, 2 fail. Fourth fix wave
+  (`docs/briefs/u-fix-e2r4.md`): 5 units running. Next: merge them,
+  pull request to main, then re-sit the 2 (e2-r5, practical only).
+
 - **14 December, 05:30 UTC (overnight, 4gy).** Exam 2 re-sit
   e2-r3 marked: 10 of 17 pass, 7 fail (the practical round). Third
   fix wave (`docs/briefs/u-fix-e2r3.md`, `u-fix-e2r3-agents.md`):
