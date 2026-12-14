@@ -56,6 +56,7 @@ Open the file the client's words point to, and read it to its end:
 - "I don't know", "you decide", "not sure what to post", a format asked
   for by name, "no photos", "do you shoot": [lead a client who is not
   a marketer](playbooks/lead-a-non-marketer.md)
+- "SPF senders", "rua": [domain and email](frameworks/setup-domain-email.md)
 - "influencer", "creator", "brief": [content types and disclosure](
   ../compliance/content-types-and-disclosure.md)
 
@@ -198,8 +199,7 @@ Frameworks:
 
 Templates (artifact ids):
 - [client-brief](templates/client-brief.md): read when writing the brief.
-- [access-checklist](templates/access-checklist.md): read when
-  building the access list.
+- [access-checklist](templates/access-checklist.md): read to build it.
 - [onboarding-pack](templates/onboarding-pack.md): read when writing the
   welcome message and project setup.
 

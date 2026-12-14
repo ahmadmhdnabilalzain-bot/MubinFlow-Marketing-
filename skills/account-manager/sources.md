@@ -816,3 +816,15 @@ Every source used in this pack, retrieved on the date shown.
 - supports: one free revision on clear feedback; reshoot is a change
   order paid first; the one full refund (a creator who does not
   respond in 3 working days) goes to the paying client
+
+## S40306
+- title: About conversion windows (worked example, interaction March 1)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3123169
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: last counted day of a 30-day window; 10 and 20 day examples
+  say "before"; the page is not exact on the edge day
+  Verbatim: "Your conversion window is set to 30 days. Conversions
+  between now and March 30 will be counted for this interaction."

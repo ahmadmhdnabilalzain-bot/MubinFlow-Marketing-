@@ -4,7 +4,14 @@ Verified: 2026-12-06
 
 Use to decide what is backed up, who can recover what and how fast.
 Do not use to design client disaster recovery for their own
-systems; hand that to the account manager.
+systems; hand that to the account manager. A bank or insurer client's
+own continuity and outsourcing duties (policy review interval, steps
+before a material system change) are in the compliance pack's
+[bank and insurer clients](
+../../compliance/central-bank-outsourcing-and-op-risk.md), sections
+"Operational Risk Management Regulation" and "Outsourcing Regulation
+for Banks". Exact clauses (review interval, change steps):
+[exact clauses](../../compliance/central-bank-exact-clauses.md).
 
 ## Terms
 

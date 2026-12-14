@@ -102,7 +102,9 @@ Route by task first: "switch tool", "contract renews", "notice period",
 "least privilege after an incident": incident-response (order of
 recovery); bank or insurer client changes a critical operation:
 incident-response (order of recovery) and the compliance pack's
-central-bank-outsourcing-and-op-risk file;
+central-bank-outsourcing-and-op-risk file; "board review of the
+continuity policy", "parallel run", "no-objection request": the
+compliance pack's central-bank-exact-clauses file;
 "left without handover", "only admin gone", "left without notice",
 "resigned today", "last day was yesterday", "last day", "locked out of
 the client's account": read access-management, urgent recovery (revoke

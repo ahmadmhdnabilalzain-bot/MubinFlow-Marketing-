@@ -38,9 +38,23 @@ rules, not examples.
 6. **A final "no" inside the final window** takes the piece off the
    schedule on the minute it arrives. No refund, no new clock, no
    second revision. Tell the client in writing what happens next.
-7. **A "no" after the window closed** does not reopen it: silence
-   already approved. If the piece has not gone out, tell the client
-   the approval stands and offer a change order for a new piece.
+7. **A client point after its window closed** (LEDGER 4ea, 4fs, 4ft,
+   4gc). Silence approved the piece on the minute the window ended,
+   so a point that arrives later is not feedback inside the round:
+   a) Work out the window's end: the preview's show minute plus 48
+   hours (first) or 24 hours (final). Write both times in the log.
+   b) The point is later than that minute: the approval stands, the
+   free revision is not reopened and no refund follows.
+   c) If the piece has not gone out, say so in writing and offer a
+   change order for a new piece (priced and paid first, 4ea). The
+   piece goes out as it stands [judgment].
+   d) A "no", a rework or a reshoot is treated the same way: a change
+   order, never a new clock.
+   e) Footage from a photographer or videographer (4gc) runs on the
+   same clock: footage the client approved by silence is not re-shot
+   free; a reshoot is a change order (check 9).
+   Done when the log holds the window end, the point's time and the
+   written answer.
 8. **Feedback on the final preview** is not a second free revision.
    Offer a change order (paid first) or the piece as it stands; the
    24 hours keep running while the client chooses.
@@ -63,7 +77,11 @@ client writes "no" (check 6): the piece comes off the schedule at
 change order. Had the client written "also reshoot the cover" on
 Tuesday 09:00, that is check 9: a change order, unpaid by 12:00, so
 the piece goes as it stands. Had the client written "no" on Tuesday
-13:00, that is check 7.
+13:00, that is check 7: the window ended at 12:00, so the approval
+stands. The client writes "change the colour" at 12:40 and the piece
+is not yet out: we reply that approval stood from 12:00, offer a
+change order for a new piece (paid first), and the piece goes out as
+it stands.
 
 ## Refunds and credits
 - A refund goes to the client that paid, on the operator's word,

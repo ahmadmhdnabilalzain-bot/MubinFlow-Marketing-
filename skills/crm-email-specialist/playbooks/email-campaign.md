@@ -26,7 +26,9 @@ calendar, `budget-allocation` (owned-channel spend and pacing).
    do not write brand copy yourself. Done when versions are recorded.
 5. Build in the platform from a tested template. Apply
    [design rules](../frameworks/email-design.md) and
-   [subject rules](../frameworks/subject-lines.md). Add UTM values per
+   [subject rules](../frameworks/subject-lines.md). An image sent
+   inside the message: run the numbered check in
+   [inline images](../frameworks/inline-images-cid.md). Add UTM values per
    the [taxonomy](../frameworks/lead-source-taxonomy.md).
 6. Test: seed list on Gmail, Outlook, Apple Mail, Android, iPhone; both
    languages; dark mode; one-click header. Done when screenshots are

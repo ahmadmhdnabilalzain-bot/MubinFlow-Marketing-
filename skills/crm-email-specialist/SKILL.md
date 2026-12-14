@@ -158,6 +158,9 @@ performance lead has the sign-off request with checks attached.
 - [Subject lines](frameworks/subject-lines.md): read to write subjects
 - [Email design](frameworks/email-design.md): read for rendering, RTL, dark
   mode; Arabic email, check the Arabic block, who checks the Arabic
+- [Inline images](frameworks/inline-images-cid.md): read for a logo or
+  picture sent inside the email, Content-ID, `cid:` reference, image
+  shows as attachment or red cross
 - [Dynamic content](frameworks/dynamic-content.md): read for dynamic blocks
 - [Stop rules](frameworks/stop-rules.md): read before a send, at any
   complaint or bounce count, and to set a flow's stop

@@ -44,9 +44,14 @@ handed to the performance lead and the PPC specialist. The files used:
    date.
 9. Authenticate the sending domain if email or forms send (SPF, DKIM,
    DMARC) and run the DNS script. Done when the headers read pass.
+   For SPF, run the envelope domain test in
+   [domain and email](../frameworks/setup-domain-email.md) section 3
+   for every sender (the Return-Path domain decides who goes in the
+   root record).
    For DMARC at onboarding: publish `p=none` with an `rua` address
    the client owns (or a report service that has published its
-   `_report._dmarc` record), then read the first aggregate report
+   `_report._dmarc` record; section 5 has the check and the override
+   rule), then read the first aggregate report
    with the crm-email-specialist pack's `dmarc-reports` framework
    before any policy change. Done when each sender in the report is
    named as legitimate or unknown.
@@ -67,7 +72,8 @@ Run with step 2 and step 5 above; each has its own file with values.
    are written and the client has said yes to any spend.
 3. LinkedIn: request roles as listed in
    [other platforms](../frameworks/setup-other-platforms.md) section
-   4 (content admin and the paid media roles the plan needs; the
+   4 (role names: [LinkedIn](../../platform-specs/organic/linkedin.md);
+   content admin and the paid media roles the plan needs; the
    client keeps super admin). Done when the Manage admins screen shows
    each agency user once with one Page role.
 Worked case: the clinic in the Search Console file adds the agency
