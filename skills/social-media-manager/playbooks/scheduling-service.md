@@ -22,9 +22,10 @@ platform playbooks.
 ## Access: posting only
 
 The client presses Connect, says yes on the platform's own page and
-picks the accounts. Ask for **posting rights only**: no comment
-replies unless the client said yes at intake (LEDGER 4gj), no ad
-spend, no account settings, no messages. Done when the access
+picks the accounts. Ask for **posting rights only**: no comment or
+DM replies (they belong to paid ads with replies and need the
+client's yes, LEDGER 4hr), no ad spend, no account settings. Done
+when the access
 checklist row says "posting only" and the first draft was seen.
 
 ## Steps

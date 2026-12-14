@@ -16,7 +16,9 @@ of changes, configuration (DNS, redirects, caching and proxy on
 Cloudflare), security (headers, forms, bot protection), protected logins if
 any, phone testing, launch checks and hand-over. **Hosting is the client's
 choice**: the client hosts, or the agency hosts on Cloudflare for AED 500
-(period open in 4ho). Ask it at the scope step and record the answer.
+a year on the lean plan (4hs). A site that needs the Pro plan is quoted
+on its own line, never at AED 500. The domain is the client's cost. Ask
+it at the scope step and record the answer.
 
 Verified: 2026-12-13
 

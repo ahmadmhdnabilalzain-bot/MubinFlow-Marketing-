@@ -32,6 +32,15 @@ client's licence documents and logo files, if any.
 3. Ask the client which kind of licence they hold: mainland department
    or free-zone authority (`uae.md`). Done when the answer is on the data
    sheet; no licence line is laid out before it.
+   Logo package job: the cards and the stamp are inside the one
+   AED 1,500 logo package, and start only after the client confirms
+   the logo (the logo designer hands the job over). Cards: three
+   drafts, the client picks one. Stamp: delivered in blue
+   and black as vector files; making the physical stamp is not
+   included. Printing is not included. Done when the job note says so.
+   Ask before any card draft, by
+   [the card questions](make-the-business-card.md); before the stamp,
+   ask for the trade licence ([stamp](make-the-stamp-artwork.md)).
 4. Choose the languages: two editions, each designed in its own
    language, is the default
    ([bilingual options](../frameworks/bilingual-options.md)). Done when
@@ -53,6 +62,15 @@ client's licence documents and logo files, if any.
 9. Write the job note: items, editions, order, what waits for the client,
    first date the client must act. Done when the Creative Director has
    read it.
+
+## What the client must give (logo package)
+
+- The confirmed logo files from the logo designer.
+- Per card person: name, title, phone, email, website, address.
+- Answers to the card questions: one face or two, QR code or not (and
+  its link), language or languages, size.
+- A copy of the trade licence, and the stamp shape they want.
+- Their printer's sheet, if they have a printer.
 
 ## Decision points
 

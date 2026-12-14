@@ -70,8 +70,9 @@ issued, are on file; whether TikTok has a housing category is
 | Direct message | Lead generation | chat starts [S4220] |
 
 - Decision rule: the destination is the intake answer (4gj). The agency
-  never answers DMs or WhatsApp; use a direct-message destination only
-  where the client's staff reply inside 5 minutes in hours
+  does not answer WhatsApp (DMs on the client's yes, 4hr); use a
+  direct-message destination only where the client's staff reply inside
+  5 minutes in hours
   ([chat leads](whatsapp-lead-forms.md)).
 - Pixel and Events API together; TikTok recommends the API as a second
   channel beside the pixel [S4209][S4210]. Pixel or API is a

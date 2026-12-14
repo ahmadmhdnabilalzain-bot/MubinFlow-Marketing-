@@ -1702,3 +1702,14 @@ those opened again for this pack are listed.
 - supports: verbatim "This document explains how to configure send-as
   aliases and email signatures in the Gmail API."; an alias that needs
   verification is returned with a VerificationStatus of `pending`
+
+## S40609
+- title: Brown kraft business cards (size options)
+- publisher: Printo, UAE printer
+- url: https://printo.ae/product/brown-kraft-business-cards/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: the size menu "UAE (90x50) Standard", "EU (85x55)
+  Standard" and "Japan (91x55) Standard" on a UAE printer's business
+  card page

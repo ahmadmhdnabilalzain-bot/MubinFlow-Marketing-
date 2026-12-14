@@ -40,6 +40,24 @@ framework.
 8. Close the job record and send the `service-update` closing line.
    Done when the record shows delivered and the revision used.
 
+## Logo package: after the client confirms the logo
+
+The AED 1,500 logo package is the logo, three business card drafts and
+the company stamp, at one price. The logo comes first. Once the client
+confirms the logo and the files below are handed over, the job passes
+to the business kit designer (`business-kit-designer`) for the cards
+and the stamp. Say this in the hand-over message, with what the client
+must give next: the details for the cards, a copy of the trade licence
+for the stamp. Printing and making the physical stamp are not included.
+
+Logo hand-over files, each present once:
+- Print formats: PDF and SVG vector masters, and print-ready CMYK PDF.
+- Screen formats: PNG at the sizes in the matrix, SVG, and favicon.
+- Each in full colour, one colour (black and white), and reversed
+  (for dark grounds).
+- A one-page guide with the colour codes (HEX, RGB, CMYK) and the
+  fonts, from the short guidelines.
+
 ## Decision points
 
 - A format missing from the kit: list it under "not included" with

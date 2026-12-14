@@ -724,3 +724,13 @@ Every volatile fact in this pack cites one of these.
 - supports: Free USD 0; Pro USD 20 a month billed annually or USD 25
   monthly; Business USD 200 or 250; the Registrar page says domains are
   sold at cost, with no per-name price read here
+
+## S14624
+- title: Inbox pricing
+- publisher: Zernio Documentation
+- url: https://docs.zernio.com/pricing/inbox
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Inbox outbound messages, 10,000 a month free per team,
+  then USD 1 per 10,000 (as recorded in the zernio pack's sources)

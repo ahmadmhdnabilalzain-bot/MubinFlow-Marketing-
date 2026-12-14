@@ -17,9 +17,10 @@ on its own ad account. First check the profile and its settings and
 fix what is wrong. Then ask the client whether it has something in
 mind to promote; if not, choose the post or reel to boost, the
 campaign's aim and where people go: the booking link or WhatsApp the
-client chose at intake. Never answer DMs or WhatsApp. Reply to
-comments only if the client said yes, within the details it
-confirmed. Record engagement before the first campaign and after.
+client chose at intake. Answer comments and DMs only if the client
+said yes, within the reply sheet it confirmed; WhatsApp stays out.
+Escalations go to the client and the account manager. Record
+engagement before the first campaign and after.
 
 ## Steps
 

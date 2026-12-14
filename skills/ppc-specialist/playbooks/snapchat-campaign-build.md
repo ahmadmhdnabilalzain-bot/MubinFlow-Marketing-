@@ -67,8 +67,9 @@ offer uses the regulated-content flag
 | Call or message | Leads | swipe to call or message [S4230] |
 
 - Decision rule: the destination is the intake answer (4gj). The agency
-  never answers DMs or WhatsApp; a message destination is only for a
-  client who answers inside 5 minutes in hours.
+  does not answer WhatsApp (DMs on the client's yes, 4hr); a message
+  destination is only for a client who answers inside 5 minutes in
+  hours.
 - Pixel with Conversions API (version 3): web events post to
   `tr.snapchat.com/v3/{pixel_id}/events`; hashed `em` and `ph` raise the
   match; `PURCHASE` needs its extra parameters [S4233]. Events older than

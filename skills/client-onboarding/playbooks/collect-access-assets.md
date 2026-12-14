@@ -53,6 +53,33 @@ is asked of them; the agency handles whatever sits behind it.
 9. Record exceptions and offboarding steps. Done when every non-
    standard grant is explained.
 
+## The reply sheet (paid ads with replies, LEDGER 4hr)
+
+Paid ads management includes daily replies to comments and direct
+messages on the client's own social accounts (WhatsApp stays out).
+Ask these before the first reply; the answers are the reply sheet the
+community manager works inside. One question at a time, in the
+client's language.
+1. Their yes: "May we reply to comments and direct messages on your
+   accounts, within what you tell us here?" Record who said it, the
+   date and where. No yes, no replies, and Connect does not ask for
+   comment and messaging access.
+2. Details the agent may confirm to a customer: opening hours,
+   prices, current offers, the booking link, the location. A price or
+   offer not on the sheet is never confirmed; it goes to the client.
+3. Tone: formal or friendly, first-name or title, emoji or none, three
+   words to use and three to avoid.
+4. Languages: English, Arabic or both; which register for Arabic
+   replies.
+5. Who receives escalations: a named person and a second person, with
+   a phone or inbox, and the hours they can answer. Complaints,
+   refunds, health, legal and angry messages go to them and to the
+   account manager; the agent does not answer those.
+Done when each answer is on the sheet, signed off by the client's
+named approver; the sheet goes to the account manager and the
+community manager. Meta Connect then asks for comments and messaging
+access, and the client says yes on Meta's own page.
+
 ## Check the limits before you ask
 
 1. For each row, read its platform in
