@@ -144,3 +144,12 @@ viewer-or-check?`. Example: `Sound 7, inputs 4 5 8 12, -14.2 LUFS
   return, not a rounding error.
 - Scoring "Colour" from a compressed frame grab: use input 7.
 - Scoring a line `not scored` and then signing off anyway.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A hard gate fails: not accepted whatever the total.
+- A total that hides one low line: the low line rules.
+- A line without an input: "not scored", never a guess.
+- Two cuts within a point: the one with the lower risk to the claim wins.

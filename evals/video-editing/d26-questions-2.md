@@ -136,3 +136,37 @@ skills/video-editing/sources.md), read 2026-12-14.
 - answer: No: after lock.
 - file: skills/video-editing/colour-grading.md
 - level: basic
+
+### Q54. anoisesrc with no amplitude. Level?
+- answer: Default 1.0: pink read -14.7 LUFS, -2.3 dBFS peak; always set a=.
+- file: skills/video-editing/sound-design.md
+- level: expert
+
+### Q55. sine default rate and level?
+- answer: Rate 44100 and amplitude 1/8 (-18.1 dBFS peak); write r=48000.
+- file: skills/video-editing/sound-design.md
+- level: expert
+
+### Q56. A 55 Hz hit reads -16.9 LUFS next to a -15 LUFS voice. Fix?
+- answer: Accents sit 6 to 10 dB under speech by short-term loudness; lower
+  and re-measure.
+- file: skills/video-editing/sound-design.md
+- level: expert
+- kind: selection
+
+### Q57. Branded sound for a client: synthesise it?
+- answer: No: licence or compose for identity; synthesised accents are polish.
+- file: skills/video-editing/sound-design.md
+- level: basic
+- kind: selection
+
+### Q58. A piece with no voice: bed approach?
+- answer: Synthesised or licensed bed with designed hits cut to the beat grid.
+- file: skills/video-editing/music-led-and-synthesised-sound.md
+- level: basic
+- kind: selection
+
+### Q59. A fix after a failed item. What is re-run?
+- answer: The item and everything after it in the order by cost.
+- file: skills/video-editing/final-check.md
+- level: basic

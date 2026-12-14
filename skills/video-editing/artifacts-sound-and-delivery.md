@@ -114,3 +114,13 @@ fail.
 ```
 
 Full item list and detection rules: final-check.md.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A social piece: mix sheet and delivery sheet; the check report is the
+  evidence of measured numbers.
+- A broadcast spot: add the broadcaster's own spec as the delivery sheet's
+  first line, since its text wins over any default here.
+- A re-export after a fix: new check report; do not reuse the old.

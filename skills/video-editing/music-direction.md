@@ -92,3 +92,15 @@ rules are in the compliance pack and video-production `music-and-sound.md`):
 - A build with no payoff.
 - A motif used so often it becomes noise.
 - A track in the cut with no licence record.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A brand with a recurring motif: reuse the motif across pieces and vary
+  the arrangement, not the motif.
+- A tight deadline: licensed library music matched to the brief's emotion
+  curve; a bespoke score only where the brief and budget say so.
+- Music under speech: sparse arrangement and a mid register that leaves
+  room for the voice.
+- Music that fights the edit: change the track, not the picture.

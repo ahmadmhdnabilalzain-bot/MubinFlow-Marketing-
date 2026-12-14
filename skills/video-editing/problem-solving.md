@@ -170,3 +170,15 @@ Say `re-shoot` in the check report when any of these hold:
 Include the exact lines or shots needed, the cost estimate (in AED
 from the client's rate card), and the date by which the re-shoot saves
 the schedule. The client decides and books it (their money, their call).
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- Too little footage: cover with b-roll, text or a slower hold before any
+  retime; a stretched clip looks stretched.
+- A flaw that processing can fix (hum, light clipping): fix it; a flaw it
+  cannot (heavy clipping, no shot): say it must be re-shot.
+- Pacing drags: cut a beat, not the whole scene; check after each change.
+- Always state the cheapest fix that keeps the claim true and the next
+  fix if it fails.

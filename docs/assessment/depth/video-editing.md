@@ -10,9 +10,9 @@ the worker before and after deepening.
 | File | Before | After | Missing now |
 |---|---|---|---|
 | arabic-titles.md | 1 | 3 | re-read; read and run 14 Dec |
-| artifacts-look-and-titles.md | 1 | 1 | no Choosing, no dated source |
+| artifacts-look-and-titles.md | 1 | 2 | Choosing added; no dated source |
 | artifacts-picture.md | 2 | 2 | no Choosing |
-| artifacts-sound-and-delivery.md | 1 | 1 | no Choosing, no dated source |
+| artifacts-sound-and-delivery.md | 1 | 2 | Choosing added; no dated source |
 | broll-and-archive.md | 2 | 2 | no dated source |
 | choosing-takes.md | 1 | 3 | re-read; read and run 14 Dec |
 | colour-correction.md | 1 | 3 | re-read; read and run 14 Dec |
@@ -28,8 +28,8 @@ the worker before and after deepening.
 | dialogue-cleanup.md | 1 | 3 | re-read; read and run 14 Dec |
 | export-and-delivery.md | 2 | 2 | no Choosing |
 | feedback-notes.md | 2 | 2 | no Choosing |
-| final-check.md | 1 | 1 | no Choosing, no dated source |
-| inputs.md | 1 | 1 | no Choosing, no dated source |
+| final-check.md | 1 | 2 | Choosing added; no dated source |
+| inputs.md | 1 | 2 | Choosing added; no dated source |
 | library/h9/image-measures-oiio.md | 3 | 3 | none by marks |
 | library/h9/index.md | 2 | 2 | no Choosing |
 | library/h9/playbook-frame-check-by-image.md | 3 | 3 | none by marks |
@@ -41,18 +41,18 @@ the worker before and after deepening.
 | mixing-and-loudness.md | 1 | 3 | re-read; read and run 14 Dec |
 | motion-and-titles.md | 1 | 3 | re-read; read and run 14 Dec |
 | motion-numbers.md | 1 | 3 | re-read; read and run 14 Dec |
-| music-direction.md | 1 | 1 | no Choosing, no dated source |
+| music-direction.md | 1 | 2 | Choosing added; no dated source |
 | music-editing.md | 1 | 3 | re-read; read and run 14 Dec |
-| music-led-and-synthesised-sound.md | 1 | 1 | no Choosing, no dated source |
-| problem-solving.md | 1 | 1 | no Choosing, no dated source |
+| music-led-and-synthesised-sound.md | 1 | 2 | Choosing added; no dated source |
+| problem-solving.md | 1 | 2 | Choosing added; no dated source |
 | rhythm-by-format.md | 1 | 3 | re-read; read and run 14 Dec |
-| scoring-sheet.md | 1 | 1 | no Choosing, no dated source |
-| sound-design.md | 1 | 1 | no Choosing, no dated source |
+| scoring-sheet.md | 1 | 2 | Choosing added; no dated source |
+| sound-design.md | 1 | 3 | re-read; read and run 14 Dec |
 | sound-finishing.md | 1 | 3 | re-read; read and run 14 Dec |
 | storytelling.md | 1 | 3 | re-read; read and run 14 Dec |
 | structure.md | 1 | 3 | re-read; read and run 14 Dec |
 | sync-and-multicam.md | 1 | 3 | re-read; read and run 14 Dec |
-| tool-map.md | 1 | 1 | no Choosing, no trap or rule |
+| tool-map.md | 1 | 2 | Choosing added; no dated source |
 | variants-and-sound-off.md | 2 | 2 | no Choosing |
-| worked-decisions-2.md | 1 | 1 | no Choosing, no dated source |
-| worked-decisions.md | 1 | 1 | no Choosing, no dated source |
+| worked-decisions-2.md | 1 | 2 | Choosing added; no dated source |
+| worked-decisions.md | 1 | 2 | Choosing added; no dated source |

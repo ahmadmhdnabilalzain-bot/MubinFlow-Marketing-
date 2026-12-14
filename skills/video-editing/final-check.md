@@ -262,3 +262,14 @@ Any answer that is not a clear yes returns the cut with notes
 - Passing loudness from a proxy or a preview render.
 - An all-pass report: look for what it could not see.
 - Fixing one defect and skipping the re-run.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A social piece: the picture, sound and delivery items; broadcast items
+  only where a spec asks.
+- A paid spot: every item, including the evidence rules; no item skipped
+  because it passed last time.
+- A fix after a failed item: re-run the item and everything after it in
+  the order by cost.

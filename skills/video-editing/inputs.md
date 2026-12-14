@@ -165,3 +165,14 @@ or `not checked`.
   the delivery wrong; mark the key lines `viewer-or-check`.
 - Treating a shot detector as complete: dissolves and fast motion fool
   it; compare its count with the paper edit.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- A decision needs an input that is missing: say "not checked" and ask;
+  never fill the gap by guess.
+- Two inputs disagree: believe the measured one over the described one and
+  say so.
+- A cheap input answers the question (a duration, a rate): read it before
+  asking for an expensive one (a viewer panel).

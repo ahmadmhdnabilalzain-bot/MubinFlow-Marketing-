@@ -190,3 +190,14 @@ person checks the live application. Verified: 2026-12-06.
 3. Enter the numbers; re-measure with the same inputs the pack names.
 4. For any `[unverified]` entry, use the pack's numbers and read the control's
    live name from the application's own help or tooltip.
+
+## Choosing
+
+Craft practice [judgment]; confirm against the brief.
+
+- The client's editor is named: use that column of the map.
+- No editor named: give the numbers and names only; the pack is
+  tool-neutral.
+- A code route (FFmpeg): the numbers in this pack map to filter options;
+  the vendor-read defaults are in each method file (mixing, diagnosis,
+  motion numbers).
