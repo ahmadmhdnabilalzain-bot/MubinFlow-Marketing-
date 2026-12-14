@@ -31,8 +31,8 @@ number are in [the index](index.md).
 - What it does: A tennis brick-breaker game as a campaign (prizes), full-screen
   WebGL court in green [S700].
 - Libraries and tools seen: draco, ktx2, meshopt, three, view-transitions.
-- How it loads: Three.js with Draco, KTX2 and Meshopt code present, yet 20 MB of
-  the 21.8 MB are two PNG textures (10.0 MB and 7.3 MB).
+- How it loads: Three.js with Draco, KTX2 and Meshopt code present, yet 17.3 MB
+  of the 21.8 MB are two PNG textures (10.0 MB and 7.3 MB).
 - Speed, desktop: 21.8 MB in 28 requests (script 0.4, image 20.0, media 0.0,
   font 0.0 MB); FCP 140 ms, no LCP reported, CLS 0; one fixed screen; frame rate
   not reported (software graphics).
@@ -68,12 +68,14 @@ number are in [the index](index.md).
 ## 15. sleep-well-creatives.com
 - Kind: health story. Page read: https://sleep-well-creatives.com/ (home or
   landing page only).
-- What it does: An interactive web story about sleep: cream page, an "Enter
-  Site" gate, then 3D phone and pill models scrolling in sections.
+- What it does: An interactive web story about sleep: a cream page with an
+  "Enter Site" gate; model files named HandsPhone and Pills suggest phone and
+  pill scenes behind it.
 - Libraries and tools seen: draco, gsap, hls, ktx2, lenis, meshopt,
   scrolltrigger, splitting, three, webflow.
-- How it loads: Webflow with Three.js, GSAP and Lenis; 43.7 MB of which 39.9 MB
-  is video (two 7.1 MB clips); models are tiny (HandsPhone 128 KB).
+- How it loads: Our click on the gate failed, so only the gate was seen; behind
+  it 43.7 MB had loaded, 39.9 MB of it video (two 7.1 MB clips); models are tiny
+  (HandsPhone 128 KB). Webflow with Three.js, GSAP, Lenis.
 - Speed, desktop: 43.7 MB in 72 requests (script 0.5, image 0.8, media 39.9,
   font 0.1 MB); FCP 776 ms, LCP 23712 ms, CLS 0.011; 45.9 screens tall; frame
   rate not reported (software graphics).
@@ -86,8 +88,8 @@ number are in [the index](index.md).
 ## 16. Explore Primland
 - Kind: resort. Page read: https://explore.ownprimland.com/ (home or landing
   page only).
-- What it does: Luxury resort site with a leaf-ring loader, then an aerial
-  terrain flight that changes season.
+- What it does: Luxury resort site with a leaf-ring loader, then an aerial view
+  of forested terrain with drifting cloud and a consent card.
 - Libraries and tools seen: draco, gsap, ktx2, lenis, meshopt, nuxt,
   postprocessing, scrolltrigger, splitting, swiper, theatre, three,
   view-transitions, webgpu.
@@ -100,8 +102,9 @@ number are in [the index](index.md).
   1.
 - Reduced motion: n/a web animations still running with the setting on (script
   and canvas loops are not counted).
-- What makes it stand out: Seasonal terrain textures sell place and time of
-  year; the ten-MB maps show GPU-compressed does not mean small.
+- What makes it stand out: Seasonal terrain textures (fall and summer file
+  names) sell place and time of year; the ten-MB maps show GPU-compressed is not
+  small.
 
 ## 17. oryzo.ai
 - Kind: product launch. Page read: https://oryzo.ai (home or landing page only).

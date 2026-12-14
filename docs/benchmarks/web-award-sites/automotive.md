@@ -78,8 +78,8 @@ number are in [the index](index.md).
 ## 31. rimac-automobili.com
 - Kind: car maker. Page read: https://www.rimac-automobili.com/ (home or landing
   page only).
-- What it does: Hypercar on a wet road, "Nevera and Nevera R", side index and a
-  Discover link.
+- What it does: Hypercar on a road in rain, "Nevera and Nevera R", side index
+  and a Discover link.
 - Libraries and tools seen: barba, gsap, lottie, postprocessing, scrolltrigger,
   splitting, swiper, three, wordpress.
 - How it loads: WordPress with Barba page transitions, GSAP and Three.js; 9.5 MB
@@ -90,8 +90,8 @@ number are in [the index](index.md).
 - Speed, phone emulation: 18.1 MB in 37 requests; LCP 3892 ms, CLS 0; canvas 2.
 - Reduced motion: 7 web animations still running with the setting on (script and
   canvas loops are not counted).
-- What makes it stand out: Page transitions with Barba plus an image-and-video
-  world; a canvas layer gives the rain feel.
+- What makes it stand out: Page transitions with Barba plus a film-led home; the
+  only car home page in the set that asked for WebGL.
 
 ## 32. rivian.com
 - Kind: car maker. Page read: https://rivian.com/ (home or landing page only).
@@ -131,10 +131,11 @@ number are in [the index](index.md).
 ## 34. porsche.com
 - Kind: car maker. Page read: https://www.porsche.com/ (home or landing page
   only).
-- What it does: Official site with a configurator-style navigation.
+- What it does: Official site: a film hero behind a consent card and a locale
+  banner at the top.
 - Libraries and tools seen: astro, next.
-- How it loads: Next.js and Astro; hero as HLS video (0.6 MB segments); a raw
-  HTTP fetch got 403 though the browser loaded it; LCP 11.8 s.
+- How it loads: Next.js and Astro; hero film in HLS segments of about 0.6 MB; a
+  raw HTTP fetch got 403 though the browser loaded it; LCP 11.8 s.
 - Speed, desktop: 5.4 MB in 226 requests (script 1.0, image 2.1, media 2.1, font
   0.1 MB); FCP 1184 ms, LCP 11808 ms, CLS 0.027; 9.1 screens tall; scroll 44.6
   fps, p95 frame 50 ms.
@@ -148,8 +149,8 @@ number are in [the index](index.md).
 ## 35. ferrari.com
 - Kind: car maker. Page read: https://www.ferrari.com/ (home or landing page
   only).
-- What it does: Black screen with the prancing-horse mark, then a film hero
-  "Scuderia Ferrari HP".
+- What it does: Black screen with the horse mark, then a film hero "Scuderia
+  Ferrari HP"; lower down, editorial tiles and a newsletter box.
 - Libraries and tools seen: gsap, pixi, postprocessing, scrolltrigger, swiper,
   webgpu.
 - How it loads: 62.4 MB; one 42 MB streamed response; Pixi and GSAP; a raw HTTP
@@ -167,8 +168,8 @@ number are in [the index](index.md).
 ## 36. Nike By You (landing page)
 - Kind: configurator. Page read: https://www.nike.com/nike-by-you (home or
   landing page only).
-- What it does: The landing page of a made-to-order shoe configurator: grid of
-  looks and videos.
+- What it does: The landing page of a made-to-order shoe configurator: a radial
+  collage of shoe renders around the title.
 - Libraries and tools seen: lottie, next, swiper.
 - How it loads: Next.js; 37.6 MB; 46 video loads; no canvas on this page, the
   design tool (Babylon.js per [S701]) opens after a click and we did not open

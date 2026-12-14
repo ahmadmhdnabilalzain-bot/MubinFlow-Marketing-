@@ -9,7 +9,7 @@ does not repeat their fallback ladder.
 Verified: 2026-12-13. Evidence: the 41-site teardown in
 `docs/benchmarks/web-award-sites/` [S724], findings 5 and 7.
 
-What the teardown showed: 14 of 34 first screens had a consent card,
+What the teardown showed: 15 of 35 first screens had a consent card,
 pop-up or region question on top, and at least 7 sat on a loader or an
 enter gate. One loader never moved (a counter stuck at 00 per cent in
 our run); one reached 100 and stayed. [S724]

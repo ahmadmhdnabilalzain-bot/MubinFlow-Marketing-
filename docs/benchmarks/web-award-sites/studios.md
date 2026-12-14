@@ -25,8 +25,9 @@ number are in [the index](index.md).
 ## 2. bruno-simon.com
 - Kind: portfolio. Page read: https://bruno-simon.com/ (home or landing page
   only).
-- What it does: The portfolio is a drivable world: a small car on a grid floor
-  with a neon arc; areas (projects, about) are places you drive to.
+- What it does: A glowing arc on a grid floor at load; the page loads a physics
+  engine and area models, so the portfolio is a world you move through rather
+  than a list of pages.
 - Libraries and tools seen: draco, gsap, ktx2, meshopt, postprocessing,
   scrolltrigger, three, webgpu.
 - How it loads: Small HTML shell with no h1; the physics engine (Rapier, about
@@ -44,8 +45,8 @@ number are in [the index](index.md).
 ## 3. immersive-g.com
 - Kind: studio. Page read: https://immersive-g.com/ (home or landing page only).
 - What it does: Studio site that opens on a light loader with a counter and the
-  line "Innovative digital experiences studio", then a relief-terrain WebGL
-  world with sound.
+  line "Innovative digital experiences studio", then a WebGL scene (asset names
+  point to reliefs and rocks) with a sound library.
 - Libraries and tools seen: draco, gsap, howler, ktx2, lenis, lottie, meshopt,
   postprocessing, scrolltrigger, splitting, three.
 - How it loads: Counter-style loader; glb reliefs (4.7 MB), footer glb (3.7 MB)
@@ -64,7 +65,7 @@ number are in [the index](index.md).
 - Kind: studio. Page read: https://www.makemepulse.com/ (home or landing page
   only).
 - What it does: Big lowercase type "global creative studio" with hand-gesture
-  sprites and image-led case pages; a consent panel sits on the hero.
+  images (file names hand-peace, hand-rock) and a consent panel on the page.
 - Libraries and tools seen: gsap, lenis, lottie, nuxt, scrolltrigger,
   view-transitions.
 - How it loads: Server-rendered (Nuxt); only 1.7 MB in total although 186
@@ -80,8 +81,8 @@ number are in [the index](index.md).
 
 ## 5. resn.co.nz
 - Kind: studio. Page read: https://resn.co.nz/ (home or landing page only).
-- What it does: Dark home screen with a faceted glass-like shard that reacts to
-  the pointer; six canvases; sound library present.
+- What it does: Dark home screen with a faceted shard shape drawn in a 3D scene;
+  six canvases; sound library present.
 - Libraries and tools seen: gsap, howler, postprocessing, three.
 - How it loads: A 4 KB HTML shell: no h1 and no text until the 4.0 MB main
   script runs, so the page is invisible to a non-script reader.
@@ -97,18 +98,18 @@ number are in [the index](index.md).
 ## 6. 14islands.com
 - Kind: studio. Page read: https://14islands.com/ (home or landing page only).
 - What it does: Plain, type-led studio home (white page, large sans) with a hero
-  video and a React Three Fiber scene on the work reel.
+  video and a React Three Fiber canvas (r3f found in the scripts).
 - Libraries and tools seen: hls, lenis, next, r3f, three.
 - How it loads: Next.js, server-rendered; one 11.2 MB video is the largest
-  asset; a fixed r3f canvas is shared by the page.
+  asset; one canvas element on the page.
 - Speed, desktop: 14.6 MB in 128 requests (script 1.3, image 0.8, media 11.2,
   font 0.1 MB); FCP 592 ms, LCP 776 ms, CLS 0; 11.4 screens tall; frame rate not
   reported (software graphics).
 - Speed, phone emulation: 3.3 MB in 126 requests; LCP 724 ms, CLS 0; canvas 1.
 - Reduced motion: 2 web animations still running with the setting on (script and
   canvas loops are not counted).
-- What makes it stand out: Editorial calm around a single canvas: the 3D is a
-  layer under DOM text, so the page still reads with the canvas off.
+- What makes it stand out: Editorial calm around a single canvas: text is DOM,
+  so the page reads with the canvas off.
 
 ## 7. dogstudio.co
 - Kind: studio. Page read: https://dogstudio.co/ (home or landing page only).
@@ -129,28 +130,29 @@ number are in [the index](index.md).
 
 ## 8. cuberto.com
 - Kind: agency. Page read: https://cuberto.com/ (home or landing page only).
-- What it does: Dark agency page with a pointer-following mask video reveal and
-  large soft gradient sections.
+- What it does: Dark agency page: a rounded video card ("AI Video Production")
+  with a circular custom cursor over its button, then soft gradient sections.
 - Libraries and tools seen: astro, gsap, lenis, scrolltrigger, view-transitions.
-- How it loads: Astro; a 4.3 MB mask video drives the effect; Lenis plus GSAP
-  ScrollTrigger; layout shift 0.1 in our run.
+- How it loads: Astro; the largest asset is a 4.3 MB video named mask; Lenis
+  plus GSAP ScrollTrigger; layout shift 0.1 in our run.
 - Speed, desktop: 7.2 MB in 93 requests (script 0.5, image 1.3, media 5.4, font
   0.0 MB); FCP 568 ms, LCP 568 ms, CLS 0.1; 14.7 screens tall; scroll 27.6 fps,
   p95 frame 83.3 ms.
 - Speed, phone emulation: 8.6 MB in 89 requests; LCP 380 ms, CLS 0; canvas 0.
 - Reduced motion: 0 web animations still running with the setting on (script and
   canvas loops are not counted).
-- What makes it stand out: A video used as a mask gives a 3D-like reveal without
-  WebGL; the same effect needs a poster and a reduced-motion still.
+- What makes it stand out: Video and a custom cursor give depth and play without
+  WebGL (no canvas context was asked for); the same needs a poster and a
+  reduced-motion still.
 
 ## 9. hellomonday.com
 - Kind: studio. Page read: https://www.hellomonday.com/ (home or landing page
   only).
-- What it does: Light page with an illustrated desk character in the footer,
-  soft video sections and WebGL image distortion.
+- What it does: Light page of line-drawn characters and huge serif section
+  titles, with a desk illustration in the footer; two WebGL contexts.
 - Libraries and tools seen: gsap, hls, lenis, pixi, postprocessing, webgpu.
 - How it loads: Only 31 requests but 12 MB, 10.8 MB of it one stabilised video;
-  Pixi-style 2D/WebGL layers over Lenis smooth scroll.
+  Lenis smooth scroll and Pixi code present.
 - Speed, desktop: 12.0 MB in 31 requests (script 0.9, image 0.1, media 10.8,
   font 0.1 MB); FCP 1484 ms, LCP 2992 ms, CLS 0; 11.8 screens tall; frame rate
   not reported (software graphics).
@@ -163,7 +165,7 @@ number are in [the index](index.md).
 ## 10. obys.agency
 - Kind: studio. Page read: https://obys.agency/ (home or landing page only).
 - What it does: Black screen with a round-corner mark and a number counter, then
-  a single WebGL2 canvas with image-led work.
+  a single WebGL2 canvas.
 - Libraries and tools seen: none matched.
 - How it loads: No known library found: custom code; 3 MB in total; no h1 in the
   raw HTML.

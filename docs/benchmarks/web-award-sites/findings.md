@@ -80,11 +80,11 @@ the usual suspects. Reserve the space.
 
 ## 7. The first screen is rarely clean
 
-Of 34 first screens I looked at after about four seconds, 14 had a
+Of 35 first screens I looked at after about four seconds, 15 had a
 consent card, a newsletter pop-up or a region question over the page
 (Dogstudio, McLaren, Polestar, Rivian, Lamborghini, Runway, Webflow,
-Cursor, Liquid Death, Oatly, Noma, Mandarin Oriental, Nothing and
-makemepulse). At least 7 more sat on a loader or an enter gate
+Cursor, Liquid Death, Oatly, Noma, Mandarin Oriental, Nothing,
+Porsche and makemepulse). At least 7 more sat on a loader or an enter gate
 (IVRESS, Sleep Well, Immersive Garden, obys, Primland, Hubtown,
 Ferrari). Method: [first frame and gates](
 ../../../skills/web-developer/library/w3/first-frame-and-gates.md).
