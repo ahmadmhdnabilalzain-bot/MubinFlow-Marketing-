@@ -1,0 +1,35 @@
+# Playbook: answer a rumour
+
+Trigger: a false claim about the client appears in comments, a group
+or messages and reaches 20 mentions or touches health, money or
+safety.
+
+## Steps
+
+1. Log the claim, first sighting, places, count at 0, 3 and 6 hours.
+2. Check it with the client within 30 minutes: record, licence or time
+   ([rumour correction](rumour-correction.md)). Done when one
+   checkable fact and its proof are in hand.
+3. If it touches health, money, safety or law: level 3, pass it up
+   ([matter up](../../playbooks/pass-a-matter-up.md)).
+4. Draft the correction in Arabic and English, same length, no
+   repeat of the claim in the first line. The client releases it.
+5. Post once where it spread; pin; answer genuine questions beneath
+   in thread.
+6. Report fakes through the platform's steps; hide only abuse.
+7. Recount at 24 hours; log the end.
+
+## Quality gate
+
+- The proof is checkable by a stranger.
+- The claim is not repeated as a headline.
+- Both languages say the same.
+- The client's release is in the log.
+- One post only.
+
+## Hand-in
+
+The log, the post, the counts, the decision to stop.
+
+Failure modes: replying before checking; correcting each repost;
+anger in a reply; no release.

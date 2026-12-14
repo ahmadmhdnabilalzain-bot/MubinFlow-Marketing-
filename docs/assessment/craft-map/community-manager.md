@@ -63,8 +63,8 @@ searches, not from every line.
   frameworks/impersonators-and-fraud-accounts.md)
 - Matters of law (defamation, cybercrime, religion): held
   (frameworks/matters-of-law.md, religion-and-our-own-error.md)
-- Minors and sensitive members: thin (compliance/children-data.md). No
-  community-specific safeguarding or age rules
+- Minors and sensitive members: held
+  (library/j5/minors-in-community.md)
 - Personal data in comments and DMs: held
   (frameworks/personal-data-in-a-crisis.md, patient-enquiries-and-privacy.md)
 - Platform report and appeal steps: held (frameworks/platform-report-steps.md,
@@ -79,15 +79,14 @@ searches, not from every line.
 - Reply voice by brand: held (frameworks/voice-by-brand.md)
 - Complaints handling: held (playbooks/handle-complaints.md)
 - Praise and mentions: held (playbooks/handle-praise-and-mentions.md)
-- Questions and the answer library: thin (playbooks/answer-questions.md). No
-  knowledge base build or answer-bank governance method
+- Questions and the answer library: held
+  (library/j5/answer-bank.md)
 - Reply faults and lint: held (frameworks/reply-faults.md,
   scripts/reply-lint.mjs)
 - Arabic, English and Arabizi mixed replies: held
   (frameworks/arabic-english-mixed.md, examples/arabizi-refund-complaint.md)
-- Gulf dialect handling and tone register: thin
-  (frameworks/arabic-english-mixed.md). No dialect-by-nationality guide;
-  gulf-reader pack not loaded
+- Gulf dialect handling and tone register: held
+  (library/j5/gulf-dialect-guide.md)
 - Review replies, including clinic and hospitality: held
   (playbooks/reply-to-reviews.md, frameworks/clinic-review-replies.md)
 - Review attacks and extortion: held
@@ -98,13 +97,12 @@ searches, not from every line.
 - WhatsApp Business policy and message count: held
   (frameworks/whatsapp-economics-and-policy.md,
   whatsapp-message-count-design.md)
-- YouTube, X, LinkedIn and Google Business replies: thin (tools.md,
-  platform-reply-rules.md). One section each in tools.md; no channel-specific
-  moderation depth
-- Live chat and chatbots with human hand-off: missing. No chatbot design, flow
-  or hand-off rule
-- Social customer care tooling and ticket hand-off: missing. No Zendesk,
-  Freshdesk or Khoros routing
+- YouTube, X, LinkedIn and Google Business replies: held
+  (library/j5/inbox-suites-and-studios.md)
+- Live chat and chatbots with human hand-off: held
+  (library/j5/chatbot-handoff.md)
+- Social customer care tooling and ticket hand-off: held
+  (library/j5/ticketing-routing.md)
 **Speed**
 - Response windows and contact-hours matrix: held
   (frameworks/response-windows.md, contact-hours-matrix-and-cover-gap.md)
@@ -122,9 +120,8 @@ searches, not from every line.
   frameworks/incident-run-sheet.md)
 - Affected families and sensitive incidents: held
   (frameworks/affected-families-script.md)
-- Rumours and misinformation in comments: thin
-  (frameworks/impersonators-and-fraud-accounts.md). No rumour-debunk method or
-  correction wording
+- Rumours and misinformation in comments: held
+  (library/j5/rumour-correction.md)
 - Moderator wellbeing and abuse exposure: missing. No rota, exposure limit or
   support rule
 
@@ -135,14 +132,14 @@ searches, not from every line.
 - Voice-of-customer synthesis: thin
   (social-listening/voice-of-customer-synthesis.md). Shared file only; no coding
   scheme for comments at volume
-- Sentiment and listening feeds: thin (social-listening pack). No sentiment
-  spot-check routine inside community work
+- Sentiment and listening feeds: held
+  (library/j5/value-narrative-and-spot-checks.md)
 - Community health metrics (activity, retention, contribution): missing. No
   CMX-style health metrics
 - Measuring answers and engagement log: held (frameworks/measuring-answers.md,
   playbooks/log-and-measure.md)
-- Reporting community value to the client: thin (templates/engagement-log.md).
-  Log only; no value narrative or ROI case
+- Reporting community value to the client: held
+  (library/j5/value-narrative-and-spot-checks.md)
 
 ### Craft
 **Craft**
@@ -170,11 +167,14 @@ searches, not from every line.
 - E-commerce delivery and refund questions: held
   (examples/conflicting-orders-night-delivery.md, ecommerce/customer-service.md)
 **Tools**
-- Native inbox and moderation tools (Meta, YouTube Studio): thin (tools.md).
-  Feature list; no settings catalogue
-- Third-party inbox suites (Sprout, Khoros, Sprinklr): missing. Not taught
-- Discord, Telegram and Slack administration: missing. Not taught
-- Discourse and forum software: missing. Not taught
+- Native inbox and moderation tools (Meta, YouTube Studio): held
+  (library/j5/inbox-suites-and-studios.md)
+- Third-party inbox suites (Sprout, Khoros, Sprinklr): held
+  (library/j5/inbox-suites-and-studios.md)
+- Discord, Telegram and Slack administration: held
+  (library/j5/discord-setup-and-moderation.md)
+- Discourse and forum software: held
+  (library/j5/forums-discourse.md)
 - reply_send and comment_moderate (agency tools): held (tools.md)
 - Scripts: rates, coordination flags, reply lint: held (scripts/*.mjs)
 **Quality**
