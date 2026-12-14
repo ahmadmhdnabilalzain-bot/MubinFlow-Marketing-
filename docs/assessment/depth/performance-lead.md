@@ -81,3 +81,58 @@ Format: path, score, what is missing.
 - library/m14/regulated-advertisers.md: 2: none
 - frameworks/forecasting-ranges.md: 1 -> 3 (deepened in D16)
 - library/g1/alert-rules.md: 3: none
+
+## D63 (read 2026-12-14; re-scored by reading each file against its pages)
+
+- 1>3 frameworks/geo-test-power.md - GeoLift pages need a login
+- 1>3 frameworks/new-brand-split-and-tests.md - none
+- 1>3 frameworks/platform-rep-advice.md - none; amounts not on pages
+- 1>2 frameworks/rejected-practices.md - pods page unread; regulator D65
+- 2>3 frameworks/risk-controls.md - Meta spend-limit page unreadable
+- 1>3 frameworks/testing-roadmap.md - ICE scoring stays judgment
+- 2>3 frameworks/incrementality-and-holdouts.md - Meta lift help now read
+- 2>3 frameworks/when-to-call-a-lift-test.md - none
+- 2>3 frameworks/guaranteed-buy-pacing.md - MRC and SupplyChain read
+- 2>3 frameworks/ltv-and-payback.md - none
+- 2>3 frameworks/marginal-returns.md - none
+- 2>3 frameworks/unit-economics.md - none
+- 2>3 playbooks/accept-or-constrain-automation.md - none
+- 2>3 playbooks/scale-decision.md - none
+- 2>2 playbooks/measurement-governance.md - geo design types unread
+- 1>2 playbooks/lead-quality-loop.md - HBR body behind paywall
+- 1>2 playbooks/qualified-lead-ranking.md - HBR body behind paywall
+- 1>3 playbooks/paid-organic-overlap-read.md - none
+- 1>3 playbooks/platform-negotiation-brief.md - none
+- 1>3 playbooks/specialist-review-notes.md - none
+- 0>2 playbooks/underperformance-diagnosis.md - HBR body behind paywall
+- 0>3 playbooks/peak-season-plan.md - Ramadan date is press, tentative
+- 0>3 playbooks/planted-flaw-read.md - none
+- 0>3 playbooks/seo-paid-programme.md - none
+- 0>3 playbooks/launch-readiness-gate.md - none
+- 0>3 playbooks/small-account.md - none
+- 0>3 playbooks/launch-funnel-cost-per-sale.md - none
+- 0>3 playbooks/lead-to-revenue-reconciliation.md - none
+- 0>3 playbooks/peak-day-command.md - none
+- 0>2 playbooks/strategy-review.md - method file, no vendor setting
+- 0>2 playbooks/performance-story.md - method file, no vendor setting
+- 0>2 playbooks/plan-signoff.md - method file, no vendor setting
+- 0>2 playbooks/board-and-cmo-reporting.md - method file
+- 1>2 uae.md - creator permit lines unread (D65)
+- 1>3 library/g1/bigquery-ad-data.md - Looker and connector lines flagged
+- 1>3 library/g1/conversion-setup-by-platform.md - LinkedIn lines flagged
+- 2>3 library/g1/attribution-windows-consent.md - none
+- 1>2 library/g1/example-marsa-conversion-plan.md - fictional, tagged
+- 1>2 library/g1/example-rawda-alerts.md - fictional, tagged
+- 1>2 library/m14/choosing-automation.md - Snapchat, LinkedIn unread
+- 1>2 library/m14/creative-testing-at-volume.md - no ad-count number given
+- 1>3 library/m14/dashboards.md - none
+- 2>3 library/m14/experiments-at-scale.md - Statsig engine, CUPED unread
+- 1>3 library/m14/mmm-in-practice.md - none
+- 1>3 library/m14/playbook-mmm-engagement.md - none
+- 1>3 library/m14/example-sahm-mmm-plan.md - none
+- 2>3 library/m14/regulated-advertisers.md - UAE rows not on pages
+- 2>3 library/m14/auction-and-competitive-intelligence.md - none
+- library/m14/funnel-cro-handoff.md: 1: no vendor page, few sources
+- library/m14/team-and-commercial.md: 1: method, few sources
+- library/m14/video-ctv-audio.md: 1: reach and lift pages unfound
+- library/m14/example-wasl-creative-cadence.md: 1: fictional, no sources
