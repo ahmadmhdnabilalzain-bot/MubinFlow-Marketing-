@@ -1366,3 +1366,15 @@
   year); simple methods as benchmarks; seasonal pattern has a fixed and
   known period while a cycle does not (chapter 2 text read at
   https://otexts.com/fpp3/seasonal-plots.html)
+
+## S19609
+- title: The 2020 Scrum Guide
+- publisher: Ken Schwaber and Jeff Sutherland (scrumguides.org)
+- url: https://scrumguides.org/scrum-guide.html
+- published: 2020-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: sprints are fixed length of one month or less; inspect
+  and adapt at least every calendar month; no change that endangers
+  the sprint goal; only the product owner may cancel a sprint;
+  forecasts do not replace empiricism

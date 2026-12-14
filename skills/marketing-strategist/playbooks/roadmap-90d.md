@@ -1,7 +1,7 @@
 # Playbook: the 90-day roadmap
 
-Verified: 2026-12-14 (method file; the Choosing and traps sections added
-today are the agency's own judgment, no vendor page governs it).
+Verified: 2026-12-14 (the 2020 Scrum Guide read that day [S19609] for the
+cadence rules; the two-track method is the agency's own judgment).
 
 Produces the `roadmap-90d` ([template](../templates/roadmap-90d.md)).
 
@@ -88,6 +88,26 @@ waits for its proof; content that makes no such claim does not wait.
   like in readable measures, as targets with their basis (the
   measurement plan's rows at 30, 60 and 90 days), never as a promise.
 
+## Cadence rules from the Scrum Guide (read 2026-12-14)
+
+The guide fixes a sprint at one month or less and requires inspection
+and adaptation of progress toward the goal at least every calendar
+month [S19609]. For a 90-day roadmap that gives:
+- Cut work into fixed-length sprints of two or four weeks; never one
+  open-ended phase. The guide warns that a long horizon lets the goal
+  become invalid and risk grow; shorter sprints give more learning
+  [S19609].
+- Give each sprint one goal. During it, do not change what endangers
+  the goal; clarify scope with the client as you learn [S19609].
+- A sprint may be cancelled when its goal is obsolete, and only the
+  product owner (here the client lead named in the brief) may cancel
+  it [S19609].
+- A burn-down or Gantt forecast does not replace what has actually
+  happened; plan the next sprint from results, not from the chart
+  [S19609].
+Do not call the roadmap "agile" unless the team does these; the
+guide asks for the whole framework as written [S19609].
+
 ## Choosing
 
 - Strategy agreed, budget known: two tracks (fix and build) with weekly
@@ -97,6 +117,9 @@ waits for its proof; content that makes no such claim does not wait.
 - Capacity-limited team: fewer lines; a roadmap with more lines than
   people is a wish list.
 - Unknown baseline: weeks 1 to 4 are measurement.
+- Two-week sprints: fit content and tests; four-week sprints fit a
+  slow-approval client. Longer than a month breaks the guide's cap
+  [S19609].
 
 ## More traps
 
