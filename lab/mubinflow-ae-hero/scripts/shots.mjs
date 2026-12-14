@@ -65,13 +65,13 @@ async function posters() {
   }
 }
 
-async function video(w, h, name, steps, lang = 'en') {
+async function video(w, h, name, steps, lang = 'en', q = '?mode=3d') {
   const ctx = await browser.newContext({
     viewport: { width: w, height: h }, hasTouch: w < 700,
     recordVideo: { dir: `${OUT}.tmp`, size: { width: w, height: h } },
   });
   const p = await ctx.newPage();
-  await p.goto(`${BASE}/${lang}/?mode=3d`, {
+  await p.goto(`${BASE}/${lang}/${q}`, {
     waitUntil: 'load' });
   await p.waitForTimeout(3500);
   await p.mouse.move(w * 0.6, h * 0.5);
@@ -86,12 +86,17 @@ async function video(w, h, name, steps, lang = 'en') {
   console.log('video', name);
 }
 
-if (!only || only === 'stills') await stills();
-if (!only || only === 'posters') await posters();
+if (!only || only === 'stills' || only === 'flat') await stills();
+if (!only || only === 'posters' || only === 'flat') await posters();
 if (!only || only === 'video') {
-  await video(1440, 900, 'tour-1440', 46);
-  await video(375, 812, 'tour-375', 46);
-  await video(375, 812, 'tour-ar-375', 46, 'ar');
+  const sets = [['poster', ''], ['scene', '?mode=3d']];
+  for (const [kind, q] of sets) {
+    if (process.env.KIND && process.env.KIND !== kind) continue;
+    if (!process.env.SKIP1440)
+      await video(1440, 900, `tour-${kind}-1440`, 46, 'en', q);
+    await video(375, 812, `tour-${kind}-375`, 46, 'en', q);
+    await video(375, 812, `tour-${kind}-ar-375`, 46, 'ar', q);
+  }
 }
 await browser.close();
 if (report.length) {

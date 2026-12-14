@@ -1,0 +1,30 @@
+// Captures hover, focus-visible and pressed states of the CTAs.
+import { launch, BASE } from './pw.mjs';
+import { mkdirSync } from 'node:fs';
+
+const OUT = new URL('../shots/', import.meta.url).pathname;
+mkdirSync(OUT, { recursive: true });
+const b = await launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 } });
+await p.goto(`${BASE}/en/`, { waitUntil: 'load' });
+await p.waitForTimeout(1500);
+const clip = { x: 40, y: 590, width: 540, height: 110 };
+const start = p.locator('.cta .btn').first();
+const demo = p.locator('.cta .btn').nth(1);
+await p.screenshot({ path: `${OUT}state-rest.png`, clip });
+await start.hover();
+await p.waitForTimeout(500);
+await p.screenshot({ path: `${OUT}state-hover.png`, clip });
+await p.mouse.move(700, 100);
+await demo.focus();
+await p.keyboard.press('Shift+Tab');
+await p.keyboard.press('Tab');
+await p.waitForTimeout(400);
+await p.screenshot({ path: `${OUT}state-focus.png`, clip });
+await demo.hover();
+await p.mouse.down();
+await p.waitForTimeout(400);
+await p.screenshot({ path: `${OUT}state-pressed.png`, clip });
+await p.mouse.up();
+await b.close();
+console.log('states done');

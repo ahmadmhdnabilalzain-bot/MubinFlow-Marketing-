@@ -32,6 +32,14 @@ function action(t, s, extra = '') {
     + `${ext}><span>${label}</span><i aria-hidden="true"></i></a>`;
 }
 
+function poster(t, lang) {
+  const src = `<source media="(min-aspect-ratio: 1/1) and `
+    + `(min-width: 900px)" srcset="/poster/${lang}-wide.webp">`;
+  return `<div class="poster"><picture>${src}`
+    + `<img src="/poster/${lang}-tall.webp" alt="${t.posterLabel}" `
+    + `loading="lazy" decoding="async"></picture></div>`;
+}
+
 function hero(t, copy, lang) {
   const ctas = sectors.filter((s) => s.status === 'live').map((s, n) => {
     const style = n === 0 ? 'live' : 'ghost';
@@ -41,13 +49,7 @@ function hero(t, copy, lang) {
       + `<span>${t.actions[s.action]}</span><i aria-hidden="true"></i></a>`
       + `</li>`;
   });
-  const pic = (kind, media) => `<source media="${media}" `
-    + `srcset="/poster/${lang}-${kind}.webp">`;
   return `<section class="hero" id="top" data-chapter="0">`
-    + `<div class="poster"><picture>`
-    + pic('wide', '(min-aspect-ratio: 1/1) and (min-width: 900px)')
-    + `<img src="/poster/${lang}-tall.webp" alt="${t.posterLabel}" `
-    + `loading="lazy" decoding="async"></picture></div>`
     + `<div class="hero-copy"><p class="eyebrow">${t.eyebrow}</p>`
     + `<h1>${t.h1}</h1><p class="lead">${t.lead}</p>`
     + `<ul class="cta">${ctas.join('')}</ul></div>`
@@ -55,17 +57,27 @@ function hero(t, copy, lang) {
     + `</section>`;
 }
 
+function shot(t, s) {
+  if (!s.shot) return '';
+  return `<figure class="shot" tabindex="0"><div class="chrome">`
+    + `<i></i><i></i><i></i></div><img src="/product/${s.shot}.webp" `
+    + `alt="${t.shotAlt}" width="1224" height="760" loading="lazy" `
+    + `decoding="async"><figcaption>${t.shotCap}</figcaption>`
+    + `</figure>`;
+}
+
 function panel(t, copy, s, i) {
   const c = copy[s.id];
   const num = String(i + 1).padStart(2, '0');
   const status = s.status === 'live' ? t.live : t.soon;
-  return `<section class="panel ${s.status}" id="s-${s.id}" `
+  const cls = `${s.status}${s.shot ? ' has-shot' : ''}`;
+  return `<section class="panel ${cls}" id="s-${s.id}" `
     + `data-chapter="${i + 1}" data-sector="${s.id}">`
     + `<div class="card"><p class="kicker"><span class="num">${num}</span>`
     + `<span class="status ${s.status}">${status}</span></p>`
     + `${glyphIcon(s.form, s.status)}`
     + `<h2>${fullName(t, c)}</h2><p class="line">${esc(c.line)}</p>`
-    + `${action(t, s)}</div></section>`;
+    + `${shot(t, s)}${action(t, s)}</div></section>`;
 }
 
 function soonPanel(t, copy, n) {
@@ -82,6 +94,8 @@ function soonPanel(t, copy, n) {
 
 function closing(t, n) {
   return `<section class="panel close" data-chapter="${n + 1}">`
+    + `<p class="mega" aria-hidden="true" dir="ltr">${t.mega[0]}`
+    + `<b>${t.mega[1]}</b></p>`
     + `<div class="card wide"><h2>${t.closeTitle}</h2>`
     + `<p class="line">${t.closeLine}</p>`
     + `<a class="btn live" href="#access"><span>${t.closeAction}</span>`
@@ -153,7 +167,8 @@ document.documentElement.classList.add('js')</script>
   t.nav}</a><a class="lang" lang="${t.other.code}" hreflang="${
   t.other.code}" href="/${t.other.code}/">${t.other.label}</a></nav>
 </header>
-<div class="stage" aria-hidden="true"><canvas id="world"></canvas>
+<div class="stage" aria-hidden="true">
+${poster(t, lang)}<canvas id="world"></canvas>
 <div class="tags" id="tags"></div><div class="veil"></div></div>
 <nav class="rail" aria-label="${t.railLabel}">${rail.join('')}</nav>
 <main data-count="${liveOnes.length + 3}">
@@ -162,7 +177,7 @@ ${panels.join('\n')}
 ${closing(t, liveOnes.length + 1)}
 ${listing(t, copy)}
 </main>
-<footer class="foot"><p>${t.footer}</p></footer>
+<footer class="foot"><p>${t.footer}</p><p>${t.licence}</p></footer>
 </body>
 </html>
 `;

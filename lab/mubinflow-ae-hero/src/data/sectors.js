@@ -14,7 +14,7 @@ export const SECTORS = [
   { id: 'marketing', status: 'live', form: 'arcs', action: 'start',
     url: 'MARKETING_START_URL' },
   { id: 'insurance', status: 'live', form: 'shield', action: 'demo',
-    url: null },
+    url: null, shot: 'insurance-claims' },
   { id: 'projects', status: 'soon', form: 'frame', action: null,
     url: null },
   { id: 'legal', status: 'soon', form: 'columns', action: null,

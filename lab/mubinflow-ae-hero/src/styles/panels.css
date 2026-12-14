@@ -1,8 +1,8 @@
 .panel {
-  position: relative; min-block-size: 78svh; display: flex;
+  position: relative; min-block-size: 64svh; display: flex;
   align-items: center; padding: 96px var(--gutter);
 }
-.panel.soon { min-block-size: 56svh; }
+.panel.soon { min-block-size: 48svh; }
 .card {
   position: relative; max-inline-size: min(30rem,
     calc(var(--col) - var(--gutter) - 8px)); padding: 26px 26px 28px;

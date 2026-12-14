@@ -1,0 +1,65 @@
+/* Seam: the canvas fades into the text column instead of cutting. */
+@media (min-aspect-ratio: 1/1) and (min-width: 900px) {
+  .stage { --edge: left;
+    -webkit-mask-image: linear-gradient(to var(--edge), transparent 0,
+      #000 14%);
+    mask-image: linear-gradient(to var(--edge), transparent 0, #000 14%); }
+  [dir="rtl"] .stage { --edge: right; }
+}
+.poster-on .veil { opacity: 1; }
+
+/* Buttons: distinct hover, focus-visible and pressed states. */
+.btn { position: relative; }
+.btn.live:hover { background: #ffd966; box-shadow: 0 8px 28px
+  rgb(247 201 72 / 0.35); }
+.btn.ghost:hover, .btn.soon:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(1px) scale(0.98); box-shadow: none;
+  filter: brightness(0.9); }
+.btn:focus-visible, .shot:focus-visible, .logo:focus-visible,
+.lang:focus-visible { outline: 3px solid #fff; outline-offset: 4px;
+  box-shadow: 0 0 0 6px rgb(247 201 72 / 0.55); }
+.btn i { transition: transform 0.25s var(--ease); }
+.btn:hover i { transform: translateX(4px); }
+[dir="rtl"] .btn:hover i { transform: translateX(-4px); }
+.btn span { white-space: nowrap; }
+.who { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Product screen in a browser frame; pointer tilt reveals it. */
+.shot { margin: 0 0 22px; border: 1px solid var(--rule-ink);
+  border-radius: 12px; overflow: hidden; background: #fff;
+  transform: perspective(900px) rotateX(var(--rx, 0deg))
+    rotateY(var(--ry, 0deg));
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease),
+    filter 0.35s var(--ease);
+  filter: saturate(0.85) brightness(0.9); direction: ltr; }
+.shot:hover, .shot:focus-visible { filter: none;
+  box-shadow: 0 18px 60px rgb(0 0 0 / 0.55), 0 0 0 1px var(--mark); }
+.shot .chrome { display: flex; gap: 6px; padding: 8px 10px;
+  background: #e9edf1; }
+.shot .chrome i { inline-size: 9px; block-size: 9px; border-radius: 50%;
+  background: #aab4bf; }
+.shot .chrome i::before { content: none; }
+.shot img { display: block; inline-size: 100%; block-size: auto; }
+.shot figcaption { padding: 7px 10px; font-size: var(--fs-13);
+  color: var(--ink); background: #f4f6f8; direction: inherit; }
+[dir="rtl"] .shot figcaption { direction: rtl; }
+@media (min-aspect-ratio: 1/1) and (min-width: 900px) {
+  .panel.has-shot .card { max-inline-size: min(36rem,
+    calc(var(--col) - var(--gutter) - 8px)); }
+}
+
+/* Type signature: oversized light and bold wordmark. */
+.close { flex-direction: column; align-items: flex-start; gap: 18px; }
+.mega { margin: 0; font-size: clamp(3.4rem, 14vw, 11rem); line-height: 0.9;
+  letter-spacing: -0.04em; font-weight: 700; color: var(--on-ink);
+  max-inline-size: 100%; overflow: hidden; }
+.mega b { font-weight: 200; color: var(--mark); font-style: italic; }
+[dir="rtl"] .mega { align-self: flex-end; }
+.foot p + p { margin-block-start: 6px; }
+
+@media (max-width: 899px), (max-aspect-ratio: 1/1) {
+  .panel { min-block-size: 46svh; padding-block: 56px 24px; }
+  .panel.soon { min-block-size: 40svh; }
+  .btn { font-size: 0.875rem; gap: 8px; }
+  .cta .btn { padding: 0 14px; }
+}

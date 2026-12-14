@@ -106,6 +106,11 @@ export const UI = {
     formPreview: 'Preview build: this form is not connected yet, so '
       + 'nothing is sent.',
     footer: 'MubinFlow. Dubai, United Arab Emirates.',
+    licence: 'DET Dubai Trader Licence No. 1633275',
+    shotCap: 'Claims desk. Demo data, not a real client.',
+    shotAlt: 'The Insurance Brokers claims desk, a table of motor and '
+      + 'medical claims with insurer, status and amount.',
+    mega: ['Mubin', 'Flow'],
     posterLabel: 'The MubinFlow family as a ring of systems. Live '
       + 'systems are lit; coming-soon systems stand in outline.',
     sceneHint: 'A three-dimensional view of the family',
@@ -146,6 +151,11 @@ export const UI = {
     formPreview: 'نسخة تجريبية: النموذج غير موصول بعد، لذلك لا يُرسل '
       + 'شيء.',
     footer: 'MubinFlow. دبي، الإمارات العربية المتحدة.',
+    licence: 'رخصة تاجر دبي من دائرة الاقتصاد والسياحة، رقم 1633275',
+    shotCap: 'مكتب المطالبات. بيانات تجريبية، وليست عميلاً حقيقيًا.',
+    shotAlt: 'مكتب مطالبات وسطاء التأمين: جدول مطالبات المركبات '
+      + 'والتأمين الطبي مع شركة التأمين والحالة والمبلغ.',
+    mega: ['Mubin', 'Flow'],
     posterLabel: 'عائلة MubinFlow على حلقة من الأنظمة. الأنظمة '
       + 'المتاحة مضيئة، والقادمة قريبًا تظهر بخطوطها فقط.',
     sceneHint: 'عرض ثلاثي الأبعاد للعائلة',

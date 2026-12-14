@@ -3,6 +3,7 @@ import './styles/base.css';
 import './styles/hero.css';
 import './styles/panels.css';
 import './styles/index.css';
+import './styles/polish.css';
 import Lenis from 'lenis';
 import { SECTORS } from './data/sectors.js';
 import { ordered } from './layout.js';
@@ -135,8 +136,25 @@ async function loadWorld() {
   stage.dataset.ready = '1';
 }
 
+function wireTilt() {
+  document.querySelectorAll('.shot').forEach((el) => {
+    el.addEventListener('pointermove', (e) => {
+      const r = el.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      el.style.setProperty('--ry', `${(x * 8).toFixed(2)}deg`);
+      el.style.setProperty('--rx', `${(-y * 6).toFixed(2)}deg`);
+    });
+    el.addEventListener('pointerleave', () => {
+      el.style.removeProperty('--rx');
+      el.style.removeProperty('--ry');
+    });
+  });
+}
+
 function boot() {
   wireLinks();
+  wireTilt();
   measure();
   if (reduced) { addEventListener('load', showPoster); return; }
   wireScroll();
