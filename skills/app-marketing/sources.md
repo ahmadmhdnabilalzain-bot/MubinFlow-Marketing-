@@ -489,3 +489,34 @@
 - supports: Data safety form scope and exemptions, privacy policy link;
   Apple label update without a new build; tracking definition (page
   https://developer.apple.com/app-store/app-privacy-details/)
+
+## S14435
+- title: Advantage+ App Campaigns; SKAdNetwork and AEM limitations
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/app-ads/advantage-app-campaigns
+- published: 2026-05-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: one ad set, auction only, no special ad categories; API v25.0
+  change; iOS 14 limits 9 campaigns, 9 accounts, 5 ad sets, SDK 8.0
+  (page SKAdNetwork-aem-and-limitations.md)
+
+## S14436
+- title: Notification runtime permission
+- publisher: Android Developers
+- url: https://developer.android.com/develop/ui/views/notifications/notification-permission
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: POST_NOTIFICATIONS on Android 13 and later; denial behaviour;
+  pre-grant on upgrade; foreground service exemption
+
+## S14437
+- title: Linking to your content; Android app links
+- publisher: Apple Developer; Android Developers
+- url: https://developer.android.com/training/app-links
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: universal link association file; deep links versus verified
+  app links (Apple page allowing-apps-and-websites-to-link-to-your-content)
