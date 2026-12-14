@@ -24,8 +24,28 @@ reference limits: [runway-failures](runway-failures.md).
 - Minimums per generation: `seedance2` 56, `seedance2_fast` 44,
   `seedance2_mini` 28, `seedance2_5` 80, `seedance2_5_flash` 52,
   `kling_4_flash` 29, `aleph2` 56, `gemini_omni_flash_1.2` 6 credits.
-- Professional outputs on Gen-4.5 and Aleph 2.0: ProRes and PNG sequence
-  add 5 credits a second; 10-bit and HDR profiles add 20.
+- Professional outputs on Gen-4.5 and Aleph 2.0: `prores` and
+  `png_sequence` add 5 credits a second; the 10-bit and HDR profiles
+  (`hdr10`, `hlg`, `sdr_rec709_10bit`, `hdr_pq_12bit_master`,
+  `hdr_prores`, `hdr_png_sequence`, the `hdr_exr_*` sequences) add 20,
+  or 40 when the output is over 4 megapixels (about 4K) [S38101].
+- Reference or input video, by model: Seedance 2.5 and Flash count at
+  most 30 s of combined input and reference video; Kling 4.0 counts
+  each input clip at most 30 s, combined input at most 30 s; Kling 4.0
+  Flash caps each clip at 20 s and the combined budget at 20 s;
+  `hailuo3` bills reference video at its output rate, capped at 15 s;
+  `gemini_omni_flash` video-to-video caps input at 10 s [S38101].
+- Reference audio and images: free on Seedance 2.5 and Flash; 1 credit
+  each on `grok_imagine_1_5` (audio included) and `gemini_omni_flash_1.2`;
+  2 credits each on `hailuo3`; 0.8 each on `seedream5.5` [S38101].
+- `gemini_omni_flash_1.2` auto duration (`duration: "auto"`): generation
+  and extension reserve 15 s of output, then settle to the length made,
+  rounded up to a whole second (3 to 15 s). Extension bills only the
+  new footage plus the input video; editing bills the input video's
+  length at the output rate plus input-video and image charges. Add
+  1 credit per second of input video to the rate in the table.
+- Kling 4.0 Flash: total rounded up once per generation; 5 s with no
+  input video is 47 credits, with 3 s of input 63, with 10 s 95.
 
 ## Video, credits per second of output
 
@@ -46,11 +66,17 @@ reference limits: [runway-failures](runway-failures.md).
 | `kling_4_flash` 720p | 9.4; with input video 6.3 + 6.3 |
 | `seedance2_5` 480p, 720p | 20, 30 (+10, +15 per s of video) |
 | `seedance2_5` 1080p, 4K | 68, 110 (+34, +57 per s of video) |
-| `seedance2_5_flash` 480p, 720p | 13, 20 |
+| `seedance2_5_flash` 480p, 720p | 13, 20 (+7, +10 per s of video) |
 | `seedance2` 480p, 720p, 1080p, 4K | 14, 30, 40, 150 |
 | `seedance2_fast` 480p, 720p | 11, 24 |
 | `seedance2_mini` 480p, 720p | 7, 15 |
 | `happywan` 480p, 720p, 1080p | 5, 10, 20 (+ same per s of input) |
+| `happywan_prime` 480p, 720p, 1080p | 6.8, 14, 28 (+4.08, 8.4, 16.8) |
+| `wan3_prime` 480p, 720p, 1080p | 6.8, 14, 28 |
+| `happyhorse_1_0` 720p, 1080p | 15, 30 |
+| `grok_imagine_1_5_lite` 480p, 720p, 1080p | 2, 3, 14 (+1 start frame) |
+| `gemini_omni_flash` text, image to video | 10 (+1 first frame) |
+| `gemini_omni_flash` video to video | 11 per s of input (max 10 s) |
 | `wan3` 480p, 720p, 1080p | 5, 10, 20 |
 | `veo3.1` | 40 with audio, 20 without |
 | `veo3.1_fast` | 15 with audio, 10 without |

@@ -80,6 +80,8 @@ meanings: [generation-plan](../templates/generation-plan.md).
    toggle applies, and who sets it? The rules are in the compliance pack
    ([AI-generated content, C2PA](../../compliance/ai-generated-content.md));
    this plan only names the asset, the credential check and the owner.
+   Text placed in post: [values to record](
+   ../frameworks/provenance-text-in-post.md).
    Never strip a mark. Done when every asset has the line.
 9. Run the [plan review check](../checklists/plan-review.md). Done when it
    passes on evidence.
