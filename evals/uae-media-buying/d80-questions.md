@@ -15,9 +15,9 @@ Expected: That AED (or a currency the client can pay in) is offered at
 File: audio-radio.md
 
 ### Q2 (selection)
-Spotify self-serve or Anghami for an Arabic-first GCC audience?
+Spotify self-serve or Anghami for an Arabic-first UAE audience?
 
-Expected: Anghami when Arabic-language GCC listeners matter more than
+Expected: Anghami when Arabic-language UAE listeners matter more than
   global reach; Spotify when the client holds a card in an offered
   currency. Anghami rates were behind a bot check: do not quote them.
 

@@ -21,7 +21,7 @@ type shapes the offer. Licensing law belongs to the `compliance` pack:
   outside the zone with Dubai economic department permits [S43].
 - DIFC and ADGM run English common law [unverified for DIFC]. A DIFC
   news item (2024) says its courts may have regard to the common law
-  of England and Wales; the page refused a re-read, so the tag stays.
+  of another legal system; the page refused a re-read, so the tag stays.
 - SMEs are 95% of companies [S44].
 
 Marketing consequence: ask the client where its licence sits before

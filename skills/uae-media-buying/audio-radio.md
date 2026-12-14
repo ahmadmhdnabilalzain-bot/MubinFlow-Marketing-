@@ -63,11 +63,11 @@ multilingual medium here: language is the first targeting choice.
   Spotify's team [S19905]. Use the estimate to size the budget; do
   not treat a trade-site CPM as a rate.
 - Anghami: its page, read 2026-12-14, offers a self-serve Ads
-  manager with a GCC region choice, audio ads, adaptive video,
-  display and playlist sponsorship on a claimed 500M+ monthly
+  manager with a regional choice, audio ads, adaptive video, display
+  and playlist sponsorship on a claimed 500M+ monthly
   streams, plus a Studios branded-content arm [S19907]. Rates sit
   behind the help-centre bot check, which refused every read; a
-  search snippet shows a GCC audio and display rate in dollars
+  search snippet shows an audio and display rate in dollars
   [unverified]. Mood and activity playlists appear in older sources
   [S14204].
 - Both are sound-on, non-skippable audio. Pair with a companion
@@ -100,7 +100,7 @@ multilingual medium here: language is the first targeting choice.
   needs proof of UAE delivery before a seller confirms the market.
   Pick Spotify self-serve when the client holds a card in a currency
   the sign-up offers; pick Anghami when Arabic-language listeners in
-  the GCC matter more than global reach [S19905][S19907] [judgment].
+  the UAE matter more than global reach [S19905][S19907] [judgment].
 - Podcast: fits a considered purchase with a long story; not a fit
   for a promotion that ends in a week.
 - Rule: choose the language first, the station second, the length
