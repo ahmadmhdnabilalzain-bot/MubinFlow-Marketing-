@@ -108,8 +108,9 @@ keep the wordmark simple until fame builds.
 
 - Uniqueness matters more than fame in the grid [S10]; prevalence and
   uniqueness are the two measures in use [S40].
-- Brand equity has no agreed measure [S15243]; the proxy is a decision
-  aid, never a number to report as equity.
+- Brand equity is a differential effect on response [S20500]; ISO
+  10668 sets requirements, not one method [S20501]. The proxy is a
+  decision aid, never a number to report as equity.
 - A pass mark is not found in a primary source; the 50 and 60 per cent
   lines above are agency policy [judgment].
 

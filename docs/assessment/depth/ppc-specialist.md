@@ -154,3 +154,8 @@ Files at 1 or lower after this pass are worked examples, templates or glossaries
 D40 (2026-12-14), continuation. Still at 1:
 - 1 examples/daleel-assessment-paid.md - must match template; none added
 - 1 examples/rimal-report.md - same; traps in template
+
+## D86 (14 Dec 2026)
+
+- 2>3 library/l2/google-account-campaign-settings.md - Display, rotation read
+- 2>3 library/l2/google-settings-audit.md - Display Expansion dates linked

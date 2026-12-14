@@ -141,3 +141,9 @@ are parsed hand-off shapes and were left as they are.
 - 2>3 frameworks/marks-for-making.md - Foilco, Zebra read; dots [judgment]
 - 2>2 frameworks/arabic-lettering.md - alreq read; hands [judgment]
 - 2>2 library/j6/positioning-for-designers.md - McGraw Hill pages only
+
+## D86 (14 Dec 2026)
+
+- 2>3 frameworks/arabic-lettering.md - dot module read in PLoS ONE [S20504]
+- 2>2 library/j6/positioning-for-designers.md - Ries, Trout, Mark unread
+- 2>2 frameworks/marks-for-making.md - maker numbers stay [judgment]

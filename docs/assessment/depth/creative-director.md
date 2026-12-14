@@ -188,3 +188,15 @@ are parsed hand-off shapes and were left as they are.
 
 - 2>3 library/j9/studio-capacity.md - Little's law from INFORMS [S19150]
 - 2>2 frameworks/brand-architecture-naming.md - AMA read, types [judgment]
+
+## D86 (14 Dec 2026)
+
+- 2>3 frameworks/sector-luxury.md - brand equity: Keller, ISO 10668 read
+- 2>3 frameworks/single-minded-proposition.md - equity read; USP [unverified]
+- 2>3 frameworks/distinctive-assets.md - equity read [S20500][S20501]
+- 2>3 frameworks/sector-fmcg.md - FMCG trade page read; shelf point S
+- 2>3 frameworks/story-structures.md - Poetics read; act names modern
+- 2>3 frameworks/ownable-idea-and-hero-story.md - Poetics read; USP unread
+- 2>3 library/j1/positioning-and-platform.md - equity read
+- 2>2 frameworks/pre-testing.md - PACT text refuses reads [unverified]
+- 2>2 frameworks/idea-evaluation.md - PACT, Reeves unread [unverified]

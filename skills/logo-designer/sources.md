@@ -1546,3 +1546,17 @@ thin the sentence also carries `[unverified]`.
 - supports: brand architecture is the organisational strategic framework of a
   brand's complete offering; portfolio architecture covers brands and sub-
   brands. Branded house and house of brands are not named on it [judgment]
+
+## S20504
+- title: Mathematical concepts in Arabic calligraphy: the proportions of the
+  Alif (PLoS ONE, 28 May 2020, doi 10.1371/journal.pone.0232641)
+- publisher: PLOS ONE (open access, CC BY; read through Europe PMC)
+- url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7255603
+- published: 2020-05-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: Alif drawn to criteria and measured in dots for a whole-number
+  proportion; other letters referred to the Alif; the system is attributed
+  to Ibn Muqla (d. 940); the dot is drawn as square, rhomboid or circle
+  with no agreed size; Alif given as five, seven or nine dots by script
+  and the number was never agreed

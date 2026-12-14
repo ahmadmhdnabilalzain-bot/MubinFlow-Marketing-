@@ -189,10 +189,12 @@ Rules that follow, all [judgment] built on the evidence below:
 
 ## What the sources add, read 14 Dec 2026
 
-- The three-act form is setup, confrontation, resolution, with an
+- A whole action has a beginning, a middle and an end [S20502]. The
+  three-act form is setup, confrontation, resolution, with an
   inciting incident that raises a dramatic question answered at the
-  climax [S15242]. Apply it from about 60 seconds; below that, take the
-  question and the answer and drop the acts.
+  climax; the act names are modern usage [S15242]. Apply it from about
+  60 seconds; below that, take the question and the answer and drop
+  the acts.
 - The peak-end effect: how an episode ends weighs more than its length
   [S87]. It is a lab finding on pain, not on ads; use it as a reason to
   design the end first, not as a number.

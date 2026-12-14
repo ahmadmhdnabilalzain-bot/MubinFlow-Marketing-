@@ -1199,6 +1199,8 @@
 - supports: the 1982 PACT principles of a good copy testing system; day-after
   recall found unrelated to sales in P&G and Wharton reviews;
   automated copy tests use a Z-test
+  [unverified: the 1982 journal text refuses automated reads, 14 Dec 2026]
+
 ## S15241
 - title: Unique selling proposition
 - publisher: Wikipedia
@@ -1208,6 +1210,8 @@
 - tier: S
 - supports: Reeves: each ad makes one specific proposition the competition
   cannot or does not offer, strong enough to move the masses
+  [unverified: Reeves 1961 is not open; blogs quote the same three parts]
+
 ## S15242
 - title: Three-act structure
 - publisher: Wikipedia
@@ -1217,15 +1221,6 @@
 - tier: S
 - supports: setup, confrontation, resolution; inciting incident; first plot
   point; dramatic question answered at the climax
-## S15243
-- title: Brand equity
-- publisher: Wikipedia
-- url: https://en.wikipedia.org/wiki/Brand_equity
-- published: n.d.
-- retrieved: 2026-12-14
-- tier: S
-- supports: brand equity is hard to quantify and there is no agreed measure;
-  price premium as a signal of quality
 ## S15244
 - title: Brand architecture
 - publisher: Wikipedia
@@ -1319,3 +1314,50 @@
   a brand's complete offering; portfolio architecture covers brands and
   sub-brands. Branded house and house of brands are not named on it
   [judgment]
+
+## S20500
+- title: Conceptualizing, Measuring, and Managing Customer-Based Brand
+  Equity (Journal of Marketing 57(1), 1993)
+- publisher: Keller, Stanford GSB and SAGE abstract pages
+- url: https://www.gsb.stanford.edu/faculty-research/working-papers/conceptualizing-measuring-managing-customer-based-brand-equity
+- published: 1993-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: customer-based brand equity is the differential effect of brand
+  knowledge on consumer response to the marketing of the brand, against a
+  fictitious or unnamed version of the product
+
+## S20501
+- title: ISO 10668:2010 Brand valuation, requirements for monetary brand
+  valuation
+- publisher: ISO
+- url: https://www.iso.org/standard/46032.html
+- published: 2010-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: sets requirements for procedures and methods of monetary brand
+  value measurement; a framework of objectives, bases, approaches and
+  methods of valuation and reporting; confirmed 2023, to be revised; the
+  standard text is paid and was not read
+
+## S20502
+- title: The Poetics of Aristotle, chapter VII (translation, Project
+  Gutenberg)
+- publisher: Project Gutenberg
+- url: https://www.gutenberg.org/cache/epub/1974/pg1974.txt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a whole is that which has a beginning, a middle and an end; a
+  plot must neither begin nor end at haphazard
+
+## S20503
+- title: Fast-Moving Consumer Goods (FMCG) Industry: Definition, Types
+- publisher: Investopedia
+- url: https://www.investopedia.com/terms/f/fastmoving-consumer-goods-fmcg.asp
+- published: 2014-08-08
+- retrieved: 2026-12-14
+- tier: S
+- supports: FMCGs are low-cost, high-volume products that sell quickly,
+  bought often, consumed rapidly, low engagement; part of consumer
+  packaged goods; a trade article, not a standard
