@@ -2041,3 +2041,62 @@
 - tier: P
 - supports: event lists by group, purchase and lead parameters,
   transaction_id deduplication, customer_type, location_id
+
+## S14313
+- title: Share sensitive data with data clean rooms (BigQuery)
+- publisher: Google Cloud documentation
+- url: https://cloud.google.com/bigquery/docs/data-clean-rooms
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: analysis rules on views only, query templates, sharing
+  regions only, aggregation threshold rule
+
+## S14314
+- title: Ads Data Hub introduction
+- publisher: Google Ads Data Hub documentation
+- url: https://developers.google.com/ads-data-hub/guides/intro
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: legacy documentation notice, aggregated and privacy checked
+  results written to the client's own Cloud project
+
+## S14315
+- title: Set up Google tag gateway for advertisers
+- publisher: Google for Developers, Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/gateway/setup-guide
+- published: 2026-12-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: gateway prerequisites, recommended for durable tags
+
+## S14316
+- title: Google tag gateway with CDN and server-side Tag Manager
+- publisher: Google for Developers, Tag Platform
+- url: https://developers.google.com/tag-platform/tag-manager/gateway/sgtm-and-cdn
+- published: 2026-05-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: three set-up options, same-origin paths, two different
+  paths such as /scripts and /metrics
+
+## S14317
+- title: Robyn features: adstock, saturation and calibration
+- publisher: Meta Marketing Science, Robyn documentation
+- url: https://facebookexperimental.github.io/Robyn/docs/features/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: geometric and Weibull adstock, anecdotal theta ranges, Hill
+  saturation, marginal response, calibration to experiments
+
+## S14318
+- title: An introduction to Meridian
+- publisher: Google Meridian documentation
+- url: https://developers.google.com/meridian/docs/basics/about-the-project
+- published: 2026-07-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: priors, geo-level modelling, reach and frequency, GeoX
+  calibration, ROI and response curves, budget optimisation

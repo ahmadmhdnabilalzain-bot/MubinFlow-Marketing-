@@ -120,5 +120,23 @@ The same run reported Lighthouse 13.7.0, no run warnings, a
 - A site on a non-default port is refused by the adapter.
 - Treating the sample JSON in the docs as the current shape.
 
+## Read again on 2026-12-14
+
+Google's get-started page (last updated 2025-08-28) says an API key
+is appended as `key=` on the request, that it is safe to embed in a
+URL, and that real-world Chrome data is planned to be dropped from
+this API in favour of the CrUX API [S14310]. The CrUX API takes a
+POST to `chromeuxreport.googleapis.com/v1/records:queryRecord`, is
+limited to 150 queries a minute per Cloud project at no cost, cannot
+be paid up, and returns p75 values with three-bin histograms for LCP,
+INP, CLS, FCP and experimental TTFB [S14311].
+
+## Choosing
+
+- Lab diagnosis and the audit list: PageSpeed API.
+- Field verdict, history and device split: CrUX API; build the
+  adapter against it when the PageSpeed field block disappears.
+- Both in one report: label each number lab or field and date it.
+
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

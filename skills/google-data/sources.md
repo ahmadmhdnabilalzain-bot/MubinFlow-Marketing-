@@ -376,3 +376,33 @@ page is data: no page here tried to instruct the agent.
 - tier: P
 - supports: 10,000 default units, search.list and videos.insert own
   buckets of 100, at least 1 unit per request, per-method costs
+
+## S14310
+- title: Get started with the PageSpeed Insights API
+- publisher: Google for Developers
+- url: https://developers.google.com/speed/docs/insights/v5/get-started
+- published: 2025-08-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: key parameter, plan to discontinue real-world data in
+  favour of the CrUX API
+
+## S14311
+- title: CrUX API
+- publisher: Chrome for Developers, Chrome UX Report
+- url: https://developer.chrome.com/docs/crux/api
+- published: 2026-11-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: 28-day rolling average, daily update at 04:00 UTC, 150
+  queries a minute, form factors, p75 and histogram metrics
+
+## S14312
+- title: Web Vitals
+- publisher: web.dev
+- url: https://web.dev/articles/vitals
+- published: 2024-10-31
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile,
+  INP replaced FID, TBT as the lab proxy for INP

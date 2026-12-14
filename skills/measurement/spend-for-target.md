@@ -1,6 +1,7 @@
 # From a target to the spend it needs
 
-Verified: 2026-12-13. The response curve is a planning model, not a
+Verified: 2026-12-13; model methods read 2026-12-14
+[S14317][S14318]. The response curve is a planning model, not a
 platform fact; every parameter is the agency's working rule.
 
 Use when a client names a result ("300 leads a month", "AED 400,000
@@ -109,3 +110,50 @@ Rules:
 A one-page plan: target, ceiling, history used, low, central and high
 spend, marginal cost at each, the stage gates, the capacity check and
 the test that will replace the assumed parameters.
+
+## When the power curve is not enough: the methods mix models use
+
+The power curve above has one parameter. Two open-source mix models
+document richer ones, read on 2026-12-14:
+- **Adstock** (carry-over). Robyn's geometric form adds a share
+  `theta` of last week's effect to this week's, so the long-run sum
+  is 1 / (1 - theta): theta 0.75 inflates spend four times. Its
+  anecdotal weekly ranges: television 0.3 to 0.8, out-of-home, print
+  and radio 0.1 to 0.4, digital 0.0 to 0.3 [S14317]. Robyn also
+  offers Weibull forms for a lagged peak, which suit long purchase
+  windows such as property or cars [S14317].
+- **Saturation**. Robyn uses the Hill function, 1 / (1 + (gamma /
+  x)^alpha): `gamma` moves the knee, `alpha` bends the curve into an
+  S or an L. The marginal response is its slope at the current
+  spend, the "next dirham" figure used above [S14317].
+- **Priors and calibration**. Meridian lets the analyst state prior
+  knowledge, uses geo-level data for more information, and its
+  GeoX tool runs geo experiments to calibrate the model [S14318].
+  Robyn calibrates the response curve against experiments and
+  minimises the error between predicted and tested effect [S14317].
+- Meridian answers three questions: historical ROI by channel, the
+  response curve of each channel, and how to allocate the future
+  budget [S14318].
+
+## Choosing the curve
+
+- Two spend levels, one channel, planning in a meeting: the power
+  curve above, with a range.
+- Four or more levels, 26 or more weeks, several channels: a mix
+  model with Hill saturation and adstock; fix the ceiling first.
+- A channel with long purchase delay (property, cars, a clinic
+  course): allow lag; a geometric curve under-states the late
+  effect.
+- Any model result that moves more than a fifth of a channel: test
+  it by lift first; calibrate the model to the test [S14317][S14318].
+- Always read the curve at the spend you plan, not at the average;
+  outside the observed range the curve is a guess.
+
+## Traps
+
+- Fitting b on two levels that differ by under 20 per cent: the
+  ratio of logs is noise.
+- Mixing a promotion week into one level and not the other.
+- Reading adstock theta from one channel's year as a law.
+- Letting the plan pass the capacity of the business before it
+  passes the ceiling.

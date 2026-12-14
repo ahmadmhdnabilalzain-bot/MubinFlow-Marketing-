@@ -120,3 +120,26 @@ When more than one tool has run, put them side by side with each
 one's question and limit. Where they disagree, the lift test outranks
 the model, and the model outranks attribution, for questions of cause
 [judgment]. Say which one you trust and why.
+
+## Choosing what to read first
+
+- Model says "shift": read `trust.level`, then whether spend moved,
+  then intervals; only then the shift. A model fitted without an
+  experiment is a hypothesis; Robyn and Meridian both document
+  calibrating to experiments for that reason [S14317][S14318].
+- Test says "no clear lift": read the minimum detectable lift before
+  writing "no effect".
+- Attribution says one channel wins: read how many journeys and
+  whether the rule changes the rank.
+- Two tools disagree: the lift test decides cause; the model decides
+  budget shape; attribution describes paths.
+
+## Traps
+
+- Reporting a ROAS with no interval: a mix model gives credible
+  intervals by design [S14318]; drop the point and quote the range.
+- Reading model contribution as incremental sales when the baseline
+  has no control for brand search or season.
+- Applying a lift result from one season to another.
+- Treating `hold` as "the channel is fine"; it means the evidence
+  did not clear 80 per cent.
