@@ -3,9 +3,10 @@
 Verified: 2026-12-14
 
 Used to check generated audio, to make captions, and to cut film to a
-voice. The product's adapter does not call these endpoints today (see
-[adapter-and-gaps.md](adapter-and-gaps.md)); a change request
-is needed first.
+voice. The product's code calls speech to text with `scribe_v3` today and
+not forced alignment or timed speech (see
+[adapter-and-gaps.md](adapter-and-gaps.md)); those need a change
+request first.
 
 ## Speech to text
 

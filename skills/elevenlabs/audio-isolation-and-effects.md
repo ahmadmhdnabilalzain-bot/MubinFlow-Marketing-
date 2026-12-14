@@ -2,7 +2,8 @@
 
 Verified: 2026-12-10
 
-None of these is called by the product's adapter today (see
+The product's code calls isolation and the voice changer, not
+audio effects or dubbing Studio (see
 [adapter-and-gaps.md](adapter-and-gaps.md)).
 
 ## Audio isolation (voice isolator)

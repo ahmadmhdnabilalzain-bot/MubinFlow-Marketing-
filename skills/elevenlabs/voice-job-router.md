@@ -1,12 +1,13 @@
 # Which tool for a voice job: isolation, changer or dubbing
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when a brief arrives with a recording rather than a script, and
 you must pick between cleaning it, changing the voice, or dubbing it.
-The product's adapter calls none of the three (see
-[adapter and gaps](adapter-and-gaps.md)): the job runs from the app
-or the API by a change request, and the agent writes the job sheet. Facts are in
+The product's code now holds all three (see
+[adapter and gaps](adapter-and-gaps.md)): the job runs through the
+router from a file by reference, and the agent writes the job sheet.
+Facts are in
 [isolation, changer and effects](audio-isolation-and-effects.md) and
 [dubbing](dubbing.md); this file chooses.
 
@@ -27,6 +28,26 @@ or the API by a change request, and the agent writes the job sheet. Facts are in
    Enterprise-only editing [S44].
 4. There is no recording yet: not these tools; use speech
    generation and the [speech request](speech-request.md) file.
+
+## Choosing, by brief
+
+- A founder's phone-recorded testimonial, hiss and traffic, voice
+  approved for use: isolation; not the changer, since the voice is
+  right; not dubbing, since no new language is asked.
+- A voice-over made by a staff member that must sound like the
+  client's approved brand voice: voice changer with a consented target
+  voice; not speech generation, because the staff member's timing and
+  emphasis are what the client approved.
+- A finished 40-second ad needed in Hindi and Urdu with the same
+  voices: dubbing, scoped first (minutes times languages), with a
+  native reader per language; not three re-records.
+- A script with no recording: speech generation, and a human Gulf
+  voice artist if the brief is a Gulf-accented read, since neither
+  isolation nor the changer gives an Emirati accent.
+- A recording with music under it: isolation keeps speech only, so
+  the music is lost; if the music matters, ask for the clean stems.
+- Order when two apply: isolate first, then change or dub; never
+  dub a noisy file.
 
 ## Limits that decide it
 
