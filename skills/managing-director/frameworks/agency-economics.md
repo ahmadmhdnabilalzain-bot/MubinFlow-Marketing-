@@ -47,7 +47,7 @@ These are judgement calls built on the sources above. [judgment]
   not used to set or change a price (no discount, test line or fee review
   does): the price is the Costing Analyst's sheet times five ([AI agency
   pricing](ai-agency-pricing.md)). A brief that gives human-hour costs
-  gets the rule price and the gap raised with the owners.
+  gets the rule price and the gap recorded as evidence.
 - Delivery margin test: 45% of fees; target 55%. A margin under 45%
   means the sheet missed a cost or review time is too high: fix the
   sheet or the process, never the multiplier. [judgment]
@@ -112,6 +112,47 @@ in, minus 4 points: 48%. Correction two, an unlogged rework month,
 minus 3 points: 45%. Show 52%, then 48%, then 45%: the decision (keep,
 re-scope by a new sheet) is read at both ends. [judgment]
 
+## Targets, savings and a lost source
+
+Work these in order whenever a memo sets a target or loses an income.
+
+1. **Target and result on one base.** State the base (fees excluding
+   pass-through, after director pay) and use it for both. Never join a
+   corrected base to a run-rate (a corrected full-year profit over a
+   one-month revenue run-rate). Done when target and result are the
+   same ratio of the same two lines.
+2. **A saving is not margin.** A cash saving (later payment of a
+   supplier) or a cost-line saving not yet decided is shown beside the
+   profit gap and is not taken off it. Only a decided, dated action
+   counts: a licence dropped from a named date. Done when each saving
+   is tagged "beside the gap" or "decided, dated".
+3. **Cash timing uses each payee's own terms.** Media is paid on the
+   supplier's dates (the platform's), not the client's; a freelancer on
+   theirs; the client's terms only fund what the client owes. Done when
+   each outflow carries its payee's date.
+4. **A target the price rule cannot reach.** Show the gap in AED and
+   leave the price. Choose scope or cost actions yourself, each with a
+   date and its effect, and record them (four lines). Done when the
+   remaining gap after decided actions is written.
+5. **A lost source is gross profit over its full annual flow**, set
+   beside agency profit, not the fee alone. Run
+   `node scripts/agency-sums.mjs source-loss --revenue N --gp PCT
+   --profit N`. Done when the loss and its share of profit are on one
+   line.
+
+Worked (invented): a Sharjah agency, fees AED 2.4m excluding a
+pass-through client's AED 1.2m media; profit AED 240,000 (10%); target
+15% = AED 360,000, a gap of AED 120,000. Dividing by 3.6m including the
+pass-through gives 6.7%: wrong base; both use 2.4m. A supplier moved to
+quarterly payment frees AED 40,000 of cash: beside the gap, not off it.
+Dropping an unused licence from 1 February 2027 saves AED 18,000 a
+year: decided, dated, so the gap is AED 102,000. The price cannot move,
+so cut the client's scope by a new sheet (AED 60,000 of cost out) and
+record it. A hotel-group referral source brings AED 480,000 a year at
+40% gross profit: loss AED 192,000, which is 80% of agency profit, not
+the AED 480,000 fee and not a 10% margin point. A saving is not margin;
+the referral source is the larger problem.
+
 ## Cash cost of longer terms
 
 State which measure is meant before quoting a number.
@@ -136,7 +177,7 @@ point estimate when an input has moved. [judgment]
 
 Fictional agency: 11 staff, AED 3.0m revenue a year. Delivery cost AED
 1.45m, overhead AED 0.72m, net profit AED 0.83m. Delivery margin 51.7%;
-net margin 27.7% before owner pay. Subtract director pay of AED 0.5m
+net margin 27.7% before director pay. Subtract director pay of AED 0.5m
 not in costs: net 11%. The first figure flatters; use the second.
 
 ## Test the sheet, not the price

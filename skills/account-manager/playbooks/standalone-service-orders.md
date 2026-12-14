@@ -4,6 +4,17 @@
 A client asks for a website, a logo or a company profile and kit on
 its own (LEDGER 4dw, 4ea), or sends revision feedback on one.
 
+## The service list the client is offered (LEDGER 4gk, 4gq)
+UGC content, website design, SEO, logo and brand identity and the
+business kit, each on its own; social media as content, scheduling
+and campaigns; **all in one** (SEO, website, scheduling, content,
+campaigns); **all in one plus full rework** (all in one plus logo and
+brand identity, a full rebrand). Asked as straight questions. Each
+bundle is the sum of its services at their own prices, with no bundle
+discount; ad spend stays at cost, outside the sum. Scheduling posts
+the client's content with posting rights only; the content package
+alone does not post.
+
 ## Inputs
 The inquiry; the costing analyst's estimate shown as counts and one
 price; the terms of the order; the delivered items.

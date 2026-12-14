@@ -45,11 +45,11 @@ algorithm what a good lead is.
 ## Choosing the event when wins are rare
 
 Marsa Gate (fictional) has 62 wins a month: too few to teach a
-platform alone. Send a ladder: lead; qualified (a broker's call
-confirmed budget and timeline); viewing booked; won, each with a value
+platform alone. Send a ladder: lead; qualified (an adviser's call
+confirmed budget and timeline); visit booked; won, each with a value
 set by the client and an `event_id`. Optimise on the deepest event
 that has about 50 or more a week in the platform; below that, optimise
-on viewing booked and report cost per qualified lead beside cost per
+on visit booked and report cost per qualified lead beside cost per
 lead [judgment]. Meta wants downstream events within 28 days; keep the
 Google click id and import within 90 days (63 for enhanced
 conversions for leads) [S35][S54].
@@ -58,7 +58,7 @@ conversions for leads) [S35][S54].
 
 Check each contact's stored consent covers advertising use before it
 leaves the CRM. A portal lead carries the portal's terms, not ours,
-and goes out only if our own form or a broker's recorded consent
+and goes out only if our own form or an adviser's recorded consent
 covers it. Of 41,000 past leads, upload only those that pass, hashed
 and normalised (trimmed, lower-cased email; phone in E.164), and
 log the count. Past portal leads are excluded. Passport and

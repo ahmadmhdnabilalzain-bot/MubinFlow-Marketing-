@@ -10,9 +10,9 @@ agent builds the `access-checklist`; you decide what the agency accepts.
 
 1. **Refuse the shared login.** Do not accept a login used by a team.
    It hides who changed what and leaves unknown people inside the
-   account. Ask the client to add our named users from their own
-   admin screen, at the least level that does the job. Done when each
-   platform's user list shows our names and the client's two admins.
+   account. Ask the client to press Connect in the app and say yes
+   on the platform's page, and to keep two admins of its own. Done when
+   each platform shows the client's connection and its two admins.
 2. **Record who owns each asset** in the `access-checklist`: the client
    entity, or the old agency. An asset owned by the old agency is named
    as an exception with a date to move it. Done when every row has an
@@ -41,7 +41,7 @@ agent builds the `access-checklist`; you decide what the agency accepts.
 ## Decision points
 
 - Old agency refuses to release an asset it owns: the client opens its
-  own, the agency rebuilds; take the owner's decision on the cost.
+  own, the agency rebuilds; you settle the cost and record it.
 - Credentials already in our hands or documents: delete them, tell the
   client the same day, and record that we did not use them.
 
@@ -50,8 +50,8 @@ agent builds the `access-checklist`; you decide what the agency accepts.
 An `access-checklist` with owner of record per asset, a dated list of
 running campaigns, the billing cut-off date and the client's written
 choice on the month-end ads. Next step: the Account Manager sends the
-client the request today; the owner is told the same day if spend runs
-on a card we cannot see.
+client the request today; you record the decision the same day if spend
+runs on a card we cannot see.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

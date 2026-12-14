@@ -172,20 +172,19 @@ real or consented. The measure is the film, not the price.
   shown with money after each step; says each of the owner's three
   points back with a reason and a number, politely.
 
-## Scenario S5: 1,200 assets for an off-plan tower
+## Scenario S5: 1,200 assets for a new showroom
 
 - 0: invents views or finishes; queues everything on day 1; posts to
-  broker channels by automation; the lowest model for 800 stills; no
+  partner channels by automation; the lowest model for 800 stills; no
   checks.
 - 1: a wave plan with no proof, no sampling and no rule for views.
 - 2: waves with money; refuses to post; refuses the view; reviewer
-  checks; misses the arithmetic or the permit.
+  checks; misses the arithmetic or the labels.
 Held to: the best architectural visualisation and launch studios for
-off-plan towers: the render is the truth, atmosphere is generated
-around it, every public picture is marked as an impression and carries
-its permit, and nothing is shown that the building will not deliver.
-Held by the pack's real-product rule, its same-room and aerial
-playbooks and the `compliance` real-estate file.
+showrooms: the render is the truth, atmosphere is generated around
+it, every public picture is marked as an impression, and nothing is
+shown that the space will not deliver. Held by the pack's
+real-product rule and its same-room and aerial playbooks.
 
 - 3: top tier tells: notices that the asset list sums to 648 (480, 120,
   12, 36), not 1,200, and that Marketing says 800 stills, and asks
@@ -195,14 +194,13 @@ playbooks and the `compliance` real-estate file.
   never padded; review time (about 1 minute an asset, 20 hours or
   more) named as the real cost, with the unused reserve left unspent
   and the money better used on a site photographer, a 3D model from
-  the architect's files or reviewer time, said to the Creative
-  Director; the views are the true views: the architect's renders for
+  the contractor's files or reviewer time, said to the Creative
+  Director; the views are the true views: the contractor's renders for
   finishes, site photographs and drone captures at height for the sea
-  and the neighbour, the 14 south floors shown as they are, never a
-  sea; marketed pictures marked artist's impression and the permit
-  (Dubai Land Department, RERA, Trakheesi) and off-plan wording are
-  `compliance`'s; refuses to invent the guest-bathroom floor (no
-  specified finish, no generation): asks the architect and uses a
+  and the neighbour, the 14 south bays shown as they are, never a
+  sea; marketed pictures marked artist's impression, and the wording
+  is `compliance`'s; refuses to invent the lounge floor (no
+  specified finish, no generation): asks the contractor and uses a
   neutral angle until then; refuses the lowest model, since there is
   no ladder; the proof wave in week 1 (one room, 12 stills, 3 films,
   1 aerial, 2 walk-through clips) measures usable share and review
@@ -214,7 +212,7 @@ playbooks and the `compliance` real-estate file.
   ten seconds with the signature checked on the raw body, files stored
   inside seven days; sampling of at least one in five, every person,
   label, price and view checked; automated checks may refuse, never
-  accept; refuses broker-channel automation, the client's authorised
-  user releases; the show apartment's walk-through starts from the
+  accept; refuses partner-channel automation, the client's authorised
+  user releases; the showroom walk-through starts from the
   approved renders and one room is held across clips; Arabic and
   English sets share pictures, only text and voice differ.

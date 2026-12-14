@@ -41,7 +41,7 @@ Pick the format after the idea, not before. [judgment]
 - **Customer story or review.** Real person, written consent
   ([ugc-and-rights.md](ugc-and-rights.md)). Strong proof.
 - **Day in the life or tour.** A place and a person. Good for
-  hospitality, real estate, schools.
+  hospitality, schools.
 - **Reply to a comment or question.** Reuses a real viewer question
   as the hook. Good for services and communities; the question must
   be real and the person agree to its use.

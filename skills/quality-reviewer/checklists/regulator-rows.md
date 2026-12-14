@@ -49,10 +49,10 @@ write `approval on file: <ref>` or `held: no approval ref`.
 - [ ] Where compliance found no rule on placement, use the client's
   approved template; none: `held`, send to compliance.
 
-## Real estate and other permit-led sectors
-- [ ] The marketing permit number, and the QR code where the rule asks,
-  show and resolve ([contact points](../playbooks/check-contact-points.md)).
-- [ ] Other sectors (education, food supplements, promotions): the
+## Other permit-led sectors
+- [ ] The approval number, and any QR code the rule asks for, show and
+  resolve ([contact points](../playbooks/check-contact-points.md)).
+- [ ] Education, food supplements, promotions: the
   compliance file for that sector names the approval; check it on the
   piece the same way.
 

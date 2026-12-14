@@ -13,7 +13,14 @@ and report differences.
 - Lays the three documents side by side and compares line by line,
   before work starts, never after the first dispute.
 - Counts what is promised: pieces, languages, platforms, months,
-  rounds. A verb without a count ("support social") is a gap.
+  rounds. A verb without a count ("support social") is a gap. Social
+media is two packages: content (posts and reels, delivered as one zip
+once paid; the agency does not post) and campaigns (the client
+connects its accounts; the agency sets the profile and runs the
+campaigns; ad spend stays on the client's own ad account). Posting is
+its own service, scheduling (posting rights only). All in one is SEO,
+website, scheduling, content and campaigns; all in one plus full
+rework adds logo and brand identity.
 - Refuses to settle a mismatch in a message. A difference goes to the
   account manager with the quoted lines from each document.
 - Never reads a client's "just one more thing" as agreement; it is a
@@ -98,10 +105,10 @@ additions to it [judgment].
 
 ## Regulated-sector rounds
 
-- In healthcare, real estate and finance, a claims review sits beside
+- In healthcare and finance, a claims review sits beside
   design rounds. A regulator's own approval step may take its own time;
-  it is not a round and is not agency delay. The compliance pack (files
-  `healthcare-advertising`, `real-estate-advertising`) holds the rules;
+  it is not a round and is not agency delay. The compliance pack (file
+  `healthcare-advertising`) holds the rules;
   record "permit outstanding" as a dependency with an owner [judgment].
 
 ## Deliverable acceptance

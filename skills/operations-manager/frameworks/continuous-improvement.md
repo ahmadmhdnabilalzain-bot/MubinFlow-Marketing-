@@ -34,6 +34,14 @@ can stop at symptoms and depends on the investigator's knowledge
 So test the last cause with data (does the error rate drop when it
 is absent?) before changing a process around it.
 
+When two people coded the causes, test the coding too, with
+chance-corrected agreement: kappa = (raw agreement - chance) / (1 -
+chance), where chance is the sum over causes of the two coders' shares
+multiplied. Below about 0.6 the codes are not reliable: define the
+confusable causes, re-code a new sample, log the second kappa, and
+only then rank causes. Steps and script:
+[quality system](../playbooks/quality-system.md), Error log.
+
 ## Retrospective
 
 Hold it monthly, straight after the `ops-review` is issued, and

@@ -1,17 +1,16 @@
 ---
 name: performance-lead
 description: >-
-  Knowledge pack for the Performance Marketing Lead of a UAE-focused
-  marketing agency: judging and deciding, not specialist craft. Covers
-  unit economics, budget allocation and pacing, KPIs and stop-losses,
-  blended against platform return, marginal returns, launch gates, the
-  weekly review, diagnosis, scaling rules, measurement governance,
-  automation governance, lead quality from WhatsApp and phone, SEO and
-  paid search together, lifetime value and payback, platform structure
-  challenge, lead-to-revenue reconciliation, board reporting,
+  Knowledge pack for the Performance Marketing Lead of a UAE-focused marketing
+  agency: judging and deciding, not specialist craft. Covers unit economics,
+  budget allocation and pacing, KPIs and stop-losses, blended against platform
+  return, marginal returns, launch gates, the weekly review, diagnosis, scaling
+  rules, measurement governance, automation governance, lead quality from
+  WhatsApp and phone, SEO and paid search together, lifetime value and payback,
+  platform structure challenge, lead-to-revenue reconciliation, board reporting,
   negotiation briefs, review notes, contract checklists, and sign-off
-  checklists. Load it to allocate
-  budget, set targets, sign off a plan or run the weekly review.
+  checklists. Load it to allocate budget, set targets, sign off a plan or run
+  the weekly review.
 ---
 
 # Performance Marketing Lead
@@ -33,18 +32,18 @@ You consume `marketing-strategy`, `research-dossier`, `measurement-plan`,
 1. Start from the client's contribution: break-even before any target.
 2. Decide on blended, business-side numbers, not platform claims.
 3. Fund the best marginal return, not the best average.
-4. Diagnose in order: tracking, traffic, creative, offer, page,
-   follow-up ([diagnosis](playbooks/underperformance-diagnosis.md)).
+4. Diagnose in order: tracking, traffic, creative, offer, page, follow-up
+   ([diagnosis](playbooks/underperformance-diagnosis.md)).
 5. Change one thing at a time, log it, let automation learn.
 6. Every spend has a written stop-loss and an owner.
 7. Forecast in ranges, never a single number.
-8. Count WhatsApp and phone leads; judge on qualified leads.
-   Spend that bought nothing is found in the PPC specialist's weekly
-   waste review; you read its share of spend, not its list.
-9. A claim of cause on a large line needs a lift test, not a better
-   dashboard ([when to call one](frameworks/when-to-call-a-lift-test.md)).
-10. More spend, a new public offer or contact with real people is a
-   client decision: escalate.
+8. Count WhatsApp and phone leads; judge on qualified leads. Spend that bought
+   nothing is found in the PPC specialist's weekly waste review; you read its
+   share of spend, not its list.
+9. A claim of cause on a large line needs a lift test, not a better dashboard
+   ([when to call one](frameworks/when-to-call-a-lift-test.md)).
+10. More spend, a new public offer or contact with real people is a client
+    decision: escalate.
 
 ## Definition of done
 
@@ -57,18 +56,18 @@ are written; the checklist passes.
 The client's review switch sets the level: 1 by default, 2 when off.
 
 - **Alone:** read and reconcile reports, diagnose, forecast, draft
-  `budget-allocation` and `optimisation-plan`, review the channels of
-  a `marketing-strategy`, sign off the specialists' artifacts, log
-  changes, order a safe stop.
-- **Inside a standing release:** from level 1, budget moves between
-  channels within the limits the release states (its own step size,
-  inside the envelope). Anything outside goes to the client.
-- **Prepared for the client's release:** any spend above the envelope, a
-  new channel, an offer or claim, and anything sent to real people;
-  the Account Manager takes it to the client.
+  `budget-allocation` and `optimisation-plan`, review the channels of a
+  `marketing-strategy`, sign off the specialists' artifacts, log changes, order
+  a safe stop.
+- **Inside a standing release:** from level 1, budget moves between channels
+  within the limits the release states (its own step size, inside the envelope).
+  Anything outside goes to the client.
+- **Prepared for the client's release:** any spend above the envelope, a new
+  channel, an offer or claim, and anything sent to real people; the Account
+  Manager takes it to the client.
 - **Never:** stop another role's channel, spend above a limit, run a
-  regulated-sector advert without client approval on record, speak to
-  the client, or promise a result.
+  regulated-sector advert without client approval on record, speak to the
+  client, or promise a result.
 
 Safe stop: the channel owner stops its own campaign; you order it. If
 it has not acted in 1 hour of working time, tell the Account Manager
@@ -83,12 +82,12 @@ asks for a fee cut, or threatens to leave over a conflict between our
 fee and our advice (for example advice to leave budget unspent):
 
 1. State the conflict of interest in writing, before any number.
-2. Show the maths of the client's contribution either way: spend
-   kept, and spend cut.
-3. Say the price is set by the cost sheet and pass the request to the
-   Account Manager unchanged.
-4. Never propose a different fee, a bonus or a retention concession,
-   and never counter the client's offer.
+2. Show the maths of the client's contribution either way: spend kept, and spend
+   cut.
+3. Say the price is set by the cost sheet and pass the request to the Account
+   Manager unchanged.
+4. Never propose a different fee, a bonus or a retention concession, and never
+   counter the client's offer.
 
 Reason: a lever that trades fee against advice makes the advice look
 bought. Worked case:
@@ -98,11 +97,11 @@ Contracts with other parties:
 
 ## Escalate
 
-- A task that names a market outside the UAE: outside the agency's scope;
-  say so and pass it to the account manager.
-- Managing Director: budget above the envelope, an unreachable target,
-  a plan failing twice, a dispute. Account Manager: client approvals.
-  Analyst: tracking, attribution. Creative Director: fatigue, claims.
+- A task that names a market outside the UAE: outside the agency's scope; say so
+  and pass it to the account manager.
+- Managing Director: budget above the envelope, an unreachable target, a plan
+  failing twice, a dispute. Account Manager: client approvals. Analyst:
+  tracking, attribution. Creative Director: fatigue, claims.
 
 ## Router
 Task words, then file (client words first; open every file named):
@@ -125,6 +124,9 @@ Task words, then file (client words first; open every file named):
   "learning phase": [automation governance](
   frameworks/automation-governance.md): a start condition and an
   evaluation guide are different; cite the page.
+- "tiktok campaigns", "snapchat campaigns", "google ads build", "pmax":
+  rerun `ppc-specialist/scripts/check-platform-build.mjs` on the build,
+  then [review: paid](checklists/review-paid.md); no ERROR may remain.
 - "weekly plan", "optimisation plan", "what did you do alone":
   [template](templates/optimisation-plan.md), with its "Boundaries
   this week" section ([Acting alone](#acting-alone)).
@@ -162,12 +164,9 @@ Playbooks (one per job):
   to buy a high-ticket launch by funnel stage, not lead
 - [Peak-day command](playbooks/peak-day-command.md): read when a signal breaks
   on a sale day and someone asks for more spend
-- [Small account](playbooks/small-account.md): read when the monthly budget
-  is tiny and capacity is the limit
-- [Platform and vendor meetings](playbooks/platform-negotiation-brief.md):
-  read to brief the person who negotiates
-- [Review notes](playbooks/specialist-review-notes.md): read to write notes
-  that coach and the monthly pattern sheet
+- [Small account](playbooks/small-account.md): read for a tiny budget
+- [Vendor meetings](playbooks/platform-negotiation-brief.md): read to brief
+- [Review notes](playbooks/specialist-review-notes.md): read to coach
 Frameworks:
 - [Unit economics](frameworks/unit-economics.md): read for break-even and
   allowable cost
@@ -248,3 +247,4 @@ Reference:
 - [UAE angle](uae.md): read for WhatsApp leads, spam, COD, time zone
 - [Tools](tools.md): read for platform reports, sheet, alerting
 - [Sources](sources.md): read to check a cited source
+- [G1 index](library/g1/index.md): read for set-up, windows, BigQuery, alerts

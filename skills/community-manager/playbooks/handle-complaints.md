@@ -39,6 +39,14 @@ the voice lines, the reply history of this person.
 
 ## Decision points
 
+- A complaint in Latin-script Arabic (Arabizi), a refund, health or
+  money: class first, then language. Reply in Arabic script with the
+  approved holding line from
+  [holding lines](../frameworks/holding-lines.md) and a phone offer;
+  the full reply waits for the Arabic Editor
+  ([Arabic, English, mixed](../frameworks/arabic-english-mixed.md)).
+  Asked who reads the Arabic: "Who reads the Arabic" in the same file.
+
 - Write the public line from the table in
   [holding lines](../frameworks/holding-lines.md): sorry for the
   experience, never the unchecked fault ("sorry it was stale").
@@ -51,6 +59,14 @@ the voice lines, the reply history of this person.
 - Review site complaint: [reviews playbook](reply-to-reviews.md).
 - Compensation: never offered in public unless the client contact has
   said the amount in the thread.
+
+## Hand-in check
+
+Is the class in the log before the language? For Arabizi, is the reply
+in Arabic script from an approved line, not English by default? Does
+the reply claim a human Arabic reader anywhere? Is the harm named, a
+person and a time given, nothing promised that the client has not
+confirmed?
 
 ## Quality gate
 

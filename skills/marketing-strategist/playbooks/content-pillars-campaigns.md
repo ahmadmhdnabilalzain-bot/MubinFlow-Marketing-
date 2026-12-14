@@ -58,8 +58,12 @@ assets, approval limits.
    test has a stop rule.
 8. **Check constraints.** Claims register to the compliance owner;
    people and patients in content need consent; Arabic and English
-   versions planned ([UAE](../uae.md)). Done when constraints appear
-   beside each pillar.
+   versions planned ([UAE](../uae.md)). Any Arabic line carries a
+   Residual risk line ([Arabic automated checks](
+   ../checklists/arabic-automated-checks.md)): the risk the checks
+   leave (tone, dialect, the Ramadan register), its early signal,
+   owner and re-check date. Done when constraints appear beside each
+   pillar.
 
 ## Decision points
 

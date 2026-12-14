@@ -3,7 +3,7 @@
 Verified: 2026-12-13
 
 Use when a client or rival pushes the price, when a fee is tied to a
-share of revenue, or when a ladder of tiers is built. The owner's price
+share of revenue, or when a ladder of tiers is built. The agency's price
 rule stands in every case: price is the Costing Analyst's cost sheet
 times five, rounded up to AED 10; no minimum package price; no
 discount, margin test, fee review or retention offer changes it. This
@@ -26,19 +26,22 @@ section 3; a tier ladder, section 4.
    the full package at its price, or a smaller package at its own price.
    Say what fell (drafting time) and what did not (review, brand and
    legal checks, accountability).
-5. Prepare for the owner: the price is the owner's decision.
+5. Settle it yourself: the price is the sheet x 5; record the
+   decision in four lines (decision, reason, who is told, reversal
+   trigger).
 
 ## 1b. When the brief carries other numbers
 
 Open section 2b of [AI agency pricing](ai-agency-pricing.md). In short:
-- Human hours or rates in the brief: quote sheet x 5, state the gap, raise
-  it with the owners; the human figure is never a price.
+- Human hours or rates in the brief: quote sheet x 5, state the gap and
+  record it as evidence; the human figure is never a price.
 - A rival under the rule: test what it omits, say the agency cannot meet
-  it, raise it, build no tier to reach it.
-- Exclusivity asked: no premium; decline, or put the forgone gross profit
-  to the owners as a costed decision.
+  it, record it, build no tier to reach it.
+- Exclusivity asked: no premium; decline, or settle it on the forgone gross
+  profit as a costed
+  decision on record.
 - A rise to restore a margin: not a target; show the cost of waiting and
-  raise it.
+  record it.
 A test line is a test of the sheet, never a price input ([agency economics](
 agency-economics.md)).
 
@@ -46,8 +49,8 @@ Worked case (fictional): a dental-supply buyer asks for exclusivity in
 its category. The agency holds 12 clients, AED 4.0m of fees; two are in
 the category (AED 0.7m) at 58% gross margin. Forgone gross profit:
 0.7m x 0.58 = AED 406,000 a year, plus category work not taken. No
-premium is priced. Put AED 406,000 a year to the owners: decline, or
-decide. [judgment]
+premium is priced. Settle it: decline, with AED 406,000 a year on the
+record as the cost of saying yes. [judgment]
 
 ## 2. Hold or concede, against a churn threat
 
@@ -64,6 +67,25 @@ Break-even, in the client's own numbers (F annual fee, d the cut asked):
 - Either way no discount is given and no retention offer is made: the
   price stays the sheet x 5. Offer a smaller package at its own sheet
   price, and let a tender run if it comes.
+- **Walk-away chance (break-even churn).** Find the chance of losing the
+  client at which
+  giving the cut and holding cost the same. Let p be that chance and C
+  the annual cost to serve. Giving the cut leaves F x (1 - d) - C.
+  Holding leaves (1 - p) x (F - C). Setting them equal:
+  p = 1 - (F x (1 - d) - C) / (F - C). Run
+  `node scripts/agency-sums.mjs break-even-churn --fee F --cut d
+  --cost C`; the script puts p back into both sides and shows them
+  equal. Done when both sides print the same figure.
+- The answer is evidence only; no cut is given (4ch). It tells you how
+  likely the loss must be before a cut would pay, and the usual reply
+  is that the client's own chance is lower: hold.
+
+Worked case (fictional): a Dubai fitness studio, F = AED 144,000, C =
+AED 72,000, d = 15%. Giving the cut leaves 122,400 - 72,000 = AED
+50,400. Break-even p = 1 - 50,400 / 72,000 = 30%. Holding leaves 0.7 x
+72,000 = AED 50,400: equal. The studio has named no rival and set no
+deadline, so the chance it leaves is under 30%: hold, offer a smaller
+package on its own sheet, record the decision.
 
 Worked case (fictional): Najm Retail, F = AED 600,000, margin 55%, d =
 15%. Concede: 0.15 x 600,000 = AED 90,000 a year. Lose: 600,000 x 0.55 x
@@ -73,7 +95,7 @@ renewal and for the next client who asks. Offer the scope trade only.
 If the account is above 20% of fee revenue, start a reduction plan
 whichever way it goes
 ([agency economics](agency-economics.md)). Next step: sheets from the
-Costing Analyst by Friday; owner's decision before Monday.
+Costing Analyst by Friday; your recorded decision before Monday.
 
 ## 3. A fee tied to a revenue share, with a seasonal base
 

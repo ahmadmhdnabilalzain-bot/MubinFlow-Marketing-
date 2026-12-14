@@ -12,7 +12,15 @@ footprint of the client (site, profiles, reviews); the service list.
 0. When a `proposal` exists, read its scope list, fee and term and
    check them against what the enquiry asked for. Done when each
    difference is noted for the account manager.
-1. Log the intake: date, contact, company, what they asked for in
+1. Check the business first. If its marketing sells or lets property
+   (a developer, broker, leasing agent, property manager or
+   holiday-home operator), reply with one polite sentence: the agency
+   does not take property work. List nothing on the dashboard and
+   escalate to no one; stop here. Interior design, fit-out, home
+   services, construction suppliers and hospitality are not property
+   and carry on. Done when the sentence is sent or the business is
+   cleared.
+1a. Log the intake: date, contact, company, what they asked for in
    their words (the notes box). Done when the record has no empty field you
    could fill by looking.
 2. Observe before asking. Open the site, the profiles, the review
@@ -21,7 +29,11 @@ footprint of the client (site, profiles, reviews); the service list.
    found today.
 3. Check the entity: legal name, trade licence authority (mainland or
    free zone) and whether the sector needs advertising permits (see
-   `uae.md`). Done when each is recorded or marked "ask".
+   `uae.md`). For a clinic, a finance, a food or an education
+   client, ask for the one sector document that settles the matter
+   (the advertising approval, the permit or the regulator licence the
+   compliance pack names for that sector), and carry on once it is
+   attached. Done when each is recorded or marked "ask".
 4. Score fit with the
    [budget ratios](../frameworks/qualification-and-budget-ratios.md):
    decider named, goal numeric, budget linked, sales process able to

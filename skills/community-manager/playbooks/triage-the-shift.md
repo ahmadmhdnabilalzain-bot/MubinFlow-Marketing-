@@ -55,6 +55,21 @@ rules), last shift's open list from `engagement-log`.
 - A comment that is also a lead: answer the question in public, then use
   the [leads playbook](turn-messages-into-leads.md).
 
+## A surge after a fault
+
+When mentions jump after a fault, read "A copied post, and bystanders"
+in [intent classes](../frameworks/intent-classes.md): run the flags,
+class each item customer, coordinated or other, ask the client which
+emirate for a shared place name, and report the counts by class.
+
+## Hand-in check
+
+Is every item in a class before a word is drafted? In a surge, did the
+script run, and are the coordinated items kept out of the customer
+count and unanswered? Is a place name in more than one emirate
+confirmed with the client? Are counts given by class, summing to the
+whole?
+
 ## Quality gate
 
 No item without a class; no reply by a machine outside a listed class;

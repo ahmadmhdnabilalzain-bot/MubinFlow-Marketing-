@@ -2,15 +2,6 @@
 
 Part 5 of 8.
 
-#### `flagged`
-Performed by: the person the held item names.
-Release or refuse one held item, as the named person.
-Held by: never-automatic, platform-rule.
-
-#### `link`
-Performed by: the client.
-Link a platform; stores the consents the platform asks.
-
 #### `top-up`
 Performed by: the client.
 Add to the content creating budget; the card is charged.
@@ -287,3 +278,8 @@ Holds when in scope: the released plan says so.
 Row: creative-brief needs arabic-brand-sheet (signed-off).
 When: the client writes Arabic.
 Holds when in scope: the client's profile says so.
+
+#### `work-from-request`
+Row: creative-direction needs work-request (draft).
+When: the work is asked for by a client's request.
+Holds when in scope: the producing agent only.

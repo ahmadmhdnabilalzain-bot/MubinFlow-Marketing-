@@ -7,8 +7,8 @@ Verified: 2026-12-11
 A launch or a rebrand that needs one idea to carry years of work: a
 campaign platform, the boards that state it, a film, the opening of a
 brochure or long page. Inputs: `creative-brief`, `creative-direction`,
-the facts with dates, the client's permit and escrow papers when it is
-property. The platform is the Creative Director's to accept; you
+the facts with dates, and the client's approval papers when the
+sector is regulated. The platform is the Creative Director's to accept; you
 propose it with two rejected routes.
 
 ## Facts that shape the work
@@ -22,14 +22,6 @@ propose it with two rejected routes.
   seconds and 45 to 55 in :30 [judgment]. Arabic runs about a fifth
   shorter in words: 75 to 90 in 60 seconds [judgment, measure on the
   first read].
-- Property in the UAE: the permit number, QR slot and escrow number
-  on every piece, nothing the permit did not approve, no payment
-  outside escrow. The rules and the stop cases are in
-  [real estate advertising](../../compliance/real-estate-advertising.md);
-  the agency does not rule on a permit, the client's compliance lead
-  supplies it.
-- A handover date is a plan, not a fact: write "handover expected
-  Q4 2028", with who set it and when it was last confirmed [judgment].
 - Interest is not a sale. A hold, a deposit or an expression of
   interest is counted as what it is, dated, never "sold".
 
@@ -72,8 +64,8 @@ propose it with two rejected routes.
    [address](../frameworks/arabic-address-gender.md)). Gloss it back.
    Done when the Arabic is not the English re-ordered.
 5. **Write three boards** from one platform, each a different job
-   (the tower, the place, the decision). Each has its seven-word
-   count with the brand counted, its permit and QR slot, and its
+   (the promise, the place, the decision). Each has its seven-word
+   count with the brand counted, its approval-number slot, and its
    Arabic written for the board's width. Done when no board needs the
    one before it.
 6. **Write the film around one image and one turn.** One image the
@@ -84,16 +76,16 @@ propose it with two rejected routes.
 7. **Check the read speed.** Count the voice-over; at 2.5 words a
    second the words must fit with the silences marked. Done when
    spare seconds are 2 or more in :60 and 1 or more in :30.
-8. **Open the brochure on the buyer's decision**, not the architect:
+8. **Open the brochure on the customer's decision**, not the maker:
    the question the reader brings (why here, why now, what do I hold
-   and when), then the one fact that answers it, then the build.
+   and when), then the one fact that answers it, then the detail.
    About 160 words. Done when the first sentence has a number or a
    place, not an adjective.
 9. **Log every number** with evidence, date, confidence and decision
    ([claims](../frameworks/specificity-proof-claims.md)); label a
-   render "render" in the line where it appears.
-10. **Ask the client** for the permit number, the escrow
-    confirmation, the date's status, the refund terms of any hold and
+   mock-up "mock-up" in the line where it appears.
+10. **Ask the client** for the approval number, the
+    date's status, the refund terms of any hold and
     consent for any quoted verse or person.
 11. **Route to the Creative Director** with the platform, the two
     rejected routes and why, and the open items.
@@ -109,7 +101,7 @@ propose it with two rejected routes.
   consent and the client's release; a family friend's promise is not
   consent. Offer the consent route and a line of your own as the
   fall-back ([copy refusals](../frameworks/copy-rejections.md)).
-- **A platform that sounds like every tower.** "Where luxury meets
+- **A platform that sounds like every brochure.** "Where luxury meets
   the sea" passes no ownable test. Go back to step 1.
 - **A film that needs three images.** It is a montage; cut to one
   or make it a series.
@@ -120,8 +112,8 @@ propose it with two rejected routes.
 
 One platform, seven words or fewer a board, Arabic first-hand with
 its address stated, film timings that sum, read speed checked, brochure
-opening on the decision, every number logged and dated, permit and
-escrow asked for, no sold or ready claim the facts do not hold.
+opening on the decision, every number logged and dated, approval
+number asked for, no sold-out or ready claim the facts do not hold.
 
 ## Output
 

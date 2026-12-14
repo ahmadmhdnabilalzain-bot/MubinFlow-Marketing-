@@ -44,6 +44,23 @@ CRM or booking records.
 4. **Size the category.** Use [market sizing](../frameworks/market-sizing.md):
    one top-down and one bottom-up estimate. Done when they land within a
    factor of 2 or the gap is explained.
+4b. **Costed reach test.** For a niche, a platform's reach figure is
+   relative size, not people. Do not size the audience from it.
+   1. Run a small costed reach test: a stated spend over a stated
+      number of days, and the unique people it reached (from the
+      platform's own reach count for that campaign).
+   2. Cost per person = spend over unique people. Note the average
+      frequency of the test.
+   3. Cost to reach the share wanted at the frequency wanted = audience
+      x share x cost per person x (frequency wanted over test
+      frequency).
+   4. Verdict against the budget: fits, or the share the budget can
+      reach instead.
+   Run it: `node scripts/test-math.mjs reach '<json>'`. Done when the
+   cost per person, the cost to reach the share and the verdict are
+   written. Worked case:
+   [Badiya Tours](../examples/odds-and-reach-badiya-tours.md). Used
+   with [market sizing](../frameworks/market-sizing.md).
 5. **Read demand.** Run the [market read](market-read-traffic.md) for
    rivals' footprint and traffic ranges. Pull search volumes and trend
    for the category's head terms and the client's brand, in English and

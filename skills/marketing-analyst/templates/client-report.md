@@ -32,6 +32,9 @@ Analyst never sends it to the client. Playbook:
   log | platform | analytics.
 - Budget pacing: media spend to date against budget (AED, percentage).
 - Comparison basis: periods and how holidays were aligned.
+- Bridge from the figure quoted before (only when a figure differs
+  from the one quoted): figure quoted; each cause on its own line with
+  its effect; new figure; one basis throughout.
 
 ## Channel performance
 | Channel | Spend (AED) | Outcome | Cost per outcome | Change | Note | Source |
@@ -47,7 +50,7 @@ Analyst never sends it to the client. Playbook:
 | Test or learning | Result | Decision | Owner | Due |
 - Null results and misses included, each with the next step.
 - Each next step has one owner (a role) and a date (YYYY-MM-DD); a
-  step with no owner is not a step.
+  step missing either is struck out before hand-off.
 
 ## Recommendations
 | Recommendation | Owner | Cost (AED) | Effect | Deadline | Client decides |

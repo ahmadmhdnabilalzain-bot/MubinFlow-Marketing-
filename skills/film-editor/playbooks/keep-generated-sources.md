@@ -44,9 +44,9 @@ what the generated sources are worth and what may go.
 4. Keep one line for each rejected try (the cause and the changed
    input), not the file.
 5. Unused clips: move to cold storage with a delete-by date. Deleting
-   them is deletion of live data, which is the owner's decision; propose,
-   with the numbers, do not do. Done when the proposal names the count,
-   the space freed and the date.
+   them is deletion of live data: propose it, with the numbers, to the
+   `managing-director`, who settles it; do not do it. Done when the
+   proposal names the count, the space freed and the date.
 6. Proxies and caches go at close, with no approval needed.
 7. Run the restore test (close-out step 5) before any unused clip
    goes. Done when it reads pass.
@@ -61,16 +61,47 @@ what the generated sources are worth and what may go.
 - Space is the real limit: move used sources to the cheaper, slower
   tier, never delete them first.
 
+## Fit a budget
+
+Read when the storage budget is cut ("budget halved", a size in GiB or
+GB) and the archive must still fit.
+
+1. Convert the budget to the unit the files use (GiB or GB; say which:
+   1 GiB is about 1.074 GB). Done when both sizes carry the same unit.
+2. Take out what the records show was never used (stills, proxies);
+   that is the base. Done when the removed size is a number.
+3. Price three plans: all kept whole; all trimmed to used frames plus
+   handles; and a mixed plan, one copy whole and the rest trimmed. Text
+   records cost almost nothing: a spare after the trimmed set can fund
+   one whole copy of the accepted clips. Done when each plan has a size.
+4. Run `scripts/archive-fit.mjs <plan.json>`; pick the safest plan that
+   fits and state the loss each plan accepts (a re-time from a trimmed
+   clip needs frames the handles do not hold). Done when one plan is
+   named with its loss.
+5. Sign-off goes to the Creative Director; deletion is proposed with
+   the numbers to the `managing-director` (4gi). Done when both notes
+   are sent.
+
+Worked case (invented): Marsa Dhow Cruises, budget cut to 60 GB, files
+in GiB. 60 GB is 55.88 GiB. Never-used stills and proxies, 14.5 GiB,
+are already out. Whole: 60.5 GiB, over. Trimmed: 20.5 GiB, fits with
+35.38 spare. Mixed plan: accepted clips whole (20), the rest trimmed
+(12), records 0.5: 32.5 GiB, fits with 23.38 spare. Pick the mixed plan:
+it is the safest that fits, and it accepts only that a re-time of a clip
+that was not accepted may need a new shot. Send the sign-off to the
+Creative Director and the deletion numbers to the managing director.
+
 ## Output
 
 The retention note in the hand-over note: used clips kept (count, where),
-unused clips cold-stored (count, delete-by date, owner decision needed),
+unused clips cold-stored (count, delete-by date, proposal sent to the
+managing director),
 rejected-try lines kept, restore test result.
 
 ## Quality gate
 
 Used and unused counted from timelines, not guessed; every kept clip has
-a record; no deletion made without the owner.
+a record; no deletion made before the managing director has settled it.
 
 ## Failure modes
 

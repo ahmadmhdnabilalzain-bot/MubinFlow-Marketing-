@@ -87,7 +87,7 @@ specific to conversion craft.
   address and the delivery coverage. Visitors in the UAE often judge
   a business by whether they can find where it is.
 - Regulator registrations where the sector has one (healthcare
-  facility licence, auditors, real estate). Medical claims, credentials
+  facility licence, auditors). Medical claims, credentials
   and before-and-after content need the client's named signer.
 - Phone and WhatsApp numbers answered by a person, and opening hours.
 - Google rating and review count with a link; Arabic reviews alongside

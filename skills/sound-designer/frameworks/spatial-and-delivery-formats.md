@@ -69,6 +69,21 @@ the two sources' own pages again before a real delivery. [S20][S21]
 - Cinema and venue: the venue's technical sheet; none is held here.
   [unverified]
 
+## Refresh cadence on a venue screen
+
+An LED wall or venue screen redraws at its own refresh rate. The
+refresh cadence is how many redraws each film frame gets: refresh
+rate / frame rate. A whole number (60 Hz at 30 fps: 2) is even; a
+fraction (60 Hz at 25 fps: 2.4) gives an uneven pattern (2, 2, 3, 2,
+3) and judder on pans. Ask the venue the refresh rate, the accepted
+frame rates and whether it resamples; run
+`scripts/refresh-cadence.mjs <refresh> <fps>`; prefer a delivery rate
+that divides the refresh rate. A venue master is made for that venue,
+never converted from another master; the beat grid and cue frames are
+re-derived. A speed change moves the pitch: ratio, cents and tempo
+are stated. Steps and an example:
+[broadcaster spec intake](../playbooks/broadcaster-spec-intake.md).
+
 ## Decision points
 
 - The brief says Atmos and gives no service: ask which service and

@@ -33,12 +33,6 @@ Skin Clinic needs Dr Reem's sign-off and the regulator's approval
 before any board runs; before-and-after images and outcome claims are
 restricted (see compliance).
 
-## Property
-
-A DDA free-zone permit needs RERA's letter for real estate adverts
-[S29]. Dubai property permits and Abu Dhabi rules are in the
-compliance pack's real-estate file.
-
 ## Promotions, raffles, discounts
 
 DDA lists the Department of Economy of the emirate for promotional

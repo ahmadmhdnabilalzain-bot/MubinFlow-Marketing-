@@ -28,6 +28,9 @@ passes or fails on evidence; a failed item is a finding.
 - [!] Every claim has its English or its proof; sector words checked;
       a claim with no proof is held out of the line (not kept with a
       note) and its source is asked for through the account manager.
+- [!] Estimate words in app strings: "within" or "up to" before a live
+      estimate is reworded or has a named owner; the string spec's
+      isolate rule is stated.
 - [ ] A hand-off note, when asked for, has three re-checks and one open
       client question, and never says "compliant" or "approved".
 - [ ] Religious and cultural phrases are on the sheet or attested through the

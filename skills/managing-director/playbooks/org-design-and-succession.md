@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 Trigger: headcount passing 10, 20 or 40; a manager who is a bottleneck;
 a first senior hire; a resignation of a key person; the yearly plan.
-You recommend; the owner decides every hire, band and exit
+You decide every hire, band and exit on the record
 ([decision rights](../frameworks/decision-rights.md)). Steps for the
 person who does the UAE paperwork are in [UAE hiring and exit steps](
 ../checklists/uae-hiring-and-exit-steps.md). This is guidance for
@@ -93,15 +93,15 @@ marketers, not legal advice; counsel confirms contracts.
    ../frameworks/risk-register.md) with an action and date.
 4. The owner-MD itself: write the delegation that applies if the MD is
    away 30 days (who signs, within what limit) and keep it with the
-   owner.
+   decisions list.
 
 ## Exits
 
 Notice and gratuity rules come from the law text [S64]; the person
-handling the exit uses the checklist. Order: the owner decides; the
+handling the exit uses the checklist. Order: you decide and record it; the
 manager informs the employee with HR cover; access is cut on the last
 day, not before the notice conversation; client handover is written;
-final dues are calculated by the finance owner; the owner decides.
+final dues are calculated by the finance owner.
 
 ## Failure modes
 
@@ -118,7 +118,7 @@ cover (a freelancer already used twice), run a one-week overlap,
 document the Rimal term base, move Sahaab's check to the `arabic-check` package
 and reader panel for two cycles, with 20% sampled by the panel, then hire to
 the lead band. Cost: freelancer AED 8,000 a month against the limit in
-[lead the senior team](lead-senior-team.md); the owner's decision.
+[lead the senior team](lead-senior-team.md); your recorded decision.
 
 ## Output
 

@@ -1,3 +1,4 @@
+import { marketingShowerOf } from "../../src/marketing/shower";
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_LIFECYCLE,
@@ -45,7 +46,7 @@ describe("1. a show step is an agent's, and waits when out of scope", () => {
       why: expect.stringMatching(/out of scope.*show by/) }]);
     const inScope = ask(have);
     expect(inScope.ok && inScope.steps.filter((s) => s.artifact === id))
-      .toMatchObject([{ kind: "show", by: e.producer }]);
+      .toMatchObject([{ kind: "show", by: marketingShowerOf(e) }]);
   });
   it("a service that can leave is among them", () => {
     expect(shown.some((e) => marketingServiceOf(e.id) !== "always"))

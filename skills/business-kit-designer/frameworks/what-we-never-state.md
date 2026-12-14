@@ -24,8 +24,6 @@ regulator acceptance.
 
 - Licence number, authority, expiry: the client, from its licence.
 - Trade name, English and Arabic spelling: the client, from its licence.
-- Licensed activities against services shown: the client, with its
-  licensing authority.
 - Registered address: the client.
 - TRN on invoices and quotations: the client's tax adviser or accountant.
 - E-invoicing fit: the client's tax adviser.
@@ -40,7 +38,7 @@ regulator acceptance.
   permission.
 - Photos of people: the client; AI people follow ledger 4cq and
   `compliance`.
-- Regulated claims (health, finance, legal, real estate, education): the
+- Regulated claims (health, finance, legal, education): the
   client, then `compliance`.
 - National emblem, flag, rulers' images, religious text: `compliance`
   first.

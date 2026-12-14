@@ -340,3 +340,139 @@ Every source used in this pack. Tags in the pack are source ids.
 - supports: an engine that cannot expand cursive text without breaking
   its joins must apply no letter spacing; even letter spacing in Arabic
   is shown as the bad example
+## S88
+- title: Higgsfield public sample "The Fall" (the owner's reference)
+- publisher: Higgsfield
+- url: https://higgsfield.ai/s/d1NjFzX9VVY
+- published: 2026-12-07
+- retrieved: 2026-12-10
+- tier: P
+- supports: the anchor film: Happy Wan, 1080p, 45 s, nine shots, prompt
+  as shown on the page; frames and track checked by a person and by
+  Gemini; cut times, shot lengths and sound hits measured with ffmpeg
+  on 2026-12-13
+
+## S7100
+- title: DaVinci Resolve 19.1 Reference Manual
+- publisher: Blackmagic Design
+- url: https://documents.blackmagicdesign.com/UserManuals/DaVinci_Resolve_19_Reference_Manual.pdf
+- published: 2025-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: edit commands and keys (insert F9, overwrite F10, replace F11,
+  place on top F12, ripple overwrite Shift-F10, fit to fill Shift-F11); trim
+  modes slip, slide, roll, ripple, Dynamic Trim; multicam creation options and
+  switching; Smart Bins and metadata; Fusion clips inherit timeline
+  resolution; proxy resolutions and formats; data levels 64 to 940 (read in
+  full text, 182,708 lines)
+
+## S7101
+- title: Create multicam clips in Final Cut Pro for Mac
+- publisher: Apple Support
+- url: https://support.apple.com/guide/final-cut-pro/create-multicam-clips-ver23c764f1/mac
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: automatic and custom multicam clips; audio sync option; angles may
+  mix formats and frame rates; originals hidden by default
+
+## S7102
+- title: Multicam editing tips in Final Cut Pro for Mac
+- publisher: Apple Support
+- url: https://support.apple.com/guide/final-cut-pro/multicam-editing-tips-verb1160b2d/mac
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: record audio on every camera; duplicate before the angle editor;
+  check sync with two angles' audio; proxy playback and optimised media for
+  many angles
+
+## S7103
+- title: Guidelines for using roles in Final Cut Pro for Mac
+- publisher: Apple Support
+- url: https://support.apple.com/guide/final-cut-pro/guidelines-for-using-roles-verb1466e0bb/mac
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: roles and subroles; custom roles belong to a library; same subrole
+  on two components merges them in compound and multicam clips
+
+## S7104
+- title: Add keywords to clips in Final Cut Pro for Mac
+- publisher: Apple Support
+- url: https://support.apple.com/guide/final-cut-pro/add-keywords-ver68416335/mac
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: keyword ranges, keyword collections, blue and purple lines
+
+## S7105
+- title: Create optimized and proxy files in Final Cut Pro for Mac
+- publisher: Apple Support
+- url: https://support.apple.com/guide/final-cut-pro/create-optimized-and-proxy-files-verb8e5f6fd/mac
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Transcode Media in the Info inspector; proxy status marks; delete
+  proxy files
+
+## S7106
+- title: EBU R 103 Video Signal Tolerance in Digital Television Systems,
+  version 3.0
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r103.pdf
+- published: 2020-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: Table 1: nominal, preferred and total code ranges at 8, 10, 12 and
+  16 bit; gamut error beyond preferred range
+
+## S7107
+- title: FFmpeg Filters Documentation (signalstats)
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: signalstats logs YMIN, YLOW, YAVG, YHIGH and others, described in
+  a 0 to 255 range; drawtext timecode; select scene score
+
+## S7108
+- title: Soviet montage theory
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Soviet_montage_theory
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: metric, rhythmic, tonal, overtonal and intellectual montage
+  defined (names only; the primary writings were not read)
+
+## S7109
+- title: Match cut
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Match_cut
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: a match cut often involves a graphic match; contrasts with a jump
+  cut; the bone to satellite cut; match dissolves
+
+## S7110
+- title: Kuleshov effect
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Kuleshov_effect
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: two sequential shots give more meaning than one alone; the
+  original film is not known to survive
+
+## S7111
+- title: SMPTE timecode
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/SMPTE_timecode
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: drop frame timecode skips frame numbers, not frames, so 29.97
+  timecode keeps pace with the clock (rule checked by running ffmpeg drawtext)

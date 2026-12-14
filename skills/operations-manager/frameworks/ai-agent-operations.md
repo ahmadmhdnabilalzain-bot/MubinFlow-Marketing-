@@ -91,8 +91,8 @@ every client's agents until the month turns [S14]. Project it:
 - Any request to raise one client's cap is checked against headroom: a
   rise to AED 25,000 (about USD 1,800 more than spent) exceeds USD 1,100
   and is refused.
-- Options for the owner: ask the provider for a higher tier or limit;
-  throttle non-urgent work to the batch interface and the prompt cache
+- Options for the Managing Director: ask the provider for a higher tier
+  or limit; throttle non-urgent work to the batch interface and the prompt cache
   [S13]; hold low-priority clients' runs; do not spend through the gap.
 
 ## Send steps: idempotency and delivery checks

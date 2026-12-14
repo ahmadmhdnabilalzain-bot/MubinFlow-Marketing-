@@ -148,6 +148,36 @@ the real minimum, and a rule's own limit outranks these.
   at the floor in the live area, and see whether they fit; if not,
   enlarge the panel or cut the art, never the type below its floor.
 
+## Barcodes and curved labels
+
+Steps, in order [judgment]:
+1. Validate the supplied number's check digit: run
+   `node skills/graphic-designer/scripts/gtin-check.mjs <number>`. The
+   weights are 3 and 1 from the right of the data digits, and the
+   check digit is the one that completes a multiple of ten. Done when
+   the result is on the record, pass or fail.
+2. If it fails, hold the number. Never print a corrected number, in the
+   art or in the human-readable line under the bars: a number the
+   client did not supply could point at another product. Reserve the
+   box at full size, label it "NUMBER HELD", and ask the client for
+   the right number. Done when the box is reserved and the question
+   is sent.
+3. Curved face (a tin, a bottle label, a tube). Set the bars as a
+   ladder, with the bars across the curve's axis, so the curve
+   shortens the bar height and not the width of the bars. Print at
+   full size (no scaling to fit), keep it off the front panel, and
+   keep it clear of seams and the quiet zone's edge. Done when the
+   code sits on the straightest part of the face.
+4. Ask what the pack goes through after printing (heat, pressure,
+   shrink sleeve, filling). It can change the surface the code sits
+   on. Ask for a scan test on a processed pack, not on the flat proof.
+   Done when the test result, or the reason it was refused, is filed.
+5. Hold volume and claim conflicts as in
+   `../playbooks/release-unsigned-work.md` (conflict register):
+   the net volume on the label against the brief, and a claim
+   stronger in one language than in the other.
+Worked example: `../examples/tea-tin-barcode.md`.
+
 ## Worked mini-example
 
 Rimal Roastery (fictional): a gift box for whole beans. Dieline: a

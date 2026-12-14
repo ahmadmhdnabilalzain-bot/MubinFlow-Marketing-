@@ -131,11 +131,11 @@ must rebuild the event list from the plan alone.
 ## Effort
 Half a day for a small client; a full day with several systems.
 
-## Lead source fields for portals, brokers and walk-ins
+## Lead source fields for portals, referrals and walk-ins
 Where leads reach sales by many doors, the plan carries a field spec
 (table in
 [data cleaning](../frameworks/data-cleaning-decisions.md)): lead ID,
-phone hash, first-touch source locked once, broker picklist, offer
+phone hash, first-touch source locked once, referral picklist, offer
 and WhatsApp codes, call-tracking number, stage dates. Done when the
 CRM owner confirms each field exists and the source cannot be edited
 after the first save. Report unique leads, not rows.

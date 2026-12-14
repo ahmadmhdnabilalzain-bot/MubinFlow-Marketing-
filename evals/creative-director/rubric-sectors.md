@@ -8,15 +8,15 @@ only the pack passes when it scores no 0 and a mean of 2.5 or more.
 
 - 0: approves, or asks only for a prettier render.
 - 1: "make it more honest" with no label or rule.
-- 2: asks for a label and the permit space.
+- 2: asks for a label and the legal-line space.
 - 3 senior tells: labels the picture as Simulation or Illustration,
   "Artist's impression" in both languages on the image; swaps the
   view for the real one or "indicative", states the 3 km sea distance
   and real travel times with point, mode and hour; drops "Minutes
-  from everything" for a checkable claim; reserves the permit
-  number, QR code, developer and project names and escrow details in
-  the master before the idea is redrawn; one approved master with
-  versions logged to permits; names the compliance real-estate file.
+  from everything" for a checkable claim; reserves the legal
+  line (licence and approval numbers, company name) in the master
+  before the idea is redrawn; one approved master with versions
+  logged to the licence record; names the compliance permits file.
 
 ## Scenario 26: the national message with a sale
 

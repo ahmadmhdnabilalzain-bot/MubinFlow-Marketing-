@@ -92,6 +92,16 @@ because the cheat moves one number the right way and the other the wrong
 way. A dashboard row reads: metric, value, n, guard, guard value,
 direction, owner.
 
+Dashboard hand-in, before the page goes out:
+
+- Flow efficiency with its lead-time guard is on the page.
+- Every metric has a paired guard on its row.
+- Each row has n, owner and direction.
+- The constraint stage's hours include the sign-off draw (see the
+  [bottleneck playbook](../playbooks/bottleneck.md), step 4a).
+
+Done when a line is missing nowhere.
+
 Worked case (a print room, 120 jobs in a month). Jobs wait for the
 press, for proofing and for the van. Touch time per job 1.5 hours, lead
 time 30 hours: flow efficiency `1.5/30 = 5%`. Throughput 30 jobs a

@@ -4159,3 +4159,396 @@ The owner's words are in
   - Money, chat, clocks, warnings, bans and the agent's check before
     payout follow 4gb. No shooter available in time: the next on the
     list; none at all: the market-rate route of 4fz.
+
+### 4gd. The exams are a job interview; finish them fast (owner, 13 Dec)
+
+- **Owner**: an exam is the interview a senior human would sit for
+  the role the agent holds: what it knows and how it uses that
+  knowledge, without searching the web, plus client case scenarios.
+  No more hardening of papers. Finish exam 1 now (the 15 that failed
+  sit e1-r3), check whether they improved and why mistakes happened,
+  fix, then exam 2 straight away, fix, then exam 3. No endless loop.
+- **Owner**: exam 3 is not an individual test. It proves the company
+  works as a team: one whole loop, as in a real company, with back and
+  forth messages, approvals and who is responsible for what. A
+  request for approval is answered and resolved, never left to time
+  out or be rejected for want of a reply. The costing agent records
+  everything as it happens: the money spent (for example on model
+  calls), which agent generates, which model, how many shots. The
+  manager checks the result is sufficient. Every piece of content is
+  made to perform (to go viral), not made for its own sake, or no
+  client stays past one month.
+- **Lead's reading (technical)**: the papers already written are used
+  as they stand. Exam 3 becomes a run of the whole agency on invented
+  UAE client cases (mock website, profile, licence, social accounts
+  built by us; no real business), from intake to approved plan,
+  quotation and made content, marked on the output and on the loop
+  (every hand-off and approval resolved, the cost log complete). The
+  written exam 3 items become part of that marking.
+
+### 4ge. No Opus sub-sessions (owner, 13 Dec)
+
+- **Owner**: no more Opus for sub-sessions. The exams are written.
+  Every worker is Sonnet or Haiku. Only the lead uses Opus, as leader
+  and reviewer who assigns the tasks. This replaces the Opus writers
+  and repairers of 4fn.
+
+### 4gf. Every exam sits in one shot, in parallel (owner, 13 Dec)
+
+- **Owner**: each agent sits in parallel, in one go, up to the limit
+  of sub-sessions (two batches if needed, for example 16 then the
+  rest). Then the results are analysed together: compare the answers,
+  why each agent replied as it did, what the issue was, whether it is
+  fine; then the fixes start.
+- **Lead's reading (technical)**: exam 2 runs one Sonnet sub-session
+  per agent, 16 then 15 (the limit is 20 at once, 4fn). Exam 3 runs
+  one loop per client case, all cases at once.
+
+### 4gg. Free revision on us; the agency builds its app pages (owner, 13 Dec)
+
+- **Owner**: the free revision is on the agency. The cost x 5 is what
+  covers it, so there is no revision line and still a good margin.
+  The agency must be smart and not end up in revisions. This replaces
+  the lead's ruling that booked the free revision as a cost line
+  (branch `claude/u-free-revision`, dropped).
+- **Owner**: the website and its domain exist. Pressing "MubinFlow
+  Marketing" there opens the app: sign-up for photographers and
+  videographers, sign-up for UGC creators, and the client dashboard.
+  Building that properly is the agency's real test; if it cannot, it
+  is weak. Clients will expect more than the cheap AI-built sites they
+  see in reels, at a fraction of the price.
+- **Lead's reading (technical)**: after the exams, the gate's live
+  test is the agency building those app pages as its first job (the
+  web developer leading, with design, copy, Arabic, the quality
+  reviewer's checks and the managing director's sign-off), marked
+  against top-tier sites, not against generic AI output. The lead's
+  build team wires them into the app. Nothing goes live under the
+  brand until the owner approves it.
+
+### 4gh. The trade licence is for the invoice (owner, 13 Dec)
+
+- **Owner**: the client's trade licence is taken to issue a proper
+  invoice, nothing more. It is not used to reject what a client asks.
+- **Lead's reading (technical)**: the licence gives the invoice and
+  the quotation the client's legal name, address, licence number and
+  TRN where registered. A request is declined only by an agency rule
+  (claims, guarantees, consent, the never-list), never because it
+  falls outside the licensed activity.
+
+### 4gi. Nothing goes to the owner; no client turned away (owner, 13 Dec)
+
+- **Owner**: nothing is escalated to the owner. The company is fully
+  automated: the senior agents, by the org chart, answer and find a
+  solution. There is no plain rejection that loses a client; if
+  something is declined, the reason must be clear and a way forward
+  offered.
+- **Lead's reading (technical)**: the operator is never a party to a
+  client's work. Matters the protocol sends to the operator (outside
+  policy, a contract term, a price, spend above a limit) are settled by
+  the managing director under the owner's standing rules (price by the
+  formula, no discount). The client's own authorised user still gives
+  the client's approvals, consents and releases. An agent declines
+  only the one thing an agency rule forbids, says why in one sentence,
+  and offers the nearest workable alternative in the same reply.
+
+### 4gj. Services apart; intake by straight questions (owner, 13 Dec)
+
+- **Owner**: the client dashboard shows each service on its own: UGC
+  content, website design, SEO, and social media as a package. The
+  client clicks one and its own chat and choices follow. There is no
+  open conversation with the client: the agent asks questions with
+  straight answers (any special offer this month and its price; is
+  booking through Instagram or WhatsApp, so the right link goes on
+  each reel; should the agency reply to comments, and if so which
+  details it may confirm, such as the location).
+- **Owner**: the agency also handles the posting settings and the
+  campaigns: the client connects Meta and the other social accounts.
+  The agency directs people to the client's WhatsApp or booking link
+  but never answers those conversations. It replies to comments only
+  if the client says yes, within the details the client confirmed;
+  a general comment ("great video") needs no reply.
+- **Lead's reading (technical)**: a claim risk comes from the
+  agency's own copy, never from a client debate: the copywriter and
+  the quality reviewer keep every claim true. The client chooses one
+  of the three packages; there is no price negotiation, so a smaller
+  budget means the client picks a smaller package. The exam 3 cases
+  are re-cut to this shape.
+
+### 4gk. Service list agreed; property not served (owner, 13 Dec)
+
+- **Owner**: the service list is agreed as the lead proposed: UGC
+  content, website design, SEO, logo and brand identity and the
+  business kit each on their own; social media as a package with the
+  ads inside it.
+- **Owner**: clinics, finance, food and education stay. Where one
+  sector document the client attaches at intake (an advertising
+  approval, a permit, a regulator licence) settles the matter, the
+  agency asks for it and carries on.
+- **Owner**: property is not served: no developer, broker, leasing,
+  property-management or holiday-home client, because of the footage,
+  permits and permit QR codes it needs. The dashboard does not offer
+  it, and the agency does not take such work.
+- **Lead's reading (technical)**: "property" means a business whose
+  marketing sells or lets property. Interior design, fit-out,
+  home services and hospitality are not property and stay.
+
+### 4gl. Content and campaigns are two packages (owner, 13 Dec)
+
+- **Owner**: social media is two packages. Content: the agency makes
+  the posts and reels; once paid, the client downloads them from the
+  app as one zip, organised for any scheduling tool, and the agency
+  says plainly that it does not post. No account is connected.
+- **Owner**: campaigns: the client connects Instagram and Meta (and
+  other platforms) through the platforms' official, most complete
+  APIs. The agency checks and sets up the profile and its settings,
+  then runs the campaigns: it asks whether the client has something in
+  mind, else chooses which post or reel to boost, the campaign's aim
+  and where people are sent.
+- **Owner**: the point is a visible change in engagement. The
+  dashboard shows the client's insights before the agency started and
+  after.
+- **Open (owner)**: who pays the ad spend: the client's own card, or
+  the client pays the agency and the agency's account pays the
+  platform.
+
+### 4gm. Access is one click: connect, then yes (owner, 13 Dec)
+
+- **Owner**: every access the agency asks for is a single "Connect"
+  button. It sends the client to the platform (Meta or another), the
+  client presses yes, and that is all. The client is never asked to
+  go into Meta, add the agency as a partner or change settings.
+- **Lead's reading (technical)**: this is the platforms' own sign-in
+  consent (for Meta, Facebook Login for Business with the agency's
+  app): on yes the client picks the Page, Instagram account and ad
+  account, and the agency's app receives the access it needs. Every
+  pack that asks a client to add a partner, invite an admin or share a
+  login is changed to this.
+
+### 4gn. A connect tool first, Meta's approval otherwise (owner, 13 Dec)
+
+- **Owner**: if an existing tool grants the full access through its
+  own one-click connect, so the agency need not get its own Meta
+  approval, the agency uses it. If none does, the agency goes through
+  Meta's approval for its own app.
+
+### 4go. Zernio first, Meta approval in parallel (owner, 13 Dec)
+
+- **Owner**: connecting client accounts is the last part of the app
+  and waits until then. The agency builds it on Zernio, and in
+  parallel starts Meta's approval for its own app, so there is an
+  alternative if Zernio does not work out
+  (`docs/plan/app-connect.md`).
+
+### 4gp. Exam 1 ends with fixes checked by code (owner, 13 Dec)
+
+- **Owner**: once the last exam 1 results are in, every fix runs in
+  parallel. No further exam 1 sitting: when the fixes are done, the
+  lead checks by code that each fix landed and the same mistake
+  cannot recur, then moves to exam 2.
+
+### 4gq. Scheduling as a service; two all-in-one packages (owner, 13 Dec)
+
+- **Owner**: scheduling is its own service. A client who has the
+  content (from the agency or not) can ask the agency to post it. The
+  agency connects through a simple scheduling API with limited
+  access (posting only, no deeper rights), puts the posts in, and
+  picks the best times for UAE audiences (peak interaction hours).
+  Priced like everything else: the API cost x 5. The owner expects a
+  month at four posts a week on all platforms to come to about AED
+  300 to 400, under 500.
+- **Owner**: an "All in one" package covers everything: SEO, the
+  website, scheduling, content, campaigns. It is the biggest service.
+- **Owner**: "All in one plus full rework" adds the logo and brand
+  identity: a full rebrand plus social media. This is the largest
+  offer.
+- **Lead's reading (technical)**:
+  - Scheduling sits between the content and campaigns packages of
+    4gl. It uses the same one-click Connect as 4gm, through the
+    connect service of 4go (Zernio), asking for posting rights only.
+    It posts and nothing else: no comment replies unless the client
+    said yes (4gj), no ad spend, no account settings. The content
+    package alone still does not post.
+  - Posting times: before the account has its own data, the UAE
+    peak hours for each platform from dated sources; once it has
+    four weeks of its own insights, the account's own best hours.
+  - The price is the formula, so the owner's AED 300 to 400 is a
+    check, not a list price; if the sheet comes out well above it,
+    the costing analyst reports why.
+  - Each all-in-one package is priced as the sum of its services,
+    each at its own formula (no bundle discount, 4ch). Ad spend and
+    other pass-throughs stay at cost, outside the sum.
+
+### 4gr. Ad spend is the client's; campaign work at x 20 (owner, 13 Dec)
+
+- **Owner**: the boosting budget the client decides is the client's
+  own money; the agency takes none of it. This closes the open
+  question of 4gl: ad spend stays on the client's own ad account and
+  card.
+- **Owner**: running the campaigns is expert work, not an API call:
+  the objective, the audience, the location targeting, the
+  placements and devices, the link, the parameters. Dubai and the
+  UAE are a big market for it, and a non-marketer's simple settings
+  (an age band, both genders, a radius) do not give the results an
+  agency gets. The agent who sets up and runs the campaigns must
+  master Meta's settings to get the most from every budget.
+- **Owner**: the campaign work is priced at the API cost x 20, not
+  x 5.
+- **Lead's reading (technical)**:
+  - x 20 applies to the campaigns service's own cost lines: the
+    model and API costs of auditing the profile, building, launching,
+    optimising and reporting the campaigns. The ad spend is not on
+    the agency's invoice at all. The content the campaigns use stays
+    at x 5 where the agency makes it.
+  - The PPC specialist sets up and runs the campaigns; the
+    performance lead reviews each build before launch. A mastery unit
+    gives the PPC pack a setting-by-setting campaign build method for
+    the services and sectors served, from Meta's own current
+    documentation, dated, with a script that checks a build for
+    conflicting or weak settings. Exams 2 and 3 test it hard.
+  - In the all-in-one packages (4gq) the campaigns service is priced
+    at x 20 inside the sum.
+
+### 4gs. Expertise lives in the packs; no hands-on tests (owner, 13 Dec)
+
+- **Owner**: no practical test is set just to prove a skill (for
+  example, asking an agent to render a clip in Blender). Expertise
+  must be in the knowledge packs, the code and the reasoning,
+  accessible to the agent. A test does not justify development:
+  first the pack must be right. A senior who claims to know a tool is
+  asked technical questions about it; one who cannot answer needs no
+  practical.
+- **Lead's reading (technical)**:
+  - Exams 2 and 3 ask deep technical questions on each tool an agent
+    claims (Blender, FFmpeg, Meta settings and the rest), as an
+    interviewer would; they set no render or hands-on practical to
+    prove a tool skill.
+  - Before an exam, each tool an agent uses must be covered in a pack
+    it loads, to the depth a senior would answer from. Where a pack
+    is thin for a tool, a mastery unit closes it first (as 4gr did
+    for Meta). FFmpeg has no pack of its own today, only one file in
+    the motion-design pack; an FFmpeg mastery unit comes first.
+
+### 4gt. "Mastery" means no human does it better (owner, 13 Dec)
+
+- **Owner**: when an agent is said to master a tool or a craft
+  (Blender, FFmpeg, Meta, anything the agency does), it means no
+  single human can do a better job with it.
+- **Lead's reading (technical)**:
+  - The bar for every tool pack is the best practitioner alive, not a
+    competent senior. A pack meets it when it holds, for the features
+    the agency uses: every setting from the vendor's own reference;
+    the advanced methods the best studios and specialists use, with
+    sources; the failure modes and traps; and a decision rule for
+    each choice. Depth is judged against that bar, not against the
+    pack's size.
+  - No current pack is assumed to meet it. Each tool gets a mastery
+    unit (U-ffmpeg-mastery and U-meta-mastery are the first two) and
+    a lead audit before exam 2; exam 2's technical questions are set
+    at that bar (4gs).
+
+### 4gu. Blender at the top, using open repositories (owner, 13 Dec)
+
+- **Owner**: Blender is very strong: people build whole imagined
+  cities with towers, rendered at the level of the newest open-world
+  games, all in Blender. Many GitHub repositories can be used, either
+  commercially or studied to reach that output. There is no excuse.
+- **Lead's reading (technical)**:
+  - The Blender pack must reach 4gt's bar, including procedural
+    cities and large environments (geometry nodes, generators,
+    instancing, street and map data), photoreal lighting, atmosphere
+    and materials at scale, and flythrough camera work, with render
+    cost on the rented GPU stated.
+  - Open repositories and add-ons are used where their licence allows
+    commercial use; others are studied for method only and their
+    code is not copied. Each is listed with its licence and what it
+    gives. Blender's output is the client's work whatever the add-on
+    licence; the add-on's own code keeps its licence.
+- **Owner, after**: cities were one example, not the only gap. Car
+  films, shooter-style action and much more are made in Blender; with
+  FFmpeg beside it the agents must do all of it professionally. If a
+  creator posts a different such video every day, the agents can.
+  How is the lead's call.
+
+### 4gv. The web developer at the top of creative web (owner, 13 Dec)
+
+- **Owner**: the agent who designs and builds websites must be the
+  best website designer there is: 3D sites (a restaurant menu that
+  rotates and reveals each dish, a configurable virtual workshop for
+  bikes and cars, the tech sites now trending), not templates or
+  plain static pages. UAE visitors have fast 5G and fibre and strong
+  phones, laptops and browsers (Chrome, Edge), so rich sites are
+  fine. The agency's own site is the first impression: if it is
+  ordinary, no client will trust the agency to build theirs.
+- **Lead's reading (technical)**:
+  - Extends 4dv to 4gt's bar. Mastery units bring the web packs to
+    it: real-time 3D (Three.js, React Three Fiber, WebGPU, shaders,
+    glTF from Blender), configurators, motion and scroll (GSAP,
+    smooth scroll, view transitions, Rive and Lottie), and teardowns
+    of the best current sites with the tools each uses.
+  - Fast networks do not lift the speed rules: a 3D site still
+    loads progressively, keeps its interaction quick and has a
+    fallback, because search ranking and conversion depend on it.
+  - The agency's own website stays after the gate (4fj); this is the
+    agent's capability, built now.
+
+### 4gw. Knowledge lives in the repository, every aspect (owner, 13 Dec)
+
+- **Owner**: skills and plugins loaded in a working session do not
+  reach the repository and give the agents nothing. The agents must
+  know what to build from their own packs: the whole range of motion
+  (there are 50 or 60 kinds and more, Remotion, HyperFrames and the
+  rest), smoothness, design, interface and experience, spacing,
+  fonts (free for commercial use, and where each is used), widths and
+  dimensions, how it looks on a phone, every aspect. The owner will
+  not name them one by one.
+- **Lead's reading (technical)**:
+  - A session's installed skills are reading material for a worker
+    at most. Whatever is of value is written into a pack with its
+    source and licence; no pack depends on a session skill or plugin.
+  - The lead finds the gaps, not the owner: a craft map per agent
+    lists every area a top practitioner covers, marks each as held,
+    thin or missing in the pack, and the missing and thin areas
+    become units without waiting to be named.
+  - Design foundations (type and a licensed free-font catalogue,
+    spacing, grids, widths, breakpoints, phone layouts, interface
+    and experience craft) and a named motion catalogue with code run
+    here are built now.
+
+### 4gx. References are ideas; the choice follows the brief (owner, 13 Dec)
+
+- **Owner**: the reference trailer shows how good work can be; it is
+  an idea, not a standard for every video. A cinematic film for a
+  product launch wants a different effect. It always depends on the
+  scenario. Reasoning, logic and the wise choice of what suits what
+  matter most in this company: nothing in marketing is 1 + 1 = 2;
+  what is good for one task may be bad for another.
+- **Lead's reading (technical)**:
+  - No study, technique or worked example in a pack is a default.
+    Each says what it fits and what it does not, and the agent writes
+    why the chosen one fits this brief and why the near alternatives
+    do not.
+  - The reference-film files are reworded to that; every unit now
+    building packs (motion catalogue, Blender genres, web, tools)
+    states fit and misfit for each technique.
+  - Exams ask the selection question: given a brief, which approach
+    and why not the others.
+
+### 4gy. Overnight: carry on to perfection (owner, 13 Dec, 03:40 UAE)
+
+- **Owner**: the lead carries on without the owner as agreed: build
+  the gaps found, keep finding the gaps that improve the work, and
+  proceed with the exam too. The aim is perfection, not something
+  merely operational; the owner will not keep naming items. From
+  04:00 UAE time, the lead updates `HANDOVER.md` in the repository
+  every 30 minutes with what was done and what remains, so the work
+  survives a disconnection. Sub-sessions run Haiku or Sonnet as the
+  task needs, never more than 20 at once.
+- **Lead's reading (technical)**:
+  - The step plan stands: mastery and gap units first, then exam 2
+    without waiting for the owner's go-ahead (this replaces "tell me
+    before it starts" for exam 2), then exam 3, then the gate.
+  - Exam 2 starts once the units now running are merged and its
+    materials are re-keyed to 4gg-4gy, with technical questions only
+    (4gs) and selection questions (4gx).
+  - HANDOVER entries are kept public-safe: no exam content or marks
+    detail beyond what earlier entries hold.

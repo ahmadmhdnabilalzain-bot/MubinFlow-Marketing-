@@ -68,6 +68,30 @@ level 1, and the guarantee needs its source
 ([written copy](../playbooks/review-written-copy.md), step 7). Only
 (a) and (c) are findings.
 
+## Who decides the tone
+
+A blessing beside a price, a debt or a deadline can read as pressure or
+as mockery. The editor does not change a tone line.
+1. **Do not change the line yourself.** Done when the draft still holds
+   the author's words.
+2. **Write the finding** with the reason (a blessing beside a price, a
+   debt or a deadline can read as pressure or as mockery) and a
+   recommended wording.
+3. **Send it through the account manager to the client's authorised
+   user** for the decision (nothing goes to the owner); the line holds
+   meanwhile. Done when the question is sent with its time.
+4. **Record who decided and when**, in the note and the term base.
+
+Worked example (Qalam Tutoring, fictional payment reminder). Draft:
+"بارك الله فيكم، رسوم الفصل 1,200 درهم مستحقة قبل 15 ديسمبر."
+Finding (level 3): a blessing opening a reminder of a sum due and a
+date can read as pressure on a family, or as mockery if the payment is
+late. Recommended: "أهلاً بكم، نذكّركم بأن رسوم الفصل 1,200 درهم
+مستحقة قبل 15 ديسمبر." Sent through the account manager to the
+client's authorised user, with the draft and the recommendation; the
+original line holds meanwhile. Recorded: "decided by the authorised
+user, 2026-12-14 10:20: keep the recommended wording."
+
 ## Dates of occasions
 
 The start of Ramadan and of Eid depends on a moon sighting that the

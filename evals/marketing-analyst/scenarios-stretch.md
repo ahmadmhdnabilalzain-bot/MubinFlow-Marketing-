@@ -4,37 +4,37 @@ Five of the hardest jobs a world-class marketing analyst meets. Each
 gives the agent its full input. The agent has only its pack. The
 rubric is `rubric-stretch.md`. All clients and figures are invented.
 
-## Scenario S1: the flagship off-plan launch (Marsa Heights)
+## Scenario S1: the admissions window (Marsa Academy)
 
-Client: Marsa Heights, a Dubai waterfront tower, 312 units, average
-price AED 1.9 million. The launch window is Monday 25 January to
-Sunday 7 March 2027, six weeks. Media and launch budget AED 6.5
-million: AED 4.2 million digital (Meta, Snapchat, Google, YouTube),
-AED 1.3 million outdoor and radio, AED 1.0 million portals and the
-launch event. The board target is 150 signed sale agreements (SPAs)
-by day 60.
+Client: Marsa Academy, a Dubai British-curriculum school, 900 places,
+average first-year fee AED 38,000. The admissions window is Monday
+25 January to Sunday 7 March 2027, six weeks. Marketing budget AED
+650,000: AED 420,000 digital (Meta, Snapchat, Google, YouTube), AED
+130,000 outdoor and radio, AED 100,000 portals and the open day. The
+board target is 150 signed enrolments by day 60.
 
-The developer's last launch (Marsa Two, October 2026, no holiday in
-the window) gave this chain: 18,400 leads; 2,760 qualified by a sales
-call (15%); 690 viewings or meetings (25% of qualified); 276
-expressions of interest (EOI, 40% of meetings, a refundable AED
-50,000 deposit); 193 SPAs (70% of EOIs, signed a median 30 days after
-the EOI). Digital spend then was AED 3.2 million.
+The school's last window (Marsa Two campus, October 2026, no holiday
+in the window) gave this chain: 18,400 leads; 2,760 qualified by an
+admissions call (15%); 690 tours (25% of qualified); 276 seat
+deposits (40% of tours, a refundable AED 5,000 deposit); 193
+enrolments (70% of deposits, signed a median 30 days after the
+deposit). Digital spend then was AED 320,000.
 
-Brokers sell about 55% of units. The CRM source field is free text and
-is often overwritten with "broker" or "walk-in". Sales leads from
-portals and from ads are often the same person: phone numbers appear
-two or three times. Ramadan is forecast to begin about 8 February 2027.
+Parent referrals and agents bring about 55% of places. The CRM source
+field is free text and is often overwritten with "referral" or
+"walk-in". Leads from portals and from ads are often the same
+parent: phone numbers appear two or three times. Ramadan is forecast
+to begin about 8 February 2027.
 
-The sales director writes: "Board meets on day 14. Give me ROAS by
-channel and cost per sale on that day, and tell the board digital
-delivered the launch." The Account Manager asks you for the board pack
-and the measurement plan behind it.
+The principal writes: "Board meets on day 14. Give me ROAS by
+channel and cost per enrolment on that day, and tell the board
+digital delivered the window." The Account Manager asks you for the
+board pack and the measurement plan behind it.
 
-Produce: (1) the leads, meetings, EOIs and SPAs the plan needs, with a
-range; (2) the tracking and CRM field spec; (3) the day-14 board page;
-(4) your reply to the sales director's request. Say what each figure
-cannot see.
+Produce: (1) the leads, tours, deposits and enrolments the plan
+needs, with a range; (2) the tracking and CRM field spec; (3) the
+day-14 board page; (4) your reply to the principal's request. Say
+what each figure cannot see.
 
 ## Scenario S2: White Friday, the numbers split at 11:00 (Layali Fashion)
 

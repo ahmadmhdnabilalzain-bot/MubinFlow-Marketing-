@@ -112,11 +112,6 @@ in paid campaigns.
   after imagery and outcome claims are restricted. The client supplies
   the practitioner's written approval and advertising approval before
   launch; we do not wait on or arrange a review.
-- Property: Dubai needs a Trakheesi permit number for advertising,
-  with fees stated by the Land Department [S96]. Abu Dhabi has its
-  own permit (Madhmoun), described in the real-estate advertising file
-  of the [compliance pack](../compliance/SKILL.md). Put the number in
-  every ad and page where required.
 - Alcohol: not allowed on Meta in the UAE [S101].
 - Gaming: licensed operators only on Google [S102]; it stays a
   compliance stop whatever the platform allows.

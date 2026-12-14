@@ -38,31 +38,63 @@ reviewer, the client, a pass's maker, a claim change. Read
 
 ## Pricing a change
 
-The editor never sets a price. State the class, name the cost lines, hand
-the numbers to the `account-manager`. [judgment]
+The editor never sets a price. State the class, name the cost lines,
+hand the numbers to the `account-manager`, and any labour gap to the
+`managing-director`. [judgment] Price = the `costing-analyst`'s cost
+sheet x 5, in AED, no discount (LEDGER 4ch). One free revision is on the
+agency, on clear feedback inside the signed brief, with no revision line
+on the quote (4ea, 4gg); vague feedback goes back for clarification
+first and does not use it. A different direction, or a reorder of locked
+shots, is a change order, paid first, no cancellation (4ea). Price it
+call by call:
 
-- Price = the `costing-analyst`'s cost sheet x 5, in AED, no discount
-  (LEDGER 4ch).
-- One revision is included, on clear, workable feedback within the signed
-  brief (4ea). Vague feedback goes back for clarification first; it does
-  not use the round.
-- A different direction, or a reorder of locked shots, is a change order:
-  paid first, no cancellation (4ea).
-- Say which of three the request is:
-  1. Free revision: clear feedback, inside the brief, first round.
-  2. Reinstating an earlier version: no generation cost if its source
+1. List every call the change makes: one generation line per kept shot
+   (unit cost / 0.9, then x 5, 4de); voice and music lines; still and
+   animation lines for new cards; grade, sound and composite re-runs;
+   edit time. Name any line a shortcut would drop (an end card). Done
+   when each call is a row with its quantity.
+2. No attempt-by-attempt billing. A re-run of a failed check is the
+   agency's, inside the cost sheet (4de, 4gg). Check and render lines
+   carry the 20 per cent allowance of `costing-analyst`
+   (`cost-sheet-checks.md`), not a charge per extra run. Done when no
+   row says "attempt" or "retry".
+3. Pack or tier prices: price the quantity as singles and as the pack;
+   take the lower. A bigger pack than needed is not a saving. Done when
+   each such row shows both prices.
+4. Run `scripts/change-order.mjs <lines.json>`: it sums the cost,
+   multiplies by 5, keeps pass-through lines at cost, and gives the
+   latest day a first preview can go out (five days before due; the
+   client has 48 hours; silence is approval, 4ft). If the date cannot be
+   met, say so and give the earliest. Done when the script's output is
+   in the note to the `account-manager`.
+5. A labour gap goes to the managing director (`managing-director`),
+   not to the client or the owners (4gi). The change order is paid
+   first (4ea, 4gg). Say which of three the request is:
+   - Free revision: clear feedback, inside the brief, first round; no
+     line.
+   - Reinstating an earlier version: no generation cost if its source
      files were kept ([keep generated sources](keep-generated-sources.md));
      only the edit and the passes that re-run are costed.
-  3. Regenerating a shot that was not kept: the cost-sheet line for that
-     provider and model, times the expected attempts, x 5.
-- Cost lines to name: generation (provider, model, attempts), grade,
-  sound and composite re-runs, edit time, versions to rebuild.
+   - Regenerating a shot that was not kept: one line per kept shot, as
+     in step 1.
 
-Worked case (invented): a client asks to go back to the first cut of a
-cafe film after the second was approved, and the first version's clips
-were deleted. It is class 3 for each deleted shot, not a free revision:
-list the shots, take each cost-sheet line x expected attempts x 5, add
-the re-run passes, send the sum to the `account-manager`.
+## Worked example: call by call
+
+Invented: Tannour Bakery, Dubai. After lock the client wants a new end
+card with a price line, in Arabic and English, and three kept shots
+re-made for the new offer. Lines (cost, AED): kept shots 3 x 1.20,
+generation, so each is 1.20 / 0.9; voice 4 lines (singles 1.00 each,
+pack of 5 at 3.50: the pack is lower, 3.50); end card stills 6 (singles
+0.40, pack of 10 at 3.60: singles are lower, 2.40; the bigger pack is
+no saving); end card animation 2 x 0.90, generation; grade, sound and
+composite re-runs 3.00, 2.50, 4.00; edit time 1.5 hours at 12.00; an
+Arabic typeface day, pass-through at 15.00. The end card rows are the
+ones a shortcut would drop. The script gives cost 54.40 and a change
+order of AED 212.00, paid first. Due 23 December, today 14 December, two
+days of work: the latest first preview is 18 December and the earliest
+is 16 December, so the date holds; silence approves 48 hours after the
+preview. Had the earliest been 19 December, the note would say so and
+give 19 December.
 
 ## Decision points
 

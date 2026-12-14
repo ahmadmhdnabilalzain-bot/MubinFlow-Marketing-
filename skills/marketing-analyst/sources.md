@@ -924,3 +924,237 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: X
 - supports: the GA4 recommended-events list for name cross-checks
   (listed, not read this session `[unverified]`)
+
+## S6200
+- title: statsmodels.stats.multitest.multipletests
+- publisher: statsmodels documentation
+- url: https://www.statsmodels.org/stable/generated/statsmodels.stats.multitest.multipletests.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Bonferroni, Holm and Benjamini-Hochberg (fdr_bh) and Yekutieli
+  (fdr_by) corrections
+
+## S6201
+- title: CausalImpact
+- publisher: Google (R package vignette)
+- url: https://google.github.io/CausalImpact/CausalImpact.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: counterfactual from control series, pre and post period,
+  assumptions on controls
+
+## S6202
+- title: 2.3 Clustering
+- publisher: scikit-learn documentation
+- url: https://scikit-learn.org/stable/modules/clustering.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: k-means inertia, DBSCAN, HDBSCAN, silhouette coefficient
+
+## S6203
+- title: 1.3.5.17 Detection of Outliers
+- publisher: NIST e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: outlier labelling, masking, modified z-scores, Grubbs test
+
+## S6204
+- title: 6.3.1 What are Control Charts?
+- publisher: NIST e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc31.htm
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: centre line, 3-sigma limits, non-random patterns inside limits
+
+## S6205
+- title: scipy.stats.median_abs_deviation
+- publisher: SciPy manual
+- url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.median_abs_deviation.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: MAD as robust dispersion; scale option for normal-consistent value
+
+## S6206
+- title: 3 Time series decomposition
+- publisher: Hyndman and Athanasopoulos, Forecasting: Principles and Practice
+- url: https://otexts.com/fpp3/decomposition.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: trend, seasonal and remainder; STL robust to outliers
+
+## S6207
+- title: Linear Regression
+- publisher: statsmodels documentation
+- url: https://www.statsmodels.org/stable/regression.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: OLS, WLS, GLS and robust covariance options
+
+## S6208
+- title: Formulas for Bayesian A/B Testing
+- publisher: Evan Miller
+- url: https://www.evanmiller.org/bayesian-ab-testing.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: closed-form posterior comparison for binary and count outcomes
+
+## S6209
+- title: How Not To Run an A/B Test
+- publisher: Evan Miller
+- url: https://www.evanmiller.org/how-not-to-run-an-ab-test.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: repeated significance testing, fixed sample, sequential alternatives
+
+## S6210
+- title: Meridian
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: open-source MMM, calibration with geo experiments, reach and
+  frequency
+
+## S6211
+- title: Robyn
+- publisher: Meta (facebookexperimental)
+- url: https://facebookexperimental.github.io/Robyn/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ridge regression, adstock and saturation, calibration, budget
+  allocator
+
+## S6212
+- title: FAQ about Google Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: sampled, anonymised, normalised data; not a scientific poll
+
+## S6213
+- title: Association rules
+- publisher: mlxtend documentation (Raschka)
+- url: https://rasbt.github.io/mlxtend/user_guide/frequent_patterns/association_rules/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: support, confidence, lift, leverage, conviction
+
+## S6214
+- title: 1.16 Probability calibration
+- publisher: scikit-learn documentation
+- url: https://scikit-learn.org/stable/modules/calibration.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: calibration curves, sigmoid and isotonic calibration
+
+## S6215
+- title: Arabic and Persian Layout Requirements
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: right-to-left direction, letter joining, Arabic layout requirements
+
+## S6216
+- title: Inline markup and bidirectional text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/articles/inline-bidi-markup/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: dir attribute, bdi, dir=auto for mixed-direction runs
+
+## S6217
+- title: Counting Your Customers the Easy Way (BG/NBD)
+- publisher: Fader, Hardie and Lee, Marketing Science 2005
+- url: http://brucehardie.com/papers/018/fader_et_al_mksc_05.pdf
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: BG/NBD model from recency, frequency and age
+
+## S6218
+- title: Performance report (Search results)
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/7576553
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: clicks, impressions, CTR, average position; dimensions and export
+
+## S6219
+- title: Inferring causal impact using Bayesian structural time-series models
+- publisher: Brodersen et al., Annals of Applied Statistics 2015
+- url: https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/41854.pdf
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: state-space counterfactual, assumptions, advertising application
+
+## S6220
+- title: scipy.stats.false_discovery_control
+- publisher: SciPy manual
+- url: https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.false_discovery_control.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: BH and BY adjusted p-values; FDR definition (search excerpt only)
+  (read as a search excerpt only `[unverified]`)
+
+## S6221
+- title: Synthetic control methods for comparative case studies
+- publisher: Abadie, Diamond and Hainmueller, JASA 2010
+- url: https://doi.org/10.1198/jasa.2009.ap08746
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: weighted untreated units as counterfactual  (listed, not read this
+  session `[unverified]`)
+
+## S6222
+- title: Retention overview
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267568
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: retention and cohort reports (URL listed, not read)  (listed, not
+  read this session `[unverified]`)
+
+## S6223
+- title: Controlling the false discovery rate
+- publisher: Benjamini and Hochberg, JRSS-B 1995
+- url: https://doi.org/10.1111/j.2517-6161.1995.tb02031.x
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: origin of the BH step-up procedure  (listed, not read this session
+  `[unverified]`)
+
+## S6224
+- title: Trustworthy Online Controlled Experiments
+- publisher: Kohavi, Tang and Xu, Cambridge University Press 2020
+- url: https://experimentguide.com/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: holdouts, lift, variance reduction, sample ratio checks  (listed,
+  not read this session `[unverified]`)

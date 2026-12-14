@@ -67,6 +67,17 @@ const OpenItem = z.strictObject({
   point: MarketingPointId.optional(),
 });
 
+/** The open item of another document that a fix pass answers. */
+const Fix = z.strictObject({
+  artifact: MarketingArtifactId,
+  point: MarketingPointId,
+});
+
+/** The passes of the colourist, the sound designer and the compositor:
+ * from its second version, one is a fix and names what it answers. */
+export const MARKETING_FIX_PASSES = ["grade-pass", "sound-pass",
+  "composite-pass"] as const;
+
 const HandOff = z.strictObject({
   to: z.union([MarketingAgentId, z.literal("all")]),
   next: text(1, 300),
@@ -96,6 +107,10 @@ export const MarketingEnvelope = z.strictObject({
   ledger: z.array(MarketingLedgerPoint).max(300).optional(),
   /** How many times the document has been returned; the host counts. */
   returns: z.number().int().min(0).max(20).optional(),
+  /** The open items (a point of another document) that this fix pass
+   * answers; a second or later version of a grade, sound or composite
+   * pass names at least one, and no other document has the field. */
+  fixes: z.array(Fix).min(1).max(30).optional(),
   /** The brief fields that carry an assumed value (not the client's)
    * and that this document rests on. A provisional document is never
    * client-approved or released as final; the host re-opens it when an
@@ -223,6 +238,16 @@ function checkRefs(env: MarketingEnvelope, e: Entry, ctx: Ctx) {
   });
 }
 
+function checkFixes(env: MarketingEnvelope, ctx: Ctx) {
+  const pass = (MARKETING_FIX_PASSES as readonly string[])
+    .includes(env.artifact);
+  if (!pass && env.fixes !== undefined) {
+    fail(ctx, ["fixes"], "only a grade, sound or composite pass has fixes");
+  } else if (pass && env.version > 1 && env.fixes === undefined) {
+    fail(ctx, ["fixes"], "a fix names the open item it answers");
+  }
+}
+
 function checkDates(env: MarketingEnvelope, ctx: Ctx) {
   const early = (d: string, path: (string | number)[], what: string) => {
     if (d < env.date) {
@@ -254,6 +279,7 @@ export function marketingArtifact<
       checkSignOff(doc.envelope, e, ctx);
       checkStatus(doc.envelope, e, ctx);
       checkRefs(doc.envelope, e, ctx);
+      checkFixes(doc.envelope, ctx);
       checkDates(doc.envelope, ctx);
     });
 }

@@ -56,6 +56,65 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 00:00 UTC (overnight, 4gy).** Mastery and fill
+  units under the 4gs-4gx bar (rule, starting point, depart-when,
+  trap, a "Choosing" part per 4gx; methods run where possible).
+  Merged since step 1: U-ref-edit (4gx wording), T1 Zernio (new
+  shared pack `zernio`), T2 GTM/GA4, T3 ads, T4 SEO/CRO; craft maps
+  M1-M4 (`docs/assessment/craft-map/`, every agent); Blender B1
+  (cities), B2 (vehicles, destruction, fire), B4 (product films),
+  scripts in `skills/blender/scripts/` run by the lead in official
+  Blender 5.3.1; W2 web motion, W5 new shared pack
+  `design-foundations` (96 free font families measured); F1-F5
+  (graphic, print, social, web engineering, CRO); G1, G2, G5.
+  Checks at `c91ebc908`: lines, org, validate 56/0, tools 1090/0,
+  pack scripts 257/0, gen up to date.
+  Running (cap 20, Sonnet): U-ffmpeg, B3 characters, W1 3D, W3
+  award-site teardowns, W4 fast sites, W6 motion catalogue, G3,
+  G4, G6-G12, H1-H5. Briefs: `docs/briefs/u-web-mastery.md`,
+  `u-fill-m3.md` (rule 6: files in `library/<unit>/` with
+  `index.md`, one Router line, SKILL.md at most 250 lines),
+  `u-fill-2.md`, `u-fill-3.md`.
+  Remaining, in order: H6-H9; M3 summary units 7-16; a
+  cross-agent "choosing / why-not" unit; a UAE-only sweep of older
+  mentions of other markets (4fq); then re-key exam 2 and exam 3
+  materials to 4gg-4gy (technical and selection questions only),
+  sit exam 2 for all 31, mark, fix, re-sit; exam 3 the same; the
+  gate. PR #14 merges to `main` when its newest check run passes.
+
+- **Step 1 done** (13 December, 23:15 UTC): sitting e1-r3 marked
+  (results in `mubinflow-exams`, branches `marks-e1r3/<agent>`);
+  per 4gp there is no further exam 1 sitting. Fixes for all 15
+  agents merged (briefs `docs/briefs/e1r3-fixes/`, one branch each
+  `claude/e1r3-fix-<agent>`): method steps in the routed playbooks,
+  Router lines, worked examples, scripts with tests, and a
+  `tools/landed-<agent>.test.mjs` that proves each fix is present
+  and the stale wording gone. Fix H: `OWNER_RULES` in
+  `tools/lib/build-role.mjs` now states 4ch to 4gr with ledger ids,
+  and every agent's Pack router has "For every task:" (open the
+  playbook again, end with `Opened for this task:`). Also merged:
+  U-org-4 (account manager shows makers' documents), U-packages-
+  connect (4gl, 4gm), U-scheduling-bundles (4gq), U-meta-mastery
+  (4gr; `skills/ppc-specialist/playbooks/meta-campaign-build.md`).
+  Lead re-ran: lines, org, validate-pack (54), tool tests (925),
+  pack script tests (132), gen:check, engine, marketing, contract
+  and site-deploy suites; all pass. Next: tell the owner, then
+  exam 2. Before it: re-key exam 2 materials (`house-rules.md` of
+  copywriter, graphic-designer, logo-designer, managing-director)
+  and exam 3 to 4gg-4gr; the interview round must run its scripted
+  follow-ups. Open for later units: protocol text still routes some
+  matters to "the operator" (4gi says the managing director);
+  U-org-5 (4gi routing, permits, consent register, 4gq services in
+  `org/`); a Google, TikTok and Snapchat mastery unit.
+- **Exams reframed** (owner, 13 December, `LEDGER.md` 4gd): no more
+  hardening; exam 1 re-sit now, then exam 2, then exam 3 as one
+  whole-agency loop on invented client cases. e1-r3 papers are final
+  and five Sonnet sitters are running (pin: main `7a2ffb18`). The
+  free revision is on the agency (4gg): U-revision-on-us merged (no
+  revision line; first-time-right framework); U-free-revision
+  dropped. U-org-4 (org files agree with the protocol) is running.
+  Exam 3 loop (harness and three cases) is being written on Sonnet.
+
 - **Step 0 done** (13 December, unit U-4fy-4fz, brief
   `docs/briefs/u-4fy-4fz.md`): plain-word intake, media source per
   piece, derived plan, costing field-work card (shoot = shooter's

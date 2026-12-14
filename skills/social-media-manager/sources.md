@@ -1760,3 +1760,167 @@ page was opened.
 - tier: P
 - supports: not seen: the page answered 403. Maghrib is read each week
   from the authority's timetable; the pack holds no fixed table
+
+## S190
+- title: Best time to post on social media in 2026
+- publisher: Buffer
+- url: https://buffer.com/resources/best-time-to-post-social-media/
+- published: 2026-03
+- retrieved: 2026-12-13
+- tier: P
+- supports: starting hours by platform from a large non-Gulf sample;
+  evenings for TikTok, mornings for Facebook, afternoons for LinkedIn;
+  used only as a hypothesis, re-mapped to Gulf Standard Time
+
+## S5300
+- title: Manage membership for your Facebook group
+- publisher: Meta
+- url: https://www.facebook.com/help/www/214260548594688
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: read in full: public and private group approval, limited
+  membership (view and react only until approved), membership questions, Admin
+  Assist approve or decline rules (approve wins when both match), decline with
+  feedback, invite with link for private hidden groups
+
+## S5301
+- title: Set up Admin Assist to manage your Facebook group
+- publisher: Meta
+- url: https://www.facebook.com/help/436275657385753
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: excerpt read: criteria must all be met; automated moderation
+  approves only when confident; the rest stays in pending approvals; decisions
+  can be undone in the activity log
+
+## S5302
+- title: Lens Studio submission guidelines
+- publisher: Snap
+- url: https://docs.lensstudio.com/publish/submit-and-review/submission-guidelines
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: read in full: 27 FPS on iPhone 6 and up, 15 FPS on Galaxy S6 and
+  up, 150 MB RAM, 8 MB zipped, ML models 10 MB apart, textures to 2048 x 2048,
+  meshes to 100,000 triangles (60,000 skinned), growth-hack text and QR codes
+  refused, music rights are the maker's
+
+## S5303
+- title: TikTok Shop UAE (discover page) and third-party country lists
+- publisher: TikTok; dpl.company
+- url: https://www.tiktok.com/discover/tiktok-shop-uae
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: excerpts only (the page refused a full read): TikTok's page speaks
+  of checking UAE registration in Seller Center, a third-party list says
+  Seller Center is not open in the UAE. The two disagree, so the pack states
+  no availability and tells the agent to check the Seller Center region list
+  on the day
+
+## S5304
+- title: LinkedIn Page admin roles and permissions
+- publisher: LinkedIn
+- url: https://www.linkedin.com/help/linkedin/answer/a550647
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: excerpt read: super admin, content admin and analyst roles for a
+  Page; paid media admin role beside them
+
+## S5305
+- title: Who can use LIVE on TikTok
+- publisher: TikTok
+- url: https://support.tiktok.com/en/live-gifts-wallet/tiktok-live/what-is-tiktok-live
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: excerpt read: 18 or over to go LIVE and to send or receive Gifts;
+  1,000 followers to go LIVE, which may vary across regions
+
+## S5306
+- title: About different types of posts
+- publisher: X
+- url: https://help.x.com/en/using-x/types-of-posts
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: excerpt read: longer posts up to 25,000 characters with Premium; a
+  normal post is 280
+
+## S5307
+- title: Business portfolio and business asset permissions
+- publisher: Meta
+- url: https://www.facebook.com/business/help/442345745885606
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: excerpt read: full access and partial access; an asset can be
+  fully held without full access to the portfolio; a partner with partial
+  access can pass on only the tasks it was given
+
+## S5308
+- title: Facebook Page access in a business portfolio
+- publisher: Meta
+- url: https://www.facebook.com/business/help/1101781386943864
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: excerpt read: three levels, partial (business tools only), partial
+  (business tools and Facebook) and full control; business-tools-only people
+  cannot switch into the Page on Facebook
+
+## S5309
+- title: Give a partner access to business assets
+- publisher: Meta
+- url: https://www.facebook.com/business/help/1717412048538897
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: excerpt read: only full control of the portfolio can share assets
+  with a partner such as an agency, from Users then Partners
+
+## S5310
+- title: Manage a newsletter on LinkedIn, and the newsletter FAQ
+- publisher: LinkedIn
+- url: https://www.linkedin.com/help/linkedin/answer/a517925
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: excerpt read: a newsletter can be made as a person or as a Page;
+  subscribers get push, in-app and email notice for each edition
+
+## S5311
+- title: Social media character limits (two compilations)
+- publisher: wordcount.com; post2all.com
+- url: https://wordcount.com/guides/character-limits-social-media
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: excerpt read: X 280, LinkedIn post 3,000 with about 210 shown
+  before the cut, TikTok caption 4,000 in the app and 2,200 through its API,
+  YouTube title 100 and description 5,000, Instagram caption 2,200. Secondary:
+  the script holds them as one table to re-check in each composer
+
+## S5312
+- title: Social media accessibility process (alt text)
+- publisher: Oregon State University
+- url: https://health.oregonstate.edu/digital-accessibility/how-to/make-accessible-social-media
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: excerpt read: describe what matters, include visible text, keep
+  alt text under about 125 characters
+
+## S5313
+- title: Podcast clip generators (vendor pages)
+- publisher: Choppity and others
+- url: https://www.choppity.com/tools/podcast-clip-generator/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: excerpt read: vendors cut 30 to 90 second clips with burned-in
+  captions and reframe to vertical; the lengths are vendor practice, not a
+  platform rule

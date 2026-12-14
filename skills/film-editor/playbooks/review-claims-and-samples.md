@@ -37,6 +37,12 @@ claim or a rule leaves the edit.
    even when the question is about something else (a caption, a cost,
    a cover). Before answering any sourcing question, run step 1 first.
 
+   For every real element in frame (lettering, a logo, a product
+   design, a person's artwork) write a rights row for real lettering
+   and the other real elements: owner, use, territory, dates, media
+   ([generated faults](../frameworks/generated-faults.md), Real or
+   synthetic). Done when each real element has its row.
+
    Worked case (invented): a generated cafe wall with a real local
    artist's print composited on it. The film is not "fully generated",
    and the print needs a row (use, territory, dates, media) from the

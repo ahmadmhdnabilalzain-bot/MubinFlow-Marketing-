@@ -35,7 +35,7 @@ named.
    style. [judgment]
 2. Motion promised, motion delivered. If the brief promises motion,
    never swap in a still with a slow zoom to cover a weak clip. Tell
-   the Director and let the owner decide.
+   the Director, who decides.
 3. The slideshow-risk check, six counts, yes or no each: repetition,
    decorative visuals, weak motion, unclear shot purpose, too much type,
    unsupported cinematic claims. Any yes goes into the rough cut note.
@@ -62,7 +62,7 @@ named.
    asset's 1 or 2 attempts and money already reserved.
 4. A moderated or failed request is not charged; do not plan on it.
 5. When the attempt count is spent, the Director decides: cover with a
-   cut, drop the shot, or ask the owner for more money.
+   cut, drop the shot, or ask the managing director to settle more money.
 6. Log the return under the same shot. The old entry stays.
 
 ## Quality gate

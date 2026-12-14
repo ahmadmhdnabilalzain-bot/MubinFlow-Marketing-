@@ -34,6 +34,18 @@ playbook outputs. `measurement-plan` v2 follows the strategy.
    section starts with its decision, then the evidence. Link numbers to
    the dossier by section. Done when each claim on the page has a
    home.
+3b. **Roadmap and not-doing list.** A strategy with a model also
+   carries the roadmap: open [the 90-day roadmap](roadmap-90d.md) and
+   write it from the strategy's actions. The not-doing list (each line
+   with its reason and the date it is reread) sits under Open items.
+   **Calendar shift check.** The fasting month starts about eleven days
+   earlier each year, so its days fall in different months. Compare
+   days per month inside the window this year and last
+   (`node scripts/window-overlap.mjs`, four dates), then re-weight each
+   month's phasing by the change instead of copying last year's
+   shape; scale the other months so the year still sums to the
+   budget. Done when a changed month shows before and after. Worked
+   case: [Nujum Tutoring](../examples/calendar-shift-nujum-tutoring.md).
 4. **Show the arithmetic.** Include the funnel and scenarios as a
    table: target, rates, volume, spend, cost per customer. Done when a
    reader can redo it.
@@ -66,7 +78,9 @@ The 30-day plan holds a growth track from week one, or names the claim
 and proof behind each audience action held; the targets show a strong
 month one, two and three with their basis; the page agrees with the
 detail; every number has a source or grade;
-there is a clear "will not do" list; the 30-day plan starts Monday.
+there is a clear "will not do" list and a not-doing list in the
+roadmap; a Calendar shift check shows each moved month before and
+after; the 30-day plan starts Monday.
 
 ## Failure modes
 

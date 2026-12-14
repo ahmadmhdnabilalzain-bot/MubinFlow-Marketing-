@@ -25,6 +25,14 @@ the next `ops-review`.
 4. Apply exploit, then subordinate, then elevate [S3], in that order.
    See [theory of constraints](../frameworks/theory-of-constraints.md).
    Done when each step taken is logged with its metric.
+4a. **Count the sign-off draw.** Before calling a stage's load, count each
+   approval step per week: items x minutes, by approver, including
+   freelancers and the agent's items awaiting a human. Add the draw
+   to the constraint stage's weekly hours. Run `node
+   skills/operations-manager/scripts/signoff-draw.mjs --stage-hours H
+   --available H --signoff "approver:items:minutes"`. Done when the
+   constraint's real load is stated with the draw included. Worked
+   example: [a video line](../examples/signoff-draw-video.md).
 5. Choose the rung for each change on the
    [auto-adjust ladder](../frameworks/auto-adjust-ladder.md). Done when
    rung 3 items are with the right person to release.

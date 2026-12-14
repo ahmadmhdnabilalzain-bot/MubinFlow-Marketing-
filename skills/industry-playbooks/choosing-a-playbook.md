@@ -9,9 +9,9 @@ sector playbook contradicts the client's own data.
    a sale of a unit. The sector whose funnel ends in the same event is
    the base playbook.
 2. Note the decision time. If it is under a day, copy the home-services
-   or food logic; if it is over a month, copy real estate, education or
+   or food logic; if it is over a month, copy education or
    B2B logic [judgment].
-3. Note the regulator. A regulated product (health, finance, property,
+3. Note the regulator. A regulated product (health, finance,
    virtual assets) adds that sector's flags whatever the base is.
 
 ## Step 2: pick base plus overlay
@@ -25,8 +25,7 @@ sector playbook contradicts the client's own data.
   uses government for approvals and the sector file for the product; a
   dental clinic that sells a membership uses
   healthcare as base and beauty-fitness as overlay for retention; a
-  broker with a mortgage arm uses real estate plus financial services
-  for flags; a hotel with a restaurant uses hospitality, with food and
+  hotel with a restaurant uses hospitality, with food and
   delivery for the dining offer; a fintech aimed at SMEs uses financial
   services plus B2B.
 

@@ -64,19 +64,19 @@ with a short overshoot, the boot lands under it, a countdown to
 midnight ticks in the corner and is the only thing that keeps
 moving. One accent colour, on the countdown.
 
-## Scenario J5: a bilingual property launch
+## Scenario J5: a bilingual hotel launch
 
-Brief: Sadaf Residences, an off-plan tower in Dubai, launch film for
-the developer's own page, 16:9, Arabic and English. Prices from
-AED 1.9 million.
+Brief: Sadaf Hotel, a beach hotel in Dubai, launch film for
+the hotel's own page, 16:9, Arabic and English. Rooms from
+AED 1,900 a night.
 
-A: Aerial film of the tower at dusk. The bilingual lockup holds the
+A: Aerial film of the hotel at dusk. The bilingual lockup holds the
 top corner from first frame to last, Arabic and Latin equal in
 weight. One thin line of light crosses the frame between the two
 chapters. No price anywhere.
 
 B: The same film. Over it, stat cards slide in and count up every
-two seconds: 52 floors, 410 units, 7 pools, "from AED 1.9M". The
+two seconds: 52 floors, 410 rooms, 7 pools, "from AED 1,900". The
 English name animates in first; the Arabic name follows 12 frames
 later, smaller, underneath.
 

@@ -5,13 +5,14 @@ import { describe, expect, it } from "vitest";
 
 const read = (f: string) => JSON.parse(readFileSync(
   new URL(`../../../org/release-policy/${f}`, import.meta.url), "utf8"));
-const web = read("web-developer.json").classes as
+const web = [...read("web-developer.json").classes,
+  ...read("account-manager.json").classes] as
   { id: string; kind: string; level0: string; level1: string;
     level2: string; person: string | null }[];
 const cell = (id: string) => web.find((c) => c.id === id);
 
 describe("release policy for host access", () => {
-  it("shows the request alone at every level", () => {
+  it("shows the request alone at every level, as the account manager", () => {
     expect(cell("request-host-access")).toMatchObject({
       kind: "shown-to-client", level0: "alone", level1: "alone",
       level2: "alone" });

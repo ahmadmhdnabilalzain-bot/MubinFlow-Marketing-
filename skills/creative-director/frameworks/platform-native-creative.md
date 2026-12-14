@@ -33,8 +33,9 @@ creative consequences.
    layer that works without it. The per-surface sound line is in the
    table.
 5. **Vertical master by default for video.** 9:16 at 720p or better
-   [S15]; extend or crop to the other ratios from that master, and
-   plan the extension at the shoot (spare image around the frame).
+   [S15]; plan the other ratios at the shoot (spare image around the
+   frame). A crop from a wider master is not free: run the crop check
+   of [production quotes](production-quotes.md) first.
 6. **Brand early and often, never as a logo card first.** The rule
    and its reasons are in [distinctive assets](distinctive-assets.md).
 7. **Text on screen is short.** One line, about six words a card

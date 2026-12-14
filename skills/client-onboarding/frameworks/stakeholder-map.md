@@ -83,8 +83,8 @@ and the replace-by date for an assumed row.
 - Approver unreachable for more than three working days at a stretch
   (travel, retreat): ask for a named deputy with the same authority.
 - Claims approver missing in a regulated sector: the permit route in
-  `uae.md` and the compliance pack (files `healthcare-advertising`,
-  `real-estate-advertising`) apply; no claim is drafted without them.
+  `uae.md` and the compliance pack (file `healthcare-advertising`)
+  applies; no claim is drafted without them.
 - The signatory and the person who accepted the terms differ: hand to
   the account manager.
 - Three or more people ask for edits with no one merging them: ask the

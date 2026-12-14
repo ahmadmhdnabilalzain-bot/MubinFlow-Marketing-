@@ -1,3 +1,4 @@
+import { marketingShowerOf } from "./shower";
 import {
   MARKETING_ACTION_CLASSES,
   MARKETING_ARABIC_REVIEWER as ED,
@@ -130,12 +131,10 @@ function inReview(d: D, e: Entry, f: F): Out {
     ...(excused.length === 0 ? {} : { excused }) }];
 }
 
-/** The agent that shows a document to the client: its producer, when
- * it owns a shown-to-client class that is in the product. */
+/** The agent that shows a document to the client (see `shower.ts`). */
 function show(d: D, e: Entry): Out {
-  const ok = MARKETING_ACTION_CLASSES.some((c) => c.owner === e.producer
-    && c.kind === "shown-to-client" && c.inProduct);
-  return ok ? [step(d, "show", e.producer)] : [];
+  const by = marketingShowerOf(e);
+  return by === null ? [] : [step(d, "show", by)];
 }
 
 function release(d: D, e: Entry, r: Row, f: F): Out {
@@ -194,8 +193,13 @@ function unshown(d: D): string | null {
   const ready = d.status === "signed-off"
     || (d.status === "draft" && e?.signOff === null);
   if (!e || r?.releasedBy !== "show" || !r.release || !ready) return null;
+  const owners: string[] = [e.producer];
+  const cons = e.consumers as "all" | readonly string[];
+  if (cons === "all" || cons.includes("account-manager")) {
+    owners.push("account-manager");
+  }
   const mine = MARKETING_ACTION_CLASSES.filter((c) =>
-    c.owner === e.producer && c.kind === "shown-to-client");
+    owners.includes(c.owner) && c.kind === "shown-to-client");
   return mine.length === 0
     ? "No class lets the producer show this document."
     : "The class that shows this document is outside the product.";

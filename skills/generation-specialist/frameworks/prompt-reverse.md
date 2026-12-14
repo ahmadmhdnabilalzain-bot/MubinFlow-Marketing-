@@ -83,7 +83,7 @@ One wide, low-angle still of an ancient hilltop.
 - **Idea we keep:** a human-sized marker beside a monument, a cold
   palette with one warm line, measured size in the words. **Surface
   we replace:** the era, the stone and the carvings.
-- **Rebuild, a different brief (a developer's tower at blue hour,
+- **Rebuild, a different brief (a hotel façade at blue hour,
   client-supplied photographs as references):** keep a person in
   frame for scale, one warm window line against cold sky; do not
   invent façade details, they come from the reference (rule 3.10).

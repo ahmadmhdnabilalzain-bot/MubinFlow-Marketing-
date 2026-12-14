@@ -81,19 +81,6 @@
       "from": ["skills/social-media-manager/SKILL.md"]
     },
     {
-      "id": "send-social-report-to-client",
-      "what": "Send the social report to the client",
-      "owner": "social-media-manager",
-      "kind": "shown-to-client",
-      "level0": "alone",
-      "level1": "alone",
-      "level2": "alone",
-      "standing": null,
-      "person": null,
-      "inProduct": true,
-      "from": ["skills/social-media-manager/SKILL.md"]
-    },
-    {
       "id": "restart-social-after-stop",
       "what": "Restart posts or replies after a stop",
       "owner": "social-media-manager",

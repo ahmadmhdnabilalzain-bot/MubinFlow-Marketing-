@@ -42,6 +42,29 @@ updates, roadmap, the KPI tree with targets.
    KPI: continue if on track; change one variable if behind with a
    cause; stop a test at its pre-set stop date or when it cannot
    reach its sample. Done when each action has an owner and date.
+4b. **Value per remaining day, when the plan slips.** Use it when
+   work runs late, days are cut or the client says "we have N days
+   left". Work the steps in order; the method is in
+   [Value per remaining day](
+   ../frameworks/decide-under-uncertainty.md).
+   1. Read "days left" once: days remaining, or the total plan? If
+      both read fairly, work both and say which one you used.
+   2. Per item write the value still to get (total less banked) and
+      the effort still to do (total less spent). Spent effort is
+      sunk: it is not in the rate and is no reason to continue.
+   3. Value per remaining day is value still to get over effort
+      still to do. Show the wrong rate (value over total effort)
+      beside it.
+   4. Rank by it. An item whose window closes first goes first.
+   5. Fill the days left in rank order. The item that does not fit
+      is split or moved; write its cost in AED a week.
+   6. Write the stop rule before work goes on: the day count past
+      which the item falls below the next best.
+   7. Tell the client what moved, what it costs and the new date.
+   Run it: `node scripts/replan.mjs plan.json` (items, days left;
+   prints rates, order, fit and overrun). Done when the ranked table,
+   the stop rule and the client line exist. Worked case:
+   [Lamsa Pilates replan](../examples/replan-lamsa-pilates.md).
 5. **Update the test log and risk log.** Close tests with their result and
    what it implies; add new assumptions. Done when the logs are
    current.

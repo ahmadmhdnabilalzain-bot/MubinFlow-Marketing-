@@ -1,3 +1,4 @@
+import { marketingShowerOf } from "./shower";
 import {
   MARKETING_ACTION_CLASSES,
   MARKETING_LIFECYCLE,
@@ -172,6 +173,14 @@ function release(c: Ctx, m: Release): Out {
 
 type Show = Extract<MarketingMove, { kind: "show" }>;
 
+/** Who may show: the document's shower; the producer alone is told
+ * apart so that a producer with no shown class is named. */
+function showerOf(c: Ctx, by: string): "ok" | "wrong-actor" | "no-class" {
+  const shower = marketingShowerOf(c.entry);
+  if (shower === by) return "ok";
+  return by === c.entry.producer ? "no-class" : "wrong-actor";
+}
+
 /** Shows a document to the client, which releases it: the producer's
  * act, for a document whose row says `releasedBy: "show"`, and only by
  * an agent that owns a shown-to-client class in the product. */
@@ -184,12 +193,12 @@ function show(c: Ctx, m: Show): Out {
   if (c.row.releasedBy !== "show" || !c.row.release) {
     return no("not-shown", "This document is not released by being shown.");
   }
-  if (m.by !== c.entry.producer) {
-    return no("wrong-actor", "Only the producer shows the document.");
+  const who = showerOf(c, m.by);
+  if (who === "wrong-actor") {
+    return no("wrong-actor", "Only the producer, or the account manager "
+      + "for a maker's document, shows the document.");
   }
-  const owns = MARKETING_ACTION_CLASSES.some((k) => k.owner === m.by
-    && k.kind === "shown-to-client" && k.inProduct);
-  if (!owns) {
+  if (who === "no-class") {
     return no("no-showing-class", "No class in the product lets this agent "
       + "show a document to the client.");
   }

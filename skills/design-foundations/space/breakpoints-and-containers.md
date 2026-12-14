@@ -1,0 +1,80 @@
+# Breakpoints and container queries
+
+Use when choosing breakpoints, when a component must work in a sidebar,
+a modal and a full page, or when a layout breaks between sizes.
+
+Map: breakpoints from "Breakpoints"; container queries from
+"Containers"; limits from "Floors"; method from "Method".
+
+Verified: 2026-12-13
+
+## Breakpoints
+
+Mobile-first with `min-width`. Default set: [judgment]
+
+- base: 0 and up, designed at 360 and checked at 320.
+- 640: large phones in landscape, small tablets (GOV.UK's tablet
+  breakpoint is also 640 px [S51]).
+- 768: tablet portrait; 8-column grid.
+- 1024: laptop; 12-column grid and a visible desktop nav.
+- 1280: large laptop; wider container.
+- 1536: only if the design has content to add.
+
+Decision rule: put a breakpoint where this layout breaks, not at a
+device. Resize slowly from 320 px to 1600 px and note each width where
+a line wraps badly, a card is under 256 px or a gap collapses; those are
+the breakpoints. Defaults are for the first pass.
+
+Test widths: 320, 360, 390, 430, 768, 1024, 1280, 1440. Check heights
+256 and 700 for landscape phones and short windows [S7].
+
+## Containers
+
+A component that lives in different contexts responds to its own
+container, not the viewport [S16]:
+
+```css
+.host { container-type: inline-size; container-name: card; }
+.card { display: grid; gap: 8px; }
+@container card (min-width: 28rem) {
+  .card { grid-template-columns: 8rem 1fr; align-items: center; }
+}
+```
+
+Built and run: with a 358 px host (390 px viewport) the card stayed on
+one column; with a 1136 px host (1280 px viewport) and a 600 px host it
+used two (448 px threshold); console clean. The query reads the host,
+not the card.
+
+- Use media queries for page structure (grid, nav, margins) and
+  container queries for components (card, price table, media object).
+- Name containers when nested, or the nearest ancestor answers.
+- `container-type: inline-size` makes the element contain its inline
+  size: it must have a width from outside (grid cell, `inline-size`).
+  Trap: a shrink-to-fit host collapses to zero.
+- Query in `rem`, so text-size changes move the break with the text.
+
+## Floors
+
+- 320 CSS px width must work without horizontal scroll or loss [S7].
+- Interactive controls 24 px minimum, 44 px target [S4][S5].
+- Respect the user's pointer: fine pointer allows hover and 24 px
+  controls; coarse pointer gets 44 px and no hover-only content
+  [S77][S78].
+
+```css
+@media (hover: hover) and (pointer: fine) {
+  .row:hover { background: #f4f5f7; }
+}
+@media (pointer: coarse) { .btn { min-block-size: 48px; } }
+```
+
+## Method
+
+1. Design at 360 and 1440 first; they bound everything between.
+2. List what changes: columns, nav, image ratio, type step. Do not
+   change more than four things at a breakpoint. [judgment]
+3. Scale type and space fluidly ([type scales](
+   ../type/type-scales.md)), so breakpoints only restructure.
+4. Test in Chromium at the test widths and with text enlarged 200 per
+   cent. Done when no width shows clipped or overlapping text.

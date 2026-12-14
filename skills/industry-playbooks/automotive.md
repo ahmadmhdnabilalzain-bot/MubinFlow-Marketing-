@@ -220,5 +220,5 @@ action when ads fail [S26].
 ## Lead platforms
 
 Car portal spend, stock feed checks and the reply-time rule: see
-[property and car portals](lead-platforms-property-auto.md) and
+[car portals](lead-platforms-car.md) and
 [lead platforms](lead-platforms.md).

@@ -33,11 +33,12 @@ requirements.
 6. Fonts: embed or outline all fonts [S18].
 7. Export a PDF; ask which flavour. PDF/X-1a is CMYK only, no
    transparency; PDF/X-4 allows transparency and colour-managed
-   data [S13]. Choose X-4 only if the printer's RIP accepts it,
-   otherwise X-1a [judgment]. Decision rule: ask the printer first;
-   if no answer arrives before the deadline, send PDF/X-4 with the
-   printer's profile and the values on this page, and say so in the
-   cover note. Failure sign: muddy or fuzzy small text, which points to
+   data [S13]. Rule: supply the flavour the printer names [judgment].
+   Decision rule: ask the printer first; when the printer is silent
+   by the deadline, send PDF/X-1a with the transparency flattened by
+   you, with the printer's profile and the values on this page, and
+   say so in the cover note. Send X-4 only when the printer asks.
+   Failure sign: muddy or fuzzy small text, which points to
    RGB-to-CMYK conversion or transparency flattening done by the RIP.
 8. Proof: ask for a digital proof for any colour-critical brand job.
 
@@ -76,9 +77,9 @@ use the profile for the paper type (coated or uncoated) and note it.
 Sahaab A5 clinic flyer (fictional). Trim 148 x 210 mm; document 154 x
 216 mm (3 mm bleed). Safe zone 5 mm: live area 138 x 200 mm. Photo 300
 dpi at size = 1,748 x 2,480 px. Text black K100 for body, avoid 4-colour
-black for text under 12 pt. Exported PDF/X-4 with embedded fonts, CMYK
-profile as per printer. Licence number and regulator approval line
-inside the safe area, 8 pt minimum.
+black for text under 12 pt. Exported PDF/X-1a, transparency flattened by
+us, fonts embedded, CMYK profile as per printer. Licence number and
+regulator approval line inside the safe area, 8 pt minimum.
 
 ## Failure modes
 
@@ -111,6 +112,12 @@ is a problem, because the extra pages become a loose 2-page leaf
 - Inner margin: add 5 to 8 mm to the inner side for a glued spine so
   text is not lost in the gutter [judgment]; sewn books need less. Add
   it on the spine edge of every page, which for Arabic is the right.
+- Spread loss: an image crossing the centre of a bound spread loses a
+  strip at the binding. Ask the printer for the loss; when it is not
+  given, hold about 3 mm each side of the fold [judgment]. Keep faces,
+  letters and prices out of that strip and extend the picture across
+  it, so nothing that matters falls in the loss. Worked example:
+  `../examples/brochure-24-page.md`.
 - Spine width: leaves times thickness, from the printer's sample, not a
   formula. 24 leaves of 150 gsm uncoated at about 0.18 mm give about
   4.3 mm before the cover [judgment]; the printer confirms.

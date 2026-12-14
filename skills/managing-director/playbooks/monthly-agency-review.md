@@ -31,13 +31,13 @@ per account, `ops-review`, `account-plan`, risk register, last month's
    the top five risks. Done when any risk at priority 6 or more has a
    dated action.
 8. **Decide.** Write decisions, red-metric actions with owner and date,
-   and items for the owner. Done when the scorecard is issued by
+   and your own decisions on record. Done when the scorecard is issued by
    the sixth working day.
 
 ## Decision points
 
 - Red on delivery margin for an account for two months: cut scope
-  (a new sheet), raise it with the owners, or end it ([portfolio
+  (a new sheet), record it and act, or end it ([portfolio
   management](portfolio-management.md)).
 - Utilisation above 85% for two months: stop new work or add capacity.
 - Cash under two months of fixed costs: freeze hiring, chase
@@ -59,7 +59,7 @@ per account, `ops-review`, `account-plan`, risk register, last month's
 
 ## Output
 
-`agency-scorecard` and a decisions list; escalations to the owner.
+`agency-scorecard` and a decisions list; decision records for each escalation.
 
 ## Failure modes
 

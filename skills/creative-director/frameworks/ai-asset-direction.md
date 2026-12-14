@@ -164,6 +164,13 @@ kind take?"). Check the total against the budget before you report
 the plan. If it does not fit, say what to cut and why, not which shot
 to quietly drop ([cutting a budget](production-budgets.md)).
 
+With no log, a shot with hands, readable text, crowds or faces takes
+the default hard class; an exact product pack is a composite or a real
+plate, not easy. Plan at the cap of two attempts per component (4k);
+a stem that names more is stated and re-planned at two. Run
+`node skills/creative-director/scripts/rework-plan.mjs <shots.jsonl>
+<cost per attempt> <reserve>`; it prints the total and whether it fits.
+
 Worked case (invented): ten shots, the team's log covers seven.
 Seven are classed: five easy at 1.2 attempts, two hard at 2. Three
 have no log: unclassified, default class "hard", one question sent.

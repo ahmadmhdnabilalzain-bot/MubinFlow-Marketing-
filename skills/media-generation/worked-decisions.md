@@ -30,17 +30,17 @@ a luxury the piece does not need (fallbacks.md).
 Junior: asks the model for the card text and loses both attempts to
 misspelt Arabic.
 
-## 3. A listed villa: do not generate
+## 3. A listed car: do not generate
 
-Situation: a property client wants a video of a specific villa; the
-photos are 640 by 480, dim and blurred.
-Options: generate the villa; generate a "similar" villa; ask for a
-new photo shoot; a slideshow of the usable photos.
+Situation: a dealer wants a video of a specific used car; the photos
+are 640 by 480, dim and blurred.
+Options: generate the car; generate a "similar" car; ask for a new
+photo shoot; a slideshow of the usable photos.
 Senior: do not generate. A buyer compares the film with the real
-house, so a generated villa is a claim problem, and the photos fail
-the reference check. Ask the client for a shoot; offer a template
+car, so a generated car is a claim problem, and the photos fail the
+reference check. Ask the client for a shoot; offer a template
 slideshow from the usable photos.
-Junior: generates a villa and labels it AI.
+Junior: generates a car and labels it AI.
 
 ## 4. First result: one wrong thing, one change
 

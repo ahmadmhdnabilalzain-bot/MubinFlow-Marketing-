@@ -43,13 +43,13 @@
                 "required": ["name", "role", "backup"],
                 "additionalProperties": false
               },
-              {"$ref": "#/$defs/__schema20"}
+              {"$ref": "#/$defs/__schema21"}
             ]
           },
           "assetOwner": {
             "anyOf": [
               {"type": "string", "minLength": 1, "maxLength": 200},
-              {"$ref": "#/$defs/__schema20"}
+              {"$ref": "#/$defs/__schema21"}
             ]
           },
           "multiFactor": {
@@ -82,7 +82,7 @@
       "platformAccess": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema21"}
+        "items": {"$ref": "#/$defs/__schema22"}
       },
       "assets": {
         "type": "array",
@@ -346,11 +346,17 @@
             "items": {"$ref": "#/$defs/__schema17"}
           },
           "returns": {"type": "integer", "minimum": 0, "maximum": 20},
+          "fixes": {
+            "minItems": 1,
+            "maxItems": 30,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema18"}
+          },
           "provisional": {
             "minItems": 1,
             "maxItems": 40,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema18"}
+            "items": {"$ref": "#/$defs/__schema19"}
           },
           "changed": {
             "maxItems": 100,
@@ -607,13 +613,22 @@
       "__schema18": {
         "type": "object",
         "properties": {
+          "artifact": {"$ref": "#/$defs/__schema1"},
+          "point": {"$ref": "#/$defs/__schema5"}
+        },
+        "required": ["artifact", "point"],
+        "additionalProperties": false
+      },
+      "__schema19": {
+        "type": "object",
+        "properties": {
           "field": {"type": "string", "minLength": 1, "maxLength": 120},
           "basis": {"type": "string", "minLength": 1, "maxLength": 300}
         },
         "required": ["field", "basis"],
         "additionalProperties": false
       },
-      "__schema20": {
+      "__schema21": {
         "type": "object",
         "properties": {
           "notKnown": {"type": "string", "minLength": 1, "maxLength": 300},
@@ -622,7 +637,7 @@
         "required": ["notKnown", "askedOf"],
         "additionalProperties": false
       },
-      "__schema21": {
+      "__schema22": {
         "type": "object",
         "properties": {
           "platformAndAsset": {
@@ -633,7 +648,7 @@
           "owner": {
             "anyOf": [
               {"type": "string", "minLength": 1, "maxLength": 120},
-              {"$ref": "#/$defs/__schema20"}
+              {"$ref": "#/$defs/__schema21"}
             ]
           },
           "method": {
@@ -667,8 +682,8 @@
           "status": {
             "type": "object",
             "properties": {
-              "state": {"$ref": "#/$defs/__schema22"},
-              "date": {"$ref": "#/$defs/__schema23"}
+              "state": {"$ref": "#/$defs/__schema23"},
+              "date": {"$ref": "#/$defs/__schema24"}
             },
             "required": ["state"],
             "additionalProperties": false
@@ -686,11 +701,11 @@
         ],
         "additionalProperties": false
       },
-      "__schema22": {
+      "__schema23": {
         "type": "string",
         "enum": ["not-asked", "asked", "granted", "blocked"]
       },
-      "__schema23": {"$ref": "#/$defs/__schema2"}
+      "__schema24": {"$ref": "#/$defs/__schema2"}
     }
   }
 }

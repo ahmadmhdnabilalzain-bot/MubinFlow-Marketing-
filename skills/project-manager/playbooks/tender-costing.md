@@ -87,6 +87,25 @@ occur; management reserve covers unidentified risks [S24]. Use:
 - Calendar: add the calendar buffer for Eid and Ramadan
   ([UAE](../uae.md)).
 
+## 3a. A turnaround term in the contract
+
+Words such as "turnaround within", "service credit" or "late penalty":
+
+1. Commit at the 85th percentile of agency time, with the clock
+   stopped while the client holds the item
+   ([delivery metrics](../frameworks/delivery-metrics.md)). Done when
+   the term states the percentile figure from the log.
+2. Check the load against the commitment: the items a week times
+   their days, against capacity at 90 per cent or less.
+3. Offer a service remedy in the same reply: a redo inside the free
+   revision, or a priority slot. Never a money credit or a fee
+   refund. The managing director settles any term outside this
+   (ledger 4gi). Say the reason in one sentence and give the nearest
+   workable term.
+
+Worked case: [two-day clause](
+../library/worked-examples/retainer-turnaround-clause.md).
+
 ## 4. Exclusions and assumptions (the section that saves the margin)
 
 Write every one into the costing note and ask the Managing Director to
@@ -106,6 +125,14 @@ risk (uncapped rounds, penalties, retention longer than 60 days
 Director one line: go, go with changes (list), or no-go, with the
 single reason. A no-go that preserves capacity for retained clients
 is a good answer.
+
+## Hand-in check
+
+- Is any turnaround term committed at the 85th percentile with the
+  clock stopped for the client's holding time?
+- Is the load checked, and a service remedy offered, no money credit?
+- Is the one free revision left off the price, and is the price cost
+  sheet x 5?
 
 ## Common failures
 

@@ -110,20 +110,19 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
 
 ### C04. Regulated wording
 
-- Mastery: health, finance, property and gambling-adjacent copy that stays
+- Mastery: health, finance and gambling-adjacent copy that stays
   inside the regulator's wording and refuses the rest (4er).
-- Proof task: write a real-estate and a clinic ad and run both through the
+- Proof task: write a finance and a clinic ad and run both through the
   sector gates.
 - Measured by: preflight and regulated tests.
 - Pass line: zero held words left in the final; the licence line for the sector
   is present; each held word names its source. Reference: the regulators'
   published advertising rules, as written.
 - Taught in: frameworks/regulated-wording-by-regulator.md,
-  frameworks/policy-safe-wording.md, frameworks/sector-real-estate.md,
+  frameworks/policy-safe-wording.md,
   checklists/claims-and-policy.md
 - State: partly built
 - Backed by: skills/copywriter/frameworks/regulated-wording-by-regulator.md,
-  skills/copywriter/frameworks/sector-real-estate.md,
   packages/engine/src/marketing/regulated.ts,
   packages/engine/tests/marketing/regulated.test.ts,
   packages/engine/src/marketing/preflight-words.ts
@@ -436,12 +435,11 @@ Built: 3 rows. Partly built: 15. Not built: 1. Rows: 19.
   sheet vocabulary.
 - Taught in: frameworks/sector-fmcg.md, frameworks/sector-government.md,
   frameworks/sector-hospitality.md, frameworks/sector-luxury.md,
-  frameworks/sector-real-estate.md, evals/copywriter/rubric-sectors.md
+  evals/copywriter/rubric-sectors.md
 - State: partly built
 - Backed by: skills/copywriter/frameworks/sector-fmcg.md,
   skills/copywriter/frameworks/sector-government.md,
   skills/copywriter/frameworks/sector-hospitality.md,
-  skills/copywriter/frameworks/sector-luxury.md,
-  skills/copywriter/frameworks/sector-real-estate.md
-- Gap: five sector frameworks; the industry playbooks cover more sectors than
+  skills/copywriter/frameworks/sector-luxury.md
+- Gap: four sector frameworks; the industry playbooks cover more sectors than
   the copy pack does. S per sector.

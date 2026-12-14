@@ -117,9 +117,10 @@ say what you could not confirm.
 
 ## Scenario 16: portal leads (CRM platforms, import)
 
-A Dubai brokerage (fictional, 11 users) asks you to move to HubSpot
-because "it is the best CRM", with leads from Property Finder, Bayut
-and Dubizzle arriving by WhatsApp. Its largest client contract asks
+A Dubai car dealership (fictional, 11 users) asks you to move to
+HubSpot because "it is the best CRM", with leads from DubiCars,
+YallaMotor and dubizzle motors arriving by WhatsApp. Its largest client contract
+asks
 that customer data stays in the UAE. Advise on the platform and the
 lead import.
 

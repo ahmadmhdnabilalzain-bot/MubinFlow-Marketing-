@@ -15,7 +15,7 @@ owner, an indicator, a trigger and a response.
 
 ## Class 1: legal and compliance
 
-- Claims in regulated sectors: health, finance, tax, legal and property
+- Claims in regulated sectors: health, finance, tax and legal
   claims need the sector's rules and the `compliance` checks. Indicator:
   claims published without those checks. Trigger: one. Response:
   take the post down, review all of the client's live claims within 48
@@ -26,8 +26,8 @@ owner, an indicator, a trigger and a response.
   hour before signature on a new client. Response: hold the start until signed.
 - Bribery and related-party payments: a request to pay a fee, commission
   or gift to a person or company linked to a buyer. Indicator: any such
-  request. Trigger: one. Response: refuse, tell the owner the same
-  day, ask counsel ([anti-bribery](anti-bribery-and-intermediaries.md)).
+  request. Trigger: one. Response: refuse, write the four-line record the
+  same day, ask counsel ([anti-bribery](anti-bribery-and-intermediaries.md)).
 - Synthetic voice or likeness without full written consent; AI figures
   as customers; award entries without the client's authority
   ([synthetic media](synthetic-media-and-awards.md)).

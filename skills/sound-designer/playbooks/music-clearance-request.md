@@ -39,6 +39,43 @@ territory, term and proof, or a held row.
    with the question below; hold the use until a written reply.
 7. Keep the reply and the licence next to the file; record the date.
 
+## Cue sheet and licence tier for a spot that airs
+
+Read for any spot that airs (a TV spot, radio, a station placement).
+
+1. Write a music cue sheet: one row per cue with title, writer,
+   publisher, performer, library or label, use (background or
+   featured), in and out time and duration. Done when every cue of the
+   spot has a row and the durations add to the music's length.
+2. Ask the rights holder which licence tier it is: online only,
+   broadcast, or all media; the territory (the UAE); the term; and
+   whether sync and master are both covered. "All media includes TV"
+   is a claim to get in writing, not to assume. Done when the reply
+   names the tier in words. [framework](../frameworks/music-and-licensing.md)
+3. Ask the station, through the account manager, whether it wants the
+   cue sheet and in what form. Done when the answer is written.
+4. Hold the TV master until the tier is written. The fallback is a
+   voice-and-effects master that needs no music right, made at the
+   same time. Done when both masters exist, or the TV master is
+   marked held.
+5. Log the date of each reply next to the file. Done when every
+   request and reply carries a date.
+
+Worked example (invented): a 30 s TV spot for a Sharjah furniture
+brand uses a library track licensed online only.
+
+Music cue sheet, one cue:
+
+- Cue 1: title "Sand Line"; writer A. Writer; publisher Dune Pub;
+  performer Studio Band; library Dune Library; use background; in
+  0:00, out 0:30, duration 30 s.
+
+Tier asked on 2026-12-14: reply 2026-12-15 says "online only, UAE,
+12 months, sync and master". That is not broadcast, so the TV master
+is held. The voice-and-effects master is made now so the buyer holds
+a file that airs. Ask: an upgrade to broadcast, or another track. The
+station asks (2026-12-16, written) for the sheet as a PDF.
+
 ## The written question (to the collecting body or rights holder)
 
 > We are a marketing agency preparing a [length] brand video for
@@ -78,3 +115,17 @@ removed is a risk: re-check the day before posting. [judgment]
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Hand-in check
+
+Ask before sending:
+
+- Does each cue have a sheet row, a named tier and a dated reply?
+- Is the TV master held until the tier is in writing, with the
+  voice-and-effects master ready?
+- Did I decline only what a rule forbids (a sound-alike, a trending
+  sound), with the reason in one sentence and the nearest workable
+  alternative in the same reply (ledger 4gi)?
+- Is the licence line used only to clear the music, and the trade
+  licence never a reason to turn work away (4gh)?
+- Did every question go through the account manager, not to the owner?

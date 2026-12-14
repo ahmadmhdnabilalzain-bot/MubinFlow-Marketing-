@@ -66,7 +66,7 @@ never assumed here.
    regulator, court, police or lawyer has made contact, or a complaint
    is open: preserve and tell the account manager.
 6. **Release by the right owner.** Deleting the agency's own records is
-   the owner's decision. Deleting a client's data is released by the
+   the Managing Director's decision. Deleting a client's data is released by the
    client's own authorised user, or follows the contract's date (release
    level, LEDGER 4a).
 7. **Close the loop in the handback.** The deletion list joins the

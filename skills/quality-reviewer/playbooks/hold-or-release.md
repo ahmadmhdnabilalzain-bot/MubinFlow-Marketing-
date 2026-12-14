@@ -83,6 +83,46 @@ design ([search](search-for-look-alikes.md)) and wrong or reversed
 Arabic ([letterforms](../frameworks/arabic-letterforms.md)) hold
 whatever the deadline.
 
+## Disputes, failed rows, reader conflicts, bleed
+
+Use when the reviewer and another role disagree, a row has failed,
+two reader runs differ, or a print sheet is thin. Router words
+"disagree", "known failure", "bleed".
+1. **A dispute neither side can overrule** (the reviewer and the
+   creative director, over a contract line or a platform page) goes
+   to the operations manager by role, with both positions written
+   and the source of each. Nothing goes to the owner. Done when the
+   note holds two positions and two sources.
+2. **A row that has failed** is fixed, refused, or changed first in
+   writing with the spec owner
+   ([accept rows](../frameworks/accept-rows.md), "At attempt
+   review"). Never "accept with a note": a known failure does not
+   pass by being mentioned.
+3. **Two reader runs that disagree** (`readers disagree`): `held`,
+   with both answers and the file hash. Re-run on the same file.
+   Settle on evidence at the timecode (the frame, the string, the
+   measure), never on a vote of runs. Done when one run's answer is
+   backed by a timecode and the other's is explained.
+4. **Print bleed**: if the brief names bleed and the sheet gives only
+   a crop size, hold the bleed row and ask for the bleed from
+   the graphic designer; do not refuse. Done when the bleed figure
+   is on the sheet.
+
+Worked (invented): a set of three Sharjah poster exports for a
+bookshop, "Warraq". The brief names 3 mm bleed; the sheet gives only
+the 500 x 700 mm crop. Step 4: hold the bleed row, ask the graphic
+designer for the bleed in mm; no refusal, the other rows stand. The
+Arabic reader run one says the headline is right; run two reads a
+dropped letter at the second word. Step 3: `readers disagree`, held;
+both answers and the file hash are written; a re-run on the same file
+reads the letter present at the headline crop (frame 1, second word).
+The evidence at that place settles it, not two against one. Last, a
+row "no logo within 10 mm of trim" fails by 4 mm; the spec owner, the
+graphic designer, fixes it. The creative director wants it passed
+"with a note": the reviewer cannot overrule the row, and neither can
+the director overrule the print page, so both positions, with the
+printer's sheet, go to the operations manager by role.
+
 ## Decision points
 - A hold that outlasts the piece's slot goes to the operations manager
   with the cost of waiting.
@@ -102,6 +142,13 @@ A hold list in the review; the host's record shows `held`, not
   reviewer is a queue.
 - Holding clean assets for a blank log cell: a false hold.
 - "Pass pending" with no hold: a pass is a pass.
+
+## Hand-in check
+Before sending, ask yourself:
+- Does any dispute go to the operations manager by role, with both
+  positions, and nothing to the owner?
+- Is any failed row fixed, refused or changed first, never accepted
+  with a note?
 
 ## Effort
 Ten minutes to write the hold list.

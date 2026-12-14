@@ -23,7 +23,7 @@ tender can pass on money and still fail on cash.
 - Margin read: sheet cost AED 264,000 a year. A fee at the rule price
   of AED 1,320,000 leaves 80%. The incumbent's 6% (720,000) is a rival
   figure, not an input: the agency does not match it and does not build
-  a lower fee; it raises the gap with the owners.
+  a lower fee; it records the gap as evidence.
 - Concentration: 0.72 over (3.6 plus 0.72) is 16.7%, under the cap.
   Top three after the win: 0.72 plus 0.576 plus 0.504 over 4.32 is
   41.7%, as the new account displaces the 10%. Largest lot: 3.6 over 3
@@ -51,5 +51,5 @@ Gates: fit pass, authority pass (signer named), risk pass, economics
 pass, concentration pass, float fail. Rule: a fail on float is
 fixable, so bid on conditions: media in client-owned accounts, the
 spec paid or replaced by a session, the fee at the rule price (sheet x
-5, not a share of media). The owner decides whether to submit; owner and
-Account Manager attend the oral round.
+5, not a share of media). You decide whether to submit and record it; the
+Account Manager attends the oral round.

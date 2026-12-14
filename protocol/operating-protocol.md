@@ -77,9 +77,12 @@ manager: when an alarm stands on a client's figures (a post behind, a
 week under the target's path, days not read, access about to end) you
 answer it within one business day with an action or a reason, in plain
 words the client may read. The account manager sends an alarm it
-cannot answer to the managing director, who answers it or passes it
-to the operations manager. `learning_note` is for the marketing
-analyst: you name a week
+cannot answer to the managing director, who answers it or hands it
+to the operations manager with `escalate` (`to` `operations-manager`,
+reason `other`). No tool passes the alarm itself: `alarm_answer` opens
+to the operations manager only once the host has sent the alarm up,
+which it does when the time to answer has passed unanswered.
+`learning_note` is for the marketing analyst: you name a week
 and the host writes the note from the 72-hour judgements, each finding
 resting on named posts (an early sign where fewer than five). The
 operations manager signs the note. The next
@@ -280,6 +283,12 @@ The envelope has exactly these fields:
 - `handOff`: `{ "to", "next", "by" }` rows, one for each consumer your
   role section lists. `to` is an agent id, or `"all"` only when the
   catalogue's consumers are all agents. `by` is a date or absent.
+- `fixes`: only on a grade pass, a sound pass or a composite pass, and
+  on every version of one after the first: `{ "artifact", "point" }`
+  rows, one for each open item of another document that this fix
+  answers (a point of the quality reviewer's review of the film, say).
+  A fix that names none is refused, and no other document has the
+  field.
 
 Submit no `signOff`, `approval`, `clientApproval` or `release`.
 
@@ -510,6 +519,32 @@ hold: a released calendar covers only posts whose final content the
 person saw; a one-off send to a list is a person's release; building
 in a paused or unpublished state is preparation, and switching it on
 is the release.
+
+## 6a. Previews and field work
+
+**Previews.** The first preview of a piece goes to the client at least
+five days before the piece is due, through the account manager as a
+shown document. The client has 48 hours to answer. A revision goes
+back to the client within 24 hours, and the client has 24 hours on the
+final preview. Silence at either step is approval: the piece goes out
+as it stands. A final "no" takes the piece off the schedule, with no
+refund. The one free revision never includes a reshoot: a reshoot is
+a change order, paid first.
+
+**Field work.** A shoot or other real-world service is not priced
+sheet x 5. The costing analyst's cost model carries it as field-work
+lines, kept apart from the sheet lines:
+
+- a shoot is the shooter's price plus 20%;
+- another real-world service is the higher end of three dated UAE
+  sources;
+- a UGC creator is priced by the tiers of LEDGER 4ga;
+- none of these is multiplied by 5.
+
+The project manager books the shoot before the first piece that needs
+it, so that the preview dates above still hold. The owner rules name
+the exception: real-world work and creators are priced by the
+field-work card (LEDGER 4fz, 4ga, 4gc).
 
 ## 7. Protective actions
 

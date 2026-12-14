@@ -37,6 +37,17 @@ past test records, the decision and its owner.
    with the report.
 6. **Read it with the reading-method-results file.** Done when the
    first check for that tool has passed and the interval is quoted.
+6a. **A wrong sign has three causes.** A coefficient with the wrong
+   sign, or an implausible size, is not one problem. Test in order:
+   (1) **Collinearity:** the channel's correlation with the event
+   index and with the other channels; above about 0.8 widen its prior
+   or test it. (2) **Reverse causation:** spend that follows demand;
+   add query volume or the demand proxy as a control; trust a lift
+   test over the coefficient. (3) **Omitted drivers:** price,
+   promotions, Ramadan and Eid, stock; list the ones missing and add
+   them. Done when each of the three is named with its test and the
+   answer says which are ruled out. Worked:
+   [wrong sign, Zaytoun](../examples/wrong-sign-zaytoun.md).
 7. **Write the claim at the strength the design allows:** cause only
    from a lift test or a clean experiment; association from a model;
    contribution from attribution. Done when each sentence names its
@@ -53,6 +64,17 @@ past test records, the decision and its owner.
   design could see. Never "no effect".
 - **Client wants one number.** Give the range and the decision it
   supports; one number hides the doubt.
+- **A series steps after a setting change** (attribution window,
+  conversion definition, consent mode). Do not infer the cause from
+  the shape: pull the same dates twice, from the source, on two days,
+  and run `node skills/marketing-analyst/scripts/pull-checks.mjs
+  compare` with the tolerance quoted from the shared table (the
+  platform export row of "Tolerances" in the measurement pack's
+  data-quality checklist). If older dates moved, the history restates
+  and the step is partly the setting; if older dates are unchanged
+  and only recent dates rise as days pass, it is late attribution.
+  Say which, with the figure, and flag any month spanning the change
+  as a break. Worked: [Bayan Clinic](../examples/setting-change-bayan.md).
 - **Mix model flags data too short.** Stop; propose the first lift
   test and a date to revisit.
 

@@ -5,7 +5,7 @@ Verified: 2026-12-06.
 ## When to use
 
 The client sells to businesses (Tharwa Advisory) or to any buyer who
-decides with others over weeks: high-ticket, property, fit-out.
+decides with others over weeks: high-ticket, fit-out, fleet leasing.
 
 ## What changes
 

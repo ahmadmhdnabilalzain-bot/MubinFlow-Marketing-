@@ -23,8 +23,9 @@ are on file; "agreed on WhatsApp" is none of them.
 3. **Counsel's read** of the consent, the licence and the personality
    and publicity rights that apply in each market.
 4. **Cultural and brand risk** (a revered public figure, religious or
-   national sensitivity) is sent to the owner; the agency does not
-   decide it. The `compliance` and Arabic checks apply.
+   national sensitivity) you decide on the record, with counsel's read; the
+   client's
+   authorised user releases it. The `compliance` and Arabic checks apply.
 5. **Disclosure**: the piece says it uses a recreated voice, in the
    piece or its caption, and platform labels for synthetic media are
    applied where the platform asks.

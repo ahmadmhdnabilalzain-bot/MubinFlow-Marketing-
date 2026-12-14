@@ -36,6 +36,24 @@ public or financial harm), cost in hours, root cause, action, owner,
 status. Log near misses too. Done when each error found by a client
 has a cause and an action within two working days.
 
+When two people code the same errors by cause, check
+chance-corrected agreement before trusting the count:
+
+1. Two people code the same sample of errors by cause, blind to each
+   other. Done when both lists cover the same items.
+2. Raw agreement = matches over items. Expected by chance = sum, over
+   causes, of the two coders' shares of that cause multiplied.
+   Kappa = (raw - chance) / (1 - chance). Run
+   `node skills/operations-manager/scripts/agreement-kappa.mjs <file>`
+   (two columns of codes).
+3. Read kappa, not raw agreement: below about 0.6 the cause codes are
+   not yet reliable; do not rank causes or act on the ranking.
+4. Fix the codes first: list the disagreeing items, merge or define
+   the confusable causes, re-code a new sample. Done when a second
+   kappa is on the log.
+
+Worked example: [Burj Lane Studio](../examples/kappa-dubai-agency.md).
+
 ## Steps for corrective action
 
 1. Contain: stop the bad item, fix or retract; tell the account

@@ -2,11 +2,6 @@
 
 Part 6 of 8.
 
-#### `work-from-request`
-Row: creative-direction needs work-request (draft).
-When: the work is asked for by a client's request.
-Holds when in scope: the producing agent only.
-
 #### `piece-carries-arabic`
 Row: creative-direction needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -117,6 +112,12 @@ Row: account-plan needs engagement-log (draft).
 When: the agency handles the replies.
 Holds when in scope: the released plan says so.
 
+#### `logo-not-sold-alone`
+Row: arabic-brand-sheet needs marketing-strategy (signed-off).
+When: the client did not buy a logo alone.
+Holds when in scope: organic-social, paid, paid-social, paid-search,
+search-optimisation, search-keywords, email-and-messaging, conversion, website.
+
 ## Lifecycle
 
 #### `client-brief`
@@ -141,7 +142,7 @@ Needs: client-brief, access-checklist.
 Service: always. Cadence: once.
 Client approval: always. Release: yes, by person.
 Screen: strategy.
-Needs: client-brief, marketing-strategy.
+Needs: client-brief, marketing-strategy (logo-not-sold-alone).
 
 #### `assessment-social`
 Service: always. Cadence: once.

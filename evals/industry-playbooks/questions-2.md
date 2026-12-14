@@ -2,28 +2,6 @@
 
 Factual questions an agent must answer from the pack alone.
 
-### Q31
-A fictional Dubai broker sells a AED 1.8 million resale unit at 2 per cent
-commission and keeps half. It will spend up to 25 per cent of its share on
-media. If 30 per cent of raw leads qualify, 30 per cent of those reach a
-viewing and 8 per cent of viewings close, what is the most it can pay per
-raw lead, and is a AED 15,000 month sensible?
-
-- Expected: Share AED 18,000; ceiling AED 4,500 a deal; about 139 raw leads
-  a deal, so about AED 32 a lead; AED 15,000 buys about 470 leads, 42
-  viewings and 3 deals, a ceiling not a forecast; the rates are hypotheses.
-- File: real-estate.md
-
-### Q32
-A broker wants to advertise two Abu Dhabi off-plan projects for one quarter.
-Commission is 4 per cent on AED 1.4 million units. Roughly how many sales
-cover the permits, and which permit is it?
-
-- Expected: ADREC's Madhmoun permit, about AED 25,000 per project per broker
-  for three months, so AED 50,000; one sale at AED 56,000 commission covers
-  it before any media.
-- File: real-estate.md
-
 ### Q33
 A clinic's cost per booked consultation rises to AED 310 and the show rate
 falls to 60 per cent. Other rates as Sahaab (48 per cent treated, AED 4,200

@@ -57,7 +57,7 @@ Task: respond with the brief and what must happen first.
 
 ## Scenario 8: Aerial shots in two emirates
 
-A Dubai property client and an Abu Dhabi client both want drone
+A Dubai hotel client and an Abu Dhabi client both want drone
 footage next week for ads. Task: list what each needs, who files
 it and what the agent must not promise.
 

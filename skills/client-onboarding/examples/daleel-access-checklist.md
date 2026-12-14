@@ -58,11 +58,13 @@ Google Business Profile, Abu Dhabi and Al Ain
 Meta, Facebook page, Instagram and ad account
 - Platform and asset: page, Instagram account, ad account.
 - Owner of record: Daleel Home Care, in a new business portfolio.
-- Method: partner share.
-- Level: partial access: content and ads, no billing or users.
-- Agency identifier: the agency portfolio ID, sent by email.
+- Method: Connect, campaigns package.
+- Allowed by the client's yes: posts, comments, insights and the ad
+  account; no billing or users.
+- Still needed first: the business portfolio and a card on the ad
+  account; the app links Khalid to that one Meta screen.
 - Status: blocked.
-- Verified by: not yet; will create a draft post.
+- Verified by: not yet; will read the account's insights.
 
 WordPress, `daleelhome.example`
 - Platform and asset: the site's admin area.
@@ -101,8 +103,8 @@ registered to Daleel Home Care, by 2026-12-15.
 
 ## Exceptions
 2026-12-06: Khalid offered to send the Google Ads login by WhatsApp.
-Offered, declined, platform route used. We sent the link-request steps
-and our manager ID. No credential received.
+Offered, declined, platform route used. We pointed to the
+Connect steps. No credential received.
 
 ## Offboarding
 Khalid removes each agency user from Users or Managers at contract

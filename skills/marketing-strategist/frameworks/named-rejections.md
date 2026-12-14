@@ -44,7 +44,7 @@ whoever asks. Say no on paper, name the rule, offer the lawful route.
     (`packages/reader-panel`)
     ([AI in strategy](ai-in-strategy-work.md)).
 12. **Cause-linked offers without checks** (charity tie-ins):
-    licensed charity, written agreement, claim reviewed, owner
+    licensed charity, written agreement, claim reviewed, client
     approval, since it changes public output
     ([seasonality](seasonality-planning.md)).
 

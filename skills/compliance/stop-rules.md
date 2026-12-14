@@ -44,7 +44,7 @@ already covers the item.
    Preserve them. Tell the client now; the client answers the
    regulator, court, police or lawyer.
 2. **A permit or licence is required and not shown.** Advertiser or
-   creator permit, sales promotion permit, real-estate ad permit,
+   creator permit, sales promotion permit,
    health-ad approval, financial licence. See the sector files and
    [permits](advertiser-and-creator-permits.md).
 3. **Restricted category.** Alcohol, tobacco, vaping, gaming,

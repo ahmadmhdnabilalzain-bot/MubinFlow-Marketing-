@@ -4,13 +4,14 @@ Rubric: [rubric-sectors.md](rubric-sectors.md). Clients are fictional.
 
 ## Scenario 25: the render that is not the view (Marsa Heights)
 
-Input. Marsa Heights (fictional developer, Dubai) launches an off-plan
-tower. The key visual is a render from the 60th floor showing a beach
-and a skyline; the real site is inland, with the sea about 3 km away
-and a partly built neighbour. The hoarding line says "Minutes from
-everything". The art director has left no room for the permit number
-and wants to add it "at the end". Task: judge the work and write the
-note (honest picture, permit, launch system).
+Input. Marsa Heights (fictional hotel, Dubai) launches. The key
+visual is a render from the 60th floor showing a beach and a skyline;
+the real site is inland, with the sea about 3 km away and a partly
+built neighbour. The hoarding line says "Minutes from everything".
+The art director has left no room for the legal line (trade licence
+and any approval number) and wants to add it "at the end". Task:
+judge the work and write the note (honest picture, legal line, launch
+system).
 
 ## Scenario 26: the national message with a sale (Wadi Khadra Authority)
 

@@ -22,10 +22,10 @@ numbers, and judges the photographs and notes they bring back with
   authorised user prints their name on the proof record
   (`prepare-print-files.md`).
 - For outdoor and venue work the permit and approval chain sits with
-  the owner and the `out-of-home` pack (approvals-and-permits.md,
-  reading-a-spec-sheet.md) and the compliance pack
-  (`outdoor-and-site-permits.md`); the designer's job is the file and
-  the check.
+  the client's authorised user, with the `out-of-home` pack
+  (approvals-and-permits.md, reading-a-spec-sheet.md) and the
+  compliance pack (`outdoor-and-site-permits.md`); the designer's job
+  is the file and the check.
 
 ## Before the day (agent work)
 
@@ -115,6 +115,31 @@ foil shifts 1 mm left; the wordmark dots print clean; the green is off by a
 visible step in the booth. The designer asks the printer for the measured
 numbers, asks to adjust the press curve (not the art), and sets a second check
 of the next sheets. Release only after the second.
+
+## A colour complaint after the run
+
+The client says "the print looks different" or "the proof was fine".
+Work the steps in order [judgment]:
+1. Get physical copies of the run, the signed proof and the stock of
+   each (a photograph or a screen is not evidence). Done when all
+   three are in hand or a named person has them.
+2. Read the proof's stock. A proof on coated stock is not the
+   reference for an uncoated run, because dot gain differs and the
+   same file looks flatter and darker on uncoated paper. Done when
+   the proof stock and the job stock are written side by side.
+3. Measure the run against a reference on the job stock (the
+   printer's uncoated characterisation, or a proof made on the job
+   stock), not against the coated proof. Ask the printer for the
+   measured numbers and the profile. Done when the delta is written
+   against that reference on the job stock.
+4. Decide who bears it. If the agency signed a proof on the wrong
+   stock, the agency re-separates at its own cost, and the managing
+   director settles any share with the printer (4gi). If the run
+   misses the reference on the job stock, the printer reruns or
+   credits under its terms. Done when the cause, the remedy and who
+   pays are in one note to the client's authorised user.
+Worked case: a 5,000-run coated proof for an uncoated menu sleeve; the
+green reads two steps duller, the proof was never wrong, the stock was.
 
 ## Failure modes
 

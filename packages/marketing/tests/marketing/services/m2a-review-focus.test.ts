@@ -84,6 +84,10 @@ describe("review focus: a document that carries Arabic", () => {
         "brand-guidelines");
       expect(ASK(await e.host.call("review_record", { client: CLIENT,
         ref: input.ref, verdict: "agree" })).ok).toBe(true);
+      const gr = await runFor(r, "gulf-reader", "review",
+        "brand-guidelines");
+      expect(ASK(await gr.host.call("review_record", { client: CLIENT,
+        ref: input.ref, verdict: "agree" })).ok).toBe(true);
       expect(ASK(await s.host.call("signoff_decide", input)).ok).toBe(true);
     });
   it("needs no Arabic editor when the words carry no Arabic", async () => {

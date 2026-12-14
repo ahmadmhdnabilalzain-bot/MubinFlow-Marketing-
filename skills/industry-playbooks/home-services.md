@@ -134,7 +134,7 @@ technicians in Abu Dhabi and Al Ain.
   not found, and the DET page refused automated access [unverified].
 - Maintenance (air conditioning, plumbing, electrical): the activity
   and any technician approval were not found on a primary page
-  [unverified]; ask the client for the licence activity before any ad.
+  [unverified].
 - Sharjah and the northern emirates: no different rule found, not
   checked.
 - Review requests must not be incentivised against platform policy.
@@ -204,9 +204,6 @@ card fees, travel and callbacks when the client's ledger shows them.
   jobs from platforms above 25 per cent while margin per job falls.
 - Capacity exceeded: late arrivals. Signal: the rate of jobs started
   more than 30 minutes late and a falling review score.
-- An unlicensed activity advertised (for example a moving service
-  under a cleaning licence). Signal: the client cannot show the
-  activity on the licence; stop and escalate.
 
 ## Worked adaptation: pausing at capacity [judgment]
 

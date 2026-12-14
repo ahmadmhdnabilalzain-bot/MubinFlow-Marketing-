@@ -56,7 +56,7 @@ An agent cannot hold a camera, sign a consent form or fly a drone.
    in a public video without the right consent form (permits-and-consent.md).
 8. Treat the retention curve as the verdict, then change one thing
    per version (structure.md).
-9. Regulated sectors (health, tax, finance, real estate, education):
+9. Regulated sectors (health, tax, finance, education):
    creative director sign-off, client approval, regulator approval
    where the compliance pack says so, then the client releases
    (release level, LEDGER 4a); the client's named expert approves

@@ -54,6 +54,33 @@ The full lists: [data quality](../../measurement/data-quality-checklist.md)
 and `playbooks/tracking-check.md` in the `ppc-specialist` pack. Do not
 copy them here.
 
+## Platform counts against the first-party log
+
+A platform says 140 leads; the client's form log says 120. Work it in
+this order [judgment]:
+1. Rank the sources. The client's own server or form log is first
+   (it records every submit, with no consent prompt in the way); the
+   platform count is second (it only sees what its tag can attribute).
+   Done when the log's date range and the platform's window match.
+2. iOS. When a person declines tracking at the system prompt, the
+   platform cannot attribute that conversion, so its iOS count runs
+   under the log. That gap is expected, not a fault.
+3. A jump of about two times in one device family from a date points to
+   a double-fire (a tag firing twice from a release). Halve that
+   family and test whether the total then agrees with the log.
+4. Remove duplicate rows (same phone or email within a day) from the
+   log before any rate is computed. Done when the row count is stated
+   before and after.
+5. Run `node skills/graphic-designer/scripts/reconcile-leads.mjs --log
+   N --platform ios=N,android=N --factor ios:2` and write three things:
+   the reconciled figure, the remaining gap, and what would close it
+   (a consent-mode model, a server-side event, a form field for source).
+   Done when the report names which count the cost per lead uses.
+Consent and privacy rules sit in
+`../../measurement/consent-and-privacy.md`; the checklist is
+`../../measurement/data-quality-checklist.md`. Link, do not copy.
+Worked example: `examples/fujairah-dive-leads.md`.
+
 ## Decision points
 
 - Cold audience: lead with the hook and benefit; no heavy offer

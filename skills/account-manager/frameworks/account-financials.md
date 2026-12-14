@@ -42,13 +42,19 @@ extras above 10 per cent of fee; any invoice over 30 days late
 
 1. Put every invoice on one calendar: milestone, trigger, amount ex VAT,
    VAT, issue date, due date, payer, purchase order number.
-2. Issue the tax invoice within 14 days of the supply [S31] and with the
+2. Each invoice and quotation carries the client's legal name,
+   registered address, licence number, issuing authority and TRN
+   (where VAT-registered), read from the licence on file. The licence
+   is for this and nothing else; it never stops a request. A name or
+   address that differs between the licence, the profile and the site
+   is raised with the client before the invoice goes.
+3. Issue the tax invoice within 14 days of the supply [S31] and with the
    required particulars [S30]; finance checks the e-invoicing phase for
    both parties; a tax group's TIN cannot stand in for each member
    under e-invoicing, which needs each member's own TIN [S37].
-3. A purchase order or supplier registration first where the client
+4. A purchase order or supplier registration first where the client
    needs it; chase these in week one, not at the due date.
-4. Put the due date in the client update; follow the staged chase in
+5. Put the due date in the client update; follow the staged chase in
    commercial basics when late.
 5. Retainers in advance on the first working day; milestones tied to an
    acceptance, not a date, unless the contract says so [judgment].

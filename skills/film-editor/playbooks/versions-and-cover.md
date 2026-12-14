@@ -47,11 +47,57 @@ ceilings; the titles; the cover candidates.
    the destination so it chooses.
 7. Cover: choose by [cover frame](../frameworks/cover-frame.md) for each
    version. Done when each destination has a cover or a stated reason.
-8. Name every file by the creative pattern of the plan; the version
-   token is the destination and language.
-9. Variants for a test: only the hook changes, and the control and the
-   variants are exported together with a table. Follow the variants
-   section of the [video-editing](../../video-editing/SKILL.md) pack.
+8. Name every file by the creative pattern of the plan, in its safe
+   form (steps 9 and 10). The version token is the destination and
+   language.
+9. The safe name rule. The client's pattern names the fields; the
+   delivered name is that pattern rebuilt in the safe form of
+   [video-editing](../../video-editing/SKILL.md) (`media-management.md`,
+   Naming): lower case, ASCII only, no spaces, no colon or other
+   reserved character, no Arabic letters, under the length limit. Never
+   keep a space or a colon in a delivered name. Done when every name
+   matches the rule.
+10. Run `scripts/safe-names.mjs <list>`: it applies the regex, prints
+    each fail and proposes the repaired name. Keep a table of client
+    name beside delivered name in the hand-over note. Done when the
+    script exits zero on the delivered names.
+11. A loop for a screen at another frame rate: choose by cost, in this
+    order, and write the choice. (a) Retime at the source's own rate
+    with frame blending or optical flow, with a judder check on the
+    pan. (b) Cut a shorter seamless loop that needs no conversion.
+    (c) A priced regeneration at the screen's rate and resolution.
+    Dropping every nth frame is the last choice, never the first. State
+    the choice; do not hand it to the Creative Director as an open
+    question. Done when one option is written with its reason.
+12. A shot too weak to loop is a priced regeneration line: say the
+    resolution, the unit price and who pays, then list it in the
+    `rough-cut`'s `openIssues`. Done when the line has all three.
+13. Variants for a test: only the hook changes, and the control and the
+    variants are exported together with a table. Follow the variants
+    section of the [video-editing](../../video-editing/SKILL.md) pack.
+
+## Worked example: safe name rule
+
+Invented: Asir Juice Bar, Dubai, a 12-second loop for a mall screen
+that plays at 25 fps, 1080 x 1920. The source loop is 24 fps. The
+client's file list:
+
+```
+Asir Loop Final: Mall Screen.MP4
+asir_c0004_loop_9x16_en_v2.mp4
+```
+
+`safe-names.mjs` fails the first (space, reserved character, upper
+case) and proposes `asir_loop_final_mall_screen.mp4`; the table goes in
+the hand-over note. The second passes. The pan in shot 2 is the
+judder risk. Choice (a): retime 24 to 25 fps with frame blending (a 4
+per cent change, inside the 3 to 8 per cent range of [speed and
+time](../frameworks/speed-and-time.md)) and check the pan frame by
+frame: it passes. Shot 3 drifts at its end and will not loop: choice
+(b) fails because the shorter loop drops the product. Write the priced
+regeneration line: 1080 x 1920 at 25 fps, unit price AED 1.80 / 0.9 x 5
+= AED 10.00, ours because the shot failed our own check; a client who
+asks for new content pays it as a change order, paid first.
 
 ## Decision points
 

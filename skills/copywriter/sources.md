@@ -617,24 +617,6 @@
 - tier: P
 - supports: seven languages; density and rate correlate negatively
 
-## S91
-- title: Emaar Properties home page: new launches
-- publisher: Emaar Properties
-- url: https://www.emaar.com/en/
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: communities, release counts, units available
-
-## S92
-- title: Aldar home page
-- publisher: Aldar Properties
-- url: https://www.aldar.com/en
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: Live Life to the Fullest line; villas, apartments, offices
-
 ## S93
 - title: The UAE Government
 - publisher: u.ae, the official platform of the UAE Government
@@ -916,15 +898,6 @@
 - supports: partner must approve the tag; creators paid off platform;
   affiliate content takes the label
 
-## S130
-- title: RERA Circular 02-2025, compliance with Law 8 of 2007 on marketing
-- publisher: Dubai Land Department (RERA)
-- url: https://dubailand.gov.ae/media/ekpflxkw/compliance-with-law-no-8-of-2007-regarding-the-marketing-of-real-estate-projects.pdf
-- published: 2025-03-19
-- retrieved: 2026-12-11
-- tier: P
-- supports: no marketing before registration, escrow, permit; read by
-  the compliance pack 2026-12-06, not re-read here
 ## S131
 - title: Ramadan 2026 marketing viewing trends
 - publisher: Think with Google
@@ -1077,3 +1050,141 @@
 - tier: P
 - supports: emergency numbers listed as 999 police, 998 ambulance, 997
   fire department (civil defence)
+## S5700
+- title: The framing of decisions and the psychology of choice (Tversky and
+  Kahneman)
+- publisher: Science, via PubMed
+- url: https://pubmed.ncbi.nlm.nih.gov/7455683/
+- published: 1981-01
+- retrieved: 2026-12-13
+- tier: P
+- supports: the same decision problem framed differently produces predictable
+  shifts of preference, including reversals
+## S5701
+- title: Judgment under uncertainty: heuristics and biases (Tversky and
+  Kahneman)
+- publisher: Science, via PubMed
+- url: https://pubmed.ncbi.nlm.nih.gov/17835457/
+- published: 1974
+- retrieved: 2026-12-13
+- tier: P
+- supports: three heuristics, including adjustment from an anchor and
+  availability, that are economical but lead to systematic errors
+## S5702
+- title: When choice is demotivating (Iyengar and Lepper)
+- publisher: Journal of Personality and Social Psychology, via PubMed
+- url: https://pubmed.ncbi.nlm.nih.gov/11138768/
+- published: 2000-12
+- retrieved: 2026-12-13
+- tier: P
+- supports: people were more likely to buy jams or chocolates from 6 options
+  than from 24 or 30, and reported more satisfaction
+## S5703
+- title: The seven principles of persuasion
+- publisher: Influence at Work (Robert Cialdini)
+- url: https://www.influenceatwork.com/7-principles-of-persuasion/
+- published: 2026-11
+- retrieved: 2026-12-13
+- tier: P
+- supports: reciprocity, scarcity, authority, consistency, liking, social
+  proof and unity; the towel-reuse and credential-introduction examples
+## S5704
+- title: How users read on the web (Jakob Nielsen)
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/how-users-read-on-the-web/
+- published: 1997-09-30
+- retrieved: 2026-12-13
+- tier: S
+- supports: 79 per cent of test users scanned, 16 per cent read word by word;
+  concise 58, scannable 47, objective 27 and combined 124 per cent better
+  usability
+## S5705
+- title: Jobs to be done theory
+- publisher: Christensen Institute
+- url: https://www.christenseninstitute.org/theory/jobs-to-be-done/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: people hire products or services when jobs arise in their lives
+## S5706
+- title: The four forces of progress
+- publisher: Jobs-to-be-Done (Bob Moesta and Chris Spiek)
+- url: https://jobstobedone.org/the-four-forces/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: push, pull, anxiety and habit; the switch happens when push plus
+  pull exceed anxiety plus habit; the interview method
+## S5707
+- title: A quickstart guide to positioning
+- publisher: April Dunford
+- url: https://www.aprildunford.com/post/a-quickstart-guide-to-positioning
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: positioning built from competitive alternatives, unique
+  attributes, value, best-fit customers and market category
+## S5708
+- title: Product title requirements and guidelines
+- publisher: Amazon Seller Central
+- url: https://sellercentral.amazon.com/help/hub/reference/external/GYTR6SYGFA5E3EQC
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: titles at most 75 characters including spaces; characters ! $ ? _
+  { } ^ not allowed; avoid redundancy; item highlights add 125 characters
+## S5709
+- title: TikTok reservation in-feed ad specifications
+- publisher: TikTok Ads Help Centre
+- url: https://ads.tiktok.com/resources/help/article/tiktok-reservation-in-feed-ads-reach-frequency?lang=en
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: ad caption shows at most four lines before See more; keep within
+  100 characters in languages other than CN, JP, KR; punctuation counts
+## S5710
+- title: Do defaults save lives? (Johnson and Goldstein)
+- publisher: Science, via SSRN
+- url: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=1324774
+- published: 2003-11-21
+- retrieved: 2026-12-13
+- tier: P
+- supports: default enrolment changes consent rates; each donor can be used
+  for about three transplants
+## S5711
+- title: Can there ever be too many options? A meta-analytic review of choice
+  overload
+- publisher: Journal of Consumer Research (Scheibehenne, Greifeneder, Todd)
+- url: https://academic.oup.com/jcr/article-abstract/37/3/409/1827647
+- published: 2010
+- retrieved: 2026-12-13
+- tier: P
+- supports: the choice overload hypothesis tested across studies; only the
+  opening statement of the abstract was read, the pooled finding is not cited
+## S5712
+- title: The Sveriges Riksbank Prize in Economic Sciences 2002: press release
+- publisher: Nobel Prize
+- url: https://www.nobelprize.org/prizes/economic-sciences/2002/press-release/
+- published: 2002
+- retrieved: 2026-12-13
+- tier: P
+- supports: Kahneman and Tversky's prospect theory as an alternative that
+  better accounts for observed decisions
+## S5713
+- title: Product detail page rules
+- publisher: Amazon Seller Central
+- url: https://sellercentral.amazon.com/help/hub/reference/external/G200390640
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: titles at most 75 characters for all product types except media
+  from 27 July 2026; item highlights 125 characters
+## S5714
+- title: Advertising on TikTok: ad creation preview
+- publisher: TikTok Ads
+- url: https://ads.tiktok.com/standalone-preview/home
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: account name 20 characters maximum; ad text up to 100 English
+  characters, 4 to 60 recommended so it is not truncated

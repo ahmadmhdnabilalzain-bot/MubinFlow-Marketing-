@@ -73,37 +73,37 @@ of "hot" leads buy. [judgment]
   outreach, not to nurture email.
 - Small teams: two grades are enough; avoid ten-tier models.
 
-## Property developer scoring (off-plan and resale)
+## High-ticket scoring (private school admissions)
 
 Two scores, both written down; route only when both are high.
-- Fit (stated, by the lead): budget band against the unit price,
-  timeline (within 3 months, 3 to 6, later), unit type, cash or
-  mortgage, buying to live or to let, a complete phone number. Never
-  nationality, a name, an accent or a guess from the number.
-- Intent (observed, with decay): price or payment-plan page, brochure
-  download, return visit within 7 days, a reply, a booked viewing, a
-  call answered. Points halve after 30 days of silence [judgment].
+- Fit (stated, by the lead): budget band against the fee,
+  timeline (within 3 months, 3 to 6, later), year group, curriculum,
+  siblings, a complete phone number. Never nationality, a name, an
+  accent or a guess from the number.
+- Intent (observed, with decay): fees page, prospectus download,
+  return visit within 7 days, a reply, a booked tour, a call
+  answered. Points halve after 30 days of silence [judgment].
 - Weights start as a guess: for example fit 40 for budget and timeline
-  together, 20 for finance, 10 each for type and purpose, and intent 20
-  per payment-plan view, 30 per reply, 50 per booked viewing. Replace
+  together, 20 for year group, 10 each for curriculum and siblings,
+  and intent 20 per fees-page view, 30 per reply, 50 per booked tour. Replace
   them after the replay test below.
 - Threshold: hot needs fit of at least 60 and intent of at least 50.
 - Portal leads: score on the same fit questions asked in the first
   reply; the portal's own "hot" label is a vendor claim.
 
-Base-rate check, Marsa Gate (fictional): 3,100 leads a month, 62
-buyers (2 per cent), 3,038 others. A score that catches 90 per cent
-of buyers and flags 10 per cent of the rest flags about 56 buyers and
+Base-rate check, Marsa Gate (fictional school): 3,100 leads a month,
+62 enrolments (2 per cent), 3,038 others. A score that catches 90 per cent
+of enrolments and flags 10 per cent of the rest flags about 56 enrolments and
 304 others: 56 of 360 is 15.5 per cent. That is under the 30 per cent
 line, so raise the threshold or require both scores. 360 flags a month
-is about 16 for each of 22 brokers; publish the 15.5 per cent beside
+is about 16 for each of 22 advisers; publish the 15.5 per cent beside
 the grade. Replay test: run the weights on past won deals; review ten
 low-scored wins each quarter.
 
 Routing and speed: first human touch within 5 minutes in working
 hours (an average of 40 minutes is a defect); an unassigned lead pings
-the team lead at 15 minutes; round-robin by language and project
-within broker capacity (22 brokers, a cap on open hot leads each);
+the team lead at 15 minutes; round-robin by language and year group
+within adviser capacity (22 advisers, a cap on open hot leads each);
 out of hours an automatic reply that names the next contact time.
 
 ## Quality gate

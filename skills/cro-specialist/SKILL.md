@@ -116,6 +116,13 @@ copywriter, graphic-designer and ppc-specialist.
 ## Router
 
 Playbooks:
+- [CRO tool build](playbooks/cro-tool-build.md): read first for tool work;
+  it runs the checker `check-cro-tooling.mjs`.
+- [Clarity settings](playbooks/clarity-settings.md): read for heatmaps,
+  recordings, masking, consent.
+- [Test platforms](playbooks/test-platform-statistics.md): read to set up
+  or read an A/B test; sequential, CUPED, sample size.
+- [Tooling cases](library/examples/index.md): worked plans by business.
 - [CRO audit](playbooks/cro-audit.md): read to audit a page or funnel.
 - [Site audit](playbooks/site-audit-fix-list.md): read when `audit.json` comes.
 - [Funnel analysis](playbooks/funnel-analysis.md): read to find leaks.
@@ -123,6 +130,8 @@ Playbooks:
 - [Landing page spec](playbooks/landing-page-spec.md): read to spec a page.
 - [Backlog](playbooks/hypotheses-and-backlog.md): read to rank findings.
 - [Experiment plan](playbooks/experiment-plan.md): read to design a test.
+- [GA4 and GTM](../measurement/playbooks/gtm-ga4-build.md): read before
+  trusting a funnel number or adding an event for a test.
 - [Forms and lead flows](playbooks/forms-and-lead-flows.md): read for forms.
 - [Store conversion](playbooks/store-conversion.md): read for basket, checkout.
 - [Low-traffic pages](playbooks/low-traffic-pages.md): read when a page
@@ -210,8 +219,8 @@ Examples:
   small site with no test.
 - [Switchback plan: Bayt Fix](examples/switchback-plan-bayt-fix.md): a
   marketplace test on shared supply.
-- [Launch page: Rawda](examples/landing-page-spec-rawda-villas.md): an
-  off-plan registration `landing-page-spec`.
+- [Launch page: Rawda](examples/landing-page-spec-rawda-open-day.md): an
+  open-day registration `landing-page-spec`.
 
 Checklists and context:
 - [Pre-handoff checklist](checklists/pre-handoff.md): read before any
@@ -225,3 +234,6 @@ Checklists and context:
 - [Sources](sources.md): read to open the source behind a tag.
 - For product page variants, store tests and onboarding drop-off, read
   [app-marketing](../app-marketing/SKILL.md).
+- For fonts, type, spacing, phone layout and page review, read
+  [design-foundations](../design-foundations/SKILL.md).
+- [Research, test, page craft](library/f5/index.md): read for F5 methods.

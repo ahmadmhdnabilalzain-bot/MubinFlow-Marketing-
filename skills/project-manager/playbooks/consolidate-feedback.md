@@ -93,7 +93,11 @@ Manager. Review time for each language is a task, not a surprise.
 
 ## Silence and WhatsApp approvals
 
-Silence is not approval. An approval by WhatsApp or phone is recorded
+A preview the client has not answered after 48 hours (a final
+preview, 24) is approved and goes out as it stands (ledger 4ft).
+Say the hour sent and the hour it counted. A regulated review by a
+named reviewer is the exception: no silence rule applies. An approval
+by WhatsApp or phone is still recorded
 the same day in the decision log, with a screenshot reference, the
 person and the time. If the client's approver is away, the plan names
 the delegate at kick-off

@@ -23,6 +23,13 @@ framework, and the budget tick.
 7. If the client named a format, test it: a clear request wins, the plan
    is rebuilt inside it. Done when the line says what it leaves out.
 8. Hand the plan and the field-work needs to the Account Manager.
+8b. Any Arabic in the plan (a client's voice notes, a translation, a
+   caption line) carries its automated checks and one Residual risk
+   line (risk, early signal, where written, owner the Account
+   Manager, re-check date): see
+   [Arabic automated checks](../checklists/arabic-automated-checks.md).
+   Done when each Arabic line has its checks named and its line
+   written; no step waits for a person.
 
 ## Decision points
 - Client request unclear: assume, say so, ask once.

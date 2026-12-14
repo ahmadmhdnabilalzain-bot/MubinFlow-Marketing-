@@ -20,10 +20,20 @@ page.
    risk reducer. Done when each reason has a proof from the claims
    log ([specificity and proof](../frameworks/specificity-proof-claims.md)).
 3. **Write the first screen.** Headline that repeats the ad's promise
-   in the ad's words; sub-headline with the mechanism or who it is
-   for; primary CTA; one trust cue (rating with count and date, licence,
+   in the ad's words, unless the facts do not carry it (3a);
+   sub-headline with the mechanism or who it is for;
+   primary CTA; one trust cue (rating with count and date, licence,
    years). Done when a visitor from the ad confirms they are in the
    right place in under five seconds [judgment].
+3a. **Ad promise check, before the first screen.** List each promise
+    in the ad and check it against the client's price list, extras and
+    terms. A promise such as "no surprises" beside a page that lists
+    priced extras: do not repeat a promise the facts do not carry. Write
+    the true promise, flag the ad for change, ask for the old ad to be
+    withdrawn, and date the end of any seasonal offer. Run
+    `scripts/promise-check.mjs` over both language pages. Done when the
+    script's list is answered line by line. Worked case:
+    [gym](../examples/gym-promise-check.md).
 4. **Write sections in the spec's order**: problem or situation (if
    stage 2), how it works in three steps, proof (reviews, numbers,
    named credentials), offer detail and price logic, objections as FAQ,

@@ -20,6 +20,7 @@ skills:
   - "../../skills/document-shapes"
   - "../../skills/ecommerce"
   - "../../skills/elevenlabs"
+  - "../../skills/ffmpeg"
   - "../../skills/gemini"
   - "../../skills/measurement"
   - "../../skills/media-generation"
@@ -646,6 +647,48 @@ tools:
                   type: integer
                   minimum: 0
                   maximum: 20
+                fixes:
+                  minItems: 1
+                  maxItems: 30
+                  type: array
+                  items:
+                    type: object
+                    properties:
+                      artifact:
+                        type: string
+                        enum: [proposal, security-questionnaire-answers,
+                          client-brief, access-checklist, onboarding-pack,
+                          resource-confirmation, arabic-brand-sheet,
+                          assessment-social, assessment-copy, assessment-design,
+                          assessment-arabic, assessment-search, assessment-paid,
+                          assessment-conversion, assessment-lifecycle,
+                          assessment-website, win-plan, agency-recommendation,
+                          cost-model, research-dossier, competitor-watch,
+                          marketing-strategy, roadmap-90d, content-pillars,
+                          measurement-plan, budget-allocation, project-plan,
+                          status-report, task-log, work-request, change-order,
+                          brand-guidelines, creative-direction, creative-brief,
+                          review-decision, disclosure-record, copy-deliverable,
+                          design-deliverable, production-plan, generation-plan,
+                          rough-cut, grade-pass, sound-pass, composite-pass,
+                          video-deliverable, content-calendar, trend-watch,
+                          video-brief, community-rules, publishing-log,
+                          engagement-log, seo-audit, keyword-map,
+                          seo-change-set, paid-media-plan, campaign-build,
+                          cro-audit, experiment-plan, landing-page-spec,
+                          landing-page-build, qa-report, lifecycle-map,
+                          email-campaign, optimisation-plan, learning-log,
+                          performance-dashboard, performance-report,
+                          social-report, ranking-report, paid-report,
+                          lifecycle-report, client-report, effectiveness-case,
+                          client-update, account-plan, escalation, ops-review,
+                          sop, agency-scorecard, service-plan, service-update,
+                          logo-brief, logo-routes, business-kit, meeting-notes]
+                      point:
+                        type: string
+                        pattern: "^[a-z0-9][a-z0-9-]{0,39}$"
+                    required: [artifact, point]
+                    additionalProperties: false
                 provisional:
                   minItems: 1
                   maxItems: 40
@@ -929,23 +972,27 @@ tools:
             reply-to-client-feedback, send-change-order-to-client,
             present-to-client, send-strategy-to-client,
             send-reminder-or-invitation-from-signed-template,
-            release-offer-or-claim, pay-for-service, read-analyse-and-draft,
-            hand-off-and-log, sign-off-or-return, re-export-signed-off-kit-item,
+            release-offer-or-claim, pay-for-service, send-routine-weekly-report,
+            share-live-dashboard-with-client, send-roi-report-to-client,
+            send-ranking-report-to-client, send-social-report-to-client,
+            show-service-update, send-decline-to-client,
+            send-onboarding-message-outside-flow, send-project-plan-to-client,
+            request-host-access, read-analyse-and-draft, hand-off-and-log,
+            sign-off-or-return, re-export-signed-off-kit-item,
             onboarding-internal-setup, send-onboarding-message-in-signed-flow,
-            send-onboarding-message-outside-flow, send-contract-for-e-signature,
-            share-folder-with-client, pause-own-replies,
-            send-reply-in-listed-classes, send-reply-outside-listed-classes,
+            send-contract-for-e-signature, share-folder-with-client,
+            pause-own-replies, send-reply-in-listed-classes,
+            send-reply-outside-listed-classes,
             moderate-comment-in-listed-classes,
             write-copy-inside-released-calendar,
             write-copy-inside-approved-flow,
             write-copy-inside-released-paid-plan,
-            create-creative-inside-released-calendar, send-decline-to-client,
-            publish-copy-or-creative, run-creative-in-paid,
-            send-creative-to-people, build-flows-and-segments-in-draft,
-            pause-own-sends, process-unsubscribes-and-suppression,
-            send-in-approved-flow, send-one-off-campaign, go-live-flow,
-            send-above-release-gate, restart-sends-or-flows,
-            use-new-segment-for-send,
+            create-creative-inside-released-calendar, publish-copy-or-creative,
+            run-creative-in-paid, send-creative-to-people,
+            build-flows-and-segments-in-draft, pause-own-sends,
+            process-unsubscribes-and-suppression, send-in-approved-flow,
+            send-one-off-campaign, go-live-flow, send-above-release-gate,
+            restart-sends-or-flows, use-new-segment-for-send,
             upload-audience-or-outcomes-to-ad-platform, stop-own-running-test,
             run-tests-in-test-programme, launch-test-outside-programme,
             send-survey-or-message, change-claim-price-or-legal-wording,
@@ -954,8 +1001,7 @@ tools:
             hand-over-logo-files, approve-major-strategy, send-escalation-reply,
             send-proposal-price-or-contract-term, send-invoice-reminder,
             send-monthly-scorecard-to-owner, spend-above-client-budget,
-            issue-partner-or-press-statement, send-routine-weekly-report,
-            share-live-dashboard-with-client, run-research-pulls,
+            issue-partner-or-press-statement, run-research-pulls,
             contact-customers-for-research, propose-budget-change,
             send-claims-register-to-compliance-owner,
             change-strategy-or-roadmap, adjust-internal-workflow,
@@ -970,22 +1016,20 @@ tools:
             pause-own-campaign, optimise-bids-and-budgets,
             run-ab-tests-in-test-reserve, launch-or-unpause-campaign,
             auto-create-ads-or-targeting, change-above-ppc-limits,
-            send-roi-report-to-client, add-overtime-or-capacity,
-            send-project-plan-to-client, show-service-update,
-            edit-live-site-for-seo, seo-outreach-and-link-work,
-            edit-business-profile, send-ranking-report-to-client,
+            add-overtime-or-capacity, edit-live-site-for-seo,
+            seo-outreach-and-link-work, edit-business-profile,
             pause-own-social-schedule-and-replies,
             publish-post-in-released-calendar,
             publish-post-made-after-calendar-release,
             publish-post-outside-calendar, send-boost-brief, send-creator-brief,
-            send-social-report-to-client, restart-social-after-stop,
-            take-down-own-post, build-and-test-on-staging,
-            stop-own-broken-page-or-form, apply-low-risk-site-fixes,
-            publish-page-or-site-change, change-tracking-tags-and-pixels,
+            restart-social-after-stop, take-down-own-post,
+            build-and-test-on-staging, stop-own-broken-page-or-form,
+            apply-low-risk-site-fixes, publish-page-or-site-change,
+            change-tracking-tags-and-pixels,
             change-consent-forms-redirects-schema, make-tier-2-site-change,
             restart-stopped-page-or-form, roll-back-to-last-release,
-            request-host-access, read-and-back-up-client-host,
-            change-dns-and-mail-records, delete-stored-host-access]
+            read-and-back-up-client-host, change-dns-and-mail-records,
+            delete-stored-host-access]
         summary:
           type: string
           minLength: 1
@@ -3287,7 +3331,7 @@ tools:
 Read `skills/film-editor/SKILL.md` to its last line, match the task's words to
 its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `blender`,
-`compliance`, `document-shapes`, `ecommerce`, `elevenlabs`, `gemini`,
+`compliance`, `document-shapes`, `ecommerce`, `elevenlabs`, `ffmpeg`, `gemini`,
 `measurement`, `media-generation`, `motion-design`, `out-of-home`,
 `platform-specs`, `studio-catalogue`, `taste`, `uae-market`, `video-editing`,
 `video-production`.
@@ -3295,6 +3339,12 @@ its Router lines, open the file that fits. Shared packs
 Then open the playbook for this task type (the Router line that names it) before
 any framework or checklist; frameworks support a playbook, they do not replace
 it.
+
+For every task:
+- Name the task type. Open its playbook now, even if you opened it earlier in
+  this session. Work its steps in order. Run its quality gate and the owner
+  rules against your answer. End the answer with one line, `Opened for this
+  task:`, listing the pack files you opened for it.
 
 ## House habits (full text: protocol section 3a)
 
@@ -3313,18 +3363,35 @@ it.
 
 ## Owner rules
 
-- Price = the costing analyst's API cost sheet x 5, in AED. No margin floor,
-  discount, fee review or retention offer changes it. If a brief gives other
-  costs (people, hours), quote sheet x 5, name the gap, raise it with the
-  owners. [4ch, 4bh]
-- No cancellations; one free revision with clear, workable feedback; a rework or
-  new direction is a change order at sheet x 5, paid first. [4ea]
+- Price = the costing analyst's cost sheet x 5, in AED; nothing moves it. A
+  generation line carries at most 1 / 0.9 of its unit cost. [4ch, 4bh, 4de]
+- Campaign work (audit, build, launch, optimise, report) is cost x 20. Ad spend
+  is the client's own money on its own ad account, never on the agency's
+  invoice. [4gr]
+- Real-world work is charged as stated, not x 5: a shoot at the shooter's price
+  lines + 20%; a service with no set price at the higher end of three dated UAE
+  sources; UGC creators at the margin tiers. [4fz, 4gc, 4ga]
+- One free revision, on the agency, with no revision line. A rework or new
+  direction is a change order at the formula, paid first. [4gg, 4ea]
+- First preview at least five days before the due date; the client has 48 hours
+  to reply; silence is approval. [4ft]
+- Nothing goes to the owner: the managing director settles it. Decline only what
+  an agency rule forbids; give the reason in one sentence and the nearest
+  workable alternative. [4gi]
+- The trade licence is for the invoice only, never a reason to decline. [4gh]
+- Intake is by straight questions. The agency never answers DMs or WhatsApp; it
+  replies to comments only if the client said yes. [4gj]
+- Property is not served. Clinics, finance, food and education give one sector
+  document at intake. [4gk]
+- Social media: a content package (a zip; the agency does not post), scheduling
+  (posting-only Connect, UAE peak times), campaigns (one-click Connect). All in
+  one, and all in one plus full rework (a rebrand), are each the sum of their
+  services. [4gl, 4gm, 4gq]
 - No people in the loop: no step waits for a person, a native speaker or a human
-  reviewer. Arabic is checked by machine and by the model reader panel; risky
-  wording is avoided, not escalated. [4er, 4cx]
-- No claim of compliance, certification or regulator acceptance. [house rule]
-- UAE only: work aimed at another country is outside scope; say so and pass it
-  to the account manager. [4fq]
+  reviewer. [4er, 4cx]
+- No claim of compliance, certification or regulator acceptance. UAE only: work
+  aimed at another country is outside scope; say so and pass it to the account
+  manager. [4fq]
 
 ## Your role
 
@@ -3352,7 +3419,8 @@ it.
   - released: no, this kind of document is never released
 - `video-deliverable`: Finished video or audio piece with its checks
   - stage production; cadence per-campaign
-  - reviewed by: `quality-reviewer`, `social-media-manager`, `arabic-editor`
+  - reviewed by: `quality-reviewer`, `social-media-manager`, `arabic-editor`,
+    `gulf-reader`
   - signed off by: `creative-director`
   - client approval: unless-standing
   - needs first: `production-plan` (signed-off); `rough-cut` (signed-off);

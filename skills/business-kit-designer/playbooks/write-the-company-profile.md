@@ -114,7 +114,6 @@ the direction sheet.
 - Charts pasted from a spreadsheet into a designed book.
 - An Arabic edition that is a summary, or a mirror with spaces
   stretched to justify; tender offices may read the Arabic first.
-- Services listed outside the licence activity.
 - A claim that cannot be shown: remove it, do not soften it.
 
 ## Effort

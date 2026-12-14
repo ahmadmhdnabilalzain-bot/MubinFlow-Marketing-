@@ -15,7 +15,7 @@ method](../frameworks/prompt-method.md) (its shot spec is the design),
 the [fault
 catalogue](../frameworks/fault-catalogue.md), the recipes for the subject
 ([food and interiors](../frameworks/recipes-food-and-interiors.md);
-[cars, fashion, property](../frameworks/recipes-cars-fashion-property.md)).
+[cars, fashion](../frameworks/recipes-cars-fashion.md)).
 
 ## Steps
 

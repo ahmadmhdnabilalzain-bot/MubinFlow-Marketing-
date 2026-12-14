@@ -48,7 +48,28 @@ the money reserved for the piece, and the routing data the plan's
 8. **Set the plan's expected share.** Write the first-attempt target
    (0.9 for a plan; 0.8 to 0.9 in bulk) and which assets you think
    carry the risk. Done when the review states it.
-9. **Write the verdict**: `pass`, `return` (fix list) or `stop` (a
+9. **Write the `nine-in-ten budget` and the questions.** For every
+   plan, write the nine-in-ten budget beside the expected cost: the
+   90th percentile of the plan's cost with each asset capped at two
+   attempts, priced from the supplied rate table, never a rate of
+   your own. Run `node
+   skills/quality-reviewer/scripts/nine-in-ten.mjs <cost:rate> ...`
+   with one `cost:first-attempt-rate` per asset; it prints expected,
+   nine-in-ten and ceiling. Then ask at most five questions,
+   ranked, the first the one that changes the money, merged into one
+   batch (the hand-in list in
+   [expected spend](../frameworks/expected-spend.md)). Done when the
+   review shows both costs, a gap to the rule's line if any, and the
+   ranked batch.
+   Worked (invented): a plan for a Fujairah diving school, "Blue
+   Khor": two stills at AED 60 (rate 0.9) and one film shot of a
+   diver's hands at AED 140 (rate 0.4). Expected 60 x 1.1 x 2 + 140 x
+   1.6 = AED 356; nine-in-ten AED 460 (the risky shot redone and one
+   still redone); ceiling AED 520. Questions, ranked: 1. may the
+   hands shot become a still with motion added later (changes the
+   money by AED 140); 2. is the label text set by the designer;
+   3. is the dive site named in the brief. Money is never asked for.
+10. **Write the verdict**: `pass`, `return` (fix list) or `stop` (a
    decision the plan cannot make: money, consent, the route). Use the
    [plan review template](../templates/review-generation-plan.md).
 
@@ -83,6 +104,13 @@ so.
   yours).
 - Returning for taste ("I would use another model") with no fault the
   rows or the record support.
+
+## Hand-in check
+Before sending, ask yourself:
+- Is a nine-in-ten budget beside the expected cost, and at most five
+  ranked questions, the first the one that changes the money?
+- Is the price the costing analyst's sheet x 5, with no discount
+  moving it (4ch)?
 
 ## Effort
 A plan of ten assets: about 20 minutes of reading and one pass.

@@ -4,8 +4,8 @@ Verified: 2026-12-10
 
 Trigger: two clients ask for the same new thing; an emerging channel
 (AI search, a new platform) shows demand; the portfolio is too dependent
-on one sector. You recommend with a costed plan; the owner approves spend,
-a licence, a partner contract or contact with real people. Licences and
+on one sector. You recommend with a costed plan; you settle spend, a licence, a
+partner contract or contact with real people, on the record. Licences and
 permits: [UAE market](../../uae-market/SKILL.md).
 
 ## What a senior does and refuses
@@ -69,5 +69,5 @@ Account Manager to tell the client.
 
 ## Output
 
-A one-page proposal to the owner: line, evidence, cost, kill date and
+A one-page decision record: line, evidence, cost, kill date and
 reversal trigger.

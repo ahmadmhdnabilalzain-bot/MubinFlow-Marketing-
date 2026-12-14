@@ -65,6 +65,43 @@ first two follow.
 - On exit, hand over within ten working days: credentials removed,
   accounts transferred, files exported, final report.
 
+### Reading every exit clause
+
+A mutual exit is still a cancellation right. Work through these steps
+on any draft that carries a way out:
+
+1. **Read every clause that lets any party end early**, however mutual
+   and however long the notice (30, 60 or 90 days; "for convenience";
+   "either party may end"). Each is a cancellation right (4ea). Done
+   when each is listed with its clause number and notice period.
+2. **Ask who can use it.** A client above the concentration cap
+   ([agency economics](agency-economics.md)) leaving at will is the
+   exposure: the agency carries the cost of capacity it cannot resell.
+   Done when each right is tagged with the party who benefits.
+3. **Decline in one sentence**, with the reason and the nearest
+   workable alternative in the same reply (4gi): a shorter fixed term,
+   fees by milestone, or renewal as a new agreement.
+4. **Pay-when-paid: decline.** Payment follows the contract dates, not
+   the client's own collections. A longer term is priced only by a new
+   sheet x 5, never a finance charge.
+5. **End with what the memo cannot judge as law**, each point tagged
+   [unverified]; counsel reads the final words.
+
+Worked (invented): an Abu Dhabi logistics client, AED 38,000 a month,
+31% of agency fees (cap 25%). Draft clause table:
+
+| Cl. | Reading | Reply |
+|---|---|---|
+| 4.2 | 30-day exit, either side: a cancellation right | Decline; 12 months |
+| 6.1 | Pay when the client is paid | Decline: net 30 |
+| 6.3 | Net 90 | Net 30; longer only on a new sheet x 5 |
+| 9.1 | Liability unlimited | Counsel [unverified] |
+
+Reply to the client: "We cannot accept the 30-day exit in 4.2 because
+it lets either side end a fixed-term plan at will; we can offer two
+six-month terms, each renewed as a new agreement." Memo ends: what it
+cannot judge as law: whether clause 9.1 is enforceable [unverified].
+
 ## Payment terms
 
 State a payment term in days and a billing date. Net 30 is the usual
@@ -77,7 +114,7 @@ flow](pipeline-and-cash-flow.md).
 
 When a buyer's paper carries a hard term, answer each with a position
 and a fall-back. Counsel reads the final words; these are the
-agency's starting positions, prepared for the owner, who decides.
+agency's starting positions; you settle them and record the decision.
 
 - **Named people locked for 36 months.** Position: name roles, not
   lives. Fall-back: name up to three; replace in 30 days at equal
@@ -123,7 +160,7 @@ write a lock for longer than 12 months.
 
 An open ban on a sector is a ban on the agency's growth. You price no
 premium for it (see [AI agency pricing](ai-agency-pricing.md) 2b);
-prepare the position for the owners. Offer a named list, a place and a
+settle the position yourself. Offer a named list, a place and a
 date; agree what happens to clients the
 agency already holds (carved out by name); and add a release if the
 buyer is late paying.
@@ -148,8 +185,7 @@ paid first and approved by the named client contact before work starts.
 
 - Scope creep by goodwill: a favour becomes the baseline. Log every
   extra against the account and review monthly; if favours exceed 5% of
-  hours for two months, cut scope by a new sheet and raise it with the
-  owners.
+  hours for two months, cut scope by a new sheet and record the decision.
 - Ambiguous success: "grow the brand". Replace with a measure and a
   baseline.
 - Legal text copied from another agency: the clause may not fit UAE

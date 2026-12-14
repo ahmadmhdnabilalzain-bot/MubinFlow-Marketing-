@@ -27,12 +27,6 @@ Bitrix24
 - WhatsApp inside the CRM: the plan lists omnichannel communications
   with WhatsApp among its features [S87]; the setup steps were not read,
   so confirm the Meta connection on the day [unverified].
-- Portal lead import: a Marketplace app, PropBridge by a Dubai
-  partner, brings Property Finder, Bayut and Dubizzle leads into the
-  CRM as leads and de-duplicates them by phone and email; Property
-  Finder uses an enterprise API with token authentication, Bayut and
-  Dubizzle a pull API and a WhatsApp push webhook [S86]. It is vendor
-  material (tier X): test with five real leads before relying on it.
 - Price: flat per organisation by plan, billed in USD; a free plan
   covers 1 to 2 users [S87].
 
@@ -49,9 +43,9 @@ Zoho CRM
 - WhatsApp inside the CRM: a native business-messaging channel exists
   in Setup under Channels; it needs a verified Meta business and an
   admin to connect [unverified: the help page did not load].
-- Portal lead import: no native Property Finder, Bayut or Dubizzle
-  connector was found; use a webhook, a form-style email parser or a
-  marketplace app, and test it [unverified].
+- Portal lead import: no native car-portal connector was found; use a
+  webhook, a form-style email parser or a marketplace app, and test it
+  [unverified].
 
 HubSpot
 - Data model: contacts, companies, deals and tickets, with a
@@ -107,8 +101,8 @@ Salesforce
 2. Count users who will log in daily. Under about 5: a flat-price
    tool fits [judgment]; over 25: per-user pricing needs a quote.
 3. Name the lead sources that must arrive in the CRM: portals, ads,
-   website forms, WhatsApp. A property brokerage lives on portal
-   leads, so the portal connector decides the platform.
+   website forms, WhatsApp. A car dealer lives on portal leads, so
+   the portal connector decides the platform.
 4. Check the WhatsApp route against the cost model: the CRM's
    template cap and the provider's mark-up sit on top of Meta's rates
    (see the [cost model](whatsapp-cost-model.md)).
@@ -129,21 +123,22 @@ Salesforce
   before any later broadcast
   ([consent playbook](../playbooks/consent-and-preferences.md)).
 - Portal fees and API access are billed by the portals; ask the client
-  for the account manager's name before building [S86].
+  for the account manager's name before building.
 
-## 4. Worked example: Marjan Properties (fictional, not a fixture client)
+## 4. Worked example: Marjan Dental (fictional, not a fixture client)
 
-A 9-agent Dubai brokerage takes about 600 portal enquiries a month,
-mostly by WhatsApp. Question: Bitrix24 or Zoho?
+A 9-adviser Dubai dental group takes about 600 enquiries a month,
+mostly by WhatsApp and Instagram forms. Question: Bitrix24 or Zoho?
 
 - Data residency demanded by no contract; the client's concern is
   speed of reply. Step 1 does not eliminate any platform.
-- Portal sources: Property Finder, Bayut, Dubizzle. Bitrix24 has an
-  existing connector for all three [S86]; Zoho has none found.
-- Users: 9 agents and 2 managers, so 11; Bitrix24 flat price fits.
-- Decision: Bitrix24, with a five-lead test of PropBridge, and the
-  note that data is stored in Europe, told to the client in writing
-  [S85]. Revisit if the client wins a government contract.
+- Sources: WhatsApp, Instagram forms and the website form; none needs
+  a portal connector.
+- Users: 9 advisers and 2 managers, so 11; Bitrix24 flat price fits.
+- Decision: Bitrix24, with a five-lead test of the WhatsApp
+  connection, and the note that data is stored in Europe, told to the
+  client in writing [S85]. Revisit if the client wins a government
+  contract.
 - Not done: no message was sent; the test uses internal numbers.
 
 ## Failure modes

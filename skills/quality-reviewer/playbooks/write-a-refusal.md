@@ -36,7 +36,9 @@ and fall-backs; the attempt number; the money left.
    ("attempt 2 of 2; if refused, fall-back R3").
 5. Never promise a re-review round, a refund or a discount. Name the
    fault and one change, and say a second round is a change order
-   ([owner terms](../owner-terms.md)).
+   ([owner terms](../owner-terms.md)). Give the reason in one sentence
+   and the nearest workable route in the same reply: a refusal never
+   ends on "no".
 6. For a plan, design or film return, number the items and give the
    owner for each; keep the five parts for each.
 

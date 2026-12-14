@@ -73,6 +73,18 @@ When a shot is a few frames too long or short:
 - Last: a hold on the last frame of 4 to 6 frames, if the frame is
   still and clean.
 
+## Repair order between real and generated footage
+
+When a shot needs more than a retime, work in this order: interpolate
+first (where a frame-adding service is connected; the suite does not
+offer it [S19]), then enlarge only accepted shots, then grade last.
+Enlarging before interpolating magnifies the smear, and grading before
+either means the colourist grades twice. A reframe saves nothing across
+the delivery matrix when the wide frame is still needed: the wide
+version must be made anyway, so check the matrix before you crop. Grain
+on a merge is one layer over the whole merge, see [generated
+faults](generated-faults.md), Texture across a merge.
+
 ## Writing speed in the `rough-cut`
 
 In the shot row's `why`, write the percentage and the reason: "112 per

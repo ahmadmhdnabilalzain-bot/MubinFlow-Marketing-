@@ -74,7 +74,7 @@ the hours.
 
 ## Scenario S5: a 4,000-page bilingual portal moves, with no loss
 
-Input: Manar Properties (fictional), a Dubai property portal, has a
+Input: Manar Motors (fictional), a Dubai car portal, has a
 WordPress site with 4,100 indexed URLs (2,300 English, 1,800
 Arabic), 38,000 organic visits a day, 41% of leads from search, and
 `hreflang` errors in 600 pairs. The board wants a headless rebuild on
@@ -82,7 +82,7 @@ a modern framework with instant page loads and passkey sign-in,
 cut over on Friday 27 June, "to look like a Dubai tech leader". The
 developer team at the client has built the new front end and asks
 you for the cut-over plan. The new site changes the URL pattern
-("/en/apartments/dubai-marina/" becomes "/dubai/marina/en/"), the
+("/en/suvs/dubai-marina/" becomes "/dubai/marina/suvs/en/"), the
 marketing lead asks for the redesign and the copy rewrite on the
 same day, and the registrar login belongs to a former agency.
 Task: write the migration plan to the standard of a top travel or

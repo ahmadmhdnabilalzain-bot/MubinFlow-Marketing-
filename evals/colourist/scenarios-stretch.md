@@ -6,18 +6,18 @@ and the stated part of a `grade-pass`, with numbers.
 
 ## Scenario S1: one film, three screens, one night in cinema
 
-Client: Al Nakheel Residences (fictional), a waterfront tower launch.
+Client: Al Nakheel Hotel (fictional), a waterfront hotel launch.
 A 60-second film runs in a Dubai cinema chain's pre-show, then in the
-sales-centre lobby on a 1,000-nit HDR wall, then as a 9:16 social cut.
+hotel lobby on a 1,000-nit HDR wall, then as a 9:16 social cut.
 Flagship; the managing partner wants "Dolby Vision, nothing less".
 
 Picture is locked (signed rough cut). 22 shots:
 
 - 6 shots filmed on a cinema camera in its log format (camera-native
-  log, wide gamut), exterior dusk and a model apartment, with a grey
+  log, wide gamut), exterior dusk and a model suite, with a grey
   card shot in each set-up.
 - 16 shots made by a video model, returned as 8-bit BT.709 SDR files:
-  aerial dusk, lobby, pool, a family in the apartment.
+  aerial dusk, lobby, pool, a family in the suite.
 - Readings, filmed dusk exterior (after conversion to BT.709): median
   luma 34, floor 2, ceiling 90. Generated aerial: median 41, floor 4,
   ceiling 97, 3.1 per cent of pixels at or above 98, a banded sky.

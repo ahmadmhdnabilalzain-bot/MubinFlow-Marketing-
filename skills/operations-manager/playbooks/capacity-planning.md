@@ -40,6 +40,27 @@ measure only; they never set or discount a price.
    when each person has a weekly percentage. Target 80 per cent or
    less; 70 per cent where urgent requests are common [judgment]
    (see [utilisation](../frameworks/utilisation-queues.md)).
+3a. **The estimating-bias check.** Run it before step 4, whenever the
+   question is "can we take this client", a load plan or "is the team
+   over". Done when each of the five items below is written.
+   1. Overrun ratio per task type from finished work: actual hours
+      over estimated hours. Take the mean and the 85th percentile.
+      Done when both ratios and their n are written.
+   2. Corrected demand = planned hours x each ratio. Show load three
+      ways: as estimated, on the mean ratio, at the 85th percentile,
+      with the gap in hours to the 80 per cent line at each. Run
+      `node skills/operations-manager/scripts/capacity-check.mjs
+      --available H --planned H --pairs est:act,est:act`.
+   3. Fix the bias, not only the dates: name the task types that
+      overrun, re-estimate them from the log, and put a monthly
+      check of estimate against actual in the change log. Done when
+      one named type has a new standard estimate and a read date.
+   4. Say the queue effect in one sentence: waiting grows steeply as
+      load nears 100 per cent (for a settling queue the wait factor
+      is rho / (1 - rho)); at or above 100 per cent the backlog
+      grows without limit. So the plan target stays at 80 per cent.
+   5. Worked example:
+      [Najma Design](../examples/capacity-bias-abu-dhabi.md).
 4. Mark every cell above 80 per cent. For each: move work, shift a
    date, add a freelancer or an agent, or accept with the reason and
    the name of the person who decides. Done when no red cell is silent.

@@ -72,12 +72,54 @@ records what a plan must know of each tool so a shot row is possible.
   10 x 20 = AED 200 on the sheet and AED 1,000 as price (x 5). No
   discount. If the client asks for a cheaper variant after paying the
   first instalment: the payment is final, the variant is a change order
-  priced the same way (sheet / 0.9, then x 5) and paid first.
+  priced the same way (sheet / 0.9, then x 5) and paid first. The
+  x 5 does not apply to a shoot (4gc): see "A shoot" below.
 - `packages/delivery-profiles`: each destination's size, rate and
   loudness as data, and the file checker. The plan names a profile
   id, never a copied figure.
 - `packages/beat-gate`: the check that a piece beats the client's own
   and the rivals' work; it applies to the social workflow's pieces.
+
+## A shoot
+
+A booked shoot is real-world work. It is priced from the shooter's own
+price lines, never from the cost sheet (4gc, 4fz).
+
+1. Take the shooter's own price lines for the request: session length,
+   per item, extras, travel, an added hour. Add them. Done when every
+   line the shooter quoted is in the sum and none is invented.
+2. The agency price is that sum plus 20% (4gc). Not x 5: x 5 is the
+   cost sheet's rule for generation and compute. Done when the quote
+   shows the sum, the 20% and the price.
+3. A change order that adds hours adds the shooter's line plus 20%.
+   It is paid first, like any change order.
+4. Permits, location fees, ad spend and licences are pass-through
+   lines at what they cost, no margin (4ch).
+5. A service with no set price takes the higher end of three dated UAE
+   sources (4fz); write the three dates beside the three figures.
+6. Run `scripts/price-lines.mjs <lines.json>`. Each line has a name, a
+   kind (sheet, generated, shoot, pass-through), a cost and an optional
+   qty. It returns the price per kind and the total. Done when the
+   total on the quote equals its output.
+
+Worked case (fictional, Bayt Rutab Dates, a Fujairah date farm): a
+two-session product shoot, a mall display fee and a generated end card.
+
+| Line | Kind | Shooter's cost, AED | Price, AED |
+|---|---|---|---|
+| Two sessions at 2,200 | shoot | 4,400 | 5,280 |
+| 24 items at 45 | shoot | 1,080 | 1,296 |
+| Prop stylist | shoot | 600 | 720 |
+| Travel to Fujairah, two days at 350 | shoot | 700 | 840 |
+| One added hour | shoot | 400 | 480 |
+| Mall display fee | pass-through | 1,200 | 1,200 |
+| End card, 3 kept shots at 18 / 0.9 = 20 | generated | 60 | 300 |
+
+The shooter's own price lines add to 7,180; plus 20% is 8,616. The
+fee passes through at 1,200. The end card is sheet 60 x 5 = 300. The
+total is 10,116. If the client later adds an hour, the change order is
+400 x 1.2 = 480, paid first. The same 7,180 x 5 would be 35,900, which
+is wrong for a shoot.
 
 ## The finishing and mixing tools
 

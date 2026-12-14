@@ -66,7 +66,7 @@ the kit designer's craft.
 
 ## Sector rules
 
-Health, finance, legal, real estate and education advertising is
+Health, finance, legal and education advertising is
 regulated. Use the sector frameworks to flag items, never to state a rule;
 `compliance` and the client decide.
 

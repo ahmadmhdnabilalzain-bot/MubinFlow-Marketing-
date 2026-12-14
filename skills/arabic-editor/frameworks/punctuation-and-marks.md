@@ -44,6 +44,46 @@ direction problems in mixed lines: see the mixed-direction framework.
    Latin name or a number, so they do not take part in the reordering.
    [judgment]
 
+## Joining and stretching
+
+Read when a layout asks for stretched names, forced joins or "justified"
+Arabic. Three different things get mixed up; keep them apart. [S2]
+[unverified here: how a given font and engine render each]
+
+1. **Read what the requirement asks for** and answer that, not your own
+   view of the characters. Done when the finding quotes the
+   requirement's words.
+2. **Separate the three things.**
+   - Tatweel U+0640 is a character in the string. It breaks search,
+     matching and name equality, because "عبـدالله" is not the string
+     "عبدالله".
+   - Kashida justification is done by the layout engine at render
+     time. It changes no string.
+   - ZWJ U+200D forces a join and ZWNJ U+200C stops one. Both are
+     invisible characters inside the string.
+3. **Never rewrite a set of display names to meet it.** Ask the client
+   and the designer which names are affected, and keep the raw string.
+   Done when the list of affected names is in the client question.
+4. **Give a test plan:** render the string in the named font, search
+   for the string, match it against the raw name held in the data.
+   Run `node skills/arabic-editor/scripts/joining-scan.mjs <strings>`
+   to list U+0640, U+200C, U+200D, U+200E, U+200F and U+061C with
+   positions. Done when each string has a scan line.
+
+Worked example (Nujoom Rewards, fictional loyalty card). The layout
+asks: "stretch each member name to fill the strip". The designer's
+file holds "عبـــدالله", "مريم" and a name typed with a ZWNJ.
+Scan: the first has three tatweels (positions 2, 3, 4), the second
+none, the third a ZWNJ at 1.
+Finding (level 3): the first string is a different string from the
+member's name, so a search for "عبدالله" misses it and the card no
+longer matches the member list. Answer to the requirement: ask the
+layout engine to justify (kashida at render), leave every stored name
+raw. Client question through the account manager: which members' names
+sit on the card, and is the ZWNJ in the third name intended? Test
+plan: render all three in the named font, search each raw name, match
+each against the member list. Not run here: the render.
+
 ## Worked mini-example
 
 Draft: "هل تبحث عن قهوة طازجة? اطلب الآن!!!" Findings: Latin question

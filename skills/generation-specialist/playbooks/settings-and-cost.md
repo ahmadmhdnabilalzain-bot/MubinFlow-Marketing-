@@ -55,6 +55,8 @@ ceilings); `production-plan` destinations. Dated field facts:
    undated figure is a placeholder, not an estimate).
 4. Count attempts. `attempts` is 1 or 2. The estimate of an asset is its
    worst case: the single-attempt estimate times its attempts [judgment].
+   This is the reserve, not the price: the quote is the line in "Price
+   from the plan" below.
    A failed or moderated request is not charged and a queued one cancelled
    before it starts is refunded [S16][S19]; do not count those as spent,
    but do not plan on them either.
@@ -65,10 +67,39 @@ ceilings); `production-plan` destinations. Dated field facts:
    piece. Done when total is at or under it; if over, remove an asset, cut
    a setting to the delivery size or ask the Creative Director for the
    difference. The model never steps down. Never under-estimate to fit.
+   The reserve stays the worst case; the quote is not the total.
    Accept rows of an edit or a reframe name frame 0 and the last frame
    of the master as unchanged, and the check is made on both.
 7. Note the outputs' retention: files are kept seven days after the
    request, then deleted; the host stores the accepted assets [S19].
+
+## Price from the plan
+
+Use when asked to price, quote, give a cost per shot or judge an
+observed rate. The reserve and the price are two numbers.
+
+1. Write the reserve: the worst case the plan may spend, two attempts
+   per asset. It is the agency's exposure, never the client's figure.
+   Done when it is a number with its date.
+2. Write the price as one line per kept shot: the cost sheet's unit
+   cost / 0.9, then x 5, in AED (`LEDGER.md` 4de, 4ch). Spare attempts
+   are not billed, and no line is written attempt by attempt. Done
+   when the quote has one line per kept shot and no attempt line.
+3. Read the observed accept rate to decide whether the job is ready
+   and how to move by risk. It never changes the price. If the cost
+   per accepted shot (unit cost / observed rate) is above unit cost /
+   0.9, the gap is the agency's: one line to the managing director
+   (4gi), never into the quote. Done when the gap is in that line and
+   the quote is unchanged.
+4. A shoot is the shooter's price lines + 20% (4gc), not x 5. A
+   licence or a stock plate is a pass-through at cost (4ch). Done
+   when each line carries its own rule.
+5. Run `node skills/generation-specialist/scripts/price-line.mjs
+   <unit> <shots> [observed-rate]`. It returns the line, the total and
+   the gap. Done when the quote and the note use its figures.
+
+Worked example:
+[a Ras Al Khaimah resort reel](../examples/rak-reel-quote.md).
 
 ## What each setting costs, in direction [judgment unless tagged]
 

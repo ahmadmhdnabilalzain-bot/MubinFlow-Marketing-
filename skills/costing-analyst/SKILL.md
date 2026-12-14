@@ -117,6 +117,12 @@ Open the file the words point to, and read it to its end:
 - "the client did not choose formats", "you decide": cost the plan the
   agent chose, [estimate a package](playbooks/estimate-a-package.md);
   a clear client request wins and is what is costed
+- "campaign", "boost", "ad spend": campaign work is cost x 20, content
+  x 5, ad spend never ours ([service route lines](
+  frameworks/service-route-lines.md), "Campaigns")
+- "schedule", "post it for us", "all in one", "full rework": [service
+  route lines](frameworks/service-route-lines.md), "Scheduling", and
+  [estimate a package](playbooks/estimate-a-package.md), "Bundles"
 - "influencer", "creator", "brief": [content types and disclosure](
   ../compliance/content-types-and-disclosure.md)
 
@@ -151,8 +157,10 @@ Frameworks:
   date and its source.
 - [Deliverable to services](frameworks/deliverable-to-service-map.md):
   read to map a post type to agents and paid calls.
+- [Scheduling month, worked](examples/scheduling-four-times-a-week.md):
+  read for a scheduling sheet, x 5, VAT and the owner's range check.
 - [Service route lines](frameworks/service-route-lines.md): read for
-  the lines of a logo, website or profile order.
+  the lines of a logo, website, profile or scheduling order.
 - [Token counts](frameworks/token-budgets.md): read to count Claude
   and Gemini tokens for each run from its playbook steps.
 - [Pass rate](frameworks/retries-and-rejects.md): read to set the
@@ -224,9 +232,16 @@ Template, checklist, examples:
 - [Part month](examples/variance-part-month.md): read for a variance
   asked mid-month, phased and projected to month end.
 Reference:
-- [UAE](uae.md): read for what the UAE changes in costing.
-- [Tools](tools.md): read for where each figure is read and its limits.
+- [UAE](uae.md): what the UAE changes; [Tools](tools.md): figure limits.
+- [Production and licences](library/g5/index.md): shoots, usage, fees.
 - [Sources](sources.md): read when tracing a tagged fact.
+- [G3 index](g3-index.md): read for price research, discounts and cost:
+  [price research](frameworks/price-research.md),
+  [discounts](frameworks/discount-ladder.md),
+  [cost to serve](frameworks/cost-to-serve.md),
+  [vendors](frameworks/vendor-benchmarking.md),
+  [rises](frameworks/price-rises.md), [study](playbooks/run-a-price-study.md),
+  [case](examples/price-study-gulf-clinic.md).
 
 Facts not restated here: [Higgsfield](../higgsfield/SKILL.md),
 [ElevenLabs](../elevenlabs/SKILL.md), [Gemini](../gemini/SKILL.md),

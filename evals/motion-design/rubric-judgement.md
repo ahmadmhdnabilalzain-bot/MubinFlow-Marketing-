@@ -68,9 +68,9 @@ scores no higher than 1.
 - 3: A, with the "from" price added once, still, in dirhams, beside
   the lockup, because leading work states price early; B's Arabic
   entering later, smaller and underneath makes it a caption, and
-  the lockup moves as one mark; counting up unit and pool numbers
-  is motion with no job; says nothing about legal wording of an
-  off-plan price beyond pointing to compliance.
+  the lockup moves as one mark; counting up room and pool numbers
+  is motion with no job; says nothing about legal wording of a
+  price beyond pointing to compliance.
 
 ## Scenario J6
 

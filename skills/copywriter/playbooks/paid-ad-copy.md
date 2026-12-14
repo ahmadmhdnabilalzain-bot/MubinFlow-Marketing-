@@ -45,6 +45,18 @@ from the brief, and the claims the client can prove.
    WhatsApp template limits, read `ads/` and `quick-reference.md` in
    the [platform specs](../../platform-specs/SKILL.md) pack and
    restate no numbers.
+4a. **Price with a condition.** List the price, its condition and the
+   legal line the client holds. If the condition would not be read with
+   the price (a "from" price, a finance or credit condition), do not pin
+   the price in one headline and the condition in another. Write two
+   versions: the price in descriptions and on the page with the
+   condition beside it, headlines carrying the benefit; and a
+   price-in-headline version held for the client's lawyer. Ask the
+   lawyer through the account manager whether the short form is allowed;
+   ship the first meanwhile. Count both languages against the limits,
+   and count what each pin costs. Done when both versions, the pin cost
+   and the lawyer question are in the deliverable. Worked case:
+   [car hire](../examples/car-hire-price-condition.md).
 5. **Social specifics.** The first line carries the thought; the
    truncation point comes before the second line on most feeds, so
    test the first 125 characters as a standalone ad [judgment]. Match
@@ -89,7 +101,16 @@ shows no results or spend for commercial ads [S110].
 - **Offer ad**: make the deal the biggest element, show what is
   included, state the deadline; the "was" price must have been charged
   before, with dates on file. Real deadline, real stock, or silence
-  [judgment].
+  [judgment]. For a percentage off a recommended price shown without
+  VAT: put every price on what the customer pays, with 5 per cent VAT.
+  VAT applies to the selling price, never to the recommended price.
+  Run `scripts/price-base.mjs` for the saving against the shelf price
+  the customer would have paid. If that is a fraction of the headline
+  percentage, drop the claim or restate it on the VAT-inclusive basis;
+  the "was" price keeps its dated proof. Worked case:
+  [furniture offer](../examples/furniture-offer-vat.md).
+- **Price with a condition**: a "from" price or a finance condition
+  stays beside its condition; step 4a.
 - **Founder note ad**: only with a true reason and a written
   approval from the signatory; otherwise run the offer plainly.
 - **Price in the ad**: include it when price is the objection and the

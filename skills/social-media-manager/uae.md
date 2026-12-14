@@ -262,7 +262,7 @@ date read before acting.
   platform's prohibited list first. [S86]
 - Financial and tax advice: no promise of outcome; date every rule
   stated; the firm's partner signs.
-- Real estate, education, offers and promotions need prior approval
+- Education, offers and promotions need prior approval
   from the competent authority under the legacy advertising guide. [S108]
 
 Guidance for marketers, not legal advice; check the primary source and note the

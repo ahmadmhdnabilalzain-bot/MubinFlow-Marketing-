@@ -2,7 +2,7 @@
 
 Verified: 2026-12-10
 
-Use when copy is for a licensed health, property or financial business
+Use when copy is for a licensed health or financial business
 and you must know which regulator's rules shape the words and which
 fixed lines must appear. Read after
 [policy-safe wording](policy-safe-wording.md) (the three layers and the
@@ -41,19 +41,6 @@ do with them at the keyboard.
 - **Order**: draft, claims log, the medical director's written
   approval (Dr Reem at Sahaab), then the Creative Director's
   acceptance after the gates, then client release (LEDGER 4a).
-
-## Property (an off-plan or rental advertiser)
-
-- Rulebook route: the emirate's real-estate regulator and its permit
-  system (Dubai: the Land Department's regulator; Abu Dhabi: its
-  own registry). Detail: `real-estate-advertising.md`.
-- **Lines you leave room for**: the permit number and QR code on each
-  advert, the advertiser's name as on the permit, the company name.
-  Plan the word count around them.
-- **Words you do not write**: guaranteed returns, "ready" for an
-  unfinished building, a distance in minutes without a map source, a
-  render shown as the finished product. Label renders "artist's
-  impression".
 
 ## Before-and-after pictures are not proof
 
@@ -99,7 +86,7 @@ the rule is:
 ## Platform and media rules, all sectors
 
 - Ad labels, creator disclosure and permits, and platform ad policies
-  for health, finance and property: `advertiser-and-creator-permits.md`,
+  for health and finance: `advertiser-and-creator-permits.md`,
   `content-types-and-disclosure.md`, `platform-ad-policies-meta-google.md`.
 - Every claim is in the claims log with evidence, date and decision
   ([claims](specificity-proof-claims.md)).

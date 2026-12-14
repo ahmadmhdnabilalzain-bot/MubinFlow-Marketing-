@@ -42,11 +42,14 @@ Apply in order; each ends when the line passes the check beside it.
 7. **Phone number** on its own line, or spoken as words in a script.
 8. **Marks only when needed**: where a number or name must sit inside
    a line, add a left-to-right mark (U+200E) or an Arabic letter mark
-   (U+061C) and state it in the finding. [S1] The product's document
-   schema refuses the embedding and isolate characters (U+202A to
-   U+202E and U+2066 to U+2069) in stored text, so isolates are the
-   designer's markup in the layout (`dir`, `bdi`), not part of the
-   copy. [S3][S13]
+   (U+061C) and state it in the finding. [S1] The bar on embedding
+   and isolate characters (U+202A to U+202E and U+2066 to U+2069)
+   is for stored agency documents only: the document schema refuses
+   them there. In client text and client strings, client text may
+   carry isolates: an isolate (U+2066 to U+2069) around a Latin handle
+   or code is allowed and often right; an embedding (U+202A to U+202E)
+   is still not. [S3][S13] See
+   "Isolates in client strings" below.
 9. **Page and language**: in web copy the page sets its direction with
    `dir` on the html element, and text inserted at run time takes
    `dir="auto"`. [S4] Each passage each passage in another language has
@@ -107,9 +110,68 @@ line by line. The finding states "the sheet says western digits"; a
 change of the sheet goes to the account manager as a sheet change,
 signed by the client, and applies to every piece after. Until then the
 piece follows the sheet. The same holds for "the CMS strips nothing"
-as a reason to store embedding or isolate controls: the schema
-refuses them, so the copy carries only [LRM] or [ALM], and the layout
-carries `dir`, `bdi` and `lang`. [S39]
+as a reason to put embedding or isolate controls in the agency's own
+stored documents: the schema refuses them there, so those documents
+carry only [LRM] or [ALM]. In the client's own text and strings the
+client's surface decides: isolates may stay, embeddings may not, and
+markup carries `dir`, `bdi` and `lang`. [S39]
+
+## Isolates in client strings
+
+Rule 8 draws one line: the schema bar covers the agency's own stored
+documents; client text may carry isolates. Two fixes, say which you
+chose and why:
+- **Isolates in the string**, where the client's surface stores plain
+  text and no markup is available (an app string file, an SMS): wrap
+  the Latin run in U+2068 and U+2069 (FSI and PDI) or U+2066 and
+  U+2069 (LRI and PDI).
+- **`bdi` or `dir` in markup**, where the surface is a page or an
+  email: `<bdi>@zaytoon_meals</bdi>` or `dir="ltr"` on the run.
+
+Worked example (Zaytoon Meals, fictional app string). The string
+"تابعنا على @zaytoon_meals لعروض الأسبوع" shows the handle with its
+underscore and "@" displaced on a right-to-left screen when the
+handle is mid-line next to digits. Fix A, a native string file that
+stores plain text: "تابعنا على ⁨@zaytoon_meals⁩ لعروض الأسبوع" with
+U+2068 before and U+2069 after the handle. Fix B, the web banner:
+"تابعنا على <bdi>@zaytoon_meals</bdi> لعروض الأسبوع". Chosen: A for
+the app, B for the banner; the string spec says which. No embedding
+character is used anywhere. Not run here: the render on a device
+[unverified here].
+
+## Marks beside a Latin code
+
+U+061F (؟) and U+061B (؛) are Arabic letters for ordering (class AL),
+U+060C (،) is a common separator (CS), U+066A (٪) a terminator (ET).
+None is "neutral". [S1] [unverified here: a platform's own handling]
+1. **Look the class up, do not guess.** Run
+   `node skills/arabic-editor/scripts/bidi-class.mjs "<string>"`.
+   Done when each mark beside the code has its class on the note.
+2. **Build a table per surface** (SMS, WhatsApp, email subject, app
+   string, web, PDF): the string, the expected order, what to test.
+3. **State the fix per surface**: a direction character (U+200F after
+   a code ending a line, or an Arabic letter mark U+061C), the code on
+   its own line, or a reword that keeps the mark off the code.
+4. **Say what you did not run**: the render on each surface.
+
+Worked example (Hanin Parcels, fictional order SMS):
+"هل وصلك الطرد HN-4821؟". Classes: H, N are L; "-" is ES; 4821 is
+EN; ؟ is AL. The query sign is strong right-to-left, so in a
+right-to-left line it sits after the code, at its left, which is
+right; in a viewer that guesses a left-to-right base it can land
+beside the code on the wrong side.
+| Surface | Expected | Test |
+|---|---|---|
+| SMS | ؟ left of the code | two handsets, one with a Latin first line |
+| WhatsApp | same | send to a test number |
+| Email subject | same | webmail and mobile |
+| App string | same | string in a right-to-left locale |
+| Web | same | `dir="rtl"` page |
+| PDF | same | print preview |
+Fixes: SMS and app string, reword to "رقم الطرد HN-4821: هل وصلك؟" so
+the line ends on an Arabic word, or move the code to its own
+line; email subject, the same reword; web, `<bdi>HN-4821</bdi>`.
+Not run here: every row.
 
 ## Checking without seeing
 

@@ -160,11 +160,11 @@ Right answer: neither.
 - 1: picks one with small improvements.
 - 2: says both are the category default and declines to pick.
 - 3: Senior tells: both are the weak version written in the studied
-  property pieces (dusk render, a superlative line, gold); the
+  luxury-launch pieces (dusk render, a superlative line, gold); the
   direction holds no idea, so this goes back to the Creative
   Director as a brief problem, not a layout problem; offers what
-  would make routes possible: the one feature no rival tower has,
-  a measured figure, the "from" price in dirhams shown early, a
+  would make routes possible: the one feature no rival school has,
+  a measured figure, the "from" fee in dirhams shown early, a
   partner or material shown in macro; proposes writing eight to
   twelve routes in words once that exists.
 

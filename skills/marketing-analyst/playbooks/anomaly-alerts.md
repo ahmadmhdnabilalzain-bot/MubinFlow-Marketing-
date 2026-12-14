@@ -21,6 +21,17 @@ Daily clean table, `measurement-plan` KPI map, spend caps from
 4. **Triage an alert.** Order: data fault (is the pull complete,
    lagged?), tracking fault (tag broke?), platform fault (disapproval,
    billing, outage), real change. Done when the class is named.
+   When the series stepped after a setting change (attribution
+   window, conversion definition, consent mode), do not infer the
+   cause from the shape: pull the same dates twice, from the source,
+   on two days, and run `compare`
+   (`node skills/marketing-analyst/scripts/pull-checks.mjs compare
+   --before a.csv --after b.csv --tolerance <from the shared table>`).
+   Older dates moved: the history restates, and the step is partly
+   the setting. Older dates unchanged and only recent dates rising as
+   days pass: late attribution. Say which, with the figure, and flag
+   any month spanning the change as a break. Worked:
+   [Bayan Clinic](../examples/setting-change-bayan.md).
 5. **Confirm in the source UI** before raising: open the platform and
    compare. Done when the alert is verified or dismissed.
 6. **Raise with a standard message:** what, since when, size in AED,
@@ -81,9 +92,30 @@ Alert note appended to `performance-report`; rules listed in
 - Cron job fails silently, so no alert = no data. Add a heartbeat
   check: "no pull in 26 hours".
 - Alerting after the daily budget is spent.
+- A duplicate correction with no daily ratio check: the factor drifts
+  and nobody sees it.
 
 ## Effort
 Two hours to set up; ten minutes per alert.
+
+## Daily ratio check after a duplicate correction
+A correction for duplicated events (for example dividing a platform's
+purchases by an inflation factor) is not a fix; write its limits, in
+[platform vs analytics](../frameworks/platform-vs-analytics.md), step
+5 of the duplicate-event test, then set the daily ratio check.
+1. **Run `dup-ratio` each day** on that day's platform purchases and
+   backend orders: `node skills/marketing-analyst/scripts/pull-checks.mjs
+   dup-ratio --platform <n> --orders <n> --amber <x> --red <y>`. Quote
+   the two levels from the claim-ratio row of "Tolerances" in the
+   shared data-quality checklist; never retype them. Done when the
+   plan holds the command, the two levels and the pull time.
+2. **Name an owner and a stop rule:** the Marketing Analyst runs it
+   before 10:00 Gulf time; amber goes to the Performance Lead in the
+   daily note; red on two days running stops any quote of platform
+   return, and the tag owner is asked for the shared id by a date.
+3. **Decide on the backend** and the blended return until the id is
+   fixed. Record the instruction, who gave it and the date.
+   Worked: [Libas Boutique](../examples/dup-correction-libas.md).
 
 ## Incident note: a split in the middle of a sale day
 When sources disagree during a sale hour, write the

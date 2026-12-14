@@ -9,16 +9,6 @@
 - supports: private-sector Ramadan hours cut by two hours a day; flexible or
   remote work allowed
 
-## S2
-- title: Real Estate Ad Permit
-- publisher: Dubai Land Department
-- url: https://dubailand.gov.ae/en/eservices/real-estate-ad-permit/
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Trakheesi permit scope, one working day completion, fees, broker
-  documents
-
 ## S3
 - title: Issue License / Renew License for a Health Advertisement
 - publisher: Ministry of Health and Prevention (UAE)
@@ -329,3 +319,162 @@
   the change, its cost and target date; an impact assessment follows
   (technical, service, charges, resources, cost of not changing, plan);
   the supplier implements a change only once the buyer authorises it
+
+## S6500
+- title: Frequently Asked Questions (filming permits and script approval)
+- publisher: Dubai Film and TV Commission
+- url: https://www.filmdubai.gov.ae/s/faq
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: filming permit approval one working day subject to location
+  owners; registration two working days; TV series 20 to 25, feature films 10
+  to 15, documentaries 10 to 20 working days; no permit for weddings, events,
+  education, press conferences, personal use; script approval free;
+  international companies use a local company
+
+## S6501
+- title: Events Licensing System
+- publisher: Department of Culture and Tourism Abu Dhabi
+- url: https://dct.gov.ae/en/e.services/events.licensing.system.aspx
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: applications through the Abu Dhabi Events Licensing System on
+  TAMM; events with speakers submitted at least five working days ahead;
+  registration limited to venue owners and organisers with a relevant trade
+  licence
+
+## S6502
+- title: The Scrum Guide (November 2020)
+- publisher: Ken Schwaber and Jeff Sutherland
+- url: https://scrumguides.org/scrum-guide.html
+- published: 2020-11
+- retrieved: 2026-12-13
+- tier: P
+- supports: sprint of one month or less; planning eight hours, review four,
+  retrospective three for a month; daily 15 minutes; sprint goal; refinement;
+  definition of done
+
+## S6503
+- title: Government Functional Standard GovS 002: Project delivery, version
+  2.1
+- publisher: UK Government Project Delivery (Infrastructure and Projects
+  Authority)
+- url: https://projectdelivery.gov.uk/library-products/government-functional-standard-govs-002-project-delivery/
+- published: 2025-09-01
+- retrieved: 2026-12-13
+- tier: P
+- supports: continuing business justification and stopping unjustified work;
+  closing: outcomes confirmed, unfulfilled requirements documented, ongoing
+  risks and benefit tracking handed over and accepted, team reassigned;
+  lessons captured and used (read as search excerpts of principles and clause
+  6.4.8)
+
+## S6504
+- title: Benefits practitioner workbook, Part A: overview of benefits
+  management in government
+- publisher: UK Government Project Delivery
+- url: https://projectdelivery.gov.uk/library-products/benefits-practitioner-workbook/part-a-an-overview-of-benefits-management-in-government/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: benefits reassessed through the work; actual realisation tracked
+  against plan once triggered; business case built in stages (read as a search
+  excerpt)
+
+## S6505
+- title: GAO Schedule Assessment Guide: Best Practices for Project Schedules
+  (GAO-16-89G)
+- publisher: US Government Accountability Office
+- url: https://www.gao.gov/assets/d1689G.pdf
+- published: 2015-12-22
+- retrieved: 2026-12-13
+- tier: P
+- supports: best practice 8 schedule risk analysis by simulation: confidence
+  in the date, reserve for a confidence level, high-priority risks;
+  optimistic, most likely, pessimistic fields; best practice 6 resource
+  levelling and the risk-critical path may differ from the static critical
+  path (read as search excerpts; direct download refused)
+
+## S6506
+- title: NASA Lessons Learned, and Review of NASA's Lessons Learned
+  Information System (IG-12-012)
+- publisher: NASA and NASA Office of Inspector General
+- url: https://oig.nasa.gov/docs/IG-12-012.pdf
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: system holds official, reviewed lessons; lessons submitted by
+  individuals and projects, reviewed by committees, uploaded by a curator
+  (read as search excerpts)
+
+## S6507
+- title: OpenProject user guide: Gantt chart; Team planner
+- publisher: OpenProject GmbH
+- url: https://www.openproject.org/docs/user-guide/gantt-chart/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Gantt chart dates changed by dragging, dependencies added in the
+  chart; team planner is an Enterprise add-on
+
+## S6508
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: World Wide Web Consortium (W3C)
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2024-12-12
+- retrieved: 2026-12-13
+- tier: P
+- supports: WCAG 2.2 is a W3C Recommendation dated 12 December 2024
+
+## S6509
+- title: Web Vitals
+- publisher: Google (web.dev)
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: LCP within 2.5 seconds; INP 200 milliseconds or less; assessed at
+  the 75th percentile of page loads, mobile and desktop separately
+
+## S6510
+- title: Federal Law No. (11) of 2023 concerning procurement in the federal
+  government
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/2165
+- published: 2023
+- retrieved: 2026-12-13
+- tier: P
+- supports: regulates procurement of the UAE federal government (read as the
+  portal's summary; the full text download was refused)
+
+## S6511
+- title: Advertiser Permit
+- publisher: National Media Authority (UAE)
+- url: https://www.nma.gov.ae/en/who-we-are/initiatives/advertiser-permit
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: permit duration one year for residents, three months for visitors;
+  no processing time stated on the page
+
+## S6512
+- title: ZA06 Advertisement Permit (Road Ads)
+- publisher: Ras Al Khaimah Municipality
+- url: https://sanad.mun.rak.ae/docs/en/services-card-english-temp-30
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: 16 working days to obtain the advertisement permit
+
+## S6513
+- title: Continuous improvement assessment framework (GovS 002 version 2.1)
+- publisher: UK Government Project Delivery
+- url: https://projectdelivery.gov.uk/library-products/continuous-improvement-assessment-framework-html/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: closing practice area: arrangements for tracking post-closure
+  outcomes and benefits; those owning benefits after closure are identified
+  and accept responsibility (read as a search excerpt)

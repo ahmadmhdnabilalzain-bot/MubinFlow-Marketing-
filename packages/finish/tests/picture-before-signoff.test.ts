@@ -60,7 +60,7 @@ describe("export-picture before the design is signed", () => {
     expect(s.message).toMatch(/not-ready: the production-plan is/);
   });
 
-  it("lets the designer call media_make: the plan is the gate",
+  it("does not let the designer call media_make: only the specialist",
     async () => {
       const r = await pictureRig(["1:1"]);
       const h = await r.run("graphic-designer", "design-deliverable");
@@ -68,7 +68,6 @@ describe("export-picture before the design is signed", () => {
         act: "make", piece: PIECE, plan: { artifact: "generation-plan",
           version: 1 }, asset: "a1", key: "make-k00001",
         promptData: "A cup of coffee." }));
-      expect(m.message).not.toMatch(/not-your-task/);
-      expect(m.message).toMatch(/plan-refused/);
+      expect(m.message).toMatch(/not-your-task/);
     });
 });

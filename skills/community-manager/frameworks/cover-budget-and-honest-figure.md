@@ -79,6 +79,42 @@ After the figures: the items still open with an owner and a date, the
 missed emergency told to the client contact the same day, and the
 number to beat next week. Say in the report that targets are judgment.
 
+## 6. Cover design for a part-time budget
+
+A few funded hours are a design, not a thinner copy of full cover.
+
+1. Count the hours with a name against them first
+   ([Which hours count](contact-hours-matrix-and-cover-gap.md)). Done
+   when the weekly figure is written.
+2. Design the staffed band: the funded hours, in blocks (section 4).
+   Done when each block has a day, a time and a class.
+3. Add an on-call phone route for the urgent classes (emergency,
+   regulated, fraud, law): the client's named person, two numbers, 15
+   minutes, any hour. Done when both numbers are on the page.
+4. Add a weekend check: one 30-minute look at the inbox on the first
+   weekend day, even when no block falls there. Done when it has a time.
+5. Name the gap: the hours with no route get the approved holding line
+   inside the window and a stated gap ("nobody reads from Thursday 13:00
+   to Saturday 09:00"). Done when the gap is in the report in hours.
+6. Run `node scripts/rates.mjs cover --hours ... --events ... --handling
+   <hours> --seat 40` for the events in the gap and the seats the
+   handling needs, rounded up.
+
+## 7. The headline figure
+
+One figure, not two. The staffing headline is the number of agents the
+funded hours need, with the check steps (reading, the second look,
+the log) counted inside those funded hours.
+
+1. Write "<n> agent(s)" once, from the rounded-up seats in section 6.
+2. The check steps are inside the funded hours; do not add one for them.
+3. Moving the checks to the agents costs more, so it is a separate
+   lever with its own cost line ([price](../uae.md)): it is offered
+   after the headline, never inside it.
+4. Never write "X, or X plus one". Done when the report has one number.
+
+Worked case: [Nadra Optics](../examples/cover-hours-nadra-optics.md).
+
 ## Worked example
 
 [Hibr Notebooks](../examples/cover-budget-hibr.md).

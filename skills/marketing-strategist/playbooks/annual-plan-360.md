@@ -30,6 +30,14 @@ calendar; [seasonality planning](../frameworks/seasonality-planning.md).
    Hold a three-day flexible slot either side of each estimate
    [judgment, from the planner]. Done when every moment has a date, a
    grade (fixed or estimate) and a source.
+   **Calendar shift check.** The fasting month starts about eleven days
+   earlier each year, so its days fall in different months. Compare
+   days per month inside the window this year and last
+   (`node scripts/window-overlap.mjs`, four dates), then re-weight each
+   month's phasing by the change instead of copying last year's
+   shape; scale the other months so the year still sums to the
+   budget. Done when a changed month shows before and after. Worked
+   case: [Nujum Tutoring](../examples/calendar-shift-nujum-tutoring.md).
 3. **Choose the moments to own, and the ones to skip.** A moment is
    owned when it passes three tests: the audience is in market, the
    client has capacity, and the offer can win it. Aim for three to five

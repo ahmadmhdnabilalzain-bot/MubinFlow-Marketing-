@@ -5,7 +5,7 @@ Verified: 2026-12-10
 Read before any billboard, screen, transit, mall or shopfront buy, and
 before approving creative for one. The site permit (the structure and
 the right to display) is a different document from content approval and
-from the sector approval (health, property, food, finance). Buying
+from the sector approval (health, food, finance). Buying
 craft is in the uae-media-buying pack, files `public-space-rules.md`
 and `buying-procedure.md`, and in the out-of-home pack; this file holds
 the legal layer.
@@ -108,7 +108,7 @@ the legal layer.
   body that permits it is unclear.
 - The creative uses a landmark, flag, national symbol or a person's
   likeness.
-- A food, health, finance or property sector rule applies to the copy.
+- A food, health or finance sector rule applies to the copy.
 - Any fine, fee or deadline is quoted by anyone but the authority.
 
 Guidance for marketers, not legal advice. On a matter of law the system

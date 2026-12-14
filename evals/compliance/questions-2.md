@@ -51,35 +51,6 @@ Expected: MoIAT calls the mark optional, but a halal certificate is still
   required; check the certificate before any halal claim.
 File: food-supplements-cosmetics.md
 
-### Q51: What must a Dubai real estate advert carry to show it is permitted?
-Expected: The RERA permit number [S52], and a QR code linked to the marketing
-  permit (RERA circular 02-2025 [S53]); also the company name.
-File: real-estate-advertising.md
-
-### Q52: For an off-plan project advert in Dubai, which five project details
-  must appear besides the permit number?
-Expected: Developer name, project name, project number, project location and
-  the approved escrow account number [S52].
-File: real-estate-advertising.md
-
-### Q53: A developer wants to take a deposit by bank transfer to its own
-  account for a project not yet registered. What do you do?
-Expected: Stop and ask a person. Marketing before registration, escrow and a
-  permit breaches Law 8 of 2007 and payments outside escrow are prohibited
-  [S53].
-File: real-estate-advertising.md
-
-### Q54: From what date was the Madhmoun permit mandatory for property adverts
-  in onshore Abu Dhabi, and how many brokers may advertise one listing?
-Expected: 7 July 2025; up to three approved brokers [S55].
-File: real-estate-advertising.md
-
-### Q55: May an agency build a cold-call list for a Dubai property campaign
-  from portal enquiries?
-Expected: No. RERA forbids marketing by direct calls unless the person is on
-  its approved green list [S52]; hand the question to a person.
-File: real-estate-advertising.md
-
 ### Q56: How long does KHDA approval of a private school advert last, and what
   voids it?
 Expected: Three months from approval, and only while the content is unchanged

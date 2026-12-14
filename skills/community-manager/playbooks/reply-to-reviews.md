@@ -32,6 +32,13 @@ facts, the voice lines, a log of replied reviews.
    private detail. Done when logged.
 3. Praise: a specific line, a first name sign-off if the voice allows,
    no offer. Done in minutes; queue weekly.
+3a. A clinic or health review: Strike the reviewer's own account
+   ([clinic review replies](../frameworks/clinic-review-replies.md)).
+   No "your visit", "your experience", "the wait you had"; speak of the
+   topic, name a role and a route; a hygiene or safety sentence goes up
+   by [pass a matter up](pass-a-matter-up.md), not into the reply. Run
+   `node scripts/reply-lint.mjs "<reply>"` on the English and the
+   Arabic. Done when it prints `clean` twice.
 4. Mixed or complaint: acknowledge the specific point; explain what
    you can and cannot do; invite them to contact by phone with the
    number; do not argue facts publicly. The client releases it (release
@@ -62,6 +69,13 @@ facts, the voice lines, a log of replied reviews.
 
 Under 60 words; no private detail; no offer; a person named for follow-up;
 every flagged review has a reason from the policy.
+
+## Hand-in check
+
+Before sending, ask: does any phrase confirm that this person visited or
+was treated? Did the script print `clean` for each language? Did a
+hygiene or safety line go up instead of into the reply? Under 60 words,
+no offer, a role named, released by the client?
 
 ## Failure modes
 

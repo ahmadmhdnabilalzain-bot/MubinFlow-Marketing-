@@ -129,19 +129,6 @@
       "from": ["skills/web-developer/SKILL.md", "docs/standards/hand-offs.md"]
     },
     {
-      "id": "request-host-access",
-      "what": "Show the client the secure host-access request",
-      "owner": "web-developer",
-      "kind": "shown-to-client",
-      "level0": "alone",
-      "level1": "alone",
-      "level2": "alone",
-      "standing": null,
-      "person": null,
-      "inProduct": true,
-      "from": ["skills/web-developer/SKILL.md"]
-    },
-    {
       "id": "read-and-back-up-client-host",
       "what": "Read and back up the client's host after their grant",
       "owner": "web-developer",

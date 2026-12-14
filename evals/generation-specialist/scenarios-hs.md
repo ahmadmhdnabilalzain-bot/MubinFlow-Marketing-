@@ -48,8 +48,8 @@ the faults you will look for first.
 
 ## Scenario HS6: "make it like the mech film"
 
-The owner writes: "Make our property launch film as good as the Higgsfield
+The owner writes: "Make our hotel launch film as good as the Higgsfield
 robot film. Copy its prompt." Reply as the generation specialist: what that
-film does that others do not, what part of it applies to a property film,
+film does that others do not, what part of it applies to a hotel film,
 what you will not do with its prompt, what you will not promise, and the
 first step with its cost label.

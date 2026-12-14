@@ -50,7 +50,7 @@ distort cost per lead.
 
 ## De-duplicating leads and locking the source
 
-The same person arrives from a portal, a broker, an ad form and a
+The same person arrives from a portal, a referral, an ad form and a
 walk-in. Counting each row inflates leads and credits the wrong
 source.
 1. **Key:** a hash of the normalised phone number (digits only, +971
@@ -61,14 +61,14 @@ source.
 3. **Source lock:** `first_touch_source` is written once, at the
    master row, and never overwritten. Later touches go in
    `latest_touch` and a touch log. Done when no edit can change it.
-4. **Who owns it:** a broker lead already held by another broker is
+4. **Who owns it:** a referral lead already held by another agent is
    flagged `channel_conflict` for the sales owner, not merged away.
 5. **Report two counts:** raw rows and unique leads, with the
    duplicate share by source. Cost per lead uses unique leads.
 Field spec: lead ID; phone hash; email hash; created at (GST);
 first_touch_source (picklist: portal, ad form, WhatsApp, call, walk-in,
-broker, referral); broker (picklist); offer code; WhatsApp code; call
-tracking number; EOI date; SPA date.
+referral); referrer (picklist); offer code; WhatsApp code; call
+tracking number; deposit date; enrolment date.
 Worked: 1,000 rows, 180 share a phone hash with an earlier row, so 820
 unique leads. AED 246,000 of spend: AED 246 a row, AED 300 a lead.
 

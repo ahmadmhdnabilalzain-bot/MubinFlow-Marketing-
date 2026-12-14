@@ -18,7 +18,7 @@ Director, not a default.
 ## Decision rules [judgment]
 
 1. Polished wins when the buyer needs to trust the institution before
-   acting: clinics, finance, legal and real estate. Where the sector
+   acting: clinics, finance and legal. Where the sector
    does not settle it, measure: run both registers as a hook test and
    keep the winner (variations framework).
 2. Creator-style wins when the buyer needs to trust a person's taste or

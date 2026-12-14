@@ -16,11 +16,10 @@ this file to choose a look or to copy a layout: see "Rules" below.
 
 ## What is in the library
 
-Fifty-five patterns, five to a category, in eleven categories:
+Fifty patterns, five to a category, in ten categories:
 
 - [Built environment](brochure-library-built-environment.md): contracting
-  and construction (CON), real estate and developers (RES), industrial
-  and manufacturing (IND).
+  and construction (CON) and industrial and manufacturing (IND).
 - [Services and technology](brochure-library-services.md): professional
   services (PRO), finance and insurance (FIN), technology and agencies
   (TEC).

@@ -817,3 +817,266 @@ pages refused automated access; every Adobe fact is tagged
   prepare-act-settle shares, three motion layers and the attention
   budget, four motion characters with their ranges, three brand
   constants, direction meanings, the six jobs of a move, frequency rule
+
+## S900
+- title: animation-timeline
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scroll() and view() as anonymous timelines, named timelines,
+  view(inline)
+
+## S901
+- title: View Transition API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: document.startViewTransition(), view-transition-name and the view-
+  transition pseudo-elements
+
+## S902
+- title: Web Animations API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Web_Animations_API
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: element.animate(), document.getAnimations(), playback and seeking
+  of animations
+
+## S903
+- title: prefers-reduced-motion
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the media feature and its reduce value for people who ask the
+  system to cut motion
+
+## S904
+- title: Understanding SC 2.3.3, Animation from Interactions
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: motion animation triggered by interaction can be disabled unless
+  essential (Level AAA)
+
+## S905
+- title: ScrollTrigger
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/ScrollTrigger/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scrub, pin and snap options; ScrollTrigger.batch() grouping
+  callbacks
+
+## S906
+- title: Flip plugin
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/Flip/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: Flip.getState() before a DOM change and Flip.from() to animate to
+  the new state
+
+## S907
+- title: GSAP standard no-charge licence
+- publisher: GSAP
+- url: https://gsap.com/community/standard-license/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GSAP and its plugins free in commercial projects when end users
+  are not charged; competing visual animation builders prohibited
+
+## S908
+- title: animate() (Motion)
+- publisher: Motion docs
+- url: https://motion.dev/docs/animate
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the animate function, its hybrid use of the Web Animations API and
+  JavaScript
+
+## S909
+- title: Lenis README
+- publisher: darkroom.engineering (studio)
+- url: https://github.com/darkroomengineering/lenis
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: a smooth scroll library by a studio, for WebGL scroll syncing and
+  parallax
+
+## S910
+- title: Remotion licence and terms
+- publisher: Remotion docs
+- url: https://www.remotion.dev/docs/license
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: free licence for individuals, up to three employees and non-
+  profits; company licence otherwise
+
+## S911
+- title: FFmpeg filters documentation
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: zoompan, xfade transitions (slideleft, hblur and others), geq, noise
+
+## S912
+- title: HyperFrames README
+- publisher: HeyGen
+- url: https://github.com/heygen-com/hyperframes
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: HTML compositions rendered to video, lint and snapshot commands
+
+## S913
+- title: Scroll-driven animations
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/css-ui/scroll-driven-animations
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scroll-linked animation can run off the main thread, unlike scroll
+  event handlers
+
+## S914
+- title: @starting-style
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@starting-style
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: starting styles let a transition run when an element first renders
+  or changes from display none
+
+## S915
+- title: Easing and duration tokens
+- publisher: Material Design 3
+- url: https://m3.material.io/styles/motion/easing-and-duration/tokens-specs
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: duration tokens from 50 ms in steps, selection controls 200 ms
+  with standard easing
+
+## S916
+- title: Intl.Segmenter
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/Segmenter
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: locale-aware word and grapheme segmentation, correct for scripts
+  written without spaces
+
+## S917
+- title: Executing UX Animations: Duration and Motion Characteristics
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/animation-duration/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: most interface animations 100 to 500 ms, about 100 ms for simple
+  feedback
+
+## S918
+- title: A guide to high-performance animations
+- publisher: web.dev
+- url: https://web.dev/articles/animations-guide
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: transform and opacity are the properties that avoid layout and paint
+
+## S919
+- title: d (CSS property)
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/d
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the d property takes path() and can be set from CSS
+
+## S920
+- title: IntersectionObserver
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/IntersectionObserver
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: observing when an element crosses a root or viewport,
+  isIntersecting, unobserve
+
+## S921
+- title: scroll-snap-type
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/scroll-snap-type
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: x and y axes with mandatory or proximity strictness
+
+## S922
+- title: Great Animations
+- publisher: Emil Kowalski
+- url: https://emilkowal.ski/ui/great-animations
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: a product designer's rule: ease-out for responsive feel,
+  animations usually under 300 ms, frequency decides
+
+## S923
+- title: An Interactive Guide to CSS Transitions
+- publisher: Josh W. Comeau
+- url: https://www.joshwcomeau.com/animation/css-transitions/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: ease-out for entering, ease-in for leaving the screen
+
+## S924
+- title: three.js documentation
+- publisher: three.js
+- url: https://threejs.org/docs/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: WebGLRenderer, PerspectiveCamera, TorusKnotGeometry,
+  MeshStandardMaterial, HemisphereLight
+
+## S925
+- title: lottie-web README
+- publisher: Airbnb
+- url: https://github.com/airbnb/lottie-web
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: After Effects animations exported as JSON by Bodymovin and
+  rendered in the browser
+
+## S926
+- title: spring() (Remotion)
+- publisher: Remotion docs
+- url: https://www.remotion.dev/docs/spring
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: spring config damping, mass and stiffness, frame and fps inputs

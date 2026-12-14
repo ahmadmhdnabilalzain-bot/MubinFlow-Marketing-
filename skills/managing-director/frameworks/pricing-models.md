@@ -8,8 +8,7 @@ health measures: [agency economics](agency-economics.md).
 The amount, whatever the model, is the Costing Analyst's total API
 cost for the exact package times five, in AED, rounded up to AED 10.
 The model decides how that amount is billed (monthly, in milestones),
-not how large it is. No margin of your own; no minimum until the owner
-sets one.
+not how large it is. No margin of your own; no minimum price (4cl).
 
 ## The models and how each fails
 

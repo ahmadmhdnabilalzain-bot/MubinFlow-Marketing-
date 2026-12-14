@@ -186,6 +186,9 @@ Reference:
 - [Tools](tools.md): read for the tools and their limits.
 - [Sources](sources.md): read when tracing a tagged fact.
 
+- [Sector and culture](library/g4/index.md): read when a line is a trade's
+  claim or touches heritage, family, children, Hajj, Fridays or the Hijri
+  calendar; word lists and a sector read playbook.
 Facts not restated here: [UAE market](../uae-market/SKILL.md) holds
 the file `arabic-address-forms.md` and the calendar; the `arabic-editor`
 pack holds spelling, registers, numerals and the severity levels;
@@ -193,3 +196,4 @@ pack holds spelling, registers, numerals and the severity levels;
 
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
 clichés, benchmark and score sheet.
+- [Culture and values](library/g11/index.md): heritage, imagery, Hajj.

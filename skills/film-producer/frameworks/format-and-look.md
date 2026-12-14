@@ -134,7 +134,7 @@ Exposure time = (shutter angle / 360) / frame rate. [S-p1-16]
 - Food and hospitality: 16:9 or 4:5, 24 or 25 fps, a Cooke-type
   character lens, a 2:1 warm soft light, saturated reds and golds,
   a macro insert.
-- Real estate and architecture: 16:9, 24 fps, a 21 to 27 mm lens
+- Interiors and architecture: 16:9, 24 fps, a 21 to 27 mm lens
   held at one height, a symmetrical frame, bright daylight, a neutral
   grade, verticals kept straight.
 - Retail and social: 9:16 or 4:5, 30 fps, a 35 mm look, a flat,

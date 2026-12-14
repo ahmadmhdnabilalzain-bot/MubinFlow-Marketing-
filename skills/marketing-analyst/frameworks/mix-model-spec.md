@@ -54,8 +54,14 @@ shorter list of channels; priors from lift tests.
   confounded, so widen its prior or test it.
 - **Reverse causality:** spend that follows demand (brand search is
   raised when people search more) looks like a strong channel or a
-  reversed one. Add query volume as a control, and trust a test over
-  the coefficient.
+  reversed one; this is cause 2 of 3 in step 6a of
+  [measurement method](../playbooks/measurement-method.md).
+- **A wrong sign has three causes** (read in that step): (1)
+  collinearity: correlate the channel with the event index and the
+  other channels, widen its prior or test it; (2) reverse causation:
+  add query volume or the demand proxy as a control, trust a lift
+  test over the coefficient; (3) omitted drivers: list price,
+  promotions, Ramadan and Eid, stock, and add the missing ones.
 - **Holdout fit:** hold out the last 8 to 13 weeks; error on them
   must be near the in-sample error.
 - **Prior against posterior:** where they match, the data said

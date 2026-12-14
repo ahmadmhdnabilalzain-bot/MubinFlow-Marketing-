@@ -65,9 +65,9 @@ Task: advise on access, with levels and method per platform.
 
 ## Scenario 8: push back on a regulated request
 
-A real estate developer asks you to start Instagram ads for a new
-tower next week. The permit has not been issued yet. The sales
-director says "we will add the number later".
+A dental clinic group asks you to start Instagram ads for a new
+branch next week. The advertising licence has not been issued yet.
+The practice manager says "we will add the number later".
 
 Task: respond and say who you tell.
 

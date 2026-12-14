@@ -133,7 +133,7 @@ price is AED 20,000 (invented). The hours do not change it.
 
 - Client content and approvals (the first cause of delay).
 - Access to domain, hosting, tag manager, CRM.
-- Regulator approvals for healthcare, finance and real estate claims.
+- Regulator approvals for healthcare and finance claims.
 - Arabic copy and review.
 - Third-party integrations and payment onboarding.
 - Fonts, licences and image rights.

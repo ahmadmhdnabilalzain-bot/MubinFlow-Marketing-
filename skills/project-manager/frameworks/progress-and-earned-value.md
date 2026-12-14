@@ -101,6 +101,31 @@ end [judgment]:
 3. While it is not agreed, report both numbers and say which is the
    board figure (the lower one, provisional).
 
+The agreed rule is the board figure. Once the acceptance schedule
+names a rule, the board sees that figure and no other; the other sets
+are shown only as context.
+
+1. Use the rule written into the acceptance schedule. If none was
+   agreed, say so as a finding, show every credible set, name the
+   lower as provisional, and put "agree the rule" as the first next
+   action through the Account Manager.
+2. A preview the client has not answered within 48 hours counts as
+   approved from hour 48; a final preview, from hour 24 (ledger 4ft).
+   Credit it in earned value and say the hour it was sent and the hour
+   it counted. A regulated review by a named reviewer is not a
+   preview: no silence rule applies
+   ([client input chasing](../playbooks/client-input-chasing.md)).
+3. Every status carries planned value, earned value, actual cost,
+   schedule and cost variance, both indices, forecast at completion,
+   estimate to complete and variance at completion. Colours follow
+   the forecast.
+4. Run `node scripts/earned-value.mjs items.json`: items with weight,
+   acceptance state and hours since the preview; it prints the full
+   set.
+
+Worked case: [Sharjah furniture](
+../library/worked-examples/sharjah-furniture-earned-value.md).
+
 ## Worked case (invented)
 
 Hadiqa Interiors: 20-page bilingual site, equal plan hours per page,

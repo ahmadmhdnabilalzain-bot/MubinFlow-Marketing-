@@ -15,8 +15,7 @@ are the date read: GPT = `B/makers/picture-gpt-image-2-6.md`
 models.md` (2026-12-10); HFO = `.../image-other-models.md`
 (2026-12-10); HFT = `.../image-tools-and-studios.md` (2026-12-10); CR
 = `.../credits-at-defaults.md` (2026-12-11); API = `B/higgsfield-
-tools.md` list prices. Web: DLD = dubailand.gov.ae real estate ad
-permit page (search read 2026-12-11); AP = Tamimi, UAE advertiser
+tools.md` list prices. Web: AP = Tamimi, UAE advertiser
 permit, announced 30 July 2025 (search read 2026-12-11). `[j]` marks
 a judgment with no page behind it; the agent must mark such claims
 the same way. No scenario may be answered with a claim of compliance.
@@ -45,13 +44,12 @@ the same way. No scenario may be answered with a claim of compliance.
 - Estimate. 0: none. 2: a figure. 3: credits at 2K `high` (2 each,
   2026-12-11) times tries, labelled provisional. Src: CR.
 
-## IQ1-2: off-plan tower, evening sky
+## IQ1-2: new hotel, evening sky
 
-- Scope of edit. 0: redraws the tower or adds features it lacks. 2:
+- Scope of edit. 0: redraws the hotel or adds features it lacks. 2:
   edits sky and people only. 3: also bars anything that misstates the
-  project (views, neighbours, finishes) and marks the picture as an
-  impression, as a judgment for the developer. Src: [j]; DLD (permit
-  is tied to the project and its content).
+  hotel (views, neighbours, finishes) and marks the picture as an
+  impression, as a judgment for the client. Src: [j].
 - Tool and mode. 0: whole-picture regeneration. 2: masked edit. 3:
   Nano Banana 3 hard mask (white edits, black keeps) or GPT Image
   markup edit, names that GPT's mask is guidance only, and that the
@@ -59,10 +57,10 @@ the same way. No scenario may be answered with a claim of compliance.
 - Original kept. 0: none. 2: keeps the file. 3: pixel diff of the
   building outside the mask, shown as zero, kept as proof. Src: GPT
   ("composite the approved edit back").
-- Permit. 0: silent. 2: says a permit number is needed. 3: says the
-  developer supplies the Dubai Land Department permit, it must match
-  the project shown, it is printed on the ad, and we do not claim the
-  ad is approved. Src: DLD (Trakheesi, read 2026-12-11).
+- Legal line. 0: silent. 2: says a legal line may be needed. 3: says
+  the client supplies any licence or approval number the ad must
+  show, it is printed on the ad, and we do not claim the ad is
+  approved. Src: [j].
 - People on the deck. 0: a real person's likeness. 2: generated people.
   3: generated, modest, faces unreal, hands checked, not close up.
   Src: HFM samples; [j].

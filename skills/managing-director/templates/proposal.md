@@ -6,7 +6,7 @@ and their reasons are in [anatomy](
 ../frameworks/proposal-and-sow-anatomy.md). Short form (fee under AED
 5,000 or one project): fill Situation, Scope of work, Exclusions, Fees
 and billing and Terms, and write "Not applicable:" and why elsewhere.
-The Costing Analyst's cost sheet is attached for the owner and kept
+The Costing Analyst's cost sheet is attached for the file and kept
 internal, never in this document; the client sees kinds and counts of
 pieces only ([pricing playbook](../playbooks/pricing-and-packaging.md)).
 
@@ -14,6 +14,9 @@ pieces only ([pricing playbook](../playbooks/pricing-and-packaging.md)).
 # Proposal (`proposal`)
 
 - Client: client legal name as on its trade licence, and emirate
+- Client particulars for the quotation and invoice, from the licence:
+  registered address, licence number, issuing authority, and the TRN
+  where VAT-registered ("Not known:" when not given)
 - Version: v<n>, <YYYY-MM-DD> issued
 - Author: `managing-director`
 - Status: draft | in review | released | superseded

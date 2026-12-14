@@ -50,14 +50,14 @@ current form, the lead log kept by the client.
 10. Quality gate: submit test leads in English and Arabic on iOS and
     Android; each reaches the owner within one minute.
 
-## Off-plan and launch-event registration
+## Open-day and launch-event registration
 
-Use when a developer launch needs registrations the sales team must
+Use when a launch or open day needs registrations the team must
 call back. Pattern, in order:
 
-1. Open on the page: price band, unit sizes, payment plan, handover
-   date, floor-plan preview, event date and place. Only the full
-   brochure and price list sit behind the form
+1. Open on the page: fee band, year groups, payment terms, start
+   date, campus-plan preview, event date and place. Only the full
+   prospectus and fee list sit behind the form
    ([gated or open](../frameworks/gated-content-decisions.md)).
 2. First form, five fields at most: name; mobile (country list with
    +971 as the default, accepting +966 and +965, normalised to one
@@ -66,7 +66,7 @@ call back. Pattern, in order:
    box per channel to be used (WhatsApp, call, email) and the privacy
    notice link.
 3. Never at first contact: nationality, passport, Emirates ID, an
-   upload. The developer's own system collects these at reservation.
+   upload. The client's own system collects these at enrolment.
 4. Instant WhatsApp confirmation, sent on submit from the client's
    business number to a person who ticked WhatsApp: the event
    details, a calendar link, what happens next and when they will be
@@ -79,9 +79,9 @@ call back. Pattern, in order:
      week.
    - Tier B (budget fit, later window): called within 24 hours, up to
      the remaining 150.
-   - Tier C (the rest): WhatsApp message, brochure and the event
+   - Tier C (the rest): WhatsApp message, prospectus and the event
      invitation, no call unless they reply.
-   Keep the promise the team can keep: "A consultant will WhatsApp
+   Keep the promise the team can keep: "An admissions adviser will WhatsApp
    you within one working day" is true for every tier.
 6. Measure qualified registrants per AED and event attendance, not
    raw registrations: a page that fills 800 a week and lets 500 lapse
@@ -90,8 +90,8 @@ call back. Pattern, in order:
    (submit), `click_whatsapp`, `brochure_download`, and the CRM's
    qualified-lead import as the offline conversion.
 
-Worked case: [Rawda Villas
-spec](../examples/landing-page-spec-rawda-villas.md).
+Worked case: [Rawda Academy
+spec](../examples/landing-page-spec-rawda-open-day.md).
 
 ## Instant confirmation and response by channel
 

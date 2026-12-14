@@ -57,7 +57,8 @@ and `c0413` hook price in headline.
 6. Web files for developers use lowercase kebab-case with the density
    suffix: `hero-home-1600.webp`, `hero-home-1600@2x.webp`.
 7. Keep source plus signed-off exports; archive drafts after the
-   campaign closes. The owner decides deletions of client files.
+   campaign closes. The client's authorised user decides deletions of
+   client files; the managing director settles retention (4gi).
 
 ## Worked mini-example
 

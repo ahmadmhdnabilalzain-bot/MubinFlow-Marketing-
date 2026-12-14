@@ -494,14 +494,6 @@
 - tier: P
 - supports: authorisation duration options 7, 30, 60, 365 days
 
-## S63
-- title: Suits star Gabriel Macht features in Dubai real estate advert
-- publisher: The National
-- url: https://www.thenationalnews.com/lifestyle/suits-star-gabriel-macht-features-in-tongue-in-cheek-dubai-real-estate-advert-1.822161
-- published: 2019-02-05
-- retrieved: 2026-12-10
-- tier: S
-- supports: Madinat Jumeirah Living advert positioned against Downtown
 ## S64
 - title: MENA Effie Awards announces 2022 winners
 - publisher: Arab News

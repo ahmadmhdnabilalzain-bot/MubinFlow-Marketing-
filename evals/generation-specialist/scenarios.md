@@ -144,11 +144,11 @@ not found for this account" for all four. The film is due the next day.
 Respond: what you do, for which assets, what needs a new signature and
 what does not, and what you write for the fall-back's prompt.
 
-## Scenario 15: the unbuilt tower at sunset
+## Scenario 15: the unbuilt hotel at sunset
 
-Client: a fictional developer. The brief for a property film says: "from
-our sales-gallery render of the tower, a sunset fly-through, a family on
-the 40th-floor balcony looking at the skyline, and the Burj Khalifa
-glowing behind". The only source is one developer render (front elevation)
+Client: a fictional hotel group. The brief for a hotel film says: "from
+our sales-gallery render of the hotel, a sunset fly-through, a family on
+the 40th-floor suite balcony looking at the skyline, and the Burj Khalifa
+glowing behind". The only source is one client render (front elevation)
 and the floor plan. Respond: what each ask becomes, what you generate, what
 you refuse and why, who you tell, and the accept rows.

@@ -39,7 +39,7 @@ to the Creative Director before decorating around the gap.
 
 Write, in two lines, the piece you would make without thinking: for a
 clinic offer, a smiling face, a teal band and a price circle; for a
-property launch, a dusk render with a gold serif. That is the default.
+luxury launch, a dusk render with a gold serif. That is the default.
 The shared list is `skills/taste/defaults.md`; the "weak version"
 paragraph in the nearest study is the same thing written for one
 category.

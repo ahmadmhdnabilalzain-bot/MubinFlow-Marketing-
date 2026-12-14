@@ -30,12 +30,17 @@ carries the other.
    frequency in both languages. A period moved from the payment to the
    rate changes the claim by the count of periods: a monthly rate is
    about twelve times an annual one (show the arithmetic). That is a
-   blocker. "Up to", "from", an asterisk and the terms link are
-   qualifiers (step 4); a dropped one is level 2. Where two true
-   readings of the terms exist (part true, part not), write to the
-   client through the account manager and never pick one. Done when
-   each rate has a unit, a period and a frequency on both sides, or a
-   finding.
+   blocker. For every rate: (1) write the period as each language
+   states it; (2) convert each reading to a yearly figure two ways,
+   simple (rate x periods) and compounded, and write both numbers in
+   the finding (`node skills/arabic-editor/scripts/rate-periods.mjs
+   <rate> <period> [flat|reducing]`); (3) state flat or reducing
+   balance, or ask the client. "Up to", "from", an asterisk and the
+   terms link are qualifiers (step 4); a dropped one is level 2.
+   Where two true readings of the terms exist (part true, part not),
+   write to the client through the account manager and never pick
+   one. Done when each rate has a unit, a period and a frequency on
+   both sides, or a finding.
 5. **Test the tone.** The same intent: promise, warmth, urgency. A
    shift is allowed only where the label says transcreated, with the
    reason; otherwise it is a finding.
@@ -43,6 +48,12 @@ carries the other.
    others; check the limit the placement states. [S10]
 7. **Rank and write**, adding for each unit the verdict same,
    shifted or different.
+8. **Re-checks run.** Close the note with a "Re-checks run" list that
+   names each automated check and its result: the digit and
+   code-point scan (one digit family, ASCII in codes), the rate
+   script (both yearly figures), and the direction code points (first
+   and last strong character, `scripts/bidi-class.mjs`). Done when
+   each of the three is named, or says "not run" with the reason.
 
 ## Decisions
 
@@ -67,6 +78,21 @@ Gloss: "Finance at a rate of 3.5% monthly. Terms apply."
   cent the ceiling or the rate, per year or per month, on a flat or a
   reducing balance? Please send the terms page." Neither reading is
   picked; the line is held until the answer comes.
+
+Worked example (Wafra Savings, fictional savings account). English:
+"Earn up to 0.4% a month*." Arabic: "اربح حتى ٠٫٤٪ سنوياً*."
+1. Periods: English a month; Arabic a year.
+2. Yearly figures. English reading: simple 4.8%, compounded 4.91%.
+   Arabic reading: 0.4% simple, 0.4% compounded. The Arabic promises
+   about a twelfth of the English.
+3. Balance basis: not stated; ask the client whether the rate is on
+   the opening or the running balance.
+Finding (level 2, blocker): the period moved. Client query through the
+account manager: which period is true, and please send the terms.
+Re-checks run: digit scan (Arabic-Indic digits and the decimal ٫ used
+throughout the Arabic: one family, passes); rate script (4.8 and
+4.91 against 0.4 and 0.4); direction code points (first strong
+Arabic, the asterisk and period last: passes). Not run: the render.
 
 ## Quality gate
 

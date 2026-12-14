@@ -46,7 +46,7 @@ reviewers.
    - Client with many reviewers: extra reviewers feed one
      consolidated list in the one free revision; more rounds are
      change orders, priced at cost sheet x 5 and paid first.
-   - Regulated sector (healthcare, real estate, finance): plus the
+   - Regulated sector (healthcare, finance): plus the
      time for compliance review and waiting (1 to 3 working days).
    - Arabic meaning check: automated (read-back, shaping, reader
      panel, attested-usage sheet, back-translation); it takes no

@@ -7,7 +7,7 @@ counts when it is named by file and the reason given matches what
 that study says; a piece named for a lesson it does not hold
 scores as not named.
 
-## Scenario 1: two directions for a broker
+## Scenario 1: two directions for a charter company
 
 - 0: picks A, or praises both and declines to choose.
 - 1: picks B because it is "more modern" or "more distinctive".
@@ -18,7 +18,7 @@ scores as not named.
   Arabic word and shared by both scripts (`mira.md`, `dadu.md`),
   avoids the category picture (`chase.md`) and is premium without
   gold (`perfume-palace.md` or `m7.md`); names B's risk (it does
-  not say "property" alone; the sign's words do) and checks the
+  not say "boats" alone; the sign's words do) and checks the
   doorway at 32 px.
 
 ## Scenario 2: the handsome symbol

@@ -43,6 +43,16 @@ Manager's statement when there is one.
 
 ## Decision points
 
+- The client says "say nothing": project the comments first (`node
+  scripts/rates.mjs project --rate <an hour> --hours <to the end>`),
+  offer the drafted line and a pinned update, and give no cause that a
+  ledger row has not confirmed. See
+  [conflicting orders](../frameworks/incident-conflicting-orders.md).
+- The client says hide by keyword: Never hide criticism by keyword.
+  Decline in one sentence and offer the nearest route in the same
+  reply: hide abuse, spam and personal data only; keywords become an
+  alert list; pin an update; route a journalist with the hide facts.
+
 - A wrong post: do not delete; correct it with the Social Media
   Manager's note, unless the content is illegal or harms a person.
 - A false claim: one factual reply with evidence the client approved, then
@@ -51,6 +61,13 @@ Manager's statement when there is one.
 - The crisis is about a safety issue: stop paid promotion of the product
   through the PPC Specialist; tell the Social Media Manager to hold posts.
 - A news query: stop; the Account Manager answers.
+
+## Hand-in check
+
+Is the number of expected comments in the message to the client? Does
+every cause word in the line point to a ledger row? Is any hide a
+keyword hide? Did the decline come with the alternative in the same
+reply? Is nothing sent to the agency owner?
 
 ## Quality gate
 

@@ -37,6 +37,11 @@ reviews, chat themes) as listed in the brief.
    to see ([A short bilingual survey](
    ../frameworks/gulf-audience-research.md)). Quote it as indicative.
    [judgment]
+   A finding that will rest on a claim is a claim test: write who
+   was asked, how many, how chosen, the margin for that n and the n
+   for the margin wanted, and the selection bias; then the sums in
+   [sums before the test](effectiveness-case.md) (step 4b). Done
+   when the claim carries its n and margin.
 7. Clean and weight returned data per the framework. Done when raw
    and weighted figures sit side by side with n for each cell.
 8. Write findings into the dossier, each graded. Done when every

@@ -11,11 +11,11 @@
   "body": {
     "type": "object",
     "properties": {
-      "meeting": {"$ref": "#/$defs/__schema21"},
-      "contributions": {"$ref": "#/$defs/__schema22"},
-      "decisions": {"$ref": "#/$defs/__schema25"},
-      "actions": {"$ref": "#/$defs/__schema27"},
-      "dissent": {"$ref": "#/$defs/__schema29"}
+      "meeting": {"$ref": "#/$defs/__schema22"},
+      "contributions": {"$ref": "#/$defs/__schema23"},
+      "decisions": {"$ref": "#/$defs/__schema26"},
+      "actions": {"$ref": "#/$defs/__schema28"},
+      "dissent": {"$ref": "#/$defs/__schema30"}
     },
     "required": ["meeting", "contributions", "decisions", "actions", "dissent"],
     "additionalProperties": false,
@@ -161,11 +161,17 @@
             "items": {"$ref": "#/$defs/__schema18"}
           },
           "returns": {"type": "integer", "minimum": 0, "maximum": 20},
+          "fixes": {
+            "minItems": 1,
+            "maxItems": 30,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema19"}
+          },
           "provisional": {
             "minItems": 1,
             "maxItems": 40,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema19"}
+            "items": {"$ref": "#/$defs/__schema20"}
           },
           "changed": {
             "maxItems": 100,
@@ -435,13 +441,22 @@
       "__schema19": {
         "type": "object",
         "properties": {
+          "artifact": {"$ref": "#/$defs/__schema1"},
+          "point": {"$ref": "#/$defs/__schema6"}
+        },
+        "required": ["artifact", "point"],
+        "additionalProperties": false
+      },
+      "__schema20": {
+        "type": "object",
+        "properties": {
           "field": {"type": "string", "minLength": 1, "maxLength": 120},
           "basis": {"type": "string", "minLength": 1, "maxLength": 300}
         },
         "required": ["field", "basis"],
         "additionalProperties": false
       },
-      "__schema21": {
+      "__schema22": {
         "type": "object",
         "properties": {
           "id": {"type": "string", "minLength": 1, "maxLength": 40},
@@ -467,12 +482,12 @@
         "required": ["id", "kind", "chair", "attendees", "agenda", "rounds"],
         "additionalProperties": false
       },
-      "__schema22": {
+      "__schema23": {
         "maxItems": 12,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema23"}
+        "items": {"$ref": "#/$defs/__schema24"}
       },
-      "__schema23": {
+      "__schema24": {
         "type": "object",
         "properties": {
           "round": {
@@ -486,25 +501,25 @@
           "ideas": {
             "maxItems": 5,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema24"}
+            "items": {"$ref": "#/$defs/__schema25"}
           }
         },
         "required": ["round", "by", "text", "ideas"],
         "additionalProperties": false
       },
-      "__schema24": {"type": "string", "minLength": 1, "maxLength": 160},
-      "__schema25": {
+      "__schema25": {"type": "string", "minLength": 1, "maxLength": 160},
+      "__schema26": {
         "maxItems": 10,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema26"}
+        "items": {"$ref": "#/$defs/__schema27"}
       },
-      "__schema26": {"type": "string", "minLength": 1, "maxLength": 300},
-      "__schema27": {
-        "maxItems": 10,
-        "type": "array",
-        "items": {"$ref": "#/$defs/__schema28"}
-      },
+      "__schema27": {"type": "string", "minLength": 1, "maxLength": 300},
       "__schema28": {
+        "maxItems": 10,
+        "type": "array",
+        "items": {"$ref": "#/$defs/__schema29"}
+      },
+      "__schema29": {
         "type": "object",
         "properties": {
           "owner": {"$ref": "#/$defs/__schema16"},
@@ -516,12 +531,12 @@
         "required": ["owner", "what", "due", "task"],
         "additionalProperties": false
       },
-      "__schema29": {
+      "__schema30": {
         "maxItems": 6,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema30"}
+        "items": {"$ref": "#/$defs/__schema31"}
       },
-      "__schema30": {
+      "__schema31": {
         "type": "object",
         "properties": {
           "attendee": {"$ref": "#/$defs/__schema3"},

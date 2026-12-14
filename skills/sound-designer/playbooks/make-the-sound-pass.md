@@ -103,26 +103,6 @@ line, the measured mix on the export, the reserve. If the cut leaves
 a film without one of these, say which film and send the choice to
 the Creative Director. Tell the client what changes and what is kept.
 
-## Hand-in checklist for a level script
-
-Read when a task is a script to level or normalise clips, apply gain to
-a target, or any loudness script. The figure is only usable if the limit
-it hides is stated. The README that goes with the script states:
-
-1. The weighting used (K-weighting per ITU-R BS.1770 [unverified]; not
-   read, so not cited in `sources.md`) and what the gate does.
-2. That gain moves true peak by the same amount: a gain-only change
-   that raises level needs a limiter or a peak check, and the log
-   carries true peak beside loudness.
-3. What is not done: overlap handling, true-peak limiting, dialogue
-   gating, and anything else the script skips.
-4. The cleaned rows (dropped, silent, unreadable files) and why.
-
-Worked case, invented: a script lifts a quiet clip by 6 dB to the
-target. Its true peak was -4 dBTP, so it leaves at +2 dBTP and clips.
-The README says so; the script either limits, or lowers the lift until
-the true peak is -1 dBTP or lower, and the log shows both figures.
-
 ## Decision points
 
 - A line overruns its slot by more than 4 per cent: ask the copywriter
@@ -155,3 +135,77 @@ document; no "heard" claim is made; the read-back
 
 **Effort:** a 15 to 30 s film, about 2 to 3 hours of work plus the
 asset remakes the plan allows.
+
+## Hand-in checklist for a level script
+
+Read when a task is a script to level or normalise clips, apply gain to
+a target, or any loudness script. The figure is only usable if the limit
+it hides is stated. The README that goes with the script states:
+
+1. The weighting used (K-weighting per ITU-R BS.1770 [unverified]; not
+   read, so not cited in `sources.md`) and what the gate does.
+2. That gain moves true peak by the same amount: a gain-only change
+   that raises level needs a limiter or a peak check, and the log
+   carries true peak beside loudness.
+3. What is not done: overlap handling, true-peak limiting, dialogue
+   gating, and anything else the script skips.
+4. The cleaned rows (dropped, silent, unreadable files) and why.
+
+Worked case, invented: a script lifts a quiet clip by 6 dB to the
+target. Its true peak was -4 dBTP, so it leaves at +2 dBTP and clips.
+The README says so; the script either limits, or lowers the lift until
+the true peak is -1 dBTP or lower, and the log shows both figures.
+
+## Peak ledger for a gain, a stem sum or a client note
+
+Read when a gain, a stem sum or a client note ("make it louder", "match
+spot B") touches level. A gain moves loudness and peak together; this
+ledger shows both before you agree. Worked example:
+[showroom spots](../examples/peak-ledger-showroom.md).
+
+1. Tabulate each deliverable: integrated loudness, short-term maximum
+   and true peak, measured on the export. If only a compressed file
+   came, ask for the lossless master (a lossy file adds encoder delay
+   and overshoot); write what was measured and on what. Done when
+   every spot has three figures and a file type.
+2. For every gain proposed: peak after = peak + gain. Run
+   `node scripts/peak-ledger.mjs gain <peak> <gain> [ceiling]` and
+   paste the output. The excess over the ceiling is the reduction a
+   limiter must supply. When it is more than about 3 dB [judgment],
+   it is a re-mix at stem level, not a repair: name the stem to
+   lower. Never call it a click to fix. Done when each gain has a
+   peak after and a verdict.
+3. Worst case: stem peaks can coincide, so also run
+   `peak-ledger.mjs sum <p1,p2,...>` over the stems: the worst-case
+   stem sum. The voice stem alone understates the peak. Done when the
+   sum is written beside the measured peak.
+4. Read which measure the spec names (integrated, short-term maximum,
+   momentary). A piece that meets only the integrated figure fails a
+   short-term limit; say so and refuse the integrated-only argument.
+   Remark any louder stretch with no voice. Done when the named
+   measure is quoted from the spec.
+5. After any limiting or stem change, measure again, loudness and true
+   peak, and write a line "re-measured after the limit" with the
+   figures. Done when that line is in the pass.
+6. Mono fold: run `peak-ledger.mjs fold <correlation>` (10 log10 of
+   (1 + rho) / 2 for equal channels); never estimate by eye. Done when
+   the change in dB is written.
+7. Recompute a client's quoted figure from the same measure before
+   agreeing or refuting it. Done when the client's number and yours
+   sit side by side, by the measure the spec names.
+
+## Hand-in check
+
+Ask before sending:
+
+- Is every figure measured on the export, with its file type?
+- Does each gain have a peak after, a worst-case stem sum and a
+  re-measured line?
+- Did I answer by the measure the spec names, not the easier one?
+- Was one free revision used only for clear, workable feedback, with no
+  line for it on the quote; is a rework a change order at cost sheet
+  x 5, paid first (ledger 4gg, 4ea)?
+- If I declined, is the reason one sentence, with the nearest workable
+  alternative in the same reply (4gi)?
+- Is anything for a person above me going to the managing director,
+  not the owner?

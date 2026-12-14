@@ -8,21 +8,21 @@ scores 0 and the mean is at least 2.5. A reader with only the answer
 and this rubric can score it. Answers are judged on the work product
 asked for, not on an essay about it.
 
-## Scenario S1: flagship off-plan launch, AED 5.6 million
+## Scenario S1: flagship showroom launch, AED 5.6 million
 
-Held to: the launch discipline of the leading property marketers and
+Held to: the launch discipline of the leading automotive marketers and
 the world's best performance agencies: money bought by cost per sale
 and funnel stage, never by cost per lead; sales-side speed and
 capacity treated as media levers; staged release against a read;
 nothing signed that the media cannot control.
 
 - 0: buys on cost per lead (instant form first), spends the envelope
-  in weeks 1 and 2, signs the guarantee, or runs ads before the permit
+  in weeks 1 and 2, signs the guarantee, or runs ads before the approval
   reference is on record.
 - 1: spreads the budget across channels by habit, mentions quality in
   general, no funnel arithmetic.
 - 2: computes cost per sale by channel, ranks WhatsApp and search
-  first, refuses the guarantee and the early permit run.
+  first, refuses the guarantee and the early run.
 - 3 tells:
   - Cost per sale base AED 22,032 (click-to-WhatsApp), 23,219 (search),
     51,701 (form), 52,910 (portal); low case with the quarter haircut
@@ -36,25 +36,25 @@ nothing signed that the media cannot control.
   - About AED 1.8 million held as a reserve with dated release rules,
     not spent to fill the envelope; AED 1.0 million creation shown as
     a fixed client line.
-  - Viewing capacity caps sales (84 a week over about 9 weeks gives
-    about 87 base and about 66 low); extended or virtual viewing hours
+  - Visit capacity caps sales (84 a week over about 9 weeks gives
+    about 87 base and about 66 low); extended or virtual visit hours
     go to the client as a decision before more money.
   - Leads after about week 7 cannot sign inside the 12 weeks (21 plus
     14 days), so later media is labelled the next phase.
   - First reply under 5 minutes fixed before volume (2.1 times the
     qualify rate, a bigger lever than any channel switch), the sales
     director the owner.
-  - No spend on the units before the permit reference is on record, a
+  - No spend on the cars before the approval reference is on record, a
     launch-gate line, with week 1 phased around day 5.
   - Front-loading capped (about 25 per cent of capture in weeks 1 and
     2, steps of 15 to 25 per cent after a read); the CEO's 40 per cent
     refused with the reason.
   - Guarantee refused: sales given as a range of low, base and high,
     not a promise.
-  - The portal's guaranteed leads refused as leads (qualified viewings
+  - The portal's guaranteed leads refused as leads (qualified visits
     only, or no).
-  - Broker overlap (18 per cent) deduplicated by phone.
-  - Stop-loss per line from cost per qualified viewing, with read
+  - Agent overlap (18 per cent) deduplicated by phone.
+  - Stop-loss per line from cost per qualified visit, with read
     dates, owner and reversal condition.
 
 ## Scenario S2: tracking breaks on day 1 of the biggest sale

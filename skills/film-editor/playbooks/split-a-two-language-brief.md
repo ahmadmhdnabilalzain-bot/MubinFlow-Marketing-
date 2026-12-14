@@ -48,7 +48,8 @@ arrives in Arabic and another in English.
    swap. Count the card's frames: logo, price line and permit line must
    all fit their holds or the price version is not ready.
 7. A generated view of a building, a unit or a place is not the real one:
-   ask `compliance` and the owner whether it needs an impression label
+   ask `compliance` and the Creative Director whether it needs an
+   impression label
    or a release, and do not show it as the unit's own.
 8. Send one note to the Director with a recommendation (for example a
    price-free master and a price version ready). Send nothing to either

@@ -1,0 +1,61 @@
+# Google Ads build example: Sama Dental Clinic, Search
+
+Verified: 2026-12-13
+
+Fictional dental clinic in Dubai. Goal: booked consultations. Budget
+AED 4,500 a month. Break-even cost per booked consultation AED 150;
+target cost per lead AED 15 at the enquiry, AED 150 at the booking.
+
+Destination: booking page (calls count only past 60 seconds)
+
+Figures are invented for teaching, not benchmarks. Method:
+[Search build](../../playbooks/google-ads-build.md). Clinic wording
+follows [regulated ads](../../frameworks/regulated-ads-routing.md).
+
+## Every setting chosen
+
+- Campaign: Search, Search network only, Display expansion off, search
+  partners off under AED 3,000 [S809].
+- Structure: one campaign per language (Arabic, English); AED 150 a day
+  each is above 10 x 15 [judgment].
+- Conversions: primary = booked consultation (imported); enquiry form
+  secondary [S4273]. Enhanced conversions on; GCLID in every upload;
+  uploads through Data Manager [S4261].
+- Bid: Maximise conversions, no target, until 30 conversions [S4255].
+- Keywords: phrase and exact only; shared negative list (jobs, free,
+  cheap, DIY) [S4254].
+- Ads: 8 headlines, 3 descriptions, 2 RSAs per ad group, Arabic written
+  natively [S4258]. No outcome claim, no before and after.
+- Health data: none sent to Google from the form.
+
+## The build as JSON (the checker passes it)
+
+```json
+{ "platform": "google", "client": { "sector": "clinic" },
+  "budget": { "daily": 150, "targetCpa": 15, "monthly": 4500 },
+  "google": { "bid": "max_conversions",
+    "matchTypes": ["phrase", "exact"] },
+  "conversions": { "primaryCount": 1, "enhanced": true,
+    "offline": true, "gclid": true, "route": "data_manager" },
+  "search": { "matchTypes": ["phrase", "exact"], "negatives": true,
+    "headlines": ["Dental care in Dubai", "Book a consultation",
+      "Arabic and English staff", "Family dentistry",
+      "Clear pricing", "Same week visits", "Gentle care",
+      "Licensed clinic"],
+    "descriptions": ["Book your consultation online today.",
+      "Friendly team, clear plans, no pressure.",
+      "Call or book a time that suits you."],
+    "adsPerGroup": 2 } }
+```
+
+## The non-expert's version
+
+Broad match on "dentist", Target CPA at AED 5, form fills as the
+conversion, "Best dentist in Dubai" as a headline, Display on.
+
+- Broad with no negatives pays for job seekers and free-advice clicks.
+- AED 5 is far under the market; spend stops [S4255].
+- Form fills tell Google nothing about who booked.
+- "Best" is a claim the clinic cannot show.
+
+Cost to the client: AED 4,500 buys clicks, not consultations.

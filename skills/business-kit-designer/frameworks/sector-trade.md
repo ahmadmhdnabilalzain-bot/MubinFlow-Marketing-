@@ -37,8 +37,6 @@ not use it for a retailer selling to consumers.
 - Trade licence activity line as the licence shows it; customs code if
   held; chamber membership; only after the confirm gate
   ([confirm gate](../playbooks/run-the-confirm-gate.md)).
-- Whether the licence activity covers what is shown is for the client
-  with its licensing authority; ask, do not decide.
 
 ## Layout notes
 

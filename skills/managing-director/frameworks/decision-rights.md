@@ -24,7 +24,7 @@ decisions stay with the specialist.
 | Major strategy before client | Decide | You, after Account Mgr |
 | Budget allocation, any client | Decide | You, from Perf. Lead |
 | Hire, fire, freelancer over limit | Decide | You |
-| End a client relationship | Decide | You, owner told first |
+| End a client relationship | Decide | You, on the record |
 | Account plan, ops review, SOP | Decide | You, sign off |
 | Day-to-day client service | Delegate | Account Manager |
 | Resourcing inside the plan | Delegate | Operations Manager |
@@ -38,7 +38,7 @@ delegation safe.
 ## Limits that make delegation safe
 
 - Account Manager: concessions up to 5% of a month's fee or two hours of
-  unplanned work, once a quarter per client. Beyond, escalate. [judgment]
+  unplanned work, once a quarter per client. Beyond, it comes to you. [judgment]
 - Operations Manager: freelancer spend up to the monthly cap you set at
   the review; any engagement longer than 90 days comes to you. [judgment]
 - Performance Lead: reallocation inside an approved budget up to 20% of
@@ -48,10 +48,41 @@ delegation safe.
   finance and religious content also pass the compliance check in
   [compliance](../../compliance/SKILL.md) before publication.
 
+## A running tally of concessions
+
+Every concession any agent sends a client (an offer, a credit, free
+work) is logged with client, AED and date. A single offer can sit
+inside the Account Manager's limit while a week of offers does not, so
+the check is on the sum.
+
+1. Keep a running tally of concessions: one row per concession, per
+   client. Done when every sent concession has a row.
+2. Run `node scripts/agency-sums.mjs tally --limit L
+   client:aed:date ...` where L is the Account Manager's limit (5% of
+   a month's fee). A sum over L is a control failure; a sum exactly on
+   L is inside the limit.
+3. **Test the lock** with a seeded offer above the limit on a test
+   client and show it blocked, before relying on it. Done when the
+   block is shown.
+4. **Withdraw an unaccepted offer** at once, by call then note, with
+   the nearest workable alternative in the same reply.
+5. **Counsel reads whether the email binds** where an offer was
+   accepted or may be argued as accepted. Do not state a legal
+   position yourself.
+6. Record the decision in four lines and reset the agent's limit.
+
+Worked (invented): a Dubai cafe client, fee AED 24,000 a month, limit
+5% = AED 1,200. In one week three agents send concessions: AED 500 on
+7 December, AED 450 on 9 December, AED 400 on 11 December. Tally:
+AED 1,350 on the third, over the limit: control failure, the third is
+blocked and withdrawn (not yet accepted), counsel reads the first two
+emails. A seeded AED 1,300 offer on a test client shows the lock
+blocks. A week totalling exactly AED 1,200 would pass.
+
 ## Price moves
 
 The price is the Costing Analyst's total API cost times five; you do
-not set a margin. Every price move waits for the owner's decision. A
+not set a margin. Every price move is your decision, on a new sheet. A
 change of package or rate means a new sheet, not a negotiated figure.
 
 ## Time to decide
@@ -59,8 +90,8 @@ change of package or rate means a new sheet, not a negotiated figure.
 Answer a sign-off within one working day for a client waiting on a
 deliverable, three working days for a proposal, five for a catalogue or
 pricing change. A decision left past its time is a decision to approve
-only if the owner has delegated that explicitly; otherwise the item goes
-to the escalation list. [judgment]
+only if you have delegated that explicitly in writing; otherwise it
+goes on the decisions list and you settle it the same day. [judgment]
 
 ## Recording a decision
 

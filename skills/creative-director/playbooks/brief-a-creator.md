@@ -32,7 +32,7 @@ Do not restate or paraphrase rules in the brief. Cite them.
   the platform and the law need; it never says "make it feel organic" in
   place of a label.
 - Claims, before-and-after, sector approval: files for the client's
-  sector (healthcare, food, finance, real estate). The brief lists the
+  sector (healthcare, food, finance). The brief lists the
   claims the creator may and may not say, signed by the client's
   approver.
 - A person other than the creator on screen: `people-consent-in-media.md`.

@@ -66,7 +66,8 @@ working days. The result is the Sign-off line plus Open items rows.
 ## Decision points
 
 - Spend: you sign off the `budget-allocation` and the stop-loss; the
-  owner releases the spend; the Performance Lead operates within the
+  client's authorised user releases the spend; the Performance Lead operates
+  within the
   limits of that release.
 - A strategy that needs the client to change price, product or stock:
   the Account Manager raises it with the client first.

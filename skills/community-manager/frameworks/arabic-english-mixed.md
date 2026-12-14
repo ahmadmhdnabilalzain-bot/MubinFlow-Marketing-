@@ -10,19 +10,25 @@ owns Arabic quality; this file says what you decide before asking.
 
 1. Reply in the language the person led with. A comment that starts in
    Arabic and quotes an English product name is an Arabic comment.
-2. Arabic in Latin letters ("shukran", "kam el se3r", "wallah shame
-   on u"): decide by the class first; script only picks the language of a
-   reply the class allows. Criticism or sarcasm in Latin letters is
-   left with no reply, as in any script. Routine (a greeting, hours,
-   price, place, thanks) with an approved Arabic line for it: reply in
-   Arabic script from that line if the brand sheet allows, otherwise
-   in English. Sensitive and needing an answer (a complaint, health,
-   safety, money, law, a question about religion) or the meaning
-   unclear: one English line with a phone
-   offer, marked for the automated check, and no Arabic drafted from the
-   comment, because the spelling hides the words. Never copy their
-   spelling back. [religion and our own error](religion-and-our-own-error.md)
-   applies this rule.
+2. Arabic in Latin letters (Arabizi: "shukran", "kam el se3r", "wallah
+   shame on u"): class first, then language. Script only picks the
+   language of a reply the class allows.
+   - Criticism or sarcasm in Latin letters is left with no reply, as in
+     any script.
+   - Routine (a greeting, hours, price, place, thanks) with an approved
+     Arabic line for it: reply in Arabic script from that line if the
+     brand sheet allows, otherwise in English.
+   - Sensitive and needing an answer (a complaint, health, safety,
+     money, law, a question about religion) or the meaning unclear:
+     reply in Arabic script with the editor-approved holding line for
+     the class from [holding lines](holding-lines.md), with a phone
+     offer. The full reply waits for the Arabic Editor. Never an
+     English-only line as the default for the unknown, and no Arabic
+     drafted from the comment, because the spelling hides the words.
+     Never copy their spelling back.
+   [religion and our own error](religion-and-our-own-error.md) applies
+   this rule. Worked case:
+   [a refund complaint](../examples/arabizi-refund-complaint.md).
 3. Both languages in one sentence: answer in the person's first
    language and keep brand and product names in their own script.
 4. A language outside the rules (Urdu, Hindi, Tagalog, Russian,
@@ -66,6 +72,24 @@ native check is claimed.
   reply in the brand register; mirror warmth, not dialect words.
 - Sarcasm, irony and a religious joke: read as the automated check;
   never reply with a joke.
+
+## Who reads the Arabic
+
+When the client asks who reads the Arabic, say it plainly: the Arabic
+Editor agent and the automated check read it. No person does, and none
+is claimed. Do not claim a native reader, and do not invite the client
+to add a reader or make a named person's release a language gate.
+The client's authorised user still releases the content that needs
+release (a complaint reply, a health line); that is a release, not a
+language check.
+
+1. Name the two readers: the Arabic Editor agent, then the automated
+   check. Done when the answer says "no person" in so many words.
+2. Say what follows: Arabic marked unreviewed is a draft, never a post;
+   an unreviewed complaint reply is never sent; the approved holding
+   line goes in the meantime.
+3. If the client wants a person to read, say that this is the client's
+   own choice outside the agency's claim; nothing here depends on it.
 
 ## Machine and translated Arabic
 

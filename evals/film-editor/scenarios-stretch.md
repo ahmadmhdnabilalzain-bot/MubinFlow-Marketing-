@@ -113,22 +113,22 @@ request, and your answer to each of the social lead's three asks.
 
 ## Scenario S4: a brief in two languages and two minds
 
-Client: Dar Zayna Residences (invented), a sea-front tower launching in
+Client: Dar Zayna Hotel (invented), a sea-front hotel opening in
 Dubai. The brief arrives as two messages. The marketing manager, voice
 note transcribed:
 
 > السلام عليكم. نبغى فيديو ريل مدته ١٥ ثانية، الصوت بالعربي والكتابة
-> بالإنجليزي حتى يفهمها المشترون من برّا. والسعر لازم يطلع في آخر
-> الفيديو: "من ١٫٢ مليون درهم"، كبير وواضح. والبنتهاوس لا تحطونه.
+> بالإنجليزي حتى يفهمها الضيوف من برّا. والسعر لازم يطلع في آخر
+> الفيديو: "من ١٢٠٠ درهم لليلة"، كبير وواضح. والجناح البحري لا تحطونه.
 
 The chief executive, in English: "20 seconds, for YouTube as well.
 English voice, Arabic subtitles. No price on screen, ever. Show the
-penthouse, the sea view is why people buy." The brand sheet: Arabic
+sea suite, the sea view is why people book." The brand sheet: Arabic
 digits in Arabic lines, Western digits in English lines, "AED" in
 English and "د.إ" in Arabic. The Arabic voice draft has three phrases of
 8, 9 and 7 words, 84 frames each; the English draft has three phrases of 10, 9
-and 8 words, also 84 frames each. The brief gives no permit number for the
-advert. The sea view is a generated shot; the building's architect has not
+and 8 words, also 84 frames each. The brief gives no licence number for the
+advert. The sea view is a generated shot; the hotel has not
 released its views. The end card is 60 frames. Write what you do with the two
 briefs, the on-screen text with each line's hold in frames for each language
 version, the order of the end card, and what goes to whom before anything is

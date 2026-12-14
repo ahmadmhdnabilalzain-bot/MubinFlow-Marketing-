@@ -26,8 +26,24 @@ creative that worked; audiences already tested; how leads are
 followed up; who approves creative.
 SEO: pages that bring customers today; terms you want to own; site
 platform and who edits it; Arabic version status; past migrations.
-Social media: tone examples; what staff can appear on camera; content
-you can show; approval needed per post; comments and message handling.
+Social media content package: tone examples; what staff can appear on
+camera; content you can show; any special offer this month and its
+price; approval needed per post. No account is connected and the
+agency does not post.
+Social media campaigns package: something in mind to promote, else the
+agency picks the post or reel and the aim; booking through Instagram
+or WhatsApp, so the right link goes on each reel; reply to comments
+(yes or no) and, if yes, which details may be confirmed, such as the
+location. The agency never answers DMs or WhatsApp.
+Social media scheduling (the agency posts the client's content):
+which platforms; is the content the agency's package or the client's
+own files; who releases each month's grid; reply to comments (yes or
+no, as for campaigns); the connection allows posting only. Stated as
+straight questions, never an open chat (LEDGER 4gj, 4gq).
+All in one (SEO, website, scheduling, content, campaigns): answer the
+question of each of its services above, once. All in one plus full
+rework (all in one plus logo and brand identity, a full rebrand): add
+the logo and identity questions; what stays of the current brand.
 Email and CRM: size and source of the list; consent record; platform;
 what is sent today; unsubscribe handling; segments known.
 Web and CRO: where visitors leave (if known); form length; booking
@@ -36,6 +52,12 @@ Ecommerce: catalogue size; margins by product; stock and delivery
 limits; cash-on-delivery share and returns; marketplace listings.
 
 ## By sector
+
+Regulated sectors (clinic, finance, food, education): one question
+first: "Please attach the one document that shows you may advertise
+(the advertising approval, permit or regulator licence)." Work carries
+on once it is attached. Property is not served; see
+[triage](../playbooks/triage-qualify-enquiry.md), step 1.
 
 Healthcare (Sahaab Skin Clinic): who approves medical claims; permit
 numbers; doctors' hours; consent for images; popular treatments by
@@ -50,8 +72,6 @@ Professional services (Tharwa Advisory): referral share; ideal client
 size; sales cycle; proposal win rate; what cannot be named publicly;
 accuracy and dating of advice content; partner availability for
 content.
-Real estate: permit numbers; developer versus broker; inventory;
-lead-to-viewing rate; sales team size and hours; languages of buyers.
 Hospitality and retail: seasonality; walk-in versus booked; offers
 and margin; location pages; reviews policy.
 

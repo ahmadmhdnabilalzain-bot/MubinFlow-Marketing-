@@ -1,10 +1,11 @@
-# Worked example: Marjan Heights launch read
+# Worked example: Marjan Academy admissions read
 
 Verified: 2026-12-11
 
-Marjan Heights (fictional) is a 200-unit tower in Sharjah, average
-price AED 1.2 million. Goal: 60 sales in 12 weeks. Contribution AED
-60,000 a sale. Envelope AED 3.0 million, of which AED 600,000 is
+Marjan Academy (fictional) is a 200-place school in Sharjah, average
+first-year fee AED 30,000. Goal: 60 enrolments in 12 weeks.
+Contribution AED 60,000 an enrolment over the expected stay. Envelope AED 3.0
+million, of which AED 600,000 is
 outdoor, already committed. The numbers are invented; do not reuse
 them as benchmarks.
 
@@ -18,7 +19,7 @@ Signed share of reservations is 70 per cent on all lines.
 | Click-to-chat | 80 | 12% | 36% | 15% | 80 / 0.004536 = 17,637 |
 | Search | 180 | 22% | 40% | 16% | 180 / 0.009856 = 18,262 |
 
-Low case: reserve rate cut a quarter for the higher price, so each
+Low case: reserve rate cut a quarter for the higher fee, so each
 cost per sale divides by 0.75: 40,816, 23,516 and 24,349.
 
 ## 2. Ceiling and ranking
@@ -42,14 +43,14 @@ costs; beyond that cost per lead rises 35 per cent.
 
 ## 4. Sales side
 
-Dates: permit reference on record day 1, adverts live day 3, first
-viewings day 5 (a lead takes about two days to book). Last useful
-viewing = goal day 84 - 14 days to sign = day 70. Weeks open =
+Dates: approval reference on record day 1, adverts live day 3, first
+visits day 5 (a lead takes about two days to book). Last useful
+visit = goal day 84 - 14 days to sign = day 70. Weeks open =
 (70 - 5) / 7 = 9.3, so 9. Visits: 40 a week x 9 = 360. Visits per
-sale in the mix are about 1 / (0.15 x 0.7) = 9.5 (click-to-chat), 8.9
+enrolment in the mix are about 1 / (0.15 x 0.7) = 9.5 (click-to-chat), 8.9
 (search), blended about 9.2 base, 12.2 low. Capacity: 360 / 9.2 = 39
 sales base and 360 / 12.2 = 30 low. This is half the goal. Decision to
-the client before more money: weekend and evening viewing hours.
+the client before more money: weekend and evening visit hours.
 
 ## 5. Calendar
 
@@ -63,10 +64,10 @@ is "next phase".
 First read after the open day (day 14): cost per qualified visit
 against AED 40,000 x (0.15 x 0.75 x 0.7) = about AED 3,150. Below it
 for two reads, release 25 per cent of the reserve in a 15 per cent step.
-The sales director owns reply time under 5 minutes by day 10.
+The admissions director owns reply time under 5 minutes by day 10.
 
 ## 7. The note
 
-"We expect 30 to 39 sales, not 60, because viewings cap there.
+"We expect 30 to 39 sales, not 60, because visits cap there.
 The guarantee cannot be given. We hold AED 0.9 million until two reads
-show visits cost under AED 3,150. We need a decision on viewing hours."
+show visits cost under AED 3,150. We need a decision on visit hours."

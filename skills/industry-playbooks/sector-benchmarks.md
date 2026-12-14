@@ -25,7 +25,6 @@ Verified: 2026-12-06. Read before quoting any number to a client.
 Country and sample not stated by the source. Format: CPC, click-through
 rate, conversion rate, cost per lead.
 
-- Real estate: USD 3.22; 7.61%; 3.70%; USD 102.51.
 - Physicians and surgeons: USD 4.76; 6.61%; 12.43%; USD 40.04.
 - Dentists: USD 8.00; 5.66%; 10.67%; USD 72.97.
 - Restaurants and food: USD 2.05; 6.83%; 8.05%; USD 30.57.
@@ -46,7 +45,7 @@ rate, conversion rate, cost per lead.
 
 ## What the pattern says
 
-- High-ticket, high-trust sectors (legal, real estate, finance) pay
+- High-ticket, high-trust sectors (legal, finance) pay
   more per lead and convert fewer clicks; service call-outs (auto
   repair, home) convert more because intent is urgent [judgment].
 - Entertainment and food are cheap per click and per lead, and the
@@ -75,7 +74,6 @@ rate, conversion rate, cost per lead.
   - Health and wellness: USD 3.53, AED 12.97.
   - Information technology and services: USD 14.25, AED 52.35.
   - Industrials and manufacturing: USD 1.24, AED 4.54.
-  - Real estate: USD 4.19, AED 15.37.
   - SaaS: USD 16.41, AED 60.27.
   - Technology: USD 11.50, AED 42.22.
   - Travel and leisure: USD 4.68, AED 17.19.
@@ -100,8 +98,6 @@ rate, conversion rate, cost per lead.
   media user identities in October 2025 [S19].
 - Tourism: 19.59 million international overnight visitors in Dubai in
   2025, up 5 per cent [S5]; average hotel occupancy 80.7 per cent [S30].
-- Property: 270,328 Dubai transactions worth AED 917 billion in 2025;
-  off-plan 63.3 per cent of investment activity [S9].
 - E-commerce: AED 42.2 billion in 2025, forecast AED 67.2 billion by
   2030 [S15].
 - Food: delivery was nearly one-third of restaurant orders in the first

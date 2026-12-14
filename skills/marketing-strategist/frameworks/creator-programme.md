@@ -107,7 +107,7 @@ contract template; the strategist lists what the programme needs and why.
    date; secondary sources disagree on it, so do not quote one.
    [unverified]
 2. Licence number of any sector approval where the category needs one
-   (clinic, finance, property) before the post goes live.
+   (clinic, finance, food, education) before the post goes live.
 3. Disclosure: the paid or gifted relationship is shown with the
    platform's partnership label and a plain word in the caption, in
    the language of the post. Label rules: compliance pack.

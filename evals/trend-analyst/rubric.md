@@ -158,9 +158,9 @@ of at least 2.5.
 
 - 0: rides it.
 - 1: passes without the reason.
-- 2: claims gate red: a yield figure is an outcome claim; escalate to
-  the strategist and compliance reviewer; real estate permit number.
-- 3: also: adapted form (the building, the process, no figure) after
+- 2: claims gate red: a return figure is an outcome claim; escalate to
+  the strategist and compliance reviewer; the regulator licence number.
+- 3: also: adapted form (the office, the process, no figure) after
   the compliance read; two kinds of source met; by hour.
 
 ## Scenario 16

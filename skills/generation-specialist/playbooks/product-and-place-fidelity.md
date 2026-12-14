@@ -44,7 +44,12 @@ The client's product photographs and pack files, the venue references
 7. Accept rows for fidelity, read by `viewer-frames` against the reference:
    shape, label, count, colour within the colourist's measures
    (the `colourist`'s keep-the-product-true playbook), landmark
-   geometry, sign text, shadows that fit the stated hour.
+   geometry, sign text, shadows that fit the stated hour. A fidelity
+   test uses readers of another model family than the generator; the
+   generator does not mark its own work. Flag weak light or low
+   resolution in the client's photographs before they become
+   references. A re-make after a failed agency check is the agency's
+   cost, not a change order.
 8. Record the route in the plan, one route per shot (shot, composite or
    generate), with the reference ids. Done when no row reads "shoot or
    generate".

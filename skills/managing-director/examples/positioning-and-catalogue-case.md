@@ -53,8 +53,9 @@ retainer (paid media, tracking, monthly report) and a growth retainer
 (core plus search content, Arabic and English social, email). Projects
 only for repeatable work: tracking set-up and a landing-page sprint.
 
-Removals: brand identity is dropped (2 clients, 28%, quality not
-shown to buyers) and sent to a partner for referral; website builds
+Brand identity is no standalone line (2 clients, 28%, quality not
+shown to buyers); it is sold only inside the package all in one plus
+full rework, itemised on its own sheet x 5. Removals: website builds
 move to a fixed-scope landing-page sprint priced from a new sheet,
 so full site builds are declined or partnered; social content is
 priced from the three packages by counting posts, with one free
@@ -66,9 +67,17 @@ covers twice the core retainer's volume; the Account Manager explains
 each in two sentences. Twelve priced items for 14 clients is at the
 limit; cut to nine.
 
-## What the owner is told
+The catalogue also lists scheduling as its own service (posting-only
+Connect, UAE peak times, API cost x 5) and two packages: all in one
+(SEO, website, scheduling, content, campaigns) and all in one plus full
+rework (adds logo and brand identity). Each is the sum of its services
+at their own formulas, no bundle discount. Campaign work (audit,
+build, launch, optimise, report) is cost x 20; ad spend is the
+client's own, never on our invoice.
 
-Recommendation, not a done deal: the position, the three removals, the
+## What the record says
+
+Your decision, recorded in four lines: the position, the removals, the
 new sheets, the cost of saying no (about AED 90,000 brand revenue and a
 loss-making build line), the date to review the loss pattern again, and
 the trigger to reverse (two paying clients asking for brand work with

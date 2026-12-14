@@ -35,7 +35,9 @@ record for music.
    the licence is recorded; no lyric where none was asked
    (`music-mood-and-tempo`). A bed that paid media will carry also
    passes the pre-spend match test below.
-7. **Decide and write**; a refusal names the cause and one change
+7. **Sacred audio**: a call to prayer or recitation is held at once;
+   see "Sacred audio" below.
+8. **Decide and write**; a refusal names the cause and one change
    (a different read of the script, a model change for the whole
    track, a shorter script).
 
@@ -72,6 +74,44 @@ the budget. Do it on the exact export.
 5. **Write** the platform, the date and time, the result, and the file
    name tested. Done when the line is in the review.
 
+## Sacred audio
+
+A call to prayer or a recitation of the Quran in a film, a voice
+track or a music bed. Use for any request with "call to prayer" or
+"recitation" in the plan, the script or the cut.
+
+1. **A generated call to prayer or recitation is never accepted.** A
+   model can garble the words, and a made-up sacred voice is a
+   respect fault whatever the audio sounds like. Hold it; do not
+   spend a second attempt on it. Done when the row reads `held:
+   sacred audio route`.
+2. **Two routes** (`sacred audio route`), one is chosen in writing:
+   - **A licensed recording**: the licence record on file, the rights
+     holder named, and an automated match test on the export (the
+     recording is the one licensed, the words are not altered, no
+     cut or fade clips a phrase). Done when all three are on record.
+   - **Removal**: the audio comes out and the shot stands without
+     it. This is the default when no licence is on file by the time
+     of release. Done when the re-export has no sacred audio.
+3. **Name the owner of each route by role and what the hold blocks.**
+   Licensed route: the film producer finds the licence; the sound
+   designer places it; the creative director signs the choice. Removal
+   route: the film editor cuts it and the sound designer re-mixes.
+   The hold blocks the grade lock, the read-back and the release.
+   Compliance gets the consent and respect question through the
+   creative director
+   ([voice and likeness](../frameworks/voice-and-likeness-stop.md)).
+
+Worked (invented): a brand film for an Abu Dhabi dates grower, "Liwa
+Gold", 45 s, has a generated call to prayer under a dawn shot of the
+grove at 00:03 to 00:11. Step 1: held, because the generator made the
+words and no person on the team can check them. Step 2: no licence is
+on file and release is Thursday. Default route: removal. Step 3:
+film editor lifts the audio from the dawn shot; sound designer
+re-mixes a wind and bird bed. The hold blocks the read-back and the
+release; the re-export is re-measured whole. Output line: `held:
+sacred audio route; removal; film editor; blocks release`.
+
 ## Decision points
 - A voice track is one step: one voice, one model, one read; a
   rewritten script is attempt 2 of the same step, not a new step.
@@ -92,6 +132,13 @@ An attempt review; for a refusal, the code and the one change.
 - Refusing a voice on a transcript error.
 - Accepting a pleasant read that says a wrong price.
 - Judging tone from the transcript.
+
+## Hand-in check
+Before sending, ask yourself:
+- Is any call to prayer or recitation generated? Then it is held, with
+  its route and owner named.
+- Does the refusal give the reason in one sentence and the nearest
+  workable route (4gi)?
 
 ## Effort
 A voice track: 10 minutes plus the read-back where flagged.

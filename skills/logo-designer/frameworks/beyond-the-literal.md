@@ -6,7 +6,7 @@ Verified: 2026-12-11
 
 Use it while writing concepts, when every line on the page is the
 product drawn: a bean for the roaster, a tooth for the dentist, a
-roof for the broker. The product's picture belongs to the whole
+spanner for the garage. The product's picture belongs to the whole
 category, so it tells no one which business this is. Do not use it
 to ban pictures: a picture is fair when it is already the client's
 own or is cut to one shape with a second meaning. File names below

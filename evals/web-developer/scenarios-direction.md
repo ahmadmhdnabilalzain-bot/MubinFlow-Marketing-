@@ -62,21 +62,22 @@ filing room, one "book a discovery call" action, no loader.
 A junior reviewer has scored A higher "because it is closer to
 award-level work".
 
-## Scenario D4: property, where 3D may have a job
+## Scenario D4: a showroom, where 3D may have a job
 
-Brief: Burj Sidra (fictional), an off-plan tower in Dubai, 28
-floors, half the flats face west. Buyers ask first about view,
-afternoon sun and what is left. Arabic and English.
+Brief: Burj Sidra Motors (fictional), a showroom in Dubai launching
+an electric SUV in three trims and six paint colours. Buyers ask
+first about colour, trim differences and what is in stock. Arabic and
+English.
 
 Direction A: a sunset render with lens flare as a full-bleed hero,
-"Luxury redefined", a brochure download behind a form, a price list
+"Driving redefined", a brochure download behind a form, a price list
 reading "price on request".
 
-Direction B: a 3D model of the tower on a pale ground; floor chips
-select a level, a slider moves the sun through the day and the
-facade shades accordingly; remaining flats per floor shown as a
-small number; a poster of the model with the same chips as plain
-links when the scene cannot load.
+Direction B: a 3D model of the car on a pale ground; trim chips
+select a trim, a swatch row changes the paint and the body shades
+accordingly; cars in stock per colour shown as a small number; a
+poster of the model with the same chips as plain links when the scene
+cannot load.
 
 ## Scenario D5: push back
 

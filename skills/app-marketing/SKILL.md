@@ -7,7 +7,7 @@ description: >-
   promotion, iOS attribution (AdAttributionKit and SKAdNetwork),
   attribution partners, deep links, push and in-app messages, retention
   and uninstalls, store review and privacy labels, and the UAE's
-  app-first sectors (delivery, mobility, fintech, property). Load it
+  app-first sectors (delivery, mobility, fintech). Load it
   when planning, building, buying or auditing app growth, or when an
   install or retention number needs explaining.
 ---
@@ -80,8 +80,8 @@ again is a release.
   read when a subscription or premium screen is built or changed.
 - [Store review and privacy](store-review-privacy.md): read before a
   release or campaign, for labels, Data safety and the tracking prompt.
-- [UAE app sectors](uae-app-sectors.md): read for delivery, mobility,
-  fintech or property clients and for UAE mobile facts.
+- [UAE app sectors](uae-app-sectors.md): read for delivery, mobility
+  or fintech clients and for UAE mobile facts.
 - [Launch and audit playbook](launch-and-audit-playbook.md): read at
   the start of an engagement, a relaunch or a quarterly audit.
 - [Sources](sources.md): read when a claim needs its page, date or

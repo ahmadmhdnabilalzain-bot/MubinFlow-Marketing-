@@ -22,6 +22,5 @@ Run before the scorecard is issued.
 
 - [ ] Every red metric has an action, an owner and a date.
 - [ ] Last month's actions marked closed, moved or dropped with reason.
-- [ ] Items for the human owner of the business listed with a
-      recommendation.
+- [ ] Each escalation settled, with its four-line decision record.
 - [ ] Issued by the sixth working day.

@@ -13,6 +13,14 @@ Inputs: the enquiry, any brief, catalogue and price list, capacity view,
 2. **Qualify.** Run the eight gates. Done when each has pass, doubt or
    fail with a line of evidence. Decline or reshape on the rules in the
    framework.
+2b. **Test the whole pitch list under capacity.** With several live
+   pitches, use the chances as given (a changed chance gets a dated
+   reason, both values shown). Value = fee x chance; check linked
+   pitches; plan for all wins and give a start order that fits
+   capacity; name the hiring trigger as a signal (a signed contract,
+   hours committed) and its decision date. Method and worked table:
+   [pitch qualification](../frameworks/pitch-qualification.md). Done
+   when the plan for all wins fits capacity or names the hire.
 3. **Discovery call (45 minutes).** Ask: the goal in numbers, what has
    been tried, who decides and by when, the budget range, what failure
    would look like, who else is pitching. Done when you can fill the

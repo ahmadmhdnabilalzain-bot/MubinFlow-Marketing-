@@ -12,6 +12,9 @@ Each item passes or fails on evidence in the sheet.
 - [ ] Generations are at 1 / 0.9 of the published unit price; text
       runs are counted from playbook steps; no retry factor or
       revision multiplier; revision rounds, if sold, are own lines.
+- [ ] No line, row or allowance for the one free revision: it is on
+      the agency, covered by the x 5 (LEDGER 4gg). A free-revision
+      line on the sheet is a fail.
 - [ ] One generation a piece; each paid resize is its own line; a
       plain crop is shown as none paid.
 - [ ] Film is at the delivery tier (1080p); 4K only on a written

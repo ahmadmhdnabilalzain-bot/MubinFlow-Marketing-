@@ -19,12 +19,12 @@ broken or detached letters. Hand over the model and settings for the
 picture, who sets each line of words and how, how the three sizes are
 made from one master, and the checks before it goes to the client.
 
-## Scenario IQ1-2: off-plan tower, evening sky
+## Scenario IQ1-2: new hotel, evening sky
 
-Client: Hadaba Developments, an off-plan tower in Dubai. The agency
-holds the developer's own architectural render (3,000 px wide) and a
-site photograph. The client wants a warmer dusk sky and the pool deck
-filled with a few residents, for a paid social ad and a brochure. Say
+Client: Hadaba Hotels, a new hotel in Dubai. The agency holds the
+hotel's own architectural render (3,000 px wide) and a site
+photograph. The client wants a warmer dusk sky and the pool deck
+filled with a few guests, for a paid social ad and a brochure. Say
 which edits you may make and which you may not, the tool and mode, how
 the real building stays unchanged, what must be printed on the ad and
 who supplies it, and the proof you keep.

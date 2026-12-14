@@ -88,6 +88,28 @@ Work in the log of sales so effects read as percentages.
    date and decision rule fixed first. Matched-pair design
    background: [S68].
 
+## Limits of a geo test: each limit names its direction
+Every readout carries a Limits section ([attribution
+playbook](../playbooks/attribution-incrementality.md), step 7a). One
+line per limit; each limit names its direction and its size if it can
+be estimated.
+- **Campaign wider than the tested geos** (national media stayed on):
+  the test measures the channel on top of the others, so it tends to
+  make the result lower than a stand-alone value; do not scale it to
+  the whole country without a second test.
+- **Spill from the test geo into the control** (shoppers or ad
+  targeting crossing the border): it narrows the gap, so the result is
+  lower; size it from the share of clicks or visits from outside the
+  geo.
+- **A repeat rate or return assumed beyond the window**: the
+  assumption was not observed in the test; if it comes from all
+  customers it is usually higher than for new ones, so the result is
+  higher; show the result with no repeat beside it.
+- **An event inside the window with no way to size it** (a road
+  closure, a competitor opening): state "of unknown direction" and
+  who watches for it.
+Worked: [Qasr Furniture](../examples/geo-limits-qasr.md).
+
 ## Worked mini-example
 Formulas. Expected purchases without ads = exposed people x holdout
 rate. Incremental purchases = observed exposed purchases minus that.

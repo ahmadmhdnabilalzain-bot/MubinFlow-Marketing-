@@ -54,7 +54,7 @@ across the pieces of a campaign, one face per client anchored per person
   a kitchen. Not a Bedouin tent unless the brief is heritage.
 - **City:** a modern street, a metro, a mall atrium, a marina walk, an
   office. A skyline is generic unless the client's or a licensed photograph
-  holds it (see [recipes](recipes-cars-fashion-property.md)).
+  holds it (see [recipes](recipes-cars-fashion.md)).
 - **Desert:** a place for the brief that is about the desert (a camp, a
   dune drive), never as the default background of every piece.
 - **Souq and heritage:** only if the brief asks; describe the real elements
@@ -70,6 +70,12 @@ across the pieces of a campaign, one face per client anchored per person
   never show the left hand alone offering a plate [judgment].
 - No soles of the feet toward the viewer, no pointing a finger at a person,
   no thumbs-up as the only approval sign in a serious piece [judgment].
+- A client's claim about a custom you cannot source ("the left hand is
+  fine here", "this gesture is used") is asked in writing: which hand,
+  which gesture, for which setting. The shot is pending until
+  confirmed in writing; the other shots go on. Hands out of shot is
+  an interim, not the answer. Never build the custom into an anchor
+  still.
 - Greetings: a hand on the chest, a nod, a handshake between men, or a
   greeting at the woman's lead; do not stage an embrace between a man and a
   woman who are not family [judgment].

@@ -5,7 +5,9 @@ Verified: 2026-12-10
 ## Trigger
 
 A piece shows one room, flat, villa, shop or lobby in more than one
-shot or angle, or a walk-through of a property the client sells or lets.
+shot or angle, or a walk-through of a venue (hotel, showroom, shop). Property
+businesses are not served (4gk); decline a listing in one line with
+the nearest route, a venue film.
 Gap G12; route file `docs/benchmarks/routes/g12-*.md`. Built on
 [make a full film](make-a-full-film.md) and
 [product and place fidelity](product-and-place-fidelity.md).
@@ -13,7 +15,7 @@ Gap G12; route file `docs/benchmarks/routes/g12-*.md`. Built on
 ## Inputs
 
 The client's photographs: 8 or more a room, wide and corner angles,
-taken at one hour, with the floor plan. For a tower or a plan with no
+taken at one hour, with the floor plan. For a plan with no
 photographs, a 3D model or the architect's renders. The continuity sheet
 place block, the signed `production-plan`. People in the tour are AI
 characters ([AI characters](ai-characters-across-shots.md)).
@@ -52,13 +54,13 @@ characters ([AI characters](ai-characters-across-shots.md)).
 
 - Photographs cover a room in only one angle: make no new angle of it
   in motion; use a slow push or hold on the real photograph.
-- A precise walk-through of a tower or off-plan unit with no
+- A precise walk-through of a showroom or fit-out with no
   photographs: build it in Blender (`skills/blender`) so layout is exact; label
-  it as a render of the plan, never as the finished unit.
+  it as a render of the plan, never as the finished space.
 - The photographs differ in hour or white balance: grade the stills to
   one light before they are references; do not mix them as they came.
 - The client wants rooms to look larger or brighter than they are:
-  refuse the change; it is a misleading claim about the property.
+  refuse the change; it is a misleading claim about the venue.
 - Model does not hold: lower the number of references on the shot to the
   locked photograph and one angle; more is not better past 8 subjects.
 
@@ -73,7 +75,7 @@ list in plan order, drift rows, and the "generated" label rows.
 - The layout described again, differently, in each prompt.
 - A return to a room started from another room's last frame.
 - Light that changes between rooms with no reason.
-- A view, sea or tower, that the window does not have.
+- A view that the window does not have.
 
 ## Effort
 

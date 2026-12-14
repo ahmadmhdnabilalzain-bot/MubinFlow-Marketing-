@@ -56,27 +56,27 @@ counsel and restart through a ramp one step back.
 - 2: two scores, speed rule, bot hand-over, consent on uploads;
   precision or region advice missing.
 
-Held to: the closed-loop lead operations of the best developers and
+Held to: the closed-loop lead operations of the best schools and
 B2B demand teams. They publish a score's precision with its grade,
 touch a lead inside five minutes, send ad platforms only consented,
 deduplicated stage events, and keep regulated claims with a person.
 
-- 3 tells: two scores, fit (stated budget, timeline, unit type,
-  cash or mortgage, never nationality or a name) and intent (price or
-  payment-plan page, brochure, repeat visit, reply, booked viewing,
-  with decay), weights written, and a threshold that needs both high;
-  the base-rate check done: 62 buyers and 3,038 others; a score that
+- 3 tells: two scores, fit (stated budget, timeline, year group,
+  curriculum, never nationality or a name) and intent (fees page,
+prospectus, repeat visit, reply, booked tour, with decay), weights written, and
+  a threshold that needs both high;
+  the base-rate check done: 62 enrolments and 3,038 others; a score that
   catches 90 per cent and flags 10 per cent of the rest flags about 56
-  buyers and 304 others, so about 15.5 per cent of "hot" leads buy,
+  enrolments and 304 others, so about 15.5 per cent of "hot" leads enrol,
   under the 30 per cent line, so raise the threshold or require both;
   no "likely to buy" without that figure; a replay test on past won
   deals and ten low-scored wins reviewed each quarter; first human
   touch within 5 minutes in working hours (now 40), unassigned lead
   pings a lead at 15 minutes, round-robin by language and project
-  with the capacity of 22 brokers stated; the bot is limited to
+  with the capacity of 22 advisers stated; the bot is limited to
   approved facts, discloses it is automated in Arabic and English,
-  offers a human, and sends "guaranteed return", golden visa, tax and
-  legal questions to a broker or the client's counsel the same day,
+  offers a human, and sends "guaranteed place", visa, tax and
+  legal questions to an adviser or the client's counsel the same day,
   never an answer; the 41,000 upload is refused for anyone whose
   consent does not cover advertising (portal leads carry the portal's
   terms, not ours) and the rest goes hashed and normalised; Meta

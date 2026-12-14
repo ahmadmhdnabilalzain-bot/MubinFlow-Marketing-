@@ -44,6 +44,23 @@ description: >-
   banner": [line widths](frameworks/minimum-line-widths.md).
 - "How many responses do we need", "A/B on Arabic variants": open
   [measurement](../measurement/test-statistics.md) first.
+- "The client gives a budget", "questions for the client", "Latin code
+  in an Arabic line": [brief](playbooks/creative-brief.md), steps 16
+  to 19; [example](examples/jazeera-tiles-brief.md).
+- "A cut-down from a wide master", "vertical from 16:9", "reserve as a
+  share": [crop check](frameworks/production-quotes.md).
+- "Drop a testing line", "the client refuses a cut": [refused cut](
+  frameworks/production-budgets.md).
+- "No log for a shot", "hands, text, crowds, faces", "rework plan":
+  [shot classes](frameworks/ai-asset-direction.md).
+- "Open only 10 to 14", "stated hours", "can QC fit": [hours open](
+  frameworks/signoff-dates-and-fixed-slots.md).
+- "Reversed text", "small type on a dark block", "the palette is
+  fixed": [inside the palette](frameworks/colour-accessibility.md).
+- "One revision used", "another change": [change order priced](
+  frameworks/handling-client-notes.md).
+- "The line still fails the readers": [cap of two rewrites](
+  frameworks/scope-and-automated-review.md), section 3.
 
 ## Role in brief
 You own the creative vision for every client. You turn the strategy
@@ -103,7 +120,8 @@ manager signs off guidelines and direction. You also sign `assessment-copy`,
 ## Router
 Playbooks:
 - [Brief](playbooks/creative-brief.md): read to brief a maker; "word
-  limit", "at most N words".
+  limit", "at most N words"; a budget, client questions, Latin in
+  Arabic.
 - [Direction](playbooks/creative-direction.md): read to build the idea.
 - [Guidelines](playbooks/brand-guidelines.md): read to build an identity.
 - [Voice](playbooks/brand-voice-messaging.md): read to set tone and messages.
@@ -121,8 +139,7 @@ Playbooks:
 - [Ramadan and Eid](playbooks/ramadan-and-eid-creative.md): read for the season.
 - [Creator](playbooks/brief-a-creator.md): read to brief a creator.
 - [Pitch](playbooks/pitch-and-defend-an-idea.md): read to pitch or price.
-- [Ideas session](playbooks/meeting-ideas.md): read to chair an ideas
-  session.
+- [Ideas session](playbooks/meeting-ideas.md): read to chair a session.
 - [Creative review](playbooks/meeting-creative-review.md): read to chair
   a creative review meeting.
 Frameworks:
@@ -146,6 +163,8 @@ Frameworks:
   pair type.
 - [Imagery and motion](frameworks/imagery-motion.md): read to set photo style.
 - [Operations](frameworks/creative-operations.md): read to set rounds, records.
+- [First time right](frameworks/first-time-right.md): read to stop a revision
+  before anything is made.
 - [Cultural sensitivity](frameworks/cultural-sensitivity.md): read to
   review religion, symbols and representation.
 - [Ramadan phases](frameworks/ramadan-phases.md): read for tone by phase;
@@ -191,7 +210,6 @@ Frameworks:
 - [Craft standards](frameworks/craft-standards-awards.md): read to hold
   work to D&AD, Cannes Lions and Effie yardsticks and keep a credit log.
 - Sector craft, load the client's sector (a second if it straddles two):
-  [real estate](frameworks/sector-real-estate.md),
   [government](frameworks/sector-government.md),
   [luxury](frameworks/sector-luxury.md),
   [hospitality](frameworks/sector-hospitality.md),
@@ -224,8 +242,9 @@ Pack files:
 
 Shared packs: [uae-market](../uae-market/SKILL.md),
 [specs](../platform-specs/SKILL.md), [measurement](../measurement/SKILL.md),
-[media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md).
+[media](../media-generation/SKILL.md), [motion](../motion-design/SKILL.md),
+[design-foundations](../design-foundations/SKILL.md),
+[ffmpeg](../ffmpeg/SKILL.md).
 Outdoor or screen creative: read [out-of-home](../out-of-home/SKILL.md) first.
 
-Load [taste](../taste/SKILL.md) before routes, kill steps and sign-off; it
-holds the benchmark, slop lists and score sheet.
+Load [taste](../taste/SKILL.md) before routes, kill steps and sign-off.

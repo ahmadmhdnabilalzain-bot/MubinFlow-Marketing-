@@ -1,14 +1,14 @@
 ---
 name: industry-playbooks
 description: >-
-  Sector playbooks for UAE marketing: real estate, healthcare and
+  Sector playbooks for UAE marketing: healthcare and
   aesthetics, food and delivery, beauty and fitness, retail and online
   stores, education, home services, automotive, hospitality and
   tourism, B2B professional services, financial services, events,
   government, luxury and FMCG.
   Each file covers buyer, journey, channels, offers, proof, funnel
   KPIs, seasonality, regulatory flags, budgets, the first 90 days and
-  failure modes. Also covers lead platforms (property and car portals,
+  failure modes. Also covers lead platforms (car portals,
   hotel booking links, job boards, clinic booking) and CRM routing.
   Load it when planning, buying or judging marketing for a client in
   one of these sectors, or when a client fits none.
@@ -40,8 +40,6 @@ the client's numbers always win over a range printed here.
 
 - [Choosing a playbook](choosing-a-playbook.md): read when a client
   spans two sectors, fits none, or you must adapt a playbook.
-- [Real estate](real-estate.md): read for brokerages, developers,
-  agents and property portals' advertisers.
 - [Healthcare and aesthetics](healthcare-aesthetics.md): read for
   clinics, dental, dermatology, aesthetics and wellness medicine.
 - [Food and delivery](food-and-delivery.md): read for restaurants,
@@ -73,8 +71,8 @@ the client's numbers always win over a range printed here.
 - [Lead platforms](lead-platforms.md): read before buying or judging any
   portal, listing, booking-link or job-board spend, and for the
   speed-to-lead rule and CRM routing of portal leads.
-- [Property and car portals](lead-platforms-property-auto.md): read for
-  Property Finder, Bayut, dubizzle, DubiCars and YallaMotor spend.
+- [Car portals](lead-platforms-car.md): read for DubiCars, YallaMotor
+  and dubizzle motors spend.
 - [Hotels, jobs and clinic booking](lead-platforms-travel-jobs-clinics.md):
   read for Google hotel booking links, OTAs, metasearch, job boards and
   clinic booking platforms.

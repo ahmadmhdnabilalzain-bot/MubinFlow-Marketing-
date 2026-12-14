@@ -4,7 +4,7 @@ Verified: 2026-12-10
 
 **Route, stated plainly.** The Operations Agent cannot attend a meeting,
 speak, read a room or answer a question live. A person presents: the
-Managing Director for the owner or board review; the account manager
+Managing Director for the agency's own or board review; the account manager
 for a client's quarterly review (operations supplies the delivery and
 service-level section); an agency director for a staff or supplier
 meeting. What the agent can do, and does to a senior standard, is

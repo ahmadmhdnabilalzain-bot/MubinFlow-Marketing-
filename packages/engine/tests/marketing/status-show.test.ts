@@ -1,3 +1,4 @@
+import { marketingShowerOf } from "../../src/marketing/shower";
 import { describe, expect, it } from "vitest";
 import { MARKETING_ACTION_CLASSES } from "@payroll/contract";
 import { marketingApplyMove } from "../../src/marketing/status";
@@ -15,7 +16,8 @@ const withSigner = entries.find((e) => shown(e) && e.signOff !== null
 const noSigner = entries.find((e) => shown(e) && e.signOff === null
   && e.inProduct)!;
 const show = (e: Entry, over: object = {}): MarketingMove => ({
-  kind: "show", by: e.producer, date: TODAY, level: 1, ...over }) as never;
+  kind: "show", by: marketingShowerOf(e), date: TODAY, level: 1,
+  ...over }) as never;
 const signedOff = (e: Entry) => envelope(e, { status: "signed-off",
   signOff: { by: signer(e), date: DAY0 } });
 const apply = (e: Entry, env: ReturnType<typeof envelope>,
@@ -27,10 +29,11 @@ describe("the show move", () => {
     expect(withSigner).toBeDefined();
     expect(noSigner).toBeDefined();
   });
-  it("releases a signed-off document, shown by its producer", () => {
+  it("releases a signed-off document, shown by its shower", () => {
     const r = apply(withSigner, signedOff(withSigner), show(withSigner));
     expect(r.ok && r.envelope.status).toBe("released");
-    expect(r.ok && r.envelope.release).toEqual({ by: withSigner.producer,
+    expect(r.ok && r.envelope.release).toEqual({
+      by: marketingShowerOf(withSigner),
       date: TODAY, level: 1 });
   });
   it("releases a draft with no signer", () => {
@@ -49,21 +52,35 @@ describe("the show move", () => {
     expect(code(apply(e, signedOff(e), show(e)))).toBe("not-shown");
   });
   it("refuses an agent that did not produce the document", () => {
-    const m = show(withSigner, { by: otherThan(withSigner.producer) as never });
+    const m = show(withSigner, { by: otherThan(withSigner.producer,
+      marketingShowerOf(withSigner)!) as never });
     expect(code(apply(withSigner, signedOff(withSigner), m)))
       .toBe("wrong-actor");
   });
-  it("refuses a producer with no shown-to-client class in the product", () => {
-    const owners = new Set(MARKETING_ACTION_CLASSES.filter((c) =>
-      c.kind === "shown-to-client" && c.inProduct).map((c) => c.owner));
-    const e = entries.find((x) => shown(x) && x.inProduct
-      && !owners.has(x.producer as never));
-    // Every shown document's producer owns one today: the rule is the
-    // data's, so this case is only checked when the data has it.
-    if (e) {
-      expect(code(apply(e, signedOff(e), show(e)))).toBe("no-showing-class");
-    }
-    expect(owners.has(withSigner.producer as never)).toBe(true);
+  const owners = new Set(MARKETING_ACTION_CLASSES.filter((c) =>
+    c.kind === "shown-to-client" && c.inProduct).map((c) => c.owner));
+  const maker = entries.find((x) => shown(x) && x.inProduct
+    && !owners.has(x.producer as never));
+  it("refuses a producer with no shown-to-client class", () => {
+    expect(maker).toBeDefined();
+    const m = show(maker!, { by: maker!.producer });
+    expect(code(apply(maker!, signedOff(maker!), m)))
+      .toBe("no-showing-class");
+  });
+  it("lets the account manager show a maker's signed document", () => {
+    expect(marketingShowerOf(maker!)).toBe("account-manager");
+    const r = apply(maker!, signedOff(maker!), show(maker!));
+    expect(r.ok && r.envelope.release?.by).toBe("account-manager");
+  });
+  it("keeps the producer showing where it owns the class", () => {
+    expect(marketingShowerOf({ producer: "client-onboarding",
+      consumers: ["project-manager"] })).toBe("client-onboarding");
+    expect(marketingShowerOf({ producer: "account-manager",
+      consumers: "all" })).toBe("account-manager");
+  });
+  it("names no one when the account manager does not consume it", () => {
+    expect(marketingShowerOf({ producer: "ppc-specialist",
+      consumers: ["marketing-analyst"] })).toBeNull();
   });
   it("refuses a person's name where an agent belongs", () => {
     const m = show(withSigner, { by: "Layla" });

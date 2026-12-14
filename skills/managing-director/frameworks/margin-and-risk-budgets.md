@@ -23,7 +23,7 @@ the people and agents who worked on the account, over fees
 3. Report the lower margin as the figure and the higher as the best
    case. Mark it "provisional" while the gap is over 20% of timesheet
    hours [judgment].
-4. Name the owner who reconciles (the Operations Manager), the record
+4. Name the person who reconciles (the Operations Manager), the record
    that will hold the answer, and the date. Ask first whether the data is
    right (cut-off, wrong client, missing bookings) before looking at
    price, scope or quality.
@@ -45,13 +45,13 @@ unscoped work goes to the Account Manager for a change order.
 2. For each mitigation write its cost and how much of the expected loss
    it removes (effect, as a share).
 3. Value = expected loss x effect. Rank by value per AED of cost.
-4. Take first what law or the owner's rules force (data protection,
+4. Take first what law or the agency's rules force (data protection,
    licences, anything that stops the agency trading). These are not
    ranked; they are bought.
 5. Fill the rest of the budget down the ranking. Do not part-fund a
    mitigation that works only whole. Leave a reserve of 10% for the
    unexpected [judgment].
-6. Show what is left unmitigated and who accepts it: the owner.
+6. Show what is left unmitigated and who accepts it: you, on the record.
 
 Worked case (fictional, AED 60,000): five risks, six mitigations.
 Data breach (forced): cost 12,000, taken. Platform ban: loss 150,000 at
@@ -61,9 +61,24 @@ value 18,000, ratio 2.0. Key person leaves: loss 120,000 at 25% =
 Concentration: loss 200,000 at 10% = 20,000; reduction plan 18,000,
 effect 40%: value 8,000, ratio 0.44. Taken: 12,000 + 9,000 + 20,000 =
 41,000, leaving 19,000; after the 6,000 reserve 13,000 remains, short
-of the 18,000 for concentration. It is left unfunded and the owner
-accepts it in writing, with a review in six months. Next step: owner signs the
-accepted-risk line by the end of the month.
+of the 18,000 for concentration. It is left unfunded and you accept it
+in writing, with a review in six months. Next step: the accepted-risk
+line is filed by the end of the month.
+
+## 3. A target the budget cannot reach, and a lost source
+
+When a profit target needs more than the margin gives:
+1. Put target and result on one base; never join a corrected base to a
+   run-rate.
+2. A saving is not margin: a cash or cost-line saving sits beside the
+   profit gap and comes off it only as a decided, dated action.
+3. Time cash by each payee's own terms (media on the supplier's dates).
+4. If the price rule cannot reach the target, show the gap, leave the
+   price, and choose scope or cost actions yourself; record them.
+5. A lost source is gross profit over its full annual flow, beside agency
+   profit (`scripts/agency-sums.mjs source-loss`).
+Worked case: see [agency economics](agency-economics.md), "Targets,
+savings and a lost source".
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.

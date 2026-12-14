@@ -17,6 +17,9 @@ evidence.
 - [!] Every rate, price, fee or allowance has its unit, period and
       payment frequency in both languages; a period moved onto the
       rate is a blocker, with the arithmetic shown.
+- [!] Each rate's yearly figure is written both ways, simple and
+      compounded, for each language's reading, with flat or reducing
+      balance stated or asked; the note ends with "Re-checks run".
 - [ ] Each difference is explained by a label (transcreated) or is a
       finding.
 - [ ] Tone and call to action carry the same intent.

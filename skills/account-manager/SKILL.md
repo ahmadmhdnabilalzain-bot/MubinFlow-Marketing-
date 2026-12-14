@@ -124,7 +124,8 @@ Playbooks:
   a request for another country goes to [uae](uae.md), "Another country",
   and [scope](../uae-market/scope.md): one line of decline, no option.
 - [Standalone service orders](playbooks/standalone-service-orders.md): read
-  for an inquiry, the terms, the payment and the one revision.
+  for the service list (scheduling, all in one, all in one plus full
+  rework), an inquiry, the terms, the payment and the one revision.
 - [Monthly report review](playbooks/monthly-report.md): read for a report.
 - [Account health and growth](playbooks/account-health.md): read monthly, before
   a QBR, renewal or upsell.
@@ -184,6 +185,8 @@ Frameworks:
   from hours or split work into phases.
 - [Account financials](frameworks/account-financials.md): read monthly for
   margin, forecast, billing schedule and media pacing.
+- First time right (`skills/creative-director/frameworks/first-time-right.md`):
+  read to stop a revision before anything is made.
 
 Templates:
 - [client-update](templates/client-update.md): read for weekly updates,
@@ -230,4 +233,7 @@ Checklists, context:
   page goes to the client; no internal costs.
 - [UAE considerations](uae.md): read for culture, calendar, payment customs.
 - [Tools](tools.md): read when using the CRM or project tool.
+- [Zernio](../zernio/SKILL.md): read when a client asks what access we
+  hold on its accounts, or what scheduling costs.
+- [Gulf craft, growth, money](g8-index.md): [files](library/g8/index.md).
 - [Sources](sources.md): read to check where a fact comes from.

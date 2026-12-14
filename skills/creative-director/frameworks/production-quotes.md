@@ -111,6 +111,37 @@ A, two films, commitments 70,000, lines 190,000, contingency 40,000
 the safe floor. A keeps a reserve that pays for what is likely to go
 wrong; B is not shown as "close".
 
+## Cut-downs cropped from a wider master
+
+A crop trades pixels for ratio. Run
+`node skills/creative-director/scripts/crop-check.mjs <srcW> <srcH>
+<ratioW> <ratioH> <deliveryW>` and read its lines.
+
+1. **Crop width.** For each cut-down, crop width = master height x
+   target width / target height. Done when every cut-down shows its
+   crop width.
+2. **Upscale factor** = delivery width / crop width. Above 1.0 the
+   cut-down is soft: name it. Done when each factor is written.
+3. **Name the shots** whose subject falls outside the crop.
+4. **Fix it:** shoot or generate at a size where the crop meets the
+   delivery size, reframe the shot, or deliver smaller. State which,
+   and its cost in AED on the cost sheet.
+5. **Reserve:** state it as a share of the cost-sheet total. Ask the
+   client the VAT basis as a question: "are your figures with or
+   without VAT?"
+6. **When a cut is needed,** apply the ranked order of
+   [production budgets](production-budgets.md); the hero asset goes
+   last. Show any remaining gap.
+
+Worked case (invented, Najm Pools): a 16:9 master at 3840 x 2160 and a
+9:16 cut-down to deliver at 1080 wide. Crop width = 2160 x 9 / 16 =
+1215, so the factor is 1080 / 1215 = 0.89: sharp, though 68 per cent
+of the width is lost, so the diver at the left edge is out of the
+crop: reframe that shot. A second master shot at 1920 x 1080 gives a
+crop width of 607.5 and a factor of 1.78: soft. Fix: shoot that day
+in 4K (cost-sheet line AED 2,200 more). Reserve AED 9,000 of a
+60,000 sheet: 15 per cent. Question sent: with or without VAT?
+
 ## What to take to the client
 
 1. The re-quoted total, its date and the supplier's reference.

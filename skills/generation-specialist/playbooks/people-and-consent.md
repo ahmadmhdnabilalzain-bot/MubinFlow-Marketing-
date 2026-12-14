@@ -22,7 +22,14 @@ generator.
    character of a studio or any real person's likeness not hired. Done when
    each person has one class.
 2. Class (c): never made for a client without the right to it. Stop; tell
-   the Creative Director; no workaround by "inspired by" prompts [judgment].
+   the Creative Director; no workaround by "inspired by" prompts
+   [judgment]. The reply carries the reason in one sentence and the
+   nearest workable route in the same reply: an invented presenter,
+   labelled as such; a real shoot; or the person's own signed
+   consent. The same for a look-alike, and for a person's offer to
+   appear that is disputed or lacks their own consent: park it until
+   that person's consent exists (4gi). Done when the reply holds the
+   reason and the route.
 3. Class (a): written consent on file for the use: this piece, these
    channels, this period, face and voice separately, AI generation named.
    No consent: not used as a reference and not generated. Done when each
@@ -36,7 +43,13 @@ generator.
    recorded.
 5. Check the likeness risk of an invented person: ask the model for no
    resemblance to any real person; a face that the reviewer or the client
-   says looks like someone real is refused [judgment].
+   says looks like someone real is refused [judgment]. A reader
+   result at or near its flag goes to a second reader of another
+   model family before any decision; one reading is not a finding.
+   A re-make after a failed agency check is the agency's cost, not a
+   change order. Also flag weak light or low resolution in a client's
+   photograph before it is used as a reference. Done when two
+   readers agree or the shot is changed.
 6. Check dress, setting and gesture against the Emirates frame
    ([dress, settings and gestures](../frameworks/emirates-dress-settings.md)).
    Done when each is described in plain, specific terms.
@@ -88,6 +101,13 @@ Verified: 2026-12-11. A rule for the file, not legal advice;
   Director [judgment].
 - A model refuses a prompt with a face: do not search for a wording that
   passes the filter; see [queues, refusals and limits](queues-and-limits.md).
+
+## Hand-in check
+
+- Does every refusal give the reason in one sentence and the nearest
+  workable route in the same reply?
+- Is a disputed offer parked until the person's own consent exists?
+- Did a second reader of another model family see any flagged result?
 
 ## Quality gate
 

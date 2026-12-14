@@ -26,10 +26,20 @@ written in Open items.
       licence, owner, date and status;
    b. exclusion rows, each with its cost and the action;
    c. the risk themes every log covers: late vendor, rating, music, an
-      AI fault found late, Ramadan timing;
+      AI fault found late, Ramadan timing. Three rows are always there:
+      (i) a generation fault found late: the 1 / 0.9 line funds one
+      retry, the second failure is the agency's loss, and the row names
+      the fallback route; (ii) the outdoor midday work ban, dated in
+      `uae-market` (`calendar-fixed.md`, 15 Jun to 15 Sep, 12:30 to
+      15:00), tied to the authority the source names (the file names
+      none: write "authority not named"), with the indoor or shade
+      plan; (iii) summer heat and dust, as a row even for an indoor
+      shoot (load-in, transport, equipment);
    d. CSV rule: quote every field that holds a comma, keep the same
       field count in every row, then parse the file back before
-      handing it in.
+      handing it in;
+   e. every client or staff photo and clip: strip location and device
+      metadata first, and write "stripped: yes" in its rights row.
 8. Each task has an agent or a person and an owner. Evidence: the
    Who does what table.
 

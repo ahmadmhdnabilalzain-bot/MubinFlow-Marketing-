@@ -63,7 +63,7 @@ is outside its scope and goes to the Account Manager.
 
 Use when answering a chairman's or director's office. Draft in Arabic
 and English; both are marked draft until the gulf-reader's filed sheet
-exists and the owner releases them.
+exists and the client's authorised user releases them.
 
 Form, in order:
 
@@ -84,7 +84,7 @@ paragraph; no figures that have not been priced from the sheet; no
 claim of work the agency does not have; no discussion of any
 payment to a third party in the letter beyond the neutral line in
 [anti-bribery](anti-bribery-and-intermediaries.md). Send a plain
-English version beside it for the owner. The Arabic is never machine
+English version beside it for the client's team. The Arabic is never machine
 translated; the agent does not approve it.
 
 ## Review of tone for Arabic-speaking audiences

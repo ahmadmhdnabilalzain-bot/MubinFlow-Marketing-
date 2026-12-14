@@ -1,3 +1,4 @@
+import { marketingShowerOf } from "../../src/marketing/shower";
 import { describe, expect, it } from "vitest";
 import {
   MARKETING_ACTION_CLASSES,
@@ -113,8 +114,8 @@ describe("a report shown to the client is released by being shown", () => {
   it("there are such documents", () => {
     expect(show.length).toBeGreaterThan(0);
   });
-  it.each(show.map((e) => [e.id, e.producer]))(
-    "%s: its producer shows it once signed off", (id, producer) => {
+  it.each(show.map((e) => [e.id, marketingShowerOf(e)]))(
+    "%s: its shower shows it once signed off", (id, producer) => {
       const e = entryOf(id as MarketingArtifactId)!;
       const have = e.signOff === null ? docOf(id!) : signed(id!);
       const s = stepsOf([have]).filter((x) => x.artifact === id);

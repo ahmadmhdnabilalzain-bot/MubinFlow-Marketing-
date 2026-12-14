@@ -16,16 +16,20 @@ tag manager, or hand-edited code).
 ## Steps
 
 1. Ownership first. The client's own business portfolio owns the ad
-   account, Page, Instagram account and pixel or dataset; the agency is a
-   partner, never the owner. Done when the client's portfolio shows all
-   four assets and the agency holds none as owner [judgment].
-2. Give access the narrow way. In the portfolio, an admin with full
-   control adds the agency as a partner by its portfolio ID, with partial
-   access to named tasks (create content, manage ads) rather than full
-   control [S167]. Done when the access list shows the tasks and no more.
+   account, Page, Instagram account and pixel or dataset; the agency
+   acts only through the client's own consent, never as the owner. Done
+   when the client's portfolio shows all four assets and the agency holds
+   none as owner [judgment].
+2. Access is one click. The client presses Connect in the app, says yes
+   on the platform's own page and picks the Page, Instagram and ad
+   account. Never ask the client to add a partner, invite an admin, open
+   Business Manager or share a login (Meta's partner route [S167] is
+   not used with clients). Missing prerequisites (portfolio,
+   Page, card on the ad account): the app links to that one screen. Done
+   when the connection shows the assets and the client's yes is dated.
 3. Roles on the ad account: Admin can change payment and permissions,
-   Advertiser can build and edit ads, Analyst can only read [S165]. Give
-   the agency Advertiser, give finance Analyst, keep Admin with the
+   Advertiser can build and edit ads, Analyst can only read [S165]. The
+   connection acts as Advertiser at most; billing and Admin stay with the
    client owner [judgment]. Once the account sits in a portfolio, change
    permissions only there, not in Ads Manager settings [S166].
 4. Two-factor sign-in. Meta may require it to publish ads, including for

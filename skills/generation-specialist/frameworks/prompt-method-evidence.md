@@ -200,3 +200,23 @@ rows found; the count here is what the files hold.
   [part 1](prompt-method.md) and [part 2](prompt-method-2.md).
 - The hands figure and the length figure in
   [sample patterns](sample-patterns.md) now come from these rows.
+
+## Test a prompt change
+
+Words: "does the new prompt work", "is it better". A single good run
+proves nothing; follow the steps.
+
+1. Name a baseline arm: the current prompt, kept. Done when the
+   baseline is written down before the new prompt runs.
+2. Vary one thing between arms. Same references, same settings, same
+   model. Done when a reader can name the one difference.
+3. Run replicates in each arm; one run per arm is an anecdote.
+4. Use blind scoring: the scorers see file ids, not arms, and the key
+   stays with the person who ran them. Done when no scorer knew the
+   arm.
+5. Report counts with an interval ("7 of 20 against 3 of 20"), never a
+   bare percentage.
+6. At a low base rate state the runs needed: run
+   `node skills/generation-specialist/scripts/runs-needed.mjs <base>
+   <hoped>`. At 0.1 against a hoped 0.4 it is 32 a side. Fewer runs
+   show no result: say "no result", not "no difference" or "better".

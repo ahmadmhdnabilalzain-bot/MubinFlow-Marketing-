@@ -2,6 +2,48 @@
 
 Part 2 of 8.
 
+#### `adopt-signed-off-sop`
+Adopt a new or changed SOP after sign-off
+Agent: operations-manager. Kind: internal. In product: yes.
+Cells: level 0 alone, level 1 alone, level 2 alone.
+Standing release: none. Person: none.
+
+#### `re-run-failed-outward-automation`
+Re-run a failed automation that writes, posts, emails or spends
+Agent: operations-manager. Kind: live-change. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: operator.
+
+#### `move-work-to-freelancer`
+Move work to a freelancer
+Agent: operations-manager. Kind: paid. In product: no.
+Cells: level 0 person, level 1 person, level 2 standing.
+Standing release: freelancer-roster. Person: operator.
+
+#### `buy-or-change-tool`
+Buy, upgrade or cancel a tool
+Agent: operations-manager. Kind: paid. In product: no.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: operator.
+
+#### `change-access`
+Change access to a system
+Agent: operations-manager. Kind: live-change. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: operator.
+
+#### `release-automation-that-writes-or-spends`
+Release an automation that writes, posts, emails or spends
+Agent: operations-manager. Kind: live-change. In product: yes.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: operator.
+
+#### `hire-or-exit`
+Hire, engage or exit a person
+Agent: operations-manager. Kind: paid. In product: no.
+Cells: level 0 person, level 1 person, level 2 person.
+Standing release: none. Person: operator.
+
 #### `restart-stopped-automation`
 Start a stopped automation again
 Agent: operations-manager. Kind: live-change. In product: yes.
@@ -15,12 +57,6 @@ Creative inside a released content calendar or campaign
 Agent: creative-director. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
 Standing release: released-content-calendar. Person: client.
-
-#### `send-decline-to-client`
-Send a decline to the client
-Agent: creative-director. Kind: shown-to-client. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
 
 #### `publish-copy-or-creative`
 Publish copy or creative
@@ -106,12 +142,6 @@ Agent: social-media-manager. Kind: sent-to-people. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.
 
-#### `send-social-report-to-client`
-Send the social report to the client
-Agent: social-media-manager. Kind: shown-to-client. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
 #### `restart-social-after-stop`
 Restart posts or replies after a stop
 Agent: social-media-manager. Kind: public. In product: yes.
@@ -170,12 +200,6 @@ Agent: seo-specialist. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.
 
-#### `send-ranking-report-to-client`
-Send the ranking report to the client
-Agent: seo-specialist. Kind: shown-to-client. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
 ### ppc-specialist
 
 #### `build-campaign-paused`
@@ -220,12 +244,6 @@ Agent: ppc-specialist. Kind: paid. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.
 
-#### `send-roi-report-to-client`
-Send the ROI report to the client
-Agent: ppc-specialist. Kind: shown-to-client. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
 ### cro-specialist
 
 #### `stop-own-running-test`
@@ -269,17 +287,3 @@ Start a stopped test again
 Agent: cro-specialist. Kind: live-change. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
 Standing release: none. Person: client.
-
-### crm-email-specialist
-
-#### `build-flows-and-segments-in-draft`
-Build and test sequences and segments, score and route leads
-Agent: crm-email-specialist. Kind: internal. In product: yes.
-Cells: level 0 person, level 1 alone, level 2 alone.
-Standing release: none. Person: client.
-
-#### `pause-own-sends`
-Pause own live sends on any channel when a stop rule trips
-Agent: crm-email-specialist. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
