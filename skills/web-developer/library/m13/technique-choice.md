@@ -5,16 +5,22 @@ Verified: 2026-12-14 (links checked; Spline licence read in W1).
 Use when: a brief says "something moving", "a 3D feel" or "like that
 award site" and you must pick the cheapest technique that does the job.
 Whether the effect is justified at all:
-`../../frameworks/open-motion-stack.md`. Motion in this pack uses
-Motion and Lenis (MIT); GSAP is not used (LEDGER 4dx).
+`../../frameworks/open-motion-stack.md`. Default tools are open
+(Motion, Lenis; LEDGER 4dx); GSAP only under the client's licence.
+A brand or sales site starts at the top rung: LEDGER 4in,
+`../../frameworks/premium-brand-sites.md`.
 
 Map: the ladder from "The ladder"; per-brief picks from "Choosing";
 traps from "Traps".
 
 ## The ladder
 
-- Rule: start at the first rung that meets the brief; climb only for a
-  reason you can write down. [judgment]
+- Rule: a brand or agency site that must sell a premium service starts
+  at the TOP (rungs 7 and 8, with 3 for scroll, and a designed
+  fallback). A client asking for 3D or "advanced" gets it; never
+  downgrade on taste. Content-heavy, form-heavy or very-low-budget
+  work starts at the first rung that meets the brief and climbs only
+  for a reason you can write down. Never ask the owner which. [judgment]
   1. Still image or photograph, art-directed:
      `../../frameworks/media-and-fonts.md`.
   2. CSS: transitions, `@starting-style`, scroll-driven animation,
@@ -35,8 +41,10 @@ traps from "Traps".
 
 ## Choosing
 
-- "Make the hero feel premium": a 6 to 10 s muted video or still plus
-  CSS reveal. Not a live scene: the first paint and the phone suffer.
+- "Make the hero feel premium": for a brand or sales site, a live
+  three.js or R3F scene, lazy, over a designed poster, with scroll
+  choreography. A video or still plus CSS reveal is the fallback
+  rung, or the pick only for the restrained cases above.
 - "Show the product from all sides": model-viewer. Not R3F unless the
   page around it is also 3D.
 - "Let people build their own": R3F configurator
@@ -61,11 +69,13 @@ traps from "Traps".
 
 ## Misfits and traps
 
-- Misfit: 3D for a clinic or a law firm whose visitors are on old
-  phones in a hurry; use calm CSS and photography.
+- Misfit: 3D on a form-heavy or content-heavy page (booking, portal,
+  documentation) or a very-low-budget build; use calm CSS and
+  photography. A clinic or law brand's home page is not this case.
 - Trap: choosing the technique before the first-paint budget
-  (`../../frameworks/performance-budget.md`); the budget decides the
-  top rung.
+  (`../../frameworks/performance-budget.md`). The budget shapes how
+  the top rung loads (lazy, poster first); it is a gate, not a
+  reason to skip the rung.
 - Trap: one technique for every section; mix rungs, one per job.
 - Trap: a live scene with no still fallback, so reduced-motion and
   low-power users see an empty box.
