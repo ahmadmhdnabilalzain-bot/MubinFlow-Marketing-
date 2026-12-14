@@ -500,7 +500,7 @@ export const MARKETING_SCREENS = {
     on: 1,
     off: 2,
     default: "on",
-    level0: "No approved plan, or paused by the client or the operator.",
+    level0: "No approved plan, or paused by the client or the company.",
   },
   order: {
     person: "client",
@@ -546,6 +546,6 @@ export const MARKETING_SETTINGS = {
     options: ["on", "off"],
     default: "on",
     note: "On: a piece with Arabic is shown to the client before it",
-    also: "goes public, even at level 2. No one at the operator reads it.",
+    also: "goes public, even at level 2. No human at the company reads it.",
   },
 } as const;

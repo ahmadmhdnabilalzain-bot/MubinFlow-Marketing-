@@ -65,7 +65,7 @@ client's own photos cannot show goes to the creative director.
   or the result, and rules vary by model [S12]. Circumventing
   filters breaks its terms [S29].
 - ElevenLabs bars deceptive advertising and false endorsement [S8].
-- On an edge topic, stop and ask the operator; never probe the
+- On an edge topic, stop and ask your manager; never probe the
   filter with variants. Probing spends attempts.
 
 ## 6. Provenance

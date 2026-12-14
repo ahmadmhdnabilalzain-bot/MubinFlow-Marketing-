@@ -34,7 +34,7 @@ or `known_failures` entry, a family weakness that was in
 choosing-models.md, or a reference that failed its quality check. If
 the sheet could have prevented it, the one change is to fill that
 field, and the sheet records "prevented by: <field>". Attempt 1 was
-then spent on a gap, so say so to the operator in the report; do not
+then spent on a gap, so say so to your manager in the report; do not
 hide it. [judgment]
 
 ## Causes the analysis can detect, and the one change

@@ -48,9 +48,10 @@ generation is a success. [judgment]
 3. Otherwise take fallback 1 if the client's pictures serve; else
    fallback 2, if the header holds the step and the ceiling allows
    it; else fallback 3.
-4. A third attempt is the operator's decision only. The request goes
-   to the operator with the sheet, the reason and the effect on
-   cost; it is never assumed. [judgment]
+4. A third attempt is the managing director's decision only. The
+   request goes to your manager, who passes it to the managing
+   director with the sheet, the reason and the effect on cost; it is
+   never assumed. [judgment]
 
 ## What the client is told
 

@@ -102,7 +102,7 @@ model made no image [S14].
 ## Escalate when
 
 - Two attempts on one step fail: stop and report (attempt budget).
-- 403 or 402: nothing to retry; tell the operator.
+- 403 or 402: nothing to retry; tell your manager.
 - A blocked output on a client's own footage: report it to the client; do not
   change the material.
 

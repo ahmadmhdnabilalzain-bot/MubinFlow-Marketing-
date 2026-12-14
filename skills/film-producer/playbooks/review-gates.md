@@ -87,7 +87,7 @@ Never ask a person for a feel judgment. [judgment]
 - Rounds allowed is 1: the film is a Gate 1 approval plus a final check;
   say so and move the date or cut the shot count.
 - A shot fails after Gate 1: the second attempt changes one input; the
-  third is the operator's. The client sees the result at the next gate,
+  third is the managing director's. The client sees the result at the next gate,
   not a new round.
 
 ## Output

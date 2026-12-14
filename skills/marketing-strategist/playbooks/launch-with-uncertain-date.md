@@ -24,7 +24,7 @@ planned against it.
 `client-brief`; the builder's latest written date and its tolerance;
 licence status and authority lead times; booking or ordering system
 go-live; rate sheet; any sign-up list and how its consent was taken;
-the owner's, the operator's and the manager's asks.
+the owner's and the manager's asks.
 
 ## Steps
 

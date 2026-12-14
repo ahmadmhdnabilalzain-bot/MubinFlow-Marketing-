@@ -181,7 +181,9 @@ test('no-one items are listed apart, with what to do', () => {
   const body = generate(fixture(), CTX)['agents/aide/agent.md'];
   const apart = body.slice(body.indexOf('### The product never does'));
   assert.match(apart, /`no-promise`: Promise a result/);
-  assert.match(apart, /`escalate` with reason\s+`outside-policy`/);
+  assert.match(apart, /nearest\s+workable\s+alternative/);
+  assert.match(apart, /`escalate`\s+to\s+`managing-director`/);
+  assert.match(apart, /`outside-policy`/);
   const never = body.slice(body.indexOf('### Never, for your role'),
     body.indexOf('### The product never does'));
   assert.ok(!never.includes('no-promise'));

@@ -4,9 +4,9 @@ Verified: 2026-12-11
 
 **Trigger**: any step of a paid site job fails, stalls or waits on
 someone. The rule: there is no "we cannot deliver". Every step has a
-second route, a blocked task goes to the operator the same day, and a
+second route, a blocked task goes up the chart the same day, and a
 paid job stays open until it is delivered. No agent closes a paid job
-as undeliverable; only the operator acts on a stuck job.
+as undeliverable; only the managing director decides a stuck job.
 **Inputs**: `service-plan`, `site-spec`, the task log.
 **Output**: a second route written beside every step, an `escalation`
 when one is used, and an at-risk flag before the date.
@@ -20,8 +20,8 @@ when one is used, and an at-risk flag before the date.
    cause of the first failure in the task log.
 3. **Escalate the same day** when the second route also stops: send an
    `escalation` to the operations-manager with what failed, what was
-   tried, what is needed and by when. The operator, not the agent,
-   decides what happens to a stuck job.
+   tried, what is needed and by when. The managing director, not the
+   agent, decides what happens to a stuck job.
 4. **Chase a missing client input** with the account manager: a dated
    reminder each working day, with a default that will be used if the
    client does not answer by the date stated. Never idle.
@@ -61,7 +61,7 @@ when one is used, and an at-risk flag before the date.
 ## What never goes wrong this way
 
 - Weak work is not shipped to hit a date; the date moves, the client
-  hears early, the operator knows.
+  hears early, the managing director knows.
 - A refund or cancellation is not offered by an agent: terms belong to the
   account-manager, and the managing-director agent settles any change.
 - A stuck job is not left silent for a night.

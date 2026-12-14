@@ -55,7 +55,7 @@ Done when the sheet states route and reason in one line.
   [S17], Kling O3 references [S34].
 - Lip-moving speaker: no Higgsfield endpoint for a talking avatar
   was confirmed on the pages read; treat as not available and take
-  the fallback unless the operator names a model.
+  the fallback unless the managing director names a model.
 
 ## Step 3: what each family does badly
 
