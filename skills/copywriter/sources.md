@@ -739,8 +739,8 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: active ads of any Page shown; paid-partnership branded content
-  included; no results or spend for commercial ads; Report and API for
-  political and EU ads
+  included; no results or spend for commercial ads; Report and API
+  cover political ads, not a UAE client's commercial ads
 ## S111
 - title: TikTok Creative Codes
 - publisher: TikTok for Business

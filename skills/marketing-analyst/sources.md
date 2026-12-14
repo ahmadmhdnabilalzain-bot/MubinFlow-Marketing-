@@ -840,7 +840,7 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - published: n.d.
 - retrieved: 2026-12-11
 - tier: P
-- supports: ads that reached no place in the EU are returned only if about
+- supports: ads shown in the UAE are returned only if about
   social issues, elections or politics; search by up to ten Page ids;
   needs an access token; rate-limit error 613
 

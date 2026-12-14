@@ -67,8 +67,7 @@ Pages: [S12][S3][S6][S1][S10].
 
 ## People, minors and likeness
 
-- Some recognisable people cannot be uploaded or edited; images of
-  minors cannot be uploaded in the EEA, Switzerland or the UK [S1].
+- Some recognisable people cannot be uploaded or edited [S1].
 - Anywhere: a real person's face or voice in a generated film needs
   their written consent and the client's release before generation; the
   agent prepares the request and waits [judgment].
