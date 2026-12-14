@@ -1,0 +1,19 @@
+{
+  "name": "cap-physics-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Physics and tactile interaction recipes (Rapier + three)",
+  "scripts": {
+    "dev": "vite --port 4711",
+    "build": "vite build",
+    "shots": "node tools/shoot.mjs"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.19.3",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "vite": "8.4.3"
+  }
+}
