@@ -33,11 +33,11 @@ early.
 - Terms of 15 to 30 days are typical in the market [judgment]. Longer terms (60
   to 90 days) are common with large and government-linked clients; price them
   in, or ask for a deposit.
-- Every invoice carries the tax invoice particulars: the words "Tax Invoice",
-  supplier and recipient names, addresses and tax registration numbers, a unique
-  number, issue date, description, quantities, rates, amounts and the VAT amount
-  in AED [S30]. A tax invoice should be issued within 14 days of the supply
-  [S31].
+- Every invoice carries supplier and recipient names, addresses, a unique
+  number, issue date, description, quantities, rates and amounts in AED. The
+  agency charges no VAT (LEDGER 4io), so no VAT amount shows and it is not
+  headed "Tax Invoice". If the agency registers, the tax invoice particulars
+  apply, issued within 14 days of the supply [S30][S31].
 - E-invoicing: the UAE is introducing mandatory electronic invoicing in phases
   from 2027; one report gives 1 January 2027 for the largest businesses and 1
   July 2027 for those with revenue under AED 50 million [S32]. Check which phase

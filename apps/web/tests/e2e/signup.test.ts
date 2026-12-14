@@ -41,7 +41,7 @@ async function pay(p: Page, tier: string, result: "paid" | "failed") {
 }
 
 describe("sign-up, tier, payment, invoice", () => {
-  it("opens work after a paid order; VAT is a line; invoice PDF",
+  it("opens work after a paid order; no VAT line; invoice PDF",
     async () => {
       const ctx = await browser.newContext({ viewport: { width: 390,
         height: 844 } });
@@ -49,8 +49,9 @@ describe("sign-up, tier, payment, invoice", () => {
       const client = await signUp(p, "owner@example.test", "Rimal Cafe");
       await p.click("button[name=tier][value=standard]");
       await p.waitForSelector("[data-testid=order]");
-      expect(await p.locator("[data-testid=vat]").innerText())
-        .toMatch(/\d/);
+      expect(await p.locator("[data-testid=vat]").count()).toBe(0);
+      expect(await p.locator("[data-testid=order]").innerText())
+        .not.toContain("VAT");
       expect(await p.locator("[data-testid=provider]").count())
         .toBe(0);
       expect(await p.locator("body").innerText()).not.toContain("Scripted");

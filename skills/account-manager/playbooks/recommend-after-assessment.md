@@ -30,7 +30,7 @@ this path.
 
 The calendar was planned once, for the 24-piece month. You do not
 re-plan. You offer two packages, each per week, a month being four
-weeks, at fixed prices (before VAT until the owner says otherwise):
+weeks, at fixed prices (plain AED, no VAT is charged, LEDGER 4io):
 
 - **Package 1, AED 5,000 a month, 16 pieces**: each week a static
   post, a carousel, a motion-graphics reel and a cinematic reel.
@@ -135,19 +135,20 @@ receives.
     your own sum: it is the cost times the operator's multiplier, and
     the product refuses another. For a social client the price is
     the package's fixed price, never worked out per client. Services
-    apart from content (search optimisation, website, conversion,
-    email, messaging) are lines of
-    their own with their own monthly price, never inside the content
-    sum. Fixed prices (LEDGER 4ho to 4hv), AED before VAT: search 1,500 a
-    month; scheduling 800; paid ads management 3,000 a month with daily
-    replies to comments and direct messages on the client's yes (4hr;
-    ad spend apart, 4hn); logo package 1,500 once: the logo, three
-    business card drafts (the client picks one) and the company stamp
-    in blue and black as vector files; printing and making the stamp
-    are not included; website 2,000 once. Ask for the website the
-    hosting choice: the client hosts, or we host on Cloudflare for AED
-    500 a year (Pro plan quoted apart). WhatsApp and email
-    marketing are not offered now.
+    apart from content (SEO and GEO, website, conversion,
+    email, messaging) are lines of their own with their own monthly
+    price, never inside the content sum. Fixed prices (LEDGER 4ho to
+    4hv), plain AED, no VAT: SEO (search engine optimisation) and GEO
+    (generative engine optimisation, being named and cited in AI
+    answers) 1,500 a month; scheduling 800; paid ads management 3,000
+    a month with daily replies to comments and direct messages on the
+    client's yes (4hr; ad spend apart, 4hn); logo package 1,500
+    once: the logo, three business card drafts (the client picks one)
+    and the company stamp in blue and black as vector files; printing
+    and making the stamp are not included; website 2,000 once. Ask
+    for the website the hosting choice: the client hosts, or we host
+    on Cloudflare for AED 500 a year (Pro plan quoted apart).
+    WhatsApp and email marketing are not offered now.
     Say in one line that work making no piece (set up, a claims
     sheet) is priced by the operator's price screen. A client document
     never names a model, a provider or a tool; the product refuses it. A tier

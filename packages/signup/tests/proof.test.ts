@@ -34,7 +34,9 @@ describe("sign-up to open work, on the scripted provider", () => {
     const [inv] = await w.book.invoices(client);
     expect(inv!.number).toBe("INV-operator-own-2026-00001");
     expect(inv!.netFils + inv!.vat.amountFils).toBe(inv!.grossFils);
-    expect(inv!.title).toBe("Tax invoice");
+    expect(inv!.title).toBe("Invoice");
+    expect(inv!.vat.amountFils).toBe(0);
+    expect(inv!.grossFils).toBe(inv!.netFils);
     expect(inv!.lines.some((l) => l.taxNote)).toBe(true);
     const pdf = buildPdf(invoiceRows(inv!));
     expect(new TextDecoder().decode(pdf.slice(0, 8))).toBe("%PDF-1.4");

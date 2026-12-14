@@ -11,6 +11,9 @@ its and the Federal Tax Authority's own publications are reliable [S6701].
 
 ## VAT: registration and invoices
 
+The agency charges no VAT today (LEDGER 4io); read this as knowledge
+for a later registration and for suppliers' VAT, not as the price rule.
+
 - Rule: register when taxable supplies and imports pass AED 375,000
   in the past 12 months, or are expected to in the next 30 days;
   voluntary registration is open above AED 187,500 of supplies or

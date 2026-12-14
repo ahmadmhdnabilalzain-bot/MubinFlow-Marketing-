@@ -59,7 +59,9 @@ and whether it includes VAT, the event date, the language editions.
    express or shortened-proof terms, a later event handout. Done when
    the choices are in the message and none is taken for them.
 7. Budget arithmetic. Budget before VAT = budget with VAT / 1.05 (VAT
-   in the UAE is 5 per cent; the client's tax adviser confirms treatment).
+   in the UAE is 5 per cent; the printer's VAT is the supplier's, a cost
+   in the print quote and not a VAT line of the agency's price; the
+   client's tax adviser confirms treatment).
    Line cost = per-copy price x copies; add one-off items such as a die
    once. Room = budget before VAT - base book. Test each finish alone,
    then every pair, then all. Show every total, and VAT-inclusive

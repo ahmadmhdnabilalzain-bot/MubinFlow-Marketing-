@@ -32,7 +32,7 @@ state their basis.
 
 ## Totals
 Total USD; total AED; times five; selling price rounded up to AED 10,
-excluding VAT.
+no VAT charged.
 
 ## How the price moves
 Price if every post is a picture; as assumed; if every post is a film.

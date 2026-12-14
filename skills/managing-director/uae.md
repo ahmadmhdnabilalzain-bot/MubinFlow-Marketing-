@@ -37,10 +37,11 @@ are in [compliance](../compliance/SKILL.md).
   [S30][S31]; the period is quarterly below AED 150 million of
   turnover and monthly at or above it: see the [VAT filing file](
   ../compliance/vat-filing-and-reverse-charge.md) of the compliance pack.
-- Quote fees excluding VAT and show VAT on its own line. A tax invoice
-  must show the words "Tax Invoice", your name, address and Tax
-  Registration Number, the client's name, address and Tax Registration
-  Number when it is registered, a unique sequential number, date,
+- The agency charges no VAT (LEDGER 4io): quote fees as plain AED,
+  with no VAT line. If it ever registers, a tax invoice must show
+  the words "Tax Invoice", your name, address and Tax Registration
+  Number, the client's name, address and Tax Registration Number
+  when it is registered, a unique sequential number, date,
   description, rate and amounts in AED (Article 59) [S31].
 - Services to a client outside the UAE can be zero rated only if
   every condition in the Executive Regulation is met; confirm with the

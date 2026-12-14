@@ -53,7 +53,7 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
 - Social media has two packages at fixed prices (4hi, 4hj): 16 pieces
   a month, AED 5,000 (each week a post, a carousel, a motion-graphics
   reel, a cinematic reel), and 24 pieces, AED 8,000 (a post, a
-  carousel, two of each reel); before VAT. The price is not worked
+  carousel, two of each reel); no VAT charged. The price is not worked
   out per client; the cost sheet shows the margin, and a discount or
   change is the owner's. One piece is defined in the Costing
   Analyst's sheet. Times five stays for other services.

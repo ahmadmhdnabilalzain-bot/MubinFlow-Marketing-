@@ -23,7 +23,7 @@ on WhatsApp get a short written recap in this shape the next morning.
 2. Same figures, same dates (YYYY-MM-DD and the weekday), same names in
    both languages. Arabic-Indic or Western digits: follow the client's
    usual; never mix in one memo.
-3. Currency as AED or د.إ, once per memo style. VAT shown as stated.
+3. Currency as AED or د.إ, once per memo style. No VAT line.
 4. Titles and honorifics as the client uses them (see
    [UAE considerations](../uae.md)).
 5. Arabic reads right to left; keep numbers and Latin names inside

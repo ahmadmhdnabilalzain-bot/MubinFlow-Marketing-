@@ -16,7 +16,7 @@ date; check the aging with `scripts/invoice-aging.mjs`.
 ## Steps and scripts
 
 1. Day 1 (due date): a friendly reminder to the finance contact and
-   the sponsor. "Invoice 2026-114, AED 23,100 incl. VAT, was due today;
+   the sponsor. "Invoice 2026-114, AED 22,000 was due today;
    please confirm the payment date."
 2. Day 7: a call from the account manager. Ask: is there a query? Who
    approves? Is a purchase order or a bank detail missing? Many delays

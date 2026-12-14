@@ -1,7 +1,7 @@
 # Cost sheet: Package C, daily, 30 posts a month
 
 Client: Sahaab Skin Clinic (fictional). Rate card read 2026-12-10.
-USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. Excluding VAT.
+USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. No VAT is charged.
 
 ## Assumed mix (change here only)
 - 30 posts a month: 8 pictures, 7 carousels (5 slides),
@@ -29,7 +29,7 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. Excluding VAT.
 
 Total: USD 415.95. In AED: 1527.59.
 Times five: AED 7,637.95. Selling price, rounded up to AED 10:
-**AED 7,640** a month, excluding VAT.
+**AED 7,640** a month, no VAT charged.
 
 ## How the price moves
 - All pictures and carousels (15 and 15): AED 2,750.

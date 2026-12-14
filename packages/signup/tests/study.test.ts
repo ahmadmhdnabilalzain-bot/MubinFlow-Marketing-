@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   handleCallback, invoiceRows, maySpend, mayStudy, progressOf,
-  studyProgress, taxOn, type PayEvent,
+  studyProgress, type PayEvent,
 } from "../src";
 import { giveRecommendation, world } from "./kit";
 
@@ -56,16 +56,17 @@ describe("a study fee of AED 250.00", () => {
       const s = await w.flow.startStudy(client);
       if (!s.ok || !s.order) throw new Error("no study order");
       expect(s.order.netFils).toBe(25_000);
-      expect(s.order.vat.amountFils).toBe(taxOn(25_000, 500));
-      expect(await mayStudy(w.book, client, 26_250))
+      expect(s.order.vat.amountFils).toBe(0);
+      expect(s.order.grossFils).toBe(25_000);
+      expect(await mayStudy(w.book, client, 25_000))
         .toMatchObject({ ok: false, code: "unpaid" });
       // a failed payment keeps it held
       await settle(w, client, s.order.id, "failed");
-      expect(await mayStudy(w.book, client, 26_250))
+      expect(await mayStudy(w.book, client, 25_000))
         .toMatchObject({ ok: false, code: "payment-failed" });
       expect(await settle(w, client, s.order.id, "paid"))
         .toEqual({ ok: true, applied: true });
-      expect(await mayStudy(w.book, client, 26_250))
+      expect(await mayStudy(w.book, client, 25_000))
         .toEqual({ ok: true, by: "payment" });
       expect(await w.book.invoices(client)).toHaveLength(1);
       // the study order is not the month's work
@@ -74,9 +75,9 @@ describe("a study fee of AED 250.00", () => {
       await giveRecommendation(w, client);
       const o = await w.flow.choose(client, "standard");
       if (!o.ok) throw new Error(o.message);
-      expect(o.order.creditFils).toBe(26_250);
+      expect(o.order.creditFils).toBe(25_000);
       expect(o.order.creditFrom).toBe(s.order.id);
-      const due = o.order.grossFils - 26_250;
+      const due = o.order.grossFils - 25_000;
       // the provider's sum must be what is due, not the gross
       const wrong = await settle(w, client, o.order.id, "paid",
         { amount: o.order.grossFils });
@@ -85,7 +86,7 @@ describe("a study fee of AED 250.00", () => {
         .toEqual({ ok: true, applied: true });
       const [, inv] = (await w.book.invoices(client))
         .sort((a, b) => a.number.localeCompare(b.number));
-      expect(inv!.creditFils).toBe(26_250);
+      expect(inv!.creditFils).toBe(25_000);
       const rows = invoiceRows(inv!);
       expect(rows.find((r) => r.en === "Amount due (AED)")).toMatchObject({
         value: `${Math.floor(due / 100)}.${String(due % 100)

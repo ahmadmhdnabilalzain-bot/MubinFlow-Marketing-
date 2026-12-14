@@ -78,9 +78,8 @@ on cost per qualified lead against the AED 900 ceiling.
 
 ## Fees and billing
 Fee model: hybrid (retainer plus bonus).
-Fees: set-up AED 12,000; retainer AED 18,500 a month, excluding VAT.
-VAT: 5%, AED 600 on the set-up invoice and AED 925 on each retainer
-invoice, on its own line.
+Fees: set-up AED 12,000; retainer AED 18,500 a month; no VAT is
+charged, so there is no VAT line.
 Deposit: the AED 12,000 set-up fee, invoiced on signature.
 Billing date: first working day of each month in advance; payable in 30
 days by bank transfer.

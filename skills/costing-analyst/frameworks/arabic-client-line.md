@@ -5,7 +5,7 @@ costing: a price, a fit to a budget, a question about a licence.
 The costing desk writes the line; the Account Manager sends it, and
 the client's authorised user releases anything the client signs.
 The line is checked by automated readers before it leaves the desk.
-It carries counts, a price and the VAT once. It never carries a
+It carries counts and a plain price, with no VAT line. It never carries a
 cost, a model, a multiplier, a sheet or a provider's name.
 
 ## Read an Arabic brief as written
@@ -17,9 +17,9 @@ cost, a model, a multiplier, a sheet or a provider's name.
   by digit and the figure confirmed with the Account Manager.
 - Read counts and units together: ٢٥ ثانية is twenty-five seconds,
   not fifty-two; the digit order is the same as in English.
-- "شاملة ضريبة القيمة المضافة" means the VAT is inside the figure;
-  "غير شاملة" means outside. "ولا نقبل أي إضافة" means no extras:
-  a licence is told now, never left to appear later.
+- "شاملة ضريبة القيمة المضافة" and "غير شاملة" say where the client's
+  own VAT sits; the agency charges none either way. "ولا نقبل أي
+  إضافة" means no extras: a licence is told now, never left later.
 - "الميزانية" is the client's budget; "السعر" is the agency price.
   Do not treat the first as the second without asking.
 
@@ -36,8 +36,7 @@ a slot with nothing in it is deleted, not left blank.
 نقترح لكم باقة من [عدد] منشوراً: [عدد] صور، و[عدد] كاروسيل
 (٥ شرائح)، و[عدد] أفلام قصيرة مدة كل فيلم [عدد] ثانية،
 بالعربية والإنجليزية.
-سعر الباقة [المبلغ] درهماً، وتُضاف ضريبة القيمة المضافة ٥٪
-([الضريبة] درهماً) ليصبح الإجمالي [الإجمالي] درهماً.
+سعر الباقة [المبلغ] درهماً، لا تُحتسب أي ضريبة قيمة مضافة على هذا السعر.
 [ترخيص/تصريح/إعلان] يُدفع بشكل منفصل بحسب عرض الجهة المعنية،
 وسنزوّدكم بعرضها قبل البدء.
 ```
@@ -45,25 +44,23 @@ a slot with nothing in it is deleted, not left blank.
 ```
 We propose [n] posts: [n] pictures, [n] carousels (5 slides) and
 [n] short films of [n] seconds each, in Arabic and English.
-The package is AED [amount]; VAT at 5% (AED [vat]) is added,
-making AED [gross] in all.
+The package is AED [amount]. No VAT is charged on this price.
 [Licence, permit, ad spend] is paid separately at the issuer's
 quote, and we will send it before work starts.
 ```
 
 ## Worked: the bakehouse option
-(Package AED 5,440; VAT AED 272; gross AED 5,712.)
+(Package AED 5,440; no VAT.)
 ```
 نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
 و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية.
-سعر الباقة ٥٬٤٤٠ درهماً، وتُضاف ضريبة القيمة المضافة ٥٪
-(٢٧٢ درهماً) ليصبح الإجمالي ٥٬٧١٢ درهماً.
+سعر الباقة ٥٬٤٤٠ درهماً، لا تُحتسب أي ضريبة قيمة مضافة على هذا السعر.
 أتعاب المعلّق الصوتي تُدفع بشكل منفصل بحسب عرضه، وسنزوّدكم
 بعرضه قبل البدء.
 ```
 We propose 16 posts: 8 pictures, 3 carousels (5 slides) and 5 short
 films of 20 seconds each, in Arabic and English. The package is AED
-5,440; VAT at 5% (AED 272) is added, making AED 5,712 in all. The
+5,440. No VAT is charged on this price. The
 voice artist's fee is paid separately at the artist's quote, which
 we will send before work starts.
 Method: fill each slot from the proposal digit for digit; delete a
@@ -79,7 +76,7 @@ slot with nothing in it.
 
 ## Checks before it leaves the desk
 - Every count and amount equals the proposal's, digit for digit.
-- VAT appears once, as 5% and as an amount; gross = net + VAT.
+- No VAT line, rate or amount appears; the price is the total.
 - No "ضمان", "معتمد", "مطابق" or any claim of compliance or
   approval; no cost, model, multiplier or sheet.
 - Apart lines are named as separate and unmixed with the price.
@@ -89,7 +86,7 @@ slot with nothing in it.
 Guidance for the agency's wording, not legal advice.
 
 ## Choosing
-- The line in the client's language, counts and price, VAT once. Does
+- The line in the client's language, counts and a plain price. Does
   not fit: internal notes (English, with cost).
 - Near alternative, machine translation of the English line: faster;
   not used because digits, VAT wording and tone are checked by the
@@ -98,7 +95,7 @@ Guidance for the agency's wording, not legal advice.
 ## Traps and decisions
 - Trap: reading a thousands mark as a comma (٤٬٨٠٠ is 4,800) or a
   decimal mark as a dot; repeat the figure back in Latin digits.
-- Trap: VAT shown twice, or a gross figure under a net label.
+- Trap: a VAT line or "+5%" added to the price; none is charged.
 - Decision: send the line in the language the client wrote in; when
   the brief mixes both, answer in Arabic and put the English figures
   beside it. A cost, model or multiplier never appears in either.

@@ -229,7 +229,7 @@ describe("the questions for the client", () => {
 });
 
 describe("the plan and the tiers", () => {
-  it("show priced lines, with VAT as a line of its own", async () => {
+  it("show priced lines in plain AED, with no VAT line", async () => {
     const { p, ctx } = await as("owner");
     await p.goto(`${app.url}/client/plan`);
     const tier = p.locator("[data-testid^=tier-]").first();
@@ -237,7 +237,8 @@ describe("the plan and the tiers", () => {
       .toBeGreaterThan(0);
     const text = await tier.innerText();
     expect(text).toMatch(/AED|د\.إ/);
-    expect(text).toContain("VAT");
+    expect(text).not.toContain("VAT");
+    expect(await tier.locator("[data-testid=vat]").count()).toBe(0);
     expect(text).toContain("Total a month");
     await shot(p, "plan-en");
     await p.goto(`${app.url}/client/waiting`);
@@ -247,7 +248,7 @@ describe("the plan and the tiers", () => {
     await p.goto(`${app.url}/client/plan`);
     await arabic(p);
     expect(await main(p)).toContain("خطتك");
-    expect(await p.locator("main").innerText()).toContain("ضريبة");
+    expect(await p.locator("main").innerText()).not.toContain("ضريبة");
     await shot(p, "plan-ar");
     expect(await fits(p)).toBe(true);
     await ctx.close();

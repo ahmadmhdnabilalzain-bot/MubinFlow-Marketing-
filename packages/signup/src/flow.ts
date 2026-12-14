@@ -16,7 +16,7 @@ export type FlowDeps = {
   texts: Record<Text["id"], Text>; now: () => Date;
   /** The client's tiers, and the service prices a choice writes. */
   tiers: Tiers;
-  /** VAT as a rate in basis points (5% = 500). */
+  /** VAT as a rate in basis points (5% = 500); the agency: 0. */
   vatBp: number;
   /** The study fee in fils, or null for none (the default). */
   studyFee: () => Promise<number | null>;
@@ -151,8 +151,9 @@ export function createFlow(d: FlowDeps) {
             + "for the study fee", quantity: 1, unit: due }]
           : [...o.lines.map((l) => ({ description: l.description,
             quantity: l.quantity, unit: l.unitFils })),
-          { description: `VAT ${o.vat.rateBp / 100}%`, quantity: 1,
-            unit: o.vat.amountFils }] });
+          ...(o.vat.rateBp > 0 ? [{
+            description: `VAT ${o.vat.rateBp / 100}%`, quantity: 1,
+            unit: o.vat.amountFils }] : [])] });
       if (!r.ok) return r;
       await d.book.saveOrder({ ...o, session: r.session,
         state: "awaiting-payment" });

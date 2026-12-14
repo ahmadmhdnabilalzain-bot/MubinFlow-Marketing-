@@ -39,7 +39,7 @@ You quote it and set no margin of your own. Models and failure modes:
    three-month minimum.
 7. **Offer the two social-media packages** at their fixed prices
    (LEDGER 4hi, 4hj): package 1, 16 pieces a month, AED 5,000; package
-   2, 24 pieces, AED 8,000; before VAT. You do not work out a price
+   2, 24 pieces, AED 8,000; no VAT charged. You do not work out a price
    per client for these; a discount or a change to the fixed price is
    the owner's. Times five stays for other services. Done when the
    client sees pieces and counts only, never a model, provider or
