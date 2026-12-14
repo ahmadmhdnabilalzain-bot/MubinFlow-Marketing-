@@ -873,3 +873,104 @@
 - supports: no specific UAE green-marketing rules; Federal Law 15 of 2020 on
   consumer protection and the 2018 Advertising Guide apply; fines AED 10,000
   to 2,000,000
+## S9200
+- title: Guide for the Permit to Regulate Advertising Content on Social Media
+  (PDF, 14 pages)
+- publisher: National Media Authority (UAE Media Council)
+- url: https://www.nma.gov.ae/assets/b5e66277/Advertiser%20guide%20english.pdf.aspx
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Advertiser Permit under Decision 3 of 2025 and Federal Decree-Law
+  55 of 2023; exemption for own product; resident one year, visitor three
+  months to six; no decision in 15 working days is deemed rejected
+## S9201
+- title: Federal Law No. 15 of 2020 on Consumer Protection (hosted copy)
+- publisher: Ministry of Economy and Tourism
+- url: https://www.moet.gov.ae/documents/20121/0/Law_15_2020_pdf.pdf/b676fd26-275c-3652-e949-8b3663e7bd79
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Art 18 prior licence for promotions and general price discounts;
+  fake prizes or discounts are misleading advertising; Art 4 right that data
+  is not used for promotion and marketing
+## S9202
+- title: IFRIC 13 Customer Loyalty Programmes (superseded by IFRS 15)
+- publisher: IFRS Foundation
+- url: https://www.ifrs.org/issued-standards/list-of-standards/ifric-13-customer-loyalty-programmes/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: award credits as a separate component of the sale; part of the
+  price allocated to them as a liability
+## S9203
+- title: IFRS 15 Revenue from Contracts with Customers
+- publisher: IFRS Foundation
+- url: https://www.ifrs.org/issued-standards/list-of-standards/ifrs-15-revenue-from-contracts-with-customers/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: revenue recognised as goods or services transfer; effective 1
+  January 2018
+## S9204
+- title: AMEC Integrated Evaluation Framework
+- publisher: AMEC
+- url: https://amecorg.com/amecframework/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: evaluation beyond outputs to outcomes and impact across paid,
+  earned, shared and owned media
+## S9205
+- title: About Public Relations
+- publisher: PRSA
+- url: https://www.prsa.org/about/all-about-pr
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PR as a strategic communication process building mutually
+  beneficial relationships between organisations and publics
+## S9206
+- title: EAST: four simple ways to apply behavioural insights
+- publisher: Behavioural Insights Team
+- url: https://www.bi.team/publications/east-four-simple-ways-to-apply-behavioural-insights/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Easy, Attractive, Social, Timely; revised 2024
+## S9207
+- title: MINDSPACE: influencing behaviour through public policy
+- publisher: Institute for Government and Cabinet Office
+- url: https://www.instituteforgovernment.org.uk/sites/default/files/publications/MINDSPACE.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: messenger, incentives, norms, defaults, salience, priming, affect,
+  commitments, ego
+## S9208
+- title: The behaviour change wheel: a new method for characterising and
+  designing behaviour change interventions
+- publisher: Michie, van Stralen and West, Implementation Science
+- url: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3096582/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: COM-B; nine intervention functions and seven policy categories
+## S9209
+- title: Ministry of Economy and Tourism home page (Arabic)
+- publisher: Ministry of Economy and Tourism
+- url: https://www.moec.gov.ae/en/consumer-protection
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a service for price-increase applications is listed on the home
+  page; terms not read
+## S9210
+- title: The Account-Based Marketing Guide for Modern Marketers (abstract page)
+- publisher: MarTech and Oracle
+- url: https://martech.org/account-based-marketing-guide/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: ABM treats each account as a market of one; abstract only, the
+  e-book was not read
