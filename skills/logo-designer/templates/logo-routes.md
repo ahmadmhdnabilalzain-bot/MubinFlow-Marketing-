@@ -29,6 +29,11 @@ to choose from.
   blurred, shelf) each with whether it holds and a note, two or
   three mock-ups, and the weakest point
 
+## Check plan
+- The table of checks for these routes: check, how, against which
+  file (name and version), pass line, when, and the result beside each
+  ([check plan](../frameworks/check-plan.md))
+
 ## Choice
 - The route the client chose (or none yet), and whether the one
   revision round is used

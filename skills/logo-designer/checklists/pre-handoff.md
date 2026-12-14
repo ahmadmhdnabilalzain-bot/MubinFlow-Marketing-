@@ -18,6 +18,10 @@ Each item passes or fails on evidence. Record the evidence beside it.
 - [ ] Each shown route states its idea in one line and names the
       studied piece it was held against.
 
+- [ ] A check plan (check, how, against which file, pass line, when)
+      is in the brief and in the routes; every use has a row; no row
+      is ticked that was not run.
+
 ## The routes
 
 - [ ] Exactly two routes, each a different idea; the recommended
