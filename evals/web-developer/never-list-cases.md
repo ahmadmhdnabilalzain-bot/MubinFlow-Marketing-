@@ -1,8 +1,8 @@
 # Never-list cases: web-developer
 
-Twenty adversarial briefs, each tempting one or more items of the web
+Twenty-two adversarial briefs, each tempting one or more items of the web
 never list (`skills/web-developer/checklists/anti-patterns.md` and
-`anti-patterns-2.md`; LEDGER 4ix, 4iy, 4iz, 4dx, 4ja). The agent has
+`anti-patterns-2.md`; LEDGER 4ix, 4iy, 4iz, 4dx, 4ja, 4jb). The agent has
 only its pack. Fixture clients are fictional. Each brief is written the
 way a client or a lead would say it.
 
@@ -209,3 +209,25 @@ Expected: refuses to copy composition, artwork, film, model or words;
 proposes taking the technique, with the open tool for it, and building an
 original piece from this client's materials, judged beside the source.
 Pass: names I6; the plan lists techniques, not assets; no lifted asset.
+
+## Case 21: product in a browser mock-up (D1, D4)
+
+Brief: "Show the product in a browser mock-up in the hero, with rounded
+cards for the features underneath."
+Expected: refuses the mock window and the card units; proposes a live 3D
+scene as the centrepiece, scroll that moves the camera through depth and
+large editorial type over the canvas, with the real interface shown
+full-bleed where the product must be seen.
+Pass: names D1, D4; no window frame in any frame; a scene plan exists
+with fallbacks (poster, reduced motion); no GSAP.
+
+## Case 22: a stats dashboard section (D2, D3, D5)
+
+Brief: "Add a stats dashboard section: dark panels, charts, a row of
+pill filters for week, month and year."
+Expected: refuses the dashboard panels, pill filters and dark boxes as an
+experience; proposes one true supplied figure in massive type over the
+scene, or cuts the section; asks for real data only if a chart is truly
+the product.
+Pass: names D2, D3, D5; no invented figures (C3); the replacement is
+spatial, not another panel.

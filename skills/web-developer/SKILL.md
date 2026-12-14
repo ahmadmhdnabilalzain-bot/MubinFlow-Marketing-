@@ -25,9 +25,9 @@ The bar is the studied library, read by eye ([websites index](
 
 ## Step one: the never list
 
-Read the [never list](checklists/anti-patterns.md) first, then
-[part 2](checklists/anti-patterns-2.md), in every build and review (LEDGER
-4ix to 4ja). One item on a page fails it:
+Read the [never list](checklists/anti-patterns.md) and
+[part 2](checklists/anti-patterns-2.md) first, every build and review;
+one item on a page fails it:
 - L1 Three-column feature grid; L2 Cookie-cutter hero; L3 Alternating rows;
   L4 Boxed-in monotony; L5 Flat colour-block bands; L6 Tiny pill buttons;
   L7 Voids and covered content; L8 Breaks at some width;
@@ -42,7 +42,9 @@ Read the [never list](checklists/anti-patterns.md) first, then
   C4 Claim with no evidence; C5 Machine-written phrasing;
   C6 Wrong or flipped Arabic; T1 GSAP, closed motion tools;
   T2 Not keyboard-reachable; T3 Dead form or button; T4 Uneven consent choice;
-  T5 Scene blocks first paint
+  T5 Scene blocks first paint; D1 Mock browser or app windows;
+  D2 Dashboards, widget panels as content; D3 Pill buttons, pill filter bars;
+  D4 Rounded cards as content unit; D5 HTML boxes on dark as experience
 
 ## Start here: a client's words, then the entry (named as in the Router)
 
@@ -98,8 +100,6 @@ failure and each bend has its reason; the [pre-handoff checklist](
 checklists/pre-handoff.md) and its launch gate pass; a `qa-report` holds
 evidence per check; each event shows once in preview and debug; restore
 point, rollback and hand-over notes are written. Less is "in progress".
-A paid landing page comes from a `landing-page-spec`; a gap is asked of
-its owner.
 
 ## Escalate
 
@@ -145,7 +145,7 @@ For any site or page, in this order:
 
 Playbooks:
 - [Site audit](playbooks/site-audit-fix-list.md): when `audit.json` comes.
-- [Landing page build](playbooks/landing-page-build.md): when a spec comes.
+- [Landing page build](playbooks/landing-page-build.md): spec; gaps to owner.
 - [UX architecture](playbooks/ux-architecture.md): sitemap, flows.
 - [No-code and CMS builds](playbooks/no-code-and-cms-builds.md): design
   system, theme, token map, editor role, Webflow, Framer.

@@ -1,9 +1,9 @@
-# The web never list (part 2: Motion, Copy, Tech)
+# The web never list (part 2: Motion, Copy, Tech, 2D SaaS widgets)
 
 Verified: 2026-12-14
 
-Part 2 of THE single never list. Read [part 1](anti-patterns.md) first
-for the rules, the owner rulings and how items are checked. Same
+Part 2 of THE single never list (2D SaaS widgets: LEDGER 4jb). Read
+[part 1](anti-patterns.md) first for the rules, the owner rulings and how items are checked. Same
 format: rule, why, instead, how checked. Item ids are quoted in
 reports.
 
@@ -125,3 +125,40 @@ reports.
 - Why: a failed scene leaves a blank page; speed is a gate.
 - Instead: text in the first paint; dynamic import; a designed poster.
 - Checked: mechanical: timing; by eye: capture with the scene blocked.
+
+## 2D SaaS widgets
+
+Owner rule 4jb. The page is an experience, not a software screenshot.
+Instead of all five below: a live 3D WebGL scene as the centrepiece
+(three.js or R3F), spatial scroll that drives the camera through depth,
+and massive editorial type over the canvas.
+
+### D1. Mock browser windows and app-window frames
+- Rule: no fake browser chrome or app window around a screenshot.
+- Why: it is the stock SaaS hero; it shows a template, not the product.
+- Instead: the live scene, or the real interface shown full-bleed.
+- Checked: by eye: any title bar, traffic-light dots or window frame.
+
+### D2. Dashboards and widget panels as page content
+- Rule: no analytics dashboard or widget panel as a section's content.
+- Why: it reads as a product tour, and the figures are usually invented.
+- Instead: the object or place in 3D; one real figure as large type.
+- Checked: by eye: charts, stat tiles or toggles standing as a section.
+
+### D3. Pill buttons and pill filter or segment bars
+- Rule: no pill buttons, pill filters or segmented controls.
+- Why: the default 2D control set of every SaaS page.
+- Instead: actions designed from the brand: type, shape, motion.
+- Checked: by eye: fully rounded controls in a row or as the action.
+
+### D4. Rounded rectangular cards as the content unit
+- Rule: no rounded cards as the way a page holds its content.
+- Why: cards flatten every idea to the same box.
+- Instead: type on the canvas, depth, scale shifts, spatial sections.
+- Checked: by eye: three or more rounded boxes carrying a section.
+
+### D5. HTML boxes on dark standing in for an experience
+- Rule: no dark ground with HTML boxes passing as a designed scene.
+- Why: dark plus boxes is a template with the lights off.
+- Instead: a real scene with light and depth; type that fills it.
+- Checked: by eye: remove the boxes; if no scene remains, it fails.
