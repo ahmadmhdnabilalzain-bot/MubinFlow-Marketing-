@@ -141,7 +141,8 @@ Sheets cost each kind on its dearest model.
 - Gemini grounding USD 14 per 1,000 after 5,000 free a month [S5].
 - Resend Pro USD 20 a month, 50,000 emails [S35498]; Zernio Inbox
   10,000 outbound messages a month included, then USD 1 per 10,000
-  [S23]; WhatsApp: Meta's per-message UAE rates not read `[unverified]`.
+  [S23]; WhatsApp UAE per message, 1 Oct 2026: marketing 0.0576,
+  utility 0.0157, authentication 0.0157, service 0.0157 [S35499].
 
 ## Rivals' films read once
 - A read is Gemini 4 Carbon on the film at 100 tokens a second plus

@@ -198,6 +198,24 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 14 December, 16:55 UTC (PR #38 merged to main)
+
+- PR #38 merged: lighter quote review, quote-flow order (A1), rivals
+  file and check, contract drift with CI job `package-tests`, pack
+  reviewers matched to the org data, 4hn (ad spend, one Connect
+  button), design references, costing for packages and services.
+  Checks green locally and in CI (engine 2596, marketing 1795).
+- After the merge: WhatsApp UAE message rates read and costed
+  (Meta's own fees, about USD 238 a month for 4 sends to 1,000
+  contacts). Owner asked whether they are a client-paid line like
+  ad spend (recommended).
+- Waiting on the owner: service prices; scheduling and comment
+  replies inside the packages; Instagram business account and Meta
+  app for rivals data; VAT; the footage test.
+- Next: the case study (one fictional restaurant to the quote),
+  `cost_sum` calculator, onboarding re-sit, retire the stale
+  landed-web-w4 test, the packages/road failure as its own unit.
+
 #### 14 December, 16:20 UTC (quote flow merged; services costed)
 
 - Owner: services costed at full scope on the dearest model (4hm);
