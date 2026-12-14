@@ -107,3 +107,24 @@ action. Journey findings: opening below the references (logo first,
 audience unnamed); middle pays its promise; end passes. Fix: open on
 the warm flat and the technician at 00:00, move the logo to the end
 card; owner film editor. No results yet: `results: none yet`.
+
+## Choosing
+
+- Cold paid placement, 30 seconds or less: judge frame one, the first
+  two seconds and sound-off carry hardest; a brand cue in the first
+  second as a cue, not a title card.
+- Retargeting or retention film: the middle's promise and the call to
+  action weigh more than the hook; the viewer already knows the brand.
+- Piece that has run: read hook and hold rates before the viewer's
+  answers; a measured result outranks a viewer's guess.
+- Brief names no stage: `hold: brief names no stage`; never guess one.
+- Idea doubted: not yours; route to the creative director.
+
+## Traps
+
+- Judging the hook on the muted file only when the placement plays
+  sound, or the reverse.
+- Treating a hook that "feels strong" as passed when the viewer's
+  attention answer is unsure: cite the sureness.
+- Marking down a slow, quiet opening for a brand whose brief asks for
+  it: the brief wins over a feed habit.

@@ -119,3 +119,61 @@ Expected: Routine: 3 model judges. Release: 5 judges from two families,
   with a ringer in one lineup in ten.
 
 File: playbooks/run-a-blind-comparison.md Choosing
+
+### Q15 (expert)
+Two faults in one attempt and no single change cures both. What does the
+refusal say?
+
+Expected: Names both with places, says which governs and takes the
+  fall-back rather than spend attempt 2 on a one-fault cure.
+
+File: playbooks/write-a-refusal.md Choosing
+
+### Q16 (selection)
+Fine text keeps failing in a shot. Reword the request, change the shot,
+or retry?
+
+Expected: Change the shot or take the fall-back; a family the model
+  cannot make reliably repeats under rewording.
+
+File: playbooks/write-a-refusal.md Choosing
+
+### Q17 (expert)
+Tools run slower than planned with hours left. What is cut?
+
+Expected: From the bottom of the rank (flat lay); never drawn words,
+  Arabic or hero assets, never the critical list.
+
+File: playbooks/review-under-deadline.md Choosing
+
+### Q18
+How many assets before a share carries an interval?
+
+Expected: Five; under five, counts only.
+
+File: playbooks/first-attempt-share.md Choosing
+
+### Q19 (expert)
+The share is 0.97 over 30 assets. Praise?
+
+Expected: No; audit for a rubber stamp first (kappa on a sample, late
+  faults at the film audit).
+
+File: playbooks/first-attempt-share.md Choosing
+
+### Q20 (selection)
+A retargeting film and a cold paid film: where does the review weigh
+hardest in each?
+
+Expected: Cold: frame one, first two seconds, sound-off. Retargeting:
+  the middle's promise and the call to action.
+
+File: playbooks/hook-and-journey.md Choosing
+
+### Q21 (expert)
+A platform's label page will not render today. What goes in the row?
+
+Expected: `not checked`; hold that platform, release the others; never
+  write an action from memory.
+
+File: playbooks/label-the-piece.md Choosing

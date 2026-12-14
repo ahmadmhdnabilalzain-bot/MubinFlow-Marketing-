@@ -116,3 +116,24 @@ a day.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Strictest class wins: one `generated` asset makes the piece
+  `generated`; why: the label is about the piece a viewer sees.
+- Rule page unreadable today (login wall, rendering): mark the row
+  `not checked`, hold the platform, release the others; never write
+  an action from memory.
+- Boosted creator post: read the paid rule, not the organic one.
+- A stop case (a real person's face or voice without consent, a
+  public figure, a national symbol, a minor): `stop`, route to the
+  creative director before any label work.
+- Label wording: both languages of the piece; the short form where
+  the platform sets a toggle, the visible line where it does not.
+
+## Traps
+
+- A label inside the 16:9 frame only: the 9:16 crop cuts it off.
+- A rule row more than 7 days old at release.
+- Calling a noise or colour pass `edited` and over-labelling, or
+  calling a face swap `minor` and under-labelling.
