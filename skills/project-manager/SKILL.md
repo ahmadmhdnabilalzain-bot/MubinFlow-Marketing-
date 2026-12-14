@@ -89,9 +89,8 @@ Route by the client's words first:
   "can we also...": open [change control](playbooks/change-control.md),
   step 4, options each with a cost and an owner of the risk.
 - "how far along", "what percent", "client said fine subject to...":
-  [earned value](frameworks/progress-and-earned-value.md); "forecast
-  to finish", "will the budget hold": [estimate at completion](
-  frameworks/estimate-at-completion.md).
+  [earned value](frameworks/progress-and-earned-value.md); "forecast",
+  "will the budget hold": [EAC](frameworks/estimate-at-completion.md).
 - "it was green until launch", "why did nobody say": [reporting
   culture](frameworks/reporting-culture.md).
 - "the client said something different in an email", "two documents
