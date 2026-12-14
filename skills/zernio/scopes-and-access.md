@@ -42,8 +42,8 @@ an area means connecting again [S2].
   weeks. Ask for `scopes=posting,analytics` when the client has
   said yes to the monthly report; analytics is read-only data and
   does not widen posting [judgment].
-- Consequence 3: no comment replies, which matches the owner rule
-  that the agency never answers messages or comments (LEDGER 4gj).
+- Consequence 3: no comment or message replies until the client says
+  yes (LEDGER 4hr); then the link adds `comments` and `messaging`.
 - Rejected platforms: Bluesky, Telegram, Discord, Snapchat and
   WhatsApp refuse `scopes`; their consent screen cannot be reduced
   [S2]. Snapchat connects with its fixed screen; state that to the

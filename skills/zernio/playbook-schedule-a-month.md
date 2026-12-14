@@ -74,10 +74,10 @@ analytics; the workspace's account count (for cost).
   missed.
 - The client's file fails the check: send back with reason and date;
   never post an unchecked file.
-- A comment, message or boost request: not this service; comments go
-  to the client unless it said yes (4gj), and then only through the
-  comments route within the client's confirmed details
-  ([comments](comments-api.md)); boosts belong to campaigns.
+- A comment, message or boost request: comments and messages are
+  answered only if the client said yes (4hr), within the client's
+  confirmed reply sheet ([comments](comments-api.md)); boosts belong to
+  campaigns.
 
 ## Choosing
 

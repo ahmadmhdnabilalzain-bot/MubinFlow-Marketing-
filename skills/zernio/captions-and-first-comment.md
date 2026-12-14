@@ -67,7 +67,7 @@ of 10 per cent [judgment].
   Stories, and Facebook skips it on a draft [S21][S24][S27][S29].
 - Zernio posts it after publishing and it needs the `comments` scope
   [S2]. The agency posts the first comment only as part of the signed
-  caption set; it never replies to others' comments (4gj).
+  caption set; replies to others' comments only on the client's yes (4hr).
 - Decision rule: use a first comment for a link and for the bulk of
   hashtags only when the client's account is connected with comments
   rights; otherwise use the caption [judgment].

@@ -95,8 +95,8 @@ Zernio retries a platform `429` or `5xx` up to 3 times; a reset under
 
 No comment-only limit is published. Replies and reads draw on the
 request budget above; Reddit's 1,000 requests per 10 minutes per user,
-Instagram's own private-reply refusal and the one-private-reply rule
-are in [comments](comments-api.md) [S14603].
+Instagram's own private-reply refusal, the one-private-reply rule
+and the DM allowance are in [comments](comments-api.md) [S14603].
 
 ## Choosing
 

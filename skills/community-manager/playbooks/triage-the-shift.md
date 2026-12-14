@@ -13,10 +13,34 @@ for every item.
 client's reply setting (client handles, or agents handle inside the
 rules), last shift's open list from `engagement-log`.
 
+## The live flow (comments and direct messages)
+
+Zernio pings the agency when a comment or direct message arrives
+(`comment.received`, `message.received`; a platform with no live event
+is read every 5 minutes). Each ping runs the same five moves, at any
+hour, and the first answer goes out inside 15 minutes:
+
+1. Ping: drop a repeat of an event id already handled; skip a message
+   from the client's own account (the loop guard) and any thread
+   another app owns.
+2. Read the whole thread, not the last line.
+3. Class it ([intent classes](../frameworks/intent-classes.md)). If it
+   is a complaint, refund, health, legal, a price or offer the client
+   did not confirm, anger or abuse: do not answer; go to step 5 of the
+   shift list and tell the client and the Account Manager at once.
+4. Otherwise answer from the client-confirmed reply sheet only, in the
+   language the person used (Gulf Arabic or English), in the same
+   place (comment under the post, message in the thread). Nothing
+   outside the sheet; a question the sheet lacks is handed up.
+5. Log it: class, language, time in, time out, sheet line used.
+
+WhatsApp stays out: send people to the client's WhatsApp link, never
+answer there. A general "great video" needs no reply.
+
 ## Steps
 
 1. Check the setting. If the client handles replies, or has not
-   chosen, you read, classify and log; you send nothing. Done when the
+   said yes, you read, classify and log; you send nothing. Done when the
    setting is written at the top of your shift note.
 2. Read what is new on every channel, newest posts and paid posts
    first, plus the Held tab on YouTube and the Requests folder on

@@ -4,25 +4,30 @@ Verified: 2026-12-14
 
 ## When to read
 
-When a client says yes to comment replies (LEDGER 4gj), when a
-dashboard must show new comments, or when a `comment.received`
-delivery is missing or doubled. Without the client's yes the
-account stays posting-only and none of this is called.
+When a client says yes to replies (LEDGER 4hr), when a dashboard
+must show new comments or messages, or when a `comment.received` or
+`message.received` delivery is missing or doubled. Without the
+client's yes the account stays posting-only and none of this is
+called.
 
 ## Map
 
-Reading: "Read". Replying: "Reply". The event: "The event". Limits:
-"Rate limits". Mistakes: "Traps". The pick: "Choosing".
+Reading: "Read". Replying: "Reply". The event: "The event". Direct
+messages: "Direct messages". Limits: "Rate limits". Mistakes:
+"Traps". The pick: "Choosing".
 
 ## Owner rule first
 
-The agency replies to comments only if the client said yes, and only
-inside the details the client confirmed (location, hours, price list
-they approved). A general comment ("great video") needs no reply.
-The agency never answers DMs, so the private-reply route stays off
-unless the client names it in writing. Scope `comments` must have
-been granted at connect; a posting-only account cannot call these
-routes (see [scopes and access](scopes-and-access.md)).
+The agency answers comments and direct messages on the client's
+accounts the moment they arrive (LEDGER 4hr), only if the client said
+yes, and only inside the details the client confirmed (location,
+hours, the reply sheet they approved). A general comment ("great
+video") needs no reply. Complaints, refunds, health, legal, prices or
+offers the client did not confirm, anger and abuse are not answered:
+they go to the client and the account manager. WhatsApp stays out.
+Scopes `comments` and `messaging` must have been granted at connect;
+a posting-only account cannot call these routes (see
+[scopes and access](scopes-and-access.md)).
 
 ## Read
 
@@ -108,6 +113,49 @@ routes (see [scopes and access](scopes-and-access.md)).
 - `truncated: true` means text was cut at about 125 KB; fetch the
   comment by id [S14602]. `test: true` is a sample, never real.
 
+## Direct messages
+
+Two events feed the reply desk, both on the account's webhook, both
+subscribed at Connect: `comment.received` and `message.received`
+[S14602][S14621][S14625]. Zernio names no separate Instagram or
+Facebook DM event; `message.received` carries `message.platform`.
+
+- Real time for Instagram and Facebook; Bluesky, Reddit and X are
+  polled and can be minutes late [S14622]. TikTok DMs are outside
+  the EEA, Switzerland and the UK only, and the person writes first
+  [S14622]. LinkedIn, YouTube, Threads and Pinterest have no DM API
+  [S14622]. WhatsApp is not answered (LEDGER 4hr).
+- Where a platform has no real-time event, poll
+  `GET /v1/inbox/conversations` every 5 minutes and read the new
+  messages of each thread that changed [S14622][judgment].
+- The loop guard: skip a message whose `message.direction` is
+  `outgoing` (the account's own send), and any with
+  `metadata.standby: true`, which another app owns [S14621].
+- `id` is the dedupe key (also `X-Zernio-Event-Id`), identical on
+  every retry: store it and drop repeats [S14621]. Comments dedupe
+  on the same field [S14602].
+- Fields: `message.conversationId`, `message.text`, `message.sender`
+  (`id`, `name`, `username`), `message.attachments[]`,
+  `message.sentAt`, `account.accountId` [S14621]. A story mention
+  arrives as `share` with `originalType: "story_mention"`: a likely
+  lead, not a document [S14621].
+- Reply: `POST /v1/inbox/conversations/{conversationId}/messages`
+  with `accountId` and `message`, an `Idempotency-Key` built from
+  the event `id`. Delivery follows as `message.sent`,
+  `message.delivered` or `message.failed` [S14622].
+- Window: Instagram and Facebook allow a free reply within 24 hours
+  of the person's last message. Later, `messageTag: "HUMAN_AGENT"`
+  works up to 7 days, for replies a person typed; the agency's
+  answer to a late thread goes to the client's team instead
+  [S14623].
+- Answer within 15 minutes, any hour of the day; the 5-minute poll
+  is the slowest route that still meets it [judgment].
+- Allowance and price: outbound DMs count, 10,000 a month per team
+  free, then $1 per 10,000 ($0.0001 each); X DMs and SMS are billed
+  apart. Received messages, comment replies and reactions do not
+  count. With no card on file the send past 10,000 fails `403`
+  `message_allowance_exceeded` [S14624].
+
 ## Rate limits
 
 No comment-only limit is published; calls draw on the workspace
@@ -115,7 +163,7 @@ request budget in [rate limits and caps](rate-limits-and-caps.md)
 (60 a minute to 2 accounts, 600 above) [S14603].
 
 - Comment replies are free; private replies are DMs and count as
-  outbound messages [S14600].
+  outbound messages [S14600][S14624].
 - Instagram's own limit can refuse a private reply with a 429 and
   `privateReplyOutcome: "not_sent"`: retry later [S14601].
 - Reddit allows 1,000 requests per 10 minutes per connected user,
@@ -133,11 +181,16 @@ request budget in [rate limits and caps](rate-limits-and-caps.md)
 - Treating a TikTok `isHidden: true` as the agency's act; TikTok
   filters hide comments with no reason given [S14600].
 - Promising a hide on YouTube or LinkedIn; neither offers one.
-- Calling private reply because the route exists; it breaks 4gj.
+- Private reply is a DM: use it only for a comment whose answer the
+  reply sheet holds and only where the client named it in writing.
+- Answering a message with `direction: outgoing` or `standby`: a
+  loop or a taken thread.
+- Replying to a complaint, refund, health or legal message.
 
 ## Choosing
 
-- Client said no to replies: do not request `comments`; posting only.
+- Client said no to replies: do not request `comments` or
+  `messaging`; posting only.
 - Client wants awareness, no replies: scope `comments_read` where
   the platform can split it, and the event as a log line.
 - Client approved replies on set topics: the event feeds a queue the
@@ -146,5 +199,8 @@ request budget in [rate limits and caps](rate-limits-and-caps.md)
 - Spam on an Instagram or Facebook post: hide, not delete; hide can
   be undone and the author still sees it.
 - Question needing a price or booking: the reply points to the
-  client's WhatsApp or booking link; never settle it in comments.
+  client's WhatsApp or booking link; a price the client did not
+  confirm goes to the client and the account manager.
 - High volume or a TikTok-heavy client: webhook, not polling.
+- Meta account: both events by webhook; others: poll every 5
+  minutes.
