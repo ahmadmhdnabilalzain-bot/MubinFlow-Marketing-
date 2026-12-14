@@ -135,7 +135,7 @@ platform's `tokens.css` where one exists.
 | --color-text-muted | #5b6068 | #a5abb3 |
 | --color-divider | #e6e9ed | #232a34 |
 | --color-accent | #0b6b57 | #4fbfa3 |
-| --color-accent-hover | #095446 | #5cc7ab |
+| --color-accent-hover | #095446 | #6dceb4 |
 | --color-accent-soft | #e6f3ee | #12302a |
 | --color-on-accent | #ffffff | #06231d |
 | --color-ink (desk band) | #10151c | #10151c |
@@ -156,3 +156,11 @@ platform's `tokens.css` where one exists.
 | Accent rule | action and focus only, never body text |
 | Depth | CSS perspective 1200 px; no WebGL |
 | Direction | logical properties; mirror arrows, not wordmark |
+
+## Palette note (LEDGER 4if)
+
+No colour was added. The card greys (#c9ccd1, #e4e6e9, border #7c818a)
+are the platform's grey ramp (`--color-grey-300`, `-200`,
+`--color-border`). The wordmark is the platform's own ink and paper SVG
+files, unaltered; the page swaps between them. Route A as written
+already follows the palette: the accent leads only on the action.
