@@ -1,7 +1,7 @@
 # Questions: social-media-manager, unit J2 (1 of 2)
 
-Answer from the pack alone. Technical questions only. Levels: basic,
-expert, selection (given a brief, which approach, why not the others).
+Answer from the pack alone. Technical questions only. Levels: basic, expert,
+selection (given a brief, which approach, why not the others).
 
 ### J2-Q1 (basic)
 How many levels does the KPI tree have, and which is owned by the client?
@@ -40,11 +40,12 @@ content.
 File: library/j2/budget-split.md
 
 ### J2-Q5 (expert)
-The Binet and Field 60/40 split is quoted. How do you use it?
+A colleague quotes a fixed brand-to-activation ratio from a published study.
+How do you set the split?
 
-Expected: As a prior tagged judgment: it comes from a mostly UK dataset and
-was not read in full here. Start with a stated split and let the client's own
-cost per result move it.
+Expected: No fixed ratio: published ratios come from other markets. Set the
+start as a [judgment] from the client's UAE data and move it with brand
+tracking and lift tests.
 
 File: library/j2/budget-split.md
 

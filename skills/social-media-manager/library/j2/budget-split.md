@@ -13,14 +13,17 @@ changes the job. Do not use it for a boost on one post: the [boost
 hand-off](../../playbooks/boost-handoff.md) covers that. The costing pack
 prices production; this file only splits what remains.
 
-## Evidence and its limit
+## Method and its limit
 
-Binet and Field's work for the IPA examines the timescales of effect and warns
-that short-term response metrics used as the main measure carry risk for
-long-term success [S7801]. The split often quoted from it, about 60 per cent
-brand building to 40 per cent activation, comes from a mostly UK dataset and
-was not read in full here. Treat it as a prior, tag [judgment], and let the
-client's own data move it.
+The method is the tension between long-term brand building and
+short-term activation: using short-term response metrics as the main
+measure puts long-term success at risk [S7801]. No fixed ratio is
+taught here, because published ratios come from other markets. The
+agent sets the starting ratio as a [judgment] from the client's own UAE
+data and moves it with tests: brand tracking from the marketing
+strategist (awareness and consideration before and after a burst) and
+lift tests or holdouts in the UAE audience (see
+[proof and holdout](../../frameworks/proof-and-holdout.md)).
 
 ## The split in three buckets [judgment]
 

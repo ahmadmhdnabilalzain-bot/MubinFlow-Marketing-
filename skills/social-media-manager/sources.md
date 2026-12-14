@@ -1942,8 +1942,8 @@ page was opened.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: Binet and Field examine timescales of effect; warn against short-
-  term online metrics as primary measure; the 60/40 split is not on the page
+- supports: method only: timescales of effect; warns against short-term
+  online metrics as the primary measure; no figure is taken
 
 ## S7802
 - title: Influencer measurement made easier
@@ -1952,8 +1952,8 @@ page was opened.
 - published: 2024-09-10
 - retrieved: 2026-12-14
 - tier: S
-- supports: brand goals above social goals; earned media value called a vanity
-  metric; 72 per cent of marketers put measurement as top problem (WARC)
+- supports: method only: brand goals above social goals; earned media value
+  called a vanity metric; no figure is taken
 
 ## S7803
 - title: About Spark Ads
@@ -1991,8 +1991,8 @@ page was opened.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: X
-- supports: fame and uniqueness grid; logos most ownable in a UK study; read
-  as search excerpt, not the book
+- supports: method only: fame and uniqueness grid; read as search excerpt,
+  not the book; no study figure is taken
 
 ## S7807
 - title: Ehrenberg-Bass Institute for Marketing Science

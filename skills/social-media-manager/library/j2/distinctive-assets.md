@@ -19,10 +19,8 @@ The Ehrenberg-Bass Institute's approach, set out by Romaniuk, scores each
 asset on fame (the share of category buyers who link it to the brand) and
 uniqueness (how few other brands they also link it to) [S7806][S7807]. Plot
 assets on a two-by-two: high on both is core; high fame and low uniqueness is
-a shared cue to sharpen or pair with something owned. Reported tests find
-logos more ownable than colours, fonts or slogans, so colour alone seldom
-carries a brand [S7806]. I read these through a secondary summary, not the
-book; tag [judgment] on any threshold.
+a shared cue to sharpen or pair with something owned. I read these through a
+secondary summary, not the book; tag [judgment] on any threshold.
 
 ## Rules: rule, start, depart, trap
 

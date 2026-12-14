@@ -16,10 +16,8 @@ the guardrails below.
 
 Earned media value prices views as if each had been bought. An IPA article
 calls it a decades-old vanity metric that pushes clients to chase competitors
-instead of showing contribution to brand and business goals [S7802]. WARC
-research reported there puts measurement as the top problem for 72 per cent of
-marketers [S7802]. It may appear in a report as a context line, never as the
-headline.
+instead of showing contribution to brand and business goals [S7802]. It may
+appear in a report as a context line, never as the headline.
 
 ## Measures that hold [judgment]
 
