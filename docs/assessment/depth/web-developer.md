@@ -1,0 +1,192 @@
+# Depth scores: web-developer (unit D4, 2026-12-14)
+
+Scale 0 to 3 against LEDGER 4gt and 4gx: vendor settings read and dated,
+advanced methods with sources, traps, a decision rule per choice, and a
+`## Choosing` section. Scores for untouched files are a first pass from
+structure (Choosing, dated source ids, traps section, length); a read can
+only lower them. Index files are not scored. Templates, checklists and
+examples are capped at 2.
+
+Line format: `before>after path - what is missing`.
+
+- 0>0 SKILL.md - no Choosing; few sources; no traps
+- 0>0 checklists/assessment-checks.md - no Choosing; few sources; no traps
+- 0>0 checklists/design-review.md - no Choosing; few sources; thin detail
+- 0>0 checklists/pre-handoff.md - no Choosing; few sources; no traps
+- 0>0 checklists/review.md - no Choosing; few sources; no traps
+- 0>0 examples/assessment-website-sahaab.md - no Choosing; few sources; no traps
+- 0>0 examples/clinic-landing-page-build.md - no Choosing; few sources; no traps
+- 0>0 examples/coffee-store-qa-report.md - no Choosing; few sources; no traps
+- 0>0 examples/home-care-tracking-repair.md - no Choosing; few sources; no traps
+- 0>0 examples/site-migration-cutover-marsa.md - no Choosing; few sources; no tr
+- 0>2 frameworks/3d-asset-rules.md - vendor settings table; more sources
+- 2>2 frameworks/ab-test-hooks.md - thin detail
+- 1>2 frameworks/accessibility-aa.md - vendor settings table; more sources
+- 1>1 frameworks/accessible-design.md - no Choosing; few sources
+- 1>1 frameworks/ai-assisted-design.md - no Choosing; thin detail
+- 1>1 frameworks/auto-fix-limits.md - no Choosing; few sources
+- 1>1 frameworks/award-teardown-a.md - no Choosing; no traps
+- 0>0 frameworks/award-teardown-b.md - no Choosing; few sources; no traps
+- 1>1 frameworks/award-teardown-c.md - no Choosing; no traps
+- 1>1 frameworks/award-techniques.md - no Choosing; no traps
+- 1>1 frameworks/brand-and-art-direction.md - no Choosing; few sources
+- 2>2 frameworks/build-choice.md - no Choosing
+- 2>2 frameworks/colour-modes-and-status.md - no Choosing
+- 0>0 frameworks/colour-tokens-oklch.md - no Choosing; few sources; thin detail
+- 1>1 frameworks/consent-and-data-layer.md - no Choosing; few sources
+- 1>1 frameworks/consent-and-trust-design.md - no Choosing; few sources
+- 2>2 frameworks/cro-page-design.md - no Choosing
+- 0>0 frameworks/delivery-pipeline-policy.md - no Choosing; few sources; thin de
+- 2>2 frameworks/design-system-and-tokens.md - no Choosing
+- 2>2 frameworks/form-spam-controls.md - thin detail
+- 1>1 frameworks/frontend-feasibility.md - no Choosing; few sources
+- 1>1 frameworks/gsap-to-open-map.md - no Choosing; few sources
+- 1>1 frameworks/gulf-commerce.md - no Choosing; few sources
+- 2>2 frameworks/headless-and-spa.md - no Choosing
+- 0>0 frameworks/html-css-foundations.md - no Choosing; few sources; thin detail
+- 2>2 frameworks/media-and-fonts.md - no Choosing
+- 2>3 frameworks/motion-design.md - none
+- 1>1 frameworks/never-ship-may-bend.md - no Choosing; few sources
+- 1>1 frameworks/open-motion-stack.md - no Choosing; no traps
+- 1>1 frameworks/page-patterns-from-teardown.md - no Choosing; few sources
+- 0>2 frameworks/performance-budget.md - vendor settings table; more sources
+- 0>0 frameworks/prerender-and-passkeys.md - no Choosing; few sources; thin deta
+- 1>2 frameworks/responsive-layout.md - vendor settings table; more sources
+- 1>1 frameworks/scene-craft-techniques.md - no Choosing; few sources
+- 1>1 frameworks/scene-fallbacks-and-rtl.md - no Choosing; no traps
+- 2>2 frameworks/scroll-and-frame-budgets.md - no Choosing
+- 2>2 frameworks/security-basics.md - no Choosing
+- 2>2 frameworks/server-side-and-dedup.md - no Choosing
+- 0>0 frameworks/staging-and-rollback.md - no Choosing; thin detail
+- 2>2 frameworks/structured-data-redirects.md - no Choosing
+- 0>0 frameworks/studied-sites.md - no Choosing; few sources; no traps
+- 1>1 frameworks/style-materials.md - no Choosing; few sources
+- 1>1 frameworks/token-governance.md - no Choosing; thin detail
+- 1>1 frameworks/ux-writing-and-content.md - no Choosing; few sources
+- 1>1 frameworks/video-led-pages.md - no Choosing; few sources
+- 2>2 library/f4/ai-features.md - no traps
+- 2>2 library/f4/api-and-webhooks.md - no traps
+- 2>2 library/f4/astro-and-svelte.md - no traps
+- 2>2 library/f4/auth.md - no traps
+- 2>2 library/f4/build-tools.md - no traps
+- 2>2 library/f4/email-templates.md - no traps
+- 1>1 library/f4/engineering-build-to-handoff.md - no Choosing; few sources
+- 1>1 library/f4/headless-cms-modelling.md - few sources; no traps
+- 2>2 library/f4/modern-css.md - no traps
+- 2>2 library/f4/pwa-and-offline.md - no traps
+- 2>2 library/f4/react-and-nextjs.md - no traps
+- 0>0 library/f4/rimal-order-webhook-email.md - no Choosing; few sources; no tra
+- 0>0 library/f4/safina-booking-app-engineering.md - no Choosing; few sources; n
+- 2>2 library/f4/serverless-and-databases.md - no traps
+- 2>2 library/f4/shopify-liquid-hydrogen.md - no traps
+- 2>2 library/f4/testing-and-ci.md - no traps
+- 2>2 library/f4/typescript-for-sites.md - no traps; thin detail
+- 2>2 library/f4/wordpress-theme-code.md - no traps
+- 1>1 library/j10/award-jury-model.md - few sources; no traps; thin detail
+- 2>2 library/j10/csp-and-hardening.md - no traps
+- 2>2 library/j10/edge-caching.md - no traps
+- 0>0 library/j10/nakheel-gallery-entry.md - no Choosing; few sources; no traps;
+- 2>2 library/j10/screen-reader-tests.md - no traps
+- 2>2 library/j10/secrets-and-config.md - no traps
+- 0>0 library/j10/souq-launch-hardening.md - no Choosing; few sources; no traps;
+- 0>0 library/j10/web-quality-to-handoff.md - no Choosing; few sources; no traps
+- 3>3 library/m13/ar-and-model-viewer.md - 
+- 0>0 library/m13/example-gallery-sound.md - no Choosing; few sources; no traps;
+- 0>0 library/m13/example-showroom-ar.md - no Choosing; few sources; no traps
+- 2>2 library/m13/fluid-type-and-fonts.md - no traps; thin detail
+- 1>1 library/m13/js-modules-and-client-data.md - few sources; no traps; thin de
+- 1>1 library/m13/physics-on-the-web.md - few sources; thin detail
+- 0>0 library/m13/playbook-interactive-feature-to-handoff.md - no Choosing; few 
+- 1>1 library/m13/technique-choice.md - few sources; thin detail
+- 3>3 library/m13/web-audio.md - 
+- 2>2 library/rich/accessibility-3d-motion.md - no Choosing
+- 2>2 library/rich/field-measurement.md - no Choosing
+- 2>2 library/rich/fonts-arabic-english.md - no Choosing
+- 2>2 library/rich/loading-order.md - no Choosing
+- 1>1 library/rich/playbook-3d-configurator.md - no Choosing; few sources
+- 1>1 library/rich/playbook-3d-menu.md - no Choosing; few sources
+- 1>1 library/rich/playbook-scroll-story.md - no Choosing; few sources
+- 2>2 library/rich/search-visibility.md - no Choosing
+- 2>2 library/rich/threads-and-budgets.md - no Choosing
+- 0>0 library/w1/3d-camera-and-picking.md - no Choosing; few sources; no traps
+- 0>0 library/w1/3d-configurator-site.md - no Choosing; few sources; no traps
+- 1>1 library/w1/3d-engine-choice.md - no Choosing; no traps
+- 2>2 library/w1/3d-gltf-pipeline.md - no Choosing
+- 0>0 library/w1/3d-menu-site.md - no Choosing; few sources; no traps
+- 0>0 library/w1/3d-post-and-budgets.md - no Choosing; few sources; no traps
+- 2>2 library/w1/3d-r3f-patterns.md - no Choosing
+- 0>0 library/w1/3d-shaders-glsl-tsl.md - no Choosing; few sources; no traps
+- 1>1 library/w1/3d-three-core.md - no Choosing; no traps
+- 1>1 library/w1/repos-w1.md - no Choosing; no traps
+- 2>2 library/w2/css-scroll-vt.md - no Choosing
+- 2>2 library/w2/cursor-micro.md - no Choosing
+- 2>2 library/w2/gsap-core.md - no Choosing
+- 2>2 library/w2/gsap-plugins.md - no Choosing
+- 2>2 library/w2/open-twins.md - no Choosing
+- 2>2 library/w2/page-transitions.md - no Choosing
+- 0>0 library/w2/playbook-case-study.md - no Choosing; few sources; no traps
+- 0>0 library/w2/playbook-story-scroll.md - no Choosing; few sources; no traps
+- 1>1 library/w2/repos-w2.md - no Choosing; no traps
+- 2>2 library/w2/rive-lottie.md - no Choosing
+- 2>2 library/w2/scroll-recipes.md - no Choosing
+- 0>0 library/w2/scroll-sequence.md - no Choosing; few sources; no traps
+- 2>2 library/w2/smooth-scroll.md - no Choosing
+- 1>1 library/w2/timing-easing.md - no Choosing; no traps
+- 2>2 library/w2/type-and-arabic.md - no Choosing
+- 1>1 library/w3/bilingual-and-crawlable-rich-sites.md - no Choosing; no traps
+- 1>1 library/w3/first-frame-and-gates.md - no Choosing; no traps
+- 2>2 library/w3/food-and-hospitality-3d.md - no Choosing
+- 3>3 library/w3/idea-patterns-from-the-best.md - 
+- 0>0 library/w3/playbook-3d-launch-or-story-site.md - no Choosing; few sources;
+- 1>1 library/w3/playbook-restaurant-3d-menu-site.md - no Choosing; few sources
+- 1>1 library/w3/playbook-showroom-configurator-site.md - no Choosing; few sourc
+- 0>0 library/w3/playbook-studio-showcase-site.md - no Choosing; few sources
+- 0>0 library/w3/playbook-tech-product-page.md - no Choosing; few sources; thin 
+- 1>1 library/w3/probe-a-site.md - no Choosing; no traps
+- 1>1 library/w3/recurring-stacks-by-site-kind.md - no Choosing; no traps
+- 1>1 library/w3/repos-w3.md - no Choosing; no traps
+- 1>1 library/w3/showroom-and-configurator-choices.md - no Choosing; no traps
+- 2>2 library/w3/weight-ledger-from-teardowns.md - no Choosing
+- 1>1 playbooks/assess-client-site.md - no Choosing; few sources
+- 1>1 playbooks/automated-ux-checks.md - no Choosing; few sources
+- 2>2 playbooks/bilingual-rtl-pages.md - no Choosing
+- 1>1 playbooks/brief-to-build.md - no Choosing; few sources
+- 1>3 playbooks/core-web-vitals.md - none
+- 0>0 playbooks/design-to-dev-handoff.md - no Choosing; few sources; thin detail
+- 2>2 playbooks/domains-dns-hosting.md - no Choosing
+- 1>1 playbooks/eight-widths.md - no Choosing; few sources
+- 1>1 playbooks/forms-crm-whatsapp.md - no Choosing; few sources
+- 0>0 playbooks/handover-notes.md - no Choosing; few sources; thin detail
+- 1>1 playbooks/hero-first.md - no Choosing; few sources
+- 0>0 playbooks/host-and-domain-setup.md - no Choosing; few sources; thin detail
+- 2>2 playbooks/integrations-more.md - no Choosing
+- 1>1 playbooks/integrations.md - no Choosing; thin detail
+- 1>1 playbooks/iterate-from-data.md - no Choosing; few sources
+- 1>1 playbooks/landing-page-build.md - no Choosing; few sources
+- 2>2 playbooks/monitor-and-maintain.md - no Choosing
+- 2>2 playbooks/no-code-and-cms-builds.md - no Choosing
+- 0>0 playbooks/no-dead-ends.md - no Choosing; few sources; thin detail
+- 2>2 playbooks/pre-launch-qa.md - no Choosing
+- 0>0 playbooks/present-design-decisions.md - no Choosing; few sources; thin det
+- 0>0 playbooks/redesign-diagnostic.md - no Choosing; few sources; thin detail
+- 1>1 playbooks/scope-and-estimate.md - no Choosing; few sources
+- 1>1 playbooks/shopify-store-setup.md - no Choosing; few sources
+- 0>0 playbooks/site-audit-fix-list.md - no Choosing; few sources; thin detail
+- 2>2 playbooks/site-builders.md - no Choosing
+- 1>1 playbooks/site-migration-cutover.md - no Choosing; few sources
+- 1>1 playbooks/technical-seo-changes.md - no Choosing; thin detail
+- 1>1 playbooks/tracking-implementation.md - no Choosing; few sources
+- 2>2 playbooks/user-research-and-usability.md - no Choosing
+- 2>2 playbooks/ux-architecture.md - no Choosing
+- 0>0 playbooks/vendor-control-slow-interaction.md - no Choosing; few sources
+- 0>0 playbooks/vet-app-or-plugin.md - no Choosing; few sources; thin detail
+- 0>0 playbooks/woocommerce-setup.md - no Choosing; few sources; thin detail
+- 1>1 playbooks/wordpress-build-maintain.md - no Choosing; few sources
+- 0>0 repos-w4.md - no Choosing; few sources; no traps
+- 0>0 templates/assessment-website.md - no Choosing; few sources; no traps
+- 0>0 templates/landing-page-build.md - no Choosing; few sources; no traps
+- 0>0 templates/qa-report.md - no Choosing; few sources; no traps
+- 1>1 tools.md - no Choosing; no traps
+- 1>1 uae.md - no Choosing; no traps
+
+Still at 0 or 1 after D4: 110 files (lines above ending 0 or 1).
