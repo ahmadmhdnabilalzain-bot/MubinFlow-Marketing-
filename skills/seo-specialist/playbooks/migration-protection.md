@@ -6,7 +6,7 @@ host move, merge of sites, or language restructure. Inputs:
 project-manager, the current crawl, the planned URL map. Output: migration
 section in a `seo-change-set` and a go/no-go call to the performance-lead.
 
-Verified: 2026-12-06.
+Verified: 2026-12-14.
 
 ## Principles
 
@@ -255,3 +255,9 @@ gate, not a promise, with the numbers that open it; and who decides
 ("the CEO decides the date; the SEO owner can stop the launch on any
 trigger"). End with the cost of staging against the cost of one failed
 launch.
+
+## Settings, methods and choosing
+
+Google's site-move settings read on 2026-12-14, the redirect test
+harness, and which approach fits which brief are in
+[migration methods](../library/d21/migration-protection-methods.md).

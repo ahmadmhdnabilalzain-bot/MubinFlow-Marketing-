@@ -2500,3 +2500,26 @@
 - tier: P
 - supports: reverse DNS names crawl-...googlebot.com and geo-crawl-...
   geo.googlebot.com; forward DNS check; published IP range JSON files
+
+## S14048
+- title: Site moves with URL changes
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: move complete when Googlebot visits every URL; keep
+  redirects generally at least 1 year; server-side permanent redirects;
+  chains at most 3 and under 5; prepare robots.txt and verification;
+  include images, videos, scripts
+
+## S14049
+- title: Change of Address tool
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/9370220
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: for domain or subdomain moves; not for www to non-www; notice
+  for 180 days; keep redirects at least 180 days; keep the old domain
+  at least a year
