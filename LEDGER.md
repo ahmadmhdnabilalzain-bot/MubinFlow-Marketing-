@@ -5348,3 +5348,20 @@ The owner's words are in
   reference at the same viewport. Work that would not sit on that
   reference site's page goes back, however clean its code. The lead's
   own lenient pass ("sections good") was wrong and is withdrawn.
+
+### 4iz. Layout lab rebuilt as an immersive hero (owner, 14 Dec)
+
+- **Owner**: delete the CSS-grid layout demo and rebuild it from
+  scratch at Awwwards level. Rules: no CSS terms as copy; no flat SVG
+  clip-art; no stacked colour-block bands; full-viewport dark or
+  editorial canvas with depth, grain and atmospheric light; a 3D
+  WebGL hero with mouse-reactive light or shader distortion and
+  edge-to-edge kinetic type; Lenis plus GSAP ScrollTrigger pinning,
+  horizontal galleries and split-text reveals; magnetic links, a
+  cursor follower and hairline glass borders. Build the hero and
+  navigation first and lock the visual quality before going further.
+- **Decided**: this instruction supersedes 4dx for GSAP. GSAP and its
+  plugins (ScrollTrigger, SplitText) are allowed from the next
+  section on. The hero is built in lab/cap-layoutsys/hero/ and the old
+  demos are deleted. The owner sees the hero, with the reference next
+  to it, before any further section is built.
