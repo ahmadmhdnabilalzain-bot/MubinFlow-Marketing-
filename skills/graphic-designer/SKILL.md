@@ -247,4 +247,4 @@ Role files: [UAE angle](uae.md) (RTL, imagery norms, season), [Tools](tools.md)
 (encode, captions), [out-of-home](../out-of-home/SKILL.md) (outdoor, screens),
 [design-foundations](../design-foundations/SKILL.md) (type, fonts, space, UI).
 Load [taste](../taste/SKILL.md) when making or checking work: slop, clichés.
-- [Signs, stands, proofs](library/j10/index.md): signs, gamut, ethics.
+- [J10](library/j10/index.md): signs, gamut. [M7](library/m7/index.md): briefs.
