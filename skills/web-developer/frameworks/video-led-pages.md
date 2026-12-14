@@ -93,6 +93,21 @@ need to be turned by the visitor.
 - Mirror the composition on the Arabic page: the subject and text
   swap sides, so the render brief states both.
 
+## Choosing
+
+- **Loop with poster**: a hero that needs motion but no control. The
+  default; 1.5 MB or less on a phone, eight seconds or shorter.
+- **Scroll-scrubbed video**: a short paced move with a key frame every
+  few frames. Does not fit a long clip or a weak-phone audience; use
+  the image sequence or a loop.
+- **Image sequence on canvas**: 60 to 90 frames where video seeking
+  stutters. Does not fit a tight image budget; a loop does.
+- **Adaptive streaming**: only clips over 30 seconds.
+- **Live 3D instead**: the visitor must turn or configure the object;
+  otherwise offline renders as video are cheaper and break less.
+- Decide by who controls the move, the phone budget and whether the
+  client already has a render. [judgment]
+
 ## Failure modes
 
 - A hero video of 6 MB on a phone. Catch: the small source rule.

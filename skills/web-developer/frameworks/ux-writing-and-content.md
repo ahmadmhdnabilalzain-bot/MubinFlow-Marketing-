@@ -85,6 +85,22 @@ Verified: 2026-12-10
 - It reads the live words with `site_look` (headings, links, forms).
 - It cannot judge Arabic register alone; the `arabic-editor` signs it.
 
+## Choosing
+
+- **Content model first, copy second**: every page with Arabic, since
+  an Arabic headline can wrap to four lines. Does not fit a one-line
+  change to existing copy.
+- **Microcopy table** (place, trigger, English, Arabic, tone): any form
+  or flow; it catches the English-only error on the Arabic page.
+- **Native Arabic write** versus translated English: native for
+  headlines, buttons and advice; translation only for fixed legal or
+  product text, signed by the arabic-editor. [judgment]
+- **Five-second test**: before launch for a landing page; skip for an
+  internal tool.
+- Decide by the register the client's voice guide sets and the cost of
+  a misread button: payment and health get the formal register.
+  [judgment]
+
 ## Failure modes
 
 - Placeholder copy shipped.

@@ -171,6 +171,19 @@ three.js for the shipped site when speed and SEO matter.
 - The engine script loads after the poster, not before it.
 - No package without a licence file read and written in the build.
 
+## Choosing
+
+- **No 3D**: a photograph, six stills or a 12-second video says the same.
+  The default test; 3D must let the visitor do what a photo cannot.
+- **three.js**: content sites with a few scenes. **React Three Fiber**:
+  an app whose state drives the scene. **Babylon.js or PlayCanvas**: a
+  game-like walk-through or an editor team. **model-viewer**: one
+  product with AR and no code. **Spline**: a designer owns simple
+  scenes; check its runtime licence text first. **Needle Engine**:
+  rejected for commercial work.
+- Decide by who maintains the scene in a year, not by the demo reel.
+  [judgment]
+
 ## Fits and does not fit
 
 Fits: the table above, read as briefs. Does not fit: any case where

@@ -105,6 +105,20 @@ Marsa Table, a Levantine restaurant in Abu Dhabi. Invented menu.
   for the client (in-app browsers of delivery and social apps show the
   poster rung), not a defect.
 
+## Choosing
+
+- **3D menu**: a few to a dozen dishes whose shape sells them, a venue
+  that can check the models against the real dish and a booking path
+  that works without the scene.
+- **Photo menu with depth images**: most dishes, a changing menu or no
+  model budget; the safer default.
+- **Configurator instead**: the guest builds a dish or a set meal with
+  priced options; a plain menu does not need one.
+- **Story instead**: a venue selling an experience or a chef's journey,
+  not dishes.
+- Decide by how many dishes need shape and who owns model approval.
+  [judgment]
+
 ## Fits and does not fit
 
 This playbook fits a 3D menu; it does not fit a brochure site with a model as

@@ -120,6 +120,20 @@ Al Wahat Date House, a date farm and shop near Al Ain. Invented.
 - Checks: the plain-text version reads; reduced motion shows every
   chapter; the order link opens WhatsApp with the box name filled in.
 
+## Choosing
+
+- **Scroll story**: a linear narrative of a few chapters ending on one
+  action (a farm, a maker, a launch). Native scroll, sections in HTML.
+- **CSS scroll-driven first**, a small library second, a scene last:
+  move down only when the beat needs it; most chapters need only a reveal.
+- **Configurator instead**: the visitor must choose; a story page has
+  nothing to choose.
+- **Plain landing page instead**: a form or price-list page, or a page
+  people skim; a story slows them.
+- **Scroll-jacking**: never; the story must read with motion off.
+- Decide by whether the visitor follows (story), chooses (configurator)
+  or skims (landing page). [judgment]
+
 ## Fits and does not fit
 
 This playbook fits a scroll story; it does not fit a brochure site with a model

@@ -112,6 +112,24 @@ never cleared on a weak graphics card. Our builds do the opposite.
   [scene fallbacks](scene-fallbacks-and-rtl.md).
 - Reduced motion and `Save-Data`: the poster stack with all words.
 
+## Choosing
+
+- **Persistent canvas behind live HTML**: a story or product page where
+  one scene carries across sections. Does not fit a page of
+  unrelated blocks; separate small scenes, or video.
+- **Matcap or one small environment map**: a glossy hero object on a
+  phone. Does not fit a scene where light must move or cast shadows.
+- **Instanced particles**: dust, petals, cubes; cap the count per tier.
+  Not for ten objects: a plain mesh is simpler.
+- **Noise-mask wipe**: a state change between two images; the CSS
+  `mask-image` version when the browser list or budget forbids a shader.
+- **Post-processing**: last, optional, off on mid phones; the scene must
+  read with every pass off.
+- **Virtual scroll**: refused unless the page is camera-led; native scroll
+  with a sticky stage serves reading pages.
+- Decide by what the visitor must do (watch, look around, choose) and
+  the lowest tier that must still complete the action. [judgment]
+
 ## Failure modes
 
 - Per-character split text on Arabic. Catch: word-only rule in the

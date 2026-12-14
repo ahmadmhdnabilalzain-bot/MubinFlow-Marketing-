@@ -4907,3 +4907,14 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: fonts delay text and cause shifts when the fallback differs in
   size; an @font-face rule alone downloads nothing; a font loads only when
   styling on the page uses it
+## S12322
+- title: Global form events
+- publisher: HubSpot developer documentation
+- url: https://developers.hubspot.com/docs/api-reference/latest/marketing/forms/global-form-events.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated-editor forms emit hs-form-event:on-ready,
+  on-submission:success, on-submission:failed and on-interaction:navigate
+  events on window; define on-ready listeners before the form embed code runs;
+  HubSpotFormsV4.getFormFromEvent returns the form instance

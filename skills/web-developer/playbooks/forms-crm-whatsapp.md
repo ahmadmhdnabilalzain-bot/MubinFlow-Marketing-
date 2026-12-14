@@ -1,6 +1,6 @@
 # Playbook: forms to CRM and WhatsApp
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 **Trigger**: a page has a form or a WhatsApp button, or leads arrive
 without source data.
@@ -107,6 +107,26 @@ async function onSubmit(req, res) {
 ```
 
 Syntax checked with Node; the helper functions are yours to write.
+
+## Choosing
+
+- **Form to CRM from the server**: the client qualifies and calls back,
+  or needs a record and source data. Does not fit an emergency trade
+  where people expect to chat; WhatsApp first there.
+- **WhatsApp click-to-chat only**: emergency or service trades, or a
+  client with no CRM. Wrong when you must prove which ad produced the
+  lead: the site cannot trace a chat to a click ID.
+- **Embedded vendor form (HubSpot)**: the CRM team owns the form. Its
+  updated-editor forms emit `hs-form-event:on-submission:success` and
+  `:failed` on `window`, so fire the conversion from the success event,
+  once. Define the `on-ready` listener before the embed code runs, or
+  the event can be missed. [S12322] Legacy forms use another set of
+  events: check which editor the form came from.
+- **Own form plus server handler**: full control of fields, spam and
+  Arabic; costs a handler to maintain. Near alternative, the embed:
+  faster to ship, harder to style and to keep light.
+- Decide by who answers the lead and in which app, then by who must
+  own the form after hand-off. [judgment]
 
 ## Failure modes
 
