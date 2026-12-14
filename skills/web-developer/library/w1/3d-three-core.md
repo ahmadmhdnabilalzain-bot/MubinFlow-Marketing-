@@ -81,6 +81,95 @@ environment is the default; more lights are a phone-tier cost.
    (the code below uses 2 by 2 units, 1024 px). A default frustum of
    many units wastes the map's resolution.
 
+## Materials: which class, and what each costs (ran)
+
+Decision rule: `MeshStandardMaterial` for everything by default;
+`MeshPhysicalMaterial` only on the hero, for clearcoat (car paint,
+lacquer), sheen (fabric), iridescence or transmission (glass, liquid);
+`MeshBasicMaterial` for unlit things such as halos and screens. Blender's
+clearcoat, sheen and transmission inputs export as glTF extensions that
+the glTF loader maps onto the physical material; transmission needs the
+volume extension for thickness. [S515][judgment]
+
+Typical starting values (judgment, then judge by eye in the environment
+the page uses): glazed ceramic metalness 0, roughness 0.2 to 0.3;
+matte plastic 0, 0.6; brushed steel metalness 1, roughness 0.3 to 0.4;
+car paint metalness 0.6 to 0.9, roughness 0.3, clearcoat 1, clearcoat
+roughness 0.03; glass transmission 1, ior 1.5, thickness 0.2 to 0.5,
+roughness 0.05. [judgment]
+
+The test renders one sphere filling a 1280 by 720 frame per family and
+counts frames over 1.5 seconds after a warm-up pass (software GL, so
+read the ratio): standard steel 12.6 frames a second, clearcoat paint
+8.5 (about 1.5 times the cost), transmission glass 0.6 (about 20 times
+the cost, because the scene is drawn once more into a texture for the
+refraction). [judgment, measured here]
+
+```js
+import * as THREE from 'three';
+import { RoomEnvironment }
+  from 'three/addons/environments/RoomEnvironment.js';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.toneMapping = THREE.NeutralToneMapping;
+document.body.append(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x15130f);
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+const cam = new THREE.PerspectiveCamera(35, innerWidth / innerHeight, .1, 50);
+cam.position.set(0, 1.2, 4.2); cam.lookAt(0, .3, 0);
+
+const M = {                                 // the three material families
+  steel: new THREE.MeshStandardMaterial({ color: 0xd8d8dc,
+    metalness: 1, roughness: 0.35 }),
+  paint: new THREE.MeshPhysicalMaterial({ color: 0xb0121b, metalness: 0.7,
+    roughness: 0.35, clearcoat: 1, clearcoatRoughness: 0.03 }),
+  glass: new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1,
+    thickness: 0.4, ior: 1.5, roughness: 0.05, metalness: 0 }),
+};
+const geo = new THREE.SphereGeometry(0.6, 64, 32);
+const balls = Object.values(M).map((m, i) => {
+  const b = new THREE.Mesh(geo, m); b.position.set(i * 1.5 - 1.5, 0.6, 0);
+  scene.add(b); return b; });
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(8, 8),
+  new THREE.MeshStandardMaterial({ color: 0x3a3228, roughness: 0.8 }));
+floor.rotation.x = -Math.PI / 2; scene.add(floor);
+
+// Cost of each family: one sphere filling the frame, frames counted.
+const keys = Object.keys(M);
+async function cost(name, ms = 1500) {
+  balls.forEach((b, i) => { b.visible = keys[i] === name;
+    b.position.set(0, 0.6, 0); });
+  cam.position.set(0, 0.6, 1.9); cam.lookAt(0, 0.6, 0);
+  for (let i = 0; i < 10; i++) renderer.render(scene, cam);   // compile
+  let n = 0; const t0 = performance.now();
+  await new Promise((res) => renderer.setAnimationLoop(() => {
+    renderer.render(scene, cam); n++;
+    if (performance.now() - t0 > ms) res(); }));
+  return +(1000 * n / (performance.now() - t0)).toFixed(1);   // frames/s
+}
+const report = {};
+for (const k of keys) await cost(k, 500);          // first pass: warm
+for (const k of keys) report[k] = await cost(k);
+renderer.setAnimationLoop(null);
+balls.forEach((b, i) => { b.visible = true;
+  b.position.set(i * 1.5 - 1.5, 0.6, 0); });
+cam.position.set(0, 1.2, 4.2); cam.lookAt(0, .3, 0);
+renderer.render(scene, cam);
+report.calls = renderer.info.render.calls;
+window.__report = report; window.__ready = true;
+```
+
+Default: no transmission on a page that must run on phones. Fake glass
+with a `MeshPhysicalMaterial` at `opacity` 0.25 to 0.4, `transparent`,
+full specular reflection from the environment, and a dark rim, or bake
+it into the model's texture. Depart to real transmission for one hero
+object on a laptop-and-above tier that you switch off on the low tier.
+Trap: a glass dome over every dish: each transmissive object adds to
+that cost, and transmissive objects do not show through each other.
+[S515][judgment]
+
 ## Quality tier and cleanup (built and run)
 
 `tierHint` reads facts the browser gives for free (`deviceMemory` is

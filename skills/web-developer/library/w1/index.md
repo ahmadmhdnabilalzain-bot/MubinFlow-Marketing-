@@ -50,6 +50,70 @@ In the code listings the lines that set `window.__report` and
 - Questions with keys: `evals/web-developer/w1-questions.md`.
 - Sources S500 to S532 in [sources](../../sources.md).
 
+## Repeat the runs (the check script that ran)
+
+Bundle a page with esbuild (`--bundle --format=esm`, the `three/addons`
+alias, `--jsx=automatic` for React), set `window.__ready = true` when
+the scene is up and `window.__report` to what you measured, then run
+this. It serves the folder, opens it in Playwright's Chromium at 1280
+by 720, device scale factor 1, times `requestAnimationFrame` for three
+seconds, lists console warnings and errors, and saves a screenshot.
+Run on a real GPU browser too before any launch: software GL shows
+logic and ratios, not phone speed.
+
+```js
+// node check-page.mjs <dir> [query]  -> fps, console problems, screenshot
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { createRequire } from 'node:module';
+
+// ESM ignores NODE_PATH; the installed Playwright is found this way.
+const { chromium } = createRequire(import.meta.url)('playwright');
+
+const dir = path.resolve(process.argv[2]);
+const MIME = { '.html': 'text/html', '.js': 'text/javascript',
+  '.glb': 'model/gltf-binary', '.wasm': 'application/wasm' };
+const server = http.createServer((req, res) => {
+  const file = path.join(dir, decodeURIComponent(req.url.split('?')[0]));
+  if (!file.startsWith(dir) || !fs.existsSync(file)
+    || fs.statSync(file).isDirectory()) {
+    res.statusCode = file.endsWith('favicon.ico') ? 204 : 404;
+    return res.end();
+  }
+  res.setHeader('content-type', MIME[path.extname(file)] || 'x/y');
+  fs.createReadStream(file).pipe(res);
+});
+await new Promise((r) => server.listen(0, r));
+const browser = await chromium.launch({
+  args: ['--no-sandbox', '--use-angle=swiftshader',
+    '--enable-unsafe-swiftshader'] });
+const page = await (await browser.newContext({
+  viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 }))
+  .newPage();
+const problems = [];
+page.on('console', (m) => { if (['error', 'warning'].includes(m.type())
+  && !/GPU stall|ReadPixels/.test(m.text())) problems.push(m.text()); });
+page.on('pageerror', (e) => problems.push(e.message));
+await page.goto(`http://localhost:${server.address().port}/index.html`
+  + (process.argv[3] || ''));
+await page.waitForFunction(() => window.__ready === true, null,
+  { timeout: 60000 });
+const fps = await page.evaluate(() => new Promise((done) => {
+  let n = 0, worst = 0, last = performance.now(); const t0 = last;
+  (function tick(t) {
+    n++; worst = Math.max(worst, t - last); last = t;
+    if (t - t0 < 3000) requestAnimationFrame(tick);
+    else done({ fps: +(n / ((t - t0) / 1000)).toFixed(1),
+      worstMs: +worst.toFixed(1) });
+  })(t0);
+}));
+await page.screenshot({ path: `${path.basename(dir)}.png` });
+console.log(JSON.stringify({ fps, problems,
+  report: await page.evaluate(() => window.__report || null) }));
+await browser.close(); server.close();
+```
+
 ## Known gaps
 
 - WebGPU output was not seen (headless canvas capture blank); look on a

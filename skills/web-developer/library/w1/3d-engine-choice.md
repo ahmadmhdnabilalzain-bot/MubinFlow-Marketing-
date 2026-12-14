@@ -34,7 +34,7 @@ on a spinner. [judgment]
   or Babylon.js**; editor, asset pipeline and tools are built in.
   [S519][S517]
 - One product on a shop page, no code wanted: **model-viewer** (a web
-  component with an AR button; see repos-w1.md).
+  component with an AR button; verdict "use" in repos-w1.md).
 - A designer owns the scene and the loops are simple: **Spline export**;
   quick to make, but its runtime has no licence text. [S518][S529]
 - **Needle Engine**: reject; its licence excludes commercial projects.
