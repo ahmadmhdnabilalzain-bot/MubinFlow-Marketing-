@@ -70,3 +70,10 @@ Free tools are installed at Inkscape 1.2.2. Do you use a 1.4 flag?
 Expected answer: Current stable is 1.4.4 [S18701]; check
 `inkscape --help` for the flag first and record the version. File:
 `library/f1/free-tool-route.md`
+
+### Q11
+What width does Instagram keep for a feed photo, and what ratios?
+
+Expected answer: Up to 1080 px wide, ratio 1.91:1 to 3:4; larger files
+are sized down, other ratios cropped [S18707]. File:
+`playbooks/social-carousel.md`

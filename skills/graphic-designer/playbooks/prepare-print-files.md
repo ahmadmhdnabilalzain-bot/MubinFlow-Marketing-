@@ -1,5 +1,9 @@
 # Playbook: prepare print files
 
+Verified: 2026-12-14 (printer's spec wins; profiles from ECI
+[S8636], workflow from Ghent [S8638]; bleed and ppc figures
+[judgment] unless the printer states them).
+
 ## Trigger
 
 An asset is going to a printer: flyer, brochure, poster, roll-up, sign,

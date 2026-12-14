@@ -1,6 +1,9 @@
 # Playbook: paid ad creative and a variation set
 
-Verified: 2026-12-14
+Verified: 2026-12-14 (Instagram photo size read on its help page
+[S18707]; Meta Ads Guide pages returned not found today, so ad
+placement specs stay with `platform-specs` and [unverified] here;
+360 px and 40% figures are [judgment]).
 
 ## Trigger
 
@@ -101,7 +104,9 @@ Worked example: `examples/fujairah-dive-leads.md`.
   its network, no lower and no higher (LEDGER 4dc). Read it from
   `packages/delivery-profiles` (`getProfile`) and `platform-specs`:
   for an Instagram feed image the profile keeps a photo up to 1080 px
-  wide, as sRGB JPEG, within its byte limit. A larger file is
+  wide, as sRGB JPEG, within its byte limit; Instagram itself keeps
+  photos up to 1080 px wide at 1.91:1 to 3:4 and sizes larger ones
+  down [S18707]. A larger file is
   compressed back down, so it only adds weight. 4K only on the
   client's written request, for a network that keeps it (in practice
   YouTube); never for LinkedIn or Instagram.

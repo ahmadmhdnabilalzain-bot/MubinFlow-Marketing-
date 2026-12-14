@@ -214,3 +214,6 @@ images. Unreadable: Scribus wiki and manual (bot check) [unverified].
 judgment).
 0>3 library/f1/rimal-share-sticker-email.md.
 0>3 library/f1/sahaab-retouch-and-icons.md (iOS icon page not read).
+D68 later: 1>2 playbooks/paid-ads.md, social-carousel.md (Instagram
+photo size read; Meta Ads Guide 404 today, [unverified]).
+1>2 playbooks/prepare-print-files.md (Verified line, sources linked).

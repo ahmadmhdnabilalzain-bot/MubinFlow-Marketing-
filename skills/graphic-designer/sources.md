@@ -1875,3 +1875,13 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-14
 - tier: P
 - supports: link-preview image at least 1200 x 630 px, under 8 MB
+
+## S18707
+- title: Image resolution of photos you share on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1631821640426723
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: photos kept up to 1080 px wide; ratio 1.91:1 to 3:4;
+  larger files sized down, others cropped to a supported ratio
