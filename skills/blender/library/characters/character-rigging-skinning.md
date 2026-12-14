@@ -10,6 +10,26 @@ and a pose library. Basic constraints and keyframe API are in
 [three-d-animation-rigging.md](../../three-d-animation-rigging.md); the mesh
 in [character-modelling-retopo.md](character-modelling-retopo.md).
 
+## Methods at a glance
+
+- **Rigify rig.** Decision rule: pick it for any walking body. Default:
+  generate from the human meta-rig and keep the meta-rig [S701]. Depart when:
+  the character is a ball or a bust. Trap: deleting the meta-rig [S701].
+- **Lattice and shape keys.** Decision rule: pick it for a mascot that
+  squashes and speaks. Default: one lattice, shape keys for the face. Depart
+  when: the character walks or climbs. Trap: parts that do not share the
+  lattice float off [S755].
+- **Automatic weights.** Decision rule: pick it for the first pass. Default:
+  parent with automatic weights, then normalise and mirror [S706]. Depart
+  when: the mesh is open or the scale is not applied. Trap: trusting it
+  without a pose test.
+- **Shape-key face.** Decision rule: pick it for talking and expression.
+  Default: nine viseme keys plus emotion keys [S707]. Depart when: eyes and
+  brows must be aimed live. Trap: editing topology after the keys [S708].
+- **IK on limbs.** Decision rule: pick it for planted feet and hands. Default:
+  default Animation mode [S710]. Depart when: a limb must lag its target.
+  Trap: Simulation mode lags on frame 1 [S710].
+
 ## Choose the rig
 
 Decision rule: the rig must be as simple as the animation that will
@@ -27,6 +47,7 @@ use it, and generated rather than hand-built unless it is unusual.
 - Nothing fits: a hand rig with IK, copy-transform and drivers. Last
   resort.
 
+Default: Rigify for any body that walks; the lattice rig for a ball.
 - Depart from Rigify when a shot needs only a head turn or a wave;
   a three-bone rig and a shape key are faster and cannot break.
 - Lattice squash and stretch, run on 5.3.1 [S755]: one lattice
@@ -34,7 +55,7 @@ use it, and generated rather than hand-built unless it is unusual.
   on the lattice, gave a clean hop with squash on landing. Trap: eyes
   parented to the body did not follow the lattice and floated off the
   squashed body; give every part the same Lattice modifier.
-- Paid auto-riggers are out: no purchases (brief rules).
+- Paid auto-riggers are out: no purchase is made for a job.
 
 ## Rigify, step by step
 
@@ -47,7 +68,9 @@ use it, and generated rather than hand-built unless it is unusual.
    almost useless then [S701].
 4. Generate Rig. It takes seconds to a minute [S701].
 5. Bind the mesh to the DEF bone collection with automatic weights
-   [S701]; eyes and teeth bind by Child Of [S701].
+   [S701]. With the legacy face, eyes and teeth do not deform and
+   bind by Child Of [S701]; the modular face makes deform bones for the
+   eyeball and iris [S703].
 
 Facts that bite:
 - Rigify only makes the controls; it never skins the mesh [S700].
@@ -147,8 +170,8 @@ aimed live.
   shape keys are split by weights from a temporary armature that gets
   the first 85 per cent [S758]. Shape keys slow sculpting [S758].
 - Eyelids went back to bendy bones after expression tests [S759]. A
-  face can deform faster than the design wants; test extremes early
-  [S757].
+  face can deform faster than the design wants [S757]; test the
+  extremes early [judgment].
 - Decision rule: choose by who animates. Animators want few, named,
   mirrored controls; a rig with 700 bones is for a hero, not a mascot
   [judgment].
@@ -179,8 +202,13 @@ asset_delete [S755].
 ## Cost
 
 Rig evaluation is CPU work per frame (bones, drivers, modifiers).
-A 40,000-vertex body with a Rigify rig and 40 shape keys is light
-beside the render itself [judgment]. Drivers that read many bones,
+Measured on 5.3.1 [S755]: an 11,648-vertex body on the 160-bone
+Rigify deform set with 40 shape keys took 0.004 seconds a frame to
+evaluate on this machine's processor (48 frames in 0.2 seconds), and
+automatic weights for it took 4.4 seconds. That is light beside the
+render itself; a 242,000-vertex body used 5.7 GB of memory in the
+weights step and was stopped, so weight a low-poly proxy first
+[judgment]. Drivers that read many bones,
 or cloth and hair on top of the rig, are what slow it. Pose the
 slowest frame and time it, as in
 [render-engines-and-cost.md](../../render-engines-and-cost.md).

@@ -11,6 +11,23 @@ people. Generic cloth and particle cost and the bake-before-sending
 rule are in [three-d-simulations.md](../../three-d-simulations.md); render
 cost in [render-engines-and-cost.md](../../render-engines-and-cost.md).
 
+## Methods at a glance
+
+- **Hair curves.** Decision rule: pick them when hair shows closer than a
+  medium shot. Default: Generate Hair Curves, then clump and smooth [S719].
+  Depart when: a wide shot, where cards are enough. Trap: a surface without a
+  UV map or with different transforms [S719].
+- **Hair dynamics.** Decision rule: pick it only for long hair that must
+  swing. Default: Animation mode, rigged sway [S720]. Depart when: a shot
+  needs real physics. Trap: Physics mode is experimental [S720].
+- **Cloth simulation.** Decision rule: pick it for garments that must swing.
+  Default: simulate the lower half, pin the shoulders, bake [S717]. Depart
+  when: tight clothing or a mascot, where a rig does it. Trap: a cache left
+  behind on the artist machine [S717].
+- **Crowd tiers.** Decision rule: pick by distance from the camera. Default:
+  foreground rigged, mid linked duplicates, far baked. Depart when: the
+  crowd is out of focus. Trap: instances move in step [S755].
+
 ## Hair and fur
 
 Decision rule: pick the cheapest hair that survives the closest

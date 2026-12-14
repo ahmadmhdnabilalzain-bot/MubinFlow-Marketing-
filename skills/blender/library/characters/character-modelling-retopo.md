@@ -12,6 +12,23 @@ and [character-looks-toon-npr.md](character-looks-toon-npr.md). Only
 invented characters: no real person's likeness, no real brand's
 character (4fq).
 
+## Methods at a glance
+
+- **Sculpt, then retopologise.** Decision rule: pick it for any body that
+  bends on screen. Default: sculpt, then retopologise on the sculpt, subdivide
+  at render. Depart when: the body never moves, so remesh and render. Trap: a
+  voxel remesh used as the final mesh [S712].
+- **MPFB base human.** Decision rule: pick it when many different people are
+  needed. Default: the CC0 base mesh with its clothes and rig [S730]. Depart
+  when: a hero that must be unique. Trap: topology edited after rigging breaks
+  shape keys [S708].
+- **Skin-modifier blockout.** Decision rule: pick it to test a pose or a
+  layout fast. Default: layout only. Depart when: never for a final body.
+  Trap: a blockout slipping into the film.
+- **Borrowed studio rig.** Decision rule: pick it to study or to start fast.
+  Default: test it on 5.3 first [S736]. Depart when: the rig UI fails or the
+  credit cannot be given. Trap: a rig made for an older Blender [S736].
+
 ## Pick the route
 
 Decision rule: choose by how much the character must act, not by how
@@ -81,7 +98,8 @@ Rules the best riggers ask for [judgment]:
    fingers slightly curled, knees and elbows with a slight bend so
    Rigify can read their direction [S701].
 6. Separate objects (eyes, teeth, tongue, clothing) are cleaner than
-   fused geometry; eyes and teeth bind by Child Of, not weights [S701].
+   fused geometry; with Rigify's legacy face, eyes and teeth bind by
+   Child Of, not weights [S701].
 7. UVs and normals before rigging; a topology change after shape
    keys breaks them [S708].
 

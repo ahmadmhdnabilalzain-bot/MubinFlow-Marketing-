@@ -11,6 +11,21 @@ a closeup, and deciding when not to try. Hair is in
 generic materials in [three-d-materials.md](../../three-d-materials.md);
 light in [three-d-lighting-camera.md](../../three-d-lighting-camera.md).
 
+## Methods at a glance
+
+- **Photoreal skin.** Decision rule: pick it only when the film needs it.
+  Default: Random Walk (Skin) at weight 1 [S723]. Depart when: a far shot or
+  EEVEE. Trap: open meshes break Random Walk [S723].
+- **Eyes.** Decision rule: pick separate cornea, iris and sclera. Default: a
+  catchlight from the key light. Depart when: a stylised character. Trap: no
+  catchlight, so dead eyes.
+- **Face light.** Decision rule: pick a large soft key. Default: key, one
+  quarter fill, rim. Depart when: a graphic, flat look. Trap: judging on one
+  skin tone.
+- **Denoise.** Decision rule: pick it for every final. Default: Open Image
+  Denoise with albedo and normal [S32]. Depart when: a still where grain is
+  wanted. Trap: smeared pores.
+
 ## First decide whether to go photoreal
 
 Decision rule: go photoreal only if the film's promise needs it (a

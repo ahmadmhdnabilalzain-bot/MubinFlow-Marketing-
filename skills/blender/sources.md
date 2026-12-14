@@ -1102,7 +1102,8 @@
   radius; inverted hull recipe; shape key job output; object info
   instances move in step; hair node assets appended and run (Density, Hair
   Length, modifier inputs by identifier); cloth cache bake by operator;
-  shape key driver; vertex group operators; Grease Pencil bone parent
+  shape key driver; vertex group operators; Grease Pencil bone parent;
+  rig evaluation and automatic weights timings; lattice mascot smoke test
 
 ## S756
 - title: Sprite Fright: Illusion of Simplicity
@@ -1150,3 +1151,21 @@
   deleted; bendy bones for eyelids after expression tests; Mark Seam edges
   guide retopology along sculpted strokes; line-up lit uniformly to compare
   shading
+
+## S760
+- title: LICENSE file of jpbouza/BlenRig
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/jpbouza/BlenRig/master/LICENSE
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GPL-3.0; rigging system for Blender
+
+## S761
+- title: LICENSE file of Rokoko/rokoko-studio-live-blender
+- publisher: GitHub repository
+- url: https://raw.githubusercontent.com/Rokoko/rokoko-studio-live-blender/master/LICENSE.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: LGPL-3.0; receives live capture from Rokoko Studio

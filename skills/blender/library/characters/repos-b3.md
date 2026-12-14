@@ -241,3 +241,29 @@ Blender Studio characters (CC-BY [S736]). Check each page before use.
 - gives: studio rig generator on top of Rigify [S757]
 - headless in 5.3: unverified
 - verdict: STUDY ONLY until its licence file is read
+
+## 28. BlenRig
+- link: https://github.com/jpbouza/BlenRig
+- licence: GPL-3.0 [S760]
+- last activity: pushed 2026-11-16
+- gives: a full body and face rigging system
+- headless in 5.3: unverified
+- verdict: STUDY ONLY: Rigify is built in and tested; BlenRig adds a
+  second system to learn for no clear gain here
+
+## 29. Rokoko Studio Live for Blender
+- link: https://github.com/Rokoko/rokoko-studio-live-blender
+- licence: LGPL-3.0 [S761]
+- last activity: pushed 2026-11-12
+- gives: live capture streamed from Rokoko Studio
+- headless in 5.3: unverified
+- verdict: REJECT: needs Rokoko's own software and suit, a paid service
+
+## 30. MB-Lab
+- link: https://github.com/animate1978/MB-Lab
+- licence: no licence file found at LICENSE, LICENSE.md, LICENSE.txt or
+  COPYING; GitHub shows none
+- last activity: archived, pushed 2024-07-21
+- gives: character creation based on a closed-source predecessor
+- headless in 5.3: unverified
+- verdict: REJECT: archived, licence unclear

@@ -10,6 +10,18 @@ the film uses, in English or Arabic, in 3D or 2D. The voice itself
 (choice, settings, Arabic delivery, rights) is in
 [elevenlabs](../../../elevenlabs/SKILL.md); only the mouth is here.
 
+## Methods at a glance
+
+- **Rhubarb cues.** Decision rule: pick it for short lines. Default:
+  `pocketSphinx` for English, `phonetic` otherwise [S728]. Depart when: a hero
+  Arabic line. Trap: the English recogniser on Arabic [S728].
+- **Alignment cues.** Decision rule: pick them for hero Arabic lines. Default:
+  `alignment-cues.mjs`, then edit. Depart when: English, where Rhubarb is
+  better. Trap: trusting the table without a native reader [judgment].
+- **Shape-key keys.** Decision rule: pick them for any 3D mouth. Default:
+  `viseme-keys.mjs` with an 80 ms lead. Depart when: a 2D mouth. Trap: a scene
+  rate that differs from the key rate.
+
 ## The chain
 
 1. Script, then voice: render the audio with the ElevenLabs pack

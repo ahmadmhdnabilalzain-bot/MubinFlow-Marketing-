@@ -12,6 +12,21 @@ build-on effects is in
 Toon looks on 3D bodies are in
 [character-looks-toon-npr.md](character-looks-toon-npr.md).
 
+## Methods at a glance
+
+- **Frame by frame.** Decision rule: pick it for one expressive moment.
+  Default: on twos. Depart when: the character returns in many shots. Trap: 12
+  drawings a second sinks a daily schedule.
+- **Cut-out.** Decision rule: pick it for a speaking mascot. Default: parts
+  parented to bones [S753]. Depart when: a turn in 3D is needed. Trap: pivots
+  away from the joints.
+- **Line Art on 3D.** Decision rule: pick it for an inked look on a turning
+  body. Default: one modifier per group [S724]. Depart when: the body does not
+  turn. Trap: default radius too thin [S755].
+- **2.5D set.** Decision rule: pick it when the camera moves. Default: a 2D
+  object in a 3D set. Depart when: the camera is locked. Trap: light that
+  disagrees with drawn shadows.
+
 ## Choose the 2D route
 
 Decision rule: pick by how much the character will be reused.

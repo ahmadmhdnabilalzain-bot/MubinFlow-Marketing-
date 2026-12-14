@@ -48,7 +48,7 @@ Only invented characters; no real person's likeness (4fq).
   `scripts/alignment-cues.test.mjs`).
 - Questions with keys: `evals/blender/b3-questions.md`.
 - Landing test: `tools/landed-blender-b3.test.mjs`.
-- Sources S700 to S759: [sources](../../sources.md).
+- Sources S700 to S761: [sources](../../sources.md).
 
 Related in this pack: [3D animation, rigs](../../three-d-animation-rigging.md),
 [Simulations](../../three-d-simulations.md),

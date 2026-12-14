@@ -12,6 +12,26 @@ cheaply. Drawn 2D work is in
 older Grease Pencil API in
 [three-d-grease-pencil.md](../../three-d-grease-pencil.md).
 
+## Methods at a glance
+
+- **Shader to RGB toon.** Decision rule: pick it for EEVEE films. Default: a
+  constant colour ramp [S726]. Depart when: real glass or bounce light is
+  needed. Trap: SSS and pass effects fail under it [S726].
+- **Toon BSDF.** Decision rule: pick it for Cycles. Default: diffuse component
+  [S722]. Depart when: the film is EEVEE. Trap: mixing engines in one film.
+- **Line Art.** Decision rule: pick it for clean ink on rigid parts. Default:
+  one modifier per group [S724]. Depart when: the character bends a lot. Trap:
+  a hairline radius at small sizes [S755].
+- **Freestyle.** Decision rule: pick it for a drawn look on light scenes.
+  Default: a line style you create [S755]. Depart when: a big scene. Trap: no
+  line style, no lines [S755].
+- **Inverted hull.** Decision rule: pick it for a bendy character. Default:
+  Solidify with Flip Normals on [S755]. Depart when: thin parts and sharp
+  corners. Trap: Flip Normals off puts the shell inside [S755].
+- **Twos.** Decision rule: pick them for stylised body animation. Default:
+  render every second frame. Depart when: camera moves. Trap: rendering twos
+  shots at full rate wastes money.
+
 ## Choose the technique
 
 Decision rule: start from the engine, because most toon tricks work
