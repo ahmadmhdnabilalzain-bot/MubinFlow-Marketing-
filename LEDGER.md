@@ -4700,3 +4700,21 @@ The owner's words are in
   whose extra rounds would inflate it; it is stored, dated and
   refreshed from later logs. The ×5 is arithmetic done by a calculator
   tool the costing agent calls.
+
+### 4hh. Three weekly packages for social media (owner, 14 Dec)
+
+- **Owner**: three packages, each per week: one post, one carousel and
+  one reel; one post, one carousel and two reels; one post, two
+  carousels and two reels. A reel is motion graphics or cinematic AI
+  footage. Price them on the top models.
+- **Decided**: a month counts four weeks: 12, 16 and 20 pieces. This
+  replaces the 9, 17 and 30 of 4ci for the social-media service. The
+  agents plan the largest package once before the quote (4he); the
+  two smaller packages are subsets of it.
+- **Lead's reading (technical)**: the agents that write a final
+  generation prompt run Opus (4hg): the generation-specialist for
+  footage, the graphic-designer for images, the sound-designer for
+  voice and music. With the managing director, four of 31 agents.
+- **Open, owner's**: how cinematic reels are priced, since footage
+  dominates the cost (lower multiplier on footage, or fewer cinematic
+  reels per package). Until the owner says, times five on everything.
