@@ -309,3 +309,14 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - tier: P
 - supports: display minimum spend USD 1,500 in UAE, KSA or Egypt; brand ads
   only by the brand or its representative; who may run ads
+
+## S14202
+- title: About video ad formats
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375464
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: YouTube formats: skippable skip after 5 s, CPV bills at 30 s; non-
+  skippable up to 60 s, target CPM; bumper 6 s; Masthead by
+  reservation; TrueView views rename

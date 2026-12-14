@@ -1,6 +1,6 @@
 # Connected TV and streaming
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when buying video that plays on the living-room screen or in
 a streaming app. Social video is in
@@ -31,6 +31,29 @@ a streaming app. Social video is in
   listed in each channel's media kit; none was verified for this
   pack.
 
+## YouTube settings read today (2026-12-14) [S14202]
+
+- Skippable in-stream: viewer may skip after 5 seconds; no maximum
+  length (under 3 minutes recommended). With cost-per-view bidding
+  you pay at 30 seconds watched (or the whole video if shorter) or on
+  an interaction, whichever comes first; with target CPM, target CPA
+  or maximise conversions you pay on impressions.
+- Non-skippable in-stream: 60 seconds or shorter, target CPM, billed
+  on impressions; some may show on YouTube TV, subject to eligibility.
+- Bumper: 6 seconds, target CPM.
+- Masthead: reservation only through a Google sales representative,
+  by CPM or by cost per hour; autoplays muted for up to 30 seconds.
+- The "Views" column is now "TrueView views" (October 2025) and the
+  objective "Awareness and consideration" became "YouTube reach,
+  views, and engagements"; a brief that names the old words means
+  the same thing.
+- Google video partners: ads can serve on partner sites and apps; a
+  skippable ad may appear as an interstitial or rewarded unit.
+  Opt out where the client wants YouTube only.
+- Netflix: a search today found no UAE ad-supported plan listed on
+  any Netflix page returned; treat it as unavailable until the seller
+  or Netflix confirms in writing [unverified].
+
 ## When to use CTV
 
 - Job: reach people who skip social and are away from the phone, and
@@ -53,6 +76,24 @@ a streaming app. Social video is in
 5. Use brand lift on YouTube: [measurement](measurement.md).
 6. Done when the plan states device mix, language, frequency cap
    and the lift study.
+
+## Choosing
+
+- Skippable in-stream with cost-per-view: fits a story that must be
+  told in 15 to 60 seconds to people who chose to watch; you pay only
+  for engaged views. Not for a hard date, since delivery is
+  auction-based.
+- Non-skippable or bumper at target CPM: fits a short message that
+  must be seen, such as an Eid greeting or a launch date; the
+  cost is paying for impressions nobody chose.
+- Masthead: fits a mass-reach event day (National Day, a launch)
+  with a budget that justifies a reservation; not a fit for a small
+  local business.
+- MBC Shahid: fits Arabic-first family audiences; not a fit when the
+  buyer is a premium English-speaking professional.
+- Rule: when the client wants "TV", decide first whether the goal is
+  reach (bumper, non-skippable, Shahid), consideration (skippable)
+  or sales (shoppable or search pairing).
 
 ## Judgement calls
 
