@@ -119,6 +119,8 @@ Playbooks:
 - [Request to brief](playbooks/request-to-brief.md): read for a new request.
 - [Deliverable sign-off](playbooks/deliverable-signoff.md): read before work
   goes to the client or a specialist asks for sign-off.
+- [Preview clock](playbooks/preview-clock.md): read when a preview is out,
+  a client says "no", is silent or asks a reshoot; refunds.
 - [Weekly update](playbooks/weekly-meeting.md): read for the weekly update.
 - [Present strategy](playbooks/present-strategy.md): read to win client
   approval.
