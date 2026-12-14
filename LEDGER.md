@@ -4985,3 +4985,16 @@ The owner's words are in
 - **Decided**: AED 10 a name when the agency prepares names beyond
   three. The lead researches TikTok data routes and an automated
   Gulf Arabic check, and brings the result before any spend.
+
+### 4ia. Meta data through the owner's company accounts (owner, 14 Dec)
+
+- **Owner**: no new accounts for this product. All the owner's apps
+  sit under the owner's existing company social accounts (Instagram,
+  Facebook, TikTok, LinkedIn, YouTube). The owner opens a local
+  session on the laptop and the lead drives the browser there to
+  finish the Meta set-up.
+- **Decided**: the lead checks the Instagram account is a business
+  account linked to the company's Facebook page, creates one Meta
+  developer app under the owner's login, and stores its token only
+  through the secure credential form. Nothing is posted and no
+  account setting outside the set-up is changed.
