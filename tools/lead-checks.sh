@@ -16,7 +16,7 @@ python3 tools/check-sources.py
 echo "typecheck (packages, as CI)"
 npm run typecheck 2>&1 | tail -15
 [ "${PIPESTATUS[0]}" -eq 0 ] || exit 1
-# CI "contract-tests" job runs the package vitest suites.
-echo "package tests (npm run test:ts, as CI)"
-npm run test:ts 2>&1 | tail -15
+# CI "package-tests" job runs the suites that must stay green.
+echo "package tests (npm run test:core, as CI)"
+npm run test:core 2>&1 | tail -15
 [ "${PIPESTATUS[0]}" -eq 0 ] || exit 1

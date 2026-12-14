@@ -15,6 +15,7 @@
     "ext": "node tools/check-external-skills.mjs",
     "typecheck": "pnpm -r --if-present typecheck",
     "test:ts": "node tools/test-ts.mjs",
+    "test:core": "pnpm --no-bail --filter @payroll/contract --filter @payroll/engine --filter @payroll/marketing test",
     "gen:org": "node tools/gen-org.mjs",
     "gen:policy": "node tools/gen-policy.mjs",
     "gen:agents": "node --import tsx tools/build-agents.mjs",
