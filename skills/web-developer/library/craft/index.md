@@ -90,3 +90,30 @@ then replace every copy string and image slot before building.
 - [Glass hero](cap-layoutsys.md): read for a refractive glass glyph
   hero with an edge-to-edge headline that fits every width; starter
   `hero-glass-starter`.
+- [Page transitions](cap-transitions.md): read when a page change
+  should be a camera move through one world, not a blink; starter
+  `cap-transitions-starter`.
+- [Real depth](cap-depth.md): read for layered plates, a camera in Z
+  and moving light; starter `cap-depth-starter`.
+- [Performance and loading](cap-perf.md): read when a heavy WebGL
+  hero must load fast on any device; starter `cap-perf-starter`.
+- [Physics and tactile play](cap-physics.md): read for a Rapier pile,
+  pointer field or physical cards; starter `cap-physics-starter`.
+- [Scroll sequence](cap-scrollseq.md): read when a product should turn
+  or open under scroll from pre-rendered frames; starter
+  `cap-scrollseq-starter`.
+- [GPU particles](cap-gpgpu.md): read for tens of thousands of
+  morphing points, with field and assemble siblings; starter
+  `cap-gpgpu-starter`.
+- [AI UX](cap-aiux.md): read for a streaming assistant, generative UI
+  or voice built as a page; starter `cap-aiux-starter`.
+- [Accessible foundations](cap-a11y.md): read when rich visuals must
+  still pass axe, keyboard, forced colours and reduced motion (no
+  starter).
+- [Instanced field](cap-gpgpu-field.md): read for thousands of lit
+  objects with a spring in a texture; part of GPU particles, no own
+  starter.
+- [Assemble from particles](cap-gpgpu-assemble.md): read to reveal a
+  product screen out of particles on scroll; part of GPU particles.
+- [Transition routers](cap-transitions-routers.md): read for the code
+  of the four router variants; part of page transitions.

@@ -1,0 +1,8 @@
+---
+import Base from '../layouts/Base.astro';
+import { ROUTES } from '../../../shared/routes.js';
+import { mainHtml } from '../../../shared/content.js';
+const route = ROUTES[1];
+const html = mainHtml(route.key, (k) => (k === 'home' ? '/' : `/${k}`));
+---
+<Base route={route}><Fragment set:html={html} /></Base>

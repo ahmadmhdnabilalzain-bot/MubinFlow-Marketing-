@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Particles assemble a product screen</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/assemble.css">
+</head>
+<body>
+<section class="pin" data-pin>
+  <div class="sticky">
+    <canvas class="stage" id="c" aria-hidden="true"></canvas>
+    <picture>
+      <source media="(max-width: 700px)"
+        srcset="/screens/dashboard-phone.jpg">
+      <img class="screen" data-screen src="/screens/dashboard-desktop.jpg"
+        alt="Harbor dashboard, a fictional demo product: revenue, orders
+        and a weekly chart" width="2880" height="1800">
+    </picture>
+    <div class="copy">
+      <div class="tag">03 / Assemble on scroll</div>
+      <h1>The product, assembled from <span data-count>65,536</span>
+        points.</h1>
+      <p data-hint>Scroll. Points drift, gather, then hand over to the
+        real screen so the text stays sharp.</p>
+    </div>
+    <ol class="steps" data-steps>
+      <li>Scatter</li><li>Assemble</li><li>Live screen</li>
+    </ol>
+    <div class="hud" data-note></div>
+  </div>
+</section>
+<section class="after">
+  <div class="after-in">
+    <div class="tag">After the reveal</div>
+    <h2>Real pixels take over at the end.</h2>
+    <p>The particles are the entrance, not the content. The crisp image
+      underneath keeps the text readable, selectable and indexable.</p>
+  </div>
+</section>
+<script type="module" src="/src/demos/03-assemble.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
+<title>Contact · Atelier Demo</title>
+<meta name="description" content="Office hours run Sunday to Thursday, 9:00 to
+18:00, Gulf Standard Time.">
+<link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="./taxi.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true">
+</canvas>
+<audio id="bed" src="/audio/bed.wav" loop preload="none">
+</audio>
+<header class="bar">
+<a class="brand" href="./index.html">Atelier Demo</a>
+<nav class="menu" aria-label="Main">
+<a data-nav="home" href="./index.html">01 Studio</a>
+<a data-nav="work" href="./work.html">02 Work</a>
+<a data-nav="contact" href="./contact.html" aria-current="page">03 Contact</a>
+</nav>
+<button class="snd" type="button" aria-pressed="false">
+<span data-label>Sound off</span>
+</button>
+</header>
+<div data-taxi>
+<main id="main" tabindex="-1" data-taxi-view>
+<p class="kicker fade">03 / Contact</p>
+<h1 data-split>Say hello</h1>
+<p class="lede fade">Office hours run Sunday to Thursday, 9:00 to 18:00, Gulf
+Standard Time.</p>
+<a class="mail fade" href="mailto:hello@example.com">
+<span>
+hello@example.com</span>
+</a>
+<dl class="facts fade">
+<dt>Studio</dt>
+<dd>Atelier Demo, Dubai</dd>
+<dt>Hours</dt>
+<dd>Sun to Thu, 9:00 to 18:00 GST</dd>
+</dl>
+</main>
+</div>
+<div class="hud" id="hud" aria-hidden="true">
+</div>
+<script type="module" src="./taxi.js">
+</script>
+</body>
+</html>
+

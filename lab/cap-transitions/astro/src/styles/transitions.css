@@ -1,0 +1,14 @@
+/* Same-document View Transitions via ClientRouter: names live in CSS. */
+header.bar { view-transition-name: site-header; }
+.hud { view-transition-name: hud; }
+main { view-transition-name: page; }
+
+/* Old text clears fast; the new words rise in from JS. */
+::view-transition-old(page) { animation: 220ms ease-in both vt-out; }
+::view-transition-new(page) { animation: none; }
+@keyframes vt-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}

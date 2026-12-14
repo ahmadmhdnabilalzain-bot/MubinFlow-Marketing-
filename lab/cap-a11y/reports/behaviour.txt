@@ -1,0 +1,14 @@
+PASS live scene starts
+PASS button stops the scene
+PASS state is reduced
+PASS aria-pressed is true
+PASS button restarts the scene
+PASS reduced: no 3D chunk requested
+PASS reduced: button disabled and pressed
+PASS summary focused
+PASS field linked to its error
+PASS axe clean in error state (none)
+PASS menu closed hides nav from tab order
+PASS menu opens
+PASS Escape closes and refocuses button
+PASS skip link focuses main

@@ -1,0 +1,5 @@
+node_modules/
+dist/
+# raw PNG frames and video intermediates: large, rebuilt by tools
+raw/
+scratch/

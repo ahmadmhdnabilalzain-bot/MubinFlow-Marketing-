@@ -1,0 +1,9 @@
+Assets in this lab
+- public/hdr/studio_small_09_1k.hdr: Poly Haven, author Sergej
+  Majboroda, CC0 1.0 (copied from lab/craft-3d).
+- All shapes, materials, posters and copy are made in code: no other
+  third-party assets.
+Dependencies: three (MIT), @dimforge/rapier3d-compat (Apache-2.0).
+- public/models/camera: Poly Haven Camera_01 (1k glTF), author Rajil
+  Jose Macatangay, CC0 1.0 (copied from lab/craft-3d; see its
+  LICENCE.txt).

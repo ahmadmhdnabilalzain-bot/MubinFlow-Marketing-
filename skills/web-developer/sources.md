@@ -7036,6 +7036,43 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39440
+- title: ktx2-encoder 0.6.0 README and glTF Transform plugin
+- publisher: ktx2-encoder authors (npm)
+- url: https://www.npmjs.com/package/ktx2-encoder
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: encodeToKTX2 options (isUASTC, isNormalMap, isPerceptual,
+  isSetKTX2SRGBTransferFunc, needSupercompression, enableRDO), the
+  gltf-transform ktx2() transform and its Node imageDecoder
+## S39441
+- title: glTF Transform 4.5 functions: meshopt, quantize, textureCompress
+- publisher: Don McCurdy and contributors
+- url: https://gltf-transform.dev/
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: meshopt compression, quantize, dedup, prune, weld, resample
+  and sharp-based texture resize as build-time transforms
+## S39442
+- title: three.js r187 KTX2Loader, GLTFLoader and meshopt decoder
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: setTranscoderPath, detectSupport, setMeshoptDecoder; KTX2
+  colour space read from the file's transfer function
+## S39443
+- title: Lighthouse 13.8 mobile preset
+- publisher: Google Chrome team
+- url: https://github.com/GoogleChrome/lighthouse
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: Mobile emulation, simulated slow 4G and 4x CPU slowdown;
+  LCP, CLS and TBT audits as used in the cap-perf table
 ## S39460
 - title: Observed live: lusion.co hero, scroll and ground colour
 - publisher: Lusion (observed, not copied)
@@ -7365,3 +7402,309 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Variable face with weight, width and optical-size axes
+## S39620
+- title: Lusion home and project route, probed in a browser
+- publisher: Lusion
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: One document for the visit: a script flag and a canvas
+  attribute survive a click to /projects/devin_ai, the document origin
+  time is unchanged and the page holds three canvases. Technique only
+## S39621
+- title: Cross-document view transitions for multi-page applications
+- publisher: Chrome for Developers (Google)
+- url: https://developer.chrome.com/docs/web-platform/view-transitions/cross-document
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: @view-transition navigation auto, same-origin rule,
+  pageswap and pagereveal events, view-transition-name per document
+## S39622
+- title: View transitions in Astro
+- publisher: Astro
+- url: https://docs.astro.build/en/guides/view-transitions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ClientRouter, transition:persist, route announcer,
+  lifecycle events, reduced-motion handling
+## S39623
+- title: Taxi.js 2.0 package (README and type files)
+- publisher: Unseen Studio
+- url: https://www.npmjs.com/package/@unseenco/taxi
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Core, Transition and Renderer classes, data-taxi wrapper,
+  enableAccessibility, enableViewTransitions; read from the installed
+  2.0.0 package because the GitHub page refused automated reads
+## S39624
+- title: template.js file convention
+- publisher: Next.js
+- url: https://nextjs.org/docs/app/api-reference/file-conventions/template
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: A template remounts on navigation while a layout persists
+## S39625
+- title: CSS View Transitions Module Level 2
+- publisher: W3C CSS Working Group
+- url: https://drafts.csswg.org/css-view-transitions-2/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: @view-transition rule, pageswap, pagereveal, skip rules
+## S39626
+- title: Motion animate function
+- publisher: Motion
+- url: https://motion.dev/docs/animate
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: animate(element, keyframes, options) and its finished promise
+## S39500
+- title: Observed live: lusion.co first frame (depth and light)
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Rendered objects in a rounded frame, lit, overlapping at
+  several depths, motion blur-free; used as the depth bar
+## S39501
+- title: CSS scroll-driven animations
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: animation-timeline scroll() and view(); @supports guard
+## S39502
+- title: DepthOfField effect (postprocessing)
+- publisher: pmndrs
+- url: https://pmndrs.github.io/postprocessing/public/docs/class/src/effects/DepthOfFieldEffect.js~DepthOfFieldEffect.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: world focus distance and range, bokeh scale
+## S39504
+- title: Blender Python API (bpy) and Cycles
+- publisher: Blender Foundation
+- url: https://docs.blender.org/api/current/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bpy as a pip module, Cycles visible_camera ray flag, Sky
+  Texture node, film transparent, OpenImageDenoise
+## S39380
+- title: Observed live: lusion.co home pile physics
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Custom (not Rapier) sphere physics class in the home bundle:
+  mouse radius 0.025, influence 0.1, push force 0.12; pull towards the
+  origin; restitution 0.8; glossy white, blue and black jack shapes in
+  a rounded panel
+## S39381
+- title: Observed live: endlesstools.io scatter of asset cards
+- publisher: Endless Tools (observed, not copied)
+- url: https://endlesstools.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: No physics library in the page scripts (no Rapier, Cannon
+  or Matter strings, zero canvases on load); hand-placed cards and
+  drawn annotations on black; the tactile feel is DOM and springs
+## S39382
+- title: @dimforge/rapier3d-compat 0.19.3 type definitions
+- publisher: Dimforge (npm package)
+- url: https://www.npmjs.com/package/@dimforge/rapier3d-compat
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: World.step, timestep, numSolverIterations, rigid-body sleep
+  and wakeUp, enabledTranslations and enabledRotations, roundCuboid,
+  roundCylinder, convexHull, applyImpulseAtPoint
+## S39360
+- title: Observed live: apple.com/airpods-pro media and scroll behaviour
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/airpods-pro/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases; one mp4 per section (large 1800x1050,
+  0.74 to 1.35 MB, 2.5 to 5 s; hero 6 MB, 7.5 s), preload none,
+  start and end frame jpg posters; some clips play in real time on
+  entering view, others have currentTime tied to scroll; page 28952 px
+  tall at 1440x900
+## S39361
+- title: Observed live: apple.com/siri highlight clip
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/siri/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Highlight clip is one mp4 of 556 KB, 5.5 s, 1260x680,
+  fetched by range requests and played in real time when in view
+## S39362
+- title: Lab measurements: cap-scrollseq frames against video
+- publisher: MubinFlow lab (own measurement)
+- url: https://github.com/ahmadmhdnabilalzain-bot/mubinflow-marketing-
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: X
+- supports: Byte weight, decode and seek cost and scrub lag of the
+  150 frame demo film
+## S39320
+- title: Observed live: lusion.co home hero, desktop and phone capture
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Hero is a lit, glossy 3D cluster of repeated connector
+  pieces in blue, black and white inside a rounded frame about 1295 x
+  650 px at 1440 x 900; objects overlap and cross the frame edge
+## S39321
+- title: Observed live: lusion.co bundle, about-hero particle simulation
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/_astro/hoisted.CUO_IjfL.js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Position state in float render targets, 128 x 192 texels on
+  desktop and 128 x 128 on mobile; seeded in a spherical shell; life
+  in w fades size in and out; curl noise uniforms; each particle is an
+  instanced mesh read from the state texture, size 0.06 to 0.175
+  scaled by life; custom full-screen-triangle FBO helper
+## S39322
+- title: Observed live: activetheory.net capture
+- publisher: Active Theory (observed, not copied)
+- url: https://activetheory.net/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Headless capture returned only a loader and an unsupported
+  browser notice, so no particle effect could be studied there
+## S39323
+- title: three.js r187 GPUComputationRenderer addon source
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js/blob/r187/examples/jsm/misc/GPUComputationRenderer.js
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: addVariable and setVariableDependencies; resolution defined
+  as a macro in every compute shader; setDataType for half float;
+  init() returns an error string, for example when vertex shader
+  textures are not supported
+## S39324
+- title: three.js r187 MeshSurfaceSampler addon source
+- publisher: three.js authors
+- url: https://github.com/mrdoob/three.js/blob/r187/examples/jsm/math/MeshSurfaceSampler.js
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: build() then sample(); setRandomGenerator for seeded,
+  repeatable surface samples; area weighted triangle choice
+## S39560
+- title: Observed live: perplexity.ai home composer
+- publisher: Perplexity (observed, not copied)
+- url: https://www.perplexity.ai/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Phone: one centred question, composer pinned bottom as a
+  rounded pill with attach, mode toggle, dictation and a submit button
+  that stays disabled until text exists; labelled controls in the
+  accessibility tree (Dictation, Submit, Add files)
+## S39561
+- title: Observed live: claude.com product overview
+- publisher: Anthropic (observed, not copied)
+- url: https://claude.com/product/overview
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Calm warm ground, serif display headline, one dark primary
+  button, a dismissible card docked bottom on phone; copy frames the
+  assistant as handing off tasks, not answering questions
+## S39562
+- title: AI SDK UI: stream protocol
+- publisher: Vercel
+- url: https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Custom backends set header x-vercel-ai-ui-message-stream
+  to v1; parts text-start, text-delta, finish, tool-input-start and
+  data-* custom parts, sent as server-sent events
+## S39563
+- title: Using the Web Speech API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API/Using_the_Web_Speech_API
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SpeechRecognition with the webkit prefix fallback; set
+  lang explicitly; interimResults; on-device language packs
+## S39580
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2023-10-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: Target Size Minimum 24 by 24 px (2.5.8), Focus Not Obscured
+  (2.4.11), Focus Appearance (2.4.13), Pause Stop Hide (2.2.2),
+  Animation from Interactions (2.3.3), Contrast Enhanced 7:1 (1.4.6)
+## S39581
+- title: Sustainable Web Design Model, version 4
+- publisher: Sustainable Web Design
+- url: https://sustainablewebdesign.org/estimating-digital-emissions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: kWh per GB by segment (data centre 0.055, network 0.059,
+  device 0.080 operational; 0.012, 0.013, 0.081 embodied), grid 494
+  gCO2e/kWh, new and return visitor and cache ratios
+## S39582
+- title: prefers-reduced-data CSS media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Feature is marked experimental; check support before use
+## S39583
+- title: Measured live: apple.com/siri accessibility and weight
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/siri/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: lang en-US, 8 headers, 4 navs, one main, 244 aria
+  attributes, 224 roles, 65 picture elements, 3.4 MB decoded; axe
+  found 16 link-name and 2 critical ARIA issues; no skip link
+## S39584
+- title: Measured live: umbrel.com accessibility and weight
+- publisher: Umbrel (observed, not copied)
+- url: https://umbrel.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Landmarks present, no skip link, 2 reduced-motion rules,
+  video dropped under reduced motion (6.0 MB to 5.0 MB decoded), no
+  forced-colors or reduced-data rules, 227 lazy images
+## S39585
+- title: Measured live: endlesstools.io accessibility and weight
+- publisher: Endless Tools (observed, not copied)
+- url: https://endlesstools.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: No header or nav landmark, no skip link, zero
+  reduced-motion rules, 14 videos loaded unchanged under reduced
+  motion, 7.1 MB decoded
