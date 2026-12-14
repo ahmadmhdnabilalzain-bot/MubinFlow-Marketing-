@@ -90,7 +90,8 @@ Route by the client's words first:
   step 4, options each with a cost and an owner of the risk.
 - "how far along", "what percent", "client said fine subject to...":
   [earned value](frameworks/progress-and-earned-value.md); "forecast",
-  "budget hold", TCPI gap, LOE share, "which threshold": [EAC](frameworks/estimate-at-completion.md).
+  "budget hold", TCPI gap, LOE share, "which threshold":
+  [EAC](frameworks/estimate-at-completion.md).
 - "it was green until launch", "why did nobody say": [reporting
   culture](frameworks/reporting-culture.md).
 - "the client said something different in an email", "two documents
