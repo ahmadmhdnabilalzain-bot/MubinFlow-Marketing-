@@ -3,7 +3,7 @@ export const UI = {
   en: {
     lang: 'en', dir: 'ltr', tag: 'en-GB', speech: 'en-GB', other: 'عربي',
     title: 'Campaign planner',
-    badge: 'Demo: scripted replies, not a real AI',
+    badge: 'Sample replies, not a live assistant',
     placeholder: 'Type your answer', send: 'Send', stop: 'Stop',
     mic: 'Speak', micOn: 'Stop', listen: 'Read aloud',
     listening: 'Listening', silence: 'Stop reading', close: 'Close',
@@ -15,15 +15,15 @@ export const UI = {
     micDenied: 'Microphone blocked. Allow it in the site settings.',
     planTitle: 'Starting plan', perWeek: 'posts a week', month: 'a month',
     pick: 'Choose a time', book: 'Hold this slot', held: 'Slot held',
-    demoNote: 'Demo only. Nothing is booked.', gulf: 'GST',
+    demoNote: 'Sample only. Nothing is booked.', gulf: 'GST',
     eyebrow: 'Sample studio, Dubai',
     h1: 'Plan the next quarter in three questions.',
     lede: 'A guided assistant asks, then shows a plan and a time to '
-      + 'talk. It runs offline on scripted replies.',
+      + 'talk. The replies here are samples.',
   },
   ar: {
     lang: 'ar', dir: 'rtl', tag: 'ar-AE', speech: 'ar-AE', other: 'English',
-    title: 'مخطط الحملات', badge: 'عرض تجريبي: ردود مكتوبة مسبقاً',
+    title: 'مخطط الحملات', badge: 'ردود تجريبية، وليست مساعداً حياً',
     placeholder: 'اكتب إجابتك', send: 'إرسال',
     stop: 'إيقاف', mic: 'تحدّث', micOn: 'إيقاف',
     listen: 'قراءة بصوت عالٍ', listening: 'جارٍ الاستماع',
@@ -39,6 +39,6 @@ export const UI = {
     gulf: 'بتوقيت الخليج', eyebrow: 'استوديو تجريبي، دبي',
     h1: 'خطّط للربع القادم في ثلاثة أسئلة.',
     lede: 'مساعد موجَّه يسأل ثم يعرض خطة وموعداً للحديث. '
-      + 'يعمل دون اتصال بردود مكتوبة مسبقاً.',
+      + 'الردود هنا نماذج تجريبية.',
   },
 };

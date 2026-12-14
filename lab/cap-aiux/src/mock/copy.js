@@ -1,7 +1,7 @@
 // Scripted wording for the mock planner. Neutral demo content only.
 export const COPY = {
   en: {
-    greet: 'Hello. I am a scripted demo planner. I will ask three '
+    greet: 'Hello. I am a sample planner with fixed replies. I ask three '
       + 'short questions, then sketch a marketing plan.',
     qBiz: 'What kind of business is it?',
     qGoal: 'What matters most over the next quarter?',
@@ -10,9 +10,9 @@ export const COPY = {
       + 'three answers.',
     slotsIntro: 'If you would like to talk it through, choose a time. '
       + 'All times are Gulf Standard Time.',
-    done: 'Your slot is held in this demo. Nothing was booked and '
+    done: 'Your slot is held in this sample. Nothing was booked and '
       + 'nobody was contacted.',
-    retry: 'I only follow a fixed script, so I cannot read that. '
+    retry: 'My replies are fixed, so I cannot read that. '
       + 'Please pick one of the options.',
     biz: { food: 'Restaurant or cafe', health: 'Clinic or wellness',
       retail: 'Retail or online shop', property: 'Property or services' },
@@ -25,7 +25,7 @@ export const COPY = {
       creators: 'Creators', shop: 'Shopping ads' },
   },
   ar: {
-    greet: 'مرحباً. أنا مخطط تجريبي بردود مكتوبة مسبقاً. سأطرح ثلاثة '
+    greet: 'مرحباً. أنا مخطط تجريبي بردود ثابتة. سأطرح ثلاثة '
       + 'أسئلة قصيرة ثم أرسم خطة تسويق.',
     qBiz: 'ما نوع النشاط التجاري؟',
     qGoal: 'ما الأهم لديك خلال الربع القادم؟',
@@ -35,7 +35,7 @@ export const COPY = {
       + 'جميع الأوقات بتوقيت الخليج.',
     done: 'تم حجز موعدك داخل هذا العرض فقط. لم يُحجز شيء '
       + 'ولم يتم التواصل مع أحد.',
-    retry: 'أتبع نصاً ثابتاً فقط ولا أستطيع فهم ذلك. '
+    retry: 'ردودي ثابتة ولا أستطيع فهم ذلك. '
       + 'الرجاء اختيار أحد الخيارات.',
     biz: { food: 'مطعم أو مقهى', health: 'عيادة أو عافية',
       retail: 'متجر أو تجارة إلكترونية', property: 'عقارات أو خدمات' },

@@ -7,8 +7,25 @@ chat box, no cards, no pills (owner rule, LEDGER 4jb). The streamed
 answer is set as large editorial type, choices are ruled lines of text,
 and voice state lives on a live canvas and in kinetic type. It works
 offline, never pretends to be a model, and swaps to a real model by
-changing one server route. Lab: `lab/cap-aiux/` (Vite, no runtime dependencies).
-Demo shots: `lab/cap-aiux/shots/`.
+changing one server route. Starter: `skills/web-developer/templates/cap-aiux-
+starter/` (Vite, no
+runtime dependencies, about 20 kB of script).
+
+## Using the starter
+
+1. `site_workspace` act `seed` with `cap-aiux-starter`, then `install`.
+2. Replace the wording in `src/i18n.js` and `src/mock/copy.js` with the
+   client's own; keep one badge that says the replies are samples until
+   a real model is wired in. Change the question steps and the plan
+   data in `src/mock/script.js`. Keep `src/mock/` for tests only once a
+   real route exists.
+3. `site_workspace` act `build`, then `preview`. Check the page with
+   `site_check` (eight widths) and `site_look` or `web_capture` at 375
+   and 1440, in English and Arabic (`?lang=ar`), with reduced motion on
+   and off. Add `?open` to land straight in the conversation, and
+   `?speed=8` to replay replies eight times faster.
+4. For a live model, add the server route described below; the page
+   needs no change.
 
 ## What the references do
 
@@ -26,7 +43,7 @@ Demo shots: `lab/cap-aiux/shots/`.
 - Wire format for the real thing: AI SDK UI message stream, server-sent
   events with a `x-vercel-ai-ui-message-stream: v1` header and parts
   `text-start`, `text-delta`, `finish`, `tool-input-start`, `data-*`
-  [S39562]. The lab speaks this shape, so a real route drops in.
+  [S39562]. The starter speaks this shape, so a real route drops in.
 
 ## Architecture (five small layers)
 
@@ -66,7 +83,7 @@ Values in `mock/stream.js`, tuned by eye (no live assistant was timed):
 - Per word (not per character) 24 ms plus 0 to 26 ms jitter.
 - Extra 150 ms after `. , ; : ! ?` and the Arabic `، ؛ ؟`.
 - A card part waits 380 ms before it appears.
-- Seeded jitter (a 4-line LCG) so shots repeat. `?speed=8` replays
+- Seeded jitter (a 4-line LCG) so shots repeat. A `speed` query value replays
   eight times faster for tests.
 
 Chunk on whitespace: `str.match(/\S+\s*/g)`. It keeps Arabic words
@@ -75,10 +92,11 @@ whole and needs no segmenter.
 ### Honest labelling (rule, not style)
 
 The mock is never presented as an AI. A permanent badge sits in the top bar:
-"Demo: scripted replies, not a real AI" (Arabic
-equivalent). The greeting says "scripted". Text the script cannot match
-gets "I only follow a fixed script, so I cannot read that. Please pick
-one of the options" and the flow does not advance. Nothing is booked and
+"Sample replies, not a live assistant" (Arabic
+equivalent). The greeting says the replies are fixed. Text the script cannot
+match
+gets "My replies are fixed, so I cannot read that. Please pick one of the
+options" and the flow does not advance. Nothing is booked and
 nobody is contacted; the final card says so.
 
 ## 2. Guided flow and generative UI
@@ -130,8 +148,8 @@ Rules that made them work:
 
 Real model: expose each card as a tool (`showPlan`, `showSlots`) and map
 the `tool-showPlan` part to the same renderer. See
-`lab/cap-aiux/server/ai-sdk-route.example.js`. That file was not run
-against a live provider in this lab; it shows the shape only. Keys are
+`server/ai-sdk-route.example.js` in the starter. That file was not run
+against a live provider; it shows the shape only. Keys are
 read from server env, never from `src/`, never committed.
 
 ## 3. Voice on a live canvas
@@ -218,7 +236,7 @@ fill or hover nudge; the canvas becomes a still frame per state; the
 caret is a static bar. Tokens still arrive over time because that is
 information.
 
-## Pitfalls hit in the lab
+## Pitfalls hit while building it
 
 1. A Vite `configureServer` that returns the result of
    `server.middlewares.use(...)` returns a function, which Vite treats
@@ -234,8 +252,8 @@ information.
 5. Shots taken the moment streaming ended caught entrances and smooth
    scrolling half done. Wait about 1.1 s after the stream before a still.
    A resting pointer also triggers hover states in shots.
-6. Playwright refuses to click `aria-disabled` buttons; use
-   `click({ force: true })` to test the fallback message.
+6. Browser test tools refuse to click `aria-disabled` buttons; force the
+   click to test the fallback message.
 7. This sandbox has no Arabic font but DejaVu Sans, which shapes Arabic
    correctly yet looks plain. Judge Arabic type on a device with Noto
    Naskh or Noto Sans Arabic.

@@ -38,7 +38,7 @@ async function freeText(browser) {
   await page.press('#input', 'Enter');
   await settle(page, 100);
   ok('unknown text is refused, not faked', (await page.textContent('#log'))
-    .includes('I only follow a fixed script'));
+    .includes('My replies are fixed'));
   ok('flow did not advance', (await page.locator('.opt').count()) === 8);
   await page.fill('#input', 'Restaurant or cafe');
   await page.press('#input', 'Enter');
