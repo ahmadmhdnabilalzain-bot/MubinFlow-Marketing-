@@ -1,12 +1,22 @@
 # Choosing the research method for the question
 
-Verified: 2026-12-14. Read when a client says "we need research" or
+Verified: 2026-12-14; NN/g's map of 20 methods re-read that day
+[S18137]: methods sit on three axes (what people say against what they
+do; qualitative against quantitative; context of use), most projects
+gain from more than one method, and usability studies and field studies
+sit between the stated and the observed, leaning to the observed. The
+question-to-method map below is the agency's reading of that frame
+[judgment]. Read when a client says "we need research" or
 the backlog is full of opinion, and before you spend a week on a
 method that cannot answer the question. Each method has its own
 file; this file is the map from question to method, with the
 why-not for the near alternative.
 
 ## Rule
+
+Sources: the rule restates NN/g's advice to combine methods and to weigh
+what people do above what they say [S18137].
+
 
 Start from the decision the research will change, then the kind of
 question: where (behaviour at scale), why (motive and words), can

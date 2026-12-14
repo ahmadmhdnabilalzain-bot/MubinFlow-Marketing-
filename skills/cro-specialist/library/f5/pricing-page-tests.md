@@ -1,5 +1,14 @@
 # Pricing pages and price presentation
 
+Verified: 2026-12-14. The decoy lines now rest on the primary paper's
+abstract, read through its Crossref record [S18135]: Frederick, Lee and
+Baskin (Journal of Marketing Research, 2014) argue the attraction effect
+may be limited to stylised products whose every attribute is a number,
+that it does not typically occur when people experience the product or
+when even one attribute is shown perceptually (a photo of the room), and
+they question its practical size. The lab figures below stay with the
+blog that reported them [S5524] [unverified against the original study].
+
 Use when a page shows plans, packages, a price list or a quote
 request, or when a client asks "should we add a middle tier" or "show
 the price or not". Not for discount mechanics and urgency; those sit in

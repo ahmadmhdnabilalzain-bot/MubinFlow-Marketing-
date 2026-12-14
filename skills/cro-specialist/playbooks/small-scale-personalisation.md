@@ -37,7 +37,9 @@ against doing nothing.
 
 1. Set the holdout before launch. Vendor guidance is 1 to 2 per cent
    of users, kept for three to six months, with one holdout per
-   randomisation unit [S83]. That size suits large sites. At UAE
+   randomisation unit [S83]; re-read 2026-12-14: Statsig adds that
+   changing the percentage later starts a new results period, so pick it
+   before launch [S18134]. That size suits large sites. At UAE
    small-business traffic, 1 to 2 per cent is too few to read: size
    it from the sample formula and accept 10 to 20 per cent of the
    eligible segment for a defined period [judgment]. Done when the

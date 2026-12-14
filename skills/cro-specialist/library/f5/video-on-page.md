@@ -1,5 +1,11 @@
 # Video on a landing or product page
 
+Verified: 2026-12-14 on web.dev [S18114]: `loading="lazy"` on a video
+keeps the poster and the media from loading until near the viewport,
+and does not replace `poster`, `preload` or `autoplay`; browsers
+without support ignore it, so the poster loads at once and `preload`
+decides the rest; avoiding autoplay leaves control with the visitor.
+
 Use when a client wants a hero video, a product video or a testimonial
 film on a page, or when a page with video is slow or its video is
 unwatched. Making the video is for the video agents; this file decides

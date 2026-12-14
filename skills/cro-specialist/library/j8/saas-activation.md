@@ -29,7 +29,8 @@ asked for the product.
 
 ## Onboarding rules
 
-- Tutorials interrupt, are often skipped and are forgotten; contextual
+- Tutorials interrupt, are often skipped and are forgotten (NN/g, re-read
+  2026-12-14); contextual
   help the user pulls, when it is needed, performs better than a
   forced tour [S8413]. Test a tour against pull help before building
   either.

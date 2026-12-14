@@ -91,6 +91,31 @@ pass was made by a model, label a sample and say how it was drawn.
 5. Report the channel shares with ranges and the unknown share. No
    names or numbers in the notes.
 
+## Choosing
+
+Read 2026-12-14 from WhatsApp's own page [S18100]: a click-to-chat
+link is `https://wa.me/<number>` with the full international number,
+no zeros, brackets or dashes; `?text=` carries the URL-encoded
+prefilled message; `https://wa.me/?text=` gives a message with no
+number. Nothing on that page carries a campaign tag to the app, so
+the code in the text is the only carrier [S18100].
+
+- Few chats a day, one person answers: pick code in the text plus a daily
+  sheet; not time matching. Cheap; the sheet is the record.
+- Many chats, several channels: pick code plus a stratified label sample; not
+  labelling all by hand. Strata give a range at a fraction of the effort.
+- Ads open WhatsApp directly: pick the ad platform's own message count,
+  reported apart; not site taps. There is no site visit to tag.
+- Business answers by phone in office hours only: pick answered rate by hour
+  band; not button wording tests. The loss is in the gap, not the label.
+- Under 30 events a band: pick a range and the raw counts; not a point rate. A
+  small panel moves too much.
+
+Do not use the code where the client will not have it answered by a
+person who reads it; an unread code is noise. The link format and the
+absence of tag carry-over are the vendor's page; the pick by brief is
+[judgment].
+
 ## Failure modes
 
 - Counting a tap as a chat, or a chat as a sale.

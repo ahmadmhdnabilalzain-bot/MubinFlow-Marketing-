@@ -1,7 +1,14 @@
 # Playbook: optimise store conversion
 
-Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+Verified: 2026-12-14. Baymard pages re-read that day: product-page
+benchmark figures 37%, 67%, 44% and 60% match [S72]; the checkout study
+rests on 272 think-aloud sessions plus eye-tracking, benchmarking of more
+than 850 checkout steps and nine quantitative studies of 11,777
+participants [S7]; the 2024 average checkout is 5.1 steps and 11.3 fields
+[S8]; the 70.22% abandonment is an average of 50 studies ranging from 55%
+to 84%, and the reason list comes from a survey of US shoppers [S6], so
+read it as a checklist of causes, not a UAE rate. The Choosing and traps
+sections are the agency's own judgment.
 
 Trigger: an e-commerce client (Rimal Roastery) with weak product-page,
 basket or checkout rates. Output: findings and tests in a `cro-audit`.

@@ -1,12 +1,17 @@
 # Consent, cookies and tests: the branches a test plan must define
 
-Verified: 2026-12-14. Read when a test runs on a page with a consent
-banner, when a result looks different for visitors who accept, or
-when the client asks "can we test without cookies". Tracking limits
-in general sit in the measurement pack (`consent-and-privacy`, named
-in plain text). This file is the test-specific part. It makes no
-claim of legal compliance: the client's adviser confirms every
-choice against the official UAE text of the day.
+Verified: 2026-12-14; Google's consent guide [S11304] and Analytics help
+[S11305] re-read that day. Confirmed: the four consent types, defaults
+set to denied, consent updates sent where the choice is made, and
+cookieless pings used for modelling when consent is denied. Not found on
+the re-read page: `wait_for_update` [unverified, earlier reading]; also
+scope defaults to the regions where a banner is shown. Read when a test
+runs on a page with a consent banner, when a result looks different for
+visitors who accept, or when the client asks "can we test without cookies".
+Tracking limits in general sit in the measurement pack (`consent-and-privacy`,
+named in plain text). This file is the test-specific part. It makes no claim
+of legal compliance: the client's adviser confirms every choice against the
+official UAE text of the day.
 
 ## What the law says, in practice
 

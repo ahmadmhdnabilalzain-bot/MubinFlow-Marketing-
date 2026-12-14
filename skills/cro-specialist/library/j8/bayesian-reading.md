@@ -1,6 +1,9 @@
 # Bayesian reading of a test: worked tables
 
-Verified: 2026-12-14. Read to report a test as "chance to win" and
+Verified: 2026-12-14; GrowthBook's statistics page re-read that day
+[S18120]: the prior mean is the best guess of the effect, the prior
+variance is the confidence in it, and the default prior is improper.
+Read to report a test as "chance to win" and
 "expected loss", or when a client or tool uses those words. Fixed-horizon
 rules stay in [test statistics](../../frameworks/test-statistics.md); the
 sequential option is in [sequential testing](sequential-testing.md).

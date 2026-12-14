@@ -114,6 +114,21 @@ compliance with the law of each targeted country [S121].
 - The press line is the client's: the agent drafts nothing for the
   press unless the signer asks for it.
 
+## Choosing
+
+- Client asks "is our rate good?": show the benchmark as a range with
+  its tier and sample, never a target; compare with the client's own
+  last 8 weeks first [judgment].
+- Need a UAE benchmark: none is public from a neutral body; say so and
+  build a baseline from the client's own data. The vendors' pages read
+  today carry no UAE split: LocaliQ's search benchmarks page shows no
+  UAE row [S18106]; Unbounce refused the read (403), so its figure keeps
+  its earlier reading of 2026-12-06 [unverified] [S58].
+- Lead quality: sales' accepted rate beats cost per lead; use the
+  mature metric (the lag rule is above).
+- Press or board asks for an industry figure: quote the source, tier,
+  year and sample, or decline.
+
 ## Failure modes
 
 - Celebrating cheaper cost per lead while sales say leads are worse.

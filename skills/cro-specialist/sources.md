@@ -2405,3 +2405,347 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: start by asking one question per page
+
+## S18100
+- title: How to use click to chat
+- publisher: WhatsApp Help Centre
+- url: https://faq.whatsapp.com/5913398998672934
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: wa.me link format; prefilled text; no tag carry-over
+
+## S18101
+- title: Marketing short message service
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/initiatives/marketing-short-message-service
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strict action on marketing SMS without prior consent; opt-in and out
+
+## S18102
+- title: Consumer protection
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: declared price; misleading price penalty; Arabic invoice;
+  data not used for marketing; scope
+
+## S18103
+- title: Data protection laws
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PDPL consent rule, rights, in force 2 January 2022;
+  text in Arabic only
+
+## S18104
+- title: Digital 2026: United Arab Emirates
+- publisher: DataReportal
+- url: https://datareportal.com/reports/digital-2026-united-arab-emirates
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 11.3m internet users, 99.0%; 23.0m cellular connections, 202%
+
+## S18105
+- title: PhoneNumberMetadata.xml, region AE
+- publisher: Google libphonenumber (GitHub)
+- url: https://github.com/google/libphonenumber/blob/master/resources/PhoneNumberMetadata.xml
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE mobile pattern 5[02-68]\d{7}, nine digits
+
+## S18106
+- title: Search advertising benchmarks
+- publisher: LocaliQ
+- url: https://www.localiq.com/blog/search-advertising-benchmarks/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: benchmark page carries no UAE row; tier X
+
+## S18107
+- title: Feature Flag Experiments
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/features/feature-flag-experiments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: exposure on evaluation; seed per phase; ramp by exposure
+
+## S18108
+- title: JavaScript SDK
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/lib/js
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: secure attributes SHA-256 plus salt; hashAttribute
+
+## S18109
+- title: Bootstrapping feature flags
+- publisher: PostHog docs
+- url: https://posthog.com/docs/feature-flags/bootstrapping
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bootstrap with known id avoids anonymous-to-identified change
+
+## S18110
+- title: Keeping flag evaluations stable
+- publisher: PostHog docs
+- url: https://posthog.com/docs/feature-flags/stable-identity-for-flags
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: device bucketing fits bootstrapping; continuity does not
+
+## S18111
+- title: Glossary
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/kb/glossary
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sample ratio mismatch is a health check warning
+
+## S18112
+- title: Search-Log Analysis: the most overlooked opportunity in web UX
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/search-log-analysis/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: logs show visitors struggling; some fixes are easy
+
+## S18113
+- title: Ecommerce search UX: 8 query types
+- publisher: Baymard Institute
+- url: https://baymard.com/research-articles/ecommerce-search-query-types
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 56% of sites fail search needs; exact searches 12%
+
+## S18114
+- title: Lazy loading video
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/lazy-loading-video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: loading lazy, preload, poster, autoplay on video
+
+## S18115
+- title: Segment builder
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9304353
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user, session, event scope; segments differ from audiences
+
+## S18116
+- title: Run A/B tests on your store listing
+- publisher: Google Play Console Help
+- url: https://support.google.com/googleplay/android-developer/answer/6227309
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: one default-graphics or up to five localised experiments; exclusion
+
+## S18117
+- title: Overview of product page optimization
+- publisher: Apple App Store Connect Help
+- url: https://developer.apple.com/help/app-store-connect/create-product-page-optimization-tests/overview-of-product-page-optimization/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to three treatments; Ready for Distribution; iOS 15 or later
+
+## S18118
+- title: Troubleshooting experiments
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/kb/experiments/troubleshooting-experiments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ratio errors; backend exposure; activation metric
+
+## S18119
+- title: CUPED and post-stratification
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/statistics/cuped
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default 14-day lookback; where to set it; weaker for rare metrics
+
+## S18120
+- title: Statistical details
+- publisher: GrowthBook docs
+- url: https://docs.growthbook.io/statistics/details
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: prior mean and variance; default improper prior
+
+## S18121
+- title: About Quality Score for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167118
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three components; 1 to 10 keyword level; not an auction input
+
+## S18122
+- title: 5 ways to use Quality Score to improve your performance
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167130
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: use as diagnostic; landing page experience status
+
+## S18123
+- title: How to create ads that click to WhatsApp in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/447934475640650
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: set-up needs; objectives; regional exclusions
+
+## S18124
+- title: Understanding SC 1.4.3: Contrast (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4.5:1 for text; ratios not rounded
+
+## S18125
+- title: Understanding SC 2.5.8: Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 by 24 CSS pixels and the spacing exception
+
+## S18126
+- title: Understanding SC 2.5.5: Target Size (Enhanced)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 44 by 44 CSS pixels
+
+## S18127
+- title: Buttons
+- publisher: Apple Human Interface Guidelines
+- url: https://developer.apple.com/design/human-interface-guidelines/buttons
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: hit region at least 44 by 44 pt
+
+## S18128
+- title: Designing: structure
+- publisher: Material Design 3
+- url: https://m3.material.io/foundations/designing/structure
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: touch targets at least 48 by 48 dp, about 9 mm
+
+## S18129
+- title: How many participants for a qualitative interview study
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/interview-sample-size/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no consensus; 12 for saturation; 20 to 30 for needs; six for UX
+
+## S18130
+- title: Why you only need to test with 5 users
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 31% per user; 85% with five; rounds over one big study
+
+## S18131
+- title: 5 test users for qualitative, 40 for quantitative
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/5-test-users-qual-quant/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: quantitative studies need more than 30, often 40 or more
+
+## S18132
+- title: On-site surveys guide
+- publisher: Contentsquare
+- url: https://contentsquare.com/guides/surveys/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: three-question post-purchase set; exit-intent on conversion pages
+
+## S18133
+- title: Clarity frequently asked questions
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/clarity/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recordings 30 days; favourites and sample 9 months; labels
+
+## S18134
+- title: Holdouts
+- publisher: Statsig Docs
+- url: https://docs.statsig.com/holdouts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 to 2% holdout; three to six months; same unit; fixed size
+
+## S18135
+- title: The Limits of Attraction (abstract, Crossref record)
+- publisher: Journal of Marketing Research (Frederick, Lee, Baskin)
+- url: https://api.crossref.org/works/10.1509/jmr.12.0061
+- published: 2014-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: attraction effect limited to numeric product displays
+
+## S18136
+- title: Product pages need to show estimated shipping costs
+- publisher: Baymard Institute
+- url: https://baymard.com/research-articles/show-shipping-costs-on-product-pages
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 43% of sites lack it; 21% of US shoppers abandoned for total cost
+
+## S18137
+- title: When to use which user-research methods
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/which-ux-research-methods/
+- published: 2022-07-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: 20 methods on three axes; combine methods; say against do

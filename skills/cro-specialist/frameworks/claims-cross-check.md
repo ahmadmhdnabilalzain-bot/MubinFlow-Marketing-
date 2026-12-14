@@ -63,6 +63,31 @@ pays or believes.
 - A property or health claim also needs the permit or licence the
   signer holds; no figure is invented to fill a gap.
 
+## Choosing
+
+The record each claim is checked against decides the method; the
+pick by brief is [judgment].
+
+- Price or "free" claim: pick page against form, terms and the ad; not page
+  copy alone. Hidden conditions sit in the form and terms.
+- Bilingual site: pick english against Arabic, row by row; not spot check of
+  one language. Contradictions between languages are common.
+- Rating or review count: pick the live reviews profile; not the client's
+  memory. The record is public and can be quoted.
+- Scarcity or slots: pick the booking calendar or stock record; not asking for
+  a rating. No record means "to verify", never "false".
+- Advertised price or discount: pick the price list plus the compliance pack;
+  not a legal opinion here. The portal says misleading prices are an offence
+  [S18102].
+
+Read 2026-12-14: the UAE government portal says suppliers who
+advertise misleading prices or false data on goods and services face
+imprisonment of up to two years and a fine not exceeding AED 2
+million, and that consumers have the right to obtain goods at the
+declared price [S18102]. That is a reason to rank price mismatches
+first, not a finding of breach; legal reading goes to the client's
+named signer.
+
 ## Failure modes
 
 - Checking the English page only.

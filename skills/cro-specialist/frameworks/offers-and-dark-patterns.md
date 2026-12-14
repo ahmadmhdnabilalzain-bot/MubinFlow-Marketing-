@@ -1,7 +1,15 @@
 # Offers, urgency and the line into dark patterns
 
-Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
-and traps sections added today are the agency's own judgment.)
+Verified: 2026-12-14. Re-read that day: the sweep figures (148 of 399
+shops; 42 with fake countdown timers [S56]; the crawl of 11,000 sites
+[S57]) and the law-firm analysis of the 2023 regulations [S42], which
+says suppliers cannot advertise discounts without the competent
+authorities' consent, that a price cannot rise for card payment, and that
+advertising on e-commerce sites must be in Arabic at least. The
+government portal's page says misleading prices carry up to two years and
+a fine up to AED 2 million [S18102]. The sweep is evidence of
+prevalence, not of UAE law. The Choosing and traps sections are the
+agency's own judgment. Not legal advice.
 
 Use when shaping lead magnets, guarantees, discounts or urgency, and
 whenever a requester asks for a tactic that feels manipulative.

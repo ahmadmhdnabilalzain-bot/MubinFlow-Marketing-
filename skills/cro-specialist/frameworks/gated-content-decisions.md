@@ -67,6 +67,37 @@ the trade, and only at the stage where they would want to talk.
 - Guidance for marketers, not legal advice; check the primary source and note
   the date read before acting.
 
+## Read today (2026-12-14)
+
+- The UAE government portal says the Personal Data Protection Law
+  (Federal Decree Law No. 45 of 2021) prohibits processing personal
+  data without the owner's consent, except in listed cases, and gives
+  the owner the right to correct data and to restrict or stop its
+  processing [S18103].
+- The same portal says the consumer protection law prohibits
+  suppliers from using consumers' data for marketing [S18102].
+- TDRA says it mandates strict action against entities that send
+  marketing SMS without prior consent and encourages easy opt-in and
+  opt-out [S18101].
+
+## Choosing
+
+- Reading-stage article, search traffic wanted: pick open, newsletter box at
+  the end; not a gate. A gate hides it from search and AI answers [judgment].
+- Deep asset, buyers comparing: pick gate with email, name, one qualifier and
+  a preview; not gate with six fields. Fewer fields keep more qualified leads
+  [judgment].
+- Price stage, competitors show prices: pick test a "from" price against
+  contact-us; not gating the price. Judge on qualified leads.
+- Asset promised by the ad: pick open; not any gate. The ad's promise is the
+  visitor's reason to be there.
+- Client wants SMS follow-up: pick a separate unticked SMS box; not one box
+  for all. Prior consent for marketing SMS [S18101].
+
+The statements of law above are the portal's summaries, not the law
+text; the PDPL itself is published in Arabic only on the portal
+[S18103]. Guidance for marketers, not legal advice.
+
 ## Worked mini-example
 
 Tharwa Advisory has a free VAT guide (open article), a 20-page

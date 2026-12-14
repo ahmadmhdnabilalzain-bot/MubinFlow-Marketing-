@@ -1,6 +1,12 @@
 # Sample-ratio diagnosis: from alarm to cause
 
-Verified: 2026-12-14. Read when the split of a test differs from its plan
+Verified: 2026-12-14; GrowthBook's troubleshooting page re-read that day
+[S18118]: decoupled assignment and tracking is the most common and
+severe cause; fire the main exposure from the backend; a differential
+drop-off before a front-end event becomes a ratio error; an activation
+metric or segment that filters users differently by arm does the same;
+control and variant must emit the callback under the same conditions.
+Read when the split of a test differs from its plan
 or a platform shows a ratio warning. The test and thresholds are in [test
 statistics](../../frameworks/test-statistics.md); the pre-launch checks
 are in [experiment QA](../../library/f5/experiment-qa.md). This file is

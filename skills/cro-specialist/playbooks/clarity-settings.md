@@ -1,6 +1,8 @@
 # Playbook: Microsoft Clarity, set up, mask, read
 
-Verified: 2026-12-13
+Verified: 2026-12-14. Masking modes, default Balanced, admin-only masking
+and the no-retroactive rule re-read on Microsoft's masking page [S4202];
+retention from the FAQ [S18133]. Not run: no Clarity project here.
 
 ## Trigger
 
@@ -80,7 +82,12 @@ the person who can edit the site, and the question to answer.
 - Default: segment converters against non-converters on one page.
 - Trap: choosing the odd recording; patterns need counts. Write the
   count, not the anecdote.
-- Retention and storage limits: [unverified]; read the project page.
+- Retention, read 2026-12-14 from Clarity's FAQ [S18133]: recordings
+  are kept 30 days; favourited recordings and a randomly selected
+  sample are kept up to 9 months; labels are kept up to 9 months, up to
+  1,000 labels a project; Clarity says it applies no sampling and no
+  traffic limit and is free. So favourite the recordings that back a
+  finding the day you watch them, or the evidence is gone in a month.
 
 ## 7. Copilot, integrations and export
 
