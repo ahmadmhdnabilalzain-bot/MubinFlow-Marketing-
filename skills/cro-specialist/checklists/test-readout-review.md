@@ -103,6 +103,12 @@ older words map one to one: ship is `adopt`, re-test is `repeat`,
 do not ship is `drop`. Never write the old words or "roll out",
 "iterate", "kill" or "hold" in the field.
 
+When the task, a client form or the hand-in file names its own
+decision field and allowed values, copy those values exactly instead
+of this table, choosing by the meaning of the checks below (keep the
+control, ship the variant, rerun, set aside). Never write a value
+the given list does not hold, and never "other".
+
 Numbered checks, in this order:
 
 1. `repeat`: the read-out is void or cannot decide. Any of: sample
