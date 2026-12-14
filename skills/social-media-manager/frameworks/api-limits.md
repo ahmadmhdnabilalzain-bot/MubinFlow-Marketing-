@@ -109,3 +109,18 @@ profiles, fake engagement, post on a user's behalf without consent.
 
 - Building on a limit that was cut: re-read before each build.
 - Silent 201s with a failed publish: poll. [S5]
+
+## Choosing
+
+- **Scheduler's own connector** fits a client posting on the
+  platforms the tool lists; not a bespoke build, because the vendor
+  carries the audit and the limit changes.
+- **Direct API** fits a function no scheduler holds (a status
+  poller, a reply queue); not a monitoring job on X read per post,
+  because reads are metered and capped at 3 million a month. [S34][S35]
+- **Read your own data** on X when the job is the client's own posts
+  and mentions: the owned-read rate is $0.001 a resource against
+  $0.005 for any other post (read 14 Dec 2026). [S34]
+- **Reply automation** fits people who opted in by replying or
+  messaging; not keyword searches or follows. [S36]
+- When two pages disagree, plan with the lower figure (rule 6).

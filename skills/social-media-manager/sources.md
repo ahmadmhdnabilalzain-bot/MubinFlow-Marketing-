@@ -2565,3 +2565,130 @@ page was opened.
 - supports: photos are kept at their size from 320 to 1080 pixels wide
   and scaled to 1080 above that; supported ratio 1.91:1 to 3:4 (height
   566 to 1440 at 1080 wide), others are cropped
+## S19400
+- title: About different types of Posts
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/types-of-posts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: longer posts up to 25,000 characters, a Premium feature; on web a
+  longer post cannot be saved as a draft or scheduled; a mention
+  after the first 280 characters does not notify
+## S19401
+- title: How to Post
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/how-to-post
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 280 characters, up to 4 media items; desktop saves drafts and
+  schedules from the calendar icon; longer post 4,000 characters on
+  mobile, 25,000 on desktop; Advertisers source label
+## S19402
+- title: How to use X Lists
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/x-lists
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: List name 25 characters at most, cannot start with a number;
+  default public, private by switch; an account need not be followed
+  to be added; removal needs a block of the creator
+## S19403
+- title: About X Spaces
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/spaces
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: start on iOS and Android only; 13 speakers including host and 2
+  co-hosts; schedule 30 days ahead, 10 at a time; speaker permission
+  default invite only; recording public at once, copies kept 30
+  days, up to 120; no captions; clipping 30 seconds, on by default
+## S19404
+- title: Join a Community on X
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/communities
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Community posts reach members, followers and others, appear in
+  search and profiles; non-members may reply unless moderators
+  restrict; membership open or restricted; moderator duties
+## S19405
+- title: About X Premium
+- publisher: X Help Center
+- url: https://help.x.com/en/using-x/x-premium
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Basic includes longer posts and edit post (1 hour window); from $3
+  a month on web; checkmark colours blue, gold for Premium Business,
+  grey for governments; profile photo, name or handle change loses
+  the checkmark until review
+## S19406
+- title: X Ads creative specs
+- publisher: X Help Center (business.x.com)
+- url: https://business.x.com/en/help/campaign-setup/creative-ad-specifications
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video ad MP4 or MOV, 1 GB, under 30 MB advised, 15 seconds
+  advised, 2:20 supported, H.264 AAC, 6,000k at 1080p, 30 fps, loops
+  under 60 seconds, ratios 1:1 4:5 2:3 16:9 9:16, link costs 23
+  characters, headline 70, poll option 25 and duration 5 minutes to
+  7 days
+## S19407
+- title: Start a live video on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/292478487812558
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Live needs a public account with 1,000 followers or more;
+  Live Producer on the web gives a URL and a stream key that
+  refreshes each use; custom RTMP; Practice or Public audience; end
+  on Instagram first, or the last frame stays; saved video keeps no
+  comments or likes; removed content or a new account can block Live
+## S19408
+- title: Edit the alternative text for a post on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/503708446705527
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: automatic alt text exists; Accessibility step before
+  Share, or Options, Edit, Accessibility after posting; read only by
+  screen readers
+## S19409
+- title: Edit the alternative text for a photo on Facebook
+- publisher: Facebook Help Center
+- url: https://www.facebook.com/help/214124458607871
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Alternative text, then Custom alt text before posting;
+  Options, Change Alt Text after; Clear returns to automatic text
+## S19410
+- title: Add subtitles and captions
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/2734796
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Studio, Subtitles; upload a file with or without timing;
+  auto-sync a transcript (not advised over an hour or poor audio);
+  type manually with sound cues such as [applause]; automatic
+  captions are in the default language only
+## S19411
+- title: Understanding SC 2.3.1 Three Flashes or Below Threshold
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/three-flashes-or-below-threshold.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no more than three flashes in any one second, or below
+  the general and red flash thresholds; general flash is a 10 percent
+  luminance swing with the darker state below 0.80; looped GIFs are
+  tested while looping

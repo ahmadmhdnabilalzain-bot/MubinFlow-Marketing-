@@ -12,7 +12,7 @@ filter, an optician's frame try-on, a property launch's walk-through.
 Do not commission a Lens for a message that is a claim; a Lens that
 says "we are the best" gets no play. A Lens is a build: it needs a
 Lens Studio maker and the sponsored route for paid reach, which the
-owner approves as spend.
+managing-director agent approves as spend.
 
 ## The hard limits (Lens Studio, for the Snapchat app)
 
@@ -31,7 +31,7 @@ All from Snap's submission guidelines. [S5302]
   are refused.
 - Specs glasses are a different target: 45 FPS, 25 MB, no
   experimental APIs. Do not brief them for a UAE client without the
-  owner. [S5302]
+  managing-director agent's sign-off. [S5302]
 
 ## Design rules: rule, start, depart, trap
 
@@ -57,7 +57,7 @@ All from Snap's submission guidelines. [S5302]
 3. Export, read the size, cut until 8 MB holds with room to spare.
 4. Test on two devices; submit; review time is not promised, so do
    not set a launch date inside a review window.
-Not run here: Lens Studio is a desktop app and the owner's Snap
+Not run here: Lens Studio is a desktop app and a Snap
 account is needed. Free to download; no purchase is needed.
 
 ## Choosing
@@ -78,4 +78,4 @@ State in the brief why the choice fits and why the nearest does not.
 ## Quality gate
 
 Device list named; budget table filled; no text growth hacks; Arabic
-text proofed; sponsored reach only with the owner's approval.
+text proofed; sponsored reach only with the managing-director agent's approval.

@@ -66,8 +66,8 @@ One "no" means do not post. Log the answers in the
 
 Whoever posts a joke keeps a delete right for 48 hours. A post that
 draws a hostile reading from more than a few comments is hidden, the
-cause logged, and the owner's decision asked if the brand's name is
-in a news thread. See the [crisis playbook](../../playbooks/crisis.md).
+cause logged, and the managing-director agent told if the brand's name
+is in a news thread. See the [crisis playbook](../../playbooks/crisis.md).
 
 ## Choosing
 

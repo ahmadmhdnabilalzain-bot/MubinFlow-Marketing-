@@ -1,6 +1,6 @@
 # X depth: Communities, Spaces, Premium, Lists
 
-Verified: 2026-12-13
+Verified: 2026-12-14 (X Help Centre, read S19400 to S19405)
 
 Extends [the X playbook](../../playbooks/platform-x.md).
 
@@ -15,22 +15,46 @@ rules; the agency posts for them only on a written brief.
 
 ## Facts to plan with
 
-- A normal post is 280 characters; Premium accounts may post longer
-  posts of up to 25,000 characters, and a scheduler may take up to a
-  day to allow them after a subscription starts. [S5306][S5311]
+- A normal post is 280 characters with up to 4 media items. [S19401]
+- Longer posts need a Premium subscription (Basic tier included, from
+  $3 a month on web). Limit 25,000 characters on desktop and 4,000 on
+  mobile. On web a longer post cannot be saved as a draft or
+  scheduled. A mention after the first 280 characters does not notify
+  the account. [S19400][S19401][S19405]
+- Edit post gives a 1 hour window on original posts and quotes.
+  [S19405]
+- Checkmarks: blue means a Premium subscription, not a review of
+  notability; gold is Premium Business, grey is governments. Changing
+  the photo, name or handle loses the checkmark until review, so
+  finish the profile before subscribing. [S19405]
 - The visible part of a long post is cut behind a show-more link, so
   the first lines carry the whole promise. Check the cut on the day.
   [judgment]
-- Community, Spaces and Premium features change often. This pack
-  holds no settings for them from the sources read; open the help
-  centre page and the account itself before promising a feature.
+- Lists: name at most 25 characters and not starting with a number;
+  public by default, private by a switch; an account need not be
+  followed to be added. A List you are on is removed only by blocking
+  its creator. [S19402]
+- Spaces: started on iOS or Android only (web listens). 13 can speak
+  (host, 2 co-hosts, 10 speakers). Schedule up to 30 days ahead, 10
+  at a time. Speaker permission defaults to invited only. All Spaces
+  are public; logged-out people can listen unseen, so counts are
+  low. No captions. [S19403]
+- Space recordings are public the moment the Space ends; clips of 30
+  seconds are on by default (host can switch off); X keeps audio 30
+  days, up to 120 if a rule is broken. [S19403]
+- Communities: posts reach members, the poster's followers and other
+  users, and show in search and on profiles; non-members may reply
+  unless moderators restrict it. Membership is open or restricted.
+  Community rules add to X's own and may not conflict. [S19404]
+- Features change often: re-read the help page before promising one.
 
 ## Methods: rule, start, depart, trap
 
 **Lists**
 
 1. **Rule.** A private List per purpose: customers, press, partners,
-   competitors, local authority accounts.
+   competitors, local authority accounts. Public is the default, so
+   switch private on at creation. [S19402]
 2. **Start.** Five Lists, 20 to 50 accounts each, read daily.
 3. **Depart when** a List is not opened for two weeks: delete it.
 4. **Trap.** A public List of rivals; it tells them they are watched.
@@ -44,23 +68,30 @@ rules; the agency posts for them only on a written brief.
 3. **Depart when** members post to each other more than the team
    posts: step back to weekly prompts.
 4. **Trap.** Using a Community for client announcements. That is a
-   broadcast; use the account.
+   broadcast; use the account. Another: assuming a Community is
+   private; its posts are public and searchable. [S19404]
 
 **Spaces (live audio)**
 
 1. **Rule.** One host, one guest, one question list, one clip plan.
-2. **Start.** 30 to 45 minutes, announce 3 days ahead and again on
-   the day, record where the product allows it, and cut clips with
-   the [audio clips method](audio-clips.md).
+2. **Start.** 30 to 45 minutes [judgment], schedule it and announce
+   3 days ahead and again on the day, record where the product
+   allows it, and cut clips with the
+   [audio clips method](audio-clips.md).
 3. **Depart when** the topic is sensitive: do not host live; record
    and edit. See the [sign-off workflow](../../playbooks/signoff-workflow.md).
 4. **Trap.** Live is unmoderated; a guest's slip is the brand's.
+   A recording is public at once and clips are on by default: switch
+   clips off before a guest speaks if the script is not final.
+   [S19403]
 
 **Long posts**
 
 1. **Rule.** Use only when the client holds a Premium account and
    the piece is an argument, not an announcement.
-2. **Trap.** A 5,000-character post for news. Readers leave at the
+2. **Trap.** Scheduling a long post from the web composer: it is
+   not allowed; post it live. [S19400] Also a 5,000-character post
+   for news. Readers leave at the
    cut; put the news in the first two lines.
 
 ## Choosing
