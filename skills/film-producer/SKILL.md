@@ -118,6 +118,12 @@ The owner's automation: plan the piece, then make it.
   "refund", "acceptance rate" (section "The edit suite and the cost
   sheet"), and for "shoot", "shooter", "photographer", "extra hour"
   (section "A shoot").
+- [Motion design](../motion-design/SKILL.md): read when the piece is
+  animated type, graphics or a HyperFrames render; its toolbox sets the
+  engine and the proof line for each need.
+- [Industry playbooks](../industry-playbooks/SKILL.md): read when the
+  brief names a sector (food, property, health, luxury) so the plan
+  follows that sector's claims, seasons and proof.
 - [Plan check](checklists/plan-check.md): read for "clearance log",
   "rights table", "CSV", "risk rows", and before any plan is sent.
 - [Private data in media](../compliance/private-data-in-media.md): read

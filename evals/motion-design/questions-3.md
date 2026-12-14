@@ -52,11 +52,13 @@ The product's render service will let paying clients order videos. What
 does the pack say about GSAP and Remotion for that use, and what is used
 instead?
 
-Expected answer: GSAP is not usable in the paid product without a
-decision by the owner and counsel: its summary allows free use only while
-end users are not charged, and the agreement lets the owner revoke it; use
-anime.js (MIT), which HyperFrames drives through `window.__hfAnime` (three
-renders had the same bytes). Remotion is free only for an individual, a
+Expected answer: GSAP's licence does not bar a paid product (re-read
+2026-12-14: any site or app, commercial use covered; only no-code
+animation builders that compete with Webflow are barred; its summary
+still mentions end-user fees, so counsel confirms), but the owner keeps
+it out of the product (LEDGER 4dx); use anime.js (MIT), which
+HyperFrames drives through `window.__hfAnime` (three renders had the same
+bytes). Remotion is free only for an individual, a
 for-profit of up to 3 people or a non-profit; otherwise a company licence
 ($0.01 a render with a $100 monthly minimum for code that calls the render
 commands, as read 2026-12-06), also for `@remotion/transitions`,

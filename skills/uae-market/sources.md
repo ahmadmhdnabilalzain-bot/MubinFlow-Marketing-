@@ -748,3 +748,13 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
   placement of percent, currency, degree signs; numbers read left to
   right inside right-to-left text
 
+
+## S8807
+- title: UAE changes Friday prayer time from 1.15pm to 12.45pm
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2025/12/10/uae-friday-prayers-timing-change-2026
+- published: 2025-12-10
+- retrieved: 2026-12-14
+- tier: S
+- supports: General Authority of Islamic Affairs set Friday prayer at exactly
+  12.45pm from 2 January 2026, replacing 1.15pm

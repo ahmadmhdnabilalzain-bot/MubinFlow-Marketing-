@@ -276,9 +276,10 @@ variant.
 
 ## Licences to know before shipping
 
-- GSAP and its plugins: free in commercial work while end users pay
-  no fee to use the product; tools that rebuild a visual animation
-  builder are excluded [S907].
+- GSAP and its plugins: free in commercial work; tools that rebuild a
+  visual animation builder are excluded; the plain-English summary
+  still mentions end-user fees, so counsel confirms where users pay
+  to use our screens [S907][S8800].
 - Remotion: free for individuals, up to three employees and non-profits;
   a company licence otherwise [S910].
 - Lenis, Motion, lottie-web and three.js carry MIT licences (read from

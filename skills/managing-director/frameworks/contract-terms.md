@@ -41,6 +41,15 @@ Consequences for the paper:
   clause that names events, notice and consequence beats leaving it to
   the court.
 
+Article numbers: the new law renumbered the old one, so a number from
+before June 2026 is wrong for a contract under the new law. Read
+today: 121, 122, 224 and 340 as above [S8805]. Not readable today, so
+sent to counsel: where the old law's article 383 (no limit for fraud or
+gross negligence) sits now, and the text of any article on excluding or
+capping liability; a search summary points to article 257
+[unverified]. Never quote an article number for those two without
+counsel's check.
+
 Guidance for marketers, not legal advice; confirm with the agency's
 adviser before relying on any clause.
 

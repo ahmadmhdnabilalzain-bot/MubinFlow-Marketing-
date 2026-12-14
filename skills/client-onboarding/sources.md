@@ -498,3 +498,13 @@
 - tier: P
 - supports: (page title and search excerpt only; body not opened) a two-factor
   requirement for a business portfolio exists
+
+## S8807
+- title: UAE changes Friday prayer time from 1.15pm to 12.45pm
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2025/12/10/uae-friday-prayers-timing-change-2026
+- published: 2025-12-10
+- retrieved: 2026-12-14
+- tier: S
+- supports: Friday prayer at exactly 12.45pm from 2 January 2026, replacing
+  1.15pm

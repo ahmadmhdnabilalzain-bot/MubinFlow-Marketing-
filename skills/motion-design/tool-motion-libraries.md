@@ -2,28 +2,34 @@
 
 Read when a HyperFrames (or other page-based) piece needs easing
 timelines, 3D, filtered 2D graphics or a data chart. All of them ran
-inside HyperFrames 0.10.15 and rendered here. For a paid product do not
-build on GSAP: use anime.js (the licence rule is below).
+inside HyperFrames 0.10.15 and rendered here. The product keeps GSAP
+out by the owner's choice (LEDGER 4dx), not because its licence bars a
+paid product: use anime.js (the licence rule is below).
 
 Verified: 2026-12-06: gsap 3.15.1, animejs 5.0.0, three 0.187.0,
 pixi.js 8.23.0, d3 7.9.2 [S53][S60][S61][S62][S65][S66]
 
 ## Licence rules, one line each (no legal advice)
 
-- GSAP: the page's own summary says free use, commercial included, while
-  end users are not charged a fee of any kind to use the product or reach
-  part of it, and a paid Business membership when they are; the agreement
-  itself differs on fees, and lets the owner end the licence at its
-  discretion. Tools that let users build animations without code, in
-  competition with Webflow's, are excluded [S53][S66]. The MubinFlow
-  product is paid, so GSAP is **not usable** in it without a decision by
-  the owner and counsel: use anime.js.
+- GSAP: re-read 2026-12-14, the "Standard No Charge" agreement
+  (effective 30 April 2025, modified 30 May 2025) permits use on any
+  website, web app or digital interface, and its FAQ says commercial use
+  is covered, the former members-only plugins included [S8800]. The
+  only bar is use inside a tool that lets users build animations
+  without code in competition with Webflow's. The page's plain-English
+  summary still speaks of end users being charged no fee; the agreement
+  has no such clause, so where the two differ the agreement governs
+  and counsel confirms [S8800]. The licensor may end it for breach and
+  amend it by posting [S8800]. A paid product is therefore **not
+  barred** by the licence; the MubinFlow product still keeps GSAP out
+  by the owner's choice (4dx) and a doubt remains if clients ever edit
+  animations in its screens: use anime.js there.
 - anime.js 5.0.0: MIT. HyperFrames drives it through `window.__hfAnime`;
   the survey and this unit both rendered it, identical bytes across runs
   [S66][S65].
 - three and PixiJS: MIT [S60][S61]. D3: ISC, also permissive [S62].
 
-## GSAP (not for the paid product) and anime.js
+## GSAP (kept out of the product) and anime.js
 
 GSAP is the timeline engine HyperFrames' own documents assume; anime.js
 is the engine of the pack's skeleton ([tool-hyperframes.md]

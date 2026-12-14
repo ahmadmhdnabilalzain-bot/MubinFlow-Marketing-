@@ -3885,3 +3885,23 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: X
 - supports: limit pixel ratio on mobile; fewer draw calls; instancing
+
+## S8801
+- title: Lenis README, Reduced motion (package lenis 1.3.30)
+- publisher: darkroom.engineering
+- url: https://registry.npmjs.org/lenis/-/lenis-1.3.30.tgz
+- published: 2026-12-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: respectReducedMotion defaults to true; with reduce, smoothing is
+  disabled (lerp forced to 1), programmatic scrolls are instant, Lenis keeps
+  running; prefersReducedMotion getter; MIT licence
+## S8802
+- title: animation-timeline
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: marked Baseline 2026, newly available, working across the latest
+  devices and browsers since October 2026; may fail on older ones
