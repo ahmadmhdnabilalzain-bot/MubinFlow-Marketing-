@@ -592,3 +592,22 @@
 - tier: P
 - supports: review in under 24 hours; submit at least four days before the
   start date
+
+## S16623
+- title: Understand and create ad groups (Apple Ads help)
+- publisher: Apple
+- url: https://ads.apple.com/app-store/help/ad-groups/0017-understand-and-create-ad-groups
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Maximize Conversions campaigns force Search Match on; Manage Bids
+  campaigns; CPT bid, CPA cap, dayparting
+
+## S16624
+- title: Apple Ads available countries and regions
+- publisher: Apple
+- url: https://ads.apple.com/app-store/countries-and-regions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: list of storefronts; United Arab Emirates listed
