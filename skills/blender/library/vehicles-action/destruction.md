@@ -2,8 +2,10 @@
 
 Verified: 2026-12-14 (read in full; Blender 5.3.1 manual pages S605 to
 S608 re-read; defaults and a stack run on bpy 5.3.1; extension list
-from the Blender Extensions API re-read; S619 is a Houdini guide, a
-method source, not a Blender setting).
+from the Blender Extensions API re-read; S619, re-read the same day, is a
+Houdini guide: pre-fracture, glue
+constraints, the object crumbles when force overcomes the glue; a method
+source, not a Blender setting).
 
 Read for: breaking walls, glass, cars, props or towers, and keeping the
 simulation stable and affordable. Smoke and fire from the same event

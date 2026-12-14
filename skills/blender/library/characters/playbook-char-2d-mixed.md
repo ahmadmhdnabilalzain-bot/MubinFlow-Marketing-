@@ -3,7 +3,8 @@
 Read: 2026-12-13; method from the character files, not yet run end
 to end; its steps were spot-tested with the bpy 5.3.1 module [S755].
 
-Read in full 2026-12-14: the arithmetic of the worked example re-done (313
+Read in full 2026-12-14 (S753 re-read): the arithmetic of the worked example
+re-done (313
 rendered frames at 2 s is 626 s, 0.17 h, USD 0.19, USD 0.23 with 20 per cent,
 AED 0.84) and the overlay line re-run on FFmpeg 6.1.1; the playbook still
 has not been run end to end.

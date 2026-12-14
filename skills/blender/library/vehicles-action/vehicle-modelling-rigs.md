@@ -1,7 +1,9 @@
 # Vehicles: modelling, kitbash and rigs
 
 Verified: 2026-12-14 (read in full; the Extensions API list of 1,749
-extensions re-read the same day; the car proofs re-run on bpy 5.3.1).
+extensions re-read the same day; the car proofs re-run on bpy 5.3.1; the Poly
+Haven and ambientCG licence
+pages S615, S616 re-read: CC0, commercial use allowed).
 
 Read for: building or choosing an invented car or truck, rigging
 wheels, steering and body motion, and which add-ons are safe to use.

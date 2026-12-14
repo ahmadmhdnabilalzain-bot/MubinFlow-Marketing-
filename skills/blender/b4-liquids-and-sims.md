@@ -1,7 +1,8 @@
 # Liquids, smoke, soft bodies and particles for product shots
 
 Verified: 2026-12-14 (read in full; the fluid domain, cache and soft
-body manual pages re-read; defaults read headless and a liquid bake
+body manual pages, the baking page (S812) and the goal page (S808)
+re-read; defaults read headless and a liquid bake
 run in the official Blender 5.3.1 Linux build, checksum checked,
 the same day; figures marked [judgment] are to be timed on the job).
 

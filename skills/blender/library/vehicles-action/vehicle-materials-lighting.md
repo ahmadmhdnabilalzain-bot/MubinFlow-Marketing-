@@ -2,8 +2,8 @@
 
 Verified: 2026-12-14 (read in full; the Principled BSDF and Light
 Paths manual pages re-read and 5.3.1 socket defaults read headless the
-same day; S618, S634 and S635 are vendor or blog pages, so the habits
-they back stay [judgment]).
+same day; S611 and S635 re-read too; S618 is a vendor blog, so the habit it
+backs stays [judgment]).
 
 Read for: shading a car so it holds up in close shots, lighting it, and
 building a night or wet street.

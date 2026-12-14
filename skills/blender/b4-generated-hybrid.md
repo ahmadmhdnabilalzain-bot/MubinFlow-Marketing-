@@ -2,7 +2,8 @@
 
 Verified: 2026-12-14 (read in full; bpy 5.3.1 identifiers and FFmpeg
 6.1.1 commands run the same day; no generation model was run here;
-S813 mist page re-read).
+S813 mist page and the Poly Haven licence pages S814, S815 re-read: CC0,
+any use, commercial included).
 
 Read for: using generated images or clips as inputs to a Blender
 film, and using Blender renders as structure for generation. The

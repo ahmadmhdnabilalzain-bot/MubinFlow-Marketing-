@@ -1,7 +1,10 @@
 # Playbook: shooter-style action film, brief to FFmpeg
 
 Verified: 2026-12-14 (read in full; FFmpeg 6.1.1 flags and the split,
-gblur, blend glow chain re-run on a test clip; arithmetic re-done).
+gblur, blend glow chain re-run on a test clip; the flash rule re-read at WCAG
+2.2 SC 2.3.1
+(S19009: not more than three flashes in any one second, or below the
+threshold); arithmetic re-done).
 
 Read for: a game-style trailer, an arcade or laser-tag promo, a
 first-person run, an action teaser. Props are invented (blasters,

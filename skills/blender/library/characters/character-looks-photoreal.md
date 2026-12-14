@@ -1,7 +1,8 @@
 # Characters: photoreal skin, eyes and light
 
 Read: 2026-12-13 from the Blender 5.3 manual; read again in full 2026-12-14
-(the Principled BSDF subsurface text, S723, re-read and matching; the
+(the Principled BSDF subsurface text, S723, and the denoise page, S32
+(the Albedo pass needs Denoising Data in Cycles), re-read and matching; the
 defaults and the grain filter below re-run on bpy 5.3.1 and FFmpeg 6.1.1).
 Steps marked [S755] were run with the bpy 5.3.1 module on 2026-12-13; steps
 marked [unverified] were not run. Numbers marked [judgment] are examples to

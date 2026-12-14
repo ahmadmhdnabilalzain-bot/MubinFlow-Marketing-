@@ -8,7 +8,8 @@ with 706 bones, 160 deforming, a DEF collection and 220 `WGT-` widgets in
 pose library and vertex group operators named below, and the IK solver mode
 (default ANIMATION, other SIMULATION); all matched the numbers here. The
 lattice, driver, timing and 242,000-vertex memory runs were not repeated.
-Rigify basics (S701), skinning (S706) and shape key pages were re-read; S735,
+Rigify pages (S700, S701, S703), skinning (S706), shape keys (S707, S708),
+the pose library (S709), IK (S710) and drivers (S711) were re-read; S735,
 S757 to S759 are Blender Studio blog pages, so their habits are study only.
 Steps marked [S755] were run with the bpy 5.3.1 module on 2026-12-13; steps
 marked [unverified] were not run.

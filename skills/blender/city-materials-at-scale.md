@@ -1,8 +1,9 @@
 # Materials at city scale
 
 Verified: 2026-12-14 (read in full; bpy 5.3.1 run headless; manual 5.3).
-Pages re-read 2026-12-14: S429, S403, S409, S428; S417, S425, S25 not
-re-read.
+Pages re-read 2026-12-14: S429, S403, S409, S428, S25, S417 (CC0, any
+use), S20200; S425 (ambientCG home) shows no licence text, so its CC0
+claim rests on S616, read the same day (CC0 1.0, commercial use).
 
 Read for: giving thousands of buildings, a street and a skyline
 believable surfaces without a texture per object: trim sheets,
@@ -148,9 +149,15 @@ general PBR rules are in three-d-materials.md.
 ## 7. Clean EEVEE or Cycles for materials
 
 A material that relies on a ray-traced reflection of other towers is a
-Cycles material (render-engines-and-cost.md). EEVEE's screen-space
-reflections only see what is in view [S25]; a tower reflecting a
-building behind the camera shows nothing.
+Cycles material (render-engines-and-cost.md). EEVEE's ray tracing is off by
+default on 5.3.1 (`use_raytracing` False, method SCREEN when switched on;
+the other value is PROBE) [S40]. Screen-Trace traces against the screen depth
+buffer and falls back to light probes when the ray leaves the view [S20200];
+the limits page adds that screen-space effects disappear at the screen
+border and lack the thickness of objects [S25]. So a tower reflecting a
+building behind the camera shows the probe's blur, not the building:
+place light-probe spheres (up to 128 are active, the page says) or use
+Cycles [S25].
 
 ## Which approach fits
 

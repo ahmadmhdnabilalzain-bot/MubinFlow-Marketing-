@@ -1,7 +1,8 @@
 # Characters: 2D animation and 2D in a 3D scene
 
 Read: 2026-12-13 from the Blender 5.3 manual; read again in full 2026-12-14
-(the onion skinning page re-read: modes Keyframes, Frames and Selected, Fade,
+(the animation page S753 and the onion skinning page re-read: modes Keyframes,
+Frames and Selected, Fade,
 Show Start Frame, all as written). Re-run on bpy 5.3.1 that day: a Grease
 Pencil object with `layers.new` and `frames.new`, the per-layer onion switch,
 the Line Art object with a LINEART modifier at radius 0.0025,

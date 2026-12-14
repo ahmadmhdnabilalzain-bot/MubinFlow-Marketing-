@@ -221,7 +221,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/eevee/limitations/limitations.html
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: EEVEE screen-space limits, shadows, DoF, blended materials
 
@@ -284,7 +284,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/compositing/types/filter/denoise.html
 - published: n.d.
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: Open Image Denoise, albedo and normal passes, prefilter
 
@@ -666,7 +666,7 @@
 - publisher: Poly Haven
 - url: https://polyhaven.com/license
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: all assets CC0, commercial use allowed
 
@@ -744,7 +744,7 @@
 - publisher: ambientCG
 - url: https://ambientcg.com/
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: all assets CC0, free for commercial use without attribution
 
@@ -861,7 +861,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/rigid_body/introduction.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: active and passive bodies, animated option, transform overriding
 
@@ -879,7 +879,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/rigid_body/world.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: speed, split impulse, substeps, solver iterations, cache and bake
 
@@ -888,7 +888,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/rigid_body/constraints/introduction.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: constraint anchors, connect, breakable threshold, disable collisions
 
@@ -915,7 +915,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/volume_principled.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: density, colour and temperature attributes, blackbody intensity
 
@@ -951,7 +951,7 @@
 - publisher: Poly Haven
 - url: https://polyhaven.com/license
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: CC0 for HDRIs, textures and models; commercial use allowed
 
@@ -960,7 +960,7 @@
 - publisher: ambientCG
 - url: https://ambientcg.com/license
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: CC0 1.0 for assets; commercial use allowed
 
@@ -969,7 +969,7 @@
 - publisher: FFmpeg
 - url: https://ffmpeg.org/ffmpeg-filters.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: setpts, minterpolate modes, tmix, atempo range, framerate, trim
 
@@ -987,7 +987,7 @@
 - publisher: SideFX Houdini documentation
 - url: https://www.sidefx.com/docs/houdini/destruction/overview.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: S
 - supports: pre-fracture and glue-constraint workflow, glue strength tuning
 
@@ -1135,7 +1135,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/render_settings/volumes.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: null scattering default, biased ray marching, step rate, max steps
 
@@ -1230,7 +1230,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/soft_body/settings/goal.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: goal follows animation; stiffness and damping; vertex group weights
 
@@ -1259,7 +1259,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/cycles/optimizations/reducing_noise.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: path tracing finds sharp glossy highlights badly; blurring bright
   spots makes them easier to find; clamping and filter glossy
@@ -1269,7 +1269,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/baking.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Bake node and simulation zone baking; file must be saved to bake;
   baked data not guaranteed readable across versions; volumes saved as OpenVDB
@@ -1288,7 +1288,7 @@
 - publisher: Poly Haven
 - url: https://polyhaven.com/license
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: HDRIs, textures and models are CC0
 
@@ -1297,7 +1297,7 @@
 - publisher: Poly Haven Wiki
 - url: https://docs.polyhaven.com/en/faq
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: CC0 assets may be used for any purpose including commercial work
 
@@ -1511,7 +1511,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/addons/rigify/introduction.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: modular rig parts; generated rig needs no add-on; Rigify does not
   skin; non-disruptive re-generate
@@ -1541,7 +1541,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/addons/rigify/rig_types/face.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: modular face: skin_eye with top and bottom lid chains, tongue rig
 
@@ -1580,7 +1580,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/animation/shape_keys/introduction.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: relative and absolute keys; Basis; values below 0 or above 1
   extrapolate; used for visemes and expressions
@@ -1600,7 +1600,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/animation/armatures/posing/editing/pose_library.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: pose asset is a one-frame action marked as asset; catalogues; slots
   allow poses for several armatures
@@ -1610,7 +1610,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/animation/armatures/posing/bone_constraints/inverse_kinematics/introduction.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: IK solver modes, targets, stretch and the Simulation mode lag at the
   start
@@ -1620,7 +1620,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/animation/drivers/introduction.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: drivers link a property to another so a control can move shape keys
   or bones
@@ -1650,7 +1650,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/cloth/introduction.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: cloth is a modifier; result cached; CPU-intensive; order in the
   stack; apply to freeze
@@ -1660,7 +1660,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/cloth/settings/physical_properties.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: mass, air viscosity, bending model, stiffness, damping, internal
   springs
@@ -1670,7 +1670,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/cloth/settings/collisions.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: collision quality, distance, impulse clamping, self collision,
   collider must be a mesh with collision enabled
@@ -1680,7 +1680,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/physics/cloth/settings/cache.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: bake start and end; clear cache after moving the object; equal
   subdivision for render and preview
@@ -1700,7 +1700,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/hair/generation/generate_hair_curves.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: procedural hair from sampled surface points; needs a surface and a
   surface UV map; surface transforms must match
@@ -1710,7 +1710,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/modeling/geometry_nodes/simulation/hair_dynamics.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Animation and Physics modes, XPBD solver, substeps, collision with
   the surface; Physics marked experimental
@@ -1720,7 +1720,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/hair_principled.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Cycles only; melanin and direct colouring; random colour and
   roughness to vary strands
@@ -1730,7 +1730,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/toon.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: Cycles only; diffuse or glossy component; size and smooth inputs
 
@@ -1749,7 +1749,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/grease_pencil/modifiers/generate/line_art.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: needs an active camera; each modifier does its own occlusion;
   use-cache option; sources scene, collection, object
@@ -1759,7 +1759,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/freestyle/introduction.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: edge based NPR engine; view map, line sets, line styles; memory
   heavy; faced meshes only
@@ -1769,7 +1769,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/render/shader_nodes/color/shader_to_rgb.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: EEVEE only; colour ramp on a BSDF gives toon shading; upstream BSDF
   invisible to some effects; odd in passes
@@ -1879,7 +1879,7 @@
 - publisher: Poly Haven
 - url: https://polyhaven.com/license
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: all assets CC0; commercial use allowed
 
@@ -2024,7 +2024,7 @@
 - publisher: Blender Manual 5.3
 - url: https://docs.blender.org/manual/en/latest/grease_pencil/animation/introduction.html
 - published: n.d.
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: objects animate whole, frame by frame, by deforming points or
   by inheriting from a parent, hook or armature (cut-out); auto
@@ -2310,3 +2310,13 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: recognizers, dialog file formats, extended shapes option
+
+## S20200
+- title: EEVEE ray tracing render settings
+- publisher: Blender Manual 5.3
+- url: https://docs.blender.org/manual/en/latest/render/eevee/render_settings/raytracing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tracing method Light Probe or Screen-Trace; Screen-Trace falls
+  back to light probes when a ray leaves the view; off by default on 5.3.1

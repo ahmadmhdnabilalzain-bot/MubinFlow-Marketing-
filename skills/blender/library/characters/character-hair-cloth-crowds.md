@@ -7,8 +7,12 @@ Amount 1.0, Seed 0; default 132 curves; Density 1000 gave 12,484 curves on a
 12.6 m2 sphere, against 12,483 first time, the scatter being random), the
 Principled Hair `parametrization` and `model` enums, and the cloth defaults
 (quality 5, collision quality 2, ANGULAR, self collision off, mass 0.3,
-tension 15, distance 0.015, disk cache off). The cloth bake timing and the
-crowd test were not repeated. S756 to S759 are Blender Studio blog pages,
+tension 15, distance 0.015, disk cache off). The cloth pages (S714 to S717) and
+hair pages (S719 to S721) were re-read
+the same day and match: smooth after cloth, self collision recommended,
+one cache per subdivision level, Surface UV Map and equal transforms, hair
+physics experimental, Principled Hair Cycles only. The cloth bake timing and
+the crowd test were not repeated. S756 to S759 are Blender Studio blog pages,
 so their habits are study only. Steps marked [S755] were run with the bpy
 5.3.1 module on 2026-12-13; steps marked [unverified] were not run. Numbers
 marked [judgment] are examples to measure on the render machine. Numbers marked
