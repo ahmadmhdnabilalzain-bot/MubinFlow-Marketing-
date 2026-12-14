@@ -6,7 +6,7 @@ Dashboard before using it; its facts change within days. [S123]
 Use when: a client's organic numbers move in late 2025 to December 2026,
 or someone wants to launch, test or migrate during December.
 
-## What the dashboard shows on 2026-12-10
+## What the dashboard shows on 2026-12-10 (re-read 2026-12-14: same)
 
 - **December 2026 core update: announced, not yet released.** Google
   posted it on 24 November 2026 as scheduled for release in December,
@@ -14,7 +14,9 @@ or someone wants to launch, test or migrate during December.
   rank relevant content, including for longer and more complex
   questions, and to personalised results for people who have
   personalisation on. It applies to all locations and languages. [S123]
-  At the verified date the entry has no rollout start and no end.
+  At the verified date the entry has no rollout start and no end; the
+  dashboard history on 2026-12-14 still lists it as "Information" with
+  no duration.
 - **December 2026 spam update: complete.** Released 8 December 2026,
   rollout complete 9 December; global, all languages. [S123]
 - **November 2026 core update: complete.** 10 to 24 November 2026. [S123]

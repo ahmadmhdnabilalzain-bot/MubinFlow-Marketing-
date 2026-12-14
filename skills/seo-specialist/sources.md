@@ -147,7 +147,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
 - published: 2026-10-05
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: E-E-A-T, who how why, word count, freshness
 ## S29
@@ -155,7 +155,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
 - published: 2026-12-01
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: AI-generated content guidance
 ## S30
@@ -171,7 +171,7 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/ranking/ranking-systems-guide
 - published: 2026-12-01
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: active and retired ranking systems
 ## S32
@@ -187,7 +187,7 @@
 - publisher: Google
 - url: https://status.search.google.com/products/rGHU1u87FJnkP6W2GwMi/history
 - published: 2026-12-06
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: core and spam update dates
 ## S34
@@ -603,15 +603,15 @@
 - publisher: Google Search Central Blog
 - url: https://developers.google.com/search/blog/2024/03/core-update-spam-policies
 - published: 2024-03-05
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
 - supports: helpful content merged into core, three new spam policies
 ## S99
 - title: General Guidelines (Search Quality Evaluator Guidelines)
 - publisher: Google
 - url: https://static.googleusercontent.com/media/guidelines.raterhub.com/en//searchqualityevaluatorguidelines.pdf
-- published: 2025-09-11
-- retrieved: 2026-12-06
+- published: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: YMYL, E-E-A-T, Needs Met scale
 ## S100
@@ -803,7 +803,7 @@
 - publisher: Google
 - url: https://status.search.google.com/summary
 - published: 2026-12-09
-- retrieved: 2026-12-10
+- retrieved: 2026-12-14
 - tier: P
 - supports: December 2026 core and spam update entries
 ## S124
@@ -1054,7 +1054,7 @@
 - publisher: Google Search Central Blog
 - url: https://developers.google.com/search/blog/2021/07/link-tagging-and-link-spam-update
 - published: 2021-07-26
-- retrieved: 2026-12-13
+- retrieved: 2026-12-14
 - tier: P
 - supports: affiliate links qualified with rel sponsored; sites failing to
   qualify may receive manual actions and algorithmic action; sponsored and

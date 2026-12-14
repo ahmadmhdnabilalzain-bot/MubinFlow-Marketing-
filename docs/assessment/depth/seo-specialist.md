@@ -8,8 +8,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
   2026-12-14, methods, Choosing added
 - `frameworks/architecture-linking.md`: 2>3 (was 0); D51: link and URL pages
   read 2026-12-14; Verified line added
-- `frameworks/clusters-eeat.md`: 2 (was 1); D21: settings read 2026-12-14,
-  methods, Choosing added
+- `frameworks/clusters-eeat.md`: 2>3 (was 1); D51: rater guidelines PDF read;
+  edition now 10 Dec 2026
 - `frameworks/core-web-vitals.md`: 2>3 (was 1); D51: web.dev, Search Console,
   CrUX, FID pages read 2026-12-14
 - `frameworks/duplicates-facets.md`: 2>3 (was 1); D51: canonical, facet,
@@ -20,16 +20,16 @@ today, advanced methods, traps, decision rules and a Choosing part.
   methods, Choosing added
 - `frameworks/geo-aeo-strategy.md`: 2>3 (was 1); D51: AI report, Pew, Ahrefs,
   bot pages read 2026-12-14
-- `frameworks/google-updates-december-2026.md`: 2 (was 1); D21: dashboard
-  re-read 2026-12-14, durations, methods, Choosing
+- `frameworks/google-updates-december-2026.md`: 2>3 (was 1); D51: status
+  dashboard re-read 2026-12-14; unchanged
 - `frameworks/html-css-basics.md`: 2>3 (was 1); D51: robots meta, JS SEO, locale
   pages read 2026-12-14
 - `frameworks/indexing-triage.md`: 2>3 (was 0); D51: Page indexing help read in
   full 2026-12-14
 - `frameworks/kpis-share-of-search.md`: 2 (was 0); D21: data rules read
   2026-12-14, Choosing added; brand regex untested
-- `frameworks/link-quality-spam.md`: 2 (was 1); D21: settings read 2026-12-14,
-  methods, Choosing added
+- `frameworks/link-quality-spam.md`: 2>3 (was 1); D51: spam policy, link tagging
+  posts, ranking systems read 2026-12-14
 - `frameworks/locale-redirect-testing.md`: 2 (was 1); D21: settings read
   2026-12-14, methods, Choosing added
 - `frameworks/multi-channel-search-alignment.md`: 2 (was 1); D21: settings read

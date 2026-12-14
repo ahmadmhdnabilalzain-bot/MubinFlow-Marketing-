@@ -168,3 +168,30 @@ Expected: nosnippet applies; both limit use of content in AI features as
   well as web search, Images and Discover.
 
 File: seo-specialist/frameworks/html-css-basics.md
+
+### Q60 (expert)
+Who risks action when a site sells paid listings without tagging links?
+
+Expected: The seller too: Google may issue manual actions and algorithmic
+  actions for untagged affiliate, sponsored or guest-post links; tag paid
+  links sponsored by default.
+
+File: seo-specialist/frameworks/link-quality-spam.md
+
+### Q61 (expert)
+What do the rater guidelines say about trust, and is E-E-A-T a ranking
+factor?
+
+Expected: Trust is the most important member of E-E-A-T; E-E-A-T is not
+  itself a ranking factor, a mix of factors can identify it. The
+  guidelines read were dated 10 December 2026.
+
+File: seo-specialist/frameworks/clusters-eeat.md
+
+### Q62 (selection)
+Core update announced but not yet released. What do you do before it?
+
+Expected: Freeze large changes, take a 28-day baseline split by language,
+  read the window a full week after completion; promise no recovery.
+
+File: seo-specialist/frameworks/google-updates-december-2026.md
