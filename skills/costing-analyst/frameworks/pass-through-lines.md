@@ -41,3 +41,13 @@ apart; the fee is not on the sheet.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+- Apart at cost: ad spend, permits, third-party licences, printing.
+  On the sheet at x 5: the agency's own API work. On the field-work
+  card: shoots and real-world services (shooter's price + 20%).
+- A licence the client asked for: an apart line with the issuer's
+  quote and its dates. A track the agency's own music tool makes: no
+  licence line (the card prices the generation).
+- Near alternative, folding a small licence into a service line:
+  tidier, but the quote would be multiplied by five; refused.

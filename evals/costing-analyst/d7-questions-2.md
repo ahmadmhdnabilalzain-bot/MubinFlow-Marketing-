@@ -1,0 +1,223 @@
+# Questions: costing-analyst, unit D7 (2 of 4)
+
+Answer from the pack alone. Technical questions only. Levels: expert,
+selection (given a brief, which approach, why not the others).
+
+### D7-Q31 (expert)
+Why must `proposal-discount.ts` not be read as a floor?
+
+Expected: It is a refusal; no check may be used as a limit to discount up to.
+
+File: frameworks/price-rule.md
+
+### D7-Q32 (expert)
+Price AED 2,200, actual cost AED 520: margin and action?
+
+Expected: 76.4%; report to the Operations Manager and Managing Director;
+change nothing alone.
+
+File: frameworks/price-rule.md
+
+### D7-Q33 (selection)
+Client wants 10% off for a year. Discount, lower multiplier or smaller package?
+
+Expected: A smaller package at its own sheet x 5.
+
+File: frameworks/price-rule.md
+
+### D7-Q34 (expert)
+A 35% cut leaves what margin on the sheet at x 5?
+
+Expected: 1 - 1/(5 x 0.65) = 69%; arithmetic only, no cut is given.
+
+File: frameworks/price-ladder-and-cuts.md
+
+### D7-Q35 (expert)
+What do you flag in a three-tier ladder?
+
+Expected: The shape: a decoy tier, price per piece rising with nothing added,
+a step far above added cost.
+
+File: frameworks/price-ladder-and-cuts.md
+
+### D7-Q36 (selection)
+A tier set or a cut request: what does each return?
+
+Expected: A ladder: one dated sheet per tier and a table. A cut: reduced
+variants with their own sheets, never a lower multiplier.
+
+File: frameworks/price-ladder-and-cuts.md
+
+### D7-Q37 (expert)
+"One total including the ad budget": what is shown?
+
+Expected: Three labelled lines: package net, VAT once on the package, apart
+items at cost; gross for the package only.
+
+File: frameworks/client-price-and-vat.md
+
+### D7-Q38 (expert)
+How is VAT computed on the proposal?
+
+Expected: 5% of the net, once, rounded half up to the fil; net plus VAT equals
+gross.
+
+File: frameworks/client-price-and-vat.md
+
+### D7-Q39 (selection)
+Quote gross only, or net and VAT?
+
+Expected: Net, VAT, gross for the package; gross only hides the net the sheet
+is built on.
+
+File: frameworks/client-price-and-vat.md
+
+### D7-Q40 (expert)
+A page repeated ten times from one template: how many builds?
+
+Expected: One page build plus a copy run and a still each; the count is on the
+sheet.
+
+File: frameworks/service-run-counts.md
+
+### D7-Q41 (expert)
+Does 1 / 0.9 apply to the text runs?
+
+Expected: No; only to generations.
+
+File: frameworks/service-run-counts.md
+
+### D7-Q42 (selection)
+Price a website by flat per page or fixed runs plus per-page runs?
+
+Expected: Fixed runs plus pages x the per-page run; flat ignores Arabic runs
+and review.
+
+File: frameworks/service-run-counts.md
+
+### D7-Q43 (expert)
+How is a shoot priced?
+
+Expected: The shooter's own price plus 20% (4gc); not x 5.
+
+File: frameworks/field-work-card.md
+
+### D7-Q44 (expert)
+No price exists for a service. What line?
+
+Expected: No line; the Account Manager asks for a quote.
+
+File: frameworks/field-work-card.md
+
+### D7-Q45 (selection)
+x 5 on a supplier quote or the card?
+
+Expected: The card; a quote is already a market price.
+
+File: frameworks/field-work-card.md
+
+### D7-Q46 (expert)
+May a domain or hosting fee be a route line?
+
+Expected: No; provider fees are never a line (4dy).
+
+File: frameworks/service-route-lines.md
+
+### D7-Q47 (expert)
+The inquiry lacks a page count. What do you do?
+
+Expected: Stop and send exact questions; never guess.
+
+File: frameworks/service-route-lines.md
+
+### D7-Q48 (selection)
+Fixed price per route or lines per route?
+
+Expected: Lines per route; a fixed price ignores page count and languages.
+
+File: frameworks/service-route-lines.md
+
+### D7-Q49 (expert)
+A client offers a budget under the terms. Which file prices it?
+
+Expected: Reverse costing: a smaller scope at its own sheet x 5.
+
+File: frameworks/terms-and-over-budget-offers.md
+
+### D7-Q50 (expert)
+Is a rush priced with a multiplier?
+
+Expected: No rush multiplier is invented; not sold.
+
+File: frameworks/terms-and-over-budget-offers.md
+
+### D7-Q51 (selection)
+An offer the terms do not sell: price it or hand it up?
+
+Expected: Answer what is priced; hand the rest up in the Account Manager's
+words.
+
+File: frameworks/terms-and-over-budget-offers.md
+
+### D7-Q52 (expert)
+At what level is a month split?
+
+Expected: Actual over sheet x 1.2 [judgment].
+
+File: frameworks/variance-split.md
+
+### D7-Q53 (expert)
+Which parts does the split name?
+
+Expected: Volume, yield, rate, usage and one-offs, adding to the total.
+
+File: frameworks/variance-split.md
+
+### D7-Q54 (selection)
+One percentage or a split for an over-flag month?
+
+Expected: A split; one percentage cannot be acted on.
+
+File: frameworks/variance-split.md
+
+### D7-Q55 (expert)
+What is ٤٬٨٠٠?
+
+Expected: 4,800: the thousands mark is not a comma.
+
+File: frameworks/arabic-client-line.md
+
+### D7-Q56 (expert)
+What never appears in the client line?
+
+Expected: Cost, model, multiplier, sheet or provider name.
+
+File: frameworks/arabic-client-line.md
+
+### D7-Q57 (selection)
+Mixed-language brief: which language?
+
+Expected: Arabic with the English figures beside it.
+
+File: frameworks/arabic-client-line.md
+
+### D7-Q58 (expert)
+Budget "AED 4,800 including VAT": what is the net?
+
+Expected: 4,800 / 1.05 floored to the fil, then a ceiling price in AED 10 steps.
+
+File: frameworks/reverse-costing-and-vat.md
+
+### D7-Q59 (expert)
+Unclear gross or net?
+
+Expected: Ask; do not assume.
+
+File: frameworks/reverse-costing-and-vat.md
+
+### D7-Q60 (selection)
+Scale the package by budget over price, or cut counts?
+
+Expected: Cut counts; scaling breaks the price rule.
+
+File: frameworks/reverse-costing-and-vat.md

@@ -73,3 +73,31 @@ read method file; output = the film-review template. One read a film:
 - Revision rounds the client asks for are a separate line with their
   own count, never folded into these runs.
 - A new model in `org/runtime.json`: re-price every run.
+
+## Which model, cache and batch, read 2026-12-14 [S1]
+- Model: the one `org/runtime.json` gives the agent (4db: best model
+  for the kind of step). Opus 5.5 (4 / 20), Sonnet 5.5 (2 / 10) and
+  Haiku 5.5 (0.10 / 0.50) are on the page; none is chosen to save
+  money on a line.
+- Cache: a write costs 1.25 x input for five minutes, 2 x for one
+  hour; a hit costs 0.025 x on Fable (USD 0.20) [S1]. The sheet takes
+  no cache credit: whether a run's repeated pack text is a hit depends
+  on gaps between turns and is measured in the run log, not planned.
+- Batch: 50% off for work that can wait [S1]. Not used: the runs are
+  inside a client's cycle and the sheet does not assume the discount.
+- Where the log later shows hits, the saving is margin, never a lower
+  quote: price stays sheet x 5 on the counted figure.
+
+## Rule, start, depart, trap
+- Rule: tokens are counted from the real files; one assumption (3
+  characters a token) is named. Start: the counted run. Depart: when
+  a model or a playbook changes size, re-count. Trap: counting the
+  brief once while each turn re-reads it.
+
+## Choosing
+- Counted runs: every quote. Does not fit: a run with no playbook;
+  use the nearest counted run and tag it
+  ([run counts](service-run-counts.md)).
+- Measured logs: the monthly variance check, never a quote.
+- Near alternative, a flat cost a post: simpler; not chosen because a
+  film and a picture differ about fivefold.

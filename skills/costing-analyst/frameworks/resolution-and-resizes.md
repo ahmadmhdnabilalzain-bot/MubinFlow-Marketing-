@@ -75,3 +75,15 @@ by the same rule, tagged, and ask the account for its estimate.
 - Pricing 4K for a network that compresses it.
 - Pricing a landscape cut as a second generation with coverage.
 - Leaving the landscape cut free because it "is only a resize".
+
+## Choosing
+- 1080p (default): every piece for every network. 4K: only on the
+  client's written line for a network that keeps it, in practice
+  YouTube long film. Near alternative, upscaling a 1080p master: not
+  priced as generation; an agency-tool step, zero line, and the
+  sheet says it is an upscale, not a 4K generation.
+- Landscape cut: a plain crop or re-trim when the subject fits the
+  frame (zero); a model outpaint when the sides must be invented (the
+  tagged estimate). A second generation is never chosen.
+- Trap: pricing the tagged estimate as a reading. It stays
+  `[unverified]` until the account's estimate is read.

@@ -99,3 +99,10 @@ account, a second figure at that rate. The Managing Director chooses
 what to quote; the owner decides on a rate change in the package.
 
 Guidance for the agency's pricing, not legal or tax advice.
+
+## Choosing
+- Split a gap into volume, yield, rate, usage and one-offs when it
+  passes the flag (sheet x 1.2). Under the flag: record, do not split.
+- Near alternative, a single percentage: cannot be acted on; not used.
+- Does not fit: a month with part coverage (see the worked examples
+  for part months and no coverage).

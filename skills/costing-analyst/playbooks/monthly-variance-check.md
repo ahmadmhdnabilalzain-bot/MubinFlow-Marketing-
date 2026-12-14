@@ -72,3 +72,9 @@ blaming Claude when its part is small; a top-up to cover a miss.
 
 ## Effort
 Twenty minutes a client.
+
+## Choosing
+- Run every month for every client. A split only above the flag; a
+  quote re-issue only when the package or a rate changes.
+- Near alternative, a quarterly check: three months of drift before
+  anyone sees it; not chosen.

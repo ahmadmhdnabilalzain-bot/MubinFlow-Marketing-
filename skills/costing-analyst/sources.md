@@ -531,3 +531,27 @@ Every volatile fact in this pack cites one of these.
 - supports: MAD is the median of absolute deviations from the median;
   for normal data MAD / sigma = 0.6745, so sigma is about 1.4826 x
   MAD. The cutoff of 3.5 on the scaled score is [judgment]
+
+## S12600
+- title: Gemini API pricing (developer address)
+- publisher: Google
+- url: https://ai.google.dev/gemini-api/docs/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gemini 4 Carbon USD 4.00 in, 20.00 out per million tokens
+  (thinking included); caching 0.20; Argon deprecated, routed to
+  Carbon from 2026-12-15. Same page as S5 at its developer address
+
+## S12601
+- title: Runpod pricing docs, Serverless and Pods (re-read)
+- publisher: Runpod
+- url: https://docs.runpod.io/serverless/pricing
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: serverless billed from worker start to stop, rounded up to
+  the second; cold start billed; idle timeout default 5 seconds; flex
+  and active workers; container disk about 0.10 a GB a month; network
+  volume 0.07 (under 1 TB) and 0.05; spend limit USD 80 an hour. Pods:
+  volume disk 0.10 running and 0.20 stopped; savings plans deprecated

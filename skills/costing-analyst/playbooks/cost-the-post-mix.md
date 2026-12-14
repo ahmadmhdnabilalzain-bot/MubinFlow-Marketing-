@@ -45,3 +45,14 @@ carousel as one still.
 
 ## Effort
 Ten minutes once the per-post costs exist.
+
+## Choosing
+- Fits: any plan with two or more post types, or a question on why
+  two same-count packages price differently.
+- Does not fit: a single-type plan (the map and budgets suffice) or a
+  shoot (a field-work line, apart).
+- Near alternative, one average post cost: correct only when the mix
+  is stable over months and sheet and client agree; otherwise it hides
+  the film share. Not chosen as the default.
+- Show the all-pictures and all-films bounds whenever the mix is
+  assumed, not given: the client's real plan lands between them.
