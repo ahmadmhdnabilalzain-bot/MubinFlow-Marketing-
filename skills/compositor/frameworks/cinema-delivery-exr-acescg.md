@@ -39,8 +39,11 @@ soft in colour; say so.
   plate through OpenColorIO [S41]); never convert twice.
 - File: OpenEXR, half float for colour, full float for depth [S46].
   Lossless compression only for masters: ZIP (16 lines) or PIZ (best
-  for grain) preserve every value; DWAA, DWAB and B44 are lossy and
-  stay out of a master [S46].
+  for grain) preserve every value; DWAA, DWAB, B44, PXR24 and LJ2K are
+  lossy and stay out of a master [S46]. Every codec, level and file
+  size range: [OpenEXR files](openexr-compression-and-metadata.md).
+  Tag the file: `colorInteropID` `lin_ap1_scene`, no chromaticities.
+  A file in ACES2065-1 for ST 2065-4 is a different file.
 - Alpha: say the type on every layer. OpenEXR's convention is
   premultiplied colour [S46]. Cut-outs are kept straight until the
   last merge ([alpha, colour, bit depth](
