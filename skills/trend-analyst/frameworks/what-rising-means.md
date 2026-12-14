@@ -160,7 +160,9 @@ posts. Returns when daily counts and the accounts count are back.
 3. The window is the same length and weekday mix as its comparison,
    and no regime change (Ramadan, Eid, school break, a sale) sits
    between them.
-4. The set has the minimum count. If not, report "not enough to say".
+4. The set has the minimum count: 5 posts a day for a query
+   ([replay a query](../playbooks/replay-a-query.md)), five posts for a
+   kind of post [judgment]. If not, report "not enough to say".
 
 ## Choosing
 
