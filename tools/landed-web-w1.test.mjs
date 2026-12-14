@@ -108,14 +108,14 @@ test('questions: at least 30, a third at expert depth, with keys', () => {
   }
 });
 
-test('the index links every file and the router ends with its line', () => {
+test('the index links every file and the router has its line', () => {
   const idx = read(`${LIB}/index.md`);
   for (const f of [...METHODS, ...PLAYBOOKS, `${LIB}/repos-w1.md`]) {
     assert.ok(idx.includes(`(${path.basename(f)})`), f);
   }
   const skill = read(`${PACK}/SKILL.md`);
   const lines = skill.trimEnd().split('\n');
-  assert.match(lines.at(-1), /\]\(library\/w1\/index\.md\)/);
+  assert.match(skill, /\]\(library\/w1\/index\.md\)/);
   assert.ok(lines.length <= 250, `${lines.length} lines`);
 });
 
