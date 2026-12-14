@@ -108,3 +108,45 @@ Done when every row is inside its table or carries a written reason.
 - Treating a starting point as a law: a night scene fails the luma
   rule on purpose.
 - Matching by mean colour across scenes and erasing the mood.
+
+## The broadcast tolerance table, read 2026-12-14 [S13002]
+
+From EBU R 103, Table 1 (code values per bit depth):
+
+| Bit depth | Nominal | Preferred min and max | Total signal range |
+|-----------|---------|-----------------------|--------------------|
+| 8-bit | 16 to 235 | 5 to 246 | 1 to 254 |
+| 10-bit | 64 to 940 | 20 to 984 | 4 to 1019 |
+| 12-bit | 256 to 3760 | 80 to 3936 | 16 to 4079 |
+
+- Signals must not exceed the total range; excursions beyond it may
+  clip. A reading outside the preferred range is a gamut error.
+- A measuring device should flag "out of gamut" only after the error
+  exceeds 1 per cent of the image, with the active picture only.
+- The recommended measurement filters: horizontal 1/16, 2/16, 3/16,
+  4/16, 3/16, 2/16, 1/16 and vertical 1/4, 1/2, 1/4, so a single
+  transient or noise speck does not trip the flag.
+- The document cautions that gamut "legalisers" can add artefacts more
+  disturbing than the errors: do not legalise before all processing is
+  done; fix at the grade, check at the end.
+
+Starting points from it [judgment]: grade to the nominal range; allow
+brief excursions to the preferred; never rely on the total range.
+
+## Choosing a tolerance
+
+- A UAE broadcast or cinema spec in hand: its figures, then R 103 where
+  it is silent. Not this pack's starting points: they are defaults.
+- Social and web only: this pack's figures (peak 94, floor 2 to 5);
+  R 103 is the outer fence. Not R 103 as a target: its preferred range
+  is wider than a phone needs.
+- A deliberate crush (night, noir): record the crushed share and the
+  reason; keep above the preferred minimum so detail is not lost.
+- A client who asks for "legal": ask which sheet. Not a generic yes.
+
+Traps: counting a single pixel of overshoot as a fault when R 103 sets
+1 per cent; legalising first and grading after; reading an 8-bit scale
+on a 10-bit scope (reading-scopes.md).
+
+Reopen if: R 103 is revised (the document says it will be updated) or
+a channel gives its own sheet.

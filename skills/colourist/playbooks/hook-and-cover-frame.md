@@ -83,3 +83,22 @@ points for a 4.8 to 1 caption ratio [S29]; a power move opens the
 gap to 17 points; the floor lifts to 3. Cup hue stays within 8
 degrees of its reference. Phone check in sun passes at full
 brightness.
+
+## Choosing
+
+- A short with a face in frame one: judge the face on a phone at full
+  and half brightness, within its band. Not the look strength set for
+  the master.
+- A product-led hook: the product hue inside its allowed shift first,
+  then contrast. Not mood first.
+- A generated opening that is flat: a gentle mid curve if the faults
+  table allows. Not grain over a fault.
+- A cover frame: choose with the editor a sharp, unblinking frame with
+  face and brand colour legible. Not a mid-motion frame.
+- A bold look that washes a pale face in sun: cut the look strength,
+  not the skin.
+
+Traps: grading the hook for a dark room; a cover that reads only on
+the master.
+
+Reopen if: the platform's cover crop or UI overlay changes.

@@ -83,3 +83,20 @@ measure, and the clean reference. Done when the maker can act at once.
 - Sharpening a waxy face.
 - A deflicker tool run on a shot with a real light change.
 - Hiding banding with heavy grain: it becomes a visible texture.
+
+## Choosing
+
+- A fault the grade can touch (flicker, banding, a drift in white,
+  a flat level): name it, apply its cure, re-measure. Not a refusal:
+  it costs a generation.
+- A fault the grade cannot touch (waxy skin, wrong product, a card in
+  frame): refuse to the maker with the measure. Not a heavy grade.
+- Two faults on one shot: cure the one that affects the others first
+  (levels, then balance, then the rest). Not in the order seen.
+- A shot that was accepted but fails later: re-read it against its
+  accepted reference. Not a new reference.
+
+Traps: curing banding with grain that the platform will smooth away;
+treating a card inside a generated shot as a reference.
+
+Reopen if: the model or the cure changes.

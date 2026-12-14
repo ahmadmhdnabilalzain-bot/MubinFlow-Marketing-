@@ -110,3 +110,24 @@ reference.
 ## Effort
 
 20 minutes per film plus re-runs.
+
+## Choosing
+
+- A short film of one scene: one table with before and after for the
+  strict measures and a sheet of the shots in cut order. Not a
+  per-shot report.
+- A multi-scene film: a table per scene, each gap with a reason, and a
+  looser table across scenes. Not one table: scene differences hide.
+- A batch of clips (a campaign cut-down): one row per clip with
+  readings before and after and a sample list. Not a sheet per clip.
+- A challenged reading: re-measure the source frame, not a grab, and
+  give the box. Not a defence of the number.
+- A shot that differs by design: name the reason and the new target.
+  Not a "gap".
+
+Traps: a sheet from the draft engine; before and after at different
+crops; a figure invented where the source is missing (write "Not
+known:").
+
+Reopen if: the engine or the measure changes, or the tolerance table
+changes.

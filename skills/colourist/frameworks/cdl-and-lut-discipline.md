@@ -92,3 +92,19 @@ the difference is under 1 per cent of range on the ramp [judgment].
 - A LUT with a clipped corner that turns a blue shirt into a flat
   blob.
 - A contrast change forgotten because the CDL could not hold it.
+
+## Choosing
+
+- A correction per shot to hand to another engine: ASC CDL, with the
+  space named. Not a LUT: it cannot be edited per shot.
+- A look the CDL cannot carry (hue rotation, a print curve, a gamut
+  map): one LUT, space named, with its strength. Not a stack of LUTs.
+- Receiving someone else's numbers: ask which space they are in before
+  you apply them. Not an assumption of display-referred.
+- A round trip to another tool: prove it with a frame and a number
+  (round trip proof). Not a trust in the preset name.
+
+Traps: a CDL applied in the wrong space; a LUT with an input range
+assumption that clips; no name on the space.
+
+Reopen if: the tool or its version changes.

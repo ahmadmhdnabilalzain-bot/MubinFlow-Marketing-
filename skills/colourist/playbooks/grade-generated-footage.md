@@ -85,3 +85,23 @@ in `consistency` as open items.
 ## Effort
 
 15 to 20 minutes a shot, longer when refused.
+
+## Choosing
+
+- A shot with a curable fault (banding, flicker, a white-point drift):
+  grade it by the faults table. Not a return to the maker: it costs a
+  generation.
+- A fault a grade cannot cure (waxy skin, a wrong product, a card in
+  the shot): refuse to the generation specialist with the measure.
+  Not a heavy grade that breaks skin.
+- A filmed product beside a generated scene: match the generated to
+  the filmed. Not the reverse.
+- A generated shot that is better than its accepted still: keep the
+  still's colour as the reference. Not the new look.
+- A batch of generated clips: one row per clip with readings and a
+  sample list. Not one grade for all.
+
+Traps: reading a card inside a generated shot as a reference; a retake
+that changes the fix list and is not re-sheeted.
+
+Reopen if: the model or its settings change.

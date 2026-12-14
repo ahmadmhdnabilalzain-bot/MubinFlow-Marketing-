@@ -89,3 +89,21 @@ or close the blinds, set white balance from the grey card by hand,
 hold the shot 3 seconds on the card first, no HDR mode, send the
 original file. The ask goes to the Account Manager to send to
 Khalid's team.
+
+## Choosing
+
+- A crew on set: a written brief with a grey card, a colour chart in
+  the first frame, the camera log setting and the white balance fixed.
+  Not a note to "shoot neutral": it cannot be measured.
+- A creator or client on a phone: lock exposure and white balance,
+  film in the phone's standard (SDR) mode where HDR is not wanted, ask
+  for a neutral in frame. Not auto settings: they drift in a take.
+- Footage that already arrived badly shot: judge it, list the faults,
+  send back what a grade cannot cure. Not a heavier grade.
+- A shoot with no chart: a neutral in frame and the limit written in
+  the pass. Not a claim of accuracy.
+
+Traps: asking for a look on set instead of a clean capture; a brief
+that arrives after the shoot.
+
+Reopen if: the camera or phone model changes.

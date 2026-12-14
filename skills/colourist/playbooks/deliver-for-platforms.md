@@ -55,3 +55,41 @@ note for `video-deliverable`.
 ## Effort
 
 20 minutes per film.
+
+## Settings and numbers to check (read 2026-12-14)
+
+Platform settings the Film Editor exports with, so the grade is not
+blamed for them (YouTube's own page [S13001]; take the other
+platforms from the platform-specs pack):
+
+- MP4, H.264 High Profile, 4:2:0, closed GOP, fast start, no edit
+  lists; BT.709 tags; limited range. A full-range file is converted to
+  limited by YouTube, so deliver limited.
+- SDR 1080p at 24 to 30 frames a second: recommended 8 Mbps; 60 frames
+  a second 12 Mbps. HDR 1080p: 10 Mbps.
+- Probe: the master names primaries, transfer, matrix and range in
+  one line. Starting point: write that line in the note.
+- EBU R 103's total range for 8-bit is 1 to 254; preferred 5 to 246
+  [S13002]. A broadcast channel's own sheet wins when it has one.
+
+Rule: the grade note gives levels (peak, floor, clipped share) and
+tags; the export settings are the Film Editor's. If a shift appears,
+change one thing at a time in the order: tag, range, bitrate, grade.
+
+## Choosing
+
+- One film to web and phones: one graded master, several exports. Not
+  one grade per platform: they drift apart in the archive.
+- A TV spot with a channel sheet: the sheet's limits and R 103, then
+  the file. Not the social ceiling: it is stricter on peaks and looser
+  on range.
+- A client who sees "a different colour" on one phone: diagnose by the
+  order above on that phone's player. Not a regrade.
+- A deliberately dark or flat film: test the stored copy at the
+  recommended bitrate and say what survived. Not the master alone.
+
+Traps: judging the grade on the master but the platform on a stored
+720p; a master with a wrong range flag that every platform treats
+differently.
+
+Reopen if: the destination list changes or a platform page changes.

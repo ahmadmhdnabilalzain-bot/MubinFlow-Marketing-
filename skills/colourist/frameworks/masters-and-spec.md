@@ -95,3 +95,21 @@ Tharwa Advisory brand film with a smooth studio gradient: ask for a
 ProRes 422 HQ master (10-bit) and an H.264 upload copy; probe shows
 BT.709 on three tags, range `tv`, peak 93 per cent. A cinema file is
 not requested, so none is promised.
+
+## Choosing
+
+- Social and web only: one SDR BT.709 limited-range master at the
+  platform's best upload size. Not a cinema master.
+- A broadcast or cinema destination with a sheet: the sheet's numbers.
+  Not this pack's starting points.
+- An outdoor screen: ask for the screen's peak and its spec; the grade
+  must survive its brightness. Not a phone-class grade.
+- An archive: the highest bit depth the grade master has, with the CDL
+  and LUT. Not an upload copy.
+- A deliverable list with a size and codec: from the platform-specs
+  pack. Not memory.
+
+Traps: promising a figure before reading the spec; no probe before the
+file leaves.
+
+Reopen if: a destination's spec changes.
