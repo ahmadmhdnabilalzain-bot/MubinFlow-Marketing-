@@ -5360,8 +5360,23 @@ The owner's words are in
   horizontal galleries and split-text reveals; magnetic links, a
   cursor follower and hairline glass borders. Build the hero and
   navigation first and lock the visual quality before going further.
-- **Decided**: this instruction supersedes 4dx for GSAP. GSAP and its
-  plugins (ScrollTrigger, SplitText) are allowed from the next
-  section on. The hero is built in lab/cap-layoutsys/hero/ and the old
+- **Correction (owner, same day)**: "I mentioned GSAP by mistake.
+  Avoid it." 4dx stands: no GSAP. Pinning, horizontal galleries and
+  split-text reveals are built with Lenis, Motion, CSS scroll-driven
+  animation and our own split code.
+- **Decided**: the hero is built in lab/cap-layoutsys/hero/ and the old
   demos are deleted. The owner sees the hero, with the reference next
   to it, before any further section is built.
+
+### 4ja. Every owner rule is the agent's rule (owner, 14 Dec)
+
+- **Owner**: all the avoid rules the owner shares (the 12-item list,
+  the placeholder-art ban, the hero rules, the earlier anti-slop
+  lists) must be rules the web agent itself follows, not only the
+  training units. The owner is not sure the agent follows them.
+- **Decided**: one binding never list in the web pack, read as step
+  one of every build and review, its item titles inline in SKILL.md
+  so they reach the generated agent's prompt, the taste pack's slop
+  lists folded in where they touch web work, and an adversarial eval
+  of tempting briefs. Then a cold build by the agent itself, audited
+  item by item, answers whether it follows them.
