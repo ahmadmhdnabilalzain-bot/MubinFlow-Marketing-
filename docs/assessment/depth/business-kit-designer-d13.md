@@ -164,3 +164,18 @@ Replaces the structural score above for these files. Before to after.
   library/f2/specify-the-print-job.md: 2 to 3 each.
 Not read in full, so unscored: card and brochure libraries, sector
 files, remaining f2 and j3 library files.
+Also read in full and given a Choosing section (2 to 3 each unless
+noted): find-the-direction, deliver-editable-sources,
+make-social-and-whatsapp-kit, make-the-vcard-and-qr, open-the-kit-job,
+plan-the-book-print, release-before-signature, run-the-confirm-gate,
+take-changes-after-signoff, triage-a-small-budget,
+write-the-company-profile; frameworks arabic-setting-and-kashida (read
+to the justify rules only), bilingual-options, formats-and-libraries,
+data-charts, halal-and-municipality-claims, profile-core-order,
+what-we-never-state, sector-contracting, sector-health,
+sector-hospitality, sector-professional-services, sector-trade.
+Choosing in these is written from each file's own rules; no new
+outside sources were read for them (2 to 2 on depth).
+Still without Choosing: card and brochure libraries, studied-cards,
+studied-profiles, najma-print-spec (library files, not methods).
+
