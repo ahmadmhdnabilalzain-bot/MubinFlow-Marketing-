@@ -556,3 +556,41 @@
 - tier: P
 - supports: 18 characters a second unless noted; event 20 frames to 6 seconds;
   IMSC1.1 37 characters a row, 2 rows; closed captions 32 a row
+
+## S13927
+- title: Solar position equations and the Astral library, cross-checked
+- publisher: NOAA Global Monitoring Laboratory; Astral project
+- url: https://gml.noaa.gov/grad/solcalc/calcdetails.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: sun elevation, sunrise and sunset for Dubai on the 15th of each
+  month
+
+## S13928
+- title: Hyperfocal distance
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Hyperfocal_distance
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: formula H = f squared over N c plus f; circle of confusion
+
+## S13925
+- title: Mains electricity by country
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Mains_electricity_by_country
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: UAE 230 V, 50 Hz, citing IEC 2020 and the Abu Dhabi wiring
+  regulations
+
+## S13929
+- title: Decibel
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Decibel
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 20 log10 of 2 is 6.02 dB per doubling of amplitude

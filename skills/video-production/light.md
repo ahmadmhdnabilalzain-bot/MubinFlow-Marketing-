@@ -239,3 +239,21 @@ fill. The doctor wears a white coat: expose for the face, lower
 exposure by a third of a stop. Reception glass mirrors the phone: use a
 black cloth. Done when a test still shows both eyes lit, the coat with
 visible folds, and one colour of light.
+
+## Choosing
+
+- Soft, flattering face light outdoors: the first 33 minutes after
+  sunrise or before sunset, or open shade at midday; not full sun
+  above 60 degrees.
+- A summer midday shoot that cannot move: shade or a diffuser
+  larger than the face, with a white reflector for fill; not bare
+  sun with a hat brim as the only fix.
+- A winter midday shoot: the sun stays under 45 degrees, so the sun
+  is a workable key; not an automatic reason to go indoors.
+- Brightness short of a stop or two: move the lamp closer; not
+  higher ISO, which adds noise.
+- A shallow focus look in bright sun: ND to keep the aperture wide;
+  not a faster shutter, which breaks the motion blur.
+- Near alternative: a black-and-white check on a phone (grey
+  mode) to read contrast before the first take.
+- Numbers: [light-numbers.md](light-numbers.md) (sun, ND, distance).

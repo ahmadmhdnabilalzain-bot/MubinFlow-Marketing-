@@ -155,3 +155,37 @@ lower end, a pause after the date. Done when the monitor reports no
 plosives or echo, the takes are logged, and Hessa has approved the
 final wording (the content is dated and checked, no promise of a tax
 outcome).
+
+## Numbers for placing a microphone (computed 2026-12-14)
+
+Sound level from a small source falls by 6 dB each time the distance
+doubles in open space (20 times the base-10 logarithm of 2 is 6.02)
+[S13929]. A
+microphone 20 cm from the mouth sits 18 dB above the same voice at
+1.6 m (three doublings), which is why a clip-on or a close
+shotgun beats a phone held at arm's length: the voice rises against
+the room noise by that amount. Room noise does not change with the
+distance of the microphone.
+
+- A voice at 60 dB at 1 m with a room at 40 dB gives a 20 dB gap;
+  at 2 m the voice is 54 dB, a 14 dB gap, audible as room; at 4 m
+  the gap is 8 dB and the voice sounds distant. The aim is a gap of
+  at least 20 dB at the capsule [judgment].
+- Recording level: peaks at about minus 12 dBFS leave 12 dB of
+  headroom for a laugh or a shout; clipping is not repairable, a
+  quiet recording is [judgment].
+- A mic 5 cm off axis changes tone more than 5 cm of distance
+  changes level: keep it pointed at the mouth.
+
+## Choosing
+
+- One presenter, moving: a clip-on or a boom near the mouth; not a
+  camera microphone, which hears the room more than the voice.
+- A seated interview in a quiet room: a close small-diaphragm or
+  clip-on on each person; not one mic between two.
+- A noisy location (a souk, a car park): shorten the distance, add a
+  windshield, record a room-tone minute; not a loud gain setting.
+- A phone alone: the phone's bottom microphone near the mouth and
+  a plan to repair; not across a table.
+- Near alternative: re-record the line as a voice-over in a quiet
+  room when the location cannot be fixed.

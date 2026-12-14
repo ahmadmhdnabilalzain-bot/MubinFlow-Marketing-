@@ -217,3 +217,55 @@ The pour is conformed to the project rate in the edit. A push-in of
 frame for half a second. Whether the stream is smooth:
 `viewer-or-check`. Done when the pour clip has no bars in its
 preview and the cup edge is not blown out on a still.
+
+## Numbers for lenses and depth of field (computed 2026-12-14)
+
+The hyperfocal distance is H = f squared divided by N times c, plus
+f, where f is the focal length, N the f-number and c the circle of
+confusion [S13928]. The near and far limits of acceptable focus
+follow from H and the subject distance. Computed with c of 0.030 mm
+for full frame, 0.025 mm for Super 35 and 0.0081 mm for a phone's
+small sensor (0.030 divided by a crop factor near 3.7; a convention,
+not a law) [S13928][judgment]:
+
+| Setup | Subject at | In focus from | to | Depth |
+|---|---|---|---|---|
+| Full frame 85 mm f/1.8 | 2 m | 1.97 m | 2.03 m | 6 cm |
+| Full frame 85 mm f/5.6 | 2 m | 1.91 m | 2.09 m | 18 cm |
+| Full frame 35 mm f/2.8 | 2 m | 1.76 m | 2.31 m | 55 cm |
+| Super 35 50 mm f/2.8 | 2 m | 1.90 m | 2.12 m | 22 cm |
+| Full frame 24 mm f/8 | 3 m | 1.34 m | infinity | all |
+| Phone main lens, f/1.8 | 1.5 m | 1.03 m | 2.76 m | 1.7 m |
+| Phone main lens, f/1.8 | 0.5 m | 0.43 m | 0.59 m | 15 cm |
+
+- A portrait lens wide open leaves 6 cm in focus at 2 m: a talking
+  head that leans forward goes soft. Stop to f/4 or f/5.6, or ask
+  the person to stay still, or use a wider lens from closer.
+- A phone keeps almost everything sharp beyond 1 m, which is why
+  its "shallow depth" is software blur, and why a product at 50 cm
+  does have a thin focus zone: focus on the label's edge, not the
+  box's front.
+- A 24 mm lens at f/8 focused at 3 m holds everything from 1.3 m to
+  infinity: the interior and real-estate setting.
+
+Shutter and flicker on 50 Hz mains (UAE, 230 V at 50 Hz [S13925]):
+mains lamps pulse at 100 Hz, so a clean exposure is a whole multiple
+of 1/100 s. The 180 degree shutter is 1/48 at 24 fps, 1/50 at 25 fps
+(clean), 1/60 at 30 fps (bands), 1/100 at 50 fps (clean), 1/120 at 60
+fps (bands) and 1/240 at 120 fps (bands). So under mains lamps: 25
+or 50 fps at the 180 degree shutter, or any rate with 1/100 s or
+1/50 s fixed. Daylight and flicker-free lamps have no limit.
+
+## Choosing
+
+- A talking head, lens at f/2 or wider: move the subject further
+  from the background and keep the head still; not focus peaking
+  alone, which cannot cure a 6 cm zone.
+- A product close-up on a phone: tap focus on the nearest label
+  edge and lock it; not autofocus, which hunts at 50 cm.
+- An interior with mixed distances: 24 mm at f/8 and focus at 3 m;
+  not wide open.
+- Lamps indoors with a phone: 25 fps and 1/50; not 30 fps at
+  1/60, which bands under UAE mains.
+- Near alternative: a rented cine lens or a gimbal with a larger
+  sensor, when the brief needs real shallow focus on a person.
