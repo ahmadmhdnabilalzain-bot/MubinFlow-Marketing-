@@ -696,3 +696,13 @@ bot wall), so the law's articles were not read there.
 - supports: nothing. Their help centres were not read as text this
   session (script-rendered or login-bound). Everything the library says
   about them is judgment, marked, and every paid one needs the owner
+## S11003
+- title: Pin features of Instagram, Facebook, YouTube, Telegram
+- publisher: platform help centres
+- url: https://help.instagram.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: nothing. The pin pages were not read as text this session
+  (script-rendered or the ids I tried returned no page). Pin advice in the
+  library is judgment, marked, and the admin screen is checked on the day
