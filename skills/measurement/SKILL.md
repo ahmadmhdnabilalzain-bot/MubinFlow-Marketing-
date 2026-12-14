@@ -75,9 +75,9 @@ then the lines it points to, not a cut of the first bytes.
   [google-ads-upload-errors.md](google-ads-upload-errors.md), "Exact values".
 - "Refund or cancelled sale in Google Ads", "retract", "undo", "the import
   was wrong": [google-ads-adjustments.md](google-ads-adjustments.md).
-- "(unassigned imported)", "match rate", "% imported":
-  [ga4-import-and-dedup.md](ga4-import-and-dedup.md), "After an upload".
-  "How many tabs or charts": [event-limits.md](event-limits.md).
+- "(unassigned imported)", "match rate", "% imported", "did the upload
+  work": [ga4-import-and-dedup.md](ga4-import-and-dedup.md), "After an
+  upload". "How many tabs, charts, cards": [event-limits.md](event-limits.md).
 
 ## How to use the pack
 

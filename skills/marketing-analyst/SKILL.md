@@ -139,9 +139,19 @@ Task words to file:
   limits](frameworks/reporting-tool-limits.md), "Users are not
   additive".
 - "import failed", "imported events", "unassigned imported",
-  "cards per dashboard", "AI Mode report date": [tool
+  "AI Mode report date": [tool
   limits](frameworks/reporting-tool-limits.md), "Facts held in the
   shared packs", which names the measurement and google-data files.
+- "did the upload work", "% imported", "match rate", "validate the
+  import": [tool limits](frameworks/reporting-tool-limits.md), "Facts
+  held in the shared packs"; the labels: [import](
+  ../measurement/ga4-import-and-dedup.md), "After an upload".
+- "cards per dashboard", "how many cards", "GA4 dashboard": [tool
+  limits](frameworks/reporting-tool-limits.md), "Limits"
+  (15 standard, 30 premium).
+- "Business Profile", "Google Maps profile", "calls and directions",
+  "which profile metrics": [tool limits](frameworks/
+  reporting-tool-limits.md), "Business Profile performance".
 - "monthly report": [monthly report](playbooks/monthly-client-report.md)
   and the [client report template](templates/client-report.md).
 - "we do not have access", "they insist on the number":

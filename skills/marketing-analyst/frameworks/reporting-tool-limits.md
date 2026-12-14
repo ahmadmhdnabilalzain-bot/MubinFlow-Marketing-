@@ -22,10 +22,12 @@ you choose how to build or cite a report.
 - GA4 charts are subject to the GA4 Data API quotas; the report's
   token-usage dialog shows use per chart [S37300].
 - Charts per page, data sources per report, pages per report: no
-  number on Google's pages read [S37300]. Limits for GA4 reports,
-  explorations and dashboards (cards per report: none published):
-  [event limits](../../measurement/event-limits.md), "Read again on
-  2026-12-14".
+  number on Google's pages read [S37300]. GA4's own dashboard (not
+  Looker Studio) is capped: 15 cards per dashboard on a standard
+  property, 30 on a premium one; no API support, segments or
+  card-level comparisons [S40700]. More limits for GA4 reports and
+  explorations: [event limits](../../measurement/event-limits.md),
+  "Read again on 2026-12-14".
 
 ## What is not published
 
@@ -88,9 +90,14 @@ Quote that file's date; do not copy it.
 - A row that cannot be attributed (the imported value as GA4
   spells it): the same two files, "Labels". Quote it as that file
   spells it.
-- Dashboard card limits in the reporting tools: the G1 files in
-  [measurement](../../measurement/SKILL.md); this file holds only
-  the Data Studio limits above.
+- Dashboard card limits: GA4 dashboard 15 cards (standard) or 30
+  (premium) [S40700], above; Looker Studio has no published cap.
+  Other GA4 limits: [event limits](../../measurement/event-limits.md).
+- The number GA4 shows after an upload: "% imported" and "Match
+  rate" (cost, item, custom event data); user and event imports show
+  neither [S40701]; table in [import and
+  de-duplication](../../measurement/ga4-import-and-dedup.md), "After
+  an upload". Say which import, then quote the label as written.
 
 ## Campaign case check: a finding in its own right
 
@@ -165,3 +172,21 @@ query reports 8,400 total users, because 1,800 people arrived through
 more than one channel. Revenue AED 84,000 gives AED 10.00 a user on
 the right count, not AED 8.24 on the sum, which understates the
 value of each user by 18%.
+
+## Business Profile performance: the metrics Google shows
+
+Read 2026-12-14 on Google's help page [S40702]. The performance
+view lists 12 metrics; only those that apply to the business appear:
+Interactions (summary of all interactions), Searches (search terms;
+updated at the start of each month, up to five days to show),
+Views (people viewing the profile on Search and Maps; unique, once a
+day), Directions, Calls (taps on the call button; needs a phone
+number), Website clicks, Messages (different conversations),
+Bookings (needs a booking provider), Booking clicks (hotels only),
+Products, Menus (per user per day) and Offers.
+
+- Report only the metrics the client's view shows; never fill a
+  missing one with zero. Name each as above. API names (`CALL_CLICKS`
+  and so on): [reporting APIs](reporting-apis.md).
+- Views are people, counted once a day, so they sit below the profile
+  and email notification counts [S40702].

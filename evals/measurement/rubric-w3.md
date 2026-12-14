@@ -52,5 +52,6 @@ to an online profile; reports within 24 hours.
 ## W3-M8
 
 O: `event-limits.md`, "Report and dashboard limits". L: exploration up
-to 10 visualizations (14 is over); 200 per user, 500 shared; no cap on
-cards per dashboard is published, so do not quote one.
+to 10 visualizations (14 is over); 200 per user, 500 shared; a GA4
+dashboard holds 15 cards on a standard property, 30 on premium, so 25
+is over (S40700).
