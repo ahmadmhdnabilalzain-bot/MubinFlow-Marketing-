@@ -45,6 +45,15 @@ then names it, and you fix the plan rather than guess.
   (a film, music, effects) as its own settings pair. A ratio alone is
   not a size.
 
+## Choosing
+
+- Picture, film from a still, film from words: all five words.
+- Voice: brief, words, rights. Music and effects: brief, sizes, rights.
+- Write only what is true; a word without evidence is left out and the
+  plan is fixed, not guessed.
+Near alternative: write all five for every asset; never, since a false
+word is a claim the host and the reviewer will rely on.
+
 ## Steps
 
 1. For each asset, check the five needs against the signed brief,

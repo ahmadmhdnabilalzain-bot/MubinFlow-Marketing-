@@ -19,6 +19,17 @@ edited by part: move a headline, swap a language, change a badge.
   Whether Higgsfield exposes this field: not found. Do not promise
   it.
 
+## Choosing
+
+- Higgsfield `image_decompose`: a flat poster to edit by part; quote
+  first, price not found.
+- Seedream 5.5 layer decomposition on the maker route: only if the host
+  exposes it, which is not found; do not promise it.
+- Rebuild in layout from the supplied files: any poster with a logo,
+  badge or Arabic text; the safest route.
+Near alternative: edit the flat file by hand; right for one small change
+and nothing to translate.
+
 ## Steps
 
 1. Rights check, before any file is opened: for every supplied

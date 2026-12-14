@@ -6,8 +6,8 @@ re-scored by reading are marked "read".
 
 frameworks/fault-causes-cases-film.md | 0
   needs: Choosing, traps, decision rule, source ids
-playbooks/confirm-before-paid.md | 0
-  needs: Choosing, traps, decision rule, source ids
+playbooks/confirm-before-paid.md | 2 (read, was 1)
+  deepened D12: Choosing added
 frameworks/accept-rows.md | 1
   needs: Choosing, decision rule
 frameworks/ai-production-chain.md | 1
@@ -122,30 +122,30 @@ library/open-generation/open-weights-licences.md | 1
   needs: Choosing, decision rule
 library/open-generation/playbook-open-generation-run.md | 1
   needs: Choosing, decision rule, source ids
-playbooks/aerial-drone-and-time-lapse.md | 1
-  needs: Choosing, decision rule, source ids
-playbooks/ai-characters-across-shots.md | 1
-  needs: Choosing, decision rule
+playbooks/aerial-drone-and-time-lapse.md | 2 (read, was 1)
+  deepened D12: Choosing added
+playbooks/ai-characters-across-shots.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/arabic-text-model-test.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/audit-first-attempt.md | 2 (read, was 1)
   deepened D12: Choosing added
-playbooks/bulk-programme.md | 1
-  needs: Choosing, decision rule, source ids
+playbooks/bulk-programme.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/client-in-the-room.md | 1
   needs: Choosing, decision rule, source ids
 playbooks/composite-or-generate.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
-playbooks/crowd-people-and-contact.md | 1
-  needs: Choosing, decision rule, source ids
+playbooks/crowd-people-and-contact.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/design-a-shot.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/film-from-a-still.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/film-from-words.md | 2 (read, was 1)
   deepened D12: Choosing added
-playbooks/layered-poster.md | 1
-  needs: Choosing, decision rule, source ids
+playbooks/layered-poster.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/mascot-held-across-clips.md | 2 (was 1, read)
   deepened D12: Choosing, traps, rules
 playbooks/match-generated-to-live.md | 1
@@ -208,8 +208,8 @@ library/open-generation/open-models-and-hosting.md | 2
   needs: Choosing
 playbooks/after-a-refusal.md | 2 (read, was 1)
   deepened D12: Choosing added
-playbooks/batch-variants-and-localisation.md | 2
-  needs: Choosing
+playbooks/batch-variants-and-localisation.md | 2 (read, was 1)
+  deepened D12: Choosing added
 playbooks/choose-the-model.md | 2 (read, was 1)
   deepened D12: Choosing added
 playbooks/make-a-full-film.md | 2 (read, was 1)

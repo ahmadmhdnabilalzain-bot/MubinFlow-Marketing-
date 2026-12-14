@@ -18,6 +18,15 @@ list from the production plan; where a crowd is needed, a clip from the
 client or a licensed clip with its licence row. All people are AI
 characters; no real person is shown without the consent rows.
 
+## Choosing
+
+- One or two people in frame: the safe range.
+- Three to five: only far apart enough to read, or made in two halves.
+- Contact: by cuts (reach, cut, met, reaction), never one generated take.
+- A crowd: the client's or a licensed clip first; generated only from far.
+Near alternative: a composite of real extras; fits a hero crowd and
+needs a shoot day and releases.
+
 ## Steps
 
 1. Count the people the story needs in one frame and cut the number:
