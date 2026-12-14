@@ -1,5 +1,8 @@
 # Playbook: optimise store conversion
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Trigger: an e-commerce client (Rimal Roastery) with weak product-page,
 basket or checkout rates. Output: findings and tests in a `cro-audit`.
 Effort: 1 to 2 days. Shared store practice is in the

@@ -1,5 +1,8 @@
 # Playbook: improve a page with too little traffic to test
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Decision rule: decline a test when the size check says more than 8
 weeks of all traffic; offer bigger evidence-led changes, a near metric,
 and a before-and-after block with a stated limit. Do not offer a test at

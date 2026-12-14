@@ -1,5 +1,7 @@
 # Friction and anxiety
 
+Verified: 2026-12-14 (Baymard abandonment page read 2026-12-14 [S15722].)
+
 Use when finding why people who want the offer do not act. Friction
 is effort; anxiety is fear of a bad outcome. They need different fixes
 and are measured differently, so classify every finding.

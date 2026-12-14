@@ -1,5 +1,8 @@
 # Playbook: research users for conversion
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Trigger: the funnel shows where, and you need why; or no data exists.
 Output: a research note with themes and hypotheses, graded B.
 Effort: 1 to 3 days depending on method.

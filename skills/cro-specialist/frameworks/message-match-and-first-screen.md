@@ -1,5 +1,8 @@
 # Message match and the first screen
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Use for any page that receives paid, email or social traffic, and for
 every audit. Do not use it to argue that one headline is always best.
 

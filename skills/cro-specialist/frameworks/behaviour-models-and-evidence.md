@@ -1,5 +1,8 @@
 # Behaviour models and the evidence behind them
 
+Verified: 2026-12-14 (Fogg page re-read 2026-12-14 [S15726]; other models as
+cited.)
+
 Use this file when you are about to justify a recommendation with a
 model, law or "best practice". Grade the evidence before you cite it.
 Do not use a model as proof; use it to generate a hypothesis and say

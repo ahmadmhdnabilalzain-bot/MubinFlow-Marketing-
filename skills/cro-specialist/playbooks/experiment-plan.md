@@ -1,5 +1,8 @@
 # Playbook: design and analyse an A/B test
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Trigger: a Test-lane hypothesis. Output: `experiment-plan`
 ([template](../templates/experiment-plan.md)), later the read-out.
 Effort: 2 to 3 hours to plan, 1 hour to analyse. Rules and numbers are

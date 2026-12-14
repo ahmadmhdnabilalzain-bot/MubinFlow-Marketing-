@@ -29,6 +29,11 @@ const FILES = {
     'frameworks/demand-creation-capture', 'frameworks/creative-lever',
     'frameworks/ltv-and-payback', 'frameworks/guaranteed-buy-pacing',
     'frameworks/when-to-call-a-lift-test', 'frameworks/channel-roles',
+    'frameworks/automation-governance', 'playbooks/accept-or-constrain-automation',
+    'playbooks/scale-decision', 'playbooks/weekly-review',
+    'frameworks/risk-controls', 'frameworks/testing-roadmap',
+    'frameworks/platform-rep-advice', 'playbooks/budget-allocation',
+    'playbooks/kpis-and-guardrails', 'playbooks/measurement-governance',
   ],
   'marketing-strategist': [
     'playbooks/competitor-analysis', 'playbooks/budget-forecast',
@@ -37,7 +42,7 @@ const FILES = {
 };
 const IDS = {
   'cro-specialist': [15700, 15727],
-  'performance-lead': [15708, 15716],
+  'performance-lead': [15708, 15718],
   'marketing-strategist': [15700, 15703],
 };
 

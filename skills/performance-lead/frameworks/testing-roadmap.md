@@ -1,5 +1,8 @@
 # Prioritising a testing roadmap
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Use this each month to choose which tests run. Test design and
 statistics are in the [measurement pack](../../measurement/SKILL.md)
 and the CRO specialist's craft; this file is about choosing and
@@ -100,6 +103,23 @@ time 2: score 32) because spam and unqualified leads inflate cost per
 qualified lead. Roadmap: month 1 form; month 2 landing page;
 month 3 Arabic search; remarketing waits for the consent check in the
 compliance pack.
+
+## Choosing
+
+- One account, few tests a month: score with the ICE form, run the top one
+  at a time. Does not fit: parallel tests on the same audience.
+- Low conversion volume: tests on high-contrast changes only (offer,
+  angle, page); skip small tweaks.
+- A new account: the default plan above before any custom test.
+- Platform rep suggests a test: require a hypothesis, a metric and a stop
+  rule; see [platform rep advice](platform-rep-advice.md).
+- Peak season: freeze testing two weeks before and read after.
+
+## More traps
+
+- Ranking by enthusiasm; the cost score must include approval days.
+- Testing the same thing again because the last result was inconvenient.
+- Overlapping tests that share an audience.
 
 ## Failure modes
 

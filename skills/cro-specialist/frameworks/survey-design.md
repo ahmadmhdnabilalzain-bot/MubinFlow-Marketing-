@@ -1,5 +1,8 @@
 # Survey design for conversion work
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Use when writing on-site, exit, post-purchase or post-enquiry
 questions. Do not survey when a recording or analytics answer is
 cheaper; surveys explain why, they do not measure how much.

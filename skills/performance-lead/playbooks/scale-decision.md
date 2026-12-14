@@ -1,5 +1,8 @@
 # Playbook: decide to scale spend up or down
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 **Trigger.** A channel is green for two reads, lost impression share
 to budget is high, or a channel is red or the diary is full.
 **Inputs.** `work-request` (a client ask for more or less spend),
@@ -113,6 +116,23 @@ Action: cut Abu Dhabi search budget 30 per cent for 10 days and hold
 Al Ain flat (diary 70 per cent). Keep maps and call-only assets that
 need no budget change. Reverse when the diary falls below 80 per
 cent.
+
+## Choosing
+
+- All conditions above hold and marginal return clears break-even: scale
+  by 15 to 25 per cent a week, not more.
+- Healthy average, weak marginal: scale sideways (new audiences, queries,
+  formats) before up.
+- Status Limited by inventory: scaling up is impossible; go sideways.
+- Capacity close to full: hold or scale down; see the capacity steps.
+- Peak season: scale only as far as last year's curve allows; check
+  auction cost first (seasonality file).
+
+## More traps
+
+- Scaling on a week lifted by a promotion.
+- Raising budget and target in the same week.
+- Counting a platform-reported gain as the reason to scale.
 
 ## Failure modes
 

@@ -1,5 +1,8 @@
 # Offers, urgency and the line into dark patterns
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Use when shaping lead magnets, guarantees, discounts or urgency, and
 whenever a requester asks for a tactic that feels manipulative.
 

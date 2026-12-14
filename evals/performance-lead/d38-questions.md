@@ -215,3 +215,23 @@ A null lift result: what must you state?
 Expected answer: The smallest lift the test could see; not "the channel does
 nothing".
 File: `frameworks/when-to-call-a-lift-test.md`
+
+### D38-Q33 (core)
+How long can a Google learning status last and what triggers it?
+
+Expected answer: Never over 7 days; new or reactivated strategy, composition
+change, or a goal change.
+File: `frameworks/automation-governance.md`
+
+### D38-Q34 (expert)
+Do budget or target edits trigger learning on Google?
+
+Expected answer: No; changes to budgets, targets, creatives or targeting never
+trigger learning or remove history.
+File: `frameworks/automation-governance.md`
+
+### D38-Q35 (selection)
+Status Limited by inventory: raise target or widen reach?
+
+Expected answer: Widen targeting or keywords; do not raise the target.
+File: `frameworks/automation-governance.md`

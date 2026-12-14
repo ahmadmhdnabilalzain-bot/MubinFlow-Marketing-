@@ -1,5 +1,8 @@
 # Playbook: specify a landing page
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Trigger: a new campaign, a rebuild, or an audit finding that needs a
 new page. Output: `landing-page-spec`
 ([template](../templates/landing-page-spec.md)). Effort: 3 to 5 hours.

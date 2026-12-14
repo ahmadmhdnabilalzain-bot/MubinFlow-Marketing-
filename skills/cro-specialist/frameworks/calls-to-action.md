@@ -1,5 +1,8 @@
 # Calls to action
 
+Verified: 2026-12-14 (GOV.UK and Google Pay pages read 2026-12-14
+[S15721][S15723].)
+
 Use when writing or judging buttons, links, WhatsApp, phone and
 booking routes. For the page-level layout see
 [message match](message-match-and-first-screen.md).

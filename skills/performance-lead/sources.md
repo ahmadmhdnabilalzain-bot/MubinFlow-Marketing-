@@ -1178,3 +1178,21 @@ Every volatile fact in this pack carries a tag from this list.
 - retrieved: 2026-12-14
 - tier: P
 - supports: rating not an auction input; vendor averages; sitelinks
+
+## S15717
+- title: About bid strategy statuses
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6263057
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: learning up to 7 days; limited causes; misconfigured
+
+## S15718
+- title: About Smart Bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7065882
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Smart Bidding strategies; label change June 2026

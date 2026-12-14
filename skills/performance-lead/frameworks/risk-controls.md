@@ -1,5 +1,7 @@
 # Risk controls: caps, alerts and the change log
 
+Verified: 2026-12-14 (Google bidding pages read 2026-12-14 [S15710][S15717].)
+
 Use this when setting up a client account, after any spend anomaly,
 and in the weekly review. The aim is that no single mistake can cost
 more than one day of a stated limit.
@@ -111,6 +113,36 @@ Containment: daily budget to AED 400, add negatives for jobs,
 salary, course and DIY terms. Result: the next day's spend is
 AED 590 and the wasted share of clicks falls from 31 to 9 per cent.
 The change log records time, negatives added and the reason.
+
+## Platform limits that shape the caps, read 2026-12-14
+
+- Target-based strategies may spend up to 2 times the average daily budget
+  on a day; the month stays inside the daily average over 30.4 days
+  [S15710]. A daily cap is therefore a monthly cap divided, not a hard
+  daily limit: set alerts at 1.5 times the daily budget.
+- Google announced bidding-system changes for budget-limited Target CPA and
+  Target ROAS campaigns from 17 August 2026 with a tool to adjust targets
+  [S15710]; expect swings and re-check caps after that date.
+- A Limited by budget status means bids are held back [S15717]; do not
+  read it as a spend fault.
+- A misconfigured Maximize strategy on a shared budget shows as
+  misconfigured [S15717]: check it when spend departs from plan.
+
+## Choosing
+
+- Single account, steady spend: monthly cap, daily budget and one alert at
+  1.5 times daily budget.
+- Several campaigns sharing a budget: one portfolio strategy; alert at the
+  shared-budget level.
+- Promotion or peak: temporary caps with an end date, logged.
+- Client card limits: set the platform cap under the card limit.
+- Unattended weekend: alerts routed to a named person with authority to
+  pause, per the hand-off table.
+
+## More traps
+
+- Raising a cap to "see" and forgetting to lower it.
+- Alerts that go to an inbox nobody reads at weekends.
 
 ## When the standard move is wrong
 
