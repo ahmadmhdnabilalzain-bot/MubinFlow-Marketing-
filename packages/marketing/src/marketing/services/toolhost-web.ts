@@ -193,6 +193,7 @@ async function captured(env: MarketingToolEnv, url: string, why: string,
     const r = await tools(env).capture(url, { out: dir,
       seconds: MARKETING_WEB_LIMITS.captureSeconds,
       ...(i.phoneOnly ? { phoneOnly: true } : {}),
+      ...(i.widths ? { widths: i.widths } : {}),
       ...(i.video ? { video: true } : {}) });
     if (!r.ok) return said(r.status, r.why, { whose: why });
     const { out: _o, files, ...m } = r.manifest;

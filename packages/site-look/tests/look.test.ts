@@ -155,3 +155,24 @@ d("a page behind a sign-in", () => {
     expect((await ask(port, "/") as any).ok).toBe(true);
   });
 });
+
+d("a look at chosen widths", () => {
+  it("adds the top of the page at each width, and where it overflows",
+    async () => {
+      const { port } = mk();
+      const r: any = await port.look("c1", { address: `${site.url}/`,
+        view: "desktop", allowed: [site.host], widths: [320, 1280] });
+      expect(r.ok).toBe(true);
+      const w = r.looked.widthPictures;
+      expect(w.map((x: any) => x.width)).toEqual([320, 1280]);
+      expect(w.every((x: any) => typeof x.overflowX === "boolean"))
+        .toBe(true);
+      expect(r.looked.pictures.length).toBeGreaterThan(0);
+    }, 60000);
+
+  it("gives no width pictures when none were asked", async () => {
+    const { port } = mk();
+    const r: any = await ask(port, "/");
+    expect(r.looked.widthPictures).toBeUndefined();
+  }, 60000);
+});

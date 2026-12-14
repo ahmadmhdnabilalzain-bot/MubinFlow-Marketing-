@@ -186,6 +186,7 @@ export * from "./marketing-taste-score-sheet";
 export * from "./marketing-toolhost-report-input";
 export * from "./marketing-tools";
 export * from "./marketing-tools-admath";
+export * from "./marketing-tools-check";
 export * from "./marketing-tools-figures";
 export * from "./marketing-tools-finish";
 export * from "./marketing-tools-make";

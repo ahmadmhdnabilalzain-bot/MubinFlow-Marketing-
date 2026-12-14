@@ -25,7 +25,8 @@ import {
   MarketingPlatformCampaign, MarketingPost,
   MarketingProcessedEvent, MarketingProviderFunding, MarketingQueueItem,
   MarketingRelease,
-  MarketingScope, MarketingSiteLook, MarketingSpendEntry, MarketingWebUse,
+  MarketingScope, MarketingSiteCheckUse, MarketingSiteLook,
+  MarketingSpendEntry, MarketingWebUse,
   MarketingSitePage, MarketingSiteReading, MarketingSiteSurvey,
   MarketingLinkedAccount, MarketingProfileReading, marketingAddressKey,
   MarketingStandingRelease,
@@ -136,6 +137,7 @@ export const MARKETING_COLLECTIONS = {
   conversation: def(MarketingConversation, (r) => r.id),
   "site-look": def(MarketingSiteLook, (r) => `${r.task}/${r.n}`, true),
   "web-use": def(MarketingWebUse, (r) => `${r.task}/${r.n}`),
+  "site-check-use": def(MarketingSiteCheckUse, (r) => `${r.task}/${r.n}`),
   // The survey of the client's own site (LEDGER 4bl): its pages, a
   // cheap read of each, the whole, the accounts it links and what
   // each profile shows to anyone.

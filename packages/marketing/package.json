@@ -19,6 +19,7 @@
     "@payroll/marketing-delivery-profiles": "workspace:*",
     "@payroll/marketing-reader-panel": "workspace:*",
     "@payroll/marketing-runner": "workspace:*",
+    "@payroll/marketing-site-check": "workspace:*",
     "@payroll/marketing-stranger-test": "workspace:*",
     "@payroll/marketing-web-capture": "workspace:*",
     "@payroll/marketing-web-read": "workspace:*",

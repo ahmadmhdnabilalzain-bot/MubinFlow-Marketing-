@@ -40,14 +40,16 @@ async function maxScroll(page) {
 }
 
 // BAR_CHECK_SHOTS=<dir> saves every tour screenshot as evidence.
-function keepShot(png, width, y) {
+// `onShot(png, width, y)` hands each one to the caller as well.
+function keepShot(png, width, y, onShot) {
+  if (onShot) onShot(png, width, y);
   const dir = process.env.BAR_CHECK_SHOTS;
   if (!dir) return;
   mkdirSync(dir, { recursive: true });
   writeFileSync(`${dir}/${width}-y${y}.png`, png);
 }
 
-async function observe(page, helper, idx, y, shot, covered, vp) {
+async function observe(page, helper, idx, y, shot, covered, vp, onShot) {
   const o = await page.evaluate(() => ({
     sw: document.documentElement.scrollWidth, iw: innerWidth,
     y: Math.round(scrollY),
@@ -62,7 +64,7 @@ async function observe(page, helper, idx, y, shot, covered, vp) {
   const step = { n: idx, y: o.y, overflow: o.sw > o.iw, sw: o.sw, iw: o.iw };
   if (shot) {
     const png = await page.screenshot();
-    keepShot(png, vp.width, step.y);
+    keepShot(png, vp.width, step.y, onShot);
     const rects = await page.evaluate(contentRects);
     step.void = await voidOf(helper, png, rects);
   }
@@ -70,7 +72,7 @@ async function observe(page, helper, idx, y, shot, covered, vp) {
 }
 
 // Walk the page in half-viewport stops; every second stop is a shot.
-export async function tour(page, helper, vp) {
+export async function tour(page, helper, vp, onShot) {
   const steps = [];
   const covered = new Map();
   const first = await page.evaluate(collectText);
@@ -81,7 +83,8 @@ export async function tour(page, helper, vp) {
     await page.evaluate((v) => window.scrollTo(0, v), cur);
     await page.waitForTimeout(SETTLE_MS);
     const shot = idx % 2 === 0 || cur >= max;
-    steps.push(await observe(page, helper, idx, cur, shot, covered, vp));
+    steps.push(await observe(page, helper, idx, cur, shot, covered, vp,
+      onShot));
     if (cur >= max) break;
     y = nextStop(cur, vp.height, max);
   }

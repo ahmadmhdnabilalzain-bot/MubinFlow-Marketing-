@@ -1104,6 +1104,9 @@ importers:
       '@payroll/marketing-runner':
         specifier: workspace:*
         version: link:../runner
+      '@payroll/marketing-site-check':
+        specifier: workspace:*
+        version: link:../site-check
       '@payroll/marketing-stranger-test':
         specifier: workspace:*
         version: link:../stranger-test
@@ -1678,6 +1681,28 @@ importers:
       linkedom:
         specifier: 0.18.15
         version: 0.18.15
+      playwright-core:
+        specifier: 1.63.0
+        version: 1.63.0
+    devDependencies:
+      '@types/node':
+        specifier: 22.20.7
+        version: 22.20.7
+      tsx:
+        specifier: 4.23.15
+        version: 4.23.15
+
+  packages/site-check:
+    dependencies:
+      '@payroll/contract':
+        specifier: workspace:*
+        version: link:../contract
+      '@payroll/marketing-site-judge':
+        specifier: workspace:*
+        version: link:../site-judge
+      '@payroll/marketing-site-look':
+        specifier: workspace:*
+        version: link:../site-look
       playwright-core:
         specifier: 1.63.0
         version: 1.63.0

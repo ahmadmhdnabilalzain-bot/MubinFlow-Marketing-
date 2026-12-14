@@ -9,6 +9,9 @@ export type CaptureOptions = {
   out?: string;
   /** Only the phone size (390 wide). */
   phoneOnly?: boolean;
+  /** Pictures at these widths, in place of the desktop and phone
+   * sizes: any of 320, 375, 414, 768, 1024, 1280, 1440, 1920. */
+  widths?: readonly number[];
   /** Record a slow scroll from top to bottom. */
   video?: boolean;
   /** Download the images and videos that were loaded. */
@@ -48,7 +51,7 @@ export type AssetItem = {
 };
 
 export type ViewResult = {
-  size: "desktop" | "phone"; viewport: { w: number; h: number };
+  size: string; viewport: { w: number; h: number };
   pageHeightPx: number; truncated: boolean;
   pictures: { full: string; first: string };
   sections: Section[];

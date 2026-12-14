@@ -4,15 +4,17 @@ import {
   flatGrid, maxEmptyRect, emptyFraction, distinctSizes, dominantSize,
   typeRatio, nextStop, percent, mergeText, maskRects, significantSizes,
   FLAT_TOL,
-} from './lib/bar-check/measure.mjs';
+} from '../packages/site-check/src/bar/measure.mjs';
 import {
   findPlaceholders, hasArabic, isArabicFace, familyList, stackHasArabicFace,
   findLatinRuns, isReordered, stylesChanged, shortLabel,
-} from './lib/bar-check/rules.mjs';
-import { parseArgs, exitCode, formatText } from './lib/bar-check/report.mjs';
+} from '../packages/site-check/src/bar/rules.mjs';
+import {
+  parseArgs, exitCode, formatText,
+} from '../packages/site-check/src/bar/report.mjs';
 import {
   voidsResult, ratioResult, statesResult, sizesResult, firstFrameResult,
-} from './lib/bar-check/checks.mjs';
+} from '../packages/site-check/src/bar/checks.mjs';
 
 function image(w, h, paint) {
   const d = new Uint8ClampedArray(w * h * 4).fill(255);

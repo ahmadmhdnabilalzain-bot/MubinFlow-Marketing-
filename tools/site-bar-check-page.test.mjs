@@ -2,11 +2,11 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
-import { inPage } from './lib/bar-check/arabic.mjs';
-import { collectText } from './lib/bar-check/page-fns.mjs';
+import { inPage } from '../packages/site-check/src/bar/arabic.mjs';
+import { collectText } from '../packages/site-check/src/bar/page-fns.mjs';
 import {
   CTRL_SEL, CTRL_HELPERS, coverCheck, markTargets, contentRects, firstFrame,
-} from './lib/bar-check/page-ui.mjs';
+} from '../packages/site-check/src/bar/page-ui.mjs';
 
 // CI's quick job has no browser: skip these there, run them locally.
 const chromium = (() => {
