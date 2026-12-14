@@ -1115,3 +1115,30 @@ Every volatile fact in this pack carries a tag from this list.
 - tier: P
 - supports: open-source MMM; ROI, response curves, allocation; priors;
   controls; geo- level data
+
+## S15710
+- title: About Target ROAS bidding
+- publisher: Google
+- url: https://support.google.com/google-ads/answer/6268637
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: minimums by campaign type; value rules; 2x daily spend; no bid adj
+
+## S15711
+- title: About attribution models
+- publisher: Google
+- url: https://support.google.com/google-ads/answer/6259715
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: last click and data-driven only; others migrated
+
+## S15712
+- title: Get started with attribution
+- publisher: Google
+- url: https://support.google.com/analytics/answer/10596866
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three GA4 models; direct excluded
