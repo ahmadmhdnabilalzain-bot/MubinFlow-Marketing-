@@ -146,3 +146,18 @@ Unreadable: TikTok LIVE pages, X ad pages, Spark authorisation page.
 - 2>2 playbooks/live-and-event-coverage.md - TikTok LIVE unreadable
 - 2>2 library/m6/mobile-editing-and-link-tools.md - UAE CapCut terms
 - 2>2 library/f3/build-platform-presence.md - owner wording only
+
+D75 (2026-12-14), read: X Help (posts, Lists, Spaces, Communities,
+Premium), X Ads specs, X API pricing and automation, Instagram Live,
+Instagram and Facebook alt text, YouTube captions, WCAG 2.3.1.
+Unreadable: TikTok LIVE, Facebook and LinkedIn live help, Meta pages
+by id (404).
+
+- 3>3 library/f3/platform-x-depth.md - all X settings now read
+- 1>3 playbooks/platform-x.md - X video specs and API re-read
+- 2>3 library/m6/live-settings-and-encoders.md - Instagram read; rest
+  [unverified]
+- 2>3 library/f3/accessibility-settings.md - paths and flash rule read
+- 2>3 frameworks/api-limits.md - X lines re-read; Choosing added
+- 2>2 library/f3 snap-lenses, tiktok-shop-and-live, humour-and-memes,
+  craft-fanar-optics - owner wording only
