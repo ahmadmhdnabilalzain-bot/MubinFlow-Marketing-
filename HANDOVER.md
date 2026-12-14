@@ -198,6 +198,16 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 08:45 UTC (exam 3 marked; fix wave 1 merged).** All 31
+  marked: written 31 of 31 pass, practical 19 of 31; 12 re-sit the
+  practical only (list and rulings in `mubinflow-exams`
+  `results-e3/INDEX.md`). U-fix-0 and fix wave 1 (briefs
+  `docs/briefs/fw1-*.md`: protocol rules R1-R11 with worked examples;
+  role facts from org data in every agent file; packs aligned to
+  manager-first, client's words, never items and call forms; the
+  engine checks moderation classes) are on the integration branch with
+  lead-checks green and go to `main` by pull request. Next: new pin,
+  re-pin the 12 practicals (private), re-sit, mark.
 - **14 December, 08:20 UTC (exam 3 sat, marking).** H1 to H3 merged;
   all 31 agents sat exam 3 from `sit/e3` (11 sitter sessions, audits
   clean). The three loop cases are running. Markers follow
