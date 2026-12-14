@@ -4,8 +4,8 @@ Scored 2026-12-14 against LEDGER 4gt. 3 = every vendor setting read
 today, advanced methods, traps, decision rules and a Choosing part.
 0 = thin and unsourced. Format: path, score now (was), gap.
 
-- `attribution.md`: 2 (was 2); D24: Meta read today; Snapchat and TikTok
-  windows unread
+- `attribution.md`: 3 (was 2); D46: Snapchat, TikTok, Google Ads windows
+  read 2026-12-14
 - `benchmarks.md`: 2 (was 2); no Choosing; few dated vendor figures
 - `choosing-a-method.md`: 2 (was 2); no dated sources; tools not read today
 - `clean-rooms-and-tag-gateway.md`: 3 (was 1); D24: re-read, Choosing and
@@ -29,7 +29,8 @@ today, advanced methods, traps, decision rules and a Choosing part.
 - `gtm-debugging.md`: 3 (was 2); D24: DebugView re-read, Choosing added
 - `gtm-server-side.md`: 3 (was 2); D24: instances and cost corrected from
   today
-- `gtm-web-container.md`: 2 (was 2); no Choosing; container limits not re-read
+- `gtm-web-container.md`: 3 (was 2); D46: workspaces, size advice read;
+  Choosing and traps added
 - `incrementality.md`: 2 (was 2); no Choosing; methods unsourced beyond tools
 - `intervals.md`: 2 (was 2); no Choosing; one textbook method unsourced
 - `kpi-cost-revenue-retention.md`: 2 (was 1); D24: WhatsApp pricing read;
@@ -67,14 +68,14 @@ today, advanced methods, traps, decision rules and a Choosing part.
   read today
 - `reporting-cadence.md`: 2 (was 1); D24: freshness timeline read; no vendor
   setting
-- `server-side-and-dedup.md`: 3 (was 2); D24: Meta dedup read; TikTok dedup
-  unread
+- `server-side-and-dedup.md`: 3 (was 3); D46: TikTok dedup read
 - `small-sample-decisions.md`: 2 (was 2); no Choosing; methods from textbooks
 - `spend-for-target.md`: 3 (was 2); D24: Robyn and Meridian methods added
 - `test-statistics.md`: 2 (was 2); no Choosing; one threshold unsourced
-- `tracking-stack.md`: 2 (was 2); no Choosing; click-id rules for LinkedIn,
-  TikTok unread
+- `tracking-stack.md`: 3 (was 2); D46: LinkedIn, TikTok click ids read,
+  Choosing and traps added; call-tracking setup varies by provider
 - `unit-economics.md`: 2 (was 1); D24: card fee read; BNPL fees unread
-- `utm-convention.md`: 2 (was 2); no Choosing; macro lists unread
+- `utm-convention.md`: 2 (was 2); D46: Meta, TikTok macros read;
+  Choosing added; email tools unread, so held at 2
 
 Files: 47. At 0 or 1 now: 0.
