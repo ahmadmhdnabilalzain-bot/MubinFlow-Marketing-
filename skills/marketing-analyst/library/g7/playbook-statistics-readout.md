@@ -44,3 +44,44 @@ decision the number will inform, the harm if wrong (AED).
 - Association worded as cause.
 
 Sources: [S6200], [S6203], [S6209].
+
+## Run: how many cuts survive (read and run 2026-12-14) [S14134]
+The Holm step-down method sorts the p-values, compares the smallest to
+alpha over m, the next to alpha over m minus 1, and so on, stopping at
+the first failure; it controls the family-wise error rate with more
+power than plain Bonferroni and needs no independence assumption
+[S14134]. Run in code on five invented cut p-values (0.004, 0.013,
+0.021, 0.04, 0.20) at alpha 0.05: four are below 0.05 unadjusted;
+Holm rejects one (0.004 against 0.01) and stops, because 0.013 is above
+0.0125. So "four of five cuts were significant" becomes "one of five
+survived the correction"; the report says so and calls the others
+"not shown".
+
+## Decision rules
+1. Count every cut looked at, including ones dropped, before any
+   p-value is shown.
+2. Pre-state the primary cut; correct only the exploratory family.
+3. Use Holm for a few tests; use Benjamini-Hochberg for many cuts where
+   a list of leads is acceptable and say the error rate it controls is a
+   false discovery rate.
+4. "Not shown" is a result; "no effect" needs an interval around zero
+   inside the smallest effect that matters.
+5. Money and time metrics: median and interval beside the mean.
+6. The rejected method is named with a reason (the "why not" line).
+
+## Traps
+- Counting only the cuts that were charted.
+- Correcting after seeing which cut won.
+- Using a p-value from a stopping-rule violation (peeking).
+- Reporting an interval only when it excludes zero.
+- A mean of AED values reported alone.
+
+## Choosing
+- Holm: fits 3 to 20 planned cuts where a false claim is costly.
+- Benjamini-Hochberg: fits screening many segments for leads to test.
+- No correction: fits one pre-stated primary test.
+- Bayesian view: fits small traffic where a probability of being better
+  helps the decision ([Bayesian reading](bayesian-reading.md)).
+Choose by the number of cuts and the cost of a false claim.
+
+Sources: [S6200], [S6203], [S6209], [S14134].

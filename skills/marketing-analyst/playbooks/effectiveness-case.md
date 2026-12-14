@@ -92,3 +92,51 @@ one page near the top; for awards or pitches a longer version.
 ## Effort
 A lead case for the monthly report: 2 to 3 hours. An award or pitch
 case: 1 to 2 days, mostly step 5 and the client's release.
+
+## Methods and rules, sourced 2026-12-14
+1. **Rung check against thresholds.** Before claiming rung 1 (a lift
+   test), check it met the platform's own floor: Google's user-based
+   Conversion Lift needs at least 1,000 observed conversions a month and
+   a budget of at least USD 5,000, and studies under 14 days with a long
+   lag can lose up to 17 per cent of absolute lift [S14137]. A "test"
+   that did not meet its floor is rung 3 or 4 and is written so.
+2. **Counterfactual line.** Every result sits beside what would have
+   happened without the work: the control series, the holdout, or the
+   forecast from the long mean; the gap is the claimed effect with an
+   interval ([causal readout](../library/g7/playbook-causal-readout.md)).
+3. **Chain of one objective.** A reader must be able to follow a single
+   objective from challenge to result without leaving the page; the
+   summary uses the inverted pyramid: the strongest result first
+   [S14111].
+4. **Cost inside the number.** Contribution after media and the agency's
+   fee, with the margin the client stated; a range if the margin is
+   estimated.
+5. **Honest miss.** A missed objective or a wrong assumption is written
+   in the same tone as the wins.
+
+## Decision rules
+1. No target is rewritten after launch.
+2. Under 4 weeks (8 for brand), "early read", not "result".
+3. Rung 4 only: "associated with", never "caused".
+4. Every figure rebuilt from source before release.
+5. The client releases names and numbers in writing; the analyst never
+   submits an entry.
+
+## Traps
+- Crediting the campaign with a Ramadan or sale effect.
+- A control that was also exposed.
+- A baseline taken from an unusual month.
+- Counting platform-attributed conversions as incremental.
+- A case with no miss, which readers distrust.
+
+## Choosing
+- Lift or geo evidence: fits a case where a test ran and met its floor;
+  before and after with a control fits a case with a clean comparison
+  group; before and after alone is a last resort.
+- Short case (one page): fits a retainer review; the full chain fits an
+  award, a pitch or a renewal.
+- Brand objectives: need a survey or search-share read over 8 weeks;
+  sales objectives can read in 4.
+Choose the claim by the rung the evidence reaches.
+
+Sources: [S61], [S14111], [S14137].

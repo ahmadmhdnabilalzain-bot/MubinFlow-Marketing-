@@ -60,3 +60,63 @@ reports bookings by area with groups under 10 merged into "other".
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Re-read 2026-12-14 [S14126][S14107]
+- **Analytics pages.** Google's PII page says the page URL and title are
+  collected on every view and often carry personal data by accident:
+  both the path and the parameters must be free of it. Admin data
+  redaction removes email addresses on a best-effort basis and the query
+  parameters you list, on web data streams, with no code. Text typed by
+  visitors into search boxes and forms must be cleaned before it is sent
+  [S14126]. "Best effort" means redaction is a net, not a clearance:
+  fix the source URLs.
+- **UAE.** The government portal describes Federal Decree-Law 45 of
+  2021 as in force from 2 January 2022, with consent as the general
+  basis for processing and rights to correct and restrict, and names the
+  UAE Data Office as the federal regulator [S14107]. The analyst
+  reports; the client's adviser confirms what applies to them.
+
+## Methods
+1. **Small-cell rule, run.** Before any breakdown goes out, count people
+   per cell; merge any cell under 10 into "other" `[judgment]`. Test:
+   run the breakdown with one more dimension; if a cell drops under 10,
+   remove the dimension. Trap: merging only in the chart and leaving the
+   table behind it.
+2. **URL scan.** Search exported page paths and titles for "@", long
+   digit runs and name patterns; fix at the source and add the
+   parameter to redaction.
+3. **Join on a key, publish without it.** Hashed or internal ids stay
+   in the warehouse; the report holds counts.
+4. **Share audit.** List every live link to each dashboard monthly;
+   remove "anyone with the link" and ex-staff.
+5. **Incident note.** Record what, where, who saw it, when stopped
+   ([incident note](incident-note-format.md)).
+
+## Decision rules
+1. No row-level personal data in any client-facing artefact.
+2. A free-text field is personal data until proven otherwise.
+3. Health data is never in a report, even aggregated below 10.
+4. Enhanced conversion uploads need the client's written basis and
+   sign-off.
+5. Delete downloaded extracts after use, except the evidence of an
+   incident.
+
+## Traps
+- A screenshot with a name in a comment thread.
+- A UTM carrying an email.
+- Redaction treated as the control instead of fixing the URL.
+- Breakdowns by area, age and job type that single out one person.
+- A scheduled email that reaches a forwarded list.
+
+## Choosing
+- Aggregation: fits any report; cell-merging fits small bases.
+- Hashed join: fits a warehouse with an owner who holds the key; not a
+  sheet shared widely.
+- Named access with expiry: fits any dashboard; public links fit
+  nothing with client data.
+- Redaction in Analytics: fits a stream with legacy URLs; fixing the
+  tagging fits any new build.
+Choose the lightest control that makes re-identification impossible,
+then record who confirmed the basis.
+
+Sources: [S41], [S42], [S44], [S14126], [S14107].

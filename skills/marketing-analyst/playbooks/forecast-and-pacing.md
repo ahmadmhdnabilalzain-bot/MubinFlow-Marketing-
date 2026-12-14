@@ -136,3 +136,57 @@ return 4.71 is wrong. Cancellations seen so far 12%, projected 15 to
 Formula: stage target = next stage target / stage rate. Cost per
 stage = spend / stage count. Cost per enrolment = spend / enrolments, also shown
 as a share of sales value.
+
+## Pacing against platform budget rules, read 2026-12-14 [S14119]
+Google Ads help says the average daily budget is an average: on some
+days spend can reach two times the daily budget for most campaigns,
+and on others fall short, while the monthly limit is 30.4 times the
+daily budget [S14119]. So pacing is judged on the cumulative month,
+not the day: a day at 180 per cent of budget is inside the rule, a
+month above 30.4 times is not. The straight-line pace in step 5 uses
+the monthly amount divided by days, and the dashboard must show the
+cap line at 30.4 times the daily budget beside it.
+
+Re-run of the worked pacing check, in code: 520 jobs a month goal, day
+12 actual 190 against 208 straight line is 91 per cent; at 190 / 12
+jobs a day the month ends near 475. A seasonal-shaped line moves the
+day-12 target: if the first 12 days normally carry 36 per cent of the
+month, the target is 187 and the same 190 is 102 per cent of pace.
+Choose the shaped line when at least a year of history exists.
+
+## Decision rules
+1. **Shaped line over straight line** when the business has a weekly or
+   holiday shape and at least a year of data; else straight, labelled.
+2. **Pace flag at plus or minus 10 per cent** of the shaped line,
+   raised the same day `[judgment]`.
+3. **Cap at capacity**, shown beside demand.
+4. **Re-forecast on triggers**; never on a rhythm alone.
+5. **Spend pacing** and **outcome pacing** are two lines; a client can
+   be on spend and behind on outcomes.
+6. **Do not scale linearly** beyond 20 to 30 per cent more budget
+   without a response curve ([response curves](
+   ../library/g7/response-curves.md)).
+
+## Traps
+- Alarm on one day above the daily budget, which the platform allows
+  [S14119].
+- Using last year's holiday weeks.
+- Forecasting from a month containing a one-off spike.
+- A range built from three weeks of efficiency.
+- Reading a lagged outcome (contracts) at day 12 without the lag.
+
+## Choosing
+- Straight-line pace: fits a steady, non-seasonal service in its first
+  months; does not fit retail, hospitality or anything with Ramadan or
+  weekend shape.
+- Shaped pace: fits a year or more of history.
+- Range from percentiles of weekly efficiency: fits eight or more
+  weeks; fewer gives a wide range with a re-forecast date.
+- Capacity cap: fits technician, seat or stock-bound clients; not
+  needed for an unconstrained online shop.
+- Leading-indicator forecast: fits long-lag funnels (admissions,
+  property); outcomes forecast fits same-week conversions.
+Choose by history length, seasonality and whether the outcome is
+capacity-bound or lagged.
+
+Sources: [S14119].

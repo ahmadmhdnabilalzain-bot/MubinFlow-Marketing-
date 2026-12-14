@@ -95,3 +95,50 @@ standalone note feeding the Performance Lead's `optimisation-plan`.
 
 ## Effort
 One to three days; a lift test adds its run time (four weeks or more).
+
+## Platform lift thresholds, read 2026-12-14 [S14137][S14138]
+Google's Conversion Lift help says a user-based study needs at least
+1,000 observed conversions a month and a campaign budget of at least USD
+5,000 (about AED 18,400 at the 3.6725 peg; the rate was not re-read
+today), a compatible conversion action, and a run of at least 7 days,
+with more than 14 recommended; a study with a long lag run under 14 days
+can lose up to 17 per cent of absolute lift. The tool shows a certainty of lift
+from
+50 to 95 per cent and gives budget guidance toward 90 per cent
+[S14137]. The geography version has a feasibility status (aim for
+"high"), a minimum detectable iROAS, and typically needs a higher budget
+than the user-based one [S14138]. So for most UAE small-business
+accounts the platform lift tool is not available, and the ladder drops to
+holdouts, on-off tests or an honest "not shown".
+
+## Decision rules
+1. **Check eligibility before promising a test**: conversions a month,
+   budget, lag, and a clean control; write the result of the check.
+2. **Pick the lowest rung that answers the decision**: platform lift,
+   geo or on-off, then observational.
+3. **Fix the metric, window and stop rule before the start.**
+4. **Run at least a full cycle**, and two for a lagged outcome.
+5. **A long-lag business runs longer than 14 days**, or the result is
+   read as a floor.
+6. **Report a draw as a draw.**
+
+## Traps
+- Promising a lift study to a client whose volume cannot support it.
+- Reading platform certainty as the probability the business gains.
+- A geo test across Ramadan or an Eid sale.
+- Stopping at the first positive reading.
+- Comparing the study's lift to platform-attributed conversions.
+
+## Choosing
+- Platform user-based lift: fits an account over the stated conversion
+  and budget floors on one platform.
+- Geo lift: fits a larger budget with separable regions and offline
+  outcomes included.
+- Holdout or on-off: fits a mid-size account with a stable baseline; a
+  weak-evidence label travels with it.
+- Observational read: fits no test being possible; always labelled.
+- Mix model: fits several channels and a long history
+  ([mix model spec](../frameworks/mix-model-spec.md)).
+Choose the lowest rung that the volume, budget and lag allow.
+
+Sources: [S14137], [S14138].

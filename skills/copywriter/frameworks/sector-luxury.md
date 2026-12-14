@@ -123,3 +123,60 @@ date read before acting.
 - Social Media Manager and creators: caption and disclosure lines.
 - Account Manager: any claim of heritage, material or origin.
 - Quality Reviewer and compliance: offer terms, endorsement lines.
+
+## References and a run, 2026-12-14
+The Cartier page refused automated reading today, so its earlier reading
+(2026-12-10) stands and is marked for re-read [S95]; the Jumeirah page
+re-read today still carries "Beautiful hospitality, generously shared"
+beside its home-page line [S96]. References give method, not a standard.
+
+**Praise-word strike, run.** A short `node` list of praise adjectives
+("stunning", "perfect", "exquisite", "luxurious", "beautiful",
+"amazing", "finest", "unique", "elegant", "timeless") found two in the
+"before" line of rule 1 ("stunning", "perfect", 15 words) and none in
+the "after" line (13 words). Rule: a luxury line with any praise word
+from the list is rewritten as a fact of material, craft or origin;
+extend the list from the client's own past copy.
+
+## Methods
+1. **Fact ladder.** For each product write material, make (hours, place,
+   hand or machine), one sensory fact; if the client cannot supply the
+   craft fact, ask, do not decorate.
+2. **Invitation verbs.** Replace "buy now" with "book", "visit",
+   "discover" only when the action is real (appointment, boutique).
+3. **Named chapters.** Editorial in numbered or named instalments suits
+   story-led houses; a single page with one story suits a small label.
+4. **Price talk.** Prices stated plainly where the client states them;
+   never a discount word in the copy unless the brand sells that way.
+5. **Gift and Eid framing.** Occasion in one clause, never a countdown.
+
+## Decision rules
+1. Cut every adjective that praises; keep every fact of craft.
+2. No scarcity without a count the client holds ("numbered edition of
+   88" only if so).
+3. Heritage is a date or a place, never "legacy of excellence".
+4. Arabic written for the Gulf client's own register, not translated;
+   formal and unhurried ([Arabic craft](arabic-craft.md)).
+5. The client's brand guide wins over this file.
+
+## Traps
+- Discount language on a luxury brand's page.
+- A long story where a short fact would carry the price.
+- Over-translation of French or Italian names into Arabic; ask how the
+  client writes the name in Arabic.
+- "Exclusive", "unique" and "limited" with no facts.
+- Treating a competitor's site as a standard.
+
+## Choosing
+- Spare fact copy: fits jewellery, watches, couture; a warmer voice fits
+  luxury hospitality.
+- Story chapters: fit a house with heritage content; a product line
+  needs only the fact ladder.
+- Appointment CTA: fits high-value, consultation-led goods; a direct
+  "add to bag" fits accessible luxury online.
+- Arabic with heritage vocabulary: fits Gulf clients buying gifts and
+  occasions; a plainer register fits younger buyers.
+Choose by the price, the buyer's relationship with the house and the
+client's guide.
+
+Sources: [S95], [S96].

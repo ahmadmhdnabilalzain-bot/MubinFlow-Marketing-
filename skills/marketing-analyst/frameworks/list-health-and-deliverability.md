@@ -102,3 +102,63 @@ specialist suppresses the sunset pool from promotional sends and runs
 one re-permission email; owner and date set; recheck spam rate in two
 sends. Gap named: Apple Mail opens are not used, and the dashboard
 covers only mailbox users of one provider.
+
+## Re-read 2026-12-14: what the Gmail guideline page says [S14103]
+The sender page for Gmail, read today, is the primary source for the
+lines above, and it corrects one note in "Tools": the Postmaster setup
+page can now be read [S14104]. What both pages state:
+- All senders to Gmail: SPF or DKIM, valid forward and reverse DNS
+  (PTR), TLS, spam rate below 0.3 per cent in Postmaster Tools, a
+  message in the Internet Message Format standard (RFC 5322), and no
+  impersonation of Gmail From headers [S14103].
+- Above 5,000 messages a day to Gmail: SPF, DKIM and DMARC (policy may
+  be none), From domain aligned with the SPF or DKIM domain, and
+  one-click unsubscribe on marketing mail through the
+  `List-Unsubscribe` and `List-Unsubscribe-Post` headers, beside a
+  visible unsubscribe link [S14103].
+- DKIM key of 1024 bits or longer for personal Gmail; 2048 is
+  recommended [S14103].
+- Postmaster Tools shows data only for a verified domain; add the DKIM
+  or SPF domain, verify with a DNS TXT or CNAME record (up to 10
+  minutes), and add readers by Google account [S14104].
+- The page does not say "below 0.10 per cent" as a rule; the 0.10 line
+  is kept here as a working target that sits well inside the 0.3
+  ceiling `[judgment]`. Check the Postmaster help article on spam rate
+  for the wording the day you report.
+
+## Decision rules
+1. **Whose number.** A rate from the mailbox provider's dashboard
+   outranks your platform's complaint count; they use different
+   denominators. Report both and name the source of each.
+2. **Authentication fault before content fault.** A deliverability drop
+   at one provider with flat engagement elsewhere: ask the specialist
+   to check SPF, DKIM, DMARC alignment and PTR first.
+3. **Size gate.** At 5,000 or more a day to one provider, the DMARC and
+   one-click rules apply; below it they are still the safe default.
+4. **Sunset first, re-permission second.** Suppress the never-engaged
+   pool from promotions, then run one re-permission send; do not
+   delete rows until the CRM owner confirms the consent record.
+
+## Traps
+- Reading a Postmaster spam rate of 0.0x on a day with low volume:
+  the dashboard may show nothing at small
+  volumes `[judgment]`; report "no data".
+- A new sending subdomain with no history read against the parent
+  domain's reputation.
+- Counting a click as human when it arrives seconds after delivery
+  (link scanners).
+- Comparing Arabic and English sends in one rate; split them.
+
+## Choosing
+- Provider dashboard: fits a domain with enough Gmail volume and a
+  verified domain; does not fit a small list, where it may show nothing
+  and a seed test or the platform's bounce data is the near
+  alternative (a hint only).
+- Click-per-delivered: fits any list after mail-privacy opens became
+  unreliable; opens fit only as a trend inside one provider.
+- Monthly sunset review: fits a promotional sender; a transactional
+  stream does not need one and must stay on its own sending identity.
+Choose the metric by what the data source can see, then judge it
+against the provider's own page.
+
+Sources: [S132], [S215], [S216], [S14103], [S14104].

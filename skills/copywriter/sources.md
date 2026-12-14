@@ -1340,3 +1340,268 @@
 - tier: P
 - supports: coding, descriptive and interpretive codes, themes across
   sources, software, journaling and affinity methods compared
+## S14100
+- title: Microcontent: How to Write Headlines, Page Titles, and Subject Lines
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/microcontent-how-to-write-headlines-page-titles-and-subject-lines/
+- published: 2017-01-29
+- retrieved: 2026-12-14
+- tier: P
+- supports: page titles 40 to 60 characters, front-loading, no puns, specific
+  headings, teasers erode trust, subject lines as user benefit
+## S14101
+- title: Learn More Links: You Can Do Better
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/learn-more-links/
+- published: 2015-12-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: standalone Learn More has poor information scent, repeated labels,
+  screen-reader link lists
+## S14102
+- title: Technical Writing One: Clear sentences and Short sentences
+- publisher: Google for Developers
+- url: https://developers.google.com/tech-writing/one/clear-sentences
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strong specific verbs, avoid there is and there are, one idea per
+  sentence, objective numbers over vague adjectives, passive voice signals a
+  missing actor
+## S14103
+- title: Active voice and Voice and tone (Developer documentation style guide)
+- publisher: Google for Developers
+- url: https://developers.google.com/style/voice
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: active voice with named actor, passive acceptable when actor
+  irrelevant, conversational not colloquial, avoid jargon and cultural
+  references
+## S14104
+- title: A to Z of GOV.UK style
+- publisher: Government Digital Service (GOV.UK)
+- url: https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dates without ordinals, times with to, numerals for 2 and over,
+  per cent with %, bullet rules, active voice, plain English word list
+## S14105
+- title: Timed Text Style Guide: General Requirements
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: subtitle duration 5/6 second to 7 seconds, two lines maximum,
+  line-break rules, centre-justified top or bottom, currency not converted,
+  brand name treatment
+## S14106
+- title: BBC Subtitle Guidelines
+- publisher: BBC
+- url: https://www.bbc.co.uk/accessibility/forproducts/guides/subtitles/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: single sentences per subtitle, two lines for landscape and three
+  for vertical video, 37 characters equals about 25 in a 90 per cent 9:16
+  region, live word rate 160 to 180 wpm
+## S14107
+- title: About branded content on Facebook, Instagram and Threads
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/788160621327601
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: branded content tag and Paid partnership with label, gifted
+  products count, affiliate links need the label, payment off platform,
+  restricted categories need pre-authorisation and age restrictions
+## S14108
+- title: Set age or location restrictions for branded content
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/154235
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid promotion setting in YouTube Studio, custom age and country
+  restrictions for branded content, page no longer shows the earlier 10-second
+  message wording
+## S14109
+- title: Add chapters to your videos using timestamps
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/9884579
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first timestamp 00:00, at least three timestamps in ascending
+  order, 10 second minimum chapter, manual chapters override automatic ones
+## S14110
+- title: The Four Dimensions of Tone of Voice
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/tone-of-voice-dimensions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: formal vs casual, serious vs funny, respectful vs irreverent,
+  matter-of-fact vs enthusiastic; effect sizes 0.5 to 1 point on 5; anti-tone
+  words; vary tone by situation; Likert testing
+## S14111
+- title: Spam policies for Google web search: scaled content abuse
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scaled content abuse: many pages made to manipulate rankings with
+  little value, however created, including generative tools
+## S14112
+- title: Arabic Timed Text Style Guide
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MSA only, 42 characters per line, reading speed 20 characters per
+  second adult and 17 children, numbers above 10 as numerals, gender-neutral
+  identifiers follow the voice heard
+## S14113
+- title: Netflix Games Internationalization Requirements
+- publisher: Netflix Partner Help Center
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/4411631891859-Netflix-Games-Internationalization-Requirements
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: second-person UI strings in gendered languages, prefer nouns over
+  adjectives for neutrality, masculine as hint of neutrality is valid but look
+  for inclusive alternatives
+## S14114
+- title: Misrepresentation (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6020955
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dishonest pricing, clickbait using negative life events,
+  unavailable offers, misleading ad design, unacceptable business practices
+## S14115
+- title: Create effective Search ads: responsive search ads best practices
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167122
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: RSA best practices: at least two RSAs, unique headlines and
+  descriptions, prices and promotions in text, match ad to landing page, avoid
+  generic calls to action, vendor-reported averages
+## S14116
+- title: Optimizing your website for generative AI features on Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/ai-features
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: RAG and query fan-out described, AEO and GEO are SEO,
+  non-commodity content, unique point of view, accuracy and freshness, fan-out
+  variants made to manipulate break scaled content abuse policy
+## S14117
+- title: Standards for Medical Advertisement Content on Social Media
+  (DHA/HRS/HPSD/ST-21, issue 1.1)
+- publisher: Dubai Health Authority
+- url: https://www.dha.gov.ae/uploads/042022/Standards%20for%20Medical%20Advertisement%20Content%20in%20Social%20Media2022433965.pdf
+- published: 2022-08-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: issue 1.1 dated 3 August 2022, effective 3 October 2022, revision
+  date 3 August 2027; medical director approval; licence number on the
+  official account; consent; before and after rules; prohibited content list
+## S14118
+- title: Healthcare and medicines (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/176031
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: healthcare policy sections, eligible limited label,
+  location-specific rules, speculative and experimental treatments and cell or
+  gene therapies, restricted drug terms, certification
+## S14119
+- title: Consumer protection (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Law 15 of 2020 as amended by Federal Decree Law 5 of 2023,
+  covers mainland and free zones, declared price, Arabic invoice, penalty for
+  misleading prices and false data, complaint routes
+## S14120
+- title: Proofreading
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Proofreading
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: proofreading compares proof against copy, copy holding and double
+  reading, scanning, checklists never comprehensive, difference from copy
+  editing
+## S14121
+- title: Food safety (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/health-and-fitness/Policy-and-governance/food-safety-and-health-tips
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fine of AED 10,000 to 100,000 for false description or incorrect
+  labels, food registered in the ZAD system, municipalities check labels and
+  expiry dates
+## S14122
+- title: Calorie Declaration and Healthy Claims in Food Service Establishments
+  (Dubai Municipality guide)
+- publisher: Dubai Municipality, Food Safety Department
+- url: https://dmpmedia.dm.gov.ae/uploads/2021/04/Guide-for-Calorie-Declaration-in-Food-Establishments-v30-22-Nov-2020.pdf
+- published: 2020-11-22
+- retrieved: 2026-12-14
+- tier: P
+- supports: updated 22 November 2020, section 3.3 prohibited and potentially
+  misleading claims, unsubstantiated claims, fear claims, nutrient conditions
+  for a healthy claim, nutrition information at premises
+## S14123
+- title: Web query: informational, navigational and transactional
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Web_query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three broad query categories (know, go, do), empirically validated
+  on query logs, long-tail term frequency, repeat queries
+## S14124
+- title: Intellectual property (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/business/Business-laws-and-compliance/intellectual-property
+- published: 2026-10-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree Law 36 of 2021 on trademarks, Ministry of Economy
+  and Tourism registers trademarks online, distinctive signs including names,
+  words, shapes and colours
+## S14125
+- title: Employing Emiratis in the private sector (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/Sector-of-employment/employment-in-the-private-sector/emiratis-employment-in-private-sector
+- published: 2026-11-24
+- retrieved: 2026-12-14
+- tier: P
+- supports: rules for advertising Emiratisation vacancies: no unskilled or
+  misleading ads, no reference to policies or benefits without MoHRE approval,
+  no government incentive benefits in the ad, Nafis platform
+## S14126
+- title: Media regulation (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/media/media-in-the-uae/media-regulation
+- published: 2025-11-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE Media Council regulation, licence or permit requirements,
+  A'men reporting platform with advertising content category for unauthorised
+  or non-compliant ads, TDRA monitors online advertising of medical products

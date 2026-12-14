@@ -122,3 +122,51 @@ Draft line: "Same-day arrival, every day." Sources found: the sales deck
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Method: stale-claim sweep, run 2026-12-14
+Each log row has a type and a check date. A short `node` script compares
+the age of each row with a maximum age by type and prints those to
+re-check. Maximum ages used, as working figures `[judgment]`: price 1
+day, rule 30 days, capability 30 days, figure 90 days, name 180 days.
+Run today on four invented rows it printed: the price checked two days
+ago RE-CHECK (age 2 over 1), the rule checked 42 days ago RE-CHECK, the
+figure at 74 days ok, the name at 104 days ok. Rule: any RE-CHECK row
+blocks release until re-read from the primary; shorten the ages for a
+regulated client.
+
+## Platform wording on improbable results, read 2026-12-14
+Google's Misrepresentation policy bars claims that "entice the user with
+an improbable result (even if this result is possible) as the likely
+outcome" [S14114]. So a claim can be true for the best customer and
+still unfit to print as the expected result. Write the typical figure
+and its basis ([typical figure script](
+../scripts/typical-figure.mjs)), and label the best case as a best case.
+
+## Decision rules
+1. Primary source or labelled secondary; never a repost.
+2. Every claim has a type, a check date, a source URL or document id,
+   and an approver.
+3. A claim older than its maximum age is re-read, not re-dated.
+4. A best case is never the headline.
+5. Opinion is attributed or cut; prediction is the approver's call.
+6. A contested figure prints neither version until settled.
+
+## Traps
+- Re-dating a claim without re-reading the page.
+- Citing the vendor's page for how a product performs.
+- A launch announcement taken as proof a feature exists in the UAE.
+- A price from a screenshot.
+- Using an AI answer as the source.
+
+## Choosing
+- Client document, opened and dated: fits the client's own facts; it
+  does not prove an outside fact (a law, a competitor).
+- Regulator or authority page: fits rules, licences and standards;
+  secondary law summaries are leads, not proof.
+- Live demonstration: fits product capability; a recorded demo of an
+  old version is not.
+- Two named secondary sources: fit a fact with no primary; label the
+  gap.
+Choose the source by who is best placed to know and who may be biased.
+
+Sources: [S82], [S14114].

@@ -128,3 +128,69 @@ date read before acting.
 - Arabic Language Editor: pack text and proofs, both languages.
 - Account Manager: approved claims list, formula evidence.
 - Quality Reviewer and compliance: nutrition claims, promo terms.
+
+## UAE food rules read 2026-12-14
+This says what the issuing pages say; the client's regulatory contact
+and the approver decide what applies to a pack.
+- **Labels and penalties.** The government portal says misleading
+  consumers by a false description of food or incorrect labels attracts
+  a fine of AED 10,000 to 100,000; food, imported or local, must be
+  registered in the national food registration system (ZAD) before it
+  is handled in the market; municipalities inspect labels and expiry
+  dates [S14121].
+- **Claims wording (Dubai Municipality guide, updated 22 November
+  2020, for food service).** It tells operators to avoid misleading
+  claims including incomplete comparatives and superlatives and terms
+  such as "wholesome" or "healthful", claims that cannot be
+  substantiated, and claims that raise doubt about the safety of
+  similar food or exploit fear; claims need documented evidence on
+  request [S22 below]. The guide is for food service, so for packaged
+  goods it is a sign of the municipality's reading, not the pack rule.
+  The pack rule is the labelling standard and the registration route
+  the client's compliance contact holds.
+- **Arabic.** A search of the Abu Dhabi agency's import guide reports
+  that food labels must be in Arabic and may carry other languages; the
+  document was not opened in full today `[unverified]`.
+
+## Methods
+1. **Pack panel claim table.** Front of pack: one claim with its
+   evidence row (formula, test, standard); back: required facts as the
+   client's label approver holds them. The table is what the approver
+   signs.
+2. **Comparative scan.** Find "more", "better", "fresher", "lighter"
+   with no named comparator; supply the comparator and figure or cut.
+3. **Promo line builder.** Mechanic, quantity, dates, stores, in both
+   languages, from one row of the promo sheet; strike-through prices
+   carry the dated prior price record.
+4. **Retail-media lines.** Put brand, size and benefit in the first 40
+   characters `[judgment]`, then check the retailer's own limit.
+5. **Ramadan check.** Evening and family wording, no daytime eating on
+   screen, stock promises tied to confirmed supply.
+
+## Decision rules
+1. One claim per surface; the rest go to the back.
+2. No health or nutrition claim without the client's evidence and the
+   approver's signature.
+3. No claim aimed at children that implies health benefit.
+4. Superlatives are cut or supplied with a comparator.
+5. A price in a title is avoided when the price moves.
+
+## Traps
+- "Fresh", "natural" and "healthy" with no definition.
+- A launch line copied from a regional pack of another market.
+- A promo that ends but whose copy stays live.
+- English "no added sugar" with an Arabic line that says "sugar free".
+- Fear lines about a rival category.
+
+## Choosing
+- Occasion line (Friday gathering, Ramadan table): fits staples and
+  family products; a function line fits a specialist product.
+- Ingredient-led calm voice: fits premium; plain warm voice fits family
+  staples; playful voice fits kids, parent-safe.
+- One-fact claim: fits a pack with a provable fact; a story fits a
+  brand with heritage and no provable edge.
+- Retail-media short copy: fits quick commerce; shelf strips three to
+  five words.
+Choose by shopper moment, evidence held and the retailer's limits.
+
+Sources: [S98], [S99], [S14121], [S14122].

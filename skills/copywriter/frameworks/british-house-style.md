@@ -84,3 +84,73 @@ file [S33][S34].
 - Mixed spelling in one piece because a pasted source was American.
   Run a spell-check set to English (UK), then read once manually.
 - Over-correcting a brand name.
+
+## Where published British style disagrees (read 2026-12-14)
+
+The file above is the agency house default. The GOV.UK A to Z style
+guide, read today, is the best-known published British house style
+and it differs on points a client will meet [S14104]. A UAE client's
+own guide wins over both; where it is silent, use the agency default
+unless the table says the web or ad setting prefers the other.
+
+- **Numbers.** House: spell out one to nine. GOV.UK: numerals for all
+  numbers from 2 up, "one" spelt out unless it is a step or a list
+  point; a number that starts a sentence is spelt out; numerals over
+  999 take commas [S14104]. Choose numerals on web, ads, tables and
+  anywhere a reader scans; spelt-out numbers in long prose, press and
+  speech copy.
+- **Percentages.** House: "5 per cent" in prose. GOV.UK: "per cent" not
+  "percent", and always the % sign with a number [S14104]. Use %
+  where a figure sits in a headline, ad or table; "per cent" in
+  running prose.
+- **Dates.** No ordinals: 2 June, not 2nd June; months in upper case
+  initial [S14104]. Same as house.
+- **Times.** GOV.UK: "10am to 11am", not "10-11am"; "5:30pm", not
+  "1730hrs" [S14104]. House uses "5.30pm"; either is accepted, but
+  one form per piece. Use "to" between times in Arabic and English
+  alike, since a hyphen can render in the wrong direction beside
+  Arabic digits ([digits and bidi](../../uae-market/digits-and-bidi.md)).
+- **Bullets.** A lead-in line, more than one bullet, lower case start,
+  one sentence at most, no "and" or "or" at the end, a full stop only
+  after the last when the list is full sentences [S14104]. Use for
+  web and email lists.
+- **Words to avoid.** The guide's plain-English list rejects vague
+  verbs such as "deliver" for abstract things, "leverage", "combat",
+  "collaborate" ("work with") and "advance" ("improve" or something
+  specific) [S14104]. It matches the agency's avoid list above.
+- **"Please".** There is usually no need to say "please" in
+  instructions [S14104]. For UAE service copy a courteous tone is part
+  of the register: keep "please" in apologies and requests the reader
+  may read as demands, drop it in button labels.
+
+## Settled rules
+1. One numerals rule and one time form per piece.
+2. Client guide, then this file, then GOV.UK for a point neither
+   covers; note the choice in the change log when you depart.
+3. Run a find for "percent", "2nd", "gotten", "-ize" and "color" over
+   English text before hand-off.
+4. Brand and product names keep the owner's spelling and capitals.
+
+## Traps
+- Using GOV.UK rules for a luxury brand whose voice is formal print:
+  plain-English bans can strip a deliberate register.
+- Setting UK spell-check on a paste that keeps "color" in a quoted
+  name; check quoted names by hand.
+- Mixing "AED 1,450" and "1,450 AED" across the pages of one site.
+- Applying the Arabic-Indic digit habit of a client's print to English
+  copy without telling the designer; one digit set per page.
+
+## Choosing
+- Numerals for all: fits web, ads, comparison tables and app text;
+  does not fit a long editorial or speech script, where small numbers
+  spelt out read smoother.
+- "per cent": fits running prose and press notes; "%" fits headlines,
+  ads and tables where space is tight.
+- GOV.UK plain-English list: fits public information, services,
+  utilities and anything a wide audience must follow; does not fit a
+  luxury or poetic brand voice where the client's guide sets the
+  register ([luxury sector](sector-luxury.md)).
+Choose by the reader's task and the client's guide; the agency default
+fills only the gaps.
+
+Sources: [S33], [S34], [S14104].

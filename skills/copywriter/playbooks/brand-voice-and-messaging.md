@@ -93,3 +93,67 @@ traits are too hedged; sharpen the "not" side.
 ## Effort
 
 Two working days with owner time of about one hour.
+
+## Methods from the tone research (read 2026-12-14)
+1. **Place the voice on four dimensions.** NN/G's tone model: formal
+   to casual, serious to funny, respectful to irreverent, matter-of-fact
+   to enthusiastic. A piece sits at a point on each [S14110]. Start
+   point: mark each dimension for the client's best three pieces, then
+   mark the competitors'. The gaps are the open ground.
+2. **Few tone words, plus anti-tone words.** Pick a handful of target
+   words ("playful", "calm") and name the tones to avoid, such as
+   "authoritative without pedantic" [S14110]. This is the "not" side of
+   each trait in step 4.
+3. **Test the tone with the audience.** Show the sample and ask which
+   words describe it, or rate it on a 5-point scale between opposite
+   ends of a dimension. If many pick "snarky" where you aimed at
+   "funny", the humour is reading as irreverent [S14110].
+4. **Expect small, real differences.** In NN/G's survey of 50
+   American respondents, tone changes shifted ratings of friendliness
+   and formality by about 0.5 to 1 point on a 5-point scale, yet
+   consistently [S14110]. The sample and market were not UAE, so run
+   the masked test with the client's own Arabic and English readers
+   rather than assume the same size.
+5. **Keep personality, vary tone.** The voice stays; the tone moves
+   with the reader's state and the topic: a refund apology is not the
+   Ramadan greeting [S14110].
+
+## Decision rules
+1. **Never place a brand at an extreme** of a dimension; an extreme
+   is rarely effective for business [S14110].
+2. **Regulated sector**: set serious and matter-of-fact as the floor
+   and write playfulness only into non-claim lines.
+3. **Founder voice**: copy the founder's dimensions, not their
+   catchphrases; mark which channels she signs.
+4. **If two writers still differ after the guide**, add two before/after
+   pairs per trait, not more adjectives.
+5. **Arabic voice** is placed on the same four dimensions by a native
+   reader, separately from English; the two should land within a notch
+   of each other.
+
+## Traps
+- Traits that every brand could claim; the cure is a boundary and an
+  anti-tone word.
+- A funny voice for a service where the reader is anxious (clinic,
+  tax, a late delivery).
+- A guide that describes the founder instead of the reader's need.
+- Scoring the brand voice from the owner's taste alone; test it.
+- Translating the English trait words: "playful" has no neutral Arabic
+  twin; write the trait in Arabic from a sample line.
+
+## Choosing
+- Four-dimension map: fits a new voice or a rebrand where the team
+  must agree a position; a single before/after pair is enough for a
+  small client with one writer.
+- Masked test with the Creative Director: fits a guide with
+  three or more writers; a reader panel fits a client with enough
+  customers to ask.
+- Strong irreverent voice: fits a challenger brand with a young
+  audience and no regulator; does not fit finance, health, tax or a
+  heritage luxury brand.
+- Calm matter-of-fact voice: fits regulated sectors and complaint
+  replies; add warmth through detail, not exclamation.
+Choose the position by the audience's state, the sector's limits and
+the competitors' ground, then test it.
+
+Sources: [S14110].

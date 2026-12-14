@@ -121,3 +121,79 @@ praised and the single action.
 - Superlative headlines with no proof ("the best"); policy risk too.
 - Clickbait that withholds the answer: raises clicks, cuts trust.
 - Urgency in the CTA with no real deadline.
+
+## Methods from the usability record (read 2026-12-14)
+
+1. **Write microcontent as an ultrashort abstract.** Headlines, page
+   titles, subject lines and summaries are read out of context in
+   search results, feeds and inboxes. NN/G's rule: plain language, no
+   puns, no "cute" wording, and the line must deliver what it
+   promises [S14100]. Start point: write the line, then ask "if this
+   were the only thing the reader saw, what would they know?" Depart
+   when the line is a brand tagline whose job is memory, not
+   information; judge it by recall, not by clarity.
+2. **Page title.** NN/G puts a page title at 40 to 60 characters, key
+   word first, no leading "the" or "a" [S14100]. Check the live
+   truncation width in a search preview, since displayed width is set
+   by pixels and the engine, not a fixed count `[unverified]` for
+   Arabic. Trap: opening with "Welcome to" or the brand name on every
+   page.
+3. **Specific beats broad.** "Alternative treatment for PTSD" lost to
+   "Birds heal PTSD" in NN/G's examples because the second gives a
+   concrete fact [S14100]. Use the client's own number, place or
+   mechanism. Trap: a specific that the claims log cannot prove.
+4. **Front-load, even by passive voice.** NN/G allows a passive
+   construction when it puts the key phrase first [S14100]. Depart
+   in Arabic, where the verb-first or noun-first order is a style
+   choice: front-load the information-carrying word in the order the
+   Arabic sentence allows.
+5. **Subject line as a user benefit or answer.** Phrase it as the
+   answer to a real reader question ("when will my order arrive?")
+   rather than a label [S14100]. Trap: a generic "Newsletter, issue
+   12", which the reader deletes unseen.
+6. **Button and link labels carry the destination.** A standalone
+   "Learn more" has poor information scent, leaves screen-reader users
+   with a list of identical links, and hides whether the link goes to
+   a page, a hub or an app store [S14101]. Name the object: "See
+   villa service prices". Depart: where the paragraph above makes the
+   object obvious and the link is tertiary, a short label is a
+   tolerable choice, not a good one [S14101].
+7. **Teaser test.** If the line withholds the answer to force the
+   click, ask what the reader finds on arrival; a page that does not
+   deliver costs the next open and the next click [S14100].
+
+## Traps
+- A set of headline tests does not make a rule: published test
+  archives find that formulas such as "ask a question" point both
+  ways, so keep every form as a hypothesis for the client's own test
+  ([testing copy](testing-copy.md)) [S122][S123].
+- Counting characters in English and shipping Arabic: Arabic glyph
+  widths differ, so check the rendered line.
+- Same CTA verb on every button of a page: the reader cannot tell the
+  buttons apart.
+- A subject line written after the email: write it first, then check
+  the email delivers it.
+
+## Choosing
+- Result plus time or specific number: fits a service with a real
+  turnaround or a dated count; does not fit a client who cannot
+  honour the time, where it becomes a broken promise and a policy
+  risk.
+- Question in the reader's words: fits stage 2 search and article
+  pages; does not fit a stage 4 ad, where the reader needs the offer,
+  not a question.
+- Objection first: fits stage 4 to 5 and a known doubt (lock-in,
+  hidden fees); not for a new category that must first explain what
+  it is.
+- Identity line: fits a community or lifestyle brand with a clear
+  tribe; not a broad-appeal retailer, where it excludes buyers.
+- Clever or pun line: fits a campaign where the visual does the
+  explaining and recall matters; not microcontent seen alone in search
+  or an inbox [S14100].
+- Descriptive link label over "Learn more": fits every secondary link;
+  the short form is a near alternative only where context is
+  unambiguous, and it still fails a screen-reader list [S14101].
+Choose by where the line is read (alone or in context), the stage, and
+whether the proof exists, not by the form that won last time.
+
+Sources: [S14100], [S14101], [S122], [S123].

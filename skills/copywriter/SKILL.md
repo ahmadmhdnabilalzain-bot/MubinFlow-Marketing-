@@ -234,7 +234,8 @@ Template, examples, checklists:
   [Arabic review](checklists/arabic-review.md): anything with Arabic.
   [Calques](checklists/arabic-calques-and-surfaces.md): Arabic lines, greetings.
 - [Offer, proof, price, strategy](g2-index.md): [files](library/g2/index.md).
-- [Site, language, practice](l8-index.md): [files](library/l8/index.md).
+- [Site, language, practice](l8-index.md): [files](library/l8/index.md);
+  [depth extensions](library/d22/index.md): second files of long playbooks.
 Reference: [UAE](uae.md) (language, calendar, price wording),
 [Tools](tools.md) (checkers, copy fields), [Sources](sources.md) (trace a tag).
 Facts not restated here: [UAE market](../uae-market/SKILL.md),
@@ -246,5 +247,4 @@ Facts not restated here: [UAE market](../uae-market/SKILL.md),
 
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, Gulf
 clichés, benchmark and score sheet; [defaults](../taste/defaults.md) before a
-direction,
-[ai-tells](../taste/ai-tells.md) for the final pass.
+direction, [ai-tells](../taste/ai-tells.md) for the final pass.

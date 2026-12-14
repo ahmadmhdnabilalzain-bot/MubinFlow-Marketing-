@@ -81,3 +81,63 @@ adjusted for controls", with the design named.
 - Handing over point ROIs without intervals.
 - A 30% budget move on a model whose key channel is confounded.
 - Fitting nine channels on 156 national weeks.
+
+## Meridian settings read 2026-12-14 [S14124][S14125]
+Both pages are dated 28 October 2026. The default `ModelSpec` is:
+`media_effects_dist` log-normal, `hill_before_adstock` False (adstock
+first, then the Hill saturation), `max_lag` 8, `adstock_decay_spec`
+geometric, `media_prior_type` ROI with the default ROI prior
+`LogNormal(0.2, 0.9)` for a channel with no better prior, `knots` none
+(one coefficient per period for a geo model, one knot for a national
+model), no holdout, `enable_aks` False [S14124].
+- **Max lag.** Smaller values improve convergence and runtime and lower
+  variance; larger ones allow longer carry-over but the data often
+  cannot estimate them. Advice: geometric 2 to 10 periods; binomial 4 to
+  20; a mix 4 to 20 [S14125]. The earlier line "maximum lag of 8 weeks"
+  is the default, not a recommendation for every channel.
+- **Holdout.** The page recommends a train and test split; its example
+  holds out 20 per cent of time periods at random per geo, and media
+  stays in so adstock of later weeks is intact [S14124]. This differs
+  from the "last 8 to 13 weeks" check above: use the end-of-series
+  holdout to test forecasting, the random one to test fit; state which.
+- **Calibration.** ROI can be calibrated with a prior set from
+  experiments, with a calibration window per channel when the test
+  period does not match the model's [S14124]. A newer geo-experiment
+  tool for calibration is announced on the pages; do not plan on it
+  until read.
+- **Knots.** Few knots absorb less seasonality, so add event controls
+  (Ramadan, Eid, sales); automatic knot selection exists but must be
+  checked against the calendar.
+
+## Decision rules
+1. **Do not accept defaults silently.** Write each setting changed from
+   the default, and the reason, in the model brief.
+2. **Max lag by channel type**: short for search and social, longer for
+   TV and outdoor, but never more than the data supports; compare 4
+   and 8 and report both.
+3. **Priors from tests** where any exist; the default ROI prior is the
+   fallback and its width must be stated.
+4. **Holdout twice**: end-of-series and random.
+5. **Refuse a result** if the posterior equals the prior, or if the
+   spend range seen is narrower than the change proposed.
+
+## Traps
+- Reading 8 weeks of carry-over as a fact about the channel.
+- Letting knots absorb a Ramadan peak that belongs to a control.
+- Accepting a model with great in-sample fit and a poor holdout.
+- Quoting a single optimum from a Bayesian posterior.
+- Mixing a lift-test ROI from one period into a different window.
+
+## Choosing
+- Meridian: fits a geo panel, or a national series with test priors and
+  a team that can run Python; it needs the owner's compute and review.
+- Robyn: fits an analyst who prefers its workflow; check that its
+  version and docs are re-read before use.
+- No model, a test ladder instead: fits an account with under about
+  two years of weekly data or few channels
+  ([media mix](media-mix-incrementality.md)).
+- Geo holdout test: fits a single channel question; a model fits
+  cross-channel allocation.
+Choose by data length, geo detail and whether a test can calibrate.
+
+Sources: [S227], [S228], [S14124], [S14125].

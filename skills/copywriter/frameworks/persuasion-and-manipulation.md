@@ -129,3 +129,60 @@ Account Manager if they insist.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## UAE portal re-read 2026-12-14 [S14119]
+The government portal's consumer protection page says Federal Decree
+Law 5 of 2023 amends Federal Law 15 of 2020 on consumer protection; the
+law covers goods and services sold by suppliers, advertisers and
+commercial agents across the mainland and free zones, and goods sold on
+UAE-registered e-commerce platforms; consumers have the right to
+obtain goods at the declared price; invoices must be dated and in
+Arabic, with other languages optional; e-commerce businesses must give
+Arabic information on the product, terms, payment and warranty; and
+suppliers who advertise misleading prices or false data face
+imprisonment of up to two years and a fine of up to AED 2 million
+[S14119]. Complaints go to the economy ministry or the emirate's
+economic department. This describes what the page says; the client's
+adviser and the compliance pack confirm what applies.
+
+## Methods
+1. **Device register.** A table of every urgency, scarcity, social
+   proof, authority or reciprocity device in the piece, its truth source,
+   its date and who checks it; empty truth source means the device goes.
+2. **Four-question test, written.** For each device answer the four
+   questions in one line each; a "no" removes it.
+3. **Arabic parity.** Read the Arabic urgency words for strength: some
+   intensify in translation ([Arabic craft](arabic-craft.md)).
+4. **Cancel path check.** Walk the flow from sign-up to cancel; leaving
+   must take no more steps than joining.
+5. **Price pairs.** Every "was" price carries the dated sale evidence
+   and the Arabic version of the same price.
+
+## Decision rules
+1. A real deadline or limit may be stated plainly and strongly; a
+   manufactured one is never written.
+2. Counts and norms use the true figure ("most guests"), not "everyone".
+3. Gifts, affiliate links and creator relationships are labelled.
+4. The stricter of platform, regulator and house rule wins.
+5. The client who insists is escalated through the Account Manager with
+   the truthful alternative on the table.
+
+## Traps
+- A countdown timer that resets on reload.
+- "Only 3 left" copied from a template.
+- Mild patterns judged harmless because nobody complained [S125].
+- An Arabic price line that omits a fee the English shows.
+- Confirm-shaming in a decline button.
+
+## Choosing
+- Real scarcity (batch size, slots): fits limited production or
+  capacity; a risk reducer fits an unlimited service.
+- Authority: fits a credentialed person with consent; not a stock-photo
+  doctor.
+- Social proof with counts and dates: fits any client with real
+  reviews; none for a new client, who leads with a specific fact.
+- Reciprocity (useful guide): fits a considered purchase; not a
+  low-price impulse buy.
+Choose the lever by what is true and checkable on the day.
+
+Sources: [S36], [S43], [S124], [S125], [S14119].
