@@ -47,7 +47,8 @@ tone-range.md`), the engine and its edition (`../../tools.md`).
    and check detail in the bottom 10% (`phone-screens-and-peaks.md`).
    Done when the three-condition check is in the pass.
 8. Write the pass: working space, mastering peak, trims, rejected
-   routes with reasons.
+   routes with reasons, in the "Rejected alternatives" field of the
+   pass (`../m8/alternatives-rejected.md`).
 
 ## Quality gate
 
@@ -78,3 +79,21 @@ last lines).
 - Dolby Vision promised without a licence and the hardware.
 - Titles at HDR peak white: glare; set graphics white to about
   diffuse white (`resolve-colour-management.md`).
+
+## Choosing
+
+- A verified HDR destination and an HDR source: an HDR master and a
+  separate SDR master. Not one file with changed tags.
+- A trims licence held by the owner: the Dolby Vision route with
+  trims at 100 nits. Not an assumption: any paid item is "needs the
+  owner".
+- No licence: a chosen tone-map operator, then a hand grade, as a
+  second grade. Not a plain conversion.
+- A mastering display under 1000 nits: grade to what it reaches and
+  say so. Not the figure of a better display.
+
+Traps: a face above diffuse white; MaxCLL taken from a guess, not the
+real display.
+
+Reopen if: the mastering display, the licence or a platform row
+changes.
