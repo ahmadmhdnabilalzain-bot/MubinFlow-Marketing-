@@ -5244,3 +5244,17 @@ The owner's words are in
   chosen. Marketing shows a fair description and "Start" into the
   app. "Fair" means no superlative, no promise the product does not
   keep.
+
+### 4it. Train the agent, do not patch the page (owner, 14 Dec)
+
+- **Owner**: "You should not be settling and fixing. The agent need to
+  come up with something much better. Otherwise he is not trained
+  enough or lacking knowledge and techniques."
+- **Decided**: a page that misses the minimum bar (4iq) is evidence
+  that the agent who built it lacks knowledge or technique. The lead
+  stops fix rounds on such a page, finds what the agent was missing,
+  trains the pack (working techniques, not only prose) and examines
+  it with a real build judged cold against the bar. The trained
+  agent then builds the page fresh. Pages are not iterated up to the
+  bar by patching. Applies to mubinflow.ae and the MubinFlow -
+  Marketing site.
