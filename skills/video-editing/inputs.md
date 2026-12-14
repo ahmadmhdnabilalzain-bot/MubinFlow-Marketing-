@@ -166,6 +166,22 @@ or `not checked`.
 - Treating a shot detector as complete: dissolves and fast motion fool
   it; compare its count with the paper edit.
 
+## Reading technical data with ffprobe, run here (2026-12-14)
+
+`ffprobe -v error -show_entries stream=codec_name,profile,width,height,
+pix_fmt,r_frame_rate,avg_frame_rate,color_range,color_space,
+color_transfer,color_primaries,sample_rate,channels,channel_layout`
+(FFmpeg 6.1.1) on a freshly encoded test clip printed: H.264 High,
+320 x 568, yuv420p, 30/1 both rates, and `unknown` for range, space,
+transfer and primaries; audio AAC LC, 48000 Hz, mono. Reading rules:
+- `unknown` is a finding, not a pass: an untagged file is guessed by each
+  player and by platforms (YouTube assumes BT.709 for an unspecified one);
+  record "untagged" and tag it on export.
+- Equal `r_frame_rate` and `avg_frame_rate` suggest constant rate; a
+  difference means variable rate (conform file).
+- Audio channels and layout decide the mono-sum test: a mono file has no
+  stereo to compare.
+
 ## Choosing
 
 Craft practice [judgment]; confirm against the brief.

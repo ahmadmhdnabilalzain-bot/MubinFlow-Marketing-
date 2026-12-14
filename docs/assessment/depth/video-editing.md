@@ -12,7 +12,7 @@ the worker before and after deepening.
 | arabic-titles.md | 1 | 3 | re-read; read and run 14 Dec |
 | artifacts-look-and-titles.md | 1 | 2 | Choosing added; no dated source |
 | artifacts-picture.md | 2 | 2 | no Choosing |
-| artifacts-sound-and-delivery.md | 1 | 2 | Choosing added; no dated source |
+| artifacts-sound-and-delivery.md | 1 | 3 | Choosing; YouTube page read 14 Dec |
 | broll-and-archive.md | 2 | 2 | no dated source |
 | choosing-takes.md | 1 | 3 | re-read; read and run 14 Dec |
 | colour-correction.md | 1 | 3 | re-read; read and run 14 Dec |
@@ -29,7 +29,7 @@ the worker before and after deepening.
 | export-and-delivery.md | 2 | 2 | no Choosing |
 | feedback-notes.md | 2 | 2 | no Choosing |
 | final-check.md | 1 | 2 | Choosing added; no dated source |
-| inputs.md | 1 | 2 | Choosing added; no dated source |
+| inputs.md | 1 | 3 | Choosing; ffprobe run 14 Dec |
 | library/h9/image-measures-oiio.md | 3 | 3 | none by marks |
 | library/h9/index.md | 2 | 2 | no Choosing |
 | library/h9/playbook-frame-check-by-image.md | 3 | 3 | none by marks |
@@ -44,7 +44,7 @@ the worker before and after deepening.
 | music-direction.md | 1 | 2 | Choosing added; no dated source |
 | music-editing.md | 1 | 3 | re-read; read and run 14 Dec |
 | music-led-and-synthesised-sound.md | 1 | 2 | Choosing added; no dated source |
-| problem-solving.md | 1 | 2 | Choosing added; no dated source |
+| problem-solving.md | 1 | 3 | Choosing; retime run 14 Dec |
 | rhythm-by-format.md | 1 | 3 | re-read; read and run 14 Dec |
 | scoring-sheet.md | 1 | 2 | Choosing added; no dated source |
 | sound-design.md | 1 | 3 | re-read; read and run 14 Dec |
@@ -52,7 +52,7 @@ the worker before and after deepening.
 | storytelling.md | 1 | 3 | re-read; read and run 14 Dec |
 | structure.md | 1 | 3 | re-read; read and run 14 Dec |
 | sync-and-multicam.md | 1 | 3 | re-read; read and run 14 Dec |
-| tool-map.md | 1 | 2 | Choosing added; no dated source |
+| tool-map.md | 1 | 3 | Choosing; filters present, run 14 Dec |
 | variants-and-sound-off.md | 2 | 2 | no Choosing |
 | worked-decisions-2.md | 1 | 2 | Choosing added; no dated source |
 | worked-decisions.md | 1 | 2 | Choosing added; no dated source |
