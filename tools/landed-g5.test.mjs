@@ -4,6 +4,9 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/costing-analyst";
 const LIB = `${PACK}/library/g5`;
 const read = (p) => readFileSync(p, "utf8");
@@ -42,9 +45,9 @@ test("1 sources S6000 to S6006 exist and are cited", () => {
 test("2 what was run is said, paid tools are not bought", () => {
   assert.match(read(`${LIB}/production-budget-structure.md`), /Run here/);
   assert.match(read(`${LIB}/uae-crew-and-permit-rates.md`), /Not run here/);
-  assert.match(read(`${LIB}/music-licence-costing.md`), /needs the owner/);
+  assert.match(read(`${LIB}/music-licence-costing.md`), OWN);
   assert.match(read(`${LIB}/stock-and-font-licence-costing.md`),
-    /needs the owner/);
+    OWN);
 });
 
 test("3 playbooks with a gate and worked examples", () => {

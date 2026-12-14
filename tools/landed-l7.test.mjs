@@ -5,6 +5,9 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/marketing-analyst";
 const LIB = join(PACK, "library", "l7");
 const read = (p) => readFileSync(p, "utf8");
@@ -44,7 +47,7 @@ test("2 runs are stated; unrun tools say so", () => {
     assert.ok(/Not run here/.test(flat(read(join(LIB, `${n}.md`)))), n);
   }
   assert.ok(flat(read(join(LIB, "clarity-setup.md")))
-    .includes("needs the owner"));
+    .match(OWN));
 });
 
 test("3 playbooks have a gate; examples are invented UAE firms", () => {

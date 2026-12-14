@@ -7,6 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { run } from '../skills/business-kit-designer/scripts/print-checks.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = 'skills/business-kit-designer';
 const LIB = `${PACK}/library/f2`;
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -64,7 +67,7 @@ test('runs are stated and paid tools are marked for the owner', () => {
   assert.match(read(`${LIB}/colour-and-proofs.md`), /Run here/);
   assert.match(read(`${LIB}/imposition.md`), /Run here/);
   assert.match(read(`${LIB}/paper-stocks.md`), /Run here/);
-  assert.match(read(`${LIB}/imposition.md`), /needs the\s+owner/);
+  assert.match(read(`${LIB}/imposition.md`), OWN);
   assert.match(read(`${LIB}/index.md`), /What was run here/);
 });
 

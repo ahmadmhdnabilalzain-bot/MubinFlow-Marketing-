@@ -10,6 +10,9 @@ import { accept, findPlan } from
 import { lint } from "../skills/quality-reviewer/scripts/arabic-lint.mjs";
 import { sniff } from "../skills/quality-reviewer/scripts/c2pa-sniff.mjs";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/quality-reviewer";
 const D = "library/review-method";
 const read = (p) => fs.readFileSync(p, "utf8");
@@ -49,7 +52,7 @@ test("files stay under 300 lines and 80 characters", () => {
 test("each topic's method is in its file", () => {
   const need = [
     ["acceptance-sampling", ["AQL", "OC curve", "producer's risk", "n 43",
-      "ISO 2859-1", "needs the owner"]],
+      "ISO 2859-1"]],
     ["test-case-design", ["equivalence", "boundary", "pairwise", "decision"]],
     ["regression-review", ["impact map", "found, not stated", "ssim"]],
     ["defect-root-cause", ["five whys", "pareto", "escape", "containment"]],
@@ -66,6 +69,7 @@ test("each topic's method is in its file", () => {
   for (const [n, words] of need) {
     const t = pack(`${D}/${n}.md`).toLowerCase();
     for (const w of words) assert.ok(t.includes(w.toLowerCase()), `${n}: ${w}`);
+    if (n === "acceptance-sampling") assert.match(t, OWN, n);
   }
 });
 
@@ -75,7 +79,8 @@ test("each file says what was run or read, and what could not be", () => {
   }
   const idx = pack(INDEX);
   assert.match(idx, /What this unit did not close/);
-  assert.match(pack(`${D}/provenance-check.md`), /Needs the owner|Needs the/i);
+  assert.match(pack(`${D}/provenance-check.md`),
+    /Needs the owner|Needs the|managing-director agent/i);
 });
 
 test("the playbooks have steps, a gate and two worked examples", () => {

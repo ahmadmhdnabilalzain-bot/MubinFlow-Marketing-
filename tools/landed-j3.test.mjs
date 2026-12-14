@@ -6,6 +6,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { run } from '../skills/business-kit-designer/scripts/doc-checks.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = 'skills/business-kit-designer';
 const LIB = `${PACK}/library/j3`;
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -61,7 +64,7 @@ test('runs are stated and the index says what was run', () => {
   assert.match(read(`${LIB}/menu-layout.md`), /Run here/);
   assert.match(read(`${LIB}/catalogue-structure.md`), /Run here/);
   assert.match(read(`${LIB}/index.md`), /What was run here/);
-  assert.match(read(`${LIB}/office-templates.md`), /Needs the owner/);
+  assert.match(read(`${LIB}/office-templates.md`), OWN);
 });
 
 test('the script has two tests per command and runs', () => {

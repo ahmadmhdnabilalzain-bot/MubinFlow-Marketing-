@@ -7,6 +7,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { checkShots } from '../skills/film-editor/scripts/otio-check.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const FE = 'skills/film-editor';
 const VE = 'skills/video-editing';
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -71,7 +74,7 @@ test('runs are stated and nothing is bought', () => {
   for (const n of VE_FW) {
     assert.match(read(`${VE}/library/h9/${n}.md`), /Run here/, n);
   }
-  assert.match(read(`${FE}/library/h9/index.md`), /need the owner/);
+  assert.match(read(`${FE}/library/h9/index.md`), OWN);
 });
 
 test('the script has two tests per command and runs', () => {

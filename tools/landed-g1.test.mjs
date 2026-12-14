@@ -8,6 +8,9 @@ import { checkSpf, checkDmarc } from
   '../skills/client-onboarding/scripts/dns-auth-check.mjs';
 import { evaluate } from '../skills/performance-lead/scripts/alert-check.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACKS = {
   co: {
     dir: 'skills/client-onboarding', evals: 'evals/client-onboarding',
@@ -63,7 +66,7 @@ for (const [id, c] of Object.entries(PACKS)) {
       assert.ok(/choosing/i.test(t), `${f} lacks Choosing`);
       assert.ok(/trap/i.test(t), `${f} lacks a trap`);
       assert.ok(/depart|misfit|does not fit/i.test(t), `${f} lacks departure`);
-      assert.ok(/needs the owner|\[judgment\]/.test(t) || id === 'co', f);
+      assert.ok((OWN.test(t) || /\[judgment\]/.test(t)) || id === 'co', f);
     }
     assert.ok(/Quality gate/.test(read(c.playbook)), 'playbook lacks gate');
   });

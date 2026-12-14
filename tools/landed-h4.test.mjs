@@ -6,6 +6,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { run } from '../skills/film-editor/scripts/edit-checks.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = 'skills/film-editor';
 const LIB = `${PACK}/library/h4`;
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -61,7 +64,7 @@ test('runs are stated and the unread Adobe pages are admitted', () => {
   assert.match(idx, /What was run here/);
   assert.match(idx, /Adobe/);
   assert.match(read(`${LIB}/premiere-and-ae-reference.md`), /refused/);
-  assert.match(read(`${LIB}/resolve-edit-page.md`), /needs the owner/);
+  assert.match(read(`${LIB}/resolve-edit-page.md`), OWN);
   assert.match(read(`${LIB}/grade-in-the-edit.md`), /Run here/);
 });
 

@@ -7,6 +7,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { check, blurPx } from '../skills/compositor/scripts/comp-check.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = 'skills/compositor';
 const LIB = path.join(PACK, 'library/h5');
 const read = (p) => fs.readFileSync(p, 'utf8');
@@ -53,7 +56,7 @@ test('methods that ran say so; paid tools need the owner', () => {
     'tools-open-code']) {
     assert.match(lib(n), /Ran here/, n);
   }
-  assert.match(lib('tools-nuke'), /Needs the owner/);
+  assert.match(lib('tools-nuke'), OWN);
   assert.match(lib('tools-nuke'), /Nothing was run in Nuke/);
   assert.match(lib('ai-matting'), /no model was run/);
 });

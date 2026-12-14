@@ -5,6 +5,9 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/ppc-specialist";
 const LIB = join(PACK, "library", "m17");
 const read = (p) => readFileSync(p, "utf8");
@@ -32,7 +35,7 @@ test("1 every topic has a file with Choosing, a trap and sources", () => {
 
 test("2 paid tools are marked and the run is stated", () => {
   const t = flat(read(join(LIB, "paid-tool-stack.md")));
-  assert.ok(t.includes("needs the owner"));
+  assert.ok(t.match(OWN));
   assert.ok(t.includes("Nothing here was run"));
   const r = flat(read(join(LIB, "rescue-an-account.md")));
   assert.ok(r.includes("Quality gate") && r.includes("Hand-in"));

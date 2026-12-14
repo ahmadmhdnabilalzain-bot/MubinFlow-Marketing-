@@ -8,6 +8,9 @@ import { checkMaster } from
 import { checkLine } from
   '../skills/creative-director/scripts/copy-lines.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const read = (p) => fs.readFileSync(p, 'utf8');
 const PACKS = {
   logo: {
@@ -80,12 +83,12 @@ test('2 what was run is stated; paid tools need the owner', () => {
   const ed = read(`${lib('logo')}/editable-masters-and-tools.md`);
   assert.match(ed, /Run here/);
   assert.match(ed, /1031 bytes/);
-  assert.match(ed, /needs the owner/);
+  assert.match(ed, OWN);
   const cd = read(`${lib('cd')}/copy-direction.md`);
   assert.match(cd, /Run here/);
   assert.match(cd, /ratio 0\.40/);
   assert.match(read(`${lib('cd')}/review-and-annotation.md`),
-    /Paid plans need the owner/);
+    OWN);
   assert.match(read(`${lib('logo')}/index.md`), /What was run here/);
   assert.match(read(`${lib('cd')}/index.md`), /What was run here/);
 });

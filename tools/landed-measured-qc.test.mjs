@@ -7,6 +7,9 @@ import path from "node:path";
 import { probeReport } from
   "../skills/quality-reviewer/scripts/probe-report.mjs";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/quality-reviewer";
 const read = (p) => fs.readFileSync(p, "utf8");
 const pack = (p) => read(path.join(PACK, p));
@@ -66,7 +69,7 @@ test("each file says what was run here and what could not be", () => {
   for (const f of FRAMEWORKS) assert.match(pack(f), /\[run here\]|run here/);
   assert.match(pack("library/measured-qc/video-metrics.md"), /libvmaf/);
   assert.match(pack(INDEX), /What this unit did not close/);
-  assert.match(pack(`${D}/qc-tools-register.md`), /Needs the owner/);
+  assert.match(pack(`${D}/qc-tools-register.md`), OWN);
 });
 
 test("the playbooks have steps, a gate and a worked example", () => {

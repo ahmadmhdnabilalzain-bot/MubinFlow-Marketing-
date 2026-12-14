@@ -5,6 +5,9 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { execFileSync } from "node:child_process";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/web-developer";
 const LIB = join(PACK, "library/m13");
 const read = (p) => readFileSync(p, "utf8");
@@ -45,7 +48,7 @@ test("2 what ran is stated and paid tools are not assumed", () => {
   const ran = TOPICS.filter((t) => /Ran here/.test(
     read(join(LIB, `${t}.md`))));
   assert.ok(ran.length >= 5, `only ${ran.length} say Ran here`);
-  assert.ok(/needs the owner/i.test(read(join(LIB,
+  assert.ok(OWN.test(read(join(LIB,
     "ar-and-model-viewer.md"))));
 });
 

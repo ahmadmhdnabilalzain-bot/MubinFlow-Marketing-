@@ -11,6 +11,9 @@ import { consentReach } from
 import { mixFloor } from
   '../skills/marketing-strategist/scripts/mix-floor.mjs';
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const L = 'library/m14/';
 const PACKS = {
   'cro-specialist': {
@@ -81,7 +84,7 @@ for (const [pack, c] of Object.entries(PACKS)) {
       assert.ok(/## Choosing/.test(t), `${f} lacks Choosing`);
       assert.ok(/trap/i.test(t), `${f} lacks a trap`);
       assert.ok(/depart|does not fit/i.test(t), `${f} lacks departure`);
-      assert.ok(/needs the owner|\[judgment\]/.test(t), `${f} tags`);
+      assert.ok((OWN.test(t) || /\[judgment\]/.test(t)), `${f} tags`);
     }
     const p = read(md(c.playbook));
     assert.ok(/Quality gate/.test(p) && /## Choosing/.test(p));

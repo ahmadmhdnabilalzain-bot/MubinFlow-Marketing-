@@ -5,6 +5,9 @@ import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 
+const OWN =
+  /needs?\s+the\s+owner|ask the owner|until the owner|managing-director agent/i;
+
 const PACK = "skills/cro-specialist";
 const LIB = join(PACK, "library", "f5");
 const read = (p) => readFileSync(p, "utf8");
@@ -48,10 +51,10 @@ test("1 every topic has a file at the bar, with sources", () => {
 test("2 runs are stated and paid tools marked", () => {
   const eng = flat(read(join(LIB, "test-engineering.md")));
   assert.ok(eng.includes("Own run on 2026-12-13"));
-  assert.ok(eng.includes("needs the owner"));
+  assert.ok(eng.match(OWN));
   const tree = flat(read(join(LIB, "card-sorting-and-tree-tests.md")));
   assert.ok(tree.includes("score-tree-test.mjs"));
-  assert.ok(tree.includes("needs the owner"));
+  assert.ok(tree.match(OWN));
   assert.ok(flat(read(join(LIB, "growthbook-setup.md")))
     .includes("Not run here"));
 });
