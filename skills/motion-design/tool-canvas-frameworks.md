@@ -270,3 +270,22 @@ two-line Arabic block aligns to the wrong edge [S65].
 Frame count (180 or 181: the end frame may be included), size, rate,
 audio length against video length, frames at the fade-ins (Arabic
 uncut), and two renders compared by checksum.
+
+## Choosing
+
+- Revideo or Motion Canvas: both are MIT generator-style canvas tools.
+  Revideo (a Motion Canvas fork) fits a render pipeline with variables
+  and server-side export; Motion Canvas fits an editor-assisted draft
+  where the author watches the scene while writing it. If the piece
+  carries Arabic lettering or alpha, use HyperFrames or Remotion
+  instead, or apply the padding rule above.
+- Canvas framework or HTML page: the framework when the story reads
+  naturally as "this, then that" in awaited steps (a diagram that
+  builds); an HTML page when the piece is mainly type, photographs and
+  layout, which CSS does better.
+- Draft or final: a quick draft of motion logic is where these tools
+  are strongest; a final that must match a brand's type to the pixel
+  goes to the HTML or React route.
+
+Traps: Arabic cut at the bottom for lack of padding; a scene that
+depends on wall-clock time; a version moved without a test render.

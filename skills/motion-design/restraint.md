@@ -110,3 +110,46 @@ leaves the figures still, with the reason.
 - A parallax slow zoom of 40 per cent on a full-frame photo.
 - A restraint rule used to excuse a flat piece: stillness needs
   composition, contrast and pacing.
+
+## Web rules, read 2026-12-14
+
+- WCAG 2.2 criterion 2.2.2 (level A): moving, blinking or scrolling
+  content that starts by itself, lasts over five seconds and sits
+  beside other content needs a way to pause, stop or hide it, unless
+  it is essential; auto-updating content has no five-second grace
+  [S16009].
+- Criterion 2.3.3 (level AAA): motion animation triggered by an
+  interaction can be disabled unless essential. The page names three
+  ways to meet it: avoid unnecessary animation, give a control, or
+  honour the system reduce-motion setting; scrolling itself is
+  allowed because the user controls it [S16010].
+- `prefers-reduced-motion: reduce` is a baseline feature (widely
+  available since January 2020). Animations that scale or pan large
+  objects are the vestibular triggers; the usual fix is to replace the
+  movement with a dissolve [S16002]. Motion for React does this in one
+  place: `reducedMotion="user"` turns off transform and layout
+  animation and keeps opacity and colour [S16001].
+- The setting lives in the system: iOS Settings, Accessibility,
+  Motion; Android 9 and later "Remove animations"; macOS "Reduce
+  motion"; Windows "Show animations" [S16002].
+
+## Choosing
+
+- Level 1 against level 2: level 1 for a brand whose clients read
+  figures and make decisions on them (accounting, law, medicine,
+  banking). Level 2 for most service brands. Choose by what the viewer
+  must trust, not by what the client says they like. Raise a level only
+  with a reason the brand sheet can support.
+- Remove or soften: if the end state carries the meaning, remove the
+  movement; if the movement carries the meaning (a transfer, a
+  cause), keep it and soften its size, speed and repeat.
+- Reduced-motion variant or none: any live page that autoplays or
+  reacts to scroll needs one (fades of 6 frames, no travel, no loops);
+  a rendered video needs a stills or a calmer second render, stated in
+  the brief.
+- Loop or end: a loop longer than five seconds beside other content
+  needs a pause control on a web page; in a video, give it an end.
+
+Traps: an animation hidden from the reduced-motion visitor that was
+the only place the information appeared; a pause control that is a
+tiny icon; "reduce" implemented as slower rather than as less.

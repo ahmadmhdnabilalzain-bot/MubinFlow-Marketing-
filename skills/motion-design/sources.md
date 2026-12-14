@@ -1217,3 +1217,130 @@ pages refused automated access; every Adobe fact is tagged
 - tier: P
 - supports: multi-context joining, kashida elongation, letter-spacing
   does not carry over to cursive scripts
+
+## S16000
+- title: remotion render (CLI reference)
+- publisher: Remotion
+- url: https://www.remotion.dev/docs/cli/render
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: codec, CRF, bitrate, pixel format, frames list, scale,
+  licence-key and is-production flags
+
+## S16001
+- title: Create accessible animations in React (Motion)
+- publisher: Motion
+- url: https://motion.dev/docs/react-accessibility
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reducedMotion user, useReducedMotion, transform to opacity,
+  video autoplay and parallax under reduced motion
+
+## S16002
+- title: prefers-reduced-motion CSS media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reduce keyword, vestibular triggers, per-OS settings, baseline
+
+## S16003
+- title: CSS scroll-driven animations
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: animation-timeline, scroll(), view(), named timelines
+
+## S16004
+- title: dotLottie (formats and runtimes)
+- publisher: LottieFiles
+- url: https://dotlottie.io/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bundled animations, themes, state machines, deflate, MIT
+
+## S16005
+- title: A human's guide to the Lottie format
+- publisher: LottieFiles (lottie-docs)
+- url: https://lottiefiles.github.io/lottie-docs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Lottie JSON structure, expressions, rendering tips
+
+## S16006
+- title: animate() (Motion)
+- publisher: Motion
+- url: https://motion.dev/docs/animate
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: mini and hybrid sizes, spring bounce and visualDuration,
+  stagger, arc, SVG paths
+
+## S16007
+- title: scroll() (Motion)
+- publisher: Motion
+- url: https://motion.dev/docs/scroll
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scroll-linked against scroll-triggered, ScrollTimeline use,
+  pinning with position sticky
+
+## S16008
+- title: Lenis README (options, limitations, licence)
+- publisher: darkroom.engineering
+- url: https://github.com/darkroomengineering/lenis
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: defaults, data-lenis-prevent, Safari 60 fps cap, no scroll-snap,
+  MIT
+
+## S16009
+- title: Understanding SC 2.2.2 Pause, Stop, Hide (WCAG 2.2)
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: moving content over five seconds needs pause, stop or hide;
+  auto-updating content; essential exception
+
+## S16010
+- title: Understanding SC 2.3.3 Animation from Interactions (WCAG 2.2)
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: level AAA, interaction-triggered motion can be disabled,
+  reduce-motion setting, scrolling allowed
+
+## S16011
+- title: npm registry entries for hyperframes, remotion, motion, lenis,
+  lottie-web, dotlottie-web, rive canvas, animejs, three, pixi.js
+- publisher: npm
+- url: https://registry.npmjs.org/hyperframes/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: current versions and licence fields (hyperframes 0.10.42
+  Apache-2.0; remotion 4.0.549 licence file; motion 15.0.2 MIT; lenis
+  1.3.30 MIT; lottie-web 5.13.0 MIT; animejs 5.0.1 MIT)
+
+## S16012
+- title: Web video codec guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VP8 and VP9 alpha where supported, Safari lacks alpha in both

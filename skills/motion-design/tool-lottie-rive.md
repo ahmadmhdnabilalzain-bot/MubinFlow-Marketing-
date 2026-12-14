@@ -151,6 +151,64 @@ decide how it is drawn. Observed and inherited:
 - **Frame pacing.** Exact, because the host seeks; an animation that
   plays on its own drifts.
 
+## dotLottie against Lottie JSON, read 2026-12-14 [S16004][S16005]
+
+- A `.lottie` v2.0 file is a ZIP: a required `manifest.json` (`version`
+  "2", `animations`, and optional `themes`, `stateMachines`, `initial`),
+  `a/` with the Lottie JSON files, and optional `i/` images, `t/`
+  themes, `s/` state machines, `f/` fonts. With no `initial`, the first
+  animation plays. The format is MIT; the vendor claims one rendering
+  engine draws every file the same on every platform [S16004].
+- It buys: several animations and shared images in one file, deflate
+  compression, light and dark themes without a second export, and
+  click or hover states without page code. It costs: a player that
+  reads v2 (check the runtime's version before promising a client
+  that the file plays), and a wasm file in the page (see above).
+- Lottie JSON stays right when the host must read or patch the file
+  (swap a colour, replace a text layer) or when a runtime such as
+  lottie-web is already in the page.
+- What a file can hold is wider than most players draw: the format
+  lists layer effects (blur, drop shadow, fill, tritone, wave warp),
+  expressions and 3D transforms, and the guide says players differ and
+  lottie-web is the reference [S16005]. Rule: export, then play the
+  file in the player the page will use; an effect missing there is
+  missing for the viewer. [judgment] For web delivery keep to shapes,
+  masks, trim paths and simple transforms; ask the designer for no
+  expressions and no effects.
+- Weight and playback budgets are [judgment], to be measured per file:
+  an icon or a button state under 30 KB, a section illustration under
+  150 KB, nothing autoplaying above the fold that is larger than the
+  hero image would be; count one canvas or SVG tree per animation on a
+  phone, and pause any that scroll off screen.
+- Reduced motion: stop autoplay when `prefers-reduced-motion: reduce`
+  matches, and show the last or most informative frame as a still
+  [S16002]. See [reduced-motion-and-lottie-weight.md]
+  (reduced-motion-and-lottie-weight.md).
+
+## Choosing
+
+- Lottie or dotLottie against video: Lottie fits a vector illustration
+  or icon that must stay crisp, small and transparent on a page, or
+  respond to a click. Video fits photographic or heavily blurred
+  content, which a Lottie cannot hold; a 1080p H.264 clip for such a
+  scene is the right answer, with a poster frame.
+- Lottie against Rive: Lottie when the designer works in After Effects
+  and the piece plays once or loops; Rive when the piece reacts to
+  input through a state machine with many states and needs a small
+  runtime. Neither renders to a video file by itself.
+- dotLottie against Lottie JSON: dotLottie for production delivery of
+  more than one animation or a themed one; JSON for review, patching
+  and a host that has no dotLottie player.
+- Lottie against CSS or Motion animation: if the movement is a
+  transform, an opacity or a path draw on three or four shapes, write
+  it in CSS or Motion and ship no player at all.
+
+Traps: a Lottie file with an embedded raster image is a video in
+disguise and loses its size advantage; an effect that is lit in
+After Effects and silent in the player; autoplay loops that never
+stop on a phone running on battery; a theme that recolours a brand
+mark away from its approved colours.
+
 ## Checks on the output
 
 1. The animation moves: difference score above zero between frames a

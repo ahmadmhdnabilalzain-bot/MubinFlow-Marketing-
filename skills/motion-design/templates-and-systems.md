@@ -110,3 +110,25 @@ right margin and enters from the right.
 - A long Arabic title wraps to 3 lines in 9:16.
 - A flagged image mirrored: a mirrored label.
 - A scale of the 16:9 layout to 9:16 with the text in the interface zone.
+
+## Choosing
+
+- Tokens only or a full template system: tokens in the spec header
+  for any brand that will see more than one piece; named fields and a
+  schema once a template is made in more than two versions or by
+  more than one agent.
+- One layout per ratio or a scaled layout: always a layout per ratio
+  (16:9, 9:16, 1:1, 4:5); scaling one into another moves text out of
+  safe zones.
+- Language variants: build the Arabic variant as a layout, not a
+  translation of the English one; the budget is rendered width, and
+  direction follows language.
+- Template in code or in an editor: code (props, schema, tests) for
+  repeated and data-driven work; an editor's template for a
+  non-technical client who will edit by hand; never both for the same
+  piece.
+- Version bump: any change to a token or a field name is a new version;
+  tested with the longest name and an Arabic line before release.
+
+Traps: a raw number in a scene; a field the client can type that
+breaks the layout; a template that silently mirrors a logo.

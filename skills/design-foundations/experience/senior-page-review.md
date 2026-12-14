@@ -73,3 +73,21 @@ made, open items. The checker `scripts/check-scale.mjs` covers the type
 sizes, spacing values and target sizes in CSS; the rest is judged by
 eye on screenshots. The automated checks stand in for people and are
 models and scripts, not users. Say so in the report.
+
+## Choosing
+
+- Full nine-pass review or a short pass: the full order before a
+  hand-over; passes 1, 4 and 6 (first glance, phone, Arabic and RTL)
+  alone for a small change to a live page.
+- Evidence: a value or a screenshot for each pass; "looks fine" is not
+  a pass.
+- Fix order: first glance and phone first (they decide most visitors),
+  then Arabic and accessibility, then polish.
+- Script or eye: the checker finds type sizes, spacing values and target
+  sizes in CSS; hierarchy, tone and Arabic reading need eyes.
+- Report depth: one page for a landing page; one line per fail with
+  the file and the value for a build under review.
+
+Traps: reviewing at 1440 px only; accepting a page because the script
+passes; a fail without a fix named; claiming a user test from a model
+panel.

@@ -215,3 +215,23 @@ generation](code-or-generation.md).
 
 Our other files: [templates and systems](templates-and-systems.md),
 [transitions](transitions.md), [restraint](restraint.md).
+
+## Choosing
+
+- Which look: choose by the product's character and the audience; if
+  none of the ten looks fits, write a one-line look, test two frames,
+  and record why the nearest look was rejected.
+- Scroll page or film: a scroll-driven page when the viewer chooses the
+  pace and the content is a story or a product tour; a film when the
+  pace is fixed and the piece will be shared out of context.
+- Gated film production: gate a multi-shot film at brief, shot map,
+  first frames and cut; skip gates for a single short shot.
+- One technique per page: pick the technique the brief needs; two
+  techniques on one page compete.
+- Keep or leave: keep structure (shot map, meaning test, review against
+  the brief); leave model fields and prompts that change with each
+  release, read live from the generation specialist's cookbook.
+
+Traps: adopting a repository's licence terms with its patterns; a
+shot map without a meaning test; a scroll page that needs a pause
+control and has none.

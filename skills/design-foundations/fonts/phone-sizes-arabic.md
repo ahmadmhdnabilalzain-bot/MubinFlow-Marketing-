@@ -50,3 +50,21 @@ when the built-in box is usable.
 | Baloo Bhaijaan 2         | 0.47 | 18 | set  |
 
 17 of 32 families need more than 16 px for body on a phone.
+
+## Choosing
+
+- Body face by phone size: where two faces suit the register, take the
+  one whose body size is 16 or 18 px; a face that needs 24 or 30 px for
+  an 8 px x-height (Markazi Text, Katibeh, Jomhuria) is for display,
+  not body.
+- Set or trust the line box: write `line-height` (1.7 for Arabic body)
+  for every face marked `set`; trust the built-in box only for `ok`.
+- Table or render: use this table to shortlist, then render the real
+  string at 360 px on a handset or emulator before the choice is final.
+- Size by language: where Arabic and Latin share a block, size the
+  Arabic from this table and match the Latin to it with the alef-to-cap
+  rule, not the reverse.
+
+Traps: choosing by the specimen at desktop size; 14 px Arabic body to
+fit a design; a face that reaches 8 px x-height only above the
+design's largest step.

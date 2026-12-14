@@ -68,3 +68,31 @@ The arrow computed `matrix(-1, 0, 0, 1, 0, 0)` in RTL.
 2. Read the Arabic with a bilingual reader for order of mixed runs.
 3. Tab through: focus order matches the visual order. [judgment]
 4. Test a long Arabic string and a long Latin string in each cell.
+
+## Read today (2026-12-14)
+
+MDN on logical properties: they describe layout by block and inline
+direction instead of top, bottom, left and right, so a stylesheet maps
+to the writing mode and direction without a second copy [S16010]. For
+Arabic the inline axis runs right to left, so `margin-inline-start` is
+the right margin.
+
+## Choosing
+
+- Logical properties or a direction override sheet: logical for new
+  work, always; an override sheet only for a legacy stylesheet that
+  cannot be rewritten at once, with the aim of removing it.
+- Flip or keep an icon: flip arrows, chevrons, back and forward,
+  progress; keep logos, play glyphs, clocks, checkmarks, maps and charts
+  with a time axis, unless the client says otherwise.
+- Mirror a carousel or not: mirror it (first slide at the right);
+  a non-mirrored one confuses swipe direction.
+- Isolate a run: `bdi` for unknown user text, a `dir="ltr"` span for a
+  known phone number or URL, `dir="auto"` on free-text fields.
+- Test: switch `dir` with a script and screenshot both directions at
+  390 and 1280 px; grep the CSS for physical properties.
+
+Traps: `left` and `right` values left in the CSS; direction set by CSS
+rather than the `dir` attribute; mirrored logo or phone keypad; a
+bidi override used for ordinary text; Latin punctuation in an
+Arabic run.

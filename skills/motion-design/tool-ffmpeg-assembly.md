@@ -283,3 +283,18 @@ a patch of colour against the source; loudness with `ebur128`; frames
 at each text entrance; Arabic joined, ordered and uncut; two renders
 compared by checksum. The full hand-off check is in
 [judging an FFmpeg output](../ffmpeg/judging-an-ffmpeg-output.md).
+
+## Choosing
+
+- FFmpeg filters or a code renderer: FFmpeg for cutting, joining,
+  grading, mixing and encoding; HyperFrames or Remotion for designed
+  type or layout. A filter-graph title card costs hours, and
+  `drawtext` is unsafe for Arabic.
+- editly for a quick JSON assembly of clips, titles and transitions; a
+  raw command for every setting and a byte-for-byte reproducible build.
+- Copy or re-encode: stream copy for a lossless cut at a keyframe;
+  re-encode for a frame-exact cut or a format change.
+- Graphics for an editor: render with alpha (ProRes 4444 or WebM);
+  keep captions out of a master that will be re-versioned.
+- The GPL reading above decides whether the build may ship.
+Traps: mixed frame rates when joining; loudness left unnormalised.

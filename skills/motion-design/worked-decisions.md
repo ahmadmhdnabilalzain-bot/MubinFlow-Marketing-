@@ -141,3 +141,13 @@ without new timing leaves the stagger order wrong. The machine Arabic check and
 reader panel confirm the lettering (`automated check`).
 
 **Evidence.** Hold frames equal 77; stagger direction; rest frames.
+
+## Choosing
+
+Use the cases by the question you face, not by number: case 1 for a
+hook line against speech; case 2 for a logo under a no-distortion
+rule; case 3 for a chart that wants drama; case 4 for a capture that
+may hold a secret; case 5 for a physical effect over a photograph;
+case 6 for a bilingual title. Each case shows a senior call and the
+junior one it replaces. A case is a precedent for the reasoning, not a
+template for the numbers.

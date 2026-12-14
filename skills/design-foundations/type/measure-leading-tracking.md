@@ -72,3 +72,32 @@ the test).
 ```css
 [lang="ar"] { letter-spacing: 0; line-height: 1.8; text-transform: none; }
 ```
+
+## Read today (2026-12-14)
+
+- WCAG 2.2 criterion 1.4.12 (AA): content must survive line height 1.5
+  times the font size, paragraph spacing 2 times, letter spacing 0.12
+  times and word spacing 0.16 times, with no loss or overlap [S16005].
+- `text-wrap-style: balance` is for blocks of a limited number of lines
+  because counting characters is costly; `pretty` avoids a short last
+  line; `stable` keeps earlier lines from reflowing while editing
+  [S16004].
+
+## Choosing
+
+- Measure by container: 60 to 66 characters for an article column;
+  40 to 50 for a phone (accept the viewport); 30 to 45 for cards and
+  captions. [judgment]
+- `balance` or `pretty`: `balance` for headings and short quotes;
+  `pretty` for body paragraphs; neither for a long block where balance
+  would be ignored anyway.
+- Leading by script: 1.5 Latin body; 1.7 to 1.9 Arabic body; headings
+  tighter, but never below the face's line box for Arabic.
+- Tracking by case: 0 for lowercase and Arabic; negative only for
+  large Latin display; positive for capitals and eyebrow labels.
+- Justified or start-aligned: start-aligned by default; justified only
+  for Latin with hyphenation on, never for Arabic on the web.
+  [judgment]
+
+Traps: `ch` measured on the wrong font; fixed-height boxes breaking
+under the 1.4.12 overrides; Latin tracking leaking into Arabic.

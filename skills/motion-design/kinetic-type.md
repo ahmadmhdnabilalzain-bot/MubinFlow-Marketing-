@@ -121,3 +121,32 @@ words from the video-editing formula starts there. Exit at frame 99,
 - Font size animated, so the line re-wraps mid-move.
 - A typewriter on a line too long to finish inside its own reading
   time.
+
+## Choosing
+
+- Block, line, word or character: block or line for body copy and most
+  hooks; word when speech leads and the pace is under three words a
+  second; character only for one hero Latin word or a counter, and
+  never for Arabic. If the brief is Arabic, the choice is line, word or
+  mask only.
+- Recipe by brief: fade and rise for support lines at any level; line
+  mask for a senior, calm hook (levels 1 and 2); word pop for emphasis
+  at level 3 and 4; typewriter only for a Latin line that can finish
+  in its reading time and suits the subject (a search, a form); blur
+  in only when the render budget allows two objects at once.
+- Video text against live text on a page: build video titles in the
+  render; on a page keep the words as real text (searchable, readable
+  by a screen reader, translatable) and animate the element. Splitting
+  a page headline into per-letter elements breaks its reading for a
+  screen reader unless the whole is labelled; [judgment] prefer a line
+  mask on a page.
+- Reveal or stay still: a figure, a legal line or a price appears and
+  stays still; kinetic treatment belongs to the hook and the idea,
+  not to the claim.
+- Speech-locked or free: lock words to the timed transcript whenever a
+  voice is present; free timing only for silent pieces.
+
+Traps: a per-word reveal at over three words a second that flickers;
+a reveal that finishes after the reading time starts; tracking
+animated on any joined script; font size animated so the line
+re-wraps.

@@ -166,3 +166,20 @@ are usually its symptoms.
 An agent cannot watch a render. Feel is argued from the plan and
 from sampled frames, and what frames cannot settle is marked
 `viewer-or-check` ([measuring-a-render.md](measuring-a-render.md)).
+
+## Choosing
+
+- Rule or number: use these rules to decide what the piece should do
+  and the numbers files to carry it out; when a number and a rule
+  disagree, the rule wins and the number is re-tuned.
+- Standard move or an exception: keep the standard move unless the
+  brief gives a reason in this file's "when the standard move is
+  wrong"; write the reason into the spec.
+- Fix by motion or by content: if the piece feels wrong and no number
+  explains it, check the content and the order of beats before
+  touching the animation.
+- Brand voice: a brand moves one way; choose the curve family and
+  level once, then vary duration only.
+
+Traps: a decoration with no job; a surprise exit; a feeling named
+after the property is picked.

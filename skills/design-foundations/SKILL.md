@@ -127,6 +127,24 @@ properties. Errors exit 1.
 - [Checker script](scripts/check-scale.mjs): run on a CSS file.
 - [Sources](sources.md): read when tracing any tag [S..].
 
+## Choosing, by kind of brief
+
+- A local service page on a phone: thumb zones, forms and keyboards,
+  desktop to phone; type from the Arabic and Latin sans catalogues;
+  review with the senior page order.
+- A premium or editorial brand: fonts by register and the display
+  catalogues, then pairing; keep density comfortable.
+- A bilingual form or booking flow: forms and keyboards, RTL mirroring,
+  hierarchy and numerals (one digit set).
+- A dashboard for staff: compact density, tables, colour roles; a fine
+  pointer only.
+- A client question about a font in a logo, PDF or app: licences first.
+- A page that feels wrong with no clear cause: heuristics, then the
+  senior review in order; fix first glance and phone first.
+
+When two files seem to fit, take the narrower one; if both stay in
+play, say in the job notes why the chosen one suits this brief.
+
 ## Extends, by reference
 
 Graphic designer: `arabic-type`, `font-governance`, `licensing`,
