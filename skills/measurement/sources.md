@@ -2586,3 +2586,162 @@
 - tier: P
 - supports: reach is Meta accounts seeing ads at least once, estimated,
   sampled data
+
+## S18000
+- title: 7.2.4.1 Confidence intervals (Wilson method)
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc241.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Wilson interval formula (read, run on 8 of 12), lower limit
+  cannot be negative, recommended for virtually all n and p
+
+## S18001
+- title: 7.4.7.3 Bonferroni's method
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/prc/section4/prc473.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Bonferroni general inequality, valid for equal and unequal
+  sample sizes, pre-selected group of comparisons
+
+## S18002
+- title: Diagnosing sample ratio mismatch in A/B testing
+- publisher: Microsoft Research (ExP)
+- url: https://www.microsoft.com/en-us/research/articles/diagnosing-sample-ratio-mismatch-in-a-b-testing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: chi-square on counts, the threshold used is p-value below
+  0.0005, run before any result is shown, segment diagnosis
+
+## S18003
+- title: Diagnosing sample ratio mismatch in online controlled
+  experiments: a taxonomy and rules of thumb for practitioners
+- publisher: Fabijan, Gupchup, Gupta, Omhover, Qin, Vermeer, Dmitriev
+  (KDD 2019, authors' version)
+- url: https://www.exp-platform.com/Documents/2019_KDDFabijanGupchupFuptaOmhoverVermeerDmitriev.pdf
+- published: 2019
+- retrieved: 2026-12-14
+- tier: P
+- supports: SRM mostly invalidates results; chi-square test; 50.2/49.8
+  at 1.6 million users is under 1 in 500,000 by chance
+
+## S18004
+- title: False discovery control and the BH method (lecture notes)
+- publisher: Genovese, Carnegie Mellon University
+- url: https://www.stat.cmu.edu/~genovese/talks/hannover1-04.pdf
+- published: 2004
+- retrieved: 2026-12-14
+- tier: P
+- supports: Benjamini-Hochberg threshold as the largest P(i) at or
+  below i/m x alpha; FDR at most alpha x T0/m for independent tests;
+  Bonferroni controls the family-wise rate. Original 1995 paper is a
+  scan with no text layer; not read
+
+## S18005
+- title: mrClosed, closed-population mark-recapture (reference)
+- publisher: FSA R package (Fisheries Stock Assessment)
+- url: https://fishr-core-team.github.io/FSA/reference/mrClosed.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Petersen method and Chapman (1951) modification, citing
+  Krebs 1989; Ricker version differs by the final minus 1
+
+## S18006
+- title: 7.2.4.2 Sample sizes required (one proportion)
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/prc/section2/prc242.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sample size for a proportion set from alpha, beta and the
+  difference to detect
+
+## S18007
+- title: 6.3.3.1 Counts control charts
+- publisher: NIST/SEMATECH e-Handbook of Statistical Methods
+- url: https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc331.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Poisson mean and variance both equal c (re-read)
+
+## S18008
+- title: Set up Conversion Lift based on users
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12005564
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: not available to all accounts, contact the account
+  representative; at least 1,000 observed conversions a month;
+  minimum campaign budget USD 5,000; study power shaped by budget,
+  duration and holdback. The 7 and 14 day run lengths are not on the
+  page read today
+
+## S18009
+- title: Amount of data needed (Meridian)
+- publisher: Google, Meridian documentation
+- url: https://developers.google.com/meridian/docs/pre-modeling/amount-data-needed
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: guidance rough and directional; 26 parameters with 104
+  weekly points gives four per parameter, too low; three years gives
+  156 points, about 15 per parameter; assess by credible interval width
+
+## S18010
+- title: Analyst's guide to MMM (data sparsity, minimum history)
+- publisher: Meta, Robyn documentation
+- url: https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: minimum two years of weekly history; one independent
+  variable to ten observations
+
+## S18011
+- title: Lift studies (Marketing API guide)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/guides/lift-studies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: randomised test group sees ads, control group does not,
+  multi-cell studies. The 100-conversion breakdown line is not on the
+  page read today
+
+## S18012
+- title: About A/B testing for Meta Ads
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/1738164643098669
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: versions shown to separate segments so nobody sees both;
+  same budget for both versions; informal on/off testing not advised
+
+## S18013
+- title: Simpson's paradox
+- publisher: Stanford Encyclopedia of Philosophy
+- url: https://plato.stanford.edu/entries/paradox-simpson/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: an association reverses when a population is divided into
+  subpopulations
+
+## S18014
+- title: Digital 2026: United Arab Emirates
+- publisher: DataReportal (Kepios)
+- url: https://datareportal.com/reports/digital-2026-united-arab-emirates
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 11.4 million population, 11.3 million internet users (99.0
+  percent), 12.5 million social media user identities (110 percent),
+  23.0 million connections (202 percent), re-read

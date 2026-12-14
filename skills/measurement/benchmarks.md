@@ -1,6 +1,7 @@
 # Using benchmarks
 
-Verified: 2026-12-06.
+Verified: 2026-12-14 (market figures re-read; no outside range is
+given, by design).
 
 Use when a client, a report or a proposal asks "is this good?" and
 reaches for an outside average. A benchmark frames a conversation. It
@@ -83,7 +84,8 @@ Name the geography: a global figure is not a UAE figure.
 The Digital 2026 UAE report gives a population of 11.4 million, 11.3
 million internet users (99.0 percent), 12.5 million social media user
 identities (110 percent of population) and 23.0 million cellular
-connections (202 percent) [S50]. The publisher says social identities
+connections (202 percent) [S50][S18014]; re-read 2026-12-14, all
+five figures match. The publisher says social identities
 may not represent unique individuals and connections can be several per
 person [S50]; it takes almost all its data from third parties and tells
 readers to check each partner's method [S51].
