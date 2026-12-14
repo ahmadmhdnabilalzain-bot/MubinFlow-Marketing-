@@ -1,0 +1,44 @@
+{
+ "url": "https://mubinflow.ae/ar/",
+ "runs": [
+  {
+   "lcp": 1395,
+   "fcp": 1395,
+   "cls": 0,
+   "tbt": 356,
+   "load": 1772,
+   "kb": 207,
+   "reqs": 13,
+   "overflow": false
+  },
+  {
+   "lcp": 2016,
+   "fcp": 2016,
+   "cls": 0,
+   "tbt": 477,
+   "load": 2119,
+   "kb": 207,
+   "reqs": 13,
+   "overflow": false
+  },
+  {
+   "lcp": 1555,
+   "fcp": 1555,
+   "cls": 0.002,
+   "tbt": 276,
+   "load": 2004,
+   "kb": 207,
+   "reqs": 13,
+   "overflow": false
+  }
+ ],
+ "median": {
+  "lcp": 1555,
+  "fcp": 1555,
+  "cls": 0,
+  "tbt": 356,
+  "load": 2004,
+  "kb": 207,
+  "reqs": 13
+ }
+}
