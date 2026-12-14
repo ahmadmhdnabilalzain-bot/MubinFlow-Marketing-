@@ -79,15 +79,6 @@ Every volatile fact in this pack carries a tag from this list.
 - tier: P
 - supports: brand queries in Performance Max; negative keywords; lead quality
 
-## S9
-- title: Performance Max best practices for lead generation
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/13775965
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: qualifying questions and reCAPTCHA against spam leads
-
 ## S10
 - title: About invalid traffic
 - publisher: Google Ads Help
@@ -419,29 +410,6 @@ Every volatile fact in this pack carries a tag from this list.
   level budget spreads spend across ad sets by the system and may
   not spend equally
 
-## S43
-- title: Prohibited commercial practices
-- publisher: Meta Transparency Centre
-- url: https://transparency.meta.com/policies/ad-standards/deceptive-content/prohibited-commercial-practices/
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: ads must follow the matching Community Standard; deceptive
-  pricing, unauthorised endorsements, guaranteed investment returns
-  barred; replaces the old Unacceptable business practices page, which
-  returns 404
-
-## S44
-- title: Health and wellness
-- publisher: Meta Transparency Centre
-- url: https://transparency.meta.com/policies/ad-standards/restricted-goods-services/health-wellness/
-- published: 2026-07-22
-- retrieved: 2026-12-11
-- tier: P
-- supports: no set-time result promises without qualifiers; no cure
-  claims for listed diseases; replaces the old Unrealistic outcomes page,
-  which returns 404
-
 ## S45
 - title: UAE Media Council launches Advertiser Permit
 - publisher: WAM (Emirates News Agency)
@@ -519,29 +487,6 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: a fitted baseline from control series that were not
   themselves affected; the pre-period and post-period are set before
   the read; conclusions depend on that assumption
-
-## S52
-- title: About Performance Max campaigns
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/10724817
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: one campaign serves across Search, YouTube, Display,
-  Discover, Gmail and Maps; controls are brand exclusions, negative
-  keywords and search themes, and an exact-match Search keyword is
-  served ahead of it
-
-## S53
-- title: Tips to improve your local ranking on Google
-- publisher: Google Business Profile Help
-- url: https://support.google.com/business/answer/7091
-- published: n.d.
-- retrieved: 2026-12-11
-- tier: P
-- supports: verify the business; complete and accurate information
-  (address, hours, category) makes a profile more likely to show in
-  local results
 
 ## S4001
 - title: About Smart Bidding
