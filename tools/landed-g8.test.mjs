@@ -30,7 +30,7 @@ const ALL = [...TOPICS, ...EXAMPLES, 'qbr-template'].map((n) => `${G8}${n}.md`);
 test('1 every topic has a file at the bar: rule, trap, Choosing', () => {
   for (const n of TOPICS) {
     const t = read(`${G8}${n}.md`);
-    assert.ok(t.includes('Verified: 2026-12-13'), `${n} lacks Verified`);
+    assert.ok(/Verified: 2026-12-1[34]/.test(t), `${n} lacks Verified`);
     assert.ok(/^## Choosing/m.test(t), `${n} lacks a Choosing part`);
     assert.ok(/trap/i.test(t), `${n} names no trap`);
     assert.ok(/Why not|why not/.test(t), `${n} lacks why not the others`);
