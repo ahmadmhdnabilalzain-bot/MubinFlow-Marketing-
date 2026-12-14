@@ -1405,3 +1405,84 @@ those opened again for this pack are listed.
   script formatting (bCs not b); jc alignment values; textDirection
   flow values. Sibling pages: .complexscript, .justification,
   .textdirection
+
+## S38300
+- title: Outlook roaming signatures
+- publisher: Microsoft Support
+- url: https://support.microsoft.com/office/420c2995-1f57-4291-9004-8f6f97c54d15
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: roaming from Outlook build 2303; Microsoft 365 and Outlook.com
+  mailboxes only; only default signatures migrate; add-ins that edit
+  signatures on disk stop working; registry value DisableRoamingSignatures
+  (DWORD 1) under Software\Microsoft\Office\16.0\Outlook\Setup and its
+  Policies path
+
+## S38301
+- title: Set-OrganizationConfig (Exchange PowerShell)
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/powershell/module/exchange/set-organizationconfig
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PostponeRoamingSignaturesUntilLater (Boolean, default $false,
+  Exchange Online only) disables roaming signatures in Outlook on the web
+  and new Outlook for Windows; the signature parameters of
+  Set-MailboxMessageConfiguration; no Graph API for roaming signatures
+
+## S38302
+- title: Use policy settings to manage privacy controls for Microsoft 365
+  Apps for enterprise
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/microsoft-365-apps/privacy/manage-privacy-controls
+- published: 2026-04-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: registry table (DownloadContentDisabled: 1 enabled, 2
+  disabled), key path HKCU\Software\Policies\Microsoft\office\16.0\common\
+  privacy, and its sample .reg file that writes dword 1
+
+## S38303
+- title: Use preferences to manage privacy controls for Office for Mac
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/microsoft-365-apps/privacy/mac-privacy-preferences
+- published: 2026-10-13
+- retrieved: 2026-12-14
+- tier: P
+- supports: domain com.microsoft.office, key
+  OfficeExperiencesDownloadingContentPreference, Boolean, TRUE enabled,
+  FALSE disabled; managed work or school users cannot turn it off
+
+## S38304
+- title: Can I email data file (data.json)
+- publisher: caniemail.com (community)
+- url: https://www.caniemail.com/api/data.json
+- published: 2026-09-16
+- retrieved: 2026-12-14
+- tier: S
+- supports: per-feature results by client and version, with notes: SVG
+  image (Gmail rasterised to PNG from 2026-09), max-width, dir, lang,
+  text-align, prefers-color-scheme (versions), base64 images
+
+## S38305
+- title: ECI offset standards: surface finishing FOGRA49 and FOGRA50
+- publisher: European Color Initiative
+- url: https://www.eci.org/doku.php?id=en:colorstandards:offset
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: FOGRA49 and FOGRA50 are built on FOGRA39 with OPP film; the
+  average matt film lifts solid black by dL* 6; varnish has no standard
+  set, UV varnish about half the film effect; do not run process control
+  on laminated prints; Supplement 2020 for PSO Coated v3
+
+## S38306
+- title: ECI working colour spaces: eciCMYK v2 (FOGRA59)
+- publisher: European Color Initiative
+- url: https://www.eci.org/doku.php?id=en:colourstandards:workingcolorspaces
+- published: 2021-07-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: eciCMYK v2 on FOGRA59 succeeds eciCMYK on FOGRA53; same
+  gamut, better grey balance
