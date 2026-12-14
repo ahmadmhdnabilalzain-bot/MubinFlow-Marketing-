@@ -1,6 +1,6 @@
 # Framework: the bilingual lockup that holds at 80 px wide
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -82,3 +82,54 @@ thinnest stroke 0.8 px), so the stacked lockup is the small form.
 - A thin kashida surviving into the small form.
 - Testing one order only.
 - A lockup that passes on white and fails on the dark ground.
+
+## What the standards add, read 14 Dec 2026
+
+- Not every Arabic font joins on a flat line: the W3C requirements
+  show inclined and two-level baselines, so a lockup built on a
+  stock face must read the face's real joining line, not assume flat
+  [S13409]. A flat-baseline hand (modern Kufic, geometric) is the
+  safe pair for a small lockup [judgment].
+- Letters of the teeth group (beh, teh, noon, theh) are told apart by
+  a raised stroke and by dots [S13409]. At 80 px wide these dots are
+  the first thing to merge; set the dot at no less than one device
+  pixel and keep its count, never merging two dots into one stroke.
+- Kashida stretches a join [S13409]; in the small form it is dropped,
+  as the rule above says, because the join is the thinnest part.
+- Lockup size, spacing and position are the lockup itself [S15202]:
+  record the gap, the baseline offset and the order as one unit.
+- Apple advises against text in an app icon, since small text does not
+  read and is not localised [S15206]. A bilingual lockup is never the
+  icon; the icon takes the mark or one letter.
+
+## Methods the best specialists use
+
+1. Draw the small lockup first, then derive the large one by adding
+   refinement; the reverse hides small-size faults until delivery.
+2. Test the lockup at the pixel grid of the real use (an email
+   signature at 80 px wide on a 1x and a 2x screen), not at a
+   scaled-down vector.
+3. Rank placements by views: the lockup that a client sees most often
+   gets the first fix.
+4. Keep a one-script small form for the narrowest placement (a 32 px
+   tab, a stamp) and say in the sheet which script it keeps and why.
+
+## Traps
+
+- Stacked lockups with the Arabic above and the Latin below chosen for
+  taste, then used where the page is left to right and the eye starts
+  at the left.
+- The Arabic stem thinned until the dots are thicker than the strokes.
+- A divider line between the names thinner than the thinnest stroke.
+
+## Choosing
+
+- Side by side: fits wide placements (header, letterhead footer). Not
+  for a square avatar or a narrow column.
+- Stacked: fits square and narrow placements, and the smallest sizes.
+  Near alternative, side by side: why not, it needs more width than
+  the placement offers.
+- One-script small form: fits a 32 px tab or a stamp. Not for a
+  signature line; there both scripts must stay.
+- Compact mark plus one name: fits when the second name sits nearby in
+  text; say which script and get the client's yes in writing.

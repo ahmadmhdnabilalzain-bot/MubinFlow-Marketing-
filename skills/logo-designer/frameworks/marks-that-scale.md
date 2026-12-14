@@ -1,6 +1,6 @@
 # Framework: marks that scale
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -71,9 +71,11 @@ finest stroke and the finest gap are at least 1.2 units of a
   visible mask is about 72 by 72 dp [S5].
 - Apple: icons are a background layer and foreground layers put
   together in the maker's tool; supply square, unmasked layers (SVG
-  preferred); the system adds rounded corners [S6]. The layer canvas
-  size was not confirmed: read Apple's current page before stating it
-  [unverified]. The client's developer assembles the final icon.
+  preferred); the system adds rounded corners [S6]. Apple's page,
+  read 14 Dec 2026, gives the layout size: 1024 by 1024 px for iOS,
+  iPadOS, macOS and visionOS, 1088 by 1088 for watchOS, 800 by 480 for
+  tvOS; colour spaces sRGB, Gray Gamma 2.2 and Display P3 [S15206].
+  The client's developer assembles the final icon.
 - Web: an SVG favicon with dark mode by a media query inside the SVG,
   an ICO fallback, a 180 px touch icon, 192 and 512 px manifest
   icons, and a maskable 512 [S3]. Sources differ on the ICO sizes
@@ -103,3 +105,45 @@ impressions before deciding which fails the client most
 - A maskable icon with art outside the safe zone: cropped by the
   circle.
 - A square iOS layer with transparent corners: looks broken.
+
+## Vendor rules for small and themed icons, read 14 Dec 2026
+
+- Apple: put text in an icon only when essential; use the first letter
+  as a mnemonic at most; avoid thin lines and sharp corners, which
+  lose crispness small; leave highlights, shadows, blurs and glows to
+  the system; keep the same features in default, dark, clear and
+  tinted appearances; use vector layers, text as outlines [S15206].
+- Material 2: bold geometric icons, stroke 2 dp, 1.5 dp only where a
+  complex form needs it; touch target 48 dp around a 24 dp icon
+  [S15200].
+- Favicons: SVG favicons work in all modern browsers and can follow
+  light or dark mode [S15210]; keep the six-file set above for the
+  rest [S3].
+- Logomark alone suits avatars; a logotype is its own fixed form
+  [S15203].
+
+## Size ladder, by the sheet
+
+Rank every placement by size and by views. Build the ladder from the
+top: full lockup, compact lockup, mark alone, small mark (16 to 32 px),
+one-colour. Each rung is a drawn master. Stop adding rungs when two
+neighbouring rungs look the same at their sizes [judgment].
+
+## Traps
+
+- One favicon for every dark and light tab: use a dark-mode rule in the
+  SVG or a mark that has contrast on both.
+- Text in an app icon: unreadable at 29 px and not localised [S15206].
+- A mark drawn at 1000 px and judged at 1000 px.
+
+## Choosing
+
+- Separate small master: fits any mark with a detail under 1 per cent
+  of its height. Near alternative, scale the master: why not, strokes
+  and gaps vanish.
+- Compact lockup: fits names over about 14 characters or two scripts.
+  Mark alone: fits a mark already known; not a new brand.
+- Layered app icon with a mono layer: fits a client with an app. Not
+  for a site-only client; ship the favicon set.
+- Vector only above A3: fits signage and livery; a bitmap is for the
+  screen.

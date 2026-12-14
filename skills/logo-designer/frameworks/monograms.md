@@ -1,6 +1,6 @@
 # Framework: monograms and compact marks
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -83,3 +83,57 @@ the small form widens it by 1 unit.
 - A mirrored Latin monogram offered as the Arabic one.
 - An Arabic initial in the wrong positional form for the name.
 - A monogram that needs its colour: it fails in one-colour embroidery.
+
+## What the sources add, read 14 Dec 2026
+
+- A monogram overlaps or combines letters into one motif; separate
+  initials are a cypher. Its oldest uses are marks on coins, an artist's
+  signature and an owner's mark on goods, which is why it still reads
+  as a sign of origin [S15209].
+- A logomark alone suits an avatar; the logotype stays a separate fixed
+  form [S15203]. The monogram is the logomark of a long name.
+- Apple allows a first-letter mnemonic in an icon but warns against
+  extra words, and warns that thin lines and sharp corners lose
+  crispness small [S15206]. Material 2 keeps a 2 dp stroke and square
+  inner corners on a 20 dp live area [S15200]. Build a monogram to that
+  stroke, not to the finest line of the wordmark.
+- A letter joined to a cleared Latin initial inherits the licence of the
+  face; draw the letters, do not set them [S15203].
+
+## Methods the best specialists use
+
+1. Draw five or six monogram routes on one grid at the smallest size
+   first: a 32 px cell, not a poster.
+2. Pick the join by what the letters share: a stem, a bowl, a
+   baseline or a counter. A forced join between unlike letters reads
+   as a clash.
+3. For two scripts, try three: Latin only, Arabic only, joined pair.
+   Keep the joined pair only if both letters survive at 24 px and the
+   Arabic form is a real form of that letter.
+4. Test the crop: circle, rounded square and square tab. If the
+   monogram needs a box to read, the box is part of the mark; say so.
+5. Test it as a stamp: one colour, impression into paper.
+6. Check look-alikes of the initials in the trade mark classes of the
+   client's goods before showing the route.
+
+## Traps
+
+- Choosing the initial from the English name and forgetting the Arabic
+  name has a different first letter (ال is not an initial; the first
+  letter after it is) [judgment].
+- A monogram that becomes unreadable once it loses the box.
+- A drawn join that creates an unintended third letter or word.
+- Treating a cypher as a monogram in the brief and promising a "single
+  mark" the three letters cannot deliver.
+
+## Choosing
+
+- Single initial: fits avatars and tabs. Near alternative, two letters:
+  why not, the join fails at 16 px.
+- Joined pair: fits a name with two clear parts and a client who wants
+  an ownable form. Not a name of three similar words.
+- Latin plus separate Arabic initial: fits a bilingual brand where
+  neither letter joins well. It is a pair, not a monogram; say so.
+- Cypher (separate initials in a row): fits letterheads and embroidery
+  of a person's name. Not an app icon.
+- No monogram, a compact wordmark: fits a short name already at 80 px.

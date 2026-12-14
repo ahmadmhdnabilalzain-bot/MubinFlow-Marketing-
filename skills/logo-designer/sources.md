@@ -1061,3 +1061,129 @@ thin the sentence also carries `[unverified]`.
 - supports: Arabic lines align right; justify by word space, intra-word space,
   wider glyphs, kashida and ligatures; ZWJ recommended and TATWEEL not
   recommended to force joining; digit sets differ by region
+
+## S15200
+- title: System icons, Material Design 2
+- publisher: Google
+- url: https://m2.material.io/design/iconography/system-icons.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 dp icon on 20 dp live area with 2 dp padding; keylines square
+  18, circle 20, rectangles 16 by 20; 2 dp stroke, 2 dp outer corner
+  radius, square inner corners; touch target 48 dp; icons on pixel;
+  optical corrections use the base shapes, never skew them
+
+## S15201
+- title: Overshoot, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/overshoot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: round and pointed forms extend past flat ones so they look
+  aligned; without overshoot the eye reads them shorter
+
+## S15202
+- title: Lockup, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/lockup
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a lockup is a fixed arrangement of elements; size, spacing and
+  position are the lockup; guides mark alignments
+
+## S15203
+- title: Logo, logomark, logotype, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/logo_logomark_logotype
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: logo = logomark plus logotype; logotype may be custom lettering,
+  not the name typed in a font; logomark suits avatars
+
+## S15204
+- title: Monolinear, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/monolinear
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: monolinear strokes keep one thickness even at joins; sans and slab
+  serifs have less contrast than serifs
+
+## S15205
+- title: Ink trap, Fonts Knowledge glossary
+- publisher: Google Fonts
+- url: https://fonts.google.com/knowledge/glossary/ink_trap
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ink traps are negative space at stroke joins for ink pooling;
+  utilitarian ones remain in small-size cuts
+
+## S15206
+- title: App icons, Human Interface Guidelines (changed 28 October 2026)
+- publisher: Apple
+- url: https://developer.apple.com/design/human-interface-guidelines/app-icons
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: layout sizes 1024 px iOS, iPadOS, macOS and visionOS, 1088 px
+  watchOS, 800 by 480 px tvOS; layered icon; sRGB, Gray Gamma 2.2,
+  Display P3; vector layers preferred; text only when essential; no
+  custom shadows or glows; dark, clear and tinted variants keep the
+  same features
+
+## S15207
+- title: Arabic calligraphy
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Arabic_calligraphy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Kufic oldest, stone and metal; Naskh cursive and the script of the
+  Quran text; Thuluth monumental; Diwani Ottoman and hard to read;
+  Nastaliq mainly Persian; Arabic type is drawn from calligraphy
+
+## S15208
+- title: Brand architecture
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Brand_architecture
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: three levels: corporate or umbrella, endorsed or sub-brand,
+  individual product brand; branded house against house of brands
+
+## S15209
+- title: Monogram
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Monogram
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: a monogram combines letters into one motif; uncombined initials
+  are a cypher
+
+## S15210
+- title: Favicon
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Favicon
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: favicon.ico since 1999; SVG favicons supported by all modern
+  browsers and can follow light or dark mode
+## S15211
+- title: Kerning
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Kerning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: kerning adjusts space between two specific characters,
+  tracking adjusts a range; a well-kerned font has similar blank area
+  between pairs; poor kerning can change a word (morn read as mom)

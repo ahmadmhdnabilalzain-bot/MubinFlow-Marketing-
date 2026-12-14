@@ -1,6 +1,6 @@
 # Framework: drawing an Arabic wordmark, not setting stock type
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -112,3 +112,52 @@ an offset near 0.
 - Isolated forms inside a word: the letters stop joining.
 - A Thuluth-inspired mark described as calligraphy.
 - Citing a source not read: the pack records only those read in full.
+
+## More the sources say, read 14 Dec 2026
+
+- The Kufic style is the oldest hand, first used for inscription on
+  stone and metal, with floriated, square and knotted variants
+  [S15207]. A knotted or floriated variant is ornament; a drawn mark
+  for a modern brand uses the plain or square form [judgment].
+- Naskh came to be used for copying books and for the text of the
+  Quran [S15207]; it keeps the most open counters of the common hands
+  [judgment].
+- Diwani letters intertwine and are hard to read [S15207].
+- Monolinear lettering holds one stroke thickness at the joins
+  [S15204]; the way to hold a mark at 16 px is to draw it that way.
+- Arabic type is drawn from the hands [S15207]; naming the hand in the
+  route keeps the drawing honest.
+
+## Method the best specialists use
+
+1. Write the name in the target hand on paper at three sizes before any
+   vector work; keep the one that stays clear at the smallest.
+2. Fix the module, the four lines and the dot first, then draw.
+3. Draw the whole word in one pass; never assemble from stock letters.
+4. Compare the drawing to the shaped text from the engine, letter by
+   letter, for form and dots.
+5. Build a small cut: bigger dots, one stroke weight, no kashida.
+6. Record the lines, module and dot size on the sheet.
+
+## Traps
+
+- Starting from a font with a free licence and "improving" it: the
+  licence may forbid an outline derivative; see rights-and-fonts.
+- A drawn Naskh with so much stroke contrast that the thin join
+  disappears at 24 px.
+- Dot count changed to even the colour (already above), and a name
+  whose spelling is a different word if one dot moves.
+
+## Choosing
+
+- Draw from the shaped text: fits any name, because the forms are
+  right. Near alternative, trace a stock face: why not, the stock
+  face's licence and joins govern you.
+- Geometric monoline: fits a modern brand that must work at 16 px.
+  Not for heritage or ceremony.
+- Naskh-inspired: fits trust and clarity, long names, small sizes.
+  Not for a brand that wants display drama.
+- Thuluth or Diwani inspired: fits a display lockup; draw a separate
+  small form or do not use it small.
+- Hire a calligrapher: needs the owner's money decision and a source
+  we do not have; say so and offer the drawn route instead.
