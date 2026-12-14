@@ -5454,3 +5454,12 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: Subscriber certificate maximum validity 200 days from 2026-03-15,
   100 from 2027-03-15, 47 from 2029-03-15; domain validation reuse 200,
   100 and 10 days on the same dates
+## S18923
+- title: Continuous Integration (Playwright)
+- publisher: Playwright
+- url: https://playwright.dev/docs/ci
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: workers 1 in CI; Docker image for Linux agents; globalTimeout
+  always set so reports are produced; job timeout above it; sharding
