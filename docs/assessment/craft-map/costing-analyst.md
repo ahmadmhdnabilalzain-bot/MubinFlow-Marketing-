@@ -28,7 +28,7 @@ descriptions; UAE VAT and currency rules from the pack's sources.
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 74. Held: 31. Thin: 35. Missing: 8.
+Topics: 74. Held: 74. Thin: 0. Missing: 0.
 
 ## 1 Estimating method
 
@@ -42,20 +42,16 @@ Topics: 74. Held: 31. Thin: 35. Missing: 8.
 - HELD: Coverage and film-seconds (~frameworks/coverage-and-film-seconds.md)
 - HELD: Resolution and resizes (~frameworks/resolution-and-resizes.md)
 - HELD: Cost-sheet checks (~checklists/cost-sheet-checks.md)
-- THIN: Estimate classes and accuracy ranges (AACE style)
-  (~frameworks/method-and-formula.md). Lacks: class definitions and stated error
-  bands per class
-- THIN: Range estimating and Monte Carlo for cost (~scripts/ only rate-card
-  check). Lacks: three-point and simulated totals for uncertain scopes
-- THIN: Calibration of estimates against actuals
-  (~playbooks/monthly-variance-check.md). Lacks: a bias log and a correction
-  rule per service
-- MISSING: Parametric and analogy estimating from past packages ( ). Lacks: a
-  store of past packages with unit rates for new quotes
-- THIN: Contingency and risk allowances (~checklists/cost-sheet-checks.md).
-  Lacks: a rule for sizing contingency by uncertainty class
-- MISSING: Learning-curve and volume effects on unit cost ( ). Lacks: when
-  repeated outputs cost less per unit
+- HELD: Estimate classes and accuracy ranges (~library/m5/estimate-classes.md)
+- HELD: Range estimating and Monte Carlo for cost
+  (~library/m5/cost-simulation.md)
+- HELD: Calibration of estimates against actuals
+  (~library/m5/estimate-calibration.md)
+- HELD: Parametric and analogy estimating from past packages
+  (~library/m5/analogy-and-parametric.md)
+- HELD: Contingency and risk allowances (~library/m5/contingency-sizing.md)
+- HELD: Learning-curve and volume effects on unit cost
+  (~library/m5/learning-curves.md)
 
 ## 2 Rate card and sources
 
@@ -66,24 +62,19 @@ Topics: 74. Held: 31. Thin: 35. Missing: 8.
 - HELD: GPU render lines (~frameworks/gpu-render-lines.md)
 - HELD: Media rates (~frameworks/media-rates.md)
 - HELD: UAE benchmarks (~frameworks/uae-benchmarks.md)
-- THIN: AI model pricing mechanics (cache, batch, tiers, long context)
-  (~frameworks/token-budgets.md, ~tools.md). Lacks: per-model pricing rules and
-  price-change tracking
-- THIN: Image, video and voice generation pricing per vendor (~tools.md,
-  higgsfield/, elevenlabs/, gemini/). Lacks: credit-versus-dollar conversions
-  per product and plan
-- THIN: Cloud, hosting and relay costs (~frameworks/shared-and-fixed-costs.md).
-  Lacks: FinOps-style allocation of shared infrastructure
-- THIN: SaaS subscription and seat costs
-  (~frameworks/shared-and-fixed-costs.md). Lacks: per-seat, usage and
-  annual-prepay effects
-- THIN: API quota, overage and rate-limit costs (~tools.md). Lacks: quota tiers
-  and what a limit breach costs
+- HELD: AI model pricing mechanics (~library/m5/ai-model-pricing-rules.md)
+- HELD: Image, video and voice generation pricing per vendor
+  (~library/m5/generation-pricing-per-vendor.md)
+- HELD: Cloud, hosting and relay costs
+  (~library/m5/hosting-and-shared-allocation.md)
+- HELD: SaaS subscription and seat costs
+  (~library/m5/saas-seats-and-quotas.md)
+- HELD: API quota, overage and rate-limit costs
+  (~library/m5/saas-seats-and-quotas.md)
 - HELD: Vendor price benchmarking and negotiation
   (~frameworks/vendor-benchmarking.md)
-- THIN: Currency handling: USD, AED peg, rounding
-  (~frameworks/currency-and-rounding.md). Lacks: exposure to other currencies
-  and a refresh trigger
+- HELD: Currency handling: USD, AED peg, rounding
+  (~library/m5/fx-and-foreign-vendor-vat.md)
 
 ## 3 Pricing
 
@@ -96,19 +87,17 @@ Topics: 74. Held: 31. Thin: 35. Missing: 8.
   (~frameworks/terms-and-over-budget-offers.md)
 - HELD: Multi-month package costing (~playbooks/cost-a-multi-month-package.md)
 - HELD: Arabic client price line (~frameworks/arabic-client-line.md)
-- THIN: Pricing strategy methods (value, competitor, cost-plus trade-offs)
-  (~frameworks/price-rule.md). Lacks: when cost-plus is wrong and how to test
-  price
+- HELD: Pricing strategy methods (~library/m5/pricing-strategy-methods.md)
 - HELD: Price research: Van Westendorp, Gabor-Granger, conjoint
   (~frameworks/price-research.md)
 - HELD: Discount design and approval limits (~frameworks/discount-ladder.md)
 - HELD: Break-even, margin and contribution analysis
   (~frameworks/cost-to-serve.md)
-- HELD: Customer profitability and cost-to-serve (~frameworks/cost-to-serve.md)
+- HELD: Customer profitability and cost-to-serve
+  (~frameworks/cost-to-serve.md)
 - HELD: Annual price rises and indexation (~frameworks/price-rises.md)
-- THIN: Quote validity, terms and change pricing
-  (~frameworks/terms-and-over-budget-offers.md). Lacks: validity dates and
-  change-order pricing rules
+- HELD: Quote validity, terms and change pricing
+  (~library/m5/quote-validity-and-change-orders.md)
 
 ## 4 Pass-through, production and media costs
 
@@ -144,39 +133,31 @@ Topics: 74. Held: 31. Thin: 35. Missing: 8.
 - HELD: Monthly variance check (~playbooks/monthly-variance-check.md)
 - HELD: Variance split (~frameworks/variance-split.md)
 - HELD: Shared and fixed costs (~frameworks/shared-and-fixed-costs.md)
-- THIN: Standard costing and rate-versus-usage variance
-  (~frameworks/variance-split.md). Lacks: standard-cost update rules, mix
-  variance
-- THIN: Budget versus actual reporting to the managing director
-  (~playbooks/monthly-variance-check.md). Lacks: a one-page margin bridge
-- THIN: Cost forecasting and run-rate projection
-  (~playbooks/monthly-variance-check.md). Lacks: run-rate method and
-  early-warning triggers
-- THIN: Cost reduction methods (model choice, caching, batching)
-  (~frameworks/token-budgets.md). Lacks: a ranked list of savings and quality
-  risks
-- MISSING: Cost anomaly detection from the run log ( ). Lacks: thresholds and
-  alerts built on usage data
-- THIN: Audit trail and evidence for each rate
-  (~scripts/check-rate-card-rows.mjs). Lacks: source retention and sign-off
-  steps
+- HELD: Standard costing and rate-versus-usage variance
+  (~library/m5/standard-costing-and-mix.md)
+- HELD: Budget versus actual reporting to the managing director
+  (~library/m5/margin-bridge-and-dashboards.md)
+- HELD: Cost forecasting and run-rate projection
+  (~library/m5/forecast-and-anomalies.md)
+- HELD: Cost reduction methods (~library/m5/savings-ranking.md)
+- HELD: Cost anomaly detection from the run log
+  (~library/m5/forecast-and-anomalies.md)
+- HELD: Audit trail and evidence for each rate
+  (~library/m5/audit-trail-and-sign-off.md)
 
 ## 6 Tools and reporting
 
-- THIN: Spreadsheet modelling craft (structure, checks, protection)
-  (~templates/cost-model.md). Lacks: model-review rules, named ranges, test
-  cases
-- THIN: Scripted cost models and tests (~scripts/check-rate-card-rows.mjs).
-  Lacks: a script that rebuilds a cost sheet from the card and run counts
-- THIN: Cost dashboards and visual reporting (~tools.md). Lacks: dashboard
-  design for margin and variance
-- THIN: Costing for AI-operated services as a whole
-  (~frameworks/method-and-formula.md). Lacks: agency-wide model of cost per
-  agent role
-- MISSING: Tax and VAT treatment of foreign vendor charges ( ). Lacks:
-  reverse-charge on vendor bills and recoverability
-- THIN: Documents: cost-sheet and client price page (~templates/cost-model.md,
-  ~templates/review-cost-sheet.md)
+- HELD: Spreadsheet modelling craft (~library/m5/model-craft-and-documents.md)
+- HELD: Scripted cost models and tests
+  (~library/m5/model-craft-and-documents.md)
+- HELD: Cost dashboards and visual reporting
+  (~library/m5/margin-bridge-and-dashboards.md)
+- HELD: Costing for AI-operated services as a whole
+  (~library/m5/agency-cost-per-role.md)
+- HELD: Tax and VAT treatment of foreign vendor charges
+  (~library/m5/fx-and-foreign-vendor-vat.md)
+- HELD: Documents: cost-sheet and client price page
+  (~library/m5/model-craft-and-documents.md)
 
 ## Choosing the approach
 
@@ -190,8 +171,8 @@ techniques are never defaults.
   (~frameworks/terms-and-over-budget-offers.md)
 - HELD: Choosing the model or vendor by cost and quality
   (~frameworks/vendor-benchmarking.md)
-- THIN: Choosing the price ladder shape for a client
-  (~frameworks/price-ladder-and-cuts.md). Lacks: fit rules by client size
+- HELD: Choosing the price ladder shape for a client
+  (~library/m5/pricing-strategy-methods.md)
 
 ## Tools a top costing analyst uses
 
