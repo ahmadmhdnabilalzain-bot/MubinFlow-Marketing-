@@ -137,3 +137,8 @@ Format: path, score, what is missing.
 - 2>3 frameworks/survey-design.md - wording rules are judgment
 - 2>3 frameworks/message-match-and-first-screen.md - none
 - 2>3 library/m14/consent-and-test-branches.md - wait_for_update unverified
+- 1>3 frameworks/offers-and-dark-patterns.md - law text is a law-firm read
+- 2>3 playbooks/store-conversion.md - none
+- 2>3 playbooks/clarity-settings.md - no project run here
+- 0>3 playbooks/cro-tool-build.md - none
+- 1>3 playbooks/small-scale-personalisation.md - none

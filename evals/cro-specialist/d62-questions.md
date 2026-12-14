@@ -236,3 +236,56 @@ where the choice is made, cookieless pings for modelling, scope defaults to
 banner regions. `wait_for_update` was not on the re-read page and stays
 [unverified].
 File: `library/m14/consent-and-test-branches.md`
+
+### D62-Q28 (core)
+How long does Microsoft Clarity keep recordings, and what survives longer?
+
+Expected answer: 30 days; favourited recordings and a random sample up to 9
+months; labels up to 9 months, up to 1,000 a project.
+File: `playbooks/clarity-settings.md`
+
+### D62-Q29 (expert)
+A client switches Clarity from Strict to Relaxed to "see more" and finds a
+phone number on screen. What can be done?
+
+Expected answer: Nothing retroactively; masking changes affect new
+recordings only and may take up to an hour. Input boxes stay masked in all
+modes. Set Strict for pages with personal data.
+File: `playbooks/clarity-settings.md`
+
+### D62-Q30 (selection)
+A store wants a holdout for a year of personalisation rules. What size and
+duration does Statsig recommend, and why is it too small for a small shop?
+
+Expected answer: 1 to 2% of users for three to six months, one per
+randomisation unit; at small-shop traffic that cannot be read, so size it
+from the sample formula, 10 to 20% of the eligible segment, and fix it
+before launch since changing it starts a new results period.
+File: `playbooks/small-scale-personalisation.md`
+
+### D62-Q31 (core)
+Which Baymard figure says shoppers look for the returns policy on the
+product page, and what limits using the abandonment reasons for a UAE shop?
+
+Expected answer: 60% of 1,032 respondents; 44% of sites do not show it. The
+abandonment reasons come from a survey of US shoppers, so use them as a
+checklist, not a UAE rate.
+File: `playbooks/store-conversion.md`
+
+### D62-Q32 (expert)
+A report quotes the EU sweep of 399 shops as UAE evidence of dark patterns
+being unlawful. What do you say?
+
+Expected answer: The sweep (148 of 399 with at least one pattern, 42 with
+fake countdowns) shows prevalence, not UAE law; UAE position comes from
+the portal and the compliance pack: misleading prices up to two years and
+AED 2 million, discounts needing authority consent per a law-firm reading.
+File: `frameworks/offers-and-dark-patterns.md`
+
+### D62-Q33 (selection)
+A page holds personal data and the client has no consent method yet. What
+comes first in a CRO tool build?
+
+Expected answer: Fix the consent method; no tool is installed before it,
+then Clarity with Strict masking, key recordings favourited inside 30 days.
+File: `playbooks/cro-tool-build.md`

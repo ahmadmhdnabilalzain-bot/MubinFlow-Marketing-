@@ -2704,3 +2704,21 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: three-question post-purchase set; exit-intent on conversion pages
+
+## S18133
+- title: Clarity frequently asked questions
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/clarity/faq
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recordings 30 days; favourites and sample 9 months; labels
+
+## S18134
+- title: Holdouts
+- publisher: Statsig Docs
+- url: https://docs.statsig.com/holdouts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 to 2% holdout; three to six months; same unit; fixed size
