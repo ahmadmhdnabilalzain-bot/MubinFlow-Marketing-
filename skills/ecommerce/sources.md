@@ -581,3 +581,32 @@
 - supports: Sponsored Display renamed display ads; Attribution free and
   self-service; Brand Referral Bonus for US seller brand owners
   (Attribution guide page basics-of-amazon-attribution)
+
+## S14459
+- title: Precision Media launches AI-powered platform
+- publisher: Entrepreneur Middle East
+- url: https://mena.entrepreneur.com/business-news/precision-media-by-majid-al-futtaim-launches-ai-powered-platform-at-retail-media-summit
+- published: 2026-10
+- retrieved: 2026-12-14
+- tier: S
+- supports: more than 300 brand partners, 10 markets, more than 420
+  stores, viewed-impression measurement and billing
+
+## S14460
+- title: Product reviews data source (Merchant Center)
+- publisher: Google Merchant Center Help
+- url: https://support.google.com/merchants/answer/7045996
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: aggregator or direct feed; at least 50 product reviews first
+
+## S14461
+- title: UAE e-commerce market size 2025 (EZDubai, Euromonitor)
+- publisher: Zawya
+- url: https://www.zawya.com/en/press-release/research-studies/ezdubai-logistics-hub-uae-e-commerce-market-size-reaches-aed-42.2bln-in-2025-1286875
+- published: 2026
+- retrieved: 2026-12-14
+- tier: S
+- supports: AED 42.2 billion in 2025; AED 67.2 billion by 2030; 9.9 per
+  cent a year 2026 to 2030; MENASA AED 519.2 billion to 909.3 billion
