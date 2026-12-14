@@ -3,7 +3,7 @@
 Use when leads are disputed or slow to be called. A written agreement
 beats opinions. The numbers come from the team's capacity, not from a
 copied benchmark [S56]. Read the vendor assignment settings on
-2026-12-14 [S15100]; menu names move, so re-read at build.
+2026-12-14 [S15100][S17921][S17922]; menu names move, so re-read at build.
 
 ## Contents [S56]
 
@@ -80,12 +80,25 @@ Trap: the check lasts only as long as the fallback is a live, named
 user. A deactivated rep's records drift to the default without a
 sound; run the pool check monthly.
 
-## Assignment settings: Salesforce [unverified]
+## Assignment settings: Salesforce, read 2026-12-14
 
-The Salesforce help articles on lead assignment rules rendered empty
-on 2026-12-14 [S16206]. The earlier reading stands: assignment rules
-and queues, round robin built in a flow, Salesforce master for the
-owner. Re-read the page in a browser before quoting a limit.
+The Help articles on lead assignment rules rendered empty, so screen
+paths are [unverified]; the API and metadata pages were read
+[S17921][S17922].
+
+- An assignment rule is an ordered list of entries; each assigns to
+  a user or a queue and tests a formula or criteria, not both.
+  Entries run in order: narrowest first, a queue last as the
+  fallback.
+- A lead made by the API is routed only if the call carries the
+  assignment-rule header: a rule ID, or `useDefaultRule` true, not
+  both [S17921]. A form built on the API that omits it creates
+  leads owned by the integration user. Test one lead per source.
+- `IsUnreadByOwner` is true until the owner views or edits the lead
+  [S17920]: use it for the first-touch alert, not for the clock.
+- Nothing read here rotates owners; round robin is a flow with a
+  counter or a queue [judgment]. Salesforce stays master for the
+  owner field.
 
 ## Measuring first response honestly
 

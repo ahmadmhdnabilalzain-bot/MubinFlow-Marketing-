@@ -1929,3 +1929,54 @@
 - supports: two CNAME records for DKIM and one TXT for DMARC; Gmail and Yahoo
   require authentication and DMARC above 5,000 a day; public mailbox domains
   cannot be authenticated; verification differs from authentication
+
+## S17919
+- title: API Request Limits and Allocations
+- publisher: Salesforce
+- url: https://developer.salesforce.com/docs/atlas.en-us.salesforce_app_limits_cheatsheet.meta/salesforce_app_limits_cheatsheet/salesforce_app_limits_platform_api.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 concurrent requests over 20 seconds in production and
+  sandboxes, 5 in developer and trial orgs; 10-minute timeout, composite
+  timeout covers the whole request; per 24 hours: 100,000 plus licences times
+  calls per licence (Salesforce and Salesforce Platform 1,000 on Enterprise
+  and Professional with API, 5,000 on Unlimited and Performance) plus add-ons;
+  Developer Edition 15,000; Full Sandbox 5,000,000 unless made from a
+  template; enforced on the org total, not per user; usage alert in Setup
+
+## S17920
+- title: Lead object
+- publisher: Salesforce
+- url: https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_lead.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Company and LastName (80 characters) required; conversion fields
+  ConvertedAccount, ConvertedContact, ConvertedOpportunity; IsUnreadByOwner
+  marks an untouched lead; with person accounts a null Company converts to a
+  person account
+
+## S17921
+- title: AssignmentRuleHeader
+- publisher: Salesforce
+- url: https://developer.salesforce.com/docs/atlas.en-us.api.meta/api/sforce_api_header_assignmentruleheader.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: assignment rules run on API create or update of a Lead or Case
+  only when the header names a rule ID or useDefaultRule is true; not both; an
+  inactive rule can be named by ID
+
+## S17922
+- title: AssignmentRules metadata type
+- publisher: Salesforce
+- url: https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_assignmentrules.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a rule holds ordered rule entries processed in order; each entry
+  assigns to a user or a queue; an entry uses either a formula or criteria
+  items, not both; one rule is active at a time per flag on the rule; applies
+  to Case and Lead; Web-to-Lead auto-response Cc setting; case team reset
+  option
