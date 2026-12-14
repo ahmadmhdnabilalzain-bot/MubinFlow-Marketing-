@@ -2406,3 +2406,24 @@
 - supports: AI Mode supported in the United Arab Emirates and in
   Arabic; query fan-out splits a question into subtopics searched at
   once
+
+## S14039
+- title: Influencing your byline date in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/publication-dates
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Google estimates dates from several factors; visible date
+  labelled Published or Last updated; datePublished and dateModified in
+  structured data with time zone
+
+## S14040
+- title: Managing owners, users, and permissions
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/7687615
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Owner (verified or delegated), Full user, Restricted user,
+  Associate; only owners grant permissions; at least one verified owner

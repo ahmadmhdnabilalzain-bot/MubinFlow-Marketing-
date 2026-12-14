@@ -7,7 +7,7 @@ programme or sprint; any change that touches pages Google reads. Inputs:
 backlog.
 Output: an SEO requirements section in the brief, annotated wireframes,
 tickets in a `seo-change-set`, an editorial checklist, review verdicts.
-Verified: 2026-12-10.
+Verified: 2026-12-14.
 
 ## What a senior does
 
@@ -113,6 +113,46 @@ in outcomes, not in rank.
 - Staging checks: `site_look` works only on the client's own public
   addresses; a staging site behind a sign-in is "not seen"; a person
   runs the staging crawl.
+
+
+## Settings read 2026-12-14
+
+- Canonical by script must equal the HTML canonical; the best place is
+  HTML [S14027].
+- Robots meta and `X-Robots-Tag` rules apply to AI Overviews and AI Mode
+  as well as web search [S14026].
+- Structured data must match visible content; JSON-LD is recommended;
+  do not block marked-up pages [S14025].
+- Redirects: permanent moves use 301 or 308; Googlebot follows up to 10
+  hops [S14005][S14006].
+- Locale: separate URLs per language with hreflang; no redirect by
+  header or IP [S14028].
+
+## Advanced methods
+
+1. Requirements table by template: title pattern, H1, canonical, robots,
+   hreflang, schema, breadcrumbs, internal-link modules, image rules,
+   speed budget.
+2. Wireframe annotation: mark crawlable links, heading levels, text that
+   must be real text not image, and the fixed element positions.
+3. Definition of done for each ticket includes a verify command and
+   expected output.
+4. Staging crawl as a gate: robots and noindex on staging, crawl with
+   credentials, compare to the requirements table.
+5. Design token for RTL: logical CSS, mirrored icons, Arabic font
+   fallback tested.
+6. Standing slot: 15 minutes in each sprint review for SEO items.
+
+## Choosing
+
+- Brief: new build. Requirements before wireframes; staging crawl before
+  launch.
+- Brief: redesign of a live site. Run the migration playbook beside
+  this one.
+- Brief: small change request. A single ticket with before, after and
+  the check; skip the full table.
+- Brief: client developer is external. Send the tickets with the
+  verify commands and agree a staging URL.
 
 ## Failure modes
 
