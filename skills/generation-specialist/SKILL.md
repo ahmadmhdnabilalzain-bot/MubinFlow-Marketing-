@@ -236,8 +236,8 @@ Templates, checklists, examples:
   [technician](examples/daleel-technician-plate.md),
   [advisory post](examples/tharwa-vat-post.md).
 - [UAE angle](uae.md); [tools](tools.md); [sources](sources.md): a fact.
-- [Open generation](library/open-generation/index.md): open models and GPUs.
-- [M9 library](library/m9/index.md): release watch, Flux, outside tools.
+- [Open generation](library/open-generation/index.md): open models, GPUs.
+- [M9](library/m9/index.md), [D35](library/d35/index.md): Lottie, Remotion.
 
 Shared: [media](../media-generation/SKILL.md),
 [production](../video-production/SKILL.md),
