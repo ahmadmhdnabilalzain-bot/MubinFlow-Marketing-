@@ -2445,3 +2445,14 @@ page was opened.
   case from the Effie Framework, weighted toward results; a category
   can have zero or several winners; written case and creative work
   both judged
+
+## S15013
+- title: How to recover and secure a hacked Instagram profile
+- publisher: Instagram Help
+- url: https://help.instagram.com/149494825257596
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: instagram.com/hacked route; secure-my-account link in the
+  email-change message; login link by email or text; support request
+  and identity check on a mobile device; steps vary by account type
