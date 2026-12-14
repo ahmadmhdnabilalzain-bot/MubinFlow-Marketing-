@@ -262,11 +262,10 @@ const OWNER_RULES = [
     + ' and the nearest workable alternative. [4gi]',
   'The trade licence is for the invoice only, never a reason to decline.'
     + ' [4gh]',
-  'Intake is by straight questions. Comments and DMs on the client\'s'
-    + ' social accounts are answered by automation the moment they arrive,'
-    + ' within the intake details; complaints, refunds, health, legal,'
-    + ' unconfirmed offers and anger go to the client and account manager.'
-    + ' [4gj, 4hr]',
+  'Intake is by straight questions. Only when the client bought paid'
+    + ' ads with replies are comments and DMs answered by automation the'
+    + ' moment they arrive; complaints, refunds, health, legal, unconfirmed'
+    + ' offers and anger go to the client and account manager. [4hq, 4hr]',
   'Decide copy, taglines and design by best practice and log why; never'
     + ' ask the owner to pick. Ask the client for the rest. [4hw, 4ik]',
   'Property is served, with its permits: every advert about a specific'
