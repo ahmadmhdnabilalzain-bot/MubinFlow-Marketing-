@@ -7,7 +7,8 @@ export function makeScroll() {
   return { lenis,
     progress(now) {
       lenis.raf(now);
-      return lenis.limit ? Math.min(1, Math.max(0, lenis.scroll / lenis.limit)) : 0;
+      if (!lenis.limit) return 0;
+      return Math.min(1, Math.max(0, lenis.scroll / lenis.limit));
     } };
 }
 
@@ -24,3 +25,8 @@ export const pinnedChapter = () => {
   const s = stillParam();
   return s === null ? null : +s;
 };
+
+// ?bare hides the copy so a still can be exported without baked text.
+if (new URLSearchParams(location.search).has('bare')) {
+  document.documentElement.classList.add('bare');
+}

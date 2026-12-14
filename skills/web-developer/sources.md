@@ -7036,3 +7036,44 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39460
+- title: Observed live: lusion.co hero, scroll and ground colour
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Document height equals the viewport (900 and 812), so scroll
+  is virtual; three canvases; a counter preloader before any scene; hero
+  is a live 3D scene inside a rounded inset window; the ground flips
+  from light to black between chapters; reel mp4 4.98 MB, matcap.exr
+  603 KB, one 305 KB script
+## S39461
+- title: Observed live: apple.com/iphone-17-pro structure
+- publisher: Apple (observed, not copied)
+- url: https://www.apple.com/iphone-17-pro/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Zero canvases and zero video elements at load; 13 sticky
+  elements; page height 16,563 px at 1440 wide; no CSS scroll timelines;
+  motion is pre-rendered media pinned by sticky sections
+## S39462
+- title: Theatre.js core 0.7.2: project state and sequence types
+- publisher: Theatre.js (read from the installed package types)
+- url: https://www.npmjs.com/package/@theatre/core
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Project state shape (sheetsById, PositionalSequence,
+  tracksByObject, BasicKeyframedTrack, handles); getProject with a
+  state, sheet.object, sequence.position set directly, project.ready
+## S39463
+- title: postprocessing 6.39.6: DepthOfFieldEffect
+- publisher: pmndrs (read from the installed package)
+- url: https://www.npmjs.com/package/postprocessing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: circleOfConfusionMaterial.worldFocusDistance and
+  worldFocusRange in world units; bokehScale; resolutionScale

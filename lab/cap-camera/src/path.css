@@ -12,9 +12,10 @@ main { height: 600svh; position: relative; }
 body[data-mode="stills"] main { height: auto; }
 body[data-mode="stills"] .pin { display: none; }
 body[data-mode="stills"] .stills { display: block; }
-.stills figure { margin: 0; position: relative; min-height: 100svh;
-  display: grid; align-items: start; }
-.stills img { position: absolute; inset: 0; width: 100%; height: 100%;
+.stills figure { margin: 0; position: relative; height: 100svh;
+  overflow: hidden; }
+.stills picture { position: absolute; inset: 0; display: block; }
+.stills img { display: block; width: 100%; height: 100%;
   object-fit: cover; }
 .stills figcaption { position: relative; z-index: 2;
   padding: 24px var(--gutter); max-width: 520px; }
@@ -22,3 +23,7 @@ body[data-mode="stills"] .stills { display: block; }
   letter-spacing: -0.03em; margin: 0 0 10px; }
 .stills p { margin: 0; color: var(--mute); max-width: 40ch; }
 @media (min-width: 900px) { .stills figcaption { padding: 56px; } }
+.bare .panel, .bare .copy { visibility: hidden; }
+.bare .hud { display: none; }
+.stills figcaption { color: var(--ink); }
+.stills figure[data-tone="dark"] { --ink: #eef1f7; --mute: #aab3c8; }

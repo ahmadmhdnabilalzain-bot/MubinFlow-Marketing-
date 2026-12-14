@@ -26,7 +26,8 @@ for (const s of SIZES) {
     pg.on('pageerror', (e) => console.log('ERR', e.message));
     pg.on('console', (m) => m.type() === 'error'
       && console.log('console', m.text().slice(0, 200)));
-    await pg.goto(`${BASE}/${page}.html?tier=${s.tier}&still=${c}`);
+    const bare = process.env.BARE ? "&bare=1" : "";
+    await pg.goto(`${BASE}/${page}.html?tier=${s.tier}&still=${c}${bare}`);
     await pg.waitForFunction('window.__ready === true', null,
       { timeout: 90000 }).catch(() => console.log('not ready', c));
     await pg.waitForTimeout(900);
