@@ -1,3 +1,5 @@
+// Tiny EN/AR switch. data-ar is developer-authored markup, never URL or
+// user input; the URL only selects between 'en' and 'ar'.
 // Tiny EN/AR switch. Elements carry data-ar (inner HTML). Latin product
 // names inside Arabic strings are wrapped in <bdi dir="ltr">.
 const KEY = 'lang';

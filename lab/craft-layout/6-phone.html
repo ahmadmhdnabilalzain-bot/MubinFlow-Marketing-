@@ -17,11 +17,19 @@
  const names = ['hero', 'number', 'sticky split', 'bento', 'rail',
   'comparison', 'quote', 'type wall', 'closing'];
  const box = document.getElementById('phones');
- const lang = new URLSearchParams(location.search).get('lang');
- names.forEach((n, i) => box.insertAdjacentHTML('beforeend',
-  `<div class="ph"><h3>${i + 1} ${n}</h3><div class="ph-frame">
-   <iframe src="/2-beats.html?only=${i + 1}${lang ? '&lang=' + lang : ''}"
-    title="${n}" loading="eager"></iframe></div></div>`));
+ const q = new URLSearchParams(location.search).get('lang');
+ const lang = q === 'ar' ? 'ar' : null; // allow-list, never echo input
+ names.forEach((n, i) => {
+  const url = new URL('/2-beats.html', location.origin);
+  url.searchParams.set('only', String(i + 1));
+  if (lang) url.searchParams.set('lang', lang);
+  const wrap = document.createElement('div'); wrap.className = 'ph';
+  const h = document.createElement('h3'); h.textContent = `${i + 1} ${n}`;
+  const fr = document.createElement('div'); fr.className = 'ph-frame';
+  const ifr = document.createElement('iframe');
+  ifr.title = n; ifr.src = url.href;
+  fr.append(ifr); wrap.append(h, fr); box.append(wrap);
+ });
  const fit = () => document.querySelectorAll('.ph-frame').forEach((f) =>
   f.style.setProperty('--k', (f.clientWidth / 375).toFixed(3)));
  fit(); addEventListener('resize', fit);

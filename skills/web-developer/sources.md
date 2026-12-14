@@ -6164,3 +6164,23 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: S
 - supports: What the collection holds and its MIT licence; used as a
   reference only, never vendored
+## S39115
+- title: Computed-style measurements of eight live showcase sites
+- publisher: Our own Playwright run, desktop 1440 and phone 375
+- url: https://pitch.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Font sizes, weights, line heights, tracking, section
+  heights, padding, grids, max widths, sticky and scroll-timeline use on
+  Pitch, Stripe Press, Fabric, MORAL, Teenage Engineering, Netlify,
+  Appwrite and Pebble Life
+## S39116
+- title: Craft layout lab (our Vite project, demos and audit scripts)
+- publisher: This repository, lab/craft-layout
+- url: https://github.com/ahmadmhdnabilalzain-bot/MubinFlow-Marketing-
+- published: 2026-12
+- retrieved: 2026-12-14
+- tier: X
+- supports: Every code block in library/craft was run in Chromium at 1440
+  and 375, English and Arabic; the phone audit figures

@@ -67,8 +67,9 @@
    const px = parseFloat(c.fontSize); sizes.add(px);
    const lh = c.lineHeight === 'normal' ? '-' : (parseFloat(c.lineHeight) / px).toFixed(2);
    tr.querySelectorAll('td:nth-child(n+3)').forEach((n) => n.remove());
-   tr.insertAdjacentHTML('beforeend', `<td>${px.toFixed(1)}</td><td>${
-    (px / body).toFixed(2)}</td><td>${lh}</td><td>${c.letterSpacing}</td>`);
+   [px.toFixed(1), (px / body).toFixed(2), lh, c.letterSpacing].forEach((v) => {
+    const td = document.createElement('td'); td.textContent = v; tr.append(td);
+   });
   });
   document.getElementById('count').textContent =
    `${sizes.size} distinct sizes at ${innerWidth}px. Cap: 7.`;
