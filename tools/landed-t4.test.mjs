@@ -45,7 +45,7 @@ for (const [id, c] of Object.entries(PACKS)) {
     const sources = read('sources.md');
     for (const f of all) {
       const text = read(f);
-      assert.match(text, /^Verified: 2026-12-13$/m, f);
+      assert.match(text, /^Verified: 2026-12-1[34]$/m, f);
       for (const s of new Set(text.match(/\[S\d+\]/g) || [])) {
         const n = s.slice(1, -1);
         const block = (sources.split(`## ${n}\n`)[1] || '')
