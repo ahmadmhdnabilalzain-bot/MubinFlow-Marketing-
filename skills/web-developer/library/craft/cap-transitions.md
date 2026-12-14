@@ -10,7 +10,7 @@ page text rising out and in on top. Code for each router is in
 three-page site was built four ways and checked the same way each
 time, so results compare like with like. Start from the starter:
 `site_workspace` act `seed` with `templates/cap-transitions-starter`
-gives the Taxi version (world, router, words, magnet links, smooth
+gives the client-routing version (world, router, words, magnet links, smooth
 scroll). Put a real model in `public/models/<name>/` and name it in
 `src/config.js`.
 
@@ -50,7 +50,8 @@ cannot quote its timings; ours are our own.
   canvas restarts; the clock and camera pose are carried over so the
   flight continues; sound resumes with a gap.
 - Persistent canvas or audio on an Astro site: **Astro ClientRouter**.
-- Persistent canvas on plain HTML pages: **Taxi.js on a Vite MPA**.
+- Persistent canvas on plain HTML pages: **client routing with
+  startViewTransition on a Vite MPA**.
 - React app on the App Router: **layout plus `template.tsx`**.
 
 Rules of thumb:
@@ -61,8 +62,8 @@ Rules of thumb:
   the most robust; Firefox and old Safari just navigate normally.
 - Astro gives persistence, announcer, scroll restore and View
   Transitions in one component [S39622].
-- Taxi suits hand-written pages and custom choreography [S39623]. You
-  own scroll restore.
+- Own routing suits hand-written pages and custom choreography
+  [S39658]. You own scroll restore.
 - In Next, put persistent parts in the layout and the enter in
   `template.tsx` [S39624]; the exit has to be played from the click.
 
@@ -106,16 +107,16 @@ widths) and `site_look` before and after each navigation:
 
 ## Measured results
 
-Order below: VT, Astro, Taxi, Next (measured on our own builds).
+Order below: VT, Astro, own router, Next (measured on our own builds).
 
 - Same canvas node: no (new page), yes, yes, yes.
 - Scene clock continues: yes in all four (home 0.2 s to 9 s after
   three navigations and back and forward).
 - Back restores scroll 380: yes (browser), yes, yes, yes. On the phone
-  Astro and Taxi land at 388, 8 px over, cause not found.
-- Focus after nav: none needed; `main` (our code); the h1 (Taxi);
+  Astro and the router land at 388, 8 px over, cause not found.
+- Focus after nav: none needed; `main` (our code); the h1 (router);
   `main` (our code).
-- Announcement: browser; Astro, reads the page title; Taxi, reads it;
+- Announcement: browser; Astro, reads the page title; router, reads it;
   Next, its own announcer (not read by our probe).
 - Audio after nav: resumes with a gap; continuous; continuous;
   continuous.
