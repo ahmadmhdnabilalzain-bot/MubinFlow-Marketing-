@@ -40,6 +40,25 @@ Instagram and one other platform run well [judgment].
 If the client cannot reply within hours, skip Threads: a conversation
 network punishes silence.
 
+## Re-read 2026-12-14
+
+- Text 500 characters, and for the limit emojis count as their UTF-8
+  bytes, so a post heavy in emoji holds fewer than 500 visible
+  characters; test the real post. Carousels hold 2 to 20 items and
+  count as one post against the rate limit; media must sit on a public
+  URL, which Threads fetches. [S69]
+
+## Choosing
+
+- A brand with a conversational voice and a short line to say: Threads.
+  Not a client with only long-form material.
+- Reuse of an Instagram caption: trim to the first line. Not the whole
+  caption: the 500 limit and the voice differ.
+- A carousel of 2 to 20: when the idea needs steps. Not a single image
+  with a paragraph.
+- Automation: the API with public media URLs from an approved app. Not
+  a scraped feed.
+
 ## Failure modes
 
 - A caption over the platform's length: shorten the same message; do

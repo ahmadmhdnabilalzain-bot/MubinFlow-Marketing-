@@ -1,78 +1,70 @@
 # Depth scores: social-media-manager
 
 Scale 0 to 3 against LEDGER 4gt. Scored 2026-12-14 from structure
-(sources cited, dated reading, Choosing, traps, size) plus spot reads;
-files under 2 were opened.
+(sources cited, dated reading, Choosing, traps, size) plus spot reads.
+Files under 2 were opened. Rows list the gap in a few words.
 
 Deepened in unit D1 (before to after, re-scored after the edit):
 
-- playbooks/platform-youtube.md: 1 to 3
-- playbooks/platform-gbp.md: 0 to 3
-- playbooks/platform-linkedin.md: 0 to 2
 - frameworks/best-time-to-post.md: 1 to 3
+- frameworks/format-by-kpi.md: 1 to 2
 - frameworks/hashtags-and-keywords.md: 1 to 2
-- frameworks/social-metrics.md: 1 to 2
-- frameworks/format-by-kpi.md: 0 to 2
 - frameworks/hooks.md: 2 to 2
+- frameworks/social-metrics.md: 1 to 2
+- playbooks/platform-facebook.md: 1 to 2
+- playbooks/platform-gbp.md: 2 to 3
+- playbooks/platform-instagram.md: 1 to 3
+- playbooks/platform-linkedin.md: 1 to 2
+- playbooks/platform-pinterest.md: 1 to 3
+- playbooks/platform-snapchat.md: 1 to 2
+- playbooks/platform-threads.md: 1 to 2
+- playbooks/platform-tiktok.md: 1 to 2
+- playbooks/platform-youtube.md: 1 to 3
 
 Scores of the other files, lowest first:
 
-- frameworks/ai-prompt-cards-social.md: 0: no vendor source, no Choosing
-- frameworks/bilingual-posting.md: 0: no vendor source, no Choosing
-- frameworks/content-matrix.md: 0: no vendor source, no Choosing
-- frameworks/creator-scoring.md: 0: no vendor source, no Choosing
-- frameworks/engagement-tactics.md: 0: no vendor source, no Choosing
-- frameworks/funnel-content.md: 0: no vendor source, no Choosing
-- frameworks/localisation.md: 0: no vendor source, no Choosing
+- frameworks/ai-prompt-cards-social.md: 0: no source, no Choosing, thin traps
+- frameworks/bilingual-posting.md: 0: no vendor source, no Choosing, thin traps
+- frameworks/content-matrix.md: 0: no vendor source, no Choosing, thin traps
+- frameworks/creator-scoring.md: 0: no vendor source, no Choosing, thin traps
+- frameworks/funnel-content.md: 0: no vendor source, no Choosing, thin traps
+- frameworks/localisation.md: 0: no vendor source, no Choosing, thin traps
 - frameworks/repurposing.md: 0: no vendor source, no Choosing
-- frameworks/social-seo.md: 0: no vendor source, no Choosing, thin traps
-- frameworks/staff-authored-content.md: 0: no vendor source, no Choosing
-- frameworks/trend-forecasting.md: 0: no vendor source, no Choosing
-- library/f3/build-platform-presence.md: 0: no vendor source, no Choosing
-- library/f3/craft-a-short-post.md: 0: no vendor source, no Choosing
-- library/f3/craft-fanar-optics.md: 0: no vendor source, no Choosing
-- library/j2/creator-deal-hayat-clinic.md: 0: no vendor source, no Choosing
-- library/j2/plan-the-strategy-layer.md: 0: no vendor source, no Choosing
-- library/j2/run-a-creator-deal.md: 0: no vendor source, no Choosing
-- library/j2/yearly-plan-qamar-gifts.md: 0: no vendor source, no Choosing
-- library/m6/accounts-handover-dar-clinic.md: 0: no vendor source
-- library/m6/live-launch-bayt-fitness.md: 0: no vendor source, no Choosing
+- frameworks/staff-authored-content.md: 0: no source, no Choosing, thin traps
+- library/f3/build-platform-presence.md: 0: no source, no Choosing, thin traps
+- library/f3/craft-a-short-post.md: 0: no vendor source, no Choosing, thin traps
+- library/f3/craft-fanar-optics.md: 0: no vendor source, no Choosing, thin traps
+- library/j2/creator-deal-hayat-clinic.md: 0: no source, no Choosing, thin traps
+- library/j2/plan-the-strategy-layer.md: 0: no source, no Choosing, thin traps
+- library/j2/run-a-creator-deal.md: 0: no vendor source, no Choosing, thin traps
+- library/j2/yearly-plan-qamar-gifts.md: 0: no source, no Choosing, thin traps
+- library/m6/accounts-handover-dar-clinic.md: 0: no source, no Choosing, thin tr
+- library/m6/live-launch-bayt-fitness.md: 0: no source, no Choosing, thin traps
 - owner-terms.md: 0: no vendor source, no Choosing
-- playbooks/competitor-and-benchmark-watch.md: 0: no vendor source
-- playbooks/content-package-handoff.md: 0: no vendor source, no Choosing
-- playbooks/content-system-and-batching.md: 0: no vendor source
-- playbooks/creator-and-ugc-programme.md: 0: no vendor source, no Choosing
-- playbooks/direct-the-video.md: 0: no vendor source, no Choosing
-- playbooks/inbox-and-dms.md: 0: no vendor source, no Choosing
-- playbooks/listening-to-ideas.md: 0: no vendor source, no Choosing
-- playbooks/live-and-event-coverage.md: 0: no vendor source, no Choosing
-- playbooks/paid-social-creative.md: 0: no vendor source, no Choosing
-- playbooks/platform-facebook.md: 0: no vendor source, no Choosing
-- playbooks/platform-snapchat.md: 0: no vendor source, no Choosing
-- playbooks/platform-threads.md: 0: no vendor source, no Choosing
-- playbooks/platform-tiktok.md: 0: no vendor source, no Choosing
-- playbooks/production-vendors-and-budget.md: 0: no vendor source
+- playbooks/content-package-handoff.md: 0: no source, no Choosing, thin traps
+- playbooks/content-system-and-batching.md: 0: no vendor source, no Choosing
+- playbooks/creator-and-ugc-programme.md: 0: no source, no Choosing, thin traps
+- playbooks/listening-to-ideas.md: 0: no vendor source, no Choosing, thin traps
+- playbooks/live-and-event-coverage.md: 0: no source, no Choosing, thin traps
+- playbooks/production-vendors-and-budget.md: 0: no source, no Choosing, thin tr
 - playbooks/repurposing-flywheel.md: 0: no vendor source, no Choosing
-- playbooks/schedule-and-publish.md: 0: no vendor source, no Choosing
-- playbooks/trend-monitoring.md: 0: no vendor source, no Choosing
-- playbooks/video-brief.md: 0: no vendor source, no Choosing, thin traps
-- playbooks/weekly-report.md: 0: no vendor source, no Choosing
-- frameworks/ai-production.md: 1: no vendor source, no Choosing
+- playbooks/weekly-report.md: 0: no vendor source, no Choosing, thin traps
 - frameworks/angle-log.md: 1: no vendor source, no Choosing
 - frameworks/award-craft.md: 1: no Choosing, thin traps
 - frameworks/campaign-idea.md: 1: no vendor source, no Choosing
 - frameworks/creator-media-kit.md: 1: no Choosing, thin traps
-- frameworks/crisis-severity.md: 1: no vendor source, no Choosing
+- frameworks/crisis-severity.md: 1: no vendor source, no Choosing, thin traps
+- frameworks/engagement-tactics.md: 1: no Choosing, thin traps
 - frameworks/launch-sequence.md: 1: no vendor source, no Choosing
-- frameworks/proof-and-holdout.md: 1: no vendor source, no Choosing
 - frameworks/ranking-signals.md: 1: no Choosing, thin traps
 - frameworks/reels-scorecard.md: 1: no Choosing, thin traps
 - frameworks/response-matrix.md: 1: no vendor source, no Choosing
-- frameworks/retention-analytics.md: 1: no vendor source, no Choosing
+- frameworks/retention-analytics.md: 1: no source, no Choosing, thin traps
 - frameworks/retention-engineering.md: 1: no Choosing, thin traps
 - frameworks/series.md: 1: no vendor source, no Choosing
-- frameworks/sonic-branding.md: 1: no vendor source, thin traps
+- frameworks/social-seo.md: 1: no Choosing, thin traps
 - frameworks/studied-social.md: 1: no vendor source, no Choosing
+- frameworks/trend-forecasting.md: 1: no Choosing, thin traps
 - library/f3/audio-clips.md: 1: no vendor source, thin traps
 - library/f3/presence-zahra-kitchen.md: 1: no Choosing, thin traps
 - library/j2/ambassador-programmes.md: 1: no vendor source, thin traps
@@ -85,55 +77,63 @@ Scores of the other files, lowest first:
 - library/m6/inbox-suites-and-care-handoff.md: 1: no vendor source
 - library/m6/mobile-editing-and-link-tools.md: 1: no vendor source
 - library/m6/run-a-live-event.md: 1: no vendor source, thin traps
-- library/m6/secure-and-hand-over-accounts.md: 1: no vendor source
+- library/m6/secure-and-hand-over-accounts.md: 1: no vendor source, thin traps
 - library/m6/shoot-logistics.md: 1: no vendor source
 - playbooks/assess-new-client.md: 1: no vendor source, no Choosing
-- playbooks/boost-handoff.md: 1: no vendor source, no Choosing
 - playbooks/brand-collaborations.md: 1: no Choosing, thin traps
-- playbooks/carousel-and-thumbnail-brief.md: 1: no vendor source
+- playbooks/direct-the-video.md: 1: no Choosing, thin traps
 - playbooks/instagram-account-stages.md: 1: no Choosing, thin traps
 - playbooks/monthly-calendar.md: 1: no vendor source, no Choosing
 - playbooks/on-camera-direction.md: 1: no vendor source, no Choosing
-- playbooks/platform-instagram.md: 1: no Choosing, thin traps
-- playbooks/platform-pinterest.md: 1: no Choosing, thin traps
-- playbooks/platform-strategy.md: 1: no vendor source, no Choosing
+- playbooks/paid-social-creative.md: 1: no Choosing, thin traps
+- playbooks/platform-strategy.md: 1: no Choosing, thin traps
 - playbooks/platform-whatsapp.md: 1: no Choosing, thin traps
-- playbooks/platform-x.md: 1: no vendor source, no Choosing, thin traps
+- playbooks/platform-x.md: 1: no Choosing, thin traps
 - playbooks/profile-and-search.md: 1: no Choosing, thin traps
-- playbooks/signoff-workflow.md: 1: no vendor source, no Choosing
+- playbooks/schedule-and-publish.md: 1: no Choosing, thin traps
+- playbooks/signoff-workflow.md: 1: no vendor source, no Choosing, thin traps
 - playbooks/social-study.md: 1: no vendor source, no Choosing
 - playbooks/stories.md: 1: no Choosing, thin traps
-- frameworks/api-limits.md: 2: Choosing section
-- frameworks/brand-safety.md: 2: Choosing section
-- frameworks/rejected-tactics.md: 2: Choosing section
+- playbooks/trend-monitoring.md: 1: no Choosing, thin traps
+- playbooks/video-brief.md: 1: no Choosing, thin traps
+- frameworks/ai-production.md: 2: no Choosing
+- frameworks/api-limits.md: 2: no Choosing
+- frameworks/brand-safety.md: 2: no Choosing
+- frameworks/proof-and-holdout.md: 2: no Choosing
+- frameworks/rejected-tactics.md: 2: no Choosing
+- frameworks/sonic-branding.md: 2: thin traps
 - library/f3/accessibility-settings.md: 2: no vendor source
 - library/f3/humour-and-memes.md: 2: no vendor source
 - library/f3/pacing-models.md: 2: no vendor source
-- library/f3/snap-lenses.md: 2: no vendor source
 - library/f3/story-arcs.md: 2: no vendor source
 - library/j2/budget-split.md: 2: no vendor source
-- library/j2/distinctive-assets.md: 2: traps, depth
+- library/j2/distinctive-assets.md: 2: thin traps
 - library/j2/kpi-tree.md: 2: no vendor source
-- library/m6/audience-model.md: 2: method depth, advanced sources
+- library/m6/audience-model.md: 2: advanced methods
 - library/m6/capacity-model.md: 2: no vendor source
 - library/m6/choose-route-and-format.md: 2: no vendor source
 - library/m6/live-settings-and-encoders.md: 2: no vendor source
 - library/m6/sector-approvals.md: 2: no vendor source
-- playbooks/community-management.md: 2: Choosing section
-- playbooks/creator-collaboration.md: 2: Choosing section
-- playbooks/crisis.md: 2: Choosing section
-- playbooks/produce-video-and-graphic.md: 2: traps, depth
-- playbooks/scheduling-service.md: 2: Choosing section
-- playbooks/social-commerce-and-dm-funnels.md: 2: Choosing section
-- playbooks/ugc-and-advocacy.md: 2: Choosing section
-- tools.md: 2: Choosing section
-- uae.md: 2: Choosing section
-- library/f3/caption-rules.md: 3: method depth, advanced sources
-- library/f3/facebook-groups-and-events.md: 3: method depth, advanced sources
-- library/f3/meta-business-suite-map.md: 3: method depth, advanced sources
-- library/f3/platform-linkedin-depth.md: 3: method depth, advanced sources
-- library/f3/platform-x-depth.md: 3: method depth, advanced sources
-- library/f3/tiktok-shop-and-live.md: 3: method depth, advanced sources
-- library/j2/creator-roi.md: 3: method depth, advanced sources
-- library/j2/partnership-ads-steps.md: 3: method depth, advanced sources
-- library/m6/insights-catalogue.md: 3: method depth, advanced sources
+- playbooks/boost-handoff.md: 2: no Choosing
+- playbooks/carousel-and-thumbnail-brief.md: 2: no Choosing
+- playbooks/community-management.md: 2: no Choosing
+- playbooks/competitor-and-benchmark-watch.md: 2: no Choosing
+- playbooks/creator-collaboration.md: 2: no Choosing
+- playbooks/crisis.md: 2: no Choosing
+- playbooks/inbox-and-dms.md: 2: no Choosing
+- playbooks/produce-video-and-graphic.md: 2: thin traps
+- playbooks/scheduling-service.md: 2: no Choosing
+- playbooks/social-commerce-and-dm-funnels.md: 2: no Choosing
+- playbooks/ugc-and-advocacy.md: 2: no Choosing
+- tools.md: 2: no Choosing
+- uae.md: 2: no Choosing
+- library/f3/caption-rules.md: 3: advanced methods
+- library/f3/facebook-groups-and-events.md: 3: advanced methods
+- library/f3/meta-business-suite-map.md: 3: advanced methods
+- library/f3/platform-linkedin-depth.md: 3: advanced methods
+- library/f3/platform-x-depth.md: 3: advanced methods
+- library/f3/snap-lenses.md: 3: advanced methods
+- library/f3/tiktok-shop-and-live.md: 3: advanced methods
+- library/j2/creator-roi.md: 3: advanced methods
+- library/j2/partnership-ads-steps.md: 3: advanced methods
+- library/m6/insights-catalogue.md: 3: advanced methods

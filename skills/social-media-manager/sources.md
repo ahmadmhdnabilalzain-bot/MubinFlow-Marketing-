@@ -2268,3 +2268,33 @@ page was opened.
 - tier: P
 - supports: hamza alef to bare alef; teh marbuta to heh; dotless yeh to
   yeh; harakat and tatweel removed
+
+## S12020
+- title: Hide comments or message requests you do not want to see on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/700284123459336
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: who can comment; Hide unwanted comments on by default;
+  Hidden Words; manual hide; hidden comments count in totals
+
+## S12021
+- title: Restrict or unrestrict someone on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/2638385956221960
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: restricted comments visible only to the person until approved;
+  messages to Message Requests; no notifications
+
+## S12022
+- title: Comments
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/using-tiktok/messaging-and-notifications/comments
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: bulk delete up to 100 comments; reconsider prompt; blocking
+  effects

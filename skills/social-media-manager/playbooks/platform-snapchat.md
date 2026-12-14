@@ -42,6 +42,28 @@ claim that full-screen ads win more attention cites a footnote not
 shown: claimed, not shown. The 3-second hook rate fits Meta and
 TikTok less well here; read the 6-second window.
 
+## Re-read 2026-12-14
+
+- A standard Public Profile has photo, bio, Stories, Lenses, subscribers,
+  subscriber count and insights; a website and public email, a category,
+  a chat button, story notifications and role management need a Creator
+  Account or Business Profile. The chat button shows to friends, or to
+  everyone only if "Who can contact me" is Everyone. [S99]
+- Recommendation: allowed does not mean recommended; public content may
+  reach Spotlight, Discover or Snap Map only when it meets the
+  eligibility guidelines, and private stories stay with friends. [S94]
+
+## Choosing
+
+- A local business with an under-30 audience and spare filming time:
+  a Business Profile with Spotlights from the TikTok masters. Not a
+  standard profile: it has no website or chat button.
+- A time-limited offer for a neighbourhood: Stories. Not Spotlight.
+- A client unlikely to reach 50,000 followers: skip monetisation
+  planning. [S95]
+- A message that needs a minute: another platform. Not Snap, whose own
+  advice puts the whole message in about six seconds. [S178]
+
 ## Inputs
 
 `content-pillars`, `design-deliverable` and TikTok masters,

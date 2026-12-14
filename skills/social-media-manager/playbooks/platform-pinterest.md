@@ -27,6 +27,57 @@ services bought on urgency.
   seen on the limits page: Trial 300 a day, Standard 100 a minute.
   [S103]
 
+## Settings re-read 2026-12-14
+
+- Standard image Pin: PNG or JPEG, 20 MB on desktop and 32 MB in the
+  app; 2:3 (1000 x 1500); taller than 2:3 may be cut off in feeds. [S100]
+- Title: up to 100 characters, but the first 40 may show, and for
+  Arabic and other double-byte languages only the first 30 show. Put
+  the keyword and the promise inside 30 Arabic characters. [S100]
+- Description: up to 800 characters; it does not show in the home or
+  search feed but feeds the relevance the algorithm uses, so write it
+  even though no one sees it there. [S100]
+- Standard video Pin: MP4, MOV or M4V, H.264 or H.265, up to 2 GB, 4
+  seconds to 15 minutes on the spec page (the 5 minute figure above is
+  older; test an upload); square or vertical (2:3, 4:5, 9:16); ads
+  run best at 6 to 15 seconds. [S100]
+- Performance page: 15 to 60 second video recommended; one original
+  Pin a week; schedule up to two weeks ahead on that page (the 30 days
+  above came from the Pin creation page; read both before promising);
+  repeated saves of the same Pins or re-uploads can be flagged as spam
+  and limit Pin creation. [S105]
+- Analytics: claim the website, or content saved from it counts only as
+  saved content; the "Include saved Pins" filter shows saves not linked
+  to a claimed domain. Support gives general guidance and does not
+  review or restore organic distribution for one account. [S105]
+- AI disclosure: the label says the Pin was modified with AI, contains
+  an AI-generated person, or may be modified when Pinterest's systems
+  flag it; an owner can appeal a label. [S107]
+
+## Advanced methods
+
+- Evergreen board plan. Five boards named by search phrase; refresh
+  the winning Pin each season with new creative rather than re-saving.
+- Thirty-character Arabic title test. Read the Arabic title cut at 30
+  characters on a phone; the promise must survive the cut.
+- Claim first, then measure. Claim the domain before the first Pin,
+  or the first month of analytics is lost to "saved content".
+- Duplicate guard. Keep a log of image hashes or file names per Pin;
+  never re-upload one to look busy.
+
+## Choosing
+
+- Planned-purchase category (weddings, gifts, home): Pinterest, tall
+  Pins, boards by phrase. Not an urgent service: the audience is
+  planning, not buying today.
+- A store with a catalogue: feed and verified merchant steps. Not
+  manual Pins only.
+- An Arabic-first audience: short Arabic titles, a longer Arabic
+  description. Not an English-length title: it is cut at 30.
+- A slow month: refresh one winner. Not duplicates: they risk a spam
+  flag and a Pin-creation limit.
+- Judge after weeks. Not after a week.
+
 ## Inputs
 
 `content-pillars`, `design-deliverable` images, `copy-deliverable`

@@ -31,6 +31,33 @@ Facebook direct messages: they have no per-message price.
   dirhams a message, rate read that day. [S19] Any figure printed
   here would be a dated snapshot; read the rate card that day.
 
+## Re-read 2026-12-14 (developer pricing page)
+
+- Confirmed: 1,000 free service messages a month per business phone
+  number, no roll-over, reset at midnight in the Messaging account's
+  time zone, charged from the 1,001st since 1 October 2026. The
+  earlier "unresolved" note is closed: charging resumed. [S18]
+- New trap: a Messaging account with no payment method still gets its
+  service messages delivered inside the free tier and not after it. Add
+  a payment method before the free tier runs out. [S18]
+- The free entry point window is tracked per business and user pair,
+  not per account, so two tools on one number share it. [S18]
+- A rate update takes effect on 1 January 2027 (currency alignment of
+  the rate cards, with changes for some markets). Read the UAE row of
+  the dated rate card before quoting a figure in January. [S18]
+
+## Choosing
+
+- A client whose customers write first and rarely exceed 1,000 replies a
+  month a number: service replies only, a payment method on file. Not a
+  second number "to double the free tier": it splits the history.
+- A client who wants to message past commenters: ask for opt-in first.
+  Not a blast: a comment is not opt-in.
+- A Click-to-WhatsApp ad campaign: answer inside the entry window and
+  count those messages as free. Not by template: no need.
+- A broad AI assistant on the number: ask before launch; Meta decides
+  the primary-function test. Not a launch first.
+
 ## Rules that change what an agent may send
 
 - Opt-in comes before any message outside the 24-hour window; opt-out

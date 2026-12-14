@@ -96,7 +96,10 @@ do not hide; reply once, hand up to the client contact and Dr Reem.
 - Weekly, read 30 comments the filters held or hid, and count the ones
   that were honest. More than 3 honest in 30 (about 10%) means the
   rule is too wide [judgment]; narrow it before the next week. This is
-  a working threshold, not a platform figure.
+  a working threshold, not a platform figure. It counts honest items
+  among the hidden ones; the 2% test in
+  [moderation settings](../library/j5/moderation-settings-by-platform.md)
+  counts wrongly hidden items among all comments tested.
 - YouTube's Held tab keeps comments up to 60 days and the approved
   list skips every filter, so the audit also checks the approved list
   for accounts that should leave it. [S12006]

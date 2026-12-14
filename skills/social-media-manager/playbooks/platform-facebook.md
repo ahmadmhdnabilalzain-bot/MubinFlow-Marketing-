@@ -44,6 +44,38 @@ Pages API posting needs `pages_manage_posts`, and an app can edit
 only posts it created. [S71] Do not build comment auto-hiding without
 the response matrix.
 
+## Re-read 2026-12-14
+
+- Scheduling in Meta Business Suite: 20 minutes to 29 days ahead, in the
+  viewer's current time zone; "Active times" shows recommended slots;
+  scheduled posts can be edited, duplicated, rescheduled, moved to
+  drafts or deleted from the Planner; people with Facebook or Task
+  access can create and edit them. [S148]
+- Give the agency Task access, not Facebook access: a task role can
+  schedule without owning the Page, and ends cleanly when the contract
+  does [judgment].
+
+## Advanced methods
+
+- Use Active times only as the starting hypothesis and test it with the
+  alternating-slot method in [best time to post](
+  ../frameworks/best-time-to-post.md).
+- Original-first. Meta rewards original creators [S73]; post the
+  client's own photos and clips, never reposts with a watermark.
+- Planner hygiene. Keep a single month view; move anything unapproved
+  to drafts rather than leaving it scheduled.
+
+## Choosing
+
+- Local audience, events and groups of parents or residents: Facebook
+  Page plus an event. Not a Page alone with no local hook.
+- A scheduled batch: Meta Business Suite with Task access. Not a
+  personal login.
+- Reach goal with video: a Reel. Not a link post: it gives no
+  watch signal.
+- A launch in two days: schedule inside the 20-minute window. Not a
+  post in the live window with no approval.
+
 ## Failure modes
 
 - Cross-posting an Instagram reel with its watermark: it is
