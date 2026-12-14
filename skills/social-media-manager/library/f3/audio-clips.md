@@ -55,7 +55,8 @@ because a clip strips the caveat that sat around the sentence.
 - A free desktop editor for the cut and reframe (the pack's
   [video tools map](../../../video-editing/tool-map.md)); a vendor clip
   tool saves time but picks lines by a score, not by judgement.
-- Paid clip generators are named: needs the owner. Nothing is bought.
+- Paid clip generators are named: goes to the managing-director agent.
+  Nothing is bought.
 Not run here: no recording or editor in this environment.
 
 ## Choosing

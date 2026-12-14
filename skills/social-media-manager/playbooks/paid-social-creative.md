@@ -13,8 +13,15 @@ single boost are in [boost hand-off](boost-handoff.md).
 - TikTok Spark Ads: boost an organic post, own or a creator's with
   authorisation; the engagement stays on the organic post; videos up
   to 10 minutes; an ad account holds up to 10,000 Spark Ads. [S152]
-  A creator's post needs the creator's authorisation first; the exact
-  steps were not read here [unverified].
+  Read 2026-12-14 on TikTok's help page (updated June 2026) [S18500]:
+  no limit on ratio, resolution, file type, bitrate or size; the
+  caption and display name come from the organic post and cannot be
+  edited in Ads Manager; a sparked video must be un-authorised before
+  it can be deleted from the account; the code period is chosen when
+  authorising, so match it to the flight. Paid likes, shares and
+  comments count within 1 day of a paid view. A creator's post needs
+  the creator's authorisation first; the authorisation page itself
+  returned "no longer exists" today, so the steps stay [unverified].
 - Instagram and Facebook partnership ads (creator whitelisting): a
   brand runs ads from a creator's handle with their permission,
   given per post by the creator; the brand can restrict who may tag it

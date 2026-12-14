@@ -45,6 +45,10 @@ strategy cadence.
   [S135] Instagram's own guide says reels run from 3 seconds to
   3 minutes. [S147] The caption character limit is not stated on a
   page read for this pack. [unverified]
+  Re-read 2026-12-14: reel ratio, 30 fps, 720 px and the cover size
+  hold, and the cover cannot be edited after upload [S18503]. Photos
+  keep 320 to 1080 px wide at 1.91:1 to 3:4 and crop outside it
+  [S18504].
 - Carousels hold up to 20 items; all crop to the first item's ratio.
   [S54]
 - Caption hashtags: Instagram's Help Center now says up to 5 tags a
