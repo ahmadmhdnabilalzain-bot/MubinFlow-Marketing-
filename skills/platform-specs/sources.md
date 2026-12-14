@@ -1829,3 +1829,13 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: GSM 7-bit default alphabet and extension table; UCS2 16-bit
+
+## S20800
+- title: Post and share updates
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/linkedin/answer/a528176
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: post up to 3,000 characters; drafts; scheduling; who can see
+  and comment settings; brand partnership toggle; posting limits

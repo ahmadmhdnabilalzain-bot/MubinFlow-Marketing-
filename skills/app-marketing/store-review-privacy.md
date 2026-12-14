@@ -47,6 +47,18 @@ private apps are exempt; a privacy policy link is required even when
 no data is collected; old artifacts with target SDK below 21 can be
 excluded. Review of the form is part of app review.
 
+## Apple label: what may be left out [S20802]
+"Collect" means sending data off the device so you or a partner can
+reach it longer than serving that one request needs. A data type is
+optional to disclose only if all four hold: not used for tracking; not
+used for third-party advertising, your own marketing or other
+purposes; collected only rarely, outside the app's main function and
+by the user's choice; and typed in by the user in a form that shows
+their name or account, chosen each time. Data collected on an ongoing
+basis after a permission request must be disclosed. A feedback form
+unrelated to the app's main purpose can qualify; analytics and
+attribution SDK data cannot.
+
 ## Alignment routine (before each release)
 
 1. List every SDK in the build (attribution partner, analytics, crash
@@ -105,6 +117,6 @@ date read before acting.
 ## Read log 2026-12-14
 Pages cited here were fetched again on 2026-12-14 and the figures checked
 against the page text by script, with every mismatch read by hand: [S13] [S12]
-[S19] [S8] [S14] [S30] [S32] [S31] [S14434].
+[S19] [S8] [S14] [S30] [S32] [S31] [S14434] [S20802].
 Items tagged [judgment] are the pack's own methods; the vendor settings they
 rest on are the ones cited in the section above them.

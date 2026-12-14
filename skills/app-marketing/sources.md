@@ -678,3 +678,24 @@
 - tier: P
 - supports: keywords: each over two characters, up to 100 bytes, no other apps
   or companies, app name and company name already searchable
+
+## S20801
+- title: About HTML5/Playable ads for App campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9981650
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: playable zip 5 MB, 512 files, 20 zips per ad group;
+  orientation tags; cost per engagement; 30-day install window; not
+  eligible for pre-registration or engagement campaigns
+
+## S20802
+- title: App privacy details on the App Store
+- publisher: Apple
+- url: https://developer.apple.com/app-store/app-privacy-details/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: definition of collect; four-part optional disclosure test;
+  answers editable without a new build
