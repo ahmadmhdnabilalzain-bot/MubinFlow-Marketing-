@@ -203,9 +203,8 @@ Frameworks:
 - Sector craft, load the client's sector:
   [real estate](frameworks/sector-real-estate.md),
   [government](frameworks/sector-government.md),
-  [luxury](frameworks/sector-luxury.md),
-  [hospitality](frameworks/sector-hospitality.md),
-  [FMCG](frameworks/sector-fmcg.md).
+  [luxury](frameworks/sector-luxury.md), [FMCG](frameworks/sector-fmcg.md),
+  [hospitality](frameworks/sector-hospitality.md).
 Template, examples, checklists:
 - [Template](templates/copy-deliverable.md): read to structure a submission.
   [Rimal captions](examples/rimal-instagram-captions.md): captions.

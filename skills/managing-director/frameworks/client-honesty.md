@@ -72,11 +72,11 @@ never as a condition for the request.
    question remains, give your choice and say it will stand unless the
    client changes it.
 4. **Regulated sector** (clinic, finance, food, education): the client
-   gives one sector document at intake (4gk). A property client gives
-   its licence, registration and each property's permit, and adverts
-   about a specific property are held until the permit number and QR
-   code are on them (4hb). Before any creator or claim, say the rule
-   in the first lines.
+   gives one sector document at intake (4gk). A client selling or
+   letting property gives its licence, registration and each
+   property's permit; adverts about a specific property are held
+   until the permit number and QR code are on them (4hb). Before any
+   creator or claim, say the rule in the first lines.
 
 Worked, a non-marketer (invented): the owner of an Ajman bakery writes,
 "I want TikTok." Reply: "Yes: we will make your TikTok videos, three

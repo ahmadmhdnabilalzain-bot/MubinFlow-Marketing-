@@ -214,14 +214,14 @@ Examples:
   read for a finished welcome, set-up walk-through and setup.
 - [Triage: Tharwa Advisory](examples/tharwa-triage.md): read for a
   qualify-with-conditions decision.
-- [Visibility baseline: Sahaab](examples/visibility-baseline-worked.md):
-  read for search and AI-search baseline, and who pulls what.
+- [Baseline: Sahaab](examples/visibility-baseline-worked.md): search baseline.
 - [Launch path: Sidra Gardens](examples/regulated-launch-worked.md):
   read for a permit-gated launch worked backward.
 - [Blocked account: Barari Fitness](examples/blocked-account-worked.md):
   read for the first 24 hours of a recovery.
-- [Takeover: Rumman Pet Supplies](examples/takeover-worked.md): read for a
-  return claim reduced to arithmetic.
+- [Takeover: Rumman](examples/takeover-worked.md): a return claim as sums.
+- [Permit ask: Wadi Heights Realty](examples/property-permit-ask-worked.md):
+  read for a property client's intake ask and the advert hold.
 
 Checklists:
 - [Pre-handoff](checklists/pre-handoff.md): read before every hand-off.
