@@ -5196,3 +5196,17 @@ The owner's words are in
   ids such as `ai-search` stay as they are; only words a client reads
   change. Arabic: the Latin acronyms SEO and GEO stay, with a plain
   Arabic explanation, chosen by the arabic-editor.
+
+### 4iq. The minimum bar is the best of two showcases (owner, 14 Dec)
+
+- **Owner**: "Minimum standard expected should be always even better
+  than these", naming the Eleken list of 50 best website design
+  examples and the Lapa Ninja landing page gallery, "so check them
+  properly to understand my expectations".
+- **Decided**: every site the agency builds, its own and clients',
+  must beat the sites those two showcases feature, judged on their
+  strongest work (for example Lusion, Apple Siri, Obys Agency,
+  Overrrides). A study of both showcases becomes the web-developer
+  pack's minimum-bar checklist, and every cold review scores a
+  candidate against named showcase sites. A candidate that does not
+  beat them does not ship, whatever its other checks say.
