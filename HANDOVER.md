@@ -56,6 +56,22 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 03:30 UTC (overnight, 4gy).** Exam 2 fix wave
+  done: all 31 units (F1 to F8, A1 to A23) and a follow-up unit
+  (`docs/briefs/u-fix-e2-followup.md`) merged after the lead's checks
+  (line length, org, 57 packs validated, tool and script tests 0
+  fail, sources, agent files up to date). Lead rulings: government
+  fees priced at the issuer's figure, printing by three dated UAE
+  quotes, music and stock licences at the rights holder's quote; RSA
+  must-show text pins to headline 1 or description 1 (headline 2
+  may not show on Display). Exam keys corrected and merged in the
+  private exams repo (half marks, written and practical passes
+  apart, Arabic reading speed 20 cps adult and 17 children); round
+  results unchanged: six full passes. Unread primary sources are
+  marked [unverified] in the packs. Next: merge PR #19 when its
+  newest head is green, then re-sit the 25 failing agents on the new
+  main, mark, fix, repeat.
+
 - **14 December, 03:00 UTC (overnight, 4gy).** Exam 2: all 31 agents
   sat (no breach) and were marked; the lead re-ran the marking check
   on every result. Six pass both rounds (ppc-specialist,
