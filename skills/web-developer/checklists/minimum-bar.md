@@ -39,8 +39,11 @@ item is pass or fail; "partly" is fail.
 10. At least three real work samples, product screens or results
     appear as images, not as claims in text. Sets: Appwrite,
     Stripe Press.
-11. Proof is specific and dated: counts, named outcomes, dates.
-    Sets: Fabric.
+11. Proof is specific, dated and true: counts, named outcomes,
+    dates. Never invent a client, count, result or testimonial; a
+    new business proves itself with real specifics instead (fixed
+    prices, what is delivered, real product screens, the licence
+    line). Sets: Fabric.
 12. No placeholder, lorem text, empty frame or broken image in any
     frame. Sets: Apple Siri.
 
