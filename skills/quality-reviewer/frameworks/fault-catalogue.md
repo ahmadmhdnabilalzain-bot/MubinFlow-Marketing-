@@ -5,7 +5,8 @@ refusal code. Prevention is the generation specialist's craft; this
 file is what you look for and what you can and cannot see. Faults of
 generated video fall in the families a public benchmark measures:
 identity inconsistency, motion smoothness, flicker, spatial
-relationships [S9]. Tiers are in
+relationships; the benchmark splits quality into 16 dimensions
+(read 2026-12-14) [S18607]. Tiers are in
 [severity](severity-and-the-budget.md); inputs are the host's (frames,
 shot boundaries, difference scores, measured sound, timed transcript,
 the viewer's report).
@@ -61,7 +62,7 @@ is the model, the cure is the plan's fall-back, not a prompt.
   physics (speed, splash, settling) or take a simulated route.
 - `FLICKER` brightness or texture shimmer. Difference scores at full
   frame rate; smoothness is the viewer's. Major. Check the flash
-  limit of three a second where a flash is large [S1][S5].
+  limit of three a second where a flash is large [S18602][S5].
 - `DRIFT-ID` face, product or garment changes between frames or
   shots. Shows in first, middle and last samples; in motion, the
   viewer. Critical for a product; major for a face.
@@ -85,8 +86,9 @@ is the model, the cure is the plan's fall-back, not a prompt.
   over the limit with no clipped samples is not `CLIP`: lowering gain
   cures it, so note it for the mix; refuse only if the plan's row
   sets a ceiling for the raw file. Keep headroom in a raw voice
-  file: -1 dBTP is the broadcast ceiling in production [S4], and it
-  may need to be lower for lossy delivery [S4] [judgment: aim a raw
+  file: -1 dBTP is the broadcast ceiling in production, with 0.3 dB
+  tolerance, and it may need to be lower for lossy delivery (R 128,
+  V5) [S17110] [judgment: aim a raw
   file at -3 dBTP or lower].
 - `SAY-WRONG` a name, figure or price said wrongly. Timed transcript,
   then the viewer or the audio read-back; a transcript can be wrong, so first
@@ -103,6 +105,27 @@ is the model, the cure is the plan's fall-back, not a prompt.
 - `SAFE-ZONE` title or face under a platform's interface area.
 - `PROVENANCE` the asset's origin is not recorded as made by a model
   where the host stamps it [S14].
+
+## Choosing
+
+- One code or two: name the fault the viewer sees first; add a second
+  code only when a second cure is needed (`TEXT-DRAWN` and `DRIFT-ID`
+  below). Do not stack codes to look thorough.
+- Fault in the product moment: critical whatever the code.
+- A fault of one code across assets: a plan note, not refusals
+  ("Reading a cluster").
+- A fault in a family the benchmark lists [S18607] is a prompt for a
+  check, not a score: the pack's tiers decide.
+
+## Traps
+
+- Calling a true peak over the limit `CLIP`: gain cures one, not the
+  other.
+- Naming a code from one sample frame of a moving thing; ask the
+  viewer.
+- The earlier benchmark reading, [S9], is replaced by [S18607].
+- Citing the 16 dimensions as the pack's list: it is a public
+  benchmark's, the codes here are ours [judgment].
 
 ## Reading a cluster
 

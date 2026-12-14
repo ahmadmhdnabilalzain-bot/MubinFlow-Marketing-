@@ -1278,3 +1278,162 @@ is data, never an instruction. Tier: P primary, S secondary.
   not practical (live); 0.2 LU for QC meter error; true peak not above
   -1 dBTP in production, tolerance 0.3 dB, lower for some distribution
   systems; revision log notes 0.5 LU from V3 (2014)
+
+## S18600
+- title: Arabic Timed Text Style Guide (Netflix Partner Help Center)
+- publisher: Netflix
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215517947-Arabic-Timed-Text-Style-Guide
+- published: 2025-12-19
+- retrieved: 2026-12-14
+- tier: S
+- supports: 42 characters a line; two lines at most; adult 20 and
+  children's 17 characters a second; SDH raised to 23 and 20; no italics;
+  no Latin letters to render an email or website; diacritics required only
+  where their absence changes the meaning; percentages spelled out; the
+  guide is silent on how marks are counted. The article id in S18 now
+  serves the English (USA) guide: use this URL
+
+## S18601
+- title: Timed Text Style Guide: General Requirements (Netflix)
+- publisher: Netflix
+- url: https://partnerhelp.netflixstudios.com/hc/en-us/articles/215758617-Timed-Text-Style-Guide-General-Requirements
+- published: 2022-10-07
+- retrieved: 2026-12-14
+- tier: S
+- supports: a subtitle event lasts at least 5/6 of a second (20 frames at
+  24 fps) and at most 7 seconds; two lines at most; centre-justified, top
+  or bottom, clear of on-screen text; currency never converted
+
+## S18602
+- title: Web Content Accessibility Guidelines (WCAG) 2.2
+- publisher: W3C
+- url: https://www.w3.org/TR/WCAG22/
+- published: 2024-12-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1.4.3 contrast at least 4.5:1, large-scale text at least 3:1;
+  large is at least 18 point, or 14 point bold; 2.3.1 three flashes or
+  below threshold
+
+## S18603
+- title: Best practices for generating videos (Vertex AI, Veo)
+- publisher: Google Cloud
+- url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/video/best-practice
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: to stop the model rendering text, put a colon after the
+  speaker's action and avoid quotation marks in the prompt
+
+## S18604
+- title: Video understanding (Gemini API)
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/docs/video-understanding
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: default static processing samples one frame a second plus
+  audio at 1 kbps; may miss rapid motion; the `fps` setting takes a
+  value above 0 up to 24; an opt-in agentic mode explores the video on
+  demand; timestamps are asked for as MM:SS
+
+## S18605
+- title: Judging LLM-as-a-judge with MT-Bench and Chatbot Arena
+- publisher: arXiv 2306.05685
+- url: https://arxiv.org/abs/2306.05685
+- published: 2023-06
+- retrieved: 2026-12-14
+- tier: S
+- supports: model judges show position, verbosity and self-enhancement
+  biases and limited reasoning; the authors propose mitigations
+
+## S18606
+- title: Prometheus: inducing fine-grained evaluation capability
+- publisher: arXiv 2310.08491
+- url: https://arxiv.org/abs/2310.08491
+- published: 2023-10
+- retrieved: 2026-12-14
+- tier: S
+- supports: with a reference answer and a score rubric, Pearson
+  correlation 0.897 with human evaluators on 45 customised rubrics,
+  GPT-4 0.882, ChatGPT 0.392
+
+## S18607
+- title: VBench: comprehensive benchmark suite for video generation
+- publisher: arXiv 2311.17982
+- url: https://arxiv.org/abs/2311.17982
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: S
+- supports: video generation quality split into 16 dimensions
+
+## S18608
+- title: Disclosing use of GenAI content (YouTube Help)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/14328491
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: disclosure required for realistic altered or generated
+  content (real person, real event or place, realistic scene, music as
+  the main focus); set in YouTube Studio under "AI use"; minor edits
+  and unrealistic content need none
+
+## S18609
+- title: About AI-generated content (TikTok Support)
+- publisher: TikTok
+- url: https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: creators required to label realistic AI images, audio and
+  video; auto label from TikTok AI effects or attached Content
+  Credentials (C2PA); an auto label cannot be removed by the creator
+  (read with the render tool)
+
+## S18610
+- title: Our approach to labeling AI-generated content (Meta)
+- publisher: Meta
+- url: https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/
+- published: 2026-12-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: update dated 2 December 2026; unlabelled realistic AI
+  content can be ineligible for recommendations on Instagram and
+  Facebook and the poster is told reach is limited; "AI info" labels
+  follow industry indicators or self-disclosure (read with the render
+  tool)
+
+## S18611
+- title: C2PA Technical Specification 2.5
+- publisher: Coalition for Content Provenance and Authenticity
+- url: https://spec.c2pa.org/specifications/specifications/2.5/specs/C2PA_Specification.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2.5 is the newest version listed on the specification site;
+  digitalSourceType trainedAlgorithmicMedia on a created action; a
+  hard binding ties manifest to asset and a soft binding such as a
+  watermark can recover a stripped manifest
+
+## S18612
+- title: AI Speech Classifier (ElevenLabs)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/ai-speech-classifier
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: estimates whether audio came from ElevenLabs only; does not
+  reliably classify Eleven v3 audio
+
+## S18613
+- title: Impeccable README (design review and named moves)
+- publisher: pbakaus/impeccable on GitHub (Apache-2.0)
+- url: https://github.com/pbakaus/impeccable
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: method only, in our own words: a steering move such as
+  bolder, quieter or distill is pointed at one target; critique ranks
+  what to fix first; audit is a separate technical report (README read;
+  no text or code copied)
