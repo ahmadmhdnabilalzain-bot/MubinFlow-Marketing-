@@ -641,7 +641,7 @@
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: HubSpot hosting regions: EU, Canada, Australia, US
+- supports: HubSpot hosting regions; no UAE region
 ## S84
 - title: Hyperforce in the UAE
 - publisher: Salesforce
@@ -650,14 +650,6 @@
 - retrieved: 2026-12-10
 - tier: P
 - supports: Salesforce UAE data residency on Hyperforce
-## S85
-- title: Infrastructure and sub-processors for Bitrix24
-- publisher: Bitrix24
-- url: https://www.bitrix24.id/upload/DPA/Bitrix24_Infrastructure_and_Sub.pdf
-- published: 2026-11-16
-- retrieved: 2026-12-10
-- tier: P
-- supports: Bitrix24 data regions; bitrix24.ae stored in Europe
 ## S87
 - title: Bitrix24 pricing
 - publisher: Bitrix24
@@ -1215,3 +1207,21 @@
 - tier: P
 - supports: Elastic License 2.0: free to use and modify, not to offer as a
   hosted service to others, not to remove licence-key functions
+
+## S8904
+- title: HubSpot data centers
+- publisher: HubSpot
+- url: https://www.hubspot.com/data-centers
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no UAE data centre listed; region set by sign-up IP location
+
+## S8905
+- title: Infrastructure and sub-processors for Bitrix24
+- publisher: Bitrix24
+- url: https://www.bitrix24.id/upload/DPA/Bitrix24_Infrastructure_and_Sub.pdf
+- published: 2026-11-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: UAE site data stored outside the UAE; region move on request

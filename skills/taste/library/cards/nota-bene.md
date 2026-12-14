@@ -2,8 +2,8 @@
 
 - Link: <https://bpando.org/2016/02/22/brand-identity-nota-bene/>
 - Kind: Business cards within a restaurant identity. Seen in a BP&O review.
-- Business and audience: A Toronto restaurant relaunched under its chef,
-  cooking local, seasonal food for a design-aware city crowd.
+- Business and audience: A restaurant relaunched under its chef, cooking
+  local, seasonal food for a design-aware city crowd.
 - Credit: Blok, as the review credits.
 - Category: Café and restaurant.
 - Date seen: 2026-12-11, from the captured pictures.

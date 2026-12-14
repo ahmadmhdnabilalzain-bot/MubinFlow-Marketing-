@@ -3,9 +3,8 @@
 - Link: <https://bpando.org/2017/09/06/branding-kisume/>
 - Kind: Business cards within a Japanese restaurant identity. Seen in a BP&O
   review.
-- Business and audience: A Japanese restaurant over three floors on Flinders
-  Lane, Melbourne, with a private dining room called Kuro Kisumé; an art- and
-  fashion-aware clientele.
+- Business and audience: A Japanese restaurant over three floors, with a
+  private dining room called Kuro Kisumé; an art- and fashion-aware clientele.
 - Credit: Fabio Ongarato Design, as the review credits.
 - Category: Café and restaurant.
 - Date seen: 2026-12-11, from the captured pictures.

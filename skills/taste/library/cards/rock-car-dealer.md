@@ -5,8 +5,7 @@
   `mercedes-benz-black-soft-suede-business-card`
 - Kind: Business card in a printer's public gallery. The page gives the print
   specification.
-- Business and audience: A franchised car dealership in the United States;
-  buyers of premium cars.
+- Business and audience: A franchised car dealership; buyers of premium cars.
 - Credit: The page credits image and design to RockDesign, the printer. It
   lists black soft suede stock, silver and black foils, die-cut corners and
   edge paint.

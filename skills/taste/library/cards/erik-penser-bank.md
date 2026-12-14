@@ -2,8 +2,8 @@
 
 - Link: <https://bpando.org/2016/06/02/branding-erik-penser-bank/>
 - Kind: Business card within a private bank identity. Seen in a BP&O review.
-- Business and audience: A Swedish private bank offering independent advice
-  and personal service to wealthy clients.
+- Business and audience: A private bank offering independent advice and
+  personal service to wealthy clients.
 - Credit: Bedow, with a custom typeface by Íñigo López Vázquez, as the review
   credits.
 - Category: Finance (private banking).

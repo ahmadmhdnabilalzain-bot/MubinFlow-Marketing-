@@ -11,10 +11,9 @@ AI shopping and place answers.
 - Business Agent, a chat experience on Google Search for brands, is
   named by Google as another merchant experience [S3].
 - Universal Commerce Protocol (UCP) lets agents buy on AI Mode and
-  Gemini. The help page states eligibility in the United States,
-  Canada and Australia, for select merchants [S33][S34]. UAE merchants
-  cannot use it today; check the page again before saying so
-  to a client.
+  Gemini. The help page lists the eligible countries and does not list
+  the UAE, so UAE merchants cannot use it today [S8903][S34]; check the
+  page again before saying so to a client.
 - Keep product title, price, availability, GTIN and images identical in
   feed and page; mismatches are a common disapproval cause
   [judgment].
