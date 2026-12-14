@@ -1624,3 +1624,91 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: S
 - supports: definition and 30 to 50 per cent example, causes, paper
   absorbency, optical gain as a separate effect
+
+## S15800
+- title: Expression basics
+- publisher: Adobe
+- url: https://helpx.adobe.com/after-effects/using/expression-basics.html
+- published: 2026-08-10
+- retrieved: 2026-12-14
+- tier: P
+- supports: expressions are JavaScript on a property, pre- and post-expression
+  value, wiggle, time, loopOut, pick whip
+
+## S15801
+- title: Work with Motion Graphics templates
+- publisher: Adobe
+- url: https://helpx.adobe.com/after-effects/desktop/motion-graphics/work-with-motion-graphics-templates/creating-motion-graphics-templates.html
+- published: 2026-12-07
+- retrieved: 2026-12-14
+- tier: P
+- supports: Essential Graphics controls, primary composition, .mogrt
+  requirements, data-driven CSV and TSV, export options
+
+## S15802
+- title: Basics of rendering and exporting
+- publisher: Adobe
+- url: https://helpx.adobe.com/after-effects/desktop/render-and-export/basics-of-rendering-and-exporting/basics-rendering-exporting.html
+- published: 2026-03-27
+- retrieved: 2026-12-14
+- tier: P
+- supports: render queue, render settings, output modules, statuses, Media
+  Encoder split, GPU bit depth note
+
+## S15803
+- title: Create brands
+- publisher: Adobe
+- url: https://helpx.adobe.com/express/web/brands-libraries-projects/create-manage-brands/create-brand.html
+- published: 2026-08-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: Express brand set-up, extract from upload, roles
+
+## S15804
+- title: Adobe Express Premium
+- publisher: Adobe
+- url: https://helpx.adobe.com/express/web/adobe-express-subscription/premium.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: brand kits and premium content on the Premium plan, where it is
+  included, PWA
+
+## S15805
+- title: Parameter List
+- publisher: Midjourney
+- url: https://docs.midjourney.com/hc/en-us/articles/32859204029709-Parameter-List
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parameter names and placement rules
+
+## S15806
+- title: Style Reference
+- publisher: Midjourney
+- url: https://docs.midjourney.com/hc/en-us/articles/32180011136653-Style-Reference
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sref images and codes, sw range and default, sv versions, best
+  practice
+
+## S15807
+- title: Version
+- publisher: Midjourney
+- url: https://docs.midjourney.com/hc/en-us/articles/32199405667853-Version
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: V9 default from 9 December 2026, 4K upscaler, tile x and y, aspect
+  limits
+
+## S15808
+- title: Terms of Service
+- publisher: Midjourney
+- url: https://docs.midjourney.com/hc/en-us/articles/32083055291277-Terms-of-Service
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ownership, 1,000,000 USD revenue plan rule, stealth, licence to
+  Midjourney
