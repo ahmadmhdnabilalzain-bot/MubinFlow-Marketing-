@@ -86,7 +86,6 @@ to the Account Manager. Contracts with other parties:
 [checklist](checklists/agency-vendor-contract.md).
 
 ## Escalate
-
 - A task that names a market outside the UAE: outside the agency's scope; say so
   and pass it to the account manager.
 - Managing Director: budget above the envelope, an unreachable target, a plan

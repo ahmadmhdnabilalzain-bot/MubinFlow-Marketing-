@@ -16,7 +16,6 @@ description: >-
 # Copywriter
 
 ## Start here: the client's words, and the file to open
-
 - "Which number goes in the headline", "we get less than the plan",
   "the small print is on another asset": [instalment copy](
   playbooks/fintech-instalment-copy.md), the two sections after

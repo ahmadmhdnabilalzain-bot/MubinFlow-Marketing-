@@ -223,6 +223,11 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: private sector 8 hours a day or 48 a week; Ramadan cut
+  Re-read 2026-12-14, verbatim: "all work performed directly under the
+  sun and in open places shall not be allowed between the peak hours of
+  12.30 pm and 3 pm from 15 June to 15 September every year"
+  (Ministerial Resolution No. 44 of 2022, as the page cites it)
+
 ## S33
 - title: Work permits
 - publisher: UAE Government portal (u.ae)
@@ -255,6 +260,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: e-invoicing scope and go-live timeline
+  Re-read 2026-12-14, verbatim: "Businesses with annual revenue equal
+  to or exceeding AED 50,000,000 must appoint an Accredited Service
+  Provider by 31 July 2026 and implement the Electronic Invoicing System
+  as of 1 January 2027."; "Businesses with annual revenue below AED
+  50,000,000 must appoint an Accredited Service Provider by 31 March
+  2027 and implement the system as of 1 July 2027." (the 31 July 2026
+  date was later moved: S37)
+
 ## S37
 - title: Targeted amendments to eInvoicing system decisions
 - publisher: UAE Ministry of Finance
@@ -263,6 +276,12 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: provider appointment date moved; go-live 1 January 2027
+  Re-read 2026-12-14, verbatim: "an extension of the deadline for the
+  appointment of an Accredited Service Provider (ASP) from 31 July 2026
+  to 30 October 2026"; "required to fully implement the eInvoicing
+  system by no later than 1 January 2027." Both dates in the pack
+  stand.
+
 ## S38
 - title: Little's law
 - publisher: Wikipedia
@@ -447,6 +466,11 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: zero per cent to AED 375,000 and nine per cent above
+  Re-read 2026-12-14, verbatim: "from the beginning of their first
+  financial year that starts on or after 1 June 2023"; "0 per cent for
+  taxable income up to AED 375,000"; "9 per cent for taxable income
+  above AED 375,000"
+
 ## S62
 - title: Payment of salaries and wages
 - publisher: UAE Government portal (u.ae)
@@ -455,6 +479,12 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Wage Protection System for registered employers
+  Re-read 2026-12-14, verbatim: "salaries for the previous month are
+  due on the first day of each Gregorian month. Employers must transfer
+  at least 85 per cent of the total wages due to their employees on
+  time (where lawful deductions apply)." (Ministerial Resolution No.
+  0340 of 2026, as the page cites it)
+
 ## S65
 - title: Pagination
 - publisher: Asana Developer Docs

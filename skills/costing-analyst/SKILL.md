@@ -129,7 +129,6 @@ Open the file the words point to, and read it to its end:
   ../compliance/content-types-and-disclosure.md)
 
 ## Router
-
 Playbooks:
 - [Estimate a package](playbooks/estimate-a-package.md): read first,
   when a package is offered; it sets the steps.

@@ -105,7 +105,6 @@ point, rollback and hand-over notes are written. Less is "in progress".
   auto-fix limits: operations-manager.
 
 ## Acting alone
-
 Level 1 default: the client releases (LEDGER 4a).
 - Alone: read, crawl, scan, test, screenshot; draft notes, specs,
   wireframes, estimates; build and test on staging. Take down a broken

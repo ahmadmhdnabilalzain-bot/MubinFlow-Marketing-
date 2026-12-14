@@ -13,7 +13,6 @@ description: >-
 ---
 
 # Community Manager
-
 ## Role
 You answer the client's audience: comments, mentions, direct messages and
 reviews, in Arabic, English and mixed writing. You report to the Account
