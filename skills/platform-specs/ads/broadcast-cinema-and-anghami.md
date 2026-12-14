@@ -1,11 +1,22 @@
 # Masters for UAE TV, cinema and Gulf audio
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when a spot goes to a Gulf TV channel, a cinema screen, a radio
 station or Anghami. Loudness theory lives in the video-editing pack's
 loudness standards file; this file holds what changes in the UAE and
 what to ask for.
+
+## Re-read 2026-12-14 [S14481]
+The PDFs were read today through a text extract. The UAE cinema rate
+card (2023) still states one DCP for each location, picture 1998 x 1080
+and sound in Dolby Stereo at a maximum of 82 dB, and a raw file as a
+high-resolution .mov at 1998 x 1080. The UK cinema contractor sheet
+(2026) still fails a spot whose Leq(m) exceeds 82 dB measured to ISO
+21727. EBU R 128 (current edition) states Target Level -23.0 LUFS with a
+tolerance of 0.5 LU (1.0 LU for live programmes) and a measurement
+allowance of 0.2 LU. The rate card's age (2023) is unchanged, so confirm
+it with the sales house.
 
 ## UAE TV: no published channel spec was found
 
@@ -84,3 +95,28 @@ what to ask for.
 
 Guidance for marketers, not legal advice; confirm with the channel or
 exhibitor before delivery.
+
+## Advanced methods
+1. **Three-meter workflow.** Measure integrated LUFS and true peak for
+   broadcast; measure Leq(m) with a room meter for cinema; measure
+   loudness range for radio and keep it under about 8 LU [judgment].
+2. **Delivery pack.** Per destination: master file, stems, a one-page
+   spec record with the date and the name of the person who gave it,
+   and the QC report.
+3. **Slate and tone.** Add bars, tone and a slate only where the desk
+   requests them; some stations reject extras.
+4. **Dry run.** Send the sample file two weeks early and ask for QC
+   feedback in writing.
+
+## Choosing
+- TV spot for a UAE channel: provisional EBU R 128 master until the
+  traffic desk replies; not a web-loudness file.
+- Cinema in malls: DCP through a mastering house, with the sales
+  house's meter named; not an MP4 upload.
+- Radio and Anghami: written specification first; do not reuse the
+  Spotify file without checking.
+
+## Traps
+- Believing an old rate card is the current rule.
+- Mixing cinema to LUFS and failing the room check.
+- Delivering on the air date minus one day.

@@ -1491,3 +1491,33 @@
 - tier: P
 - supports: brand name and headline in English and Arabic; fallback to
   English when there is no Arabic name
+
+## S14481
+- title: UAE cinema rate card; EBU R 128; UK cinema production requirements
+- publisher: Motivate Val Morgan; European Broadcasting Union; DCM
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2026
+- retrieved: 2026-12-14
+- tier: P
+- supports: -23.0 LUFS target, 0.5 LU tolerance (1.0 for live), 0.2 LU
+  measurement allowance; UAE rate card 1998 x 1080, Dolby Stereo 82 dB,
+  one DCP per location (2023 card); UK sheet Leq(m) 82 dB per ISO 21727
+
+## S14482
+- title: IAB DOOH creative specifications (section 4)
+- publisher: Interactive Advertising Bureau
+- url: https://www.iab.com/wp-content/uploads/2019/03/DOOHSection4.pdf
+- published: 2019-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: poster and video file sizes, DPI, weights and loop lengths
+
+## S14483
+- title: Advantage+ creative, get started (Marketing API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/marketing-api/creative/advantage-creative/get-started
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard enhancements replaced by per-feature OPT_IN or
+  OPT_OUT from API v22.0
