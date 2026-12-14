@@ -1,6 +1,10 @@
 # Playbook: integrations clients ask for (Shopify first)
 
-Verified: 2026-12-11
+Verified: 2026-12-11. Shopify settings re-read 2026-12-14 from
+shopify.dev: authentication, Storefront API, versioning, Hydrogen
+[S20640][S20641][S20642][S20643]. The two Shopify Help Center pages
+(S220, S221) refuse plain fetches and were read through TinyFish
+fetch_content on 2026-12-14 [S20646][S20647], which update [S220][S221].
 
 **Trigger**: a client site needs a store, payment, pay later, chat,
 booking, CRM, email list, pixels or a content system.
@@ -35,31 +39,53 @@ Part two: [gateways, messaging and the rest](integrations-more.md).
 - **Headless on our own front end**: our site reads products and carts
   from the Storefront API and sends the shopper to Shopify's hosted
   checkout; it carries full WebGL heroes and scroll scenes. [S219]
-- **Hydrogen**: Shopify's React toolkit; choose when the client wants
-  Shopify-hosted edge rendering. Its licence is [unverified]: confirm
-  it is MIT, ISC, BSD or Apache-2.0 before use. [judgment]
-- Not advised: the Buy Button channel on a store or blog; Shopify's
-  own page points to cart permalinks instead. [S220]
+- **Hydrogen**: Shopify's headless toolkit: commerce parts added to the
+  framework you already use, with starter templates on React Router
+  or Next.js (page read 2026-12-14). [S20643] Choose it when the
+  client wants Shopify's own storefront parts and hosting path. The
+  npm package `@shopify/hydrogen` 2026.10.4 declares licence MIT
+  (registry read 2026-12-14) [S20644]; read the repository's licence
+  file before the first build. [judgment]
+- Buy Button channel: Shopify's page (read 2026-12-14) no longer says
+  "not recommended". It puts buttons on a non-Shopify site or blog,
+  is included in all plans, needs a supported payment gateway for the
+  country, and also makes cart permalinks. Fits a client blog with a
+  few products; misfit: a branded storefront, which needs the
+  Storefront API. [S20646][judgment]
 
 ## Shopify: set-up
 
-1. **Plan the access.** The client creates a custom app, or gives a
-   staff account whose role allows developing apps; a custom app is
-   built for one store and reaches data through Shopify's APIs.
-   [S221] Done when the access is recorded with its scopes.
+1. **Plan the access.** A custom app is built for one store and
+   reaches data through Shopify's APIs; it is now created in the Dev
+   Dashboard (legacy custom apps date from before 1 January 2026),
+   and the user needs the App developer role, or on Plus the Build
+   and manage apps permission. The client assigns the role or makes
+   the app. [S20647] Done when the access is recorded with its scopes.
 2. **Ask the narrowest scopes**: read product listings and inventory,
    and checkout write; add customer write only if accounts are used.
    Never ask for product write, customer read or orders unless the
    feature needs it. Confirm names in the live scope list at build
    time, since they change by version. [unverified for exact names]
-3. **Pin the API version** and move it each quarter. [S219] [judgment]
-4. **Read through the Storefront API.** A public token in the browser
-   is safe for products and collections; anything with a customer, a
-   private metafield or a bulk sync runs on our server with the
-   private token (header `Shopify-Storefront-Private-Token`).
-   [S219]
+3. **Pin the API version** and move it each quarter. Shopify ships a
+   version on the first day of each quarter at 5pm UTC; a stable
+   version is supported at least 12 months. On 2026-12-14 the table
+   shows 2026-10 latest stable, 2027-01 a release candidate, and
+   2025-10 and older unsupported. A pinned version older than twelve
+   months stops working; put its end date in the register. [S20642]
+4. **Read through the Storefront API.** Tokenless access covers
+   products, collections, selling plans, search, pages, blogs and the
+   cart, under a query complexity limit of 1,000. Product tags,
+   metaobjects, metafields, the menu and customers need a token. A
+   public token (header `X-Shopify-Storefront-Access-Token`) may sit
+   in the browser; anything with a customer, a private metafield or a
+   bulk sync runs on our server with the private token (header
+   `Shopify-Storefront-Private-Token`), kept secret and scoped
+   narrowly. Apps can hold 100 active storefront tokens per shop.
+   [S219][S20641]
 5. **Cart and checkout.** Create the cart through the API and send the
-   shopper to the returned `checkoutUrl`; Shopify's checkout keeps
+   shopper to the returned `checkoutUrl` (query it when the buyer is
+   ready; with a customer token on the cart it opens a logged-in
+   checkout) [S20645]; Shopify's checkout keeps
    discounts, tax, shipping and wallets as set in the client's admin.
    We never touch card data. [S219]
 6. **Markets for the UAE.** AED, VAT-inclusive prices and Arabic are
@@ -91,9 +117,10 @@ quote time, not quoted from memory.
 
 - **Theme, headless or Hydrogen for Shopify**: theme for most
   catalogues and apps; headless on our front end when a WebGL hero or
-  scroll scene is the idea; Hydrogen only when the client wants
-  Shopify-hosted rendering and its licence has been read. Not the Buy
-  Button channel on a store or blog.
+  scroll scene is the idea; Hydrogen when the client wants Shopify's
+  commerce parts inside React Router or Next.js and the repository
+  licence has been read. Buy Button only for a blog with a few
+  products.
 - **Direct API, or a connector app**: a connector for one-way syncs the
   client can see (form to CRM); direct API only when the logic needs
   retries, mapping or a webhook queue.

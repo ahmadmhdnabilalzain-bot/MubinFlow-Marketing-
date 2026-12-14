@@ -5705,3 +5705,123 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: free on public repositories; private organisation repositories
   need GitHub Secret Protection on Team or Enterprise Cloud
+## S20640
+- title: Shopify API authentication
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/authentication
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: headers per API: Storefront public and private token headers
+## S20641
+- title: Storefront API
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/storefront
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tokenless access and its complexity limit 1,000; features
+  that need a token; public and private tokens; 100 tokens per shop
+## S20642
+- title: API versioning
+- publisher: Shopify
+- url: https://shopify.dev/docs/api/usage/versioning
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: quarterly release at 5pm UTC; stable supported 12 months
+  minimum; table on 2026-12-14 shows 2026-10 latest stable
+## S20643
+- title: Hydrogen
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/headless/hydrogen
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: headless toolkit added to the framework you use; templates
+  on React Router or Next.js
+## S20644
+- title: "@shopify/hydrogen package metadata"
+- publisher: npm registry
+- url: https://registry.npmjs.org/@shopify/hydrogen/latest
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: version 2026.10.4 declares licence MIT
+## S20645
+- title: Manage a cart with the Storefront API
+- publisher: Shopify
+- url: https://shopify.dev/docs/storefronts/headless/building-with-the-storefront-api/cart/manage
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: query checkoutUrl when the buyer is ready; customer token
+  gives a logged-in checkout
+## S20646
+- title: Buy Button
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/online-sales-channels/buy-button
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: channel for non-Shopify sites and blogs; in all plans;
+  supported gateway needed; cart permalinks
+## S20647
+- title: About apps
+- publisher: Shopify Help Center
+- url: https://help.shopify.com/en/manual/apps/about-apps
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: custom apps made in the Dev Dashboard; App developer role;
+  legacy custom apps before 1 January 2026; API versions live a year
+## S20650
+- title: Strict-Transport-Security
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Strict-Transport-Security
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: preload needs max-age of at least 31536000 and
+  includeSubDomains
+## S20651
+- title: HSTS Preload List Submission
+- publisher: hstspreload.org
+- url: https://hstspreload.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: staged max-age ramp 300, 604800, 2592000; submission
+  requirements; preloading not recommended
+## S20652
+- title: Referrer-Policy
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: strict-origin-when-cross-origin is the default
+## S20653
+- title: Using HTTP cookies
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Secure and HttpOnly; SameSite Strict, Lax and None
+## S20654
+- title: X-Content-Type-Options
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/X-Content-Type-Options
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nosniff stops a text/plain response being read as HTML
+## S20655
+- title: Web Vitals
+- publisher: web.dev
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile

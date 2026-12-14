@@ -4,7 +4,8 @@ Use when launching a site, handling form data, storing keys or
 installing add-ons. For form abuse see [form spam](form-spam-controls.md);
 for installing add-ons see [vet a plugin](../playbooks/vet-app-or-plugin.md).
 
-Verified: 2026-12-06
+Verified: 2026-12-06. Header values re-read 2026-12-14 on MDN and
+hstspreload.org [S20650][S20651][S20652][S20653][S20654].
 
 ## Headers to send
 
@@ -18,12 +19,23 @@ Verified: 2026-12-06
 
 If the table is unreadable, read it as "header: value". The last
 three values are MDN's documented options; `Referrer-Policy` default is
-the listed one. Which features to restrict is [judgment].
+the listed one: MDN says `strict-origin-when-cross-origin` is the
+default when none is sent (read 2026-12-14), so setting it states the
+intent. [S20652] Which features to restrict is [judgment].
 
 - HSTS: one year is the value the preload list requires, along with
   `includeSubDomains`. Browsers ignore HSTS sent over plain HTTP, and
   `max-age=0` switches it off. Preload only when every subdomain
   serves HTTPS; removal from preload takes months. [S125]
+- Roll HSTS out in stages, waiting the full max-age of each before
+  the next: 5 minutes (`max-age=300`), 1 week (604800), 1 month
+  (2592000), then the year. The preload site's own advice is that
+  preloading is "not recommended" because Chrome and Safari already
+  upgrade plain HTTP navigations and the gain is minimal; its form
+  needs `max-age` of at least 31536000, `includeSubDomains` and
+  `preload`, a valid certificate, and every subdomain on HTTPS,
+  internal ones too. Default for a client site: HSTS yes, preload no.
+  [S20650][S20651]
 - CSP: send it as a header, not a meta tag, because `frame-ancestors`
   and reporting do not work in a meta tag. [S124]
 - Prefer a strict CSP built on a per-response nonce, with
@@ -43,7 +55,10 @@ the listed one. Which features to restrict is [judgment].
 ## Cookies
 
 Set `Secure`, `HttpOnly` and `SameSite=Lax` on every cookie your own
-server sets; `SameSite=None` requires `Secure`. Tracking cookies set by
+server sets; `SameSite=None` requires `Secure`. `Strict` withholds the
+cookie on every cross-site request; `Lax` also sends it on top-level
+navigation from another site, so a login cookie on `Strict` can look
+logged out after a click from an ad. [S20653] Tracking cookies set by
 platforms are outside your control. [S126]
 
 ## Third-party scripts

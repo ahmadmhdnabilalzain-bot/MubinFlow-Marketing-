@@ -243,3 +243,18 @@ Azure UAE regions, AWS opt-in marker.
 - 2>2 playbooks/no-code-and-cms-builds.md - same two unread
 - 2>2 playbooks/integrations-more.md - gateway fees unread
 - 2>2 playbooks/domains-dns-hosting.md - Azure, AWS opt-in unread
+
+## D87 (2026-12-14): settings re-read, ids S20600 to S20655
+
+- 2>3 library/f4/modern-css.md - D87: Baseline data and MDN read
+- 2>3 library/f4/pwa-and-offline.md - D87: install rules, Cloudflare read
+- 2>3 library/f4/typescript-for-sites.md - D87: tsconfig, Vite read
+- 2>3 library/f4/wordpress-theme-code.md - D87: block API versions read
+- 2>3 library/j10/csp-and-hardening.md - D87: reporting, SRI, audit read
+- 2>3 library/j10/secrets-and-config.md - D87: Docker, GitHub plan read
+- 2>3 library/j10/screen-reader-tests.md - D87: WebAIM survey 11 (2026)
+- 2>3 playbooks/integrations.md - D87: Shopify read; Help pages via
+  fetch_content; Buy Button claim reversed
+- 2>3 frameworks/security-basics.md - D87: HSTS, cookies read
+- 2>3 playbooks/pre-launch-qa.md - D87: vitals read; no accessibility
+  vendor re-read
