@@ -82,18 +82,23 @@ missing is stated.
   `gulf-reader/frameworks/ramadan-and-eid-tone.md`
 - Ramadan tone and hours: **held**.
   `gulf-reader/frameworks/ramadan-and-eid-tone.md`
-- Eid and Hajj tone: **thin**. Eid held in
+- Eid and Hajj tone: **held**. `gulf-reader/library/g11/islamic-calendar-
+  tone.md` (G11). Was thin. Eid held in
   `gulf-reader/frameworks/ramadan-and-eid-tone.md`; Hajj, Arafat Day and Islamic
   New Year tone are not set out
-- Friday, prayer time and sacred day cues: **thin**. Working week in
+- Friday, prayer time and sacred day cues: **held**. `gulf-
+  reader/library/g11/islamic-calendar-tone.md` (G11). Was thin. Working week
+  in
   `uae-market/working-week.md`; no reading rule for Friday sermon-hour and
   prayer-time lines
 - Quranic and sacred text use: **held**.
   `gulf-reader/frameworks/sensitivities.md`,
   `compliance/national-symbols-and-sacred-text.md`
-- Dress, modesty and imagery with text: **thin**. One area of
+- Dress, modesty and imagery with text: **held**. `gulf-
+  reader/library/g11/values-and-imagery.md` (G11). Was thin. One area of
   `gulf-reader/frameworks/sensitivities.md`; no image-with-text reading guide
-- Alcohol, pork and gambling cues: **thin**. Law sits in
+- Alcohol, pork and gambling cues: **held**. `gulf-reader/library/g11/values-
+  and-imagery.md` (G11). Was thin. Law sits in
   `compliance/restricted-categories.md`; the reader pack has no cue list for how
   alcohol, pork and gambling hints read in a line
 
@@ -106,21 +111,26 @@ missing is stated.
   `gulf-reader/frameworks/sensitivities.md`
 - Royal family and leader references: **held**.
   `gulf-reader/frameworks/sensitivities.md`
-- Emirati identity and the expatriate majority: **thin**.
+- Emirati identity and the expatriate majority: **held**. `gulf-
+  reader/library/g11/heritage-and-identity.md` (G11). Was thin.
   `uae-market/languages.md` and `uae-market/people.md`; the reader pack has no
   rule on speaking to Emiratis and residents in one line
-- Historical references and heritage: **missing**. No heritage, history and
+- Historical references and heritage: **held**. `gulf-
+  reader/library/g11/heritage-and-identity.md` (G11). Was missing. No
+  heritage, history and
   pearl-diving, falconry and desert-motif reading
 
 **Society**
 
-- Family, honour and hospitality values: **thin**. Appears in
+- Family, honour and hospitality values: **held**. `gulf-
+  reader/library/g11/heritage-and-identity.md` (G11). Was thin. Appears in
 `gulf-reader/frameworks/address-and-honorifics.md`; no values-and-imagery rules
 - Gender, mixed-audience and modest imagery: **held**.
   `gulf-reader/frameworks/address-and-honorifics.md`
 - Youth culture and online humour: **thin**.
   `gulf-reader/frameworks/humour-and-wordplay.md`; no youth-platform reading
-- Sport, car and majlis culture: **missing**. No reading of sport, car and
+- Sport, car and majlis culture: **held**. `gulf-reader/library/g11/values-
+  and-imagery.md` (G11). Was missing. No reading of sport, car and
   majlis references
 - Health, disability and sensitive subjects: **thin**.
   `gulf-reader/frameworks/sector-readings.md` one row; no disability and mental
@@ -128,7 +138,8 @@ missing is stated.
 - Money, debt and finance sensitivity: **thin**.
   `gulf-reader/frameworks/sector-readings.md`; riba, debt and instalment
   sensitivity not set out
-- Children and parenting tone: **missing**. No reading of tone for children,
+- Children and parenting tone: **held**. `gulf-reader/library/g11/values-and-
+  imagery.md` (G11). Was missing. No reading of tone for children,
   parents and schools (law sits in `compliance/child-product-claims.md`)
 ### Reading
 
