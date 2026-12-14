@@ -109,8 +109,15 @@ Metadata API fields, as set in Setup > Duplicate Rules:
 - `sortOrder` sets which rule runs first; a rule can match across
   objects (a Lead against Contacts) through an object mapping.
 - `isActive` false means the rule does nothing: check after deploy.
-- Matching rule logic (fuzzy against exact) lives in the matching
-  rule, not here; its settings page rendered empty [unverified].
+- Matching rules, read 2026-12-14 [S17926]: each item names a field
+  and a method, Exact or a fuzzy one (first name, last name, company
+  name, phone, city, street, zip, title). Blank behaviour defaults to
+  NullNotAllowed: two records with a blank phone do not match on it;
+  MatchBlanks makes them match, which merges unrelated people. A
+  rule is per object and must be Active to deploy as such. The help
+  page on each fuzzy method rendered empty, so how a fuzzy method
+  treats Arabic spellings is [unverified]: test with five known
+  pairs before trusting it.
 
 ## Choosing
 

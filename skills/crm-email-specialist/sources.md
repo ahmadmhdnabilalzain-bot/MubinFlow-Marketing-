@@ -2016,3 +2016,30 @@
 - tier: P
 - supports: two UAE data centres opened; hosts a range of Zoho and
   ManageEngine cloud solutions; page updated 2026-03-31; does not name CRM
+
+## S17926
+- title: MatchingRule metadata type
+- publisher: Salesforce
+- url: https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_matchingrule.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a matching rule holds items, each a field and a method: Exact, or
+  fuzzy FirstName, LastName, CompanyName, Phone, City, Street, Zip, Title;
+  blank behaviour MatchBlanks or NullNotAllowed (default); status Active or
+  Inactive on deploy; Person Account supported from API 39.0; a rule per
+  object
+
+## S17927
+- title: Smart Sending
+- publisher: Klaviyo
+- url: https://help.klaviyo.com/hc/en-us/articles/115002779311
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: independent window per channel: email 16 hours, SMS 24, push 24;
+  marketing only, transactional is never skipped and never triggers a skip;
+  skipped messages are not rescheduled and skipped SMS and push need a manual
+  resend; SMS checks the phone number so profiles sharing one number skip each
+  other; an A/B test is cancelled when every person in the pool is skipped; a
+  shortened window still waits out the old one
