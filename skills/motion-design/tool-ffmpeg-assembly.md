@@ -270,8 +270,7 @@ source [S65].
   [frame rate](../ffmpeg/frame-rate-conversion.md). A
   24 fps source converted with `fps=30` repeated every fifth frame
   (45, 75, 75, 0, 75 px steps for a linear mover): render at 30. Check
-  `nb_frames` against seconds times rate, and audio against video length
-  (editly returned 5.66 s of audio for 6.00 s).
+  `nb_frames` against seconds times rate, and audio against video length.
 - **Filters that look cheap.** A whole-frame black `drawbox` desaturates
   (above); heavy sharpening and `minterpolate` frame blending were not
   tried here.
@@ -292,6 +291,7 @@ compared by checksum. The full hand-off check is in
   `drawtext` is unsafe for Arabic.
 - editly for a quick JSON assembly of clips, titles and transitions; a
   raw command for every setting and a byte-for-byte reproducible build.
+  Read 2026-12-14 [S17804][S17805]: latest is 0.14.2 (2022), MIT.
 - Copy or re-encode: stream copy for a lossless cut at a keyframe;
   re-encode for a frame-exact cut or a format change.
 - Graphics for an editor: render with alpha (ProRes 4444 or WebM);

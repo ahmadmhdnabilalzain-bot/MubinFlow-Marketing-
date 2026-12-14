@@ -4,6 +4,7 @@ Techniques 9 to 15 of the [catalogue](index.md): hover, press, toggles, menus,
 sheets and loaders.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - bottom sheet slide, toast: line 15

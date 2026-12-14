@@ -269,15 +269,15 @@ gradient, a colour patch); method in `docs/research/s3-toolbox.md`.
    each (measuring-a-render.md).
 3. Arabic: joined letters, right-to-left order, nothing clipped.
 4. Render twice and compare checksums; they matched in every run here.
-5. Presence of every element on the final file
-   ([in-code.md](in-code.md)).
+5. Every element present on the final file ([in-code.md](in-code.md)).
 
 ## Choosing
 
-Version, read 2026-12-14: the npm registry shows 0.10.42 (Apache-2.0),
-the file was proved on 0.10.15 [S16011]. On any upgrade run `lint`,
-`check` and a draft render of the test piece before trusting an old
-line of this file; commands and flags can move.
+Read 2026-12-14 [S16011][S17800][S17801]: registry 0.10.42 (proved on
+0.10.15), Node 22.19+. Flags: quality draft, looks (CRF 16, default),
+delivery (= high), standard, high; fps 1 to 240; workers 1 to 24, about
+256 MB each; MOV 4444 keeps alpha, the 4:2:2 profiles do not. Rerun
+`lint`, `check` and a draft render on any upgrade.
 
 - HyperFrames or Remotion: HyperFrames for one-off pieces written as
   HTML and CSS, for a team that knows the web and not React, and while

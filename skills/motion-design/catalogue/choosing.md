@@ -4,6 +4,7 @@ Read after the [catalogue index](index.md) when a brief arrives and the
 question is which techniques, how many, and what to leave out.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - the job a move does: line 18
