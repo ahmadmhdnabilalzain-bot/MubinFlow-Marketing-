@@ -60,23 +60,21 @@ searches, not from every line.
 ### Hypotheses
 **Programme**
 - Hypotheses and backlog: held (playbooks/hypotheses-and-backlog.md)
-- Prioritisation scoring (PIE, ICE, PXL): thin
-  (playbooks/hypotheses-and-backlog.md). One scheme in text; no comparison of
-  PIE, ICE and PXL
+- Prioritisation scoring (PIE, ICE, PXL): held
+  (library/j8/prioritisation-models.md)
 - Experiment plan and pre-registration: held (playbooks/experiment-plan.md,
   templates/experiment-plan.md)
 - Rollout and learning library: held (playbooks/rollout-and-learning.md)
-- Programme maturity, velocity and stakeholder buy-in: missing. No programme
-  management method
+- Programme maturity, velocity and stakeholder buy-in: held
+  (library/j8/programme-management.md, programme-review.md)
 
 ### Testing
 **Statistics**
 - Test statistics, power and MDE: held (frameworks/test-statistics.md)
-- Bayesian and sequential methods: thin (frameworks/test-statistics.md,
-  measurement/reading-method-results.md). Named, not worked; no stopping-rule
-  tables
-- Variance reduction (CUPED) and sample-ratio checks: thin
-  (frameworks/test-statistics.md). Few lines; no worked sample-ratio diagnosis
+- Bayesian and sequential methods: held (library/j8/bayesian-reading.md,
+  sequential-testing.md)
+- Variance reduction (CUPED) and sample-ratio checks: held
+  (library/j8/cuped-worked.md, sample-ratio-diagnosis.md)
 - Multivariate and multi-armed bandit tests: held
   (library/f5/multivariate-and-bandits.md)
 - Low-traffic tactics: held (playbooks/low-traffic-pages.md)
@@ -126,8 +124,8 @@ searches, not from every line.
   (playbooks/store-conversion.md, ecommerce/checkout.md)
 - Wallets, BNPL and cash on delivery: held (frameworks/wallet-and-bnpl-tests.md)
 - Category, search and merchandising: held (library/f5/merchandising-tests.md)
-- Cart recovery and post-purchase flows: thin (ecommerce/retention.md). Recovery
-  by email, not by on-site design
+- Cart recovery and post-purchase flows: held
+  (library/j8/cart-recovery-on-site.md, ecommerce/retention.md)
 - Shipping thresholds and delivery messaging: held
   (library/f5/shipping-and-delivery-messaging.md)
 - Subscription and repeat-purchase flows: held
@@ -135,12 +133,11 @@ searches, not from every line.
 **Other models**
 - Lead generation and appointment flows: held
   (playbooks/forms-and-lead-flows.md)
-- B2B demo and long-cycle funnels: missing. No B2B form, demo or
-  multi-stakeholder pages
-- SaaS trial, onboarding and activation: missing. Not taught
-- App store listing and install conversion: thin
-  (app-marketing/store-listing.md). Held in app pack; no CRO test method for
-  listings
+- B2B demo and long-cycle funnels: held (library/j8/b2b-pages.md)
+- SaaS trial, onboarding and activation: held
+  (library/j8/saas-activation.md)
+- App store listing and install conversion: held
+  (library/j8/listing-tests.md, app-marketing/store-listing.md)
 - Chat and WhatsApp as a conversion path: held
   (frameworks/chat-attribution-and-answered-rate.md)
 - AI-referred visitors: held (playbooks/ai-referred-visitors.md)
