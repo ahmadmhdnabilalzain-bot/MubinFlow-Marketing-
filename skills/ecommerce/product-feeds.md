@@ -32,8 +32,9 @@ Merchant Center's product data specification still gives title 150
 characters, description 5,000 (read again [S20011]),
 additional_image_link up to 10 images, and the image minimum of
 500 x 500 pixels enforced from 31 January 2027. The shipping page
-defines handling time (order to carrier hand-off) and transit time (hand-off to delivery), both in business
-days, with min and max sub-attributes.
+defines handling time (order to carrier hand-off) and transit time
+(hand-off to delivery), both in business days, with min and max
+sub-attributes.
 
 ## Title formula
 
