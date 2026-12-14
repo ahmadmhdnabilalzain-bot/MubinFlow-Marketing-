@@ -666,3 +666,33 @@ Every source used in this pack, retrieved on the date shown.
 - tier: P
 - supports: Intake is off by default per project; guests may submit work
   items; only project admins accept, decline, snooze or mark duplicate
+
+## S12170
+- title: Net Promoter Score: what it can tell you about user experience
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/nps-ux/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: small samples rarely valid; three bins ignore passives and detail;
+  ratings differ by country; keep the standard calculation
+
+## S12171
+- title: RACI chart: what it is and how to use it
+- publisher: Atlassian
+- url: https://www.atlassian.com/work-management/project-management/raci-chart
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Responsible, Accountable, Consulted, Informed; one accountable per
+  task; limit Rs and Cs
+
+## S12172
+- title: The Essential Guide to Quarterly Business Reviews (QBRs)
+- publisher: Gainsight
+- url: https://www.gainsight.com/essential-guide/quarterly-business-reviews-qbrs/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: QBR elements and agenda sent ahead; quotes executive engagement
+  2.5 times more likely to renew (software vendor research)

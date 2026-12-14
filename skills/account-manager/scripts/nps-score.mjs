@@ -13,12 +13,26 @@ export function npsScore(answers) {
   const score = n === 0 ? null :
     Math.round(((promoters - detractors) / n) * 100);
   return { n, promoters, passives, detractors, score,
+    margin: marginOfError(promoters, detractors, n),
     rejected: answers.length - n, small: n < 10 };
+}
+
+// 95 per cent margin of error of the score, in points. The score is
+// promoters minus detractors, so with shares p and d the variance of
+// one answer is p + d - (p - d)^2 and the standard error is
+// sqrt(variance / n). Returns null when there are no answers.
+export function marginOfError(promoters, detractors, n) {
+  if (n === 0) return null;
+  const p = promoters / n;
+  const d = detractors / n;
+  const variance = p + d - (p - d) ** 2;
+  return Math.round(1.96 * Math.sqrt(variance / n) * 100);
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const r = npsScore(process.argv.slice(2).map(Number));
   console.log(`n=${r.n} promoters=${r.promoters} passives=${r.passives} ` +
-    `detractors=${r.detractors} score=${r.score}` +
+    `detractors=${r.detractors} score=${r.score} ` +
+    `margin=+/-${r.margin}` +
     (r.small ? ' (under 10 answers: read the comments, not the score)' : ''));
 }

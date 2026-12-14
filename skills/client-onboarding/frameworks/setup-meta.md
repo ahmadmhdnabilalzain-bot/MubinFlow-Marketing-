@@ -1,6 +1,7 @@
 # Set-up: Meta business portfolio, assets, verification, WhatsApp
 
-Verified: 2026-12-13. Read when a client needs Meta assets built or
+Verified: 2026-12-13; portfolio, people and domain rows re-read
+2026-12-14 [S12160 to S12163]. Read when a client needs Meta assets built or
 repaired, or a screen must be described step by step. The campaign
 build lives in the ppc-specialist pack (`meta-account-setup` and
 `meta-campaign-build` playbooks); this file is the ground under it.
@@ -14,10 +15,23 @@ choosing (9).
 
 - The client's owner makes the portfolio from their own Facebook
   profile (business.facebook.com, Create a business portfolio) and
-  names it with the trade-licence name [unverified]. A portfolio made
+  names it as Meta asks: the public name of the business, no special
+  characters, because the name shows across Meta [S12160]. Keep the
+  licence name in the business info and in verification, not
+  necessarily in this field. Signing in with a personal profile asks
+  for a business email and Meta mails a confirmation to it. One person
+  can create up to 2 portfolios, and may belong to any number
+  [S12160]. A portfolio made
   by an employee's second profile belongs to that profile in practice.
 - One portfolio per client entity. Two brands under one licence share
   it; two licensed companies get two.
+- Each asset (Page, Instagram profile, ad account, app, pixel) can
+  belong to only 1 portfolio [S12160]. People are added under Settings,
+  People, Invite; the Facebook email must match the invited address;
+  the default is basic access, so tick only the assets and rights
+  needed; a person may wait a few days for all features. Only someone
+  with full access can add people, and a partner's share limits what
+  you can pass on [S12161].
 - Add the agency as a partner only if the client insists on the
   partner route; the default is the app's Connect consent
   ([access models](platform-access-models.md)). Never create the
@@ -53,7 +67,10 @@ not manage the portfolio).
 ## 4. Domain and pixel
 
 - Domain verification: Brand Safety, Domains in the portfolio; verify
-  by a DNS TXT record or a meta tag [unverified]. Verify the registered
+  by a DNS TXT record, a meta tag on the home page, or an HTML file
+  uploaded to the web directory; verification is free [S12162]. Once
+  verified, assign which Pages may edit link previews on your ads;
+  Pages without that right cannot change them [S12162]. Verify the registered
   domain, not each subdomain. Aggregated measurement and link-click
   attribution lean on a verified domain.
 - Pixel (dataset): create in Events Manager, install by the store
@@ -73,11 +90,21 @@ a brochure site, since the maintenance costs more than it returns.
 
 ## 5. Business verification
 
-- Required for some features (higher API access, some messaging
-  limits, partner access) and a faster path through some ad reviews.
-  What triggers it changes: read the notice Meta shows [unverified].
+- Meta's page lists what may need it: daily spending limit, eligible
+  developer features, Meta Business Partners, the WhatsApp Business
+  Platform, Page transparency and financial-services advertisers; the
+  list is not exhaustive. Not every business is offered it: Security
+  Center in the portfolio shows "Start verification" or "Ineligible for
+  verification" [S12163]. Check there first; do not promise it.
+- The business must be a legal entity registered with local
+  authorities, with an official phone number or mailing address, and
+  the person must receive a code on that phone or email, or verify the
+  portfolio's domain [S12163]. It is not the paid Meta Verified badge
+  [S12163]. False or misleading information can lose the status or more.
 - Documents in the UAE: the trade licence, and proof of the same
-  address and phone (utility bill or bank letter) [unverified]. The
+  address and phone (utility bill or bank letter) [unverified: the page
+  read names the principle, not the accepted documents; use the upload
+  screen's list]. The
   legal name, address and number typed into the portfolio must equal
   the licence. A mismatch of one character or a free-zone name against
   an onshore name fails it.

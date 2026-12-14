@@ -1,8 +1,10 @@
 # Set-up: domain, DNS, email authentication, CMS and store roles
 
-Verified: 2026-12-13. Read when a client's domain, site login or email
-must be set up or repaired before ads or newsletters go out. The
-hosting build is in the web-developer pack (`host-and-domain-setup`);
+Verified: 2026-12-13; SPF, DMARC and WordPress rows re-read
+against the standards on 2026-12-14 [S12150 to S12152]. Read when a
+client's domain, site login or email must be set up or repaired
+before ads or newsletters go out. The hosting build is in the
+web-developer pack (`host-and-domain-setup`);
 list health and sending rules are in the CRM pack. This file is the
 ownership, DNS and authentication side. The script
 `../scripts/dns-auth-check.mjs` reads pasted records and lists what
@@ -48,15 +50,32 @@ the NS records first; edit where the NS records point.
 
 Rule: one TXT record at the root that lists every system sending as
 this domain, ending `~all`.
-- Each sender is an `include:`; an SPF record may use up to 10
-  include tags and Google recommends `~all` [S5618]. The wider rule of
-  ten DNS lookups counts nested includes too [unverified]: flatten or
-  drop senders that are no longer used.
+- Each sender is an `include:`; Google recommends `~all` [S5618].
+- The limit is in the standard, not in the vendor's advice: RFC 7208
+  section 4.6.4 allows at most 10 terms that cause a DNS query during
+  one check: `include`, `a`, `mx`, `ptr`, `exists` and `redirect`.
+  `ip4`, `ip6` and `all` cost nothing. Nested includes count, so one
+  `include:` of a big sender can use five. Going over gives
+  `permerror` and the check fails for every message [S12150].
+- `mx` also may not resolve to more than 10 address records, and a
+  check that returns two or more empty ("void") answers may be cut
+  off; a receiver should allow at least 20 seconds for the check
+  [S12150].
+- Two SPF records on one domain is also a `permerror` [S12150]: merge.
+- One DNS TXT string holds 255 characters; a long record is written as
+  two quoted strings in one TXT record, which the receiver joins
+  [S12150]. A panel that saves them as two records breaks it.
 - Allow up to 48 hours before judging it [S5618].
+- Count, do not guess: list the terms by hand or run
+  `../scripts/dns-auth-check.mjs`, then add up the terms. At 8 or more
+  [judgment], act before the next sender is added.
 Starting point: Google Workspace or Microsoft 365 mail plus the one
 marketing platform, nothing else.
 Depart: move marketing mail to a subdomain with its own SPF when the
-root record is near its limit, so each record stays short.
+root record is near its limit, so each record stays short. A flattening
+service (it swaps includes for fixed IP lists) saves lookups but goes
+stale when the vendor changes its addresses; use it only with an
+automatic refresh and a named owner [judgment].
 Trap: two SPF records on one domain (one added by the web host, one by
 the mail provider) fail the check outright. Merge them into one.
 
@@ -87,7 +106,21 @@ alignment tags [S5620].
   50 and 100; then `p=reject` for the domain that is never forged.
 - Alignment: the domain in the visible From must match the SPF domain
   or the DKIM domain; a platform sending as its own domain does not
-  align and fails DMARC [S5617].
+  align and fails DMARC [S5617]. `adkim` and `aspf` default to `r`
+  (relaxed: a subdomain of the same organisation counts); `s` (strict)
+  needs an exact match, so a platform sending from `mail.client.ae`
+  fails strict alignment against `client.ae` [S12151].
+- Tags and defaults [S12151]: `p` is required (none, quarantine,
+  reject); the policy covers subdomains unless `sp` says otherwise;
+  `pct` defaults to 100 and is the slow-roll lever; `fo` defaults to 0
+  and is ignored without `ruf`.
+- Reports sent to an address outside the domain need the receiving
+  domain to publish a `client.ae._report._dmarc.thirdparty` TXT record
+  with `v=DMARC1`, or the reports are not sent [S12151]. A report
+  service therefore asks the client's administrator for one more TXT.
+- The standard (RFC 7489) is an Informational RFC, not a Standards
+  Track one; the big mailbox providers' sender rules are what make it
+  binding in practice [S12151] [S5617].
 Depart: a client with a shared sending system you do not control
 stays at `p=none` and logs why; do not jump to reject and lose a
 legitimate sender.
@@ -115,8 +148,10 @@ under about 1,000 sends a month that has one list.
 
 - WordPress: Administrator stays with the client; the agency gets
   Editor, or a named Administrator login with a stated end date when
-  plugins must be installed. Use an application password for any API
-  work [unverified].
+  plugins must be installed. For API work use an application
+  password, never the login: it is 24 characters, can be revoked per
+  application from the user's profile, shows "last used" to within a
+  day, and exists only over HTTPS [S12152].
 - Shopify: staff accounts with named permissions; collaborator access
   for set-up work (no cost, client approves) [unverified]; the owner
   keeps full permission and billing.
@@ -138,6 +173,19 @@ a developer sub-account fits code changes. Never share the owner login.
 - Postmaster Tools: add the sending domain and watch the spam rate.
 
 ## 9. Choosing, in one place
+
+DMARC policy by brief [judgment]:
+- Small shop, one mailbox host and one newsletter tool: `p=none` with
+  reports, then `quarantine` at `pct=25` once reports are clean for a
+  month. Not `reject`: a missed sender costs invoices.
+- Clinic or bank-adjacent brand that is spoofed: go to `reject`
+  after the ramp; spoofing harms patients and customers.
+- Many platforms, no owner of the DNS: `p=none`, log why, and ask
+  for DNS access before any change.
+- Strict alignment (`s`): only when every sender sends from the
+  exact domain; relaxed is the safe default [S12151].
+SPF: a subdomain per sending platform when the root is above 8 terms;
+flattening only with refresh. DKIM: 2048-bit where supported.
 
 Domain not the client's: transfer first. DNS panel unreachable: send a
 table to the client's administrator. A client sending under 5,000
