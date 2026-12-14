@@ -8,6 +8,11 @@ is no minimum package price (owner, LEDGER 4ch, 4cl). The costing
 analyst sets no margin of its own and adds no floor to a sheet. A
 small package prices small.
 
+Exception (owner, LEDGER 4hj): the two social packages sell at fixed
+prices, AED 5,000 and 8,000 a month before VAT. Cost is worked out to
+show the margin and flag a plan over half the price
+([two-part costing](two-part-costing.md)); it does not set the price.
+
 ## 2. No discount (owner, LEDGER 4ch, 4bh)
 The engine refuses every discount, so no check can be used as a limit
 to discount up to. No fee review, retention offer or "special price"

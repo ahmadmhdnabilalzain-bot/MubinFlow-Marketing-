@@ -1,8 +1,10 @@
 # Two-part costing
 
-Use on every quote (owner, LEDGER 4hg). The price is two parts added,
-then times five (4ch). The rest of the pack holds the detail; this
-file is the order of work. Read to its end.
+Use on every quote (owner, LEDGER 4hg). The cost is two parts
+added. Other services sell at that cost times five (4ch); the two
+social packages sell at fixed prices (4hj, below). The rest of the
+pack holds the detail; this file is the order of work. Read to its
+end.
 
 ## Part one, the agents' work
 Copy the stored month figure of the package from
@@ -104,8 +106,25 @@ Unit costs:
 - P1 week: 0.452 + 2.26 + 9.345 + 124.755 = 136.81; month 547.25.
 - P2 week: 0.452 + 2.26 + 2 x 9.345 + 2 x 124.755 = 270.91; month
   1,083.65.
-- Generation only: add part one (P1 45.78, P2 67.35), then times
-  five, with the calculator below.
+- Generation only: add part one (P1 45.78, P2 67.35).
+
+### Fixed prices, margin and the flag (owner, LEDGER 4hj)
+P1 sells at AED 5,000 a month and P2 at AED 8,000, before VAT (the
+owner has not said whether VAT is in). These replace times five for
+the two packages; the cost is worked out to show the margin, never to
+set the price. The sheet shows: cost in USD, the AED rate and date
+(3.6725, [currency](currency-and-rounding.md)), cost in AED, the fixed
+price, margin = price - cost and margin / price, and half the price.
+- **Flag**: when a client's plan costs more than half the price
+  (P1 AED 2,500, P2 AED 4,000), send the plan to the Managing
+  Director before the quote goes out, naming the line to watch;
+  cinematic footage is most of the cost.
+- **Standard plans today**: P1 cost USD 593.03 (547.25 + 45.78) =
+  AED 2,178, margin AED 2,822 (56.4%), under the flag. P2 cost USD
+  1,151.00 (1,083.65 + 67.35) = AED 4,227, margin AED 3,773 (47.2%),
+  **over the flag** (AED 4,000): the standard P2 plan is flagged.
+- Never change the price, the multiplier or a model to clear the
+  flag: change the plan ([price rule](price-rule.md)).
 
 ### Not on the card; read before use
 Alibaba's newest video model is not used for costing (4hi, its
@@ -113,9 +132,10 @@ physics not yet trusted) and is not on the card; read before use.
 Nano Banana 3 is on the card from 2026-12-14 [S35494].
 
 ## Arithmetic, by a calculator tool
-The agent adds the parts, converts at the stated AED rate, multiplies
-by five and rounds up to AED 10 with a calculator tool, never in its
-head ([method and formula](method-and-formula.md)). It shows each
+The agent adds the parts, converts at the stated AED rate, then
+multiplies by five and rounds up to AED 10 (other services) or finds
+the margin and the flag (the two packages) with a calculator tool,
+never in its head ([method and formula](method-and-formula.md)). It shows each
 stage.
 - Tool today: none. Checked the pack, `scripts/` and `org/`: the
   scripts hold a budget check, a rate-card row check, a cost range
