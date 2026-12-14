@@ -35,3 +35,35 @@ release.
 
 List each set with its status (written, approved, not yet), who
 approved it and the date. "To follow" is not a status.
+
+## Platform facts that bound the sets (read 2026-12-14)
+
+- Saved replies and automated sets run only where the tool allows:
+  WhatsApp templates outside the 24-hour window need approval [S5];
+  automation needs a route to a human [S4]. A set that no tool can
+  send is a draft, not a set.
+- A private reply is one message [S3]: write the one-message form of
+  each complaint and question reply, not a three-step exchange.
+
+## Advanced method: coverage by comment sample
+
+Test each set against 30 real past comments: how many have a reply in
+the set that fits without edits? Under 70 per cent means a missing
+set; the failures name which. The sets are finished when a person who
+did not write them can answer a sample inside the voice.
+
+## Traps
+
+- Twelve praise replies that are one sentence with a swapped word.
+- A greeting with an offer in it.
+- Arabic written from the English, not from the meaning.
+- A holding line with a time token and no weekday.
+
+## Choosing
+
+- A launch with a promise of replies: all six sets written. Not an
+  outline.
+- A small account: six sets, short. Not a full bank.
+- A crisis line: Arabic first. Not translate the English.
+- A set the client will not approve: do not ship it; tell the
+  Account Manager. Not a silent default.

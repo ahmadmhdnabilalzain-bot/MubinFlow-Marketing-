@@ -59,3 +59,38 @@ person's name or data inside the idea.
 ## Effort
 
 Thirty minutes weekly.
+
+## Platform facts that shape the output (read 2026-12-14)
+
+- Reuse of a customer's words or picture follows the same rule as a
+  repost: ask first and keep the answer; Instagram's own guidance is
+  to reshare to followers or to stories, which credit the person
+  [S15052].
+- A reply that answers a comment with a new post is allowed in the
+  public thread; a private reply to the commenter is one message
+  [S3].
+- Comments hidden by filters still count in totals [S12020], so the
+  topic counts must be taken from the log, not from platform totals.
+
+## Advanced method: the idea evidence line
+
+Each idea carries: count of people (not comments), the first and last
+log ids, the language split, and the stage (before purchase, after).
+An idea asked by three or more different people qualifies; ten
+comments from one person do not.
+
+## Traps
+
+- Counting a question and its follow-up as two people.
+- An idea built on a complaint cause.
+- Using a customer's phrase that identifies them.
+- No pillar to own the idea.
+
+## Choosing
+
+- Three people ask the same thing: a post or an FAQ line. Not a reply
+  only.
+- One clear business reason, one asker: a note to the Account
+  Manager. Not a post.
+- A cultural moment: the trend analyst. Not a meme chase.
+- A repeated complaint: operations note. Not content.

@@ -76,3 +76,41 @@ recomputes from the rows.
 ## Effort
 
 Two minutes per item; forty minutes for the weekly summary.
+
+## Platform data limits on the log (read 2026-12-14)
+
+- Hidden comments stay in the platform's comment count and the author
+  is not told [S12020][S37]; the log's count of comments handled will
+  therefore differ from the platform's visible count. Record both.
+- Held comments on YouTube are kept for a limited time before they
+  expire [S6][S15050]; log a held item the day it is seen, not at the
+  weekly close.
+- Platform insights keep a limited window (Instagram's reach back 90
+  days); export weekly figures into the log rather than rely on them.
+
+## Advanced method: the percentile first response
+
+Report the median and the 90th percentile of first response by class,
+computed from the row times (see the
+[percentile note](../frameworks/measuring-answers.md)). The 90th
+percentile shows the customers who waited longest; the median hides
+them. A class with a good median and a bad 90th percentile has a
+hand-off problem, not a speed problem.
+
+## Traps
+
+- Editing a time to fit the window.
+- Logging at the end of the day: times are guessed.
+- Counting items closed, not items answered in window.
+- Names or phone numbers in the log.
+- A percentage from a sample of 12.
+
+## Choosing
+
+- A week under 30 items: counts, labelled indicative. Not rates.
+- A reporting client that wants one number: share inside window per
+  class. Not the average reply time.
+- A tool and the log disagree: the log wins, with the reason. Not an
+  average of both.
+- A class never answered in window: look at the hand-off first. Not at
+  the drafter.

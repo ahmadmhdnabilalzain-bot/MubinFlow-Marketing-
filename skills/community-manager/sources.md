@@ -801,3 +801,25 @@ bot wall), so the law's articles were not read there.
   hide users, hold posts; standard moderators hide users and hold
   posts; moderators added in Studio on desktop; hiding applies to the
   whole channel; blocked words and links carry to Community posts
+
+## S15052
+- title: Original content guidelines
+- publisher: Instagram Creators (Meta)
+- url: https://creators.instagram.com/original-content-guidelines/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reposting others' content without material edits is not
+  recommended to new audiences; Meta advises resharing to followers or
+  to stories to credit the creator
+
+## S15053
+- title: How to use the paid partnership label to tag organic branded
+  content on Instagram
+- publisher: Instagram Help
+- url: https://help.instagram.com/android-app/1109894795810258
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid partnership label required on branded content; brand
+  must approve the first tag; denial removes the label

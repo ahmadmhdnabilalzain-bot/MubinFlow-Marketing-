@@ -66,3 +66,38 @@ no machine reply after the hand-up.
 ## Effort
 
 Eight minutes to prepare; the person's time is theirs.
+
+## Platform and channel limits on the hand-up (read 2026-12-14)
+
+- The public line goes in the thread; the private route is one
+  private reply to a commenter within seven days [S3], and on WhatsApp
+  free text only inside 24 hours [S5]. Plan the hand-up so the one
+  private message carries the route and the person's next step.
+- Do not delete or hide the thread before the evidence is saved:
+  hidden comments still count but the author is not told [S37], so
+  save the screenshot first and log which action you took.
+
+## Advanced method: the five-line hand-up as a form
+
+Fix the five lines as one template with fixed order (who and where;
+the words; class and level; what is done; what is needed by when).
+The receiver knows where to look; a hand-up that changes order costs
+a minute each time. Test it quarterly: the Account Manager picks a
+hand-up at random and says whether they could act from it alone.
+
+## Traps
+
+- A hand-up that includes your guess at the cause.
+- Phoning without sending the five lines: nothing to refer to.
+- A hand-up sent to the wrong person at night with no second name.
+- Acting on the person's instruction when it is not in writing.
+
+## Choosing
+
+- Law or regulator: leave the post out, tell the client plainly what
+  is needed. Not a holding reply.
+- A person at risk: one private line with the emergency number, then
+  the phone. Not the client contact first.
+- Press: nobody outside the chain, Account Manager decides. Not a
+  public "no comment".
+- A level 2 at night: next duty period. Not a phone call.
