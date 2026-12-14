@@ -46,7 +46,7 @@ reviewer, the client, a pass's maker, a claim change. Read
 
 The editor never sets a price. State the class, name the cost lines and
 hand the numbers to the Creative Director, who takes the price to the
-`account-manager` and any labour gap to the `managing-director`; say
+`account-manager` and any labour gap to the managing director; say
 "prepared, stopped". [judgment] Price = the `costing-analyst`'s cost
 sheet x 5, in AED, no discount (LEDGER 4ch). One free revision is on the
 agency, on clear feedback inside the signed brief, with no revision line
