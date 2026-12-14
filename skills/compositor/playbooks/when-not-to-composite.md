@@ -38,6 +38,20 @@ route, impossible on this footage, or that misleads the viewer.
    page. If the composite will look like a sticker after your best
    effort, say so and propose the alternative before you spend time.
 
+## Choosing
+
+Pick the rule by what stops the work, not by how the request sounds:
+- A claim that did not happen: rule 1, always declined; no cheaper
+  route cures it.
+- A missing view of the product or a missing consent: rules 2 and 3;
+  ask first, do not substitute.
+- A shot the method cannot carry: rule 4; offer the cheaper change.
+- A job that can be done but is poor value or poor quality: rules 5, 7
+  and 8; the Creative Director decides with your numbers.
+Near alternative: do the work and hand it over with a warning. Not for
+rules 1 to 3, since a warning does not make the claim true or the
+consent real. For rules 5, 7 and 8 it is allowed if the Director asks.
+
 ## How to decline
 
 Write three lines in the pass or the hand-off note: what was asked, the
