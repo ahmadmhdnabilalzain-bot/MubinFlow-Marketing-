@@ -692,3 +692,13 @@ Every volatile fact in this pack cites one of these.
 - supports: Google SERP API from USD 0.0006 a SERP; covers organic,
   Maps, AI Mode and other types; the AI Overview add-on not read
 
+## S35498
+- title: Resend pricing
+- publisher: Resend
+- url: https://resend.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pro plan USD 20 a month for 50,000 emails, extra USD 0.90
+  per 1,000; Scale USD 90 for 100,000; Free 3,000 a month
+
