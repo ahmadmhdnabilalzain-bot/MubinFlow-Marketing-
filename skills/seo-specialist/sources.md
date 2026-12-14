@@ -1784,3 +1784,29 @@
 - tier: P
 - supports: rel sponsored for paid links (preferred), ugc for user
   content, nofollow for the rest; values may be combined
+
+## S12207
+- title: Site move with URL changes
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: permanent redirects do not lose PageRank; keep redirects at
+  least a year; Change of Address only for domain or subdomain moves,
+  for every verified variant; not for HTTPS, www or path moves; crawl
+  rate "Let Googlebot determine"; re-upload disavow; fluctuations for
+  a few weeks or more; moving in sections is fine; update canonicals
+  and remove staging noindex; keep chains short
+
+## S12208
+- title: Structured data markup that Google Search supports
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/search-gallery
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: supported feature types grouped by site kind: Article,
+  Breadcrumb, Carousel, Course list, Dataset, Discussion forum, Event,
+  Job posting, Local business, Movie, Organization, Product, Profile
+  page, Q&A and more

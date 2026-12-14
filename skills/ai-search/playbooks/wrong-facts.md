@@ -45,6 +45,20 @@ maintenance mandate.
 - If the source is a third party who refuses to correct, publish a
   clear, dated, factual page; do not argue in public.
 
+## Choosing the route
+
+- Fact wrong on the client's own page or profile: fix, recrawl,
+  re-test. No product feedback needed.
+- Wrong on a directory or aggregator: correct there first; the answer
+  engine will keep citing it until it changes.
+- Wrong in press: ask the editor; a dated, factual page on the client
+  site is the fallback, not an argument.
+- Wrong with no cited source: say "possible training memory" and
+  strengthen the true fact on owned pages; training cannot be edited.
+- Defamatory or regulated: stop and escalate before any public step.
+- Urgent Google case: the Removals tool lasts about six months and
+  hides the URL from Search, so use it only when the page itself is
+  the harm [S5].
 ## Quality gate
 
 Each fix has an owner, a link and a re-test date. Never claim a

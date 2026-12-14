@@ -65,3 +65,18 @@ and dates.
   it as a failure.
 
 Guidance for marketers, not legal advice.
+
+
+## Choosing the set size
+
+- Brief: pilot or a pitch. 10 intents, five forms each, one run per
+  prompt, labelled "pilot, not a baseline".
+- Brief: retained client. 30 to 60 intents, three runs on separate
+  days, monthly report per form.
+- Brief: gendered service (clinic, salon). Add the address-form
+  modifier to every intent; answers can differ.
+- Brief: tight budget. Drop Arabizi first only if logs and Search
+  Console show no Latin-letter Arabic queries; never drop MSA or
+  Gulf colloquial for an Arabic-speaking audience [judgment].
+- Why not buy a tracker for this: trackers' prompt lists are their
+  own and rarely hold colloquial or Arabizi forms.

@@ -43,3 +43,17 @@ study, with its limits; **Plausible** reasoning without direct proof;
 - When a client quotes a claim, find its tier here; if absent, trace
   the original study, sample and who sells the product.
 - Review quarterly; Google's guide was updated 2 December 2026 [S3].
+
+
+## Choosing how to use it
+
+- Client asks "does X work". Find X in the table, quote its level,
+  and say the date. Anything Hype or Unproven is not sold as a
+  service line.
+- Strategist wants a tactic in a plan. Plan Firm items first; put
+  Plausible items in a test with a control; drop Hype.
+- A vendor claims a lift. Ask for the method; treat it as tier X until
+  replicated [S23].
+- Google-only brief: Google's own list of things it does not use
+  (`llms.txt`, special markup, chunking) overrides any third-party
+  claim for Google [S12201].

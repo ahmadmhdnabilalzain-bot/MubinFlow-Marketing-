@@ -73,3 +73,18 @@ more than the page's intent supports.
 
 0.5 to 1 hour per page for specified rewrites; templates 2 to 4 hours
 including samples [judgment].
+
+
+## Choosing the scope of a change set
+
+- Brief: one money page, one sprint. Full page change: title,
+  description, H1, body gaps, links, data. Measure at 4 to 6 weeks
+  against a control page.
+- Brief: template-level fault (all titles the same). Fix the template
+  once; a per-page set is wasted effort.
+- Brief: 200 pages, small team. Rank by impressions at positions 4 to
+  20; do the top 20 properly and rule-fix the rest.
+- Brief: copy rewrite needed. Specify, hand to the copywriter with a
+  brief; do not write body copy yourself at scale.
+- Why not "change everything at once": no attribution, and a bad
+  change cannot be isolated.
