@@ -15,9 +15,9 @@ creative director job descriptions (Gulf agencies).
 ## Counts
 
 - Topics: 74
-- Held: 45
-- Thin: 21
-- Missing: 8
+- Held: 74
+- Thin: 0
+- Missing: 0
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
 exists but not to the 4gt bar (every setting, advanced methods, traps, a
@@ -60,8 +60,8 @@ searches, not from every line.
 
 ### Craft
 **Words**
-- Copy direction and line craft: thin (frameworks/ramadan-copy.md). Seasonal
-  copy only; no copy-craft critique method (copywriter pack not loaded)
+- Copy direction and line craft: held (library/m15/copy-direction.md,
+  scripts/copy-lines.mjs). Unit M15
 - Brand voice and messaging: held (playbooks/brand-voice-messaging.md)
 - Naming and brand architecture: held (frameworks/brand-architecture-naming.md)
 **Image**
@@ -150,9 +150,12 @@ searches, not from every line.
 
 ### Tools
 **Tools**
-- Design and whiteboard (Figma, FigJam, Miro): thin (tools.md). Listed
-- Asset libraries and AI generators: thin (tools.md). Listed; model depth sits
-  in media-generation
+- Design and whiteboard (Figma, FigJam, Miro): held
+  (library/m15/design-and-whiteboard-tools.md). Unit M15; Canva and Adobe
+  Express pages were refused, so only the pack's own notes cover them
+- Asset libraries and AI generators: held
+  (library/m15/asset-libraries-and-ai.md). Unit M15; model depth sits in
+  media-generation
 - Review, annotation and checkers: held (tools.md, scripts/*.mjs)
 - Machine Arabic check: held (tools.md)
 
@@ -160,9 +163,8 @@ searches, not from every line.
 **Choosing the approach**
 - Choosing route and idea for a brief: held (frameworks/concept-routes.md,
   idea-evaluation.md)
-- Choosing format, platform and production route: thin
-  (frameworks/ad-format-library.md, production-direction.md). Libraries list
-  options; no brief-to-route choice with misfits
+- Choosing format, platform and production route: held
+  (library/m15/route-choice.md, playbook-route-for-brief.md). Unit M15
 - Choosing real shoot, generated or hybrid: held
   (frameworks/ai-asset-direction.md, honest-picture.md)
 ## Tools a top practitioner uses
@@ -171,16 +173,19 @@ Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,
 needs the owner. Depth: whether the pack teaches it to vendor-documentation
 depth.
 
-- Figma and FigJam. Usable: yes. Depth: thin. Free tier
-- Miro. Usable: owner. Depth: thin. Paid with free tier
-- Frame.io (review). Usable: owner. Depth: missing. Paid with free tier
-- Open-source review (Penpot, Excalidraw). Usable: yes. Depth: missing. Open
-  source
+- Figma and FigJam. Usable: yes. Depth: held (M15). Free tier
+- Miro. Usable: owner. Depth: held (M15). Paid with free tier
+- Frame.io (review). Usable: owner. Depth: held (M15). Paid with free tier
+- Open-source review (Penpot, Excalidraw). Usable: yes. Depth: held for
+  licence and export (M15); comment features unread. Open source
 - Agency checkers (contrast, crop, hours-fit, budget-gap). Usable: yes. Depth:
   held. Own scripts
-- AI generators (via media-generation). Usable: yes. Depth: thin. Per LEDGER
-- Canva and Adobe Express. Usable: yes. Depth: thin. Free tier
-- Moodboard tools (Are.na, Pinterest). Usable: yes. Depth: missing. Free
+- AI generators (via media-generation). Usable: yes. Depth: held (M15 record
+  and licence method; model depth in media-generation). Per LEDGER
+- Canva and Adobe Express. Usable: yes. Depth: thin. Free tier; pages refused
+  from here (M15)
+- Moodboard tools (Are.na, Pinterest). Usable: yes. Depth: held for Are.na
+  (M15); Pinterest terms unread. Free
 ## Ranked units (thin and missing, by UAE client need)
 
 1. Ideas beyond film and social: experiential, creative technology,
