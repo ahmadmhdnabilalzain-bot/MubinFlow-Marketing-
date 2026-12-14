@@ -198,6 +198,23 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 14 December, 15:35 UTC (packages and prices fixed; quote flow)
+
+- Owner: two weekly packages, AED 5,000 and 8,000 a month before VAT
+  (LEDGER 4hi, 4hj); cost on the dearest models, Seedance at USD 1 a
+  second. Estimated cost AED 2,175 and 4,255 a month.
+- Quote-flow rewrite running: A1 org files and tests
+  (claude/qf-a1-org), A2 packs (claude/qf-a2-packs); briefs
+  `docs/briefs/qf-*.md`, map `docs/plan/quote-flow-design.md`.
+- Costing worker (claude/costing-two-part) reworking to 4hi, 4hj.
+- Contract drift (claude/u-contract-drift): contract tests 10 to 0
+  failures; scoping its new CI job to contract, engine, marketing.
+  packages/road has one older failure, to brief as its own unit.
+- PR #38 (lighter review on the quote) waits on a test fix:
+  p2-parts.test.ts still assumed six reviewers.
+- Loop runs paused, not closed. Next: calculator tool `cost_sum`
+  after contract drift lands; one timed lean quote run.
+
 - **14 December, 15:05 UTC (loops paused; quote flow redesign).**
   The three loop runs are paused (not closed) on cost: about USD 525
   between them, mostly review circling (one document: 8 versions,
