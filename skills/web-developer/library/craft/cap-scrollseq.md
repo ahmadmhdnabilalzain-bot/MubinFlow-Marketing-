@@ -4,8 +4,8 @@ Verified: 2026-12-14
 
 Read when a product should turn, open or explode under the visitor's
 scroll with film-grade lighting and no WebGL on the page. Demos and
-numbers: `lab/cap-scrollseq/` (pages `01-frames`, `02-video`,
-`03-beats`; shots in `shots/`; numbers in `shots/measure.json`).
+numbers come from our own test bed. Starter code:
+`templates/cap-scrollseq-starter/` (seed it with `site_workspace`).
 
 ## Technique
 
@@ -25,26 +25,29 @@ own loop [S39215].
 - Apple Siri: a 556 KB, 5.5 s, 1260x680 clip played on entry.
 - Light grey ground, product centred, copy in a left column, large
   type that goes from grey to black as it is read.
-- Lab difference: we scrub every clip, so the scroll owns the pace.
+- Our difference: we scrub every clip, so the scroll owns the pace.
   Real sites mix play-on-entry for short moves and scrub for the hero.
 
 ## Pipeline
 
-1. `src/render/pose.js`: `pose(t)` returns lid, rise, explode and
-   camera for t in 0..1, eased phases that overlap. One function feeds
-   the renderer and (by convention) the beat timings.
-2. `tools/render-frames.mjs`: headless Chromium, a Vite page exposes
-   `window.__render(i, n, w, h)`, PNG per frame. 150 frames at
-   1440x900 take about 25 s with software GL. Soft shadow from a
-   directional light on a `ShadowMaterial` floor; flat clear colour
-   equal to the page ground so frame edges vanish.
-3. `tools/encode.mjs`: ffmpeg. AVIF `libaom-av1 -crf 28 -cpu-used 6
-   -still-picture 1`; WebP `-quality 84`; video `libvpx-vp9 -crf 30`
-   and `libx264 -crf 20`, each with `-g 1` (all keyframes) and
-   `-g 60` (normal) for the comparison.
+1. Pose function: one pure `pose(t)` for t in 0..1 (lid, rise,
+   explode, camera) with eased, overlapping phases. It feeds the
+   renderer and the beat timings.
+2. Frames: ask `media_render` (Blender Cycles, denoised) for 150
+   frames at 1440x900 and 60 phone frames at 450x900, or `media_make`
+   for a simpler film. Soft shadow on a shadow-catcher floor; flat
+   background equal to the page ground so frame edges vanish. A
+   headless three.js render with an HDRI works as a fast fallback but
+   looks synthetic.
+3. Encode (ask `media_make`): AVIF (aom, crf 28, still picture), WebP
+   (quality 84), and video as VP9 and H.264, each with every frame a
+   keyframe (and, only for comparison, a normal GOP of 60).
 4. Three art sets, not one resized: `desk-l` 1440x900, `desk-s`
    720x450 (same 150 frames), `phone` 450x900 with 60 frames and a
    tighter, taller composition (product high, copy below).
+5. In the site: `site_workspace` seed the starter, write frames to
+   `public/seq/`, set `BEATS`, build, preview, then `site_check` at
+   eight widths and `site_look` at progress 0, 0.4 and 1.
 
 ## Runtime (code pattern)
 
@@ -77,7 +80,7 @@ await seq.fetchAll();                      // keyframes first
 - Pin: `main` 480svh (150 frames, about 3.2 svh a frame) or 300svh on
   phone; `position: sticky; height: 100svh` child. Use `svh`.
 
-## Video variant (`02-video`)
+## Video variant
 
 ```js
 let target = 0, busy = false;
@@ -137,12 +140,12 @@ H.264. Ship an mp4 source for Safari, but test it on a real iPhone.
 - Never a normal-GOP video for a scrub. Short loops or play-on-entry
   can be normal clips.
 
-## Text beats (`03-beats`)
+## Text beats
 
 `BEATS` holds `from`/`to` in frames of the 150 frame film. Weight =
 min(smoothstep in over 6 frames, smoothstep out over 6 frames); the
 first and last beats hold at the ends. Opacity, a 18 px rise and
-`visibility` follow the weight. `checkBeats()` fails on overlap or a
+`visibility` follow the weight. `checkBeats()` reports on overlap or a
 beat shorter than two fades; ranges here are 3-38, 42-73, 77-108,
 112-147, each ending 4 frames before the next begins, aligned to the
 pose phases (open 33-75, rise 69-108, explode 105-142). Beats key off
@@ -156,9 +159,9 @@ progress, so they hold on the phone set too.
   aspect; cropping the desktop frames cut the pods off.
 - Reduced motion: CSS hides `main.film` and shows three stills with
   copy (frames 0, 100, 149 as WebP, 6 to 11 KB each at 1440); JS
-  never fetches a frame. Shots: `03-beats-*-reduced.jpg`.
+  never fetches a frame. 
 - Low tier or Save-Data: pick `desk-s` or `phone` art regardless of
-  width (not built in the demo).
+  width (not built in the starter).
 
 ## Pitfalls we hit
 
@@ -171,7 +174,7 @@ progress, so they hold on the phone set too.
   scene up with a view offset (y +10 percent).
 - Last frame painted at load (see Runtime). Video seek loop (see
   Video variant).
-- `-g 1` and `-g 60` must be compared; the lighter GOP file looked
+- All-keyframe and normal-GOP video must be compared; the lighter GOP file looked
   like a win until the scrub test.
 
 ## Honest comparison with the reference
