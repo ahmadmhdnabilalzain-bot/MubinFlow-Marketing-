@@ -1,6 +1,7 @@
 ---
 import type { Dict } from "../i18n";
-import { LIMITS } from "../lib/contact";
+import { LIMITS, PRODUCTS } from "../lib/contact";
+import { SECTORS } from "../lib/sectors";
 import { PATHS } from "../lib/site";
 
 interface Props {
@@ -34,6 +35,20 @@ const messages = JSON.stringify({
       <label for="c-email">{t.contact.email}</label>
       <input id="c-email" name="email" type="email" dir="ltr" autocomplete="email" inputmode="email" required maxlength={LIMITS.email} aria-describedby="c-email-error" />
       <p class="field__error" id="c-email-error" hidden></p>
+    </div>
+    <div class="field">
+      <label for="c-product">{t.contact.product}</label>
+      <select id="c-product" name="product" data-product>
+        <option value="">{t.contact.productAny}</option>
+        {
+          PRODUCTS.map((id) => (
+            <option value={id} data-soon={SECTORS.find((s) => s.id === id)?.status === "soon" ? "" : null}>
+              {t.stack.brand} - {t.sectors[id].name}
+            </option>
+          ))
+        }
+      </select>
+      <p class="field__hint" data-soon-note hidden>{t.contact.soonNote}</p>
     </div>
     <fieldset class="choice" aria-describedby="c-subject-error">
       <legend>{t.contact.subject}</legend>

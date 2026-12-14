@@ -9,6 +9,7 @@ const payload = {
   email: "sara@example.ae",
   message: "Hello",
   subject: "demo",
+  product: "",
   consent: true,
   lang: "en",
 };

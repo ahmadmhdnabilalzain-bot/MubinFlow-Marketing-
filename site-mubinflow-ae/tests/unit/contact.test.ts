@@ -9,6 +9,7 @@ const good = {
   email: "sara@example.ae",
   message: "Hello",
   subject: "demo" as const,
+  product: "" as const,
   consent: true,
 };
 
@@ -86,5 +87,18 @@ describe("POST /api/contact", () => {
   it("swallows honeypot submissions without sending", async () => {
     const res = await post({ ...good, website: "http://spam" });
     expect(res.status).toBe(200);
+  });
+});
+
+describe("product", () => {
+  it("accepts none or one of the known products, refuses any other", () => {
+    const base = { ...good } as Record<string, unknown>;
+    expect(validate(normalise({ ...base })).product).toBeUndefined();
+    expect(validate(normalise({ ...base, product: "legal" })).product).toBeUndefined();
+    expect(normalise({ ...base, product: "legal" }).product).toBe("legal");
+    // Marketing has its own site: it is not a product of this form.
+    for (const product of ["marketing", "hr", "<b>", 3]) {
+      expect(validate(normalise({ ...base, product })).product, String(product)).toBe("choice");
+    }
   });
 });

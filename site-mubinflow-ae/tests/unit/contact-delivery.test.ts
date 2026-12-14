@@ -7,6 +7,7 @@ const good = {
   email: "sara@example.ae",
   message: "Hello",
   subject: "demo" as const,
+  product: "" as const,
   consent: true,
 };
 

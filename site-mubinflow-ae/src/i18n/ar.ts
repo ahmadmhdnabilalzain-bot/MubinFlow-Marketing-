@@ -45,6 +45,10 @@ export const ar: Dict = {
     brand: "MubinFlow",
     foundation: "منصة واحدة",
     foundationLine: "كل منتج من MubinFlow مبني على المنصة نفسها.",
+    kinds: {
+      external: "يفتح موقع التسويق",
+      contact: "ينقلك إلى نموذج التواصل أدناه",
+    },
     status: {
       live: "متاح",
       soon: "قريبًا",
@@ -672,6 +676,11 @@ export const ar: Dict = {
     message: "الرسالة",
     send: "إرسال الطلب",
     assurances: ["نرد بالبريد الإلكتروني", "لا ملفات تعريف ارتباط ولا أدوات تتبّع"],
+    product: "المنتج",
+    productAny: "لم أحدد بعد",
+    soonNote:
+      "هذا المنتج قادم قريبًا. يُضاف طلبك إلى قائمة الوصول المبكر " +
+      "ونرد عليك بالبريد الإلكتروني، دون وعد بموعد.",
     subject: "الموضوع",
     subjects: { demo: "طلب عرض توضيحي", privacy: "طلب متعلق بالخصوصية", other: "أمر آخر" },
     consentBox:

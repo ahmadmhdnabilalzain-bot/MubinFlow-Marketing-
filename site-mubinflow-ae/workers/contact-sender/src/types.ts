@@ -1,4 +1,4 @@
-import type { ContactSubject } from "../../../src/lib/contact";
+import type { ContactProduct, ContactSubject } from "../../../src/lib/contact";
 
 /** Page language as the Pages Function reports it. */
 export type PageLanguage = "en" | "ar" | "unknown";
@@ -10,6 +10,8 @@ export interface SenderPayload {
   message: string;
   /** "demo", "privacy" or "other": chosen on the form, checked again here. */
   subject: ContactSubject;
+  /** The product the request is about; empty when none was chosen. */
+  product: ContactProduct | "";
   lang: PageLanguage;
 }
 

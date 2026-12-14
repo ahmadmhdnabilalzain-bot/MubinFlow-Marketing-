@@ -1,6 +1,6 @@
 ---
 import type { Dict } from "../i18n";
-import { SECTORS } from "../lib/sectors";
+import { SECTORS, sectorHref } from "../lib/sectors";
 
 interface Props {
   t: Dict;
@@ -22,24 +22,19 @@ const sectors = [...SECTORS].sort((a, b) => rank(a.status) - rank(b.status));
             <strong class="sector__name">{c.name}</strong>
             {c.line !== "" && <span class="sector__line">{c.line}</span>}
             <span class={`chip chip--${s.status}`}>{t.stack.status[s.status]}</span>
-            {s.href && c.action !== "" && (
-              <span class="sector__go">{c.action}</span>
-            )}
+            <span class={`sector__go sector__go--${s.kind}`}>{c.action}</span>
+            <span class="sector__kind">{t.stack.kinds[s.kind]}</span>
           </>
         );
         return (
           <li class={`sector sector--${s.status}`} data-sector={s.id}>
-            {s.href ? (
-              <a
-                class="sector__link"
-                href={s.href}
-                {...(s.external ? { rel: "noopener" } : {})}
-              >
-                {body}
-              </a>
-            ) : (
-              <div class="sector__link">{body}</div>
-            )}
+            <a
+              class="sector__link"
+              href={sectorHref(s, t.lang)}
+              {...(s.kind === "external" ? { rel: "noopener" } : {})}
+            >
+              {body}
+            </a>
           </li>
         );
       })

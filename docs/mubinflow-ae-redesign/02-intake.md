@@ -1,5 +1,19 @@
 # 02 Intake: visitors, jobs, unknowns and assumptions
 
+> **Revision 2 (LEDGER 4ih, 4ii, 4ij, 4ik, 4il). This block replaces
+> anything below that conflicts with it.** The first version of this
+> document assumed an upgrade in place, an HR base with sectors on top,
+> and a Marketing page with a price table. Since then the owner has ruled:
+> a full rework; six products (two live, four coming soon) with no HR or
+> payroll product or headline; Marketing is the agency's own service, not
+> software for sale, so it has no page or prices here and its card leads to
+> its own site (one configurable placeholder URL); every other card opens
+> the contact form with that product selected (early-access wording for
+> coming-soon ones, no dates); one data entry adds a product; the footer
+> legal line stays as it is. The "smartest agency in the UAE" line is
+> still declined (no evidence) and left for the owner.
+
+
 The agent cannot ask, so every unknown carries the assumption made
 and what would change it.
 

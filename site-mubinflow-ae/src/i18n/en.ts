@@ -41,6 +41,10 @@ export const en = {
       live: "Live",
       soon: "Coming soon",
     },
+    kinds: {
+      external: "Opens the marketing site",
+      contact: "Goes to the contact form below",
+    },
   },
   sectors: SECTOR_COPY.en,
   modules: {
@@ -666,6 +670,11 @@ export const en = {
     message: "Message",
     send: "Send request",
     assurances: ["We reply by e-mail", "No cookies, no trackers"],
+    product: "Product",
+    productAny: "Not sure yet",
+    soonNote:
+      "This product is coming soon. Your request joins the early-access " +
+      "list and we reply by e-mail. We promise no date.",
     subject: "Subject",
     subjects: { demo: "Book a demo", privacy: "Privacy request", other: "Something else" },
     consentBox:

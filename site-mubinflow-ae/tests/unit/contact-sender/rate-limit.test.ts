@@ -14,6 +14,7 @@ const payload = {
   email: "sara@example.ae",
   message: "Hi",
   subject: "demo",
+  product: "",
   consent: true,
 };
 

@@ -2,12 +2,13 @@
 import sys, os
 from PIL import Image
 src, label = sys.argv[1:3]
-out = os.path.join(os.path.dirname(__file__), '..', 'screens')
+out = os.path.join(os.path.dirname(__file__), '..', 'screens', 'hero' if label == 'hero' else '')
 os.makedirs(out, exist_ok=True)
 for f in sorted(os.listdir(src)):
     if not f.startswith(label + '-') or not f.endswith('.png'): continue
     fold = f.endswith('-fold.png')
     w = int(f.split('-')[2])
+    if label == 'hero' and not fold: continue
     if not fold and w not in (375, 768, 1440): continue
     im = Image.open(os.path.join(src, f)).convert('RGB')
     if (not fold) and im.width > 1440:

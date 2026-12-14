@@ -1,4 +1,9 @@
-import { LIMITS, NOTICE_DATE, type ContactSubject } from "../../../src/lib/contact";
+import {
+  LIMITS,
+  NOTICE_DATE,
+  type ContactProduct,
+  type ContactSubject,
+} from "../../../src/lib/contact";
 import { MAX_SUBJECT_CHARS } from "./limits";
 import { escapeHtml, multiLine, oneLine } from "./text";
 import type { OutgoingEmail, SenderPayload } from "./types";
@@ -13,6 +18,15 @@ const SUBJECT_LABEL: Record<ContactSubject, string> = {
   privacy: "Privacy request",
   other: "Something else",
 };
+const PRODUCT_LABEL: Record<ContactProduct, string> = {
+  insurance: "MubinFlow - Insurance Broker",
+  projects: "MubinFlow - Projects (coming soon)",
+  legal: "MubinFlow - Legal (coming soon)",
+  events: "MubinFlow - Event Management (coming soon)",
+  fnb: "MubinFlow - F&B (coming soon)",
+};
+const productLabel = (payload: SenderPayload) =>
+  payload.product === "" ? "Not chosen" : PRODUCT_LABEL[payload.product];
 /** The sender only composes a message that carried consent (payload.ts). */
 const CONSENT_LINE = `given, notice of ${NOTICE_DATE}`;
 
@@ -42,6 +56,7 @@ function textBody(payload: SenderPayload, now: Date): string {
     `Name: ${oneLine(payload.name, LIMITS.name)}`,
     `Email: ${oneLine(payload.email, LIMITS.email)}`,
     `Subject: ${SUBJECT_LABEL[payload.subject]}`,
+    `Product: ${productLabel(payload)}`,
     `Page language: ${payload.lang}`,
     `Received (UTC): ${now.toISOString()}`,
     `Consent: ${CONSENT_LINE}`,
@@ -58,6 +73,7 @@ function htmlBody(payload: SenderPayload, now: Date): string {
     htmlRow("Name", oneLine(payload.name, LIMITS.name)),
     htmlRow("Email", oneLine(payload.email, LIMITS.email)),
     htmlRow("Subject", SUBJECT_LABEL[payload.subject]),
+    htmlRow("Product", productLabel(payload)),
     htmlRow("Page language", payload.lang),
     htmlRow("Received (UTC)", now.toISOString()),
     htmlRow("Consent", CONSENT_LINE),

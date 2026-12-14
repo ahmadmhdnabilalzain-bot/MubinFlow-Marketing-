@@ -15,3 +15,10 @@ Times are UTC on 14 December 2026, approximate.
 | 19:45 | Wrote 02-intake for the new concept (4ie) | intake step of brief-to-build | Marked every unknown with an assumption; refused "smartest agency in the UAE" as a claim and recorded it for the owner |
 | 20:00 | Wrote 03-research | studied-sites.md, brand-design-references.md | Took Stripe (sector) and Linear (tone) principles only; read them live from the collection |
 | 20:10 | Wrote 04-routes, chose B (Foundation stack) | brief-to-build "directions, then filter" | Kept route A as the fallback if the cold review fails the diagram |
+
+| 20:40 | Imported site, then built the first hero (six blocks) | hero-first, eight-widths | Kept route B |
+| 21:10 | 4ih/4ii/4ij: six products, descriptions in `src/data/sector-copy.ts` | bilingual-rtl-pages | No HR product; footer untouched |
+| 21:30 | Fixed e2e: reverted two count edits I had made by mistake; removed opacity from the rise animation (contrast scan caught mid-fade text) | web-developer playbooks silent | A test edit I made earlier was wrong, not the tests |
+| 21:45 | 4ik copy applied; Arabic run through text-hygiene and dialect-markers (clean) | arabic-editor scripts | Kept my h1, used copywriter lede and product lines |
+| 22:05 | 4il: card hand-off, `product` field in contact function, worker and tests | none covers it | Edited the sender Worker's payload and e-mail text, the one place outside the visuals |
+| 22:25 | Captured eight widths in EN and AR into `screens/hero/`, ran phone speed | eight-widths | Local numbers not like for like with the live ones |

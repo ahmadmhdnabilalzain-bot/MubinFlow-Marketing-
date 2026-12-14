@@ -6,6 +6,7 @@ const base = {
   email: "sara@example.ae",
   message: "Hi",
   subject: "demo",
+  product: "",
   consent: true,
 };
 
@@ -43,7 +44,7 @@ describe("parsePayload", () => {
   it("does not carry the consent flag or anything else into the e-mail payload", () => {
     const parsed = parsePayload({ ...base, lang: "en", extra: "x" });
     expect(parsed.ok && Object.keys(parsed.value).sort()).toEqual(
-      ["email", "lang", "message", "name", "subject"],
+      ["email", "lang", "message", "name", "product", "subject"],
     );
   });
   it("rejects an address with control characters or direction marks", () => {

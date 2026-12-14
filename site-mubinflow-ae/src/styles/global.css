@@ -1788,6 +1788,7 @@ html[lang="ar"] .lede {
 }
 
 .field input,
+.field select,
 .field textarea {
   inline-size: 100%;
   padding: 12px 14px;
@@ -1801,8 +1802,18 @@ html[lang="ar"] .lede {
   transition: border-color 140ms var(--ease);
 }
 
-.field input {
+.field input,
+.field select {
   min-block-size: 48px;
+}
+
+.field select option {
+  color: var(--ink);
+}
+
+.field__hint {
+  color: var(--on-ink-2);
+  font-size: var(--fs-15);
 }
 
 .field textarea {
@@ -1815,11 +1826,13 @@ html[lang="ar"] .lede {
 }
 
 .field input:hover,
+.field select:hover,
 .field textarea:hover {
   border-color: rgb(244 246 248 / 0.7);
 }
 
 .field input:focus-visible,
+.field select:focus-visible,
 .field textarea:focus-visible {
   outline: 2px solid var(--on-ink);
   outline-offset: 2px;

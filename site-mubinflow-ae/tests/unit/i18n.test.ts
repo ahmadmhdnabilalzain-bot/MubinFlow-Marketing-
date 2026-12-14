@@ -71,6 +71,7 @@ describe("dictionaries", () => {
     const sectorStatus = [en, ar].flatMap((d) => [
       ...strings(d.stack),
       ...strings(d.sectors),
+      ...strings({ note: d.contact.soonNote }),
     ]);
     for (const text of [...strings(en), ...strings(ar)]) {
       if (phone.includes(text) || sectorStatus.includes(text)) continue;

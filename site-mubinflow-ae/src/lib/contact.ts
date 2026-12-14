@@ -9,7 +9,18 @@ export type ContactSubject = (typeof SUBJECTS)[number];
  * "Last updated" line of the privacy page (a unit test checks it). */
 export const NOTICE_DATE = "3 December 2026";
 
-export type ContactField = "name" | "email" | "message" | "subject" | "consent";
+/** The products a request can be about (the sector ids on the home page,
+ * less the one that has its own site). Empty: no product chosen. */
+export const PRODUCTS = ["insurance", "projects", "legal", "events", "fnb"] as const;
+export type ContactProduct = (typeof PRODUCTS)[number];
+
+export type ContactField =
+  | "name"
+  | "email"
+  | "message"
+  | "subject"
+  | "product"
+  | "consent";
 export type ContactError = "required" | "too-long" | "email" | "choice" | "consent";
 
 export interface ContactInput {
@@ -18,6 +29,9 @@ export interface ContactInput {
   message: string;
   /** Empty when the value sent is not one of SUBJECTS. */
   subject: ContactSubject | "";
+  /** Empty when none was sent; "invalid" when one was sent that is not in
+   * PRODUCTS (validate() refuses it, so it never reaches an e-mail). */
+  product: ContactProduct | "" | "invalid";
   /** True only when the box was ticked. */
   consent: boolean;
 }
@@ -38,9 +52,15 @@ export function normalise(raw: Record<string, unknown>): ContactInput {
     email: text(raw.email),
     message: text(raw.message),
     subject: SUBJECTS.find((s) => s === raw.subject) ?? "",
+    product: productOf(raw.product),
     // The page script sends true; a plain form post sends "on".
     consent: raw.consent === true || raw.consent === "on",
   };
+}
+
+function productOf(value: unknown): ContactInput["product"] {
+  if (value === undefined || value === null || value === "") return "";
+  return PRODUCTS.find((p) => p === value) ?? "invalid";
 }
 
 export function validate(
@@ -59,6 +79,7 @@ export function validate(
     errors.email = "email";
   }
   if (input.subject === "") errors.subject = "choice";
+  if (input.product === "invalid") errors.product = "choice";
   if (!input.consent) errors.consent = "consent";
   return errors;
 }

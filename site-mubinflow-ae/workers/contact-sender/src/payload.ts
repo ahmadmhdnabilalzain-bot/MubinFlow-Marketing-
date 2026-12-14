@@ -18,8 +18,9 @@ export function parsePayload(raw: unknown): Result<SenderPayload> {
   }
   const lang = languageOf(record.lang);
   if (lang === undefined) return fail("invalid-message");
-  const { name, email, message, subject } = input;
-  return ok({ name, email, message, subject, lang });
+  const { name, email, message, subject, product } = input;
+  if (product === "invalid") return fail("invalid-message");
+  return ok({ name, email, message, subject, product, lang });
 }
 
 function languageOf(value: unknown): PageLanguage | undefined {

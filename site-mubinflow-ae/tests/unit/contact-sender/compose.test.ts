@@ -9,6 +9,7 @@ const payload: SenderPayload = {
   email: "sara@example.ae",
   message: "We run payroll for 40 staff.\nCan we talk?",
   subject: "demo",
+  product: "",
   lang: "en",
 };
 

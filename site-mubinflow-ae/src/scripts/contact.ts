@@ -25,7 +25,9 @@ function textFor(
 ): string {
   switch (code) {
     case "required":
-      return field === "subject" || field === "consent" ? "" : messages.errors[field];
+      return field === "subject" || field === "consent" || field === "product"
+        ? ""
+        : messages.errors[field];
     case "choice":
       return messages.errors.subject;
     case "consent":
@@ -75,6 +77,23 @@ if (form !== null) {
     else el.setAttribute("aria-invalid", "true");
   };
 
+  // A product card sends the visitor here with ?product=<id>: select it.
+  // The note about a coming-soon product follows the choice.
+  const product = form.querySelector<HTMLSelectElement>("select[data-product]");
+  const note = form.querySelector<HTMLElement>("[data-soon-note]");
+  const syncNote = () => {
+    if (product === null || note === null) return;
+    note.hidden = product.selectedOptions[0]?.dataset.soon === undefined;
+  };
+  if (product !== null) {
+    const wanted = new URLSearchParams(location.search).get("product") ?? "";
+    if (Array.from(product.options).some((o) => o.value === wanted && wanted !== "")) {
+      product.value = wanted;
+    }
+    product.addEventListener("change", syncNote);
+    syncNote();
+  }
+
   const say = (text: string, state: "idle" | "ok" | "error") => {
     if (status === null) return;
     status.textContent = text;
@@ -111,6 +130,7 @@ if (form !== null) {
       .then((response) => {
         if (response.ok) {
           form.reset();
+          syncNote();
           say(messages.sent, "ok");
         } else {
           say(failureText(response.status, messages), "error");

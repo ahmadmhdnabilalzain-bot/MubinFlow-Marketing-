@@ -1009,3 +1009,27 @@ test("footer: the company's social links are plain links with names, opened safe
     expect(results.violations, path).toEqual([]);
   }
 });
+
+test("sector cards: marketing leaves the site, every other one opens the form with its product", async ({ page }) => {
+  await open(page, "/");
+  const marketing = page.locator('[data-sector="marketing"] a');
+  await expect(marketing).toHaveAttribute("href", /^https:\/\/marketing\./);
+  await expect(marketing).toHaveAttribute("rel", "noopener");
+  for (const id of ["insurance", "projects", "legal", "events", "fnb"]) {
+    await expect(page.locator(`[data-sector="${id}"] a`)).toHaveAttribute(
+      "href",
+      `/?product=${id}#contact`,
+    );
+  }
+  await page.locator('[data-sector="legal"] a').click();
+  await expect(page.locator("#c-product")).toHaveValue("legal");
+  await expect(page.locator("[data-soon-note]")).toBeVisible();
+  await page.goto("/?product=insurance#contact");
+  await expect(page.locator("#c-product")).toHaveValue("insurance");
+  await expect(page.locator("[data-soon-note]")).toBeHidden();
+  await page.goto("/ar/?product=fnb#contact");
+  await expect(page.locator("#c-product")).toHaveValue("fnb");
+  // An unknown product is ignored, not trusted.
+  await page.goto("/?product=marketing#contact");
+  await expect(page.locator("#c-product")).toHaveValue("");
+});

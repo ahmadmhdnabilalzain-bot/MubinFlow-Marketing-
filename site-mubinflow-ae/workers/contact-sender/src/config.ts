@@ -15,6 +15,7 @@ export function recipientFrom(env: Env): Result<string> {
     email: to,
     message: "-",
     subject: "demo",
+    product: "",
     consent: true,
   });
   if (errors.email !== undefined) return fail("not-configured");
