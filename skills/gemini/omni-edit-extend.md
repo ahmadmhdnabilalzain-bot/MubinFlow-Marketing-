@@ -95,8 +95,6 @@ fails to trigger the mode, because the field adds strict constraints
   outside the look-back; name it again or pass its image.
 - Treating a 30 s extended thread as one approved film: the join
   frames are re-edited; approve the whole file again.
-- Editing a client's own footage for a client in the EEA, the UK or
-  Switzerland: not available; the route is a different tool.
 
 ## Choosing
 

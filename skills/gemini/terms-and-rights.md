@@ -118,9 +118,6 @@ used for training [S12]. Do not use grounding to build a data set.
 - Whether the client's picture or footage may be sent: only if the
   client's record allows it (`mayLeave`); with no record, nothing
   leaves.
-- A client in the EEA, UK or Switzerland: paid-service terms apply to
-  all services, and some editing features are unavailable for uploads
-  (see [Omni edit and extend](omni-edit-extend.md)).
 - A copyright or exclusivity question: counsel; the pack states what
   Google's terms say and no more.
 - Not suited: any statement that using the tool makes a piece compliant

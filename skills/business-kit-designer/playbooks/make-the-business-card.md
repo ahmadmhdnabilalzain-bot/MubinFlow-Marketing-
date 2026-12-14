@@ -164,9 +164,9 @@ person: minutes after the sheet.
 
 ## Sourced figures and traps
 
-- There is no standard business card size; 85 by 55 mm is common in
-  Western Europe and is close to a payment card at 85.60 by 53.98 mm
-  [S15814]. In the UAE, take the printer's sheet; 90 by 50 mm is the
+- There is no standard business card size; 85 by 55 mm is
+  common, close to a payment card at 85.60 by 53.98 mm [S15814].
+  In the UAE, take the printer's sheet; 90 by 50 mm is the
   other common size [judgment].
 - Bleed: metric bleed is generally 2 to 5 mm, about 3 mm as standard;
   printers differ, so the printer's figure wins [S15815]. A 3 mm bleed

@@ -1143,7 +1143,7 @@ those opened again for this pack are listed.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: S
-- supports: no standard size; 85 by 55 mm common in Western Europe; payment
+- supports: no standard size; 85 by 55 mm common; payment
   card 85.60 by 53.98 mm; bleed example
 
 ## S15815
