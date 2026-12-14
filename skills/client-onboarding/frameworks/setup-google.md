@@ -1,7 +1,9 @@
 # Set-up: Google properties, links and roles
 
-Verified: 2026-12-13. Read when a client has no Google assets, has them
-in a mess, or an agent must say exactly where to click. Menu names move:
+Verified: 2026-12-13; GA4, Tag Manager, Search Console and Ads link
+rows re-read 2026-12-14 [S12153 to S12156]. Read when a client has no
+Google assets, has them in a mess, or an agent must say exactly where
+to click. Menu names move:
 the sources are the vendor pages; a screen that does not match is
 reported, not guessed. Access rules stay in
 [platform access models](platform-access-models.md): the client's
@@ -35,9 +37,10 @@ It then owns the history and the client cannot leave cleanly.
   the account in Expert Mode, no campaign, set time zone and currency
   now: neither can be changed later [unverified].
 - Link: agency manager account sends a link request to the 10-digit
-  customer ID; the client admin accepts under Admin, Access and
-  security [unverified]. One direct manager per account, so ask first
-  whether another agency is linked.
+  customer ID (one ID per line for several accounts); someone with
+  admin access to the client account accepts it, under Admin, Access
+  and security, "Link request" [S12156]. One direct manager per
+  account, so ask first whether another agency is linked.
 - Auto-tagging on (Admin, Account settings): the GCLID is the click
   identifier website and offline conversion tracking depend on [S5602].
 - Payments: the client's payment profile, in the client's legal name.
@@ -51,7 +54,13 @@ needs and makes a campaign on the way in.
 
 - analytics.google.com, Admin, create the account named for the client
   entity, then the property (time zone and currency as in Ads), then a
-  Web data stream for the live domain [unverified].
+  Web data stream for the live domain [S12153].
+- Time zone and currency are chosen on the property. GA4 lets you
+  change the time zone later, but only data from then on moves: expect
+  a flat spot or a spike in the reports at the change [S12153]. A zone
+  with daylight saving adjusts by itself; the UAE has none, so the
+  choice is Gulf Standard Time. Set the same zone as Ads so day totals
+  reconcile.
 - Keep one property per business and one stream per domain. Two
   domains that share one checkout (shop and payment host) need
   cross-domain set-up: measurement pack,
@@ -69,8 +78,14 @@ reconcile. Check both time zones at creation.
 
 - tagmanager.google.com: account for the client entity, one web
   container for the domain. The client holds Publish rights; the
-  agency holds Edit and Approve on the container (not on the account)
-  [unverified].
+  agency holds Approve on the container (not on the account). The
+  levels are: Read; Edit (workspaces and edits, no versions); Approve
+  (adds versions, no publish); Publish (everything) [S12154]. Account
+  level is only Admin or User.
+- Never run the client's Tag Manager on one shared login or on an
+  agency-owned Google account: Google cannot add users for you if
+  every admin is lost, so keep two named admins on the client's own
+  accounts [S12154].
 - Install the container snippet through the CMS's own field, not a
   pasted script in two places (a double install doubles every tag).
 - Consent default and the consent tags: measurement pack,
@@ -83,13 +98,19 @@ container adds a place for something to break and no benefit.
 ## 5. Search Console
 
 - search.google.com/search-console: add a Domain property and verify
-  by one DNS TXT record at the registrar [unverified]. It covers every
-  subdomain and both protocols.
+  by one DNS TXT record at the registrar when the registrar is in the
+  wizard's list [S12155]. It covers every subdomain and both
+  protocols [S12155].
 - Use a URL-prefix property with the HTML tag or the GA4/Tag Manager
   method only when the registrar login is unreachable.
 - Add the agency as a user (Full or Restricted) and keep the owner
   with the client. The verification token must stay in DNS for good:
   removing it drops verification.
+- Two verified owners, not one: if every verified owner loses access,
+  every user loses the property. A verified owner can be removed by
+  deleting that owner's token, which is how to cut a former agency
+  [S12155]. A site on WordPress, Wix or Shopify may have a built-in
+  verification route: read the host's own help first [S12155].
 Choosing: Domain property fits when the registrar is reachable and
 the client wants all subdomains (booking, shop, blog). URL prefix fits
 a single path or a platform that gives no DNS access (hosted builders),
