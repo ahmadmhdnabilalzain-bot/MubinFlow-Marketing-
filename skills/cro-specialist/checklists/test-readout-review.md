@@ -109,6 +109,13 @@ of this table, choosing by the meaning of the checks below (keep the
 control, ship the variant, rerun, set aside). Never write a value
 the given list does not hold, and never "other".
 
+Form field "does the variant ship now?" Where a form's decision field
+asks whether the variant ships now and the answer is no, pick the
+value that means keep the control, even when a rerun is planned (the
+rerun goes in the reason, not in the value). Never "other". Case:
+options `ship`, `keep control`, `other`; a void read-out with a rerun
+planned is `keep control`.
+
 Numbered checks, in this order:
 
 1. `repeat`: the read-out is void or cannot decide. Any of: sample

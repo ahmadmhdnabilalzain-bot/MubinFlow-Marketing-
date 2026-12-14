@@ -12,8 +12,9 @@ the `uae-market` pack: [dirham sign](../../uae-market/dirham-sign.md),
 
 ## Fonts [S31005]
 
-- English body: Roboto (7 sizes, 5 weights). English headings and
-  titles: Inter (7 sizes, 4 weights).
+- English body: Roboto (7 sizes, 5 weights stated; see "Roboto
+  weights" below). English headings and titles: Inter (7 sizes, 4
+  weights).
 - Arabic body: Noto Kufi Arabic (7 sizes, 6 weights). Arabic headings
   and titles: Alexandria (7 sizes, 4 weights).
 - Served from Google Fonts as compressed WOFF2, split by character
@@ -26,6 +27,21 @@ the `uae-market` pack: [dirham sign](../../uae-market/dirham-sign.md),
 - Token names in the stylesheet: `--font-roboto`, `--font-inter`,
   `--font-notokufi`, `--font-alexandria`; `--font-sans` is Roboto
   [S31015].
+
+### Roboto weights [S40801][S40802]
+
+- The typography page says Roboto has "7 sizes, 5 weights" and lists
+  the content weights `font-light` 300, `font-normal` 400,
+  `font-medium` 500, `font-semibold` 600, `font-bold` 700.
+- The same page says "Roboto is not loaded in a 600 weight, so use
+  `font-medium` or `font-bold` instead on English content". So the
+  weights an English page can rely on are 300, 400, 500 and 700; 400
+  is regular. Semibold 600 is for larger Arabic text only.
+- Source conflict, unresolved: the page counts five Roboto weights
+  but names four as loaded. The stylesheet declares Roboto as one
+  variable face, `font-weight:100 900`, served by Google Fonts. Plan
+  for 300, 400, 500, 700 and test any other weight before use.
+- Heading weights (200, 600, 700, 800) belong to Inter, not Roboto.
 
 ## Type scale [S31005]
 
@@ -70,6 +86,34 @@ is the minimum for body unless the context needs less [S31005].
 - Contrast: WCAG 2.2 level AA is required, AAA is not. Normal text
   4.5:1; large text (24 px, or 18.66 px bold) 3:1; icons, input
   borders and focus indicators 3:1 [S31012][S31013].
+
+## Component colour and tint rules [S40800]
+
+- Component fill: the brand AE Gold `#B68A35` is not a component
+  background. The page: "the brand colour is not to be used as the
+  background colour for components. Instead, the primary colour for
+  components must be `#90702a`". White text on `#B68A35` fails 4.5:1.
+- Tint pairs the page shows (all pass 4.5:1): `text-aeblack-800` on
+  `bg-whitely-50`; `text-aeblack-50` on `bg-aeblack-900`;
+  `text-whitely-50` on `bg-primary-600`; `text-primary-600` on the
+  light tint `bg-primary-50`. Black (AE Black) is the preferred text.
+- Button fills: variants `primary` and `secondary` take the brand
+  swatches and can be rebranded; `danger`, `neutral-min` and
+  `neutral-max` are fixed colours and cannot be branded. Appearances:
+  `solid`, `outline`, `soft`, `link`. One primary (high emphasis)
+  button per screen [S40802].
+- Gradient: stay in one tonality, between shades 950 and 50. Subtle
+  `from-primary-600 to-primary-400`; light `from-primary-200
+  to-primary-50`; dark `from-primary-800 to-primary-500`. Cross
+  palette is allowed if contrast holds (white to UAE Gold); never UAE
+  Green to UAE Gold. Check contrast with a tool before use.
+- Background pattern tint: none on the home page, except a section
+  before the footer; inner pages only when pattern-to-content contrast
+  is above 4.5. Prudent tint: 8% darker than the section ground; on
+  white `#FFFFFF`, not darker than `#EBEBEB`.
+- Not found on the colour page: a tint value for each component's
+  soft or disabled state. Read them from the component's own page or
+  the stylesheet before quoting one; do not invent a hex.
 
 ## Layout, breakpoints, grid [S31006]
 
