@@ -33,3 +33,26 @@ The log, the post, the counts, the decision to stop.
 
 Failure modes: replying before checking; correcting each repost;
 anger in a reply; no release.
+
+## Advanced method: the 0, 3 and 6 hour count
+
+Log mentions at hours 0, 3 and 6 with the places. The growth between
+counts, not the first count, decides post or thread: doubling in three
+hours means a post and a pin now. Recount at 24 hours; if the count is
+still rising after the correction, check for coordination (identical
+wording) and pass to the incident route.
+
+## Traps
+
+- A correction without a checkable proof.
+- Posting the correction in the wrong surface.
+- Replying under each repost.
+- Hiding the genuine question of a person who was unwell.
+- Leaving the claim in the first line of the correction.
+
+## Choosing (additional)
+
+- Health claim: level 3 and the client by phone. Not a post first.
+- A false offer with the client's logo: impersonation route. Not a
+  rumour correction.
+- A true complaint: a complaint reply. Not this playbook.

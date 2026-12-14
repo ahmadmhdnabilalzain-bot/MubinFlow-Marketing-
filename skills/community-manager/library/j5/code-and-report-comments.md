@@ -32,3 +32,25 @@ the three additions.
 
 Failure modes: one coder; shares without counts; a score as proof;
 quotes with personal data.
+
+## Advanced method: the second month
+
+In month two re-code ten items from month one blind and compare; if
+agreement falls below 0.7, fix the code book before coding the new
+month. Carry the three answer-bank additions into the bank and report
+how many were used. A month-to-month report that compares shares needs
+the same code book; say when it changed.
+
+## Traps
+
+- A latest-50 sample.
+- Reporting percentages with no counts.
+- Quotes that identify a person.
+- A code book changed mid-month.
+- Value claimed without saying measured or judgment.
+
+## Choosing (additional)
+
+- Over 300 items: this playbook. Not a quick read.
+- Under 300: read all, no kappa.
+- A client wanting a sentiment score: the 50-item hand check first.

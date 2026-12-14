@@ -27,3 +27,18 @@ invited by message on 20 January (invented date).
 Trap seen: a bot first invited with Administrator; removed and
 replaced with Manage Messages.
 Failure modes: none open; next review in 30 days.
+
+## Notes on the example
+
+The example holds because each setting was tested: AutoMod on 100 past
+comments, variants of an Arabizi spelling added from real comments, MFA
+for both moderators, and only the owner as Administrator. Discord
+scheduled events behave by type [S15058]; plan game nights as stage
+or external events and not as a voice channel that ends when people
+leave. Copy the method (test on real comments), not the settings.
+
+## Choosing (additional)
+
+- A shop with young evening customers: Discord with voice. Not a
+  WhatsApp group.
+- A shop with 300 active customers and a long answer archive: a forum.
