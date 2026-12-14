@@ -418,3 +418,12 @@ aistudio.google.com.
 - retrieved: 2026-12-10
 - tier: S
 - supports: SynthID Text limits on rewriting, translation, factual text
+
+## S14611
+- title: Generate and edit videos with Gemini Omni Flash
+- publisher: Google AI Studio
+- url: https://aistudio.google.com/docs/omni
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: omni durations, references, edit, extend, uri delivery, limits

@@ -89,9 +89,9 @@ quality [S14610][S8]. `speed` and `style` are absent on v4.
 ## Choosing
 
 - Voice-over for a calm clinic reel: stability 0.6 to 0.7, similarity
-  at the default, no style; steadiness reads as trust.
+  at the default, no style; steadiness reads as trust [judgment].
 - A lively café promo with several moods: stability 0.35 to 0.45 with
-  tags in the script; check on two takes, not one.
+  tags in the script; check on two takes, not one [judgment].
 - Arabic copy: do not push stability up to hide an odd read; fix the
   script and the dictionary first ([arabic and gulf](arabic-and-gulf.md)).
 - A slow product explainer on v3: shorten sentences and add breaks of
