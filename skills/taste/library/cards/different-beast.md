@@ -4,8 +4,8 @@
   then
   `different-beast-business-cards.php`
 - Kind: Business card for a design studio. Seen on FPO.
-- Business and audience: A small branding studio in the United States whose
-  pitch is that clients should stand out.
+- Business and audience: A small branding studio whose pitch is that clients
+  should stand out.
 - Credit: Jolene Stark; printed with Moo and a second offset pass, as FPO
   credits.
 - Category: Creative services (design studio).

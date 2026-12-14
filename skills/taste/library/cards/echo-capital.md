@@ -3,9 +3,8 @@
 - Link: <https://bpando.org/2014/08/19/logo-echo-capital/>
 - Kind: Business cards within an investment firm identity. Seen in a BP&O
   review.
-- Business and audience: A United States investment firm backing young
-  consumer-goods founders. It has to look credible to money and current to
-  founders.
+- Business and audience: An investment firm backing young consumer-goods
+  founders. It has to look credible to money and current to founders.
 - Credit: Trüf, as the review credits.
 - Category: Finance (investment).
 - Date seen: 2026-12-11, from the captured pictures.

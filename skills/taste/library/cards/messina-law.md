@@ -5,8 +5,8 @@
   `law-office-of-matthew-messina-identity.php`
 - Kind: Business cards within a letterpress stationery suite. Seen on FPO (For
   Print Only), which lists the production details.
-- Business and audience: A sole-practice attorney in Bountiful, Utah, trading
-  on traditional values and plain dealing with private clients.
+- Business and audience: A sole-practice law office trading on traditional
+  values and plain dealing with private clients.
 - Credit: Kevin Cantrell, design consulting Arlo Vance; printed by The Mandate
   Press, as FPO credits. FPO lists two colours on Crane's Lettra, Pearl White.
 - Category: Law.

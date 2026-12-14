@@ -14,13 +14,14 @@ scope: say so and pass it to the account manager.
   language version to another on a guess about their language, as it
   can stop users and search engines from seeing every version [S41].
 - It advises against adapting content by IP analysis, as location by IP
-  is unreliable and most Googlebot crawls come from the USA [S41].
+  is unreliable and Googlebot usually crawls from outside the UAE
+  [S8900].
 - Googlebot sends requests without an Accept-Language header, so a
   rule keyed on it shows Googlebot one version only [S4101].
-- Google also crawls from IP addresses outside the USA; when it seems
-  to come from a country, the server should treat it as any visitor
-  from that country, and robots rules must match in every locale
-  [S4101].
+- Google also crawls from IP addresses in other locations; when it
+  seems to come from a country, the server should treat it as any
+  visitor from that country, and robots rules must match in every
+  locale [S4101].
 - Google recommends separate URLs per language version with hreflang,
   and links for people to choose a language [S4101][S41].
 
@@ -30,7 +31,7 @@ crawler reach every version at its own URL.
 ## The test matrix
 
 Vantage points: a UAE mobile network, UAE Wi-Fi, a visitor abroad
-(for example a resident travelling, or a crawler address in the USA),
+(for example a resident travelling, or a crawler address abroad),
 and a crawler. Use a real device on a UAE network, or a test service
 with UAE locations; a plain VPN does not always give a local mobile
 address [judgment]. Done when each vantage point has a log row.
@@ -44,7 +45,7 @@ browser language set to Arabic, English and one other language:
 3. Open the same URL again. Does the rule change the answer
    (cookie, cache)?
 4. Fetch as a crawler (the URL Inspection live test, plus a request
-   with Googlebot's user agent from a US address). Every language
+   with Googlebot's user agent from an address abroad). Every language
    version must come back at its own URL with status 200.
 
 ## Pass lines

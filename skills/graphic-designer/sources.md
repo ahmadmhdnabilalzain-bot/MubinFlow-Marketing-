@@ -958,7 +958,7 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-11
 - tier: S
 - supports: one inch of letter height per 30 feet of legibility
-  distance, citing the United States Sign Council
+  distance
 
 ## S115
 - title: Arabic and Persian layout requirements

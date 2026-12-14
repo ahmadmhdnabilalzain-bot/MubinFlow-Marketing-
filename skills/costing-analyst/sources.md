@@ -27,7 +27,7 @@ Every volatile fact in this pack cites one of these.
 - published: n.d.
 - retrieved: 2026-12-10
 - tier: P
-- supports: plan prices, credits a month, United States prices
+- supports: plan prices in dollars, credits a month
 
 ## S4
 - title: ElevenAPI pricing

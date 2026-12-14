@@ -1,7 +1,7 @@
 # Bateel
 
-- Link: https://bateel.com/ (the capture landed on the United States shop
-  in English, /en_us/, and the UAE shop in Arabic, /ar_ae/)
+- Link: https://bateel.com/ (the Arabic capture is the UAE shop, /ar_ae/;
+  the English capture came from a different regional shop)
 - Kind: luxury food shop, home page
 - Business and audience: a Gulf grower and seller of dates, chocolate and
   gift boxes with its own boutiques; people buying a gift, and companies
@@ -9,9 +9,9 @@
 - Source: named for round 52, missed by the capture tool then; retried for
   round 59 after the tool was fixed
 - Seen: 2026-12-11. Desktop and phone stills in English and Arabic; no
-  video. The two languages were seen on two different country shops, so a
+  video. The two languages were seen on two different regional shops, so a
   band present in one and absent in the other may be a difference of
-  country, not of language.
+  shop, not of language.
 
 ## What you see
 

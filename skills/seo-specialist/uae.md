@@ -71,7 +71,7 @@ market facts are in the [uae-market pack](../uae-market/SKILL.md).
 ## Scope: another country in the brief
 
 Read when a brief names another country, a "regional" site or a folder
-for "our Saudi folder", "other market", "does not rank in X". Run the
+for "our other-country folder", "other market", "does not rank in X". Run the
 decline test of [scope](../uae-market/scope.md). Decline means stop:
 one line, passed to the account manager, naming what was struck. Then
 give no content advice for that market, no list of what its folder must
@@ -119,8 +119,8 @@ on the other folder, set self canonicals on `/ae/`, link only within
   delivery network with an edge presence serving the UAE, keep the
   origin server in the UAE or the nearest region, and judge hosting by
   field LCP and time to first byte for UAE visitors, not by server
-  location. Never geo-redirect by IP; Googlebot mostly crawls from the
-  United States. [S41]
+  location. Never geo-redirect by IP; Googlebot usually crawls from
+  outside the UAE. [S8900]
 
 ## Calendar and behaviour
 

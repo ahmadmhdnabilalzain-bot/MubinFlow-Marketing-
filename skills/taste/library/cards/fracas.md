@@ -4,7 +4,7 @@
   then
   `fracas-productions-business-cards.php`
 - Kind: Business card. Seen on FPO.
-- Business and audience: A London video production company making content for
+- Business and audience: A video production company making content for
   broadcasters, artists and brands.
 - Credit: Marta Brinchi Giusti; printed by Mount Street Printers, as FPO
   credits. FPO lists hologram paper duplexed to white board with foil.

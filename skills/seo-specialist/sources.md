@@ -1156,8 +1156,8 @@
 - published: n.d.
 - retrieved: 2026-12-13
 - tier: P
-- supports: Googlebot default IPs appear US-based and requests carry no
-  Accept-Language; geo-distributed crawling from outside the USA; robots rules
+- supports: Googlebot default IPs appear outside the UAE and requests carry
+  no Accept-Language; geo-distributed crawling; robots rules
   applied consistently across locales; separate locale URLs with hreflang
   recommended
 
@@ -1399,3 +1399,13 @@
 - retrieved: 2026-12-13
 - tier: P
 - supports: syntax errors that stop Google reading structured data
+
+## S8900
+- title: Managing multi-regional and multilingual sites
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no IP-based adaptation; Googlebot usually crawls from
+  outside the UAE

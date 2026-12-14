@@ -4,8 +4,8 @@
   then
   `marina-cardoso-business-cards.php`
 - Kind: Personal business cards. Seen on FPO.
-- Business and audience: An illustrator and graphic designer in Vitória,
-  Brazil; clients who commission illustration.
+- Business and audience: An illustrator and graphic designer; clients who
+  commission illustration.
 - Credit: Marina Cardoso; printed by Selva Press, as FPO credits. Risograph.
 - Category: Creative services (illustrator).
 - Date seen: 2026-12-11, from the captured pictures.

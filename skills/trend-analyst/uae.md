@@ -63,7 +63,7 @@ UAE, and treat Gulf and other dialects as different
 
 ## What changes in the craft
 
-- A trend from the United States or Europe arrives in the Emirates
+- A trend from abroad arrives in the Emirates
   later, in a different group, and may carry a joke that does not
   travel. Check the group and the language first.
 - A trend from another Arab country is Arabic but not Emirati: check

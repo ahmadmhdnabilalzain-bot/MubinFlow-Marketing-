@@ -390,15 +390,6 @@ S reputable secondary, X practitioner or vendor.
 - tier: P
 - supports: self-service country list including the UAE; billing entity rule
 
-## S44
-- title: ChatGPT Ads expands to 26 new countries
-- publisher: OpenAI
-- url: https://openai.com/index/chatgpt-ads-expands-26-new-countries/
-- published: 2026-10-21
-- retrieved: 2026-12-10
-- tier: P
-- supports: 89 countries; 100,000 advertisers; next-phase plans
-
 ## S45
 - title: ChatGPT Ads FAQ for advertisers
 - publisher: OpenAI Help Center
@@ -444,15 +435,6 @@ S reputable secondary, X practitioner or vendor.
 - tier: P
 - supports: eligible campaign types; country and language list; no opt-out;
 
-## S50
-- title: Ads in AI Mode expand to new markets
-- publisher: Google Ads and Commerce Blog
-- url: https://blog.google/products/ads-commerce/ads-in-ai-mode-global/
-- published: 2026-10-28
-- retrieved: 2026-12-10
-- tier: P
-- supports: AI Mode ads expansion countries; Sponsored label
-
 ## S51
 - title: Featured snippets and your website
 - publisher: Google Search Central
@@ -461,3 +443,41 @@ S reputable secondary, X practitioner or vendor.
 - retrieved: 2026-12-10
 - tier: P
 - supports: featured snippets chosen by Google; nosnippet and max-snippet
+
+## S8900
+- title: Ad policies
+- publisher: OpenAI
+- url: https://openai.com/policies/ad-policies/
+- published: 2026-12-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: ad categories; finance, legal, health ads need pre-approval
+
+## S8901
+- title: About ads in AI-powered experiences in Google Search
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/18826097?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads above or below AI Overviews; AI Mode ads limited to
+  listed markets, UAE not listed
+
+## S8902
+- title: Ads in AI Mode expand to new markets
+- publisher: Google Ads and Commerce Blog
+- url: https://blog.google/products/ads-commerce/ads-in-ai-mode-global/
+- published: 2026-10-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2026 expansion list does not name the UAE
+
+## S8903
+- title: About the Universal Commerce Protocol (UCP) and UCP-powered checkout
+- publisher: Merchant Center Help
+- url: https://support.google.com/merchants/answer/16837055
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UCP checkout limited to listed countries, UAE not listed;
+  select merchants

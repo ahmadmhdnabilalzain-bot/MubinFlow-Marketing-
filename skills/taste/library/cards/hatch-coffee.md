@@ -3,8 +3,8 @@
 - Link: <https://bpando.org/2016/10/27/hatch-cold-brew-coffee-by-tung-canada/>
 - Kind: Business card within a cold-brew coffee identity and packaging range.
   Seen in a BP&O review.
-- Business and audience: A Toronto roaster bottling cold-brew coffee for both
-  coffee lovers and everyday shoppers.
+- Business and audience: A roaster bottling cold-brew coffee for both coffee
+  lovers and everyday shoppers.
 - Credit: Tung, as the review credits.
 - Category: Café and coffee.
 - Date seen: 2026-12-11, from the captured pictures.

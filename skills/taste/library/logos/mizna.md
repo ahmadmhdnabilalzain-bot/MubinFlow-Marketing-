@@ -3,9 +3,8 @@
 - Link: https://morcoskey.com/projects/mizna
 - Kind: bilingual identity case study; wordmark, masthead and
   festival sub-brand.
-- Business and audience: Arab American literature and art journal
-  and film festival in the United States; readers, members, film
-  audiences.
+- Business and audience: A literature and art journal and film
+  festival with an Arab focus; readers, members, film audiences.
 - Designer: Morcos Key.
 - Seen: 2026-12-11, desktop and phone captures of the page.
 
@@ -44,8 +43,8 @@ two languages and many activities.
 
 ## Why it sells
 
-- Belonging: an Arabic-first mark in an American setting states
-  who the journal is for.
+- Belonging: an Arabic-first mark in an English-language setting
+  states who the journal is for.
 - Clarity: members can tell a class from a reading by colour and
   still see one organisation.
 - Memory: the long line is a signature visible from across a room.

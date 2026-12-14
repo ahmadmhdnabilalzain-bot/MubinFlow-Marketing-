@@ -2,11 +2,10 @@
 
 - Link: <https://bpando.org/2016/11/21/branding-little-italy/>
 - Kind: Business cards within a restaurant identity. Seen in a BP&O review.
-- Business and audience: A restaurant, pizzeria and gelateria in Amman,
-  Jordan, in a lifestyle mall; families and a well-off city crowd. The card is
-  in English only.
+- Business and audience: A restaurant, pizzeria and gelateria in a lifestyle
+  mall; families and a well-off city crowd. The card is in English only.
 - Credit: Here Design, with photography by Ali Saadi, as the review credits.
-- Category: Café and restaurant; made for a client in the Arab region.
+- Category: Café and restaurant.
 - Date seen: 2026-12-11, from the captured pictures.
 
 ## What you see
@@ -51,6 +50,6 @@ and a script font from the system menu.
   its flag.
 - Keep the card to name, facts and one blind detail when the rest of the kit
   is ornate.
-- For Gulf and Levant venues an Arabic side or lockup would be needed; this
+- For Gulf venues an Arabic side or lockup would be needed; this
   one has none, so plan the second script from the start.
 - Draw seals and crests to order.

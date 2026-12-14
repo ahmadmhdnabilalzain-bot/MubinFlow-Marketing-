@@ -3,8 +3,8 @@
 - Link: <https://bpando.org/2017/02/03/packaging-talor-jorgen-coffee/>
 - Kind: Business cards within a coffee roaster's identity and packaging. Seen
   in a BP&O review.
-- Business and audience: A Norwegian speciality roaster with a subscription
-  service; home coffee drinkers who find the usual speciality tone too stern.
+- Business and audience: A speciality roaster with a subscription service;
+  home coffee drinkers who find the usual speciality tone too stern.
 - Credit: Bielke & Yang, with illustration by Janne Iivonen, as the review
   credits.
 - Category: Café and coffee.

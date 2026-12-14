@@ -3,9 +3,8 @@
 - Link: <https://bpando.org/2017/04/13/branding-summerhill-market/>
 - Kind: Business cards within a food market identity and packaging range. Seen
   in a BP&O review.
-- Business and audience: A family-run grocer in Toronto, in its third
-  generation, with a deli, bakery and a floral shop; well-off local
-  households.
+- Business and audience: A family-run grocer in its third generation, with a
+  deli, bakery and a floral shop; well-off local households.
 - Credit: Blok, as the review credits.
 - Category: Retail (food market).
 - Date seen: 2026-12-11, from the captured pictures.

@@ -5,8 +5,7 @@
   `lov-business-cards.php`
 - Kind: Business card. Seen on FPO, which lists the production details.
 - Business and audience: An online shop for high-end cosmetics and beauty
-  products, based in Sydney; the audience is suppliers, press and beauty
-  customers.
+  products; the audience is suppliers, press and beauty customers.
 - Credit: Principle Design (creative director Sash Fernando; designers Dave
   Morony and Jess McGeachin); printed by Taylor'd Press, as FPO credits. FPO
   lists a duplexed 352gsm stock with edging.

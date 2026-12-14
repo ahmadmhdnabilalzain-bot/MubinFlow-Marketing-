@@ -3,8 +3,8 @@
 - Link: <https://bpando.org/2013/10/21/logo-partick-dental/>
 - Kind: Business cards within a stationery set for a group of dental
   practices. Seen in a BP&O review.
-- Business and audience: Glasgow dental practices serving local families. They
-  wanted a fresh, inviting look that still reads as established.
+- Business and audience: Dental practices serving local families. They wanted
+  a fresh, inviting look that still reads as established.
 - Credit: Freytag Anderson, as the review credits.
 - Category: Clinic (dental).
 - Date seen: 2026-12-11, from the captured pictures.

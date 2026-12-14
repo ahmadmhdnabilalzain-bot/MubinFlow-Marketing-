@@ -5,8 +5,8 @@
   `philip-attar-business-cards.php`
 - Kind: Personal business card. Seen on FPO, which lists the production
   details.
-- Business and audience: A designer in New York of images, brands and objects;
-  clients and collaborators in design.
+- Business and audience: A designer of images, brands and objects; clients and
+  collaborators in design.
 - Credit: Philip Attar, with Arabic calligraphy by Mamoun Sakkal; engraved and
   embossed by Terrapin Stationers, as FPO credits. FPO lists two duplexed
   cotton sheets.

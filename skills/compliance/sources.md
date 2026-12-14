@@ -1038,8 +1038,8 @@ Every source used in this pack. Tags such as [S12] point here.
 - published: 2026-12-09
 - retrieved: 2026-12-10
 - tier: P
-- supports: barred and gated ad categories, US-only health, finance and legal,
-  housing and jobs, destination rules, placement
+- supports: barred and gated ad categories, housing and jobs,
+  destination rules, placement
 
 ## S128
 - title: Microsoft Advertising: what's new, November 2026
@@ -1048,7 +1048,7 @@ Every source used in this pack. Tags such as [S12] point here.
 - published: 2026-11-19
 - retrieved: 2026-12-10
 - tier: P
-- supports: ads in Bing AI Overviews in all markets except China, Discover
+- supports: ads in Bing AI Overviews market coverage, Discover
   markets, AI content label controls
 
 ## S129
@@ -1573,3 +1573,12 @@ Every source used in this pack. Tags such as [S12] point here.
   barred; under-13 personal data barred unless strict conditions; Cabinet
   Resolution 106 of 2026
 
+## S8900
+- title: OpenAI Ad policies (v1.8)
+- publisher: OpenAI
+- url: https://openai.com/policies/ad-policies/
+- published: 2026-12-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: health, finance and legal ads gated to one named market, UAE not
+  named; licence proof; geographic compliance
