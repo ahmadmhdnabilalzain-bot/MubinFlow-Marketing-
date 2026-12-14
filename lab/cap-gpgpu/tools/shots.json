@@ -1,0 +1,39 @@
+[
+ {
+  "name": "01a-sphere",
+  "page": "01-particles",
+  "steps": [
+   "window.__api.step(200)"
+  ]
+ },
+ {
+  "name": "01b-word",
+  "page": "01-particles",
+  "steps": [
+   "window.__api.go(1,true)",
+   "window.__api.step(260)"
+  ]
+ },
+ {
+  "name": "01c-product",
+  "page": "01-particles",
+  "steps": [
+   "window.__api.go(2,true)",
+   "window.__api.step(260)"
+  ]
+ },
+ {
+  "name": "02a-field",
+  "page": "02-field",
+  "steps": [
+   "window.__api.pointer.auto=true; window.__api.pointer.path=(t)=>[-0.7+t*1.0,0.2-t*0.15]; window.__api.step(70)"
+  ]
+ },
+ {
+  "name": "02b-field-rest",
+  "page": "02-field",
+  "steps": [
+   "window.__api.step(2)"
+  ]
+ }
+]

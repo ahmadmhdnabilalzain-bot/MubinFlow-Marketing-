@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instanced field</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<img class="poster" src="/posters/02-field.jpg" alt="" width="1440"
+  height="900">
+<canvas class="stage" id="c" aria-hidden="true"></canvas>
+<div class="scrim"></div>
+<div class="copy">
+  <div class="tag">02 / Instanced field</div>
+  <h1><span data-count>14,400</span> lit objects, one draw call.</h1>
+  <p>Each cone reads its own spring state from a texture, tilts away
+    from the pointer and settles back. Real lights, real shading.</p>
+</div>
+<div class="hud" data-note></div>
+<script type="module" src="/src/demos/02-field.js"></script>
+</body>
+</html>
