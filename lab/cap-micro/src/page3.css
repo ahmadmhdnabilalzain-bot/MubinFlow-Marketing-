@@ -1,14 +1,12 @@
 .scale { width: 100%; border-collapse: collapse;
-  background: linear-gradient(160deg, #26201a, var(--card));
-  border-radius: 20px; overflow: hidden;
-  box-shadow: var(--lift), inset 0 0 0 1px var(--line); }
+  border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); }
 .scale th, .scale td { text-align: left; padding: 14px 16px;
-  border-top: 1px solid var(--line); font-size: 14px; vertical-align: middle; }
+  border-top: 1px solid var(--line); font-size: 15px; vertical-align: middle; }
 .scale thead th { border-top: 0; color: var(--ink-2); font-weight: 600;
   font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
 .scale code { font: 600 13px ui-monospace, monospace; }
-.track { position: relative; display: block; height: 10px; border-radius: 99px;
-  background: #2a241c; min-width: 120px; overflow: hidden; }
+.track { position: relative; display: block; height: 10px;
+  background: var(--line); min-width: 120px; overflow: hidden; }
 .track i { position: absolute; inset: 0; background: var(--accent);
   border-radius: inherit; transform-origin: left;
   transform: scaleX(var(--w, 0)); }
@@ -16,9 +14,8 @@
 .curves { display: grid; gap: 14px; grid-template-columns: repeat(5, 1fr); }
 @media (max-width: 800px) { .curves { grid-template-columns: 1fr 1fr; }
   .scale .hide-sm { display: none; } }
-.curve { background: linear-gradient(160deg, #26201a, var(--card));
-  border-radius: 16px; padding: 14px;
-  box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 6px; }
+.curve { padding: 14px 0; display: grid; gap: 6px;
+  border-top: 1.5px solid var(--ink); }
 .curve svg { width: 100%; height: auto; overflow: visible; }
 .curve path { fill: none; stroke: var(--accent); stroke-width: 2.4;
   stroke-linecap: round; stroke-linejoin: round; }
@@ -33,3 +30,11 @@
 .open-block h2 { margin-bottom: 8px; }
 .open-block > p { color: var(--ink-2); font-size: 14px; margin-bottom: 18px; }
 .meter { font-size: clamp(3.4rem, 8vw, 6rem); }
+.grid { display: grid; gap: 44px 28px; padding-bottom: 100px;
+  grid-template-columns: repeat(12, 1fr); }
+.span-12 { grid-column: span 12; } .span-6 { grid-column: span 6; }
+@media (max-width: 800px) { .grid > * { grid-column: 1 / -1; } }
+@media (max-width: 800px) {
+  .scale th, .scale td { padding: 10px 6px; font-size: 13px; }
+  .track { min-width: 56px; }
+}

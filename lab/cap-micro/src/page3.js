@@ -4,6 +4,8 @@ import './controls.css';
 import './controls2.css';
 import './page3.css';
 import { enter } from './enter.js';
+import './cursor.css';
+import { initCursor } from './cursor.js';
 import { initLight } from './light.js';
 import { motionPreview } from './preview.js';
 import { statefulButton } from './stateful-button.js';
@@ -14,6 +16,7 @@ import { meter, block } from './inp-meter.js';
 initLight();
 motionPreview();
 enter();
+initCursor();
 
 const ROWS = [
   ['--t-press', 'Press down, release', 'Pressed depth, thumb stretch'],

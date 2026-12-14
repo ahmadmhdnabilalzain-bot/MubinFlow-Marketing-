@@ -19,8 +19,8 @@ export function overview() {
       aria-pressed="${i === 0}">${k}</button>`).join('');
   return `<section class="hero" style="padding-bottom:8px">
     <p class="eyebrow">Demo 2 &middot; view transitions</p>
-    <h1>State changes you can follow.</h1>
-    <p class="lede">Tabs slide, filters reflow, and a tile becomes the
+    <h1>State changes you can <em>follow.</em></h1>
+    <p class="lede">Tabs slide, filters reflow, and a name becomes the
     page it opens. All in one document.</p></section>
   <div class="tabs-wrap"><div class="seg" role="tablist"
     aria-label="Summary" style="justify-self:start">${tabs}</div>

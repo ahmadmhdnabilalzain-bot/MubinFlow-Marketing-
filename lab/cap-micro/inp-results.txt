@@ -1,7 +1,7 @@
 page, cpu, interactions, worst ms, p75 ms
-index.html, 1x, 16, 88, 80
-transitions.html, 1x, 5, 96, 88
-timing.html, 1x, 3, 64, 64
-index.html, 4x, 16, 72, 64
-transitions.html, 4x, 5, 112, 88
-timing.html, 4x, 3, 80, 80
+index.html, 1x, 16, 80, 80
+transitions.html, 1x, 5, 88, 80
+timing.html, 1x, 3, 40, 40
+index.html, 4x, 16, 48, 40
+transitions.html, 4x, 5, 96, 80
+timing.html, 4x, 3, 48, 48

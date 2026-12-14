@@ -4,6 +4,8 @@ import './controls.css';
 import './controls2.css';
 import './vt.css';
 import './page2.css';
+import './cursor.css';
+import { initCursor } from './cursor.js';
 import { initLight } from './light.js';
 import { motionPreview } from './preview.js';
 import { transition, nameThem, clearNames } from './vt.js';
@@ -11,6 +13,7 @@ import { CLIENTS, tile, detail } from './clients.js';
 import { overview } from './overview.js';
 
 initLight();
+initCursor();
 motionPreview();
 if (new URLSearchParams(location.search).has('slow')) {
   document.documentElement.dataset.slow = '';
@@ -41,17 +44,17 @@ async function go(route, back) {
   // The shared element carries the name "hero" in both states.
   const tileId = route.id || from.id;
   const old = view.querySelector(route.id
-    ? `.tile[data-id="${tileId}"]` : '.detail__hero');
+    ? `.tile[data-id="${tileId}"] .nm` : '.detail__hero h1');
   if (old) old.style.viewTransitionName = 'hero';
   view.style.viewTransitionName = 'body';
   const update = () => {
     paint(route);
     const el = route.id ? null
-      : view.querySelector(`.tile[data-id="${tileId}"]`);
+      : view.querySelector(`.tile[data-id="${tileId}"] .nm`);
     if (el) el.style.viewTransitionName = 'hero';
   };
   await transition(update, [back ? 'back' : 'forward']);
-  clearNames(view.querySelectorAll('.tile'));
+  clearNames(view.querySelectorAll('.nm, h1'));
   view.style.viewTransitionName = '';
 }
 

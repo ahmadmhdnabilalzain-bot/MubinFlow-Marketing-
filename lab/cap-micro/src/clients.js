@@ -18,56 +18,31 @@ export const CLIENTS = [
     mrr: 'AED 4,750', hue: 322 },
 ];
 
-const tone = (c) => `--h:${c.hue}`;
-
-// Deterministic 14-month revenue series from the id (demo data).
-function series(c) {
-  let v = 40 + c.id * 4;
-  return Array.from({ length: 14 }, (_, i) => {
-    v += Math.sin(c.id * 3.1 + i * 0.9) * 9 + c.id * 0.9 + 2;
-    return Math.max(10, v);
-  });
-}
-
-// Real chart from real numbers: area + line + end dot.
-export function spark(c, w = 240, h = 64) {
-  const d = series(c);
-  const lo = Math.min(...d), hi = Math.max(...d);
-  const pts = d.map((v, i) => [(i / (d.length - 1)) * w,
-    h - 6 - ((v - lo) / (hi - lo)) * (h - 14)]);
-  const line = pts.map((p, i) => `${i ? 'L' : 'M'}${p[0].toFixed(1)} `
-    + p[1].toFixed(1)).join('');
-  const end = pts[pts.length - 1];
-  return `<svg class="spark" viewBox="0 0 ${w} ${h}" aria-hidden="true"
-    preserveAspectRatio="none"><path class="area"
-    d="${line}L${w} ${h}L0 ${h}Z"/>
-    <path class="line" d="${line}"/>
-    <circle cx="${end[0]}" cy="${end[1]}" r="3.5"/></svg>`;
-}
+const pad = (n) => String(n).padStart(2, '0');
 
 export function tile(c) {
   return `<a class="tile" href="#/client/${c.id}" data-id="${c.id}"
-    data-kind="${c.kind}" data-light style="${tone(c)}">
-    <span class="tile__kind">${c.kind}</span>
-    <span class="tile__name">${c.name}</span>
-    ${spark(c)}
-    <span class="tile__meta">${c.mrr} a month</span>
+    data-kind="${c.kind}" data-light data-cursor="Open">
+    <span class="no">${pad(c.id)}</span>
+    <span class="nm">${c.name}</span>
+    <span class="kd">${c.kind}</span>
+    <span class="mr">${c.mrr}</span>
   </a>`;
 }
 
 export function detail(c) {
-  return `<article class="detail" style="${tone(c)}">
-    <a class="back" href="#/">&larr; All clients</a>
+  return `<article class="detail">
+    <a class="back" href="#/" data-cursor="Back">&larr; All clients</a>
     <div class="detail__hero" data-hero="${c.id}">
-      <div><p class="eyebrow">${c.kind}</p><h1>${c.name}</h1></div>
-      ${spark(c, 640, 140)}
+      <p class="eyebrow">${pad(c.id)} &middot; ${c.kind}</p>
+      <h1>${c.name}</h1>
     </div>
     <dl class="stats">
       <div><dt>Monthly retainer</dt><dd>${c.mrr}</dd></div>
       <div><dt>Open invoices</dt><dd>${c.id % 3 + 1}</dd></div>
-      <div><dt>Avg. days to pay</dt><dd>${18 + c.id * 3}</dd></div>
+      <div><dt>Average days to pay</dt><dd>${18 + c.id * 3}</dd></div>
     </dl>
-    <p class="lede">The tile you pressed became this header, chart
-    included. Back returns it to the same place.</p>
+    <p class="lede">The name you pressed became this headline. Back
+    returns it to its row, so you never lose your place.</p>
   </article>`;
 }

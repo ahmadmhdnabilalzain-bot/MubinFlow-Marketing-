@@ -19,54 +19,60 @@
 <main>
 <div class="wrap split">
   <div>
-    <p class="eyebrow" data-enter>Demo 1 &middot; component set</p>
+    <p class="eyebrow" data-enter>Demo 1 &middot; microinteractions</p>
     <h1 data-enter>Every control <em>answers</em> back.</h1>
-    <p class="lede" data-enter>Light follows the pointer, presses have
-    depth, results change shape and colour. Try the invoice.</p>
+    <p class="lede" data-enter>Move your pointer through the field.
+    Press anything. Light, depth and spring respond before you read a
+    word.</p>
     <div class="stack" data-enter>
-      <button class="switch" id="reduce" role="switch"
-        aria-checked="false" aria-label="Preview reduced motion"><span
-        class="switch__thumb"></span></button>
-      <span class="lede" style="font-size:14px">Preview reduced
-      motion</span>
+      <button class="tog" id="reduce" role="switch" aria-checked="false"
+        aria-label="Preview reduced motion"><span>Full</span><span>Calm
+        </span><i></i></button>
+      <span class="eyebrow">Motion preview</span>
     </div>
   </div>
-  <section class="invoice" data-light data-enter aria-label="Invoice">
-    <header><span class="eyebrow">Invoice HL-2041</span>
-      <span class="eyebrow">Due 28 Dec</span></header>
-    <h2>Palmstone Interiors</h2>
-    <dl>
-      <div><dt>Brand identity, phase 2</dt><dd>AED 850.00</dd></div>
-      <div><dt>Shopfront photography</dt><dd>AED 300.00</dd></div>
-      <div><dt>VAT 5%</dt><dd>AED 100.00</dd></div>
-    </dl>
-    <div class="total"><span>Total due</span>
-      <strong>AED 1,250.00</strong></div>
-    <div class="stack">
-      <button class="btn" id="send" data-light style="min-width:176px"
-        data-label-idle="Send invoice" data-label-loading="Sending"
-        data-label-done="Sent" data-label-error="Try again"><span
-        class="btn__label" aria-live="polite">Send invoice</span></button>
-      <button class="btn btn--dark" id="pay" data-light
-        style="min-width:176px"
-        data-label-idle="Take payment" data-label-loading="Charging"
-        data-label-done="Paid" data-label-error="Declined. Retry"><span
-        class="btn__label" aria-live="polite">Take payment</span>
-      </button>
+  <canvas class="field-canvas" id="field" data-enter role="img"
+    aria-label="A field of marks that turn to follow the pointer">
+  </canvas>
+</div>
+
+<div class="wrap">
+  <section class="sec">
+    <div><p class="no">01</p><h2>Buttons</h2></div>
+    <div>
+      <p class="lede">Square, with a hard shadow. Hover lifts the block
+      toward the light; press drops it flat. <a class="link" href="#"
+      data-cursor="Read">How the depth works</a>.</p>
+      <div class="stack">
+        <button class="btn" data-light>Create invoice</button>
+        <button class="btn btn--dark" data-light>Share link</button>
+        <button class="btn btn--ghost" data-light>Preview</button>
+        <button class="btn" disabled>Locked</button>
+      </div>
     </div>
   </section>
 </div>
 
 <section class="band">
-  <div class="wrap band-grid">
-    <div><p class="eyebrow">Buttons and fields</p>
-      <h2 style="margin-top:12px">Feedback you feel before you read
-      it.</h2>
-      <div class="stack" style="margin-top:28px">
-        <button class="btn" data-light>Create invoice</button>
-        <button class="btn btn--ghost" data-light>Preview</button>
-        <button class="btn" disabled>Locked</button>
-      </div></div>
+  <div class="wrap">
+    <p class="eyebrow">02 &middot; Loading, done, failing</p>
+    <p class="sentence">Send the invoice
+      <button class="btn" id="send" data-light style="min-width:190px"
+        data-label-idle="Send" data-label-loading="Sending"
+        data-label-done="Sent" data-label-error="Try again"><span
+        class="btn__label" aria-live="polite">Send</span></button>
+      or take the payment
+      <button class="btn btn--dark" id="pay" data-light
+        style="min-width:210px" data-label-idle="Charge"
+        data-label-loading="Charging" data-label-done="Paid"
+        data-label-error="Declined. Retry"><span class="btn__label"
+        aria-live="polite">Charge</span></button>.</p>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="sec">
+    <div><p class="no">03</p><h2>Fields</h2></div>
     <label class="field" id="trn">
       <span class="field__label">Tax registration number</span>
       <span class="field__box"><input inputmode="numeric"
@@ -75,43 +81,44 @@
       <span class="field__hint" id="trn-hint" aria-live="polite">
       15 digits, numbers only.</span>
     </label>
-  </div>
-</section>
+  </section>
 
-<div class="wrap open">
-  <div><p class="eyebrow">Switches and segments</p>
-    <h2 style="margin-top:12px">Springs for travel, colour for state.</h2></div>
-  <div>
-    <div class="row"><div><strong>Auto reminders</strong>
-      <p>Chase unpaid invoices after 7 days.</p></div>
-      <button class="switch" id="remind" role="switch"
-        aria-checked="true" aria-label="Auto reminders"><span
-        class="switch__thumb"></span></button></div>
-    <div class="row"><div><strong>Late fee</strong>
-      <p>Add 2% a month after the due date.</p></div>
-      <button class="switch" id="late" role="switch"
-        aria-checked="false" aria-label="Late fee"><span
-        class="switch__thumb"></span></button></div>
-    <div class="row"><div class="seg" id="period" role="tablist"
-      aria-label="Period"><span class="seg__pill"></span>
-      <button role="tab" aria-selected="true" data-total="AED 18,400">
-      Week</button><button role="tab" aria-selected="false"
-      data-total="AED 74,950">Month</button><button role="tab"
-      aria-selected="false" data-total="AED 212,300">Quarter</button>
-      </div><strong id="total" aria-live="polite"
-      style="font-size:1.6rem;letter-spacing:-0.03em">AED 18,400</strong>
+  <section class="sec">
+    <div><p class="no">04</p><h2>Switches and tabs</h2></div>
+    <div>
+      <div class="row"><div><strong>Auto reminders</strong>
+        <p>Chase unpaid invoices after 7 days.</p></div>
+        <button class="tog" id="remind" role="switch" aria-checked="true"
+          aria-label="Auto reminders"><span>Off</span><span>On</span><i>
+          </i></button></div>
+      <div class="row"><div><strong>Late fee</strong>
+        <p>Add 2% a month after the due date.</p></div>
+        <button class="tog" id="late" role="switch" aria-checked="false"
+          aria-label="Late fee"><span>Off</span><span>On</span><i></i>
+          </button></div>
+      <div class="row"><div class="seg" id="period" role="tablist"
+        aria-label="Period"><span class="seg__pill"></span>
+        <button role="tab" aria-selected="true" data-total="AED 18,400">
+        Week</button><button role="tab" aria-selected="false"
+        data-total="AED 74,950">Month</button><button role="tab"
+        aria-selected="false" data-total="AED 212,300">Quarter</button>
+        </div><strong id="total" aria-live="polite">AED 18,400</strong>
+      </div>
     </div>
-  </div>
-</div>
+  </section>
 
-<div class="wrap"><ul class="ledger" aria-label="Plans">
-  <li><a href="#" data-light><b>Starter</b><span>One trader</span>
-    <span>AED 99 a month</span><i class="arrow">&rarr;</i></a></li>
-  <li><a href="#" data-light><b>Studio</b><span>Small teams</span>
-    <span>AED 349 a month</span><i class="arrow">&rarr;</i></a></li>
-  <li><a href="#" data-light><b>Group</b><span>Several entities</span>
-    <span>AED 899 a month</span><i class="arrow">&rarr;</i></a></li>
-</ul></div>
+  <ul class="index" aria-label="Plans">
+    <li><a href="#" data-light data-cursor="Open"><span class="n">01
+      </span><span class="nm">Starter</span><span class="pr">AED 99 a
+      month</span><span class="ar">&rarr;</span></a></li>
+    <li><a href="#" data-light data-cursor="Open"><span class="n">02
+      </span><span class="nm">Studio</span><span class="pr">AED 349 a
+      month</span><span class="ar">&rarr;</span></a></li>
+    <li><a href="#" data-light data-cursor="Open"><span class="n">03
+      </span><span class="nm">Group</span><span class="pr">AED 899 a
+      month</span><span class="ar">&rarr;</span></a></li>
+  </ul>
+</div>
 </main>
 </body>
 </html>

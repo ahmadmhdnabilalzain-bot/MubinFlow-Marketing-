@@ -11,7 +11,7 @@ change can be followed by eye. Three layers, each cheap:
    (`--fill`, `--press`, `--glow`). A plain `transition` then animates
    a colour or a number, so hover, press and success are CSS, not JS.
 2. Motion (springs) only where travel needs momentum: a width morph,
-   a sliding pill. A spring on a colour change is waste.
+   a sliding underline. A spring on a colour change is waste.
 3. View Transitions for state changes that move content: tabs,
    filters, a tile that becomes a page, same-document routes.
 
@@ -41,17 +41,17 @@ Declare once in `:root`; nothing else may hold a duration.
 
 | Token | Value | Use for |
 |---|---|---|
-| `--t-press` | 90 ms | press down and release, thumb stretch |
+| `--t-press` | 90 ms | press down and release, underline stretch |
 | `--t-hover` | 200 ms | hover, focus, link underline, nav wash |
 | `--t-state` | 280 ms | field border, tab, success or error fill |
-| `--t-enter` | 400 ms | card light, tile reflow, panel entering |
+| `--t-enter` | 400 ms | row light, list reflow, panel entering |
 | `--t-route` | 480 ms | shared element, route body |
 
 | Curve | Value | Use for |
 |---|---|---|
 | `--ease-out` | `cubic-bezier(0.25, 1, 0.5, 1)` | enters, hover |
 | `--ease-io` | `cubic-bezier(0.4, 0, 0.6, 1)` | exits, slides |
-| `--spring-snap` | 520 / 34, 350 ms, +3% | switch thumb, pill |
+| `--spring-snap` | 520 / 34, 350 ms, +3% | toggle bar, underline |
 | `--spring-soft` | 260 / 26, 530 ms, +1% | width morphs, tiles |
 | `--spring-pop` | 700 / 22, 580 ms, +23% | icon appearing |
 
@@ -97,15 +97,34 @@ addEventListener('pointermove', (e) => {
 
 `--mx` and `--my` are written by JS and never transitioned, so the
 light tracks the pointer exactly. `--glow` is the only thing that
-fades. Tuned: glow 0.42 white on a dark button, 0.11 tint plus a 0.85
-edge ring on a card; press = 1 px down, scale 0.97, shadow shrinks
-from 22 px blur to 6 px, 3 px accent ring. Card lift is 3 px.
+fades. Tuned: glow 0.5 white on the accent button. Depth is a hard
+offset shadow (5 px, ink), not a blur: hover raises it to 8 px and
+lifts the block 3 px toward the light, press collapses it to flat
+and moves the block 5 px into it. Buttons are square (2 px radius).
 
-Look: dark warm ground, one amber accent carrying every action, a
-grain overlay (SVG fractalNoise, 11 percent, overlay blend), layered
-shadows from our own `--lift` token, a light contrast band, a split
-hero around a real invoice panel, and open ledger rows instead of a
-card grid. The never list applies to demo chrome too.
+Look (owner bans, LEDGER 4ix and 4jb: no pills, no rounded cards, no
+widget panels, no mock UI, no boxes on dark): warm bone ground with
+tonal gradients and a multiplied grain overlay, ink type in a serif
+display face, one vermilion accent, full-bleed accent band for the
+one contrast beat, hairline rules instead of boxes. Interactions live
+on editorial type, links, a cursor companion and a live canvas:
+
+- Index rows: giant serif names; hover wipes the accent up from the
+  bottom (`scaleY`), shifts the name 24 px and reveals an arrow; press
+  nudges it back.
+- Underline links, tabs and filters: an accent line `scaleX` 0.35 to 1
+  from the left; the tab line only translates.
+- Toggle: two words and a bar that slides under the chosen one.
+- Field: a rule that fills (`scaleX`) accent on focus, ok or bad on
+  validation; 2 rem serif input; icon pops in.
+- Cursor companion (`cursor.js`): 44 px ring lerped at 0.2 per frame,
+  `mix-blend-mode: difference`; over `[data-cursor]` it fills and
+  shows the word ("Open", "Back"). Fine pointers only; native cursor
+  stays; reduced motion follows with no lag.
+- Live canvas (`field.js`): a grid of 30 px ticks that turn toward the
+  pointer and lengthen and redden within 220 px. 2D canvas, DPR cap 2,
+  drifts when idle, paused off screen. Reduced motion draws one still
+  frame. Phone has no pointer, so it drifts.
 
 Pitfall (cost us a shot): a registered property with `inherits: false`
 is invisible to `::before` and `::after`, which see the initial value.
@@ -143,9 +162,10 @@ put them later in the file, or hover paints over the result colour.
 
 ## Pattern 3: field validation
 
-Border colour is a registered `<color>` (`--edge`) so it fades over
-280 ms. Icon scales in with `--spring-pop`; hint text changes colour;
-on first entry into invalid the box shakes once (5 px, 320 ms). Valid
+The field is a rule, not a box: an accent line `scaleX`es in over
+280 ms on focus and takes ok or bad colour on validation. Icon scales
+in with `--spring-pop`; hint text changes colour;
+on first entry into invalid the field shakes once (5 px, 320 ms). Valid
 and invalid never rely on colour alone: icon and hint text change too.
 Validate on input, not on blur, once the field has been touched.
 
@@ -200,7 +220,7 @@ it; colour and opacity never use it.
 
 - Press: depth and travel go; fill darkens and the ring still shows.
 - Loading ring stops spinning and pulses opacity; tick still draws.
-- Switch thumb jumps (the position is the state) and the track fades.
+- The toggle bar jumps (the position is the state); words recolour.
 - Field shake is skipped; border, icon and hint still change.
 - View transitions: group duration 0.001 s (nothing travels), old and
   new cross-fade 200 ms, so the change is still announced.
@@ -228,16 +248,14 @@ headless Chromium 158, software rendering:
 
 | Page | Interactions | Worst, 1x CPU | Worst, 4x CPU |
 |---|---|---|---|
-| controls | 16 | 88 ms | 72 ms |
-| transitions | 5 | 96 ms | 112 ms |
-| timing | 3 | 64 ms | 80 ms |
+| controls | 16 | 80 ms | 48 ms |
+| transitions | 5 | 88 ms | 96 ms |
+| timing | 3 | 40 ms | 48 ms |
 
-All under 200 ms (the full-screen grain overlay and blurred header roughly
-doubled the cost in software rendering; keep both),
-including every view transition (the handler
+All under 200 ms, including every view transition (the handler
 returns at once; the browser animates). Event Timing rounds to 8 ms.
 `timing.html` shows a live meter and a button that blocks for 320 ms:
-the meter reads 328 ms in red, so the failing case is visible too.
+the meter reads about 340 ms in red, so the failing case is visible too.
 Keep handlers to class, attribute and property writes; do layout reads
 once per event.
 
@@ -247,7 +265,7 @@ Per-control timing, curves and restraint match the references. What
 we do not match: Stripe and Apple have real brand type, icons and
 content depth; ours is a neutral component demo. Spring and light
 effects are richer than either reference, by design, and used on
-buttons, cards and switches only.
+buttons and index rows only.
 
 ## Checks before shipping
 

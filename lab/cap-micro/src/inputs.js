@@ -41,7 +41,7 @@ export function segmented(root, onSelect = () => {}) {
   const pill = root.querySelector('.seg__pill');
   root.style.setProperty('--n', tabs.length);
   const place = (tab, instant) => {
-    const to = { x: tab.offsetLeft - 4 };
+    const to = { x: tab.offsetLeft };
     if (instant) return animate(pill, to, { duration: 0 });
     return move(pill, to, SPRING.soft);
   };
