@@ -1,5 +1,8 @@
 # Playbook: writing the strategy document
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 Produces `marketing-strategy` ([template](../templates/marketing-strategy.md)).
 
 ## Trigger
@@ -62,6 +65,20 @@ playbook outputs. `measurement-plan` v2 follows the strategy.
    channel plan to the Performance Lead ([team briefing](team-briefing.md));
    then the checklist ([pre-handoff](../checklists/pre-handoff.md)) and
    the Account Manager. Done when comments are answered in the file.
+
+## Choosing
+
+- Owner-run business: a short document, five pages at most, with a
+  one-page summary and the decision asked.
+- Board or finance reader: lead with the money, range and risk.
+- Sceptical client: show the chain from diagnosis to action and what is
+  excluded.
+- Update to an old document: change log on top; do not rewrite silently.
+
+## More traps
+
+- A document that lists tactics with no diagnosis.
+- No decision asked of the reader.
 
 ## Decision points
 

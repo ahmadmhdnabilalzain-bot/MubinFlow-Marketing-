@@ -46,8 +46,7 @@ Format: path, score, what is missing.
 - 0>1 frameworks/thought-leadership-and-partners.md - method only
 - playbooks/annual-plan-360.md:
   0: no Choosing, few sources, undated, traps or rules t
-- playbooks/audience-segmentation.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>1 playbooks/audience-segmentation.md - method only
 - 0>2 playbooks/budget-forecast.md - Performance Planner unread
 - playbooks/choose-for-a-non-marketer.md:
   0: no Choosing, few sources, undated, traps or rules t
@@ -55,24 +54,20 @@ Format: path, score, what is missing.
   0: no Choosing, few sources, undated, traps or rules t
 - 0>2 playbooks/competitor-analysis.md - Meta Ad Library unread
 - playbooks/content-pillars-campaigns.md: 0: no Choosing, few sources, undated
-- playbooks/effectiveness-case.md: 0: no Choosing, few sources, thin traps
+- 0>1 playbooks/effectiveness-case.md - method only
 - playbooks/gulf-audience-research.md:
   0: no Choosing, few sources, undated, traps or rules t
 - playbooks/journey-channel-plan.md: 0: no Choosing, few sources, undated
-- playbooks/launch-with-uncertain-date.md:
-  0: no Choosing, few sources, thin traps
-- playbooks/naming.md: 0: no Choosing, few sources, undated, traps or rules t
+- 0>1 playbooks/launch-with-uncertain-date.md - method only
+- 0>1 playbooks/naming.md - method only
 - 0>1 playbooks/objectives-kpi-tree.md - method only, no source read
-- playbooks/positioning-messaging.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>1 playbooks/positioning-messaging.md - method only
 - playbooks/product-concept.md: 0: no Choosing, few sources, undated
 - playbooks/review-refresh.md:
   0: no Choosing, few sources, undated, traps or rules t
-- playbooks/roadmap-90d.md: 0: no Choosing, few sources, undated
-- playbooks/situation-analysis.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- playbooks/strategy-document.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>1 playbooks/roadmap-90d.md - method only
+- 0>1 playbooks/situation-analysis.md - method only
+- 0>1 playbooks/strategy-document.md - method only
 - playbooks/team-briefing.md: 0: no Choosing, few sources, undated
 - playbooks/win-plan.md: 0: no Choosing, few sources, undated, traps or rules t
 - frameworks/b2b-differences.md: 1: no Choosing, thin traps

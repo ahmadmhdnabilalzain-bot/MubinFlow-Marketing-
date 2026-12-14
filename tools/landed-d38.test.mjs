@@ -42,6 +42,10 @@ const FILES = {
     'frameworks/content-planning', 'frameworks/emerging-channels',
     'frameworks/lifecycle-strategy',
     'frameworks/content-inventory-and-authorship',
+    'playbooks/positioning-messaging', 'playbooks/situation-analysis',
+    'playbooks/audience-segmentation', 'playbooks/naming',
+    'playbooks/launch-with-uncertain-date', 'playbooks/effectiveness-case',
+    'playbooks/roadmap-90d', 'playbooks/strategy-document',
   ],
 };
 const IDS = {

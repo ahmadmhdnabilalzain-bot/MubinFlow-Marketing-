@@ -95,6 +95,22 @@ the owner's, the operator's and the manager's asks.
 11. **List asks by owner and date.** Licence, engine, rate sheet,
     consent record, builder's written dates. Done when each has a name.
 
+## Choosing
+
+- Date fixed by a permit or inspection: gates tied to the permit status,
+  not the calendar; money released at each gate.
+- Date moves by weeks: a holding message and a ready-to-go plan with the
+  start date as a variable.
+- Pre-launch demand building: a waitlist and owned list with consent;
+  not paid reach to an unready place.
+- Soft opening: a limited invite list and a review plan before the public
+  launch.
+
+## More traps
+
+- Paid media running before the place can serve.
+- Announcing a date that then moves.
+
 ## Quality gate
 
 One page of diagnosis, policy, actions; three dates, three gates, a

@@ -1,5 +1,8 @@
 # Playbook: naming a brand, product or service
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 Feeds `marketing-strategy` and the Creative Director's brand direction.
 
 ## Trigger
@@ -56,6 +59,22 @@ but not so far that belief breaks. A same-profile product deepens a
 portfolio; a different profile broadens it. Whether the person may be
 used is a rights question for the compliance owner
 ([compliance](../../compliance/SKILL.md)).
+
+## Choosing
+
+- New brand: screen in Arabic and English, say it aloud, check the
+  trademark register and domain through the named person; no claim of
+  clearance.
+- Product or tier name: must fit the portfolio; test for confusion with
+  existing names.
+- Failing name in one language: fix the weak side first; consider a short
+  descriptor before a full rename.
+- Spokesperson as name: only with a succession plan.
+
+## More traps
+
+- A name that reads as a rude word in a dialect.
+- Falling in love with a name before screening.
 
 ## Failure modes
 
