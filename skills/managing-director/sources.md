@@ -533,3 +533,226 @@
 - tier: P
 - supports: adding a payment method in Billing settings and setting it
   as the primary payment method
+## S5800
+- title: Federal Decree-Law 25 of 2025 issuing the Civil Transactions Law
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/4011
+- published: 2025
+- retrieved: 2026-12-13
+- tier: P
+- supports: the law repeals the 1985 civil law and enters into force on 1 June
+  2026; Part Six on dissolution of the contract; compensation may be reduced
+  where the injured party contributed to the harm
+## S5801
+- title: UAE Civil Transactions Law: what changes for contracts
+- publisher: Althea and Jacobs Legal Consultants
+- url: https://altheajacobs.com/uae-civil-transactions-law/
+- published: 2026-11-16
+- retrieved: 2026-12-13
+- tier: S
+- supports: contracts signed on or after 1 June 2026 fall under the new law;
+  good faith in negotiations (Article 121); duty to disclose (122); penalty
+  clauses adjustable by the court and not capped where fraud or gross fault is
+  proved (340); hardship (224); three-year limit for professional fees;
+  standard-form terms read for the weaker party
+## S5802
+- title: Enforceability of limitation and exclusion of liability clauses under
+  the Civil Transactions Law
+- publisher: LexisNexis Middle East
+- url: https://www.lexismiddleeast.com/legislativeInsight/UnitedArabEmirates/Enforceability_of_Limitation_and_Exclusion_of_Liability_Clauses_under_the_Civil_Transactions_Law_A_Practitioners_Guide_for_Cross-Border_Transactions/en
+- published: 2026-09-04
+- retrieved: 2026-12-13
+- tier: S
+- supports: a liability clause is read against mandatory rules, public order and
+  clarity; a clause can fail if unclear or applied to conduct that cannot
+  lawfully be excluded (introduction only; the full text sits behind a sign-in)
+## S5803
+- title: Federal Decree-Law 50 of 2022 issuing the Commercial Transactions Law
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/1610
+- published: 2022
+- retrieved: 2026-12-13
+- tier: P
+- supports: delay interest on commercial debts accrues from maturity (Article
+  86); Book 2 on commercial obligations
+## S5804
+- title: Delayed international payments in the UAE: legal remedies and
+  enforcement
+- publisher: Chambers and Partners
+- url: https://chambers.com/articles/delayed-international-payments-in-the-uae-legal-remedies-and-enforcement
+- published: 2026-09-29
+- retrieved: 2026-12-13
+- tier: S
+- supports: contract rate of delay interest allowed; statutory market rate
+  capped at 9% a year where unstated (Article 72); no interest on interest (88);
+  payment order after a demand giving at least five days (Civil Procedure Law
+  Articles 143 and 144); order within three business days of filing; travel ban
+  from AED 10,000 (324); mediation centre jurisdiction up to AED 5 million
+  (Mediation Law 27 and 30); DIFC Courts opt-in by written agreement
+## S5805
+- title: Federal Decree-Law 40 of 2023 on mediation and conciliation in civil
+  and commercial disputes
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/2121/download
+- published: 2023
+- retrieved: 2026-12-13
+- tier: P
+- supports: mediation may be agreed before or after a dispute; qualifying
+  disputes may need referral to the mediation centre before a case is registered
+## S5806
+- title: Federal Law 6 of 2018 concerning arbitration
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/1069/download
+- published: 2018
+- retrieved: 2026-12-13
+- tier: P
+- supports: an arbitration agreement must be in writing or it is null and void
+## S5807
+- title: Arbitration model clause
+- publisher: Dubai International Arbitration Centre
+- url: https://www.diac.com/en/adr-services/arbitration/arbitration-model-clause/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: model clause wording; seat to be named; DIFC named as seat by
+  writing DIFC
+## S5808
+- title: The renewal of DIAC: new rules launched in 2022
+- publisher: White and Case
+- url: https://www.whitecase.com/insight-alert/renewal-diac-new-rules-launched-2022
+- published: 2022
+- retrieved: 2026-12-13
+- tier: S
+- supports: under the 2022 DIAC rules the DIFC is the default seat when the
+  parties name none; the tribunal can finally determine the seat
+## S5809
+- title: Federal Decree-Law 33 of 2021 regulating labour relations
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/1541/download
+- published: 2021
+- retrieved: 2026-12-13
+- tier: P
+- supports: employee non-competition term: specific in time, place and kind of
+  work, at most two years from the contract's end; suit time-barred one year
+  after discovery
+## S5810
+- title: United Arab Emirates: restrictive covenants
+- publisher: Mayer Brown
+- url: https://www.mayerbrown.com/en/insights/publications/2024/07/restrictive-covenants-uae
+- published: 2024-07
+- retrieved: 2026-12-13
+- tier: S
+- supports: restrictive covenants must be limited to what protects a legitimate
+  business interest; Article 10 sets the employment rule
+## S5811
+- title: Federal Decree-Law 45 of 2021 on the protection of personal data
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/1972/download
+- published: 2021
+- retrieved: 2026-12-13
+- tier: P
+- supports: a processor acts on the controller's instructions and the contracts
+  between them, which set scope, subject, purpose, nature and type of data and
+  category of data subject; several processors need a written contract defining
+  roles or are jointly responsible
+## S5812
+- title: Overview of the UAE's Federal Decree-Law 45 of 2021 on personal data
+  protection
+- publisher: Australian National University repository
+- url: https://openresearch-repository.anu.edu.au/server/api/core/bitstreams/1546fa6d-332f-41ea-b6d2-a908a005fbc4/content
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: S
+- supports: the controller notifies the data office and data subjects of a
+  breach once aware of it, and a processor notifies the controller
+## S5813
+- title: Federal Decree-Law 38 of 2021 on copyright and neighbouring rights
+- publisher: UAE Legislation portal
+- url: https://uaelegislation.gov.ae/en/legislations/1534/download
+- published: 2021
+- retrieved: 2026-12-13
+- tier: P
+- supports: an author's moral rights are not subject to assignment or
+  prescription; economic rights exercised unless otherwise agreed (Article 27)
+## S5814
+- title: The new UAE copyright law 2021: key takeaways
+- publisher: Gowling WLG
+- url: https://gowlingwlg.com/en/insights-resources/articles/2022/the-new-uae-copyright-law-2021-key-takeaways
+- published: 2022
+- retrieved: 2026-12-13
+- tier: S
+- supports: moral rights cannot be assigned or waived; an author may withdraw a
+  work in stated cases
+## S5815
+- title: AI and copyright law in the UAE: can AI-generated work be protected
+- publisher: Abou Naja
+- url: https://abounaja.com/blog/ai-and-copyright-law-in-the-uae
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: the law defines the author as the person who creates the work and
+  has no machine author or rule giving autonomous output to an operator
+## S5816
+- title: National In-Country Value Program (ICV)
+- publisher: Ministry of Industry and Advanced Technology
+- url: https://moiat.gov.ae/en/programs/icv
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the national programme that scores suppliers' local spend;
+  certificates come from authorised certifying bodies
+## S5817
+- title: FAQ on the National In-Country Value Program
+- publisher: Crowe UAE
+- url: https://www.crowe.com/ae/services/audit/faq-on-national-in-country-value-program
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: a certificate is obtained for each licence (legal entity); tier-one
+  suppliers who submit it may have an edge in awards
+## S5818
+- title: What is a retroactive date in a professional indemnity policy
+- publisher: Hiscox
+- url: https://www.hiscox.co.uk/business-insurance/professional-indemnity-insurance/faq/what-is-a-retroactive-date
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: the retroactive date is the earliest date from which cover applies;
+  claims arising from earlier events fall outside
+## S5819
+- title: What is a retroactive date in business insurance
+- publisher: Insureon
+- url: https://www.insureon.com/insurance-glossary/retroactive-date
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: a claims-made feature; limits are eroded by earlier claims in the
+  policy period
+## S5820
+- title: Price anchoring 101
+- publisher: Program on Negotiation, Harvard Law School
+- url: https://www.pon.harvard.edu/daily/negotiation-skills-daily/price-anchoring-101/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: the first offer anchors the exchange; weigh both sides' knowledge of
+  the bargaining zone and BATNA before opening
+## S5822
+- title: Quarterly economic review, June 2026
+- publisher: Central Bank of the UAE
+- url: https://centralbank.ae/media/ge5opjeq/qer_june_2026.pdf
+- published: 2026-06
+- retrieved: 2026-12-13
+- tier: P
+- supports: the central bank's 2026 inflation forecast is 2.3%; Dubai consumer
+  prices averaged 3.7% above a year earlier in January to April 2026; Abu Dhabi
+  1.4% in January to February
+## S5823
+- title: Gabor-Granger pricing method
+- publisher: Conjointly
+- url: https://conjointly.com/products/gabor-granger/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: use 8 to 15 price levels; respondents who see a price is being set
+  may understate willingness to pay

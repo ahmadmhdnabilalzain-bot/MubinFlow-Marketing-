@@ -79,8 +79,8 @@ Topics: 74. Held: 31. Thin: 35. Missing: 8.
   annual-prepay effects
 - THIN: API quota, overage and rate-limit costs (~tools.md). Lacks: quota tiers
   and what a limit breach costs
-- MISSING: Vendor price benchmarking and negotiation ( ). Lacks: how to compare
-  vendors and when to ask for volume terms
+- HELD: Vendor price benchmarking and negotiation
+  (~frameworks/vendor-benchmarking.md)
 - THIN: Currency handling: USD, AED peg, rounding
   (~frameworks/currency-and-rounding.md). Lacks: exposure to other currencies
   and a refresh trigger
@@ -99,20 +99,13 @@ Topics: 74. Held: 31. Thin: 35. Missing: 8.
 - THIN: Pricing strategy methods (value, competitor, cost-plus trade-offs)
   (~frameworks/price-rule.md). Lacks: when cost-plus is wrong and how to test
   price
-- MISSING: Price research: Van Westendorp, Gabor-Granger, conjoint ( ). Lacks:
-  question set, sample need, reading of results
-- THIN: Discount design and approval limits
-  (~frameworks/price-ladder-and-cuts.md). Lacks: discount tiers, approval ladder
-  and floor rules
-- THIN: Break-even, margin and contribution analysis
-  (~frameworks/shared-and-fixed-costs.md). Lacks: break-even and contribution
-  tables for each package
-- THIN: Customer profitability and cost-to-serve
-  (~frameworks/shared-and-fixed-costs.md). Lacks: activity-based cost-to-serve
-  by client
-- THIN: Annual price rises and indexation
-  (~frameworks/terms-and-over-budget-offers.md). Lacks: rise policy and client
-  notice
+- HELD: Price research: Van Westendorp, Gabor-Granger, conjoint
+  (~frameworks/price-research.md)
+- HELD: Discount design and approval limits (~frameworks/discount-ladder.md)
+- HELD: Break-even, margin and contribution analysis
+  (~frameworks/cost-to-serve.md)
+- HELD: Customer profitability and cost-to-serve (~frameworks/cost-to-serve.md)
+- HELD: Annual price rises and indexation (~frameworks/price-rises.md)
 - THIN: Quote validity, terms and change pricing
   (~frameworks/terms-and-over-budget-offers.md). Lacks: validity dates and
   change-order pricing rules
@@ -195,8 +188,8 @@ techniques are never defaults.
   (~playbooks/fit-a-package-to-a-budget.md)
 - HELD: Offering over-budget alternatives
   (~frameworks/terms-and-over-budget-offers.md)
-- THIN: Choosing the model or vendor by cost and quality
-  (~frameworks/token-budgets.md). Lacks: a per-task fit table with why-not
+- HELD: Choosing the model or vendor by cost and quality
+  (~frameworks/vendor-benchmarking.md)
 - THIN: Choosing the price ladder shape for a client
   (~frameworks/price-ladder-and-cuts.md). Lacks: fit rules by client size
 

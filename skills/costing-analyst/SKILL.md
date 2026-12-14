@@ -232,11 +232,16 @@ Template, checklist, examples:
 - [Part month](examples/variance-part-month.md): read for a variance
   asked mid-month, phased and projected to month end.
 Reference:
-- [UAE](uae.md): read for what the UAE changes in costing.
-- [Tools](tools.md): read for where each figure is read and its limits.
-- [Production and licences](library/g5/index.md): read for shoot
-  budgets, usage, music, stock, fonts, print and creator fees.
+- [UAE](uae.md): what the UAE changes; [Tools](tools.md): figure limits.
+- [Production and licences](library/g5/index.md): shoots, usage, fees.
 - [Sources](sources.md): read when tracing a tagged fact.
+- [G3 index](g3-index.md): read for price research, discounts and cost:
+  [price research](frameworks/price-research.md),
+  [discounts](frameworks/discount-ladder.md),
+  [cost to serve](frameworks/cost-to-serve.md),
+  [vendors](frameworks/vendor-benchmarking.md),
+  [rises](frameworks/price-rises.md), [study](playbooks/run-a-price-study.md),
+  [case](examples/price-study-gulf-clinic.md).
 
 Facts not restated here: [Higgsfield](../higgsfield/SKILL.md),
 [ElevenLabs](../elevenlabs/SKILL.md), [Gemini](../gemini/SKILL.md),
