@@ -9,17 +9,19 @@ analyst sets no margin of its own and adds no floor to a sheet. A
 small package prices small.
 
 Exception (owner, LEDGER 4hj): the two social packages sell at fixed
-prices, AED 5,000 and 8,000 a month before VAT. Cost is worked out to
+prices, AED 5,000 and 8,000 a month, no VAT charged. Cost is worked out to
 show the margin and flag a plan over half the price
 ([two-part costing](two-part-costing.md)); it does not set the price.
 
 Exception (owner, LEDGER 4ho, 4hq): these services also sell at fixed
-prices, AED before VAT, replacing x 5: search 1,500 a month; scheduling
-800 a month; paid ads management 3,000 a month with the daily comment and
-DM replies included (ad spend apart, 4hn); logo package (logo, three card
-drafts, company stamp) 1,500 once; website 2,000 once; Cloudflare hosting
-AED 500 a year on the lean plan when the agency hosts (4hs), Pro quoted
-apart. Email and WhatsApp marketing are not offered. Show each
+prices, plain AED with no VAT, replacing x 5: SEO (search engine
+optimisation) and GEO (generative engine optimisation, being named
+and cited in AI answers) 1,500 a month; scheduling 800 a month; paid
+ads management 3,000 a month with the daily comment and DM replies
+included (ad spend apart, 4hn); logo package (logo, three card
+drafts, company stamp) 1,500 once; website 2,000 once; Cloudflare
+hosting AED 500 a year on the lean plan when the agency hosts (4hs),
+Pro quoted apart. Email and WhatsApp marketing are not offered. Show each
 service's margin (AED and %) and flag cost over half the price to the
 Managing Director ([service costs](service-costs.md)).
 

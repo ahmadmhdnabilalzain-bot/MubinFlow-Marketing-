@@ -2,7 +2,7 @@
 
 Verified: 2026-12-14. Fictional business; invented figures that add up.
 
-A gym in Sharjah, one package: price AED 2,200 excluding VAT, sheet
+A gym in Sharjah, one package: price AED 2,200, no VAT, sheet
 cost AED 439.89 (USD 119.78).
 
 ## Day 10 forecast

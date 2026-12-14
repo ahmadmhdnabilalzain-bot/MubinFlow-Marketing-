@@ -23,7 +23,7 @@ export const standard = tierLinesFrom({
     { platform: "instagram", kind: "short-video", presents: "reel",
       lengthSeconds: 15, perWeek: 2, priceEach: "75.47" }],
   services: [{ service: "search", workId: "search-month",
-    name: "Search optimisation", priceMonthly: "137.72" }] })!;
+    name: "SEO and GEO", priceMonthly: "137.72" }] })!;
 export const BOOSTING_FILS = 40_000;
 
 export function world(opts: { fee?: string } = {}) {

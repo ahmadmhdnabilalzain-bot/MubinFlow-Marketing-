@@ -10,7 +10,8 @@ export const PRESENTS = ["picture post", "carousel post", "reel",
 
 export type LineName =
   | { kind: "piece"; present: string; platform: string; seconds: number | null }
-  | { kind: "boosting" } | { kind: "study" } | { kind: "plain" };
+  | { kind: "boosting" } | { kind: "study" } | { kind: "seo-geo" }
+  | { kind: "plain" };
 
 const PIECE = /^(.+) on ([a-z-]+)(?:, (\d+) seconds)?$/;
 
@@ -18,6 +19,7 @@ export function lineName(description: string): LineName {
   if (description === "Boosting of published pieces") {
     return { kind: "boosting" };
   }
+  if (description === "SEO and GEO") return { kind: "seo-geo" };
   if (description.startsWith("Study of your business")) {
     return { kind: "study" };
   }

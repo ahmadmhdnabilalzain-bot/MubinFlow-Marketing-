@@ -99,7 +99,7 @@ Pass each or return with a reason:
 2. Every deliverable has a count, a frequency and a revision limit.
 3. Assumptions and exclusions are named; media spend is outside fees.
 4. No result is promised that the client controls; claims have sources.
-5. Fees, billing dates, payment term and VAT are shown; figures match in
+5. Fees, billing dates, payment term and "no VAT" are shown; figures match in
    English and Arabic.
 6. Timeline uses dates and names client-owned inputs.
 7. Change control is stated; sign-off names who may approve on the

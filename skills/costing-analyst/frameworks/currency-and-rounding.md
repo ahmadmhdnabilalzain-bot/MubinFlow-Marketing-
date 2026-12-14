@@ -1,7 +1,7 @@
 # Currency and rounding
 
 Use on every sheet. Providers bill in US dollars; the client pays in
-dirhams excluding VAT.
+dirhams, with no VAT charged.
 
 ## The rate
 - USD 1 = AED 3.6725, Central Bank of the UAE exchange-rate page,
@@ -15,8 +15,8 @@ dirhams excluding VAT.
 2. Convert the total: USD x 3.6725, to the fils.
 3. Multiply by five, then round up to the next AED 10:
    price = ceiling(total AED x 5 / 10) x 10.
-4. VAT is added by the Managing Director's proposal, never in the
-   cost sheet; the sheet is excluding VAT.
+4. No VAT is charged (LEDGER 4io): the proposal adds none and the
+   cost sheet never carries it.
 
 ## Over several months
 Round once a month, on that month's sheet. The package figure is

@@ -57,7 +57,7 @@ manager's recommendation). If the client asks at intake, name them in
 plain words: package 1, 16 pieces a month (each week a static post, a
 carousel, a motion-graphics reel and a cinematic reel), AED 5,000;
 package 2, 24 pieces (each week a post, a carousel, two motion-graphics
-reels and two cinematic reels), AED 8,000; both a month, before VAT.
+reels and two cinematic reels), AED 8,000; both a month, no VAT is charged.
 Then say the quote follows the study. Do not send a menu of formats or
 a price table beyond those two lines, and do not recommend one before
 the study. Say in one line what the client gets: "Each piece is made

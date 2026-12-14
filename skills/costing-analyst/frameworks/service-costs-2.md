@@ -135,7 +135,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - One-off Claude with rework: Fable 138.74; mix 34.69; fees 2.26.
 - **One-off**: Fable USD 141.00 (AED 518); mix USD 36.95 (AED 136). Before
   4ho: Fable 39.23 (AED 144), mix 11.50 (AED 42), five pages, one round.
-- **Price (LEDGER 4ho)**: AED 2,000 once, before VAT. Margin AED 1,482
+- **Price (LEDGER 4ho)**: AED 2,000 once, no VAT. Margin AED 1,482
   (74.1%) worst case, AED 1,864 (93.2%) on the mix. Half the price is
   AED 1,000: cost is under it, **no flag**.
 - Run units from [run counts](service-run-counts.md) (Fable, counted
@@ -146,7 +146,7 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 
 ### Hosting, when the agency hosts (LEDGER 4ho, 4hs)
 The client chooses: host it themselves, or the agency hosts on Cloudflare
-and the client pays AED 500 a year (4hs, before VAT).
+and the client pays AED 500 a year (4hs, no VAT charged).
 - Cloudflare Workers Paid, USD 5 a month for the account [S9], taken whole
   per site as the worst case: USD 5 = AED 18 a month, AED 220 a year.
 - Cloudflare Pro plan for the site's zone (web application firewall and bot

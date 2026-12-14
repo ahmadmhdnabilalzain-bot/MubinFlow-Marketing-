@@ -11,6 +11,10 @@ vi.mock("../src/lib/line-text", () => ({
   lineNamer: async () => (d: string) => d,
 }));
 
+vi.mock("../src/components/client/seo-geo-note", () => ({
+  SeoGeoNote: () => null,
+}));
+
 import { PricedLines } from "../src/components/client/priced";
 import { VAT_BP } from "../src/server/money";
 

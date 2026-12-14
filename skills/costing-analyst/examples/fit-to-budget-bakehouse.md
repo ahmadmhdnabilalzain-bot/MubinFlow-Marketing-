@@ -2,23 +2,23 @@
 
 Client: Sidr Bakehouse (fictional). Card read 2026-12-10, USD 1 =
 AED 3.6725 [S7]. 1080p vertical; Arabic and English. The trap: a
-budget stated before VAT, a film with a faces shot, and a named
-voice artist the client wants.
+budget stated before VAT (none is charged), a film with a faces
+shot, and a named voice artist the client wants.
 
 ## 1. The brief as written
 Arabic, Arabic-Indic digits: ٥ صور، ٣ كاروسيل (٥ شرائح)، ٨ أفلام
 مدة كل فيلم ٢٠ ثانية؛ الميزانية ٦٬٠٠٠ درهم غير شاملة الضريبة؛
 ونريد معلّقاً صوتياً بعينه للأفلام. Read: 5 pictures, 3 carousels,
-8 films of 20 s, budget AED 6,000 excluding VAT, one named voice.
+8 films of 20 s, budget AED 6,000 (excluding VAT), one named voice.
 A film is one people shot (the baker's hands and face), one hero
 and two plates.
 Method: read each digit and unit; "غير شاملة" puts VAT outside the
-figure, so no back-out.
+figure; the agency charges none, so no back-out either way.
 
 ## 2. Ceiling
-- Net is as stated: 6,000. Dividing by 1.05 would waste AED 290.
+- The figure is as stated: 6,000. Dividing by 1.05 would waste AED 290.
 - Ceiling price AED 6,000; ceiling cost AED 1,200.00 = USD 326.75.
-Method: ceiling price = largest multiple of 10 not above the net;
+Method: ceiling price = largest multiple of 10 not above the figure;
 cost = that / 5 / 3.6725.
 
 ## 3. The brief costed
@@ -28,7 +28,7 @@ Per post (USD): picture 4.55; carousel 4.92; film of 20 s 47.87
 Month lines 5.43.
 - 5 x 4.55 + 3 x 4.92 + 8 x 47.87 + 5.43 = USD 425.94.
 - AED 1,564.28; x 5 = 7,821.40; price AED 7,830.
-- VAT 391.50; gross 8,221.50. Over the net budget by AED 1,830.
+- No VAT is charged. Over the budget by AED 1,830.
 It does not fit.
 Method: cost the brief first, then say yes or no.
 
@@ -36,10 +36,10 @@ Method: cost the brief first, then say yes or no.
 One swap at a time, price after each: 7 films and 6 pictures
 AED 7,030; 6 films and 7 pictures AED 6,240; both over.
 - A: 8 pictures, 3 carousels, 5 films of 20 s (16 posts): USD
-  295.97, AED 1,086.93, price AED 5,440, VAT 272.00, gross 5,712.00.
+  295.97, AED 1,086.93, price AED 5,440, no VAT.
 - B: 5 pictures, 3 carousels, 6 films of 15 s (one people, one
   hero, one plate; 14 posts): USD 285.90, AED 1,049.98, price AED
-  5,250, VAT 262.50, gross 5,512.50.
+  5,250, no VAT.
 Method: change the film seconds, then the film count, then the post
 mix; stop when two options sit at or under the ceiling.
 
@@ -62,16 +62,15 @@ sits in a service line.
 ```
 نقترح لكم باقة من ١٦ منشوراً: ٨ صور، و٣ كاروسيل (٥ شرائح)،
 و٥ أفلام قصيرة مدة كل فيلم ٢٠ ثانية، بالعربية والإنجليزية.
-سعر الباقة ٥٬٤٤٠ درهماً، وتُضاف ضريبة القيمة المضافة ٥٪
-(٢٧٢ درهماً) ليصبح الإجمالي ٥٬٧١٢ درهماً.
+سعر الباقة ٥٬٤٤٠ درهماً، ولا نحتسب ضريبة قيمة مضافة.
 أتعاب المعلّق الصوتي تُدفع بشكل منفصل بحسب عرضه، وسنزوّدكم
 بعرضه قبل البدء.
 ```
 We propose 16 posts: 8 pictures, 3 carousels (5 slides) and 5 short
 films of 20 seconds each, in Arabic and English. The package is AED
-5,440; VAT at 5% (AED 272) is added, making AED 5,712 in all. The
+5,440, and we charge no VAT. The
 voice artist's fee is paid separately at the artist's quote, which
 we will send before work starts.
-Method: counts and price from the proposal digit for digit, VAT
-once, apart lines apart; see [the Arabic line](
+Method: counts and price from the proposal digit for digit, no
+VAT, apart lines apart; see [the Arabic line](
 ../frameworks/arabic-client-line.md).

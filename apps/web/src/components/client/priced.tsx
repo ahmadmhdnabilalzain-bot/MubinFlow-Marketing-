@@ -1,10 +1,12 @@
 // The priced lines of a tier or an order: what each line is, how many
 // a month, the price of each, its net; then the total. The agency
-// charges no VAT, so no VAT line shows unless a VAT amount is set. Money is shown in the reader's form; a line's words
-// are the agency's own (data), shown as written.
+// charges no VAT, so no VAT line shows unless a VAT amount is set.
+// Money is shown in the reader's form; a line's words are the
+// agency's own (data), shown as written.
 import { getLocale, getTranslations } from "next-intl/server";
 import { aed } from "../../lib/format";
 import { lineNamer } from "../../lib/line-text";
+import { SeoGeoNote } from "./seo-geo-note";
 import { isLocale } from "../../i18n/config";
 import type { PricedLine } from "../../server/data/mine-money";
 
@@ -29,6 +31,7 @@ export async function PricedLines({ s }: { s: Sums }) {
         </div>
         {l.kind === "content" ? <p className="text-xs text-ink-3">
           {t("each", { n: l.quantity, price: m(l.unitFils) })}</p> : null}
+        <SeoGeoNote description={l.description} />
         {l.taxNote ? <p className="text-xs text-ink-3"
           data-testid="tax-note">{t("boostNote")}</p> : null}
       </li>)}

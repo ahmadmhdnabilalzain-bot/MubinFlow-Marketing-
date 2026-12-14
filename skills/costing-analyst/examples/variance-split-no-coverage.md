@@ -58,7 +58,7 @@ must equal A - S before any one-off is set aside.
 - Rate: Operations Manager, to note the new price with its date.
 - Credit: Operations Manager, on the next provider invoice.
 
-## 6. New sheet, prices to choose from (7 films, AED, excl. VAT)
+## 6. New sheet, prices to choose from (7 films, AED, no VAT)
 - Class plan at the old rate, Claude as sheet: USD 390.24, price
   AED 7,170.
 - Class plan at 0.6000, Claude re-counted: USD 380.84, price AED

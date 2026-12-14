@@ -1,7 +1,7 @@
 # Cost sheet: Package A, twice a week, 9 posts a month
 
 Client: Rimal Roastery (fictional). Rate card read 2026-12-10.
-USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. Excluding VAT.
+USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. No VAT is charged.
 
 ## Assumed mix (change here only)
 - 9 posts a month: 3 pictures, 2 carousels (5 slides),
@@ -29,7 +29,7 @@ USD 1 = AED 3.6725, Central Bank of the UAE, 2026-12-10 [S7]. Excluding VAT.
 
 Total: USD 119.78. In AED: 439.89.
 Times five: AED 2,199.45. Selling price, rounded up to AED 10:
-**AED 2,200** a month, excluding VAT.
+**AED 2,200** a month, no VAT charged.
 
 ## How the price moves
 - All pictures and carousels (5 and 4): AED 900.

@@ -9,7 +9,7 @@ Map: sizing from "A sizing scale"; overheads and contingency from step
 from "A flagship build calendar"; changes from "Change requests".
 
 **Fixed price and full scope (LEDGER 4ho)**: a website sells at AED 2,000,
-before VAT, replacing x 5 for this service. The estimate lists, in both
+with no VAT charged, replacing x 5 for this service. The estimate lists, in both
 languages: every page written well, terms and privacy pages (the client's
 adviser reads them; no claim of compliance), at least three client rounds
 of changes, configuration (DNS, redirects, caching and proxy on

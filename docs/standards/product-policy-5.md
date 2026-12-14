@@ -198,7 +198,7 @@ Part of: paid.
 Documents: none.
 
 #### `search-optimisation`
-Search optimisation: not available yet.
+SEO and GEO: not available yet.
 Documents: assessment-search, seo-audit, seo-change-set, ranking-report.
 
 #### `search-keywords`

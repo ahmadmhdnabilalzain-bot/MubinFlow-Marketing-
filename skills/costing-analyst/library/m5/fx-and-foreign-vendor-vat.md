@@ -30,11 +30,13 @@ escalate ([currency](../../frameworks/currency-and-rounding.md)).
 
 ## VAT on a foreign vendor's charge
 
-The sheet is excluding VAT; the proposal adds the client's 5%
-[S10411]. The vendor side is different. Method only; the agency's
-tax adviser confirms and the Federal Tax Authority's page of the day
-governs. The page read for this file showed the 5% calculator and no
-reverse-charge text [S10411], so nothing below is quoted from it.
+The sheet carries no VAT as a client line, and the agency charges
+the client none (LEDGER 4io). The vendor side is different: a
+supplier's VAT is a cost to the agency, never passed on as VAT.
+Method only; the agency's tax adviser confirms and the Federal Tax
+Authority's page of the day governs. The page read for this file
+showed the 5% calculator and no reverse-charge text [S10411], so
+nothing below is quoted from it.
 
 1. Ask of each foreign vendor bill: did the vendor charge UAE VAT,
    and does the bill show a tax registration number?

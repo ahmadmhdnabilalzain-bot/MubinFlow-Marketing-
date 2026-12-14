@@ -13,18 +13,19 @@ the [Arabic line](../frameworks/arabic-client-line.md).
 ## Steps
 1. Read the figures as written and confirm each digit and unit. Done
    when counts, seconds, budget and VAT wording are numbers.
-2. Back the VAT out and set the ceiling price and ceiling cost. Done
-   when both are on the page in AED and USD.
-3. Cost the brief as written. Done when its price, VAT and gross are
-   shown and the answer to "does it fit" is yes or no.
+2. Take the figure as the ceiling (no VAT is charged, so none comes
+   out) and set the ceiling price and ceiling cost. Done when both
+   are on the page in AED and USD.
+3. Cost the brief as written. Done when its price is shown and the
+   answer to "does it fit" is yes or no.
 4. If no: apply changes in the stated order, one at a time, with the
-   price after each. Done when two options fit, each with price, VAT
-   and gross to the fil.
+   price after each. Done when two options fit, each with its price
+   to the fil.
 5. Name any apart line (a licence, a permit, ad spend), whether it is
    inside the budget, and the Account Manager's ask for its quote.
 6. Recommend one option, with its reason in a sentence.
 7. Write the client line in the client's language, counts and price,
-   VAT once, apart lines apart.
+   no VAT, apart lines apart.
 8. Hand the sheet to the Managing Director and the line to the
    Account Manager.
 
@@ -39,7 +40,7 @@ the [Arabic line](../frameworks/arabic-client-line.md).
 
 ## Quality gate
 Each option's price is a multiple of 10, at or under the ceiling;
-net + VAT equals gross; the client line repeats the proposal digit
+no VAT is shown or added; the client line repeats the proposal digit
 for digit.
 
 ## Output

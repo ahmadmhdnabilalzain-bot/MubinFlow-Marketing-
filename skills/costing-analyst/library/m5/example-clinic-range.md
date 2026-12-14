@@ -28,7 +28,7 @@ P50 USD 282.89; P80 308.32; spread above the likely sum 39.81, 14.8%.
 
 ## Price and margin at risk
 
-`rebuildSheet` on 268.51: AED 986.10; price AED 4,940 excluding VAT.
+`rebuildSheet` on 268.51: AED 986.10; price AED 4,940, no VAT.
 P80 cost 308.32 x 3.6725 = AED 1,132.29. Margin at risk =
 (4,940 - 1,132.29) / 4,940 = 77.1%, against 80.0% planned. Above the
 70% gate: the estimate may go.
@@ -36,7 +36,7 @@ P80 cost 308.32 x 3.6725 = AED 1,132.29. Margin at risk =
 ## Reply (what the client sees)
 
 "For two languages, 20 posts and two 8-second films a month, a
-budget of AED 4,900 to 5,000 excluding VAT. This is an outline
+budget of AED 4,900 to 5,000, no VAT. This is an outline
 estimate, valid 14 days; a brief fixes the figure." No cost, no
 multiple. Languages are an open assumption: one language prices
 lower, as a package change.

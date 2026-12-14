@@ -22,7 +22,7 @@ const row = (platform: string, presents: string, kind: string,
   ({ platform, presents, kind, perWeek, priceEach,
     ...(lengthSeconds ? { lengthSeconds } : {}) });
 const SEARCH = { service: "search", workId: "search-month",
-  name: "Search optimisation", priceMonthly: "137.72" };
+  name: "SEO and GEO", priceMonthly: "137.72" };
 const DEMO: unknown[] = [
   { tier: "lean", monthlyBoosting: "0.00",
     plan: [row("instagram", "picture-post", "image", 2, "8.03")],

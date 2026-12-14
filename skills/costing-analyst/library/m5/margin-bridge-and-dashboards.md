@@ -12,7 +12,7 @@ the variance parts. All AED, with the USD in a column beside.
 
 | Step | AED |
 | --- | --- |
-| Price (sheet x 5, excl. VAT) | 2,200.00 |
+| Price (sheet x 5, no VAT) | 2,200.00 |
 | Sheet cost | -439.89 |
 | Planned margin (80.0%) | 1,760.11 |
 | Volume | -30.00 |

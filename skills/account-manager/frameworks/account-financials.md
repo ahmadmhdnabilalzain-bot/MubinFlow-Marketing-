@@ -15,7 +15,7 @@ Fee models and invoice facts live in
 ## The monthly account sheet
 
 One row per account, six lines, same dates as the report:
-1. Fee earned this month (AED, ex VAT) and year to date.
+1. Fee earned this month (AED, no VAT) and year to date.
 2. Hours worked by role against the hours on the cost sheet.
 3. Cost of those hours from the cost sheet; margin is the sheet total
    x 5 less the sheet cost, read as a check, never as a price input.
@@ -40,8 +40,8 @@ extras above 10 per cent of fee; any invoice over 30 days late
 
 ## Billing schedule
 
-1. Put every invoice on one calendar: milestone, trigger, amount ex VAT,
-   VAT, issue date, due date, payer, purchase order number.
+1. Put every invoice on one calendar: milestone, trigger, amount (no VAT
+   is charged), issue date, due date, payer, purchase order number.
 2. Each invoice and quotation carries the client's legal name,
    registered address, licence number, issuing authority and TRN
    (where VAT-registered), read from the licence on file. The licence
@@ -136,7 +136,7 @@ Media is booked against a signed schedule, never against a promise.
 
 ## Worked example: Daleel Home Care, April
 
-Fee AED 9,000 ex VAT (assumed for this example); hours 41 against 32
+Fee AED 9,000 (assumed for this example); hours 41 against 32
 on the sheet: 28 per cent over, flag. The 9 extra hours go to a change
 order at cost sheet x 5, paid first. Media AED 18,000: at
 day 14 spent AED 10,800; pace = 10,800 / (18,000 x 14/30) = 129 per

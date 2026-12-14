@@ -7,7 +7,7 @@ and accepts (the one acceptance). Built from the signed
 `client-brief`, `research-dossier`, `cost-model`, strategy, calendar
 and the signed assessments chosen for this client, all listed in
 `Built from`. A social-media client is offered two packages (16 and 24
-pieces, AED 5,000 and 8,000 a month before VAT), taken from the one
+pieces, AED 5,000 and 8,000 a month, no VAT charged), taken from the one
 planned calendar. Read
 by the client: plain words. No result is guaranteed.
 
@@ -76,13 +76,15 @@ by the client: plain words. No result is guaranteed.
   - Where the product says a cost is not yet set by the operator or
     measured: the plan with its reasons and counts, no price, and one
     line that prices follow.
-  - Services apart from content (search optimisation, website,
+  - Services apart from content (SEO and GEO, website,
     conversion, email, messaging): one line each with its plain name
     and its own monthly price in AED, never inside the content sum.
-    Fixed prices (LEDGER 4ho to 4hv), AED before VAT: search 1,500 a
-    month; scheduling 800; paid ads management 3,000 a month with
-    daily replies to comments and direct messages on the client's yes
-    (4hr), ad spend apart; logo package 1,500 once: the logo, three
+    Fixed prices (LEDGER 4ho to 4hv), plain AED, no VAT: SEO (search
+    engine optimisation) and GEO (generative engine optimisation,
+    being named and cited in AI answers) 1,500 a month; scheduling
+    800; paid ads management 3,000 a month with daily replies to
+    comments and direct messages on the client's yes (4hr), ad spend
+    apart; logo package 1,500 once: the logo, three
     business card drafts (the client picks one) and the company stamp
     in blue and black as vector files for a stamp maker; printing and
     making the stamp are not included; website 2,000 once. Ask the

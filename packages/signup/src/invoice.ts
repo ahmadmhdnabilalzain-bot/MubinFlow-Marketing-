@@ -2,8 +2,8 @@
 // compliance pack lists for an invoice (supplier name, address and
 // contact, date, description, quantity and price in dirhams, the
 // registration and tax numbers if any). The agency charges no VAT,
-// so none shows; with a rate set, VAT is a line of its own. It is a record the product keeps, not a claim that it meets
-// any rule.
+// so none shows; with a rate set, VAT is a line of its own. It is
+// a record the product keeps, not a claim that it meets any rule.
 import type { Book, Invoice, Order } from "./book";
 import { fromFils } from "./money";
 

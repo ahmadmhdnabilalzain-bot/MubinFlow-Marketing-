@@ -50,7 +50,7 @@ The number of platforms never multiplies the generation lines.
   ([GPU lines](gpu-render-lines.md)).
 - Total (USD) = sum of lines, shared lines at their share.
 - Total (AED) = total (USD) x rate.
-- Price (AED) = ceiling of (total AED x 5 / 10) x 10, VAT excluded.
+- Price (AED) = ceiling of (total AED x 5 / 10) x 10; no VAT is added.
 
 Worked: a 20-second film at 1080p = 20 x 0.6518 / 0.9 = USD 14.48.
 Total AED 439.89; x 5 = 2,199.45; rounded up to 2,200.

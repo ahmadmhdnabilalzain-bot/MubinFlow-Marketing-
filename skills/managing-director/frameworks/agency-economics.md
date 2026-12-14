@@ -9,7 +9,7 @@ different agency sizes.
 
 ## Definitions the agency uses
 
-- **Revenue**: fees invoiced, excluding VAT and excluding media paid by
+- **Revenue**: fees invoiced (no VAT is charged) and excluding media paid by
   clients to platforms. Report pass-through separately.
 - **Delivery margin**: (fees minus direct delivery cost) divided by
   fees, where direct cost is salaries and freelancers of people who work

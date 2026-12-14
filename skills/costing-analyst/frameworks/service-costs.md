@@ -227,13 +227,13 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 
 6b is reference only: email is not offered (4hq), WhatsApp left out (4ho).
 
-## Prices, margin and flag (LEDGER 4ho, 4hq), AED before VAT
+## Prices, margin and flag (LEDGER 4ho, 4hq), plain AED, no VAT
 Cost is the Fable worst case; the mix is shown beside it. Margin is price
 minus cost, and % is margin over price. **Flag** to the Managing Director
 when cost passes half the price, as 4hj does for the packages.
 | Service | Price | Cost, Fable | Margin, % | Cost, mix | Margin, % | Flag |
 |---|---|---|---|---|---|---|
-| Search, a month | 1,500 | 554 | 946, 63.1 | 241 | 1,259, 83.9 | no |
+| SEO and GEO, a month | 1,500 | 554 | 946, 63.1 | 241 | 1,259, 83.9 | no |
 | Scheduling, a month | 800 | 183 | 617, 77.1 | 128 | 672, 84.0 | no |
 | Ads and replies, month | 3,000 | 892 | 2,108, 70.3 | 325 | 2,675, 89.2 | no |
 | Logo package, once | 1,500 | 580 | 920, 61.3 | 325 | 1,175, 78.3 | no |

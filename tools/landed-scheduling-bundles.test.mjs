@@ -64,8 +64,8 @@ test('the costing example arithmetic is right', () => {
   assert.match(t, /Times five: AED 710\.81/);
   assert.match(t, /\*\*AED 720\*\*/);
   assert.match(t, /\*\*AED 440\*\*/);
-  assert.match(t, /VAT 5%.*AED 36\.00; gross AED 756\.00/s);
-  assert.equal(Math.round(720 * 0.05 * 100) / 100, 36);
+  assert.match(t, /no VAT charged/i);
+  assert.doesNotMatch(t, /gross AED 756/);
   assert.ok(720 > 500 && 440 < 500, 'the check names both sides');
 });
 

@@ -31,7 +31,7 @@ agencies often meet this late, when a purchase order is already due.
    price format, validity of the quote, payment terms, penalties, IP,
    termination, and the language of the contract.
 3. Price: include what the buyer's format asks and nothing hidden; state
-   VAT apart; keep a margin note out of the client copy
+   that no VAT is charged; keep a margin note out of the client copy
    ([account financials](../../frameworks/account-financials.md)).
 4. Contacts: use only the channel the document names during an open
    tender; all questions in writing. No gifts or hospitality
