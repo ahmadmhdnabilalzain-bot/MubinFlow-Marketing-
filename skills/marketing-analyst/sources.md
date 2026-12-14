@@ -1983,3 +1983,14 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: recipient and sender rules, time zone, Pro tier differences, email
   quotas, Chat limits
+
+## S36620
+- title: [GA4] Funnel exploration
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9327974
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open funnel enters at any step, closed at step 1; a user
+  who misses a step falls out of later steps; only the first run in
+  the date range is reported; five-user counting example

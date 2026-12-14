@@ -118,9 +118,15 @@ Whichever method, quote a range and the method name, and label any
 figure from method 2 or 3 "provisional".
 
 ### Funnels: the choices that change the number
-- **Open or closed.** A closed funnel counts only users who did step 1,
-  then 2; an open funnel counts anyone at each step. Closed fits
-  diagnosis of drop-off; open fits volume per step. State which.
+- **Open or closed.** A closed funnel counts only users who entered at
+  step 1; an open funnel counts a user from the first step they
+  qualify for. In both, a user who skips a step drops out of every
+  later step, and only the first run in the date range counts. Closed
+  fits ranking the leaks ("of those who started, how many
+  finished"); open fits sizing a step. State which, with the date
+  range and step order, and never quote one rate against the other
+  [S36620]. The numbered check is in the cro-specialist playbook
+  `playbooks/funnel-analysis.md` (plain text).
 - **Window.** Use one conversion window for every step (same session,
   or 7 days). A longer window raises every rate; never compare funnels
   with different windows.
