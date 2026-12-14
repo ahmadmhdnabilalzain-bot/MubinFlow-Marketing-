@@ -2,7 +2,6 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/hero.css';
 import './styles/panels.css';
-import './styles/index.css';
 import './styles/polish.css';
 import Lenis from 'lenis';
 import { SECTORS } from './data/sectors.js';
@@ -82,8 +81,9 @@ function wireScroll() {
       live = now;
       dots.forEach((d, j) => d.classList.toggle('on', j === now));
     }
-    const idx = document.querySelector('.index');
-    world?.setActive(idx.getBoundingClientRect().top > 0);
+    $$('.panel').forEach((pn) => pn.classList.toggle('act',
+      Number(pn.dataset.chapter) === now));
+    world?.setActive(true);
   };
   lenis.on('scroll', onScroll);
   addEventListener('scroll', onScroll, { passive: true });

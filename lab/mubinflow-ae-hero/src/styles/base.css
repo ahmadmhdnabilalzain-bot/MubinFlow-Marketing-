@@ -128,7 +128,8 @@ i::before { content: "\2192"; font-style: normal; display: block; }
 .rail a:hover span, .rail a:focus-visible span { opacity: 1; }
 
 .foot {
-  position: relative; z-index: 2; background: var(--ink);
+  position: relative; z-index: 2;
+  background: linear-gradient(transparent, rgb(16 21 28 / 0.9) 60%);
   padding: 28px var(--gutter); color: var(--on-ink-2);
   font-size: var(--fs-13);
 }

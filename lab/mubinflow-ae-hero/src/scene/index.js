@@ -1,4 +1,4 @@
-// The 3D world. Loaded lazily, after the text has painted.
+// The 3D world, loaded lazily after the text has painted.
 import {
   Color, CylinderGeometry, DirectionalLight, Fog, Group, HalfFloatType,
   HemisphereLight, Mesh, MeshBasicMaterial, NeutralToneMapping,
@@ -172,22 +172,32 @@ export function createWorld(opts) {
     const box = canvas.getBoundingClientRect();
     const placed = [];
     const order = [...items].sort((a, b) => b.focus - a.focus);
+    const wide = size.w > 760, pad = 8;
     order.forEach((it) => {
       v.set(it.p.x, 4.7, it.p.z).project(camera);
-      const x = (v.x * 0.5 + 0.5) * size.w;
-      const y = (-v.y * 0.5 + 0.5) * size.h;
+      let x = (v.x * 0.5 + 0.5) * size.w;
+      let y = (-v.y * 0.5 + 0.5) * size.h;
       const w = it.el.offsetWidth || 150;
-      const r = { l: box.left + x - w / 2, t: box.top + y - 18,
-        r: box.left + x + w / 2, b: box.top + y + 18 };
-      const inView = v.z < 1 && r.l > box.left + 8 && r.r < box.right - 8
-        && y > 70 && y < size.h - 24;
-      const hit = (o) => r.l < o.right + 10 && r.r > o.left - 10
-        && r.t < o.bottom + 6 && r.b > o.top - 6;
-      const clash = blockers.some(hit) || placed.some((o) => r.l < o.r + 8
-        && r.r > o.l - 8 && r.t < o.b + 4 && r.b > o.t - 4);
-      const wide = size.w > 760;
-      const show = inView && !clash && (wide || it.focus > 0.5)
-        && f < path.count - 1.5;
+      const near = v.z < 1 && x > -size.w * 0.1 && x < size.w * 1.1
+        && y > 50 && y < size.h + 20;
+      const lo = pad + w / 2;
+      x = Math.min(Math.max(x, lo), Math.max(lo, size.w - lo));
+      y = Math.min(Math.max(y, 74), size.h - 40);
+      const mk = (yy) => ({ l: box.left + x - w / 2, r: box.left + x + w / 2,
+        t: box.top + yy - 18, b: box.top + yy + 18 });
+      const clash = (r) => blockers.some((o) => r.l < o.right + 10
+        && r.r > o.left - 10 && r.t < o.bottom + 6 && r.b > o.top - 6)
+        || placed.some((o) => r.l < o.r + 8 && r.r > o.l - 8
+        && r.t < o.b + 4 && r.b > o.t - 4);
+      let show = near && (wide || it.focus > 0.5) && f < path.count - 1.5;
+      let r = mk(y);
+      if (show && clash(r)) {
+        const steps = [30, -30, 60, -60, 90, -90];
+        const dy = steps.find((d) => y + d > 74 && y + d < size.h - 40
+          && !clash(mk(y + d)));
+        if (dy === undefined) show = false;
+        else { y += dy; r = mk(y); }
+      }
       if (show) placed.push(r);
       it.el.style.transform = `translate(${(x - w / 2).toFixed(1)}px,`
         + `${y.toFixed(1)}px)`;
@@ -195,7 +205,6 @@ export function createWorld(opts) {
       it.el.classList.toggle('hot', it.hot > 0.5 || it.focus > 0.6);
     });
   }
-
   function pick() {
     ray.setFromCamera(pointer, camera);
     const hit = ray.intersectObjects(items.filter((i) => i.s.status === 'live')

@@ -26,5 +26,16 @@ await p.mouse.down();
 await p.waitForTimeout(400);
 await p.screenshot({ path: `${OUT}state-pressed.png`, clip });
 await p.mouse.up();
+await p.evaluate(() => document.querySelector('#s-insurance')
+  .scrollIntoView({ block: 'center' }));
+await p.waitForTimeout(2500);
+await p.screenshot({ path: `${OUT}state-active-card.png` });
+await p.locator('#s-insurance .card').hover();
+await p.waitForTimeout(600);
+await p.screenshot({ path: `${OUT}state-card-hover.png` });
+await p.locator('#s-insurance .shot').hover();
+await p.waitForTimeout(900);
+await p.screenshot({ path: `${OUT}state-claims-reveal.png` });
+await p.locator('#s-insurance .card').dispatchEvent('pointerdown');
 await b.close();
 console.log('states done');

@@ -11,7 +11,7 @@
 }
 .card.wide { max-inline-size: 38rem; }
 .panel.live .card { border-color: rgb(247 201 72 / 0.5); }
-.panel.soon .card { border-style: dashed; background: rgb(16 21 28 / 0.5); }
+.panel.soon .card { border-style: solid; background: rgb(16 21 28 / 0.5); }
 .kicker { display: flex; align-items: center; gap: 14px;
   margin-block-end: 18px; font-size: var(--fs-13); font-weight: 600; }
 .num { font-family: "IBM Plex Mono", ui-monospace, monospace;
@@ -42,13 +42,12 @@
 html:not(.has-3d) .card .icon { display: block; }
 .close .card h2 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.9rem); }
 
-.js .panel .card > * { opacity: 0; transform: translateY(26px); }
-.js .panel.in .card > * { opacity: 1; transform: none;
-  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease); }
-.js .panel.in .card > :nth-child(2) { transition-delay: 0.06s; }
-.js .panel.in .card > :nth-child(3) { transition-delay: 0.12s; }
-.js .panel.in .card > :nth-child(4) { transition-delay: 0.18s; }
-.js .panel.in .card > :nth-child(5) { transition-delay: 0.24s; }
+.js .panel .card, .js .panel .mega, .js .panel.close .btn {
+  opacity: 0; transform: translateY(26px); }
+.js .panel.in .card, .js .panel.in .mega, .js .panel.in.close .btn {
+  opacity: 1; transform: none;
+  transition: opacity 0.7s var(--ease), transform 0.7s var(--ease),
+    border-color 0.3s var(--ease), box-shadow 0.3s var(--ease); }
 
 @media (max-width: 899px), (max-aspect-ratio: 1/1) {
   .panel { align-items: flex-end; padding-block: 72px 36px;

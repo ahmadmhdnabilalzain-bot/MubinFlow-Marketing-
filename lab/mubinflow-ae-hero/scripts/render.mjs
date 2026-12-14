@@ -5,7 +5,6 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { SECTORS } from '../src/data/sectors.js';
 import { SECTOR_COPY, UI } from '../src/data/copy.js';
 import { ordered } from '../src/layout.js';
-import { glyphIcon } from '../src/poster.js';
 
 const MARKETING_START_URL = process.env.MARKETING_START_URL
   || 'https://marketing.mubinflow.ae/';
@@ -15,8 +14,10 @@ const sectors = ordered(SECTORS);
 const liveOnes = sectors.filter((s) => s.status === 'live');
 const soonOnes = sectors.filter((s) => s.status !== 'live');
 
+const CONTACT = process.env.CONTACT_URL || '/contact/';
+
 function hrefOf(s) {
-  return s.url ? URLS[s.url] : '#access';
+  return s.url ? URLS[s.url] : `${CONTACT}?product=${s.id}`;
 }
 
 function fullName(t, c) {
@@ -27,7 +28,7 @@ function fullName(t, c) {
 function action(t, s, extra = '') {
   const label = t.actions[s.action];
   const ext = s.url ? ' rel="noopener"' : '';
-  const attr = s.url ? '' : ` data-product="${s.id}"`;
+  const attr = '';
   return `<a class="btn ${s.status}${extra}" href="${hrefOf(s)}"${attr}`
     + `${ext}><span>${label}</span><i aria-hidden="true"></i></a>`;
 }
@@ -45,7 +46,7 @@ function hero(t, copy, lang) {
     const style = n === 0 ? 'live' : 'ghost';
     return `<li><p class="who">${fullName(t, copy[s.id])}</p>`
       + `<a class="btn ${style}" href="${hrefOf(s)}"`
-      + `${s.url ? ' rel="noopener"' : ` data-product="${s.id}"`}>`
+      + `${s.url ? ' rel="noopener"' : ''}>`
       + `<span>${t.actions[s.action]}</span><i aria-hidden="true"></i></a>`
       + `</li>`;
   });
@@ -75,7 +76,6 @@ function panel(t, copy, s, i) {
     + `data-chapter="${i + 1}" data-sector="${s.id}">`
     + `<div class="card"><p class="kicker"><span class="num">${num}</span>`
     + `<span class="status ${s.status}">${status}</span></p>`
-    + `${glyphIcon(s.form, s.status)}`
     + `<h2>${fullName(t, c)}</h2><p class="line">${esc(c.line)}</p>`
     + `${shot(t, s)}${action(t, s)}</div></section>`;
 }
@@ -94,43 +94,11 @@ function soonPanel(t, copy, n) {
 
 function closing(t, n) {
   return `<section class="panel close" data-chapter="${n + 1}">`
+    + `<h2 class="sr">${t.closeTitle}</h2>`
     + `<p class="mega" aria-hidden="true" dir="ltr">${t.mega[0]}`
     + `<b>${t.mega[1]}</b></p>`
-    + `<div class="card wide"><h2>${t.closeTitle}</h2>`
-    + `<p class="line">${t.closeLine}</p>`
-    + `<a class="btn live" href="#access"><span>${t.closeAction}</span>`
-    + `<i aria-hidden="true"></i></a></div></section>`;
-}
-
-function listing(t, copy) {
-  const rows = sectors.map((s) => {
-    const c = copy[s.id];
-    const st = s.status === 'live' ? t.live : t.soon;
-    const live = s.status === 'live';
-    return `<li class="row ${s.status}">${glyphIcon(s.form, s.status)}`
-      + `<div><h3>${fullName(t, c)}</h3>`
-      + `${live ? `<p>${esc(c.line)}</p>` : ''}</div>`
-      + `<span class="status ${s.status}">${st}</span>`
-      + `${live ? action(t, s) : ''}</li>`;
-  });
-  const opts = liveOnes.map((s) => `<option value="${s.id}">${t.brand} - `
-    + `${esc(copy[s.id].name)}</option>`);
-  return `<section class="index" id="family"><div class="wrap">`
-    + `<h2>${t.listTitle}</h2><p class="lead">${t.listLead}</p>`
-    + `<ul class="rows">${rows.join('')}</ul>`
-    + `<form class="access" id="access" novalidate>`
-    + `<h3>${t.formTitle}</h3><p>${t.formLead}</p><div class="fields">`
-    + `<label>${t.fName}<input name="name" autocomplete="name"></label>`
-    + `<label>${t.fEmail}<input name="email" type="email" dir="ltr" `
-    + `autocomplete="email"></label>`
-    + `<label>${t.fCompany}<input name="company" `
-    + `autocomplete="organization"></label>`
-    + `<label>${t.fProduct}<select name="product"><option value="">`
-    + `${t.fAny}</option>${opts.join('')}</select></label></div>`
-    + `<button class="btn live" type="submit"><span>${t.fSend}</span>`
-    + `<i aria-hidden="true"></i></button>`
-    + `<p class="note" data-note hidden>${t.formPreview}</p></form>`
-    + `</div></section>`;
+    + `<a class="btn live" href="${CONTACT}"><span>${t.closeAction}`
+    + `</span><i aria-hidden="true"></i></a></section>`;
 }
 
 function page(lang) {
@@ -160,12 +128,13 @@ document.documentElement.classList.add('js')</script>
 <script type="module" src="/src/entry-${lang}.js"></script>
 </head>
 <body>
-<a class="skip" href="#family">${t.skip}</a>
+<a class="skip" href="#top">${t.skip}</a>
 <header class="bar"><a class="logo" href="/${lang}/" aria-label="${
   t.brand}"><img src="/brand/mubinflow-wordmark-paper.svg" alt="${
-  t.brand}" width="150" height="21"></a><nav><a href="#family">${
-  t.nav}</a><a class="lang" lang="${t.other.code}" hreflang="${
-  t.other.code}" href="/${t.other.code}/">${t.other.label}</a></nav>
+  t.brand}" width="150" height="21"></a><nav>
+<a class="lang" lang="${t.other.code}"
+hreflang="${t.other.code}" href="/${t.other.code}/">${t.other.label}</a>
+</nav>
 </header>
 <div class="stage" aria-hidden="true">
 ${poster(t, lang)}<canvas id="world"></canvas>
@@ -175,7 +144,6 @@ ${poster(t, lang)}<canvas id="world"></canvas>
 ${hero(t, copy, lang)}
 ${panels.join('\n')}
 ${closing(t, liveOnes.length + 1)}
-${listing(t, copy)}
 </main>
 <footer class="foot"><p>${t.footer}</p><p>${t.licence}</p></footer>
 </body>
