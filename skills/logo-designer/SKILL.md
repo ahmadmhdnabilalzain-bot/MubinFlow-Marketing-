@@ -114,8 +114,7 @@ The owner quoted no automated task for this role. The default holds.
   decision data; run the kit; send `logo-brief` and `logo-routes` for
   review to the Creative Director, their signer; hand signed work to
   their consumers: the Graphic Designer, the Business Kit Designer
-  (`logo-routes`; cards and stamp after the logo is confirmed), the
-  Arabic Editor (`logo-brief`).
+  (`logo-routes`; cards, stamp once confirmed), the Arabic Editor.
 - Inside a standing release (level 2 only; the task names the record,
   `template-reexport-rules`): re-export a signed-off logo file in a
   new size or format a signed-off template covers.
