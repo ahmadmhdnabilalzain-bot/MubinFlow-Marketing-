@@ -101,3 +101,111 @@ Expected: a survey item set; word-count scales need hundreds of
   mentions for a stable score.
 
 File: frameworks/brand-perception-tracking.md Choosing
+
+### Q76
+What cell limit does Google Sheets have, and what is the Connected
+Sheets extract limit?
+
+Expected: 20 million cells or 100 MB; extracts up to 500,000 rows or 5
+  million cells; pivots over up to 200,000 rows [S14131].
+
+File: frameworks/spreadsheet-methods.md Limits re-read
+
+### Q77 (expert)
+A raw event export of one million rows by 15 columns: sheet?
+
+Expected: 15 million cells, near the limit and slow; use the warehouse
+  and a Connected Sheets pivot.
+
+File: frameworks/spreadsheet-methods.md Method checks 1
+
+### Q78 (selection)
+Exploring a cut versus a fixed monthly report table: pivot or SUMIFS?
+
+Expected: pivot for exploring; SUMIFS for a report that must stay fixed.
+
+File: frameworks/spreadsheet-methods.md Choosing
+
+### Q79
+Ten orders: nine near AED 110 and one of AED 3,000. What does the
+z-score say and what does the modified z say?
+
+Expected: z about 2.85 (masked by the outlier); modified z (median,
+  MAD) about 169 [S14132].
+
+File: frameworks/data-cleaning-decisions.md Outliers
+
+### Q80 (expert)
+The AED 3,000 order is a real corporate order. What do you do?
+
+Expected: keep in totals; show median and a trimmed view beside the
+  mean; log the label "real extreme".
+
+File: frameworks/data-cleaning-decisions.md Decision rules 3
+
+### Q81 (selection)
+Skewed order values on a small sample: plain z-score or modified z?
+
+Expected: modified z (median and MAD); plain z fits large symmetric
+  series.
+
+File: frameworks/data-cleaning-decisions.md Choosing
+
+### Q82
+State the two key assumptions of CausalImpact.
+
+Expected: controls not affected by the intervention; the control to
+  treated relationship stays stable after the pre-period [S14133].
+
+File: library/g7/playbook-causal-readout.md Settings and a run
+
+### Q83 (expert)
+DiD gives +14.9 orders a week on one control city. What do you add?
+
+Expected: one control is weak; show pre-trend plot, placebo, sensitivity
+  range across control sets and windows; wording "associated with" until
+  the gate passes.
+
+File: library/g7/playbook-causal-readout.md Decision rules
+
+### Q84 (selection)
+One treated emirate, five untouched controls, 40 pre-weeks: DiD,
+CausalImpact or a test?
+
+Expected: CausalImpact or synthetic control fits one treated unit with
+  several controls; a test is better if it can still run.
+
+File: library/g7/playbook-causal-readout.md Choosing
+
+### Q85
+Five cut p-values 0.004, 0.013, 0.021, 0.04, 0.20: how many survive
+Holm at 0.05?
+
+Expected: one (0.004 against 0.01); 0.013 is above 0.0125, so stop
+  [S14134].
+
+File: library/g7/playbook-statistics-readout.md Run
+
+### Q86 (expert, selection)
+Screening 60 segments for leads to test: Holm or Benjamini-Hochberg?
+
+Expected: Benjamini-Hochberg (false discovery rate) for screening many
+  cuts; Holm for a few planned costly claims.
+
+File: library/g7/playbook-statistics-readout.md Choosing
+
+### Q87
+How many per group are needed to see 2 to 3 per cent response?
+
+Expected: about 3,800 per group; a 2,000 holdout cannot show it.
+
+File: library/g7/playbook-customer-analytics.md Holdout size
+
+### Q88 (expert, selection)
+Score used to rank a fixed contact list versus to compute profit per
+contact: calibration needed?
+
+Expected: rank only needs discrimination; profit per contact needs
+  calibrated probabilities [S14135].
+
+File: library/g7/playbook-customer-analytics.md Choosing

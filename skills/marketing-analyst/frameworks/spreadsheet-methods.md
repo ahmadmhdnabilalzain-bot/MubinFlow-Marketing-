@@ -61,3 +61,55 @@ turnover band, call booked yes/no). Qualified lead =
 = spend over that count, with AED 900 as the red threshold. A second
 tab keeps the 30 to 60 day cohort view: leads by creation month
 against proposals reached.
+
+## Limits re-read 2026-12-14 [S14131]
+Google's Drive limits page, read today, gives for spreadsheets created
+in or converted to Google Sheets: up to 20 million cells or 100 MB;
+converting an Excel file removes any cell above 50,000 characters;
+Connected Sheets (a sheet over a warehouse table) allows pivots over up
+to 200,000 rows and extracts of up to 500,000 rows or 5 million cells
+[S14131]. So a raw event export belongs in the warehouse and a pivot
+through Connected Sheets, not in a pasted tab. The 20 million cell
+figure agrees with the earlier reading.
+
+## Method checks (run)
+1. **Cell budget.** Cells = rows x columns. A daily table by campaign
+   for 3 clients over 2 years with 12 columns: 3 x 730 x 20 campaigns x
+   12 is about 526,000 cells, well inside the limit; a raw event export of
+   one million rows by 15 columns is 15 million cells, which is not.
+2. **Pivot reproduces the platform total** before any other cut, within
+   the tolerance in the shared quality table.
+3. **Rates as total over total** by `SUMIFS` ratio, never `AVERAGE` of a
+   rate column; test it against a weighted case.
+4. **Mapping check cell.** Count of "UNMAPPED" rows and their spend.
+5. **Locked ranges** on formulas and a changelog tab with date and who.
+
+## Decision rules
+1. Warehouse above about 5 million cells or when a sheet recalculates
+   slowly `[judgment]`.
+2. Hub-and-spoke, never chained IMPORTRANGE [S108].
+3. Inputs, calculations and outputs on separate tabs; inputs in one
+   colour.
+4. No hard-coded numbers inside formulas; assumptions in labelled cells.
+5. A sheet shared with a client is a copy of values, not the working
+   file.
+
+## Traps
+- Averaging rates across rows.
+- Merged cells inside the data, which break pivots.
+- A total row inside the data range, doubling a pivot.
+- A formula that silently skips text-formatted numbers.
+- Arabic text in a lookup key with a hidden space.
+
+## Choosing
+- Sheet: fits ad hoc cuts, pacing and small tables for one to three
+  clients; a warehouse fits many clients or raw events.
+- Connected Sheets: fits a pivot over a big warehouse table for a
+  client who lives in Sheets; a dashboard fits repeated views.
+- Excel: fits a client who sends Excel files; convert with the 50,000
+  character rule in mind.
+- Pivot table versus formulas: pivot for exploring, `SUMIFS` for a
+  report that must stay fixed.
+Choose by size, number of readers and how often it refreshes.
+
+Sources: [S105], [S108], [S14131].

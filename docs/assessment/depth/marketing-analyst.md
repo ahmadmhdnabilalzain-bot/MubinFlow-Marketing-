@@ -27,8 +27,8 @@ deepened. Examples, checklists and templates are not scored.
   left: TikTok and Google test pages unread
 - 2 frameworks/dashboard-tool.md
   lacks Choosing,rules
-- 1 frameworks/data-cleaning-decisions.md
-  lacks Choosing,dated src,rules
+- 2 frameworks/data-cleaning-decisions.md
+  left: 3.5 modified z cut-off not on the page read
 - 2 frameworks/data-quality-checks.md
   left: tolerance table lives in measurement pack
 - 2 frameworks/incident-note-format.md
@@ -57,8 +57,8 @@ deepened. Examples, checklists and templates are not scored.
   left: other retired benchmarks unread
 - 2 frameworks/signal-vs-noise.md
   lacks Choosing,traps
-- 1 frameworks/spreadsheet-methods.md
-  lacks Choosing,traps,rules
+- 2 frameworks/spreadsheet-methods.md
+  left: Excel limits pages unread
 - 0 frameworks/sql-and-bigquery.md
   lacks Choosing,traps,dated src,rules (before this pass)
 - 2 frameworks/staged-budget-format.md
@@ -78,12 +78,12 @@ deepened. Examples, checklists and templates are not scored.
 - 3 library/g7/multiple-comparisons.md
 - 2 library/g7/organic-analytics.md
   lacks traps,dated src,depth
-- 0 library/g7/playbook-causal-readout.md
-  lacks Choosing,traps,dated src,rules,depth
-- 0 library/g7/playbook-customer-analytics.md
-  lacks Choosing,traps,dated src,rules,depth
-- 0 library/g7/playbook-statistics-readout.md
-  lacks Choosing,traps,dated src,rules,depth
+- 2 library/g7/playbook-causal-readout.md
+  left: did not run CausalImpact itself
+- 2 library/g7/playbook-customer-analytics.md
+  left: no PDPL profiling page read
+- 2 library/g7/playbook-statistics-readout.md
+  left: stat-checks script not re-run
 - 3 library/g7/power-by-metric.md
 - 3 library/g7/promotion-lift.md
 - 3 library/g7/propensity-churn.md
@@ -219,3 +219,13 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: no standard for report content read
 - frameworks/brand-perception-tracking.md: 0 to 2
   left: no Arabic lexicon source read
+- frameworks/spreadsheet-methods.md: 1 to 2
+  left: Excel limits pages unread
+- frameworks/data-cleaning-decisions.md: 1 to 2
+  left: 3.5 modified z cut-off not on the page read
+- library/g7/playbook-causal-readout.md: 0 to 2
+  left: did not run CausalImpact itself
+- library/g7/playbook-statistics-readout.md: 0 to 2
+  left: stat-checks script not re-run
+- library/g7/playbook-customer-analytics.md: 0 to 2
+  left: no PDPL profiling page read

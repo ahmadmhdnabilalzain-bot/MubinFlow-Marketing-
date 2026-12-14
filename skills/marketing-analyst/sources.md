@@ -1762,3 +1762,54 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: agreement corrected for chance, Landis and Koch bands, magnitude
   guidelines contested, prevalence and number of codes affect kappa
+## S14131
+- title: Files you can store in Google Drive (limits)
+- publisher: Google Drive Help
+- url: https://support.google.com/drive/answer/37603
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sheets up to 20 million cells or 100MB, cells over 50,000
+  characters removed on Excel conversion, Connected Sheets 200k pivot rows and
+  500k extract rows
+## S14132
+- title: Detection of outliers (e-Handbook of Statistical Methods)
+- publisher: NIST
+- url: https://www.itl.nist.gov/div898/handbook/eda/section3/eda35h.htm
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: outlier may be bad data or real variation, do not simply delete,
+  labelling accommodation identification, masking and swamping, robust
+  techniques
+## S14133
+- title: CausalImpact: inferring causal impact using Bayesian structural
+  time-series models
+- publisher: Google
+- url: https://google.github.io/CausalImpact/CausalImpact.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: controls must not be affected by the intervention, control
+  relationship stable after the pre-period, standardize.data default,
+  prior.level.sd 0.01, nseasons for day-of-week, bsts custom models
+## S14134
+- title: Holm-Bonferroni method
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Holm%E2%80%93Bonferroni_method
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: step-down procedure controlling family-wise error rate, sorted
+  p-values against alpha over m minus k, uniformly more powerful than
+  Bonferroni, no independence needed
+## S14135
+- title: Probability calibration (scikit-learn user guide)
+- publisher: scikit-learn
+- url: https://scikit-learn.org/stable/modules/calibration.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: calibration curves as reliability diagrams, Brier score and log
+  loss assess calibration and refinement together, a lower Brier loss does not
+  necessarily mean better calibration
