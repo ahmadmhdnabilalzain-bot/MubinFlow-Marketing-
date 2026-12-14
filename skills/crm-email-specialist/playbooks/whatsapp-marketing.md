@@ -1,8 +1,11 @@
 # Playbook: WhatsApp marketing
 
-Verified: 2026-12-10. WhatsApp rules, prices and limits change on fixed
-quarterly dates; re-check the pages in [sources](../sources.md) before
-every new client build and every quarter.
+Verified: 2026-12-10; limits, pacing, pausing, throughput,
+interactive limits and the API sunset re-read 2026-12-14 [S17900] to
+[S17903], [S17928] to [S17932]. Prices are not read here: see the
+cost model. WhatsApp rules, prices and limits change on fixed
+quarterly dates; re-check the pages in [sources](../sources.md)
+before every new client build and every quarter.
 
 Trigger: a client wants broadcasts, click-to-WhatsApp follow-up,
 reminders, order updates or a bot. In the UAE it is usually the first
@@ -41,18 +44,23 @@ status, `budget-allocation` (message spend and pacing).
    window and which template each uses.
 5. Plan the send inside limits. New business portfolios start at 250
    unique business-initiated recipients in a rolling 24 hours, shared
-   across the portfolio's numbers; tiers rise to 2,000,
-   10,000, 100,000 and unlimited with verification or quality and
-   usage [S14]. A per-user marketing cap also exists and is not
-   published; error 131049 means wait at least 24 hours [S15].
-   Done when planned daily volume fits the tier, with the ramp written.
-6. Keep quality. Quality is judged on blocks, reports and mutes over
-   seven days [S14]; low-rated templates are paused for 3 hours, then
-   6, then disabled [S46]. Keep marketing frequency to no more than
-   one or two a week per contact [judgment] and give a clear stop word.
+   across the portfolio's numbers; 2,000 comes from verification or
+   2,000 delivered messages in 30 days, then each tier rises by
+   itself within 6 hours when quality is high and half the limit was
+   used in the last 7 days [S17900]. A per-user marketing cap also
+   exists and is not published; error 131049 means wait at least 24
+   hours and never loop the retry [S17902]. Done when planned daily
+   volume fits the tier, with the ramp written.
+6. Keep quality. A new or unrated template is paced: held until
+   feedback arrives, and dropped with error 132015 if feedback is bad
+   [S17901]. A red template is paused 3 hours, then 6, then disabled;
+   edit it and it returns to review [S17928]. Keep marketing frequency
+   to no more than one or two a week per contact [judgment] and give
+   a clear stop word. Send a new template to a small group first.
 7. Use structure where it helps. Inside a session (the 24-hour window)
    an interactive message offers up to 3 reply buttons with titles up to
-   20 characters, or a list of up to 10 rows [S43][S44]. Template
+   20 characters, or a list with up to 10 sections and 10 rows in all
+   [S17931]. Template
    buttons have their own limits (up to 10 buttons, label 25
    characters): read them in the platform-specs pack
    ([platform-specs](../../platform-specs/SKILL.md), WhatsApp file).
@@ -87,7 +95,7 @@ status, `budget-allocation` (message spend and pacing).
 - Contact asks to stop: honour at once and record it; do not ask them
   to confirm [S13].
 - Marketing on Cloud API ends on 13 October 2027; accounts created from
-  13 April 2027 cannot send marketing on it [S77]. Choose a provider
+  13 April 2027 cannot send marketing on it [S17930]. Choose a provider
   that already sends marketing through the Marketing Messages API.
 - A template's category is policed after approval: run the weekly
   `correct_category` audit in the cost model and treat a mismatch as a
@@ -116,6 +124,19 @@ The category follows the content, not the cost [S11][S76].
   language from the stored choice, with a one-tap choice for contacts
   with none (see [UAE](../uae.md)).
 
+## Choosing
+
+- Under 2,000 opted-in contacts, one offer: a single marketing
+  template to the whole list, tested on 20 staff numbers first. Not a
+  split: the tier and quality both punish a clumsy first send.
+- A launch to a large list: batches inside the tier over several
+  days, the clicked tier first ([volume ramp](../frameworks/volume-ramp.md)).
+  Not one day at the cap.
+- Replies from an ad click: answer free-form inside the window. Not a
+  template: none is needed while the 24-hour window is open [S17932].
+- A bot for answers: a flow with a person behind it, tested. Not
+  a bot with no hand-over [S13].
+
 ## Quality gate
 
 Proof of opt-in, template category reason, cost line, window map, tier
@@ -137,8 +158,11 @@ fit, hand-over test, release gate named.
   free 1,000 a month [S10].
 - A bot that cannot reach a person: breaches the escalation rule [S13].
 - Throughput assumptions: the default is 80 messages per second per
-  number, far above what a small client sends [S45]; the limit that
-  bites is the 24-hour recipient tier.
+  number (20 if the number is also on the Business app), far above
+  what a small client sends [S17929]; the limit that bites is the
+  24-hour recipient tier.
+- Launching an untested template at full list: pacing holds it, then a
+  bad signal drops every held message [S17901].
 
 ## Effort
 

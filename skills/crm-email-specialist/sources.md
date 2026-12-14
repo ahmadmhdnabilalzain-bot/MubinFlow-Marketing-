@@ -2043,3 +2043,65 @@
   resend; SMS checks the phone number so profiles sharing one number skip each
   other; an A/B test is cancelled when every person in the pool is skipped; a
   shortened window still waits out the old one
+
+## S17928
+- title: Template pausing
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/templates/template-pausing
+- published: 2026-06-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: a red template is paused 3 hours the first time, 6 hours the
+  second, disabled the third; a paused template is rejected by the API, not
+  charged and not counted against the limit; pacing pauses need a manual
+  unpause by API or WhatsApp Manager; pause alerts by WhatsApp Manager, email
+  and the message_template_status_update webhook; an edit sends the template
+  back to review; appeals need a sample and are decided within 24 hours
+
+## S17929
+- title: Throughput
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/throughput
+- published: 2026-06-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: 80 messages a second per number by default, up to 1,000 by
+  automatic upgrade (unlimited portfolio limit, 100,000 or more unique
+  recipients a day on the number, quality yellow or better); 20 for a number
+  shared with the Business app; error 130429 over the rate; inbound and
+  outbound both count; webhook servers must take 3 times the outgoing traffic;
+  use media IDs, not URLs
+
+## S17930
+- title: Marketing Messages API for WhatsApp overview
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/marketing-messages/overview
+- published: 2026-12-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cloud API stops sending marketing messages on 13 October 2027;
+  accounts created from 13 April 2027 cannot send marketing on it; service,
+  authentication and utility stay on Cloud API; reclassified utility messages
+  must route to the Marketing Messages API; features: GIFs, time-to-live,
+  delivery optimisation, benchmarks
+
+## S17931
+- title: Interactive reply buttons and list messages
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/interactive-reply-buttons-messages
+- published: 2026-11-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 3 reply buttons, title up to 20 characters, body up to
+  1,024; list message up to 10 sections with 10 rows in total, one list button
+
+## S17932
+- title: Send messages
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/business-messaging/whatsapp/messages/send-messages
+- published: 2026-11-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: a 24-hour customer service window starts when a user messages or
+  calls and resets on each new message; inside it free-form service messages
+  need no template; outside it only approved templates
