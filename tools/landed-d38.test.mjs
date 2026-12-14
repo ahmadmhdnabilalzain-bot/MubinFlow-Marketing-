@@ -39,12 +39,15 @@ const FILES = {
   'marketing-strategist': [
     'playbooks/competitor-analysis', 'playbooks/budget-forecast',
     'frameworks/strategy-kernel', 'playbooks/objectives-kpi-tree',
+    'frameworks/content-planning', 'frameworks/emerging-channels',
+    'frameworks/lifecycle-strategy',
+    'frameworks/content-inventory-and-authorship',
   ],
 };
 const IDS = {
   'cro-specialist': [15700, 15727],
   'performance-lead': [15708, 15718],
-  'marketing-strategist': [15700, 15703],
+  'marketing-strategist': [15700, 15707],
 };
 
 test('each deepened file has a Choosing section', () => {

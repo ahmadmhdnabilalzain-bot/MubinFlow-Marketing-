@@ -81,3 +81,103 @@ What does it mean when a floor target is missed?
 
 Expected answer: The diagnosis is reopened.
 File: `playbooks/objectives-kpi-tree.md`
+
+### D38-Q13 (core)
+What does Google say about AEO and GEO work for its AI features?
+
+Expected answer: From Google's side it is SEO; the best practices still apply.
+File: `frameworks/emerging-channels.md`
+
+### D38-Q14 (expert)
+What is query fan-out?
+
+Expected answer: The model issues related concurrent queries to retrieve more
+results for one user query.
+File: `frameworks/emerging-channels.md`
+
+### D38-Q15 (selection)
+A client wants an AI search line promising a citation: reply?
+
+Expected answer: Decline the promise; plan accuracy, structure and first-hand
+content, audited monthly.
+File: `frameworks/emerging-channels.md`
+
+### D38-Q16 (core)
+When may a business start a WhatsApp conversation?
+
+Expected answer: Only with an approved message template, after opt-in; free
+replies are allowed inside the 24-hour window.
+File: `frameworks/lifecycle-strategy.md`
+
+### D38-Q17 (expert)
+What does the 24-hour window do?
+
+Expected answer: It opens and resets with each user message and allows non-
+template replies.
+File: `frameworks/lifecycle-strategy.md`
+
+### D38-Q18 (selection)
+A list with no consent records: what is planned?
+
+Expected answer: Build opt-in first; plan nothing else for that list.
+File: `frameworks/lifecycle-strategy.md`
+
+### D38-Q19 (core)
+Name two Google questions that test people-first content.
+
+Expected answer: Is the heading descriptive and not exaggerated; are you mainly
+summarising others; is it made mainly for rankings.
+File: `frameworks/content-planning.md`
+
+### D38-Q20 (expert)
+What does Google say about a page for every fan-out query?
+
+Expected answer: Doing it mainly to manipulate rankings violates the scaled
+content abuse policy.
+File: `frameworks/content-planning.md`
+
+### D38-Q21 (selection)
+Small team with expertise: weekly volume or fewer deeper pieces?
+
+Expected answer: Fewer deeper pieces with first-hand detail and one hub series.
+File: `frameworks/content-planning.md`
+
+### D38-Q22 (core)
+What is commodity content?
+
+Expected answer: Content from common knowledge anyone could produce, such as 7
+tips for first-time buyers.
+File: `frameworks/content-inventory-and-authorship.md`
+
+### D38-Q23 (selection)
+Large old site: add content or inventory first?
+
+Expected answer: Inventory first; merge, update or retire thin pages.
+File: `frameworks/content-inventory-and-authorship.md`
+
+### D38-Q24 (expert)
+What must an AI-assisted draft have before publication?
+
+Expected answer: A named human who checks facts and adds what the client alone
+knows.
+File: `frameworks/content-inventory-and-authorship.md`
+
+### D38-Q25 (core)
+May a Business Profile name carry a tagline?
+
+Expected answer: No; it must be the real-world name with no taglines, store
+codes or trademark signs.
+File: `library/l3/multi-location.md`
+
+### D38-Q26 (expert)
+Can a Business Profile description carry links or promotions?
+
+Expected answer: No links, and it may not lead on promotions or prices.
+File: `library/l3/multi-location.md`
+
+### D38-Q27 (selection)
+Franchise with many outlets: what central rule?
+
+Expected answer: A one-page rule set for names, photos, replies and offers,
+audited quarterly.
+File: `library/l3/multi-location.md`

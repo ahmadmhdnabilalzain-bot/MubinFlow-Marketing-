@@ -10,23 +10,23 @@ Format: path, score, what is missing.
 - frameworks/audience-knowledge.md: 0: no Choosing, few sources, thin traps
 - frameworks/concept-generation-and-validation.md:
   0: no Choosing, few sources, undated
-- frameworks/content-inventory-and-authorship.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- frameworks/content-planning.md: 0: no Choosing, few sources, thin traps
+- 0>1 frameworks/content-inventory-and-authorship.md - method plus two Google
+  pages
+- 0>2 frameworks/content-planning.md - no UAE content-demand data
 - frameworks/crisis-and-complaint-response.md:
   0: no Choosing, few sources, thin traps
 - frameworks/decide-under-uncertainty.md:
   0: no Choosing, few sources, undated, traps or rules t
 - frameworks/derive-the-plan.md:
   0: no Choosing, few sources, undated, traps or rules t
-- frameworks/emerging-channels.md: 0: no Choosing, few sources
+- 0>2 frameworks/emerging-channels.md - vendor pages for other channels unread
 - frameworks/events-and-sponsorship.md: 0: no Choosing, few sources, thin traps
 - frameworks/forecast-peak-budget.md:
   0: no Choosing, few sources, undated, traps or rules t
 - frameworks/growth-models.md:
   0: no Choosing, few sources, undated, traps or rules t
 - frameworks/gulf-audience-research.md: 0: no Choosing, few sources, thin traps
-- frameworks/lifecycle-strategy.md: 0: no Choosing, few sources, thin traps
+- 0>2 frameworks/lifecycle-strategy.md - UAE marketing law pages unreadable
 - frameworks/media-buying-brief.md: 0: no Choosing, few sources, thin traps
 - frameworks/meeting-craft.md: 0: no Choosing, few sources, thin traps
 - frameworks/micro-business-plan.md: 0: no Choosing, few sources, thin traps
@@ -112,7 +112,7 @@ Format: path, score, what is missing.
 - library/g9/voice-strategy.md: 1: few sources, undated
 - library/l3/abm.md: 1: few sources, undated
 - library/l3/behaviour-change-campaigns.md: 1: undated
-- library/l3/multi-location.md: 1: few sources, undated
+- 1>2 library/l3/multi-location.md - franchise rules not sourced
 - library/l3/operating-model.md: 1: few sources, undated
 - library/l3/pr-and-comms.md: 1: undated
 - library/l3/pr-plan.md: 1: few sources, undated

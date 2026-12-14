@@ -1116,3 +1116,39 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: 1 to 10 diagnostic, not an auction input
+
+## S15704
+- title: Creating helpful, reliable, people-first content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: self-assessment questions; automation and summarising warnings
+
+## S15705
+- title: Optimizing for generative AI features on Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/ai-features
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SEO still applies; AEO and GEO are SEO; non-commodity content
+
+## S15706
+- title: WhatsApp Business Messaging Policy
+- publisher: WhatsApp
+- url: https://business.whatsapp.com/policy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: opt-in; opt-out; templates; 24-hour window; regulated verticals
+
+## S15707
+- title: Guidelines for representing your business on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3038177
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: real-world name; no taglines in name; one profile; no links
