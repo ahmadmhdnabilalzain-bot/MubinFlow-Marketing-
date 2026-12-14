@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera path</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/path.css">
+<link rel="stylesheet" href="/src/chrome.css">
+</head>
+<body>
+<main>
+  <div class="pin">
+    <canvas class="stage" id="c"></canvas>
+    <section class="panel"><div class="tag">1 / 4</div><h2>Four objects.</h2>
+      <p>One studio, four pieces. The camera starts wide and unhurried.
+      </p></section>
+    <section class="panel"><div class="tag">2 / 4</div><h2>Move in.</h2>
+      <p>The camera dollies to the brass. Focus pulls and the room melts.
+      </p></section>
+    <section class="panel"><div class="tag">3 / 4</div><h2>Light it.</h2>
+      <p>Dusk. The lantern is the only warm thing left in the room.
+      </p></section>
+    <section class="panel"><div class="tag">4 / 4</div><h2>Settle.</h2>
+      <p>A last turn to the marble. The light warms to a close.
+      </p></section>
+  </div>
+  <div class="stills">
+    <figure><picture>
+        <source media="(max-width: 700px)"
+          srcset="/stills/01-path-0-tall.jpg">
+        <img src="/stills/01-path-0-wide.jpg"
+          alt="" loading="lazy"></picture>
+      <figcaption><div class="tag">1 / 4</div><h2>Four objects.</h2>
+        <p>One studio, four pieces. The camera starts wide and unhurried.
+        </p></figcaption></figure>
+    <figure><picture>
+        <source media="(max-width: 700px)"
+          srcset="/stills/01-path-1-tall.jpg">
+        <img src="/stills/01-path-1-wide.jpg"
+          alt="" loading="lazy"></picture>
+      <figcaption><div class="tag">2 / 4</div><h2>Move in.</h2>
+        <p>The camera dollies to the brass. Focus pulls and the room melts.
+        </p></figcaption></figure>
+    <figure data-tone="dark"><picture>
+        <source media="(max-width: 700px)"
+          srcset="/stills/01-path-2-tall.jpg">
+        <img src="/stills/01-path-2-wide.jpg"
+          alt="" loading="lazy"></picture>
+      <figcaption><div class="tag">3 / 4</div><h2>Light it.</h2>
+        <p>Dusk. The lantern is the only warm thing left in the room.
+        </p></figcaption></figure>
+    <figure><picture>
+        <source media="(max-width: 700px)"
+          srcset="/stills/01-path-3-tall.jpg">
+        <img src="/stills/01-path-3-wide.jpg"
+          alt="" loading="lazy"></picture>
+      <figcaption><div class="tag">4 / 4</div><h2>Settle.</h2>
+        <p>A last turn to the marble. The light warms to a close.
+        </p></figcaption></figure>
+  </div>
+</main>
+<div class="hud" data-note></div>
+<script type="module" src="/src/demos/01-path.js"></script>
+</body>
+</html>

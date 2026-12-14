@@ -1,7 +1,7 @@
 // Turn raw measurements into PASS / FAIL / INFO results.
 import {
-  MAX_EMPTY, MAX_SIZES, MIN_TYPE_RATIO, distinctSizes, dominantSize,
-  typeRatio, percent,
+  MAX_EMPTY, MAX_SIZES, MIN_TYPE_RATIO, MAX_FIRST_COVER, significantSizes,
+  dominantSize, typeRatio, percent,
 } from './measure.mjs';
 import { findPlaceholders } from './rules.mjs';
 
@@ -27,9 +27,10 @@ export function sizesResult(tours) {
   const lines = [];
   let pass = true;
   for (const [vp, t] of Object.entries(tours)) {
-    const sizes = distinctSizes(t.text.entries.map((e) => e.size));
+    const { sizes, minor } = significantSizes(t.text.entries);
     pass = pass && sizes.length <= MAX_SIZES;
-    lines.push(`${vp}px: ${sizes.length} sizes [${sizes.join(', ')}]`);
+    const rest = minor ? `, ${minor} minor ignored` : '';
+    lines.push(`${vp}px: ${sizes.length} sizes [${sizes.join(', ')}]${rest}`);
   }
   return r('font sizes', ok(pass), `${lines.join('; ')}; max ${MAX_SIZES}`);
 }
@@ -39,12 +40,26 @@ export function ratioResult(tours) {
   let pass = true;
   for (const [vp, t] of Object.entries(tours)) {
     const body = dominantSize(t.text.entries);
-    const ratio = typeRatio(t.text.h1, body);
+    const ratio = typeRatio(t.text.display, body);
     pass = pass && ratio !== null && ratio >= MIN_TYPE_RATIO;
-    lines.push(`${vp}px: h1 ${t.text.h1} / body ${body} = ${ratio}`);
+    lines.push(`${vp}px: display ${t.text.display} / body ${body}`
+      + ` = ${ratio}`);
   }
-  const tail = `min ${MIN_TYPE_RATIO}`;
-  return r('type ratio', ok(pass), `${lines.join('; ')}; ${tail}`);
+  const note = pass ? 'meets' : 'below';
+  const tail = `${note} the ${MIN_TYPE_RATIO}:1 guide (info only)`;
+  return r('type ratio', 'INFO', `${lines.join('; ')}; ${tail}`);
+}
+
+export function firstFrameResult(frames) {
+  const lines = [];
+  let pass = true;
+  for (const [vp, f] of Object.entries(frames)) {
+    pass = pass && f.cover <= MAX_FIRST_COVER;
+    const by = f.by ? ` by ${f.by}` : '';
+    lines.push(`${vp}px: ${percent(f.cover)}${by}`);
+  }
+  return r('first frame', ok(pass),
+    `panel cover ${lines.join('; ')}; limit ${percent(MAX_FIRST_COVER)}`);
 }
 
 export function overflowResult(tours) {

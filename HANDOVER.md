@@ -198,6 +198,34 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 14 December, 21:50 UTC (4jd to 4jf: the agent does it alone)
+
+- Owner rulings: the lead makes nothing for the agent (4jd);
+  everything is for the agent, in the repo, usable through the
+  platform runner (4je); permanent GPU storage approved (4jf: 60 GB
+  network volume in EU-RO-1, id in platform config only).
+- Merged: the binding web never list, 42 items (L, S, I, M, C, T,
+  D groups) in `checklists/anti-patterns*.md`, titles in SKILL.md
+  and in the agent file's role note; 22 adversarial eval cases; the
+  site-bar-check calibration (type ratio is INFO only).
+- An audit of the production path found that the web agent cannot
+  write, build, preview, see pictures, run the checks or reach GPU
+  media. Platform units are running to close it:
+  - `claude/plat-vision`: pictures reach the model.
+  - `claude/plat-check`: a `site_check` tool at eight widths.
+  - `claude/plat-workspace`: a `site_workspace` tool (write, seed,
+    install, build in a sandbox, preview ids).
+  - `claude/plat-hygiene`: no pack line asks for a command the
+    agent cannot run.
+  - `claude/agent-toolbox`: a Runpod Serverless studio (Z-Image,
+    Blender) behind `media_make` and `media_render`, open to the web
+    developer.
+- The lead wires shared registries (`MARKETING_TOOLS`, `TOOLS`, org
+  tool lists, `host-prod/src/queue.ts`) when the units land.
+- Then: starters move from `lab/` into a pack, the Serverless
+  endpoint is created on the volume, and the agent runs a cold build
+  through the runner, audited item by item.
+
 #### 14 December, 21:05 UTC (4it: train the web agent, not the page)
 
 - Owner decision 4it: no more fix rounds on mubinflow.ae or Marketing
