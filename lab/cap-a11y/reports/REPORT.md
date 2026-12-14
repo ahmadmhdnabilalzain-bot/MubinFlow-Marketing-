@@ -65,5 +65,19 @@ best-practice), run on the built page after scrolling everything in
 ## DOM facts
 
 ```
-{"lang":"en-GB","h1":1,"headings":8,"header":1,"nav":1,"main":1,"footer":1,"sections":5,"ariaAttrs":17,"imgs":4,"noAlt":0,"picture":4,"canvas":1}
+{
+ "lang": "en-GB",
+ "h1": 1,
+ "headings": 8,
+ "header": 1,
+ "nav": 1,
+ "main": 1,
+ "footer": 1,
+ "sections": 5,
+ "ariaAttrs": 17,
+ "imgs": 4,
+ "noAlt": 0,
+ "picture": 4,
+ "canvas": 1
+}
 ```
