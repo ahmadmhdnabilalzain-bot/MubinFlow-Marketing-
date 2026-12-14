@@ -434,3 +434,12 @@ date shown.
 - retrieved: 2026-12-10
 - tier: P
 - supports: list of voice design endpoints
+
+## S14607
+- title: Create Studio Project and Convert Studio Project (API reference)
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/studio/add-project
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Studio project settings, quality presets, callbacks, regions

@@ -985,3 +985,12 @@ Every source below was opened and read on 2026-12-10.
   2.1 only a new cartoon or illustrated character; Seedream 5.5 character
   sheets and strict edits; Soul 2.0 a new photorealistic person from text;
   Recraft V4.1 vector, logos, icons; Nano Banana 3 and Flare by name only
+
+## S14606
+- title: Rate limits, polling and capacity (API docs)
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: concurrency, queue limit, 429 and 503 bodies, polling

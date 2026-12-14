@@ -1,6 +1,6 @@
 # Limits and queueing
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this when planning many generations at once or handling a 429.
 
@@ -47,6 +47,35 @@ A batch of N film variants is N queue slots. Work out wall time as
 minutes yourself; the pages give none [judgment]. When the client
 deadline is tight, cut the number of variants and start the longest
 jobs first; do not drop to a cheaper tier (4db; choosing-a-model.md).
+
+## Codes to handle (re-read 2026-12-14)
+
+Polling cadence and status codes are in [API lifecycle](api-lifecycle.md).
+Beyond them, from the vendor's rate-limit page [S14606]:
+
+- A brief `503` with `code: admission_control_unavailable` and
+  `retryable: true` means the queue could not take the job: retry
+  with backoff and the same idempotency key.
+- The queue `429` is coded `account_queue_full`; the Soul ID training
+  limit answers with a plain `detail` string and no code, so parse
+  both shapes.
+- Polling is the recovery path; a webhook is the primary signal.
+
+## Choosing
+
+- Submit all at once or a pool: a pool sized to the account's
+  concurrency when a client film has more than a handful of variants;
+  all at once only for a single clip, where the queue cannot fill.
+- Poll or webhook: webhook for any job that runs minutes and for the
+  agency's batch runs; poll only for a single interactive test, and
+  keep a slow poll as the back-stop when a webhook is missed.
+- Wait or buy capacity: wait for the queue on one client's month;
+  ask Higgsfield about capacity only when the agency's own steady
+  volume keeps the queue above half of its limit (the owner decides
+  on any spend).
+- Retry the same key or a new one: same key after a `429`, `503` or
+  timeout; a new key only when the job was `failed` and the prompt
+  changed.
 
 ## Failure modes
 
