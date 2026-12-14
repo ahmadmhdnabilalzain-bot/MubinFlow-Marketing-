@@ -65,3 +65,38 @@ confirmation list.
 ## Effort
 
 About 20 minutes per 60 seconds of speech.
+
+## Method of a senior, in more detail
+
+Verified: 2026-12-14.
+- **Write for the breath, then check the words.** Count each breath
+  group first; a script that cannot be said in one breath fails.
+- **Read every name twice**: once as written, once as the sheet's
+  "Said as".
+- **Numbers as words in the right case**, per the numerals framework
+  and the ear framework.
+- **Mark what only a listener can settle**: the first generated take
+  goes to the reader panel, not to the client.
+- **Keep a take log**: take, voice, settings, verdict, so a
+  regenerated line is compared with the last one.
+
+## More traps
+
+- A name that reads two ways without a mark: one mark, then a
+  read-back by transcript.
+- A Latin brand at a sentence end: the voice switches language.
+- Commas used as pauses where the voice breathes elsewhere.
+- Punctuation that the generator reads as a pause too long.
+- A tashkeel on every word: the voice may over-read it.
+- A Gulf word the voice reads in a Levantine way.
+
+## Choosing: mark, respell, reword or hold
+
+- Name ambiguous: one mark and a pronunciation entry. Why not
+  respell the name: the brand is the name.
+- Number or code: write words. Why not trust the voice: it may spell
+  or skip it.
+- Dialect line: hold until the attested-usage voice step. Why not
+  pass as msa: it changes the line.
+- Script over the slot: cut. Why not speed up: speed changes the
+  voice and the register.

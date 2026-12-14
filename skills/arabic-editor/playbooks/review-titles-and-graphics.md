@@ -72,3 +72,38 @@ pending.
 ## Effort
 
 About five minutes per row; a 12-row sheet in an hour with the frames.
+
+## Method of a senior, in order
+
+Verified: 2026-12-14.
+1. **Text before shape**: copy each row's text out and check it
+   before looking at the picture.
+2. **Row data before frame**: language, direction and digits are set
+   on the row; a wrong row causes a wrong frame.
+3. **Frame against row**: the frame is the truth; a difference is a
+   finding for the designer.
+4. **Bilingual cards by block**: each block is checked alone, then
+   against the other.
+5. **List the machine checks** for shaping, clipping and mirroring.
+
+## More traps
+
+- Arabic text typed into a design tool that reverses it: the row
+  reads right and the frame reads backwards. [S6]
+- A price whose currency sits on the wrong side after a mirror.
+- Brackets and arrows that did not mirror.
+- A fixed-width box that clips a longer Arabic word.
+- A text layer rasterised before review: only the frame can be read.
+- A line spaced with tatweel or spaces to look justified.
+
+## Choosing: fix in text, fix in layout or send back
+
+- Wrong word or digit: fix the copy, then the row. Why not the frame
+  only: the next export repeats it.
+- Right text, wrong shape (reversed, split letters): send to the
+  designer with the row id. Why not rewrite the copy: it is not a
+  copy fault.
+- Text too long for the box: a shorter Arabic line from the author.
+  Why not shrink the type: legibility is the designer's limit.
+- Unsure of the shaping: "machine check pending". Why not pass: the
+  agent cannot see joining.

@@ -98,3 +98,41 @@ Format: path, before, after, what is missing (at most 12 words).
   method and Choosing added
 - playbooks/site-audit-fix-list.md: 0, 2, no dated source; no Choosing; few
   sourced settings;
+
+## Unit D34 (continuation), re-scored 2026-12-14
+
+Format: before>after path - what is missing.
+
+- 0>3 frameworks/uae-address-format.md - new; two sources read via summaries
+- 1>2 frameworks/mixed-direction-lines.md - algorithm read; no vendor render
+  tests
+- 1>2 frameworks/arabic-keywords-hashtags-handles.md - platform help pages
+  unread
+- 1>2 frameworks/machine-and-translated-arabic.md - vendor pages read via
+  summaries
+- 0>2 frameworks/sector-vocabulary.md - authority pages read via summaries
+- 1>2 frameworks/verse-and-poetry.md - sources via summaries
+- 1>2 uae.md - no new primary reads
+- 1>2 tools.md - no new primary reads
+- 1>2 library/g4/review-sector-copy.md - no new primary reads
+- 1>2 library/g4/sector-copy-reviews.md - no new primary reads
+- 0>2 playbooks/assess-new-client.md - method, traps, Choosing added; no new
+  primary reads
+- 0>2 playbooks/build-arabic-brand-sheet.md - method, traps, Choosing added; no
+  new primary reads
+- 0>2 playbooks/coach-authors-on-recurring-faults.md - method, traps, Choosing
+  added; no new primary reads
+- 0>2 playbooks/handle-disagreement-with-author.md - method, traps, Choosing
+  added; no new primary reads
+- 1>2 playbooks/review-bilingual-equivalence.md - method, traps, Choosing
+  added; no new primary reads
+- 1>2 playbooks/review-crisis-statement.md - method, traps, Choosing added; no
+  new primary reads
+- 1>2 playbooks/review-lettering-and-subtitles-in-motion.md - method, traps,
+  Choosing added; no new primary reads
+- 1>2 playbooks/review-titles-and-graphics.md - method, traps, Choosing added;
+  no new primary reads
+- 1>2 playbooks/review-transcreated-advert.md - method, traps, Choosing added;
+  no new primary reads
+- 1>2 playbooks/review-voice-script.md - method, traps, Choosing added; no new
+  primary reads

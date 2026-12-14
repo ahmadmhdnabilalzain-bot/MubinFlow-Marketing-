@@ -68,3 +68,40 @@ A disagreement note: finding, author's reason, options, outcome, owner.
 
 Ten minutes to restate and test; escalation waits on the creative
 director.
+
+## Method of a senior, in more detail
+
+Verified: 2026-12-14.
+- **Separate the three kinds of dispute**: fact (a spelling, a rule),
+  taste (a level 5 line), authority (a sheet entry). Each is settled
+  differently: evidence, the author, the sheet. [judgment]
+- **Bring the check the author can run**: a dictionary entry with the
+  word and the dictionary named, a rule with its source, a sheet
+  entry with its version.
+- **Offer the smallest fix that removes the finding**, not the
+  editor's preferred line.
+- **Write the withdrawal as plainly as the finding**: what changed
+  and why. A withdrawn finding is a result, not a loss.
+
+## More traps
+
+- Winning an argument about a level 5 line and losing the author's
+  trust for the level 2 that matters.
+- Treating a senior author's reason as stronger evidence than a
+  junior's.
+- Settling a level 3 by a vote of the room.
+- Quoting the pack's judgment as if it were a rule: where the basis
+  is [judgment], say so and offer the option.
+- Reopening a settled item in the next review without new evidence.
+
+## Choosing: whose call it is
+
+- Level 5, or level 4 where the sheet allows the variant: the author
+  decides. Why not the editor: taste is not a fault.
+- Levels 1 to 3: the creative director, with both positions in five
+  lines. Why not the author alone: the risk is the client's.
+- A rule the sheet is silent on: an entry request. Why not a ruling:
+  a ruling that is not recorded is argued again.
+- The editor's evidence is its own reading and the attested-usage
+  check has run: the check's result stands. Why: the editor cannot
+  hear a Gulf ear.

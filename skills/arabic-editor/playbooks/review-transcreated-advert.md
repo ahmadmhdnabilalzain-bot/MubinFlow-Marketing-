@@ -74,3 +74,37 @@ combinations; then the findings.
 ## Effort
 
 Two minutes per asset plus ten for the combinations of a set.
+
+## Method of a senior, in more detail
+
+Verified: 2026-12-14.
+- **Judge a transcreated line against the brief, not the English
+  words**: the test is whether it serves the same purpose.
+- **Read every pairing** of a responsive set, in both orders.
+- **Count after the last edit**, with the platform's own preview
+  where there is one.
+- **Check the landing page last**, because it is the thing most
+  often left in the old state.
+
+## More traps
+
+- A headline with the verb cut to fit, so it becomes a label.
+- A gendered form in a headline paired with a description in the
+  other gender.
+- A policy rule met in English but not Arabic (punctuation for
+  emphasis, a phone number in text).
+- A keyword insert that puts a Latin word at a line end.
+- A price in the advert and a different one on the page.
+- Two headlines that repeat the same idea in a pair.
+
+## Choosing: label, keep, return or fix
+
+- Label says translated, text differs: return the label or the text.
+  Why not pass: the claim is that the Arabic carries the English.
+- Arabic stronger than the English and true: label it original and
+  tell the copywriter. Why not trim: a strong line is not a fault.
+- Too long: back to the author. Why not trim in review: the editor
+  does not rewrite headlines.
+- Policy doubt on health or finance wording: the account manager
+  with the compliance concern. Why not decide: the client's
+  approver does.

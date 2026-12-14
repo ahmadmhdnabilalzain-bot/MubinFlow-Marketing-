@@ -182,8 +182,8 @@ Frameworks:
   data.
 - [Samples and panels](frameworks/samples-and-panels.md): read when only
   part of a set was checked, or a few readers voted.
-- [Numerals](frameworks/numerals-dates-currency.md):
-  read when numbers, dates, units.
+- [Numerals](frameworks/numerals-dates-currency.md): numbers, dates, units.
+- [Address](frameworks/uae-address-format.md): read for UAE addresses.
 - [Mixed](frameworks/mixed-direction-lines.md): read when Arabic holds
   Latin; an Arabic query sign or mark beside a reference code; isolates
   in client strings.

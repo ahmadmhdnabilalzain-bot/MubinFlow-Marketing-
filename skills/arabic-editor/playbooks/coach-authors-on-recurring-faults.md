@@ -119,3 +119,38 @@ feminine possessive, "اطلب قهوتكِ", sheet's address rule masculine or
 impersonal, once in five pieces, level 3 as recorded. Fix "اطلب قهوتك"
 (Order your coffee, m.) or the impersonal "قهوتك بانتظارك". It goes in
 the note under the madda, ahead of the calques, though it is seen once.
+
+## Method of a senior, in more detail
+
+Verified: 2026-12-14.
+- **Check the root before the lesson.** The same fault has different
+  cures: الان is a keyboard habit (a find-and-replace list); "ثلاثة
+  سنوات" is a rule not known (the number-noun rule with the author's
+  own prices). [judgment]
+- **Use the author's pieces only with the creative director's
+  consent**, and strip names of clients from the note.
+- **Teach one transferable test per fault**: "say it to a customer
+  at the counter" for calques; "write the number as words" for
+  agreement.
+- **Measure the effect**: count again after five pieces and record
+  the numbers; no change means the root was wrong, not the author.
+
+## More traps
+
+- A note that mixes causes (spelling, register, names): it is not
+  read. Two causes at most.
+- A drill that the author can pass without applying the rule.
+- Coaching a fault the sheet itself causes: fix the sheet entry.
+- Praising by comparison with another writer.
+- A tone that reads as a grade: give counts, not adjectives.
+
+## Choosing: note, drill, sheet entry or team note
+
+- One author, one fault, three or more times: a note with two lines
+  from their work. Why not a rule list: they do not apply a list.
+- A fault that needs memory (hamza words): a short list the author
+  keeps beside the keyboard. Why not a drill: memory is not skill.
+- A fault shared by three authors: a team note and a checklist line.
+  Why not three notes: the cause is the shared process.
+- A fault caused by a sheet gap: a sheet change request, no note.
+  Why not coach: the author followed the sheet.
