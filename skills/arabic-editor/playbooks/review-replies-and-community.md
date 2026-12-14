@@ -1,5 +1,7 @@
 # Review replies and community text
 
+Verified: 2026-12-14
+
 ## Trigger
 
 `community-rules` carries Arabic (reply templates, house rules, a
@@ -63,3 +65,33 @@ person to hand to.
 
 Five minutes per template; one minute per reply; a batch of 20 replies
 inside half an hour.
+
+## Method notes
+
+1. Triage the batch by risk: complaints and any money, health, legal
+   or faith mention first, thanks and greetings last.
+2. For each reply, write the customer's meaning in one line before
+   reading the draft; a mismatch is a finding at level 2.
+3. Check the template across its slots: a template with a name slot,
+   a gender slot or a number slot needs each slot tested with a
+   masculine name, a feminine name and a long name.
+4. Check hand-offs: each held item names who gets it and by when.
+Starting point: the templates first, since one fix repairs every reply.
+Depart when the account has a crisis in progress: use the crisis
+statement playbook and hold all replies to it.
+Trap: an approved template that thanks "dear customer" in the
+masculine for a woman's complaint; test the slots.
+
+## Choosing: answer, hold or hand off
+
+- Thanks, praise, a simple order question: answer in the customer's
+  language and register. Why not hold: delay reads as cold.
+- Complaint with a loss or a threat: a holding line, then the client's
+  own channel. Why not a full reply: the facts are not the editor's.
+- Medical, legal, tax or financial question: hold and hand to the
+  client's adviser. Why not answer from the sheet: the sheet holds
+  words, not advice.
+- A message in a variety the reviewer cannot place: standard Arabic or
+  hold. Why not guess a dialect: a wrong guess reads as mockery.
+Fits: comments, messages, reviews, pinned text. Does not fit: a
+crisis statement or a regulated notice.

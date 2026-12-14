@@ -1,5 +1,7 @@
 # Gulf dialect by placement
 
+Verified: 2026-12-14
+
 Read when a line uses, or should use, a Gulf word or a white-dialect
 turn, and the question is where it fits: button, caption, reel text,
 reply, voice, email, ad, page. Read with the registers framework,
@@ -125,3 +127,33 @@ technician, Abu Dhabi. Draft: "تكييفك ما يبرد؟ نجيك الحين 
   attested-usage check with the gloss "Is your AC not cooling? We
   come now and fix it". Not a
   verdict on how it sounds.
+
+## Method for a dialect pass
+
+1. Mark every word that is not standard Arabic and every dialect turn.
+2. For each, find the placement row and the sheet entry. A word with no
+   sheet entry is a finding "not listed", not a decision.
+3. Check the neighbours: a Gulf marker beside a standard future
+   (وايد with سوف) mixes registers in one line.
+4. Check origin: Levantine, Egyptian or Maghrebi forms in a UAE line
+   (كتير, عم, دلوقتي) are removed or replaced from the sheet.
+5. Send the Gulf words to the attested-usage sample, with the placement
+   and persona; the line waits for the answer.
+Starting point: the sheet's list. Depart when a line is a quotation of
+a customer's own words: it is kept as written and labelled.
+Trap: a dialect word accepted because the writer is Emirati; the reader
+and the placement decide, and a dated attested use settles it.
+
+## Choosing: how much dialect
+
+- Government, legal, clinical or tax page: standard Arabic only. Why
+  not a warm dialect word: the regulator and the doctor read it first.
+- Button for a mixed Arab audience: plain white-dialect or standard.
+  Why not a Gulf word: it narrows the audience.
+- Reel text or reply for a Gulf persona that the sheet lists: one or
+  two listed words, short. Why not a full dialect line: not tested
+  against attested use and easy to over-claim as Emirati.
+- A voice-over: standard Arabic until the voice step has passed. Why
+  not dialect in the script: only a listener can judge it.
+Fits: choosing a register for a placement. Does not fit: spelling of a
+dialect word (spelling framework) or address (gender framework).

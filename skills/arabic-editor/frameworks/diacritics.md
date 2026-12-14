@@ -1,5 +1,7 @@
 # Diacritics: when a few are needed, and where
 
+Verified: 2026-12-14
+
 Read when a name, a word or a voice script could be read two ways, or
 when a layout shows vowel marks. Not for full vowelling of any text.
 
@@ -130,3 +132,54 @@ word of the line would be the finding.
 - A mark placed on the wrong letter: المؤسَّسة typed for المؤسِّسة
   changes the noun. Check the vowel, not only its presence.
 - A mark kept in the copy and lost in the layout.
+
+## Marks as characters: ran here 2026-12-14
+
+Checked with the Unicode character database in Python on this machine:
+
+| Mark | Code point | Combining class |
+| --- | --- | --- |
+| fathatan, dammatan, kasratan | U+064B, U+064C, U+064D | 27, 28, 29 |
+| fatha, damma, kasra | U+064E, U+064F, U+0650 | 30, 31, 32 |
+| shadda | U+0651 | 33 |
+| sukun | U+0652 | 34 |
+| superscript alef | U+0670 | 35 |
+
+Consequences, each tested: a letter with shadda and fatha typed in
+either order is two different strings, and after normalisation (NFC)
+both become the same string with the fatha before the shadda. A
+أ typed as alif plus a combining hamza also normalises to the single
+letter أ. So a search or a name match must normalise both sides, and a
+finding about "the same name does not match" starts with a normalise
+test, not with spelling. [S13704] says full marks appear in religious
+texts and in children's and learners' books, and a single mark is added
+to one word where the meaning is otherwise ambiguous: that is the
+pack's rule, and it matches how readers meet marks.
+
+Alif with madda (آ) is one letter. Two alifs in a row (اا) for the same
+sound is a typing error, not a variant. [S13704]
+
+## Method for a marks pass
+
+1. List every word that carries a mark, and why it is there.
+2. For each, apply the ask-in-order rule above; strike a mark the
+   context makes unnecessary.
+3. Normalise the string, then compare it with the sheet's form.
+4. Check the layout: marks present in the proof, not lost, not
+   colliding. The agent reads the file, not the render; say so.
+Trap: marks stripped by a CMS that sanitises combining characters, so
+the review file and the live page differ. Test one live word.
+
+## Choosing: mark, reword or leave
+
+- Name or brand, first appearance: one mark, recorded in the sheet.
+  Why not reword: the name is the brand.
+- Headline of two readings, no settling context: reword. Why not mark:
+  a mark is lost in a layout, a subtitle tool or a search box.
+- Voice script: marks on names only, then a transcript read-back.
+  Why not marks everywhere: effect on a voice is tested, not assumed.
+- Children's or learner text: full marks only when the client asks.
+  Why not by default: the text reads as a primer.
+Fits: ambiguous words, names, scripts. Does not fit: quotation of
+scripture (copy from a printed standard text, mark for mark, and have
+the brand owner confirm in writing).

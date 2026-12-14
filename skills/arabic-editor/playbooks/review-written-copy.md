@@ -1,5 +1,7 @@
 # Review written copy
 
+Verified: 2026-12-14
+
 ## Trigger
 
 A `copy-deliverable`, `email-campaign`, `landing-page-spec`,
@@ -138,3 +140,34 @@ no changes".
 
 About 15 minutes per 100 words of Arabic; long text in sections of 300
 words, each section with its own result.
+
+## Method notes: the proofing pass inside this review
+
+Run these in order after the meaning read; each is one scan.
+1. Numbers against the English and the sheet (numerals framework).
+2. Names, handles, brand and place forms against the sheet.
+3. Agreement, construct, hamza and tanwin (spelling framework).
+4. Marks and layout joins (punctuation and diacritics frameworks).
+5. Address against the sheet's Address line (gender framework).
+6. Result by the severity rule; MQM dimension only if the client asks.
+Starting point: one pass per scan on a 300-word section, 15 minutes per
+100 words as the effort line says. Depart when the piece is over 1,000
+words: take a stratified sample per the samples framework first, and
+return the lot if the sample breaks its acceptance number.
+Trap: reading for the grammar rule first and meeting a wrong price on
+the last scan; level 3 is scanned first for this reason.
+
+## Choosing: how to run the review
+
+- Short caption set with a signed sheet: full read, all scans. Why not
+  a sample: one wrong figure sinks the set.
+- A long article or a site: sample by section and by template, then
+  read the highest-traffic pages in full. Why not read all: the review
+  would miss its slot.
+- No signed sheet: review against the frameworks and mark every name as
+  "check against the sheet". Why not rule on names: the sheet is the
+  fact.
+- A piece the author calls final after a fix: check only the changed
+  lines. Why not a new full read: the playbook confirms fixes.
+Fits: captions, emails, landing copy, calendars. Does not fit: speech,
+titles in motion, crisis statements (their own playbooks).

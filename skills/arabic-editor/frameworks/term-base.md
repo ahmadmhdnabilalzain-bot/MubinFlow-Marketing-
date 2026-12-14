@@ -1,5 +1,7 @@
 # Cross-client term base
 
+Verified: 2026-12-14
+
 Read when starting, adding to or auditing the agency's term base: the
 list of Arabic terms, with their English and sector, held across all
 clients. Each client's own sheet wins over this base for that client.
@@ -87,3 +89,49 @@ in a client sheet or a review; the editor checks the sources; a
 second client's use or a reader's word moves it from proposed to
 confirmed; a sheet that disagrees is logged as a client exception, not
 a change.
+
+## Match behaviour a term base must not fall into
+
+A translation memory returns exact matches, matches in the same
+context, and fuzzy matches; the fuzzy percentage is not comparable
+between systems unless the scoring method is stated, and automatic
+substitution repeats an old mistake if nobody checks it against the
+source. [S13702] The term base is a different tool: it holds one
+decided form per term, not whole sentences. So:
+
+- Record the scoring method with any match threshold the agency uses.
+- Never apply a stored form without the row's evidence and status.
+- Treat a memory that was never maintained as unreliable: manual
+  upkeep is still the rule. [S13702]
+- Match by normalised string (NFC, marks and tatweel stripped, hamza
+  forms folded for search only) and keep the original spelling in the
+  row; see the library file on search rules.
+- Interchange: when a client's tool takes a glossary, XLIFF carries
+  a match with similarity, quality and suitability fields, and a
+  processor must order matches by suitability when it is given.
+  [S13707] Ask the client's tool owner which fields it reads.
+
+## Method for an audit
+
+1. Export the base to a table. Count rows by status.
+2. Sort by Arabic form; find rows with two English terms for one form
+   and rows with one English term and two forms.
+3. For each proposed row older than 90 days: confirm or drop. [judgment]
+4. For each confirmed row past its review date: re-check the evidence.
+5. Search the last month's reviews for forms that are not in the base
+   and appeared three or more times; propose them.
+Trap: a row that was confirmed by a source that has since changed its
+wording. The audit date and the regulator's own page decide.
+
+## Choosing: what goes in the base
+
+- A term used by two or more clients in the same sector: a sector row.
+  Why not left to each sheet: drift between clients.
+- A term only one client uses: the sheet, not the base. Why not the
+  base: it would be applied to another client by mistake.
+- A whole stock sentence (a disclaimer): a memory or the legal file,
+  not a term row. Why not here: the base holds terms.
+- A disputed form: a "disputed" row and the creative director's
+  decision. Why not pick the commoner form: frequency is not evidence.
+Fits: terms across clients. Does not fit: names of people and anything
+with a client's figures.
