@@ -78,7 +78,7 @@ size, or when someone confuses a print size with a 4K tier.
   detail, so a hero print is re-made, not stretched.
 - Viewing distance rule: 300 ppi for a brochure held in the hand,
   about 150 ppi for a poster read from two metres, lower only for
-  large-format hoardings and only after the printer confirms.
+  large-format hoardings and only after the printer confirms [judgment].
 - Not suited: promising a print size from a model's tier name; the 4K
   tier is a pixel area, not a print size, and the printer's proof
   decides.

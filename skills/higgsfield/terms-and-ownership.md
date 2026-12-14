@@ -1,10 +1,11 @@
 # Terms and ownership
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read this when a client asks who owns a generated piece, whether it
 may run in a paid ad, whether Higgsfield trains on it, or whether the
-file carries a mark. Source terms: last updated 2026-10-23 [S25].
+file carries a mark. Source terms: last updated 2026-10-23 [S25]; still that date on
+2026-12-14.
 
 ## Ownership and commercial use
 
@@ -138,6 +139,31 @@ request, an edit or a layer split:
    or a rival's logo.
 4. Where a client forbids training use, enable the opt-out and send a
    short `Hf-Expires-After` (files-and-retention.md).
+
+## Traps
+
+- Reading "no restriction on commercial use" as "a licence for any
+  input": the user warrants rights in every input; a supplied photo or
+  badge needs its own licence check (section above).
+- Promising exclusivity: outputs are not exclusive.
+- Assuming the credit plan page and the Terms agree on commercial use:
+  they read differently (see the finding above); the owner decides,
+  and a client with doubt gets a written answer from Higgsfield.
+- Treating a content mark as the agency's disclosure: Higgsfield's
+  mark and C2PA are not the client's own labelling duty.
+
+## Choosing
+
+- A client asks "do we own it": say what the Terms say (no claim by
+  Higgsfield, rights survive cancellation, not exclusive) and send
+  copyright questions to counsel.
+- A paid ad on a platform: allowed by the Terms; the platform's own AI
+  label rules and the compliance pack decide the label.
+- A supplied photo or logo: licence check first; refuse when unclear.
+- A sensitive client brief: no names or record ids in prompts; use the
+  training opt-out setting where the console offers it and note it.
+- Not suited: any claim that the Terms make a piece compliant or
+  approved.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
