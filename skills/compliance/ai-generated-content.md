@@ -87,10 +87,12 @@ Meta
   ad, and covers third-party tools by detection [S107]. It is a second
   layer. The agency labels its own AI-made work first (section 3b).
 - Meta may withhold generative features from financial-services and
-  pharma or health ads (Meta help, About Advantage+ creative). The help
-  page was not opened; this rests on a worker report. [unverified]
-  Primary text still needed. Do not plan generated variants for those
-  sectors until the ad account shows the feature is on.
+  pharma or health ads, housing, employment, credit, social-issue and
+  political ads, and "certain countries": Meta's Advantage+ creative
+  page says these "may not have immediate access to all generative AI
+  features" [S19917] (read 2026-12-14). It names no country, so the
+  UAE account itself shows whether a feature is on. Do not plan
+  generated variants for those sectors until it does.
 - Approving machine-made or machine-altered creative before it runs:
   see performance-lead `frameworks/automation-governance.md`, the
   creative approval control.
@@ -109,10 +111,17 @@ TikTok (ads)
   endorsements; private figures' likeness is removed once TikTok knows
   [S101]. Voice-cloning a subject saying what they did not say is an
   example of identity misuse [S101].
-- The Ads Manager disclaimer toggle and Spark Ads handling: the
-  disclaimer page was opened but has no source id here, and a
-  third-party source says Spark Ads follow organic labelling; unclear.
-  Label both the post and the ad [judgment][unverified].
+- Ads Manager toggle "This ad contains AI-generated content": set at
+  ad creation for a TikTok ad that is not a Spark Ad and holds media
+  wholly AI-made or significantly AI-edited; it cannot be changed
+  after submit unless the media is replaced, and duplicating a
+  campaign resets it, so re-tick it on every copy [S19916] (read
+  2026-12-14, page updated September 2025). The feature may be
+  missing from an account: ask the TikTok representative [S19916].
+- Spark Ads: the page says they live organically and follow the
+  Community Guidelines AI disclosure, so use the post's own label
+  there, not the Ads Manager toggle [S19916]. Label both the post and
+  any ad copy that reuses it [judgment].
 
 YouTube and Google
 - Creators disclose realistic content that makes a real person appear

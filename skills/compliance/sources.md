@@ -1939,3 +1939,26 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: label needed for payment, gifted or loaned product and
   affiliate links
+
+## S19916
+- title: How to add disclaimers to ads in TikTok Ads Manager
+- publisher: TikTok Ads help
+- url: https://ads.tiktok.com/resources/help/article/add-disclaimers-to-ads?lang=en
+- published: 2025-09-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: toggle "This ad contains AI-generated content" at ad
+  creation; not for Spark Ads; cannot be changed after submit unless
+  media changes; duplication resets it; standard disclaimer 90
+  characters; feature may be absent for an account
+
+## S19917
+- title: About Advantage+ creative
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/297506218282224
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: financial services, pharma and health, housing, employment,
+  credit, social issues, elections or politics, and some countries
+  may not have immediate access to all generative AI features
