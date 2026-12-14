@@ -13,44 +13,37 @@ Format: path, score, what is missing.
 - 0>1 frameworks/content-inventory-and-authorship.md - method plus two Google
   pages
 - 0>2 frameworks/content-planning.md - no UAE content-demand data
-- frameworks/crisis-and-complaint-response.md:
-  0: no Choosing, few sources, thin traps
-- frameworks/decide-under-uncertainty.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- frameworks/derive-the-plan.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>1 frameworks/crisis-and-complaint-response.md - UAE regulator pages unread
+- 0>1 frameworks/decide-under-uncertainty.md - method only
+- 0>1 frameworks/derive-the-plan.md - method only
 - 0>2 frameworks/emerging-channels.md - vendor pages for other channels unread
-- frameworks/events-and-sponsorship.md: 0: no Choosing, few sources, thin traps
+- 0>1 frameworks/events-and-sponsorship.md - fees unverified
 - frameworks/forecast-peak-budget.md:
   0: no Choosing, few sources, undated, traps or rules t
-- frameworks/growth-models.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>1 frameworks/growth-models.md - method only
 - frameworks/gulf-audience-research.md: 0: no Choosing, few sources, thin traps
 - 0>2 frameworks/lifecycle-strategy.md - UAE marketing law pages unreadable
-- frameworks/media-buying-brief.md: 0: no Choosing, few sources, thin traps
+- 0>1 frameworks/media-buying-brief.md - vendor rates unread
 - frameworks/meeting-craft.md: 0: no Choosing, few sources, thin traps
 - frameworks/micro-business-plan.md: 0: no Choosing, few sources, thin traps
 - frameworks/motivation-and-message.md: 0: no Choosing, few sources
 - frameworks/named-rejections.md: 0: no Choosing, undated, thin traps
-- frameworks/offer-pricing.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>1 frameworks/offer-pricing.md - method only
 - frameworks/offer-timing-and-live-pricing.md:
   0: no Choosing, undated, thin traps
 - frameworks/one-forecast-and-reserve.md:
   0: no Choosing, few sources, thin traps
-- frameworks/organic-and-paid.md: 0: no Choosing, few sources, thin traps
-- frameworks/placements-beyond-feeds.md: 0: no Choosing, few sources
+- 0>2 frameworks/organic-and-paid.md - Meta organic reach pages unread
+- 0>1 frameworks/placements-beyond-feeds.md - specs in platform pack
 - frameworks/read-the-evidence-and-keep-promises.md:
   0: no Choosing, few sources, undated, traps or rules t
-- frameworks/recruitment-and-employer.md: 0: no Choosing, few sources
-- frameworks/redesign-or-not.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- frameworks/seasonality-planning.md: 0: no Choosing, few sources, thin traps
+- 0>2 frameworks/recruitment-and-employer.md - no local job-board settings
+- 0>1 frameworks/redesign-or-not.md - method only
+- 0>1 frameworks/seasonality-planning.md - dates from market pack
 - frameworks/sequencing-and-refresh.md: 0: no Choosing, few sources
-- frameworks/stp-and-entry-points.md: 0: no Choosing, undated, thin traps
+- 0>1 frameworks/stp-and-entry-points.md - method only
 - 0>2 frameworks/strategy-kernel.md - Rumelt page unreadable today
-- frameworks/thought-leadership-and-partners.md:
-  0: no Choosing, few sources, thin traps
+- 0>1 frameworks/thought-leadership-and-partners.md - method only
 - playbooks/annual-plan-360.md:
   0: no Choosing, few sources, undated, traps or rules t
 - playbooks/audience-segmentation.md:

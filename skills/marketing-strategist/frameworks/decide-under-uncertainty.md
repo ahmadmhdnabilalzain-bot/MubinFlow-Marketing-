@@ -1,5 +1,8 @@
 # Decide under uncertainty: expected value, break-even chance, sensitivity
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 Read when a client asks "is it worth it" and the outcome is uncertain,
 when a forecast needs a range, or when a past call needs a post-mortem.
 It ends in a decision, never in a number. The method is the standard
@@ -133,6 +136,21 @@ enquire") is an assumption until a test says otherwise.
    budget, or the landing page's own rate over 30 conversions or more
    ([test and learn](test-and-learn.md)).
 3. Done when the log says kept, dropped or unproven, with the figure.
+
+## Choosing
+
+- Binary go or no-go with money at risk: expected value and the
+  break-even chance.
+- Many uncertain inputs: sensitivity on the top two and a decision on
+  which to test first.
+- A window closing: cost of delay by item.
+- A plan slipping: value per remaining day.
+- A finished call: a post-mortem that separates luck from judgment.
+
+## More traps
+
+- Probabilities invented to fit the preferred option.
+- Reporting an expected value with no range.
 
 ## Post-mortem of a call
 

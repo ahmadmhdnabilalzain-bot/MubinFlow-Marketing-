@@ -52,6 +52,22 @@ the target at low frequency; recall needs repeat; local services need
 tight geography. Compare cost per thousand on the audience, not the
 total. Use the rate ranges in the shared pack and say they are dated.
 
+## Choosing
+
+- Sold by a vendor with a claim: ask for method, dates and measured
+  results; check the claim against the client's own data.
+- Reach plan with several formats: cap frequency, check overlap, state the
+  reach and frequency the plan expects as a range.
+- Outdoor or screens: proof of play and a geo test in the brief.
+- Digital guaranteed buy: delivery counter named in the order and a weekly
+  report.
+- Small budget: skip formats with high minimums; use auction channels.
+
+## More traps
+
+- A brief that names a price before the goal.
+- Accepting a package because it includes extras the client will not use.
+
 ## Failure modes
 
 - Buying on the headline discount. Detect: the net price is not asked.

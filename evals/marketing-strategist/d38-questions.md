@@ -181,3 +181,58 @@ Franchise with many outlets: what central rule?
 Expected answer: A one-page rule set for names, photos, replies and offers,
 audited quarterly.
 File: `library/l3/multi-location.md`
+
+### D38-Q28 (core)
+Where does Google want JobPosting markup and what must be removed?
+
+Expected answer: On the most detailed leaf page per job; remove it when the job
+is filled; no markup on pages listing no job.
+File: `frameworks/recruitment-and-employer.md`
+
+### D38-Q29 (expert)
+Which postings does Google not allow?
+
+Expected answer: Incomplete descriptions, impersonation of another employer, and
+markup on non-job pages.
+File: `frameworks/recruitment-and-employer.md`
+
+### D38-Q30 (selection)
+One or two urgent roles: which route?
+
+Expected answer: Direct outreach and a short paid push to a named audience; not
+a structured careers programme.
+File: `frameworks/recruitment-and-employer.md`
+
+### D38-Q31 (core)
+When is an impression counted in Search Console?
+
+Expected answer: When a link appears on the results page, with scroll or expand
+needed inside carousels and widgets.
+File: `frameworks/organic-and-paid.md`
+
+### D38-Q32 (selection)
+Query ranks 1 to 3 with strong clicks: pay for the same intent?
+
+Expected answer: Not without an offer or a competitor reason.
+File: `frameworks/organic-and-paid.md`
+
+### D38-Q33 (expert)
+Why is average position not a ranking for one query?
+
+Expected answer: It averages across queries, pages and results; it is a relative
+rank.
+File: `frameworks/organic-and-paid.md`
+
+### D38-Q34 (selection)
+Client has strong referral repeat: which growth picture?
+
+Expected answer: The flywheel with its slowest measured link, not a funnel
+alone.
+File: `frameworks/growth-models.md`
+
+### D38-Q35 (selection)
+Rival undercuts: first move?
+
+Expected answer: Check win and loss reasons and premium payers; do not match the
+price first.
+File: `frameworks/offer-pricing.md`

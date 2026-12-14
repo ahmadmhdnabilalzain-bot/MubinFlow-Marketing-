@@ -1,5 +1,8 @@
 # Offer and pricing as a marketing lever
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 ## When to use
 
 When traffic and enquiries are fine but conversion or margin is not;
@@ -62,6 +65,24 @@ transparent price and a programme plan, not a discount on injectables
 
 See also the file on offer timing, upgrades and live pricing:
 [offer-timing-and-live-pricing](offer-timing-and-live-pricing.md).
+
+## Choosing
+
+- Conversion low, tracking right, traffic fine: test the offer (entry
+  offer, risk reversal, speed) before adding spend.
+- Rival undercuts: do not match the price first; check win and loss
+  reasons and what premium customers pay for.
+- Margin thin: raise price for the segment with the least price
+  sensitivity or cut the cost to serve; discounting widens the gap.
+- No cost data: no price advice; collect contribution per product and
+  customer type first.
+- Capacity full: raise price or narrow the offer; do not buy demand.
+
+## More traps
+
+- A discount presented as a "launch" price with no end date.
+- Testing price on traffic from one channel and applying it to all.
+- Changing price and message in one test.
 
 ## Failure modes
 

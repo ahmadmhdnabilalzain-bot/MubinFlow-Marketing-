@@ -1152,3 +1152,21 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: real-world name; no taglines in name; one profile; no links
+
+## S15708
+- title: Job posting structured data for Job Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/job-posting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: leaf pages; canonical; policies; remove when filled
+
+## S15709
+- title: What are impressions, position, and clicks?
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/7042828
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: impression and position definitions; canonical URL

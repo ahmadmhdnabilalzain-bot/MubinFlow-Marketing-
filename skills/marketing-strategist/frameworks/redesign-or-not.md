@@ -1,5 +1,8 @@
 # Should the client redesign the site?
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 Read when a client asks for "a new look" or a new site. The test is
 performance, not taste. For the SEO risk of a move use the SEO pack's
 migration file; for the technical state use the web developer's
@@ -41,6 +44,21 @@ Use engaged sessions and key events, not bounce rate or time on site
 as in older guides; GA4 defines bounce as a session that was not
 engaged [S63]. Set a baseline, then compare month on month and year
 on year.
+
+## Choosing
+
+- Tracking absent: fix measurement before any redesign decision.
+- Site works but looks old: fix the money path (speed, mobile, forms)
+  first; redesign only if the tests fail.
+- Platform cannot support needed features: migrate, with the SEO pack's
+  migration file and an asset list.
+- Client wants a new look for a rebrand: scope it as brand work with its
+  own budget.
+
+## More traps
+
+- A redesign launched with no baseline, so the result cannot be read.
+- Losing old URLs and rankings in the move.
 
 ## Decision
 
