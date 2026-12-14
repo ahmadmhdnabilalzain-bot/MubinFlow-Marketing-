@@ -50,12 +50,18 @@ the best-practitioner bar of LEDGER 4gt.
   video-editing/music-editing.md.
 - T04 Trailer and teaser cutting: HELD. playbooks/cut-a-trailer.md,
   frameworks/trailer-structure.md.
-- T05 Documentary and interview editing: THIN. video-editing/storytelling.md,
+- T05 Documentary and interview editing: HELD.
+  library/h4/documentary-edit.md.
+  Was thin: video-editing/storytelling.md,
   cutting-craft.md (interview joins); no paper-edit-from-transcript method
   beyond artifacts-picture.md.
-- T06 Long-form and episodic editing: THIN. video-editing/long-form.md (83
+- T06 Long-form and episodic editing: HELD.
+  library/h4/series-edit.md.
+  Was thin: video-editing/long-form.md (83
   lines); no series-level continuity or recap craft.
-- T07 Montage, parallel and cross-cutting: THIN. video-editing/cut-stages.md
+- T07 Montage, parallel and cross-cutting: HELD.
+  library/h4/montage-and-match.md.
+  Was thin: video-editing/cut-stages.md
   section only; no theory of montage or intellectual cutting.
 - T08 Emotional pacing, silence and contrast: HELD.
   video-production/story-craft.md, video-editing/storytelling.md.
@@ -67,7 +73,9 @@ the best-practitioner bar of LEDGER 4gt.
   frameworks/cut-point-rule.md, video-editing/cutting-craft.md.
 - T10 Continuity cutting and axis: HELD. playbooks/cut-for-continuity.md,
   video-production/continuity.md.
-- T11 Match cuts, graphic and sound matches: THIN. frameworks/cuts-and-joins.md;
+- T11 Match cuts, graphic and sound matches: HELD.
+  library/h4/montage-and-match.md.
+  Was thin: frameworks/cuts-and-joins.md;
   short, no catalogue of match types.
 - T12 Choosing takes and performance: HELD. playbooks/choose-takes.md,
   video-editing/choosing-takes.md.
@@ -78,7 +86,9 @@ the best-practitioner bar of LEDGER 4gt.
   blender/vse-proxies-sync-framerates.md.
 - T16 Transitions and when not to use them: HELD. motion-design/transitions.md,
   studio-catalogue/joins.md.
-- T17 Multicam and sync: THIN. video-editing/sync-and-multicam.md (77 lines); no
+- T17 Multicam and sync: HELD.
+  library/h4/multicam-method.md.
+  Was thin: video-editing/sync-and-multicam.md (77 lines); no
   multicam clip workflow per NLE.
 - T18 Same-day event and live edits: HELD. playbooks/same-day-event-edit.md,
   fix-a-live-film.md.
@@ -100,7 +110,9 @@ the best-practitioner bar of LEDGER 4gt.
   per-format field reference or round-trip loss table.
 - T26 Proxies and media management: HELD. video-editing/media-management.md,
   blender/vse-proxies-sync-framerates.md.
-- T27 Bins, labels, metadata, selects logging: THIN.
+- T27 Bins, labels, metadata, selects logging: HELD.
+  library/h4/bins-and-selects.md.
+  Was thin:
   video-editing/artifacts-picture.md (selects log); no NLE-specific project
   organisation.
 - T28 Intake of generated and supplied assets: HELD.
@@ -145,12 +157,16 @@ the best-practitioner bar of LEDGER 4gt.
 
 **Finish**
 
-- T43 Colour correction and match in the edit: THIN.
+- T43 Colour correction and match in the edit: HELD.
+  library/h4/grade-in-the-edit.md.
+  Was thin:
   video-editing/colour-correction.md; grade lives in the colourist pack, not
   loaded here.
 - T44 Hand-off to the grade: HELD. playbooks/take-in-the-passes.md,
   video-editing/colour-grading.md.
-- T45 Scopes and legal range: THIN.
+- T45 Scopes and legal range: HELD.
+  library/h4/grade-in-the-edit.md.
+  Was thin:
   video-editing/colour-scopes-and-transforms.md (88 lines).
 - T46 Reframing and vertical conversion: HELD. frameworks/reframing.md.
 - T47 Stabilisation, tracking, repair: HELD.
@@ -167,13 +183,19 @@ the best-practitioner bar of LEDGER 4gt.
 
 **NLE**
 
-- T52 DaVinci Resolve edit and Fusion pages: THIN.
+- T52 DaVinci Resolve edit and Fusion pages: HELD.
+  library/h4/resolve-edit-page.md.
+  Was thin:
   frameworks/nle-seats-and-routes.md (126 lines),
   colourist/playbooks/resolve-node-finishing.md; no edit-page manual-depth
   reference.
-- T53 Premiere Pro and After Effects: THIN. nle-seats-and-routes.md,
+- T53 Premiere Pro and After Effects: HELD.
+  library/h4/premiere-and-ae-reference.md (vendor pages unread).
+  Was thin: nle-seats-and-routes.md,
   playbooks/hand-over-to-a-person.md; no panel-level reference.
-- T54 Final Cut Pro: THIN. nle-seats-and-routes.md only.
+- T54 Final Cut Pro: HELD.
+  library/h4/final-cut-reference.md.
+  Was thin: nle-seats-and-routes.md only.
 - T55 Blender video sequence editor: HELD. blender/vse-cutting.md,
   strip-reference.md, vse-versus-resolve-premiere.md.
 - T56 FFmpeg for cut, concat, filters: THIN.
