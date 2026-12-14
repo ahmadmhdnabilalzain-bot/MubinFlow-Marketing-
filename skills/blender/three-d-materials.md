@@ -47,8 +47,9 @@ brand sheet, not from taste. [judgment]
   variation from a noise texture to remove the plastic look.
 - **Gloss plastic**: Roughness 0.1 to 0.2 and a Coat Weight of 1 with
   Coat Roughness 0.03 for lacquered packaging.
-- **Glass**: Transmission Weight 1, Roughness 0.0 to 0.05, IOR 1.45
-  to 1.52 for glass (water 1.33) [unverified]. The wall must have
+- **Glass**: Transmission Weight 1, Roughness 0.0 to 0.05, IOR 1.5
+  for glass (crown glass 1.50 to 1.54, water 1.333, read 2026-12-14
+  [S13931]). The wall must have
   thickness (a solidify modifier, three-d-modelling.md). Cycles
   handles it; EEVEE models one refraction event only [S25].
 - **Metal**: Metallic 1, Base Color set to the metal's colour (gold

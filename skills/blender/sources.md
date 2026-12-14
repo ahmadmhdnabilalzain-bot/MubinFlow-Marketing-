@@ -2176,3 +2176,12 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: hourly prices of 4090, L40S, A100 PCIe and 5090 read 2026-12-14
+
+## S13931
+- title: List of refractive indices
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/List_of_refractive_indices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: water 1.333; crown glass 1.50 to 1.54
