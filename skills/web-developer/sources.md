@@ -2525,111 +2525,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: scroll-linked animation, offsets, container, 3.8 KB figure
 ## S611
-## S700
-- title: 8 Best Three.js Websites of 2026, Technique by Technique
-- publisher: Utsubo
-- url: https://www.utsubo.com/blog/best-threejs-websites-2026
-- published: 2026-09
-- retrieved: 2026-12-13
-- tier: X
-- supports: award sites on Three.js 2025-26; WebGPU with fallback
-## S701
-- title: We Reverse-Engineered 12 Product Configurators
-- publisher: Podifai
-- url: https://dev.to/podifai/we-reverse-engineered-12-product-configurators-heres-whats-actually-under-the-hood-12ld
-- published: 2026-03-13
-- retrieved: 2026-12-13
-- tier: X
-- supports: how 12 brand configurators render: engines, images, streaming
-## S702
-- title: Meet the best websites of 2025
-- publisher: Readymag blog
-- url: https://blog.readymag.com/websites-of-the-year-2025/
-- published: 2025-12-11
-- retrieved: 2026-12-13
-- tier: S
-- supports: a second award programme: practitioner jury plus public vote
-## S703
-- title: Standard "No Charge" GSAP License
-- publisher: GSAP (Webflow)
-- url: https://gsap.com/standard-license/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: GSAP licence: permitted uses and the one barred use
-## S704
-- title: Restaurant website design: building an immersive hospitality site
-- publisher: Hon Tran (creative developer)
-- url: https://www.hontran.dev/blog/restaurant-website-design-immersive
-- published: 2026-07-10
-- retrieved: 2026-12-13
-- tier: X
-- supports: restaurant sites: displacement, scrub, pixel cap, pause
-## S705
-- title: Performance-Focused Real-Time 3D Car Configurator in Three.js
-- publisher: three.js forum (NormanDeen)
-- url: https://discourse.threejs.org/t/performance-focused-real-time-3d-car-configurator-in-three-js/87892
-- published: 2025-11-03
-- retrieved: 2026-12-13
-- tier: X
-- supports: a Three.js car configurator: paint, wheels, calipers, camera presets
-## S706
-- title: NOIRGRID BURGERS: an interactive 3D web experience built layer by layer
-- publisher: three.js forum
-- url: https://discourse.threejs.org/t/noirgrid-burgers-an-interactive-3d-web-experience-built-layer-by-layer/95492
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: X
-- supports: a Three.js food page that lifts burger layers apart on scroll
-## S707
-- title: Lenis README
-- publisher: darkroom.engineering (GitHub)
-- url: https://raw.githubusercontent.com/darkroomengineering/lenis/main/README.md
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: autoRaf option and the manual raf loop for smooth scroll
-## S708
-- title: Page Visibility API
-- publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: visibilitychange fires when a tab is hidden or shown
-## S709
-- title: Intersection Observer API
-- publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: isIntersecting and thresholds to know when an element is in view
-## S710
-- title: Window: requestIdleCallback() method
-- publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: idle work, and a timeout is strongly recommended for required work
-## S711
-- title: prefers-reduced-motion
-- publisher: MDN Web Docs
-- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: media feature, widely available since January 2020
-## S712
-- title: View Transitions API overview
-- publisher: Chrome for Developers
-- url: https://developer.chrome.com/docs/web-platform/view-transitions
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: same-document view transitions from Chrome 111; cross-document too
-## S713
 - title: animation-timeline
 - publisher: MDN Web Docs
 - url: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
@@ -3945,34 +3840,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 ## S847
 - title: Largest Contentful Paint (LCP)
 - publisher: web.dev (Google)
-- supports: scroll() and view() timelines for scroll-driven CSS animation
-## S714
-- title: ScrollTrigger
-- publisher: GSAP docs
-- url: https://gsap.com/docs/v3/Plugins/ScrollTrigger/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: scrub, pin, snap options; scrub of 1 gives a one-second catch-up
-## S715
-- title: glTF Transform CLI and functions
-- publisher: glTF Transform docs
-- url: https://gltf-transform.dev/cli
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: transforms: meshopt, draco, textureCompress, simplify, instance
-## S716
-- title: The SOG format
-- publisher: PlayCanvas developer docs
-- url: https://developer.playcanvas.com/user-manual/gaussian-splatting/formats/sog/
-- published: n.d.
-- retrieved: 2026-12-13
-- tier: P
-- supports: SOG: compact Gaussian-splat container, 15-20 times smaller than PLY
-## S717
-- title: Largest Contentful Paint (LCP)
-- publisher: web.dev
 - url: https://web.dev/articles/lcp
 - published: n.d.
 - retrieved: 2026-12-13
@@ -4018,6 +3885,149 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-13
 - tier: X
 - supports: limit pixel ratio on mobile; fewer draw calls; instancing
+## S700
+- title: 8 Best Three.js Websites of 2026, Technique by Technique
+- publisher: Utsubo
+- url: https://www.utsubo.com/blog/best-threejs-websites-2026
+- published: 2026-09
+- retrieved: 2026-12-13
+- tier: X
+- supports: award sites on Three.js 2025-26; WebGPU with fallback
+## S701
+- title: We Reverse-Engineered 12 Product Configurators
+- publisher: Podifai
+- url: https://dev.to/podifai/we-reverse-engineered-12-product-configurators-heres-whats-actually-under-the-hood-12ld
+- published: 2026-03-13
+- retrieved: 2026-12-13
+- tier: X
+- supports: how 12 brand configurators render: engines, images, streaming
+## S702
+- title: Meet the best websites of 2025
+- publisher: Readymag blog
+- url: https://blog.readymag.com/websites-of-the-year-2025/
+- published: 2025-12-11
+- retrieved: 2026-12-13
+- tier: S
+- supports: a second award programme: practitioner jury plus public vote
+## S703
+- title: Standard "No Charge" GSAP License
+- publisher: GSAP (Webflow)
+- url: https://gsap.com/standard-license/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: GSAP licence: permitted uses and the one barred use
+## S704
+- title: Restaurant website design: building an immersive hospitality site
+- publisher: Hon Tran (creative developer)
+- url: https://www.hontran.dev/blog/restaurant-website-design-immersive
+- published: 2026-07-10
+- retrieved: 2026-12-13
+- tier: X
+- supports: restaurant sites: displacement, scrub, pixel cap, pause
+## S705
+- title: Performance-Focused Real-Time 3D Car Configurator in Three.js
+- publisher: three.js forum (NormanDeen)
+- url: https://discourse.threejs.org/t/performance-focused-real-time-3d-car-configurator-in-three-js/87892
+- published: 2025-11-03
+- retrieved: 2026-12-13
+- tier: X
+- supports: a Three.js car configurator: paint, wheels, calipers, camera presets
+## S706
+- title: NOIRGRID BURGERS: an interactive 3D web experience built layer by layer
+- publisher: three.js forum
+- url: https://discourse.threejs.org/t/noirgrid-burgers-an-interactive-3d-web-experience-built-layer-by-layer/95492
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: X
+- supports: a Three.js food page that lifts burger layers apart on scroll
+## S707
+- title: Lenis README
+- publisher: darkroom.engineering (GitHub)
+- url: https://raw.githubusercontent.com/darkroomengineering/lenis/main/README.md
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: autoRaf option and the manual raf loop for smooth scroll
+## S708
+- title: Page Visibility API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Page_Visibility_API
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: visibilitychange fires when a tab is hidden or shown
+## S709
+- title: Intersection Observer API
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: isIntersecting and thresholds to know when an element is in view
+## S710
+- title: Window: requestIdleCallback() method
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/requestIdleCallback
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: idle work, and a timeout is strongly recommended for required work
+## S711
+- title: prefers-reduced-motion
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: media feature, widely available since January 2020
+## S712
+- title: View Transitions API overview
+- publisher: Chrome for Developers
+- url: https://developer.chrome.com/docs/web-platform/view-transitions
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: same-document view transitions from Chrome 111; cross-document too
+## S713
+- title: animation-timeline
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/animation-timeline
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scroll() and view() timelines for scroll-driven CSS animation
+## S714
+- title: ScrollTrigger
+- publisher: GSAP docs
+- url: https://gsap.com/docs/v3/Plugins/ScrollTrigger/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: scrub, pin, snap options; scrub of 1 gives a one-second catch-up
+## S715
+- title: glTF Transform CLI and functions
+- publisher: glTF Transform docs
+- url: https://gltf-transform.dev/cli
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: transforms: meshopt, draco, textureCompress, simplify, instance
+## S716
+- title: The SOG format
+- publisher: PlayCanvas developer docs
+- url: https://developer.playcanvas.com/user-manual/gaussian-splatting/formats/sog/
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
+- supports: SOG: compact Gaussian-splat container, 15-20 times smaller than PLY
+## S717
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev
+- url: https://web.dev/articles/lcp
+- published: n.d.
+- retrieved: 2026-12-13
+- tier: P
 - supports: elements LCP counts: img, video poster, bg image, text; no canvas
 ## S718
 - title: Page.addInitScript
