@@ -75,3 +75,23 @@ delays that verdict.
 - A case film with a result that nobody can source.
 - A festival licence missing because the campaign licence was read.
 - Writing "likely to place" to cheer a team.
+
+## Choosing
+
+- A rule you can read today on the body's own page: write it with
+  the date; a row you cannot read: `held for the entry's current
+  rules` with the owner named.
+- Campaign licence on file only: festival and online showing is a
+  separate row; hold it.
+- Case film with a result: needs a source and a date; no source,
+  the number comes out.
+- Piece cheered by the team: say "at the level" or "below" for idea,
+  craft and case; never "likely to place".
+- Fee and deadline: ask the operations manager; the reviewer asks
+  for no money.
+
+## Traps
+
+- Reading last season's rules from memory.
+- Treating the hold sheet as part of the film's quality verdict: it
+  never delays that verdict.

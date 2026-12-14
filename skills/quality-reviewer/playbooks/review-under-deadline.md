@@ -87,3 +87,22 @@ may ship on the booking day.
 ## Effort
 Plan: 15 minutes. Then the hours you were given, in rank order.
 Worked: [Zahra Linens, 480 stills](../examples/zahra-batch-under-deadline.md).
+
+## Choosing
+
+- Tools run at seconds a still: critical list on every asset, rows on
+  a stratified draw of the top groups.
+- Tools slower than planned: cut from the bottom of the rank (flat
+  lay), never from drawn words, Arabic or hero assets.
+- A group shows two faults of one code in the first draw: read it
+  whole; why: the cause is shared and a sample will keep finding it.
+- Booking date movable at small cost: tell the operations manager the
+  cost of waiting; a date that cannot move means only cleared assets
+  ship.
+- Late change with minutes left: ship only if the whole-file
+  re-measure fits; otherwise the earlier cleared file stays.
+
+## Traps
+
+- Giving every group equal minutes: the rank exists to unequal them.
+- Treating "not reviewed" as "no fault found".

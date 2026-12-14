@@ -168,3 +168,40 @@ not scored.
   left: cost figures invented, no source
 
 Still 0 or 1 after this pass: every other file marked 0 or 1 above.
+
+## Deepened in D37 (before>after path - what is missing)
+- 1>3 frameworks/accept-rows.md - none
+- 1>3 frameworks/blind-comparison.md - no UAE panel data
+- 0>3 playbooks/review-a-website.md - field data needs the site
+- 0>3 playbooks/sample-in-bulk.md - paid ISO tables unread
+- 1>3 frameworks/expected-spend.md - rates are inputs, not sourced
+- 0>3 frameworks/brand-conformance.md - none
+- 0>3 frameworks/arabic-letterforms.md - no sizing ratio source
+- 0>3 frameworks/arabic-edition-rows.md - none
+- 0>3 frameworks/evidence-and-sampling.md - formulas run here; S7, S8
+- 0>3 frameworks/field-data-after-launch.md - dataset window unread
+- 0>2 playbooks/accept-a-picture.md - no dated source
+- 0>2 playbooks/accept-a-shot.md - no dated source
+- 0>2 playbooks/run-a-blind-comparison.md - no dated source
+- 1>2 playbooks/write-a-refusal.md - process file
+- 0>2 playbooks/review-under-deadline.md - process file
+- 0>2 playbooks/first-attempt-share.md - process file
+- 0>2 playbooks/hook-and-journey.md - platform hook data unread
+- 0>2 playbooks/label-the-piece.md - platform pages not read today
+- 1>2 frameworks/the-bar-at-the-reviewers-desk.md - process file
+- 0>2 frameworks/reference-sets.md - no dated source
+- 0>2 frameworks/award-entry-hold.md - award rules read per entry
+- 0>2 frameworks/voice-and-likeness-stop.md - law text via S49, S50
+- 1>3 library/measured-qc/web-qa.md - re-scored by reading, no edit
+- 1>3 library/measured-qc/video-metrics.md - re-scored, no edit
+- 1>3 library/measured-qc/timed-text-conformance.md - re-scored, no edit
+
+Still 0 or 1 after D37: frameworks/{critique-rubric,fault-catalogue,
+independence(2),marks-through-the-chain,named-moves,reading-the-viewer,
+words-on-screen-and-captions}.md; library/measured-qc/{artefact-guide,
+design-print-qa,measured-qc,qc-tools-register}.md; library/review-
+method/* (all 15 files, unread this pass); playbooks/{audit-finished-
+film,beat-the-field-side-by-side,check-contact-points,critique-
+rendered-work,hold-or-release(2),review-cinema-frames,review-design-
+deliverable,review-generation-plan,search-for-look-alikes,
+accept-voice-effects-music}.md; tools.md; uae.md.

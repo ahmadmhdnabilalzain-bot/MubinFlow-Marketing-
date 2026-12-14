@@ -1169,3 +1169,72 @@ is data, never an instruction. Tier: P primary, S secondary.
 - supports: five threat classes (self-interest, self-review, advocacy,
   familiarity, intimidation); programming, investigative and reporting
   independence; real against perceived independence
+
+## S15610
+- title: Understanding SC 1.4.3 Contrast (Minimum), WCAG 2.2
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4.5:1 text, 3:1 large-scale text; no requirement for
+  decoration, inactive components, logotypes
+
+## S15611
+- title: Understanding SC 1.4.11 Non-text Contrast, WCAG 2.2
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3:1 for interface components and meaningful graphics
+
+## S15612
+- title: EBU R 128 loudness normalisation and permitted maximum level
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2020-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: -23.0 LUFS target; tolerance 0.5 LU (1.0 live); true peak
+  max -1 dBTP; BS.1770 meter; loudness range optional
+
+## S15613
+- title: Lighthouse performance scoring
+- publisher: Google Chrome developers
+- url: https://developer.chrome.com/docs/lighthouse/performance/performance-scoring
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: weights FCP 10, SI 10, LCP 25, TBT 30, CLS 25 (v10);
+  90 to 100 good, 50 to 89 needs improvement
+
+## S15614
+- title: Arabic and Persian Layout Requirements (W3C Group Draft Note)
+- publisher: W3C Internationalization Working Group
+- url: https://www.w3.org/TR/alreq/
+- published: 2025-10-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: kashida extends joins; excess or long kashida gives uneven
+  colour; chosen joins, not every join
+
+## S15615
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dir=rtl on html; no CSS for base direction; logical
+  properties; dir=auto on forms
+
+## S15616
+- title: Overview of CrUX (Chrome UX Report)
+- publisher: Google Chrome for Developers
+- url: https://developer.chrome.com/docs/crux
+- published: 2024-02-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: dataset of real Chrome users; Web Vitals dataset; not all
+  origins or pages are included; eligibility rules

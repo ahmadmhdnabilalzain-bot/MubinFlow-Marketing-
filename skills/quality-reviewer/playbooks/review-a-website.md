@@ -62,3 +62,36 @@ Lab figures are one run. Name the field check, its owner and date
   measured here; sizes and counts are. Write `not checked: frame
   rate`. [judgment]
 - Never describe a page you did not load as seen.
+
+## Numbers behind the lines (read 2026-12-14)
+
+- Lighthouse's performance score is a weighted mean: first contentful
+  paint 10 per cent, speed index 10, largest contentful paint 25,
+  total blocking time 30, layout shift 25 (version 10); 90 to 100 is
+  good, 50 to 89 needs improvement [S15613]. A single score hides
+  which metric failed: always quote the metric.
+- Pass at the 75th percentile of real loads for all three Core Web
+  Vitals; the lab run only says "would likely" [S6809].
+- A score can be raised by blocking-time work that leaves the page
+  worse to use: read the page too.
+
+## Traps
+
+- Quoting a Lighthouse score as the verdict: it is one lab run.
+- Testing the staging address with a cache warm: first-visit numbers
+  differ; clear the profile.
+- Calling the page "accessible" from the automated pass: the walk is
+  the check; automated tools see only part.
+- Skipping the Arabic edition because the brief is English.
+
+## Choosing
+
+- Brand or portfolio site with 3D: judge the idea and the fallback
+  first, numbers second; why: a budget miss can be cured, a missing
+  idea cannot. Not for a transactional page.
+- Lead-capture or booking page: speed, forms and the keyboard walk
+  weigh most; motion is judged only for harm.
+- No field data yet: `held: no field data` plus the lab row; never
+  "passes".
+- Page fails one line only: `return` with the one cure; `hold` when a
+  stop (copy of another site, no fallback) applies.

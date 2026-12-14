@@ -114,3 +114,44 @@ film measures -13.6: inside B, 0.4 above A's upper limit, so it fails
 A. Offer a re-master 0.9 down to -14.5, inside both. The contract
 says -23: recorded as the client's target, not defended as a rule,
 and no re-master to -23 is offered for platforms that say otherwise.
+
+## Thresholds read today (2026-12-14)
+
+Numbers a row may carry, from the standards' own pages:
+
+- Text contrast: at least 4.5 to 1; large-scale text at least 3 to 1;
+  inactive components, pure decoration and logotypes have no
+  requirement [S15610]. A row on a logo's own wordmark cannot cite it.
+- Interface parts and meaningful graphics: at least 3 to 1 against
+  neighbours [S15611]. A row that says "contrast 4.5" for an icon asks
+  too much; one that says 3 for body text asks too little.
+- Broadcast loudness: the European broadcasters' recommendation sets
+  -23.0 LUFS, a tolerance of 0.5 LU for a finished programme (1.0 LU
+  where live), true peak not above -1 dBTP, measured to BS.1770; the
+  meter reads true peak within 0.3 dB [S15612]. This is a broadcast
+  practice, not a platform figure, as the loudness section says.
+- Position bias of a model judge is documented, along with length and
+  self-preference bias [S39]; so a "looks better" row judged by one
+  model in one order is not an input.
+
+## Traps
+
+- A row quoting a number with no source and date: return it.
+- Averaging loudness over the clip when the row means integrated
+  loudness: name the measure.
+- "Contrast passes" read off a screenshot of a gradient: measure at
+  the worst pixel pair the text sits on.
+- A tolerance copied from the live rule onto a finished file.
+- Passing a row on the maker's own measurement: re-measure.
+
+## Choosing
+
+- Brief fit and subject truth: always; why: they are the brief. Never
+  traded for polish.
+- Measured rows (loudness, contrast, length): choose where a number
+  exists and a tool can read it; a viewer row is the near alternative
+  when no tool is available, and then marked `held` on the number.
+- Viewer rows (motion, product-true): choose for what a meter cannot
+  see; do not use them for a figure.
+- Panel row: choose for taste calls with no number, run blind (see
+  [blind comparison](blind-comparison.md)); not for pass-or-fail facts.

@@ -150,3 +150,29 @@ passed; note "no pun lands in Arabic; the English joke is lost".
 
 Guidance for marketers. A client may add its own reader; that is the
 client's option, and the automated panel stands without it.
+
+## Traps
+
+- A pun judged on the page when the line is spoken in a voice-over:
+  write it as it sounds and test again. [S2]
+- Calling a joke safe because the author's team laughed: their
+  group is not the audience.
+- A quoted verse with a ruler's name behind it treated as a poem:
+  it is a royal reference, `refused-risky`.
+- Fixing an altered proverb by supplying a "better" twist.
+
+## Choosing
+
+- Joke carried by a word swap from English: return it to the author
+  for transcreation; why: a swap almost never holds. Not for a plain
+  claim line, which needs no joke.
+- Joke needing a persona's accent the persona lacks: a finding.
+- Joke you cannot hear: `unsure` with a named person to hear it,
+  never a pass.
+- Common proverb quoted exactly: safe and warm; one word swapped:
+  `unsure` until read aloud in each accent of the buy; two or more
+  swapped: it must work as a new sentence.
+- Verse or hadith-form saying: provenance step first; any religious
+  attribution is routed, never corrected from memory.
+- Need a warm line with no joke: offer the plain alternative; the
+  author may keep the joke.

@@ -90,3 +90,25 @@ not scored.
   left: UAE corpus tools not found
 
 Still 0 or 1 after this pass: every other file marked 0 or 1 above.
+
+## Deepened in D37 (before>after path - what is missing)
+- 0>3 frameworks/sensitivities.md - fine figures unstated by design
+- 0>2 frameworks/address-and-honorifics.md - style guides unreadable
+- 1>2 frameworks/emirati-markers.md - Dubai study read only in part
+- 1>2 frameworks/humour-and-wordplay.md - no dated Nabati source read
+- 0>2 frameworks/words-that-shift-meaning.md - no dated source
+- 0>2 frameworks/sector-readings.md - no dated sector sources
+- 1>2 playbooks/read-a-piece.md - no dated source
+- 1>2 playbooks/mark-findings-and-unsure.md - no dated source
+- 0>2 playbooks/read-a-crisis-reply-set.md - no dated source
+- 0>2 playbooks/work-with-the-editor.md - process file, no source
+- 0>2 playbooks/read-what-a-gulf-audience-says.md - vendor sources old
+- 1>3 library/l10/read-a-voice-over.md - re-scored by reading, no edit
+
+Still 0 or 1 after D37: frameworks/dialect-markers-by-country.md (a
+stub that points to emirati-markers), library/g11/example-read-nakhla-
+eid-adha.md, library/g11/playbook-read-a-culture-line.md,
+library/g4/read-a-sector-line.md, library/g4/sector-and-culture-reads.md,
+library/l10/{panel-and-split-verdicts,read-hashtags-and-handles,
+slang-table,translated-and-light-fixes,usage-check-recipes,
+worked-reads}.md, tools.md, uae.md.

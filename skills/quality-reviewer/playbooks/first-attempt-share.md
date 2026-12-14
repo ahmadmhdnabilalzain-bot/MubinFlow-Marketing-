@@ -88,3 +88,21 @@ threshold is met two pieces in a row.
 
 ## Effort
 Five minutes a piece once the record is kept.
+
+## Choosing
+
+- Under 5 assets: report counts only; an interval on three assets is
+  decoration.
+- Interval's upper end under target: act and name the cause; target
+  inside the interval: watch and report again next piece.
+- One code over 40 per cent of refusals: fix the plan wording or
+  route for that family before touching the maker.
+- Share above 0.95 over 20 or more assets: audit for a rubber stamp
+  (kappa on a sample, late faults at the film audit) before praising.
+- Blank attempt numbers: report in and out, never hold for the blank.
+
+## Traps
+
+- Raising the share by loosening rows: the share is a signal, not a
+  target to hit.
+- Mixing pieces of different difficulty in one share.

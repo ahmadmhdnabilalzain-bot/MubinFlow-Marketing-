@@ -71,3 +71,33 @@ pack), never invents a result, and never says the piece "performed".
 - Quoting the lab figure for the field.
 - Reading the English page's data for the Arabic edition.
 - A launch with no report of visitors' figures and no date to read it.
+
+## Read today (2026-12-14)
+
+The public field dataset reflects real Chrome users, is the dataset of
+the Web Vitals programme, and does not hold every origin or page:
+there are separate eligibility rules for origins and pages, mainly
+that they are publicly discoverable and have enough visitors for a
+statistically sound sample [S15616]. The page was last updated
+2024-02-08 by its own footer, so the window of visits behind each
+public view stays `[unverified]` here; read the dataset's own
+methodology page before quoting one.
+
+## Choosing
+
+- New site, nothing in the dataset: `Lab only` and a script that
+  reports the three metrics to the client's analytics; the first
+  field check is dated, owned by the web developer.
+- Site in the dataset: read the 75th percentile per edition and per
+  device, Arabic and English apart, mobile first.
+- Metric good on average, bad at 75th percentile: the 75th wins.
+- Film, post or ad: watch time, drop-off second, saves; name the
+  check and the analyst as owner; never "performed".
+- Campaign launched or a third-party script added: read the trend
+  before the average.
+
+## Traps
+
+- Reading the English page's data for the Arabic edition.
+- Calling one browser family's data "all visitors".
+- A launch report with no date to read the field.

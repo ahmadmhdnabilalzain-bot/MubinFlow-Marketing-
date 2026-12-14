@@ -81,3 +81,23 @@ platform report is a risk the client carries on top of the law.
 - Hearing nothing wrong, so passing: absence of a check is not
   consent.
 - Sending the fix to the maker to "tone it down".
+
+## Choosing
+
+- Intent in writing only, no sample made: stop; intent is enough.
+- Sample or clone of a real voice, no consent row: stop; a low
+  similarity score is a flag, never a clearance.
+- Consent on file for a recording, none for synthesis: `not on file`
+  for this use; the stop holds.
+- Client employee's consent: separate from the client's; read which
+  one the file holds.
+- Need a voice by Friday: a different voice described by its own
+  qualities (age, tone, pace, accent); a deadline never bends a stop.
+- Doubt whether a voice "sounds like" someone: hold and route; do not
+  score it as a style.
+
+## Traps
+
+- Changing the name in the prompt while keeping the sample.
+- Treating an on-screen label as consent.
+- Naming a replacement voice yourself: the reviewer names none.

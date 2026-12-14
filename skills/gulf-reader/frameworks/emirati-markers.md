@@ -144,5 +144,35 @@ Worked case: "Does `سرفيه` sound Levantine?" Answer: the decline
 line; then "Read as Emirati, `سرفيه` is on no table: `unsure`, check
 named: attested-usage sheet, two dated sources; no replacement line."
 
+## Traps
+
+- Calling a marker "Emirati" because it sounds Gulf: the table rows
+  are hints; a coastal shade such as `وياك` is Gulf, not only Emirati.
+  Say "Gulf" unless the sheet says Emirati. [S1][judgment]
+- Reading the spelling of `ك` as `تش` as a typo: it is a recorded
+  sound shift; the editor fixes one form once, you do not. [S2]
+- Treating `مب` as safe because it is famous: it needs the sheet's
+  leave, and the persona must be Emirati. [S2]
+- A word on no table called "wrong": it is `unsure` with a named
+  check, never a verdict.
+- Describing another dialect to explain a word: out of scope; send it
+  to the account manager.
+
+## Choosing
+
+- Local brand, sheet lists Emirati words: keep them and count them;
+  why: stripping them makes the voice flat. Not for a brand whose
+  sheet says white dialect.
+- Sheet says white dialect, line has one Emirati marker: level 4,
+  swap one word; near alternative, move the sheet if the client wants
+  the voice, a decision for the editor.
+- Persona who is not Emirati: white dialect; never Emirati markers.
+- Word on no table: `unsure` and the attested-usage sheet with two
+  dated sources; never a rewritten line.
+
+Sources read today: Emirati sound and negation claims rest on S1, S2
+and S9 as above; the Dubai Gulf Arabic study [S15602] was found but
+its text was not read in full, so it backs no row.
+
 Guidance for marketers, not a linguistic authority; test dialect
 words with the attested-usage check.
