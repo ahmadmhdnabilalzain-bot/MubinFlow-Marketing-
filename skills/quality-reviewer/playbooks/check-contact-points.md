@@ -76,6 +76,20 @@ link check if present.
 - Expiry: a short link or QR with a date limit shows its expiry;
   the campaign end date must be before it.
 
+## Choosing
+
+- **Compare the string with the approved string**: every phone, WhatsApp
+  number and handle; does not fit a number the client has not supplied,
+  which is held, not guessed.
+- **Open each address on the phone profile**: every link on a piece
+  going live; does not fit a link behind a login, which is `unsure`.
+- **Decode the QR from the export**: every QR; does not fit a QR seen
+  only in the master.
+- **Rule:** one string wrong means `fail`; nothing is dialled or messaged
+  by this agent [judgment].
+- **Trap:** testing the master or the staging link; the released export is
+  the thing tested.
+
 ## Decision points
 - A string differs from the sheet: `return`, critical, owner the maker
   of the end card.

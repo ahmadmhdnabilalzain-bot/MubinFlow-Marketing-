@@ -33,3 +33,13 @@ Arabic line: `عيد مبارك` with a date: "Eid is Tuesday 26 May".
 
 Revise, not refuse. No level 1 cue. Open: the client confirms the
 free-coffee draw needs no permit (route to compliance).
+
+## Choosing
+
+- **Use as a model** of finding, level and fix when a post meets a date,
+  a custom and a promotion at once.
+- **Do not copy its levels:** a promotion tied to a holy day is level 3
+  here because it borrows the days for selling; a giving frame can
+  change it.
+- **Trap:** the prayer time and the Eid date move; read the authority on
+  the day, never this page (S8700 was read 2026-12-14).

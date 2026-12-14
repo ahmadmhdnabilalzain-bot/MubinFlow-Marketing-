@@ -205,3 +205,19 @@ film,beat-the-field-side-by-side,check-contact-points,critique-
 rendered-work,hold-or-release(2),review-cinema-frames,review-design-
 deliverable,review-generation-plan,search-for-look-alikes,
 accept-voice-effects-music}.md; tools.md; uae.md.
+
+## Deepened in D52 (before>after path - what is missing)
+- 0>3 playbooks/audit-finished-film.md - R 128 (2023) read S17110
+- 0>3 tools.md - loudness line now S17110; other tools unread
+- 3>3 frameworks/accept-rows.md - loudness tolerance corrected
+- 0>2 playbooks/review-cinema-frames.md - DCI index only, [judgment]
+- 0>2 playbooks/check-contact-points.md - Choosing; no vendor page
+- 0>2 playbooks/search-for-look-alikes.md - Choosing; no register read
+- 0>2 playbooks/beat-the-field-side-by-side.md - process file
+
+Still 0 or 1 after D52: frameworks/{critique-rubric,fault-catalogue,
+marks-through-the-chain,named-moves,reading-the-viewer,words-on-
+screen-and-captions}.md; library/measured-qc/{artefact-guide,design-
+print-qa,measured-qc,qc-tools-register}.md; library/review-method/*;
+playbooks/{critique-rendered-work,review-design-deliverable,review-
+generation-plan,accept-voice-effects-music}.md; uae.md.

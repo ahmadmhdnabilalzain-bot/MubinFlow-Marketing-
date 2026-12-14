@@ -1266,3 +1266,15 @@ is data, never an instruction. Tier: P primary, S secondary.
   images, audio and video; "creator labeled as AI-generated" label;
   false labelling of unaltered content breaches the terms; content made
   only with TikTok's own AI effects is labelled automatically
+
+## S17110
+- title: EBU R 128: Audio loudness normalisation and permitted maximum level
+- publisher: European Broadcasting Union
+- url: https://tech.ebu.ch/docs/r/r128.pdf
+- published: 2023-11
+- retrieved: 2026-12-14
+- tier: P
+- supports: V5 (November 2023); target -23.0 LUFS; tolerance 1.0 LU where
+  not practical (live); 0.2 LU for QC meter error; true peak not above
+  -1 dBTP in production, tolerance 0.3 dB, lower for some distribution
+  systems; revision log notes 0.5 LU from V3 (2014)

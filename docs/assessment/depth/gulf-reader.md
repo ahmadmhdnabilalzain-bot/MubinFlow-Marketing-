@@ -112,3 +112,20 @@ library/g4/read-a-sector-line.md, library/g4/sector-and-culture-reads.md,
 library/l10/{panel-and-split-verdicts,read-hashtags-and-handles,
 slang-table,translated-and-light-fixes,usage-check-recipes,
 worked-reads}.md, tools.md, uae.md.
+
+## Deepened in D52 (before>after path - what is missing)
+- 1>3 library/l10/usage-check-recipes.md - Trends read S17100
+- 0>2 uae.md - u.ae Ramadan read S17101; NMA page unread
+- 0>2 tools.md - Choosing added; tools are system-run, no vendor
+- 0>2 library/l10/worked-reads.md - Choosing added, examples only
+- 0>2 library/g4/read-a-sector-line.md - Choosing, rule; no new read
+- 0>2 library/g4/sector-and-culture-reads.md - Choosing; examples
+- 0>2 frameworks/dialect-markers-by-country.md - stub, route only
+- 0>2 library/g11/example-read-nakhla-eid-adha.md - Choosing; S8700
+- 1>2 library/g11/playbook-read-a-culture-line.md - traps; no read
+
+Still 0 or 1 after D52: none of these nine; l10/{panel-and-split-
+verdicts,read-hashtags-and-handles,slang-table,translated-and-light-
+fixes}.md were found to carry Choosing, traps and rules already and
+stay at their D37 lines until a vendor page is read (X help page
+refused: Cloudflare bot check; Instagram help id not found).

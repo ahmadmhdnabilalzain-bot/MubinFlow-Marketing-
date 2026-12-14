@@ -20,7 +20,8 @@ stated case for attention.
 2. **Measure delivery**: shape, length, frame rate, resolution per
    destination; loudness and true peak on the export against the
    destination's target (video-editing `loudness-standards.md`; the
-   method is BS.1770 [S3]; -23 LUFS, within 0.5 LU, and -1 dBTP [S4]
+   method is BS.1770 [S3]; -23 LUFS, ±0.2 LU meter error in QC,
+   ±1.0 LU where not practical, and -1 dBTP [S17110]
    is a broadcast practice, not a platform figure: a destination's own
    figure and tolerance come from its dated page and delivery line,
    and the dated page wins; a contract figure is the client's target,
@@ -106,6 +107,22 @@ Done when each platform has a result or a hold. Worked (invented):
 the gym ad's strobe title at 25 fps, frames 100, 106, 112, 118 on
 the processed file: four in one second, `fail`; the master showed
 three. The re-encode, not the master, is judged.
+
+## Choosing
+
+- **Full audit** (every destination line, size, flash test): a film going
+  to paid media or several platforms; does not fit a draft still at rough
+  cut.
+- **Per-destination audit**: a re-export for one platform; does not fit
+  a changed cut, which restarts the full audit.
+- **Cinema frames** ([review cinema frames](review-cinema-frames.md)):
+  only when an exhibitor line exists; broadcast figures never stand in.
+- **Rule:** the destination's dated page and the client's delivery line
+  win over this file's figures [judgment].
+- **Trap:** passing loudness from the -23 LUFS broadcast habit for a
+  social platform; measured on the export, never the master.
+- **Near alternative and why not:** trust the editor's own export report;
+  it is the maker's measure, so it cannot be the reviewer's.
 
 ## Decision points
 - Any critical fault, or any "below": `return` with the fix list by

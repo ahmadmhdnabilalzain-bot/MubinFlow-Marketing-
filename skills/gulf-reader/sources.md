@@ -712,3 +712,26 @@ Every volatile fact in this pack cites one of these.
 - supports: outdoor advertising content standards for Dubai cover text,
   images, logos, animation, interactive elements, landmarks and
   symbols; consumer protection, safety, respect for local identity
+
+## S17100
+- title: FAQ about Google Trends data
+- publisher: Google (Trends Help)
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: normalised 0 to 100 sample, low volume shown as 0, filters
+  (duplicates, special characters, AI Mode and Overviews), privacy
+  noise, UTC for 30 days or more, local time for 7 days or less,
+  not a poll, differs from Autocomplete
+
+## S17101
+- title: Ramadan
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/ramadan
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ramadan starts at crescent sighting, 29 or 30 days, 354-day
+  year, 11 days earlier yearly, greetings, suhoor and iftar, Hagg
+  Al-Layla, iftar cannon
