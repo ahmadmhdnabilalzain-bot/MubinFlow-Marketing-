@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<title>Home · Studio Name</title>
+<meta name="description" content="A small studio for brands that want to be
+remembered. Start here, then follow the work.">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true"></canvas>
+<header class="bar">
+<a class="brand" href="/">Studio Name</a>
+<nav class="menu" aria-label="Main">
+<a data-nav="home" href="/" aria-current="page">Studio</a>
+<a data-nav="work" href="/work.html">Work</a>
+<a data-nav="contact" href="/contact.html">Contact</a>
+</nav>
+</header>
+<div data-taxi>
+<main id="main" tabindex="-1" data-taxi-view>
+<p class="kicker fade">Studio</p>
+<h1 data-split>Made slowly, shown plainly</h1>
+<p class="lede fade">A small studio for brands that want to be remembered.
+Start here, then follow the work.</p>
+<a class="more fade" href="/work.html"><span>See the work</span>
+<i class="arrow" aria-hidden="true">→</i></a>
+</main>
+</div>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

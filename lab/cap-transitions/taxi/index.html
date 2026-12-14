@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add("js")</script>
+<title>Home · Atelier Demo</title>
+<meta name="description" content="One canvas, one sound bed, three pages. Change
+page and the camera travels to the next room of the same world.">
+<link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="./taxi.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="scene" aria-hidden="true">
+</canvas>
+<audio id="bed" src="/audio/bed.wav" loop preload="none">
+</audio>
+<header class="bar">
+<a class="brand" href="./index.html">Atelier Demo</a>
+<nav class="menu" aria-label="Main">
+<a data-nav="home" href="./index.html" aria-current="page">01 Studio</a>
+<a data-nav="work" href="./work.html">02 Work</a>
+<a data-nav="contact" href="./contact.html">03 Contact</a>
+</nav>
+<button class="snd" type="button" aria-pressed="false">
+<span data-label>Sound off</span>
+</button>
+</header>
+<div data-taxi>
+<main id="main" tabindex="-1" data-taxi-view>
+<p class="kicker fade">01 / Studio</p>
+<h1 data-split>Held in one scene</h1>
+<p class="lede fade">One canvas, one sound bed, three pages. Change page and the
+camera travels to the next room of the same world.</p>
+<a class="more fade" href="./work.html">
+<span>See the work</span>
+<i class="arrow" aria-hidden="true">→</i>
+</a>
+</main>
+</div>
+<div class="hud" id="hud" aria-hidden="true">
+</div>
+<script type="module" src="./taxi.js">
+</script>
+</body>
+</html>
+

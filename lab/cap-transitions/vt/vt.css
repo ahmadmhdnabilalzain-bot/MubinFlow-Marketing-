@@ -1,0 +1,22 @@
+/* Cross-document View Transitions: opt in once, per page. */
+@view-transition { navigation: auto; }
+
+header.bar { view-transition-name: site-header; }
+.hud { view-transition-name: hud; }
+canvas#scene { view-transition-name: scene; }
+main { view-transition-name: page; }
+
+/* Old page text clears quickly; the new page's words rise in from
+   JS (shared/motion.js). The canvas crossfades unnoticed because the
+   new world resumes at the same time and the camera starts from the
+   pose it left, then travels on to the next station. */
+::view-transition-old(page) { animation: 220ms ease-in both vt-out; }
+::view-transition-new(page) { animation: none; }
+@keyframes vt-out { to { opacity: 0; } }
+::view-transition-group(scene) { animation-duration: 400ms; }
+
+/* Reduced motion: the swap is instant. */
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*),
+  ::view-transition-new(*) { animation: none !important; }
+}
