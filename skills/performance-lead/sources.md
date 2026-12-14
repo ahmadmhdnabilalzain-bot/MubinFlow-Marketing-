@@ -33,16 +33,6 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: learning phase exit near 50 results in the week
   after a significant edit
 
-## S4
-- title: About Smart Bidding
-- publisher: Google Ads Help
-- url: https://support.google.com/google-ads/answer/7065882
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: Smart Bidding strategies. Evaluation guide only, not a
-  start condition: see S4001 for the exact words
-
 ## S5
 - title: About Target ROAS bidding
 - publisher: Google Ads Help
@@ -398,17 +388,6 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: (read as a search summary; page not opened) conversion
   lift randomises test and control groups; access via the Meta
   representative; objectives fixed once running
-
-## S42
-- title: Advantage+ campaign experience for sales, app and leads
-- publisher: Meta for Developers
-- url: https://developers.facebook.com/docs/marketing-api/advantage-campaigns
-- published: n.d.
-- retrieved: 2026-12-10
-- tier: P
-- supports: (read as a search summary; page not opened) campaign-
-  level budget spreads spend across ad sets by the system and may
-  not spend equally
 
 ## S45
 - title: UAE Media Council launches Advertiser Permit
@@ -1560,3 +1539,46 @@ Every volatile fact in this pack carries a tag from this list.
   days for Search and Display; engaged-view and view-through 1 to 30 days; a
   change applies to future conversions only; time lag report capped at the
   window
+
+## S18239
+- title: About attribution models
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6259715
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first click, linear, time decay and position-based models no
+  longer supported; conversion actions upgraded to data-driven; last click
+  still supported; data-driven is the default; model comparison report
+
+## S18240
+- title: Best practices: Conversions API
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/conversions-api/best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: redundant pixel and server setup; identical event_name and an
+  event_id, or external_id with fbp, so events can be deduplicated
+
+## S18241
+- title: Conversions API overview
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/ads-commerce/conversions-api
+- published: 2026-09-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: page updated 28 September 2026; connects website, app, business
+  messaging and offline events from a server, platform, app or CRM; server
+  events process like pixel events
+
+## S18242
+- title: Advantage+ campaign experience for sales, app and leads
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/marketing-api/advantage-campaigns
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Advantage+ state needs Advantage+ audience, campaign budget and
+  placements; existing-customer budget percentage field not available for new
+  Advantage+ campaigns; old ASC API creation ends from v25.0

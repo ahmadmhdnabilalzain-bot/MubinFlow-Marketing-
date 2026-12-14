@@ -1,6 +1,8 @@
 # Playbook: audit measurement and automation for planted faults
 
-Verified: 2026-12-11. **Trigger.** An account is handed over, a new
+Verified: 2026-12-14 (vendor pages re-read today: [S18240], [S18239],
+[S18237], [S18202], [S18201], [S18203]). **Trigger.** An account is handed
+over, a new
 bidding strategy is proposed, or a conversion total looks too high.
 **Inputs.** Conversion actions and their counts, attribution settings,
 the change log, the automation proposal.
@@ -11,10 +13,13 @@ with a test, a cap and an owner; or constrain; or refuse.
 
 A conversion counted by two tags is counted twice, and platforms
 de-duplicate server and browser events only when both carry the same
-event id [S24] [S39]. Attribution settings change what is counted
-without changing what happened [S7] [S23]. Smart Bidding needs
-volume and a stable goal to work [S4] [S30], and a significant edit
-restarts learning [S3].
+event id, or external_id with fbp [S18240]. Attribution settings
+change what is counted without changing what happened: Google keeps
+data-driven and last click only [S18239], and Meta results under
+different attribution models do not compare [S18237]. Google judges
+Smart Bidding over 30 conversions, 50 for Target ROAS [S18202], and
+a significant edit restarts Meta learning, which ends after about 50
+results [S18201].
 
 ## Steps
 
@@ -44,7 +49,7 @@ restarts learning [S3].
 ## Choosing
 
 - Strategy status Learning: wait up to 7 days; change nothing else
-  [S15717].
+  [S15717][S18203].
 - Status Limited by budget with a healthy marginal return: raise budget in
   a 15 to 25 per cent step; with a weak return: narrow scope.
 - Status Limited by bid limits: loosen the cap by one step and read.
