@@ -1,0 +1,44 @@
+@import './base.css';
+@import './shape.css';
+
+.derive {
+  display: flex; gap: clamp(1.5rem, 5vw, 5rem); align-items: center;
+  flex-wrap: wrap; margin-block-end: 3rem;
+}
+.big-mark .mark { inline-size: clamp(7rem, 22vw, 13rem); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.steps li { display: flex; gap: 1rem; align-items: center;
+  font: 500 .95rem/1 ui-monospace, monospace; }
+.steps b { font: 600 1.4rem/1 var(--f-display); min-inline-size: 4rem; }
+.steps i { display: block; background: var(--clay); inline-size: 3rem;
+  block-size: 3.6rem; }
+.steps .s2 { block-size: 3rem; background: var(--gold); }
+.steps .s3 { background: var(--sea); }
+
+.compare {
+  display: grid; gap: var(--gap); grid-template-columns: 1fr 1fr;
+}
+.compare > section {
+  padding: var(--pad); display: grid; gap: 1.4rem; align-content: start;
+  border-radius: var(--r-card);
+}
+.before { background: #ece8e1; color: #333; }
+.after { background: var(--paper); box-shadow: 0 0 0 2px var(--ink); }
+.before .g-img { inline-size: 12rem; aspect-ratio: 3/4; object-fit: cover;
+  border-radius: 12px; }
+.g-btns { display: flex; gap: .6rem; flex-wrap: wrap; }
+.g-btn { padding: .85em 1.4em; border-radius: 12px; background: #333;
+  color: #fff; font: 600 .92rem/1 var(--f-body); text-decoration: none; }
+.g-btn.alt { background: #8a8a8a; }
+.g-rule { border: 0; border-block-start: 1px solid #aaa; inline-size: 100%;
+  margin: 0; }
+.g-list { margin: 0; padding-inline-start: 1.2rem; display: grid; gap: .5rem; }
+.tokens { margin-block-start: 3rem; }
+.tokens pre {
+  background: var(--ink); color: var(--paper); padding: 1.2rem;
+  border-radius: var(--r-card); overflow-x: auto; font-size: .8rem;
+  line-height: 1.7;
+}
+@media (max-width: 760px) {
+  .compare { grid-template-columns: 1fr; }
+}

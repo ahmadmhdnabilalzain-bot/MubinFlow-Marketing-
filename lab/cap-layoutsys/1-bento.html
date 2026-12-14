@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bento systems</title>
+<link rel="stylesheet" href="/src/bento.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand" data-mark><span data-t="brand"></span></span>
+  <nav><a href="#a" data-t="nav1"></a><a href="#b" data-t="nav2"></a>
+    <a href="#d" data-t="nav3"></a></nav>
+</header>
+
+<section class="sec sec-a" id="a">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow" data-t="t_kick"></span>
+      <h2 data-t="a_h"></h2><p class="ghost" data-t="a_p"></p>
+    </div>
+    <div class="areas">
+      <article class="card hero c-clay">
+        <h3 data-t="a_hero"></h3><p data-t="a_hero_p"></p>
+        <a class="btn" href="#" data-t="c_cta"></a>
+      </article>
+      <article class="card stat c-gold">
+        <b data-t="a_stat"></b><span data-t="a_stat_l"></span>
+      </article>
+      <figure class="card art"><img src="/art/dunes.svg" alt=""></figure>
+      <article class="card quote c-sand">
+        <p data-t="a_quote"></p><span class="eyebrow" data-t="a_who"></span>
+      </article>
+      <article class="card chip-c c-sea">
+        <span class="chip" data-t="a_chip"></span>
+        <span class="sunbadge">01</span>
+      </article>
+      <article class="card log c-mist">
+        <span class="eyebrow" data-t="a_log"></span>
+        <ul class="pips"><li>SEO</li><li>Meta</li></ul>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="divider" style="--div: var(--ink); background: var(--paper)"></div>
+
+<section class="sec sec-b" id="b">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-t="b_h"></h2><p data-t="b_p"></p>
+    </div>
+    <div class="dense">
+      <article class="card c-ink w2 h2"><span class="tall" data-t="b1"></span></article>
+      <article class="card c-gold"><h3 data-t="b2"></h3></article>
+      <figure class="card art m-arch h2"><img src="/art/arches.svg" alt=""></figure>
+      <article class="card c-clay w2"><h3 data-t="b3"></h3></article>
+      <figure class="card art"><img src="/art/tiles.svg" alt=""></figure>
+      <article class="card c-sand h2"><h3 data-t="b4"></h3></article>
+      <article class="card c-sea w3"><h3 data-t="b5"></h3>
+        <span class="chip">2026</span></article>
+      <article class="card c-mist"><h3 data-t="b6"></h3></article>
+      <figure class="card art m-bite w2"><img src="/art/dunes.svg" alt=""></figure>
+      <article class="card c-ink"><h3 data-t="b7"></h3></article>
+      <article class="card c-clay"><h3 data-t="b8"></h3></article>
+      <article class="card c-gold w2"><h3 data-t="b9"></h3></article>
+      <article class="card c-sand w2"><h3 data-t="b10"></h3></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-c" id="c">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-t="c_h"></h2><p data-t="c_p"></p>
+    </div>
+    <div class="rows">
+      <article class="sg">
+        <div class="fig"><img src="/art/sea.svg" alt=""></div>
+        <h3 data-t="c1_h"></h3><p data-t="c1_p"></p>
+        <a class="btn" href="#" data-t="c_cta"></a>
+      </article>
+      <article class="sg">
+        <div class="fig"><img src="/art/tiles.svg" alt=""></div>
+        <h3 data-t="c2_h"></h3><p data-t="c2_p"></p>
+        <a class="btn alt" href="#" data-t="c_cta"></a>
+      </article>
+      <article class="sg">
+        <div class="fig"><img src="/art/grain.svg" alt=""></div>
+        <h3 data-t="c3_h"></h3><p data-t="c3_p"></p>
+        <a class="btn" href="#" data-t="c_cta"></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec-d" id="d">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-t="d_h"></h2><p data-t="d_p"></p>
+    </div>
+    <div class="slots">
+      <div class="slot s-wide">
+        <article class="mod">
+          <div class="fig"><img src="/art/dunes.svg" alt=""></div>
+          <div><h3 data-t="d_h2"></h3><p data-t="d_p2"></p>
+            <a class="btn" href="#" data-t="d_cta"></a></div>
+        </article>
+      </div>
+      <div class="slot s-mid">
+        <article class="mod">
+          <div class="fig"><img src="/art/arches.svg" alt=""></div>
+          <div><h3 data-t="d_h2"></h3><p data-t="d_p2"></p>
+            <a class="btn" href="#" data-t="d_cta"></a></div>
+        </article>
+      </div>
+      <div class="slot s-small">
+        <article class="mod">
+          <div class="fig"><img src="/art/sea.svg" alt=""></div>
+          <div><h3 data-t="d_h2"></h3><p data-t="d_p2"></p>
+            <a class="btn" href="#" data-t="d_cta"></a></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+<script type="module" src="/src/boot.js"></script>
+<script type="module" src="/src/slots.js"></script>
+</body>
+</html>

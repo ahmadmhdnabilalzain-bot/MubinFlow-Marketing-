@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visual rhyming</title>
+<link rel="stylesheet" href="/src/rhyme.css">
+</head>
+<body>
+<header class="top">
+  <span class="brand" data-mark><span data-t="brand"></span></span>
+  <nav><a href="#" data-t="nav1"></a><a href="#" data-t="nav2"></a>
+    <a href="#" data-t="nav3"></a></nav>
+</header>
+<main class="wrap sec">
+  <div class="sec-head">
+    <h2 data-t="r_h1"></h2><p data-t="r_p"></p>
+  </div>
+
+  <section class="derive">
+    <div class="big-mark" data-mark></div>
+    <ol class="steps">
+      <li><i class="m-arch s1"></i><b>arch</b> --r-arch</li>
+      <li><i class="m-sun s2"></i><b>sun</b> --clip-sun</li>
+      <li><i class="m-bite s3"></i><b>bite</b> --clip-bite</li>
+    </ol>
+  </section>
+
+  <div class="compare">
+    <section class="before">
+      <span class="eyebrow" data-t="r_before"></span>
+      <img class="g-img" src="/art/dunes.svg" alt="">
+      <div class="g-btns"><a class="g-btn" href="#" data-t="r_cta1"></a>
+        <a class="g-btn alt" href="#" data-t="r_cta2"></a></div>
+      <hr class="g-rule">
+      <ul class="g-list"><li data-t="r_li1"></li><li data-t="r_li2"></li>
+        <li data-t="r_li3"></li></ul>
+    </section>
+    <section class="after">
+      <span class="eyebrow" data-t="r_after"></span>
+      <div class="shape-row">
+        <img class="m-arch" src="/art/dunes.svg" alt="">
+        <img class="m-sun" src="/art/grain.svg" alt="">
+        <img class="m-bite" src="/art/sea.svg" alt="">
+      </div>
+      <div class="g-btns"><a class="btn" href="#" data-t="r_cta1"></a>
+        <a class="btn alt" href="#" data-t="r_cta2"></a>
+        <a class="btn line" href="#" data-t="r_cta3"></a></div>
+      <div class="divider"></div>
+      <ul class="pips"><li data-t="r_li1"></li><li data-t="r_li2"></li>
+        <li data-t="r_li3"></li></ul>
+    </section>
+  </div>
+
+  <section class="tokens">
+    <span class="eyebrow" data-t="r_tok"></span>
+    <pre dir="ltr">--r-arch:  50% 50% 0 0 / 38% 38% 0 0
+--r-tab:   1.6rem 1.6rem .3rem .3rem   (buttons, chips)
+--clip-arch: inset(0 round var(--r-arch))   (images)
+--clip-sun:  circle(50%)                    (badges, avatars)
+--clip-bite: url(#clip-bite)                (cards, one per page)
+divider  = mask of the arch path, repeated
+bullet   = the arch at .7rem</pre>
+  </section>
+</main>
+<script type="module" src="/src/boot.js"></script>
+</body>
+</html>
