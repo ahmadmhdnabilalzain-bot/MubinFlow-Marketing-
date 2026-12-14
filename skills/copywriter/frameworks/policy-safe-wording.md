@@ -161,3 +161,60 @@ the same text repeatedly, which can raise account risk
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Google healthcare policy, read 2026-12-14 [S14118]
+The overview page lists the healthcare content types Google restricts:
+prescription drug services (online pharmacies, telemedicine), restricted
+drug terms in ads, pages and keywords, pharmaceutical manufacturers,
+unauthorized pharmacies, unapproved substances, speculative and
+experimental treatments and cell or gene therapies, clinical trial
+recruitment, addiction services, birth control, fertility and testing,
+and health insurance. It says some content cannot be advertised at all
+and some only in certain locations after approval; an ad that targets
+allowed locations with a certified domain is labelled "Eligible
+(limited)"; and the advertiser must know the local law for each location
+targeted [S14118]. The page text read did not name the UAE; the
+location-specific tables sit behind each policy's own page, so the
+account holder opens the UAE row on the day of the campaign.
+For wording: promotion of speculative or experimental treatments is not
+allowed, with an exception for cell and gene therapy content that is
+purely educational or informational, whatever its approval status
+[S14118]. A clinic page that sells a "regenerative" procedure belongs to
+that policy question before it is a wording question: ask the medical
+director what the treatment's approved status is, and route the page to
+the compliance pack.
+
+## Method: the three-layer pass in one table
+Make a table with a row per claim and four columns: the platform rule
+that touches it (with page date), the regulator rule (with document and
+date), the client's approval, and the safe wording. A row with an empty
+column is not released.
+
+## Decision rules
+1. Regulator over platform over house style; the stricter wins.
+2. A policy page's date is written beside every rule used.
+3. "Eligible (limited)" means a restricted run; tell the account manager
+   what it cannot do.
+4. Experimental or unapproved treatments are escalated, never worded
+   around.
+5. A disapproval is answered by changing the claim, not by rewording the
+   same claim.
+
+## Traps
+- Quoting a rule from a blog; use the issuing page.
+- Passing a platform check and assuming the regulator agrees.
+- Rewording a disapproved claim to evade the filter.
+- Reading a global policy as UAE-specific without the location row.
+- Treating "educational" as a licence to promote.
+
+## Choosing
+- Consultation-led wording: fits any clinic ad on any platform; an
+  outcome-led wording fits none.
+- Educational page: fits sensitive treatments and condition guides;
+  does not fit a page that ends in a hard offer for an experimental
+  procedure.
+- Platform pre-check (policy manager): fits quick feedback; it does not
+  replace the regulator approval.
+Choose by the strictest layer touching the claim.
+
+Sources: [S14118], [S14117].

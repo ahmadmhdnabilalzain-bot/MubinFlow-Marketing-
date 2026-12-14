@@ -1475,3 +1475,53 @@
 - supports: second-person UI strings in gendered languages, prefer nouns over
   adjectives for neutrality, masculine as hint of neutrality is valid but look
   for inclusive alternatives
+## S14114
+- title: Misrepresentation (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/6020955
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dishonest pricing, clickbait using negative life events,
+  unavailable offers, misleading ad design, unacceptable business practices
+## S14115
+- title: Create effective Search ads: responsive search ads best practices
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167122
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: RSA best practices: at least two RSAs, unique headlines and
+  descriptions, prices and promotions in text, match ad to landing page, avoid
+  generic calls to action, vendor-reported averages
+## S14116
+- title: Optimizing your website for generative AI features on Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/ai-features
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: RAG and query fan-out described, AEO and GEO are SEO,
+  non-commodity content, unique point of view, accuracy and freshness, fan-out
+  variants made to manipulate break scaled content abuse policy
+## S14117
+- title: Standards for Medical Advertisement Content on Social Media
+  (DHA/HRS/HPSD/ST-21, issue 1.1)
+- publisher: Dubai Health Authority
+- url: https://www.dha.gov.ae/uploads/042022/Standards%20for%20Medical%20Advertisement%20Content%20in%20Social%20Media2022433965.pdf
+- published: 2022-08-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: issue 1.1 dated 3 August 2022, effective 3 October 2022, revision
+  date 3 August 2027; medical director approval; licence number on the
+  official account; consent; before and after rules; prohibited content list
+## S14118
+- title: Healthcare and medicines (Google Ads policy)
+- publisher: Google Advertising Policies Help
+- url: https://support.google.com/adspolicy/answer/176031
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: healthcare policy sections, eligible limited label,
+  location-specific rules, speculative and experimental treatments and cell or
+  gene therapies, restricted drug terms, certification

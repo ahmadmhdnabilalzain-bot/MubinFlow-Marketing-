@@ -96,3 +96,52 @@ stage. Not ranking: the piece adds nothing; add first-hand data.
 
 A 1,500 word article with expert interview: one to one and a half
 days.
+
+## Methods tied to Google's current guidance (read 2026-12-14)
+1. **Gap table before outline.** From the top results note, per result,
+   format, depth and what is missing; the article must add at least
+   one thing from the client that none holds. Google's AI guidance
+   separates non-commodity content (a real decision and its
+   consequences, a first-hand account) from commodity lists drawn from
+   common knowledge [S14116]. Trap: a gap that is only "longer".
+2. **Fan-out sections.** List the follow-up questions a buyer asks
+   after the main one and answer each as a section of the article;
+   do not spin a page per variant, which the scaled content policy
+   targets [S14116][S2].
+3. **Expert quote bank.** Interview notes become labelled quotes with
+   permission; one quote per major section; the reviewer's name and
+   date sit under the title.
+4. **Dated facts.** Each rule, rate or deadline shows "as at <date>",
+   the authority, and a review date set by a role.
+5. **Machine-help rule.** A draft helped by a model passes the claims
+   gate and adds an original element per section, or the section is
+   cut [S14116].
+
+## Decision rules
+1. The first 60 words answer the primary query `[judgment]`.
+2. One article per intent; city-swap clones are refused.
+3. Sensitive topics state rules and process, never outcomes.
+4. Length is set by the questions, not by a word count.
+5. FAQ schema suggestions only for real, visible FAQs.
+6. A page with no first-hand element is returned to the brief owner.
+
+## Traps
+- An outline copied from the top result with new words.
+- An expert quote written by the writer and attributed.
+- A date shown but never reviewed.
+- Keyword-first headings that are not questions anyone asks.
+- Forty city pages from one template.
+
+## Choosing
+- Guide: fits an informational query with several steps; a calculator
+  or tool fits a "how much" query; a comparison fits a "which"
+  query.
+- Expert-led article: fits health, tax and finance with a named
+  reviewer; a short answer page fits a narrow factual query.
+- Update an existing article: fits a page that already ranks and has
+  stale facts; a new article fits a new intent.
+- Ghosted with approval: fits a busy owner; a quoted expert fits a
+  client who will stand behind the words.
+Choose by intent, risk of the topic and what the client alone can say.
+
+Sources: [S1], [S2], [S4], [S14116].

@@ -34,14 +34,14 @@ deepened. Examples, checklists and templates are not scored.
   left: no stylometry source read
 - 1 frameworks/persuasion-and-manipulation.md
   lacks Choosing,traps,rules
-- 1 frameworks/policy-safe-wording.md
-  lacks Choosing,traps,rules
+- 2 frameworks/policy-safe-wording.md
+  left: UAE location rows not opened; Meta not re-read
 - 1 frameworks/proofreader-marks-and-error-count.md
   lacks Choosing,dated src,rules
 - 2 frameworks/readability-scanning-microcopy.md
   lacks Choosing,rules
-- 1 frameworks/regulated-wording-by-regulator.md
-  lacks Choosing,traps,rules
+- 2 frameworks/regulated-wording-by-regulator.md
+  left: finance and tax regulator documents not re-read
 - 1 frameworks/sector-fmcg.md
   lacks Choosing,traps,rules
 - 2 frameworks/sector-government.md
@@ -54,8 +54,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,traps
 - 1 frameworks/specificity-proof-claims.md
   lacks Choosing,dated src,rules
-- 1 frameworks/static-ad-copy-formats.md
-  lacks Choosing,dated src,rules
+- 2 frameworks/static-ad-copy-formats.md
+  left: Meta and TikTok pages not read
 - 2 frameworks/testing-copy.md
   lacks traps,dated src
 - 2 frameworks/ux-writing-and-content-design.md
@@ -66,8 +66,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,traps,dated src,rules
 - 2 frameworks/writing-for-screen.md
   lacks Choosing,rules
-- 1 frameworks/writing-for-search-and-ai.md
-  lacks Choosing,traps,rules
+- 2 frameworks/writing-for-search-and-ai.md
+  left: Arabic search behaviour studies unread
 - 3 library/g2/behavioural-levers.md
 - 2 library/g2/challenge-a-brief.md
   lacks traps,dated src
@@ -176,8 +176,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,rules
 - 2 playbooks/seasonal-copy.md
   lacks Choosing,dated src
-- 1 playbooks/seo-article.md
-  lacks Choosing,traps,rules
+- 2 playbooks/seo-article.md
+  left: expert-review standards for UAE health unread
 - 0 playbooks/social-captions.md
   lacks Choosing,traps,dated src,rules
 - 2 playbooks/video-and-reel-scripts.md
@@ -224,3 +224,13 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: no stylometry source read
 - frameworks/arabic-address-gender.md: 0 to 2
   left: Gulf feminine forms unsourced
+- frameworks/static-ad-copy-formats.md: 1 to 2
+  left: Meta and TikTok pages not read
+- frameworks/writing-for-search-and-ai.md: 1 to 2
+  left: Arabic search behaviour studies unread
+- playbooks/seo-article.md: 1 to 2
+  left: expert-review standards for UAE health unread
+- frameworks/regulated-wording-by-regulator.md: 1 to 2
+  left: finance and tax regulator documents not re-read
+- frameworks/policy-safe-wording.md: 1 to 2
+  left: UAE location rows not opened; Meta not re-read

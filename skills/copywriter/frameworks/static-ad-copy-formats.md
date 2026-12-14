@@ -109,3 +109,70 @@ director adds a label (rejections file).
 
 Check the angle before the words: swap in a new angle with the same
 format. If every angle fails on one format, change the format.
+
+## Platform policy re-read 2026-12-14
+Google's Misrepresentation policy page, read today, is the clearest
+published statement of what a static offer must not do, and it applies
+to ads that run on Google [S14114]:
+- **Pricing.** Not clearly disclosing the payment model or the full
+  expense a user bears before and after purchase, or pricing practices
+  that create a false impression of cost, are not allowed.
+- **Unavailable offers.** Promising a product, service or promotion
+  that is unavailable or not easily found from the destination is not
+  allowed. So a static's offer line and the landing page's first screen
+  must carry the same offer and terms.
+- **Clickbait.** Sensationalist text or imagery, and negative life
+  events (death, accidents, illness, arrests, bankruptcy) used to
+  induce fear or guilt and pressure quick action, are not allowed.
+- **Misleading design.** Non-functional elements that look like buttons
+  or input fields are not allowed, which bears on native look-alike
+  statics.
+Google's own responsive search ad guidance adds, as the vendor's view
+(its averages are Google's, method not shown): put prices, promotions
+and exclusives in the text, match the ad to the landing page, and use
+specific calls to action rather than generic ones [S14115].
+
+## Methods
+1. **Ten-headline sprint.** Write ten under ten words for one angle in
+   ten minutes, then cut to three by the rule "a fact the client can
+   prove today". Trap: ten rewordings of one idea. Check: read the ten
+   first words aloud; five identical openers mean one idea.
+2. **Offer terms table.** For every offer static write the table of
+   price, was price and dates, deadline, conditions, what is included,
+   channel the offer is valid on; both language versions come from the
+   same table.
+3. **Proof tag.** Every number and quote on the card carries its claims
+   log row in the handover note.
+4. **Landing match.** Open the destination's first screen beside the
+   static; the offer, price and terms agree, or the static changes.
+
+## Decision rules
+1. No "was" price without dated evidence of a recent sale price.
+2. No timer or "ends tonight" unless the end is real and held in the
+   offer terms.
+3. No stock line without stock data.
+4. Quotes keep the customer's meaning; cut only whole sentences.
+5. Look-alike layouts carry the label the creative director sets.
+
+## Traps
+- A static that promises what only the second page shows.
+- Fear as the hook in health, money or family categories.
+- A deadline that rolls forward.
+- Two languages with different terms.
+- Using a competitor's name in an us-versus-them without the cleared
+  evidence.
+
+## Choosing
+- Big-type headline: fits an angle test and a simple offer; does not
+  fit a product that needs explaining.
+- Us versus them: fits a category with provable differences; does not
+  fit a client who cannot prove four rows.
+- Review card: fits a service with real reviews and permission; does
+  not fit a new business with none.
+- Offer card: fits a true deadline and clean terms; does not fit an
+  always-on discount, which needs a different frame.
+- Founder note: fits a true, specific reason; skip it when the reason
+  would be invented.
+Choose by the proof the client holds, not by the format in fashion.
+
+Sources: [S14114], [S14115].
