@@ -798,3 +798,23 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - supports: Federal Decree-Law 5 of 2023 amending Law 15 of 2020;
   Arabic invoice; Cabinet Resolutions 56 and 57 of 2024 on
   telemarketing
+
+## S14204
+- title: TDRA expands number portability to 800 toll-free numbers
+- publisher: Zawya (TDRA press release)
+- url: https://www.zawya.com/en/press-release/government-news/tdra-expands-number-portability-services-to-include-the-800-toll-free-numbers-mwxnvpv4
+- published: 2024-01-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: TDRA mobile portability since 2013 with over 2 million numbers
+  ported; fixed (2021) and 800 portability; conditions for porting
+
+## S14205
+- title: How to switch mobile network providers without changing your number
+- publisher: Gulf News
+- url: https://gulfnews.com/living-in-uae/telephone-internet/how-to-switch-mobile-network-providers-in-the-uae-without-changing-your-number-1.500017739
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: S
+- supports: portability covers 050, 052, 054, 055, 056 and 058; porting
+  usually takes one to two working days
