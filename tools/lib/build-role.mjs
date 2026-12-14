@@ -3,7 +3,7 @@ import { wrap } from './build-wrap.mjs';
 import { routeLines, noteLines } from './build-notes.mjs';
 import {
   standingFact, spendFact, reviewLines, otherClassLines, callFormLines,
-  directorLines, neverRoute,
+  directorLines, neverRoute, OWN_ROUTE,
 } from './build-facts.mjs';
 import {
   code, list, bullet, artifactsSection,
@@ -98,11 +98,6 @@ function standingSection(id, classes, standing) {
 }
 
 const NO_ONE = 'no-one';
-// A never item with a route of its own: not `outside-policy`.
-const OWN_ROUTE = {
-  'sign-off-own-work': 'Do not sign it. `escalate` to your manager with'
-    + ' reason `conflict`; they name another signer.',
-};
 
 function neverSection(id, never, org) {
   const mine = never.filter((n) => n.from.includes(`skills/${id}/SKILL.md`));
@@ -114,7 +109,10 @@ function neverSection(id, never, org) {
     : n.person ? ` (person: ${n.person})` : '');
   const lines = ['### Never, for your role', '',
     'You prepare these and stop; the person named decides, at every level.',
-    ...neverRoute(id, org), ''];
+    ...neverRoute(id, org),
+    ...wrap('In the summary of the `escalate`, say "prepared, stopped"'
+      + ' and name the item\'s id.', ''),
+    ''];
   if (mine.length === 0) lines.push('Your pack names none beyond the above.');
   for (const n of asks) {
     lines.push(...bullet(`${code(n.id)}: ${n.what}${who(n)}`));
