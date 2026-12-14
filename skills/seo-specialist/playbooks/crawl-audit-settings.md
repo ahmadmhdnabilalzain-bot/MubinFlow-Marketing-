@@ -90,6 +90,55 @@ content, the agreed crawl window, Search Console and PageSpeed keys.
 - Depart when: more than 500 URLs, or rendering at scale is needed.
 - Trap: treating a 50-page sample as a site audit.
 
+
+## Read again 2026-12-14
+
+- Screaming Frog's guide was behind a bot check on 2026-12-14 and
+  could not be read by curl or the render tool; the settings above
+  are from the earlier reading [S4214] and must be re-checked in the
+  installed version's menus before a paid audit.
+- Google's crawl budget guide is for sites of about 1 million or more
+  pages with weekly change, or 10,000 or more with daily change, or
+  sites with many "Discovered - currently not indexed" URLs. Others
+  need a current sitemap and the Page indexing report only
+  [S14019].
+- Crawl capacity rises with a healthy site and stable response time
+  (including time to first byte) and falls on 5xx or 429; capacity
+  is shared across Google's crawlers [S14019]. Your own crawler
+  counts against the same host, so run it gently.
+- Crawl Stats counts each redirect hop as a request, so a crawler
+  that follows chains shows what Google sees [S14017].
+
+## Advanced methods
+
+1. Two-pass audit. Pass 1 text only, all URLs, at 2 to 3 threads;
+   pass 2 rendered on a stratified sample (50 per template) to see
+   what script adds.
+2. Crawl against list. Crawl the sitemap list and the link crawl
+   separately; URLs only in the list are orphans, URLs only in the
+   link crawl are missing from the sitemap.
+3. Segmented export. Tag URLs by template with a regex segment so
+   every issue count is per template.
+4. Comparison crawl. Keep last quarter's crawl and use compare mode
+   so the report shows added, removed and changed issues.
+5. Scheduled low-rate crawl for monitoring: fixed URL list, weekly,
+   alert on status, canonical and noindex change.
+6. Stop rule. Abort the crawl if the host returns 429 or 5xx for
+   more than 2 per cent of requests in a minute.
+
+## Choosing
+
+- Brief: 200-page brochure site. Free route or the free limit; text
+  only. Why not a paid licence.
+- Brief: 50,000-URL shop. Licence, database storage, query-string
+  cap, template segments, rendered sample only.
+- Brief: client on a fragile shared host. 1 to 2 threads, off-peak,
+  with the developer's agreement. Why not default threads.
+- Brief: single-page app. Rendered crawl on the full list of routes
+  and a raw-HTML comparison.
+- Brief: client wants "a full audit" of a 3-million-URL site. Sample by
+  template and log files; a full crawl is not the right tool.
+
 ## Quality gate
 
 Save the configuration with the export. `check-seo-tooling.mjs` flags

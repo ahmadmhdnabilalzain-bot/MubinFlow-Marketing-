@@ -4,7 +4,7 @@ Trigger: weekly monitoring; any entry on the Search Status Dashboard;
 a change to Google's spam policies or documentation; a client
 launch within a month. Inputs: change log, Search Console exports,
 `ranking-report`. Output: a watch note per event and a freeze calendar.
-Verified: 2026-12-10. The dated state of updates is in
+Verified: 2026-12-14. The dated state of updates is in
 [the December note](../frameworks/google-updates-december-2026.md).
 
 ## What a senior does
@@ -41,6 +41,48 @@ read the window after it ends, act only on evidence, promise nothing.
 8. Tell the client within a working day: what Google announced, what
    we saved, when we will report
    ([communication](../frameworks/executive-seo-communication.md)).
+
+
+## Settings read 2026-12-14
+
+- The ranking-updates page lists each event with date and duration;
+  open it weekly. Core rollouts in 2025 to 2026 ran about 11 to 18
+  days; spam updates from under a day to about 26 days [S14014].
+- Google's debugging guide: a small drop in position (for example 2
+  to 4) can come with little change in impressions and needs no
+  radical change; a large drop (for example top 10 to 29) calls for a
+  review of the whole site; wait a few weeks before re-checking
+  [S14015].
+- Check the Search Console Data Anomalies page first: a logging or
+  processing change can mimic a drop [S14015].
+- Core update guidance: changes can show in days, or take months to
+  be confirmed; deleting content is a last resort [S14016].
+
+## Advanced methods
+
+1. Dated event card per update: dates, baseline file name, comparison
+   file name, segments read, result, next review date.
+2. Freeze register: every freeze with its start, its planned end and
+   the actual end read from the dashboard.
+3. Spam-check list built from the policy page: scaled content, site
+   reputation abuse, link spam, expired domain use, hacked content,
+   cloaking, doorway pages; tick each with evidence.
+4. Policy-diff habit: save the spam-policy page text monthly and diff
+   it; changes show in the diff before blogs report them.
+5. Counter-evidence rule: before blaming an update, show the drop
+   began within the update dates and pages outside the segment moved.
+
+## Choosing
+
+- Brief: one-person team, many small clients. Weekly check of the
+  dashboard and one shared freeze calendar; baseline exports only for
+  clients with launches in the window.
+- Brief: client with scaled content. After a spam update review
+  those sets first, not the whole site.
+- Brief: client with a hacked-site history. Read Security Issues and
+  Manual Actions reports before any content theory.
+- Brief: client demands a reaction within 24 hours. Send the dated
+  note and the baseline; promise the review date, not a fix.
 
 ## Decision points
 

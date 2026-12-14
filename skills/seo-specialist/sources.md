@@ -2029,3 +2029,80 @@
 - tier: P
 - supports: scheduled daily export of Search Console performance data
   to BigQuery; all performance data except anonymised queries
+
+## S14014
+- title: Google Search Status Dashboard: ranking updates
+- publisher: Google Search Central
+- url: https://developers.google.com/search/updates/ranking
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: December 2026 core update shown as information from 24
+  November; December 2026 spam update 8 December lasting 1 day 4 hours;
+  durations of past core and spam updates
+
+## S14015
+- title: Debugging drops in Google Search traffic
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: causes of drops; Data Anomalies page; small versus large
+  drop in position; wait a few weeks; Crawl stats, Page indexing,
+  Security Issues and Manual Actions reports
+
+## S14016
+- title: Google Search's core updates and your website
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/core-updates
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: changes can show in days or take several months to be
+  confirmed; guidance on self-assessment after a core update
+
+## S14017
+- title: Crawl Stats report
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/9679690
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: aimed at advanced users; fewer than about a thousand pages
+  need not use it; root-level properties only; requested URLs not
+  canonical; each redirect hop counted; http and https both included
+
+## S14018
+- title: URL Inspection tool
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/9012289
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Google-selected canonical only in indexed data; live test
+  cannot predict canonical; daily inspection limit per property;
+  request indexing for a URL
+
+## S14019
+- title: Managing crawl budget for large sites
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/large-site-managing-crawl-budget
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: intended for 1 million or more pages weekly, 10,000 or more
+  daily, or many Discovered-not-indexed URLs; capacity limit rises with
+  health and falls on 5xx or 429; shared across crawlers
+
+## S14061
+- title: Generative AI performance report (Search)
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/16984139
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rolled out to all properties 31 August 2026; clicks,
+  impressions and CTR for AI Overviews and AI Mode; by page, device,
+  country; absent if excluded or too few impressions; Labs experiments
+  and the Gemini app not included

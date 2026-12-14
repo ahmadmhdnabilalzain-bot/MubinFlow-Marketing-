@@ -1,6 +1,6 @@
 # Framework: Google updates, December 2026 note
 
-Verified: 2026-12-10. This is a dated note. Re-open the Search Status
+Verified: 2026-12-14. This is a dated note. Re-open the Search Status
 Dashboard before using it; its facts change within days. [S123]
 
 Use when: a client's organic numbers move in late 2025 to December 2026,
@@ -74,6 +74,49 @@ system run, not on request. [S111][judgment]
 for December. We have saved the numbers from before it. We make no
 changes to your site's templates until a week after it ends, then we
 compare like with like and tell you what moved and why."
+
+
+## Reading on 2026-12-14 (the 2026-12-10 reading is kept above)
+
+- The ranking-updates page still lists the December 2026 core update
+  (24 November) as information only: no rollout start or end is
+  shown. The December 2026 spam update (8 December) shows a duration
+  of 1 day 4 hours, so it is complete [S14014].
+- Past durations on the same page give a planning range: core
+  rollouts of about 11 to 18 days (March 2026 12 days, May 2026 11
+  days, November 2026 13 days, December 2025 18 days); spam
+  updates from under a day to about 26 days (March 2026 under a day,
+  August 2025 26 days) [S14014]. Plan a freeze of about three weeks
+  and re-read the dashboard before ending it [judgment].
+- Google says some changes show in days and others take several
+  months to be confirmed, and that waiting a few weeks before
+  re-checking Search Console is normal [S14015][S14016].
+
+## Advanced methods
+
+1. Event window table. For each update keep start, end, the baseline
+   window and the comparison window as dated cells, so a later
+   reader reproduces the comparison.
+2. Query-length split. Bucket queries by word count and compare the
+   change per bucket; the December wording points at long queries.
+3. Personalisation control. Use Search Console averages over 28 days
+   rather than spot checks; two people see different results.
+4. Control pages. Mark 10 pages that were not touched in the quarter
+   as controls; if they moved with the treated pages the cause is
+   outside your changes.
+5. Language split. Report Arabic and English separately; a drop in one
+   with a flat other points away from sitewide quality.
+
+## Choosing
+
+- Brief: launch planned inside the window. Move it, or ship with a
+  baseline and say attribution is lost; the client decides. Why not
+  ship quietly: the effect cannot be read.
+- Brief: client asks for a quick fix during a rollout. Offer only
+  measured fixes from the technical list; hold content changes.
+- Brief: site with templated pages. Check the spam window first.
+- Brief: no Search Console. Say what cannot be compared; use
+  analytics landing pages as a weaker baseline.
 
 ## Keep this note current
 
