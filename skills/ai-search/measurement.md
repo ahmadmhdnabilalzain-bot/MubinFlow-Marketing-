@@ -70,6 +70,45 @@ company publishes citation rates by language, so every figure is the
 client's own and is shown as a range [judgment]. Fixes go to
 [Arabic and bilingual](arabic-and-bilingual.md).
 
+## Reading the Search Console AI data
+
+Google's own routine, in order [S12201]:
+
+1. Sort pages by CTR in the AI report and read the best ones: which
+   related questions does each answer? Copy the pattern, not the text.
+2. Use Compare mode on a recent against an earlier period. Pages that
+   keep earning impressions are durable; spike-and-fade pages are
+   seasonal or news. Check the seasonal pattern before blaming a
+   change.
+3. In Insights, the "trending up" query groups show where the
+   audience is growing; use them as the next brief.
+4. Impression share per query group shows how often AI responses
+   linked the site. Low share on a core topic means refresh or add
+   content there.
+5. Add platform properties (YouTube, Instagram, TikTok, X) so the
+   same brand's social and video content is counted beside the site.
+
+Traps: the report holds Google features only, so it says nothing about
+ChatGPT or Perplexity; it may be absent for small properties [S29];
+it gives no prompt text. Never sum it with prompt-set rates.
+
+## Choosing
+
+- Brief: "prove AI is sending customers". Analytics referrals and
+  conversions first (they are money); Search Console second. Why not
+  a visibility score: it cannot be tied to revenue.
+- Brief: "are we named at all, and correctly". The prompt set,
+  per language, four weeks. Why not Search Console: it shows clicks,
+  not whether a wrong price is quoted.
+- Brief: "how is Google treating our pages". Search Console AI
+  report and impression share. Why not a tracker: Google's own data
+  is complete for Google.
+- Brief: "which pages does Microsoft cite". Bing AI Performance
+  [S28]; it gives citations and sampled grounding queries only.
+- Large client, many languages: build the prompt set once, rotate
+  it; a paid tracker pays for itself only when run weekly over 200+
+  prompts [judgment], needs the owner to buy.
+
 ## What tools can and cannot show
 
 - Third-party trackers sample prompts from their own lists, and sell

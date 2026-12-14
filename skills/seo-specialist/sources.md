@@ -1704,3 +1704,83 @@
 - tier: P
 - supports: resampling, rolling windows, periods and time zones in pandas, an
   open source Python library
+
+## S12200
+- title: Tell Google about localized versions of your page
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three methods (HTML, HTTP header, sitemap); self and return
+  links or tags are ignored; fully qualified URLs; ISO 639-1 plus
+  ISO 3166-1 alpha 2; region alone not allowed; x-default fallback;
+  es-419 unsupported; Link header for non-HTML files
+
+## S12201
+- title: Get started with Keyword Planner
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7337243
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: forecasts refreshed daily from 7 to 10 days of data with
+  seasonality; keywords at most 80 characters and 10 words; very low
+  volume or sensitive terms not discoverable; bid, budget and quality
+  change real results
+
+## S12202
+- title: Robots meta tag, data-nosnippet, and X-Robots-Tag
+  specifications
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nosnippet and max-snippet also limit AI Overviews and AI
+  Mode input; unavailable_after; indexifembedded
+
+## S12203
+- title: Optimizing your website for generative AI features on Google
+  Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/ai-optimization-guide
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: generative features rely on Search ranking; llms.txt and
+  chunking not needed; eligibility needs index plus snippet and the
+  Search Console setting; Search Console AI report steps
+
+## S12204
+- title: Optimize Largest Contentful Paint
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/optimize-lcp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four LCP subparts; guideline shares about 40 per cent TTFB,
+  under 10 per cent load delay, about 40 per cent load duration, under
+  10 per cent render delay; shares are relative, not absolute
+  times; optimising one subpart can shift time to another
+
+## S12205
+- title: Optimize Interaction to Next Paint
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/optimize-inp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: INP phases (input delay, processing, presentation delay);
+  yield to the main thread; avoid layout thrashing; large DOM raises
+  presentation delay; content-visibility
+
+## S12206
+- title: Qualify your outbound links to Google
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rel sponsored for paid links (preferred), ugc for user
+  content, nofollow for the rest; values may be combined
