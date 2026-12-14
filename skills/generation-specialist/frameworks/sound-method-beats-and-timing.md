@@ -168,3 +168,23 @@ Mini-example: a 12 s film at 24 fps, voice slot 1.5 to 9.8 s (8.3 s). The
 Arabic take comes at 8.9 s, 7 per cent over: speed cannot fix it, so the
 copywriter cuts one phrase, the remake comes at 8.2 s, and the line ends
 0.4 s before the end card.
+
+## Choosing
+
+Pick how to write sound in time by the clip:
+
+- A single clip with its own sound: the sound sentence in the film
+  prompt, with what is heard and when.
+- A voice over a picture: voice slots, timed in frames at the clip's
+  rate.
+- Several native clips joined: the joining section; level and room
+  tone differ per clip.
+- A music cut to the picture: sound beats first, then the music tool
+  facts.
+- Near alternative: time by seconds. Wrong; frames at the clip's rate
+  avoid drift at the cut.
+
+## Decision rule
+
+Write sound beats before the film prompt. If a line does not fit its
+slot at natural pace, shorten the line, not the speed.

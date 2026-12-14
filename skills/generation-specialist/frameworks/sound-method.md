@@ -176,3 +176,23 @@ Read 2026-12-11 from `docs/benchmarks/makers/video-kling.md` and
   [Arabic voice](sound-method-arabic-voice.md)).
 - Naming music in a prompt by artist or song: forbidden by the music
   terms (`../../elevenlabs/music-craft.md`).
+
+## Choosing
+
+Pick the sound route by the brief, before the picture is generated:
+
+- Ambient sound or a short effect under a clip: the model's native
+  track, checked for loudness (`sound-method-loudness.md`).
+- Speech that must be exact (a price, a name, Arabic): a separate
+  voice, timed to the picture, never native.
+- A music bed: separate, licensed or generated with its terms read;
+  native music cannot be levelled apart.
+- Both native and separate: allowed only with the two-beds setting
+  that stops the native one.
+- Near alternative: fix everything in the final edit. Right for
+  level; wrong for sync, since native sync is set at generation.
+
+## Decision rule
+
+If a line must be heard correctly, it is a separate voice with a
+transcript check. If the sound is atmosphere, native is enough.

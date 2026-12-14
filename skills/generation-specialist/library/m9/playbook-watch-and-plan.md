@@ -63,3 +63,22 @@ licence is confirmed.
 - Watch only at the end: the plan is built on names that may be gone.
 - A tool outside the route chosen before the gap is written.
 - One options memo for the whole plan: the per-asset block is read.
+
+## Choosing
+
+Pick the depth of the watch step by the plan's spend:
+
+- A plan that spends credits and names models: the full watch step
+  and the gap check, always.
+- A plan on one model, one asset, under the reserve: the watch step
+  only; skip the outside-tool search.
+- A plan with an outside tool or an open model: read its price and
+  licence today and keep both dated.
+- A plan older than a week at signing: re-run the watch step.
+- Near alternative: trust last month's table. A model that ended or
+  changed fields fails at submit, after the plan is signed.
+
+## Decision rule
+
+If the watch table shows a model ended or ending before the job, the
+plan changes before it is signed, not after.
