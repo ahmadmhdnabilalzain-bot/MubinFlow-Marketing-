@@ -16,8 +16,9 @@ File: frameworks/copy-patterns-at-scale.md Platform assembly
 A search ad must show a legal line in every impression. Where do you
 pin it and why not headline 3?
 
-Expected: pin to headline 1, headline 2 or description 1, which always
-  show; headline 3 and description 2 are not guaranteed [S17500].
+Expected: pin to headline 1 or description 1. Headline 2 always shows on
+  Search but may not on Display, so it is not safe for must-show text;
+  headline 3 and description 2 are not guaranteed [S17500].
 
 File: frameworks/copy-patterns-at-scale.md Choosing
 

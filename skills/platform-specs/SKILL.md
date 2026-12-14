@@ -63,9 +63,9 @@ limits are characters and which are pixels.
 - Page weight budgets: the web-developer pack.
 
 ## Not covered
-Limits no platform page showed on 2026-12-06: LinkedIn Lead Gen Form
-field count; Facebook cover upload cap; Outlook dark mode; WhatsApp
-Status and Channels. Do not assume them; test in the live tool.
+Limits no platform page showed on 2026-12-06: Facebook cover upload
+cap; Outlook dark mode; WhatsApp Status and Channels. Do not assume
+them; test in the live tool.
 
 ## Router
 

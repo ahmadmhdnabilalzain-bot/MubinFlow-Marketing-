@@ -24,8 +24,9 @@ File: library/l2/rsa-assets-and-ad-strength.md Ad strength
 ### Q3
 Which RSA pin positions are guaranteed to show the pinned asset?
 
-Expected: Headline 1, headline 2 and description 1 always show. Headline 3 and
-  description 2 are not guaranteed.
+Expected: Headline 1 and description 1 always show. Headline 2 always
+  shows on Search but may not on Display. Headline 3 and description 2 are
+  not guaranteed.
 
 File: library/l2/rsa-assets-and-ad-strength.md Pinning
 
