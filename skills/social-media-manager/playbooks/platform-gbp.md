@@ -33,6 +33,71 @@ rules in `community-rules`.
   was not on the help page. Keep text short and test the preview.
 - Repetitive content and off-topic links are not allowed. [S53]
 
+## Profile rules that get a profile suspended (read 2026-12-14)
+
+- Name: the real-world name as on signage, site and stationery. No
+  keywords, taglines, address or hours in it; special characters and
+  legal suffixes need proof. Repeating the same name in two scripts
+  is listed as not allowed, even when the shopfront does it. For an
+  Arabic and English brand, enter one script as the name and put the
+  other form in the description or on the site [judgment: Google's page
+  gives a Japanese example; the Arabic case follows the same rule].
+  [S12011]
+- Address: a precise street address; P.O. boxes and remote mailboxes
+  are not accepted, a virtual or rented office is not eligible, and a
+  co-working office needs signage, customers and staff in opening hours.
+  Many UAE firms hold only a P.O. box; ask the client for the physical
+  address and signage photo before opening a profile. [S12011]
+- Service area: one profile for a business that travels to customers,
+  address hidden; a service area stays within about 2 hours' driving of
+  the base. [S12011]
+- Categories: as few as describe the core business, as specific as
+  true; never as keywords. [S12011]
+- Phone and site: a local number under the business's control, no
+  premium or redirect numbers, no social page as the website link. [S12011]
+- Description: services, history and mission; not prices, "50% off" or
+  sales. [S12011]
+- Posts: update, offer (title, dates, times, a View Offer button) and
+  event (an event without times shows 24 hours); archived after six
+  months unless dated; scheduling and weekly, monthly or custom repeats;
+  one post can go to several profiles; Google reviews each post and a
+  phone number that cannot be tied to the business may be rejected.
+  The "featured posts" pulled from social accounts were offered for
+  single-location food and drink businesses in five English-speaking
+  countries only, so none for the UAE. [S12012]
+- Photos: standards are in focus, well lit and unaltered; types are
+  logo, cover and others; media can be pending, rejected or live;
+  customers can add photos, and you can request removal. [S12013]
+
+## Advanced methods
+
+- Suspension audit before any post. Check name, address, category and
+  phone against the five rules above, in that order. Rule: fix the
+  profile first, since a suspended profile hides every post. Trap:
+  adding "Best clinic Dubai" to the name to rank; unnecessary words
+  in the name can suspend the profile. [S12011]
+- Post cadence by decay. Posts fade in the Updates tab; a dated offer
+  or event keeps one on view past six months, so date every offer.
+- Photo plan. A real exterior photo for recognition, then a monthly
+  batch (team, premises, work). Trap: stock images and heavy filters.
+- Review loop. The community-manager pack's reply-to-reviews playbook
+  holds the policy side; this playbook only schedules it.
+
+## Choosing
+
+- Shopfront with signage: a normal profile with the real address. Not a
+  service-area profile: it hides a customer-facing address.
+- Mobile service (cleaners, repairs): one service-area profile, address
+  hidden. Not one profile per emirate: separate profiles need separate
+  staffed locations.
+- Doctors or agents in a practice: the practice profile, plus
+  individual profiles only where the guidelines allow practitioners.
+  Not a duplicate of the clinic.
+- Only a P.O. box: no profile until a physical staffed address exists.
+  Not a virtual office: it is not eligible.
+- A sale this week: a dated offer post. Not an edit of the description,
+  where promotions are not allowed.
+
 ## Steps
 
 1. Post one update a week and one offer or event when real; done when
@@ -49,7 +114,9 @@ rules in `community-rules`.
 Incentives for reviews, gating (asking only happy customers), and
 pressure on premises are prohibited. [S52][S53] Asking all customers
 for honest reviews with no reward is allowed. Never pay or reward for
-a removal.
+a removal. A reply posts as the business and the reviewer may edit the
+review [S12007]; replies stay short and not promotional [S12008]; flag
+only what breaks policy [S12009][S12010].
 
 ## API
 

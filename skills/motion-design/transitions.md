@@ -108,3 +108,40 @@ dropped: it implies speed that the clinic does not sell.
 - A flash overlay on every beat of the music.
 - The total running time forgotten after overlaps: audio drifts out
   of step with picture by the sum of the overlaps.
+
+## Choosing
+
+Pick the join by what the story needs, and by where it will play.
+[judgment]
+
+- Cut: fits any join linked by action, eyeline, sound or voice; every
+  regulated, clinical or finance brief; any piece under 15 seconds
+  with more than six scenes. Does not fit a change of place or time
+  that the viewer must feel; use a dissolve or a push there.
+- Dissolve (9 to 12 frames at 30 fps): fits a soft passage of time or
+  a calm brand. Does not fit two shots of different exposure (it
+  pulses) or a high-energy short form, where it reads as a stall.
+  Near alternative: dip to the brand colour, which hides the exposure
+  jump.
+- Push or slide: fits chapters in an app walk-through or a deck,
+  because it shows where the viewer is. Does not fit a piece with no
+  spatial story; choose the dissolve.
+- Wipe: fits a before-and-after or a reveal of a second state of the
+  same frame. Does not fit scene changes, where it looks like a
+  template.
+- Whip, zoom-through: fit a short vertical piece with a fast beat.
+  Do not fit a calm brand; with motion blur at 180 to 360 degrees
+  they also cost more render time.
+- Match cut (no effect): fits a shape or movement that repeats. It is
+  the best join when it exists, and the only one with no render cost.
+- Interface screen changes (not film): NN/g puts most animations at
+  100 to 500 ms, a big screen change at 200 to 300 ms, and says
+  entering takes slightly longer than leaving, for example 300 ms in
+  and 200 to 250 ms out [S12513]. Use 250 to 300 ms in, 200 ms out.
+
+Traps: choosing a transition because the template has it; a push
+direction against the language of the piece (Arabic runs right to
+left); a dissolve over a title still on screen; counting overlaps
+twice when the total length is set; reduced motion forgotten, so a push
+stays in an interface that should fade ([reduced
+motion](reduced-motion-and-lottie-weight.md)).

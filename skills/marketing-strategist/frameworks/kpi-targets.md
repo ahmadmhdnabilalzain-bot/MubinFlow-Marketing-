@@ -59,12 +59,10 @@ an agent stay), the gain is only the cost saved: see
   [measurement](../../measurement/SKILL.md) pack.
 
 ## UAE benchmark problem
-
-Local benchmarks are scarce and vendor figures often come from the US or
-Europe. Method: (a) use the client's own history; (b) use the first 60
-days to measure the real rates; (c) until then give ranges, tagged
-`[judgment]`, and state their basis; (d) never set a contractual target
-on an unmeasured rate.
+ Local benchmarks are scarce and vendor figures often come from other markets.
+Method: (a) use the client's own history; (b) use the first 60 days to measure
+the real rates; (c) until then give ranges, tagged `[judgment]`, and state their
+basis; (d) never set a contractual target on an unmeasured rate.
 
 ## Worked mini-example: Sahaab Skin Clinic
 

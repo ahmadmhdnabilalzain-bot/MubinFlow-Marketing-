@@ -65,6 +65,30 @@ separate:
 - **Agents** act for a user: they read pages, click and fill forms
   [S6][S35]. See [agent readiness](ai-agent-readiness.md).
 
+## Query fan-out, with an example
+
+Google's own example: a question on a weedy lawn fans out into
+related searches such as the best herbicides, removing weeds without
+chemicals and preventing weeds [S12201]. For a UAE clinic the fan-out
+of "best dentist in Jumeirah for veneers" plausibly includes price in
+AED, before and after photos, licence of the doctor, and opening
+hours on Fridays [judgment]. Do not guess it: run the prompt set,
+read which sources are cited, and treat each cited question as a
+sub-question your pages must answer in plain text.
+
+## Choosing
+
+- Brief: "why are we not in Google AI Overviews". Check indexing and
+  snippet eligibility first, then Search Console generative AI
+  setting, then content [S12201]. Why not llms.txt: Google ignores it.
+- Brief: "why does ChatGPT not name us". Check `OAI-SearchBot` access
+  and CDN rules first; ChatGPT search uses partner search [S40]. Why
+  not content rewrite: a blocked bot cannot read a better page.
+- Brief: "why is the answer wrong about us". Training cannot be edited;
+  fix the live sources the answer cites (wrong-facts playbook).
+- Brief: "which engine matters for us". Run the Arabic and English
+  prompt set on four products and report each; do not assume.
+
 ## When results are bad, check in this order
 
 1. Can the bot fetch the page? Check robots.txt, firewall and CDN

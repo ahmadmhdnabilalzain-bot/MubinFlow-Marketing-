@@ -59,6 +59,52 @@ filters, the log's hide history for the account.
 - A person asks why their comment is hidden: say which rule, politely,
   once, and offer the private route.
 
+## Platform controls (read 2026-12-14)
+
+- YouTube: per video, comments None, Basic, Strict or Hold all; held
+  comments wait in Studio up to 60 days. Blocked words (matching or
+  close matches) and "hold comments with links" are channel-wide;
+  approved users bypass every filter; hidden users also lose clips.
+  Subscribers-only commenting is per video, with a minimum
+  subscription time. [S12006]
+- Google reviews: the report route and the grounds are in
+  [reply to reviews](reply-to-reviews.md). [S12009][S12010]
+- Meta, TikTok and LinkedIn help pages load only in a browser; they
+  were not read for this unit. Their steps stay in
+  [platform report steps](../frameworks/platform-report-steps.md) and
+  [moderation settings](../library/j5/moderation-settings-by-platform.md)
+  and must be re-read on the day.
+
+## Advanced methods
+
+- Rule-first filters. Write the word list from the last 90 days of
+  hidden comments, not from guesses; add misspellings and Arabic
+  letter variants. Rule: every term has a rule number. Trap: a blocked
+  word that is also a product word ("free") hides real questions;
+  review the held queue daily for a week after each change.
+- Hold before block. For a new spike, switch to Hold all on one
+  post for 24 hours, release the honest ones, then go back. Trap: Hold
+  all left on silently kills a campaign's comments.
+- Approved list. Add staff, the client, partners and known creators so
+  filters never hold them. Trap: an approved account that is hacked
+  bypasses every filter; remove it the hour you know.
+- Pattern clock. Three hides from one account in 30 days is a block;
+  one hide from a fresh account with a link is a block at once.
+
+## Choosing
+
+- A scam link under a post: hide, report, log. Not delete: a deleted
+  comment cannot be shown as evidence later.
+- Heated but honest criticism: reply, do not hide. Not a filter: it
+  turns a complaint into a "they delete us" story.
+- A launch day flood from a competitor or a giveaway ring: Hold all on
+  that post, blocked words after. Not a block per account: the pool is
+  too wide.
+- A repeat insulter who is also a customer: private note quoting the
+  rule, then a block on the third. Not a block at first sight.
+- Impersonation: report and tell the Account Manager the same hour. Not
+  a public fight with the fake.
+
 ## Quality gate
 
 Every action has a rule number, evidence for deletions, and a log row;

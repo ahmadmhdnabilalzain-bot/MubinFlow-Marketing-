@@ -4,7 +4,7 @@ Use when a page is specified, built or judged for weight and speed.
 Skip the formal budget for a one-off internal page nobody reaches from
 ads or search.
 
-Verified: 2026-12-06
+Verified: 2026-12-14 (vendor pages re-read the same day)
 
 ## What the thresholds are
 
@@ -14,8 +14,13 @@ Verified: 2026-12-06
   [S1][S2]
 - LCP above 4.0 s is "poor". [S3] INP above 500 ms is "poor". [S2]
 - Lighthouse weights (version 10 listing): total blocking time 30%,
-  LCP 25%, CLS 25%, first contentful paint 10%, speed index 10%.
-  Check the page for your Lighthouse version before quoting them. [S4]
+  LCP 25%, CLS 25%, first contentful paint 10%, speed index 10%. The
+  vendor page lists versions 10 and 8 only, so check the version of
+  the tool you run before quoting them. Each metric becomes a 0 to
+  100 score on a log-normal curve fitted to HTTP Archive data, so the
+  last points cost far more than the first. [S4][S12304]
+- Pass rule: all three vitals at the 75th percentile, mobile and
+  desktop segmented. One failing vital fails the page. [S12300]
 - Field data is the last 28 days of real-user data; lab data is one
   simulated load. Lab shows causes, field shows truth. [S5]
 
@@ -41,6 +46,42 @@ a floor to beat, not a target. [S41]
 
 If a table row is cut off by your reader, read each row as
 "item: landing page figure, store page figure".
+
+## Spend the LCP budget by subpart
+
+An LCP of 2.5 s is four parts, and the vendor gives their healthy
+shares: time to first byte about 40%, resource load delay under 10%,
+resource load duration about 40%, element render delay under 10%.
+Use the shares, not absolute milliseconds: they only mean something
+against each other. [S12301]
+
+| Part | Healthy share | If too large, change |
+|------|---------------|----------------------|
+| First byte | about 40% | cache at the edge, fewer redirects |
+| Load delay | under 10% | image in the HTML, preload, priority |
+| Load duration | about 40% | smaller file, modern format, CDN |
+| Render delay | under 10% | no blocking script or font swap |
+
+Rules that follow: never lazy-load the LCP image; put
+`fetchpriority="high"` on one or two images at most; if the image is
+only named in CSS or script, add a preload with the same priority;
+lower the priority of off-screen carousel slides with
+`fetchpriority="low"`. Check priority in DevTools after the change.
+[S12301][S12305] Fixing one part can move the time to another part
+without lowering LCP, so measure all four every time. [S12301]
+
+## Where a rich 3D or motion page spends its budget
+
+A configurator or scroll story may break the table above on purpose.
+The rule is to break it in one named place and keep the rest. Spend
+order [judgment]: first frame (HTML, CSS, poster image) inside the
+landing budget; the 3D runtime, model and textures load after the
+first paint, behind the poster; scroll or motion libraries load
+when the section is near. The model rules are in
+[3D asset rules](3d-asset-rules.md); the frame limits in
+[scroll and frame budgets](scroll-and-frame-budgets.md). A rich
+page is judged on the same three vitals: the poster must be the LCP
+element so the heavy scene cannot become it. [judgment]
 
 ## How to use
 
@@ -79,10 +120,33 @@ shift. Result: 360 + 60 + 54 + 1 = 475 KB, inside the budget;
 confirm largest paint and layout shift by measuring, as the targets are
 2.5 s and 0.1. The reduced sizes are estimates. [judgment]
 
+## Choosing
+
+- **Landing-page budget** (30/30/100 KB columns above): paid or
+  search landing pages, one job, mobile first. Does not fit a store
+  or a configurator; there use the store column and a second budget
+  for the lazy scene.
+- **Store column**: catalogue, cart and checkout templates where the
+  theme and apps add weight. Near alternative: trim apps first; a
+  bigger budget hides a slow app.
+- **Rich-page budget** (first-frame budget plus lazy scene budget):
+  3D, configurator or scroll-story pages whose brief is the
+  experience. Does not fit a page whose goal is a form fill; a
+  poster and a video are enough there.
+- **No budget, field data only**: a page nobody reaches from search
+  or ads. Never for anything a client pays to promote.
+- Decide by the brief's job: enquiry or booking gets the landing
+  budget; browse and buy gets the store budget; show and persuade
+  gets the rich budget. [judgment]
+
 ## Failure modes
 
 - Budget measured on desktop broadband. Always throttle.
 - Third parties added after sign-off by tag manager edits: re-measure
   after any tag change.
+- Lab 95 and field poor: the lab ran a fast network. Throttle, and
+  read the subpart that is large before touching anything. [S12301]
+- Lazy-loading every image including the hero: raises load delay.
+- Priority set high on six images, so none is first. [S12301]
 - Cache-busting forgotten, so repeat visits download everything: see
   [caching](media-and-fonts.md).

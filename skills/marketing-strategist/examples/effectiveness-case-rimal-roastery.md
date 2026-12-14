@@ -51,7 +51,7 @@ creator programme is described in its own example.
 - Method grade: the flow effect is tested (holdout); the paid-social
   effect is inferred from a time series, not tested.
 - Limits: one season, small holdout, so the range is wide; benchmarks
-  from the IPA databank are UK data and not a UAE measure.
+  from the IPA databank come from outside the UAE and are not a UAE measure.
 - Next test: a geo split on paid social for 6 weeks.
 
 ## What the strategist hands over

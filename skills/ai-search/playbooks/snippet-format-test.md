@@ -43,3 +43,17 @@ render in order; check on a phone [judgment].
 - Rewriting a page for the snippet and losing the sales copy:
   put the answer block above, keep the page's job.
 - Claiming a win after one check: snippets move; use six weeks.
+
+
+## Choosing
+
+- Brief: "win the snippet" on a list query. List format under a
+  matching heading; control page untouched. Why not rewriting every
+  page: no control, no learning.
+- Brief: transactional query with a snippet held by a guide. Do not
+  convert the service page; build the guide for the snippet and link
+  to the service page.
+- Brief: client must not be quoted (price tables). `data-nosnippet`
+  on that part, not `nosnippet` on the page [S12200].
+- Brief: Arabic query, no snippet shown. Report "no snippet in this
+  language" and stop; do not force a format Google does not show.

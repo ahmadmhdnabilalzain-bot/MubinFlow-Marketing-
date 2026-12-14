@@ -4,7 +4,7 @@ Use when the client has chosen their colours and a site, scene or
 component set must be built from them. The client picks the colours;
 you derive a full, accessible set and show it before building.
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Why OKLCH
 
@@ -47,6 +47,39 @@ the token file for old tools. [judgment]
    the theme looks pasted on. [judgment]
 8. **Show the set to the client** as one picture: ramps, both themes,
    a sample page. Ask for one approval before the build starts.
+
+## Derive steps in CSS, not by hand
+
+`oklch()` is widely available in browsers since May 2023 and takes
+relative colours, so one brand token can make the ramp:
+`oklch(from var(--brand) calc(l + 0.1) c h)` lightens it and keeps
+chroma and hue. [S12313] `color-mix(in oklab, var(--brand) 20%,
+white)` makes tints in the same space. [S12314] Choose the space
+deliberately: mixing in `srgb` greys out the middle of two bright
+colours, `oklab` keeps it lively. [judgment]
+
+Method: write the brand colour once; derive hover, pressed and tint
+with `calc()` on `l`; compute the contrast of each pair at build time
+(script or the checker) and write the numbers in the build file; keep
+a hex fallback for tools that do not read OKLCH. Trap: relative colour
+syntax in a stylesheet read by an old email client or builder export
+fails silently; use fixed values in anything that leaves the browser.
+[judgment]
+
+## Choosing
+
+- **Hand-written ramps** (a table of oklch values): a brand with
+  three colours and a fixed set of steps; easiest to review and to
+  hand to a client. Does not fit a theme the visitor can tune.
+- **Relative colours from one token**: a design system with many
+  states. Does not fit a brief that must run in old browsers or in
+  an email; use fixed values there.
+- **`color-mix()`**: tints, overlays, translucent scrims over photos.
+  Near alternative: an alpha channel, which cannot lighten.
+- **Pure hex or HSL**: only when a client tool demands it. HSL
+  lightness is not even across hues, so equal steps look unequal.
+- Decide by who edits it next: a person with a file picks hand-written;
+  a system picks derived. [judgment]
 
 ## Token file shape
 

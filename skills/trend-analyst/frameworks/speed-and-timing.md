@@ -117,3 +117,14 @@ act on; see the playbook
 2. How long did each link take? The slowest link is the fix.
 3. Was the window longer than the chain at the time? If not, the
    recommendation was wrong, not the client.
+
+## Choosing
+
+- Standing lane: fits a stable format and a client who has released
+  limits in advance; does not fit sounds or anything with a claim.
+- Day lane: fits a one-off with a person on call; does not fit nights,
+  Fridays or a chain longer than the window.
+- Calendar lane: fits seasons and long-lived formats; does not fit a
+  thing that dies in four days. Near alternative: a pass with notes.
+- If the chain is longer than the window, pass: a late ride reads as
+  a brand trying.

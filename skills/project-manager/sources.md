@@ -478,3 +478,115 @@
 - supports: closing practice area: arrangements for tracking post-closure
   outcomes and benefits; those owning benefits after closure are identified
   and accept responsibility (read as a search excerpt)
+## S10340
+- title: OpenProject COPYRIGHT
+- publisher: OpenProject GmbH (GitHub)
+- url: https://raw.githubusercontent.com/opf/openproject/dev/COPYRIGHT
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GNU GPL v3; derivative of ChiliProject
+## S10341
+- title: OpenProject README
+- publisher: OpenProject GmbH (GitHub)
+- url: https://raw.githubusercontent.com/opf/openproject/dev/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: feature list; Community and Enterprise editions; self-hosting
+## S10342
+- title: OpenProject Arabic locale file
+- publisher: OpenProject GmbH (GitHub)
+- url: https://raw.githubusercontent.com/opf/openproject/dev/config/locales/crowdin/ar.yml
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic locale file exists (and js-ar.yml)
+## S10343
+- title: Plane LICENSE
+- publisher: Plane Software (GitHub)
+- url: https://raw.githubusercontent.com/makeplane/plane/preview/LICENSE.txt
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GNU AGPL v3
+## S10344
+- title: Plane README
+- publisher: Plane Software (GitHub)
+- url: https://raw.githubusercontent.com/makeplane/plane/preview/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: features; self-host methods; instance admin
+## S10345
+- title: Plane i18n language list
+- publisher: Plane Software (GitHub)
+- url: https://raw.githubusercontent.com/makeplane/plane/preview/packages/i18n/src/constants/language.ts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: list of supported UI languages; no Arabic when read
+## S10346
+- title: Taiga back-end LICENSE
+- publisher: Kaleidos (GitHub)
+- url: https://raw.githubusercontent.com/kaleidos-ventures/taiga-back/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Mozilla Public License 2.0
+## S10347
+- title: Taiga README
+- publisher: Kaleidos (GitHub)
+- url: https://raw.githubusercontent.com/kaleidos-ventures/taiga/main/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free open-source agile tool; next iteration; stack; MPL 2.0
+## S10348
+- title: Taiga front-end Arabic locale
+- publisher: Kaleidos (GitHub)
+- url: https://raw.githubusercontent.com/kaleidos-ventures/taiga-front/main/app/locales/taiga/locale-ar.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic locale file exists
+## S10349
+- title: Kimai LICENSE
+- publisher: Kimai (GitHub)
+- url: https://raw.githubusercontent.com/kimai/kimai/main/LICENSE
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GNU AGPL v3
+## S10350
+- title: Kimai README
+- publisher: Kimai (GitHub)
+- url: https://raw.githubusercontent.com/kimai/kimai/main/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: features; requirements; install routes; plugins; cloud
+## S10351
+- title: Kimai Arabic translation file
+- publisher: Kimai (GitHub)
+- url: https://raw.githubusercontent.com/kimai/kimai/main/translations/messages.ar.xlf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic translation file exists
+## S10352
+- title: Kimai base template
+- publisher: Kimai (GitHub)
+- url: https://raw.githubusercontent.com/kimai/kimai/main/templates/base.html.twig
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: loads the app-rtl stylesheet when the interface is right to left
+## S10353
+- title: OpenProject system requirements
+- publisher: OpenProject GmbH (GitHub)
+- url: https://raw.githubusercontent.com/opf/openproject/dev/docs/installation-and-operations/system-requirements/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: hardware table; PostgreSQL 16; extensions; workers

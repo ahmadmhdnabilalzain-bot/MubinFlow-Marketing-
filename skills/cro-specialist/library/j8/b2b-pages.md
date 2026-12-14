@@ -61,8 +61,7 @@ you.
   [gated content](../../frameworks/gated-content-decisions.md).
 
 ## Trap
-
-Optimising for volume of fills; copying a US demo-booking calendar widget
-without checking WhatsApp and call habits in the UAE; showing a "trusted
-by" row you cannot document. Failure modes: no accepted-enquiry count, a
-form that sends to an unmonitored inbox, a page that cannot be forwarded.
+ Optimising for volume of fills; copying a calendar widget built for another
+market without checking WhatsApp and call habits in the UAE; showing a "trusted
+by" row you cannot document. Failure modes: no accepted-enquiry count, a form
+that sends to an unmonitored inbox, a page that cannot be forwarded.

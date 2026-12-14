@@ -759,3 +759,45 @@ script and measured with fontTools on the downloaded files.
 - retrieved: 2026-12-13
 - tier: P
 - supports: forced colours mode
+
+## S12500
+- title: OFL-FAQ, version 1.1-update8
+- publisher: SIL Global, openfontlicense.org
+- url: https://openfontlicense.org/ofl-faq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: webpages with the fonts allowed (2.1); WOFF and WOFF2 may be
+  unmodified, other web formats count as modification (2.2, 2.3); an enhanced
+  font cannot be sold by itself (3.3); bundling in software allowed (1.4);
+  embedding in a document needs no licence text
+
+## S12501
+- title: clamp() CSS function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/clamp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: clamp(MIN, VAL, MAX) resolves as max(MIN, min(VAL, MAX)); returns
+  length, time and other types; Baseline widely available
+
+## S12502
+- title: Designing with fluid type scales, and the clamp() post
+- publisher: Utopia (Clearleft)
+- url: https://utopia.fyi/blog/clamp/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: clamp(1rem, 1vw + 1rem, 2rem) pattern; warning that clamp can
+  change the maximum size under browser text zoom, so test before production
+
+## S12503
+- title: Understanding SC 2.5.8 Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pointer targets at least 24 by 24 CSS px, with spacing,
+  equivalent, inline and essential exceptions
