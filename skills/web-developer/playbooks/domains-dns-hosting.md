@@ -39,7 +39,8 @@ certificate trouble, or domain renewal.
    certificates; the FAQ says these lifetimes cannot be adjusted and
    recommends renewing 90-day certificates every 60 days and six-day
    ones every three (read 2026-12-14). [S115][S18917] Lifetimes
-   across the industry are shrinking. [S114] Done when renewal has run once without help.
+   across the industry are shrinking. [S114] Done when renewal has run once without
+   help.
 7. **HTTPS and HSTS.** Redirect HTTP to HTTPS, fix mixed content, set
    HSTS. Preload only if every subdomain serves HTTPS, with
    `max-age` of at least 31536000, `includeSubDomains` and `preload`;
