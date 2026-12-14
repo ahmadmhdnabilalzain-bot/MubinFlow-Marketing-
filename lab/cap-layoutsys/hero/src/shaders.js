@@ -76,7 +76,8 @@ uniform float uAlpha, uTime, uSeed;
 void main() {
   float across = 1.0 - abs(vUv.x - 0.5) * 2.0;
   across = pow(max(across, 0.0), 2.2);
-  float along = smoothstep(0.0, 0.25, vUv.y) * (1.0 - smoothstep(0.55, 1.0, vUv.y));
+  float along = smoothstep(0.0, 0.25, vUv.y)
+    * (1.0 - smoothstep(0.55, 1.0, vUv.y));
   float flick = 0.8 + 0.2 * sin(uTime * 0.5 + uSeed * 6.2831);
   gl_FragColor = vec4(uColor, across * along * uAlpha * flick);
 }

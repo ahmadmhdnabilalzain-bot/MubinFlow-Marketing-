@@ -46,7 +46,11 @@ function fit(root, lines) {
     line.style.fontSize = `${AR ? shared : sizes[i]}px`;
   });
   // Never let the block outgrow the screen: scale it back if it would.
-  const room = innerHeight * 0.74;
+  const nav = document.querySelector('.nav').getBoundingClientRect();
+  const sub = document.querySelector('.sub').getBoundingClientRect();
+  const bottom = root.getBoundingClientRect().bottom;
+  const room = Math.min(innerHeight * 0.74, bottom - nav.bottom - 14,
+    sub.top - 10 - nav.bottom - 14);
   const h = root.getBoundingClientRect().height;
   if (h > room) {
     lines.forEach((line) => {
