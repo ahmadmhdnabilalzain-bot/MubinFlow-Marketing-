@@ -157,3 +157,18 @@ Production decisions only; buying and specifications sit elsewhere
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A creator's post as an ad: the platform's authorisation route
+  (post code or partnership ad), ending after the ad does; not a
+  re-upload of the file.
+- Arabic-first audiences: an Arabic-first variant written natively
+  and checked by the Arabic editor; not a translation of the
+  English ad.
+- Connected TV and other screens: a cut-down made for the screen's
+  safe areas and sound; not the vertical file.
+- Near alternative: a new shoot with the creator under a paid ads
+  licence, when the post cannot be authorised.

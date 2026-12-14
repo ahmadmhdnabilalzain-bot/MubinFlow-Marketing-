@@ -174,3 +174,19 @@ Verified: 2026-12-06. Methods are working practice, [judgment].
   announcements follow [compliance](../compliance/SKILL.md).
 - Example (Tharwa Advisory): a client notice of a changed deadline;
   the date is checked against the regulator's page on the day.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A brand film: one idea and a pay-off; not a company history.
+- A customer testimonial: consent and honesty first, their own
+  words; not a scripted line.
+- A tutorial: steps in order with the result shown; not a feature
+  tour.
+- An interview or podcast: questions that invite a story; not a
+  list of facts.
+- Event coverage: the moments people will want to share, cleared for
+  consent; not every minute.
+- Near alternative: photography (photography.md) when a still
+  carries the story better.

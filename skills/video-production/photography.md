@@ -87,3 +87,18 @@ approval and patient consent.
 - Stock-style images for a local service: use real technicians and
   vehicles; they convert better and avoid image rights issues.
   [judgment]
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A product: neutral sweep, one soft key and a white card; not a
+  styled scene, unless the brief is lifestyle.
+- Food and drink: window light at the side or back, styled just
+  before the shot; not overhead lamps.
+- An interior: eye to chest height with straight verticals; not a
+  tilted wide.
+- People: natural light on the face and a signed consent form;
+  not a candid without consent.
+- Near alternative: generated product-in-scene mockups clearly
+  labelled (ai-video.md), when the real scene is out of reach.

@@ -171,3 +171,20 @@ the cup at the end: `Focus: bag, then cup, 2 s`. Format: the phone's
 the owner may want later would need a 10-bit mode and a storage
 plan. Done when a still shows the date readable, the label not
 clipped and the cup in focus.
+
+## Choosing
+
+Deepened 2026-12-14. The numbers behind these choices are in
+camera-movement-and-lenses.md and light-numbers.md.
+
+- Exposure in video: frame rate and shutter first, aperture for the
+  depth you want, then ISO, then light, then ND outdoors; not ISO
+  first.
+- A person speaking at f/2 or wider: more distance from the
+  background and a still head; not a bigger aperture.
+- A log or flat profile: only when the edit includes a grade and a
+  10-bit file; not for a quick social cut on a phone.
+- Footage that looks wrong: run the "check first" list in the order
+  given; not a fix in the edit.
+- Near alternative: shoot at 4K standard profile for a social cut
+  and grade lightly, when no colourist is involved.

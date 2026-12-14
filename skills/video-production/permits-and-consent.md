@@ -122,3 +122,18 @@ date read before acting.
   the uses narrowly and ask again when the use changes.
 - Drone flown "for a second" from a balcony: no flight without the
   approvals above.
+
+## Choosing
+
+Deepened 2026-12-14. The law and the permit rules live in the
+compliance pack; this is the production choice.
+
+- A public place or a drone: the permit row and the pilot or
+  approval references on the call sheet; not "we will see on the
+  day".
+- Any identifiable person: a signed consent form before filming
+  (a guardian for minors); not a verbal yes.
+- A private place with staff or guests: the owner's written
+  permission and consent forms; not a quiet shoot.
+- Near alternative: shoot a controlled set or a studio, when the
+  permits would cost more than the idea.

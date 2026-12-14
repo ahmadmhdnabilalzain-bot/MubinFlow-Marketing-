@@ -49,3 +49,16 @@ The full final check, with its detection rules and evidence, is
 frame one clear; speech audible on a phone speaker; captions match;
 brand cue inside five seconds; no flashing; music cleared; one call to
 action; file plays on a phone.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A shoot handed to an edit: the handover list above and an edit
+  decision list; not "cut it nicely".
+- A repeated layout with new text (offers, dates): programmatic video
+  (programmatic-video.md); not a hand edit each time.
+- A hands-on story cut: a person in an editing app, with the agent
+  writing the list; not an automated assembly.
+- Near alternative: the video-editing pack for the craft of the cut,
+  colour, titles and export.

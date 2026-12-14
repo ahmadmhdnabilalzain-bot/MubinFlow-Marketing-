@@ -201,3 +201,18 @@ Layla signs the version.
 - Zoom too small to read on a phone: crop tighter or enlarge the UI.
 - A speed-up that hides a long wait: mark it.
 - The capture was made on an old version: re-record or re-check.
+
+## Choosing
+
+Deepened 2026-12-14.
+
+- A workflow the viewer will repeat: a screen capture with callouts
+  and a calm voice; not a motion-graphics mock-up that may not match
+  the product.
+- A feature that is not released: do not depict it; not a mock-up
+  presented as the product.
+- A walkthrough for a site: 16:9 at the real resolution; a social cut:
+  9:16 with a zoom build on each click; not the same crop for both.
+- Demo data: invented, tidy, no secrets; not a real customer account.
+- Near alternative: an annotated screenshot set for a feature that
+  changes weekly.
