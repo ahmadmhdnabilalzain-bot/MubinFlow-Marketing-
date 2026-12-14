@@ -73,6 +73,26 @@ reinforcement [judgment].
 - Keep critical content away from edges; a common safe area is 10 per
   cent inside every edge [judgment]. Confirm with the owner.
 
+## Dubai's counted limit (read 2026-12-14)
+
+Dubai's OOH manual caps each road-corridor sign at 6 bits of information
+for each of Arabic and English: a word up to 8 letters is 1 bit, a number
+up to 4 digits 0.5, a number of 5 to 8 digits 1, a symbol, picture, logo
+or abbreviation 0.5 [S14500]. Six bits is about six short words, which
+agrees with the five-to-seven-word guidance above. Use it as the hard
+test where a Dubai permit applies and the brevity test everywhere else.
+The manual also asks that information be minimised so reading time is,
+and that the font size suits traffic speed; it sets no letter-height table.
+
+## Choosing
+
+- Roadside, driver reads: count bits; six or fewer per language.
+- Walking and dwell places: the brevity test with nine words as the top
+  figure, then confirm with the owner.
+- Digital with a 10-second hold: design for the first 2 seconds; the bit
+  count still applies in Dubai.
+- If the idea needs 8 bits: it is two boards, not one; split it.
+
 ## Failure modes
 
 - Three messages on one board. Detect: the test above; two separate
