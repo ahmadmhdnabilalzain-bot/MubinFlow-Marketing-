@@ -153,3 +153,35 @@ Director as information.
 ## Effort
 
 Half a day of agent time; the client's answers set the elapsed time.
+
+## Choosing
+
+- Open with the brief call: fits a client who can say what the business
+  is. Near alternative, a questionnaire first: why not, answers come
+  back as taste words; use it only to save a call for a busy approver.
+- Scope as one mark: fits a startup with one use. Scope as a mark plus
+  small form plus file set: fits a client with an app or a sign.
+  Scope as identity: not this route; refer to the identity playbooks.
+- Name the approver before anything: fits all jobs. A committee fits
+  only when one person signs and the others advise.
+- Fee below cost: cut the number of marks and uses; never the revision
+  or the small-size test (see "Fee below cost" above).
+
+## What the standards add, read 14 Dec 2026
+
+- Nice classes group goods and services for a trade mark; the agent
+  names the classes, never the studio [S8302]. Ask only what the
+  business sells so the agent can class it.
+- UAE trade mark registration runs through the ministry [S15]; our
+  step stops at the hand-over note.
+- Ask in the opening for every use with size and ground; the usage list
+  is the test list for the small form ([marks that
+  scale](../frameworks/marks-that-scale.md)).
+
+## More traps
+
+- Agreeing "unlimited changes" in a message before the scope is signed.
+- A client sending a generated picture as "the idea" without a record
+  of the tool and terms; see the section above.
+- An approver who changes after the brief is signed: re-confirm by
+  name and date.

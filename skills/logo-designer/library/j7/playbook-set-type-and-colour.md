@@ -70,3 +70,18 @@ meaning by hue alone. Not run: Arabic joins in a browser.
 Why not the nearest alternative (4gx): choosing a palette from a
 meanings chart gives a story and no test.
 Guidance for marketers, not legal advice.
+
+## Traps and what the sources add, read 14 Dec 2026
+
+- Free font does not mean free for a logo: read the licence's own
+  text; the SIL Open Font License allows use and modification with
+  conditions on the name of a derivative [S8314].
+- A palette passes contrast on screen and fails on cloth or glass; test
+  the real surface (see signage and livery).
+- Logos are exempt from the contrast ratio, but a logo that acts as a
+  link needs a variant that meets it [S8201].
+- A custom display font built in a free tool must be run through the
+  tool's own validation before any export (FontForge `validate()`)
+  [S8310].
+- Arabic and Latin set at one point size: the Arabic looks small; pair
+  by stem and body (see the matching framework).

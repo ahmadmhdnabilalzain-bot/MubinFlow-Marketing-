@@ -1,6 +1,6 @@
 # Framework: what the studied marks teach
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -145,3 +145,27 @@ sign, not this shop's brand.
   eight and have no idea.
 - Reading only the UAE pieces: the reduction lessons are in the
   others.
+
+## Choosing
+
+- Read the nine judgements before drawing: fits a new brand and any
+  junior brief. Near alternative, browse the library for looks: why
+  not, a look carries the finish, not the idea.
+- Use a studied mark as a reference for one judgement (idea, silhouette,
+  pairing, small size): fits critique. Never as a model to copy; no
+  design is copied.
+- Cite the file by name in the route note; fits every route.
+
+## What the sources add, read 14 Dec 2026
+
+- A logo is a graphic and a type element that are unique,
+  reproducible and recognisable [S15203]; the studied marks are
+  evidence of that, not templates.
+- Google's guidance has designers pull a logo apart and recombine it
+  [S13407]: the nine judgements apply to the parts as well as the whole.
+
+## More traps
+
+- Mistaking a famous mark for a good method; read what it does at
+  16 px.
+- Quoting a studied mark's design as the client's idea.

@@ -158,3 +158,128 @@ That it is not a different word in Arabic; the gulf-reader's check.
 A client already owns a known picture. Reduce it or find a new idea?
 Reduce it; replacing a loved mark on one person's word loses equity.
 `beyond-the-literal.md`.
+
+### Q32 What does the Abu Dhabi signage text allow a sign to carry?
+A logo, a phone or website within 10 per cent of the area, and a
+second language in Latin letters. `uae.md` [S8307].
+
+### Q33 (expert) What does the W3C text warn about naming digit sets?
+Names are ambiguous; write Arabic-Indic or European digits, not
+"Arabic numerals". `uae.md` [S13409].
+
+### Q34 (selection)
+
+A shopfront in Dubai is briefed from the Abu Dhabi rules. Proceed?
+No; this pack read only Abu Dhabi's page. Ask the landlord and the
+authority for the Dubai page of the day. `uae.md` [S8307].
+
+### Q35 What does Apple ask of the text in icon layers?
+Outline artwork and convert text to outlines; vector layers preferred.
+`accept-and-build.md`, `tools.md` [S15206].
+
+### Q36 (expert) Why record the licence of a colour library such as Pantone?
+Access terms changed once to a subscription; record what was used and
+when. `accept-and-build.md` [S8].
+
+### Q37 (selection) A site-only client asks for the full file matrix. Build it?
+A short matrix (vector master, PNG set, favicon set) and list what is
+left out. `accept-and-build.md`.
+
+### Q38 Where do the hand-over's source files live?
+SVG and PDF masters are the source; decision data stays internal.
+`hand-over.md`.
+
+### Q39 (selection)
+
+A printer will open the delivery folder. Folder by use or flat?
+By use; a flat folder gets a PNG used for a sign. `hand-over.md`.
+
+### Q40 (expert) What does the hand-over carry about trade marks?
+Our note only; the agent files and names the classes.
+`hand-over.md` [S15].
+
+### Q41 What is the first decision of the logo method?
+How much of the method the job needs; written before step 1.
+`logo-method.md`.
+
+### Q42 (selection) A client owns a mark and wants files only. Which route?
+Rebuild (redraw, clean, file set), not the full concept method.
+`logo-method.md`.
+
+### Q43 (expert) Why can scenes in a presentation mislead?
+They hide faults at 24 px; show the plain size row beside them.
+`present-the-routes.md`.
+
+### Q44 (selection) Three routes or two? Why not three?
+Two with a recommendation; with three the client picks by taste.
+`present-the-routes.md`.
+
+### Q45 What must a logo that is a link satisfy about contrast?
+The logo is exempt, but a variant with enough contrast is advised.
+`present-the-routes.md` [S8201].
+
+### Q46 (selection)
+
+A developer wants the logo before signature. What do you give?
+A placeholder with a visible "not approved" band; no final file.
+`release-before-signature.md`.
+
+### Q47 (expert) Who gives the legal view on a challenge?
+The client's agent or counsel; the studio supplies the record.
+`when-a-mark-is-challenged.md` [S14].
+
+### Q48 (selection)
+
+A rival challenges a delivered mark. Reply, record or redraw first?
+Read the record against the other mark first; no reply on fault.
+`when-a-mark-is-challenged.md`.
+
+### Q49 (expert) Which rating moves an earlier mark up the tier list?
+Status: it moves a mark up, never down; unknown ranks as applied.
+`earlier-marks-and-missed-sightings.md`.
+
+### Q50 What makes a note workable in the one revision?
+Specific, inside the brief, consistent, from the approver.
+`revision-rules.md`.
+
+### Q51 (selection) "Make it more premium." Accept, ask or out of scope?
+Ask, with two readings; a mood word is not a part and a direction.
+`revision-rules.md`.
+
+### Q52 (expert) A note would break the 16 px test. What do you do?
+Refuse with the test result and offer the nearest workable change.
+`revision-rules.md`.
+
+### Q53 What is an ink trap and where does it belong?
+Negative space at a stroke join; small print or embroidery cuts only.
+`marks-for-making.md` [S15205].
+
+### Q54 (selection) A client needs foil, embroidery and a billboard. One master?
+Separate cuts per process; a hairline that survives print fails in
+foil. `marks-for-making.md`.
+
+### Q55 (expert) Why run a dotless reading test?
+A missing dot makes another word; the maker may drop fine dots.
+`marks-for-making.md`.
+
+### Q56 (selection) A one-week brief needs a name drawn. Set, adjust or custom?
+Set (licensed face, spaced by hand); custom needs time and a fee.
+`write-the-concepts.md`, `lettering-and-letterforms.md`.
+
+### Q57 (expert) What makes a test sheet's threshold useful?
+The pass number is written before the render, not after.
+`size-test-sheet.md`.
+
+### Q58 (selection) A client's main use is an app icon. Which real-device check?
+A phone at 1x and 2x, beside system icons. `size-test-sheet.md`.
+
+### Q59 (expert) What does the SIL Open Font License require of a derivative?
+Conditions on the name of a derivative; read the licence text itself.
+`playbook-set-type-and-colour.md` [S8314].
+
+### Q60 (selection) A hit on name but not picture in a mark screen. Clear?
+No; record the likeness kind and give it to the agent.
+`playbook-screen-the-mark.md` [S8304].
+
+### Q61 (expert) Which size layout does Apple state for a watchOS icon?
+1088 by 1088 px. `tools.md` [S15206].

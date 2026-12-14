@@ -102,3 +102,34 @@ log line. It is attached to `logo-routes` and summarised in its
 ## Effort
 
 About an hour.
+
+## Choosing
+
+- Write the concept as one sentence first: fits every job. Near
+  alternative, sketch first: why not, the hand draws the default and
+  the sentence then justifies it.
+- Eight to twelve concepts, three picked: fits a normal job. Fewer than
+  six: fits a rebuild of an existing mark. More than fifteen: a sign
+  the brief is thin; go back to it.
+- Sketch on paper before the screen: fits a name-led or lettered mark;
+  Google's own type guidance has designers sketch and choose type
+  alongside, and pull a logo apart into parts that can be reconfigured
+  [S13407].
+- Keep the literal pick: fits at most one of the two shown routes
+  (see beyond the literal).
+
+## What the sources add, read 14 Dec 2026
+
+- A logo is a graphic and a type element that are unique, reproducible
+  and recognisable [S15203]: write each concept for its logomark and its
+  logotype separately.
+- Use the Double Diamond's diverge and converge: write wide, then pick
+  [S8218].
+
+## More traps
+
+- Concepts that differ only in finish: gradient or flat is not a second
+  idea.
+- A concept that needs the client's story told beside it every time.
+- Scoring concepts by liking; use the ordered questions in judging a
+  mark.

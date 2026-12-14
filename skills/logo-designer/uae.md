@@ -1,6 +1,6 @@
 # The UAE angle for the logo designer
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 General facts about people, culture and the calendar are in
 [uae-market](../uae-market/SKILL.md); marks, claims and licences in
@@ -56,3 +56,43 @@ public database [S15]; the law is Federal Decree-Law No. 36 of 2021
 [S14]. The client's own step; see the trade mark hand-over framework.
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## What the issuing bodies and standards say, read 14 Dec 2026
+
+- Abu Dhabi's commercial signage regulations (version 5.0) allow six
+  sign types, content limited to a logo, a phone or website within 10
+  per cent of the sign area, and a second language in Latin letters;
+  no third-party product may appear [S8307]. For an Abu Dhabi shopfront
+  the lockup must be drawn for that content, not the full brand sheet.
+  Dubai and the other emirates have their own rules: ask the client's
+  landlord or the emirate's authority for the page of the day; this pack
+  has read only the Abu Dhabi text.
+- Federal Decree-Law No. 36 of 2021 governs trade marks; the practice
+  guide names the kinds of mark the register takes and says the register
+  is searchable [S8305][S8306]. The client's agent files; we do not.
+- The W3C text says digit sets differ by region and warns against
+  ambiguous names for them [S13409]: write "Arabic-Indic" or "European"
+  digits in the sheet, not "Arabic numerals".
+- Arabic lines align right by default [S13409]; a lockup for a
+  right-to-left page starts at the right.
+
+## Choosing, by kind of UAE job
+
+- Shopfront in Abu Dhabi: read the signage page first; draw the logo
+  and the Latin second line to its content rule. Near alternative, the
+  full lockup: why not, extra words may be refused.
+- Shopfront in another emirate: use the landlord's brief and the
+  authority's current page; say in the sheet that it was not read here.
+- Vehicle livery: flat colour, read at 50 m for a driver at 60 km/h
+  (see the signage file); not a gradient.
+- Government or semi-government client: expect the entity's own brand
+  rules to govern; a second mark is a co-brand job (see library j6).
+- Bilingual by default; Arabic-only or Latin-only only if the client
+  writes it down and knows who it excludes.
+
+## More traps
+
+- Using "Arabic numerals" in a brief: the digits are Western to most
+  readers; say which.
+- Treating a Latin second line as a free choice on a regulated sign.
+- Relying on the client's memory of the sign rules instead of the page.

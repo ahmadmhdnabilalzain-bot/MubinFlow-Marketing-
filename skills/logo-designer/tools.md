@@ -1,6 +1,6 @@
 # Tools
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 For each tool: what you use it for, the settings that matter, limits,
 what a program can do through it, pitfalls. Read the live page before
@@ -72,3 +72,32 @@ relying on a limit.
   `shelf`, `blur`, `ink`, `dark`, `paper`, `cell`, `maxWidth`.
 - Pitfall: the numbers are aids. Look at the picture; a mark can
   pass every flag and still have no silhouette.
+
+## What the vendors say, read 14 Dec 2026
+
+- Apple's icon page: layered art, vector layers preferred, text
+  outlined; layout 1024 by 1024 px for iOS, iPadOS, macOS and visionOS,
+  1088 for watchOS, 800 by 480 for tvOS; colour spaces sRGB, Gray Gamma
+  2.2 and Display P3 [S15206].
+- Material 2 icon metrics: 24 dp icon, 20 dp live area, 2 dp stroke,
+  keylines of 18 and 20 dp [S15200]. Templates are Apache 2.0 [S15200].
+- Favicon: SVG favicons work in all modern browsers and can follow a
+  dark-mode rule [S15210].
+
+## Choosing a tool, by the job
+
+- Kit for output, vector editor for drawing: fits every job. Near
+  alternative, edit the kit's output by hand: why not, hashes break.
+- Illustrator: fits a client whose printer asks for .ai; needs the
+  owner's money; Affinity is free [S13] and Inkscape is open source
+  [S11]: fit a studio with no licence. Say which was used.
+- Gemini reads: fit a first look at a mark at size; not a check of
+  Arabic wording; the attested-usage sheet carries that.
+- Web reader: fits a field survey of public pages; not login-only
+  pages.
+
+## More traps
+
+- Quoting an icon size from memory: read the page of the day.
+- A tool's CMYK export taken as a print proof; ask the printer.
+- A model's reading of Arabic recorded as a native check.

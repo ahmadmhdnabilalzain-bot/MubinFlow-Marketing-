@@ -155,3 +155,34 @@ entry. Worked example: [Hasad challenge](../examples/hasad-challenge.md).
 
 An hour for the reply and the account; half a day for the idea and
 its plan. The client's counsel sets the rest.
+
+## Choosing
+
+- Gap analysis (side by side, four lines, what they share): fits any
+  challenge by a rival or a marketplace notice. Near alternative, a
+  quick reply to the owner: why not, a reply before the record is read
+  gives away fault.
+- Keep the mark: fits a weak resemblance and an owner who accepts the
+  risk in writing. Redraw the mark: a change order; fits a strong
+  resemblance in the same trade. Replace the idea: fits a challenge on
+  the main element.
+- Counsel: the client's agent or lawyer advises on legal risk; we
+  supply the record. We say so once, kindly.
+- Refund or credit: a business decision of the managing director agent
+  in the studio; never offered in the first reply.
+
+## What the issuing bodies say, read 14 Dec 2026
+
+- The ministry registers UAE marks and the register is public [S15];
+  the law's grounds for refusal and the practice guide sit with the
+  client's agent [S14][S16]. The studio's gap analysis is a design aid
+  and never says a mark is clear or in danger.
+- WIPO's brand database searches participating registers [S8304]; the
+  agent uses it, and our note lists what we looked at on the date.
+
+## More traps
+
+- Quoting a legal view to calm the owner.
+- A tweak offered as a remedy, then a second challenge.
+- Acting before the record of the field sheet is compared to the other
+  mark.

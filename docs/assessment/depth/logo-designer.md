@@ -79,3 +79,44 @@ Scale 0 to 3 against LEDGER 4gt. Scored 2026-12-14 from structure
 - playbooks/write-the-concepts.md: 0: no src, Choosing, traps
 - tools.md: 0: no src, Choosing, traps
 - uae.md: 0: no src, Choosing, traps
+
+## D33 continuation, 14 Dec 2026
+
+Before>after, path, what is still missing for a 3.
+
+- 1>2 frameworks/arabic-calligraphic-styles.md - no calligrapher source, pen proportions
+- 0>2 frameworks/arabic-latin-pairing.md - pairing numbers still judgment
+- 0>2 frameworks/arabic-lettering.md - proportion method unread
+- 0>2 frameworks/beyond-the-literal.md - no craft-book source
+- 0>2 frameworks/bilingual-lockup-small.md - 80 px test width is ours
+- 0>2 frameworks/brand-architecture.md - only encyclopaedic source
+- 0>2 frameworks/brief-and-routes-fields.md - field list is house method
+- 0>2 frameworks/construction-and-grids.md - ratios judgment, vendor grids read
+- 0>2 frameworks/earlier-marks-and-missed-sightings.md - register pages not read in depth
+- 0>2 frameworks/judging-a-mark.md - order of questions is ours
+- 1>2 frameworks/lettering-and-letterforms.md - no type-design manual read
+- 0>2 frameworks/marks-for-making.md - maker minimums need maker sources
+- 0>2 frameworks/marks-that-scale.md - Android layer numbers not reread
+- 0>2 frameworks/monograms.md - encyclopaedic source only
+- 1>2 frameworks/optical-correction.md - percentages judgment
+- 1>2 frameworks/revision-rules.md - owner rule, no outside source
+- 1>2 frameworks/what-the-library-teaches.md - house method
+- 0>2 playbooks/accept-and-build.md - kit-specific, vendor numbers added
+- 0>2 playbooks/build-two-routes.md - house method
+- 0>2 playbooks/hand-over.md - file lists from one marketplace page
+- 0>2 playbooks/logo-method.md - house method
+- 1>2 playbooks/open-the-job.md - fee practice unsourced
+- 0>2 playbooks/present-the-routes.md - house method
+- 1>2 playbooks/read-the-field.md - register pages are the agent's
+- 0>2 playbooks/release-before-signature.md - business rule, no source
+- 1>2 playbooks/run-the-one-revision.md - owner rule
+- 0>2 playbooks/short-guidelines.md - house method
+- 1>2 playbooks/size-test-sheet.md - thresholds judgment
+- 0>2 playbooks/when-a-mark-is-challenged.md - legal view sits with counsel
+- 0>2 playbooks/when-a-step-fails.md - house method
+- 0>2 playbooks/write-the-concepts.md - house method
+- 0>2 tools.md - vendor pages read, kit pages internal
+- 0>2 uae.md - only Abu Dhabi signage read
+- 1>2 library/j7/playbook-screen-the-mark.md - register pages are the agent's
+- 1>2 library/j7/playbook-set-type-and-colour.md - licence texts per face unread
+- 1>2 library/m15/playbook-edit-ready-master.md - tool versions not read

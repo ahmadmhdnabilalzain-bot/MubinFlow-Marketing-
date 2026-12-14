@@ -1,6 +1,6 @@
 # Framework: the one revision
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## When to use
 
@@ -76,3 +76,29 @@ so it is held for a change order.
 - A refusal worded as an end: always offer the change order route.
 - Notes from the owner and the owner's cousin: route through the
   approver.
+
+## Choosing
+
+- Accept: a note naming a part and a direction, inside the brief, from
+  the approver. Near alternative, ask: why not, asking is for notes
+  with two readings.
+- Ask: one consolidated message with two readings per vague note.
+- Out of scope: a note that changes the name, sector, usage list or
+  tone; priced as a change of brief.
+- Switch routes as the revision: allowed once, if the notes are clear.
+- A change order after: more routes, marks, motion or a second
+  revision, paid in advance; said as a rule.
+
+## Traps
+
+- Log every note, or free rounds appear by silence.
+- Refusing with no route onward; always name the change order.
+- Treating a mood word ("more premium") as a part and a direction.
+- A revision that quietly retouches an unrelated detail.
+
+## Note on sources
+
+No outside source sets the number of rounds; the one free revision is
+the owner's rule (`LEDGER.md` 4ea). The test rules that refuse a note
+come from the vendor limits: stroke, corner and live area [S15200]
+[S15206].

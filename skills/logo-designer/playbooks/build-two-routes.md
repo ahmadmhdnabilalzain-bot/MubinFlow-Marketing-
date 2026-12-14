@@ -118,3 +118,30 @@ attached; the third mark kept in the file, not shown.
 ## Effort
 
 Most of a day of agent time.
+
+## Choosing
+
+- Build three, show two: fits every logo sale. Near alternative, build
+  two: why not, no loser exists to test the recommendation against.
+- Symbol-led build: fits a name over about 14 characters or two
+  scripts, because the symbol carries the small form. Wordmark-led:
+  fits a short name; the mark must still hold at 80 px wide.
+- Match the Arabic and Latin: fits a brand that wants one calm voice.
+  Contrast them: fits a brand whose voice is a conversation; not a
+  favicon.
+- Draw the small form at once: fits any mark; late small forms are the
+  cause of most re-work.
+
+## What the vendors add, read 14 Dec 2026
+
+- Material's icon rules (2 dp stroke, square inner corners, 20 dp live
+  area) give a floor for the small form [S15200]; Apple's say to avoid
+  thin lines and sharp corners that lose crispness [S15206].
+- A logo is a lockup of a mark and a type form, each usable alone
+  [S15203][S15202]; build the mark and the type form as separate files.
+
+## More traps
+
+- Three built marks that are one idea in three finishes.
+- Colour chosen before the one-colour version works.
+- A build that passes at 80 px wide and nobody opens it at 16.

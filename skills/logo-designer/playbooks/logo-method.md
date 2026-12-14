@@ -98,3 +98,36 @@ field sheet, the concept list and the test sheets attached.
 A day to a day and a half of agent time: an hour or two on the
 field, an hour on concepts, most of the time on building and
 looking.
+
+## Choosing
+
+The spine has one decision at the top: how much of the method a job
+needs. Write the answer in the job record before step 1.
+
+- Full method (field, concepts, three built, two shown, one revision):
+  fits every logo sold alone. Near alternative, show one route: why
+  not, the client then has no choice and the recommendation cannot be
+  tested.
+- Rebuild an existing mark (redraw, clean, file set): fits a client who
+  owns a mark and needs files. Not a refresh; see the refresh playbooks
+  in the library.
+- Wordmark only: fits a short name, a small fee, a small-size need; the
+  concept step is shorter, the small-size test still runs.
+- Symbol plus wordmark: fits a brand that needs an avatar and a sign;
+  both are built and both are tested at 16 px.
+
+## What the outside craft sources add, read 14 Dec 2026
+
+- A logo is a graphic and a type element that are reproducible and
+  recognisable; the logomark must work alone as an avatar [S15203].
+- The Double Diamond (discover, define, develop, deliver) is the usual
+  frame for the order of this work [S8218]; the field step is discover,
+  the concepts define, the building develops, the hand-over delivers.
+- Use the vendors' icon rules as the floor for small marks [S15200]
+  [S15206].
+
+## More traps
+
+- Skipping the field step for a "simple" job: the cliché arrives.
+- Building the symbol first and fitting the name to it.
+- Treating the revision as free of cost when notes are vague.

@@ -64,3 +64,29 @@ font; no registrability claim; Arabic text checked.
 ## Effort
 
 Half a day.
+
+## Choosing
+
+- Four-page set (mark, clear space, colour, do and do not): fits a
+  logo-only client with one designer or printer. Eight pages add the
+  small forms, the bilingual lockups and the licence lines: fits a
+  client with an app, a sign and print.
+- Full twelve-heading guidelines: not this playbook; offer it as a
+  separate sale.
+- A web page of guidelines (guide.html from the kit): fits a client
+  that shares by link; a PDF fits one that prints.
+- A usage example page: fits a client whose users are novices.
+
+## What the vendors add, read 14 Dec 2026
+
+- State the platform numbers the client will meet: Android's mask, the
+  Apple layout sizes and the favicon set [S15206][S3].
+- State the clear space as a multiple of a measure on the mark, as
+  Material states its padding and live area [S15200].
+- Say which fonts are used, with their licence lines [S8314].
+
+## More traps
+
+- Guidelines that list rules the mark's own files break.
+- A "never stretch" line with no picture of what stretching looks like.
+- Numbers typed by hand and later out of step with the decision data.
