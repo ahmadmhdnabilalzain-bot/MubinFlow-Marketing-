@@ -45,3 +45,31 @@ use priced separately. Medical claims go to Dr Reem before release.
 
 - A kit that shows best-ever figures: ask for the last 10 posts.
 - Missing permit number: pause the contract, not the post later.
+
+## Advanced method: the verified kit
+
+Ask for the native audience view (country, city, age, gender, dated)
+and the last ten posts' median reach; check the kit's median against
+the visible views on the last ten public posts. A gap of more than a
+third in the creator's favour means the kit used the best posts;
+ask again. Rates are set on the median, with usage rights priced as
+separate lines (organic, paid with the platform permission, period,
+exclusivity). The partnership permission is per post [S15011].
+
+## Traps
+
+- A kit with followers and no insights.
+- Rates that bundle paid use into the post fee.
+- No permit number on the kit.
+- A past-work page with no consent.
+- A kit older than 30 days.
+
+## Choosing
+
+- A creator the client will use for paid ads: a kit with a paid
+  usage line and the platform permission step. Not an organic-only
+  kit.
+- A creator without insights: decline. Not a guess.
+- A client's own creator programme: a one-page kit template. Not a
+  long media pack.
+- Exclusivity requested: priced by category and period. Not free.

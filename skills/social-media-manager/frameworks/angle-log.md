@@ -140,3 +140,28 @@ records Faisal's request, the entry and the choice.
 - A log nobody reads. Detect: the calendar names no log version.
 - A second, private log. Detect: an angle in the calendar that the
   client's log does not hold.
+
+## Advanced method: re-entry reasons
+
+A lost angle may come back only with a stated change: the audience,
+the format, the season, the proof or the hook. Record the reason in
+the entry. Count re-entries: an angle that has lost three times for
+the same reason is retired. An unclear angle is resolved by running
+the missing posts, not by argument.
+
+## Traps
+
+- Using the log as a banned list.
+- Calling an angle from one post.
+- Keeping two logs for one client.
+- Personal details in an entry.
+- Mixing hook and angle verdicts.
+
+## Choosing
+
+- One post differs from the median: unclear. Not won or lost.
+- Three posts at 1.3 times the median or more: won. Not repeat the
+  same hook.
+- A lost angle with a new season: re-enter with the reason. Not
+  silently.
+- A boosted post in the sample: note it. Not count it clean.

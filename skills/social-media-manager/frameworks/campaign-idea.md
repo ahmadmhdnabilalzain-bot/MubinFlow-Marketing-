@@ -133,3 +133,29 @@ twice last summer, so no episode opens on the discount.
   episodes.
 - The idea is the category's cliché. Detect: the benchmark paragraph
   in the taste routine already contains it.
+
+## Advanced method: the runner-up and the stress test
+
+Write the idea and a runner-up in one sentence each. Test each against
+the four tests and then against three real posts: can the idea
+generate three different posts without repeating? Choose the one that
+does. Record the loser and why in the angle log, so it is not
+proposed again without a stated reason.
+
+## Traps
+
+- A topic dressed as an idea.
+- An idea that works with a rival's logo.
+- A line that needs "and".
+- An idea that the client cannot produce on time or at the budget.
+- An idea that rests on a trend that will have passed.
+
+## Choosing
+
+- A campaign with a date: an idea with a visible countdown. Not a
+  mood.
+- A month with no campaign: the one thing the account shows. Not a
+  filler theme.
+- An idea already named in creative direction: its social form. Not a
+  new idea.
+- A thin client budget: an idea with one shooting setup. Not three.

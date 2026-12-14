@@ -130,3 +130,26 @@ by Dr Reem and makes no outcome claim.
 - The device is the logo. Detect: remove the logo; nothing brands
   the frame.
 - Every row is a one-off. Detect: the series column of the calendar.
+
+## Advanced method: the series verdict
+
+At the verdict date compare every episode's job metric with the account
+median and with the series' own first episode. A series wins when most
+episodes beat the median and the later ones are not weaker; it needs
+a rebuild when only the first did. Record the verdict in the angle
+log and retire a series that stops on a verdict, not on a feeling.
+
+## Traps
+
+- A series with a name but no fixed first line.
+- Judging at episode two.
+- An owner who leaves and takes the format.
+- A mood piece with no buying piece paired.
+- Running a series that costs more than one new format.
+
+## Choosing
+
+- A launch or event: everything points at one date. Not an open run.
+- A trust job: a recurring slot with a person. Not a logo device.
+- A numbered story run: number episodes. Not an unnumbered stream.
+- A client with no capacity: a four-episode run. Not eight.

@@ -16,9 +16,10 @@ single boost are in [boost hand-off](boost-handoff.md).
   A creator's post needs the creator's authorisation first; the exact
   steps were not read here [unverified].
 - Instagram and Facebook partnership ads (creator whitelisting): a
-  brand runs ads from a creator's handle with their permission; the
-  creator keeps control of access; check Meta's current help page for
-  exact steps, as it could not be read here [unverified]. See
+  brand runs ads from a creator's handle with their permission,
+  given per post by the creator; the brand can restrict who may tag it
+  with an approved-creator list [S15011]. The label needs the brand's
+  approval of the first tag [S15005]. See
   [boost hand-off](boost-handoff.md) for limits already sourced.
 - YouTube: paid promotion and branded content settings. [S44]
 
@@ -58,3 +59,31 @@ Rimal Roastery: the organic reel with 6,000 views and 210 saves is
 tested as a Spark Ad with three hooks and Arabic and English captions;
 PPC Specialist sets budget; after 7 days the hook with the lowest cost
 per tap is the base of the next batch.
+
+## Advanced method: the creative family
+
+Build each winner as a family: the original, two new hooks, a 15
+second cut, a text-over cut, and the second language. Test one
+variable across the family (hook, length or language), never two.
+Retire a member when frequency is high and results fall; brief the
+next family from the winning hook. A family keeps the same claim
+proof, so a swapped hook cannot change what is promised.
+
+## Traps
+
+- Boosting a post whose claim was never signed off.
+- Permission given for the post but not for its later edits: a cut
+  is a new post and needs its own permission.
+- Music cleared for organic but not for paid.
+- A creator's authorisation that lapses while the ad runs [judgment].
+- Testing hook, length and language at once.
+
+## Choosing
+
+- A post that beat the median on hook rate and saves, seven days old:
+  candidate. Not a viral spike without proof.
+- A creator post: partnership ad with per-post permission. Not a
+  reupload of their video.
+- A luxury brand: studio polish allowed. Not the native phone look.
+- A claim in the hook: only with the signed proof. Not a punchier
+  unproved line.

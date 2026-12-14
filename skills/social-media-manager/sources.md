@@ -2433,3 +2433,15 @@ page was opened.
   partnership label and keep an approved-creator list; creators give
   permission per post to promote organic branded content as
   partnership ads
+
+## S15012
+- title: Judging (evaluation and scoring criteria)
+- publisher: Effie Worldwide
+- url: https://effie.org/judging/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three judging rounds (first, final, grand); four scores per
+  case from the Effie Framework, weighted toward results; a category
+  can have zero or several winners; written case and creative work
+  both judged
