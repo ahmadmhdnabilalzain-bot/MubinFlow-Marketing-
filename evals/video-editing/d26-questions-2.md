@@ -170,3 +170,80 @@ skills/video-editing/sources.md), read 2026-12-14.
 - answer: The item and everything after it in the order by cost.
 - file: skills/video-editing/final-check.md
 - level: basic
+
+### Q60. Grade note for a series: what to name?
+- answer: The look once and each shot's offsets.
+- file: skills/video-editing/artifacts-look-and-titles.md
+- level: basic
+
+### Q61. Client revision: overwrite the sheet?
+- answer: No: new version, say what changed.
+- file: skills/video-editing/artifacts-look-and-titles.md
+- level: basic
+- kind: selection
+
+### Q62. Bilingual title sheet?
+- answer: One per language with shared timing.
+- file: skills/video-editing/artifacts-look-and-titles.md
+- level: expert
+
+### Q63. Broadcast spot: first line of the delivery sheet?
+- answer: The broadcaster's own spec; its text wins.
+- file: skills/video-editing/artifacts-sound-and-delivery.md
+- level: expert
+- kind: selection
+
+### Q64. Re-export after a fix: reuse the check report?
+- answer: No: make a new one from the measured file.
+- file: skills/video-editing/artifacts-sound-and-delivery.md
+- level: basic
+
+### Q65. Social piece: which sheets?
+- answer: Mix sheet, delivery sheet and check report.
+- file: skills/video-editing/artifacts-sound-and-delivery.md
+- level: basic
+
+### Q66. Many takes of one shot: how many to review?
+- answer: Sample three, decide on the rule order, stop.
+- file: skills/video-editing/choosing-takes.md
+- level: expert
+- kind: selection
+
+### Q67. No clean take of a line?
+- answer: Build from two takes at a pause or cover with a cutaway.
+- file: skills/video-editing/choosing-takes.md
+- level: expert
+
+### Q68. Food brief: colour meaning or accuracy?
+- answer: Accuracy: keep product and skin natural.
+- file: skills/video-editing/colour-theory.md
+- level: basic
+- kind: selection
+
+### Q69. Montage or parallel cutting?
+- answer: Montage for time passing; parallel where two lines meet.
+- file: skills/video-editing/cut-stages.md
+- level: expert
+- kind: selection
+
+### Q70. Social cut: how many stages?
+- answer: One pass for assembly and rough, fine cut, lock.
+- file: skills/video-editing/cut-stages.md
+- level: basic
+
+### Q71. Paid spot: skip an item that passed last time?
+- answer: No: every item, with evidence rules.
+- file: skills/video-editing/final-check.md
+- level: expert
+- kind: selection
+
+### Q72. Social piece: which items?
+- answer: Picture, sound and delivery; broadcast items only if a spec asks.
+- file: skills/video-editing/final-check.md
+- level: basic
+
+### Q73. Two inputs disagree: which to believe?
+- answer: The measured one over the described one; say so.
+- file: skills/video-editing/inputs.md
+- level: expert
+- kind: selection

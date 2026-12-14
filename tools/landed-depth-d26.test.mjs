@@ -86,8 +86,9 @@ test('own source ids exist in each pack', () => {
 
 test('evals hold 3 questions per deepened file and scores exist', () => {
   const dirs = {
-    'out-of-home': ['d26-questions.md'],
-    'video-editing': ['d26-questions.md', 'd26-questions-2.md'],
+    'out-of-home': ['d26-questions.md', 'd26-questions-2.md'],
+    'video-editing': ['d26-questions.md', 'd26-questions-2.md',
+      'd26-questions-3.md'],
     'media-generation': ['d26-questions.md'],
   };
   for (const [p, files] of Object.entries(dirs)) {

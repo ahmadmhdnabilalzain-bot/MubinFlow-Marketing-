@@ -498,3 +498,13 @@
 - tier: S
 - supports: loudnorm measured -18.14 LUFS where ebur128 read -17.8 on the
   same file; verify with a second meter
+
+## S14512
+- title: Recommended upload encoding settings (YouTube Help)
+- publisher: Google
+- url: https://support.google.com/youtube/answer/1722171
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: H.264 High, closed GOP half frame rate, CABAC, 4:2:0, AAC-LC or
+  Opus 48 kHz; SDR and HDR bitrate tables; BT.709 colour handling

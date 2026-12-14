@@ -175,3 +175,55 @@ S14500 in skills/out-of-home/sources.md, read 2026-12-14.
 - answer: The owner's sheet.
 - file: skills/out-of-home/landscape-and-owners.md
 - level: basic
+
+### Q28. Why include a static fallback frame?
+- answer: A failed play then shows a normal ad.
+- file: skills/out-of-home/film-delivery-playbook.md
+- level: basic
+
+### Q29. Late change after delivery: what to send?
+- answer: The whole set re-issued under a new version name.
+- file: skills/out-of-home/film-delivery-playbook.md
+- level: expert
+- kind: selection
+
+### Q30. Do the Dubai digital rules replace the file specs?
+- answer: No: they sit beside them and decide what may run; see loops and
+  motion.
+- file: skills/out-of-home/formats-and-networks.md
+- level: basic
+
+### Q31. Which source gives the Dubai digital tables, and was it fully read?
+- answer: The RTA manual, Edition 2, 2024: image-only PDF, pages 47, 48, 51,
+  52, 71, 72 read.
+- file: skills/out-of-home/formats-and-networks.md
+- level: expert
+
+### Q32. Reseller says 30 fps for all screens: use it?
+- answer: No: the owner's sheet wins; it may differ.
+- file: skills/out-of-home/formats-and-networks.md
+- level: expert
+- kind: selection
+
+### Q33. Hard test for words in Dubai road advertising?
+- answer: Count bits: six or fewer per language.
+- file: skills/out-of-home/glance-reading.md
+- level: expert
+- kind: selection
+
+### Q34. First UAE OOH brief: what first?
+- answer: Find the owner covering the audience's route and ask for the sheet.
+- file: skills/out-of-home/landscape-and-owners.md
+- level: basic
+- kind: selection
+
+### Q35. Dubai rules for a Sharjah board?
+- answer: Do not assume: other emirates differ; name the emirate and ask.
+- file: skills/out-of-home/landscape-and-owners.md
+- level: expert
+
+### Q36. Landmark screen: skip the test card?
+- answer: No: run the full card on site, with the pixel map first.
+- file: skills/out-of-home/led-wall-test-card.md
+- level: expert
+- kind: selection

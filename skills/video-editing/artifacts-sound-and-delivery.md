@@ -124,3 +124,21 @@ Craft practice [judgment]; confirm against the brief.
 - A broadcast spot: add the broadcaster's own spec as the delivery sheet's
   first line, since its text wins over any default here.
 - A re-export after a fix: new check report; do not reuse the old.
+
+## A platform's upload settings, read 2026-12-14
+
+YouTube's help page "Recommended upload encoding settings" [S14512]:
+- Container MP4; video H.264, High profile, progressive, 2 consecutive
+  B-frames, closed GOP of half the frame rate, CABAC, 4:2:0; audio AAC-LC
+  or Opus, stereo or stereo with 5.1, 48 kHz.
+- Frame rate: encode in the rate recorded (24, 25, 30, 48, 50, 60 listed);
+  deinterlace first (1080i60 becomes 1080p30).
+- SDR video bitrates, standard / high frame rate: 1080p 8 / 12 Mbps; 1440p
+  16 / 24; 2160p 35 to 45 / 53 to 68; 720p 5 / 7.5. HDR is higher
+  (1080p 10 / 15 Mbps). Audio: mono 128 kbps, stereo 384, 5.1 512.
+- Colour: BT.709 recommended for SDR; an unspecified transfer or matrix is
+  guessed as BT.709, BT.2020 without HDR is converted to 8-bit BT.709, and
+  full range is converted to limited, so tag the file and keep it limited.
+Whether a given platform's figures apply to a client's other channels is
+checked in the platform-specs pack; this is YouTube's own page only.
+Put the tag values and bitrate you used on the delivery sheet.

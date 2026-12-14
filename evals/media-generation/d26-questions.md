@@ -187,3 +187,22 @@ skills/media-generation/sources.md), read 2026-12-14.
 - file: skills/media-generation/worked-decisions.md
 - level: expert
 - kind: selection
+
+### Q32. Listing film for a development: generate the unit?
+- answer: No: a buyer compares with the real thing; real photographs lead.
+- file: skills/media-generation/shot-library-places.md
+- level: expert
+- kind: selection
+
+### Q33. Beauty texture claim: how to show it?
+- answer: The client's own photograph of the texture; generated texture risks
+  a false claim.
+- file: skills/media-generation/shot-library-products.md
+- level: expert
+- kind: selection
+
+### Q34. Coffee bag print beside steam: route?
+- answer: Plate and composite; generate only the scene and steam.
+- file: skills/media-generation/worked-decisions.md
+- level: expert
+- kind: selection
