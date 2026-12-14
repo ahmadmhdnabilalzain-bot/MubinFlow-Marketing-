@@ -90,8 +90,9 @@ month on the sheet, hours worked.
 2. Cost to serve = the sheet cost of the hours actually worked.
 3. Gap = hours worked less hours on the sheet; each gap hour above the
    sheet is an extra for a change order, priced from its own sheet.
-4. Pass-throughs (ad spend, permits, licences, printing, platform
-   message fees) are listed at cost with no mark-up.
+4. Pass-throughs (permits, licences, printing, platform message
+   fees) are listed at cost with no mark-up. Ad spend is the client's
+   own, paid to the platform, never on our invoice.
 
 Worked example (invented): sheet cost AED 12,400 for 215 hours, price
 AED 62,000; 245 hours worked. The 30 extra hours are costed on a new

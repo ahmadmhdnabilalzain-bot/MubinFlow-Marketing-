@@ -104,6 +104,10 @@ Mix sheet of c0231, rows M1 to M3.
 | Read the Arabic titles and voice script | person | Mariam, dispatcher |
 | Release the finished files | person | Khalid, owner |
 
+## Shoots
+
+Not applicable: the owner films the plate; no shoot is booked.
+
 ## Plan score
 
 - Gate 0: passed. One change is named: more April bookings for AC

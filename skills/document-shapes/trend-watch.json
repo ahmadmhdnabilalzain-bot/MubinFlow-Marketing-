@@ -82,7 +82,7 @@
       "moments": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema20"}
+        "items": {"$ref": "#/$defs/__schema21"}
       }
     },
     "required": ["window", "rising", "passed", "slots", "moments"],
@@ -269,6 +269,12 @@
             "maxItems": 40,
             "type": "array",
             "items": {"$ref": "#/$defs/__schema18"}
+          },
+          "conditions": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema19"}
           },
           "changed": {
             "maxItems": 100,
@@ -526,7 +532,8 @@
         "required": ["field", "basis"],
         "additionalProperties": false
       },
-      "__schema20": {
+      "__schema19": {"type": "string", "minLength": 1, "maxLength": 300},
+      "__schema21": {
         "type": "object",
         "properties": {
           "date": {"$ref": "#/$defs/__schema2"},

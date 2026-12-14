@@ -25,9 +25,10 @@ You quote it and set no margin of your own. Models and failure modes:
    total in AED.
 3. **Take the price**: total x 5, rounded up to AED 10. Done when the
    figure is written beside the draft with the sheet date.
-4. **List apart** ad spend, permits, third-party licences and
-   printing, at cost, not multiplied. Done when each is a line or
-   "none".
+4. **List apart** permits, third-party licences and printing, at cost,
+   not multiplied. Ad spend is the client's own and is not listed on
+   the quotation; the planned budget may be stated as information,
+   outside every total. Done when each is a line or "none".
 5. **Estimate client value.** What a booked job, patient or qualified
    lead is worth (from the brief) times the expected volume. Done when
    the fee is shown as a share of expected value; above 25% of

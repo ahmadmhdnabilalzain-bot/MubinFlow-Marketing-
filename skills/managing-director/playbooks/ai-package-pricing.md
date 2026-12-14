@@ -26,9 +26,10 @@ sections 2b (a brief with other costs) and 3b (cost to serve).
    definition (one free revision, on the agency, never quoted as a
    line), lapse rule. Done when each piece type
    is counted and no model, provider or tool is named.
-5. **List apart** the client's ad spend, permits, third-party
-   licences and printing, at cost and not multiplied. Done when each
-   is a separate line or marked "none".
+5. **List apart** permits, third-party licences and printing, at cost
+   and not multiplied. The client's ad spend is their own, on no line
+   or total of ours. Done when each is a separate line or marked
+   "none".
 6. **Decide on a variable fee.** Only if measurability is 3, the
    sector allows it and the agency controls most of the result. Done
    when metric, source, window, baseline and cap are written.

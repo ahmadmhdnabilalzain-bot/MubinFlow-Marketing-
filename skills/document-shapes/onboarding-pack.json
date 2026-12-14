@@ -24,7 +24,7 @@
           "languages": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema21"}
+            "items": {"$ref": "#/$defs/__schema22"}
           },
           "subject": {"type": "string", "minLength": 1, "maxLength": 200},
           "greeting": {
@@ -58,7 +58,7 @@
             "type": "object",
             "properties": {
               "date": {"$ref": "#/$defs/__schema2"},
-              "time": {"$ref": "#/$defs/__schema22"},
+              "time": {"$ref": "#/$defs/__schema23"},
               "screenLink": {
                 "type": "string",
                 "minLength": 1,
@@ -95,7 +95,7 @@
           "wontAsk": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema23"}
+            "items": {"$ref": "#/$defs/__schema24"}
           },
           "arabic": {
             "type": "object",
@@ -123,7 +123,7 @@
       "partBSetupWalkThrough": {
         "type": "object",
         "properties": {
-          "duration": {"$ref": "#/$defs/__schema24"},
+          "duration": {"$ref": "#/$defs/__schema25"},
           "attendees": {
             "minItems": 1,
             "type": "array",
@@ -132,7 +132,7 @@
           "items": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema27"}
+            "items": {"$ref": "#/$defs/__schema28"}
           },
           "preReads": {
             "type": "object",
@@ -189,7 +189,7 @@
           "channels": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema28"}
+            "items": {"$ref": "#/$defs/__schema29"}
           },
           "approvalRules": {
             "type": "object",
@@ -197,7 +197,7 @@
               "approvers": {
                 "minItems": 1,
                 "type": "array",
-                "items": {"$ref": "#/$defs/__schema29"}
+                "items": {"$ref": "#/$defs/__schema30"}
               },
               "turnaroundWorkingDays": {
                 "type": "integer",
@@ -230,7 +230,7 @@
           "responses": {
             "minItems": 1,
             "type": "array",
-            "items": {"$ref": "#/$defs/__schema30"}
+            "items": {"$ref": "#/$defs/__schema31"}
           },
           "clientHours": {
             "type": "object",
@@ -257,12 +257,12 @@
       "partEOnboardingTimeline": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema32"}
+        "items": {"$ref": "#/$defs/__schema33"}
       },
       "partFFirst14Days": {
         "minItems": 1,
         "type": "array",
-        "items": {"$ref": "#/$defs/__schema33"}
+        "items": {"$ref": "#/$defs/__schema34"}
       }
     },
     "required": [
@@ -439,6 +439,12 @@
             "maxItems": 40,
             "type": "array",
             "items": {"$ref": "#/$defs/__schema19"}
+          },
+          "conditions": {
+            "minItems": 1,
+            "maxItems": 20,
+            "type": "array",
+            "items": {"$ref": "#/$defs/__schema20"}
           },
           "changed": {
             "maxItems": 100,
@@ -710,7 +716,8 @@
         "required": ["field", "basis"],
         "additionalProperties": false
       },
-      "__schema21": {
+      "__schema20": {"type": "string", "minLength": 1, "maxLength": 300},
+      "__schema22": {
         "type": "object",
         "properties": {
           "who": {"type": "string", "minLength": 1, "maxLength": 80},
@@ -719,22 +726,22 @@
         "required": ["who", "language"],
         "additionalProperties": false
       },
-      "__schema22": {
+      "__schema23": {
         "type": "string",
         "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
       },
-      "__schema23": {"type": "string", "minLength": 1, "maxLength": 120},
-      "__schema24": {
+      "__schema24": {"type": "string", "minLength": 1, "maxLength": 120},
+      "__schema25": {
         "type": "object",
         "properties": {
-          "value": {"$ref": "#/$defs/__schema25"},
-          "unit": {"$ref": "#/$defs/__schema26"}
+          "value": {"$ref": "#/$defs/__schema26"},
+          "unit": {"$ref": "#/$defs/__schema27"}
         },
         "required": ["value", "unit"],
         "additionalProperties": false
       },
-      "__schema25": {"type": "number"},
-      "__schema26": {
+      "__schema26": {"type": "number"},
+      "__schema27": {
         "type": "string",
         "enum": [
           "count",
@@ -753,18 +760,18 @@
           "points"
         ]
       },
-      "__schema27": {
+      "__schema28": {
         "type": "object",
         "properties": {
-          "minutes": {"$ref": "#/$defs/__schema24"},
+          "minutes": {"$ref": "#/$defs/__schema25"},
           "item": {"type": "string", "minLength": 1, "maxLength": 400},
           "decision": {"type": "string", "minLength": 1, "maxLength": 400}
         },
         "required": ["minutes", "item", "decision"],
         "additionalProperties": false
       },
-      "__schema28": {"type": "string", "minLength": 1, "maxLength": 400},
-      "__schema29": {
+      "__schema29": {"type": "string", "minLength": 1, "maxLength": 400},
+      "__schema30": {
         "type": "object",
         "properties": {
           "approver": {"$ref": "#/$defs/__schema15"},
@@ -773,7 +780,7 @@
         "required": ["approver", "approves"],
         "additionalProperties": false
       },
-      "__schema30": {
+      "__schema31": {
         "type": "object",
         "properties": {
           "direction": {
@@ -785,14 +792,14 @@
             "enum": ["email", "whatsapp", "phone", "any"]
           },
           "urgency": {"type": "string", "enum": ["normal", "urgent"]},
-          "responseTime": {"$ref": "#/$defs/__schema24"},
+          "responseTime": {"$ref": "#/$defs/__schema25"},
           "coverHours": {
             "type": "object",
             "properties": {
-              "firstDay": {"$ref": "#/$defs/__schema31"},
-              "lastDay": {"$ref": "#/$defs/__schema31"},
-              "from": {"$ref": "#/$defs/__schema22"},
-              "to": {"$ref": "#/$defs/__schema22"}
+              "firstDay": {"$ref": "#/$defs/__schema32"},
+              "lastDay": {"$ref": "#/$defs/__schema32"},
+              "from": {"$ref": "#/$defs/__schema23"},
+              "to": {"$ref": "#/$defs/__schema23"}
             },
             "required": ["firstDay", "lastDay", "from", "to"],
             "additionalProperties": false
@@ -807,7 +814,7 @@
         ],
         "additionalProperties": false
       },
-      "__schema31": {
+      "__schema32": {
         "type": "string",
         "enum": [
           "monday",
@@ -819,7 +826,7 @@
           "sunday"
         ]
       },
-      "__schema32": {
+      "__schema33": {
         "type": "object",
         "properties": {
           "milestone": {"type": "string", "minLength": 1, "maxLength": 200},
@@ -831,7 +838,7 @@
         "required": ["milestone", "owner", "dependsOn", "date", "fixed"],
         "additionalProperties": false
       },
-      "__schema33": {
+      "__schema34": {
         "type": "object",
         "properties": {
           "days": {"type": "string", "minLength": 1, "maxLength": 60},
