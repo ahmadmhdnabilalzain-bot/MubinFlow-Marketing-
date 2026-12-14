@@ -235,7 +235,7 @@ Route by the client's words first:
   set of files goes out; same numbers, dates, weekdays.
 - [Brief coverage](checklists/brief-coverage.md): read to check no asked-for
   plan is missing.
-- [Recommendation review](checklists/review-recommendation.md): read to review.
+- [Recommendation consult](checklists/review-recommendation.md): consult only.
 - [UAE](uae.md): read for weekend, holidays, Ramadan, summer and
   permit lead times in schedules.
 - [Tools](tools.md): tasks, dependencies, alerts, calendars by program;

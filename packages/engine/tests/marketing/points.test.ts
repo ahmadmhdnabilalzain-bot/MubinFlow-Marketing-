@@ -9,7 +9,7 @@ import { marketingNextSteps } from "../../src/marketing/lifecycle";
 import { envelope, facts, signer } from "./helpers";
 import { MARKETING_ARTIFACTS, MarketingServiceId } from "@payroll/contract";
 
-const e = MARKETING_ARTIFACTS.find((a) => a.id === "agency-recommendation")!;
+const e = MARKETING_ARTIFACTS.find((a) => a.id === "win-plan")!;
 const who: string = e.reviewers[0]!;
 const D = "2026-12-04";
 const blocking = (id: string, ground = "fact", section = "summary") =>

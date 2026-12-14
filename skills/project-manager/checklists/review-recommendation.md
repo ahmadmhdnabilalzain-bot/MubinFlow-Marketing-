@@ -1,4 +1,4 @@
-# Checklist: the project manager's review of agency-recommendation
+# Checklist: the project manager's consult on agency-recommendation
 
 Marks: `[!]` is a line whose failure may block the document, but
 only on a ground the protocol names: a fault of fact, a broken rule, a
@@ -6,8 +6,11 @@ figure with no basis, harm to the client, or your own department
 unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
-You are one of six reviewers. Your note opens with your department's
-position: `agree`, `change: <what and why>` or `object: <what and why>`.
+You are not a reviewer of `agency-recommendation`: the
+strategist is its only reviewer. The account manager may consult you
+while drafting; you have no veto and your note does not hold it.
+Use this checklist as a consult aid, with your own marks as advice.
+When consulted, open your note with `agree` or `change: <what and why>`.
 You judge whether the programme could be run to its dates by the people
 and agents named, given what the client must supply and when.
 

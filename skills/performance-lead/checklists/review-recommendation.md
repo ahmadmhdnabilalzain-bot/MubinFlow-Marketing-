@@ -1,4 +1,4 @@
-# Checklist: review the agency recommendation
+# Checklist: consult on the agency recommendation
 
 Marks: `[!]` is a line whose failure may block the document, but
 only on a ground the protocol names: a fault of fact, a broken rule, a
@@ -6,12 +6,12 @@ figure with no basis, harm to the client, or your own department
 unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
-For `agency-recommendation`. You are one of six reviewers: the
-performance-lead's position covers search, paid media, conversion,
-lifecycle, budget and measurement. Your review is `agree`, `change` or
-`object`, and its note states the department's position (see the end).
-Items marked (M) must pass for `agree`. The managing director signs;
-the client then chooses.
+For `agency-recommendation`. You are not a reviewer of it: the
+strategist is its only reviewer. The account manager may consult you
+while drafting; you have no veto. Your position covers search, paid
+media, conversion, lifecycle, budget and measurement, and is `agree`
+or `change`, with a note (see the end). Items marked (M) must pass
+for `agree`. The managing director signs; the client then chooses.
 
 ## What we saw
 
@@ -60,7 +60,7 @@ the client then chooses.
 ## The note
 
 State the position in the review note, in four lines:
-1. Position: agree, change or object.
+1. Position: agree or change.
 2. Search, paid, conversion and lifecycle: one line each, what the
    programme gets right or must change.
 3. Money: the break-even used and whether the tiers sit inside it.

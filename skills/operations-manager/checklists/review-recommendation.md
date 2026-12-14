@@ -1,4 +1,4 @@
-# Checklist: the operations-manager's review of agency-recommendation
+# Checklist: the operations-manager's consult on agency-recommendation
 
 Marks: `[!]` is a line whose failure may block the document, but
 only on a ground the protocol names: a fault of fact, a broken rule, a
@@ -6,8 +6,12 @@ figure with no basis, harm to the client, or your own department
 unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
-You are one of six reviewers. Your note states your department's
-position in its first line: agree, change or object, then the reasons.
+You are not a reviewer of `agency-recommendation`: the
+strategist is its only reviewer. The account manager may consult you
+while drafting; you have no veto and your note does not hold it.
+Use this checklist as a consult aid, with your own marks as advice.
+When consulted, state your position in the first line: agree or
+change, then the reasons.
 You judge what the agency can run, hold and keep safe; the managing
 director signs. You do not rewrite another discipline's content.
 
@@ -38,5 +42,5 @@ director signs. You do not rewrite another discipline's content.
 9. [!] No result is guaranteed; no claim of compliance.
 10. [ ] The note names one thing you would change first, if any.
 
-Position wording, one of: `agree`; `change: <what and why>`;
-`object: <what and why>`. An objection names what would remove it.
+Position wording, one of: `agree`; `change: <what and why>`. A change
+names what would remove it. Neither holds the document.

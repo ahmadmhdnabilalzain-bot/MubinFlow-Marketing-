@@ -22,10 +22,7 @@ by the client: plain words. No result is guaranteed.
   `assessment-search` v<n>; `assessment-paid` v<n>;
   `assessment-conversion` v<n>; `assessment-lifecycle` v<n>;
   `assessment-website` v<n>
-- Reviews: `marketing-strategist`: agree | change | object, <date>;
-  `marketing-analyst`: ...; `project-manager`: ...;
-  `creative-director`: ...; `performance-lead`: ...;
-  `operations-manager`: ...
+- Reviews: `marketing-strategist`: agree | change | object, <date>
 - Sign-off: `managing-director`, <YYYY-MM-DD>
 - Client choice: <name and role>, <YYYY-MM-DD>, "Tier chosen: lean |
   standard | ambitious | none." and where the proof is
