@@ -379,3 +379,16 @@
 - tier: P
 - supports: 16 KB URL cap, OR before AND from 4 Dec 2026, stream differences,
   reposts, long posts, quotes
+
+## S39420
+- title: X API: Build a query
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/search/integrate/build-a-query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: reposts in search, query lengths, OR before AND Verbatim: "Repost
+  matching is the exception: a Repost is matched on its own shortened RT @user:
+  text, so words that appear only further into the original Post do not match
+  the Repost." / "Self-serve512 characters1,024 characters" / "Without them, OR
+  is applied before AND."

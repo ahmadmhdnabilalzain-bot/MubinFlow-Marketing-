@@ -101,6 +101,32 @@ unavailable and split it into calls.
 - Insights refresh every 15 minutes and stop changing 28 days after
   they are reported [S37201].
 
+## Exact quota and window rules (read 2026-12-14)
+
+- Async reach quota, as written: "To apply breakdowns and still
+  retrieve >13-month-old reach values, you can use asynchronous jobs to
+  make up to 10 requests per Ad Account per day." Once breached,
+  "requests will omit reach and related fields" [S39406]. The 10 a day
+  is the only per-day async job quota the Limits page states; async
+  jobs otherwise count with sync calls against the app and ad account
+  limits and the hourly `ads_insights` quota "(190000 if your app is in
+  the Ads API Full access or 600 if your app is in the Dev tier) + 400
+  * Number of Active ads - 0.001 * User Errors" [S39405].
+- Legacy attribution windows: from 10 June 2025 "standalone inline
+  attribution window data will no longer be returned"; inline actions
+  fall into `1d_click` or `1d_view` data [S39406]. The reference still
+  lists `1d_view, 7d_view, 28d_view, 1d_click, 7d_click, 28d_click,
+  1d_ev, dda` among the values of `action_attribution_windows`
+  [S39407]. Which of the 7 and 28 day view windows a response carries
+  is not stated on either page: request the window and read the
+  response; an absent window is [unverified], never zero.
+- Feature-settings edge: `act_<ID>/insights/feature-settings` serves
+  four breakdown features only; "No metric features are available yet"
+  and "The API does not support disabling a feature" [S39409]. No
+  creative-enhancement setting lives on that edge; those are set per
+  ad in `creative_features_spec` ([Advantage+ creative](
+  meta-advantage-creative.md)).
+
 ## Headers and errors
 
 - `x-fb-ads-insights-throttle` is JSON with `app_id_util_pct`,

@@ -25,7 +25,7 @@ unchanged since 2026-12-06.
   from years ago. Test the upload before promising a length
   [unverified].
 
-## Page admin roles [S37236]
+## Page admin roles [S37236][S39411]
 Two groups. A member can hold a Page role and a paid media role at once.
 - Super admin: every Page admin permission: add and remove any type of
   admin, edit Page information, create job postings, deactivate the

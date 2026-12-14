@@ -78,7 +78,8 @@ labelled.
 ## Router
 
 - [Query basics](query-basics.md): read when writing or editing any
-  listening query or a tool's Boolean syntax.
+  listening query or a tool's Boolean syntax, or deciding whether
+  reposts on X count (`-is:retweet`, bracket every OR, 512 characters).
 - [Arabic query variants](arabic-query-variants.md): read when a query
   must catch Arabic spellings, dialect, Franco-Arabic, hashtags or
   misspelt brand names.

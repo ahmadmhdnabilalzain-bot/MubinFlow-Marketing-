@@ -73,6 +73,8 @@ Posts, media and profile limits are in [x.md](x.md).
 
 ## What search matches
 
+Re-read 2026-12-14 [S39420]: the repost rule below is unchanged.
+
 - Reposts: a repost is matched on its own shortened `RT @user:` text.
   Words that sit deep in a long original do not match the repost; query
   the original, or add `-is:retweet` to drop reposts. Find reposts with
