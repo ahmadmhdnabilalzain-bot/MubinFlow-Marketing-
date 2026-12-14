@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll scene</title>
+<link rel="stylesheet" href="/src/style.css">
+<style>
+  main { height: 520svh; position: relative; }
+  .pin { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+  .pin canvas.stage { position: absolute; }
+  .panel { position: absolute; left: 0; right: 0; top: 0; z-index: 2;
+    padding: 28px var(--gutter); max-width: 520px; will-change: opacity;
+    pointer-events: none; }
+  .panel h2 { font-size: clamp(28px, 4.6vw, 56px); line-height: 1.02;
+    letter-spacing: -0.03em; margin: 0 0 10px; }
+  .panel p { margin: 0; color: var(--mute); max-width: 40ch; }
+  @media (min-width: 900px) { .panel { padding: 56px; top: 14vh; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="pin">
+    <canvas class="stage" id="c"></canvas>
+    <section class="panel"><div class="tag">01</div><h2>One canvas.</h2>
+      <p>It stays alive from the first pixel to the last.</p></section>
+    <section class="panel"><div class="tag">02</div><h2>A camera path.</h2>
+      <p>Keyframes, eased, driven by smoothed scroll.</p></section>
+    <section class="panel"><div class="tag">03</div><h2>Hand-offs.</h2>
+      <p>Panels overlap, so the stage never shows a gap.</p></section>
+    <section class="panel"><div class="tag">04</div><h2>Same scene.</h2>
+      <p>The object turns; nothing is torn down or rebuilt.</p></section>
+  </div>
+</main>
+<div class="hud" data-note></div>
+<script type="module" src="/src/demos/07-scroll.js"></script>
+</body>
+</html>
