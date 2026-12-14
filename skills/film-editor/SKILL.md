@@ -182,8 +182,7 @@ Frameworks:
 - [Pace](frameworks/pace-by-platform.md): read to set shot length.
 - [One cut-point rule](frameworks/cut-point-rule.md): read when cuts feel
   jerky or random; "the generated shot looks slow beside the filmed one",
-  "speeds do not match".
-- [Cuts and joins](frameworks/cuts-and-joins.md): read to choose a join.
+  "speeds do not match"; a join: [cuts](frameworks/cuts-and-joins.md).
 - [Speed and time](frameworks/speed-and-time.md): read before a retime;
   for "enlarge", "interpolate", "grain" too.
 - [Faults](frameworks/generated-faults.md): read to name a fault; for
@@ -195,17 +194,18 @@ Frameworks:
 - [Attention](frameworks/attention-in-the-emirates.md): judge an opening.
 - [Reframing](frameworks/reframing.md): read to crop, push or re-shape.
 - [Sound off](frameworks/sound-off.md): read to test a film muted; for a
-  "bumper", "6-second", "legal line", "price on screen" too.
-- [Dub, picture side](frameworks/picture-side-of-a-dub.md): read for a dub.
-- [Seats](frameworks/nle-seats-and-routes.md): Premiere, Resolve, Final Cut.
-- [After Effects, CapCut](frameworks/after-effects-and-capcut-routes.md):
-  read for motion graphics or a CapCut source.
+  "bumper", "6-second", "legal line", "price on screen" too; for a dub:
+  [picture side](frameworks/picture-side-of-a-dub.md).
+- [Seats](frameworks/nle-seats-and-routes.md): Premiere, Resolve, Final Cut;
+  [After Effects, CapCut](frameworks/after-effects-and-capcut-routes.md):
+  motion graphics or a CapCut source.
 - [Trailer structure](frameworks/trailer-structure.md): read for acts, pace.
 - [Action cut rules](frameworks/action-cut-rules.md): six rules for action.
 - [Cinema master route](frameworks/cinema-master-route.md): cinema only.
 - Ask another role: [trailer sound](frameworks/trailer-sound-request.md),
   [effects](frameworks/effects-request.md),
   [shot](frameworks/shot-request.md) requests.
+- [Edit craft and seats](library/h4/index.md): montage, multicam, series.
 
 Templates, checklists, examples:
 
