@@ -810,3 +810,113 @@ script and measured with fontTools on the downloaded files.
 - retrieved: 2026-12-14
 - tier: P
 - supports: UI components and graphics need 3:1 against adjacent colours
+
+## S16000
+- title: meta name="viewport"
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/meta/name/viewport
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: viewport keys, user-scalable ignored on iOS 10+, zoom warning,
+  interactive-widget
+
+## S16001
+- title: env() CSS function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/env
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: safe-area-inset, safe-area-max-inset, keyboard-inset, baseline
+
+## S16002
+- title: inputmode global attribute
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/inputmode
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: inputmode values, no validity enforced, baseline since 2021
+
+## S16003
+- title: font-display
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: block and swap periods of auto, swap, fallback, optional
+
+## S16004
+- title: text-wrap-style
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap-style
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: balance, pretty, stable and their limits
+
+## S16005
+- title: Understanding SC 1.4.12 Text Spacing (WCAG 2.2)
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1.5, 2, 0.12 and 0.16 spacing overrides
+
+## S16006
+- title: Understanding SC 2.5.8 Target Size (Minimum) (WCAG 2.2)
+- publisher: W3C Web Accessibility Initiative
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 by 24 CSS pixel target and spacing exception
+
+## S16007
+- title: 10 Usability Heuristics for User Interface Design
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/ten-usability-heuristics/
+- published: 2024-01-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: the ten heuristics and their current names
+
+## S16008
+- title: font-size-adjust
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-size-adjust
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: from-font, metric keywords, baseline 2024
+
+## S16009
+- title: font-variant-numeric
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/font-variant-numeric
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tabular-nums, lining-nums, oldstyle-nums, slashed-zero
+
+## S16010
+- title: CSS logical properties and values
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: block and inline axes, flow-relative layout by writing mode
+
+## S16011
+- title: Variable fonts guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Fonts/Variable_fonts
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: five registered axes, custom axes upper case,
+  font-variation-settings redeclaration

@@ -83,3 +83,20 @@ when the built-in box is usable.
 | DM Mono                  | 0.50 | 16 | ok   |
 
 19 of 65 families need more than 16 px for body on a phone.
+
+## Choosing
+
+- Body face by size: a face that reaches an 8 px x-height at 16 px
+  (most sans and many serifs) for body; faces that need 18 px or more
+  (Pacifico, Caveat, Dancing Script, Great Vibes) are for display only.
+- Condensed display faces (Bebas Neue, Anton, Staatliches) are for
+  headings and labels; body in them is a trap whatever the table says.
+- Table or render: shortlist here, then render the real copy at 360 px;
+  a numeric x-height does not show weight, contrast or colour.
+- Pair with Arabic: size the Arabic first from its table, then match
+  this face to it ([Arabic and Latin pairing](
+  ../type/arabic-latin-pairing.md)).
+
+Traps: a display face used for body because the brand uses it in
+the logo; one size for every face; 12 px legal text in a face with a
+small x-height.

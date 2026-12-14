@@ -74,3 +74,32 @@ Chromium and Inter computed 0.5356. Use it for fallbacks, and
   `html` element, never by CSS [S59].
 - A single font with both scripts (Rubik, Cairo, Noto): fine for UI, but
   the Latin half is often the weaker one. Compare before accepting.
+
+## Read today (2026-12-14)
+
+`font-size-adjust` is baseline since 2024 and accepts `from-font`
+or a named metric such as `ex-height` or `cap-height` with a number or
+`from-font` [S16008]. For a bilingual block, `size-adjust` on the Arabic
+@font-face (as above) fixes the pair; `font-size-adjust` keeps
+the first face's size across fallbacks. Do not use both on one face.
+
+## Choosing
+
+- System fonts or webfonts: the device's own Arabic face for a utility
+  page where speed is the brief; a webfont pair when the brand carries
+  the page. A pair adds weight; budget it. [judgment]
+- One family with both scripts or two: one family (Cairo, Noto, Rubik)
+  for UI and tools; two matched families for brand work, where the
+  Latin half should be the brand's own.
+- Arabic scale: match alef to cap height for translations; add 5 to 10
+  per cent when both languages are equal; check at 14 px, where Arabic
+  loses most.
+- Weight: try +100 on the Arabic; keep both within one stack so a
+  weight token means one thing in both scripts.
+- Which leads: the language of the audience on the page leads in size
+  and position; the other follows at the same level, not smaller by
+  habit.
+
+Traps: Arabic first in the stack; shrinking the Latin face with
+`size-adjust`; mixed line heights in one line; a Latin brand name
+inside Arabic text without `bdi`.

@@ -74,3 +74,22 @@ the fold or one scroll away: [judgment]
   document.
 - Pop-up chat openers that cover the primary button lose more than they
   win; open on request.
+
+## Choosing
+
+- Feedback channel by event: a state change for a toggle; a toast for a
+  save; an inline message for a field; a full page for an order. One
+  channel per event.
+- Proof by claim: a number only when the client can show it; a named
+  source and date for a review; a process line (what happens next) when
+  there is no proof yet.
+- Trust above the fold or one scroll away: a local service puts phone,
+  WhatsApp, area and hours first; a higher-value purchase adds licence
+  line, policy and proof within one scroll.
+- Chat opener: on request, never an auto pop-up over the main action.
+- Urgency: only real, dated, and stated (a booking slot that is
+  actually limited); never a fake timer.
+
+Traps: an invented review count; a lock icon where no secure payment
+exists; "certified" without a document; Arabic that reads machine-made
+beside polished English.

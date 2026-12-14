@@ -62,3 +62,25 @@ buyer looks for before trusting a local business. [judgment]
   of the screen.
 - Throttled phone run from [automated review](
   ../../../docs/standards/automated-review.md) passes.
+
+## Choosing
+
+- Re-compose or reflow: re-compose (new order, new patterns) for a
+  conversion page with a clear job; reflow (same order, one column)
+  for an article or a document page, where the reading order is the
+  design.
+- Table pattern: a card per row when the user compares nothing
+  across rows; a sticky first column with a horizontal scroll and a
+  visible edge shadow when columns must be compared.
+- Menu pattern: a sheet of large rows for up to eight items; a drill-in
+  list for more; never a hover mega menu.
+- Carousel or stacked cards: stacked cards for anything the buyer must
+  see; a peeking row for browsable extras (gallery, related items).
+- How much to cut: cut repeats and decoration; keep price, hours,
+  phone and proof (reviews, licences) that a UAE buyer looks for.
+- Test widths: 320, 360, 390 and 430 px; 320 is the floor where
+  nothing may be lost [S6].
+
+Traps: scaling the desktop layout down; hiding the phone number to make
+room for a banner; a desktop hero image left unsized so it dominates
+the first screen; RTL order not re-checked after re-stacking.
