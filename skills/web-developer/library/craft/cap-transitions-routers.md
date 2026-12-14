@@ -4,9 +4,9 @@ Verified: 2026-12-14
 
 Read [cap-transitions.md](cap-transitions.md) first for the design and
 the checks. This file holds the working code, one section per variant,
-all run in `lab/cap-transitions/`. Shared world, tier switch, motion,
+all proven in builds. Shared world, tier switch, motion,
 magnet, smooth scroll, focus and sound code live in
-`lab/cap-transitions/shared/`.
+the starter's `src/` folder.
 
 ## Shared pieces every variant calls
 
@@ -149,7 +149,7 @@ Needs `experimental.externalDir: true` to import shared code from a
 folder above the app. Next ships its own route announcer, so only move
 focus yourself (an effect keyed on the route). Back and forward restore
 scroll natively; call `jump(0)` on a forward navigation so Lenis
-agrees. Share `public/` assets with `tools/sync-assets.sh`.
+agrees. Each app needs its own copy of the `public/` assets.
 
 ## Tuned values (all four)
 

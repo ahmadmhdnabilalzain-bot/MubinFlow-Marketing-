@@ -7,9 +7,12 @@ and every page change makes it blink, restart or go silent. A page
 change should be a camera move between stations of one world, with the
 page text rising out and in on top. Code for each router is in
 [cap-transitions-routers.md](cap-transitions-routers.md). The same
-three-page site was built four ways in `lab/cap-transitions/` and
-checked by one script (`tools/shoot.mjs`), so results compare like
-with like.
+three-page site was built four ways and checked the same way each
+time, so results compare like with like. Start from the starter:
+`site_workspace` act `seed` with `templates/cap-transitions-starter`
+gives the Taxi version (world, router, words, magnet links, smooth
+scroll). Put a real model in `public/models/<name>/` and name it in
+`src/config.js`.
 
 ## What the reference does
 
@@ -76,35 +79,34 @@ Rules of thumb:
   flight and the text exit then overlap, which makes it one move.
 - `time()` feeds a clock readout. If it resets in a screenshot the
   canvas restarted. `canvas.dataset.settled` says when a flight ends;
-  the shoot scripts wait on it.
+  wait on it before taking a still.
 - A view offset shifts the picture 20% right (desktop) or up (phone) so
   the model never sits under the headline.
 - Tiers (`shared/tier.js`): `full` animates with pointer parallax;
   `lite` is the phone (pixel ratio 1.5, no antialias); `still` draws a
   frame per route for reduced motion or two cores; `none` shows a real
-  render of the world as a poster (`public/posters/*.jpg`, made by
-  `tools/poster.mjs`).
+  render of the world as a poster: capture each page with the text
+  hidden (`site_look` or `web_capture`) and set it behind the page.
 - The world is vanilla three.js shared by all four variants. The brief
   asked for R3F: we did not port it, so the Next variant mounts the
   same canvas from a client component rather than a `<Canvas>`.
 
 ## Checks every variant must pass
 
-Run `node tools/shoot.mjs <variant> <url>`; it writes shots and
-`evidence.json`:
+Build and preview with `site_workspace`, then use `site_check` (eight
+widths) and `site_look` before and after each navigation:
 
 - Canvas mark survives the navigation (not in cross-document).
 - Focus lands on `main` or its heading after a router navigation.
 - A live region reads the new title.
 - Scroll: scroll to 380, go forward, press back, expect 380.
 - Reduced motion: no flight, no word animation; one frame per route.
-- Sound: `tools/audio-check.mjs` presses Sound, navigates and reads
-  `audio.currentTime`; it must keep rising.
+- Sound: press the sound control, navigate, read `audio.currentTime`;
+  it must keep rising.
 
 ## Measured results
 
-Order below: VT, Astro, Taxi, Next. Source: `evidence.json` per
-variant in `lab/cap-transitions/shots/`.
+Order below: VT, Astro, Taxi, Next (measured on our own builds).
 
 - Same canvas node: no (new page), yes, yes, yes.
 - Scene clock continues: yes in all four (home 0.2 s to 9 s after
@@ -117,9 +119,8 @@ variant in `lab/cap-transitions/shots/`.
   Next, its own announcer (not read by our probe).
 - Audio after nav: resumes with a gap; continuous; continuous;
   continuous.
-- Camera flight seen in a filmstrip: yes, in all four (sheets in
-  `shots/sheets/`). The shared-element morph of the first draft was
-  dropped: the camera move replaces it.
+- Camera flight seen in a filmstrip: yes, in all four. A shared
+  element morph was dropped: the camera move replaces it.
 
 ## Phone and reduced motion
 
