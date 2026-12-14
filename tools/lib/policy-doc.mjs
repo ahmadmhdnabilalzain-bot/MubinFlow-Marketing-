@@ -23,13 +23,17 @@ export function wrap(text, first = '', rest = '') {
 
 const yes = (b) => (b ? 'yes' : 'no');
 const none = (v) => (v === null || v === undefined ? 'none' : v);
+// The host's `operator` release queue is the managing director's seat.
+const SEAT = 'managing director (host queue `operator`)';
+const whoName = (p) => (p === 'operator' ? SEAT : none(p));
 const code = (id) => `\`${id}\``;
 
 function classBlock(c) {
   return [`#### ${code(c.id)}`, ...wrap(c.what),
     `Agent: ${c.owner}. Kind: ${c.kind}. In product: ${yes(c.inProduct)}.`,
     `Cells: level 0 ${c.level0}, level 1 ${c.level1}, level 2 ${c.level2}.`,
-    `Standing release: ${none(c.standing)}. Person: ${none(c.person)}.`];
+    `Standing release: ${none(c.standing)}.`,
+    `Person: ${whoName(c.person)}.`];
 }
 
 function standingBlock(s) {
@@ -43,7 +47,7 @@ const NO_ONE = 'no-one (the product never does it, whoever asks)';
 
 function neverBlock(n) {
   return [`#### ${code(n.id)}`, ...wrap(n.what),
-    `Person: ${n.person === 'no-one' ? NO_ONE : n.person}.`];
+    `Person: ${n.person === 'no-one' ? NO_ONE : whoName(n.person)}.`];
 }
 
 function whenBlocks(life) {
@@ -75,7 +79,8 @@ function serviceBlock(s, all) {
     ...wrap(`Documents: ${names}.`)];
 }
 
-const WHO = { client: 'the client', operator: 'the operator',
+const WHO = { client: 'the client',
+  operator: 'the managing director (host queue `operator`)',
   'named-on-item': 'the person the held item names',
   'named-on-class': 'the person the class names',
   'named-on-grant': 'the person who makes the grant' };
@@ -178,7 +183,8 @@ const INTRO = [
   'Generated from `org/` by `tools/gen-product-policy.mjs`; do not edit.',
   'Each action class says who may carry it out at each level: `alone`,',
   '`standing` (inside a standing release the client made) or `person`.',
-  '`Person` is the kind of person who releases: `client` or `operator`.',
+  '`Person` is who releases: `client` (the client\'s own user) or the',
+  'managing director\'s seat, shown as host queue `operator`.',
   '`In product: no` is the agency\'s own sales, staffing, tooling and',
   'billing, which the product does not do.',
 ];

@@ -200,8 +200,9 @@ function neverSection(id, never) {
       ...wrap('Whoever asks, do not prepare them and do not ask for a'
         + ' release. Decline in one sentence with the reason and offer'
         + ' the nearest workable alternative in the same reply;'
-        + ' `escalate` to `managing-director` with reason'
-        + ' `outside-policy` only if the requester insists.', ''), '');
+        + ' `escalate` to your manager with reason `outside-policy`'
+        + ' only if the requester insists; the manager passes it to'
+        + ' `managing-director`.', ''), '');
     for (const n of none) lines.push(...bullet(`${code(n.id)}: ${n.what}`));
   }
   if (routed.length > 0) {

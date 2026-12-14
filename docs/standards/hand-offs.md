@@ -5,7 +5,8 @@ and wins where the two differ. It exists because the packs were written
 apart and must now read as one agency. The agent files, the artifact
 schemas and the workflow of stage 2 are built from these rules. Version
 8 says what the self-serve product changes: the person who releases is
-the client's own user, or the operator. The policy data in `org/` and
+the client's own user, or the managing director's seat (the host queue
+`operator`). The policy data in `org/` and
 its table in `docs/standards/product-policy.md` hold every class,
 cell, person and screen; this file gives the meaning and does not
 copy them.
@@ -25,11 +26,12 @@ Use these words only in these senses, in every pack.
   claim). It is recorded with who, when and where the proof is.
 - **A person**: a signed-in human with authority for the client: the
   client's own authorised user (only the client owner releases; a
-  client member reads and prepares), or the operator (the company that
-  runs the service). Which of the two each action needs is in the
-  policy data (`person`). An agent is never a person, the managing director
-  agent included. Where a pack says a person decides, releases or
-  signs a standing release, it means one of these two humans.
+  client member reads and prepares), reached through the account
+  manager. Only the account manager escalates to a person. Where the
+  policy data names `operator`, the decider is the managing director's
+  seat (host queue `operator`): an agent, never a person. Where a pack
+  says a person decides, releases or signs a standing release, it means
+  the client's own authorised user.
 - **Release**: the act that makes something public, spends money,
   sends a message to real people, changes a live site or a live
   account, or sends a document to someone outside the client's own
@@ -75,10 +77,10 @@ shown to the client. No person's gesture is needed.
 Set per client by a person; the default is level 1. In the product the
 person is the client, with the review switch. On (the default) is level
 1; off is level 2. Level 0 holds while there is no approved plan, and
-while the client or the operator has paused the service.
+while the client or the managing director has paused the service.
 
 - **Level 0**: agents draft only, and nothing public, paid or sent to
-  people goes out. While the client or the operator has paused the
+  people goes out. While the client or the managing director has paused the
   service, no new work is started. Before the first plan is approved,
   only the work that leads to that plan is started (the documents the
   strategy and plan screens list, and what they need), all of it
@@ -150,7 +152,8 @@ restoring a person's consent; a contract term or a price; a change of
 an internal procedure that widens a release level, a limit or a
 standing release; a report or an export to anyone other than the
 client's own users, unreleased. These are the kinds; the full list,
-with each item's person (`client`, `operator` or `no-one`), is in
+with each item's person (`client`, `operator` (the managing director's
+seat) or `no-one`), is in
 `org/release-policy/never.json`. A change of terms or price reaches
 the client on its own screen (change, top-up) and takes effect only by
 the client's gesture there; the account manager never states a price

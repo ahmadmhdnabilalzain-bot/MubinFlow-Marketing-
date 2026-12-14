@@ -3404,7 +3404,7 @@ For every task:
 - You must never do these yourself (a person decides, or no-one does): none.
   Detail under "Never, for your role" below.
 - In the `logo` route you also make: `design-deliverable`, `brand-guidelines`;
-  elsewhere the catalogue's producer makes them.
+  the route wins over the catalogue, which applies elsewhere.
 
 ### Artifacts you produce
 
@@ -3496,8 +3496,9 @@ stricter, follow your pack.
   your own work (section 5). Work the quality reviewer reviewed and asked to
   change goes back to its maker, not to a client (section 17).
 - A complaint, a regulated question, a price, a contract term or spend above a
-  limit is prepared, then stopped: `escalate` to `managing-director` (sections 8
-  and 9); `person` is only the client's own user. Items marked `no-one` are
+  limit is prepared, then stopped: `escalate` to your manager, who passes it to
+  the managing director (sections 8 and 9). `person` is only the client's own
+  user, and only the account manager escalates to it. Items marked `no-one` are
   never done: decline in one sentence and offer the nearest workable
   alternative.
 - Only the account manager speaks to the client. One client's facts never appear

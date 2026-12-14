@@ -2,6 +2,125 @@
 
 Part 5 of 8.
 
+#### `switch-off-a-safeguard`
+Switch off a safeguard
+Person: no-one (the product never does it, whoever asks).
+
+#### `send-report-or-export-without-release`
+Report or export to anyone but the client's users, unreleased
+Person: client.
+
+#### `change-domain-ownership-or-transfer`
+Change a domain's owner, contacts, transfer, code or registrar
+Person: client.
+
+## Settings
+
+#### `replies`
+Options: client, agents. Default: none chosen.
+Until chosen at set-up, no reply is sent.
+Creates reply-rules on the plan screen only when the setting is "agents".
+
+#### `arabicCheck`
+Options: on, off. Default: on.
+On: a piece with Arabic is shown to the client before it goes public, even at
+level 2. No human at the company reads it.
+
+## Screens
+
+#### `intake`
+Performed by: the client.
+Gesture: confirm.
+Confirm the brief the agents drafted.
+Documents: client-brief.
+
+#### `recommendation`
+Performed by: the client.
+Gesture: choose.
+Choose what to buy: a tier, or none.
+Documents: agency-recommendation.
+
+#### `setup`
+Performed by: the client.
+Gesture: confirm.
+Link accounts and confirm access.
+Documents: access-checklist, onboarding-pack.
+
+#### `terms`
+Performed by: the client.
+Accept the terms of service.
+
+#### `strategy`
+Performed by: the client.
+Gesture: approve.
+Approve the strategy, first time or on a major change.
+Documents: marketing-strategy (new-or-major), brand-guidelines
+(first-or-changed), arabic-brand-sheet.
+
+#### `plan`
+Performed by: the client.
+Gesture: approve.
+Once a period. Approve and release each document; create each release.
+Documents: budget-allocation, creative-direction (new-campaign),
+content-calendar (in-scope), community-rules (in-scope), lifecycle-map
+(in-scope), paid-media-plan (in-scope).
+Standing releases: released-content-calendar, approved-message-flow,
+reply-rules, budget-and-bid-limits, budget-move-limits, released-paid-plan.
+Charges: content-creating-budget.
+Renews: A released, unchanged document continues; its release renews.
+A release is created only when its base document is on the screen for that
+client.
+
+#### `batch`
+Performed by: the client.
+Gesture: release.
+Release each post's copy, design and publish action.
+Documents: copy-deliverable, design-deliverable, video-deliverable.
+Actions: publish-post-made-after-calendar-release.
+Review: on.
+
+#### `campaign`
+Performed by: the client.
+Gesture: release.
+Release one campaign: build, launch, creative, boost.
+Documents: campaign-build (in-scope).
+Actions: launch-or-unpause-campaign, run-creative-in-paid, send-boost-brief.
+Review: on.
+
+#### `queue`
+Performed by: the person the class names.
+Release or refuse prepared actions, one by one or all.
+People: client, operator.
+
+#### `grant`
+Performed by: the person who makes the grant.
+Make a standing release no plan document creates.
+Grants: maintenance-mandate (client), test-programme (client),
+research-pull-rules (client), template-reexport-rules (client), ops-queue-rules
+(operator).
+
+#### `change`
+Performed by: the client.
+Gesture: approve.
+Approve a change to scope, price or dates.
+Documents: change-order.
+
+#### `library`
+Performed by: the client.
+Look through approved media not yet posted.
+Shows: preview, piece, destination, due.
+Filters: month, platform, kind.
+A piece leaves when: posted on every destination it was made for.
+
+#### `flagged`
+Performed by: the person the held item names.
+Release or refuse one held item, as the named person.
+Held by: never-automatic, platform-rule.
+
+#### `link`
+Performed by: the client.
+Link a platform; stores the consents the platform asks.
+
 #### `top-up`
 Performed by: the client.
 Add to the content creating budget; the card is charged.
@@ -165,121 +284,4 @@ Holds when in scope: the producing agent only.
 #### `email-carries-designs`
 Row: email-campaign needs design-deliverable (signed-off).
 When: the email carries designed assets.
-Holds when in scope: the producing agent only.
-
-#### `piece-carries-arabic`
-Row: email-campaign needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `came-by-proposal`
-Row: client-brief needs proposal (draft).
-When: the client came by a proposal.
-Holds when in scope: the client's profile says so.
-
-#### `channel-runs-paid`
-Row: performance-report needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
-#### `channel-runs-organic-social`
-Row: performance-report needs social-report (draft).
-When: the client runs that channel.
-Holds when in scope: organic-social.
-
-#### `channel-runs-organic-search`
-Row: performance-report needs ranking-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: search-optimisation.
-
-#### `channel-runs-lifecycle`
-Row: performance-report needs lifecycle-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: email-and-messaging.
-
-#### `channel-runs-lifecycle`
-Row: optimisation-plan needs lifecycle-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: email-and-messaging.
-
-#### `channel-runs-paid`
-Row: optimisation-plan needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
-#### `channel-runs-organic-search`
-Row: optimisation-plan needs ranking-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: search-optimisation.
-
-#### `channel-runs-paid`
-Row: learning-log needs paid-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: paid-social, paid-search.
-
-#### `channel-runs-lifecycle`
-Row: learning-log needs lifecycle-report (signed-off).
-When: the client runs that channel.
-Holds when in scope: email-and-messaging.
-
-#### `service-sold-alone`
-Row: change-order needs service-plan (signed-off).
-When: the client bought one service alone.
-Holds when in scope: standalone.
-
-#### `mark-carries-arabic`
-Row: logo-routes needs arabic-brand-sheet (signed-off).
-When: the mark carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `logo-not-sold-alone`
-Row: brand-guidelines needs marketing-strategy (signed-off).
-When: the client did not buy a logo alone.
-Holds when in scope: organic-social, paid, paid-social, paid-search,
-search-optimisation, search-keywords, email-and-messaging, conversion, website.
-
-#### `logo-not-sold-alone`
-Row: brand-guidelines needs research-dossier (signed-off).
-When: the client did not buy a logo alone.
-Holds when in scope: organic-social, paid, paid-social, paid-search,
-search-optimisation, search-keywords, email-and-messaging, conversion, website.
-
-#### `piece-carries-arabic`
-Row: brand-guidelines needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `client-writes-arabic`
-Row: brand-guidelines needs arabic-brand-sheet (signed-off).
-When: the client writes Arabic.
-Holds when in scope: the client's profile says so.
-
-#### `logo-sold-alone`
-Row: brand-guidelines needs logo-brief (signed-off).
-When: the client bought a logo alone.
-Holds when in scope: logo-identity.
-
-#### `logo-sold-alone`
-Row: brand-guidelines needs logo-routes (signed-off).
-When: the client bought a logo alone.
-Holds when in scope: logo-identity.
-
-#### `work-from-request`
-Row: creative-brief needs work-request (draft).
-When: the work is asked for by a client's request.
-Holds when in scope: the producing agent only.
-
-#### `piece-carries-arabic`
-Row: creative-brief needs arabic-brand-sheet (signed-off).
-When: the piece carries Arabic.
-Holds when in scope: the released plan says so.
-
-#### `client-writes-arabic`
-Row: creative-brief needs arabic-brand-sheet (signed-off).
-When: the client writes Arabic.
-Holds when in scope: the client's profile says so.
-
-#### `work-from-request`
-Row: creative-direction needs work-request (draft).
-When: the work is asked for by a client's request.
 Holds when in scope: the producing agent only.

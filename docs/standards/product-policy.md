@@ -3,7 +3,8 @@
 Generated from `org/` by `tools/gen-product-policy.mjs`; do not edit.
 Each action class says who may carry it out at each level: `alone`,
 `standing` (inside a standing release the client made) or `person`.
-`Person` is the kind of person who releases: `client` or `operator`.
+`Person` is who releases: `client` (the client's own user) or the
+managing director's seat, shown as host queue `operator`.
 `In product: no` is the agency's own sales, staffing, tooling and
 billing, which the product does not do.
 
@@ -17,19 +18,22 @@ Part 1 of 8.
 Read, analyse and draft inside the agency
 Agent: all. Kind: internal. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `hand-off-and-log`
 Internal hand-offs, notes, logs, alerts, digests
 Agent: all. Kind: internal. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `sign-off-or-return`
 Sign off or return work inside the agency
 Agent: all. Kind: internal. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 ### managing-director
 
@@ -37,43 +41,50 @@ Standing release: none. Person: none.
 Approve a major strategy
 Agent: managing-director. Kind: internal. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-escalation-reply`
 Send a reply to an escalation
 Agent: managing-director. Kind: sent-to-client. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: operator.
+Standing release: none.
+Person: managing director (host queue `operator`).
 
 #### `send-proposal-price-or-contract-term`
 Send a proposal, price, discount or contract term
 Agent: managing-director. Kind: sent-to-client. In product: no.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: operator.
+Standing release: none.
+Person: managing director (host queue `operator`).
 
 #### `send-invoice-reminder`
 Invoice reminder on the chase ladder to day 15
 Agent: managing-director. Kind: sent-to-client. In product: no.
 Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: invoice-chase-release. Person: operator.
+Standing release: invoice-chase-release.
+Person: managing director (host queue `operator`).
 
 #### `send-monthly-scorecard-to-owner`
 Send the monthly scorecard to the owner
 Agent: managing-director. Kind: internal. In product: no.
 Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: owner-scorecard-release. Person: operator.
+Standing release: owner-scorecard-release.
+Person: managing director (host queue `operator`).
 
 #### `spend-above-client-budget`
 Spend above a client's budget
 Agent: managing-director. Kind: paid. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: client.
+Standing release: none.
+Person: client.
 
 #### `issue-partner-or-press-statement`
 Partner or press statement
 Agent: managing-director. Kind: public. In product: no.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: operator.
+Standing release: none.
+Person: managing director (host queue `operator`).
 
 ### account-manager
 
@@ -81,127 +92,148 @@ Standing release: none. Person: operator.
 Send the signed change order that moves a date or scope
 Agent: account-manager. Kind: sent-to-client. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: client.
+Standing release: none.
+Person: client.
 
 #### `send-client-update`
 Send a routine client update
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-report-cover-note`
 Send a report cover note to the client
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-monthly-client-report`
 Send the signed monthly client report
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `reply-to-client-feedback`
 Reply to client feedback
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-change-order-to-client`
 Send a change order to the client
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `present-to-client`
 Present to the client
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-strategy-to-client`
 Show a document needing client approval, a film included
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-reminder-or-invitation-from-signed-template`
 Approver reminder or meeting invitation from a template
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `release-offer-or-claim`
 Release an offer or a claim
 Agent: account-manager. Kind: public. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: client.
+Standing release: none.
+Person: client.
 
 #### `pay-for-service`
 Pay in full, in advance, for a standalone service
 Agent: account-manager. Kind: paid. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: client.
+Standing release: none.
+Person: client.
 
 #### `send-routine-weekly-report`
 Routine weekly report to named contacts
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `share-live-dashboard-with-client`
 Give the client a live dashboard link
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-roi-report-to-client`
 Send the ROI report to the client
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-ranking-report-to-client`
 Send the ranking report to the client
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-social-report-to-client`
 Send the social report to the client
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `show-service-update`
 Show the client an update on the one service they bought
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-decline-to-client`
 Send a decline to the client
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-onboarding-message-outside-flow`
 Intake form, welcome email, access request or other message
 Agent: account-manager. Kind: sent-to-client. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: client.
+Standing release: none.
+Person: client.
 
 #### `send-project-plan-to-client`
 Send the project plan to the client
 Agent: account-manager. Kind: shown-to-client. In product: no.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `request-host-access`
 Show the client the secure host-access request
 Agent: account-manager. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 ### client-onboarding
 
@@ -209,25 +241,29 @@ Standing release: none. Person: none.
 Triage, profile, drafts, folders, baseline, access checks
 Agent: client-onboarding. Kind: internal. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-onboarding-message-in-signed-flow`
 Send welcome and reminder messages of a signed flow
 Agent: client-onboarding. Kind: shown-to-client. In product: yes.
 Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
+Standing release: none.
+Person: none.
 
 #### `send-contract-for-e-signature`
 Send the contract for e-signature
 Agent: client-onboarding. Kind: sent-to-client. In product: no.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: operator.
+Standing release: none.
+Person: managing director (host queue `operator`).
 
 #### `share-folder-with-client`
 Share a folder with the client
 Agent: client-onboarding. Kind: sent-to-client. In product: no.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: client.
+Standing release: none.
+Person: client.
 
 ### marketing-strategist
 
@@ -235,62 +271,26 @@ Standing release: none. Person: client.
 Recurring read-only research pulls
 Agent: marketing-strategist. Kind: internal. In product: yes.
 Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: research-pull-rules. Person: client.
+Standing release: research-pull-rules.
+Person: client.
 
 #### `contact-customers-for-research`
 Customer interview outreach and mystery shopping
 Agent: marketing-strategist. Kind: sent-to-people. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: client.
+Standing release: none.
+Person: client.
 
 #### `propose-budget-change`
 Any budget change
 Agent: marketing-strategist. Kind: paid. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: client.
+Standing release: none.
+Person: client.
 
 #### `send-claims-register-to-compliance-owner`
 Send the claims register to the compliance owner
 Agent: marketing-strategist. Kind: sent-to-client. In product: yes.
 Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: client.
-
-#### `change-strategy-or-roadmap`
-Change the strategy or the roadmap
-Agent: marketing-strategist. Kind: internal. In product: yes.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: client.
-
-### project-manager
-
-#### `add-overtime-or-capacity`
-Overtime or extra capacity
-Agent: project-manager. Kind: paid. In product: no.
-Cells: level 0 person, level 1 person, level 2 person.
-Standing release: none. Person: operator.
-
-### operations-manager
-
-#### `adjust-internal-workflow`
-Reorder a queue, hold at a WIP cap, move a due date a day
-Agent: operations-manager. Kind: internal. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
-#### `re-run-failed-internal-automation`
-Re-run a failed internal automation once
-Agent: operations-manager. Kind: internal. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
-#### `stop-own-automation`
-Safe-stop an automation we own
-Agent: operations-manager. Kind: protective. In product: yes.
-Cells: level 0 alone, level 1 alone, level 2 alone.
-Standing release: none. Person: none.
-
-#### `set-wip-caps-and-queue-rules`
-Set WIP caps and queue rules
-Agent: operations-manager. Kind: internal. In product: yes.
-Cells: level 0 person, level 1 person, level 2 standing.
-Standing release: ops-queue-rules. Person: operator.
+Standing release: none.
+Person: client.

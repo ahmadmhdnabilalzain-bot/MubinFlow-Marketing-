@@ -111,8 +111,8 @@ describe("reply and moderate", () => {
         replies: "agents" }, g.version);
       await h.s.create(h.client, "standing-release", standing(
         "reply-rules", h.client, { level: 1, limits: undefined,
-          states: { "reply classes": "faq", platforms: "instagram",
-            limits: "none" } }));
+          states: { "reply classes": "faq", "moderation classes": "faq",
+            platforms: "instagram", limits: "none" } }));
       const body = { type: "moderate", conversation: conv.id,
         message: conv.messages[0]!.id, how: "hide", replyClass: "faq" };
       await put(h, 1, "moderate", body, {

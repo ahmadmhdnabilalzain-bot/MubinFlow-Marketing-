@@ -51,6 +51,7 @@
       "basedOn": "community-rules",
       "mustState": [
         "reply classes",
+        "moderation classes",
         "platforms",
         "limits",
         "owner",
