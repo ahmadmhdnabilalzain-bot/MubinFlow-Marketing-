@@ -186,6 +186,9 @@ Rights, platforms and technology:
 - [Content provenance: C2PA and IPTC](content-provenance-c2pa-iptc.md):
   read to keep or write a content credential, pick an IPTC source type
   or label text typeset over a generated image.
+- [C2PA labels and clauses](c2pa-labels-and-clauses.md): read for an
+  exact action or assertion label, a clause number, AI disclosure
+  fields, repository receipts or the full IPTC list with retired terms.
 
 Media, privacy and rights:
 

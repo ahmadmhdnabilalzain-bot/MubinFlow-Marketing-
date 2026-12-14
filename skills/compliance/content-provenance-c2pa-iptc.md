@@ -14,6 +14,9 @@ the IPTC Digital Source Type vocabulary [S30815], both opened
 2026-12-14. No UAE rule mandates either standard; they are how a file
 carries its own record [judgment].
 
+Exact labels, clause numbers and the dated IPTC list: [C2PA labels and
+clauses](c2pa-labels-and-clauses.md).
+
 Map: manifest basics (1), hard and soft binding (2), update manifests
 (3), actions to record (4), IPTC values (5), typeset text over a
 generated image (6), checks and traps (7).
