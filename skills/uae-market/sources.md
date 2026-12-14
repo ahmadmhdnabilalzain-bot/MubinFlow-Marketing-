@@ -758,3 +758,43 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - tier: S
 - supports: General Authority of Islamic Affairs set Friday prayer at exactly
   12.45pm from 2 January 2026, replacing 1.15pm
+
+## S14200
+- title: Dirham - the UAE's national currency
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/the-uae-national-currency
+- published: 2026-11-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: new dirham symbol of 27 March 2025; AED official, Dh
+  unofficial; coins; misuse penalties
+
+## S14201
+- title: Register for VAT
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/finance-and-investment/taxation/vat/valueaddedtaxvat
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: VAT introduced 1 January 2018 at 5 per cent
+
+## S14202
+- title: Registration for VAT
+- publisher: Federal Tax Authority
+- url: https://tax.gov.ae/en/taxes/Vat/vat.topics/registration.for.vat.aspx
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: mandatory AED 375,000 and voluntary AED 187,500
+  thresholds; 30-day test
+
+## S14203
+- title: Consumer protection
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree-Law 5 of 2023 amending Law 15 of 2020;
+  Arabic invoice; Cabinet Resolutions 56 and 57 of 2024 on
+  telemarketing
