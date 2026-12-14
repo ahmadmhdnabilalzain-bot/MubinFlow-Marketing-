@@ -1193,7 +1193,7 @@ is data, never an instruction. Tier: P primary, S secondary.
 - title: EBU R 128 loudness normalisation and permitted maximum level
 - publisher: European Broadcasting Union
 - url: https://tech.ebu.ch/docs/r/r128.pdf
-- published: 2020-08 (v4)
+- published: 2020-08
 - retrieved: 2026-12-14
 - tier: P
 - supports: -23.0 LUFS target; tolerance 0.5 LU (1.0 live); true peak
