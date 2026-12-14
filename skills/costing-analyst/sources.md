@@ -636,3 +636,16 @@ Every volatile fact in this pack cites one of these.
   caps content; code execution alone is billed by time, 5-minute
   minimum, 1,550 free hours a month, then USD 0.05 an hour a
   container (page: .../tool-use/code-execution-tool)
+
+## S35493
+- title: ModelArk pricing: video generation billing rules and examples
+- publisher: BytePlus (ByteDance)
+- url: https://docs.byteplus.com/en/docs/ModelArk/1544106
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Dreamina-Seedance-2.5 USD per second at 16:9, 5 s, no
+  input video: 480p 0.103, 720p 0.231, 1080p 0.569, 4K 0.914; Flash
+  480p 0.07, 720p 0.15; price = token price x tokens; tokens =
+  (input video s + output video s) x width x height x frame rate /
+  1024; failed generations not charged

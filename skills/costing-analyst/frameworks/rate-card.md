@@ -31,7 +31,22 @@ size, never 4K without a written brief (4dc).
   0.20 and batch 50% off, not taken. Fable 5.1 (10 / 50) is listed as
   an older model; never used.
 
-## Higgsfield film: Seedance 2.5 (API)
+## Seedance 2.5: BytePlus ModelArk (official route), verified
+- 2026-12-14 [S35493], from ByteDance's own price page, Dreamina-
+  Seedance-2.5, 16:9, 5 s, input without video, USD a second: 480p
+  0.103; 720p 0.231; 1080p 0.569; 4K 0.914. Flash: 480p 0.07; 720p
+  0.15 (no 1080p). Verified 2026-12-14, read again by the worker.
+- Formula the page gives: price = token price x tokens; tokens =
+  (input video seconds + output video seconds) x width x height x
+  frame rate / 1024. Only successful videos are billed. Vertical
+  1080 x 1920 has the pixels of 1080p 16:9, so 0.569 holds for
+  it [judgment]; the response's `usage.completion_tokens` governs.
+- Sheets price Seedance 2.5 at 1080p, USD 0.569 a second, the
+  cheapest official route. The Higgsfield lines below are reference
+  (a reseller; its 1080p rate is 0.6518 [unverified] for today).
+  Worked examples dated before 2026-12-14 keep 0.6518.
+
+## Higgsfield film: Seedance 2.5 (API), reference
 - 2026-12-14 [S2]: the catalogue lists Seedance 2.5 at USD 0.1177 a
   second, "from" (the 480p rate). The estimate endpoint [S12] refused
   the request ("Invalid credentials"), so the 720p and 1080p tiers
@@ -41,8 +56,8 @@ size, never 4K without a written brief (4dc).
 - Published self-serve rates per video second: 480p USD 0.1177; 720p
   0.2647; 1080p 0.6518, 2026-12-10 [S2][S12]. Total = rate x output
   seconds [S12]. The catalogue's "from 0.1177" is the 480p rate [S2].
-- Sheets use 1080p, USD 0.6518 a second: the vertical delivery size
-  is 1080 x 1920 (4dc). 4K is never priced without the client's brief.
+- Delivery is 1080p, the vertical size 1080 x 1920 (4dc); priced on
+  BytePlus above. 4K is never priced without the client's brief.
 - Other models, per second, 2026-12-14 [S2], reference only: Seedance
   2.0 0.0804 (from); Kling 4.0 0.1257 (from); Kling 4.0 Flash 0.094;
   Genjutsu 0.154; Cinema Studio 4.0 0.2057; Wan 3.0 0.0375. The

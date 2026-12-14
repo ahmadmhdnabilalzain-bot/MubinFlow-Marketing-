@@ -1,66 +1,89 @@
-# Agent work, stored average per package
+# Agent work, stored figures
 
-Read 2026-12-14. Use it for part one of a quote
-([two-part costing](two-part-costing.md)). One figure a package; the
-agent copies it and never recounts playbook characters per quote
-(LEDGER 4hg).
+Read 2026-12-14. Use for part one of a quote
+([two-part costing](two-part-costing.md)). Copy the figures; never
+recount playbook characters per quote (LEDGER 4hg).
 
-## The figure
-- **Provisional estimate, USD 0.88 a package, dated 2026-12-14.**
-  To be replaced by the first measured lean-flow run.
-- Status: provisional. It is not a measurement. It comes from the
-  token-count method, not from a log of the lean flow (LEDGER 4he).
+## The figures (USD)
+**Provisional, dated 2026-12-14. To be replaced by the first
+measured lean-flow run.** Counted with the token-count method, not
+measured in a log (LEDGER 4he, amended: every agent the service needs
+plans before the proposal, down to the final generation prompts).
+- **Per package, base: 2.00** (understanding to sign-off).
+- **Per video piece, planning: 1.87.**
+- **Per carousel piece, planning: 1.28.** A static post takes this
+  figure too, the upper bound [judgment].
 
-## How it was made
-1. Took the counted runs of [token counts](token-budgets.md) that
-   reach a quote and make the package: planning runs only, not the
-   production of a piece.
-2. Re-priced their counted tokens at the models of `org/runtime.json`
-   after LEDGER 4hg: Sonnet 5.5, USD 2 in and 10 out per million
-   [S1], read 2026-12-14 ([rate card](rate-card.md)). These four
-   agents run Sonnet, so no Opus rate enters the figure.
-3. Summed. No cache or batch credit, as in the method.
+Package agent work = base + pieces x their figure. The largest
+package is planned once; a smaller one is a subset of its pieces
+and takes only its own ([two-part costing](two-part-costing.md)).
 
-| Run (counted 2026-12-10) | In | Out | USD |
-|---|---|---|---|
-| Strategist, content pillars | 84,085 | 771 | 0.176 |
-| Creative Director, direction | 157,682 | 1,066 | 0.326 |
-| Social Media Manager, calendar | 97,763 | 1,626 | 0.212 |
-| Operations Manager, cost control | 75,767 | 1,265 | 0.164 |
-| **Package** | | | **0.878** |
+## How they were counted
+Runs of [token counts](token-budgets.md), tokens as counted on
+2026-12-10, repriced at the model each agent runs after LEDGER 4hg
+(`org/runtime.json`): Sonnet 5.5 USD 2 in, 10 out per million;
+Opus 5.5 4 / 20 [S1], read 2026-12-14 ([rate card](rate-card.md)).
+No cache or batch credit. Where no run was counted, the nearest
+counted run stands in, tagged [judgment].
 
-Rounded to USD 0.88 on the sheet, then converted at the stated AED
-rate ([currency](currency-and-rounding.md)) and added to part two.
+### Base, 1.998
+| Step (run used) | Model | USD |
+|---|---|---|
+| Site, profile, social reads (3 x Analyst run) | Sonnet | 0.464 |
+| Competitors, stored top five (Analyst run) | Sonnet | 0.155 |
+| Intake questions (Account Manager run) | Sonnet | 0.106 |
+| Strategy, three packages (Strategist) | Sonnet | 0.176 |
+| Creative direction (Creative Director) | Sonnet | 0.326 |
+| Costing (Operations Manager cost control) | Sonnet | 0.164 |
+| Schedule (Social Media Manager calendar) | Sonnet | 0.212 |
+| Proposal (Account Manager report run) | Sonnet | 0.106 |
+| Sign-off (review-decision run) | Opus | 0.290 |
 
-## What it leaves out
-- Production runs of one piece (copy, design, edit, sound). They sit
-  in [token counts](token-budgets.md), "Posts and months built from
-  the runs", and are not in this figure. The first lean-flow log
-  decides whether they fold into it; until then the Operations
-  Manager is told the gap on every sheet.
-- Tool and server-tool overhead, and any extra round: a change order.
-- The Managing Director's quote sign-off (Opus, LEDGER 4hg): no run
-  of it is counted yet, so it adds no tokens here; the first
-  lean-flow log supplies it.
-- The Opus runs (Generation Specialist, Sound Designer, Graphic
-  Designer, LEDGER 4hg): at Opus 5.5, USD 4 in and 20 out per million
-  [S1], a counted film run is USD 0.397 and a picture run 0.325.
-  These are reference, not in the figure.
+### Per video, 1.869
+Copywriter reel script 0.267, Arabic Editor written 0.090 and voice
+0.069, Gulf Reader 0.112, Creative Director review 0.145 (all
+Sonnet); shots, Film Producer at the Generation Specialist film-run
+size 0.198 (Sonnet); final prompts, Generation Specialist film 0.397
+and sound plan, Sound Designer 0.330 (Opus); Quality Reviewer film
+0.261 (Sonnet).
 
-## Not used
-The exam-3 loop runs: their extra review rounds would inflate the
-average (LEDGER 4hg).
+### Per carousel, 1.275
+Copywriter captions 0.216, Arabic Editor 0.090, Gulf Reader 0.112,
+Creative Director review 0.145, Quality Reviewer picture 0.124
+(Sonnet); Graphic Designer carousel 0.262 and Generation
+Specialist picture prompts 0.325 (Opus).
+
+## Gap to the lead's rough estimate
+The lead's rough figure is about 3.5 base, 0.65 a video, 0.35 a
+carousel. This count is lower on the base (2.00) and 2 to 4 times
+higher per piece (1.87, 1.28). Reasons:
+- Each counted run reads its whole pack again every turn, with no
+  cache credit: 40,000 to 125,000 input tokens a run, 7 to 9 runs a
+  piece. A rough figure per piece assumes far fewer tokens.
+- The base has no count of web fetches or search results; the page
+  and post reads the lean flow will make are the likely reason the
+  real base is nearer 3.5. Search results re-read each turn are
+  about 95% of that cost ([overhead](token-budgets.md)).
+- A cache hit costs 0.025 x input; the log may show it. Until it
+  does, the sheet takes none, so these per-piece figures are likely
+  high. Replace all three from the log.
+
+## Not counted
+- Production runs after acceptance (editor, colourist, compositor).
+- The exam-3 loop runs: their extra rounds inflate an average.
+- An extra round the client asks for: a change order.
 
 ## Refresh from run logs
 1. Source: the run log of lean-flow quotes, read by the Operations
    Manager's cost control ([tools](../tools.md), "Run log").
 2. For each logged package take every agent's input and output
-   tokens, price them at the model that agent ran, at the card rate.
-3. Average over the last 20 packages, or all of them if fewer. Keep
-   the old line, dated, under this one.
+   tokens, priced at the model that agent ran, at the card rate.
+3. Average the last 20 packages, or all of them if fewer: base per
+   package; planning per video and per carousel. Keep the old
+   figure, dated, under the new one.
 4. Replace this figure at the first measured lean-flow run; refresh
-   it each month with the variance check
-   ([monthly check](../playbooks/monthly-variance-check.md)), and
-   when a model or a rate on the card changes.
-5. A measured figure that differs from this one by more than 20%
-   goes to the Operations Manager with the date.
+   with the variance check ([monthly check](
+   ../playbooks/monthly-variance-check.md)) and when a model or rate
+   on the card changes.
+5. A measured figure more than 20% from this one goes to the
+   Operations Manager with the date.
