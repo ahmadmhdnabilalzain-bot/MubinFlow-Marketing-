@@ -1,0 +1,43 @@
+@import "./fonts.css";
+
+:root {
+  --ink: #14110f;
+  --cream: #f4efe6;
+  --tomato: #ff4a1c;
+  --blue: #2b3cff;
+  --pink: #ffb3e8;
+  --lime: #c8f23a;
+  --gutter: clamp(16px, 3vw, 40px);
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --flex: "Roboto Flex", system-ui, sans-serif;
+  --serif: "Fraunces", Georgia, serif;
+  --ar: "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--cream); color: var(--ink);
+  font: 400 16px/1.4 var(--flex); overflow-x: clip;
+}
+a { color: inherit; }
+.mono {
+  font: 500 11px/1.2 var(--mono); letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.bar {
+  position: fixed; inset: 0 0 auto; z-index: 10; display: flex;
+  justify-content: space-between; gap: 12px; padding: 12px var(--gutter);
+  background: var(--cream); color: var(--ink);
+}
+.bar a { text-decoration: none; }
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: clip;
+  clip-path: inset(50%); white-space: nowrap;
+}
+/* Split text: a mask per line, the inner line slides up. */
+.line { display: block; overflow: clip; padding-block: 0.08em; margin-block: -0.08em; }
+.line > .in { display: block; will-change: transform; }
+.word { display: inline-block; }
+@media (prefers-reduced-motion: reduce) {
+  .line > .in { transform: none !important; }
+}

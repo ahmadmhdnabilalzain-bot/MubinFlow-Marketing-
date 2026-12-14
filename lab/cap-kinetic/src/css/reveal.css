@@ -1,0 +1,43 @@
+.display, .lead, .split { font-family: var(--serif); margin: 0; }
+.hero {
+  min-height: 100svh; background: var(--tomato); color: var(--cream);
+  display: flex; flex-direction: column; justify-content: flex-end;
+  padding: 80px var(--gutter) 6vh;
+}
+.tag { margin: 0 0 3vh; color: var(--ink); }
+.display {
+  font-weight: 900; font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+  font-size: min(13.4vw, 232px); line-height: 0.88; letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+.band { background: var(--cream); padding: 5vh 0; overflow: clip; }
+.row { overflow: clip; padding: 1vh 0; }
+.track {
+  display: flex; width: max-content; align-items: center;
+  gap: 0.35em; font: 900 min(11vw, 170px)/1 var(--serif);
+  text-transform: uppercase; white-space: nowrap;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+  will-change: transform;
+}
+.fill { color: var(--tomato); }
+.line-only { color: transparent; -webkit-text-stroke: 2px var(--blue); }
+.track b { font-weight: 400; color: var(--ink); -webkit-text-stroke: 0; font-size: 0.6em; }
+.manifesto { background: var(--blue); color: var(--cream); padding: 16vh var(--gutter); }
+.lead {
+  font-weight: 300; font-size: min(5.4vw, 84px); line-height: 1.04;
+  letter-spacing: -0.02em; max-width: 25ch; margin-top: 4vh;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
+}
+.rows { background: var(--ink); color: var(--cream); padding: 6vh var(--gutter) 14vh; }
+.rows ul { list-style: none; margin: 0; padding: 0; }
+.rows li {
+  display: flex; align-items: baseline; gap: 4vw; padding: 3vh 0;
+  border-top: 1px solid rgb(244 239 230 / 0.3);
+}
+.split { font-weight: 800; font-size: min(10vw, 150px); line-height: 1; }
+@media (max-width: 600px) {
+  .display { font-size: 19vw; }
+  .track { font-size: 19vw; }
+  .lead { font-size: 9vw; max-width: none; }
+  .split { font-size: 12vw; }
+}
