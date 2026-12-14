@@ -4835,3 +4835,29 @@ The owner's words are in
   records the client's monthly figure at intake. The paid-media
   agent never spends above it, and warns the account manager before
   the month's budget runs out.
+
+### 4ho. Selling prices for the services; WhatsApp left out (owner, 14 Dec)
+
+- **Owner**: monthly prices, AED, before VAT like the packages:
+  - Search and AI-answer visibility (4hm): 1,500 a month.
+  - Scheduling: 800 a month.
+  - Paid ads management: 2,500 a month, ad spend apart (4hn).
+  - Comment and DM replies: 800 a month, sold with ads management,
+    not on its own.
+  - Email marketing: 1,000 a month, sold with ads management.
+- **Owner**: one-off prices, AED: logo and full identity (4hm) 1,500;
+  website 2,000, built properly: every page written well, terms and
+  privacy pages, the rounds with the client, settings, security and
+  protected logins. Hosting is the client's choice; when the agency
+  hosts, on Cloudflare, it adds AED 500.
+- **Owner**: no WhatsApp marketing for now. Meta's message fees are
+  the client's own. WhatsApp auto-replies may come later as a
+  feature.
+- **Decided**: these fixed prices replace times five for these
+  services, as 4hj did for the packages. The costing analyst keeps
+  each service's cost at full scope and flags any service whose cost
+  passes half its price to the Managing Director. The website is
+  costed again at the full scope above.
+- **Open**: the hosting AED 500, per month or per year (lead
+  recommends per year); a set-up fee for search (none named, so
+  none).
