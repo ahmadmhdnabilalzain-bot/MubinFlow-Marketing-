@@ -858,3 +858,24 @@ bot wall), so the law's articles were not read there.
   requester wait, agent work time, total resolution; calendar or
   business hours per priority; first reply clock runs from ticket
   creation to the first public agent comment or autoreply
+
+## S15057
+- title: Bot API, sendPoll
+- publisher: Telegram
+- url: https://core.telegram.org/bots/api
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: poll question 1 to 300 characters; open_period 5 to
+  2628000 seconds or a close_date, not both
+
+## S15058
+- title: Guild scheduled event resource
+- publisher: Discord Developer Documentation
+- url: https://discord.com/developers/docs/resources/guild-scheduled-event
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: event types stage, voice and external; a voice event ends a
+  few minutes after the last user leaves; external events start and end
+  at their scheduled times

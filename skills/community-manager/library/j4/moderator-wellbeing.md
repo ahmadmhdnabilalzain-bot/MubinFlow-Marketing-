@@ -64,3 +64,27 @@ closes the item and takes a break.
   add a trained lead and an external line.
 - **Opt-out** fits everyone. Why not as the only measure: a person who
   feels they must stay silent skips it.
+
+## Advanced method: the exposure log
+
+Record per moderator per week: items of hard content read, total
+minutes, longest stretch, debriefs held. When a moderator exceeds the
+cap twice in a month, rota changes the same week. The log is kept
+without content or names; it is the proof that the cap is real. A cap
+with no log is a wish [S8004].
+
+## Traps
+
+- Auto-play on for reported video.
+- A moderator who reads abuse alone at night.
+- A volunteer with a fixed night.
+- A debrief skipped after an incident.
+- Treating the wellbeing rule as clinical advice.
+
+## Choosing (additional)
+
+- Heavy abuse: cap, soften the view, buddy, debrief. Not more
+  moderators alone.
+- A volunteer: no fixed night and an easy exit. Not a duty roster.
+- An incident that shocked the team: stop, debrief, and offer
+  support. Not carry on.

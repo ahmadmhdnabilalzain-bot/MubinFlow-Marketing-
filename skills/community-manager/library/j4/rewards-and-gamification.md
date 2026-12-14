@@ -59,3 +59,29 @@ see. Cash to a volunteer moderator makes them staff; see
   out of 12 members.
 - **Cash** fits only a paid role or a creator job under a brief and a
   contract, never a "reward" for a volunteer.
+
+## Advanced method: reward by closed question
+
+Measure the behaviour the purpose needs, not activity: answers marked
+useful, questions closed, first answers to a new member. Reward the
+top few each month with thanks and a say, and publish the rule. After
+three months compare the share of questions closed inside a day with
+the quarter before; a reward that raises posts but not closed
+questions is changed or dropped.
+
+## Traps
+
+- Points for posts: short, many, empty.
+- A leaderboard in a space where the first is far ahead.
+- A prize draw with no permit.
+- A gift drawn at random from posters.
+- Rewarding the loudest member again.
+
+## Choosing (additional)
+
+- A forum: trust levels and useful marks. Not cash.
+- An event: a one-off contest as a promotion with its permit. Not the
+  core.
+- A small community: public thanks and early access. Not points.
+- A client who wants a leaderboard: only where helpfulness is the
+  metric and the gap is small.

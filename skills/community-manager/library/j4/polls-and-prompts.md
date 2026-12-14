@@ -54,3 +54,33 @@ rules for children's data and consent.
 - **Spotlight** fits a space with proud makers or professionals. Why
   not a complaint-heavy one: it reads as spin.
 - **Challenge** fits a skill space. Why not a customer-care one.
+
+## Limits and settings by platform (read 2026-12-14)
+
+- Telegram: a poll question is 1 to 300 characters, and it can close
+  automatically after 5 seconds to about 30 days, or at a set time
+  [S15057]. Write the question to fit, with the stated use in it.
+- Discord and forums: the poll is a feature of the platform; read the
+  current limits on the day, because they change.
+
+## Advanced method: the prompt log
+
+Keep a log of prompts: date, wording, language, reply count, reply
+count from members who had never posted, and a note. After eight weeks
+read which wording drew first-time posters; reuse the form, not the
+topic. A prompt that draws only regulars is a habit, not onboarding.
+
+## Traps
+
+- A poll with no stated use.
+- A question with a right answer.
+- A prompt in one language in a mixed group.
+- A poll left open and never closed.
+- A spotlight posted before the member's written yes.
+
+## Choosing (additional)
+
+- A quiet space: two prompts a week for a month. Not a poll.
+- A brisk space: fewer prompts. Not a daily one.
+- A mixed group: both languages, idiomatic. Not literal.
+- A news channel: a poll with a closing time. Not a discussion prompt.
