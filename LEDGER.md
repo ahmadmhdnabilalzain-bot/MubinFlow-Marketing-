@@ -5306,3 +5306,10 @@ The owner's words are in
 - Runpod may be used for GPU work (rendering, open image models, GPU
   benchmarks). Each paid machine is quoted to the owner with its
   hourly price before it starts (prepaid balance 9.33 USD at 21:10).
+- **Guide v2 (owner, 14 Dec, same session)**: the owner sent the full
+  master guide, adding custom shaders and GPU (GLSL, WebGPU, R3F
+  shaders), physics-based motion (lerp, springs, rAF loops),
+  scroll-driven frame sequences, DOM-to-WebGL syncing and seamless
+  page transitions (Barba, Taxi, View Transitions, Next.js). Each is
+  a capability unit or an addition to one. Spline is not used (paid,
+  account-bound); its role is covered by three.js and R3F.
