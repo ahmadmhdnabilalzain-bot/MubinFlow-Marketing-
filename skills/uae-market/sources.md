@@ -951,3 +951,26 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - supports: GITEX GLOBAL 2027 on 6 to 9 December 2027 at Dubai Exhibition
   Centre, Expo City Dubai; text seen in search results only, the post
   page was not opened; gitex.com/about, opened, still shows 2026
+
+## S19930
+- title: Online Supplier Registration Guideline
+- publisher: Abu Dhabi Government Procurement Gate (ADGPG), Department of
+  Government Support
+- url: https://adgpg.gov.ae/-/media/Project/AlMaqtaa/AlMaqtaa/Publication/Files/Online-Supplier-Registration-Guideline.pdf
+- published: 2023-06-19
+- retrieved: 2026-12-14
+- tier: P
+- supports: Abu Dhabi supplier registration through ADGPG; needs trade
+  licence, tax certificate, bank letter with IBAN, authorisation letter,
+  ICV certificate if applicable
+
+## S19931
+- title: The National In-Country Value (ICV) Program
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/industry-science-and-technology/the-national-in-country-value-icv-program
+- published: 2024-12-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: ICV run under the Ministry of Industry and Advanced Technology;
+  certifying bodies authorised by MoIAT; certified companies gain
+  advantages in tender awards by ICV score
