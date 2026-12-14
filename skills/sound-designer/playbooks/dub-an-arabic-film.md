@@ -69,6 +69,24 @@ cast, timing table, lip-sync grade per line, mix, rights line.
     the pointer: subtitles and on-screen text for the Arabic version
     are the editor's, read against your final timings.
 
+## Choosing
+
+- Voice-over (source low under): the default when speakers are
+  seen from behind, wide, or not at all, or when many speakers talk
+  fast. Cheapest, most forgiving, and keeps the source's tone.
+- Lip-synced: only when a speaker is in close-up for most lines, the
+  film runs a minute or more, and the client pays for the timing
+  table. A poor sync costs more trust than clean voice-over, so it
+  fits only when lines can be shortened to fit.
+- UN-style (no mouths): for interviews and testimonials where the
+  source voice stays audible under. Does not fit a spot that needs
+  the speaker's feeling to carry.
+- One-take automatic dubbing: a first draft for a rough look. It
+  does not fit client delivery: the script has not passed the
+  `arabic-editor` and speaker splits are unread.
+- Line too long: shorten the wording; cut to a cutaway; read at most
+  8 per cent faster. Never the reverse order: speed shows first.
+
 ## Who signs
 
 | Item | Signs |

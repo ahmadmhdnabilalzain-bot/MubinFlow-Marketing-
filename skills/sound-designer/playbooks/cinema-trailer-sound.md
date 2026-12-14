@@ -80,6 +80,21 @@ declined, held or handed to a person, and the `not heard` list.
 - The client wants the room number online: decline, offer the
   second master.
 
+## Choosing
+
+- Cinema booked, distributor sheet in hand: mix to its Leq(m) in the
+  calibrated room at the stage. A LUFS target does not fit a room.
+- No sheet: write "not confirmed", use the stage's cap and the 82 dB
+  Leq(m) figure on file as an assumption, labelled. Never state a
+  cap from memory.
+- Online and cinema from one mix: no. The online master is made
+  after the stage day, to the network profile; the room mix played
+  online is quiet and wide, and the phone mix in a room is thin.
+- 5.1 booked: deliver 5.1; offer Atmos only if the booking allows it
+  and the cost of a second day is written.
+- A clip with its own sound: mute at ingest, whatever its quality; a
+  generated phrase carries a rights risk the stems must not hold.
+
 ## Failure modes
 
 - Reading a LUFS meter in the cinema job.

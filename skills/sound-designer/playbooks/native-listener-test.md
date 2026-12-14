@@ -84,6 +84,19 @@ One transcription call and one rating call per take, inside the
 Gemini cap the lead sets; a few minutes. The account manager agrees
 any cost above that. [judgment]
 
+## Choosing
+
+- A new voice for the UAE: the full sheet, three takes, every test
+  line. A voice already passed on the same model and register: the
+  test lines that changed (the price and the name) only.
+- Gemini's rating alone: a screen, not a verdict. It fits a first
+  cut of the shortlist; it does not fit a client cast, which also
+  needs the reader panel and the `arabic-editor`.
+- A word error above the sheet's limit on a name: fix the dictionary
+  and re-test; do not pass the take because the rest scores well.
+- A doubt about the accent from the client's reader: the reader's note
+  is evidence; re-run on their line before arguing.
+
 ## Failure modes
 
 - Judging a demo, not the real lines.

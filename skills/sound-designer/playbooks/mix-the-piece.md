@@ -57,6 +57,24 @@ squashed to the speech rules.
   to its own profile (`packages/delivery-profiles`).
 - Phone speaker and earphone listens are on the `not heard` list.
 
+## Choosing
+
+- Speech-led spot or film for phones: the default steps above, -14
+  LUFS, 12 dB gap. Fits most briefs; does not fit broadcast or cinema,
+  which take their own sheet (levels framework, "Loudness by
+  destination").
+- Music-led piece with one spoken line: gap 8 to 10 dB, duck 6 dB,
+  because the music is the message. Does not fit a piece whose line
+  carries a price or a name: that line wins, 12 dB.
+- Sound-alone craft piece: the wide-dynamics section. Does not fit
+  anything that must survive a phone speaker.
+- Two destinations: mix once from stems per destination, never
+  re-limit one master. A near alternative, one master with a
+  loudness-normalising host, fails because hosts differ and some
+  apply nothing. [S12802]
+- Limiter work over 3 dB: fix the voice start level, not the limiter.
+  Ducking deeper instead buries the music and pumps.
+
 ## Failure modes
 
 - Judging by the timeline meter.

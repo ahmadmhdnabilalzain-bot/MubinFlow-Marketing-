@@ -6,7 +6,8 @@ Answer from the pack alone. Each shows the expected answer and file.
 ### Q25
 What are the EBU R 128 programme target, tolerance and true-peak limit?
 
-Expected: -23 LUFS, plus or minus 0.5 LU (not live), true peak -1 dBTP.
+Expected: -23.0 LUFS, plus or minus 1.0 LU only where not reachable (live),
+0.2 LU for meter error, true peak -1 dBTP (R 128 of 2023).
 
 File: library/sound-craft/mastering-chain.md
 

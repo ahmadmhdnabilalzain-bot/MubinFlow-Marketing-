@@ -198,6 +198,18 @@ length of the spoken line plus 6 frames and ends at the next hit.
 - The cinema master is never played online and the online master is
   never played in a cinema.
 
+## Choosing
+
+- A trailer in a calibrated room: mix to the distributor's Leq(m)
+  with silence designed in; flat walls of sound over the cap fail.
+- A trailer shown on social as well: a second master to the network
+  profile; the cinema mix does not fit a phone.
+- A late narrator: a cast voice with consent, not a cloned late voice.
+- A cue with a baked-in sound: mute at ingest; a clip whose sound
+  carries a rights risk does not fit the stems.
+- Act III gap 6 dB: only in the calibrated room at the lines; other
+  acts keep 12 to 18 dB.
+
 ## Failure modes
 
 - Mixing the trailer on headphones and calling it cinema.
