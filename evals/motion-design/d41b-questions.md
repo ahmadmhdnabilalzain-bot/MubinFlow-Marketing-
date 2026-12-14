@@ -61,3 +61,34 @@ A rule says "slower" and a number says "faster". Which wins?
 Expected answer: The rule decides what the piece does; the number is
 re-tuned to it.
 File: `motion-judgement.md`
+
+### Q32 (expert)
+Why does a WebM alpha overlay show a black box on an iPhone?
+Expected answer: Safari does not support alpha in VP8 or VP9; add an HEVC
+alpha source for Safari, a still for reduced motion, and test on a
+handset.
+File: `transparency-and-delivery.md`
+
+### Q33 (selection)
+A sticker overlay on a page for all browsers and a social post.
+Expected answer: Page: WebM VP9 alpha plus HEVC alpha with `type` on each
+source; social: bake the background, no alpha.
+File: `transparency-and-delivery.md`
+
+### Q34 (selection)
+Stylised atmosphere shot, or a branded chart: code or a film model?
+Expected answer: Film model for atmosphere and camera moves; code for
+the exact, repeated chart.
+File: `sample-patterns.md`
+
+### Q35 (selection)
+Product tour a visitor paces themselves, or a shareable ad?
+Expected answer: Scroll page for the tour (with a pause control and
+reduced variant); a film for the ad shared out of context.
+File: `repo-patterns.md`
+
+### Q36 (selection)
+Which catalogue techniques for a level 2 law firm homepage on phones?
+Expected answer: Quiet interface and scroll entries with low phone cost;
+no canvas or 3D; reduced variant shipped with each.
+File: `catalogue/index.md`

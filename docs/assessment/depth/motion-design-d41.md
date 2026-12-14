@@ -22,3 +22,8 @@ before>after path (pack-relative) - what is missing after the work.
 2>2 templates-and-systems.md - Choosing added; no vendor page to read
 2>2 motion-judgement.md - Choosing added; no vendor page to read
 2>2 worked-decisions.md - Choosing added; no vendor page to read
+
+2>2 transparency-and-delivery.md - Safari alpha read; formats not re-run
+2>2 sample-patterns.md - Choosing added
+2>2 repo-patterns.md - Choosing added
+2>2 catalogue/index.md - Choosing added; kind files not re-read

@@ -113,3 +113,21 @@ product-motion templates) [S81][S82]:
 4. Check the first and last frame of each beat against the design block;
    check every word; play once with the picture off.
 5. Redo one beat, not the whole piece.
+
+## Choosing
+
+- Code or a film model: code for type, charts, product screens and
+  anything that must be exact and repeated; a film model for
+  atmosphere, camera moves and stylised film the brand cannot
+  draw by hand ([code-or-generation.md](code-or-generation.md)).
+- Which pattern: pick the one whose subject, motion and length match
+  the brief, then change one attribute at a time; a mix of three
+  patterns is a new unproved style.
+- Pass the first-check list before polish: a piece that fails it is
+  rebuilt, not fixed with effects.
+- Bar or taste: the owner's bar is the reference; where a pattern
+  conflicts with the brand sheet, the brand sheet wins.
+
+Traps: copying a sample's surface without its structure; judging a
+pattern from one frame; adding motion graphics layers to cover a weak
+idea.

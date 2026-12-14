@@ -272,12 +272,12 @@ gradient, a colour patch); method in `docs/research/s3-toolbox.md`.
 5. Presence of every element on the final file
    ([in-code.md](in-code.md)).
 
-## Versions read 2026-12-14, and Choosing
+## Choosing
 
-The npm registry shows hyperframes 0.10.42 (Apache-2.0) against the
-0.10.15 this file was proved on [S16011]. Rule: on any upgrade, run
-`lint`, `check` and a draft render of the test piece before trusting an
-old line of this file; the commands and flags above can move.
+Version, read 2026-12-14: the npm registry shows 0.10.42 (Apache-2.0),
+the file was proved on 0.10.15 [S16011]. On any upgrade run `lint`,
+`check` and a draft render of the test piece before trusting an old
+line of this file; commands and flags can move.
 
 - HyperFrames or Remotion: HyperFrames for one-off pieces written as
   HTML and CSS, for a team that knows the web and not React, and while

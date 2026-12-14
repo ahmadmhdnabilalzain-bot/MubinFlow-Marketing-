@@ -1335,3 +1335,12 @@ pages refused automated access; every Adobe fact is tagged
 - supports: current versions and licence fields (hyperframes 0.10.42
   Apache-2.0; remotion 4.0.549 licence file; motion 15.0.2 MIT; lenis
   1.3.30 MIT; lottie-web 5.13.0 MIT; animejs 5.0.1 MIT)
+
+## S16012
+- title: Web video codec guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: VP8 and VP9 alpha where supported, Safari lacks alpha in both

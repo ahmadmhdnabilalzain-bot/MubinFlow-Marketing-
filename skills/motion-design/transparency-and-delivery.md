@@ -91,3 +91,28 @@ mode to pick.
   distributed render.
 - A 5-second ProRes sticker sent to a web page.
 - Alpha present in the file but the player drops it.
+
+## Read today (2026-12-14)
+
+MDN's video codec guide says VP8 and VP9 can carry an alpha channel in
+browsers that support it, and that Safari does not support alpha
+transparency in VP8 or VP9 video [S16012]. So a WebM overlay alone
+shows an opaque or black rectangle on Safari, on iPhone included. The
+usual answer is two sources: WebM VP9 with alpha for Chrome, Edge and
+Firefox, and HEVC with alpha (Apple's frameworks) for Safari, chosen by
+`<source type>` order, tested on a real iPhone. [unverified] for any
+browser version not tested here. Where one file must play everywhere,
+bake the background in, or use Lottie or an animated SVG.
+
+## More choosing
+
+- Overlay on a page for all browsers: WebM VP9 alpha plus HEVC alpha
+  with a `type` on each `<source>`; a poster and a still for reduced
+  motion. If either file is missing, the page shows the still.
+- Overlay in an editor: ProRes 4444; the editor decides the mode.
+- Over footage inside a render: composite in the renderer, not as a
+  second file.
+
+More traps: a WebM sticker tested only in Chrome; a HEVC file with
+the wrong codec tag so Safari ignores it; shipping both files without
+reduced-motion handling; a ProRes 4444 for web.
