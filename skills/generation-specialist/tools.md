@@ -127,3 +127,40 @@ Pick the tool by the asset and the job:
 Name the tool and the call in the plan. A call the plan does not name
 is not made. A tool the page says does nothing (the last section) is
 not promised to a client.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Limits and queue: concurrency is set per account and per model; a request
+  over it is still accepted and waits as queued. The waiting queue is a
+  multiple of concurrency and each output of a batch counts alone; when full,
+  a new request is refused with 429 and Retry-After, and nothing is created or
+  charged. A 503 with code admission_control_unavailable is retryable
+  [S16400].
+- Billing: only successful requests are charged; failed and nsfw are not, and
+  a reserved amount is refunded. Cancel works only while every job is queued,
+  and is refunded. Funds added to the balance expire one year later. Estimate
+  with the same parameters first [S16401].
+- Errors: 400 fix the request; 401 stop; 403 balance; 404 not found for the
+  account; 409 still running; 422 validation or key reuse; 423 model blocked;
+  429 wait Retry-After; 500 and 503 retry with backoff and jitter. Poll from 2
+  s up to 10 s with a total deadline; keep the X-Correlation-ID with the
+  request_id [S16403].
+- Inputs: a presigned upload URL lasts one hour; allowed types are JPEG, PNG,
+  WebP, GIF, WAV and MP4, and the type must match the one the URL was made
+  for; never send the API key to the storage URL. The Authorization header
+  carries the key id and secret; the old hf-api-key headers still work
+  [S16404].
+- Veo 3.1 preview models (veo-3.1-generate-preview and the fast and lite ones)
+  were shut down on 22 October 2026 in the Gemini API; Google points to Gemini
+  Omni Flash (gemini-omni-1.2-flash), 3 to 15 s with native audio [S16406].
+- Kling 3.0 image to video: prompt shots as shot n, seconds, words; 1 to 6
+  shots, each at least 1 s, summing to the total, 512 characters a shot; up to
+  3 Elements written @name, no name inside another; first frame at least 300
+  px, up to 50 MB, ratio 1:2.5 to 2.5:1; a last frame needs a first; 720p,
+  1080p or 4k, 3 to 15 s, audio native or off [S16410].
+- ElevenLabs text to speech limits per request: eleven_v4 100,000 characters,
+  flash_v2_5 40,000, flash_v2 30,000, multilingual_v2 10,000, eleven_v3 5,000;
+  v4 lists 90+ languages, multilingual_v2 lists ar; the turbo ids are the
+  older, slower twins of flash [S16407].

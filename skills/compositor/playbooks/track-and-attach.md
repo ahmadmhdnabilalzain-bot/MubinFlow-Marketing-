@@ -163,3 +163,16 @@ Track data reference and measures, for the shot's row.
 
 A planar track on a clear surface: 20 to 30 minutes. A hard track
 with occlusion: 2 hours or more by a person. [judgment]
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Nuke 17.1: SplatRender can relight Gaussian Splats with Direct, Point and
+  Spot lights, with shadow Strength, Softness, Resolution, Bias, Depth
+  Quality, Depth Range and Cutoff; the release index runs 14.0 to 17.1
+  [S16450].
+- Fusion is the node page inside DaVinci Resolve (node tree; merge, insert,
+  mask, adjust, fine-tune animation), GPU accelerated, with FBX and Alembic
+  import; the page lists Resolve free and Resolve Studio 21 at $295, a page
+  price read today, quote it only as that [S16451].

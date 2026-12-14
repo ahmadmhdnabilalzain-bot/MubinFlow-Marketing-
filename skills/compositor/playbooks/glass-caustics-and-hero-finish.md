@@ -141,3 +141,12 @@ glass edges, reflections, the cap highlight, the caustic. Before and
 after of the same frames, first, middle, last and worst.
 
 Worked example: [Nawras Cream jar](../examples/nawras-cream-hero.md).
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Blender 5.3 (released 10 November 2026): compositor effects stack, playback
+  caching up to 2x faster on GPU, Kuwahara up to 10x faster; Cycles Principled
+  BSDF gains Dispersion, anisotropic glass roughness and an NVIDIA DLSS
+  viewport denoiser [S16452].

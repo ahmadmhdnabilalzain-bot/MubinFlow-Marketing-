@@ -172,3 +172,12 @@ Pick by what the piece does with sound and time:
 
 If the date of the post falls in a calendar period, the schedule is
 fixed by `ramadan-back-schedule.md` before the plan, not after.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- ElevenLabs text to speech limits per request: eleven_v4 100,000 characters,
+  flash_v2_5 40,000, flash_v2 30,000, multilingual_v2 10,000, eleven_v3 5,000;
+  v4 lists 90+ languages, multilingual_v2 lists ar; the turbo ids are the
+  older, slower twins of flash [S16407].

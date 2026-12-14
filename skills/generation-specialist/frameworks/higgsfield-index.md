@@ -105,3 +105,24 @@ Pick the route by the job, then open one recipe:
 Open the index, pick one recipe, and re-read the live catalogue for
 that model before the plan names a field. Where the cookbook and the
 live catalogue differ, the catalogue wins.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Limits and queue: concurrency is set per account and per model; a request
+  over it is still accepted and waits as queued. The waiting queue is a
+  multiple of concurrency and each output of a batch counts alone; when full,
+  a new request is refused with 429 and Retry-After, and nothing is created or
+  charged. A 503 with code admission_control_unavailable is retryable
+  [S16400].
+- Idempotency-Key: 1 to 255 visible ASCII characters, a UUID is advised. Reuse
+  it only with the same endpoint, body, webhook and Hf-Expires-After; array
+  order and null fields count. A changed body is 422; do not mint a new key to
+  get round that. A replay returns the first request_id and may say queued
+  after the job finished: read status_url [S16402].
+- Inputs: a presigned upload URL lasts one hour; allowed types are JPEG, PNG,
+  WebP, GIF, WAV and MP4, and the type must match the one the URL was made
+  for; never send the API key to the storage URL. The Authorization header
+  carries the key id and secret; the old hf-api-key headers still work
+  [S16404].

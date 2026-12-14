@@ -80,3 +80,24 @@ sampling rule, the release path, the true total.
 
 A day to plan; reviewer hours are the bulk of the work.
 Example: [showroom programme](../examples/sidra-court-programme.md).
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Limits and queue: concurrency is set per account and per model; a request
+  over it is still accepted and waits as queued. The waiting queue is a
+  multiple of concurrency and each output of a batch counts alone; when full,
+  a new request is refused with 429 and Retry-After, and nothing is created or
+  charged. A 503 with code admission_control_unavailable is retryable
+  [S16400].
+- Errors: 400 fix the request; 401 stop; 403 balance; 404 not found for the
+  account; 409 still running; 422 validation or key reuse; 423 model blocked;
+  429 wait Retry-After; 500 and 503 retry with backoff and jitter. Poll from 2
+  s up to 10 s with a total deadline; keep the X-Correlation-ID with the
+  request_id [S16403].
+- Idempotency-Key: 1 to 255 visible ASCII characters, a UUID is advised. Reuse
+  it only with the same endpoint, body, webhook and Hf-Expires-After; array
+  order and null fields count. A changed body is 422; do not mint a new key to
+  get round that. A replay returns the first request_id and may say queued
+  after the job finished: read status_url [S16402].

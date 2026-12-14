@@ -71,3 +71,13 @@ are "not found". Back to [makers-finish.md](makers-finish.md).
   semi-transparency kept.
 Near alternative: the cut-out playbook of the compositor; right when the
 edge must be measured and held, which a one-call tool does not do.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Nano Banana on the Gemini API: Nano Banana 3 (gemini-nano-banana-3) adds
+  native alpha PNG, 3 to 6 layers, object segmentation, depth and normal maps,
+  and upsampling to 2K, 4K or 8K; 2.1 covers 1K to 4K; 2 Lite is fastest and
+  cheapest but weak with many references or multi-turn edits; every image
+  carries SynthID [S16405].

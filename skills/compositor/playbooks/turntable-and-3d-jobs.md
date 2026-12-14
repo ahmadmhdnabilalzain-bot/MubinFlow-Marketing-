@@ -92,3 +92,12 @@ The job data, the report, the stills, the film, and the rows in the
 
 Turntable from a client model: 1 to 2 hours of bench time. Tower
 reveal with title: 2 to 4 hours. [judgment]
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Blender 5.3 (released 10 November 2026): compositor effects stack, playback
+  caching up to 2x faster on GPU, Kuwahara up to 10x faster; Cycles Principled
+  BSDF gains Dispersion, anisotropic glass roughness and an NVIDIA DLSS
+  viewport denoiser [S16452].

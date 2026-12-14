@@ -42,3 +42,13 @@ promises a Gulf-quality result: every Arabic claim below is untested.
   panel.
 3. Lip-sync last, on the final audio, one job per scene.
 4. Re-check the whole piece with `viewer-av` and `audio-check` before release.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Nano Banana on the Gemini API: Nano Banana 3 (gemini-nano-banana-3) adds
+  native alpha PNG, 3 to 6 layers, object segmentation, depth and normal maps,
+  and upsampling to 2K, 4K or 8K; 2.1 covers 1K to 4K; 2 Lite is fastest and
+  cheapest but weak with many references or multi-turn edits; every image
+  carries SynthID [S16405].

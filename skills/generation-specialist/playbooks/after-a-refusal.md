@@ -132,3 +132,21 @@ version.
 ## Effort
 
 Ten minutes to diagnose; the attempt itself.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Errors: 400 fix the request; 401 stop; 403 balance; 404 not found for the
+  account; 409 still running; 422 validation or key reuse; 423 model blocked;
+  429 wait Retry-After; 500 and 503 retry with backoff and jitter. Poll from 2
+  s up to 10 s with a total deadline; keep the X-Correlation-ID with the
+  request_id [S16403].
+- Billing: only successful requests are charged; failed and nsfw are not, and
+  a reserved amount is refunded. Cancel works only while every job is queued,
+  and is refunded. Funds added to the balance expire one year later. Estimate
+  with the same parameters first [S16401].
+- Retention: files are kept seven days after the request ends; Hf-Expires-
+  After (one hour or more) shortens it; DELETE removes a finished request's
+  files and prompt at once, a running one returns 409; billing records stay
+  [S16401]. Download what must last.

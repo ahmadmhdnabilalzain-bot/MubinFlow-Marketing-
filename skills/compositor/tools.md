@@ -169,3 +169,22 @@ Name the tool in the pass with its version. If the version is not
 read, tag its behaviour [unverified]. If the job needs a function
 the tool lacks (deep, stereo, Cryptomatte), change the tool before
 starting, not after the first render.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Nuke 17.1: SplatRender can relight Gaussian Splats with Direct, Point and
+  Spot lights, with shadow Strength, Softness, Resolution, Bias, Depth
+  Quality, Depth Range and Cutoff; the release index runs 14.0 to 17.1
+  [S16450].
+- Fusion is the node page inside DaVinci Resolve (node tree; merge, insert,
+  mask, adjust, fine-tune animation), GPU accelerated, with FBX and Alembic
+  import; the page lists Resolve free and Resolve Studio 21 at $295, a page
+  price read today, quote it only as that [S16451].
+- Natron: documentation for 2.5.0, CC BY-SA 4.0; only the cover page read
+  today, the command-line options stay on their earlier read [S16453].
+- Blender 5.3 (released 10 November 2026): compositor effects stack, playback
+  caching up to 2x faster on GPU, Kuwahara up to 10x faster; Cycles Principled
+  BSDF gains Dispersion, anisotropic glass roughness and an NVIDIA DLSS
+  viewport denoiser [S16452].

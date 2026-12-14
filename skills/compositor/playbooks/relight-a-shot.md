@@ -91,3 +91,16 @@ before and after.
 
 Local correction: 30 to 60 minutes a shot. Service or person for a
 moving subject: ask the Creative Director for time. [judgment]
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Nuke 17.1: SplatRender can relight Gaussian Splats with Direct, Point and
+  Spot lights, with shadow Strength, Softness, Resolution, Bias, Depth
+  Quality, Depth Range and Cutoff; the release index runs 14.0 to 17.1
+  [S16450].
+- Blender 5.3 (released 10 November 2026): compositor effects stack, playback
+  caching up to 2x faster on GPU, Kuwahara up to 10x faster; Cycles Principled
+  BSDF gains Dispersion, anisotropic glass roughness and an NVIDIA DLSS
+  viewport denoiser [S16452].

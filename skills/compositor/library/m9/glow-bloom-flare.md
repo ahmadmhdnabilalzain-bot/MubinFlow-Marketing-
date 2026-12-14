@@ -78,3 +78,16 @@ room a white screen is the key light.
   cut, not for a hand-off. Near alternative: shoot with a diffusion
   filter (a real Pro-Mist): true, but fixed at shooting.
 - The profession's practice, not a standard.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Blender 5.3 (released 10 November 2026): compositor effects stack, playback
+  caching up to 2x faster on GPU, Kuwahara up to 10x faster; Cycles Principled
+  BSDF gains Dispersion, anisotropic glass roughness and an NVIDIA DLSS
+  viewport denoiser [S16452].
+- Fusion is the node page inside DaVinci Resolve (node tree; merge, insert,
+  mask, adjust, fine-tune animation), GPU accelerated, with FBX and Alembic
+  import; the page lists Resolve free and Resolve Studio 21 at $295, a page
+  price read today, quote it only as that [S16451].

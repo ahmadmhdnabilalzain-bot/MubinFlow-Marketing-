@@ -155,3 +155,14 @@ it is not there, change the tool before the first frame.
 
 This is the profession's practice and the vendor's reference, not a
 standard.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Natron: documentation for 2.5.0, CC BY-SA 4.0; only the cover page read
+  today, the command-line options stay on their earlier read [S16453].
+- Fusion is the node page inside DaVinci Resolve (node tree; merge, insert,
+  mask, adjust, fine-tune animation), GPU accelerated, with FBX and Alembic
+  import; the page lists Resolve free and Resolve Studio 21 at $295, a page
+  price read today, quote it only as that [S16451].

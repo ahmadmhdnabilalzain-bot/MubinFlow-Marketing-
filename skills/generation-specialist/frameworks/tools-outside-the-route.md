@@ -103,3 +103,24 @@ Pick by what the host route cannot do:
 
 Leave the route only with a reason in the plan, the terms read today,
 and the estimate inside the signed budget.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Nano Banana on the Gemini API: Nano Banana 3 (gemini-nano-banana-3) adds
+  native alpha PNG, 3 to 6 layers, object segmentation, depth and normal maps,
+  and upsampling to 2K, 4K or 8K; 2.1 covers 1K to 4K; 2 Lite is fastest and
+  cheapest but weak with many references or multi-turn edits; every image
+  carries SynthID [S16405].
+- Veo 3.1 preview models (veo-3.1-generate-preview and the fast and lite ones)
+  were shut down on 22 October 2026 in the Gemini API; Google points to Gemini
+  Omni Flash (gemini-omni-1.2-flash), 3 to 15 s with native audio [S16406].
+- Runway lists 78 models by id, among them kling_4 (3 to 30 s, 720p or 1080p)
+  and gemini_omni_flash_1.2 (360p to 4K) [S16409]; per-second credits include
+  kling3.0_pro 12 (17 with audio), veo3.1 20 (40 with audio), seedance2_5 480p
+  20 [S16408].
+- ElevenLabs text to speech limits per request: eleven_v4 100,000 characters,
+  flash_v2_5 40,000, flash_v2 30,000, multilingual_v2 10,000, eleven_v3 5,000;
+  v4 lists 90+ languages, multilingual_v2 lists ar; the turbo ids are the
+  older, slower twins of flash [S16407].

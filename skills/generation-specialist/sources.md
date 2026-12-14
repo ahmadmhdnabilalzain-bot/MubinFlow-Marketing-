@@ -1105,3 +1105,103 @@ automated reading and are not sources.
 - tier: P
 - supports: PNG frames, VP8 or VP9 with yuva420p, Lambda chunk flicker,
   ProRes with alpha
+
+## S16400
+- title: Rate limits
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: concurrency, queue limit, 429 Retry-After, 503 admission
+
+## S16401
+- title: Billing and retention
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/billing-and-retention
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no charge on failed or nsfw, balance expiry one year,
+  seven-day retention
+
+## S16402
+- title: Idempotent requests
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/idempotency
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key rules, 422 on changed body, replay receipt
+
+## S16403
+- title: Errors and retries, polling, requests
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/errors
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: status codes, retry policy, polling 2 to 10 s, lifecycle
+
+## S16404
+- title: Authentication and file uploads
+- publisher: Higgsfield
+- url: https://docs.higgsfield.ai/docs/concepts/file-uploads
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Authorization header, presigned upload one hour, content types
+
+## S16405
+- title: Nano Banana image generation
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/docs/image-generation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model family, alpha, layers, upsample, SynthID
+
+## S16406
+- title: Video generation in the Gemini API
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/docs/video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Veo 3.1 preview shut down 22 October 2026, Omni Flash 3 to 15 s
+
+## S16407
+- title: ElevenLabs models
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/overview/models
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model ids, languages, character limits per request
+
+## S16408
+- title: Runway API pricing
+- publisher: Runway
+- url: https://docs.dev.runwayml.com/guides/pricing/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: credit price, per-second video rates, per-image rates
+
+## S16409
+- title: Runway API available models
+- publisher: Runway
+- url: https://docs.dev.runwayml.com/guides/models/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model list with ids, durations and resolutions
+
+## S16410
+- title: Kling 3.0 image to video API
+- publisher: Kling AI
+- url: https://kling.ai/document-api/api/video/3-0-omni/image-to-video
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: multi-shot prompt, frames, elements, resolution, duration

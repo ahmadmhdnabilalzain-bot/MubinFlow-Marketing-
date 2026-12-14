@@ -1059,3 +1059,39 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: NatronRenderer, -b, -w, -o, -l, -t, -s options and examples
+
+## S16450
+- title: Nuke 17.1 release notes
+- publisher: Foundry
+- url: https://learn.foundry.com/nuke/content/release_notes/nuke_17.1.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SplatRender relight and shadow controls; release index 14 to 17.1
+
+## S16451
+- title: DaVinci Resolve, Fusion page
+- publisher: Blackmagic Design
+- url: https://www.blackmagicdesign.com/products/davinciresolve/fusion
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Fusion inside Resolve, node tree, free and Studio listing
+
+## S16452
+- title: Blender 5.3 release notes, compositor and Cycles
+- publisher: Blender Foundation
+- url: https://developer.blender.org/docs/release_notes/5.3/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: released 10 November 2026, effects stack, dispersion, DLSS
+
+## S16453
+- title: Natron 2.5.0 documentation
+- publisher: Natron authors
+- url: https://natron.readthedocs.io/en/rb-2.5/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: version 2.5.0, CC BY-SA 4.0, page read: cover only

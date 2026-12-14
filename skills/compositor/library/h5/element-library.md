@@ -91,3 +91,12 @@ and-honest-edits.md`).
   purchase without the owner.
 - Does not fit: a crowd in a news or event claim. Do not fake attendance.
 - These are the profession's practices, not standards.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Blender 5.3 (released 10 November 2026): compositor effects stack, playback
+  caching up to 2x faster on GPU, Kuwahara up to 10x faster; Cycles Principled
+  BSDF gains Dispersion, anisotropic glass roughness and an NVIDIA DLSS
+  viewport denoiser [S16452].

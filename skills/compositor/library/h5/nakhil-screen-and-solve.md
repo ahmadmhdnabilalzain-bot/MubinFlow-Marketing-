@@ -92,3 +92,16 @@ card or a 2D track is the honest model.
 If solve RMS is above the limit for the width (`comp-check.mjs solve`)
 or the test cube slides, drop to cards or a plane track and say so in
 the pass. Never ship a solve you had to excuse.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Nuke 17.1: SplatRender can relight Gaussian Splats with Direct, Point and
+  Spot lights, with shadow Strength, Softness, Resolution, Bias, Depth
+  Quality, Depth Range and Cutoff; the release index runs 14.0 to 17.1
+  [S16450].
+- Blender 5.3 (released 10 November 2026): compositor effects stack, playback
+  caching up to 2x faster on GPU, Kuwahara up to 10x faster; Cycles Principled
+  BSDF gains Dispersion, anisotropic glass roughness and an NVIDIA DLSS
+  viewport denoiser [S16452].

@@ -92,3 +92,16 @@ Match the brief to a row, then to the recipe it names:
 The row is a starting route, never a prompt. If the brief matches no
 row after splitting, the managing-director agent settles the scope,
 not a model.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Nano Banana on the Gemini API: Nano Banana 3 (gemini-nano-banana-3) adds
+  native alpha PNG, 3 to 6 layers, object segmentation, depth and normal maps,
+  and upsampling to 2K, 4K or 8K; 2.1 covers 1K to 4K; 2 Lite is fastest and
+  cheapest but weak with many references or multi-turn edits; every image
+  carries SynthID [S16405].
+- Runway's page lists Nano Banana 3 at 4 credits for 1K, 6 for 2K, 12 for 4K
+  and 35 for 8K, a credit costing $0.01; a second vendor's price for
+  comparison, not the product's [S16408].

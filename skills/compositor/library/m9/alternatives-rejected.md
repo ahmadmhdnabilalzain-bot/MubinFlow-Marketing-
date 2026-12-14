@@ -62,3 +62,14 @@ Reopen when: a green screen day is booked.
 - Does not fit a task with one possible route; say so in one line.
 - Near alternative: a long options memo; not for a short job: the
   block is faster and is read.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Fusion is the node page inside DaVinci Resolve (node tree; merge, insert,
+  mask, adjust, fine-tune animation), GPU accelerated, with FBX and Alembic
+  import; the page lists Resolve free and Resolve Studio 21 at $295, a page
+  price read today, quote it only as that [S16451].
+- Natron: documentation for 2.5.0, CC BY-SA 4.0; only the cover page read
+  today, the command-line options stay on their earlier read [S16453].

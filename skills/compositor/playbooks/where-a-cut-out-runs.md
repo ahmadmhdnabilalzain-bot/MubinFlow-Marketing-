@@ -100,3 +100,14 @@ Pick the place by the job, not by speed:
 If place, reason and estimate are not all in the pass before the run
 starts, do not start it. If the charged cost is over a quarter above
 the estimate, the Costing Analyst reviews before the next run.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Fusion is the node page inside DaVinci Resolve (node tree; merge, insert,
+  mask, adjust, fine-tune animation), GPU accelerated, with FBX and Alembic
+  import; the page lists Resolve free and Resolve Studio 21 at $295, a page
+  price read today, quote it only as that [S16451].
+- Natron: documentation for 2.5.0, CC BY-SA 4.0; only the cover page read
+  today, the command-line options stay on their earlier read [S16453].

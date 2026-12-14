@@ -130,3 +130,12 @@ and are being re-read; quote them as estimates. Back to
 - Sync `sync-3` for hard shots, `lipsync-2` for plain talking heads.
 Near alternative: re-record in Gulf Arabic with a native speaker; the
 only route that holds the accent when it matters.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- ElevenLabs text to speech limits per request: eleven_v4 100,000 characters,
+  flash_v2_5 40,000, flash_v2 30,000, multilingual_v2 10,000, eleven_v3 5,000;
+  v4 lists 90+ languages, multilingual_v2 lists ar; the turbo ids are the
+  older, slower twins of flash [S16407].

@@ -181,3 +181,85 @@ library/m9/tools-outside-the-route.md | 3
 
 3 library/d35/vector-animation-lottie.md - no player run
 3 library/d35/code-rendered-video-remotion.md - not installed or rendered
+
+## D45 vendor read, 2026-12-14
+
+Before>after: files below got a dated vendor read with source ids
+(S164xx). A file reaches 3 only if every setting it names is read;
+these reads cover the vendor facts listed in each file's section.
+
+2>2+ frameworks/accept-rows.md - vendor read added, not every setting
+2>2+ frameworks/automation-and-release-gate.md - vendor read added, not every setting
+2>2+ frameworks/camera-and-motion-words.md - vendor read added, not every setting
+2>2+ frameworks/cut-cues-and-carry-over.md - vendor read added, not every setting
+2>2+ frameworks/emirates-dress-settings.md - vendor read added, not every setting
+2>2+ frameworks/fault-causes-cases-film.md - vendor read added, not every setting
+2>2+ frameworks/fault-causes-cases-pictures.md - vendor read added, not every setting
+2>2+ frameworks/fault-causes-film.md - vendor read added, not every setting
+2>2+ frameworks/fault-causes-pictures.md - vendor read added, not every setting
+2>2+ frameworks/film-lessons.md - vendor read added, not every setting
+2>2+ frameworks/film-prompt-anatomy.md - vendor read added, not every setting
+2>2+ frameworks/gulf-method-pictures.md - vendor read added, not every setting
+2>2+ frameworks/gulf-method-voice-calendar.md - vendor read added, not every setting
+2>2+ frameworks/higgsfield-cookbook-2.md - vendor read added, not every setting
+2>2+ frameworks/higgsfield-cookbook-3.md - vendor read added, not every setting
+2>2+ frameworks/higgsfield-cookbook-4.md - vendor read added, not every setting
+2>2+ frameworks/higgsfield-index.md - vendor read added, not every setting
+2>2+ frameworks/higgsfield-recipe-cinema-kling.md - vendor read added, not every setting
+2>2+ frameworks/higgsfield-recipe-happy-wan.md - vendor read added, not every setting
+2>2+ frameworks/higgsfield-recipe-other-video.md - vendor read added, not every setting
+2>2+ frameworks/higgsfield-recipe-pictures.md - vendor read added, not every setting
+2>2+ frameworks/higgsfield-recipe-piece-types.md - vendor read added, not every setting
+2>2+ frameworks/higgsfield-recipe-seedance.md - vendor read added, not every setting
+2>2+ frameworks/higgsfield-recipe-tools-edit.md - vendor read added, not every setting
+2>2+ frameworks/makers-finish-cutout.md - vendor read added, not every setting
+2>2+ frameworks/makers-finish-voice-sync.md - vendor read added, not every setting
+2>2+ frameworks/makers-finish.md - vendor read added, not every setting
+2>2+ frameworks/makers-picture-seedream-soul.md - vendor read added, not every setting
+2>2+ frameworks/makers-picture.md - vendor read added, not every setting
+2>2+ frameworks/makers-video-alibaba-flux.md - vendor read added, not every setting
+2>2+ frameworks/makers-video-google-grok.md - vendor read added, not every setting
+2>2+ frameworks/makers-video-kling-minimax.md - vendor read added, not every setting
+2>2+ frameworks/makers-video.md - vendor read added, not every setting
+2>2+ frameworks/model-facts.md - vendor read added, not every setting
+2>2+ frameworks/model-families.md - vendor read added, not every setting
+2>2+ frameworks/picture-lessons.md - vendor read added, not every setting
+2>2+ frameworks/picture-prompt-anatomy.md - vendor read added, not every setting
+2>2+ frameworks/recipes-cars-fashion.md - vendor read added, not every setting
+2>2+ frameworks/recipes-fragrance.md - vendor read added, not every setting
+2>2+ frameworks/sound-method-arabic-voice.md - vendor read added, not every setting
+2>2+ frameworks/sound-method-beats-and-timing.md - vendor read added, not every setting
+2>2+ frameworks/sound-method-loudness.md - vendor read added, not every setting
+2>2+ frameworks/sound-method.md - vendor read added, not every setting
+2>2+ frameworks/tools-outside-the-route.md - vendor read added, not every setting
+2>2+ frameworks/unit-prices.md - vendor read added, not every setting
+2>2+ playbooks/aerial-drone-and-time-lapse.md - vendor read added, not every setting
+2>2+ playbooks/after-a-refusal.md - vendor read added, not every setting
+2>2+ playbooks/ai-characters-across-shots.md - vendor read added, not every setting
+2>2+ playbooks/arabic-text-model-test.md - vendor read added, not every setting
+2>2+ playbooks/audit-first-attempt.md - vendor read added, not every setting
+2>2+ playbooks/batch-variants-and-localisation.md - vendor read added, not every setting
+2>2+ playbooks/bulk-programme.md - vendor read added, not every setting
+2>2+ playbooks/choose-the-model.md - vendor read added, not every setting
+2>2+ playbooks/client-in-the-room.md - vendor read added, not every setting
+2>2+ playbooks/confirm-before-paid.md - vendor read added, not every setting
+2>2+ playbooks/crowd-people-and-contact.md - vendor read added, not every setting
+2>2+ playbooks/design-a-shot.md - vendor read added, not every setting
+2>2+ playbooks/film-from-a-still.md - vendor read added, not every setting
+2>2+ playbooks/film-from-words.md - vendor read added, not every setting
+2>2+ playbooks/layered-poster.md - vendor read added, not every setting
+2>2+ playbooks/mascot-held-across-clips.md - vendor read added, not every setting
+2>2+ playbooks/match-generated-to-live.md - vendor read added, not every setting
+2>2+ playbooks/match-reencoded-delivery.md - vendor read added, not every setting
+2>2+ playbooks/picture-prompt.md - vendor read added, not every setting
+2>2+ playbooks/product-and-place-fidelity.md - vendor read added, not every setting
+2>2+ playbooks/queues-and-limits.md - vendor read added, not every setting
+2>2+ playbooks/series-identity-drift.md - vendor read added, not every setting
+2>2+ playbooks/settings-and-cost.md - vendor read added, not every setting
+2>2+ playbooks/small-budget-film.md - vendor read added, not every setting
+2>2+ playbooks/speech-to-camera.md - vendor read added, not every setting
+2>2+ playbooks/stall-plan-no-photographs.md - vendor read added, not every setting
+2>2+ playbooks/talking-head-lip-sync.md - vendor read added, not every setting
+2>2+ playbooks/trailer-plates.md - vendor read added, not every setting
+2>2+ playbooks/write-the-generation-plan.md - vendor read added, not every setting
+2>2+ tools.md - vendor read added, not every setting

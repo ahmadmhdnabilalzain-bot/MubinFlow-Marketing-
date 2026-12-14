@@ -144,3 +144,17 @@ One `voice` asset, one `picture`, one silent `film-from-still` and one
 ## Effort
 
 Two hours for one speaker with a spoken line in two languages.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- ElevenLabs text to speech limits per request: eleven_v4 100,000 characters,
+  flash_v2_5 40,000, flash_v2 30,000, multilingual_v2 10,000, eleven_v3 5,000;
+  v4 lists 90+ languages, multilingual_v2 lists ar; the turbo ids are the
+  older, slower twins of flash [S16407].
+- Kling 3.0 image to video: prompt shots as shot n, seconds, words; 1 to 6
+  shots, each at least 1 s, summing to the total, 512 characters a shot; up to
+  3 Elements written @name, no name inside another; first frame at least 300
+  px, up to 50 MB, ratio 1:2.5 to 2.5:1; a last frame needs a first; 720p,
+  1080p or 4k, 3 to 15 s, audio native or off [S16410].

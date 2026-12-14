@@ -93,3 +93,16 @@ Row in the `composite-pass`; the graphic's source file reference.
 
 A screen-space graphic: 15 minutes. A scene-space graphic with track
 and surface match: 1 to 2 hours. [judgment]
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Fusion is the node page inside DaVinci Resolve (node tree; merge, insert,
+  mask, adjust, fine-tune animation), GPU accelerated, with FBX and Alembic
+  import; the page lists Resolve free and Resolve Studio 21 at $295, a page
+  price read today, quote it only as that [S16451].
+- Blender 5.3 (released 10 November 2026): compositor effects stack, playback
+  caching up to 2x faster on GPU, Kuwahara up to 10x faster; Cycles Principled
+  BSDF gains Dispersion, anisotropic glass roughness and an NVIDIA DLSS
+  viewport denoiser [S16452].

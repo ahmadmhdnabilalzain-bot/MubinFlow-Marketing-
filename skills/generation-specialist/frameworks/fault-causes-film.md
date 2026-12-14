@@ -257,3 +257,20 @@ Pick the repair by the code and what the shot can lose:
 A model limit changes the shot, not the wording. If the same code
 appears in three attempts of one shot, stop spending and change the
 shot or the route, then log why.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Veo 3.1 preview models (veo-3.1-generate-preview and the fast and lite ones)
+  were shut down on 22 October 2026 in the Gemini API; Google points to Gemini
+  Omni Flash (gemini-omni-1.2-flash), 3 to 15 s with native audio [S16406].
+- Kling 3.0 image to video: prompt shots as shot n, seconds, words; 1 to 6
+  shots, each at least 1 s, summing to the total, 512 characters a shot; up to
+  3 Elements written @name, no name inside another; first frame at least 300
+  px, up to 50 MB, ratio 1:2.5 to 2.5:1; a last frame needs a first; 720p,
+  1080p or 4k, 3 to 15 s, audio native or off [S16410].
+- Runway lists 78 models by id, among them kling_4 (3 to 30 s, 720p or 1080p)
+  and gemini_omni_flash_1.2 (360p to 4K) [S16409]; per-second credits include
+  kling3.0_pro 12 (17 with audio), veo3.1 20 (40 with audio), seedance2_5 480p
+  20 [S16408].

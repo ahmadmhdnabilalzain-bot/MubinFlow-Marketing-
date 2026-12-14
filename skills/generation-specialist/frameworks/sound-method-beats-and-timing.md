@@ -188,3 +188,12 @@ Pick how to write sound in time by the clip:
 
 Write sound beats before the film prompt. If a line does not fit its
 slot at natural pace, shorten the line, not the speed.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- ElevenLabs text to speech limits per request: eleven_v4 100,000 characters,
+  flash_v2_5 40,000, flash_v2 30,000, multilingual_v2 10,000, eleven_v3 5,000;
+  v4 lists 90+ languages, multilingual_v2 lists ar; the turbo ids are the
+  older, slower twins of flash [S16407].

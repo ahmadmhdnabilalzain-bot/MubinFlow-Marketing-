@@ -205,3 +205,16 @@ Pick the brief by the task that goes out:
 
 If the brief cannot say what the worst frame is and what passes it,
 it is not ready to send. Fix the brief before you pay for a desk.
+
+## Vendor read, 2026-12-14
+
+Read today from the vendor's own pages:
+
+- Nuke 17.1: SplatRender can relight Gaussian Splats with Direct, Point and
+  Spot lights, with shadow Strength, Softness, Resolution, Bias, Depth
+  Quality, Depth Range and Cutoff; the release index runs 14.0 to 17.1
+  [S16450].
+- Fusion is the node page inside DaVinci Resolve (node tree; merge, insert,
+  mask, adjust, fine-tune animation), GPU accelerated, with FBX and Alembic
+  import; the page lists Resolve free and Resolve Studio 21 at $295, a page
+  price read today, quote it only as that [S16451].
