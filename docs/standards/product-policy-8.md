@@ -2,6 +2,39 @@
 
 Part 8 of 8.
 
+#### `meeting-notes`
+Service: always. Cadence: on-event.
+Client approval: none. Release: no.
+Screen: none.
+Needs: none.
+
+#### `content-calendar`
+Service: organic-social. Cadence: monthly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: content-pillars, marketing-strategy, brand-guidelines, arabic-brand-sheet
+(piece-carries-arabic), arabic-brand-sheet (client-writes-arabic).
+
+#### `video-brief`
+Service: organic-social. Cadence: per-campaign.
+Client approval: none. Release: no.
+Screen: none.
+Needs: content-calendar, content-pillars, brand-guidelines, creative-brief,
+copy-deliverable, arabic-brand-sheet (piece-carries-arabic).
+
+#### `trend-watch`
+Service: organic-social. Cadence: weekly.
+Client approval: none. Release: no.
+Screen: none.
+Needs: research-dossier.
+
+#### `community-rules`
+Service: organic-social. Cadence: quarterly.
+Client approval: always. Release: yes, by person.
+Screen: plan.
+Needs: brand-guidelines, marketing-strategy, arabic-brand-sheet
+(piece-carries-arabic).
+
 #### `publishing-log`
 Service: organic-social. Cadence: on-event.
 Client approval: none. Release: no.
@@ -159,7 +192,7 @@ Needs: none.
 Service: agency-only. Cadence: on-event.
 Client approval: none. Release: no.
 Screen: not in the product.
-Needs: none.
+Needs: generation-plan, production-plan.
 
 #### `security-questionnaire-answers`
 Service: agency-only. Cadence: once.
@@ -171,7 +204,7 @@ Needs: none.
 Service: agency-only. Cadence: once.
 Client approval: none. Release: no.
 Screen: not in the product.
-Needs: proposal, client-brief, access-checklist, onboarding-pack.
+Needs: agency-recommendation, client-brief, access-checklist, onboarding-pack.
 
 #### `ops-review`
 Service: agency-only. Cadence: monthly.

@@ -825,7 +825,7 @@ For every task:
   `marketing-strategy`, `measurement-plan`, `budget-allocation`, `project-plan`,
   `copy-deliverable`, `landing-page-build`, `qa-report`, `optimisation-plan`,
   `sop`, `meeting-notes`.
-- You review: `copy-deliverable`, `landing-page-build`, `qa-report`.
+- You review: `landing-page-build`, `qa-report`.
 - You sign off: none.
 - You approve: none.
 
@@ -864,8 +864,6 @@ None.
 
 ### Artifacts you review or sign
 
-- `copy-deliverable` (you review): maker `copywriter`; signer
-  `creative-director`; signer's manager `managing-director`
 - `landing-page-build` (you review): maker `web-developer`; signer
   `operations-manager`; signer's manager `managing-director`
 - `qa-report` (you review): maker `web-developer`; signer `operations-manager`;

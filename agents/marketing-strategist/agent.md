@@ -798,10 +798,10 @@ For every task:
   - released: no, this kind of document is never released
 - `competitor-watch`: Monthly competitor watch
   - stage strategy; cadence monthly
-  - reviewed by: `marketing-analyst`
+  - reviewed by: none
   - signed off by: `account-manager`
   - client approval: none
-  - needs first: `research-dossier` (signed-off)
+  - needs first: `client-brief` (signed-off)
   - hands off to: `social-media-manager`, `creative-director`, `ppc-specialist`,
     `performance-lead`, `copywriter` (one Hand-off row for each, and no other;
     the signer and reviewers are reached by the sign-off route, not a Hand-off
@@ -810,13 +810,11 @@ For every task:
   - released: no, this kind of document is never released
 - `marketing-strategy`: Marketing strategy: channels, messaging, KPIs
   - stage strategy; cadence once
-  - reviewed by: `creative-director`, `performance-lead`
+  - reviewed by: `creative-director`
   - signed off by: `account-manager`
   - approved by: `managing-director` when major
   - client approval: always
-  - needs first: `client-brief` (signed-off); `measurement-plan` (signed-off,
-    v1); `research-dossier` (signed-off); `agency-recommendation` (signed-off,
-    client approved)
+  - needs first: `client-brief` (signed-off); `research-dossier` (signed-off)
   - hands off to: `project-manager`, `creative-director`, `performance-lead`,
     `social-media-manager`, `seo-specialist`, `ppc-specialist`,
     `cro-specialist`, `crm-email-specialist`, `marketing-analyst`,
@@ -842,8 +840,7 @@ For every task:
   - reviewed by: none
   - signed off by: `account-manager`
   - client approval: none
-  - needs first: `marketing-strategy` (signed-off, client approved);
-    `research-dossier` (signed-off)
+  - needs first: `client-brief` (signed-off); `research-dossier` (signed-off)
   - hands off to: `creative-director`, `social-media-manager`, `copywriter`,
     `project-manager` (one Hand-off row for each, and no other; the signer and
     reviewers are reached by the sign-off route, not a Hand-off row)

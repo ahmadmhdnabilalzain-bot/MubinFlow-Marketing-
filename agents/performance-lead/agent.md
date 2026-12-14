@@ -799,7 +799,7 @@ For every task:
   `landing-page-build`, `qa-report`, `performance-dashboard`,
   `performance-report`, `ranking-report`, `paid-report`, `lifecycle-report`,
   `effectiveness-case`, `sop`, `agency-scorecard`, `meeting-notes`.
-- You review: `win-plan`, `marketing-strategy`.
+- You review: `win-plan`.
 - You sign off: `assessment-search`, `assessment-paid`, `assessment-conversion`,
   `assessment-lifecycle`, `seo-audit`, `keyword-map`, `seo-change-set`,
   `paid-media-plan`, `campaign-build`, `cro-audit`, `experiment-plan`,
@@ -866,8 +866,6 @@ Open to every role, alone at every level: `read-analyse-and-draft`,
   `performance-lead`; signer's manager `managing-director`
 - `win-plan` (you review): maker `marketing-strategist`; signer
   `managing-director`; signer's manager none
-- `marketing-strategy` (you review): maker `marketing-strategist`; signer
-  `account-manager`; signer's manager `managing-director`
 - `seo-audit` (you sign): maker `seo-specialist`; signer `performance-lead`;
   signer's manager `managing-director`
 - `keyword-map` (you sign): maker `seo-specialist`; signer `performance-lead`;

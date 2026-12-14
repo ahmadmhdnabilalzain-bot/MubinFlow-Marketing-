@@ -93,12 +93,17 @@ const PRODUCT = {
   } };
 const PACKS = { worker: { templates: ['plan'] }, boss: { templates: [] } };
 
+const RIVALS = { market: 'Dubai', staleAfterDays: 45,
+  signedBy: 'marketing-strategist', categories: [{ category: 'cafes',
+    accounts: [], readOn: null, signedBy: null, pending: 'On first use.' }] };
+
 // Writes a fixture, lets `fn` change it, runs the CLI.
 function run(fn = () => {}, extra = []) {
   const s = { org: structuredClone(ORG), arts: [art()],
     packs: structuredClone(PACKS), files: [],
     life: structuredClone(LIFE), policy: structuredClone(POLICY),
     services: structuredClone(SERVICES), product: structuredClone(PRODUCT),
+    rivals: structuredClone(RIVALS),
     drop: [], texts: {}, models: { boss: 'm', worker: 'm' } };
   fn(s);
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'org-'));
@@ -129,6 +134,7 @@ function run(fn = () => {}, extra = []) {
       ? '# Plan (`plan`)\n\n- Status: signed off\n' : 'x\n');
   }
   put('org/runtime.json', JSON.stringify({ models: s.models }));
+  put('org/category-rivals.json', JSON.stringify(s.rivals));
   for (const f of s.files) put(f, 'x\n');
   for (const [f, t] of Object.entries(s.texts)) put(f, t);
   for (const f of s.drop) fs.rmSync(path.join(root, f), { force: true });
@@ -410,4 +416,15 @@ test('a handed-over template names the new maker and stays put', () => {
     waiting(s);
     s.packs.worker.handedOver = [{ artifact: 'plan', to: 'newbie' }];
   }, 'packs worker: handedOver plan names newbie, but worker makes it');
+});
+
+test('a pending category with no accounts passes', () => {
+  assert.equal(run().status, 0);
+});
+
+test('a read category with no five accounts is refused', () => {
+  fails((s) => {
+    s.rivals.categories[0] = { category: 'cafes', readOn: '2020-01-01',
+      signedBy: 'marketing-strategist', accounts: [] };
+  }, 'category-rivals cafes: needs 5 accounts');
 });

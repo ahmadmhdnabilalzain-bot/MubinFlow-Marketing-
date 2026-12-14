@@ -778,7 +778,7 @@ For every task:
 
 - You consume: `client-brief`, `win-plan`, `research-dossier`, `project-plan`,
   `sop`, `meeting-notes`.
-- You review: `win-plan`, `content-calendar`.
+- You review: `win-plan`.
 - You sign off: none.
 - You approve: none.
 
@@ -806,8 +806,6 @@ None.
 
 - `win-plan` (you review): maker `marketing-strategist`; signer
   `managing-director`; signer's manager none
-- `content-calendar` (you review): maker `social-media-manager`; signer
-  `account-manager`; signer's manager `managing-director`
 
 ### Classes of other roles
 

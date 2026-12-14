@@ -80,7 +80,11 @@ export async function giveRecommendation(w: ReturnType<typeof world>,
     "contract", "tests", "fixtures", "marketing",
     "agency-recommendation.json"), "utf8"))) as
     { envelope: object; body: object };
+  const env = f.envelope as { reviews: { by: string }[] };
+  /** The fixture predates the new order: its reviewer is replaced. */
+  const reviews = env.reviews.map((v) => ({ ...v,
+    by: v.by === "marketing-strategist" ? "operations-manager" : v.by }));
   const r = await w.host.ports.store.create(client, "document", { client,
-    envelope: { ...f.envelope, client }, body: f.body });
+    envelope: { ...f.envelope, client, reviews }, body: f.body });
   if (!r.ok) throw new Error(r.message);
 }

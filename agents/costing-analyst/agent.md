@@ -770,7 +770,7 @@ For every task:
   - reviewed by: `operations-manager`
   - signed off by: `managing-director`
   - client approval: none
-  - needs first: nothing
+  - needs first: `generation-plan` (signed-off); `production-plan` (signed-off)
   - hands off to: `account-manager`, `managing-director`, `project-manager` (one
     Hand-off row for each, and no other; the signer and reviewers are reached by
     the sign-off route, not a Hand-off row)

@@ -289,7 +289,10 @@ export const MARKETING_LIFECYCLE = {
   },
   "cost-model": {
     stage: "onboarding",
-    needs: [],
+    needs: [
+      { artifact: "generation-plan", status: "signed-off" },
+      { artifact: "production-plan", status: "signed-off" },
+    ],
     cadence: "on-event",
     clientApproval: "none",
     release: false,
@@ -364,7 +367,11 @@ export const MARKETING_LIFECYCLE = {
   "resource-confirmation": {
     stage: "onboarding",
     needs: [
-      { artifact: "proposal", status: "draft" },
+      {
+        artifact: "agency-recommendation",
+        status: "signed-off",
+        clientApproved: true,
+      },
       { artifact: "client-brief", status: "signed-off" },
       { artifact: "access-checklist", status: "signed-off" },
       { artifact: "onboarding-pack", status: "signed-off" },
@@ -454,12 +461,62 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "assessment-copy", status: "signed-off" },
       { artifact: "assessment-design", status: "signed-off" },
       { artifact: "assessment-arabic", status: "signed-off" },
-      { artifact: "assessment-search", status: "signed-off" },
-      { artifact: "assessment-paid", status: "signed-off" },
-      { artifact: "assessment-conversion", status: "signed-off" },
-      { artifact: "assessment-lifecycle", status: "signed-off" },
-      { artifact: "assessment-website", status: "signed-off" },
-      { artifact: "win-plan", status: "signed-off" },
+      { artifact: "marketing-strategy", status: "signed-off" },
+      { artifact: "content-calendar", status: "signed-off" },
+      { artifact: "cost-model", status: "signed-off" },
+    ],
+    needsWhen: [
+      {
+        artifact: "win-plan",
+        status: "signed-off",
+        when: "the client bought more than social media",
+        whenId: "win-plan-needed",
+        holdsWhen: [
+          "paid",
+          "paid-social",
+          "paid-search",
+          "search-optimisation",
+          "search-keywords",
+          "email-and-messaging",
+          "conversion",
+          "website",
+        ],
+      },
+      {
+        artifact: "assessment-search",
+        status: "signed-off",
+        when: "the client bought search-optimisation",
+        whenId: "assessment-search-sold",
+        holdsWhen: ["search-optimisation"],
+      },
+      {
+        artifact: "assessment-paid",
+        status: "signed-off",
+        when: "the client bought paid",
+        whenId: "assessment-paid-sold",
+        holdsWhen: ["paid", "paid-social", "paid-search"],
+      },
+      {
+        artifact: "assessment-conversion",
+        status: "signed-off",
+        when: "the client bought conversion",
+        whenId: "assessment-conversion-sold",
+        holdsWhen: ["conversion"],
+      },
+      {
+        artifact: "assessment-lifecycle",
+        status: "signed-off",
+        when: "the client bought email-and-messaging",
+        whenId: "assessment-lifecycle-sold",
+        holdsWhen: ["email-and-messaging"],
+      },
+      {
+        artifact: "assessment-website",
+        status: "signed-off",
+        when: "the client bought website",
+        whenId: "assessment-website-sold",
+        holdsWhen: ["website"],
+      },
     ],
     cadence: "once",
     clientApproval: "always",
@@ -921,6 +978,11 @@ export const MARKETING_LIFECYCLE = {
       { artifact: "creative-brief", status: "draft" },
       { artifact: "creative-direction", status: "signed-off" },
       { artifact: "brand-guidelines", status: "signed-off" },
+      {
+        artifact: "agency-recommendation",
+        status: "signed-off",
+        clientApproved: true,
+      },
     ],
     needsWhen: [
       {
@@ -1002,7 +1064,14 @@ export const MARKETING_LIFECYCLE = {
   },
   "rough-cut": {
     stage: "production",
-    needs: [{ artifact: "production-plan", status: "signed-off" }],
+    needs: [
+      { artifact: "production-plan", status: "signed-off" },
+      {
+        artifact: "agency-recommendation",
+        status: "signed-off",
+        clientApproved: true,
+      },
+    ],
     needsWhen: [
       {
         artifact: "generation-plan",
@@ -1335,7 +1404,7 @@ export const MARKETING_LIFECYCLE = {
   },
   "competitor-watch": {
     stage: "strategy",
-    needs: [{ artifact: "research-dossier", status: "signed-off" }],
+    needs: [{ artifact: "client-brief", status: "signed-off" }],
     cadence: "monthly",
     clientApproval: "none",
     release: false,
@@ -1345,13 +1414,7 @@ export const MARKETING_LIFECYCLE = {
     stage: "strategy",
     needs: [
       { artifact: "client-brief", status: "signed-off" },
-      { artifact: "measurement-plan", status: "signed-off", version: "v1" },
       { artifact: "research-dossier", status: "signed-off" },
-      {
-        artifact: "agency-recommendation",
-        status: "signed-off",
-        clientApproved: true,
-      },
     ],
     needsFields: [
       "goalTargetCeilingLeadDefinition.baselineValue",
@@ -1426,11 +1489,7 @@ export const MARKETING_LIFECYCLE = {
   "content-pillars": {
     stage: "strategy",
     needs: [
-      {
-        artifact: "marketing-strategy",
-        status: "signed-off",
-        clientApproved: true,
-      },
+      { artifact: "client-brief", status: "signed-off" },
       { artifact: "research-dossier", status: "signed-off" },
     ],
     cadence: "quarterly",
@@ -1461,10 +1520,9 @@ export const MARKETING_ORDER = {
     "email-campaign",
   ],
   onboarding: [
-    "cost-model",
-    "proposal",
-    "security-questionnaire-answers",
     "client-brief",
+    "security-questionnaire-answers",
+    "proposal",
     "access-checklist",
     "onboarding-pack",
     "assessment-social",
@@ -1477,6 +1535,7 @@ export const MARKETING_ORDER = {
     "assessment-lifecycle",
     "assessment-website",
     "win-plan",
+    "cost-model",
     "agency-recommendation",
     "resource-confirmation",
     "logo-brief",
@@ -1535,13 +1594,13 @@ export const MARKETING_ORDER = {
   ],
   strategy: [
     "research-dossier",
-    "measurement-plan",
     "competitor-watch",
     "marketing-strategy",
+    "content-pillars",
     "arabic-brand-sheet",
+    "measurement-plan",
     "budget-allocation",
     "roadmap-90d",
-    "content-pillars",
   ],
 } as const;
 

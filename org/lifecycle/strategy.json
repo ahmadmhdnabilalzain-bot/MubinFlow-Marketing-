@@ -3,13 +3,13 @@
   "stage": "strategy",
   "order": [
     "research-dossier",
-    "measurement-plan",
     "competitor-watch",
     "marketing-strategy",
+    "content-pillars",
     "arabic-brand-sheet",
+    "measurement-plan",
     "budget-allocation",
-    "roadmap-90d",
-    "content-pillars"
+    "roadmap-90d"
   ],
   "artifacts": {
     "measurement-plan": {
@@ -40,8 +40,8 @@
         }
       ],
       "versions": [
-        "v1 before the strategy",
-        "v2 after it"
+        "v1 after the client accepts",
+        "v2 after the strategy and the budget"
       ],
       "needsFields": [
         "goalTargetCeilingLeadDefinition.metric",
@@ -62,14 +62,12 @@
       "cadence": "once",
       "clientApproval": "none",
       "release": false,
-      "feeds": [
-        "measurement-plan"
-      ]
+      "feeds": ["measurement-plan"]
     },
     "competitor-watch": {
       "needs": [
         {
-          "artifact": "research-dossier",
+          "artifact": "client-brief",
           "status": "signed-off"
         }
       ],
@@ -84,18 +82,8 @@
           "status": "signed-off"
         },
         {
-          "artifact": "measurement-plan",
-          "status": "signed-off",
-          "version": "v1"
-        },
-        {
           "artifact": "research-dossier",
           "status": "signed-off"
-        },
-        {
-          "artifact": "agency-recommendation",
-          "status": "signed-off",
-          "clientApproved": true
         }
       ],
       "needsFields": [
@@ -147,16 +135,12 @@
           "clientApproved": true
         }
       ],
-      "needsFields": [
-        "budget.mediaMonthly"
-      ],
+      "needsFields": ["budget.mediaMonthly"],
       "cadence": "monthly",
       "clientApproval": "always",
       "release": true,
       "releasedBy": "person",
-      "feeds": [
-        "performance-report"
-      ]
+      "feeds": ["performance-report"]
     },
     "roadmap-90d": {
       "needs": [
@@ -178,9 +162,8 @@
     "content-pillars": {
       "needs": [
         {
-          "artifact": "marketing-strategy",
-          "status": "signed-off",
-          "clientApproved": true
+          "artifact": "client-brief",
+          "status": "signed-off"
         },
         {
           "artifact": "research-dossier",

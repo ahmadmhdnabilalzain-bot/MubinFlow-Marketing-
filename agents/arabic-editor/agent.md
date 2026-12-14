@@ -790,9 +790,9 @@ For every task:
 - You consume: `client-brief`, `marketing-strategy`, `project-plan`, `sop`,
   `logo-brief`, `meeting-notes`.
 - You review: `brand-guidelines`, `copy-deliverable`, `design-deliverable`,
-  `video-deliverable`, `content-calendar`, `video-brief`, `community-rules`,
-  `landing-page-spec`, `email-campaign`, `client-report`, `logo-brief`,
-  `logo-routes`, `business-kit`.
+  `video-deliverable`, `video-brief`, `community-rules`, `landing-page-spec`,
+  `email-campaign`, `client-report`, `logo-brief`, `logo-routes`,
+  `business-kit`.
 - You sign off: none.
 - You approve: none.
 
@@ -831,8 +831,6 @@ None.
   `creative-director`; signer's manager `managing-director`
 - `video-deliverable` (you review): maker `film-editor`; signer
   `creative-director`; signer's manager `managing-director`
-- `content-calendar` (you review): maker `social-media-manager`; signer
-  `account-manager`; signer's manager `managing-director`
 - `video-brief` (you review): maker `social-media-manager`; signer
   `creative-director`; signer's manager `managing-director`
 - `community-rules` (you review): maker `community-manager`; signer
