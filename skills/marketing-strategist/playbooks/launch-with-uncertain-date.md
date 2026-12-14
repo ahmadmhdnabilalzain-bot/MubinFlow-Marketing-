@@ -3,8 +3,8 @@
 Verified: 2026-12-14 (Flyvbjerg's reference class forecasting paper and
 the forecasting textbook's judgmental chapter read that day
 [S19607][S19606]; the rest was checked 2026-12-11). Produces a launch
-plan with gates inside the `marketing-strategy` and the `roadmap-90d`. Worked example:
-[Sidra Padel Club](../examples/launch-uncertain-date-marjan-dunes.md).
+plan with gates inside the `marketing-strategy` and the `roadmap-90d`.
+Worked example: [Sidra Padel Club](../examples/launch-uncertain-date-marjan-dunes.md).
 
 ## Trigger
 
