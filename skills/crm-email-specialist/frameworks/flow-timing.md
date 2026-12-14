@@ -66,8 +66,7 @@ unsubscribes: keep, but exclude contacts who bought in 30 days.
 
 ## Vendor timing behaviour, read 2026-12-14
 
-Braze, Klaviyo and MoEngage pages read; HubSpot, Mailchimp and Zoho
-delay settings not read, so for them test one profile [unverified].
+Braze, Klaviyo, MoEngage, HubSpot, Mailchimp and Zoho pages read.
 
 - Braze [S16208][S16209]: the cap is checked when the user reaches the
   Message step, before quiet hours. At cap the message is skipped, not
@@ -91,6 +90,28 @@ delay settings not read, so for them test one profile [unverified].
   for quiet hours meets the cap again at release. Flows ignore both
   by default. A blocked message moves the person on unless the flow
   is set to remove them, so a capped step is silently lost.
+- HubSpot [S20100][S20101]: six delay types (calendar date, date
+  property, event, set time, day of week, time of day). "Business days
+  only" counts Monday to Friday, takes whole days, and releases at the
+  entry time; it cannot be set to the UAE working week. A time-of-day
+  delay entered after that time waits for tomorrow. Contact or account
+  time zone is fixed when the record enters, so a move mid-delay does
+  not recompute. "Run actions at specific times only" uses the account
+  time zone, moves a late action to the next window within a 15-minute
+  spread, and never moves delays or branches, only the action after
+  them. Deleting a delay in a live workflow releases everyone waiting
+  at once, so a send can fire early. An event delay ignores an event
+  that happened before entry.
+- Mailchimp [S20102][S20103]: a length-of-time delay runs from each
+  contact's own entry, minimum 15 minutes, maximum 730 days; a date and
+  time delay holds everyone and releases them together, so a big list
+  all sends in one burst. Pausing the flow stops movement; a contact at
+  a delay moves on at once if the pause outlasted the delay.
+- Zoho CRM [S20104][S20105]: scheduled actions are set in minutes,
+  hours or days after the trigger, at most 5 per rule; days follow the
+  organisation time zone; a few minutes' lag is stated. A rule edited
+  while records wait applies only to new records, so a wrong delay
+  already queued must be fixed by hand.
 - Rule: write each platform's skip-or-hold behaviour next to the flow
   map, and test one profile through a capped step.
 
