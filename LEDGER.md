@@ -4918,3 +4918,13 @@ The owner's words are in
   ready files. Printing is not included. The costing analyst adds
   the card work to the logo cost line and flags it if the package
   passes half its price.
+
+### 4hu. Company stamp inside the logo package (owner, 14 Dec)
+
+- **Owner**: the logo package also gives the company stamp; logo,
+  business cards and stamp are one package at AED 1,500 (4ho, 4ht).
+- **Decided**: the stamp is designed after the logo is confirmed,
+  with the trade name in English and Arabic exactly as on the
+  client's trade licence, and delivered as a vector file ready for a
+  stamp maker. Making the physical stamp is not included. The
+  costing analyst adds it to the logo cost line with the cards.
