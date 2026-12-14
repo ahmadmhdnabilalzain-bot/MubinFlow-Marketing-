@@ -79,3 +79,36 @@ yet staffed; any word about cause.
 - A number published at 21:45 that nobody answers until 22:30.
 - A calm apology for "any inconvenience" to a person who fears a death.
 - Replying to each family member in public.
+
+## Platform limits that shape the script (read 2026-12-14)
+
+- A private reply is one message within seven days to the commenter
+  [S3][S24]: send the route in that one message, with the time the
+  line opens and the number. Do not spend it on sympathy alone.
+- WhatsApp inside 24 hours only free-text; outside, templates [S5]. A
+  family line number can be in a template pre-approved before an
+  incident, which is why the run sheet asks for it in the set-up.
+- A keyword filter set for the incident can hide families writing the
+  names of places; hide nothing from this class [S37].
+
+## Advanced method: the route test
+
+Before any line is posted, one person calls the number and reads back
+the name of who answered, the time, and whether they know the script.
+The test call is logged. A route that has not been called is not a
+route, whatever the sheet says.
+
+## Traps
+
+- Offering sympathy in public with no route.
+- A line that names the airline or hospital's cause.
+- Different numbers in English and Arabic lines.
+- A route staffed in daytime posted at night.
+
+## Choosing
+
+- Route staffed now: the "after it opens" line. Not "soon".
+- Route opens in an hour: the time-known line. Not silence.
+- Angry family member: the honest-anger line, once. Not an argument.
+- A named relative in public: the same line, never the name. Not
+  "we are checking on him".

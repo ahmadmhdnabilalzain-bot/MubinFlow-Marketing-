@@ -69,3 +69,40 @@ not confirmed with the job record.
 - Over-casual on a serious comment: banter beside a complaint.
 - A machine reply signed by a person: a customer who finds out
   distrusts the next real one.
+
+## Platform limits on voice (read 2026-12-14)
+
+- A private reply to a comment is one message, so its voice must carry
+  the whole answer and one next step; there is no second go [S3].
+- WhatsApp replies outside the 24-hour window must be approved
+  templates [S5]: write the template in the brand voice at set-up,
+  because it cannot be edited per person.
+- Automation must give the person a way to reach a human [S4]; the
+  machine sign-off names the brand, never a person.
+
+## Advanced method: the voice test
+
+Take five real comments (one praise, one question, one complaint, one
+doubt, one joke) and write the reply in the voice, in Arabic and
+English. The client picks the two they would sign. Keep those ten
+replies as the "good replies" file; every new drafter and every
+automated class is checked against them monthly. A voice that cannot
+pass five comments is not a voice, it is a tone word.
+
+## Traps
+
+- A Khaleeji line not checked by attested-usage review.
+- An emoji copied from the post caption onto a complaint.
+- One cheerful template rotated across three variants: still one
+  template.
+- A machine reply signed "Mariam".
+
+## Choosing
+
+- A clinic or advisory firm: formal, exact, no wit. Not a casual
+  personality.
+- A youth food brand: warm and quick, light wit on praise only. Not
+  wit on a complaint.
+- A bilingual audience: write each language fresh. Not a translated
+  voice.
+- Two drafters: a shared good-replies file. Not a longer rule list.

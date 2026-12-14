@@ -89,10 +89,10 @@ The first hour is yours entirely; after that, shifts of 30 minutes an hour.
 - Hold or hide at scale: YouTube blocked words and links hold new
   comments for review and carry to Community posts; managing
   moderators can add words [S15050]. TikTok allows deleting up to 100
-  comments at once [S12022]. On Instagram a comment can be hidden from the
-  person's view [S12020]. Use tools only for the written rule: a keyword
-  filter that hides criticism turns a complaint into a censorship
-  story.
+  comments at once [S12022]. Instagram's Hidden Words and manual hide
+  leave hidden comments in the count and tell no one [S12020][S37].
+  Use tools only for the written rule: a keyword filter that hides
+  criticism turns a complaint into a censorship story.
 - Do not delete the post that started it without the client's yes;
   save the evidence first.
 
