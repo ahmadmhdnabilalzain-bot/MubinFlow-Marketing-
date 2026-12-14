@@ -7036,3 +7036,40 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39520
+- title: Observed live: pitch.com bento toolkit grid
+- publisher: Pitch (observed, not copied)
+- url: https://pitch.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Tonal single-hue cards of mixed spans in a feature grid
+  (one large, several small, large radii); full-page capture at 1440
+## S39521
+- title: Observed live: teenage.engineering tile grid
+- publisher: Teenage Engineering (observed, not copied)
+- url: https://teenage.engineering/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Four-column grid of square tiles with hairline gaps, one
+  2 by 2 feature tile closing the grid, one material for every tile
+## S39522
+- title: Observed live: netlify.com section layouts
+- publisher: Netlify (observed, not copied)
+- url: https://www.netlify.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Alternating copy and screen rows inside one large rounded
+  panel, a three-tile stat strip, two-up call cards, oversized
+  wordmark footer
+## S39523
+- title: Capture refused: press.stripe.com
+- publisher: Stripe Press (not studied)
+- url: https://press.stripe.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Capture tool refused the page ("left the client's own
+  site"); no layout evidence was taken from it
