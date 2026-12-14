@@ -4795,3 +4795,27 @@ The owner's words are in
   runs on the new quote flow once it lands, with a fictional client.
 - **Open, owner's**: where the study is kept. It names and judges
   real businesses, and this repository is public.
+
+### 4hm. The top standard; services costed at full scope (owner, 14 Dec)
+
+- **Owner**: the repository being public is fine while we build; the
+  rivals study is kept in it (answers 4hl's open point).
+- **Owner**: the standard is the best agency in the UAE, if not the
+  world; the website will say "the smartest digital marketing agency
+  in the UAE". No service is simplified:
+  - Search is a monthly service that keeps climbing the client's
+    rank, and covers being found in AI answers, not only Google.
+  - Logo: five routes; the chosen one carries on to the full
+    identity (fonts, colours, everything), made to last for good.
+  - Paid ads: daily monitoring, a dashboard with comparisons,
+    adjustments after three or four days of testing, and its own
+    settings, targeting, placement and link for every post and reel.
+  - Scheduling: one subscription per client at its full price (no
+    volume discount counted), plus the integration work. The owner
+    opens one account and hands over its API key with full
+    permission; the agency does the rest, fully automated.
+- **Owner**: the web developer also uses the "awesome design" brand
+  guideline collection as a reference beside its own knowledge.
+- **Decided**: the costing analyst costs each service at its full
+  scope, every recurring task counted per month, on the dearest model;
+  the owner sets the prices from those costs.
