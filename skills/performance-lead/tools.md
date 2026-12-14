@@ -3,6 +3,8 @@
 Verified: 2026-12-06. You read and decide in these tools; specialists
 build in them. Use them to reconcile, to constrain and to audit.
 
+Re-read today: 2026-12-14 [S15711][S15712][S15714][S15717].
+
 ## Ad platform reporting
 
 - **Google Ads.** Reports that matter: campaign and search-terms
@@ -86,6 +88,26 @@ dates in a different time zone; formulas hidden in merged cells.
   ([risk controls](frameworks/risk-controls.md)).
 - Check that alerts reach the client's named contact in UAE hours;
   `packages/watch` raises them and records who was told.
+
+## Choosing
+
+- Need to reconcile platform claims with the till: the platform reports
+  plus the client's order or CRM export; the over-claim ratio is the
+  output. Does not fit: platform numbers alone.
+- Need to know why a strategy stalled: bid strategy status first
+  (Learning, Limited by inventory, bid limits or budget, misconfigured)
+  [S15717]; then the search terms and lost share reports.
+- Need to read the brand and non-brand split in Performance Max: channel
+  performance and search term reports before any verdict [S15714].
+- Need an alert: the platform's own rules for spend, plus the agency's
+  spend watch; route to a named person.
+- Need attribution for a decision: say which model and window each
+  source uses [S15711][S15712]; use one source of truth per decision.
+
+## More traps
+
+- Reading a report before conversions have caught up (lag).
+- Using a platform optimisation score as a target.
 
 ## What programs can do through APIs
 

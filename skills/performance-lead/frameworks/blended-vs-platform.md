@@ -1,5 +1,9 @@
 # Blended efficiency against platform-reported return
 
+Verified: 2026-12-14 (Google attribution pages read that day
+[S15711][S15712]; Meta's attribution page could not be read: no Meta
+window is claimed beyond [S13]).
+
 Use this whenever someone quotes a platform ROAS, CPA or conversion
 count as proof of results. Definitions of the metrics live in the
 [measurement pack](../../measurement/SKILL.md).
@@ -78,6 +82,41 @@ judge it by new-customer share and cohort repeat, not weekly MER.
 Do not trust MER either when promotions, price changes or a viral
 post lifted revenue with no relation to ads: compare against the same
 weeks last year and the promotion calendar.
+
+## Attribution settings you can read today
+
+- Google Ads offers last click and data-driven; first click, linear,
+  time decay and position-based are no longer supported and were moved
+  to data-driven, so an old report on those models cannot be rebuilt
+  [S15711]. Data-driven is the default for most conversion actions and
+  uses the account's own data [S15711].
+- GA4 attribution reports offer data-driven, paid and organic last
+  click, and Google paid channels last click; all exclude direct visits
+  from credit unless the whole path is direct [S15712].
+- So Google Ads and GA4 can both report the same sale under different
+  models and windows: they differ before any other platform is added.
+  Choose one source of truth per decision and write it down.
+
+## Choosing
+
+- Weekly steer of one account: platform numbers, same model and window
+  all month. Does not fit: moving money between platforms.
+- Moving budget between platforms: deflated ROAS and MER, then a lift
+  test. Near alternative: a per-platform holdout, if the money is large.
+- Client report: till or CRM revenue, with the platform figure beside it
+  and the ratio. Not: the platform figure alone.
+- A new brand with no history: MER only, over a four-week window; the
+  platforms have too little data for a ratio.
+- Client on cash on delivery: delivered orders as the business count,
+  not placed orders.
+
+## More traps
+
+- Comparing GA4 data-driven with Google Ads data-driven and calling the
+  gap an error: the two use different data and paths [S15711][S15712].
+- Reading a new model's number against last month's under the old one.
+- Treating MER as a target for one channel: it is a total, and it hides
+  a channel that is falling while another carries it.
 
 ## Failure modes
 

@@ -1,5 +1,8 @@
 # Playbook: audience and segmentation
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 Feeds the `research-dossier` and `marketing-strategy`.
 
 ## Trigger
@@ -74,6 +77,22 @@ data, platform audience reports, sales or front-desk conversations.
 9. **Size the target** with [market sizing](../frameworks/market-sizing.md)
    and mark reachable audience by channel. Done when the reachable
    number per channel is stated with its source.
+
+## Choosing
+
+- Existing customers and data: segment by need and behaviour, test with
+  value per segment.
+- No customer data: interview and review mining first; label segments as
+  hypotheses.
+- Small budget: one segment, one entry point, one channel.
+- Different languages: treat language as a channel property, not a
+  segment by itself; check behaviour differs.
+- Platform audiences: use them to reach a segment, never to define one.
+
+## More traps
+
+- Segments too fine to serve at the budget.
+- Persona names and photos with no evidence behind them.
 
 ## Decision points
 

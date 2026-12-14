@@ -1,5 +1,8 @@
 # Segmentation, targeting, positioning; entry points; availability
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 ## When to use
 
 Choosing who to win, how to be remembered and how easy to be found.
@@ -76,6 +79,21 @@ home brewers; secondary: gifters, only as a seasonal campaign. CEPs
 owned: "new brewing gear", "tired of supermarket beans". Physical
 availability gap: subscription pause and skip flow missing, partial
 Arabic site: fix in 30 days.
+
+## Choosing
+
+- Choosing among segments: pass the acceptance tests (identifiable,
+  reachable, large enough, distinct) before any copy.
+- Category entry points unknown: interviews and search questions first;
+  build a list of situations in which the buyer thinks of the category.
+- Physical availability gap (hard to find or buy): fix listings, maps and
+  stockists before more reach.
+- Budget too small for several segments: one segment and one entry point.
+
+## More traps
+
+- Segments by demographics alone.
+- Positioning claims the buyer cannot check.
 
 ## Failure modes
 

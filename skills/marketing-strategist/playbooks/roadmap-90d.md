@@ -1,5 +1,8 @@
 # Playbook: the 90-day roadmap
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 Produces the `roadmap-90d` ([template](../templates/roadmap-90d.md)).
 
 ## Trigger
@@ -84,6 +87,21 @@ waits for its proof; content that makes no such claim does not wait.
 - Ambition is stated: for each phase write what a strong month looks
   like in readable measures, as targets with their basis (the
   measurement plan's rows at 30, 60 and 90 days), never as a promise.
+
+## Choosing
+
+- Strategy agreed, budget known: two tracks (fix and build) with weekly
+  gates and a named owner per line.
+- A roadmap with a peak inside it: front-load the fixes and freeze tests
+  before the peak.
+- Capacity-limited team: fewer lines; a roadmap with more lines than
+  people is a wish list.
+- Unknown baseline: weeks 1 to 4 are measurement.
+
+## More traps
+
+- No owner or date on a line.
+- Everything starting in week 1.
 
 ## Decision points
 

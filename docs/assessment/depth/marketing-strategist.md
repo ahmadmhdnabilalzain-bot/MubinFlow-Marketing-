@@ -10,79 +10,64 @@ Format: path, score, what is missing.
 - frameworks/audience-knowledge.md: 0: no Choosing, few sources, thin traps
 - frameworks/concept-generation-and-validation.md:
   0: no Choosing, few sources, undated
-- frameworks/content-inventory-and-authorship.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- frameworks/content-planning.md: 0: no Choosing, few sources, thin traps
-- frameworks/crisis-and-complaint-response.md:
-  0: no Choosing, few sources, thin traps
-- frameworks/decide-under-uncertainty.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- frameworks/derive-the-plan.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- frameworks/emerging-channels.md: 0: no Choosing, few sources
-- frameworks/events-and-sponsorship.md: 0: no Choosing, few sources, thin traps
+- 0>1 frameworks/content-inventory-and-authorship.md - method plus two Google
+  pages
+- 0>2 frameworks/content-planning.md - no UAE content-demand data
+- 0>1 frameworks/crisis-and-complaint-response.md - UAE regulator pages unread
+- 0>1 frameworks/decide-under-uncertainty.md - method only
+- 0>1 frameworks/derive-the-plan.md - method only
+- 0>2 frameworks/emerging-channels.md - vendor pages for other channels unread
+- 0>1 frameworks/events-and-sponsorship.md - fees unverified
 - frameworks/forecast-peak-budget.md:
   0: no Choosing, few sources, undated, traps or rules t
-- frameworks/growth-models.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>1 frameworks/growth-models.md - method only
 - frameworks/gulf-audience-research.md: 0: no Choosing, few sources, thin traps
-- frameworks/lifecycle-strategy.md: 0: no Choosing, few sources, thin traps
-- frameworks/media-buying-brief.md: 0: no Choosing, few sources, thin traps
+- 0>2 frameworks/lifecycle-strategy.md - UAE marketing law pages unreadable
+- 0>1 frameworks/media-buying-brief.md - vendor rates unread
 - frameworks/meeting-craft.md: 0: no Choosing, few sources, thin traps
 - frameworks/micro-business-plan.md: 0: no Choosing, few sources, thin traps
 - frameworks/motivation-and-message.md: 0: no Choosing, few sources
 - frameworks/named-rejections.md: 0: no Choosing, undated, thin traps
-- frameworks/offer-pricing.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>1 frameworks/offer-pricing.md - method only
 - frameworks/offer-timing-and-live-pricing.md:
   0: no Choosing, undated, thin traps
 - frameworks/one-forecast-and-reserve.md:
   0: no Choosing, few sources, thin traps
-- frameworks/organic-and-paid.md: 0: no Choosing, few sources, thin traps
-- frameworks/placements-beyond-feeds.md: 0: no Choosing, few sources
+- 0>2 frameworks/organic-and-paid.md - Meta organic reach pages unread
+- 0>1 frameworks/placements-beyond-feeds.md - specs in platform pack
 - frameworks/read-the-evidence-and-keep-promises.md:
   0: no Choosing, few sources, undated, traps or rules t
-- frameworks/recruitment-and-employer.md: 0: no Choosing, few sources
-- frameworks/redesign-or-not.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- frameworks/seasonality-planning.md: 0: no Choosing, few sources, thin traps
+- 0>2 frameworks/recruitment-and-employer.md - no local job-board settings
+- 0>1 frameworks/redesign-or-not.md - method only
+- 0>1 frameworks/seasonality-planning.md - dates from market pack
 - frameworks/sequencing-and-refresh.md: 0: no Choosing, few sources
-- frameworks/stp-and-entry-points.md: 0: no Choosing, undated, thin traps
-- frameworks/strategy-kernel.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- frameworks/thought-leadership-and-partners.md:
-  0: no Choosing, few sources, thin traps
+- 0>1 frameworks/stp-and-entry-points.md - method only
+- 0>2 frameworks/strategy-kernel.md - Rumelt page unreadable today
+- 0>1 frameworks/thought-leadership-and-partners.md - method only
 - playbooks/annual-plan-360.md:
   0: no Choosing, few sources, undated, traps or rules t
-- playbooks/audience-segmentation.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- playbooks/budget-forecast.md: 0: no Choosing, few sources, undated
+- 0>1 playbooks/audience-segmentation.md - method only
+- 0>2 playbooks/budget-forecast.md - Performance Planner unread
 - playbooks/choose-for-a-non-marketer.md:
   0: no Choosing, few sources, undated, traps or rules t
 - playbooks/coaching-note.md:
   0: no Choosing, few sources, undated, traps or rules t
-- playbooks/competitor-analysis.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>2 playbooks/competitor-analysis.md - Meta Ad Library unread
 - playbooks/content-pillars-campaigns.md: 0: no Choosing, few sources, undated
-- playbooks/effectiveness-case.md: 0: no Choosing, few sources, thin traps
+- 0>1 playbooks/effectiveness-case.md - method only
 - playbooks/gulf-audience-research.md:
   0: no Choosing, few sources, undated, traps or rules t
 - playbooks/journey-channel-plan.md: 0: no Choosing, few sources, undated
-- playbooks/launch-with-uncertain-date.md:
-  0: no Choosing, few sources, thin traps
-- playbooks/naming.md: 0: no Choosing, few sources, undated, traps or rules t
-- playbooks/objectives-kpi-tree.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- playbooks/positioning-messaging.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>1 playbooks/launch-with-uncertain-date.md - method only
+- 0>1 playbooks/naming.md - method only
+- 0>1 playbooks/objectives-kpi-tree.md - method only, no source read
+- 0>1 playbooks/positioning-messaging.md - method only
 - playbooks/product-concept.md: 0: no Choosing, few sources, undated
 - playbooks/review-refresh.md:
   0: no Choosing, few sources, undated, traps or rules t
-- playbooks/roadmap-90d.md: 0: no Choosing, few sources, undated
-- playbooks/situation-analysis.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- playbooks/strategy-document.md:
-  0: no Choosing, few sources, undated, traps or rules t
+- 0>1 playbooks/roadmap-90d.md - method only
+- 0>1 playbooks/situation-analysis.md - method only
+- 0>1 playbooks/strategy-document.md - method only
 - playbooks/team-briefing.md: 0: no Choosing, few sources, undated
 - playbooks/win-plan.md: 0: no Choosing, few sources, undated, traps or rules t
 - frameworks/b2b-differences.md: 1: no Choosing, thin traps
@@ -115,7 +100,7 @@ Format: path, score, what is missing.
 - library/g9/voice-strategy.md: 1: few sources, undated
 - library/l3/abm.md: 1: few sources, undated
 - library/l3/behaviour-change-campaigns.md: 1: undated
-- library/l3/multi-location.md: 1: few sources, undated
+- 1>2 library/l3/multi-location.md - franchise rules not sourced
 - library/l3/operating-model.md: 1: few sources, undated
 - library/l3/pr-and-comms.md: 1: undated
 - library/l3/pr-plan.md: 1: few sources, undated
@@ -131,7 +116,7 @@ Format: path, score, what is missing.
 - library/m14/playbook-channel-mix-decision.md: 1: few sources, thin traps
 - playbooks/competitor-watch.md: 1: no Choosing
 - playbooks/market-read-traffic.md: 1: no Choosing, thin traps
-- tools.md: 1: no Choosing, thin traps
+- 1>2 tools.md - ad library pages unread
 - uae.md: 1: no Choosing, thin traps
 - frameworks/brand-and-activation.md: 2: no Choosing
 - frameworks/creator-programme.md: 2: no Choosing
@@ -144,4 +129,3 @@ Format: path, score, what is missing.
 - library/l3/loyalty-design.md: 2: none
 - library/m14/free-strategy-tools.md: 2: none
 - frameworks/market-sizing.md: 0 -> 2 (deepened in D16)
-

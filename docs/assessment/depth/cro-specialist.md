@@ -5,19 +5,20 @@ sources, read date, traps) then a hand read of changed files; the
 script under-reads files with few citations.
 Format: path, score, what is missing.
 
-- frameworks/behaviour-models-and-evidence.md: 0: no Choosing, undated
-- frameworks/calls-to-action.md: 0: no Choosing, undated, thin traps
+- 0>2 frameworks/behaviour-models-and-evidence.md - replication record not re-
+  read
+- 0>2 frameworks/calls-to-action.md - Arabic button studies absent
 - frameworks/chat-attribution-and-answered-rate.md:
   0: no Choosing, few sources, undated
 - frameworks/claims-cross-check.md: 0: no Choosing, few sources, undated
-- frameworks/conversion-counting.md: 0: no Choosing, undated
+- 0>2 frameworks/conversion-counting.md - Meta reporting detail unread
 - frameworks/form-design-evidence.md: 1 -> 2 (deepened in D16)
-- frameworks/friction-and-anxiety.md: 0: no Choosing, undated, thin traps
-- frameworks/message-match-and-first-screen.md:
-  0: no Choosing, undated, thin traps
-- frameworks/offers-and-dark-patterns.md: 0: no Choosing, undated, thin traps
-- frameworks/survey-design.md: 0: no Choosing, undated, thin traps
-- frameworks/trust-and-social-proof.md: 0: no Choosing, undated, thin traps
+- 0>2 frameworks/friction-and-anxiety.md - no UAE exit data
+- 0>1 frameworks/message-match-and-first-screen.md - Google landing page help
+  unread
+- 0>1 frameworks/offers-and-dark-patterns.md - UAE consumer law pages unread
+- 0>1 frameworks/survey-design.md - methods are judgment only
+- 0>2 frameworks/trust-and-social-proof.md - NN/g pages refused reads
 - library/examples/cro-tooling-gym.md: 0: no Choosing, few sources, thin traps
 - library/f5/page-craft-brief.md:
   0: no Choosing, few sources, undated, traps or rules t
@@ -40,33 +41,30 @@ Format: path, score, what is missing.
 - playbooks/arabic-reader-review.md:
   0: no Choosing, few sources, undated, traps or rules t
 - playbooks/assess-from-outside.md: 0: no Choosing, few sources, undated
-- playbooks/cro-audit.md: 0: no Choosing, few sources, undated
+- 0>1 playbooks/cro-audit.md - method only
 - playbooks/cro-tool-build.md: 0: no Choosing, few sources, thin traps
-- playbooks/forms-and-lead-flows.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- playbooks/hypotheses-and-backlog.md:
-  0: no Choosing, few sources, undated, traps or rules t
-- playbooks/landing-page-spec.md: 0: no Choosing, undated, thin traps
+- 0>2 playbooks/forms-and-lead-flows.md - form validators unread
+- 0>1 playbooks/hypotheses-and-backlog.md - method only
+- 0>1 playbooks/landing-page-spec.md - method only
 - playbooks/rollout-and-learning.md:
   0: no Choosing, few sources, undated, traps or rules t
 - playbooks/site-audit-fix-list.md:
   0: no Choosing, few sources, undated, traps or rules t
-- playbooks/usability-tests-and-interviews.md:
-  0: no Choosing, undated, thin traps
-- playbooks/user-research.md: 0: no Choosing, undated
+- 0>1 playbooks/usability-tests-and-interviews.md - method only
+- 0>1 playbooks/user-research.md - method only
 - playbooks/wireframe-and-component-rules.md:
   0: no Choosing, few sources, undated, traps or rules t
-- frameworks/accessibility-for-conversion.md: 1: no Choosing, thin traps
-- frameworks/analytics-for-cro.md: 1: no Choosing
-- frameworks/arabic-rtl-evidence.md: 1: no Choosing, thin traps
+- 1>2 frameworks/accessibility-for-conversion.md - no UAE legal read
+- 1>2 frameworks/analytics-for-cro.md - funnel limits not re-read
+- 1>2 frameworks/arabic-rtl-evidence.md - no Arabic conversion data
 - frameworks/benchmarks-and-lead-quality.md: 1: no Choosing, thin traps
 - frameworks/business-models-compared.md: 1: few sources, undated
 - frameworks/gated-content-decisions.md: 1: no Choosing, thin traps
-- frameworks/microcopy-and-ux-writing.md: 1: no Choosing, thin traps
-- frameworks/prompts-and-overlays.md: 1: no Choosing, thin traps
-- frameworks/seo-split-tests.md: 1: no Choosing, thin traps
-- frameworks/session-replay-and-privacy.md: 1: no Choosing, thin traps
-- frameworks/wallet-and-bnpl-tests.md: 1: no Choosing, thin traps
+- 1>2 frameworks/microcopy-and-ux-writing.md - Arabic evidence thin
+- 1>2 frameworks/prompts-and-overlays.md - no UAE overlay evidence
+- 1>2 frameworks/seo-split-tests.md - no page-group tool settings
+- 1>2 frameworks/session-replay-and-privacy.md - retention limits unread
+- 1>2 frameworks/wallet-and-bnpl-tests.md - Apple and Tamara pages unread
 - library/examples/cro-tooling-clinic.md: 1: no Choosing, thin traps
 - library/examples/cro-tooling-shop.md: 1: no Choosing, thin traps
 - library/f5/channel-scent.md: 1: undated
@@ -93,16 +91,16 @@ Format: path, score, what is missing.
 - library/m14/choosing-research-method.md: 1: few sources
 - library/m14/playbook-prototype-round.md: 1: few sources, thin traps
 - library/m14/uae-benchmarks-refresh.md: 1: few sources
-- playbooks/clarity-settings.md: 1: no Choosing
-- playbooks/experiment-plan.md: 1: no Choosing, few sources, undated
-- playbooks/low-traffic-pages.md: 1: no Choosing, undated
+- 1>2 playbooks/clarity-settings.md - retention limits unverified
+- 1>2 playbooks/experiment-plan.md - platform settings by tool unread
+- 1>2 playbooks/low-traffic-pages.md - none read today
 - playbooks/small-scale-personalisation.md: 1: no Choosing, thin traps
-- playbooks/store-conversion.md: 1: no Choosing, undated
-- playbooks/test-platform-statistics.md: 1: no Choosing
-- tools.md: 1: no Choosing, thin traps
+- 1>1 playbooks/store-conversion.md - Choosing added; no source read
+- 1>2 playbooks/test-platform-statistics.md - other platforms unread
+- 1>2 tools.md - vendor pages for paid tools unread
 - uae.md: 1: no Choosing, thin traps
 - frameworks/marketplace-and-interference-tests.md: 2: no Choosing
-- frameworks/page-speed-and-mobile.md: 2: no Choosing
+- 2>3 frameworks/page-speed-and-mobile.md - none
 - frameworks/test-statistics.md: 2: no Choosing
 - library/f5/card-sorting-and-tree-tests.md: 2: none
 - library/f5/growthbook-setup.md: 2: none
@@ -117,4 +115,3 @@ Format: path, score, what is missing.
 - library/j8/sequential-testing.md: 3: none
 - library/m14/test-platform-reference.md: 1 -> 3 (deepened in D16)
 - playbooks/funnel-analysis.md: 1 -> 3 (deepened in D16)
-

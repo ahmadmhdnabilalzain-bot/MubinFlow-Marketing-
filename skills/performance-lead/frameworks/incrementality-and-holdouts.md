@@ -1,6 +1,8 @@
 # Incrementality and holdouts in a plan
 
-Verified: 2026-12-10
+Verified: 2026-12-10; vendor lift and MMM pages read 2026-12-14
+[S15708][S15709]. Meta's lift help page refused automated reads, so no
+Meta setting is claimed here: open it on the day.
 
 Use when you sign a paid plan, and when a report claims a result that
 paid media "caused".
@@ -84,6 +86,78 @@ to a random 90 per cent with 10 per cent held out, price unchanged
 for that window, read on orders per recipient at the counts the
 [power check](geo-test-power.md) allows; if volume is too small,
 say the effect stays unknown and what that costs.
+
+## What the vendor tools report, read 2026-12-14
+
+- Google Conversion Lift is not open to every account: ask the Google
+  representative [S15708]. It splits people into a treatment group that
+  sees the ads and a control that does not, and the lift is the
+  difference in conversions [S15708].
+- Two study types: by users (groups from aggregated user attributes,
+  can segment by age and gender) and by geography (groups from
+  aggregated geographic data, supports offline conversions) [S15708].
+- Users study metrics: incremental conversions, relative lift,
+  incremental conversion value, iCPA (spend over incremental
+  conversions) and iROAS (incremental value over spend) [S15708]. Geo
+  study: iROAS, incremental conversions, value and cost [S15708].
+- Meridian is Google's open-source marketing mix model: channel ROI,
+  response curves per channel, budget allocation; priors carry business
+  knowledge in; control variables (such as query volume for brand
+  interest) and geo-level data are supported [S15709]. A mix model is
+  an observational estimate; calibrate it with a lift or geo test when
+  one exists [S15709][judgment].
+
+## Methods, and when each reads true [judgment unless cited]
+
+- Randomised holdout (user level): the cleanest read; needs a list or
+  platform that can withhold at random. Compute iROAS as incremental
+  value over spend in the treated cell.
+- Ghost or placebo ads: the control is eligible but shown a neutral ad,
+  so exposure bias is matched; only the platform can run it.
+- Matched-market geo test: pick areas whose history moves together,
+  switch spend off or on in some, read with a pre-period model (a
+  synthetic control or a regression on the pre-period). Fits where
+  buyers stay in their emirate; fails for a UAE-wide delivery brand
+  whose buyers cross areas. Check pre-period fit before starting; if the
+  fit is poor, the test cannot be read.
+- Pause or switch-off test: cheap, but confounded by season; allow
+  only with a stop rule written first and 2 to 4 weeks of post-read.
+- Mix model: needs about two years of weekly data and varied spend;
+  with flat spend the response curve cannot be estimated.
+
+## Cost of a read versus the cost of not knowing
+
+Write both in AED before choosing. A test that withholds 10 per cent of
+a AED 60,000 monthly budget costs the conversions that cell would have
+bought if the ads work; a flat guess costs the share of spend that does
+nothing. If the second is larger, test.
+
+## Choosing
+
+- Owned list, retargeting or reactivation (email, WhatsApp): a random
+  holdout of 10 per cent. Does not fit: a geo split (the list has no
+  geography). Near alternative: a send-time holdout, weaker.
+- One emirate or city-level local service: matched areas inside the
+  emirate, read with a pre-period fit. Does not fit: nationwide
+  delivery.
+- Large single-platform budget, platform allows it: a platform lift
+  study, treated as supporting evidence only [S15708].
+- Several channels, two or more years of data, varied spend: a mix
+  model calibrated with the tests above [S15709]. Does not fit: a new
+  account with under a year of history.
+- Small budget (under about AED 10,000 a month [judgment]): no formal
+  test; a written pause rule and a before and after with the confounds
+  named.
+
+## More traps
+
+- Calling platform "conversion lift" proof because it is randomised:
+  the platform still picks the window, outcome and attribution.
+- Reading iROAS from a window shorter than the sales cycle.
+- A control that leaks: the held-out audience reached by the same
+  campaign through another ad set or a look-alike.
+- Declaring "no lift" from an underpowered cell; say "not detectable at
+  this size" and give the smallest lift the test could see.
 
 ## In the report
 

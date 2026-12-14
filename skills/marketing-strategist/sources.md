@@ -1080,3 +1080,93 @@
 - tier: P
 - supports: filters, location and language and network settings, date range
   for seasonal trends, breakdown by platform and location
+
+## S15700
+- title: FAQ about Google Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: filters, noise, relative index, UTC rules
+
+## S15701
+- title: Use auction insights to compare performance
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2579754
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: six Search statistics; under 10% share hidden
+
+## S15702
+- title: About impression share
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2497703
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: definition, eligibility, dash meaning, partners
+
+## S15703
+- title: About Quality Score for Search campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6167118
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 1 to 10 diagnostic, not an auction input
+
+## S15704
+- title: Creating helpful, reliable, people-first content
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/creating-helpful-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: self-assessment questions; automation and summarising warnings
+
+## S15705
+- title: Optimizing for generative AI features on Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/ai-features
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SEO still applies; AEO and GEO are SEO; non-commodity content
+
+## S15706
+- title: WhatsApp Business Messaging Policy
+- publisher: WhatsApp
+- url: https://business.whatsapp.com/policy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: opt-in; opt-out; templates; 24-hour window; regulated verticals
+
+## S15707
+- title: Guidelines for representing your business on Google
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3038177
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: real-world name; no taglines in name; one profile; no links
+
+## S15708
+- title: Job posting structured data for Job Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/job-posting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: leaf pages; canonical; policies; remove when filled
+
+## S15709
+- title: What are impressions, position, and clicks?
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/7042828
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: impression and position definitions; canonical URL

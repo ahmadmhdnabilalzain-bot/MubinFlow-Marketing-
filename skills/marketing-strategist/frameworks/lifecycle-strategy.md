@@ -62,6 +62,39 @@ Tharwa: 1,900 contacts never emailed; Daleel: 31 per cent rebook).
 - Loyalty or points schemes can need approvals in some sectors;
   route to the compliance owner.
 
+## WhatsApp rules that shape the plan, read 2026-12-14 [S15706]
+
+- Message only people who gave their number and opted in to messages from
+  you; keep separate opt-ins by message category where you can, and
+  separate consent for calls [S15706].
+- Honour every block or opt-out request, on or off WhatsApp, and remove
+  the person [S15706].
+- Start a conversation only with an approved message template used for its
+  stated purpose; reply freely only inside the 24-hour window that opens
+  and resets with each user message [S15706].
+- Regulated verticals may not be messaged about through the business app
+  [S15706]: check the client's sector against the policy before planning a
+  flow.
+- The policy is the platform's; the UAE rules on electronic marketing are
+  the compliance pack's. Plan to the stricter of the two.
+
+## Choosing
+
+- Repeat-purchase business with consented list: a lifecycle map with email
+  and WhatsApp templates; judge by revenue per recipient.
+- Service business with a long cycle: reminders and check-ins inside the
+  24-hour window after a client message; templates only for set steps.
+- No consent records: first build opt-in at the till, the form and the
+  first chat; plan nothing else for that list.
+- Regulated sector: owner-run replies inside the window; no promotional
+  templates until the compliance pack clears them.
+
+## More traps
+
+- Sending an offer template to everyone who ever chatted.
+- Treating a click on a message link as consent.
+- No opt-out line and no one to process requests.
+
 ## Common failures
 
 - Discount-only retention that erodes margin. Detect: repeat rate

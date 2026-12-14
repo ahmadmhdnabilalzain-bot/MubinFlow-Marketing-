@@ -133,6 +133,40 @@ client's analytics. [judgment]
   limits. Guidance for marketers, not legal advice; check the primary source and
   note the date read before acting.
 
+## Google's interstitial rules, re-read 2026-12-14 [S15713]
+
+- Intrusive interstitials and dialogs obstruct content, usually for
+  promotion; they can make it hard for search engines to understand the
+  page and can cost search performance [S15713].
+- Prefer a small banner to a full-page overlay, including for app install
+  prompts; use the browser's own banner where one exists [S15713].
+- Mistakes to avoid: obscuring the whole page; redirecting the visitor to
+  a separate page to give consent or data [S15713].
+- Mandatory interstitials (an age gate) are exempt, but overlay the
+  content, never redirect all URLs to one gate page, and let Googlebot
+  fetch gated content as verified [S15713].
+- The page was last updated 2025-12-10 [S15713]; reread before advising.
+
+## Choosing
+
+- Announcement (Ramadan hours, cut-off date): sticky bar. Does not fit:
+  a modal, which blocks the page for a notice.
+- Data ask after interest (price list, quote): a click-opened form, not an
+  automatic modal. Near alternative: an inline form block.
+- Cookie or consent notice: a banner that leaves content readable, with
+  equal-weight accept and refuse as the compliance pack decides.
+- Mobile visitor: no exit-intent; use a scroll-up bar if anything.
+- A service page under 1,000 visits a month: no overlay test; a fixed
+  call-to-action on the contact route.
+
+## More traps
+
+- A close button too small to tap (see the 24 px minimum in
+  [accessibility](accessibility-for-conversion.md)).
+- Overlay shown again on every page after dismissal: store the choice.
+- Testing an overlay on conversion only: also read bounce, speed and
+  complaints.
+
 ## When the standard move is wrong
 
 - A site with under about 1,000 monthly visitors to the page cannot

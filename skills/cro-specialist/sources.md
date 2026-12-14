@@ -2147,3 +2147,261 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - supports: open and closed funnels, order and first-run counting, up to 10
   steps and 4 segments, direct or indirect follow, within-time limit,
   breakdown to first value, elapsed time, next action
+
+## S15700
+- title: About key events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267568
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: any event can be marked a key event; counted from that date; Key
+  events column in reports; Google Ads conversions from key events
+
+## S15701
+- title: [GA4] Recommended events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267735
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: generate_lead is recommended for a submitted form or request for
+  information
+
+## S15702
+- title: About enhanced conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9888656
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SHA256 hashed first-party data; web and leads variants
+
+## S15703
+- title: About conversion counting options
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3438531
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Every versus One; defaults by conversion source
+
+## S15704
+- title: About conversion windows
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3123169
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: click-through 30 days default, 1 to 90; engaged-view 3; view-
+  through 1; changes apply going forward
+
+## S15705
+- title: About offline conversion imports
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2998031
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GCLID import; enhanced conversions for leads; median 10% more
+  conversions with first-party data
+
+## S15706
+- title: Create or modify key events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12844695
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: create an event from page_view; modifying overwrites; default
+  value and counting method on marking
+
+## S15707
+- title: Masking content
+- publisher: Microsoft Learn (Clarity)
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Strict, Balanced, Relaxed; mask by element and by attribute; admin
+  only; new recordings only; CSS not masked
+
+## S15708
+- title: How Users Perceive Security During the Checkout Flow
+- publisher: Baymard Institute
+- url: https://baymard.com/blog/perceived-security-of-payment-form
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2023 seal study; visual encapsulation; 19% abandon; layout bugs
+
+## S15709
+- title: Tips to get more reviews
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/3474122
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no incentives; QR code request; reply guidance; sign-in needed
+
+## S15710
+- title: [GA4] About data thresholds
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9383630
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: system defined; demographics and search queries withheld
+
+## S15711
+- title: Consent mode on websites and mobile apps
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9976101
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: cookieless pings; basic versus advanced; modelling
+
+## S15712
+- title: Data retention
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 2 or 14 months for event data; explorations limited to it
+
+## S15713
+- title: Avoid intrusive interstitials and dialogs
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/avoid-intrusive-interstitials
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: banners over interstitials; exempt gates; no redirects
+
+## S15714
+- title: Minimize A/B testing impact in Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/website-testing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no cloaking; canonical; 302; end tests
+
+## S15715
+- title: Understanding SC 2.5.8 Target Size (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 24 by 24 CSS px; spacing and other exceptions
+
+## S15716
+- title: Understanding SC 3.3.8 Accessible Authentication
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: no cognitive test without alternative
+
+## S15717
+- title: Web Vitals
+- publisher: web.dev
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at 75th percentile; lab limits
+
+## S15718
+- title: Cumulative Layout Shift (CLS)
+- publisher: web.dev
+- url: https://web.dev/articles/cls
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: session windows; 500 ms input exclusion; causes
+
+## S15719
+- title: Largest Contentful Paint (LCP)
+- publisher: web.dev
+- url: https://web.dev/articles/lcp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: includes redirect and first-byte delay; 2.5 s good
+
+## S15720
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dir in markup; logical properties; dir=auto and bdi
+
+## S15721
+- title: Button
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/components/button/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sentence-case action wording; one default button; alignment
+
+## S15722
+- title: Cart Abandonment Rate: 50 Statistics (2026)
+- publisher: Baymard Institute
+- url: https://baymard.com/lists/cart-abandonment-rate
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 70.22% average; reasons distribution; 12 to 14 element checkout
+
+## S15723
+- title: Brand guidelines, Google Pay API
+- publisher: Google for Developers
+- url: https://developers.google.com/pay/api/web/guides/brand-guidelines
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: official button; exact name; primary option; guest checkout
+
+## S15724
+- title: What is Tabby?
+- publisher: Tabby
+- url: https://docs.tabby.ai/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: BNPL in the UAE; online, in-store, pay-next-month
+
+## S15725
+- title: Error message
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/components/error-message/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: say what and how to fix; summary; keep answers; not-eligible pages
+
+## S15726
+- title: Fogg Behavior Model
+- publisher: BJ Fogg
+- url: https://behaviormodel.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: behaviour needs motivation, ability and a prompt together
+
+## S15727
+- title: Question pages
+- publisher: GOV.UK Design System
+- url: https://design-system.service.gov.uk/patterns/question-pages/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: start by asking one question per page

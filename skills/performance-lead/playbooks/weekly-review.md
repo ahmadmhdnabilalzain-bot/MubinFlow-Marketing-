@@ -1,5 +1,8 @@
 # Playbook: the weekly performance review
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 **Trigger.** Every week on a fixed day (Monday morning UAE time, so
 the weekend is complete; Sunday evening is wrong because Friday and
 Saturday conversions are still arriving).
@@ -93,6 +96,23 @@ condition.
 ## Output example
 
 [Daleel weekly plan](../examples/daleel-optimisation-plan.md).
+
+## Choosing
+
+- Account with steady spend: the full review, deflated figures beside
+  claimed.
+- Account in a learning status: read the status first, leave the strategy
+  alone, and note the date learning ends.
+- Peak or sale week: daily command rules replace the weekly view.
+- A small account: the three numbers the client pays attention to (spend,
+  qualified leads, cost per qualified lead) and one action.
+- Month end: add the reconciliation to the business count.
+
+## More traps
+
+- Reading seven days when conversions lag longer.
+- Changing three things at once and logging none.
+- Reporting claimed results with no business-side count.
 
 ## Failure modes
 

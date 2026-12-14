@@ -1,5 +1,7 @@
 # Multi-location, franchise and local-market planning
 
+Verified: 2026-12-14 (Business Profile guidelines read that day [S15707]).
+
 Use for a client with three or more outlets, branches or franchisees
 in one or more emirates. Not for a single site (read the sector
 playbooks in industry-playbooks).
@@ -56,3 +58,36 @@ tier, and the spread between best and worst site.
 - Hub and spoke (one hub plan, spokes adapt): fits a mid-sized chain.
 Why not the others: full local freedom breaks the brand; no local
 room starves weak sites. Not run here: no site data was available.
+
+## Business Profile rules that shape the plan, read today
+
+- One profile per business or location; the name must be the real-world
+  name used on the sign and the website, with no taglines, store codes,
+  trademark signs or all-capital words; address, service area, hours and
+  category go in their own fields [S15707].
+- Choose the fewest categories that describe the core business [S15707].
+- The description may not carry links or lead on promotions and prices
+  [S15707].
+- Contact details of the business may be posted by the business; asking
+  customers for personal or confidential information is not allowed
+  [S15707].
+- Plan consequence: a franchise cannot name each outlet "Brand - Area -
+  Best Offer"; set one naming rule centrally and check each profile
+  against it [S15707][judgment].
+
+## Choosing a profile set-up
+
+- Three to ten outlets, one emirate: central brand and offer, local
+  hours, reviews and profile owners per outlet.
+- Many outlets across emirates: central rules with local catchment plans
+  and a named local owner per area.
+- Franchise: a one-page rule set for names, photos, replies and offers;
+  audit profiles quarterly.
+- One outlet that underperforms: read its profile, reviews and catchment
+  before shifting budget.
+
+## More traps
+
+- Duplicate profiles for one outlet after a move.
+- Keywords stuffed into names by a local manager.
+- One national offer that one outlet cannot honour.

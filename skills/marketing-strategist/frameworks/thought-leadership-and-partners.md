@@ -55,6 +55,22 @@ matter more.
    verifiable client data, test in a small pilot, and write the pass
    line first ([media buying brief](media-buying-brief.md)).
 
+## Choosing
+
+- Few buyers, long cycle, trust decides: named experts, case stories and
+  partner introductions. Does not fit: low-ticket consumer reach.
+- Regulated advice: every statement signed by a qualified person; no
+  guarantee wording.
+- A partner programme: a written scope, what each side brings and a
+  measure (introductions, qualified leads) before any joint content.
+- No spokesperson available: do not build thought leadership; use case
+  pages and reviews.
+
+## More traps
+
+- Thin opinion pieces rewriting news.
+- A partner's logo with no agreement.
+
 ## Failure modes
 
 - Content that is a product brochure. Detect: no point of view.

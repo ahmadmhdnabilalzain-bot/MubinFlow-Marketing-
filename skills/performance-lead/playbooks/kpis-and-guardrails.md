@@ -1,5 +1,8 @@
 # Playbook: set channel KPIs and guardrails
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 **Trigger.** A channel is added, a budget changes, or the weekly
 review shows a channel without written limits.
 **Inputs.** `budget-allocation` draft, unit economics, `measurement-
@@ -67,6 +70,23 @@ on), **target**, **floor** (the worst result tolerated), **ceiling**
   the specialist for the estimate and the lost share.
 - Targets are ranges for the first month, then a number.
 - Guardrails change only by a written entry in the change log.
+
+## Choosing
+
+- Capture channels: cost per qualified lead as the KPI; floor on lead
+  quality; ceiling at the allowable CPA.
+- Creation channels: reach quality and branded search lift as the KPI;
+  guardrails on frequency and cost per new customer.
+- Capacity-bound clients: a ceiling on spend by diary load.
+- Lead quality weak: add a sales-accepted rate guardrail before raising
+  volume.
+- New channel: a test budget and a written exit rule.
+
+## More traps
+
+- Guardrails with no owner or no action when breached.
+- Cost per lead falling while quality falls.
+- Setting a floor so low it never fires.
 
 ## Failure modes
 

@@ -115,6 +115,41 @@ the source row, never a person's name.
 - Ramadan and Eid copy changes hours and delivery lines; update them
   with the client's real hours.
 
+## Error messages, read 2026-12-14 [S15725]
+
+- Show an error next to the field and in a summary at the top of the page;
+  use the same words in both [S15725].
+- Say what went wrong and how to fix it, in plain, positive language; skip
+  "valid" and "invalid"; give no example in the message when an example is
+  on screen [S15725].
+- Do not clear what the person typed: keep both the passing and failing
+  answers [S15725].
+- Do not use an error for something the user cannot fix (not eligible, no
+  capacity); send them to a page that explains and says what to do next
+  [S15725].
+- Mark the message in red after the label and hint, with a red border on
+  the field, and add a hidden "Error:" prefix for screen readers [S15725];
+  colour alone is not enough ([accessibility](accessibility-for-conversion.md)).
+  In Arabic pages translate the prefix [S15725].
+
+## Choosing
+
+- Form with validation errors: fix messages first; a defect needs no test.
+- Button and label wording: follow the action-wording model in
+  [calls to action](calls-to-action.md); test only with traffic.
+- Arabic page: have the arabic-editor write the error lines, not a
+  translation of the English ones.
+- Not-eligible or sold-out states: a plain page with the next step, not a
+  red error.
+- Phone field rejecting valid UAE numbers: loosen the rule (accept the
+  +971 and 05 forms) before rewriting words.
+
+## More traps
+
+- Messages that blame ("you entered...") rather than help.
+- "Please try again" with no reason.
+- Resetting the form after a failed submit.
+
 ## Common failures
 
 - "Submit" and "Click here". Catch: read every button without its

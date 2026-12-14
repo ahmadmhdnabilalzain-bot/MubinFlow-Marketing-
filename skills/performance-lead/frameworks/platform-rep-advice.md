@@ -1,5 +1,8 @@
 # Weighing advice from platform representatives
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Use this when a Google, Meta, TikTok, LinkedIn or marketplace
 representative, or an in-platform recommendation, proposes a change.
 Representatives are often useful and are paid on spend growth;
@@ -121,6 +124,25 @@ Reject nothing by reflex. When the claimed lever lines up with your
 own diagnosis (for example you already see lost share to budget on
 the best campaigns), a rep's call can save a month. The test is
 cheap; blind rejection is not.
+
+## Choosing
+
+- Advice raises spend (broader targeting, new type, auto-apply): test the
+  marginal return before accepting.
+- Advice lowers cost or fixes a tracking fault: check the evidence and
+  accept with a log entry.
+- Advice from a rep about a programme or badge: ask what it costs and what
+  it changes in the account; accept only if it removes work.
+- Recommendation tab suggestion: read the cause named by the status (see
+  [automation governance](automation-governance.md)); never auto-apply.
+- A rep's case study: a hypothesis, not a forecast; ask for the sample and
+  the period.
+
+## More traps
+
+- Taking the optimisation score as a goal.
+- Agreeing in the meeting; reply in writing with your conditions.
+- Letting the rep contact the client directly about budget.
 
 ## Failure modes
 

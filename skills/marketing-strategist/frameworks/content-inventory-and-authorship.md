@@ -55,6 +55,24 @@ advisers). Rules:
 4. If pieces per week exceed what the team can make, cut scope, not
    review. Done when each piece has an owner and a date.
 
+## Choosing
+
+- Large old site: inventory first; merge, update or retire thin pages
+  before new content [S15704].
+- Pages written by staff with first-hand knowledge: keep, add the author's
+  role and a review date; people-first questions pass more easily
+  [S15704].
+- AI-assisted drafts: allowed only with a named human who checks facts and
+  adds what the client alone knows [S15705]; no scaled production.
+- Several authors with one voice: a short author guide and a review step.
+- Content with a regulated claim: the named signer before publication.
+
+## More traps
+
+- Ghost authors and invented bios.
+- Updating a date without changing the page.
+- Publishing many near-duplicate pages for variants of one question.
+
 ## Failure modes
 
 - Commissioning new work while a good old talk sits unused.

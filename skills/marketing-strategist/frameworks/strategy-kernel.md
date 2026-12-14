@@ -1,5 +1,9 @@
 # Strategy kernel: diagnosis, guiding policy, coherent actions
 
+Verified: 2026-12-14. The Rumelt essay [S28] could not be re-read today
+(the publisher page returned no text); its claims below are those held
+from the 2026-12-06 read, and everything else is marked [judgment].
+
 ## When to use
 
 To judge any draft: is it a strategy or a list of tactics? Use at the
@@ -51,6 +55,58 @@ technicians cannot serve. Actions: fix call tracking and negatives
 a Business Profile review drive for Al Ain; pre-peak contract
 offer to past customers; throttle rules by capacity. Excluded: brand
 awareness video, a new Dubai service area, Instagram influencer work.
+
+## Advanced use
+
+- **Name the hallmarks, not the verdict.** The essay lists four marks of
+  bad strategy: fluff, failure to face the challenge, mistaking goals
+  for strategy, and bad strategic objectives [S28]. In a review, quote the
+  sentence that shows the mark; do not write "this is bad strategy".
+- **Diagnose by simplifying.** A diagnosis is a choice of which
+  complexity to ignore. Write three candidate diagnoses, each one
+  sentence, then pick the one that, if fixed, moves the most; say why
+  the other two are not chosen [judgment].
+- **Proximate objectives.** A policy needs a goal close enough to reach in
+  a quarter that tests the policy: for example "answer 90 per cent of
+  enquiries in two minutes by week 6", not "grow leads" [judgment]. If
+  the proximate objective is met and the result does not move, the
+  diagnosis was wrong: go back, do not add actions.
+- **Coherence check.** Draw the actions as rows and the others they help
+  or hurt as columns; an action that undercuts another (cut price and
+  premium positioning) is a conflict to resolve before the plan ships
+  [judgment].
+- **Pre-mortem.** Ask: it is six months on and this failed; what is the
+  most likely reason? Write the top two and a check for each in the
+  plan's risk lines [judgment].
+- **Three versions only.** One page, then a 5-line version for the owner,
+  then the full document. If the one page does not stand alone, the
+  document will not rescue it.
+
+## Choosing
+
+- A new client with data in hand: the kernel from the diagnosis up. Does
+  not fit: a client who has already bought a channel plan and wants it
+  blessed. Near alternative: a review against the five tests, with a
+  written objection.
+- A small owner-run business: kernel on one page, three actions, a
+  proximate objective in 30 days.
+- A client with a capacity limit (Daleel-type): the diagnosis must name
+  the limit first; a growth policy that ignores it is bad strategy.
+- A multi-service client with several goals: one kernel per goal only if
+  the goals do not share capacity; otherwise rank them and run one.
+- A brief that is only a channel request ("we need Instagram"): ask for
+  the obstacle; if none exists, the output is a diagnosis task, not a
+  channel plan.
+
+## More traps
+
+- A policy so wide that no action is excluded; fix by writing the
+  exclusion list first.
+- A diagnosis that is the client's wish ("people don't know us") with no
+  evidence; demand a number or a quote.
+- Calling the actions the strategy and the policy the "vision".
+- Treating the kernel as fixed: review it at each quarterly reset
+  ([review and refresh](../playbooks/review-refresh.md)).
 
 ## Failure modes
 

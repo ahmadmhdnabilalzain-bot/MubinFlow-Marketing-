@@ -1,5 +1,8 @@
 # Playbook: allocate budget and set pacing
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 **Trigger.** Start of a month, a budget change, a new channel, or the
 monthly review.
 **Inputs.** `work-request` (a client ask to change a budget),
@@ -75,6 +78,22 @@ VAT and currency basis are stated.
 ## Output example
 
 [Rimal Roastery allocation](../examples/rimal-budget-allocation.md).
+
+## Choosing
+
+- New budget, no history: a test share (about 10 to 20 per cent
+  [judgment]) across two channels, floors on capture.
+- Steady accounts: shift by marginal return in 15 to 25 per cent steps.
+- Peak month: follow the seasonality file, with a reserve held back.
+- Client with a hard cap: allocate by the channel whose marginal return
+  is highest and cut the one under break-even first.
+- A channel with no click evidence: fund in a step, not weekly tuning.
+
+## More traps
+
+- Allocating by last month's claimed ROAS.
+- No reserve, so a good week cannot be funded.
+- Pacing by calendar days when delivery is back-loaded.
 
 ## Failure modes
 

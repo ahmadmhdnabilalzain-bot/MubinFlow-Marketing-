@@ -1,5 +1,8 @@
 # Playbook: usability tests, interviews and exit surveys
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Trigger: the funnel shows where people leave and the cause is unknown;
 a new page or prototype needs checking before launch; or a hypothesis
 needs evidence beyond analytics. Output: a research note with
@@ -116,6 +119,24 @@ Residual risk line, copied into every note: "Model runs miss real
 emotion, hesitation and the reasons a person leaves for an hour and
 returns. The runs show where a task breaks, not how people felt. The
 second source and the live exit survey carry that gap."
+
+## Choosing
+
+- A flow with an unknown drop step: moderated test with five people of the
+  target segment, think-aloud, one task each.
+- Quick check of a prototype: unmoderated with a task and a success
+  measure; do not read it as a rate.
+- Motives and objections: interviews about the last purchase, not future
+  intent.
+- Arabic flow: sessions in Arabic by a native moderator; a translated
+  script from English misses wording problems.
+- Under five people available: run what you have, label it a pilot.
+
+## More traps
+
+- Leading the participant to the answer.
+- Debriefing before everyone has finished and merging notes early.
+- Treating one participant's quote as a finding.
 
 ## Failure modes
 

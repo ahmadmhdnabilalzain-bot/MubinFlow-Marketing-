@@ -1,6 +1,6 @@
 # Organic and paid distribution
 
-Verified: 2026-12-06.
+Verified: 2026-12-06. Search Console help read 2026-12-14 [S15709].
 
 ## When to use
 
@@ -84,6 +84,39 @@ weeks to villa owners in Abu Dhabi as a hook. The summer booking offer
 is written separately for paid: first-line statement of the service,
 the area, the response time and the booking tap. The reply-thread
 series ("send us your sound, we tell you the cause") stays organic.
+
+## Reading organic Search data, read 2026-12-14 [S15709]
+
+- Search Console counts an impression when a link appears in the results
+  page whether or not it was scrolled into view, except inside carousels
+  and expanding widgets where it must be scrolled or expanded; position
+  is a relative rank, 1 being topmost, shown for Search results only
+  [S15709].
+- Clicks, impressions and position attach to the canonical URL, and the
+  heuristics are subject to change [S15709]. Quote the date range.
+- Use it to see which queries the client already wins organically before
+  paying for them (with Auction insights for the paid side); a query
+  where the client ranks first and the paid click would have come free is
+  a candidate to cap.
+
+## Choosing
+
+- Query already ranks 1 to 3 with strong clicks: do not pay for the same
+  intent without an offer or a competitor reason.
+- Query with strong demand and weak ranking: paid now, content for the
+  slow route.
+- Piece made for organic reach: adapt for paid only if the hook works
+  without context.
+- Small budget: put it where intent is highest (search, maps), and keep
+  organic for proof and help.
+- No Search Console access: ask the client to add the agency; plan
+  nothing organic from guesses.
+
+## More traps
+
+- Comparing impressions between Search and social as if equal.
+- Reading average position as a ranking for one query.
+- Cutting paid on a query because organic is fine on mobile only.
 
 ## Failure modes
 

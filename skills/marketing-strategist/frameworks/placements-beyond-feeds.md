@@ -82,6 +82,22 @@ doctor's name and the booking QR, looped at seven seconds, no sound,
 only claims already approved by the medical director. The e-mail
 carries a still with a link and the same offer text as the booking page.
 
+## Choosing
+
+- Piece will run on screens or outdoor: write the brief for a silent,
+  glanceable placement with one idea and legible text.
+- Piece reused in email or on a page: cut a version with its own subject or
+  heading; do not drop the feed cut in unchanged.
+- Piece shown in a search or video placement: the first seconds carry the
+  message with the sound off.
+- Several places, one budget: produce one master in the safest frame and
+  adapt (specs belong to the platform specs pack).
+
+## More traps
+
+- Text in a feed safe zone that a screen crops.
+- An ad that needs sound in a place that has none.
+
 ## Failure modes
 
 - A feed video pasted onto a lobby screen with unreadable text.

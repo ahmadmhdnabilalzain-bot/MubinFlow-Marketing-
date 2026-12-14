@@ -1,6 +1,6 @@
 # Recruitment and employer content as a goal
 
-Verified: 2026-12-06.
+Verified: 2026-12-06. Google job posting page read 2026-12-14 [S15708].
 
 ## When to use
 
@@ -78,6 +78,38 @@ two short testimonials from technicians who consented, and the careers
 page with hours and pay structure as the client approves. KPI:
 qualified applications and cost per qualified application, read
 against the hires made by the end of March.
+
+## Google job search listing, read 2026-12-14 [S15708]
+
+- JobPosting structured data makes a posting eligible for Google's job
+  experience with logo, reviews and details, and lets jobseekers filter by
+  location or title [S15708].
+- Put it on the most detailed leaf page for each job; use canonical URLs
+  when copies exist under several URLs; keep list and search pages out of
+  the sitemap [S15708].
+- Not allowed: markup on pages that list no job, incomplete job
+  descriptions, and postings that impersonate another person or employer
+  [S15708]. Remove the markup when the job is filled [S15708].
+- A recruitment line in a plan therefore includes a careers page with
+  complete descriptions, one URL per job and markup owned by the web
+  developer [S15708][judgment].
+
+## Choosing
+
+- Many roles, steady hiring: structured careers pages, job markup and a
+  referral line; paid social only for scarce roles.
+- One or two urgent roles: direct outreach, a short paid push to a named
+  audience, a clear apply route in Arabic and English.
+- Weak employer brand: reviews, day-in-the-life content and honest pay
+  ranges before spend.
+- Hiring is the growth limit (technicians, drivers): make recruitment its
+  own objective with its own cost per hire.
+
+## More traps
+
+- Job pages with no pay or location and an "email us" route.
+- Markup left on after a role closes.
+- Counting applicants without counting hires.
 
 ## Failure modes
 

@@ -99,6 +99,40 @@ testimonial, 10% community; the offer posts carry a booking cut-off
 and end on a fixed date; the filter-care help pieces are reviewed in
 October.
 
+## What Google says about people-first content, read 2026-12-14
+
+- Google's guidance tests content with questions such as: is the main
+  heading descriptive and not exaggerated; is the content made mainly to
+  win search rankings; are you using extensive automation across many
+  topics; are you mainly summarising what others say; will readers need to
+  search again [S15704].
+- For generative AI search it says the same best practices apply, and that
+  "AEO" and "GEO" work is, from Google's side, SEO; non-commodity content
+  with a unique first-hand view matters most, and pages written only to
+  cover every fan-out query risk the scaled content abuse policy
+  [S15705].
+- Plan consequence: every help piece must hold something the client alone
+  knows (a price range, a method, a case, a local rule), not a summary of
+  other pages [S15705][judgment].
+
+## Choosing
+
+- Client with expertise and few staff: fewer, deeper pieces with first-hand
+  detail; one hub series. Does not fit: a weekly volume plan.
+- Client wanting AI visibility: improve the existing key pages and facts
+  before adding new ones; accurate, current pages and clear structure.
+  Near alternative: reviews and listings that supply the same facts.
+- A calendar built by a tool or by AI: keep the planning and the client's
+  facts; every piece needs a named person who can verify it.
+- Large archive: audit before adding (content inventory file); prune
+  or merge thin pages.
+
+## More traps
+
+- Building one page per possible phrasing of one question.
+- Hero content with no help pieces to catch the demand.
+- A series launched without 12 episodes of capacity.
+
 ## Failure modes
 
 - A feed that is all one type.

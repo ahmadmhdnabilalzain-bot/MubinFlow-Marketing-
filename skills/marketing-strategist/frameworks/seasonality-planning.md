@@ -93,6 +93,25 @@ band set per metric (cost per customer, new customers, repeat share),
 each with its action and owner. Gates that release a reserve are in
 [forecast](../playbooks/budget-forecast.md) step 9. [judgment]
 
+## Choosing
+
+- 24 months of orders available: build the index from orders, use Trends
+  only to check the shape.
+- Under 12 months of data: use search shape as a proxy and label it.
+- Event-driven demand (Ramadan, back to school, White Friday): plan the
+  ramp weeks before and the tail after, not only the peak.
+- Weather- or tourism-led demand: size residents and visitors separately.
+- Moving dates: take them from the UAE market pack's calendar and plan
+  with a one-day window either side until the date is announced.
+- Capacity-bound business: the peak is a capacity plan first and a
+  marketing plan second.
+
+## More traps
+
+- Using last year's dates for a moving holiday.
+- Planning spend flat across weeks whose auction cost differs.
+- Ignoring the quiet weeks that follow a peak.
+
 ## Failure modes
 
 - Applying last year's dates. Re-check every year.

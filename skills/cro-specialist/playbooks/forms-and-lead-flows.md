@@ -1,5 +1,8 @@
 # Playbook: optimise forms and lead flows
 
+Verified: 2026-12-14 (GOV.UK question-page pattern read 2026-12-14 [S15727];
+rest is method.)
+
 Trigger: low form completion, poor lead quality, slow response, or a
 phone-first business. Output: findings and a spec section in a
 `cro-audit` or `landing-page-spec`. Effort: 2 to 4 hours.
@@ -112,6 +115,24 @@ automation.
   than the form on mobile.
 - If sales say lead quality fell, measure qualified rate before
   touching the form.
+
+## Choosing
+
+- Service enquiry on mobile: name and phone plus one qualifying field,
+  WhatsApp as the alternative. Does not fit: a ten-field form.
+- High-value or regulated service: more fields but in steps, with progress
+  shown, one question per step to start with, as the GOV.UK question-page
+  pattern advises [S15727].
+- Need to qualify leads: ask the field that sorts them last; measure
+  lead quality, not only completions (see benchmarks and lead quality).
+- Event registration: the open-day pattern above with instant confirmation.
+- Returning customers: pre-fill and offer sign-in; do not re-ask.
+
+## More traps
+
+- Optional and required fields not marked.
+- A form that rejects valid phone formats.
+- No confirmation message or no reply promise after submit.
 
 ## Failure modes
 

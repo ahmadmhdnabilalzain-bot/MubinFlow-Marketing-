@@ -58,3 +58,39 @@ Change one thing, log it, and read the next day's delivery.
   seller lines that authorise them; a node not listed in the
   publisher's file can be treated as unauthorised [S50].
 - The person places and signs every order; you check the numbers.
+
+## Advanced reads [judgment]
+
+- **Required run-rate.** Remaining goal divided by remaining days, against
+  the planned daily rate; if it is more than 1.25 times the plan, no
+  setting change will recover it and the make-good conversation starts
+  now, not at the end.
+- **Back-loaded flights.** Some inventory (a takeover, a sponsorship)
+  delivers by date, not by count; judge those on days live and share of
+  voice, not on the delivery ratio.
+- **Counter gap.** Compare the buyer's and publisher's counts for the same
+  three days; a gap over the tolerance in the order is raised before
+  more delivery, with both logs attached.
+- **Make-good value.** Value extra days or a credit at the contracted
+  rate, not at a rate card, and check the make-good lands in a period
+  with comparable demand (not after Eid week).
+
+## Choosing
+
+- Under-delivering with a pool smaller than the goal: widen one filter or
+  cut the goal; do not raise the cap. Near alternative: add a second
+  placement.
+- Under-delivering with a tag fault: fix the tag, then ask for the make-
+  good days from the first live date.
+- Over-delivering on a per-day rate: ask whether the cap can be set;
+  over-delivery rarely earns a refund.
+- A sponsorship with no count: agree a proof (screenshots by date, share
+  of voice report) in the order before it starts.
+- Small budget: avoid guaranteed buys; use an auction channel where the
+  system paces itself.
+
+## More traps
+
+- Accepting a report with no date stamp or time zone.
+- Judging a three-day flight on daily pace.
+- Paying the invoice before the final delivery report.

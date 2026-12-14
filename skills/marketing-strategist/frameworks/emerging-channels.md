@@ -39,6 +39,38 @@ whether it earns a place; the specialist pack holds the method.
 - **Outdoor and radio**: see
   [offline and earned media](offline-and-earned-media.md).
 
+## Evidence read today
+
+- Google's own guide to generative AI search says SEO best practice still
+  applies because the features draw on core ranking and quality systems,
+  using retrieval from the index and query fan-out; it calls AEO and GEO
+  work SEO and warns about third-party advice that promises more [S15705].
+  So an "AI search" line in a plan is a content-quality and accuracy
+  line, never a promise of a citation.
+- WhatsApp Business messaging requires opt-in from the recipient, honours
+  any opt-out, allows business-initiated chats only with approved message
+  templates, and allows free replies inside the 24-hour window that each
+  user message opens [S15706]. A broadcast plan without opt-in records
+  fails the test above.
+
+## Choosing
+
+- Buyer researches by question (clinic, school, advisory): AI search and
+  help content; test with a monthly question audit. Does not fit: a
+  product bought on impulse.
+- Existing customer list with consent: WhatsApp and email lifecycle; pilot
+  with a template and a holdout.
+- No list, no consent: do not start a WhatsApp broadcast line; build opt-in
+  first.
+- Trend channel with no client buyer evidence: a pilot at no more than 10
+  per cent of a quarter's budget with a pass line, or decline.
+
+## More traps
+
+- Quoting a vendor "GEO" case study as a forecast.
+- Counting WhatsApp sends as reach.
+- A pilot with no pass line written first.
+
 ## Verdict rules
 
 - No asset, so not applicable: no app means app marketing is "never";

@@ -83,6 +83,23 @@ to prospecting and capture.
 - Platform "lift" studies are the platform grading itself: use them
   as a directional input, not as proof.
 
+## Choosing
+
+- Platform and till disagree by more than the tolerance: audit windows,
+  duplicates and consent before any decision.
+- Decision over AED 10,000 a month on attribution: a holdout or geo test.
+- Setting change on a platform: log it and mark the chart; do not compare
+  across the date without the note.
+- Consent rate falling: report the effect on counts, not as a performance
+  fall.
+- Different platforms using different windows: pick one business-side
+  count as the arbiter.
+
+## More traps
+
+- Letting a rep change attribution settings in a call.
+- Comparing months across a setting change.
+
 ## Failure modes
 
 - Changing windows or conversion goals mid-flight.

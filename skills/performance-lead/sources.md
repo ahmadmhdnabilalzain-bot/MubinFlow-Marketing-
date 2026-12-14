@@ -1095,3 +1095,104 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: forecasts refreshed daily from the last 7 to 10 days adjusted for
   seasonality; depend on bid, budget, ad quality and landing page; plan weekly
   when markets move
+
+## S15708
+- title: About Conversion Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12003020
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: not open to all accounts; users and geography study types; iCPA
+  and iROAS metrics
+
+## S15709
+- title: An introduction to Meridian
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian/docs/basics/about-the-project
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open-source MMM; ROI, response curves, allocation; priors;
+  controls; geo- level data
+
+## S15710
+- title: About Target ROAS bidding
+- publisher: Google
+- url: https://support.google.com/google-ads/answer/6268637
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: minimums by campaign type; value rules; 2x daily spend; no bid adj
+
+## S15711
+- title: About attribution models
+- publisher: Google
+- url: https://support.google.com/google-ads/answer/6259715
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: last click and data-driven only; others migrated
+
+## S15712
+- title: Get started with attribution
+- publisher: Google
+- url: https://support.google.com/analytics/answer/10596866
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: three GA4 models; direct excluded
+
+## S15713
+- title: About impression share
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2497703
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: definition; competitive-auction estimate; dash meaning
+
+## S15714
+- title: About Performance Max campaigns
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/10724817
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: inventory; exact match priority; controls; final URL expansion
+
+## S15715
+- title: About responsive search ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7684791
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3 to 15 headlines, 2 to 4 descriptions; pinning; limits
+
+## S15716
+- title: About Ad Strength for responsive search ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9921843
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rating not an auction input; vendor averages; sitelinks
+
+## S15717
+- title: About bid strategy statuses
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6263057
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: learning up to 7 days; limited causes; misconfigured
+
+## S15718
+- title: About Smart Bidding
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7065882
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Smart Bidding strategies; label change June 2026

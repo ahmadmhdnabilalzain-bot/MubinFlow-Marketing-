@@ -1,5 +1,8 @@
 # Playbook: optimise store conversion
 
+Verified: 2026-12-14 (method file; no vendor page governs it; the Choosing
+and traps sections added today are the agency's own judgment.)
+
 Trigger: an e-commerce client (Rimal Roastery) with weak product-page,
 basket or checkout rates. Output: findings and tests in a `cro-audit`.
 Effort: 1 to 2 days. Shared store practice is in the
@@ -70,6 +73,22 @@ reviews, discount history.
 - The Baymard checkout study covers 272 usability test sessions across
   many sites [S7]; samples from outside the UAE; check against UAE
   behaviour with the store's own recordings.
+
+## Choosing
+
+- Product page weak, traffic good: price clarity, delivery and returns
+  near the buy button, images and reviews.
+- Basket abandonment high: total cost up front, guest checkout, payment
+  options (see friction and wallets).
+- Mobile far below desktop: speed and tap targets before copy.
+- Low traffic store: fix defects, no tests; read before and after.
+- Cash-on-delivery heavy: refusal handling and confirmation by WhatsApp
+  before dispatch.
+
+## More traps
+
+- Optimising add-to-basket while checkout loses the sale.
+- Counting placed orders instead of delivered.
 
 ## Failure modes
 

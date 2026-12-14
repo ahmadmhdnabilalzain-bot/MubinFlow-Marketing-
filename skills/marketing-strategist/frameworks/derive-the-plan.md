@@ -1,5 +1,8 @@
 # Derive the plan from the business
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 Use when the client is not a marketer and has not named formats
 (LEDGER 4fy). Do not use to override a clear request: that wins.
 
@@ -83,6 +86,20 @@ graphics on TikTok. Choice: LinkedIn and Instagram, 50% carousels and
 40% pictures. Then "pictures only": carousels stay (they are
 pictures), reels drop, and the line says it leaves out films of the
 owner.
+
+## Choosing
+
+- Client states a format: follow it; derive only what is missing.
+- Client not a marketer: derive from the business, platforms where its buyer
+  is, a small mix and a one-line plan.
+- Media source unknown: ask which source supplies the figures before any
+  forecast.
+- Conflicting platforms: pick by evidence of where buyers are.
+
+## More traps
+
+- Deriving a plan the client cannot staff.
+- Over-riding a clear request with a clever alternative.
 
 ## Failure modes
 - One generic mix for every client.

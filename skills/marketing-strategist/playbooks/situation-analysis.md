@@ -1,5 +1,8 @@
 # Playbook: situation analysis
 
+Verified: 2026-12-14 (method file; the Choosing and traps sections added
+today are the agency's own judgment, no vendor page governs it).
+
 Produces the `research-dossier` ([template](../templates/research-dossier.md)).
 
 ## Trigger
@@ -106,6 +109,22 @@ already ask it, and the account manager is never asked to chase it.
    capacity and budget are; say what would settle it.
 4. Leave what needs a value to mean anything (the targets, the budget
    split) to the documents that wait for it; the engine names the fields.
+
+## Choosing
+
+- Client with data: read the data first, then the market; no desk tour.
+- Client who gave only a website: the website route above, with
+  assumptions marked.
+- Quarterly refresh: only what changed; carry forward the rest with its
+  date.
+- Local service: costed reach test and counted rivals; no national figures.
+- Regulated sector: the compliance owner reads the findings that touch
+  claims.
+
+## More traps
+
+- A dossier with sources undated.
+- Findings that no decision uses.
 
 ## Decision points
 

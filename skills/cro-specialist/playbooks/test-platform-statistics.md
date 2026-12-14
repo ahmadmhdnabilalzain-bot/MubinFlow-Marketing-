@@ -84,6 +84,46 @@ change worth acting on, run length, and who may stop the test.
 - Platform feature lists change; confirm the current page before
   quoting one [unverified].
 
+## GrowthBook settings, re-read 2026-12-14 [S4206]
+
+- Default engine is Bayesian with an improper, uninformative prior, so
+  prior knowledge does not shape results unless you switch it on.
+  "Proper prior" is an organisation setting: a normal distribution, mean
+  0 and standard deviation 0.3, meaning about 68 per cent of effects lie
+  within plus or minus 30 per cent and 95 per cent within 60 per cent
+  [S4206]. A prior that wide is weak; with a handful of visits chance to
+  win still swings.
+- The frequentist engine runs two-sample t-tests on relative change, with
+  CUPED and sequential testing as options [S4206]. CUPED exists for both
+  engines [S4206].
+- Built-in checks: sample ratio mismatch (for example 48 against 52 when
+  50/50 was planned) and multiple exposures (a person saw both arms)
+  [S4206]. Treat either alert as a stop, not a note.
+- Multiple-testing corrections exist for the frequentist engine only
+  [S4206]. Many metrics on a Bayesian result raise false positives; name
+  one primary metric first.
+
+## Choosing
+
+- Client wants a fixed end date and a yes or no: frequentist, fixed
+  horizon, no looks. Does not fit: a client who will check daily.
+- Client will look daily or stop early: sequential frequentist, accept
+  the power loss, or Bayesian with a written ship rule (chance to win and
+  expected loss).
+- Mostly new visitors (the usual small UAE site): no CUPED; spend the
+  effort on one bold change.
+- Logged-in or repeat base (membership, shop with returning buyers):
+  CUPED on, with the pre-period stated.
+- Fewer than about 30 conversions per arm in the planned run: no formal
+  test; use [low-traffic pages](low-traffic-pages.md).
+
+## More traps
+
+- Reading chance to win above 95 per cent after two days as final.
+- Turning on proper priors after seeing the data.
+- Reporting uplift with no interval.
+- Running two tests on overlapping pages and reading each alone.
+
 ## Quality gate
 
 `check-cro-tooling.mjs` blocks a test with no sample size, a stop on
