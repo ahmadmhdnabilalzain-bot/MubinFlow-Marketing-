@@ -1,5 +1,7 @@
 # Playbook: make the email signature
 
+Verified: 2026-12-14 (Gmail and Microsoft help pages read today).
+
 ## Trigger
 
 The kit list has an email signature, for one person or a template for
@@ -77,3 +79,14 @@ Half a day for the template; minutes per extra person.
   redesign its site; the logo vanishes then.
 - Banner block: a campaign, as a swap-in. Misfit: a permanent layout.
 - Outlook-safe inline styles: always. Misfit: none.
+
+## Sourced figures and traps
+
+- Gmail: up to 10,000 characters in a signature, read today [S1].
+  The count includes HTML markup, so a table layout with inline CSS
+  reaches it sooner than the visible text suggests.
+- The 600 px width and the 10 KB target are [judgment]: no mail
+  vendor publishes a signature width. Outlook for Windows draws mail
+  with Word's engine, so test there first [S17202].
+- Trap: a signature pasted into Gmail settings is stored as the
+  client's own copy; later changes to our file do not reach it.

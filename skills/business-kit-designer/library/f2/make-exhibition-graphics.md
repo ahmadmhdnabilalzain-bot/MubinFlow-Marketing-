@@ -1,5 +1,7 @@
 # Playbook: make exhibition graphics, roll-ups and banners
 
+Verified: 2026-12-14 (roller banner maker page re-read today).
+
 ## Trigger
 
 A client exhibits at a trade show, a mall activation or a conference:
@@ -104,3 +106,16 @@ frame: the shell scheme includes one.
 ## Effort
 
 Five hours, plus the contractor's approval time.
+
+## Sourced figures and traps
+
+- Re-read today: the maker sets an 800 x 2000 mm banner up at
+  806 x 2006 mm, 3 mm extra all round, and says the bottom section,
+  usually about 70 to 100 mm, rolls into the base and is hidden
+  [S5230]. Step 4 keeps 150 to 200 mm [judgment] as a safer
+  figure; where the maker's template shows a smaller zone, the
+  template governs, never our figure.
+- The same page puts a safe area of 5 to 10 mm inside the trim and
+  advises outlining fonts before export [S5230]; for Arabic,
+  outlining loses the shaping, so supply a flattened PDF made after
+  the shaping check [judgment].

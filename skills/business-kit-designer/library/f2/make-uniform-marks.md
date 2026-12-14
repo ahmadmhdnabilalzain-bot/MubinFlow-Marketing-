@@ -1,5 +1,7 @@
 # Playbook: make uniform and workwear marks
 
+Verified: 2026-12-14 (embroidery size pages re-read today).
+
 ## Trigger
 
 A client wants a logo or name on polos, shirts, jackets, caps, aprons,
@@ -98,3 +100,15 @@ pieces, no gain. Why not sublimation: cotton.
 ## Effort
 
 Three hours, plus the workshop's digitising turnaround.
+
+## Sourced figures and traps
+
+- Re-read today: capitals 0.25 in (6 mm) or more are safe; 4 to 5 mm
+  only on stable fabric, 60 wt thread, 65/9 or 70/10 needle and block
+  letters; under 4 mm is texture; lowercase by x-height 4 mm or more
+  [S5215].
+- Left chest: 3.5 to 4 in wide (about 89 to 102 mm), 3 to 4 in below
+  the shoulder seam and 4 to 5 in from centre front [S5216].
+- Trap: Arabic joins and dots need more than the Latin minimum; the
+  7 mm line in step 5 is [judgment], so ask the digitiser for a
+  stitched sample before the run.
