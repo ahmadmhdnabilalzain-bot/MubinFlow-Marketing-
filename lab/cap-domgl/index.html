@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en-GB" data-gl="off">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dune studies | DOM to WebGL lab</title>
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+  <header class="top"><span class="logo">DUNE/LAB</span>
+    <span class="badge" id="badge">DOM</span></header>
+  <main>
+    <section class="intro">
+      <h1>Dune studies</h1>
+      <p>Eight still images. Real <code>img</code> elements stay in the
+        page for layout, search and screen readers; one fixed canvas
+        draws them, bends them with scroll speed, ripples them under the
+        pointer and opens one as a full-screen hero.</p>
+    </section>
+    <section class="grid" id="grid">
+      <article class="card card--0">
+        <a class="tile" href="#hero" data-plane data-title="Amber ridge"
+           data-note="Study 01">
+          <img src="/img/dune-01.jpg" width="960" height="1200"
+               alt="Warm orange dunes under a low sun" loading="eager">
+        </a>
+        <p class="meta">STUDY 01 · DESERT LIGHT</p>
+        <h3>Amber ridge</h3>
+      </article>
+      <article class="card card--1">
+        <a class="tile" href="#hero" data-plane data-title="Blue hour"
+           data-note="Study 02">
+          <img src="/img/dune-02.jpg" width="960" height="1200"
+               alt="Teal dunes in blue evening light" loading="eager">
+        </a>
+        <p class="meta">STUDY 02 · DESERT LIGHT</p>
+        <h3>Blue hour</h3>
+      </article>
+      <article class="card card--2">
+        <a class="tile" href="#hero" data-plane data-title="Sand and salt"
+           data-note="Study 03">
+          <img src="/img/dune-03.jpg" width="960" height="1200"
+               alt="Cream dunes with brown shadows" loading="eager">
+        </a>
+        <p class="meta">STUDY 03 · DESERT LIGHT</p>
+        <h3>Sand and salt</h3>
+      </article>
+      <article class="card card--3">
+        <a class="tile" href="#hero" data-plane data-title="Violet haze"
+           data-note="Study 04">
+          <img src="/img/dune-04.jpg" width="960" height="1200"
+               alt="Violet dunes under pink haze" loading="eager">
+        </a>
+        <p class="meta">STUDY 04 · DESERT LIGHT</p>
+        <h3>Violet haze</h3>
+      </article>
+      <article class="card card--0">
+        <a class="tile" href="#hero" data-plane data-title="Oasis edge"
+           data-note="Study 05">
+          <img src="/img/dune-05.jpg" width="960" height="1200"
+               alt="Green oasis edge between dark dunes" loading="eager">
+        </a>
+        <p class="meta">STUDY 05 · DESERT LIGHT</p>
+        <h3>Oasis edge</h3>
+      </article>
+      <article class="card card--1">
+        <a class="tile" href="#hero" data-plane data-title="Ember dunes"
+           data-note="Study 06">
+          <img src="/img/dune-06.jpg" width="960" height="1200"
+               alt="Ember coloured ridges at sunset" loading="eager">
+        </a>
+        <p class="meta">STUDY 06 · DESERT LIGHT</p>
+        <h3>Ember dunes</h3>
+      </article>
+      <article class="card card--2">
+        <a class="tile" href="#hero" data-plane data-title="Night drift"
+           data-note="Study 07">
+          <img src="/img/dune-07.jpg" width="960" height="1200"
+               alt="Indigo dunes at night" loading="eager">
+        </a>
+        <p class="meta">STUDY 07 · DESERT LIGHT</p>
+        <h3>Night drift</h3>
+      </article>
+      <article class="card card--3">
+        <a class="tile" href="#hero" data-plane data-title="Pale basin"
+           data-note="Study 08">
+          <img src="/img/dune-08.jpg" width="960" height="1200"
+               alt="Pale grey basin in soft light" loading="eager">
+        </a>
+        <p class="meta">STUDY 08 · DESERT LIGHT</p>
+        <h3>Pale basin</h3>
+      </article>
+    </section>
+    <footer class="foot"><p>Self-made images, CC0. Neutral demo content.</p>
+    </footer>
+  </main>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <section class="hero" id="hero" role="dialog" aria-modal="true"
+           aria-labelledby="hero-title" tabindex="-1" hidden>
+    <img class="hero__img" alt="" src="">
+    <div class="hero__text"><p class="meta">DESERT LIGHT</p>
+      <h2 id="hero-title"></h2>
+      <button type="button" data-close>Close</button></div>
+  </section>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

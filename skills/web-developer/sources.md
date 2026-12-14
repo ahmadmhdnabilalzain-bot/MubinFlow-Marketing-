@@ -7036,3 +7036,24 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: File list, sizes and authors for Camera_01 and
   studio_small_09 (1k hdr 1,615,248 bytes)
+## S39600
+- title: Observed live: lusion.co/projects canvas and DOM
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/projects
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Two-column project grid with rounded thumbnails and tag
+  line plus title captions under each; one fixed full-viewport
+  canvas (1440x900, position fixed) and zero img or video elements in
+  the DOM, so thumbnails are drawn only in the canvas
+## S39601
+- title: Observed live: lusion.co home hero
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: Rounded full-width hero panel holding a real-time 3D scene
+  that scrolls away with the page; three canvases at 1440x900; the
+  phone capture timed out under software GL (not measured)
