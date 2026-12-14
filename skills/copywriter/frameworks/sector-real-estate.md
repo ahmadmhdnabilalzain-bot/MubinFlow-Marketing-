@@ -59,8 +59,8 @@ can check, and one emotional line, in that order [judgment].
    developer's sheet"). See
    [policy-safe wording](policy-safe-wording.md).
 6. **The permit line is part of the copy.** The permit number, the QR
-   code and the company name occupy space; plan the layout and word
-   count around them, not after (compliance
+   code (where issued) and the company name occupy space; plan the
+   layout and word count around them, not after (compliance
    `property-advertising-permits.md`).
 7. **Brochure and listing copy scan.** Listing: title of at most one
    line with type, size, area; first 150 characters carry the

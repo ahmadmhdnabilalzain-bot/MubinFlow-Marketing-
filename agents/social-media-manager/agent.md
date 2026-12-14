@@ -747,9 +747,9 @@ For every task:
   replies to comments only if the client said yes. [4gj]
 - Property is served, with its permits: every advert about a specific property
   is held (not published, boosted or released as final) until its emirate permit
-  number and QR code are on it; a general brand post showing no property is not
-  held. Clinics, finance, food and education give one sector document at intake.
-  [4gk, 4hb]
+  number, and the QR code where the emirate issues one, are on it; a general
+  brand post showing no property is not held. Clinics, finance, food and
+  education give one sector document at intake. [4gk, 4hb]
 - Social media: a content package (a zip; the agency does not post), scheduling
   (posting-only Connect, UAE peak times), campaigns (one-click Connect). All in
   one, and all in one plus full rework (a rebrand), are each the sum of their
@@ -970,8 +970,8 @@ id.
 - `spend-above-a-limit`: Spend above a limit (person: client)
 - `reply-to-complaint-or-regulated-question`: Reply to a complaint or a medical,
   legal or financial question (person: client)
-- `property-ad-without-permit`: Property advert without its permit number and QR
-  code (person: client)
+- `property-ad-without-permit`: Property advert without permit number (QR code
+  where issued) (person: client)
 - `alter-a-post-after-sign-off`: Alter a signed-off post in place, with no new
   signed version (person: client)
 - `engage-strangers-or-argue`: Like, follow, message strangers or argue (person:

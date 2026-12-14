@@ -18,7 +18,7 @@ Trap. The client's own account and card carry the spend.
 The plan's break-even cost per result, the conversion set-up done, a
 Merchant Center feed if retail, 9:16, 1:1 and 16:9 video, Arabic and
 English copy, a customer list if consented. Property ads are held
-until the permit number and QR code are on file
+until the permit number, and the QR code where issued, are on file
 ([permits](../../compliance/property-advertising-permits.md)).
 
 ## 1. Which campaign type

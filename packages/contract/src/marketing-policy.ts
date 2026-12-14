@@ -1895,7 +1895,7 @@ export const MARKETING_NEVER = [
   },
   {
     id: "property-ad-without-permit",
-    what: "Property advert without its permit number and QR code",
+    what: "Property advert without permit number (QR code where issued)",
     person: "client",
   },
   {

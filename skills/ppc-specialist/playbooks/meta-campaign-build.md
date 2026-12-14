@@ -19,7 +19,7 @@ rules), the plan's break-even cost per result, the monthly cap, the
 post or reel chosen, the client's customer list if consented, the
 site and its pixel status. Sectors: cafes, salons, clinics, retail,
 fitness, education, home services, events, property (held until its
-permit number and QR code are on file;
+permit number, and the QR code where issued, are on file;
 [permits](../../compliance/property-advertising-permits.md)).
 
 ## 1. Goal, objective and performance goal

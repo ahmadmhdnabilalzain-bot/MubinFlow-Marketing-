@@ -25,12 +25,12 @@ names. If the client uses another term, record theirs.
 
 "To publish the three property pieces we need: your trade licence;
 your RERA registration numbers (company ORN and each broker's BRN);
-and, for each of the three pieces, its Trakheesi permit number and QR
-code, or your written note that you will obtain them and send them
-before release. For the tower, please also send the project
-registration and the escrow account reference, and the marketing
-agreement with the developer. Until the permit number and QR code are
-on a piece, we hold it: not published, not boosted, not sent to you as
+and, for each of the three pieces, its Trakheesi permit number and QR code
+(where issued), or your written note that you will obtain them and send them
+before release. For the tower, please also send the project registration and the
+escrow account reference, and the marketing agreement with the developer. Until
+the permit number, and the QR code where issued, are on a piece, we hold it: not
+published, not boosted, not sent to you as
 final. The anniversary post can go ahead."
 
 ## What is recorded

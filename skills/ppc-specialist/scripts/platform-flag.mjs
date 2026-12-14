@@ -3,7 +3,8 @@ export const flag = (setting, severity, reason, fix) =>
   ({ setting, severity, reason, fix });
 
 // A build about a specific property is held until the advertising permit
-// number and QR code are on file (LEDGER 4hb). Which emirate's permit,
+// number and, where the emirate issues one, QR code are on file
+// (LEDGER 4hb). Which emirate's permit,
 // and what the advert must show: compliance
 // `property-advertising-permits.md`. A general brand build with
 // `showsSpecificProperty: false` is not held.
@@ -13,7 +14,7 @@ export function permitFlags(b) {
   const p = b.permit || {};
   const missing = [];
   if (!String(p.number || '').trim()) missing.push('number');
-  if (!p.qr) missing.push('QR code');
+  if (!p.qr && p.qrNotIssued !== true) missing.push('QR code');
   if (!missing.length) return [];
   return [flag('permit', 'error',
     `A specific-property advert has no permit ${missing.join(' or ')}.`,

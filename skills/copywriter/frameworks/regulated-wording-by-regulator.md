@@ -47,9 +47,9 @@ do with them at the keyboard.
 - Rulebook route: the emirate's real-estate regulator and its permit
   system (Dubai: the Land Department's regulator; Abu Dhabi: its
   own registry). Detail: `property-advertising-permits.md`.
-- **Lines you leave room for**: the permit number and QR code on each
-  advert, the advertiser's name as on the permit, the company name.
-  Plan the word count around them.
+- **Lines you leave room for**: the permit number and the QR code
+  (where issued) on each advert, the advertiser's name as on the
+  permit, the company name. Plan the word count around them.
 - **Words you do not write**: guaranteed returns, "ready" for an
   unfinished building, a distance in minutes without a map source, a
   render shown as the finished product. Label renders "artist's

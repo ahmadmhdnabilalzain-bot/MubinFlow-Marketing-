@@ -106,6 +106,22 @@ test('property build without permit and housing category', () => {
   assert.ok(s.includes('special ad category'));
 });
 
+test('property build: no QR code needed where none is issued', () => {
+  const b = sound();
+  b.client.sector = 'property';
+  b.permit = { number: 'P-1', qrNotIssued: true };
+  b.specialCategory = 'HOUSING';
+  b.audience.excludesCustomers = true;
+  assert.ok(!settings(b).includes('permit'));
+});
+
+test('property build: a number alone, QR code missing, is held', () => {
+  const b = sound();
+  b.client.sector = 'property';
+  b.permit = { number: 'P-1' };
+  assert.ok(settings(b).includes('permit'));
+});
+
 test('property build with permit and housing category', () => {
   const b = sound();
   b.client.sector = 'property';

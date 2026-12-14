@@ -106,8 +106,8 @@ if the client is both broker and developer: the two buy differently.
   [compliance](../compliance/SKILL.md), file
   `advertiser-and-creator-permits.md`.
 - Every advertisement about a specific property needs the regulator's
-  permit before it runs, and is held until the permit number and QR
-  code are on it; see the flags below and
+  permit before it runs, and is held until the permit number, and the
+  QR code where issued, are on it; see the flags below and
   [compliance](../compliance/SKILL.md), file
   `property-advertising-permits.md`.
 
@@ -209,11 +209,10 @@ break-even rule, not forecasts; cost per lead rises as spend scales.
 ## Regulatory flags
 
 Rule of the agency: a specific-property advertisement is held until its
-permit number and QR code are on it; a general brand post showing no
-specific property is not held. Intake asks the client for the trade
-licence, the broker or developer registration and each property's
-permit. All of it, per emirate, is in
-[compliance](../compliance/SKILL.md), file
+permit number, and the QR code where issued, are on it; a general
+brand post showing no specific property is not held. Intake asks the client for
+the trade licence, the broker or developer registration and each property's
+permit. All of it, per emirate, is in [compliance](../compliance/SKILL.md), file
 `property-advertising-permits.md`; this list is the short form.
 
 - Dubai: the Dubai Land Department and its regulator RERA require a
@@ -248,9 +247,9 @@ permit. All of it, per emirate, is in
 
 1. Days 1 to 14: collect the trade licence, the broker or developer
    registration and each property's permit; hold adverts until the
-   permit number and QR code are on them; collect unit data; confirm Oqood and
-   escrow references for off-plan stock; set up WhatsApp, CRM fields
-   and conversion tracking; audit lead response time.
+   permit number, and the QR code where issued, are on them; collect
+   unit data; confirm Oqood and escrow references for off-plan stock; set
+   up WhatsApp, CRM fields and conversion tracking; audit lead response time.
 2. Days 15 to 45: run two offers per audience; measure cost per viewing
    held; kill any ad with no viewing after AED 5,000 spent [judgment].
 3. Days 46 to 90: scale the one project that produces viewings; add

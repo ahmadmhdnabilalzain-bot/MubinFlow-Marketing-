@@ -18,9 +18,9 @@ Intake answers (offer, destination, who answers leads), the plan's
 break-even cost per result, the monthly cap, vertical creative (9:16),
 the site and its pixel status, any creator agreement. Sectors: cafes,
 salons, clinics, retail, fitness, education, home services, events.
-Property ads are held until the permit number and QR code are on file;
-whether TikTok has a housing category is [unverified]: check its
-policy page.
+Property ads are held until the permit number, and the QR code where
+issued, are on file; whether TikTok has a housing category is
+[unverified]: check its policy page.
 
 ## 1. Goal, objective and Smart+ or manual
 

@@ -145,7 +145,7 @@ Reply to a complaint or a medical, legal or financial question
 Person: client.
 
 #### `property-ad-without-permit`
-Property advert without its permit number and QR code
+Property advert without permit number (QR code where issued)
 Person: client.
 
 #### `regulated-advert-without-approval`

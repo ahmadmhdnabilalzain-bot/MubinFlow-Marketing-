@@ -116,8 +116,8 @@ in paid campaigns.
   permit. Dubai: a Trakheesi permit number and QR code, fees stated by
   the Land Department [S96]. Abu Dhabi, Ras Al Khaimah and others:
   [compliance](../compliance/property-advertising-permits.md). The ad
-  is held until the number and QR code are on it. Meta: declare the
-  housing special ad category [S39310].
+  is held until the number, and the QR code where issued, are on it.
+  Meta: declare the housing special ad category [S39310].
 - Alcohol: not allowed on Meta in the UAE [S101].
 - Gaming: licensed operators only on Google [S102]; it stays a
   compliance stop whatever the platform allows.

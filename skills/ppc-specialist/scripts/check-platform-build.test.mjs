@@ -109,6 +109,20 @@ test('a specific-property build is held without its permit', () => {
   assert.ok(!checkPlatform(b).some((x) => x.setting === 'permit'));
 });
 
+test('no QR code needed where the emirate issues none', () => {
+  const b = tiktok(); b.client.sector = 'property';
+  b.permit = { number: 'P-1', qrNotIssued: true };
+  assert.ok(!checkPlatform(b).some((x) => x.setting === 'permit'));
+});
+
+test('a number with neither QR code nor a no-QR note is held', () => {
+  const b = tiktok(); b.client.sector = 'property';
+  b.permit = { number: 'P-1' };
+  const f = checkPlatform(b).find((x) => x.setting === 'permit');
+  assert.equal(f.severity, 'error');
+  assert.ok(f.reason.includes('QR code'));
+});
+
 test('a general property brand build is not held', () => {
   const b = tiktok(); b.client.sector = 'property';
   b.showsSpecificProperty = false;
