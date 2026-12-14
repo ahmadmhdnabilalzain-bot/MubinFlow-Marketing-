@@ -138,11 +138,11 @@ to the job folder.
   plates to sit in register, and a hairline with 0.1 mm of drift looks
   fringed. Large solids may use a rich black the printer names.
 - Total ink is C+M+Y+K added up. A coated profile commonly allows
-  300% [S8][S112]. Uncoated paper takes less ink before it sets off and
-  dries slowly; a conversion service lists 280% for PSO Uncoated v3
-  [S113]. Ask the printer for the figure for the stock and the profile
-  in writing; do not assume. A printer may cut anything above its limit
-  automatically, which shifts the colour you approved [S112].
+  300% [S8][S112]. Uncoated takes less ink: 280% for PSO Uncoated v3
+  [S113], 300% the profile ceiling [S33600]; see print-review.md. Ask
+  the printer for the figure for the stock in writing. A printer may
+  cut anything above its limit, which shifts the approved colour
+  [S112].
 - Coated cover and uncoated inside pages need different profiles. One
   conversion for both is the common mistake.
 
