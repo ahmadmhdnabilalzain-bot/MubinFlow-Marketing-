@@ -74,3 +74,22 @@
 25. [selection] Cite the survey or the head's post in a client
     document? Answer: the head's post; the survey is second-hand
     [S20310] [S173].
+26. [expert] A caption carries 12 hashtags from an old template. What
+    happens on Instagram? Answer: Help says up to 5 tags; with more
+    the comment will not post [S20311].
+27. [expert] An aggregator account is out of recommendations. How does
+    it return? Answer: a significant share of its last 30 days must be
+    original; check Account Status and appeal if wrong; a border,
+    watermark or credit does not count [S60].
+28. [selection] TikTok caption: stuff hashtags or choose a few?
+    Answer: hashtags are one listed input among sound, length,
+    language and region; use few and relevant [S79].
+29. [expert] Which two YouTube signals does Help name for retention?
+    Answer: average view duration and average percentage viewed
+    [S39].
+30. [expert] The weekly report compares Shorts views before and after
+    March 2025. Answer: views changed to start or replay with no
+    minimum watch; note the break, use Engaged views to compare [S38].
+31. [expert] The Instagram audience panel is blank for Last 7 days.
+    Answer: it needs preset timeframes and reach over 100; try Last
+    30 days [S157].

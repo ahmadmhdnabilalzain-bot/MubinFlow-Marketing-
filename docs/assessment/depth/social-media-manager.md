@@ -182,6 +182,8 @@ Facebook developer live best-practice page (404), Firecrawl (credits).
 - 2>3 frameworks/reels-scorecard.md - first-hand quote replaces survey
 - 3>3 library/m6/live-settings-and-encoders.md - Facebook, LinkedIn read
 - 3>3 frameworks/api-limits.md - Instagram and Facebook lines re-read
+- 2>3 frameworks/social-seo.md - Help, TikTok, YouTube pages read
+- 2>3 playbooks/weekly-report.md - insight windows read
 - 2>2 tools.md - schedulers read; Later [unverified]; no Choosing
 - 2>2 library/f3/tiktok-shop-and-live.md - TikTok pages unreadable
 - 2>2 playbooks/live-and-event-coverage.md - TikTok figures unread

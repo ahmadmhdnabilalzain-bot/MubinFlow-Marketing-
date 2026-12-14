@@ -364,18 +364,23 @@ page was opened.
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/11914225
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: video ranking signals, format neutrality, external factors
+- supports: video ranking signals, format neutrality, external factors; re-
+  read 2026-12-14: no format favoured; ranking by performance and viewer
+  personalisation; average view duration and average percentage viewed as
+  signals
 
 ## S40
 - title: How YouTube recommendations work
 - publisher: YouTube Help
 - url: https://support.google.com/youtube/answer/16089387
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: recommendation signals
+- supports: recommendation signals; re-read 2026-12-14: primary signals: watch
+  and search history, subscriptions, likes, dislikes, not-interested,
+  satisfaction surveys; AI-made videos recommended as broadly
 
 ## S41
 - title: Quota costs and default quota
@@ -558,9 +563,13 @@ page was opened.
 - publisher: Instagram Creators
 - url: https://creators.instagram.com/blog/rewarding-original-creators-on-instagram
 - published: 2026-04-30
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: originality, aggregator demotion
+- supports: originality, aggregator demotion; re-read 2026-12-14: April 30,
+  2026 update extends originality rules to photos and carousels; ineligible
+  aggregators return after a significant share of original posts in a rolling
+  30 days; Account Status shows limits and appeals; border, watermark,
+  subtitles or a credit do not count as material edits
 
 ## S61
 - title: Helping creators find new audiences (recommendations and originality)
@@ -748,9 +757,11 @@ page was opened.
 - publisher: TikTok (Transparency Centre)
 - url: https://www.tiktok.com/transparency/en/recommendation-system/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: For You drivers
+- supports: For You drivers; re-read 2026-12-14: signals include the video
+  hashtags, soundtrack, length, language, region and posting time; viewers can
+  filter keywords or hashtags; accounts under 16 are not recommended
 
 ## S80
 - title: How TikTok recommends videos #ForYou
@@ -2865,3 +2876,13 @@ page was opened.
 - supports: top three ranking signals are watch time, likes and sends;
   check average watch time, likes per reach and sends per reach; likes
   slightly more important for connected, sends for unconnected
+## S20311
+- title: Use hashtags on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/351460621611097
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 5 tags on a post; more than 5 and the comment will
+  not post; tags in caption or comments; private profiles do not show
+  on hashtag pages
