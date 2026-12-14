@@ -7038,8 +7038,6 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
   studio_small_09 (1k hdr 1,615,248 bytes)
 ## S39460
 - title: Observed live: lusion.co hero, scroll and ground colour
-## S39300
-- title: Observed live: lusion.co hero in software GL
 - publisher: Lusion (observed, not copied)
 - url: https://lusion.co/
 - published: n.d.
@@ -7164,6 +7162,13 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: Each package ships the SIL Open Font License 1.1 text; the
   "full" Latin file of Roboto Flex and Fraunces carries every axis; Noto
   Sans Arabic ships wght and wdth (read from the installed packages)
+## S39300
+- title: Observed live: lusion.co hero in software GL
+- publisher: Lusion (observed, not copied)
+- url: https://lusion.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
 - supports: Hero is a glossy 3D cluster in a rounded frame with a
   prismatic refractive streak near the pointer; loader counter before
   it; phone gets a 375x812 full-viewport canvas
