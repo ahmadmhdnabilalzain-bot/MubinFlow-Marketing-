@@ -1095,3 +1095,66 @@ pages refused automated access; every Adobe fact is tagged
   prohibited use; plain-English summary still mentions end-user fees while
   the agreement has no fee clause; termination for breach and amendment by
   posting
+
+## S12510
+- title: Understanding SC 2.2.2 Pause, Stop, Hide (Level A)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: moving content that starts automatically, lasts more than five
+  seconds and sits beside other content needs a pause, stop or hide control
+  unless essential
+
+## S12511
+- title: Understanding SC 2.3.3 Animation from Interactions (Level AAA)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: motion animation triggered by interaction can be disabled unless
+  essential
+
+## S12512
+- title: prefers-reduced-motion media feature
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: detects the setting that minimises non-essential motion; Baseline
+  widely available
+
+## S12513
+- title: Executing UX Animations: Duration and Motion Characteristics
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/animation-duration/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: most animations 100 to 500 ms; feedback about 100 ms; large screen
+  changes 200 to 300 ms; 500 ms starts to drag; entering slightly longer than
+  exiting; opacity changes can cost performance
+
+## S12514
+- title: prefers-reduced-motion: Sometimes less movement is more
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: parallax and scroll animation can trigger vestibular reactions:
+  dizziness, nausea, migraine; reduce rather than remove where motion carries
+  meaning
+
+## S12515
+- title: Understanding SC 1.4.3 Contrast (Minimum)
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 4.5:1 for normal text; contrast ratio and relative
+  luminance definitions

@@ -50,6 +50,51 @@ time, so fix the worst template first and stop when it passes. [judgment]
    manager clutter, review widgets), split heavy scripts, defer
    non-critical code.
 
+## LCP broken into four parts (web.dev, read 2026-12-14)
+
+Every LCP time is the sum of four parts with no gap [S12204]:
+
+- Time to first byte, about 40%: fix redirects, cache, hosting region.
+- Resource load delay, under 10%: `fetchpriority=high`, preload, never
+  lazy-load the hero.
+- Resource load duration, about 40%: image format, size, CDN.
+- Element render delay, under 10%: blocking CSS and scripts, client
+  rendering.
+
+Read the shares relative to each other, not as seconds; web.dev warns
+against turning them into absolute times, and that shrinking one part
+can move time into another (a smaller image can lengthen render
+delay) [S12204]. Method: record the four parts for the worst template
+in DevTools or CrUX, fix the part furthest above its share, re-record.
+A high time to first byte alone can make 2.5 s impossible [S12204].
+
+## INP broken into three parts
+
+An interaction is input delay (main thread busy), processing (the
+event handlers) and presentation delay (until the next frame paints)
+[S12205]. Fixes by part: cut long tasks and load-time script work for
+input delay; yield to the main thread and defer non-visual work for
+processing; shrink the DOM, use `content-visibility` and avoid layout
+thrashing for presentation delay [S12205]. A tag-manager chat or review
+widget is the usual input-delay source on UAE retail sites
+[judgment].
+
+## Choosing
+
+- Brief: "our Search Console report says poor". Pick the template
+  group, not the URL; fix the worst of LCP, CLS, INP there. Why not a
+  site-wide score push: the report groups by template.
+- Brief: "improve LCP on the home page". Four-part breakdown; if
+  time to first byte is the largest, talk to hosting and CDN before
+  touching images.
+- Brief: "INP is poor on checkout". Trace the interaction; remove
+  third-party scripts first, then yield in handlers. Why not a
+  rewrite: most cases are tags.
+- Brief: low-traffic site, "insufficient data". Use lab only to find
+  causes; report no pass or fail until field data exists.
+- Brief: "will this lift rankings". Say Google treats vitals as one
+  of many signals; justify spend by conversion [S24].
+
 ## UAE notes
 
 Visitors are mostly on mobile and on strong networks, but the test

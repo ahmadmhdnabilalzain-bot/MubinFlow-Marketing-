@@ -223,6 +223,7 @@ read client assurance.
 - [Sources](sources.md): read to check a cited fact.
 - [Security, AI ops, admin](g12-index.md): [files](library/g12/index.md).
 - [Improvement and service](library/l5/index.md): lean, SPC, causes, KPIs.
+- [Open-source tools](library/m4/index.md): backup, status, workflow.
 
 Shared: [uae-market](../uae-market/SKILL.md),
 [compliance](../compliance/SKILL.md), [measurement](../measurement/SKILL.md).

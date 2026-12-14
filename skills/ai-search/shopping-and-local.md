@@ -49,6 +49,51 @@ AI shopping and place answers.
 - Advertising inside assistants: platform and legal rules are in the
   [compliance](../compliance/SKILL.md) pack.
 
+## Feed rules that decide approval (Merchant Center, read today)
+
+- The UAE and AED are listed in Google's supported countries and
+  currencies table [S12206]. The Universal Commerce Protocol list is
+  separate and did not show the UAE [S34]; do not mix them.
+- `id`: required, 50 characters at most, one per product, the SKU where
+  possible, never changed on update, the same across languages
+  [S12205].
+- `title`: 150 characters at most; `description`: 5,000 at most
+  [S12205].
+- `price`: number plus ISO 4217 code (`199.00 AED`); it must match the
+  page, structured data and checkout. Outside the US and Canada the
+  price includes VAT; price 0 is not allowed except narrow cases;
+  every customer must be able to buy at it without joining a scheme
+  [S12205].
+- `availability`: `in_stock`, `out_of_stock`, `preorder`, `backorder`;
+  preorder and backorder need `availability_date`; an out-of-stock
+  item still shows its price on the page [S12205].
+- `gtin`: strongly recommended where one exists; 8 to 14 digits; never
+  invent one [S12205].
+- Images: main image at least 500 by 500 px, enforced from 31 January
+  2027; no watermark or promotional text; AI-generated images must
+  keep their IPTC metadata (for example TrainedAlgorithmicMedia)
+  [S12205].
+- The page and the feed must agree on price, stock and title; the
+  crawler checks. Fix at the source of truth, not in one place.
+
+## Choosing
+
+- Brief: "appear when people ask an assistant to compare products".
+  Feed first (Google Merchant Center), site text second. Why not
+  more blog posts: the product surface reads feeds.
+- Brief: service or local business, no catalogue. Business Profile
+  completeness and reviews; skip Merchant Center. Why not a feed:
+  nothing to list.
+- Brief: UAE retailer asking for "buy in ChatGPT". Say the programme
+  list on the day governs [S7]; do the feed work that serves Google
+  and ChatGPT alike; promise no date.
+- Brief: marketplace seller (Amazon.ae, Noon). The marketplace
+  listing is the feed; own-site work serves branded demand. Why not
+  duplicating copy: it breaks the unique-content rule.
+- Brief: multi-branch group. One Business Profile per location,
+  shared parent brand name; a store-locator page per branch with
+  hours in text.
+
 ## Output
 
 A feed and profile checklist with owner, status and date, per surface.

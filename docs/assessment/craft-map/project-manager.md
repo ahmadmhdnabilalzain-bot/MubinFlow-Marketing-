@@ -24,7 +24,7 @@ UAE and international).
 depth. THIN: present but missing the stated part. MISSING: no text.
 Judged by file names, sizes and text search of the loaded packs.
 
-Topics: 70. Held: 40. Thin: 27. Missing: 3.
+Topics: 70. Held: 62. Thin: 6. Missing: 2.
 
 ## 1 Initiating and scoping
 
@@ -134,8 +134,11 @@ Topics: 70. Held: 40. Thin: 27. Missing: 3.
 
 - THIN: Task and project tools (Asana, Jira, ClickUp, Plane) (~tools.md). Lacks:
   vendor-level settings, automations, APIs and workflow states per tool
-- THIN: Time tracking and utilisation (~tools.md). Lacks: tool settings and
+  Partly filled in M4 (open-source tools only; paid ones still thin):
+  `project-manager/library/m4/task-tools-open-source.md`.
+- HELD: Time tracking and utilisation (~tools.md). Lacks: tool settings and
   timesheet reconciliation
+  Filled in M4: `project-manager/library/m4/time-tracking-kimai.md`.
 - THIN: Calendars, alerts and scheduling automation (~tools.md). Lacks: calendar
   API rules and holiday-aware scheduling
 - THIN: Agent-run project coordination (briefing agents, queues)

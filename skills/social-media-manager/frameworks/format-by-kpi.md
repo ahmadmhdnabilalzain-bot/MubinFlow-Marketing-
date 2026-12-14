@@ -71,3 +71,18 @@ written in the calendar header.
 - Treating a B2C survey result as a rule for a B2B client.
 - Moving every post to reels because reels reached more: trust posts
   lose their saves.
+
+## Choosing
+
+- Reach job, any client: reel first. Not a carousel: the survey puts
+  reels first for reach, and the carousel is the save format. [S173]
+- Trust job, consumer client: carousel. Not a reel: saves fall when
+  every trust post becomes a reel.
+- Action job (DMs): in-feed video or a carousel with a DM prompt on the
+  last slide. Not an offer post every day: the one-in-five ceiling.
+- B2B client: reels for return and a document post on LinkedIn. Not a
+  B2C survey result applied unchanged.
+- A service near its cap: answer-and-book carousels. Not reach reels.
+- Unsure: run the same idea in two formats twice in a quarter. Not one
+  test: one pair is noise (see
+  [best time to post](best-time-to-post.md) for the sample lesson).

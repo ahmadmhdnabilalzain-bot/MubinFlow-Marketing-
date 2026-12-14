@@ -43,6 +43,31 @@ status plainly and avoid promising adoption.
 - Other agent protocols: none found on 2026-12-06 beyond the above;
   search was limited to the sources in this pack.
 
+## Testing a page as an agent sees it
+
+Google names three views an agent uses: a screenshot, the DOM and the
+accessibility tree [S35]. Run all three on the booking or checkout
+path: (1) a screenshot at phone width in a throttled run, (2) the
+rendered DOM with scripts on and off, (3) the accessibility tree from
+the browser's developer tools or Playwright's `ariaSnapshot`. Fail if
+a control has no name in the tree, if a price exists only as an
+image, or if a modal hides the form. Fix before any protocol work.
+
+## Choosing
+
+- Brief: lead-generation site (clinic, law, B2B). Forms with labels,
+  real buttons, no CAPTCHA wall on the form. Why not MCP or UCP:
+  nothing to transact.
+- Brief: UAE shop on a hosted platform. Feeds, product text, stable
+  checkout; watch UCP eligibility because UAE is not listed [S34].
+  Why not building an agent API: the platform owns checkout.
+- Brief: custom booking system with an API. Do the checklist, then
+  consider a read-only MCP server (hours, availability); no writes
+  until authentication and confirmation are designed.
+- Brief: "be ready for agents" with no specific task. Do the
+  accessibility fixes: they serve screen readers, agents and
+  conversion, and no protocol is lost.
+
 ## Decision rule
 
 - Brochure or lead-gen site: fix the checklist; skip protocols.
