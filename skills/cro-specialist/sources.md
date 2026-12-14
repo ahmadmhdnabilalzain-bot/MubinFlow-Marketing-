@@ -489,16 +489,6 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: mirroring layouts for right-to-left readers
 
-## S56
-- title: Manipulative online practices found on 148 out of 399 online shops
-  screened
-- publisher: European Commission
-- url: https://ec.europa.eu/commission/presscorner/api/files/document/print/en/ip_23_418/IP_23_418_EN.pdf
-- published: 2023-01-30
-- retrieved: 2026-12-06
-- tier: P
-- supports: EU sweep of fake countdown timers and hidden information
-
 ## S57
 - title: Dark patterns at scale: findings from a crawl of 11K shopping websites
 - publisher: Mathur et al. (arXiv)

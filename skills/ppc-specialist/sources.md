@@ -3545,8 +3545,9 @@
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: Ad Library does not cover ads shown in the UAE; ads appear within about 24 hours; an ad with one view is kept one
-  year after its last view; shows first and last shown, reach range, location
+- supports: Ad Library does not cover ads shown in the UAE; ads appear within
+  about 24 hours; an ad with one view is kept one year after its last view;
+  shows first and last shown, reach range, location
 
 ## S18815
 - title: About advertiser verification (My Ad Center)
