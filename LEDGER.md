@@ -5313,3 +5313,142 @@ The owner's words are in
   page transitions (Barba, Taxi, View Transitions, Next.js). Each is
   a capability unit or an addition to one. Spline is not used (paid,
   account-bound); its role is covered by three.js and R3F.
+
+### 4ix. Strict avoid list: no template patterns (owner, 14 Dec)
+
+- **Owner**: a strict avoid list of 12 anti-patterns: generic
+  three-column feature grids, cookie-cutter heroes, alternating rows,
+  boxed-in container monotony; default library looks, cliché AI
+  palettes, generic stock visuals, flat surfaces; static scroll,
+  basic hover fades, abrupt jumps, layout-thrashing animation.
+- **Decided**: `skills/web-developer/checklists/anti-patterns.md` is
+  binding on top of the minimum bar: any item on a page is a fail.
+  It is applied at plan, build and review, given to every running
+  capability unit, and added to the mechanical checker. Readings:
+  reduced motion gets a designed still version; running text keeps a
+  readable measure; the fixed light mubinflow.ae palette (4if) stays,
+  made rich with texture and depth.
+- **Runpod go (owner, 14 Dec, 21:13)**: "Runpod is fine." One RTX
+  4090 community pod (0.34 USD/h, 40 GB volume) started at 21:13 for
+  Blender Cycles renders, open-licence image models and GPU WebGL
+  benchmarks. Stopped when idle; total spend capped at 8 USD of the
+  9.33 USD prepaid balance. A larger machine or more spend goes back
+  to the owner.
+
+### 4iy. Lab visuals scored 1 out of 10 (owner, 14 Dec)
+
+- **Owner**: "The pictures are horrible. 1 out of 10 for me", on the
+  layout-system demo shots (flat arches, suns and waves in bento
+  tiles).
+- **Decided**: hand-drawn placeholder art (CSS or SVG blobs, arches,
+  suns, waves, star patterns, label-only tiles) is banned in every
+  lab, recipe and build. Every visual is real: art-directed generated
+  imagery, Blender renders, live WebGL, or real product interface.
+  Lead review is now side by side with the matching Eleken or Lapa
+  reference at the same viewport. Work that would not sit on that
+  reference site's page goes back, however clean its code. The lead's
+  own lenient pass ("sections good") was wrong and is withdrawn.
+
+### 4iz. Layout lab rebuilt as an immersive hero (owner, 14 Dec)
+
+- **Owner**: delete the CSS-grid layout demo and rebuild it from
+  scratch at Awwwards level. Rules: no CSS terms as copy; no flat SVG
+  clip-art; no stacked colour-block bands; full-viewport dark or
+  editorial canvas with depth, grain and atmospheric light; a 3D
+  WebGL hero with mouse-reactive light or shader distortion and
+  edge-to-edge kinetic type; Lenis plus GSAP ScrollTrigger pinning,
+  horizontal galleries and split-text reveals; magnetic links, a
+  cursor follower and hairline glass borders. Build the hero and
+  navigation first and lock the visual quality before going further.
+- **Correction (owner, same day)**: "I mentioned GSAP by mistake.
+  Avoid it." 4dx stands: no GSAP. Pinning, horizontal galleries and
+  split-text reveals are built with Lenis, Motion, CSS scroll-driven
+  animation and our own split code.
+- **Decided**: the hero is built in lab/cap-layoutsys/hero/ and the old
+  demos are deleted. The owner sees the hero, with the reference next
+  to it, before any further section is built.
+
+### 4ja. Every owner rule is the agent's rule (owner, 14 Dec)
+
+- **Owner**: all the avoid rules the owner shares (the 12-item list,
+  the placeholder-art ban, the hero rules, the earlier anti-slop
+  lists) must be rules the web agent itself follows, not only the
+  training units. The owner is not sure the agent follows them.
+- **Decided**: one binding never list in the web pack, read as step
+  one of every build and review, its item titles inline in SKILL.md
+  so they reach the generated agent's prompt, the taste pack's slop
+  lists folded in where they touch web work, and an adversarial eval
+  of tempting briefs. Then a cold build by the agent itself, audited
+  item by item, answers whether it follows them.
+
+### 4jb. No 2D SaaS widgets; the 3D scene is the page (owner, 14 Dec)
+
+- **Owner**: stop generating 2D HTML/CSS dashboard boxes, mock
+  browser windows, pill buttons and flat SaaS widgets. Wanted: a
+  spatial, Awwwards-calibre WebGL experience. Three, React Three
+  Fiber and drei; a full-screen interactive canvas as the centrepiece;
+  a sculptural hero object with GLSL distortion, environment light,
+  specular reflections and mouse-tilt physics; Lenis scroll driving
+  the camera through Z depth; massive editorial type, clamp(3rem,
+  8vw, 9rem), with mix-blend-mode and magnetic cursor over the canvas.
+  Show the live hero first.
+- **Decided**: the 2D widgets are on the never list. The live-demo
+  unit (dashboards, browser mock-ups) is closed. The hero brief
+  carries every requirement above. GSAP stays out per the owner's
+  correction under 4iz; the scroll-to-camera link uses Lenis directly.
+  The hero object is refractive glass typography, not a blob (4ix).
+  The owner gets a live link to the built hero.
+
+### 4jc. Do whatever is needed to upgrade the agent (owner, 14 Dec)
+
+- **Owner**: "Do whatever is needed. Our agent need to be upgraded
+  big time." Given in answer to the Secure-cloud GPU question.
+- **Decided**: one Secure-cloud RTX 4090 (0.89 USD/h) replaces the
+  community pods, three of which could not run CUDA (about 0.15 USD
+  spent). The lead takes the technical steps the upgrade needs
+  without asking. The 8 USD Runpod cap stands as the spending
+  guard-rail; going past it still goes back to the owner.
+
+### 4jd. The agent brings its own tools (owner, 14 Dec)
+
+- **Owner**: "And i dont want anything generated by you. The repo need
+  to have all the required tools and skills and plugins so the agent
+  uses them." Given after the question on reinstalling Blender on
+  every GPU machine.
+- **Decided**: the lead stops running GPU jobs for units. The
+  lead-run render pipeline is dropped and its pod is terminated;
+  nothing it made is used. The repository carries the full kit the
+  web agent needs and runs itself: project plugin and MCP settings,
+  the GPU studio scripts (setup, image model, Blender, job server and
+  client), and the recipes that tell the agent when and how to use
+  them. Mastery is judged only on what the agent produces with that
+  kit. The network-volume question (about 4.20 USD a month) is still
+  the owner's; the kit works with or without it.
+
+### 4je. Everything is for the agent, in the repo (owner, 14 Dec)
+
+- **Owner**: anything built, any rule set, is for the agent, not for
+  the lead; it must be in the repo. "When later customers are using
+  the website, doing the service, then you won't be there to help
+  them. So the agent will do it on his own."
+- **Decided**: a capability counts only when the production agent can
+  use it through the platform runner (`packages/runner`): its packs
+  and the tools in its agent file. Skills or plugins the lead loads in
+  a session, CLIs the agent cannot call, and samples the lead makes
+  do not count. The GPU studio becomes a Runpod Serverless backend
+  behind the agent's existing `media_make` and `media_render` tools.
+  Every trained capability is audited for a production path; any gap
+  is built into the platform, not worked around by the lead. The
+  proof of mastery is a build the agent runs itself on that path.
+
+### 4jf. Permanent GPU storage approved (owner, 14 Dec)
+
+- **Owner**: "Yea i approve", in answer to 60 GB of permanent Runpod
+  storage in EU-RO-1 at about 5.40 USD a month, with the RTX PRO 4000
+  there at 0.57 USD an hour.
+- **Decided**: a 60 GB Standard network volume in EU-RO-1 holds the
+  image model and Blender for the agent's GPU service, so no run
+  reinstalls them. It bills monthly until deleted; deleting it is the
+  owner's call. EUR-IS-2 cannot hold network volumes. GPU time stays
+  inside the 8 USD cap. The volume id lives in platform config, not
+  in this public file.
