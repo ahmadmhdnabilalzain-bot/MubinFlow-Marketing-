@@ -48,6 +48,10 @@ description: >-
 - "Is this just a wish or a religious phrase used to sell", "بإذن الله
   as a tag": [sensitivities](frameworks/sensitivities.md), "Everyday
   wish or sales tag".
+- "Eid on Tuesday", "Ramadan starts on the 1st", "Hijri date from a
+  library", "week starts on", "camel-tools": [numerals and dates](
+  frameworks/numerals-and-dates.md), "Not yet announced", and [locale
+  data](frameworks/locale-data-and-nlp-releases.md).
 - "Nine of twelve colleagues liked it": [attested usage](
   frameworks/attested-usage.md), "A small panel of people", then
   [intervals](../measurement/intervals.md).
@@ -166,7 +170,11 @@ Frameworks:
 - [Names](frameworks/names-and-transliteration.md): read when a name,
   brand or place crosses scripts.
 - [Numerals and dates](frameworks/numerals-and-dates.md): read when a
-  figure, date, time, price or Hijri reference appears.
+  figure, date, time, price or Hijri reference appears; "Not yet
+  announced" rules an unannounced religious date.
+- [Locale data and NLP releases](frameworks/locale-data-and-nlp-releases.md):
+  read for the UAE week start, Hijri era codes, CLDR, Unicode and
+  camel-tools releases, corpus sizes, one-source Hijri strings, yeh.
 Template, examples, checklist:
 - [Read report](templates/review-read-report.md): read to write a result.
 - [Rimal caption read](examples/rimal-caption-read.md): read for a

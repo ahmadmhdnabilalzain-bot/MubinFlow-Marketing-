@@ -53,6 +53,13 @@ ambiguous words) and run a separate vowel test on it; never say the
 round trip proved the vowels. Router words: "round trip",
 "unvowelled", "diacritics". [judgment]
 
+## Arabic NLP tools and locale data
+
+CLDR, Unicode and camel-tools releases, the UAE week start and its
+history, and corpus sizes: [locale data and NLP releases](
+frameworks/locale-data-and-nlp-releases.md). Matching text is
+normalised by fixed rules except yeh, which goes to the editor.
+
 ## References to hold open
 
 - Arabic-Arabic dictionaries for a word's meaning, not a bilingual
