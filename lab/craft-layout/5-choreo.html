@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scroll choreography</title>
+<link rel="stylesheet" href="/src/choreo.css">
+</head><body>
+<section class="ch"><div class="wrap">
+ <p class="eyebrow">A / entrance, staggered by range</p>
+ <h2 class="h2 ch-h" data-ar="يدخل المحتوى <span class='accent-word'>مع التمرير</span>">
+  Content arrives <span class="accent-word">with the scroll</span>.</h2>
+ <div class="cards3">
+  <div class="reveal"><b data-ar="أولاً">First</b><span>0.5 view()</span></div>
+  <div class="reveal"><b data-ar="ثانياً">Second</b><span>+7% range</span></div>
+  <div class="reveal"><b data-ar="ثالثاً">Third</b><span>+14% range</span></div>
+ </div></div></section>
+
+<section class="pin-wrap dark" style="background:var(--night);color:#eee9dd">
+ <div class="pin-stage">
+  <div class="pin-line" aria-live="off">
+   <span data-ar="اسأل.">Ask.</span>
+   <span data-ar="أجب <span class='accent-word'>مرة</span>.">Answer
+    <span class="accent-word">once</span>.</span>
+   <span data-ar="راجع.">Review.</span>
+  </div>
+  <div class="pin-bar"><i></i></div>
+ </div>
+</section>
+
+<section class="handoff" style="background:var(--paper)">
+ <div class="ch wrap"><p class="eyebrow">C / hand-off: diagonal wipe</p>
+  <h2 class="h2" data-ar="القسم التالي <span class='accent-word'>يكشف نفسه</span>">
+   The next section <span class="accent-word">reveals itself</span>.</h2></div>
+ <div class="wipe tone-green beat"><div class="wrap"><h2 class="h2"
+  data-ar="وصلنا">We arrived.</h2></div></div>
+</section>
+
+<div class="ground" id="gr" data-g="sand">
+ <section class="chap" data-ground="sand"><div class="wrap">
+  <p class="eyebrow">D / ground colour per chapter</p>
+  <h2 class="h2" data-ar="الفصل الأول">Chapter one: sand</h2></div></section>
+ <section class="chap" data-ground="green"><div class="wrap">
+  <h2 class="h2" data-ar="الفصل الثاني">Chapter two: green</h2></div></section>
+ <section class="chap" data-ground="night"><div class="wrap">
+  <h2 class="h2" data-ar="الفصل الثالث">Chapter three: night</h2></div></section>
+</div>
+
+<section class="mesh"><div class="wrap">
+ <p class="eyebrow" style="color:#fff">E / grain over a mesh gradient</p>
+ <h2 class="display" data-ar="ملمس <span class='accent-word'>يُرى</span>"
+  style="color:#fff">Texture you <span class="accent-word"
+  style="color:#fff">can see</span>.</h2></div></section>
+
+<section class="ch"><div class="wrap">
+ <p class="eyebrow">F / draggable cards, no GSAP</p>
+ <div class="drag-area" id="drag">
+  <div class="dcard" data-ar="اسحبني">Drag me</div>
+  <div class="dcard" style="background:var(--green)"
+   data-ar="أو اضغط الأسهم">or use arrows</div>
+  <div class="dcard" style="background:var(--signal);color:var(--ink)"
+   data-ar="وأفلتني">then throw</div>
+ </div></div></section>
+<script type="module">
+ import { mount } from '/src/shell.js'; mount('5-choreo');
+ import { revealFallback, grounds, draggable } from '/src/choreo.js';
+ revealFallback(); grounds(document.getElementById('gr'));
+ draggable(document.getElementById('drag'));
+</script></body></html>

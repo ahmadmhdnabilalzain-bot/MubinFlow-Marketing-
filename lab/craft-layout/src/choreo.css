@@ -1,0 +1,115 @@
+@import './base.css';
+@import './states.css';
+@import './chrome.css';
+.ch { padding-block: var(--section); }
+.ch-h { margin: 0 0 32px; }
+
+/* A. Entrance: CSS view() timeline; JS class fallback. */
+.reveal { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal { animation: rise linear both; animation-timeline: view();
+      animation-range: entry 5% entry 55%; }
+    .reveal:nth-child(2) { animation-range: entry 12% entry 62%; }
+    .reveal:nth-child(3) { animation-range: entry 19% entry 69%; }
+  }
+  @supports not (animation-timeline: view()) {
+    .reveal { opacity: 0; transform: translateY(28px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+    .reveal.in { opacity: 1; transform: none; }
+  }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(32px); }
+  to { opacity: 1; transform: none; } }
+.cards3 { display: grid; gap: var(--gutter); }
+@media (min-width: 720px) { .cards3 { grid-template-columns: repeat(3, 1fr); } }
+.cards3 > div { padding: 28px; border-radius: 20px; background: var(--paper-2);
+  min-height: 160px; display: grid; align-content: space-between; }
+.cards3 b { font-size: var(--fs-h3); letter-spacing: -0.02em; }
+
+/* B. Pin and scrub: tall wrapper, sticky stage, named view timeline. */
+.pin-wrap { height: 320vh; view-timeline: --pin block; }
+.pin-stage { position: sticky; top: 52px; height: calc(100vh - 52px);
+  display: grid; place-items: center; overflow: hidden; }
+.pin-line { position: relative; width: min(100% - 2 * var(--margin), 1100px);
+  height: 3.2em; font-size: var(--fs-display); line-height: 1; }
+.pin-line > span { position: absolute; inset: 0; display: flex;
+  align-items: center; gap: 0.22em; font-weight: 600;
+  letter-spacing: -0.04em; }
+.pin-bar { position: absolute; inset-inline: var(--margin); bottom: 28px;
+  height: 3px; background: var(--line); }
+.pin-bar i { display: block; height: 100%; background: var(--signal);
+  transform-origin: left; transform: scaleX(0); }
+[dir='rtl'] .pin-bar i { transform-origin: right; }
+.pin-line > span:not(:first-child) { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pin-wrap { timeline-scope: --pin; }
+    .pin-line > span { animation: step linear both; animation-timeline: --pin;
+      animation-range: contain 0% contain 100%; }
+    .pin-line > span:nth-child(1) { animation-name: s1; }
+    .pin-line > span:nth-child(2) { animation-name: s2; }
+    .pin-line > span:nth-child(3) { animation-name: s3; }
+    .pin-bar i { animation: fill linear both; animation-timeline: --pin;
+      animation-range: contain 0% contain 100%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pin-wrap { height: auto; } .pin-stage { position: static; height: auto;
+    padding-block: 48px; } .pin-line { height: auto; display: grid;
+    gap: 16px; } .pin-line > span { position: static; opacity: 1 !important; }
+  .pin-bar { display: none; } }
+@keyframes s1 { 0%, 24% { opacity: 1; transform: none; }
+  34%, 100% { opacity: 0; transform: translateY(-40px); } }
+@keyframes s2 { 0%, 26% { opacity: 0; transform: translateY(40px); }
+  38%, 58% { opacity: 1; transform: none; }
+  68%, 100% { opacity: 0; transform: translateY(-40px); } }
+@keyframes s3 { 0%, 60% { opacity: 0; transform: translateY(40px); }
+  72%, 100% { opacity: 1; transform: none; } }
+@keyframes fill { to { transform: scaleX(1); } }
+
+/* C. Hand-off: next section arrives through a diagonal clip-path wipe. */
+.handoff { position: relative; }
+.wipe { min-height: 80vh; display: grid; align-content: center;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .wipe { animation: wipe linear both; animation-timeline: view();
+      animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes wipe { from { clip-path: polygon(0 100%, 100% 100%, 100% 100%,
+  0 100%); } to { clip-path: polygon(0 -20%, 100% -20%, 100% 100%, 0 100%); } }
+[dir='rtl'] .wipe { transform: scaleX(1); }
+
+/* D. Ground colour per chapter (set by data-ground via IO). */
+.ground { transition: background-color 0.7s var(--ease), color 0.4s; }
+.ground[data-g='sand'] { background: var(--paper-2); }
+.ground[data-g='green'] { background: var(--green-d); color: #eee9dd; }
+.ground[data-g='night'] { background: var(--night); color: #eee9dd; }
+.chap { min-height: 70vh; display: grid; align-content: center;
+  padding-block: 64px; }
+
+/* E. Grain over a mesh gradient (feTurbulence, inline SVG). */
+.mesh { position: relative; min-height: 60vh; display: grid;
+  align-content: center; overflow: hidden; color: #fff;
+  background: radial-gradient(60% 80% at 15% 20%, #f0b43c 0, transparent 60%),
+  radial-gradient(60% 70% at 85% 30%, #0e6b58 0, transparent 60%),
+  radial-gradient(70% 80% at 50% 110%, #d2603a 0, transparent 60%), #0a1512; }
+.mesh::after { content: ''; position: absolute; inset: 0; opacity: 0.35;
+  mix-blend-mode: overlay; pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.mesh > * { position: relative; z-index: 1; }
+
+/* F. Draggable cards, no library. */
+.drag-area { position: relative; height: clamp(300px, 46vw, 420px);
+  background: var(--paper-2); border-radius: 24px; overflow: hidden;
+  touch-action: none; }
+.dcard { position: absolute; width: clamp(130px, 28vw, 220px); aspect-ratio:
+  4 / 3; border-radius: 16px; padding: 16px; font-weight: 600; cursor: grab;
+  background: var(--ink); color: var(--paper); display: grid;
+  align-content: end; user-select: none; touch-action: none;
+  box-shadow: 0 14px 30px -16px rgb(0 0 0 / 0.6);
+  transition: box-shadow 0.2s; }
+.dcard.g { cursor: grabbing; box-shadow: 0 26px 40px -16px rgb(0 0 0 / 0.55); }
+.dcard:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product screens</title>
+<link rel="stylesheet" href="/src/screens.css">
+</head><body>
+
+<section class="beat">
+ <div class="wrap sec-h">
+  <p class="eyebrow">A / large and readable</p>
+  <h2 class="h2" data-ar="الشاشة الحقيقية، <span class='accent-word'>بحجم يُقرأ</span>">
+   The real screen, <span class="accent-word">at reading size</span>.</h2>
+ </div>
+ <figure class="big frame" style="margin-block:0">
+  <picture>
+   <source media="(max-width: 719px)" srcset="/products/insurance-quotes.webp">
+   <img src="/products/insurance-renewals.webp" width="1440" height="500"
+    alt="Renewals counters">
+  </picture>
+ </figure>
+</section>
+
+<section class="beat dark">
+ <div class="wrap">
+  <div class="sec-h"><p class="eyebrow">B / zoom crop with annotation</p>
+   <h2 class="h2" data-ar="قرّب <span class='accent-word'>ما يهم</span>">
+    Zoom on <span class="accent-word">what matters</span>.</h2></div>
+  <div class="zoom">
+   <div class="crop" style="--sw:900;--x:26;--y:0;--w:500;--h:300">
+    <img src="/products/insurance-quotes.webp" alt="" width="900" height="513">
+   </div>
+   <div class="ann"><b data-ar="الأرخص أولاً، ومعه ما يشمله السعر">
+    Lowest price first, with what it includes</b>
+    <span data-ar="تفصيل التحمّل والإصلاح يظهر قبل أي موافقة.">
+     Excess and repairs show before any approval.</span></div>
+  </div>
+ </div>
+</section>
+
+<section class="beat tone-sand">
+ <div class="wrap">
+  <div class="sec-h"><p class="eyebrow">C / perspective frame</p>
+   <h2 class="h2" data-ar="إطار بمنظور <span class='accent-word'>هادئ</span>">
+    A frame with <span class="accent-word">gentle depth</span>.</h2></div>
+  <div class="persp"><figure class="frame" style="margin:0">
+   <img src="/products/insurance-premiums.webp" width="900" height="354"
+    alt="Invoices list"></figure></div>
+ </div>
+</section>
+
+<section class="beat tone-green scrub" style="padding:0">
+ <div class="scrub-stage" id="stage">
+  <div class="wrap sec-h" style="text-align:center">
+   <p class="eyebrow">D / scroll-scrubbed reveal</p>
+   <h2 class="h3" data-ar="أربع شاشات، <span class='accent-word'>مسار واحد</span>">
+    Four screens, <span class="accent-word">one path</span>.</h2></div>
+  <div class="deck" id="deck">
+   <figure class="frame"><img src="/products/marketing-setup.webp" alt=""></figure>
+   <figure class="frame"><img src="/products/marketing-questions.webp" alt=""></figure>
+   <figure class="frame"><img src="/products/insurance-quotes.webp" alt=""></figure>
+   <figure class="frame"><img src="/products/insurance-premiums.webp" alt=""></figure>
+  </div>
+  <p class="caption" id="cap"><span data-ar="١ إعداد">1 Set-up</span>
+   <span data-ar="٢ أسئلة">2 Questions</span>
+   <span data-ar="٣ عروض">3 Quotes</span>
+   <span data-ar="٤ فواتير">4 Invoices</span></p>
+  <div class="dots" id="dots"><i></i><i></i><i></i><i></i></div>
+ </div>
+</section>
+
+<script type="module">
+ import { mount } from '/src/shell.js'; mount('3-screens');
+ import { scrubDeck } from '/src/scrub.js';
+ scrubDeck(document.querySelector('.scrub'));
+</script></body></html>

@@ -235,7 +235,8 @@ Templates, examples, checklists, reference:
 - [Pre-handoff](checklists/pre-handoff.md): handing a build over.
 - [Design review](checklists/design-review.md): rendered work.
 - [Minimum bar](checklists/minimum-bar.md): beat the best showcases.
-- [Showcase study](library/bar/showcase-study.md): the 50 and the 15.
+- [Showcase atlas](library/bar/index.md): 100 sites studied, tiers, gaps.
+- [Craft](library/craft/index.md): read when building: tokens, beats, states.
 - [Assessment](checklists/assessment-checks.md), [Review](checklists/review.md).
 - [UAE specifics](uae.md): read for Arabic, phones, VAT, .ae.
 - [Tools](tools.md): what a tool can do; [Sources](sources.md): tags [S..].

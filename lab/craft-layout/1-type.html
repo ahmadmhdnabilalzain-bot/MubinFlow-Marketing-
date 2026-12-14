@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Type and grid</title>
+<link rel="stylesheet" href="/src/type-page.css">
+</head><body>
+<section class="beat">
+ <div class="wrap">
+  <p class="eyebrow" data-ar="النظام">System: 6 type steps, 1 grid</p>
+  <h1 class="display" data-ar="خط <span class='accent-word'>واحد</span>،
+   مقياس واحد">One face, <span class="accent-word">one</span> scale.</h1>
+  <p class="lead" data-ar="ستة أحجام فقط في الصفحة كلها. كل عنوان يُقاس إلى
+   النص.">Six sizes for the whole page. Every headline is measured
+   against the body.</p>
+ </div>
+</section>
+<section class="beat tone-sand">
+ <div class="wrap">
+  <p class="eyebrow" data-ar="المقياس الحي">Live scale (read from the page)</p>
+  <table class="scale" id="scale"><thead><tr><th>Token</th><th>Sample</th>
+   <th>px</th><th>× body</th><th>lh</th><th>track</th></tr></thead>
+   <tbody>
+    <tr data-t="display"><td>display</td><td><span class="display">Aa</span></td></tr>
+    <tr data-t="h2"><td>h2</td><td><span class="h2">Aa</span></td></tr>
+    <tr data-t="h3"><td>h3</td><td><span class="h3">Aa</span></td></tr>
+    <tr data-t="lead"><td>lead</td><td><span class="lead">Aa</span></td></tr>
+    <tr data-t="body"><td>body</td><td><span class="body">Aa</span></td></tr>
+    <tr data-t="eyebrow"><td>mono</td><td><span class="eyebrow">Aa</span></td></tr>
+   </tbody></table>
+  <p class="note" id="count"></p>
+ </div>
+</section>
+<section class="beat">
+ <div class="wrap">
+  <p class="eyebrow" data-ar="الشبكة">12-column grid, named areas</p>
+  <div class="grid areas">
+   <div class="a-head">head</div><div class="a-main">main (7)</div>
+   <div class="a-side">side (5)</div><div class="a-foot">foot</div>
+  </div>
+  <div class="spaces"><i style="--n:1"></i><i style="--n:2"></i>
+   <i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i>
+   <i style="--n:6"></i><i style="--n:7"></i></div>
+  <p class="note">Spacing: 4 8 12 16 24 32 48 64 96 (px). Section: 64 → 120.</p>
+ </div>
+</section>
+<section class="beat dark sig">
+ <div class="wrap">
+  <p class="eyebrow" data-ar="توقيع الحروف">Type signatures</p>
+  <div class="sig-grid">
+   <p class="s-out" aria-label="2026">2026</p>
+   <p class="s-blend"><bdi dir="ltr">MORAL</bdi></p>
+   <p class="s-hand">Every <span class="hl">word<svg viewBox="0 0 200 20"
+    preserveAspectRatio="none" aria-hidden="true"><path d="M2 12 C 50 2,
+    120 20, 198 6" pathLength="1"/></svg></span> counts.</p>
+   <p class="s-serif" data-ar="مكتب <span class='accent-word'>هادئ</span>">
+    A <span class="accent-word">quiet</span> desk.</p>
+  </div>
+ </div>
+</section>
+<script type="module">
+ import { mount } from '/src/shell.js'; mount('1-type');
+ const body = parseFloat(getComputedStyle(document.body).fontSize);
+ const fmt = () => {
+  const sizes = new Set();
+  document.querySelectorAll('#scale tbody tr').forEach((tr) => {
+   const c = getComputedStyle(tr.querySelector('td:nth-child(2) > *'));
+   const px = parseFloat(c.fontSize); sizes.add(px);
+   const lh = c.lineHeight === 'normal' ? '-' : (parseFloat(c.lineHeight) / px).toFixed(2);
+   tr.querySelectorAll('td:nth-child(n+3)').forEach((n) => n.remove());
+   [px.toFixed(1), (px / body).toFixed(2), lh, c.letterSpacing].forEach((v) => {
+    const td = document.createElement('td'); td.textContent = v; tr.append(td);
+   });
+  });
+  document.getElementById('count').textContent =
+   `${sizes.size} distinct sizes at ${innerWidth}px. Cap: 7.`;
+ };
+ fmt(); addEventListener('resize', fmt);
+</script></body></html>
