@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 Product (view transitions)</title>
+  <!-- Runs before first paint: picks the product so the morph target
+       exists in the very first frame of this page. -->
+  <script>
+    document.documentElement.dataset.id =
+      new URLSearchParams(location.search).get('id') || 'lantern';
+  </script>
+  <link rel="stylesheet" href="/src/css/base.css">
+  <link rel="stylesheet" href="/src/css/art.css">
+  <link rel="stylesheet" href="/src/css/shop.css">
+  <link rel="stylesheet" href="/src/css/vt.css">
+  <style>
+    html article.detail { display: none; }
+    html[data-id="lantern"] #lantern, html[data-id="cup"] #cup,
+    html[data-id="tote"] #tote, html[data-id="rug"] #rug { display: grid; }
+  </style>
+</head>
+<body>
+  <header class="bar mono">
+    <a href="index.html">Kinetic lab / 04 transitions</a>
+    <a href="04-shop.html">Back to shop</a>
+  </header>
+  <main class="page">
+    <article id="lantern" class="detail" data-id="lantern">
+      <div class="art art--lantern"></div>
+      <div class="info"><a class="back mono" href="04-shop.html">&larr; All objects</a>
+        <h1 class="name">Lantern</h1><span class="price">AED 240</span>
+        <p>Hand-blown glass with a warm core. Made in small runs, one
+          evening at a time.</p><a class="buy" href="#">Add to basket</a></div>
+    </article>
+    <article id="cup" class="detail" data-id="cup">
+      <div class="art art--cup"></div>
+      <div class="info"><a class="back mono" href="04-shop.html">&larr; All objects</a>
+        <h1 class="name">Qahwa cup</h1><span class="price">AED 85</span>
+        <p>A thin-walled cup that keeps cardamom coffee hot just long
+          enough to talk.</p><a class="buy" href="#">Add to basket</a></div>
+    </article>
+    <article id="tote" class="detail" data-id="tote">
+      <div class="art art--tote"></div>
+      <div class="info"><a class="back mono" href="04-shop.html">&larr; All objects</a>
+        <h1 class="name">Market tote</h1><span class="price">AED 120</span>
+        <p>Heavy canvas, stitched twice at the handles, sized for a
+          Friday market.</p><a class="buy" href="#">Add to basket</a></div>
+    </article>
+    <article id="rug" class="detail" data-id="rug">
+      <div class="art art--rug"></div>
+      <div class="info"><a class="back mono" href="04-shop.html">&larr; All objects</a>
+        <h1 class="name">Desert rug</h1><span class="price">AED 620</span>
+        <p>Flat-woven wool in stripes of sand and sunset, built to take
+          a thousand evenings.</p><a class="buy" href="#">Add to basket</a></div>
+    </article>
+  </main>
+  <script type="module" src="/src/04-detail.js"></script>
+</body>
+</html>

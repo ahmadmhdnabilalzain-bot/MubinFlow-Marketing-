@@ -1,0 +1,41 @@
+.road { position: relative; height: 230svh; background: var(--cream); }
+#roadsvg {
+  position: sticky; top: 0; width: 100%; height: 100svh; display: block;
+  overflow: visible;
+}
+.onpath {
+  font: 900 130px var(--serif); text-transform: uppercase;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+  fill: var(--tomato); word-spacing: 0.35em;
+}
+
+.stick { position: sticky; top: 0; height: 0; z-index: 2; }
+#ring {
+  position: absolute; right: var(--gutter); top: 14vh;
+  width: clamp(120px, 16vw, 220px); aspect-ratio: 1; z-index: 2;
+}
+.ringtext {
+  font: 500 19px var(--mono); fill: var(--ink);
+}
+#ring { transform: rotate(var(--rot, 0deg)); }
+.fill { background: var(--blue); color: var(--cream); padding: 14vh var(--gutter) 20vh; }
+.fill p { margin: 0 0 4vh; }
+#fill {
+  margin: 0; font: 900 min(12vw, 200px)/0.92 var(--serif);
+  letter-spacing: -0.025em; text-transform: uppercase;
+  font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
+}
+#fill .in {
+  width: fit-content; color: transparent;
+  -webkit-text-stroke: 2px var(--cream);
+  background: linear-gradient(90deg, var(--cream) calc(var(--f, 0) * 100%),
+    transparent calc(var(--f, 0) * 100%));
+  -webkit-background-clip: text; background-clip: text;
+}
+@media (max-width: 600px) {
+  #fill { font-size: 17.5vw; }
+  #ring { top: 66vh; right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #fill .in { --f: 1 !important; }
+}

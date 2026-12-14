@@ -1,0 +1,49 @@
+/* Self-made product art: pure CSS shapes sized by the tile (cq units),
+   so the card and the detail hero can be any aspect ratio. */
+.art {
+  position: relative; overflow: clip; container-type: size;
+  background: var(--bg); isolation: isolate;
+}
+.art::before, .art::after { content: ""; position: absolute; }
+.art--lantern { --bg: var(--tomato); }
+.art--lantern::before {
+  width: 46cqmin; height: 62cqmin; left: 50%; top: 50%;
+  transform: translate(-50%, -52%); border-radius: 40% 40% 10% 10%;
+  background: radial-gradient(circle at 50% 55%, #fff4b0, var(--lime) 55%,
+    #8fbf14); box-shadow: 0 0 0 4cqmin var(--ink);
+}
+.art--lantern::after {
+  width: 18cqmin; height: 18cqmin; left: 50%; top: 10%;
+  transform: translateX(-50%); border: 2cqmin solid var(--ink);
+  border-radius: 50%; border-bottom-color: transparent;
+}
+.art--cup { --bg: var(--blue); }
+.art--cup::before {
+  width: 54cqmin; height: 27cqmin; left: 50%; top: 52%;
+  transform: translateX(-50%); background: var(--cream);
+  border-radius: 0 0 27cqmin 27cqmin;
+}
+.art--cup::after {
+  width: 22cqmin; height: 22cqmin; left: calc(50% + 21cqmin); top: 54%;
+  border: 4cqmin solid var(--cream); border-radius: 50%;
+}
+.art--tote { --bg: var(--pink); }
+.art--tote::before {
+  width: 52cqmin; height: 56cqmin; left: 50%; top: 56%;
+  transform: translate(-50%, -50%); background: var(--ink);
+}
+.art--tote::after {
+  width: 28cqmin; height: 28cqmin; left: 50%; top: 20%;
+  transform: translateX(-50%); border: 3cqmin solid var(--ink);
+  border-radius: 50% 50% 0 0; border-bottom: 0;
+}
+.art--rug { --bg: var(--lime); }
+.art--rug::before {
+  inset: 14cqmin 10cqmin; border: 3cqmin solid var(--ink);
+  background: repeating-linear-gradient(90deg, var(--tomato) 0 5cqmin,
+    var(--cream) 5cqmin 10cqmin);
+}
+.art--rug::after {
+  width: 30cqmin; height: 30cqmin; left: 50%; top: 50%;
+  transform: translate(-50%, -50%) rotate(45deg); background: var(--ink);
+}

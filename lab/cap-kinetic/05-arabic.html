@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05 Arabic kinetic type</title>
+  <link rel="stylesheet" href="/src/css/base.css">
+  <link rel="stylesheet" href="/src/css/arabic.css">
+</head>
+<body>
+  <header class="bar mono">
+    <a href="index.html">Kinetic lab / 05 arabic</a>
+    <span>Noto Sans Arabic / OFL</span>
+  </header>
+  <main>
+    <section class="cmp">
+      <div class="panel wrong">
+        <p class="mono">[ Wrong / split into letters ]</p>
+        <h2 id="wrong" class="ar-h">نبني مواقع تتحرك</h2>
+      </div>
+      <div class="panel right">
+        <p class="mono">[ Right / words and lines, mirrored ]</p>
+        <h2 id="right" class="ar-h">نبني مواقع تتحرك</h2>
+      </div>
+    </section>
+    <section class="axis">
+      <p class="mono">[ Axis on a whole word: wght and wdth ]</p>
+      <p id="axis" class="word-big">حركة</p>
+    </section>
+    <section class="band" aria-hidden="true">
+      <div class="row" data-dir="-1" data-speed="70">
+        <div class="track">
+          <span>دبي</span><b>✱</b><span>أبوظبي</span><b>✱</b>
+          <span>الشارقة</span><b>✱</b><span>عجمان</span><b>✱</b>
+          <span>دبي</span><b>✱</b><span>أبوظبي</span><b>✱</b>
+          <span>الشارقة</span><b>✱</b><span>عجمان</span><b>✱</b>
+        </div>
+      </div>
+    </section>
+    <section class="manifesto">
+      <p class="mono">[ Manifesto ]</p>
+      <p id="lead" class="lead">
+        الحرف العربي متصل بطبيعته. نحرّك الكلمة كاملة لا الحرف، فيبقى
+        الخط سليماً وتبقى الحركة واضحة.
+      </p>
+    </section>
+  </main>
+  <script type="module" src="/src/05-arabic.js"></script>
+</body>
+</html>

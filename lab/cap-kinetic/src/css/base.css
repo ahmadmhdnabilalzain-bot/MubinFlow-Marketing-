@@ -41,3 +41,4 @@ a { color: inherit; }
 @media (prefers-reduced-motion: reduce) {
   .line > .in { transform: none !important; }
 }
+@media (max-width: 600px) { .bar span { display: none; } }

@@ -1,0 +1,39 @@
+/* Arabic never gets letter-spacing: it would break the joins. */
+html[dir="rtl"] { --face: var(--ar); }
+body { font-family: var(--ar); letter-spacing: 0; }
+.mono { direction: ltr; unicode-bidi: isolate; }
+/* Arabic ascenders and descenders are tall: give each mask room. */
+html[dir="rtl"] .line { padding-block: 0.3em; margin-block: -0.3em; }
+.cmp { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; padding-top: 40px; }
+.panel { padding: 10vh var(--gutter); display: flex; flex-direction: column; justify-content: center; gap: 4vh; }
+.panel .mono { margin: 0; }
+.wrong { background: var(--ink); color: var(--cream); }
+.right { background: var(--tomato); color: var(--cream); }
+.ar-h {
+  margin: 0; font-weight: 800; font-size: min(8.2vw, 130px); line-height: 1.25;
+  font-stretch: 100%;
+}
+.ch { display: inline-block; }
+.axis { background: var(--blue); color: var(--cream); padding: 14vh var(--gutter); text-align: center; }
+.axis .word-big {
+  margin: 0; font-size: min(30vw, 440px); line-height: 1.1;
+  font-variation-settings: "wght" var(--w, 400), "wdth" var(--wd, 100);
+}
+.axis .mono { margin: 0; }
+.band { background: var(--cream); padding: 6vh 0; overflow: clip; direction: rtl; }
+.row { overflow: clip; }
+.track {
+  display: flex; width: max-content; gap: 0.4em; align-items: center;
+  font: 800 min(12vw, 190px)/1.5 var(--ar); white-space: nowrap;
+  will-change: transform;
+}
+.track b { color: var(--tomato); font-size: 0.5em; }
+.manifesto { background: var(--ink); color: var(--cream); padding: 16vh var(--gutter); }
+.lead { font-weight: 300; font-size: min(5.2vw, 80px); line-height: 1.45; max-width: 18em; margin: 4vh 0 0; }
+@media (max-width: 800px) {
+  .cmp { grid-template-columns: 1fr; padding-top: 0; min-height: 0; }
+  .panel { padding: 12vh var(--gutter) 8vh; min-height: 52svh; }
+  .ar-h { font-size: 15vw; }
+  .track { font-size: 20vw; }
+  .lead { font-size: 8.4vw; }
+}

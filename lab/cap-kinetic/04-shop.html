@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>04 Shop (view transitions)</title>
+  <link rel="stylesheet" href="/src/css/base.css">
+  <link rel="stylesheet" href="/src/css/art.css">
+  <link rel="stylesheet" href="/src/css/shop.css">
+  <link rel="stylesheet" href="/src/css/vt.css">
+</head>
+<body>
+  <header class="bar mono">
+    <a href="index.html">Kinetic lab / 04 transitions</a>
+    <span>Cross-document view transitions</span>
+  </header>
+  <main class="page">
+    <h1>Objects for slow evenings</h1>
+    <div class="grid">
+      <a class="card" data-id="lantern" href="04-detail.html?id=lantern">
+        <div class="art art--lantern"></div>
+        <div class="meta"><h2 class="name">Lantern</h2>
+          <span class="price">AED 240</span></div>
+      </a>
+      <a class="card" data-id="cup" href="04-detail.html?id=cup">
+        <div class="art art--cup"></div>
+        <div class="meta"><h2 class="name">Qahwa cup</h2>
+          <span class="price">AED 85</span></div>
+      </a>
+      <a class="card" data-id="tote" href="04-detail.html?id=tote">
+        <div class="art art--tote"></div>
+        <div class="meta"><h2 class="name">Market tote</h2>
+          <span class="price">AED 120</span></div>
+      </a>
+      <a class="card" data-id="rug" href="04-detail.html?id=rug">
+        <div class="art art--rug"></div>
+        <div class="meta"><h2 class="name">Desert rug</h2>
+          <span class="price">AED 620</span></div>
+      </a>
+    </div>
+  </main>
+  <script type="module" src="/src/04-shop.js"></script>
+</body>
+</html>

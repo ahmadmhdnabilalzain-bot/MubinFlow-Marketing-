@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03 Text on a path and outline to fill</title>
+  <link rel="stylesheet" href="/src/css/base.css">
+  <link rel="stylesheet" href="/src/css/path.css">
+</head>
+<body>
+  <header class="bar mono">
+    <a href="index.html">Kinetic lab / 03 path</a>
+    <span>SVG textPath / background-clip</span>
+  </header>
+  <main>
+    <section class="road" id="road">
+      <h1 class="sr">Text that follows a road</h1>
+      <svg id="roadsvg" viewBox="0 0 1440 800" role="img"
+           aria-label="Text running along a curved road">
+        <path id="curve" fill="none" stroke="#14110f" stroke-width="3"
+              d="M-120 560 C 240 260, 520 760, 860 460 S 1400 240, 1700 380"/>
+        <text class="onpath" aria-hidden="true">
+          <textPath id="tp" href="#curve" startOffset="0%" letter-spacing="2">
+            SLOW ROADS FAST SITES * SLOW ROADS FAST SITES *
+            SLOW ROADS FAST SITES * SLOW ROADS FAST SITES *
+          </textPath>
+        </text>
+      </svg>
+      <div class="stick"><svg id="ring" viewBox="0 0 300 300" aria-hidden="true">
+        <defs><path id="circ" d="M150 150 m-100 0 a100 100 0 1 1 200 0
+          a100 100 0 1 1 -200 0"/></defs>
+        <text class="ringtext"><textPath href="#circ" textLength="615"
+          lengthAdjust="spacing">
+          SCROLL * SCROLL * SCROLL * SCROLL * SCROLL * SCROLL *
+        </textPath></text>
+      </svg></div>
+    </section>
+    <section class="fill">
+      <p class="mono">[ Outline to filled / one line at a time ]</p>
+      <h2 id="fill">Nothing moves without a reason to move.</h2>
+    </section>
+  </main>
+  <script type="module" src="/src/03-path.js"></script>
+</body>
+</html>
