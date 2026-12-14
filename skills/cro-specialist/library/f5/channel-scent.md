@@ -25,7 +25,7 @@ audit from "Scent audit"; choice from "Choosing".
    rated above average, average or below average against other advertisers
    on the same search. Quality Score runs 1 to 10 at keyword level, is a
    diagnostic and not an input to the auction, and should not be
-   optimised or averaged across keywords [S18121][S18122].
+   optimised or averaged across keywords [S5534][S18121][S18122].
 2. Split ad groups that mix intents; match the ad's language to the
    search terms [S5535].
 3. High intent (a service plus place): the page leads with the offer,

@@ -2740,3 +2740,12 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: 43% of sites lack it; 21% of US shoppers abandoned for total cost
+
+## S18137
+- title: When to use which user-research methods
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/which-ux-research-methods/
+- published: 2022-07-17
+- retrieved: 2026-12-14
+- tier: P
+- supports: 20 methods on three axes; combine methods; say against do

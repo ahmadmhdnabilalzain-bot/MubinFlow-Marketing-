@@ -150,3 +150,7 @@ Format: path, score, what is missing.
 - 1>3 library/f5/jtbd-and-language-mining.md - interview guide unread
 - 1>2 library/j8/b2b-pages.md - one source
 - 1>2 library/j8/saas-activation.md - one source
+- 2>3 library/m14/choosing-research-method.md - question map is judgment
+- 2>3 library/m14/prototype-tests.md - plan prices unread
+- 1>2 library/j8/prioritisation-models.md - PIE originator unread
+- 1>2 library/f5/subscription-flows.md - no UAE renewal text
