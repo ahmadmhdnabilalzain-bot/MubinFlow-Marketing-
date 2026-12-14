@@ -1049,3 +1049,56 @@ Every volatile fact in this pack cites one of these.
 - supports: MOHAP is the competent authority; listed violations:
   no approval or licence, no licence number or expiry date (read via
   search summary; press report on EDE and influencers is secondary)
+
+## S32200
+- title: Arabic Timed Text Style Guide
+- publisher: Netflix
+- url: https://backlothelp.netflix.com/hc/en-us/articles/215517947
+- published: 2025-12-19
+- retrieved: 2026-12-14
+- tier: P
+- supports: reading speed 20 (adult) and 17 (children's) characters
+  per second; SDH 23 and 20; 42 characters per line; two lines;
+  line-break rules; no italics; MSA only; number, percent, ordinal
+  and punctuation rules; acronyms transliterated in quotes
+
+## S32201
+- title: Unicode Standard Annex #9, Unicode Bidirectional Algorithm
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr9/
+- published: 2026-09-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: rules W2 (EN after AL becomes AN), W4, W5, W7
+
+## S32202
+- title: WebVTT: The Web Video Text Tracks Format
+- publisher: W3C
+- url: https://www.w3.org/TR/webvtt1/
+- published: 2026-05-20
+- retrieved: 2026-12-14
+- tier: P
+- supports: base direction of each cue line from its first strong
+  character; U+200E and U+200F to correct it; paired bidi controls
+  for embedded runs
+
+## S32203
+- title: Timed Text Markup Language 2 (TTML2)
+- publisher: W3C
+- url: https://www.w3.org/TR/ttml2/
+- published: 2018-11-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: tts:direction (ltr or rtl, initial ltr); tts:unicodeBidi
+  (normal, embed, bidiOverride). IMSC 1.2 (w3.org/TR/ttml-imsc1.2/)
+  was opened; its text profile carries the same two properties.
+
+## S32204
+- title: Pronunciation Lexicon Specification (PLS) Version 1.0
+- publisher: W3C
+- url: https://www.w3.org/TR/pronunciation-lexicon/
+- published: 2008-10-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: lexicon, lexeme, grapheme, phoneme, alias; prefer rule
+  (4.9.2); exact-character matching, sensitive to case and diacritics
