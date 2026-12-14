@@ -93,9 +93,8 @@ Meta
   features" [S19917] (read 2026-12-14). It names no country, so the
   UAE account shows whether a feature is on; plan no generated
   variants for those sectors until it does.
-- Approving machine-made or machine-altered creative before it runs:
-  see performance-lead `frameworks/automation-governance.md`, the
-  creative approval control.
+- Approving machine-made creative before it runs: see performance-lead
+  `frameworks/automation-governance.md`, creative approval control.
 
 TikTok (ads)
 - Significantly edited or AI-generated ad media is allowed if labelled
@@ -122,6 +121,7 @@ TikTok (ads)
   Community Guidelines AI disclosure, so use the post's own label
   there, not the Ads Manager toggle [S19916]. Label post and ad copy
   both [judgment].
+
 YouTube and Google
 - Creators disclose realistic content that makes a real person appear
   to say or do something, alters real events or places, or generates a
