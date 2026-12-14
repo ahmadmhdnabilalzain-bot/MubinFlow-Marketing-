@@ -1,7 +1,8 @@
 # Email client support tables, dark mode and the right-to-left wrapper
 
-Verified: 2026-12-14 (the Can I email open data, dated 2026-09-16,
-read today; no mail client was run here). The data is community
+Verified: 2026-12-14 (the Can I email data file, dated 2026-09-16,
+read today as JSON with each feature's test date, version history and
+notes; no mail client was run here). The data is community
 maintained, so it is a source of tier S: where a result decides a
 promise to a client, test the client's own mail.
 
@@ -32,34 +33,47 @@ Each line gives the result for Gmail, Outlook Windows, other Outlook,
 Apple Mail, Samsung, Yahoo, in that order, newest data [S34408].
 - `<table>` element: y in all six. Build the layout from tables.
 - `<img>`: y in all six.
+Each feature has its own test date in the data file; where the line
+below says "from", the result changed at that version or month
+[S38304].
 - `dir` attribute: Gmail y (a on mobile web: it applies right to left
   to the whole message if the message holds Arabic text); Outlook
   Windows a (buggy on `<a>` links); other Outlook y; Apple Mail y
   (macOS 14, iOS 15); Samsung y; Yahoo y.
 - CSS `direction`: y in all six; Gmail mobile web has the same whole
   message flip as above.
-- CSS `text-align`: Outlook Windows and Yahoo a: the flow-relative
-  values `start` and `end` are not supported; `match-parent` is not
-  supported in several. Write `left` or `right`, never `start`.
+- CSS `text-align` (tested 2025-11-14): Outlook Windows, Windows Mail
+  and Yahoo a: the flow-relative values `start` and `end` are not
+  supported, and `match-parent` is not. Outlook Android (from build
+  5.2543.1), Gmail Android and mobile web, and Samsung a: `match-parent`
+  is not supported [S38304]. Write `left` or `right`, never `start`.
 - `max-width`: Outlook Windows 2013 and 2016 n; 2019 a (tables only);
   others y. Write a fixed `width` on the table.
 - `background-image`: Outlook Windows n (only through VML); Gmail
-  desktop y with a 2023 note that it can strip the style when `url()`
-  is present; Yahoo a. A signature needs none.
+  desktop: Gmail stripped the whole style when `url()` was present in
+  July 2023 and the data shows y again from August 2023; Yahoo a (a
+  comma between two values is removed). A signature needs none
+  [S38304].
 - Base64 images: Gmail n; Outlook Windows n or a (no gif); Outlook.com
   y; Apple Mail y; Yahoo y. Host the logo at an address the client
   owns, never inline.
-- SVG image: Gmail a (rasterised, and only some accounts); Outlook
-  Windows 2013 and 2016 n, 2019 y; Apple Mail y; Samsung y. Ship the
-  logo as PNG.
+- SVG image (`<img src=x.svg>`, tested 2026-09-16): Gmail a on all
+  four platforms from September 2026: the image is rendered but
+  rasterised to PNG (before that: n on desktop and mobile web, a on iOS
+  and Android for non-Google accounts only); Outlook Windows 2007 to
+  2016 n, 2019 y; Outlook iOS n until 2023-01 then y; Apple Mail y;
+  Samsung y. Inline `<svg>` markup: n in Gmail and in every Outlook
+  client. Ship the logo as PNG [S38304].
 - `@media (prefers-color-scheme)`: Gmail n; Outlook Windows n and
   Windows Mail n; Outlook macOS y, Outlook.com y, Outlook iOS y,
   Outlook Android y from 2023; Apple Mail y (macOS 12.4, iOS 13);
   Samsung y from 6.1; Yahoo n.
-- CSS `color-scheme`: Apple Mail y (root element only); Samsung y;
-  Gmail, Outlook and Yahoo n. Meta `color-scheme`: Apple Mail macOS y;
-  Gmail iOS and Android only the value `light only`; others n.
-- `lang` attribute: y in most; Yahoo a (not on `<td>`).
+- CSS `color-scheme`: Apple Mail y (macOS 16.0, iOS 16.1; the root
+  element only); Samsung y from 6.1; Gmail, Outlook and Yahoo n. Meta
+  `color-scheme`: Apple Mail macOS y, iOS n; Gmail iOS and Android a
+  (only the value `light only`); Samsung n; Outlook n [S38304].
+- `lang` attribute: y in Gmail, Outlook, Apple Mail and Samsung; Yahoo
+  a (not supported on `<td>`) [S38304].
 
 ## Dark mode
 
@@ -72,6 +86,11 @@ The facts above leave three kinds of client [S34408]:
    recolour on their own; no source read today says how, so test
    [unverified].
 3. Clients not yet known: ask which the client's staff use.
+Dated results for the media query `prefers-color-scheme` [S38304]:
+Apple Mail macOS y from 12.4 and iOS from 13.0; Samsung Email y from
+6.1; Outlook macOS y, Outlook.com y from 2019-07, Outlook iOS y; Outlook
+Android n until 2022-12 and y from 2023-03; Outlook Windows n in 2007 to
+2019 and in Windows Mail; Gmail n on all four platforms; Yahoo n.
 Rules:
 1. Never depend on the media query alone: three of the main clients
    ignore it.
@@ -86,6 +105,11 @@ Rules:
 5. Test: light and dark in Gmail, Outlook (desktop and web) and Apple
    Mail, a screenshot each, saved with the file. Done when the logo and
    the contact lines read in every screenshot.
+Worked case (invented): a Sharjah clinic's logo is a transparent PNG with
+navy lettering. Staff use Outlook Windows and Gmail: both ignore the
+media query, so a swapped white logo never shows. Fix: one PNG with a
+white keyline round the lettering and a solid white plate behind the
+mark; no second image. Apple Mail users in dark mode see the same file.
 
 ## The right-to-left wrapper
 

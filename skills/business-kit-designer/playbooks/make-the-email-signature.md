@@ -1,6 +1,7 @@
 # Playbook: make the email signature
 
-Verified: 2026-12-14 (Gmail and Microsoft help pages read today).
+Verified: 2026-12-14 (Gmail and Microsoft help pages, the Exchange
+Online parameter page and the Can I email data read today).
 
 ## Trigger
 
@@ -34,11 +35,21 @@ client or its lawyer, the mail apps the client uses.
 4. Size: Gmail allows up to 10,000 characters in a signature [S1]; stay
    far under, near 10 KB of HTML [judgment]. Done when the file size is
    recorded.
-5. Colours: a dark-mode check. Light text on a transparent logo can
-   vanish; supply a version that holds on both grounds. Gmail, Outlook
-   Windows and Yahoo ignore the dark-mode media query, so a swapped
-   logo never shows there [S34408]. Done when both modes are
-   screenshot-checked.
+5. Colours: a dark-mode check, in this order. (a) Ask which mail apps
+   the staff use. (b) If any are Gmail, Outlook Windows or Yahoo,
+   they ignore the media query, so ship one PNG that holds on both
+   grounds (plate or keyline) and no swapped image [S38304]. (c) Only
+   if every app reads the query (Apple Mail, Samsung, Outlook macOS,
+   web, iOS, Android from 2023-03) add a hidden dark image shown in
+   the query. (d) Set `color` and a background together on each cell.
+   Done when both modes are screenshot-checked. Worked case: see the
+   dark-mode section of the support tables.
+5a. Roaming: if the client is on Microsoft 365, ask whether a signature
+   vendor or the tenant manages signatures. If so, the roaming switch
+   is set first (see [roaming and central signatures](
+   ../library/m7/email-signature-clients.md)); a pasted template
+   otherwise roams with the mailbox. Done when the choice is on the
+   sheet [S38300][S38301].
 6. Disclaimers and legal footers: the client or its lawyer supplies the
    text; place it, never write it. Done when the footer is `confirmed by
    client`.
@@ -90,9 +101,10 @@ Half a day for the template; minutes per extra person.
 
 ## Sourced figures and traps
 
-- Gmail: up to 10,000 characters in a signature, read today [S1].
-  The count includes HTML markup, so a table layout with inline CSS
-  reaches it sooner than the visible text suggests.
+- Gmail: up to 10,000 characters in a signature, and an image counts
+  toward the limit, read today [S1]. The page does not say whether
+  markup counts; treat it as counting [unverified], so a table layout
+  with inline CSS may reach it sooner than the visible text suggests.
 - The 600 px width and the 10 KB target are [judgment]: no mail
   vendor publishes a signature width. Outlook for Windows draws mail
   with Word's engine, so test there first [S17202].

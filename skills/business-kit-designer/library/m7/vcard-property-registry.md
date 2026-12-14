@@ -8,8 +8,46 @@ the property for a role, a second language, a building address or a
 sort key; or a reader drops a line. Not for: folding, QR sizing and the
 scan test (see [vCard and QR](../../playbooks/make-the-vcard-and-qr.md)).
 
-Map: the registry from "The registry"; what to write from "Choose by
+Map: component counts from "Component counts"; the registry from "The
+registry"; what to write from "Choose by
 need"; what to leave out from "Leave out"; traps from "Traps".
+
+## Component counts
+
+`N` is a structured value: components are separated by `;`, and several
+values inside one component by `,` [S2]. Count the semicolons:
+- RFC 6350: 5 components, 4 semicolons. In order: family names; given
+  names; additional names; honorific prefixes; honorific suffixes.
+  ABNF `N-value = list-component 4(";" list-component)` [S2, section
+  6.2.2].
+- RFC 9554 section 2.2: 7 components, 6 semicolons. The first five are
+  unchanged, then secondary surname, then generation (for example "II",
+  "Jr."). ABNF `N-value = list-component 6(";" list-component)`
+  [S34401].
+- `ADR` under RFC 9554: 18 components, 17 semicolons: post office box;
+  extended address; street; locality; region; postal code; country; then
+  room; apartment; floor; street number; street name; building; block;
+  subdistrict; district; landmark; direction [S34401].
+- `SORT-AS`: comma-separated, as many elements or fewer than the
+  property has components, case-sensitive; element n sorts component n
+  [S2, section 5.9]; RFC 9554 says its new components apply to it too
+  [S34401].
+Rules:
+1. Write 5 components for an ordinary card, 7 only when a secondary
+   surname or a generation marker is carried, and test on the client's
+   phone family [judgment]: a reader built for 6350 may reject 7.
+2. Where 9554 adds a secondary surname or generation, also write the
+   value in the old family or suffix component; a reader that knows
+   the new component then ignores the old one when equal [S34401].
+3. Trap: several of RFC 6350's own examples carry fewer than 5
+   components, such as `N;SORT-AS="Koura,Osamu":Koura;Osamu;;` (4); the
+   ABNF governs, so write all the semicolons [S2].
+Worked case (invented): Fulan Al-Example, no prefix. Five components:
+`N;SORT-AS="Example,Fulan":Al-Example;Fulan;;;` (4 semicolons:
+family, given, additional, prefix, suffix). For the same person with
+a generation marker, seven: `N:Al-Example;Fulan;;;Jr.;;Jr.` (6
+semicolons; component 5, the suffix, and component 7, the generation,
+both carry `Jr.` as rule 2 says).
 
 ## The registry
 

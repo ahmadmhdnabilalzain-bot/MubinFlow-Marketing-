@@ -2,9 +2,9 @@
 
 Verified: 2026-12-14 (Gmail and Microsoft help pages read; a 2007
 Microsoft page on the Word rendering engine read; the check script
-ran). Per-client CSS support tables on caniemail.com load by script
-and were not readable here, so no support claim below is taken from
-them.
+ran; the Microsoft roaming-signature pages and the Exchange Online
+parameter page read). The per-client CSS data is in the support tables
+file, from the Can I email data file.
 
 Per-client support tables, dark mode and the right-to-left markup are in
 [support tables](email-client-support-tables.md).
@@ -25,6 +25,41 @@ from "Arabic"; the script from "Ran here"; choice from "Choosing".
 - Working size: about 10 KB of HTML, far under any limit [judgment].
 - Width: 600 px at most [judgment]; most phones show less.
 
+## Roaming and central signatures
+
+Facts [S38300][S38301]:
+- Outlook roams signatures from build 2303: they are stored in the
+  user's mailbox, for Microsoft 365 and Outlook.com mailboxes only.
+  Exchange on-premises, third-party and POP or IMAP accounts do not
+  roam.
+- On the first run Outlook copies only the signatures set as default for
+  new messages or for replies and forwards into the mailbox. The others
+  stay on the device under "Signatures on this device", usable but not
+  editable unless tied to an account. Nothing is overwritten.
+- Add-ins that rewrite signatures on disk or in the registry stop
+  working once roaming is on.
+- Tenant switch (Exchange Online): `Set-OrganizationConfig
+  -PostponeRoamingSignaturesUntilLater $true` disables roaming for
+  Outlook on the web and new Outlook for Windows; the default is
+  `$false` (roaming on). Then set the signature per mailbox with
+  `Set-MailboxMessageConfiguration` (`SignatureHtml`, `AutoAddSignature`,
+  `AutoAddSignatureOnReply`).
+- Device switch (classic Outlook, Windows): DWORD `DisableRoamingSignatures`
+  = 1 in `HKCU\Software\Microsoft\Office\16.0\Outlook\Setup`, or the
+  same name under `HKCU\SOFTWARE\Policies\Microsoft\Office\16.0\
+  Outlook\Setup` for Group Policy; it stops migration at rollout
+  [S38300].
+- Microsoft has no plan to support roaming signature management in the
+  Graph API [S38301]. A signature tool should use the Outlook signature
+  API with event-based hooks [S38301].
+- Google Workspace central signatures: the admin help page loads by
+  script and was not readable today [unverified]; do not state its
+  steps.
+Choose: a client on Microsoft 365 with a signature vendor: set the
+tenant switch to `$true` and the registry value, then let the vendor
+manage. A client with no vendor and under a few dozen staff: leave
+roaming on and have each person paste the template once.
+
 ## Client by client
 
 - Gmail: signatures are set in Settings; formatting and images are
@@ -38,8 +73,9 @@ from "Arabic"; the script from "Ran here"; choice from "Choosing".
   and CSS level 1 [S10652]; it is old, so treat it as the reason to
   keep layout in tables with inline styles and test, not as today's
   support list [unverified].
-- Apple Mail: no source read today; test on a Mac and an iPhone
-  [unverified].
+- Apple Mail: how a signature is installed was not sourced today
+  [unverified]; how it renders is in the support tables [S38304]. Test
+  on a Mac and an iPhone.
 - Rule: the same file is never assumed to render the same; the test is
   the proof (see the script and the checklist).
 - Starting point: a two-column table (logo, text), inline styles, no

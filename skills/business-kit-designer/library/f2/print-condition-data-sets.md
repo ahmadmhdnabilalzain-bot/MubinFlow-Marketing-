@@ -1,8 +1,9 @@
 # Print condition data sets: coated, uncoated, laminated, unknown
 
-Verified: 2026-12-14 (ICC characterisation registry and ECI pages read
-today; ISO 12647-2 and the Fogra data files themselves are paid or
-were not opened, see "Not read").
+Verified: 2026-12-14 (ICC characterisation registry, ECI news page, ECI
+offset-standards page and ECI working-colour-spaces page read today;
+ISO 12647-2 and the Fogra data files themselves are paid or were not
+opened, see "Not read").
 
 Use when: a printer asks "which data set or profile", a job is
 laminated or on uncoated paper, the stock is not yet known, or a kit
@@ -19,12 +20,15 @@ open stock from "When the stock is unknown"; the trap list from
 A characterisation data set is the measured colour of a printing
 condition; an ICC profile is built from one [S34403]. The registry
 rows that matter for a UAE sheet-fed offset kit [S34403][S34404]:
+- Laminated work in one line: matt film, FOGRA49; gloss film, FOGRA50
+  (base FOGRA39); for a PSO Coated v3 job, the ECI Supplement 2020
+  profiles [S34403][S34404][S38305]. Details in "Laminated work" below.
 - Coated, premium: FOGRA51, premium coated 115 g/m2. It is ISO
   12647-2:2013 printing condition 1; ECI's profile is PSO Coated v3.
 - Coated, older: FOGRA39, gloss or matt coated 115 g/m2 (ISO Coated
   v2 and its relatives). Still named in many printers' sheets.
 - Coated, another row: FOGRA43, gloss or matt coated 115 g/m2.
-- Uncoated: FOGRA52, uncoated white, wood-free; ISO 12647-2:2013
+- Uncoated: FOGRA52, uncoated white, 120 g/m2, wood-free; ISO 12647-2:2013
   printing condition 5; ECI's profile is PSO Uncoated v3. Older
   uncoated rows: FOGRA47 and FOGRA44, uncoated white 115 g/m2.
 - Laminated: FOGRA49 is matt laminated and FOGRA50 gloss laminated,
@@ -34,12 +38,36 @@ rows that matter for a UAE sheet-fed offset kit [S34403][S34404]:
 - Super-calendered and web: FOGRA54 (SC uncoated), FOGRA40 (SC 60
   g/m2), FOGRA45 and FOGRA46 (LWC), FOGRA48 (improved newsprint):
   not kit stock; named so you recognise a wrong request [S34403].
-- Media-neutral exchange: FOGRA53, a large-gamut exchange space, and
-  ECI's `eciCMYK` profile with device-link profiles to PSO Coated v3
-  and PSO Uncoated v3 [S34403][S34404].
+- Media-neutral exchange: FOGRA53, a large-gamut exchange space, in the
+  ICC registry [S34403]. ECI's `eciCMYK` profile (FOGRA53, with
+  device-link profiles to PSO Coated v3 and PSO Uncoated v3) has a
+  successor, `eciCMYK v2` on FOGRA59 (5 July 2021): same gamut, better
+  grey balance [S34404][S38306]. The registry page read today lists
+  FOGRA53 only [S34403]; name the exact profile file on the job sheet.
 - Other processes in the registry (flexo labels, PVC, cardboard) have
   their own rows [S34403]: ask the maker, do not borrow a sheet-fed
   set.
+
+## Laminated work
+
+Facts [S38305]:
+1. FOGRA49 (matt) and FOGRA50 (gloss) are the FOGRA39 data with the
+   colour change of OPP film lamination applied; they are built from
+   ECI test prints on several papers, films and machines.
+2. The average matt film in FOGRA49 lifts solid black by dL* = 6. A
+   clearer film lightens less, a more matt one more; classify a film by
+   measuring solid black before and after on the same patch.
+3. The printer keeps the aim values of the unlaminated print: measure
+   and run process control on the sheet before film, never on the
+   laminated print.
+4. Varnish and UV varnish have no standard FOGRA set. UV varnish has
+   about half the effect of film, so FOGRA49 or FOGRA50 gives only a
+   rough estimate; for high-quality varnished work get individual data
+   from the printer.
+Choose: printer names ISO Coated v2 or FOGRA39: FOGRA49 or FOGRA50 by
+film. Printer names PSO Coated v3 or FOGRA51: the ECI Supplement 2020
+profile for that film (released 30 October 2020) [S34404]. Printer
+names neither: ask, in writing, for the profile file name.
 
 ## Pick the set
 
