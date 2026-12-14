@@ -80,3 +80,66 @@ freshness facts. Poor search: title order and category match.
 
 Twenty hero products with Arabic: one day; the long tail by template
 plus unique first lines.
+
+## Feed rules from the vendor (read 2026-12-14)
+Field limits for a shopping feed are the vendor's own, in the Merchant
+Center help; check the page again before a large load, as limits and
+policy change.
+- **Title** 1 to 150 characters; a longer title is truncated with a
+  warning [S12411]. The title must describe the product on the landing
+  page. Put the distinguishing detail of each variant in the title (the
+  colour, size, flavour) and in its own attribute [S12411].
+- **Not allowed in a title:** all capitals for emphasis, symbols and
+  gimmick characters, promotional text, price, sale dates, shipping, the
+  business name, extra spaces; the language must match the feed
+  [S12411]. Put offers in the sale price and shipping attributes.
+- **Description** 1 to 5,000 characters; describe the product only, not
+  accessories, compatible items, the business's history or policies;
+  keep it consistent with the title and the landing page [S12412].
+- **Written with AI.** Text made with generative AI goes in the
+  structured title or structured description attribute with its source
+  type marked; a title sent both ways uses the plain title [S12411,
+  S12412]. Tell the client; a person still checks every fact.
+- **The vendor may rewrite a title** to match a query, using the page and
+  images. A title that is already the best fit is left alone [S12411].
+  Put the key attribute first so a rewrite has less to correct.
+
+## Methods
+1. **Title formula by category.** Brand, product type, key attribute,
+   size or count, colour or variant: the order a buyer searches. For
+   coffee: brand, origin, roast, weight. Rule: the first 70 characters
+   must identify the product on their own, as shorter displays cut the
+   rest `[judgment]`. Depart for a branded item where the name is the
+   search.
+2. **Variant titles.** One row per variant with its own distinguishing
+   words; do not rely on a selector the feed cannot see.
+3. **Arabic feed.** If the shop sells in Arabic, write the Arabic title
+   as its own line; a mixed-script title is allowed where the brand name
+   is Latin, but the majority of the text follows the feed language
+   [S12411].
+4. **Description as an answer sheet.** Facts first (material, size,
+   origin, care, what is in the box), then the benefit; in prose or a
+   list, each fact checked against the product page.
+5. **Test one thing.** Change the title order for a group of products
+   and compare clicks over two full weeks, not a promotional week.
+
+## Traps
+- Putting "Sale", "Free delivery" or "Ramadan offer" in the title:
+  disapproval risk [S12411]; use the proper attribute.
+- A copy of the supplier description on many sites.
+- A feed title that does not match the page after the price or variant
+  changed.
+- Adjective piles that push the product name past the truncation point.
+
+## Choosing
+- Short fact-first description: fits long-tail and commodity items;
+  does not fit hero products with a story or a high price.
+- Story-led description: fits gifting, craft and luxury, the top 20 per
+  cent by revenue; does not fit a feed that must pass strict review.
+- Title with benefit words: fits no feed; benefit belongs in the page
+  and the ad, not the title [S12411].
+- AI first draft with a human fact check: fits a large catalogue with
+  clean data; does not fit one with missing or contested facts.
+Choose by the product's price and doubt, then the channel's rules.
+
+Sources: [S12411], [S12412].
