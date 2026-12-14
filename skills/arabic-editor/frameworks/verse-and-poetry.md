@@ -67,3 +67,49 @@ with the verse marked pending.
 - Keeping the verse because the client likes it and no source is
   named.
 - Offering a second verse in the first one's place.
+
+## What is known about the form (read today)
+
+Verified: 2026-12-14. [S13713] The Abu Dhabi culture authority's page
+on Al-Azi, inscribed in 2017 on UNESCO's list of intangible heritage
+in need of urgent safeguarding, describes verses in call and
+response that are recited, not sung, with no drums. The UAE
+government's culture page describes Taghrooda as a poetry duel once
+used in rural areas to speed the search for a lost animal. Both facts
+were read through search summaries, not the pages; recheck before
+printing them. Consequences for the editor: a UAE heritage verse is a
+performance with a named form; calling it "a song" or "a poem" in
+the copy can be a wrong meaning. [judgment]
+
+## Method for a line of verse
+
+1. Ask for the source: poet, work, edition or the family's version.
+2. Compare the line with that source character by character, marks
+   included, after normalising both.
+3. Check the form's name against the client's brief (Azi, Taghrooda,
+   Ayyala, Nabati, classical).
+4. Check the credit line: poet, and permission where a living poet or
+   a publisher holds the rights. Rights are for the client's counsel.
+5. Prepare the fallback line before anything else.
+
+## More traps
+
+- A famous line misattributed to a classical poet: it circulates in
+  quotation sites without a source. Do not accept a site as a source.
+- A nabati line "corrected" into msa so it scans in a reader's head.
+- Verse split across lines in a layout, the break landing mid-hemistich.
+- A verse set in a typeface whose marks collide (diacritics file).
+
+## Choosing: verse, fallback or plain line
+
+- Source named and copied: keep the verse, credit it. Why not retype:
+  retyping from memory drifts.
+- Nabati with the family's own version in hand: keep it as written,
+  with the reader's confirmation. Why not normalise spelling: it
+  rewrites the poet.
+- No source or no reader by the release time: the fallback line.
+  Why not a "close enough" verse: an unsourced verse is a claim.
+- Verse beside a price, offer or unit: remove it. Why not keep the
+  verse: the rule bars selling in a poet's voice.
+- Voice: plain fallback unless the reader has confirmed the reading
+  of the verse aloud. Why: delivery cannot be tested from text.

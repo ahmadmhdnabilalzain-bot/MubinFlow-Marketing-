@@ -213,3 +213,53 @@ of the output (platform-specs ads/meta-advantage-creative.md).
 - Praising a fluent but empty line: the gloss test catches it.
 - Treating every formal connector as an error: the finding is density.
 - Flagging ordinary phrases as calques to look thorough.
+
+## Machine translation settings that change Arabic output
+
+Verified: 2026-12-14, from the vendors' own documentation, read through
+search summaries. [S13714][S13715] Recheck the live endpoint before a
+client depends on any line.
+- **DeepL:** Arabic is a source and a target for text translation and
+  for glossaries. Formality is checked on the target language only; a
+  `formality` of `more` or `less` fails for a target without support,
+  while `prefer_more` and `prefer_less` fall back. The launch post
+  said formality would come later, and no source read today confirms
+  it for Arabic: ask the `/v3/languages` response, its features
+  object, not memory. Document translation for Arabic is stated two
+  ways (changelog against launch post): test one file.
+- **Google Cloud Translation Advanced:** Arabic (ar and ar-SA) is
+  covered by the translation LLM and adaptive translation, which
+  takes a few example pairs to set style at request time; glossaries
+  work with adaptive requests, and the LLM-enhanced glossary needs
+  `contextual_translation_enabled` set in the glossary config. A
+  glossary input file may not exceed 10,485,760 UTF-8 bytes. Custom
+  models list only the Arabic and English pair.
+- **What none of them set:** Gulf register, gender of address, the
+  client's digits. A glossary fixes terms, not tone. [judgment]
+
+## Traps
+
+- A glossary entry that matches an inflected word only in its base
+  form: ال, و and ب prefixes and plurals slip past it. Test the
+  glossary on three inflections of each term.
+- Machine output with Persian digit forms or presentation-form
+  letters: normalise before comparing (diacritics framework).
+- A "formal" setting assumed to give the sheet's register; it gives
+  the vendor's.
+- Adaptive examples drawn from a client's old translated copy: the
+  tells in this file then become the style the model copies.
+
+## Choosing: edit, rewrite or retranslate
+
+- Meaning-level tell present: rewrite from the brief. Why not edit:
+  the English skeleton stays.
+- Surface tells under the threshold above: edit. Why not rewrite:
+  the minimal-edit rule keeps the author's voice.
+- Terms drifting across a large set: build a glossary from the term
+  base and retranslate. Why not hand fixes: they do not hold on the
+  next run.
+- Tone off but meaning right: adaptive examples or a style prompt
+  with three sheet-approved lines. Why not a formality flag alone:
+  Arabic support for it is unconfirmed.
+- Marketing headline: transcreate by a person. Why not any MT: a
+  headline is a rewrite, not a translation.

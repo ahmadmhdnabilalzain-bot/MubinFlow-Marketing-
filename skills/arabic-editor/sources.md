@@ -993,3 +993,37 @@ Every volatile fact in this pack cites one of these.
 - tier: P
 - supports: Makani adopted in Ajman, Umm Al Quwain, Fujairah and Ras Al
   Khaimah (read via a search summary; page body was an image)
+
+## S13713
+- title: Al-Azi (UNESCO intangible cultural heritage) and UAE culture
+- publisher: Abu Dhabi Department of Culture and Tourism; u.ae
+- url: https://abudhabiculture.ae/en/unesco/intangible-cultural-heritage/al-azi-unesco
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Al-Azi recited in call and response without drums,
+  inscribed 2017 for urgent safeguarding; Taghrooda as a poetry duel
+  (read via search summary)
+
+## S13714
+- title: Languages supported; Create a glossary; Translate text
+- publisher: DeepL
+- url: https://developers.deepl.com/docs/getting-started/supported-languages
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic for text and glossaries; formality checked on the
+  target only and failing for unsupported targets; check /v3/languages
+  (read via search summary)
+
+## S13715
+- title: Creating and using glossaries (Advanced); Language support
+- publisher: Google Cloud
+- url: https://docs.cloud.google.com/translate/docs/advanced/glossary
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Arabic in translation LLM and adaptive translation;
+  glossaries with adaptive requests; contextual_translation_enabled;
+  10,485,760-byte glossary file limit; Arabic-English custom model
+  (read via search summary)

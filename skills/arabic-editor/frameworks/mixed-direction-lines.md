@@ -205,3 +205,55 @@ price is set after "أول شهر" with spaces, fine. Fix: "تطلق رمال
 - Hand-reversing letters or numbers: stop, and report the source of
   the text.
 - Invisible marks pasted in and later stripped by a platform.
+
+## How the algorithm settles a line (read in the standard today)
+
+Verified: 2026-12-14. [S1]
+- Paragraph direction: rules P2 and P3 take the first strong
+  character that is not inside an isolate; with none, the base is
+  left to right. So an Arabic string starting with a Latin brand is
+  a left-to-right paragraph unless the surface sets the direction.
+- An isolate has the same effect on the text around it as one neutral
+  character, and its content is ignored by that first-strong rule.
+  That is why an isolate stops a Latin run from flipping the line.
+- FSI (U+2068) isolates its run in the direction of the run's first
+  strong character; LRI (U+2066) forces left to right, RLI (U+2067)
+  right to left, PDI (U+2069) closes any of them. An unclosed
+  isolate runs to the end of the paragraph.
+- Brackets are paired by the algorithm (rules BD14 to BD16, N0): a
+  pair takes one direction together, so a bracket holding mixed
+  directions can pull the pair the wrong way. Keep one run inside.
+
+## Traps found in practice
+
+- **FSI around a handle that starts with a digit or underscore.** It
+  has no strong letter at the front, so FSI follows a later letter and
+  may choose wrong. Use LRI for handles and codes. [judgment]
+- **An unpaired isolate** left by an edit: everything after it is
+  held in the run. Count openers against PDI.
+- **A copy tool that strips U+2066 to U+2069** (some CMS and SMS
+  gateways). Check one live string, not the draft.
+- **U+200F at a line end** fixes a trailing neutral in one surface and
+  does nothing in another: test where it ships.
+- **dir="auto" on a container** takes the first strong letter, the
+  same trap as the first-word rule, now in markup.
+
+## Choosing: mark, isolate, markup, reword or split
+
+- Latin run mid-line in plain text (SMS, app string): LRI or FSI
+  isolate. Why not a bare mark: a mark fixes one neighbour, an
+  isolate fixes the run.
+- Latin run in a page or email: `bdi` or `dir` on the run. Why not
+  control characters: markup survives editing; invisible characters do
+  not.
+- Code or handle with leading digit or underscore: LRI, not FSI.
+- Line ending on a neutral (percent, query sign, bracket): reword so
+  an Arabic word ends the line. Why first: no invisible character to
+  lose.
+- Two languages in one button or label: two strings. Why not marks:
+  the reader's page may flip the pair.
+- Subtitle file for a render: U+202B and U+202C as rule 8 says,
+  confirmed by render. Why the exception: the renderer ignores
+  isolates.
+Fits: lines with one or two Latin runs. Does not fit: a table or a
+code listing: set it in a left-to-right block of its own.
