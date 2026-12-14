@@ -1,6 +1,6 @@
 # Playbook: building in a CMS or no-code platform
 
-Verified: 2026-12-10
+Verified: 2026-12-14 (Webflow and Framer pages re-read).
 
 **Trigger**: the client's site runs on, or will run on, Webflow,
 WordPress, Framer or Shopify, and design must reach the
@@ -42,18 +42,24 @@ Tracking, limits and API facts per builder are in
 
 - **Webflow:** variables for colour, size and spacing; classes and
   components for reuse; CMS collections for repeating content. Plan
-  limits: CMS items from 50 to 20,000, collections 20 to 40, static
-  pages from 2 to 500, form submissions from 50 a site to unlimited,
-  across plans; which plan has which figure was not confirmed, so
-  read the live plan table for the plan in use. [S202][unverified]
+  table read 2026-12-14: Starter 2 static pages, 1 GB, 50 form
+  submissions, 50 CMS items and 20 collections, webflow.io only;
+  Basic 300 static pages, 10 GB, unlimited submissions, custom
+  domain, no CMS; the CMS plan 20,000 items and 40 collections.
+  Which paid plan carries custom code is [unverified] (ticks lost
+  in the text read). Details and API limits in
+  [site builders](site-builders.md). [S202][S18901]
 - **WordPress:** a block theme keeps design settings in `theme.json`
   (colour palette, font sizes, spacing, layout widths) and lets users
   customise styles in the Site Editor; templates are block markup.
   Build on a block theme or a child theme, not a heavy page builder,
   unless staff already use one. [S200][S201]
 - **Framer:** styles, components and CMS collections, localisation, and
-  its own hosting; a design tool that publishes. Custom code
-  placement and plan limits: read the live help pages first. [S203]
+  its own hosting; a design tool that publishes. Custom code goes in
+  Project Settings, Custom Code, per script, with a page choice and
+  a run-once or every-visit choice (help page updated 19 November
+  2026, read 2026-12-14). Placement slots and plan limits stay
+  [unverified]. [S203][S18904]
 - **Shopify:** an Online Store 2.0 theme: JSON templates wrap sections;
   sections hold blocks; the section's `{% schema %}` defines what the
   merchant can edit; `config/settings_schema.json` holds theme-wide
@@ -85,6 +91,17 @@ Tracking, limits and API facts per builder are in
   granted read access.
 - Publishing or any live change waits for the client's release (release level,
   LEDGER 4a).
+
+## Choosing
+
+- Webflow: fits a designer-led site where staff edit collections;
+  check the plan table first (Starter has no custom domain).
+- WordPress block theme: fits a client with editors, many content
+  types and a need to own hosting; costs updates and security work.
+- Framer: fits a short design-led site; misfit for logic you control.
+- Shopify: fits any shop that sells; leave checkout alone.
+- Choose by the first limit the brief hits: pages, CMS items, code
+  placement, bandwidth, API rate. [judgment]
 
 ## Failure modes
 

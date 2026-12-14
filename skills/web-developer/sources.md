@@ -5222,3 +5222,81 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: UAE listed among supported countries [unverified]; the
   page showed a bot check on 2026-12-14 and the render tool returned
   nothing
+## S18900
+- title: Webflow Data API rate limits
+- publisher: Webflow
+- url: https://developers.webflow.com/data/reference/rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Starter and Basic 60 requests a minute, CMS, eCommerce and
+  Business 120, Enterprise custom; 429 with Retry-After typically 60 seconds;
+  one successful site publish a minute; cached content delivery reads
+  effectively unlimited; X-RateLimit headers
+
+## S18901
+- title: Webflow pricing and plan features
+- publisher: Webflow
+- url: https://webflow.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Starter free: 2 static pages, 1 GB, 50 form submissions a site, 50
+  CMS items, 20 collections, webflow.io only; Basic 300 static pages, 10 GB,
+  unlimited submissions, no CMS; CMS plan 20,000 items and 40 collections,
+  bandwidth from 50 GB; form upload 10 MB; custom code row shows a dash for
+  Starter, paid ticks unread
+
+## S18902
+- title: Wix Editor: embedding custom code on your site
+- publisher: Wix Help Center
+- url: https://support.wix.com/en/article/embedding-custom-code-on-your-site
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Site must be published with a connected domain; head or body;
+  Google Analytics, Tag Manager, Facebook and TikTok pixels do not work
+  through custom code; no support for third-party snippets
+
+## S18903
+- title: Customize parts of your site with code injection
+- publisher: Squarespace Help Center
+- url: https://support.squarespace.com/hc/en-us/articles/205815908-Using-code-injection
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 16 September 2026; Core, Plus, Advanced and some legacy
+  plans; checkout pages do not support code; header, footer, lock page, order
+  confirmation and order status; firstPageView tag; six order tags
+
+## S18904
+- title: How to add custom code (Framer)
+- publisher: Framer Help
+- url: https://www.framer.com/help/articles/how-to-add-custom-code/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 19 November 2026; Project Settings, Custom Code, script
+  name, placement, pages, run once or every visit; GA4, Meta Pixel and
+  LinkedIn named
+
+## S18905
+- title: Getting started with Adobe Commerce web APIs
+- publisher: Adobe Developer
+- url: https://developer.adobe.com/commerce/webapi/get-started/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: REST, GraphQL and SOAP; OAuth 1.0a for third parties, tokens for
+  mobile, login credentials for admins and customers; webhooks not supported
+
+## S18906
+- title: BigCommerce REST API rate limits
+- publisher: BigCommerce Dev Center
+- url: https://developer.bigcommerce.com/docs/start/best-practices/api-rate-limits
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: OAuth apps share a store quota refreshed every 30 seconds; Growth
+  and Core 20k an hour (150 per 30 seconds), Scale 60k an hour (450);
+  unlimited rate plan for some Performance clients; quota headers
