@@ -211,3 +211,5 @@ Shared: [media-generation](../media-generation/SKILL.md),
 Load [taste](../taste/SKILL.md) when making or checking work: slop lists, UAE
 clichés, benchmark and score sheet.
 - Cities, environments: [playbook](../blender/playbook-city-and-environment.md)
+- [H5 library](library/h5/index.md): read for despill, AI mattes, lens and
+  defocus, solve, sky, clean plates, Nuke, Fusion, Natron, open code.

@@ -560,3 +560,289 @@
 - tier: P
 - supports: relative luminance linearisation (0.04045, 2.4) and the
   (L1 + 0.05) / (L2 + 0.05) ratio; 4.5 to 1 for text
+
+## S7200
+- title: SAM 2: Segment Anything in Images and Videos (README, LICENSE)
+- publisher: Meta AI Research (GitHub)
+- url: https://github.com/facebookresearch/sam2
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: click and box prompts on a video, masklets propagated through
+  frames, multi-object tracking, SAM 2.1 checkpoints; code under Apache 2.0
+
+## S7201
+- title: Robust Video Matting (README, LICENSE)
+- publisher: PeterL1n (ByteDance), GitHub
+- url: https://github.com/PeterL1n/RobustVideoMatting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: recurrent human video matting with no extra input; HD 104 FPS and 4K
+  76 FPS on a GTX 1080 Ti; downsample ratio; code under GPL-3.0
+
+## S7202
+- title: Depth Anything V2 (README, LICENSE section)
+- publisher: DepthAnything, GitHub
+- url: https://github.com/DepthAnything/Depth-Anything-V2
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: relative depth models Small, Base, Large; Small under Apache-2.0,
+  Base and Large under CC-BY-NC-4.0; larger model steadier over time
+
+## S7203
+- title: LaMa: resolution-robust large mask inpainting (README, LICENSE)
+- publisher: advimman, GitHub
+- url: https://github.com/advimman/lama
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: inpainting trained at 256 by 256 that generalises to about 2k;
+  Apache 2.0
+
+## S7204
+- title: ProPainter (README, LICENSE)
+- publisher: S-Lab, Nanyang Technological University, GitHub
+- url: https://github.com/sczhou/ProPainter
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video inpainting and object removal; S-Lab License 1.0 allows non-
+  commercial use only; memory options
+
+## S7205
+- title: MatAnyone (README, licence section)
+- publisher: pq-yang, S-Lab NTU, GitHub
+- url: https://github.com/pq-yang/MatAnyone
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video matting from a first-frame mask; NTU S-Lab License 1.0, non-
+  commercial
+
+## S7206
+- title: BiRefNet (README, LICENSE)
+- publisher: ZhengPeng7, GitHub
+- url: https://github.com/ZhengPeng7/BiRefNet
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: high-resolution dichotomous segmentation for still cut-outs; MIT
+  licence
+
+## S7207
+- title: stable-diffusion-inpainting model card
+- publisher: Hugging Face, stable-diffusion-v1-5
+- url: https://huggingface.co/stable-diffusion-v1-5/stable-diffusion-inpainting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: mask-guided inpainting; CreativeML OpenRAIL-M licence with use
+  restrictions
+
+## S7208
+- title: FFmpeg Filters Documentation, and ffmpeg -h filter output of the
+  installed build
+- publisher: FFmpeg
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: despill (type, mix, expand, red, green, blue, brightness, alpha),
+  chromakey, colorkey, hsvkey, lenscorrection (k1, k2, cx, cy), tmix,
+  minterpolate, alphamerge, maskedmerge, premultiply
+
+## S7209
+- title: Blender Manual: Movie Clip, Solve
+- publisher: Blender Foundation
+- url: https://docs.blender.org/manual/en/latest/movie_clip/tracking/clip/toolbar/solve.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tripod solve, keyframe selection, refine of focal length, optical
+  centre and distortion, clean-up by track length and reprojection error
+
+## S7210
+- title: Cryptomatte (README, specification)
+- publisher: Psyop, GitHub
+- url: https://github.com/Psyop/Cryptomatte
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: automatic ID mattes that keep motion blur, transparency and depth of
+  field; BSD 3-clause; Nuke and Fusion implementations
+
+## S7211
+- title: OpenEXR Technical Introduction
+- publisher: Academy Software Foundation
+- url: https://openexr.com/en/latest/TechnicalIntroduction.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: multi-part and multi-channel files, half and float pixels,
+  compression, data and display window
+
+## S7212
+- title: OpenEXR: Interpreting Deep Pixels
+- publisher: Academy Software Foundation
+- url: https://openexr.com/en/latest/InterpretingDeepPixels.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: deep samples with depth, volumetric and point samples, flattening
+
+## S7213
+- title: Nuke Reference Guide: Keylight
+- publisher: Foundry
+- url: https://learn.foundry.com/nuke/content/reference_guide/keyer_nodes/keylight.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: screen colour, screen gain, screen balance, despill bias from skin
+  and hair colours, multipass keying, inside and outside masks
+
+## S7214
+- title: Nuke Python Developer's Guide
+- publisher: Foundry
+- url: https://learn.foundry.com/nuke/developers/latest/pythondevguide/index.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Python in Nuke: command line, node graph, channels, callbacks,
+  render farm concept
+
+## S7215
+- title: Natron (README, LICENSE)
+- publisher: NatronGitHub
+- url: https://github.com/NatronGitHub/Natron
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free open-source GPLv2 node compositor comparable to After Effects,
+  Nuke and Fusion
+
+## S7216
+- title: Natron documentation (RB-2.5)
+- publisher: Natron community
+- url: https://natron.readthedocs.io/en/rb-2.5/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user guide, node reference and Python API entry points; pages were
+  only partly readable
+
+## S7217
+- title: OpenCV: camera calibration and inpainting tutorials, LICENSE
+- publisher: OpenCV (GitHub)
+- url: https://github.com/opencv/opencv
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: calibrateCamera with reprojection error, undistort, inpaint Telea
+  and Navier-Stokes; Apache 2.0
+
+## S7218
+- title: MediaPipe Face Landmarker guide
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: face landmarks for tracking a face; code Apache 2.0, text CC BY 4.0
+
+## S7219
+- title: COLMAP (README, licence)
+- publisher: COLMAP, GitHub
+- url: https://github.com/colmap/colmap
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: structure-from-motion and multi-view stereo tool under the new BSD
+  licence
+
+## S7220
+- title: Poly Haven licence
+- publisher: Poly Haven
+- url: https://polyhaven.com/license
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: HDRIs, textures and models all CC0, usable commercially
+
+## S7221
+- title: Rolling shutter
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Rolling_shutter
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: skew and wobble (jello) from row-by-row exposure; trouble for
+  matchmoving
+
+## S7222
+- title: Rotary disc shutter
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Rotary_disc_shutter
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: shutter angle sets the share of the frame interval that is exposed
+
+## S7223
+- title: Circle of confusion
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Circle_of_confusion
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: blur-spot size from focal length, aperture and distances
+
+## S7224
+- title: Aerial perspective
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Aerial_perspective
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: contrast falls and colour shifts bluer and paler with distance
+
+## S7225
+- title: Matte painting
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Matte_painting
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: painted backgrounds, camera projection mapping onto geometry, risk
+  of looking too real or too clean
+
+## S7226
+- title: Climate of the United Arab Emirates
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Climate_of_the_United_Arab_Emirates
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: hot sunny climate, July and August above 48 C on the coast, frequent
+  sand and dust storms
+
+## S7227
+- title: DaVinci Resolve: compare and Fusion page
+- publisher: Blackmagic Design
+- url: https://www.blackmagicdesign.com/products/davinciresolve/compare
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Fusion page with node workflow, 2D and 3D tools in Resolve; free and
+  Studio feature split
+
+## S7228
+- title: Blackmagic Fusion
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Blackmagic_Fusion
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Fusion free version lacks stereoscopic 3D, network rendering and
+  third-party plugin support
