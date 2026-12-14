@@ -71,9 +71,8 @@ a calendar; if the slots exceed the hours, cut slots, not review.
 
 - Instagram scheduling holds up to 25 posts a day, up to 30 days
   ahead, on a public account, and some features cannot be scheduled
-  [S145]; read the list before promising a queue. Content published through another tool must be
-  original for recommendations: do not use a tool that adds a
-  watermark [S15003].
+  [S145]; read the list before promising a queue. Reach is judged on
+  originality: use no tool that adds a watermark [S15003].
 - Keep the textless plates and subtitle files from every shoot day so
   one batch serves the month's variants (see
   [repurposing](../frameworks/repurposing.md)).
