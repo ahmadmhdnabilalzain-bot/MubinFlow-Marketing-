@@ -15,7 +15,7 @@ high and its depth file is needed. One platform per run.
 `client-brief`, `marketing-strategy`, `content-pillars`, the
 `access-checklist`, the client's capacity (hours a week), the sector
 rules from the [industry playbooks](../../../industry-playbooks/SKILL.md),
-and any owner decision on spend.
+and any spend for the managing-director agent to settle.
 
 ## Steps
 
@@ -33,9 +33,9 @@ and any owner decision on spend.
    "Choosing" part of the file). Done when the nearest alternative
    has a reason.
 3. **Check what costs money or contacts people.** A Lens build, Shop
-   fees, a creator, a paid boost: write each as an owner decision
-   through the account manager, with a recommendation. Nothing is
-   bought or sent before the answer.
+   fees, a creator, a paid boost: write each as a decision for
+   the managing-director agent, with a recommendation; it settles
+   under the standing rules. Nothing is bought or sent before then.
 4. **Check the live facts on the day.** Limits and eligibility change:
    open the help page or the account and record what was seen, dated,
    in the brief (the Seller Center region, the follower threshold, the
@@ -57,7 +57,8 @@ and any owner decision on spend.
   why this option, why not the nearest.
 - No platform fact without a source id or a dated screenshot.
 - Access owned by the client; no password held by the agency.
-- Owner decisions listed, each with a recommendation.
+- Decisions for the managing-director agent listed, each with a
+  recommendation.
 - Rules, replies and prompts in Arabic and English where the audience
   uses both.
 - Sector claims passed through the

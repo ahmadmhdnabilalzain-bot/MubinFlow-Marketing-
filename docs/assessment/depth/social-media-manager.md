@@ -137,3 +137,12 @@ Scores of the other files, lowest first:
 - library/j2/creator-roi.md: 3: advanced methods
 - library/j2/partnership-ads-steps.md: 3: advanced methods
 - library/m6/insights-catalogue.md: 3: advanced methods
+
+D66 (2026-12-14), read: Spark Ads, CapCut terms and materials licence.
+Unreadable: TikTok LIVE pages, X ad pages, Spark authorisation page.
+
+- 2>3 playbooks/paid-social-creative.md - Spark authorisation unread
+- 2>2 playbooks/creator-and-ugc-programme.md - Spark periods unread
+- 2>2 playbooks/live-and-event-coverage.md - TikTok LIVE unreadable
+- 2>2 library/m6/mobile-editing-and-link-tools.md - UAE CapCut terms
+- 2>2 library/f3/build-platform-presence.md - owner wording only

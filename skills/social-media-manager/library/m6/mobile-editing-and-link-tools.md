@@ -13,8 +13,11 @@ broadcast-grade finishing: the film editor and colourist packs own it.
 
 ## What was read
 
-The CapCut and Edits feature pages are scripted and could not be read
-here. The Edits post on insights was read [S159]. Feature lists below
+CapCut's terms and materials licence were read on 2026-12-14
+[S18501] [S18502]; both are the United States versions, and a UAE
+user's version was not shown [unverified]. The feature pages are
+scripted and could not be read. The Edits post on insights was read
+[S159]. Feature lists below
 come from the profession's habits and are tagged [judgment]; the agent
 checks the current feature on the day before promising it.
 
@@ -38,8 +41,13 @@ checks the current feature on the day before promising it.
    at publish.
 3. **Arabic text is checked outside the app.** Trap: joined letters
    broken by an app font.
-4. **Owner terms.** A paid tier needs the owner; the agent does not
-   subscribe.
+4. **Paid tiers.** A paid tier goes to the managing-director agent,
+   who settles under the standing rules; the agent does not subscribe.
+5. **Materials carry a licence.** A template, effect or font may be
+   non-commercial; only items marked "commercial use" may go in client
+   work, and a file mixing both is non-commercial only [S18502]. Trap:
+   a trending template in a paid ad. The licence is per exported file:
+   re-exporting a paid material means paying again [S18502].
 
 ## Link-in-bio tools
 
@@ -66,8 +74,10 @@ and reframes named; licence for audio recorded.
 
 ## Not read, and what to do (2026-12-14)
 
-CapCut's commercial-use and music pages returned server errors when
-read today, so no licence or feature claim is made for them. Before a
+CapCut's separate commercial-use page returned a server error today
+(the materials licence above was read), and no music licence beyond
+it was read: music in the library is licensed for the library's uses
+and other music needs the user's own rights [S18502]. Before a
 client uses a mobile editor for branded work: read its current terms
 for commercial use and its music licence, record the date and the
 free-tier limits, and use only the platform's commercial audio library

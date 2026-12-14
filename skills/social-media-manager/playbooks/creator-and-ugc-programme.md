@@ -77,8 +77,10 @@ paid; the best four are Spark-eligible after authorisation.
   date to approve by.
 - TikTok's equivalent is the creator's authorisation of the post for
   ads; check the periods offered in Ads Manager on the day, because
-  the period is the code's life, not the boost window [judgment: the
-  figures were not read on TikTok's own page].
+  the period is the code's life, not the boost window [judgment]. The
+  Spark page says the duration is customisable to the campaign and
+  that a video must be un-authorised before deletion [S18500]; the
+  period options were not on the page [unverified].
 
 ## Advanced method: the rights ledger
 
