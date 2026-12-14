@@ -25,7 +25,7 @@ summed cost can differ by up to AED 10 a month and is shown only as a
 note ([multi-month](../playbooks/cost-a-multi-month-package.md)).
 
 ## Worked
-USD 119.78 x 3.6725 = AED 439.88. x 5 = 2,199.40. Rounded up:
+USD 119.78 x 3.6725 = AED 439.89. x 5 = 2,199.45. Rounded up:
 AED 2,200.
 
 ## Failure modes

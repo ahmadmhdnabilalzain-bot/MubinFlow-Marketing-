@@ -15,10 +15,10 @@ manager job descriptions.
 
 ## Counts
 
-- Topics: 73
-- Held: 42
-- Thin: 19
-- Missing: 12
+- Topics: 72
+- Held: 70
+- Thin: 2
+- Missing: 0
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
 exists but not to the 4gt bar (every setting, advanced methods, traps, a
@@ -148,21 +148,25 @@ searches, not from every line.
   playbooks/arabic-reader-review.md)
 - Claims and licensing cross-check: held (frameworks/claims-cross-check.md)
 - Small-scale personalisation: held (playbooks/small-scale-personalisation.md)
-- Consent, cookies and tracking limits on tests: thin
-  (measurement/consent-and-privacy.md). Test-specific consent branches not
-  defined
-- UAE benchmarks by sector: thin (uae.md,
-  frameworks/benchmarks-and-lead-quality.md). Few sectors; no refresh method
+- Consent, cookies and tracking limits on tests: held
+  (library/m14/consent-and-test-branches.md,
+  measurement/consent-and-privacy.md)
+- UAE benchmarks by sector: held (library/m14/uae-benchmarks-refresh.md,
+  frameworks/benchmarks-and-lead-quality.md). Method and refresh rule; no
+  UAE sector figures were found to carry
 
 ### Tools
 **Tools**
 - GA4 and event debugging: held (tools.md, measurement)
 - Microsoft Clarity and Hotjar-style tools: held (tools.md)
-- Optimizely, VWO, AB Tasty, Convert depth: thin (tools.md). Vendor features
-  named; no per-tool set-up reference
-- Page-builder test features (Unbounce, Webflow Optimize): thin (sources.md).
-  Sources only
-- Figma prototyping for tests: missing. Not taught
+- Optimizely, VWO, AB Tasty, Convert depth: thin (tools.md,
+  library/m14/test-platform-reference.md). Class reference and the settings
+  every client-side tool must pass; per-tool vendor pages could not be read
+- Page-builder test features (Unbounce, Webflow Optimize): thin
+  (library/m14/test-platform-reference.md). Webflow Optimize product page read;
+  Unbounce and Webflow help pages blocked
+- Figma prototyping for tests: held (library/m14/prototype-tests.md,
+  library/m14/playbook-prototype-round.md)
 - Own tools: site_look, site-audit: held (tools.md)
 
 ### Choosing
@@ -172,7 +176,8 @@ searches, not from every line.
   marketplace-and-interference-tests.md)
 - Choosing the fix by business model: held
   (frameworks/business-models-compared.md)
-- Choosing research method for a question: missing. No method-to-question map
+- Choosing research method for a question: held
+  (library/m14/choosing-research-method.md)
 ## Tools a top practitioner uses
 
 Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,
@@ -186,11 +191,11 @@ depth.
   Optimize is closed
 - GrowthBook (open-source experimentation). Usable: yes. Depth: held
   (library/f5/growthbook-setup.md). Open source, self-hosted
-- Statsig, PostHog (free tiers). Usable: yes. Depth: missing. Feature flags and
-  tests
+- Statsig, PostHog (free tiers). Usable: yes. Depth: held
+  (library/m14/test-platform-reference.md). Feature flags and tests
 - PageSpeed Insights, Lighthouse, WebPageTest. Usable: yes. Depth: held. Free
-- Maze, Lyssna, Optimal Workshop. Usable: owner. Depth: missing. Paid with free
-  tiers
+- Maze, Lyssna, Optimal Workshop. Usable: owner. Depth: held for Maze and
+  Lyssna at guide level (library/m14/prototype-tests.md). Paid with free tiers
 - site_look, site-audit (agency). Usable: yes. Depth: held. Own tools
 ## Ranked units (thin and missing, by UAE client need)
 

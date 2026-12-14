@@ -31,7 +31,7 @@ HELD means a dedicated file or section covers it to working depth.
 THIN means it appears but misses stated parts. MISSING means no
 usable text. Judged by reading file names, sizes and searching text.
 
-Topics: 84. Held: 34. Thin: 39. Missing: 11.
+Topics: 84. Held: 71. Thin: 12. Missing: 1.
 
 ## 1 Agency strategy
 
@@ -76,9 +76,15 @@ Topics: 84. Held: 34. Thin: 39. Missing: 11.
 - THIN: Model, token and tool cost governance for the agency
   (~frameworks/ai-agency-pricing.md, ~tools.md). Lacks: a monthly model-cost
   review and a vendor-switch rule
-- THIN: Process and tooling choice (CRM, finance, time, projects)
+- HELD: Process and tooling choice (CRM, finance, time, projects)
   (~playbooks/process-and-tooling.md, ~tools.md). Lacks: vendor-documentation
   depth on any one product
+  Filled in M4: `managing-director/library/m4/stack-choice.md`,
+  `managing-director/library/m4/licence-and-hosting.md`,
+  `managing-director/library/m4/accounting-erp.md`,
+  `managing-director/library/m4/crm-open-source.md`,
+  `managing-director/library/m4/e-signature-open-source.md` (open-source
+  products only; paid products still need the owner).
 - HELD: Client trust in AI work: disclosure, data, review
   (~frameworks/client-ai-policy-template.md)
 

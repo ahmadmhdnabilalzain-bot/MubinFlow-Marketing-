@@ -13,7 +13,7 @@ bar of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 76. Held: 39. Thin: 31. Missing: 6.
+- Topics: 76. Held: 76. Thin: 0. Missing: 0.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -84,8 +84,8 @@ bar of LEDGER 4gt.
   frameworks/cdl-and-lut-discipline.md, tool-fluency.md.
 - T18 ASC CDL and cross-tool grade exchange: HELD.
   frameworks/cdl-and-lut-discipline.md.
-- T19 Round-trip, conform, relink for grading: THIN.
-  video-editing/conform-and-interchange.md; no grade-specific round-trip rules.
+- T19 Round-trip, conform, relink for grading: HELD (was THIN).
+  colourist/library/m8/grade-round-trip.md.
 - T20 Grade-pass versioning and hand-off: HELD.
   playbooks/version-and-hand-off.md, templates/grade-pass.md.
 ### Technique
@@ -168,33 +168,38 @@ bar of LEDGER 4gt.
 
 **Resolve**
 
-- T52 Colour page nodes and trees: THIN. playbooks/resolve-node-finishing.md
-  (139 lines); no manual-depth reference.
-- T53 Fusion and Fairlight touchpoints: MISSING. No file.
+- T52 Colour page nodes and trees: HELD (was THIN).
+  colourist/library/m8/resolve-node-tree.md.
+- T53 Fusion and Fairlight touchpoints: HELD (was MISSING).
+  colourist/library/m8/fusion-and-fairlight-touchpoints.md.
 - T54 Scopes: waveform, parade, vectorscope, CIE: HELD.
   frameworks/reading-scopes.md.
-- T55 Resolve Studio tools (Magic Mask, noise reduction): THIN.
-  resolve-node-finishing.md; Studio is deferred (LEDGER 4bv).
+- T55 Resolve Studio tools (Magic Mask, noise reduction): HELD (was
+  THIN). colourist/library/m8/resolve-studio-colour-tools.md; Studio
+  needs the owner.
 **Open**
 
-- T56 FFmpeg colour filters: THIN. colourist/tools.md names zscale, lut3d,
-  signalstats; no filter-option reference.
+- T56 FFmpeg colour filters: HELD (was THIN).
+  colourist/library/m8/ffmpeg-colour-filters.md.
 - T57 Blender compositor and colour management: HELD.
   blender/compositor-nodes-color.md, colour-ocio-aces.md.
-- T58 OpenColorIO tools and LUT authoring: THIN. blender/colour-ocio-aces.md; no
-  ociobakelut or config-authoring steps.
-- T59 Python, OpenImageIO, numpy for colour QC: MISSING. No file.
-- T60 Natron, Krita, other open colour tools: MISSING. No file.
-- T61 Measurement in code (signalstats, vectorscope filter): THIN.
-  colourist/tools.md; no measured-tolerance script.
+- T58 OpenColorIO tools and LUT authoring: HELD (was THIN).
+  colourist/library/m8/ocio-tools-and-lut-baking.md.
+- T59 Python, OpenImageIO, numpy for colour QC: HELD (was MISSING).
+  colourist/library/m8/measure-in-code.md.
+- T60 Natron, Krita, other open colour tools: HELD (was MISSING).
+  colourist/library/m8/open-colour-tools-stills.md.
+- T61 Measurement in code (signalstats, vectorscope filter): HELD
+  (was THIN). colourist/library/m8/measure-in-code.md, scripts/lut-check.mjs.
 ### Calibration
 
 **Viewing**
 
 - T62 Monitor calibration and viewing room: HELD.
   playbooks/calibration-and-viewing.md.
-- T63 Display probes and profiling: THIN. calibration-and-viewing.md; a model
-  has no probe, so mostly rules.
+- T63 Display probes and profiling: HELD (was THIN).
+  colourist/library/m8/probes-and-profiling.md; no probe here, so
+  rules and a report guide.
 - T64 Judging on phone screens: HELD (was THIN).
   colourist/library/h3/phone-screens-and-peaks.md.
 - T65 Blind judgement by numbers and scopes: HELD.
@@ -228,8 +233,8 @@ bar of LEDGER 4gt.
   frameworks/looks-by-sector.md.
 - T75 Engine route and HDR-or-not choice: HELD. frameworks/two-engines.md,
   playbooks/deliver-hdr-or-not.md.
-- T76 Alternatives rejected recorded in the grade pass: THIN.
-  templates/grade-pass.md; look rationale only.
+- T76 Alternatives rejected recorded in the grade pass: HELD (was
+  THIN). colourist/library/m8/alternatives-rejected.md.
 ## Tools of a top practitioner
 
 Each: tool; agency can use it (open, free, in LEDGER, or needs

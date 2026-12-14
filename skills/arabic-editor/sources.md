@@ -662,3 +662,196 @@ Every volatile fact in this pack cites one of these.
 - supports: U+202B is the right-to-left embedding (RLE) and U+202C its
   terminator (PDF); the explicit embedding controls exist for text whose
   base direction the renderer would otherwise take as left to right
+
+## S10000
+- title: CAMeL Tools README and licence
+- publisher: CAMeL Lab, New York University Abu Dhabi
+- url: https://raw.githubusercontent.com/CAMeL-Lab/camel_tools/master/README.rst
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MIT licence; Python 3.11 to 3.14 and the Rust compiler needed;
+  datasets installed with camel_data; the dialect identification component is
+  not available on Windows; PyPI listed version 1.6.0
+
+## S10001
+- title: OSCAR documentation
+- publisher: OSCAR project
+- url: https://oscar-project.github.io/documentation/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: OSCAR is open-source, web-crawled, mostly unannotated multilingual
+  text built for pre-training models; it is not a curated reference
+
+## S10002
+- title: arabiCorpus
+- publisher: College of Humanities, Brigham Young University
+- url: https://arabicorpus.byu.edu/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free web corpus tool; corpora listed include Ahram 1999, Hayat 96
+  and 97, Quran; notice that the site will be taken down on 1 July 2027
+
+## S10003
+- title: OmegaT on SourceForge
+- publisher: OmegaT project
+- url: https://sourceforge.net/projects/omegat/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: free open-source CAT tool; fuzzy matching, TMX translation
+  memories, CSV and TBX glossaries, right-to-left and bidirectional writing,
+  tag protection
+
+## S10004
+- title: Sketch Engine home page
+- publisher: Lexical Computing
+- url: https://www.sketchengine.eu/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: corpus tool that lists Arabic among its right-to-left scripts;
+  subscription priced through a calculator, so it needs the owner
+
+## S10005
+- title: ISO 17100 (summary)
+- publisher: Wikipedia, citing ISO 17100:2015
+- url: https://en.wikipedia.org/wiki/ISO_17100
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: the standard names translation, revision by a second person,
+  optional review and proofreading, and final verification; raw machine output
+  with post-editing is out of its scope; iso.org refused the page (403) so the
+  standard itself was not read
+
+## S10006
+- title: Experts, Errors, and Context (MQM study)
+- publisher: Freitag, Foster, Grangier, Ratnakar, Tan, Macherey, arXiv
+  2104.14478
+- url: https://arxiv.org/abs/2104.14478
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MQM error annotation with Major and Minor levels; Minor weighs 1,
+  Major 5, minor punctuation 0.1, non-translation 25; the Critical level was
+  dropped as context-specific
+
+## S10007
+- title: Expert-based human evaluations (WMT MQM data)
+- publisher: Google, GitHub repository
+- url: https://raw.githubusercontent.com/google/wmt-mqm-human-evaluation/main/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MQM annotations by professional translators who are native
+  speakers of the target language; the pairs studied were English to German
+  and Chinese to English, none Arabic
+
+## S10008
+- title: OSMAN: a novel Arabic readability metric
+- publisher: El-Haj and Rayson, LREC 2016, ACL Anthology L16-1038
+- url: https://aclanthology.org/L16-1038/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open-source readability metric adapted from Flesch and Fog; counts
+  syllables, so it needs diacritics, which the authors added with the open-
+  source tool Mishkal; adds a Faseeh factor; checked against 73,000 parallel
+  UN sentences
+
+## S10009
+- title: Unicode Standard Annex 15, Normalization Forms
+- publisher: Unicode Consortium
+- url: https://www.unicode.org/reports/tr15/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: NFC and NFKC; compatibility forms fold presentation-form letters
+  to the base letters
+
+## S10010
+- title: Speech Synthesis Markup Language 1.1
+- publisher: W3C
+- url: https://www.w3.org/TR/speech-synthesis11/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the phoneme element carries ph and an optional alphabet; the valid
+  values are ipa or a vendor string of the form x-organization
+
+## S10011
+- title: Pronunciation with SSML (Azure Speech)
+- publisher: Microsoft Learn
+- url: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/speech-synthesis-markup-pronunciation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: alphabets ipa, sapi, ups and x-sampa; an unrecognised phone
+  returns an HTTP 400 for invalid SSML; custom lexicon with grapheme, alias
+  and phoneme
+
+## S10012
+- title: String resources: plurals (Android)
+- publisher: Android Developers
+- url: https://developer.android.com/guide/topics/resources/string-resource
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: plural categories zero, one, two, few, many, other; the choice
+  rests on grammatical necessity, not on whether the number sounds like two
+
+## S10013
+- title: Support different languages and cultures (Android)
+- publisher: Android Developers
+- url: https://developer.android.com/training/basics/supporting-devices/languages
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a right-to-left interface still shows numbers and embedded left-
+  to-right text left to right; formatted text can come out unreadable without
+  bidi handling
+
+## S10014
+- title: Structural markup and right-to-left text in HTML
+- publisher: W3C Internationalization
+- url: https://www.w3.org/International/questions/qa-html-dir
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dir=rtl on the html element for a right-to-left document; use dir
+  below it only on structures that differ
+
+## S10015
+- title: The UAE Government (government leaders)
+- publisher: UAE Government portal u.ae
+- url: https://u.ae/en/about-the-uae/the-uae-government
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: President H.H. Sheikh Mohamed bin Zayed Al Nahyan; Vice-President
+  and Prime Minister H.H. Sheikh Mohammed bin Rashid Al Maktoum, Ruler of
+  Dubai; Deputy Prime Minister H.H. Sheikh Mansour bin Zayed Al Nahyan; the
+  Arabic page was not served
+
+## S10016
+- title: CSS logical properties and values
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_logical_properties_and_values
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: margin-inline-start, padding-inline and inset-inline-start follow
+  the writing direction, so one rule serves left-to-right and right-to-left
+
+## S10017
+- title: ICU User Guide, formatting messages
+- publisher: Unicode ICU project
+- url: https://unicode-org.github.io/icu/userguide/format_parse/messages/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: plural and select message arguments; exact =0 and =1 cases; the
+  hash sign inside a plural case stands for the number

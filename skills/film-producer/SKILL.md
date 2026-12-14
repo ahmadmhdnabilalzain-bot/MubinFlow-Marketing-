@@ -180,6 +180,8 @@ Playbooks:
   or rights holder cannot be found.
 - [Money, shoot craft and development](library/money-development/index.md):
   read to quote a shoot, schedule and call-sheet it, or write a treatment.
+- [Hybrid, voice, DCP, clearance](library/m10/index.md): read for a
+  hybrid plan, voice casting, cinema delivery, clearance, events, animation.
 
 Frameworks:
 

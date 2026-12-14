@@ -213,10 +213,8 @@ Template, checklist, examples:
   over a sheet.
 - [Cost model example](examples/tamar-cost-model.md): read for the
   signed document of a 12-post package.
-- [Twice a week](examples/package-twice-a-week.md): read for the
-  9-post sheet.
-- [Four times a week](examples/package-four-times-a-week.md): read for
-  the 17-post sheet.
+- [Twice a week](examples/package-twice-a-week.md): the 9-post sheet;
+  [four times a week](examples/package-four-times-a-week.md): the 17.
 - [Daily](examples/package-daily.md): read for the 30-post sheet.
 - [Three months](examples/three-months-gym.md): read for monthly
   sheets, a 4K ask for a network that compresses it, a client count
@@ -234,6 +232,8 @@ Template, checklist, examples:
 Reference:
 - [UAE](uae.md): what the UAE changes; [Tools](tools.md): figure limits.
 - [Production and licences](library/g5/index.md): shoots, usage, fees.
+- [Ranges, vendor rules, control](library/m5/index.md): read for
+  classes, simulation, price mechanics, forecasts, margin bridge.
 - [Sources](sources.md): read when tracing a tagged fact.
 - [G3 index](g3-index.md): read for price research, discounts and cost:
   [price research](frameworks/price-research.md),

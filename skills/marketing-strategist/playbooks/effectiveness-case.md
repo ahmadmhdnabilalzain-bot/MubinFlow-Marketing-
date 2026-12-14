@@ -65,7 +65,7 @@ guide before an award entry [unverified, entry guide not readable on
    Show negatives too (a metric that fell).
 6. **Compute return on contribution** (not gross margin), including
    campaign fees: contribution added by caused sales divided by cost.
-7. **Write the limits**: what the evidence cannot show, the UK-data
+7. **Write the limits**: what the evidence cannot show, the non-UAE
    limits of any benchmark cited, what you would test next.
 8. **Independent check**: the Marketing Analyst re-computes the numbers; the
    Account Manager checks the client's figures; the client releases (release

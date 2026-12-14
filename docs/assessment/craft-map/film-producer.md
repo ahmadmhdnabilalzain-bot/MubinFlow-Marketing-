@@ -12,7 +12,7 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 78. Held: 47. Thin: 25. Missing: 6.
+- Topics: 78. Held: 76. Thin: 2. Missing: 0.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -104,6 +104,8 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 - T21 UAE day rates and usage fees by role: THIN. budgets-and-roles.md roles
   Method in library/money-development; no UAE figure found: still thin.
   only; no dated UAE rate table.
+  Now: Wave six tried on 2026-12-14; no UAE source readable:
+  film-producer/library/m10/uae-rates-and-drones-today.md. Still thin.
 **Crew**
 
 - T22 Crew roles and department hierarchy: HELD. budgets-and-roles.md "Roles in
@@ -117,9 +119,10 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 - T25 Casting and talent agreements: HELD. No casting method or talent
   Now: library/money-development/talent-and-buyout-terms.md.
   contract terms.
-- T26 Voice casting and direction: THIN.
+- T26 Voice casting and direction: HELD.
   video-production/capture-sound-and-voice.md; casting lives in the sound pack,
   not loaded here.
+  Now: film-producer/library/m10/voice-casting.md.
 - T27 Running several vendors and desks at once: HELD. compositor pack has
   Now: library/money-development/crew-and-vendors.md.
   it; not loaded by the producer.
@@ -156,6 +159,8 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 - T39 Drone and aerial rules: THIN. permits-and-consent.md "Drones"; no dated
   Method in library/money-development; no UAE figure found: still thin.
   lead times or zone detail.
+  Now: Wave six tried on 2026-12-14; no UAE source readable:
+  film-producer/library/m10/uae-rates-and-drones-today.md. Still thin.
 - T40 Heat, humidity, dust, sun windows by month: HELD.
   Now: library/money-development/uae-shoot-windows.md.
   camera-movement-and-lenses.md "UAE's practical problems"; no monthly
@@ -192,9 +197,10 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   media-generation/video-from-text.md.
 - T52 Consistency across shots: HELD.
   media-generation/references-consistency.md.
-- T53 Hybrid shoot plus generation plan: THIN. Decision lives in
+- T53 Hybrid shoot plus generation plan: HELD. Decision lives in
   generation-specialist composite-or-generate.md, not loaded here; producer has
   no hybrid schedule.
+  Now: film-producer/library/m10/hybrid-plan.md.
 ### Post
 
 **Review**
@@ -211,9 +217,10 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 **Delivery**
 
 - T59 Deliverables matrix and specs: HELD. playbooks/plan-the-deliverables.md.
-- T60 Cinema DCP, ad-slot delivery: THIN.
+- T60 Cinema DCP, ad-slot delivery: HELD.
   platform-specs/ads/broadcast-cinema-and-anghami.md; no DCP packaging, key or
   naming detail.
+  Now: film-producer/library/m10/dcp-delivery.md.
 - T61 Subtitles, captions, Arabic versions: HELD. video-production/captions.md.
 - T62 Close-out, archive, handover: HELD. video-editing/media-management.md
   (what to keep, how long).
@@ -225,14 +232,16 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
 - T64 Talent buy-outs, term, territory, usage: HELD.
   Now: library/money-development/talent-and-buyout-terms.md.
   video-production/ugc-and-rights.md; no paid-talent buy-out structure.
-- T65 Location, trademark, artwork clearance: THIN. production-design.md,
+- T65 Location, trademark, artwork clearance: HELD. production-design.md,
   compliance/ip-and-likeness.md; no clearance log method.
+  Now: film-producer/library/m10/clearance-log.md.
 - T66 Generated-media disclosure and provenance: HELD.
   compliance/ai-generated-content.md, content-types-and-disclosure.md.
 - T67 UAE advertising content rules: HELD. compliance/map-of-regulators.md,
   media-content-standards.md.
-- T68 Chain of title and licence record: THIN. compliance/licence-record.md;
+- T68 Chain of title and licence record: HELD. compliance/licence-record.md;
   short.
+  Now: film-producer/library/m10/chain-of-title.md.
 ### Business
 
 **Client**
@@ -243,14 +252,17 @@ not that it reaches the best-practitioner bar of LEDGER 4gt.
   compliance/vat-filing-and-reverse-charge.md.
 - T71 Creator and influencer production: HELD.
   video-production/ugc-and-rights.md, performance-rights-and-screens.md.
-- T72 Sector plans (property, food, retail, auto, health): THIN.
+- T72 Sector plans (property, food, retail, auto, health): HELD.
   media-generation/shot-library-*.md; industry-playbooks pack is not loaded by
   this agent.
-- T73 Documentary, event and live coverage: THIN.
+  Now: film-producer/library/m10/sector-plans.md.
+- T73 Documentary, event and live coverage: HELD.
   video-production/format-methods-stories.md, live.md; no multi-camera event
   plan.
-- T74 Animation and motion-led production planning: THIN. motion-design pack not
+  Now: film-producer/library/m10/event-and-documentary-plan.md.
+- T74 Animation and motion-led production planning: HELD. motion-design pack not
   loaded; no planning method for 2D/3D animation.
+  Now: film-producer/library/m10/animation-planning.md.
 ### Craft
 
 **Judgement**

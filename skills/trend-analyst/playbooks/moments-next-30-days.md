@@ -34,7 +34,7 @@ the client entered); the open slots.
 
 - A moment for another country is outside scope: write "outside
   scope" and pass it to the Account Manager.
-- A Western retail day (a romantic day, a spooky night) is for
+- An imported retail day (a romantic day, a spooky night) is for
   the expatriate and retail audience; check fit before use.
 - A date inside the 3-day slack: keep content flexible.
 
@@ -47,3 +47,30 @@ the client entered); the open slots.
 ## Effort
 
 20 minutes a week; an hour in the weeks before Ramadan.
+
+## Method notes
+
+- Source order: the market pack's calendars first; the organiser's
+  or authority's own page for an announced date; never a listings
+  site alone. A page that could not be read today (the UAE
+  government holiday page returned no text to this agent on
+  2026-12-14) is marked "not re-read" with its last reading date.
+- Write each date as a window with a "confirm by" date: moon dates
+  carry the three-day slack; an announced event carries "organiser
+  page, read on <date>".
+- Count lead time backwards with the
+  [chain budget](../frameworks/speed-and-timing.md): a moment whose
+  make time is longer than the days left is "calendar next year".
+- Check clashes: two moments in one week split attention; keep the
+  one that serves the client's pillar.
+
+## Choosing
+
+- Fixed holiday: plan on the date, post on the day before and day of.
+- Moon-set moment: plan to the window, finalise after the
+  announcement; do not pre-sell a day.
+- Sport final or festival: plan to the organiser's page; keep a slot
+  open for the result night.
+- Imported retail day: use only when the client's audience marks it;
+  otherwise "no relevance". Near alternative: a local season, which
+  usually fits better.

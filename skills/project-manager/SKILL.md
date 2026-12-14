@@ -238,8 +238,8 @@ Route by the client's words first:
 
 - [UAE](uae.md): read for weekend, holidays, Ramadan, summer and
   permit lead times in schedules.
-- [Tools](tools.md): read when creating tasks, dependencies, alerts or
-  calendar entries through a program.
+- [Tools](tools.md): tasks, dependencies, alerts, calendars by program;
+  [open-source tools](library/m4/index.md): OpenProject, Plane, Kimai.
 - [Sources](sources.md): the sources behind the tags.
 
 Right first time (protocol 17): do not schedule a paid call until the

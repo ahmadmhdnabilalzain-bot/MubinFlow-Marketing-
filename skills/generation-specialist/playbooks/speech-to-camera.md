@@ -65,8 +65,8 @@ where one exists, consent on file for any real face or voice, the
    with a neutral accent. The woman says calmly: {Fresh roast, at your door
    in two days.}" [S7]. If the language drifts, repeat the language and the
    regional variety before the line [S7].
-6. Arabic lines: the Higgsfield guide treats Chinese as the default and
-   its examples cover English and Japanese; no page read states that
+6. Arabic lines: the Higgsfield guide's default language is not
+   Arabic and its examples show no Arabic; no page read states that
    Gulf Arabic speech in the film pass is supported or how well [S7]. Not
    found: so Arabic lines take Route A, or the film has no spoken line
    and the voice is laid in the edit [judgment].

@@ -203,7 +203,6 @@ Frameworks:
 - Ask another role: [trailer sound](frameworks/trailer-sound-request.md),
   [effects](frameworks/effects-request.md),
   [shot](frameworks/shot-request.md) requests.
-- [Edit craft and seats](library/h4/index.md): montage, multicam, series.
 
 Templates, checklists, examples:
 
@@ -246,5 +245,5 @@ screens: [out-of-home](../out-of-home/SKILL.md) loops-and-motion
 and film-delivery-playbook. Load [taste](../taste/SKILL.md) when making
 or checking work.
 - Cities, environments: [playbook](../blender/playbook-city-and-environment.md)
-- [Open tools depth](library/h9/index.md): OTIO, shot detection, scripted
-  and open editors, ffprobe reports; for "EDL", "XML", "round trip".
+- Library: [edit craft](library/h4/index.md), [open tools](library/h9/index.md)
+  ("EDL", "XML"), [premix, music, upscale, flash](library/m10/index.md).

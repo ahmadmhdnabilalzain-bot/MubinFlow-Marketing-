@@ -19,7 +19,7 @@ fit for `trend-watch` or a creative brief.
   shown to people who are underage or logged out [S22]. Log in as an
   adult account, and say so in the note.
 - The report and the API cover social-issue, election and political ads
-  and ads that deliver to the UK and EU [S22]. A UAE commercial ad has
+  ads [S22]; a UAE commercial ad has
   no reach or spend figure there. State this at the top of every note:
   "ads seen running, not ads that won".
 
@@ -80,3 +80,35 @@ disappear when they stop.
 ## Effort
 
 Two hours for the first audit of five rivals; 45 minutes monthly.
+
+## What was and was not read on 2026-12-14
+
+The Library's own pages could not be read by this agent today: the
+Meta Ad Library page answered 403, Google's Ads Transparency help URL
+tried answered 404, and TikTok's library page returned an empty body
+without a browser. The earlier reading of Meta's help [S22] stands and
+is dated 2026-12-10. Whether each library lists UAE commercial ads was
+not confirmed by a page read: search for the rival with the country
+set to the UAE, and write "not shown" if nothing returns. Do not
+assume another country's library coverage applies [unverified].
+
+## Traps
+
+- An ad's start date is not its launch of a concept: a rival may
+  re-upload. Compare creative, not date.
+- Dynamic and catalogue ads show as many cards: count concepts.
+- Active status can mean one old ad kept on; recheck weekly for four
+  weeks before calling anything long-running.
+- No ad found means "not seen in this library", never "no ads".
+
+## Choosing
+
+- Sector with heavy social ads (retail, property, food): Meta first,
+  then the platform libraries the rival uses. Count concepts.
+- A brief on search-led rivals (clinics, legal, travel): add Google's
+  transparency tool for the rival's name; ads there are text-led.
+- A brief that asks "what wins": no library answers it. Use the
+  client's own tests ([budget](budget-and-measure-a-trend.md));
+  the teardown only feeds test ideas.
+- A new category with no rivals: read adjacent brands and other
+  platforms, not a bigger single-platform audit.

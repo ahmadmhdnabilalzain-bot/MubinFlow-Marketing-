@@ -13,7 +13,7 @@ it meets the bar of LEDGER 4gt.
 
 ## Counts
 
-- Topics: 68. Held: 53. Thin: 12. Missing: 3.
+- Topics: 68. Held: 68. Thin: 0. Missing: 0. After unit M9.
 - Held = a pack file teaches it to working depth. Thin = a file
   touches it but lacks the named depth. Missing = no file.
 
@@ -137,10 +137,12 @@ it meets the bar of LEDGER 4gt.
   Filled in unit H7:
   skills/generation-specialist/library/open-generation/comfyui-workflows.md
   (from the docs; ComfyUI not run).
-- T29 Stable Diffusion and Flux open workflows: MISSING. No file.
-  Part filled in unit H7 (stays THIN: no SD or Flux workflow run):
+- T29 Stable Diffusion and Flux open workflows: HELD. Was: no file.
+  Part filled in unit H7 (no SD or Flux workflow run):
   skills/generation-specialist/library/open-generation/
   open-models-and-hosting.md.
+  Filled in unit M9: library/m9/sd-flux-workflows.md
+  (settings and licences from documentation; no pipeline ran). (M9).
 - T30 GPU hosting: RunPod, Modal, fal.ai, Replicate: HELD.
   generation-specialist/tools.md mentions; no cost or cold-start method.
   Filled in unit H7:
@@ -203,8 +205,10 @@ it meets the bar of LEDGER 4gt.
 - T53 Photo requests and the clock: HELD. playbooks/photo-request-and-clock.md.
 - T54 Client in the room (live generation): HELD.
   playbooks/client-in-the-room.md.
-- T55 Model release watch and refresh: THIN. media-generation/sources.md,
+- T55 Model release watch and refresh: HELD. media-generation/sources.md,
   higgsfield/sources.md dated; no release-watch routine.
+  Filled in unit M9: library/m9/release-watch.md
+  (table read 2026-12-14; script run over the pack). (M9).
 ### Rights
 
 **Terms**
@@ -239,8 +243,10 @@ it meets the bar of LEDGER 4gt.
 
 - T64 Taste and what slop looks like: HELD. taste/slop-picture-film.md,
   ai-tells.md, great-visual.md.
-- T65 Beyond the agency's route: other tools: THIN.
+- T65 Beyond the agency's route: other tools: HELD.
   frameworks/tools-outside-the-route.md; short.
+  Filled in unit M9: library/m9/tools-outside-the-route.md
+  (Luma, Runway, Topaz read today; Midjourney, Firefly unread). (M9).
 ### Choosing the approach
 
 **Fit to the brief**
@@ -249,8 +255,10 @@ it meets the bar of LEDGER 4gt.
   frameworks/model-families.md.
 - T67 Generate, composite or shoot decision: HELD.
   playbooks/composite-or-generate.md.
-- T68 Alternatives rejected recorded in the plan: THIN.
+- T68 Alternatives rejected recorded in the plan: HELD.
   templates/generation-plan.md; model choice only.
+  Filled in unit M9: library/m9/alternatives-in-the-plan.md
+  (block and worked example; the template itself is unchanged). (M9).
 ## Tools of a top practitioner
 
 Each: tool; agency can use it (open, free, in LEDGER, or needs

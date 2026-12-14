@@ -37,7 +37,7 @@ one design.
 - BF: bi-fold, A4 flat opening to A3, closed A5.
 - TF: tri-fold roll, A4 landscape, three panels. Panels are unequal so
   the inside flap closes: 97, 100, 100 mm on 297 mm, the flap 2 mm
-  shorter [S63]; on US letter 3.625 and two at 3.6875 in [S60]. On the
+  shorter [S63]. On the
   outside the order runs flap, back panel, front cover; the inside
   mirrors it [S60]. Take the numbers from the printer's template.
 - ZF: Z-fold, three equal panels that open like a concertina [S62].
@@ -50,10 +50,10 @@ one design.
 
 ## Print classes (the print line of each pattern names one)
 
-- P1, any piece: bleed 3 mm (the printer's own sheet wins; one source
-  shows 0.125 in) [S60]. Live type 3 mm inside trim at least [S60].
+- P1, any piece: bleed 3 mm (the printer's own sheet wins) [S60].
+  Live type 3 mm inside trim at least [S60].
 - P2, folded pieces (BF, TF, ZF, GF): keep text 5 mm from any fold
-  (0.1875 in) and never centre a rule, logo or butt two flat colours on a
+  and never centre a rule, logo or butt two flat colours on a
   fold; a folding machine is only good to about 1.5 mm [S60]. Score stock
   over 170 gsm before folding [S63]. Build outside and inside as two
   flat spreads [S60]. Fold a printed dummy by hand before the run [S60].

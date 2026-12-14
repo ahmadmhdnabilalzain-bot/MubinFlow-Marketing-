@@ -52,6 +52,47 @@ Verified: 2026-12-06. Evidence level is marked on every tactic: firm
    criteria is quotable; hidden bias is detectable and damages trust
    [judgment].
 
+## What Google says you can ignore
+
+Google's guide lists these as not needed for Search or its AI
+features [S12201]. Do not bill the client for them as "AI SEO".
+
+- `llms.txt` and other special files or Markdown versions: Google
+  Search ignores them. Keeping one for another service neither helps
+  nor harms Google ranking [S12201].
+- "Chunking" a page into tiny pieces; rewriting only for AI; there is
+  no ideal length [S12201].
+- Chasing every long-tail variant: the systems match meaning, not
+  exact words [S12201].
+- Special schema for AI: structured data is not required, but keep it
+  for rich results [S12201].
+- To appear in AI features a page must also be indexed and snippet
+  eligible, and the site must be included in the generative AI
+  features setting in Search Console [S12201].
+
+Other products are separate: a client may still publish `llms.txt`
+for tools that read it, at low cost; claim no gain [judgment].
+
+## Choosing
+
+Pick the lever by the brief and by what the diagnosis found
+[judgment].
+
+- Brief: page exists, indexed, never cited. Fix the answer first
+  (rule 1), the missing fact (rule 2), then sources (rule 3). Why not
+  new pages: a thin page per variant breaks the scaled content policy
+  [S3].
+- Brief: category the client leads in. Original data (rule 4) wins; a
+  summary of others is commodity content by Google's own test [S12201].
+- Brief: regulated topic (health, finance, legal). Author and review
+  line first (rule 5); no outcome claims. Why not speed: a wrong fact
+  here costs more than a missed citation.
+- Brief: tiny budget. Pick the five pages that earn revenue, fix
+  those. Why not a site-wide rewrite: no product publishes how
+  citations are chosen, so spread effort is unmeasurable.
+- Brief: "do what the paper says". Use Cite Sources and statistics
+  where honest; skip keyword stuffing, which showed no gain [S26].
+
 ## What not to do
 
 - Fake FAQs, hidden text, cloaked or prompt-injected content aimed at

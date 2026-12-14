@@ -7,7 +7,7 @@ measure-leading-tracking.md) and [hierarchy](hierarchy-and-numerals.md).
 Map: the pack scale from "The scale"; ratios from "Ratios"; fluid sizes
 from "Fluid"; floors from "Floors"; faults from "Traps".
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## The scale
 
@@ -85,3 +85,29 @@ never size text in `vw` alone. [judgment]
   Count them; target 4 to 6. [judgment]
 - Headline `clamp()` that reaches 72 px on a phone: check the longest
   Arabic word fits in 320 px at the minimum.
+
+## Choosing
+
+- Ratio and clamp, as above: fits any site or app that runs from phone
+  to desktop. Costs a fluid pair per step to test.
+- Fixed list of sizes, no `clamp()`: fits a product UI with dense
+  screens and a client who audits sizes by hand (dashboards, forms).
+  Fluid headings drift between devices and testers cannot name a size.
+  Near alternative: fluid only for steps 3 and up (headings).
+- Fluid body text: do not use on dashboards. For long reading pages
+  vary body only between 16 and 18 px, never more, because the
+  measure and the line count move with it.
+- A scale on `vw` plus `rem` against pure `rem` steps: `rem` plus `vw`
+  suits headings; pure `rem` with two breakpoints suits teams that
+  cannot test text zoom. Utopia warns that `clamp()` can change the
+  maximum size when a user zooms text, so test at 200 per cent
+  before shipping [S12502].
+- Arabic and Latin on one page: set the scale for the Latin, then
+  check each Arabic step against its x-height and line height
+  ([pairing](arabic-latin-pairing.md)); Arabic usually takes one
+  step more at body size and 0.2 more leading.
+
+Run here: a 1.25 scale at 16 px base gave 16, 20, 25, 31.25, 39.06
+and 48.83 px; the nearest pack-scale steps are 16, 20, 24, 30, 36 and
+48, so round down at 25 (to 24) and 31.25 (to 30). Round to the step,
+never to the maths.
