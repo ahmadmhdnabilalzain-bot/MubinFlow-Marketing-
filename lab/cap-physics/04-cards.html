@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4 Cards that fall into place</title>
+<script>if (!matchMedia("(prefers-reduced-motion: reduce)").matches
+  && !location.search.includes("static"))
+  document.documentElement.classList.add("drop");</script>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/cards.css">
+</head>
+<body>
+<header class="page"><div class="tag">04 / Gravity reveal</div>
+  <h1>Scroll down.</h1><p>The cards below drop in when the section
+  enters. Tab into any card and it lands at once.</p></header>
+<div class="spacer" aria-hidden="true"></div>
+<section class="features" id="features" aria-labelledby="ft">
+  <h2 id="ft">What we do</h2>
+  <ul class="grid" id="grid">
+    <li class="card"><a href="#a"><h3>Strategy</h3>
+      <p>Positioning that survives contact with the market.</p></a></li>
+    <li class="card"><a href="#b"><h3>Identity</h3>
+      <p>Marks, type and colour built to be used daily.</p></a></li>
+    <li class="card"><a href="#c"><h3>Websites</h3>
+      <p>Fast pages that feel handmade and load instantly.</p></a></li>
+    <li class="card"><a href="#d"><h3>Content</h3>
+      <p>Words and images with a point of view.</p></a></li>
+    <li class="card"><a href="#e"><h3>Campaigns</h3>
+      <p>Launches planned around real calendars.</p></a></li>
+    <li class="card"><a href="#f"><h3>Reporting</h3>
+      <p>One page that says what worked and why.</p></a></li>
+  </ul>
+  <p><button class="btn" id="replay" type="button">Replay</button></p>
+</section>
+<div class="hud" data-note></div>
+<script type="module" src="/src/demos/04-cards.js"></script>
+</body>
+</html>

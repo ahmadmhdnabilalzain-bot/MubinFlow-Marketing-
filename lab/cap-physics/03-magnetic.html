@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3 Magnetic buttons and cursor</title>
+<link rel="stylesheet" href="/src/style.css">
+<link rel="stylesheet" href="/src/magnetic.css">
+</head>
+<body>
+<main class="page">
+  <div class="tag">03 / Tactile controls</div>
+  <nav aria-label="Demo"><ul class="nav">
+    <li><a class="mag" href="#work">Work</a></li>
+    <li><a class="mag" href="#studio">Studio</a></li>
+    <li><a class="mag" href="#contact">Contact</a></li>
+  </ul></nav>
+  <h1 style="font-size:clamp(34px,6vw,72px);line-height:1;
+    letter-spacing:-.03em;margin:0 0 14px">Buttons that lean in.</h1>
+  <p style="color:var(--mute);max-width:46ch;margin:0">
+    Real buttons with real focus rings. The pull is a transform on a
+    spring, off for touch, keyboard and reduced motion.</p>
+  <div class="row">
+    <button class="btn mag" type="button"><span class="lab">Book a call
+      </span></button>
+    <button class="btn ghost mag" type="button"><span class="lab">See the
+      work</span></button>
+    <a class="btn ghost mag" href="#contact"
+      style="text-decoration:none;display:inline-flex;align-items:center">
+      <span class="lab">Say hello</span></a>
+  </div>
+  <div class="tile" data-cursor="view" data-cursor-label="View"
+    tabindex="0" role="img" aria-label="Sample tile">Hover for the label</div>
+</main>
+<script type="module" src="/src/demos/03-magnetic.js"></script>
+</body>
+</html>

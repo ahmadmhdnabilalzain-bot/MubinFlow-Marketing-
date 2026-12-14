@@ -40,3 +40,100 @@ async function pileThrow(page, v, base) {
 }
 
 export const DEMOS = { pile, pileThrow };
+
+async function repel(page, v, base) {
+  await page.goto(`${base}/02-repel.html?tier=high&manual=1`);
+  await ready(page);
+  await page.evaluate(() => window.__phys.advance(1));
+  await shot(page, `02-repel-${v}-home.png`);
+  // Hold the pointer inside the cluster, step, shoot, release, settle.
+  await page.evaluate(() => {
+    const { view } = window.__phys;
+    const wide = view.w > 700;
+    window.__phys.pointer(wide ? view.hw * 0.4 : 0,
+      wide ? 0 : -view.hh * 0.38);
+    window.__phys.field().ptr.vx = 6;
+    window.__phys.advance(0.7);
+  });
+  await shot(page, `02-repel-${v}-pushed.png`);
+  const s = await page.evaluate(() => {
+    window.__phys.pointer(0, 0, false);
+    const t = [];
+    for (let i = 0; i < 6; i += 1) {
+      window.__phys.advance(1);
+      t.push(window.__phys.awake());
+    }
+    return { awakePerSecond: t.join(' '), ms: window.__phys.stats().ms };
+  });
+  console.log(v, 'repel after release', s);
+  await shot(page, `02-repel-${v}-settled.png`);
+}
+Object.assign(DEMOS, { repel });
+
+async function magnetic(page, v, base) {
+  await page.goto(`${base}/03-magnetic.html`);
+  await ready(page);
+  if (v === 'm') { await shot(page, '03-magnetic-m-touch.png'); return; }
+  const b = page.locator('.btn.mag').first();
+  const r = await b.boundingBox();
+  await page.mouse.move(r.x + r.width + 40, r.y + r.height / 2 - 30,
+    { steps: 8 });
+  await page.waitForTimeout(700);
+  await shot(page, '03-magnetic-d-pulled.png');
+  console.log('pulled transform', await b.evaluate((e) => e.style.transform));
+  await page.mouse.move(900, 700, { steps: 8 });
+  await page.waitForTimeout(900);
+  console.log('released transform', await b.evaluate((e) => e.style.transform));
+  await page.mouse.move(700, 420, { steps: 5 });
+  await page.waitForTimeout(500);
+  await shot(page, '03-magnetic-d-tile.png');
+  await page.mouse.move(5, 5);
+  await page.keyboard.press('Tab'); await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab'); await page.keyboard.press('Tab');
+  await page.waitForTimeout(400);
+  await shot(page, '03-magnetic-d-focus.png');
+}
+Object.assign(DEMOS, { magnetic });
+
+async function cards(page, v, base) {
+  await page.goto(`${base}/04-cards.html?manual=1`);
+  await ready(page);
+  await page.waitForFunction(() => window.__cards.ready);
+  await page.evaluate(() => document.getElementById('grid')
+    .scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(300);
+  for (const [i, t] of [0.15, 0.3, 0.3, 0.4, 0.6, 3].entries()) {
+    await page.evaluate((s) => window.__cards.advance(s), t);
+    await shot(page, `04-cards-${v}-f${i}.png`);
+  }
+  console.log(v, 'transforms cleared', await page.evaluate(() =>
+    [...document.querySelectorAll('.card')].every((c) => !c.style.transform)));
+}
+Object.assign(DEMOS, { cards });
+
+async function bench(page, v, base) {
+  if (v === 'm') return;
+  await page.goto(`${base}/05-bench.html`);
+  await ready(page);
+  console.log(JSON.stringify(await page.evaluate(() => window.__bench)));
+}
+Object.assign(DEMOS, { bench });
+
+// Low tiers: poster path (no GL) and reduced motion on the live demos.
+async function lowtier(page, v, base) {
+  await page.goto(`${base}/01-pile.html?tier=poster`);
+  await page.waitForTimeout(800);
+  await shot(page, `01-pile-${v}-poster.png`);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto(`${base}/01-pile.html?tier=high`);
+  await ready(page);
+  await page.waitForTimeout(500);
+  await shot(page, `01-pile-${v}-reduced.png`);
+  await page.goto(`${base}/04-cards.html`);
+  await ready(page);
+  await page.evaluate(() => document.getElementById('grid')
+    .scrollIntoView({ block: 'center' }));
+  await page.waitForTimeout(300);
+  await shot(page, `04-cards-${v}-reduced.png`);
+}
+Object.assign(DEMOS, { lowtier });

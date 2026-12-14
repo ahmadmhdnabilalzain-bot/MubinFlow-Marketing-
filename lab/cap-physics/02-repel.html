@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2 Repelled cluster</title>
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<picture hidden id="poster">
+  <source media="(max-width: 699px)" srcset="/posters/repel-phone.jpg">
+  <img class="poster" src="/posters/repel-desktop.jpg" width="1600"
+    height="1000" alt="A cluster of glossy spheres">
+</picture>
+<canvas class="stage" id="c" role="img"
+  aria-label="A cluster of spheres that move away from the pointer"></canvas>
+<div class="copy">
+  <div class="tag">02 / Pointer field</div>
+  <h1>Move through it.</h1>
+  <p>Each sphere is a body on a spring. The pointer pushes, the
+    spring pulls home, and the cluster goes quiet again.</p>
+</div>
+<div class="hud" data-note></div>
+<script type="module" src="/src/demos/02-repel.js"></script>
+</body>
+</html>

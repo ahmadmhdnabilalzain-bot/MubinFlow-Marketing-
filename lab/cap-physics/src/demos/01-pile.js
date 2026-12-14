@@ -13,10 +13,16 @@ const kinds = ['box', 'ball', 'pill', 'coin', 'ring'];
 const canvas = document.getElementById('c');
 const isStill = q.has('still') || q.has('manual');
 
+function staticCopy() {
+  document.querySelector('.copy p').textContent =
+    'A pile of glossy shapes at rest. Motion is off on this device.';
+}
+
 if (tier.name === 'poster') {
   document.getElementById('poster').hidden = false;
   canvas.remove();
   document.getElementById('shake').remove();
+  staticCopy();
   note('tier poster: static image, no WebGL');
 } else boot();
 
@@ -78,6 +84,7 @@ async function boot() {
 }
 
 function hideInteraction() {
+  staticCopy();
   document.getElementById('shake').remove();
   canvas.style.pointerEvents = 'none';
 }
