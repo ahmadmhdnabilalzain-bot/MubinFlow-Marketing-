@@ -374,3 +374,75 @@ the files of the units that cite them.
 - tier: P
 - supports: bumper up to 6 s; non-skippable 15 or 20 s by regional
   standard, 30 s on TV only; skip after 5 s
+
+## S34200
+- title: ALEXA 35 camera page and technical data
+- publisher: ARRI
+- url: https://www.arri.com/en/camera-systems/cameras/alexa-35
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sensor 0.75 to 120 fps; max fps per format and codec on 1 TB
+  and 2 TB drives; base-body ProRes to 60 fps; the five licences;
+  shutter 5.0 to 356 degrees; operating -20 to +45 C; the page says the
+  body is replaced by the ALEXA 35 Xtreme (not read)
+
+## S34201
+- title: ALEXA Mini LF camera page and technical data
+- publisher: ARRI
+- url: https://www.arri.com/en/camera-systems/cameras/alexa-mini-lf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 0.75 to 90 fps sensor; max fps per format; shutter 5.0 to
+  356 degrees; operating -20 to +45 C; no pre-record
+
+## S34202
+- title: Frame Rate and LED Flicker on Camera
+- publisher: Electronic Theatre Controls (ETC)
+- url: https://support.etcconnect.com/HES/Fixtures/LED/FAQ/Frame_Rate_and_LED_Flicker_on_Camera
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: T = 1/2F at 180 degrees; whole-multiple frame rates for a
+  16,000 Hz fixture (its list includes 1250, not whole by the formula)
+
+## S34203
+- title: Why Do LEDs Flicker on Camera? PWM, Shutter Speed, and Fixes
+- publisher: ENTTEC
+- url: https://support.enttec.com/pixel/pixel-general-knowledge/why-do-leds-flicker-on-camera
+- published: 2026-07-19
+- retrieved: 2026-12-14
+- tier: P
+- supports: whole PWM cycles per exposure; WS2812B about 400 Hz; 2 kHz
+  and 1 kHz rules of thumb; ND not shutter; slow motion harshest
+
+## S34204
+- title: How to use the paid partnership label on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/android-app/1109894795810258
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: label required by branded content policies; surfaces; brand
+  approval; label without name until approved; removal notifies brand
+
+## S34205
+- title: Add branded content restrictions and disclosure labels
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/154235
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid promotion setting adds a label at the start; age and
+  country restrictions in YouTube Studio; legal duty stays with creator
+
+## S34206
+- title: TikTok branded content policy (not readable)
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/branded-content-policy
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: nothing: the page returned an error today; no TikTok fact
+  is written from it
