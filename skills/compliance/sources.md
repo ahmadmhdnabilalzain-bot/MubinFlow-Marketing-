@@ -1807,3 +1807,26 @@ Every source used in this pack. Tags such as [S12] point here.
   prescription medicine targeting is permitted after pre-approval; UAE
   absent from gambling and lottery lists; gambling form must come from
   the advertiser, not an agency
+
+## S18406
+- title: About ads in AI-powered experiences in Google Search
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/18826097?hl=en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads within AI Overviews and AI Mode: 12 countries, English
+  only, UAE absent, list may not be exhaustive; ads above or below AI
+  Overviews in every country with AI Overviews; Search, Shopping and
+  Performance Max eligible; no opt-out; all Google Ads policies apply
+
+## S18407
+- title: About ads in Copilot
+- publisher: Microsoft Advertising
+- url: https://learn.microsoft.com/en-us/advertising/msa-help/hlp_ba_conc_adsforcopilot
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: automatic opt-in, no opt-out, no guarantee; eligible ad
+  types; restricted categories that serve on Bing can serve in Copilot,
+  prescription ads need disclaimers; no market list on the page
