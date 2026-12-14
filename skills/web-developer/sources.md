@@ -5398,3 +5398,49 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: Create app with the WhatsApp use case, connect a messaging
   account, generate a temporary access token, send a test message, set up a
   test webhook
+## S18917
+- title: Let's Encrypt FAQ
+- publisher: Let's Encrypt
+- url: https://letsencrypt.org/docs/faq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Default certificates last 90 days; six-day opt-in; lifetimes
+  cannot be adjusted; renew 90-day certificates every 60 days and six-day
+  every three
+## S18918
+- title: HSTS preload list
+- publisher: Chrome HSTS preload site
+- url: https://hstspreload.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Staged max-age ramp 300, 604800, 2592000; preload requirements;
+  preloading not recommended; new entries take months
+## S18919
+- title: CNAME flattening
+- publisher: Cloudflare DNS Docs
+- url: https://developers.cloudflare.com/dns/cname-flattening/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Updated 24 June 2026; flattening returns the final IP and allows a
+  CNAME at the zone apex
+## S18920
+- title: AWS service endpoints and regions
+- publisher: AWS Documentation
+- url: https://docs.aws.amazon.com/general/latest/gr/rande.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Regions table lists Middle East (UAE) me-central-1 and Middle East
+  (Bahrain) me-south-1
+## S18921
+- title: Delegation record for .AE
+- publisher: IANA
+- url: https://www.iana.org/domains/root/db/ae.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Delegated; insecure delegation not secured using DNSSEC; last
+  updated 2021-10-19; sponsor aeda.ae
