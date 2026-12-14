@@ -1,7 +1,7 @@
 # Small and noisy results: deciding, stopping and saying it
 
-Verified: 2026-12-13. The mathematics is stable; platform behaviour is
-not.
+Verified: 2026-12-14 (every worked figure re-run). The mathematics is
+stable; platform behaviour is not.
 
 Use when a client says "we only have a few results", "can we call it",
 "can we stop the test", "the rule keeps pausing good ads" or "how big
@@ -108,7 +108,7 @@ winner.
 ## Noise in counts and ratios
 
 A count of events in a fixed period behaves like a Poisson count: its
-variance equals its mean [S321]. Standard deviation is the square root,
+variance equals its mean [S321][S18007]. Standard deviation is the square root,
 so relative noise is 1 / sqrt(count): 6 leads, 41 percent; 30 leads,
 18 percent; 100 leads, 10 percent. A ratio such as cost per lead
 inherits the noise of its count when spend is steady.
@@ -144,6 +144,19 @@ Design an automatic rule like a test:
 Also check the opposite rule: "scale when ROAS exceeds 3" fires on
 lucky days. Apply the same window and noise band before raising a
 budget.
+
+## Choosing
+
+- A cheap, reversible change with traffic too low to size: decide on
+  cost and risk; do not run a test that cannot finish in eight weeks.
+- A change that can hurt (price, checkout, a legal claim): a full test
+  with a guardrail stop; do not use a sequential shortcut without a
+  plan written first.
+- Repeats of the same send or ad each week: pool and read one
+  interval; a single small run does not suit this brief.
+- An automatic rule: a seven to fourteen day window with at least 30
+  events; a one-day rule does not suit any account under about 30
+  leads a week.
 
 ## Failure modes
 

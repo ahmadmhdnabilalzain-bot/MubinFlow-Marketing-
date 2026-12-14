@@ -1,5 +1,8 @@
 # Reporting cadence
 
+Verified: 2026-12-14. The freshness clock was re-read today [S18019];
+the daily, weekly and monthly thresholds are the agency's rules.
+
 Use when setting what is reviewed, how often and by whom, or when a
 client asks for "a report". Each rhythm answers a different question; a
 number reviewed at the wrong rhythm creates noise or misses a fault.
@@ -133,8 +136,9 @@ property: realtime in minutes; intraday in 2 to 6 hours; daily
 processing typically 12 hours, with these usual times for the prior
 day in the property's time zone: BigQuery daily events about noon,
 Explore about 11:30, standard reports about 15:30. Google says these
-are not an SLA. Some data arrives up to 7 days late, and credit for
-key events can change for up to 12 days as modelling improves.
+are not an SLA, and that processing can take 24 to 48 hours
+[S18019]. Some data arrives up to 7 days late, and credit for key
+events can change for up to 12 days as modelling improves.
 While intraday only, the paid and organic last click model is used
 and the "(other)" row appears more often [S14329].
 

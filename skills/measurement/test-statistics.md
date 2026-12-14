@@ -1,6 +1,7 @@
 # Test statistics
 
-Verified: 2026-12-06. The mathematics is stable; the platform rules
+Verified: 2026-12-14 (formulas re-run, sources re-read). The
+mathematics is stable; the platform rules
 quoted in other files are not.
 
 Use when sizing, running or judging any test (page, creative, subject
@@ -52,7 +53,8 @@ split data: [reading test data](reading-test-data.md).
 
 ## Sample size
 
-For two equal groups, per group [S97][S99][S100]:
+For two equal groups, per group [S97][S99][S100] (NIST sets one-
+proportion sizes from alpha, beta and the gap to detect [S18006]):
 
 n = (z_alpha/2 + z_power)^2 x [p1(1-p1) + p2(1-p2)] / (p1 - p2)^2
 
@@ -102,7 +104,7 @@ Other values: baseline 10 percent with a 20 percent lift needs about
 far more visitors.
 
 For 90 percent power in example 1: 7.849 becomes (1.96 + 1.2816)^2 =
-10.51, so n = 10.51 x 0.0841 / 0.000064 = 13,807 per group.
+10.51, so n = 10.51 x 0.0841 / 0.000064 = 13,808 per group.
 
 Unequal splits: a 90/10 split takes far longer than 50/50 for the same
 power; a 99/1 split about 25 times longer [S98]. Use 50/50 unless risk
@@ -178,13 +180,17 @@ Checking many metrics, variants, segments or creative pairs gives many
 chances for a false positive. With 20 independent tests at 5 percent the
 chance of at least one false positive is 1 - 0.95^20 = 64 percent.
 - **Bonferroni**: test each of m comparisons at alpha / m; controls the
-  chance of any false positive; conservative [S104].
+  chance of any false positive; conservative; NIST gives it for a
+  pre-selected group of comparisons and for unequal sample sizes
+  [S18001][S18004].
 - **Holm**: sort p-values, compare the k-th smallest with alpha / (m + 1
   - k), stop at the first failure; never less powerful than Bonferroni
   [S104].
 - **Benjamini-Hochberg**: controls the false discovery rate (the expected
   share of rejections that are false); find the largest k with p(k) <=
-  (k/m) x alpha and reject the k smallest [S105]. The procedure comes
+  (k/m) x alpha and reject the k smallest [S105][S18004]. Its proof
+  assumes independent tests: FDR is at most alpha x (true nulls / m)
+  [S18004]; metrics that move together need care. The procedure comes
 from Benjamini and Hochberg (1995), who proposed controlling the
 expected proportion of false rejections [S126]; Holm's step-down
 procedure dates from 1979 and its original paper was not opened
@@ -209,7 +215,10 @@ If a test is meant to split 50/50 and the observed split differs by more
 than chance allows, the data are broken, and the result cannot be
 trusted. Check with a chi-square goodness-of-fit test [S106][S107].
 Microsoft Research fails an experiment at p below 0.0005, which it
-calls conservative [S106]; other tools use 0.001 or 0.01 [unverified:
+calls conservative, and runs the check before any result is shown
+[S18002]; its authors state that a mismatch in most cases completely
+invalidates the results (50.2/49.8 at 1.6 million users is under 1
+in 500,000 by chance) [S18003]; other tools use 0.001 or 0.01 [unverified:
 search results only].
 
 **The rule (default, one sentence): do not read a test result when the
@@ -249,6 +258,21 @@ restart.
   apparent winner, which breaks equal exposure; for a clean creative
   test use the platform's split-test tool or separate budgets
   [judgment].
+
+## Choosing
+
+- One primary metric, a few guardrails: no correction on the primary;
+  Bonferroni on the guardrails if each could stop a launch.
+- Many metrics or segments, results used to shortlist ideas: Benjamini-
+  Hochberg. Many comparisons where one false claim is costly (a legal
+  or price claim): Holm or Bonferroni.
+- Small sample, big planned effect: exact methods and the rule of
+  three, not the z test. Large traffic and a fixed horizon: z test.
+- A team that will look daily: set a sequential design in the plan,
+  or look only at health metrics. A fixed-horizon p-value read daily
+  does not suit this brief.
+- Tools with a "chance to win" readout: read as direction; keep the
+  written sample size and stop date.
 
 ## Decision template for a test
 
