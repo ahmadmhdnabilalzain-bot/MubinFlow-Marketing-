@@ -47,6 +47,21 @@ and Fraunces (OFL), so the voice is tidier; the mechanics match.
 The captures did not show a type-on-path or view-transition move on the
 pages captured; those two demos come from the platform docs [S39402].
 
+## Side by side, honestly
+
+Compared with my own DIKO and Joyco captures only (other atlas entries
+not re-opened). None of the four type demos would sit on DIKO's page:
+
+- 01 against the DIKO wordmark: same scale and edge-to-edge idea, but
+  theirs is a custom, rough-cut face with a mascot; ours is a clean
+  grotesque with a readout. Competent, not memorable.
+- 02 against the solid and outline rows: the mechanics match. Missing:
+  the illustrated icons between words and a new ground every band.
+- 03: no captured reference has it. Path text still crowds on tight
+  bends; fine for a feature, not tier 1.
+- 05: no Arabic reference in the atlas. Correct and readable, plain.
+Demo 04 waits for its product photographs (`jobs.json`).
+
 ## 1. Variable axes: `01-axes`
 
 Load the file with the axis ranges in `@font-face`
@@ -74,6 +89,9 @@ fitWidth(word, container);   // font-size from a measured width
   `wght = lerp(120, 1000, k)`, `wdth = lerp(70, 130, k)`, R about 20vw.
 - Optical size: turn `font-optical-sizing` off and set `opsz` yourself
   so it can follow scroll (8 at small sizes, 144 at display size).
+- Cost: `fitWidth` is one forced layout per frame and axis writes
+  restyle text every frame. Accepted for this technique; keep it to one
+  hero word and one short line, never body copy.
 - Round axis values to integers: sub-integer writes only cost style
   recalculation.
 

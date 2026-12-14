@@ -4,7 +4,8 @@
   letter-spacing: -0.03em; text-transform: uppercase;
   font-variation-settings: "opsz" 144, "SOFT" 0, "WONK" 1;
 }
-.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: start; gap: 20px; }
 .card { text-decoration: none; display: block; }
 .card .art { aspect-ratio: 4 / 5; }
 .card .meta { display: flex; justify-content: space-between; margin-top: 12px; }
@@ -47,4 +48,19 @@
   width: 100%;
   object-fit: cover;
   background: var(--ink);
+}
+
+/* Lead product: big, two rows tall; the rest step down in scale. */
+.card[data-id="lantern"] { grid-column: span 4; grid-row: span 2; }
+.card[data-id="cup"] { grid-column: span 2; }
+.card[data-id="tote"] { grid-column: span 2; }
+.card[data-id="rug"] { grid-column: span 6; }
+.card[data-id="lantern"] .art { aspect-ratio: 1 / 1; }
+.card[data-id="lantern"] .name { font-size: clamp(32px, 4vw, 64px); }
+.card[data-id="cup"] .art { aspect-ratio: 1 / 1; }
+.card[data-id="rug"] .art { aspect-ratio: 21 / 7; }
+@media (max-width: 800px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .card[data-id] { grid-column: span 1; grid-row: auto; }
+  .card[data-id="lantern"] { grid-column: span 2; }
 }
