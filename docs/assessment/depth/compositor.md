@@ -145,18 +145,33 @@ Before>after: files below got a dated vendor read with source ids
 (S164xx). A file reaches 3 only if every setting it names is read;
 these reads cover the vendor facts listed in each file's section.
 
-2>2+ frameworks/who-does-the-work.md - vendor read added, not every setting
-2>2+ library/h5/element-library.md - vendor read added, not every setting
-2>2+ library/h5/nakhil-screen-and-solve.md - vendor read added, not every setting
-2>2+ library/h5/tools-natron.md - vendor read added, not every setting
-2>2+ library/m9/alternatives-rejected.md - vendor read added, not every setting
-2>2+ library/m9/glow-bloom-flare.md - vendor read added, not every setting
-2>2+ playbooks/brief-the-desk.md - vendor read added, not every setting
-2>2+ playbooks/glass-caustics-and-hero-finish.md - vendor read added, not every setting
-2>2+ playbooks/graphics-over-film.md - vendor read added, not every setting
-2>2+ playbooks/hand-off-to-nuke-and-after-effects.md - vendor read added, not every setting
-2>2+ playbooks/relight-a-shot.md - vendor read added, not every setting
-2>2+ playbooks/track-and-attach.md - vendor read added, not every setting
-2>2+ playbooks/turntable-and-3d-jobs.md - vendor read added, not every setting
-2>2+ playbooks/where-a-cut-out-runs.md - vendor read added, not every setting
-2>2+ tools.md - vendor read added, not every setting
+2>2+ frameworks/who-does-the-work.md
+  - vendor read added, not every setting
+2>2+ library/h5/element-library.md
+  - vendor read added, not every setting
+2>2+ library/h5/nakhil-screen-and-solve.md
+  - vendor read added, not every setting
+2>2+ library/h5/tools-natron.md
+  - vendor read added, not every setting
+2>2+ library/m9/alternatives-rejected.md
+  - vendor read added, not every setting
+2>2+ library/m9/glow-bloom-flare.md
+  - vendor read added, not every setting
+2>2+ playbooks/brief-the-desk.md
+  - vendor read added, not every setting
+2>2+ playbooks/glass-caustics-and-hero-finish.md
+  - vendor read added, not every setting
+2>2+ playbooks/graphics-over-film.md
+  - vendor read added, not every setting
+2>2+ playbooks/hand-off-to-nuke-and-after-effects.md
+  - vendor read added, not every setting
+2>2+ playbooks/relight-a-shot.md
+  - vendor read added, not every setting
+2>2+ playbooks/track-and-attach.md
+  - vendor read added, not every setting
+2>2+ playbooks/turntable-and-3d-jobs.md
+  - vendor read added, not every setting
+2>2+ playbooks/where-a-cut-out-runs.md
+  - vendor read added, not every setting
+2>2+ tools.md
+  - vendor read added, not every setting
