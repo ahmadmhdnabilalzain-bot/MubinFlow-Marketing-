@@ -121,7 +121,8 @@ why the near ones do not.
   liability, free spec work or cancellation. Say the reason in one
   sentence and offer the nearest workable alternative in the same
   message (4gi). Misfit: using it as a bluff.
-- **Multi-option offer** (two or three packages priced alone): fits an
+- **Multi-option offer** (two or three options priced alone; the two
+  fixed social-media packages are not negotiated): fits an
   undecided buyer; each option is costed by its own sheet. Misfit: a
   buyer under time pressure; two clear options beat five.
 

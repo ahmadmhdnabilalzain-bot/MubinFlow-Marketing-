@@ -11,11 +11,13 @@ Research, objectives, positioning, channel plan and forecast are done.
 
 ## Inputs
 
-Artifacts consumed: `client-brief`, `measurement-plan` v1,
-`research-dossier`.
+Artifacts consumed: `client-brief`, `research-dossier`; `measurement-plan`
+v1 only where it is already signed.
 
-`client-brief`, `measurement-plan` v1 and `research-dossier`; all earlier
-playbook outputs. `measurement-plan` v2 follows the strategy.
+`client-brief` and `research-dossier`; all earlier playbook outputs. For a
+social-media client the strategy is made before the quote, so no
+`measurement-plan` exists yet: state the measures you need and leave the
+events to the analyst. `measurement-plan` follows acceptance.
 
 ## Steps
 

@@ -14,8 +14,8 @@ the idea. The routine client presentation of ordinary work is in
 
 `research-dossier`, `marketing-strategy`, `creative-brief`,
 `creative-direction`, the account manager's read of who decides, the
-budget. For a pitch: the `proposal` and `win-plan` from the strategist
-and account manager.
+budget. For a pitch: the `agency-recommendation` (or, for a service other than
+social media, the `win-plan`) from the strategist and account manager.
 
 ## Chemistry and credentials meetings
 

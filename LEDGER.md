@@ -4771,3 +4771,67 @@ The owner's words are in
   Gulf street and Arabic signage, camera movement, a two-shot scene
   kept consistent), plus the owner's 15-second piece; two takes each
   on both models, scored blind against one sheet.
+
+### 4hl. A stored rivals study for every sector; a case study (owner, 14 Dec)
+
+- **Owner**: study the top five of every sector once and save the
+  whole study where every agent can read it, so no one searches again
+  for each client. Dubai is the bar for every sector and every
+  emirate, because its standard is the highest. The exception is a
+  sector where the emirate changes the work, such as legal offices
+  (a different court in each emirate): there, the top five in each
+  emirate. The study is reasoning, not a sum: who leads, why they
+  win, their engagement, their content and hooks, and how our client
+  does better.
+- **Owner**: nothing in a piece is random. Script, picture, caption
+  and hashtags each have a reason; every piece has a hook and aims to
+  spread.
+- **Owner**: a scenario case study to understand the logic: one
+  client taken to the quote, every agent's words shown, nothing
+  generated.
+- **Decided**: the rivals study is made once per sector (per emirate
+  where the emirate matters), refreshed monthly (E7 of the quote-flow
+  map), and read by the agents from the stored study. The case study
+  runs on the new quote flow once it lands, with a fictional client.
+- **Open, owner's**: where the study is kept. It names and judges
+  real businesses, and this repository is public.
+
+### 4hm. The top standard; services costed at full scope (owner, 14 Dec)
+
+- **Owner**: the repository being public is fine while we build; the
+  rivals study is kept in it (answers 4hl's open point).
+- **Owner**: the standard is the best agency in the UAE, if not the
+  world; the website will say "the smartest digital marketing agency
+  in the UAE". No service is simplified:
+  - Search is a monthly service that keeps climbing the client's
+    rank, and covers being found in AI answers, not only Google.
+  - Logo: five routes; the chosen one carries on to the full
+    identity (fonts, colours, everything), made to last for good.
+  - Paid ads: daily monitoring, a dashboard with comparisons,
+    adjustments after three or four days of testing, and its own
+    settings, targeting, placement and link for every post and reel.
+  - Scheduling: one subscription per client at its full price (no
+    volume discount counted), plus the integration work. The owner
+    opens one account and hands over its API key with full
+    permission; the agency does the rest, fully automated.
+- **Owner**: the web developer also uses the "awesome design" brand
+  guideline collection as a reference beside its own knowledge.
+- **Decided**: the costing analyst costs each service at its full
+  scope, every recurring task counted per month, on the dearest model;
+  the owner sets the prices from those costs.
+
+### 4hn. Ad spend is the client's budget; one Connect button (owner, 14 Dec)
+
+- **Owner**: ad spend (paid boosting on any platform, search ads
+  included) is a separate budget, never part of our prices.
+- **Owner**: the agency asks the client for the monthly ad spend,
+  then tells them to keep that amount available on their card. After
+  the client connects, the agency spends it on their behalf.
+- **Owner**: every integration the client sees is one button,
+  "Connect". Nothing else is asked of them afterwards; the agency
+  handles whatever is needed behind it.
+- **Decided**: ad spend is a line on the quote, apart from the fees,
+  marked "paid by the client to the platform". The account manager
+  records the client's monthly figure at intake. The paid-media
+  agent never spends above it, and warns the account manager before
+  the month's budget runs out.

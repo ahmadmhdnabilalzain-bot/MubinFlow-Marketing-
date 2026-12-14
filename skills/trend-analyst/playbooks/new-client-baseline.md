@@ -9,12 +9,14 @@ first `trend-watch`.
 ## Inputs
 
 `research-dossier` v1; the client's set-up choices (platforms,
-languages); the first month's `content-calendar`.
+languages); the 24-piece `content-calendar` (planned before the
+quote) or the first month's.
 
 ## Steps
 
-1. Write the watch set: platforms the client uses; the five leaders
-   and two nearest-field accounts; the terms in Arabic and English
+1. Write the watch set: platforms the client uses; the five
+   stored leaders of the category (`org/category-rivals.json`, Dubai
+   the bar) and two nearest-field accounts; the terms in Arabic and English
    ([search interest](read-search-interest.md)). Done when each is
    named with the reason it is there.
 2. Read the client's own account for 90 days. Done when its median

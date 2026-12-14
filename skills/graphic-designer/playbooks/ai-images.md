@@ -7,6 +7,9 @@ Verified: 2026-12-14 (platform label pages re-read today; see the
 
 A brief needs imagery that cannot be shot or bought: backgrounds,
 textures, concept visuals, extensions, object removal or variations.
+For a new social-media client you write the final prompts before the
+quote ([before the quote](image-prompts-before-the-quote.md)); nothing
+is generated until the client accepts.
 
 ## Inputs
 

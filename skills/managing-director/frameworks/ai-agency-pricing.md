@@ -50,9 +50,13 @@ with no margin ([checks](../checklists/plan-and-field-work-checks.md)).
   plus full rework (adds the logo and brand identity). Each is the
   sum of its services at their own formulas, no bundle discount (4ch).
   A generation line carries at most 1 / 0.9 of its unit cost (4de).
-- Three content packages are offered to every client: twice a week,
-  four times a week, daily (9, 17 and 30 pieces a month). One piece
-  is defined in the Costing Analyst's sheet.
+- Social media has two packages at fixed prices (4hi, 4hj): 16 pieces
+  a month, AED 5,000 (each week a post, a carousel, a motion-graphics
+  reel, a cinematic reel), and 24 pieces, AED 8,000 (a post, a
+  carousel, two of each reel); before VAT. The price is not worked
+  out per client; the cost sheet shows the margin, and a discount or
+  change is the owner's. One piece is defined in the Costing
+  Analyst's sheet. Times five stays for other services.
 - A change of count, language, length or platform is a new sheet and
   a new price, never a negotiated multiplier.
 - Search work and other services are priced apart, by the same rule.

@@ -28,8 +28,9 @@ read" [unverified].
 ## Steps
 
 1. Pick three to five rivals: two direct, one or two aspirational (a
-   category leader or a good local account). Done when each has a
-   reason.
+   category leader or a good local account). Start from the stored
+   top five of the category (`org/category-rivals.json`) and add only
+   the client's own gap. Done when each has a reason.
 2. Sample the latest 12 posts per rival per platform with date,
    format, language, hook, pillar, visible counts, disclosure. Done
    when the sheet is filled with "not seen" where blank. "Not seen"

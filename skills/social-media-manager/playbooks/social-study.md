@@ -2,11 +2,14 @@
 
 ## Trigger
 
-A package client (twice a week, four a week or daily) is about to have
-a plan made. Before any plan, the study reads the client's own account
-and the accounts of five rivals in full. The assessment is the first
-look; this is the whole read. Output: the study sheet, the visual
-report with stills, and the bar the new work must beat.
+A package client (16 or 24 pieces a month) is about to have a plan
+made. Before any plan, the study reads the client's own account (the
+last 30 posts) in full, against the five rivals the agency already
+holds for the client's category. You do not search for rivals: they
+come from the stored file `org/category-rivals.json`, Dubai being the
+bar for every emirate. The assessment is the first look; this is the
+whole read. Output: the study sheet, the visual report with stills,
+and the bar the new work must beat.
 
 ## Inputs
 
@@ -14,21 +17,24 @@ The client profile (every product and offer read from the site, the
 colours, the social links), the signed `client-brief`, the host's
 public read of accounts and its video reader, the sizing.
 
-## Choose the five rivals
+## Take the five rivals from the stored list
 
-1. Same line of business as the client's products, not a neighbour:
-   for a baby-furniture shop, beds and furniture shops, not toy
-   shops.
-2. In the UAE, with an Instagram page the platform shows as verified
-   or that the brand's own site links. Instagram is the main source.
-3. Five accounts: three direct, two that set the standard of the
-   category. Write the reason for each; swap one that posts under
-   once a month.
+1. Read the entry for the client's category in
+   `org/category-rivals.json`: five accounts in Dubai, each with its
+   handle, site, why it works and the post ids already studied. Dubai
+   is the bar even for a client in another emirate.
+2. Check `asOf`. An entry older than 45 days is stale: ask the
+   trend-analyst to refresh it (its playbook `refresh-category-rivals`)
+   and wait for the strategist's signature before you use it. A
+   category with no entry is built once, on first use, the same way.
+3. Cite the entry and the studied post ids; re-read a rival post only
+   where the client's gap needs it. Write the client's gap against
+   the five, not a new rival search.
 
 ## Read everything, watch everything
 
-For the client and each rival, over the last 12 months or the last 60
-posts, whichever is fewer:
+For the client, over its last 30 posts (and for a rival post you
+re-read, the same way):
 
 1. Read every post: date, format (reel, motion graphic, carousel,
    picture, story highlight), caption language, hook, call to action,
@@ -101,16 +107,16 @@ write a bar for a type the account will not make.
 
 ## The plan from the study
 
-1. Choose the package: twice a week (9 a month), four a week (17) or
-   daily (30). See [the packages](monthly-calendar.md).
+1. Plan the 24-piece package once; the 16-piece package is
+   a subset of its rows. See [the packages](monthly-calendar.md).
 2. Give each piece its type, hook and cover, and the gap it fills.
 3. Hand each piece to scripting with its bar; the script says how it
    beats it.
 
 ## Quality gate
 
-- Five rivals chosen with a written reason; each read in full or its
-  "not read" count stated.
+- Five rivals taken from the stored list, its `asOf` within 45 days;
+  the client's 30 posts read in full or the "not read" count stated.
 - Every video watched or marked "not watched".
 - Stills named and attached; faults tied to a still.
 - A bar for every content type in the plan.
@@ -154,8 +160,7 @@ bar from the best posts only sets a target the client cannot repeat.
 
 ## Choosing (additional)
 
-- A package client at daily posting: the whole study. Not a quick
-  look.
+- A package client of any size: the whole study. Not a quick look.
 - A rival with a very different scale: swap it. Not note it.
 - A new account: the study sets the baseline bar for the first 90
   days.

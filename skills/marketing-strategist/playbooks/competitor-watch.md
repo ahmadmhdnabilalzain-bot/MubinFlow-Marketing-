@@ -8,19 +8,24 @@ playbook keeps it current and repeats none of it.
 
 ## Trigger
 
-The first working week of each month, before the Social Media Manager
-plans the calendar and the PPC Specialist the paid plan. Earlier when a
+For a new social-media client, once before the quote, from the signed
+`client-brief` alone: cite the stored top five of its category
+(`org/category-rivals.json`, Dubai the bar) and add only the client's
+gap; no rival search is made. After that, the first working week of
+each month, before the Social Media Manager plans the calendar and the
+PPC Specialist the paid plan. Earlier when a
 client or the Performance Lead reports a rival move that cannot wait.
 
 ## Inputs
 
-Artifacts consumed: `research-dossier` (section Competitors, Keywords),
-`competitor-watch` of the last month (its section Set watched and its
-figures, the baseline for every change).
+Artifacts consumed: `client-brief`, the category entry in
+`org/category-rivals.json`, `research-dossier` (section Competitors,
+Keywords) where signed, `competitor-watch` of the last month (its
+section Set watched and its figures, the baseline for every change).
 
 Output: `competitor-watch`
-([template](../templates/competitor-watch.md)), reviewed by the
-Marketing Analyst and signed off by the Account Manager.
+([template](../templates/competitor-watch.md)), no reviewer before the
+quote, signed off by the Account Manager.
 
 The rivals' own public pages and price lists, each platform's advert
 library, public reviews, search results and Google Trends [S3]. Tools:

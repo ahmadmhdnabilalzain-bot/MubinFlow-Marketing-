@@ -3,6 +3,9 @@
 Read when choosing, making or licensing the music of a film.
 
 **Trigger:** a locked cut with a music slot, or a client track offered.
+For a new social client the prompt is written earlier, before the
+quote (prompts-before-quote.md); the audition and
+the fit here run after the client accepts.
 **Inputs:** `rough-cut` (`rhythm`, `structure`, `lengthSeconds`),
 `generation-plan` (music asset), `creative-brief`, `brand-guidelines`.
 **Output:** the `music` row of the `sound-pass` with source, tempo,

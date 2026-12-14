@@ -4,14 +4,17 @@ Verified: 2026-12-11
 
 ## Trigger
 
-Before anything is generated for a client's social or ad piece. No
-generation is speculative: each shot has a reason found in what the
-client's and rivals' posts did.
+Before the final prompts of a client's social or ad piece are written
+(for a new social client, before the quote). No generation is
+speculative: each shot has a reason found in what the client's and
+rivals' posts did.
 
 ## Inputs
 
-The per-piece reports of the client's posts and of rivals' posts
-(`social-report`, `competitor-watch`, `trend-watch`), the
+The per-piece reports of the client's posts and of rivals' posts:
+for a new client the study of its last 30 posts, the stored top five
+of its category (`org/category-rivals.json`), `competitor-watch` and
+`trend-watch`; `social-report` once the client has posted. The
 `creative-brief`, the `production-plan`.
 
 ## Choosing

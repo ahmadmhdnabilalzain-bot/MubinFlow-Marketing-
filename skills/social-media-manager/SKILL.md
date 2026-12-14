@@ -144,7 +144,7 @@ Director. Paid amplification: PPC Specialist.
 - [Direct a video](playbooks/direct-the-video.md): read to script, shoot, edit.
 - [Carousels](playbooks/carousel-and-thumbnail-brief.md): read for carousels.
 - [Live](playbooks/live-and-event-coverage.md): read for lives, events.
-- [Social study](playbooks/social-study.md): study the client and five rivals.
+- [Social study](playbooks/social-study.md): client against the stored five.
 - [On camera](playbooks/on-camera-direction.md): read to direct a face.
 - [Flywheel](playbooks/repurposing-flywheel.md): read for one asset, 20 pieces.
 - [Listening to ideas](playbooks/listening-to-ideas.md): read to plan from talk.

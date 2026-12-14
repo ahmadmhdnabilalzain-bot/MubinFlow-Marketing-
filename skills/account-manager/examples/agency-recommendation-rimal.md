@@ -171,4 +171,6 @@
 
 ## Hand-off
 - `client`: read and choose, by 2026-12-13.
-- `marketing-strategist`: begin the strategy once the client chooses.
+- `client-onboarding`: ask for access once the client accepts.
+- `marketing-strategist`: the strategy is signed; build the roadmap on
+  the client's choice.
