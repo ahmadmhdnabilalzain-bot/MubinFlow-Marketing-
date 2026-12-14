@@ -270,5 +270,30 @@ over Jumeirah.
 
 This tells the agent what to check. It does not clear the content.
 
+## Choosing
+
+Pick the check by what the frame shows [judgment].
+- A recognisable person, staff or patient: signed release naming
+  campaign, channels, territory, term and paid use; for staff, apart
+  from the employment contract [S81] Art 45.
+- Crowd at a public event: a wide shot is the case Art 45 has in mind;
+  a close-up that picks out one person for an advert is not.
+- A child: parent's or guardian's written release and the client's
+  sign-off; never name, school or exact age; never repost a customer's.
+- Filming in Dubai for a paid ad, phone-only included: DFTC permit
+  check first [S86]; other emirates: ask the location owner.
+- Drone clip: operator authorisation, flight permission and security
+  clearance shown before it goes live [S87].
+- Flag, emblem, anthem or ruler's image in a paid ad: no. Use brand
+  colours for National Day [S85].
+- AI output as a logo or core asset: only with the client's written
+  sign-off that ownership is unsettled [S88].
+- Agency-made work: contract says ownership, source files and edits.
+
+Traps
+- "A public place" treated as consent [S83].
+- Face-swap or deepfake on any real person.
+- Reposting images of security sites or incidents.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

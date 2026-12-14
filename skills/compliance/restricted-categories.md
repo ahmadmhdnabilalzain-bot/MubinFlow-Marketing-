@@ -187,5 +187,27 @@ and a menu card with cocktails.
 - A secondary note that sounds confident is not a source. Cite the
   article of the resolution or the law [S73][S71].
 
+## Choosing
+
+Pick the treatment by what the frame or copy contains [judgment].
+- Alcohol, drink-defined offer, bottle, glass, bar shelf: remove; a
+  licensed venue is no exception in the text read [S73].
+- Tobacco, lighter, ashtray or shisha gear: remove; related goods
+  count, and the agency is a named addressee [S72].
+- Shisha cafe: neutral venue, food and view only; no hours without the
+  permit; no delivery-app listing for the service.
+- Vape in any form, owned, paid or influencer: no content at all [S80].
+- Influencer or partner shot with a drink: crop, reshoot or drop the
+  tag; reshares by the client count as the client's.
+- Venue that sells these: publish neutral material only, asset by
+  asset with the client's written approval.
+- Client says "it is legal to sell": sale and advertising are separate
+  questions; the ban applies to the advert.
+
+Traps
+- A lighter or ashtray in a raffle prize bundle [S72].
+- Staging a smoking scene in film or influencer content [S80].
+- Quoting a fine for an advertising breach; the tables were unread.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

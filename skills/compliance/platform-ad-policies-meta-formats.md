@@ -108,5 +108,29 @@ the picture or the words, and check the preview. Record the setting.
 - A mock-up that resembles a real outlet or a real person's words.
 - An urgency or stock claim with no data behind it.
 
+## Choosing
+
+Pick the check by the format row, then by the risk of a real person or
+a real brand being named [judgment].
+- Before and after: genuine, same person and light, typical result;
+  clinics need regulator approval; Meta allowing it is not clearance.
+- Screenshot, chat or news mock-up: real with written consent, or
+  openly staged and labelled; a real masthead or person's invented
+  words is a stop.
+- Founder letter or "we messed up": the reason must be true and on
+  file, signed off by the signatory.
+- Review cards and press badges: each quote with proof, permission and
+  a dated count; none written by the advertiser.
+- Timer or "few left": a real end date or stock figure on file, else
+  hold the item [S12].
+- AI person or scene: Meta label plus the AI-content file; never a
+  "patient" or "doctor".
+- Advantage+ on a regulated ad: switch off features that change the
+  picture or words, and record the setting [S169].
+
+Traps
+- Citing the removed Meta pages; use the current ones [S174][S175].
+- Treating a live ad in the Ad Library as approved [S163].
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

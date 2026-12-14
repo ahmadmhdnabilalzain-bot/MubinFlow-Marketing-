@@ -272,5 +272,29 @@ or older [S91]. Escalate (stop rules).
 - A client wants before-and-after imagery or outcome claims.
 - A restricted-category ad account is restricted or disabled.
 
+## Choosing
+
+Pick the Meta route by category, and apply the UAE files first
+[judgment].
+- Prohibited (tobacco, vapes, CFDs, binary options, payday loans):
+  leave out whatever licence the client holds [S91][S93].
+- Alcohol: the UAE is listed as not allowed; do not boost venue or
+  brand posts that show alcohol; a 0% drink needs a clean frame.
+- Gambling or prediction products to UAE residents: leave out; ask
+  the client in writing.
+- Health, weight loss, cosmetic procedure: 18+ targeting, no
+  "Struggling with..." openers, regulator approval first [S95].
+- Crypto: Meta permission plus a recognised licence from the listed
+  UAE regulators; education and news need none [S94].
+- Special ad category: UAE-only audience can pick the category that
+  fits; any listed region in the audience goes to the account manager.
+- Creator post with a gift, fee or commission: paid partnership tag
+  and keep it on when boosting.
+- Disapproval: fix the stated cause, then appeal; never rebuild the same
+  ad under a new name [S91].
+
+Always: minimum age 18 in every restricted category; check the ad-set
+age field, not the brief [S97].
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

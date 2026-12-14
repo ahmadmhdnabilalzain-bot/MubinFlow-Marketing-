@@ -111,5 +111,26 @@ the legal layer.
 - A food, health or finance sector rule applies to the copy.
 - Any fine, fee or deadline is quoted by anyone but the authority.
 
+## Choosing
+
+Pick the first question by the site type [judgment].
+- Dubai site: who permits it (Municipality, RTA, DED, a zone body)
+  comes from the media owner in writing; record number and expiry.
+- Abu Dhabi road site: ask the DMT in writing; trade sources disagree
+  on the unit.
+- Ras Al Khaimah: 16 working days read; plan from that figure [S139].
+- Other emirates: unread; treat every line as unverified and ask the
+  owner.
+- Creative with a landmark, flag, symbol or a likeness: hold the item;
+  the Dubai guideline text is unread, so never call a creative
+  compliant with it [S135].
+- Food, health or finance copy: the sector file first, then the site.
+- Lead time unknown: add five working days to the owner's figure.
+
+Traps
+- Treating a site permit as content approval, or the reverse.
+- Applying for another party's site; the owner holds the permit.
+- Quoting a fine figure: the decree text read gave none [S136].
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

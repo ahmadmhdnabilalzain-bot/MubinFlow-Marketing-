@@ -120,5 +120,26 @@ a sync and master licence for broadcast, or a library track licensed for
 radio. The cafe's own playlist is a venue question: tell Rimal the
 Guide exists, that fees are on hold, and where to ask [S156].
 
+## Choosing
+
+Pick the music route by where the track will be heard [judgment].
+- Venue, branch or event playing music: the venue or client holds the
+  CMO licence; fees are on hold, copyright is not [S156].
+- Reel or ad on TikTok: the Commercial Music Library only [S159].
+- Reel or ad on Meta, YouTube, Snapchat or LinkedIn: the platform's
+  commercial library after reading its page that day; unread here.
+- Broadcast spot: sync and master licence naming media, territory and
+  term, or a library track licensed for radio or TV.
+- Filmed shoot with music in the room: mute or replace in the edit.
+- DJ or live act in an ad: clearance from the act; a venue licence does
+  not clear recording.
+- Generator-only music: no CMO can license it; use the generator's
+  terms and ask the client's lawyer before paid use [S157].
+
+Traps
+- Telling a client an EMRA or Music Nation licence covers reels.
+- Reading the postponed fees as free music.
+- Moving a cleared track from one platform to another.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

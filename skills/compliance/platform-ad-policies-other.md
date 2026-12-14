@@ -185,5 +185,27 @@ Tharwa Advisory on LinkedIn: tax advice is not a restricted category
 on the page read, but any investment content falls under financial
 services [S106]. Keep to education, no promised outcome.
 
+## Choosing
+
+Pick the platform path by category, then by who files [judgment].
+- Clinic or cosmetic treatment: doctor sign-off and regulator approval
+  first; TikTok allows with approvals and 18+; Snap needs 18+ for
+  plastic surgery; LinkedIn limits treatments [S104][S105][S106].
+- Prescription medicine: no TikTok; Snap allows targeting but the
+  Emirates Drug Establishment route comes first [S105].
+- Finance and crypto: licence first; TikTok asks for a trade licence
+  that allows the activity; Snap wants prior approval; LinkedIn
+  restricts [S103][S105][S106].
+- Gambling: Snap takes direct submissions only, never an agency's;
+  UAE treated as closed on all three until written proof [S105].
+- Alcohol, dating: closed for a UAE audience on Snap; assume closed
+  on the others.
+- B2B advice (tax, bookkeeping): LinkedIn, education and no promised
+  outcome; investment content becomes financial services [S106].
+- Creator post: TikTok Commercial Content Disclosure on; answer a
+  notice within 24 hours or lose For You eligibility [S102].
+- Two sources disagree: take the stricter, get the rep's answer in
+  writing, record the page date.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.

@@ -208,5 +208,24 @@ relying on them [unverified]:
 - Unlicensed internet calling: see the uae-market pack, media and
   platforms file.
 
+## Choosing
+
+Pick the route in two steps: licence location, then what is published.
+- Free-zone firm posting to mainland: content rules apply in full; the
+  free zone only routes licensing [S1].
+- Creator paid or gifted: NMA permit route; see the permits file.
+- Message to a phone or inbox, or a lead list: electronic-marketing and
+  personal-data files.
+- Health, finance, education, food or real estate: the sector file
+  first; the media permit never replaces it [S1][S2].
+- DIFC or ADGM financial product: stop; financial-promotion files.
+- Two sources disagree on a body or date: use the primary text, say
+  so in the hand-off.
+- No file names the approving body: ask the client; never invent one.
+
+Write "the National Media Authority (NMA), formerly the UAE Media
+Council". Give no fine figure unless the resolution's own table was
+opened that day.
+
 Guidance for marketers, not legal advice. On a matter of law the system
 leaves the claim out until the client's lawyer answers in writing.
