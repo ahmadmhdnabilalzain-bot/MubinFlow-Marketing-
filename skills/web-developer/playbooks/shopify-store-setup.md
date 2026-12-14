@@ -55,8 +55,10 @@ Read from Shopify's own pages on 2026-12-14.
   Lighthouse with and without it. [S16105]
 - API limits: rate limits differ by API and by plan and follow a
   leaky bucket that refills at a restore rate; a burst is allowed if
-  the average stays under it. Read the figures on the API's own page
-  for the client's plan before a bulk job. [S16106]
+  the average stays under it. The figures by plan, the 1,000-point
+  query cap and the bulk-operation limits are in [platform limits](
+  ../frameworks/platform-limits.md); do the arithmetic there before
+  a bulk job. [S16106][S34001]
 
 ## Steps
 

@@ -60,8 +60,8 @@ merely correct page has failed.
 - "tap is slow", "chat widget", "vendor demo says fast": [vendor
   control](playbooks/vendor-control-slow-interaction.md).
 - "quote", "contingency": [scope and estimate](
-  playbooks/scope-and-estimate.md). Price is cost sheet x 5; hours are
-  only a delivery plan.
+  playbooks/scope-and-estimate.md). Price is cost sheet x 5;
+  hours are only a plan.
 
 ## Operating principles
 
@@ -146,8 +146,7 @@ Playbooks:
 - [UX architecture](playbooks/ux-architecture.md): sitemap, flows.
 - [No-code and CMS builds](playbooks/no-code-and-cms-builds.md): read
   first for any design system, theme, token map, editor role or
-  Webflow, WordPress, Shopify, Framer build; search it for any theme
-  settings question.
+  Webflow, WordPress, Shopify, Framer build; search for theme settings.
 - [Design handoff](playbooks/design-to-dev-handoff.md): read for specs, QA.
 - [User research](playbooks/user-research-and-usability.md): read for tests.
 - [Iterate from data](playbooks/iterate-from-data.md): read for funnels,
@@ -170,8 +169,7 @@ Playbooks:
 - [Domains and hosting](playbooks/domains-dns-hosting.md): read for DNS, mail.
 - [Vet a plugin](playbooks/vet-app-or-plugin.md): read when adding an add-on.
 - [Hand-over notes](playbooks/handover-notes.md): read when a build is done.
-- [Site migration cut-over](playbooks/site-migration-cutover.md): read for a
-  platform or URL move.
+- [Site migration cut-over](playbooks/site-migration-cutover.md): a move.
 - [Site builders](playbooks/site-builders.md): read for builder limits, tags.
 - [Assess a site](playbooks/assess-client-site.md): read for a new client.
 - [Redesign diagnostic](playbooks/redesign-diagnostic.md): read for a redesign.
@@ -218,9 +216,10 @@ Frameworks:
 - [Consent and data layer](frameworks/consent-and-data-layer.md): read for tags.
 - [Server-side and dedup](frameworks/server-side-and-dedup.md): read for dedup.
 - [Headless and SPA](frameworks/headless-and-spa.md): read for framework apps.
-- [Spam](frameworks/form-spam-controls.md), [A/B](frameworks/ab-test-hooks.md)
-- [Staging](frameworks/staging-and-rollback.md), [pipeline](
+- [Spam](frameworks/form-spam-controls.md), [A/B](frameworks/ab-test-hooks.md),
+  [staging](frameworks/staging-and-rollback.md), [pipeline](
   frameworks/delivery-pipeline-policy.md): read before live.
+- [Platform limits](frameworks/platform-limits.md): 429, plan caps, imports.
 - [Schema, redirects](frameworks/structured-data-redirects.md): read for them.
 - [UAE commerce](frameworks/gulf-commerce.md): read for payments, COD.
 - [Auto-fix limits](frameworks/auto-fix-limits.md): read for a live change.
@@ -232,10 +231,10 @@ Templates, examples, checklists, reference:
 - [Build template](templates/landing-page-build.md): write the build.
 - [QA template](templates/qa-report.md): write the qa-report.
 - [Assessment](templates/assessment-website.md): write one.
-- [Clinic build](examples/clinic-landing-page-build.md), 
-  [Store QA](examples/coffee-store-qa-report.md): finished.
-- [Tracking repair](examples/home-care-tracking-repair.md), 
-  [assessment](examples/assessment-website-sahaab.md).
+- [Clinic build](examples/clinic-landing-page-build.md),
+  [Store QA](examples/coffee-store-qa-report.md),
+  [tracking repair](examples/home-care-tracking-repair.md),
+  [assessment](examples/assessment-website-sahaab.md): finished.
 - [Cut-over](examples/site-migration-cutover-marsa.md): a finished plan.
 - [Pre-handoff](checklists/pre-handoff.md): handing a build over.
 - [Design review](checklists/design-review.md): rendered work.
@@ -245,6 +244,7 @@ Templates, examples, checklists, reference:
 - [Design foundations](../design-foundations/SKILL.md): type, fonts, UI.
 - [Engineering](library/f4/index.md) [quality depth](library/j10/index.md)
 - [Motion](w2-index.md), [files](library/w2/index.md): scroll, transitions.
-- [Real-time 3D](library/w1/index.md); [award teardowns](library/w3/index.md).
+- [Real-time 3D](library/w1/index.md), [codecs, KTX2](
+  library/w1/3d-compression-2026.md); [teardowns](library/w3/index.md).
 - [Rich sites](w4-index.md) [files](library/rich/index.md) [repos](repos-w4.md)
 - [Interactive features](library/m13/index.md): AR, sound, type, data, physics.

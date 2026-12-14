@@ -23,6 +23,11 @@ and payment decisions.
   HTTPS with Read, Write or Read/Write permission, and needs pretty
   permalinks. [S33]
 
+Limits to design inside: [platform limits](
+../frameworks/platform-limits.md) holds the Store API rate limit
+(off by default, 25 per 10 s) and the Action Scheduler defaults (30 s,
+batch of 25, one batch). [S34005][S34006]
+
 ## Steps
 
 1. **Install and set up** Woo on a staging copy. Currency AED, country
