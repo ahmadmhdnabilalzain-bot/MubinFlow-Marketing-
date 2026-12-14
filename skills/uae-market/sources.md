@@ -818,3 +818,15 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
 - tier: S
 - supports: portability covers 050, 052, 054, 055, 056 and 058; porting
   usually takes one to two working days
+
+## S14206
+- title: UAE residents to ring in 2027 with a three-day weekend
+- publisher: The National
+- url: https://thenationalnews.com/news/uae/2026/08/12/uae-residents-to-ring-in-2027-with-three-day-weekend-as-holiday-dates-revealed
+- published: 2026-08-12
+- retrieved: 2026-12-14
+- tier: S
+- supports: 2027 expected dates: 1 Jan holiday, Ramadan 8 Feb, Eid Al Fitr 9
+  Mar for three or four days, Eid Al Adha 15 to 18 May, Hijri New
+  Year 6 Jun, Prophet's Birthday 14 Aug, National Day 2 and 3 Dec;
+  school year 31 Aug 2026 to 2 Jul 2027
