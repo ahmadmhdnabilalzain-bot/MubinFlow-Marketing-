@@ -801,3 +801,12 @@ script and measured with fontTools on the downloaded files.
 - tier: P
 - supports: pointer targets at least 24 by 24 CSS px, with spacing,
   equivalent, inline and essential exceptions
+
+## S12516
+- title: Understanding SC 1.4.11 Non-text Contrast
+- publisher: W3C WAI
+- url: https://www.w3.org/WAI/WCAG22/Understanding/non-text-contrast.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: UI components and graphics need 3:1 against adjacent colours

@@ -6,7 +6,7 @@ loading, or something fails.
 Map: dialogs from "Dialogs"; empty from "Empty"; loading from
 "Loading"; errors from "Errors"; toasts from "Feedback".
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Dialogs
 
@@ -76,3 +76,23 @@ default and computed as `none` under reduced motion.
 - Toast width: full width minus 16 px on phones, 360 px on desktop, at
   the bottom start edge, above any fixed bar.
 - Never auto-dismiss an error or a message that carries an action.
+
+## Choosing
+
+- Modal dialog: fits a decision that blocks the flow (confirm, pay).
+  Does not fit content to read or compare; use a page or a panel.
+- Bottom sheet on phones: fits choices and short forms reached by
+  thumb. Does not fit long forms; use a full screen.
+- Toast against inline message: a toast fits a result that needs no
+  action; an inline message fits an error beside its field, which
+  must stay until fixed.
+- Skeleton against spinner: a skeleton fits a known layout that takes
+  over 1 s; a spinner fits an unknown wait under about 3 s; past 10 s
+  show progress or a message.
+- Empty state: one line of why, one action. Error state: what happened,
+  what to do, never the technical code alone.
+- Loading on a button: swap the label, keep the width.
+
+Traps: a modal opened by page load; an error that clears when the user
+types so they cannot read it; focus not returned to the opener on
+close.
