@@ -1,6 +1,6 @@
 # Playbook: a whole small business on a micro budget
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -20,8 +20,12 @@ the customers speak. The owner releases everything.
   gimmicky characters [S141]. The name is the real-world name as on the
   sign, with no keywords or repeated script versions added [S141].
   Categories describe the business; they are not keyword slots [S141].
+  Special characters and legal suffixes (LLC, LTD) belong in the name
+  only with real-world proof such as signage [S141]; a link of any
+  type, or a price or promotion, is not allowed in the description
+  [S141]. All re-read 14 December 2026.
   The description limit is 750 characters, read on Google's own edit
-  page on 2026-12-11 [S145]; the name limit (75 characters is the
+  page, again on 2026-12-14 [S145]; the name limit (75 characters is the
   figure in circulation) is not on that page and stays `[unverified]`:
   read the live form before writing, and write the description inside
   700 to leave room [judgment].
@@ -37,6 +41,11 @@ the customers speak. The owner releases everything.
   or fewer, so the list reads on a phone [judgment]. No platform
   limit for a catalogue title was read; the 40 is the pack's own cap,
   and the live form wins.
+- **Choosing.** One asset a week, in this order: the Business Profile
+  (a searcher nearby acts today), then the review card (it feeds the
+  profile), then the WhatsApp catalogue (only if customers already
+  message), then a flyer. Skip a tool the owner will not keep up: an
+  unanswered catalogue costs more than none.
 - **Languages outside the checked set.** This pack writes and checks
   English and Arabic. Urdu, Hindi, Tagalog and others are outside it:
   write nothing publishable in them. Write the English and Arabic,

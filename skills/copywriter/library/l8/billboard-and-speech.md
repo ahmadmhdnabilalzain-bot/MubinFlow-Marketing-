@@ -37,7 +37,9 @@ the reasons there. This file is the craft inside the limit.
 ## Speech and event script: steps
 
 1. Name the room, the length in minutes and who speaks. A spoken page
-   holds about 130 words a minute at a measured pace [judgment]; set
+   holds about 130 words a minute at a measured pace [judgment]; BBC's
+   live subtitle rate of 160 to 180 words a minute [S14106] is the
+   fast ceiling, so 130 leaves room to land a line; set
    the length by time, then count words.
 2. One message the audience should carry out, said at the start, the
    middle and the end in different words.

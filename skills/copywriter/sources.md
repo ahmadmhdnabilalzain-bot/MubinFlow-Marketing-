@@ -45,9 +45,12 @@
 - publisher: Google Search Central
 - url: https://developers.google.com/search/docs/specialty/international/localized-versions
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: hreflang rules
+- supports: hreflang rules; each version lists itself and all others;
+  both pages must point at each other or the tags are ignored; x-default
+  for unmatched languages; Google detects page language by its own
+  algorithms, not by hreflang or the lang attribute
 ## S7
 - title: Editorial policy
 - publisher: Google Advertising Policies Help
@@ -971,7 +974,7 @@
 - publisher: WhatsApp Help Center
 - url: https://faq.whatsapp.com/405903568419894/
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: catalogue item needs a unique title, one image, a country of origin;
   price, sale price, description, link and product code optional; prices not in
@@ -1000,7 +1003,7 @@
 - publisher: Google Business Profile Help
 - url: https://support.google.com/business/answer/3038177
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: description must not hold links, promotions or prices; name is the
   real-world name; repeated bilingual names and keywords in the name refused;
@@ -1010,7 +1013,7 @@
 - publisher: Google Maps contribution policy
 - url: https://support.google.com/contributionpolicy/answer/7400114
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: reviews must reflect a genuine experience; incentives for a review,
   or to change or remove one, are not allowed
@@ -1037,7 +1040,7 @@
 - publisher: Google Business Profile Help
 - url: https://support.google.com/business/answer/3039617
 - published: n.d.
-- retrieved: 2026-12-11
+- retrieved: 2026-12-14
 - tier: P
 - supports: the business description must not exceed 750 characters and
   holds no URLs or HTML; the name is entered as on real-world signage
@@ -1732,3 +1735,13 @@
 - supports: app name 30, short description 80, full description 4,000
   characters; limits count full and half width alike; repetitive keywords
   in these fields can lead to suspension
+## S17520
+- title: Text size in translation (W3C Internationalization)
+- publisher: W3C
+- url: https://www.w3.org/International/articles/article-text-size
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: translated text normally expands; short strings expand most
+  (up to 10 characters 200 to 300 per cent, over 70 about 130 per cent,
+  IBM figures for European languages); no Arabic rate given
