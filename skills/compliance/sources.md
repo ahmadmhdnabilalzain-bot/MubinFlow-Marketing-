@@ -1658,3 +1658,23 @@ Every source used in this pack. Tags such as [S12] point here.
   initial then AED 5,000 a month, cap AED 50,000 in 12 months;
   system-failure notification penalty removed; one penalty where
   issuer and recipient are the same person
+
+## S14207
+- title: MoF decision on input tax recovery and cash payments
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-issues-decision-setting-out-financial-threshold-and-controls-governing-input-tax-recovery-for-cash-payments/
+- published: 2026-12-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: AED 100,000 per supply and AED 1,000,000 in 12 months for cash-
+  paid supplies; no splitting; evidence of payment method
+
+## S14208
+- title: MoF announces amendments to the VAT Executive Regulation
+- publisher: Ministry of Finance
+- url: https://mof.gov.ae/en/news/ministry-of-finance-announces-amendments-to-the-vat-executive-regulation/
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cabinet Decision 149 of 2026: apportionment, single composite
+  supply, cash payment input-tax restriction, capital assets scheme
