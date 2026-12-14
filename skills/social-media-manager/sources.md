@@ -639,27 +639,39 @@ page was opened.
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/docs/pages-api/posts
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: Pages scheduling
+- supports: Pages scheduling; re-read 2026-12-14: scheduled publish time 10
+  minutes to 30 days after the request; a photo goes to /photos; an app edits
+  only posts it made; permissions pages_manage_posts, pages_manage_engagement,
+  pages_read_engagement, pages_read_user_engagement, publish_video
 
 ## S72
 - title: Reels Publishing API (Facebook Pages)
 - publisher: Meta for Developers
 - url: https://developers.facebook.com/docs/video-api/guides/reels-publishing/
 - published: n.d.
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: FB Reels specs
+- supports: FB Reels specs; re-read 2026-12-14: page updated 30 Jul 2026:
+  reels 3 to 90 s, a story reel at most 60 s, 9:16, 1080 x 1920 advised and
+  540 x 960 minimum, 24 to 60 fps, H.264 or H.265, AAC 128 kbps and over; 30
+  API-published reels per 24 hours; 10 collaborator invitations per Page per
+  24 hours; no scheduling range on the page
 
 ## S73
 - title: Rewarding original creators on Facebook
 - publisher: Meta Newsroom
 - url: https://about.fb.com/news/2026/03/rewarding-original-creators-on-facebook/
 - published: 2026-03-13
-- retrieved: 2026-12-06
+- retrieved: 2026-12-14
 - tier: P
-- supports: Facebook originality ranking
+- supports: Facebook originality ranking; re-read 2026-12-14: Meta states:
+  content filmed or produced by the owner is original; reels with third-party
+  content are original only when the creator adds something new; minor edits
+  such as borders, captions or a speed change are unoriginal and
+  deprioritised; repeat posting can make an account non-recommendable and
+  demonetised; appeals exist
 
 ## S74
 - title: Pricing (WhatsApp Business Platform)

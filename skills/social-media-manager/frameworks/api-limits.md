@@ -17,8 +17,10 @@ Host rules for tools are in [tools](../tools.md).
   media URLs; the docs print both 100 and 50 posts per 24 hours, so
   read `content_publishing_limit`; containers expire after 24
   hours. [S54]
-- Facebook Pages: schedule from 10 minutes to 30 days (another page says
-  75). [S71][S72] The 30 API reels per 24 hours are in the
+- Facebook Pages: schedule from 10 minutes to 30 days; the Pages API
+  page read 2026-12-14 no longer mentions 75. [S71] The reels page
+  gives no scheduling range. [S72] The 30 API reels per 24 hours are
+  in the
   platform-specs pack, Facebook file.
 - Threads: 1,000 replies per 24 hours [S69]; the 250 posts per 24 hours
   are in the platform-specs pack, Pinterest and Threads file.
