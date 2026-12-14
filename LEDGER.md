@@ -5306,3 +5306,62 @@ The owner's words are in
 - Runpod may be used for GPU work (rendering, open image models, GPU
   benchmarks). Each paid machine is quoted to the owner with its
   hourly price before it starts (prepaid balance 9.33 USD at 21:10).
+- **Guide v2 (owner, 14 Dec, same session)**: the owner sent the full
+  master guide, adding custom shaders and GPU (GLSL, WebGPU, R3F
+  shaders), physics-based motion (lerp, springs, rAF loops),
+  scroll-driven frame sequences, DOM-to-WebGL syncing and seamless
+  page transitions (Barba, Taxi, View Transitions, Next.js). Each is
+  a capability unit or an addition to one. Spline is not used (paid,
+  account-bound); its role is covered by three.js and R3F.
+
+### 4ix. Strict avoid list: no template patterns (owner, 14 Dec)
+
+- **Owner**: a strict avoid list of 12 anti-patterns: generic
+  three-column feature grids, cookie-cutter heroes, alternating rows,
+  boxed-in container monotony; default library looks, cliché AI
+  palettes, generic stock visuals, flat surfaces; static scroll,
+  basic hover fades, abrupt jumps, layout-thrashing animation.
+- **Decided**: `skills/web-developer/checklists/anti-patterns.md` is
+  binding on top of the minimum bar: any item on a page is a fail.
+  It is applied at plan, build and review, given to every running
+  capability unit, and added to the mechanical checker. Readings:
+  reduced motion gets a designed still version; running text keeps a
+  readable measure; the fixed light mubinflow.ae palette (4if) stays,
+  made rich with texture and depth.
+- **Runpod go (owner, 14 Dec, 21:13)**: "Runpod is fine." One RTX
+  4090 community pod (0.34 USD/h, 40 GB volume) started at 21:13 for
+  Blender Cycles renders, open-licence image models and GPU WebGL
+  benchmarks. Stopped when idle; total spend capped at 8 USD of the
+  9.33 USD prepaid balance. A larger machine or more spend goes back
+  to the owner.
+
+### 4iy. Lab visuals scored 1 out of 10 (owner, 14 Dec)
+
+- **Owner**: "The pictures are horrible. 1 out of 10 for me", on the
+  layout-system demo shots (flat arches, suns and waves in bento
+  tiles).
+- **Decided**: hand-drawn placeholder art (CSS or SVG blobs, arches,
+  suns, waves, star patterns, label-only tiles) is banned in every
+  lab, recipe and build. Every visual is real: art-directed generated
+  imagery, Blender renders, live WebGL, or real product interface.
+  Lead review is now side by side with the matching Eleken or Lapa
+  reference at the same viewport. Work that would not sit on that
+  reference site's page goes back, however clean its code. The lead's
+  own lenient pass ("sections good") was wrong and is withdrawn.
+
+### 4iz. Layout lab rebuilt as an immersive hero (owner, 14 Dec)
+
+- **Owner**: delete the CSS-grid layout demo and rebuild it from
+  scratch at Awwwards level. Rules: no CSS terms as copy; no flat SVG
+  clip-art; no stacked colour-block bands; full-viewport dark or
+  editorial canvas with depth, grain and atmospheric light; a 3D
+  WebGL hero with mouse-reactive light or shader distortion and
+  edge-to-edge kinetic type; Lenis plus GSAP ScrollTrigger pinning,
+  horizontal galleries and split-text reveals; magnetic links, a
+  cursor follower and hairline glass borders. Build the hero and
+  navigation first and lock the visual quality before going further.
+- **Decided**: this instruction supersedes 4dx for GSAP. GSAP and its
+  plugins (ScrollTrigger, SplitText) are allowed from the next
+  section on. The hero is built in lab/cap-layoutsys/hero/ and the old
+  demos are deleted. The owner sees the hero, with the reference next
+  to it, before any further section is built.
