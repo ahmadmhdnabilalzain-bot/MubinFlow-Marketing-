@@ -137,3 +137,20 @@ lead presents it.
 ## Effort
 
 Rationale: 30 to 60 minutes. Feedback reply: 15 to 30 minutes a round.
+
+## Choosing
+
+- First presentation: lead with the idea sentence and the brief line
+  it answers. Not the colours.
+- A "make the logo bigger" comment: ask what job it should do; show
+  the brand-presence levels. Not a refusal.
+- A comment from outside the signer: a comment, not a decision.
+- A client who prefers the default route: show the default and the
+  idea route side by side with the swap test. Not a fight.
+- A live meeting: brief the person who attends; the agent cannot
+  speak.
+
+## Traps
+
+- Defending taste instead of the brief.
+- Changing a design in response to a relative's comment.

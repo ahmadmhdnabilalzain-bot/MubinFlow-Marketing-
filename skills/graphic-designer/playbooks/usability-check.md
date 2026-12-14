@@ -122,3 +122,18 @@ as a table.
 
 Heuristic review 1 hour a flow; test brief 1 hour; analysis of five
 sessions 2 to 3 hours (`scope-and-estimate-design.md`).
+
+## Choosing
+
+- A flow before hand-off: the blind-visitor run on your own design.
+  Not a claim of user research.
+- A form: check the error states and long Arabic input.
+- A page with sticky parts: check focus not obscured.
+- A live site: the CRO pack handles live analysis.
+- Near alternative: a peer's walk through; it costs another agent's
+  time but finds different faults.
+
+## Traps
+
+- Testing only the happy path.
+- Treating the designer's own check as research.

@@ -123,3 +123,20 @@ form at 360. Test path: book a visit on a phone in under 60 seconds.
 
 A single landing flow: about half a day for flow and wireframes in
 two languages, plus one test round (`scope-and-estimate-design.md`).
+
+## Choosing
+
+- A single conversion page: one flow, states drawn. Not a site map.
+- A lead form: fewest fields the first step needs. Not the full CRM
+  list.
+- A booking journey: draw the error and empty states. Not only the
+  happy path.
+- A wireframe first when no layout exists; high fidelity when the
+  structure is agreed. Near alternative: a rough sketch; it costs
+  checks on real copy.
+- A bilingual flow: design both directions, not a flipped copy.
+
+## Traps
+
+- Real copy missing so fields break later.
+- A flow that needs a login the visitor does not have.

@@ -1,5 +1,7 @@
 # Playbook: landing page and web visuals
 
+Verified: 2026-12-14
+
 ## Trigger
 
 The Web Developer or CRO Specialist needs a hero, section visuals or
@@ -69,3 +71,19 @@ no raster text in the hero, spec sheet attached.
 ## Effort
 
 Landing page, two languages: two to four days.
+
+## Choosing
+
+- A hero: an image with a stable ground for live text. Not text
+  baked into the image.
+- A section visual: weigh it for UAE mobile networks and add a
+  poster for video.
+- A visual that needs to change per page: a template with limits.
+- A visual with a claim: from the copy and `compliance`.
+- Near alternative: a plain colour field and strong type; it costs
+  imagery but loads fast.
+
+## Traps
+
+- A hero file too heavy for a mobile network.
+- A face cropped by the layout on narrow screens.

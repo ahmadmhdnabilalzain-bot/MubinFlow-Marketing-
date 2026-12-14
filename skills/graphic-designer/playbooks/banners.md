@@ -89,3 +89,21 @@ file name.
 ## Effort
 
 Eight sizes static: half a day; with animation: one to two days.
+
+## Choosing
+
+- A static set: the fewest sizes the plan needs. Not every size the
+  network lists.
+- Animation: 15 seconds or less and a final still that carries the
+  message (see accessibility). Not a loop.
+- A very small strip: the logo and one word. Not the full message.
+- A rich offer: send it to the landing page, not into the banner.
+- Near alternative: responsive display ads built by the network from
+  your assets; they cost layout control.
+
+## Traps
+
+- Weight limits and format rules vary by network and change; check the
+  current spec page before building.
+- Text under 24 px on the small sizes.
+- A final frame that appears only after the first loop.
