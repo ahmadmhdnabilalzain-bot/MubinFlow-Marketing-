@@ -119,6 +119,10 @@ export const MarketingEnvelope = z.strictObject({
     field: text(1, 120),
     basis: text(1, 300),
   })).min(1).max(40).optional(),
+  /** The conditions of the route or the brief that the maker found
+   * true and acted on, each as a sentence. Not an open item and not a
+   * hand-off: it records what the document assumes of the case. */
+  conditions: z.array(text(1, 300)).min(1).max(20).optional(),
   /** The sections this version changed against the one before. */
   changed: z.array(MarketingSection).max(100).optional(),
 });

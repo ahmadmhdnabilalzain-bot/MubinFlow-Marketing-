@@ -48,7 +48,7 @@ to a person.
   cost / 0.9 first-pass aim per kept shot, then x 5 (4de).
 - A shoot (a shooter or photographer booked): the shooter's own price
   lines + 20% (4gc), not x 5.
-  Permits, location fees, ad spend and licences pass through at cost.
+  Permits, location fees, licences pass through at cost; ad spend never.
   A service with no set price takes the higher end of three dated UAE
   sources (4fz).
 - One free revision on clear feedback, on the agency, with no revision

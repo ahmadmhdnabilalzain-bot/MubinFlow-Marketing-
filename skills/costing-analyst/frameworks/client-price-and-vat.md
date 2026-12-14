@@ -35,10 +35,11 @@ items into any total, gross or net: they move with the platform and
 are not ours to quote. Why: a combined figure is read as a quote and
 survives in the client's budget after the apart items change.
 Reply, polite and short: "Here is the package: AED [net] plus VAT
-AED [VAT], AED [gross] in all. Ad spend and the other items are paid
-at cost to the platform or supplier and change with them; as of
-[date] they are [list]. I keep them apart so the figure you plan
-with stays true."
+AED [VAT], AED [gross] in all. Your ad spend is your own, paid by you
+to the platform, and is not in our figure. The other items are paid at
+cost to the authority or supplier and change with them; as of [date]
+they are [list]. I keep them apart so the figure you plan with stays
+true."
 
 ## The client's particulars on a quotation
 Each quotation carries the client's legal name, registered address,

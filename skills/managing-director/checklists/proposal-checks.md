@@ -14,7 +14,9 @@ evidence; a fail blocks sending.
 
 - [ ] Costing Analyst's dated sheet attached; fee = sheet total x 5,
       rounded up to AED 10, no margin of your own.
-- [ ] Ad spend, permits, licences and printing listed apart, at cost.
+- [ ] Permits, licences and printing listed apart, at cost. Ad spend is
+      the client's own: on no line or total; the planned budget is
+      shown as information only.
 - [ ] Concentration after win under 25%; top three under 55%.
 - [ ] Capacity check by the Operations Manager: no role above 85%.
 - [ ] No discount appears (4ch); no margin test or rival price used.

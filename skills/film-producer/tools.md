@@ -93,8 +93,9 @@ price lines, never from the cost sheet (4gc, 4fz).
    shows the sum, the 20% and the price.
 3. A change order that adds hours adds the shooter's line plus 20%.
    It is paid first, like any change order.
-4. Permits, location fees, ad spend and licences are pass-through
-   lines at what they cost, no margin (4ch).
+4. Permits, location fees and licences are pass-through lines at what
+   they cost, no margin (4ch). Ad spend is the client's own and is on
+   no line.
 5. A service with no set price takes the higher end of three dated UAE
    sources (4fz); write the three dates beside the three figures.
 6. Run `scripts/price-lines.mjs <lines.json>`. Each line has a name, a

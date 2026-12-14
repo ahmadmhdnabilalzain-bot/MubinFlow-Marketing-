@@ -70,8 +70,9 @@ in the file, not here. The client sees amounts, never the multiplier,
 the sheet or any cost (LEDGER 4bh).
 Fee model: retainer | project | performance | hybrid.
 Fees: amounts in AED excluding VAT.
-At cost, not multiplied: ad spend, permits, third-party licences,
-printing, or Not applicable.
+At cost, not multiplied: permits, third-party licences, printing, or
+Not applicable. Ad spend is the client's own, never on this page's
+totals.
 VAT: rate and amount in AED on its own line.
 Deposit: set-up or advance in AED, invoiced when.
 Billing date, payment term in days, method.

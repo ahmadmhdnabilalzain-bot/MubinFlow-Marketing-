@@ -288,6 +288,11 @@ The envelope has exactly these fields:
 - `provisional`: only on a document built on an assumed field (above):
   the assumed fields, each named.
 - `reviews`: always an empty list `[]`.
+- `conditions`: optional, 1 to 20 strings of 1 to 300 characters:
+  each a condition of the route or the brief that you found true and
+  acted on ("the client sells one service alone"). Leave the field out
+  when none applies. It is not an open item and not a hand-off: never
+  put a condition in `openItems` or in `handOff.next`.
 - `openItems`: `{ "item", "owner", "due" }` rows. `owner` is an agent
   id, `"client"`, or `{ "person": "<name and role>" }`; `due` is a
   date or absent. Risks, open decisions and dependencies are open

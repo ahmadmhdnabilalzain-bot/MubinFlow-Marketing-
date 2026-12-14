@@ -11,9 +11,9 @@ and campaigns; **all in one** (SEO, website, scheduling, content,
 campaigns); **all in one plus full rework** (all in one plus logo and
 brand identity, a full rebrand). Asked as straight questions. Each
 bundle is the sum of its services at their own prices, with no bundle
-discount; ad spend stays at cost, outside the sum. Scheduling posts
-the client's content with posting rights only; the content package
-alone does not post.
+discount; ad spend is the client's own, outside the sum and never on
+our invoice. Scheduling posts the client's content with posting rights
+only; the content package alone does not post.
 
 ## Inputs
 The inquiry; the costing analyst's estimate shown as counts and one

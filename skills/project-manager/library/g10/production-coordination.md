@@ -69,8 +69,9 @@ the only fix is to cancel. Depart from the chain on stock or AI work.
 
 ## Quality gate
 
-- Permit numbers or a written "not needed because" on file before the
-  day.
+- Permit authority, reference and status, or "not applicable" with the
+  reason, entered in the shoot's row (`permit`, Shoots in the
+  production plan) before the day.
 - Releases signed for every identifiable person and location.
 - Call sheet cross-checked with the order and the venue's rules.
 - Two backups of the day's files before anyone leaves.

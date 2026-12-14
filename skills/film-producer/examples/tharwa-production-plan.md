@@ -84,6 +84,10 @@ Not applicable: no sound is made; both feeds autoplay muted.
 | Read the Arabic titles | agent | `arabic-editor` |
 | Release the finished files | person | Hessa, managing partner |
 
+## Shoots
+
+Not applicable: nothing is filmed; no shoot is booked.
+
 ## Plan score
 
 - Gate 0: passed. One change is named: more discovery calls booked

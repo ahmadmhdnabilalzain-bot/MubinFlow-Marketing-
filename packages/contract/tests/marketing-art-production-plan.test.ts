@@ -67,4 +67,37 @@ describe("production-plan", () => {
     expect(path("body.piece.ratios", ["wide"])).toBe(
       "body.piece.ratios.0");
   });
+  describe("shoots", () => {
+    const row = {
+      shooter: "Outside crew", date: "2027-02-10", place: "Marina walk",
+      items: "Hero product, three set-ups", priceLine: "Shoot, day rate",
+      permit: { authority: "Film office", status: "applied" },
+    };
+    const shoots = (v: unknown) =>
+      firstIssuePath(MarketingProductionPlan, withPath(good, "body.shoots", v));
+    it("is optional, and may say that no shoot is booked", () => {
+      expect(good.body.shoots).toHaveProperty("notApplicable");
+      const { shoots: _s, ...rest } = good.body;
+      expect(firstIssuePath(MarketingProductionPlan,
+        { ...good, body: rest })).toBe("");
+    });
+    it("accepts a row with a permit, and one with none needed", () => {
+      expect(shoots([row])).toBe("");
+      expect(shoots([{ ...row, permit: { notApplicable: "Studio" } }]))
+        .toBe("");
+    });
+    it("takes a permit reference, optional", () => {
+      const permit = { authority: "Film office", reference: "F-1",
+        status: "granted" };
+      expect(shoots([{ ...row, permit }])).toBe("");
+    });
+    it.each([
+      ["a status outside the list", { ...row,
+        permit: { authority: "A", status: "pending" } }],
+      ["a date that is not a date", { ...row, date: "10 Feb" }],
+      ["a missing price line", { ...row, priceLine: undefined }],
+    ])("rejects %s", (_n, bad) => {
+      expect(shoots([bad])).toMatch(/^body\.shoots/);
+    });
+  });
 });

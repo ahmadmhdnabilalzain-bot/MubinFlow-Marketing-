@@ -361,3 +361,24 @@ describe("a provisional document", () => {
   });
 });
 
+
+describe("conditions found true", () => {
+  const one = ["the client sells one service alone"];
+  it("is optional, and a document without it stays valid", () => {
+    expect(issues(Strategy, doc())).toEqual([]);
+    expect(issues(Strategy, doc({ conditions: one }))).toEqual([]);
+  });
+  it.each([
+    ["an empty list", []],
+    ["an empty string", [""]],
+    ["a string over 300 characters", ["x".repeat(301)]],
+    ["more than 20 strings", Array.from({ length: 21 }, () => "a")],
+    ["a row that is not text", [{ condition: "a" }]],
+  ])("rejects %s", (_n, conditions) => {
+    expect(issues(Strategy, doc({ conditions }))).not.toEqual([]);
+  });
+  it("takes 20 strings of 300 characters", () => {
+    const conditions = Array.from({ length: 20 }, () => "x".repeat(300));
+    expect(issues(Strategy, doc({ conditions }))).toEqual([]);
+  });
+});
