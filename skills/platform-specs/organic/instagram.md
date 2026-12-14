@@ -2,6 +2,10 @@
 
 Verified: 2026-12-14
 
+Map: caption polls and comment prompts, from "Caption add-ons";
+Reel covers, from "Reels"; Story rules and the caption, from
+"Stories"; API caps, from "API publishing limits".
+
 Two kinds of figure appear here. App limits are what a person can
 upload by hand. API limits are what a scheduling tool can publish;
 they are tighter or looser, so use the lower of the two when a tool
@@ -23,6 +27,39 @@ does the posting.
 - Alt text: up to 1,000 characters, on image posts only [S38].
 - Up to 3 collaborators on a feed image, Reel or carousel [S38].
 
+## Caption add-ons: polls and comment prompts [S30000][S30001]
+A caption add-on is an interactive element on a post's caption, not
+a Story sticker. Two kinds: a poll (2 to 4 options) and a comment
+prompt (invites answers in the comments).
+- Surfaces: feed photo, carousel and Reel. Not Stories [S30000].
+- One add-on per media: a poll and a comment prompt cannot share a
+  post [S30000].
+- Needs a non-empty caption: the caption is the poll question or
+  the prompt [S30000].
+- Poll options: 2 to 4, each 1 to 25 characters (emoji count as
+  one; spaces at the ends are trimmed); the option object is 200
+  characters or fewer as written. Options are ordered: a third
+  option is needed before a fourth [S30000].
+- Duration: a poll runs 3 days by default; `is_poll_duration_
+  extended` set to true leaves it open without an end [S30001].
+- On a carousel, set the add-on on the carousel, not on an item
+  [S30000].
+- Write-once through the API: no call adds, edits or removes an
+  add-on after publishing [S30000]. Get the question right first.
+- Publishing can succeed while the add-on fails: read
+  `caption_add_on_attachment_status` on the publish response
+  (`POLL_CREATION_FAILURE` or `PROMPT_CREATION_FAILURE`) and tell
+  the client the post has no poll [S30000].
+- API only for accounts on Instagram API with Facebook Login [S30000].
+- A Story poll is a different thing: the sticker. The API cannot
+  place it (see Stories). Polls on Stories are made by hand in the
+  app. Never read "no poll stickers" as "no polls at all": a feed
+  post, carousel or Reel can carry a caption poll by API; whether
+  the app offers it to every account is [unverified].
+- The Help Center page for the in-app steps and the number of
+  votes shown could not be read today (script-only page); app
+  steps are [unverified].
+
 ## Carousel [S38][S16604]
 - Up to 20 images, videos or a mix; Reels cannot go in a carousel.
   Read 2026-12-14 on the media reference and the publishing guide
@@ -41,6 +78,12 @@ does the posting.
 - Cover: JPEG up to 8 MB; non-9:16 covers are cropped to the middle
   9:16; the grid shows the middle 1:1, so the cover must also read
   as a square [S38].
+- Cover versus frame: `cover_url` (an image) and `thumb_offset`
+  (a frame position in milliseconds, default 0, the first frame)
+  both set the cover. If both are sent, `cover_url` wins and
+  `thumb_offset` is ignored [S30001]. A chosen cover image always
+  beats a frame offset; pick one, and set the image when the
+  client approved a designed cover.
 - Cover size recommended in the app: 420 x 654 (1:1.55) [S7].
 - Reels over 3 minutes: no Instagram page read states a reach rule;
   the only hard figure is the 15 minute API ceiling [S14400].
@@ -54,7 +97,15 @@ does the posting.
   channels. Aspect ratio the API accepts is wide (0.01:1 to 10:1
   for Reels); the useful ratio is still 9:16 [S14400].
 - API cannot publish link, poll or location stickers; mentions work
-  without a sticker.
+  without a sticker [S30001]. This is about the Story sticker only;
+  caption polls on feed posts, carousels and Reels are covered
+  above.
+- Caption on a Story: the publishing call takes no caption field for
+  a Story container [S30001]. Words on a Story are text laid on the
+  media by hand, so burn them into the 9:16 file inside the safe
+  zone. Reading Stories back returns one caption per Story even when
+  several exist [S30002]. How the app displays a Story caption is
+  not on a page readable today [unverified].
 - Stories expire after 24 hours.
 
 ## Insights, links and Highlights
@@ -65,8 +116,8 @@ does the posting.
 - A profile can hold up to five links [S128].
 - Highlights stay until removed; anyone who can see your Stories sees
   them [S130].
-- Stickers (poll, slider, questions, quiz, countdown, link, product,
-  Add Yours and more) are not all available on reels or to everyone
+- Stickers on Stories (poll, slider, questions, quiz, countdown, link,
+  product, Add Yours and more) are not all available on reels or to everyone
   [S131].
 
 ## Safe zones for organic 9:16
