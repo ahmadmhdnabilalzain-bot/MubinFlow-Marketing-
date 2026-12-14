@@ -1095,3 +1095,23 @@ Every volatile fact in this pack carries a tag from this list.
 - supports: forecasts refreshed daily from the last 7 to 10 days adjusted for
   seasonality; depend on bid, budget, ad quality and landing page; plan weekly
   when markets move
+
+## S15708
+- title: About Conversion Lift
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12003020
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: not open to all accounts; users and geography study types; iCPA
+  and iROAS metrics
+
+## S15709
+- title: An introduction to Meridian
+- publisher: Google for Developers
+- url: https://developers.google.com/meridian/docs/basics/about-the-project
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open-source MMM; ROI, response curves, allocation; priors;
+  controls; geo- level data

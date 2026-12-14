@@ -1,5 +1,8 @@
 # Counting conversions: chat, phone and offline
 
+Verified: 2026-12-14 (Google Analytics and Google Ads help pages read that
+day [S15700] to [S15705]; Meta reporting detail was not read).
+
 Use before any audit or test, because a page whose best conversions
 happen in WhatsApp or by phone looks broken in analytics that count
 forms only. Sahaab and Daleel take bookings by phone and WhatsApp;
@@ -101,3 +104,72 @@ sees only part. Count by source, by hand:
 
 Did tracking change on the date results moved? Compare event counts
 with the phone log and inbox over the same days.
+
+## Settings that change the count, read today
+
+- GA4 key event: any collected event can be marked as one; it counts from
+  the day it is marked and is shown in the Key events column of reports
+  such as Landing pages and User acquisition [S15700].
+- GA4 counting method and default value are set when you mark an event
+  (create-event dialog) [S15706]. Choose the method before launch;
+  record it in the tracking plan.
+- GA4 can create an event from `page_view` (for example `thank_you`
+  when the path matches a confirmation page) and mark that, without
+  code. Never modify `page_view` itself: a modification overwrites the
+  event for every page [S15706].
+- `generate_lead` is the recommended event for a submitted form or
+  request for information [S15701]. A `tel:` or WhatsApp click is not
+  that; name it separately.
+- Google Ads counting: "Every" (default for website actions and
+  imports) counts each conversion after a click; "One" (default for
+  calls from ads and phone-number calls on the website) counts one per
+  interaction [S15703]. Leads: One. Sales: Every.
+- Conversion windows: click-through 30 days by default, settable 1 to
+  90; engaged-view 3 days; view-through 1 day [S15704]. A change applies
+  to conversions from that day on, not to history [S15704]. Windows of
+  at least 7 days are recommended; match the window to the sale cycle
+  (clinic consultation: 30; furniture: 60 to 90) [S15704][judgment].
+- Importing a GA4 key event into Google Ads gives the same counts in both
+  and lets you bid on it; Google Ads conversions do not appear in the
+  standard GA4 reports, only under Advertising [S15700].
+
+## Offline outcomes, the method that works
+
+1. Capture the click ID with the lead: store the GCLID (or the GA4
+   client identifiers) in a hidden form field and the CRM record [S15705].
+2. Enhanced conversions for leads adds hashed email or phone to the
+   GCLID, so a lead whose click ID was lost can still be matched; Google
+   reports a median 10% more conversions for advertisers who add
+   first-party data to imported GCLIDs [S15702][S15705].
+3. Import the stage the client calls qualified, then the sale, as two
+   actions with different values; bid on qualified, report on sale.
+4. Import weekly at least; late imports fall outside the window.
+5. Consent first: send the hashed data only for users who consented;
+   ask the ppc-specialist to confirm the tag and consent mode set-up.
+
+## Choosing
+
+- Client takes bookings by form only: `generate_lead` as key event,
+  count One in Google Ads. Not: a click event, which counts intent.
+  Near alternative: a thank-you page event, if the form cannot fire one.
+- Client lives in WhatsApp and phone: click events as intent signals,
+  the daily outcome sheet as the lead count, monthly reconciliation.
+  Not: ad-platform "messages" as sales. Near alternative: call tracking
+  numbers when volume (about 100 calls a month [judgment]) pays for them.
+- Client closes by phone or in a showroom: offline import with GCLID and
+  enhanced conversions for leads. Not: bidding on form fills alone, which
+  trains the account on cheap, poor leads.
+- Short cycle (under 7 days), one product: default window. Long cycle
+  (over 30 days): lengthen the window and read cohorts, not weeks.
+- No CRM discipline at all: the weekly source tally; do not build the
+  import first, it will have nothing to import.
+
+## More traps
+
+- Marking `page_view` or `click` itself as a key event: every view counts.
+- Counting method set to Every on a lead form: a person who re-submits is
+  counted twice and bids drift toward duplicate-prone traffic.
+- Changing a window or counting method mid-test: the before and after are
+  not comparable; log the date and restart the baseline.
+- Reading an import's lag as a fall: offline conversions arrive late, so
+  the last two weeks always look short.

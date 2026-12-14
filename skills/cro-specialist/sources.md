@@ -2147,3 +2147,81 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - supports: open and closed funnels, order and first-run counting, up to 10
   steps and 4 segments, direct or indirect follow, within-time limit,
   breakdown to first value, elapsed time, next action
+
+## S15700
+- title: About key events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267568
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: any event can be marked a key event; counted from that date; Key
+  events column in reports; Google Ads conversions from key events
+
+## S15701
+- title: [GA4] Recommended events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9267735
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: generate_lead is recommended for a submitted form or request for
+  information
+
+## S15702
+- title: About enhanced conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9888656
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SHA256 hashed first-party data; web and leads variants
+
+## S15703
+- title: About conversion counting options
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3438531
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Every versus One; defaults by conversion source
+
+## S15704
+- title: About conversion windows
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/3123169
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: click-through 30 days default, 1 to 90; engaged-view 3; view-
+  through 1; changes apply going forward
+
+## S15705
+- title: About offline conversion imports
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2998031
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GCLID import; enhanced conversions for leads; median 10% more
+  conversions with first-party data
+
+## S15706
+- title: Create or modify key events
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12844695
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: create an event from page_view; modifying overwrites; default
+  value and counting method on marking
+
+## S15707
+- title: Masking content
+- publisher: Microsoft Learn (Clarity)
+- url: https://learn.microsoft.com/en-us/clarity/setup-and-installation/clarity-masking
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Strict, Balanced, Relaxed; mask by element and by attribute; admin
+  only; new recordings only; CSS not masked
