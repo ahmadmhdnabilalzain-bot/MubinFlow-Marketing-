@@ -198,6 +198,17 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 06:50 UTC (new lead, exam 3 preparation).** Both
+  repos attached. Lead integration branch
+  `claude/ecstatic-sagan-pzwc9n`. Exam 3 preparation started on
+  public main `ac42465a`: seven private units P-A to P-G
+  (`mubinflow-exams` `exam3/PREP-E3.md`: core and validator, the loop,
+  and five agent groups re-keyed; the four client and money roles get
+  items for 4fy, 4fz and 4gg to 4gy) and one public unit
+  (`docs/briefs/u-e3-prep.md`: the four small follow-ups). Next:
+  review and merge them, pin, then sit exam 3 (31 agents, written and
+  practical) and run the three loop cases.
+
 - **14 December, 06:45 UTC (hand-over, 4gz, 4ha).** Exam 2
   complete: the last 2 agents passed re-sit e2-r5 (practical only;
   one with a lead ruling recorded in the private repo). 31 of 31
