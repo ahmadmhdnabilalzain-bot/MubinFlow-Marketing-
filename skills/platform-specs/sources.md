@@ -1371,3 +1371,38 @@
 - tier: P
 - supports: Sponsored Snaps 720 x 1280, 180 s, brand 25 chars, headline
   34 max, chat message 500 chars; single image or video 3 to 180 s
+
+## S14470
+- title: Meta Ads Guide (Instagram Feed video, Reels, Facebook Feed image);
+  safe zone help page
+- publisher: Meta
+- url: https://www.facebook.com/business/ads-guide/update/video/instagram-reels
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Reels 1440 x 2560 and 15 minutes; feed image 4:5 1440 x
+  1800 and 30 MB; Instagram Feed video page lists 30 hashtags;
+  safe-zone page 980593475366490 says keep four edges free and the
+  bottom 40 percent free for disclaimers; "Ad" label replaces
+  "Sponsored"
+
+## S14471
+- title: Performance Max, Demand Gen and responsive display specs
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/17091269
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PMax text and image asset limits; Demand Gen headline 40;
+  responsive display limits; RSA 3 to 15 headlines and 2 to 4
+  descriptions (pages 17091672, 17090561 and 7684791)
+
+## S14472
+- title: Video ads advertising specifications (LinkedIn Marketing)
+- publisher: LinkedIn Help
+- url: https://www.linkedin.com/help/lms/answer/a424737
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: video file, codec, length, ratio and thumbnail limits;
+  four-emoji rule; in-stream ads in gradual release
