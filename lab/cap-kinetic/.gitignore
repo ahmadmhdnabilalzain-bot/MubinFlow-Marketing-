@@ -1,2 +1,5 @@
 node_modules/
 dist/
+# images come from jobs.json via the GPU tool; never committed
+public/assets/generated/*
+!public/assets/generated/.gitkeep

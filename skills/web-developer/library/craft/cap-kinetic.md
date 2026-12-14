@@ -221,8 +221,7 @@ addEventListener('pagereveal', async (e) => {    // arriving page
   card would morph into nothing.
 - The tile is a real photograph (`<img>`, `object-fit: cover`, set
   `width` and `height`), so the same file serves two aspect ratios.
-  Product images come from `jobs.json` (generated, art-directed);
-  never draw placeholder shapes.
+  Images are read from `/assets/generated/<id>.jpg`, never drawn.
 - Make the title match across pages (same case and weight): the browser
   cross-fades two snapshots, and mixed case against caps looks like a
   smear.
@@ -264,6 +263,18 @@ Right way:
 Phone: the two panels stack, headline 15vw, marquee 20vw. Reduced
 motion: split spans stay in place (the wrong demo shows its broken
 joins statically), the right panel is final, axes rest at weight 800.
+
+## Images: jobs the agent runs itself
+
+No render ships in the lab. `lab/cap-kinetic/jobs.json` lists four jobs
+`{id, prompt, width, height, seed}` (lantern, cup, tote, rug; 1024x1280;
+seeds 4101 to 4104; Z-Image-Turbo). Run them with `tools/gpu.mjs`
+(arriving on `claude/agent-toolbox`; its exact flags are not confirmed
+here) so each result lands as
+`lab/cap-kinetic/public/assets/generated/<id>.jpg`. That folder is
+git-ignored. Until then demo 04's tiles are plain dark boxes: never fill
+them with drawn shapes. Re-shoot 04 afterwards and keep the
+side-by-side with an atlas reference.
 
 ## Pitfalls hit while building
 
