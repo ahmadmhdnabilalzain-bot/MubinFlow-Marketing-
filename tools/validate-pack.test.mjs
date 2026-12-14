@@ -214,3 +214,72 @@ test('files: a two-level directory not named library fails', () => {
     (k) => k.write('skills/role-pack/other/x/a.md', '# A\n'));
   assertFails(out, 'files', 'other/x');
 });
+
+const KIT = 'skills/role-pack/templates/kit';
+const kit = (k, extra = {}) => {
+  k.write(`${KIT}/package.json`, '{"name":"kit","dependencies":{}}\n');
+  k.write(`${KIT}/readme.md`, '# Kit\n');
+  k.write(`${KIT}/src/main.js`, 'export const a = 1;\n');
+  for (const [rel, text] of Object.entries(extra)) {
+    k.write(`${KIT}/${rel}`, text);
+  }
+};
+
+test('starters: a valid starter passes', () => {
+  const { out } = withBreak(ROLE, (k) => kit(k, {
+    'src/deep/shader.glsl': 'void main() {}\n',
+    'package-lock.json': '{}\n', '.gitignore': 'out\n',
+    'public/logo.png': 'x', 'LICENCE.txt': 'Licence\n',
+  }));
+  assert.equal(out.status, 0, out.stdout);
+});
+
+test('starters: node_modules fails', () => {
+  const { out } = withBreak(ROLE, (k) => kit(k,
+    { 'node_modules/a/index.js': 'x\n' }));
+  assertFails(out, 'starters', 'node_modules/');
+});
+
+test('starters: an oversized file fails', () => {
+  const { out } = withBreak(ROLE, (k) => kit(k,
+    { 'big.json': 'x'.repeat(8 * 1024 * 1024 + 1) }));
+  assertFails(out, 'starters', 'over 8 MB');
+});
+
+test('starters: a missing readme fails', () => {
+  const { out } = withBreak(ROLE, (k) => {
+    kit(k);
+    k.remove(`${KIT}/readme.md`);
+  });
+  assertFails(out, 'starters', 'no readme.md');
+});
+
+test('starters: an asset with no licence fails', () => {
+  const { out } = withBreak(ROLE, (k) => kit(k,
+    { 'public/model.glb': 'x' }));
+  assertFails(out, 'starters', 'no licence file');
+});
+
+test('starters: gsap in dependencies fails', () => {
+  const { out } = withBreak(ROLE, (k) => {
+    kit(k);
+    k.write(`${KIT}/package.json`,
+      '{"name":"kit","dependencies":{"gsap":"3.12.0"}}\n');
+  });
+  assertFails(out, 'starters', 'dependency gsap');
+});
+
+test('starters: a dotfile or dist fails', () => {
+  const { out } = withBreak(ROLE, (k) => kit(k, { '.env': 'A=1\n' }));
+  assertFails(out, 'starters', 'dotfiles');
+  const b = withBreak(ROLE, (k) => kit(k, { 'dist/a.js': 'x\n' }));
+  assertFails(b.out, 'starters', 'dist/');
+});
+
+test('starters: a nested .md outside a starter still fails', () => {
+  const { out } = withBreak(ROLE, (k) => {
+    kit(k);
+    k.write('skills/role-pack/templates/plain-dir/notes.md', '# N\n');
+  });
+  assertFails(out, 'files', 'templates/plain-dir');
+});

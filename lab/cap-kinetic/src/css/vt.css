@@ -1,0 +1,18 @@
+/* Cross-document view transitions: opt in, then tune the morph. */
+@view-transition { navigation: auto; }
+::view-transition-group(art), ::view-transition-group(title),
+::view-transition-group(price) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+/* The tile changes aspect ratio: cover keeps both snapshots undistorted. */
+::view-transition-old(art), ::view-transition-new(art) {
+  height: 100%; width: 100%; object-fit: cover;
+}
+::view-transition-old(root) { animation: vt-out 0.35s ease both; }
+::view-transition-new(root) { animation: vt-in 0.5s 0.15s ease both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}
