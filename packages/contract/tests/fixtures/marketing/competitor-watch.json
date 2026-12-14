@@ -13,13 +13,6 @@
         "version": 1
       }
     ],
-    "reviews": [
-      {
-        "by": "marketing-analyst",
-        "verdict": "agree",
-        "date": "2027-05-05"
-      }
-    ],
     "signOff": {
       "by": "account-manager",
       "date": "2027-05-06"
@@ -72,7 +65,8 @@
         "next": "Write May copy on quote and reviews",
         "by": "2027-05-10"
       }
-    ]
+    ],
+    "reviews": []
   },
   "body": {
     "period": "2027-04",

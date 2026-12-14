@@ -6,7 +6,6 @@
 - Status: signed off
 - Built from: `creative-brief` v1, `arabic-brand-sheet` v1 (signed
   off), `brand-guidelines` v1
-- Reviews: `social-media-manager`: agree, 2027-04-06
 - Sign-off: `creative-director`, 2027-04-07
 
 ## Piece

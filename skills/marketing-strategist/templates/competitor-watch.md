@@ -19,7 +19,6 @@ under it, one line per field says what a senior fills in.
 - Period: the month watched, YYYY-MM
 - Built from: `research-dossier` v<n>; `competitor-watch` v<n> of last
   month when it exists
-- Reviews: `marketing-analyst`: agree | change | object, YYYY-MM-DD
 - Sign-off: `account-manager`, YYYY-MM-DD
 
 ## Summary

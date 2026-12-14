@@ -6,8 +6,7 @@
 - Status: signed off
 - Built from: `client-brief` v1, `measurement-plan` v1,
   `research-dossier` v1
-- Reviews: `creative-director`: agree, 2026-12-08;
-  `performance-lead`: change, 2026-12-08
+- Reviews: `creative-director`: agree, 2026-12-08
 - Sign-off: `account-manager`, 2026-12-09
 - Approval: `managing-director`, 2026-12-10
 - Client approval: Faisal, operations manager, 2026-12-11, signed PDF in

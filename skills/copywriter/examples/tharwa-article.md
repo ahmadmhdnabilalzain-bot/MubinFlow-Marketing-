@@ -6,7 +6,7 @@
 - Status: in review
 - Built from: `creative-brief` v1, `creative-direction` v1,
   `keyword-map` v1, and the interview notes with Hessa
-- Reviews: `seo-specialist`: agree, 2026-12-06
+- Reviews: `arabic-editor`: agree, 2026-12-06
 - Sign-off: `creative-director`, Not known: date, set when the creative
   director signs off after review
 - Client approval: Not known: Hessa, managing partner, requested with

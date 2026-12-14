@@ -18,6 +18,13 @@ creative), client outcome sheet, change log, plan targets.
    [judgment] and check tracking before blaming the market.
 4. Search terms: add obvious negatives.
 
+Ad spend (LEDGER 4hn): the monthly figure the account manager
+recorded at intake is the client's own budget, paid by the client to
+the platform. Spend up to it, never above it. When the month's
+budget is near its end, warn the account manager before it runs out;
+the account manager tells the client. Ask the client for nothing
+beyond the one "Connect" button.
+
 ## Weekly (60 minutes)
 
 1. Reconcile platform conversions with the client's record

@@ -14,7 +14,7 @@ structure sits in the block below.
 - Version: v<n>, YYYY-MM-DD
 - Author: `trend-analyst`
 - Status: draft | in review | changes requested | signed off | superseded
-- Built from: `research-dossier` v<n>; `content-calendar` v<n>;
+- Built from: `research-dossier` v<n>;
   `trend-watch` v<n> of last week when it exists
 - Reviews: `marketing-strategist`: agree | change | object, YYYY-MM-DD
 - Sign-off: `account-manager`, YYYY-MM-DD

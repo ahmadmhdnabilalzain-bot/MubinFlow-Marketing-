@@ -59,6 +59,10 @@ by the client: plain words. No result is guaranteed.
 - Each action traces to an assessment opportunity id.
 
 ## Tiers
+- Ad spend (LEDGER 4hn), a line apart from the fees and from every
+  tier's total: AED <figure the client gave at intake> a month, paid
+  by the client to the platform. One line: keep that amount available
+  on your card; after you Connect, we spend up to it, never above.
 - Lean: content AED <sum> a month; boosting AED <sum> a month. Holds
   actions: <which>. Leaves out: <what>.
   - Plan: <n> <picture posts | carousels | reels | short films |

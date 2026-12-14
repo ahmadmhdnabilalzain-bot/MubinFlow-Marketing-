@@ -16,6 +16,12 @@ Inputs: the intake's list of accounts that exist; the
 Output: `access-checklist` using
 [the template](../templates/access-checklist.md).
 
+Ad spend (LEDGER 4hn): the client's own budget, apart from our
+prices; the account manager records the monthly figure at intake and
+tells the client to keep that amount available on their card. Every
+integration the client sees is one "Connect" button and nothing else
+is asked of them; the agency handles whatever sits behind it.
+
 ## Steps
 
 1. List every asset the scope needs: ad accounts, analytics, tag
