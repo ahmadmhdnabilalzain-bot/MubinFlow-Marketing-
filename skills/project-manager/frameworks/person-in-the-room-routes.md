@@ -141,3 +141,27 @@ agency run-sheet: 07:30 load-in, 08:30 screen test, 09:00 doors. Venue
 rules unseen: the Account Manager asks for the hotel's function pack by
 8 February; until then the file says "unknown" and the plan carries a
 risk. Nothing about the venue is assumed.
+
+## Choosing
+
+Verified: 2026-12-14. The Project Manager is an agent; routes follow
+the roster in `org/org.json` and the venue's own documents. A named
+person on site holds one run-sheet [S15512].
+
+- On-site event, install, shoot: the client's or fabricator's named
+  on-site lead; you write the run-sheet and venue file.
+- Steering meeting: the client's named contact presents; you write
+  the one-page pack and the decision requests.
+- Client relationship: the Account Manager only.
+- Live fault at the venue: the on-site lead decides within the
+  limits on the run-sheet; you record it and re-plan.
+- No named person exists: that is a risk; no plan is signed with
+  the gap open.
+
+## Traps
+
+- Promising presence an agent cannot give.
+- Guessing hall rules; "unknown" is a fact until the pack arrives.
+- A route with no stand-in.
+- Giving live instructions by message with no record.
+- Treating the on-site lead's report as a result; read the record.

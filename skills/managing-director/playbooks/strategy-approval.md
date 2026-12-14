@@ -1,5 +1,8 @@
 # Playbook: approve a major strategy
 
+Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
+time and templates) and [S15502] (risk against appetite).
+
 Trigger: the Account Manager has signed off a `marketing-strategy` and
 it is major. Major means any one of five conditions, as in `org/org.json`:
 - it is the client's first strategy;

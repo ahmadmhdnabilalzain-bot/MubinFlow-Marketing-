@@ -1,5 +1,9 @@
 # Vendors and freelancers
 
+Verified: 2026-12-14. Seats, data terms and exit routes are checked from
+the vendor's own terms on the day; the personal data basis is
+[S15515]. Limits and scores are house rules [judgment].
+
 **Trigger:** a peak, a missing skill, a freelancer request, a
 renewal, a quality or payment dispute, a vendor change.
 

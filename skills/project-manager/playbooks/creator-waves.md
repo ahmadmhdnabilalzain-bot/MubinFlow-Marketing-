@@ -67,3 +67,28 @@ Wave plan, per-creator dates, wave-one check sheet, gate record.
 ## Effort
 
 About 3 hours to plan three waves; 20 minutes per wave to check.
+
+## Choosing
+
+Verified: 2026-12-14. Wave gates and a small first wave are a house
+method [judgment]; the review after each wave follows the blameless,
+action-tracked form in [S15511].
+
+- Under 8 creators: one wave; check every post live.
+- 8 to 40: two waves, the first about a quarter of the list.
+- Over 40, or a launch date fixed by a regulator or event: three
+  waves, with the backup slots filled before wave one.
+- Permits missing for a wave: move the wave, not the label rule.
+- Wave-one reach is low on a small count: read it as a range; change
+  wave two only on a found cause (link, code, label).
+- A creator posts off-brief: raise it as an incident; nobody edits it
+  for them.
+
+## Traps
+
+- Reading eight posts as a league table.
+- A wave start without the permit proof in hand.
+- Dates counted forward from the brief, not back from the post date.
+- No backup per slot; 20% drop-out leaves holes.
+- Handing chasing to the Account Manager; the Social Media Manager
+  owns creators.

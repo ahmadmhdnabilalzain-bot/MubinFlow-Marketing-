@@ -1,5 +1,9 @@
 # Pre-delivery quality gate
 
+Verified: 2026-12-14. Updates are prepared and timed before the event
+[S15510]; the review after it is blameless, with tracked actions
+[S15511]. Dates and limits are house rules [judgment].
+
 ## Trigger
 
 A deliverable is signed off by its signer and is about to go to the

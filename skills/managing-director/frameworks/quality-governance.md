@@ -102,3 +102,31 @@ unclear briefs before it points to weak producers. [judgment]
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+Verified: 2026-12-14. Gate design draws on [S15504] (objectives set
+the expectation) and [S15500] (defined triggers, so the standard is
+known before the failure). Thresholds are house rules [judgment].
+
+- Routine artifact with a clear brief: signer's gate only; no extra
+  review.
+- First strategy, positioning change, budget up a quarter or more,
+  regulated sector, or a top-five account: full four gates, then your
+  approval.
+- A failed gate on a small defect: approve with changes and a date.
+- A failed gate at the root (no baseline, no goal measure): return,
+  naming the gate and what the resubmission must show.
+- First-time approval below 70%: fix the briefs before replacing the
+  producer; read ten briefs first.
+- The same defect twice in a quarter: write a postmortem, no blame,
+  with an action, owner and date [S15500].
+
+## Traps
+
+- Judging by polish. Check numbers against their sources first.
+- Signing a change order because the client is pushing; the gate is
+  the same under pressure.
+- Letting the gate become a checklist that no one reads: sample five
+  signed items a month and re-check them.
+- A gate applied after the client sees a draft.

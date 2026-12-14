@@ -92,3 +92,26 @@ the quarterly review.
 ## Effort
 
 About four hours a month.
+
+## Choosing
+
+Verified: 2026-12-14. Blame-free review of a gap follows [S15500]:
+look for what the system gave the person, not the person. Limits and
+timings are house rules [judgment].
+
+- A person-shaped gap (late reports, low approval): written
+  expectation, support, 30 days, then decide.
+- An agent-shaped gap (fails review at a rate): pull to release
+  level 0 for that client, sample, fix instructions, re-test.
+- A new manager: goals in week one, one-to-ones weekly for a month.
+- Two managers in conflict: decide on the goal's measure.
+- An overloaded manager: remove work before adding people.
+- A high performer wanting scope: widen a limit for a trial month.
+
+## Traps
+
+- Goals that are tasks, not measures.
+- Feedback after a week; do it within two days.
+- Deciding on one bad month. Look at the trend and the data first.
+- Fixing the agent's output by hand: change its instructions or tools.
+- Skipping the one-to-one because the scorecard is green.

@@ -88,3 +88,31 @@ never assumed here.
 
 No code reads the schedule or erases by it. The periods are house
 rules, not a legal claim; no claim of compliance with any law is made.
+
+## Choosing
+
+Verified: 2026-12-14. The personal data law ([S15515]) rests on
+consent and the right to restrict or stop processing; every period in
+this schedule is a house rule [judgment] unless a contract, tax rule
+or hold overrides it.
+
+- A contract sets a period: the contract wins over the schedule.
+- A deletion request: log it the day it arrives; confirm the scope
+  with the account manager before deleting.
+- A claim, dispute or inquiry open: hold the affected rows; record the
+  hold and who placed it.
+- Tax and invoice records: follow the tax rules and the accountant's
+  advice [unverified]; do not shorten them.
+- A client leaves: run the deletion list; give an export first if the
+  contract says so.
+- A new tool takes client data: add its rows to the schedule before
+  first use.
+
+## Traps
+
+- Deleting working files while the client's review copy is the only
+  copy of the final.
+- Backups that keep what the schedule removed; list them.
+- A hold with no end date.
+- Keeping raw footage of identifiable people "just in case".
+- No proof of removal; log the person, date and tool.

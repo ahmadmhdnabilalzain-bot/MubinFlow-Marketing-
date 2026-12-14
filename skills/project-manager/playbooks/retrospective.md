@@ -69,3 +69,26 @@ last `status-report`); updated estimation table.
 
 About 90 minutes of preparation and writing; the written round replaces
 a meeting.
+
+## Choosing
+
+Verified: 2026-12-14. A time-boxed review that ends with few changes
+[S15505][S15507]; blameless in form, with defined triggers and
+tracked actions [S15511]. Timings are house rules [judgment].
+
+- Project or phase closed: full eight steps, 45 to 90 minutes.
+- Red item resolved: a 20-minute review of that item only.
+- Client caused the delay: record the fact for the Account Manager;
+  do not make it a blame session.
+- Many small slips: the estimating method is the cause; update the
+  norms.
+- Nothing went wrong: still record estimate versus actual.
+- Same cause twice: raise it to the Operations Manager.
+
+## Traps
+
+- More than three changes; none happen.
+- Talk before the facts: the loudest memory wins.
+- An action with no owner, date or measure.
+- Naming a person where the system gave them incomplete information.
+- Filing the summary and not reading it at the next kickoff.

@@ -75,3 +75,25 @@ fixes them and resubmits. T21 counts one rework. Sign-off lands at
 15:05 the next day, 1.2 working days after the first submission,
 inside the one-day service level plus half a day [judgment]. The
 Project Manager logs both timestamps.
+
+## Choosing
+
+Verified: 2026-12-14. Limiting items in progress keeps flow smooth
+and predictable [S15506]; the states and movers are house rules
+[judgment].
+
+- Work waiting on a client: blocked, with a reason, owner and date;
+  never left in progress.
+- Work the signer returns: in progress with a written reason.
+- A task no longer wanted: cancelled through change control, never
+  deleted.
+- Record wrong: the Project Manager corrects it, with a note.
+- No sign-off required: the gate passed is the evidence; say so.
+
+## Traps
+
+- Moving another agent's task to in review.
+- A blocked task that frees its WIP slot; it keeps it.
+- Backward moves with no reason; the log becomes unreadable.
+- Counting in review as "nearly done"; it ages.
+- Two meanings of done in two packs.

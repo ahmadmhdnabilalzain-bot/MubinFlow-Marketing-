@@ -77,3 +77,24 @@ v2 either way; if the change keeps the offer, dates and budget, the
 "What changed" line says no commitment moved; if it adds a production
 day, decide it through change control first. Log the decision, mark v1
 superseded, update the linked task.
+
+## Choosing
+
+Verified: 2026-12-14. Naming and versioning are house rules
+[judgment]; a decision exists only if logged, and the log is
+reviewed [S15511].
+
+- Two sources disagree: the tracker wins; regenerate the document.
+- A change to a commitment: change control first, then a new version.
+- A translation: same name with a language suffix.
+- A client-approved version: frozen; edits start a new version.
+- A small fix to wording: next version, same commitments, say so.
+- Archiving: mark `-superseded`; never delete while live.
+
+## Traps
+
+- Final, final2, final-final names.
+- Decisions made in chat and nowhere else.
+- Copies in messages; the folder is the source.
+- Assumptions without an owner or check date.
+- Deleting old versions while a dispute is possible.

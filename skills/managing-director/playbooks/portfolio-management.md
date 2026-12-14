@@ -1,5 +1,8 @@
 # Playbook: manage the portfolio
 
+Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
+time and templates) and [S15502] (risk against appetite).
+
 Trigger: the monthly review, a renewal 90 days away, a client above the
 concentration cap, a client with a weak delivery margin, or a client who
 misbehaves.

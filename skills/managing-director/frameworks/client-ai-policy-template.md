@@ -64,3 +64,29 @@ we answer "not held" where a control is not run.
   decide the client's consent [S5801].
 - Replace every bracket; a policy with a bracket left is not sent.
 - Re-issue after any tool change; date each version.
+
+## Choosing
+
+Verified: 2026-12-14. Draws on [S15504]: publishing what you promise
+lets the client hold you to it, so promise only what the register
+and the tools can prove. Contents are house rules [judgment].
+
+- Client is a regulated body or a large buyer: send in full, with the
+  tool register and the data schedule attached.
+- Client is a small business that asked "do you use AI?": send
+  sections 1, 3 and 6 on one page; the rest on request.
+- A security questionnaire arrives: answer from the register; write
+  "not held" where a control is not run. Do not paste the policy.
+- The client's own AI policy conflicts: theirs governs data and
+  approval; list the differences in the MSA schedule.
+- A tool changes: re-issue within 5 working days; date each version.
+
+## Traps
+
+- Promising "no training on your data" for a tool whose setting you
+  did not check this month. Date the check per tool.
+- Retention longer than the SOW term plus the stated days.
+- Claiming reviews no one performed. Section 4 lists only checks that
+  have a log.
+- Silence on sub-processors, then a new tool arrives mid-term.
+- A bracket left in the sent copy.

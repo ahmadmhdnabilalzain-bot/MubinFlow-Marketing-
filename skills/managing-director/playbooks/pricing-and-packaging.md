@@ -1,5 +1,8 @@
 # Playbook: price and package services
 
+Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
+time and templates) and [S15502] (risk against appetite).
+
 Trigger: a new catalogue item, a proposal that needs a price, an annual
 price review, or a client asking for a discount.
 

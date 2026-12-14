@@ -63,3 +63,32 @@ file.
 An entry in the [risk register](risk-register.md): owner the Managing
 Director, indicator "any request for a payment to a third party",
 trigger one, response above.
+
+## Choosing
+
+Verified: 2026-12-14. House rule [judgment]; law is counsel's call. The
+control (one named owner, an indicator, a trigger, a response) follows
+the risk-reporting form in [S15502].
+
+- A relative or buyer-named intermediary asks a fee: refuse; record.
+  Never counter, because a counter-offer opens a negotiation.
+- A local partner is needed for licence or access: the agency picks,
+  contracts and pays at a market rate for a named service. Not the
+  buyer's side.
+- A gift offered during a tender: decline and log it; in a quiet
+  period only a modest, logged item, declared to the Managing Director.
+- A creator or freelancer asks for an upfront cash "introducer" cut:
+  pay for named work against an invoice only.
+- A request comes by chat or call, not in writing: write it down the
+  same day as the first line of the decision record.
+
+## Traps
+
+- "It is only a small fee": the size does not decide. The record does.
+- A fee booked as "consulting" or "coordination" with no deliverable.
+- Splitting a payment to stay under a limit.
+- Treating a legal-on-paper related party as clean.
+- Deleting the message "to be safe": keep it, write the record, ask
+  counsel.
+- Reviewing only at tender time. Add the question to every new
+  supplier form: "any link to a buyer's staff?"

@@ -72,3 +72,25 @@ A worked case is in [positioning case](
 ## Effort
 
 Half a day each quarter; two days for a first catalogue.
+
+## Choosing
+
+Verified: 2026-12-14. Positioning is judged against the loss and win
+notes, not taste [judgment]. Publish only what the agency can
+prove it delivers [S15504].
+
+- Over 40% of wins in one sector at above-average margin: specialise.
+- No pattern after 20 opportunities: stay broad; record why.
+- One client asked for a service: wait for a second written ask, or a
+  retention gain, then pilot at a fixed fee.
+- A regulated sector: add only with the compliance checks live.
+- A rival's price in the loss notes: do not copy; offer the smaller
+  scope.
+
+## Traps
+
+- A catalogue that grows by request; each service needs an owner.
+- Positioning words nobody can test ("premium, innovative").
+- Selling a service the agents do not yet deliver at the bar.
+- Copying a rival's package names; the buyer compares them.
+- Changing position without telling current clients.

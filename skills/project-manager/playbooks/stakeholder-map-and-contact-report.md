@@ -100,3 +100,24 @@ her turnaround is not published). Faisal, daily contact, same day,
 decides access and bookings. At kick-off minutes, D3: "no ad leaves
 without Dr Reem's written approval and the licence number on the
 material"; A5: "Faisal supplies the licence documents by 22 January".
+
+## Choosing
+
+Verified: 2026-12-14. A map of groups, their interest and influence
+[S24]; the columns are the delivery view [judgment].
+
+- Single-contact client: add a stand-in at the first review; raise
+  the gap as a risk until named.
+- Committee client: map who signs each decision type, not titles.
+- Regulated sector: name the claim signer on the map.
+- A new contact joins: update the map before the next meeting.
+- Contact report needed: send within 24 hours; decisions and dated
+  next steps first.
+
+## Traps
+
+- Opinions on a person in a sheet the client could see.
+- No stand-in; the date breaks on the first leave.
+- Contacting the client directly; the Account Manager holds contact.
+- A reply time not written in the minutes.
+- A hidden adviser who sees the work last, and rejects it.

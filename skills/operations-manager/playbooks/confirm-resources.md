@@ -131,3 +131,28 @@ by the Managing Director in writing.
   first.
 
 **Effort:** one to two hours.
+
+## Choosing
+
+Verified: 2026-12-14. Load is capped to keep flow predictable
+[S15514]; the 80% line and the start-date rule are house rules
+[judgment].
+
+- Load fits under 80%: confirm; the start date is the earliest date
+  when steps 1 to 5 are true plus the client's approval time.
+- One role over 80% for under three weeks: a freelancer or a later
+  start; name the fix and the approver.
+- A residual red nothing removes: the Managing Director accepts it in
+  writing with the person, weeks and load; otherwise do not confirm.
+- Scope grew by change order: re-run steps 1 to 3 before the new date.
+- A tool seat missing: request it through tool governance; the start
+  date waits for it.
+- Client brings personal data: check the tool's data terms first.
+
+## Traps
+
+- Confirming from the proposal's hours, not the onboarding peak.
+- Counting an agent as free capacity; its reviewer is the limit.
+- A start date that ignores the client's own approval time.
+- One admin on a client asset; name a second.
+- Confirming and telling no one; the project manager schedules from it.

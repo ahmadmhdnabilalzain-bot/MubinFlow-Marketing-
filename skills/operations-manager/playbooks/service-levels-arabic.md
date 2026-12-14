@@ -54,3 +54,27 @@ direction of mixed text, and a note on any English word kept as is.
 Done when the editor returns the lines with changes marked. Counsel
 reads the clause that says which text prevails; if Arabic prevails the
 meaning must be identical, and a difference is fixed before signing.
+
+## Choosing
+
+Verified: 2026-12-14. Publishing a target sets what users expect
+[S15512]; the word rules are house rules and counsel decides the
+remedy clause [judgment].
+
+- Contract says the Arabic text prevails: counsel reads both before
+  signing; the Arabic editor reads the Arabic lines.
+- Buyer reads Arabic only: Arabic lines for the hours table and the
+  headline targets; English attached for reference.
+- Buyer reads both: the English sheet and the Arabic lines side by
+  side, same numbers.
+- A word the client prefers is a guarantee word: keep "target"; say
+  why in one line; the remedy clause decides consequences.
+- Ramadan hours not yet known: write them as a forecast.
+
+## Traps
+
+- A guarantee word in one language and "target" in the other.
+- Rounding a number in one language only.
+- Time zone left off the Arabic hours.
+- Mixed numerals within one row.
+- Sending the Arabic lines before the editor has read them.

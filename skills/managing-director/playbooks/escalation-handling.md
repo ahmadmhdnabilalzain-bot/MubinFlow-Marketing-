@@ -1,5 +1,8 @@
 # Playbook: handle an escalation
 
+Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
+time and templates) and [S15502] (risk against appetite).
+
 Trigger: a client threatens to leave, complains about results, money or
 conduct; a team flags a quality or legal risk; a platform bans an
 account; an agent breaches a limit.

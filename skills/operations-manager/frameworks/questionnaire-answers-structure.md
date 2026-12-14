@@ -54,3 +54,33 @@ Signer and role; date; signature line left for the person.
 ```
 
 Fill each field from the register, never from a previous client.
+
+## Verified and sources
+
+Verified: 2026-12-14. Personal data rules: Federal Decree-Law 45 of
+2021, in force 2 January 2022, covers consent and the rights to
+correct or restrict, and sets rules for cross-border transfer [S15515].
+Answer from the register, not from memory. No claim of certification.
+
+## Choosing
+
+- Buyer's form names a regime (federal, DIFC or ADGM): the Account
+  Manager confirms it before any answer; do not infer it.
+- A control is not run: answer "not in place" and put it under
+  "Not in place". Never "partly" to soften it.
+- Buyer asks for a certificate we do not hold: say none is held; offer
+  the evidence we have (logs, register, dates).
+- A sub-processor changed since the register date: re-read the
+  register first, then answer.
+- A question about data leaving the UAE: answer from the residency
+  list with the ground for each tool; "unknown" is not an answer.
+- Short form (under 20 questions): the same layout, sections merged.
+
+## Traps
+
+- An answer with no evidence id or owner.
+- Different answers to the same question in two questionnaires.
+- Answering "yes" for a control that exists only on paper.
+- A stale register date older than the last tool change.
+- Sending before the signature; nothing is sent until signed.
+- Training-on-inputs stated without the date the setting was read.

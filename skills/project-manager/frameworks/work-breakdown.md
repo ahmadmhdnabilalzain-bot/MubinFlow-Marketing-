@@ -1,5 +1,9 @@
 # Work breakdown and responsibility matrix
 
+Verified: 2026-12-14. Buffers collect the padding hidden in tasks and
+are watched as a whole [S15509]; WIP is limited to keep flow
+predictable [S15506]. Sizes are house rules [judgment].
+
 ## When to use it
 
 Use when a roadmap or strategy item must become tasks other agents can

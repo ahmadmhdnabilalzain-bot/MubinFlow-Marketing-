@@ -606,3 +606,75 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: rate places, fixed over hourly, stored per record
+
+## S15505
+- title: The Scrum Guide (2020)
+- publisher: Schwaber and Sutherland
+- url: https://scrumguides.org/scrum-guide.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: retrospective is time-boxed; four hours at most for a month
+
+## S15506
+- title: The Kanban Guide
+- publisher: Kanban University
+- url: https://kanban.university/kanban-guide/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: WIP limits balance utilisation and keep flow predictable
+
+## S15507
+- title: Team Playbook: retrospective
+- publisher: Atlassian
+- url: https://www.atlassian.com/team-playbook/plays/retrospective
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: retrospective runs 45 minutes to 3 hours; facilitated
+
+## S15508
+- title: Team Playbook: project kickoff
+- publisher: Atlassian
+- url: https://www.atlassian.com/team-playbook/plays/project-kickoff
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: kickoff follows the finished SOW; clarifies roles and sponsor
+
+## S15509
+- title: Critical chain project management
+- publisher: Wikipedia
+- url: https://en.wikipedia.org/wiki/Critical_chain_project_management
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: buffers replace task padding; student syndrome; Parkinson's law
+
+## S15510
+- title: Incident communication best practices
+- publisher: Atlassian
+- url: https://www.atlassian.com/incident-management/incident-communication
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: templates and an update time prepared before the incident
+
+## S15511
+- title: Postmortem culture
+- publisher: Google SRE Book
+- url: https://sre.google/sre-book/postmortem-culture/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: blameless review; defined triggers; actions tracked
+
+## S15512
+- title: Managing incidents
+- publisher: Google SRE Book
+- url: https://sre.google/sre-book/managing-incidents/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: named roles, a living record, explicit handoff

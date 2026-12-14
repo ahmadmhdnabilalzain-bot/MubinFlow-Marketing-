@@ -1,5 +1,8 @@
 # Playbook: win new business
 
+Verified: 2026-12-14 against [S15500] (blameless review), [S15501] (update
+time and templates) and [S15502] (risk against appetite).
+
 Trigger: an enquiry, referral, tender notice or invitation to pitch.
 
 Inputs: the enquiry, any brief, catalogue and price list, capacity view,

@@ -119,3 +119,28 @@ creative tasks, and you attach it instead of writing a second one.
 ## Effort
 
 10 to 20 minutes per brief; templated tasks, 5 minutes.
+
+## Choosing
+
+Verified: 2026-12-14. A brief a stranger can act on is a house test
+[judgment]; limiting work in progress so that flow stays predictable
+is read from [S15506].
+
+- Owner at over 90% load for the due week: rebalance before briefing;
+  a brief to a full owner is a late task.
+- One discipline, clear output: the nine-field brief, sent alone.
+- Three or more disciplines or a new phase: hold the internal kickoff
+  first ([kickoff](meeting-kickoff.md)), then brief.
+- Brief returned as unclear: rewrite the failed field with a number,
+  not a longer paragraph.
+- Inputs not yet ready: brief now with the arrival date, mark the
+  task queued, never started.
+- A counter-proposal on a critical task: a change, not a chat.
+
+## Traps
+
+- "As per the plan" in a field: the owner cannot see the plan.
+- A definition of done with "good" or "on brand" and no check.
+- Pasting inputs: links go stale; copies fork.
+- Two signers, or the Project Manager as the signer.
+- Briefing three tasks to one owner on the same morning.
