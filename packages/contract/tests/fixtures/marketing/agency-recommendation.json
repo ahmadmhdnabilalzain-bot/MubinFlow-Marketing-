@@ -64,61 +64,6 @@
             "three things are in its order."
           ]
         }
-      },
-      {
-        "by": "marketing-analyst",
-        "verdict": "agree",
-        "date": "2026-12-11",
-        "note": {
-          "$lines": [
-            "Measurement: what is counted from day one is only",
-            "what needs no access."
-          ]
-        }
-      },
-      {
-        "by": "project-manager",
-        "verdict": "agree",
-        "date": "2026-12-11",
-        "note": {
-          "$lines": [
-            "Delivery: the three windows hold the days and owners",
-            "we have."
-          ]
-        }
-      },
-      {
-        "by": "creative-director",
-        "verdict": "agree",
-        "date": "2026-12-11",
-        "note": {
-          "$lines": [
-            "Creative: copy, design and Arabic findings are",
-            "carried without changing the voice."
-          ]
-        }
-      },
-      {
-        "by": "performance-lead",
-        "verdict": "agree",
-        "date": "2026-12-11",
-        "note": {
-          "$lines": [
-            "Performance: the four specialist findings agree with",
-            "the programme."
-          ]
-        }
-      },
-      {
-        "by": "operations-manager",
-        "verdict": "agree",
-        "date": "2026-12-11",
-        "note": {
-          "$lines": [
-            "Operations: the website work is staged and the",
-            "owners are free."
-          ]
-        }
       }
     ],
     "signOff": {

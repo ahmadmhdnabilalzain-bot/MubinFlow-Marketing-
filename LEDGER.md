@@ -4700,3 +4700,39 @@ The owner's words are in
   whose extra rounds would inflate it; it is stored, dated and
   refreshed from later logs. The ×5 is arithmetic done by a calculator
   tool the costing agent calls.
+
+### 4hh. Three weekly packages for social media (owner, 14 Dec)
+
+- **Owner**: three packages, each per week: one post, one carousel and
+  one reel; one post, one carousel and two reels; one post, two
+  carousels and two reels. A reel is motion graphics or cinematic AI
+  footage. Price them on the top models.
+- **Decided**: a month counts four weeks: 12, 16 and 20 pieces. This
+  replaces the 9, 17 and 30 of 4ci for the social-media service. The
+  agents plan the largest package once before the quote (4he); the
+  two smaller packages are subsets of it.
+- **Lead's reading (technical)**: the agents that write a final
+  generation prompt run Opus (4hg): the generation-specialist for
+  footage, the graphic-designer for images, the sound-designer for
+  voice and music. With the managing director, four of 31 agents.
+- **Open, owner's**: how cinematic reels are priced, since footage
+  dominates the cost (lower multiplier on footage, or fewer cinematic
+  reels per package). Until the owner says, times five on everything.
+
+### 4hi. Two packages; cost on the dearest model (owner, 14 Dec)
+
+- **Owner**: two packages only, each per week. Package 1: one static
+  post, one carousel, one motion-graphics reel, one cinematic reel.
+  Package 2: one static post, one carousel, two motion-graphics reels,
+  two cinematic reels. Cost always on the dearest model of each kind:
+  Seedance 2.5 for footage, priced at USD 1 a second until the agency
+  has its own ByteDance access; the dearer of GPT Image 2.6 and Nano
+  Banana 3 for pictures; the top music option. The cheaper Alibaba
+  footage model is not used for costing, its physics not yet trusted.
+- **Decided**: this replaces 4hh. A month counts four weeks: 16 and
+  24 pieces. The agents plan package 2 once before the quote; package
+  1 is a subset of it.
+- **Lead's reading (technical)**: a 45-second cinematic reel is about
+  nine shots of five seconds, two and a half takes a shot on average:
+  about 120 seconds generated. Pictures: Nano Banana 3 at 4K (USD
+  0.113) is dearer than GPT Image 2.6 (0.098), so it is used.
