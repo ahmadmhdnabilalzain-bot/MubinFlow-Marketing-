@@ -1,22 +1,20 @@
-// Loading to done (or error) button. Width morphs with a spring;
-// colour and icon are CSS states, so reduced motion keeps them.
-import { move, wait, SPRING } from './motion.js';
+// Loading to done (or error) button. Layout never changes: the
+// button has a reserved width and one icon slot. The label slides
+// out and in with transform and opacity; fill and glyph are CSS.
+import { animate, move, wait, SPRING, reduced } from './motion.js';
 import { STATE_ICON } from './icons.js';
 
-const LABELS = ['idle', 'loading', 'done', 'error'];
-
-// Swap content, then spring the width from old to new (FLIP).
-async function setState(btn, state) {
-  const from = btn.getBoundingClientRect().width;
+async function swapLabel(btn, state) {
+  const label = btn.querySelector('.btn__label');
+  const key = `label${state[0].toUpperCase()}${state.slice(1)}`;
+  if (!reduced()) {
+    await animate(label, { opacity: 0, y: -8 },
+      { duration: 0.09 }).finished;
+  }
   btn.dataset.state = state;
-  btn.querySelector('.btn__label').textContent =
-    btn.dataset[`label${state[0].toUpperCase()}${state.slice(1)}`];
-  btn.style.width = '';
-  const to = btn.getBoundingClientRect().width;
-  if (Math.abs(from - to) < 1) return;
-  await move(btn, { width: [`${from}px`, `${to}px`] }, SPRING.soft)
+  label.textContent = btn.dataset[key];
+  await move(label, { opacity: [0, 1], y: [8, 0] }, SPRING.snap)
     .finished;
-  btn.style.width = '';
 }
 
 // task() resolves for success, rejects for failure.
@@ -29,14 +27,12 @@ export function statefulButton(btn, task) {
     if (busy) return;
     busy = true;
     btn.setAttribute('aria-busy', 'true');
-    await setState(btn, 'loading');
+    await swapLabel(btn, 'loading');
     const ok = await task().then(() => true, () => false);
     btn.removeAttribute('aria-busy');
-    await setState(btn, ok ? 'done' : 'error');
+    await swapLabel(btn, ok ? 'done' : 'error');
     await wait(ok ? 1800 : 2400);
-    await setState(btn, 'idle');
+    await swapLabel(btn, 'idle');
     busy = false;
   });
 }
-
-export { LABELS };

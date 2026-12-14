@@ -1,8 +1,9 @@
-// Inline icons. One svg per state slot; stroke animates by CSS.
+// Inline icons. One icon slot holds four glyphs; CSS shows one.
 export const STATE_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true">
-<circle class="ring" cx="12" cy="12" r="9"/>
-<path class="tick" d="M5 12.5l4.5 4.5L19 7.5"/>
-<path class="cross" d="M6 6l12 12M18 6L6 18"/></svg>`;
+<path class="g arrow" d="M5 12h13M13 6l6 6-6 6"/>
+<circle class="g ring" cx="12" cy="12" r="9"/>
+<path class="g tick" d="M5 12.5l4.5 4.5L19 7.5"/>
+<path class="g cross" d="M6 6l12 12M18 6L6 18"/></svg>`;
 
 export const FIELD_ICON = (ok) => ok
   ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"

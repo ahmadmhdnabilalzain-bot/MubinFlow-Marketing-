@@ -1,13 +1,14 @@
-.scale { width: 100%; border-collapse: collapse; background: var(--card);
+.scale { width: 100%; border-collapse: collapse;
+  background: linear-gradient(160deg, #26201a, var(--card));
   border-radius: 20px; overflow: hidden;
-  box-shadow: inset 0 0 0 1px var(--line); }
+  box-shadow: var(--lift), inset 0 0 0 1px var(--line); }
 .scale th, .scale td { text-align: left; padding: 14px 16px;
   border-top: 1px solid var(--line); font-size: 14px; vertical-align: middle; }
 .scale thead th { border-top: 0; color: var(--ink-2); font-weight: 600;
   font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
 .scale code { font: 600 13px ui-monospace, monospace; }
 .track { position: relative; display: block; height: 10px; border-radius: 99px;
-  background: rgb(14 26 43 / 0.07); min-width: 120px; overflow: hidden; }
+  background: #2a241c; min-width: 120px; overflow: hidden; }
 .track i { position: absolute; inset: 0; background: var(--accent);
   border-radius: inherit; transform-origin: left;
   transform: scaleX(var(--w, 0)); }
@@ -15,7 +16,8 @@
 .curves { display: grid; gap: 14px; grid-template-columns: repeat(5, 1fr); }
 @media (max-width: 800px) { .curves { grid-template-columns: 1fr 1fr; }
   .scale .hide-sm { display: none; } }
-.curve { background: var(--card); border-radius: 16px; padding: 14px;
+.curve { background: linear-gradient(160deg, #26201a, var(--card));
+  border-radius: 16px; padding: 14px;
   box-shadow: inset 0 0 0 1px var(--line); display: grid; gap: 6px; }
 .curve svg { width: 100%; height: auto; overflow: visible; }
 .curve path { fill: none; stroke: var(--accent); stroke-width: 2.4;
@@ -27,3 +29,7 @@
   transition: color var(--t-state) var(--ease-out); }
 .meter[data-grade='good'] { color: var(--ok); }
 .meter[data-grade='bad'] { color: var(--bad); }
+.open-block { padding: 24px 0 0; border-top: 1px solid var(--line); }
+.open-block h2 { margin-bottom: 8px; }
+.open-block > p { color: var(--ink-2); font-size: 14px; margin-bottom: 18px; }
+.meter { font-size: clamp(3.4rem, 8vw, 6rem); }

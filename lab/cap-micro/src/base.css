@@ -1,7 +1,11 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { color-scheme: light; }
+html { color-scheme: dark; }
 body {
-  margin: 0; background: var(--paper); color: var(--ink);
+  margin: 0; color: var(--ink); min-height: 100vh;
+  background: radial-gradient(900px 520px at 12% -6%,
+    rgb(232 176 74 / 0.16), transparent 70%),
+    radial-gradient(700px 480px at 100% 30%,
+    rgb(190 92 60 / 0.10), transparent 70%), var(--paper);
   font: 400 16px/1.55 'Inter', ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -27,14 +31,21 @@ h2 { font-size: 1.15rem; letter-spacing: -0.01em; font-weight: 620; }
 .brand { font-weight: 700; letter-spacing: -0.02em;
   white-space: nowrap; }
 .nav { display: flex; gap: 4px; margin-left: auto; }
-.nav a { color: var(--ink-2); text-decoration: none; padding: 8px 12px;
+.nav a { position: relative; color: var(--ink-2); text-decoration: none;
+  padding: 8px 12px;
   border-radius: 8px; font-size: 14px; font-weight: 520;
   transition: color var(--t-hover) var(--ease-out),
-    background var(--t-hover) var(--ease-out); }
+    transform var(--t-hover) var(--ease-out); }
+.nav a::after { content: ''; position: absolute; left: 12px; right: 12px;
+  bottom: 4px; height: 2px; background: var(--accent); border-radius: 2px;
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--t-state) var(--ease-out); }
 @media (hover: hover) { .nav a:hover { color: var(--ink);
-  background: rgb(14 26 43 / 0.06); } }
-.nav a[aria-current='page'] { color: var(--ink);
-  background: rgb(14 26 43 / 0.08); }
+  transform: translateY(calc(-1px * var(--move))); }
+  .nav a:hover::after { transform: scaleX(1); } }
+.nav a:active { transform: scale(0.96); }
+.nav a[aria-current='page'] { color: var(--ink); }
+.nav a[aria-current='page']::after { transform: scaleX(1); }
 .hero { padding: 64px 0 36px; display: grid; gap: 16px; }
 .grid { display: grid; gap: 20px; padding-bottom: 80px;
   grid-template-columns: repeat(12, 1fr); }
@@ -48,3 +59,9 @@ h2 { font-size: 1.15rem; letter-spacing: -0.01em; font-weight: 620; }
   .wrap { padding: 0 16px; }
   .top .wrap { gap: 8px; }
 }
+
+/* Grain: fractal noise as a fixed overlay gives every ground tooth. */
+body::before { content: ''; position: fixed; inset: 0; z-index: 50;
+  pointer-events: none; opacity: 0.11; mix-blend-mode: overlay;
+  background-image: url("/grain.svg"); }
+.top { background: rgb(18 15 12 / 0.72); backdrop-filter: blur(14px); }

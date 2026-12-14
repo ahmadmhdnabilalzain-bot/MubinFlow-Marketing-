@@ -101,6 +101,12 @@ fades. Tuned: glow 0.42 white on a dark button, 0.11 tint plus a 0.85
 edge ring on a card; press = 1 px down, scale 0.97, shadow shrinks
 from 22 px blur to 6 px, 3 px accent ring. Card lift is 3 px.
 
+Look: dark warm ground, one amber accent carrying every action, a
+grain overlay (SVG fractalNoise, 11 percent, overlay blend), layered
+shadows from our own `--lift` token, a light contrast band, a split
+hero around a real invoice panel, and open ledger rows instead of a
+card grid. The never list applies to demo chrome too.
+
 Pitfall (cost us a shot): a registered property with `inherits: false`
 is invisible to `::before` and `::after`, which see the initial value.
 Light and glow need `inherits: true`.
@@ -108,23 +114,28 @@ Light and glow need `inherits: true`.
 ## Pattern 2: loading to done, error
 
 State lives in `data-state` (idle, loading, done, error). CSS maps the
-state to `--fill` and to which icon stroke is drawn; JS only awaits the
-task and springs the width (FLIP):
+state to `--fill` and to which of four glyphs shows in one fixed icon
+slot (arrow, ring, tick, cross: opacity and `--spring-pop` scale). The
+button has a reserved `min-width`, so nothing reflows. JS only awaits
+the task and swaps the label with transform and opacity:
 
 ```js
-const from = btn.getBoundingClientRect().width;
-btn.dataset.state = state;            // label + icon swap
-btn.style.width = '';
-const to = btn.getBoundingClientRect().width;
-await move(btn, { width: [`${from}px`, `${to}px`] }, SPRING.soft).finished;
-btn.style.width = '';                 // hand back to layout
+await animate(label, { opacity: 0, y: -8 }, { duration: 0.09 }).finished;
+btn.dataset.state = state;
+label.textContent = btn.dataset[key];            // data-label-done etc.
+await move(label, { opacity: [0, 1], y: [8, 0] }, SPRING.snap).finished;
 ```
 
-Tick and cross are one SVG path each with `stroke-dasharray: 24`; the
-state flips `stroke-dashoffset` from 24 to 0 over `--t-enter`. Success
-fill `#0b7a5a` holds 1.8 s, error fill `#b3261e` holds 2.4 s (longer,
-so the message can be read), then the button returns to idle. Label is
-`aria-live="polite"`, the button gets `aria-busy` while loading.
+Never animate `width` for this (an earlier version did, as a FLIP; it
+breaks the owner's rule against animating layout properties). Reserve
+the width for the longest label instead. The same rule applies to the
+tab pill (equal columns, translate only) and the switch thumb (press
+stretch is `scale: 1.25 1` with the origin on the travel side).
+
+Tick and cross are one SVG path each with `stroke-dasharray: 24`.
+Success fill holds 1.8 s, error fill 2.4 s (longer, so the message can
+be read), then the button returns to idle. Label is `aria-live`, and
+the button gets `aria-busy` while loading.
 
 Selector pitfall: the hover rule `.btn:hover:not(:disabled)` ties with
 `.btn[data-state='error']`. Give state rules `:not(:disabled)` too and
@@ -194,6 +205,7 @@ it; colour and opacity never use it.
 - View transitions: group duration 0.001 s (nothing travels), old and
   new cross-fade 200 ms, so the change is still announced.
 - Springs go through `move()`, which sets the end value at once.
+- Staged entrances (`enter.js`) drop to opacity only.
 
 Shots: `lab/cap-micro/shots/reduced-*`.
 
@@ -216,11 +228,13 @@ headless Chromium 158, software rendering:
 
 | Page | Interactions | Worst, 1x CPU | Worst, 4x CPU |
 |---|---|---|---|
-| controls | 16 | 48 ms | 56 ms |
-| transitions | 4 to 5 | 56 ms | 56 ms |
-| timing | 3 | 32 ms | 56 ms |
+| controls | 16 | 88 ms | 72 ms |
+| transitions | 5 | 96 ms | 112 ms |
+| timing | 3 | 64 ms | 80 ms |
 
-All far under 200 ms, including every view transition (the handler
+All under 200 ms (the full-screen grain overlay and blurred header roughly
+doubled the cost in software rendering; keep both),
+including every view transition (the handler
 returns at once; the browser animates). Event Timing rounds to 8 ms.
 `timing.html` shows a live meter and a button that blocks for 320 ms:
 the meter reads 328 ms in red, so the failing case is visible too.

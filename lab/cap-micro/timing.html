@@ -17,8 +17,8 @@
 </div></header>
 <main class="wrap">
 <section class="hero">
-  <p class="eyebrow">Demo 3 &middot; timing and responsiveness</p>
-  <h1>Five durations. Five curves.</h1>
+  <p class="eyebrow" data-enter>Demo 3 &middot; timing and responsiveness</p>
+  <h1 data-enter>Five durations. Five curves.</h1>
   <p class="lede">Every transition in these demos reads from this scale.
   Change a token and the whole set changes. The meter below is the
   browser's own Event Timing, live.</p>
@@ -39,7 +39,7 @@
 
   <div class="span-12"><div class="curves" id="curves"></div></div>
 
-  <section class="card span-6" data-light>
+  <section class="open-block span-6">
     <h2>Interaction to Next Paint</h2>
     <p>Press, tap and type anywhere on this site. Good is 200 ms or less.
     </p>
@@ -47,15 +47,17 @@
     <p id="seen" style="margin:8px 0 0">0 interactions seen</p>
   </section>
 
-  <section class="card span-6" data-light>
+  <section class="open-block span-6">
     <h2>What failing looks like</h2>
     <p>This handler holds the main thread for 320 ms. Press it, then read
     the meter.</p>
     <div class="stack">
-      <button class="btn" id="block" data-light>Block for 320 ms</button>
-      <button class="btn btn--accent" id="demo" data-light
+      <button class="btn btn--dark" id="block" data-light>Block for 320 ms
+      </button>
+      <button class="btn" id="demo" data-light
         data-label-idle="Save settings" data-label-loading="Saving"
-        data-label-done="Saved" data-label-error="Failed"><span
+        data-label-done="Saved" data-label-error="Failed"
+        style="min-width:176px"><span
         class="btn__label" aria-live="polite">Save settings</span>
       </button>
     </div>

@@ -16,52 +16,57 @@
   </nav>
 </div></header>
 
-<main class="wrap">
-<section class="hero">
-  <p class="eyebrow">Demo 1 &middot; component set</p>
-  <h1>Every control answers back.</h1>
-  <p class="lede">Hover light follows the pointer, press has depth,
-  success and error change shape and colour. Nothing waits on a
-  script to feel instant.</p>
-  <div class="stack">
-    <button class="switch" id="reduce" role="switch" aria-checked="false"
-      aria-label="Preview reduced motion"><span class="switch__thumb">
-      </span></button>
-    <span class="lede" style="font-size:14px">Preview reduced motion</span>
-  </div>
-</section>
-
-<div class="grid">
-  <section class="card span-6" data-light>
-    <h2>Buttons</h2>
-    <p>Light under the pointer, depth on press, ring on focus.</p>
-    <div class="stack">
-      <button class="btn">Create invoice</button>
-      <button class="btn btn--accent">Share link</button>
-      <button class="btn btn--ghost">Preview</button>
-      <button class="btn" disabled>Locked</button>
+<main>
+<div class="wrap split">
+  <div>
+    <p class="eyebrow" data-enter>Demo 1 &middot; component set</p>
+    <h1 data-enter>Every control <em>answers</em> back.</h1>
+    <p class="lede" data-enter>Light follows the pointer, presses have
+    depth, results change shape and colour. Try the invoice.</p>
+    <div class="stack" data-enter>
+      <button class="switch" id="reduce" role="switch"
+        aria-checked="false" aria-label="Preview reduced motion"><span
+        class="switch__thumb"></span></button>
+      <span class="lede" style="font-size:14px">Preview reduced
+      motion</span>
     </div>
-  </section>
-
-  <section class="card span-6" data-light>
-    <h2>Loading to done, and failing well</h2>
-    <p>The width morphs; colour and icon carry the result.</p>
+  </div>
+  <section class="invoice" data-light data-enter aria-label="Invoice">
+    <header><span class="eyebrow">Invoice HL-2041</span>
+      <span class="eyebrow">Due 28 Dec</span></header>
+    <h2>Palmstone Interiors</h2>
+    <dl>
+      <div><dt>Brand identity, phase 2</dt><dd>AED 850.00</dd></div>
+      <div><dt>Shopfront photography</dt><dd>AED 300.00</dd></div>
+      <div><dt>VAT 5%</dt><dd>AED 100.00</dd></div>
+    </dl>
+    <div class="total"><span>Total due</span>
+      <strong>AED 1,250.00</strong></div>
     <div class="stack">
-      <button class="btn btn--accent" id="send" data-light
+      <button class="btn" id="send" data-light style="min-width:176px"
         data-label-idle="Send invoice" data-label-loading="Sending"
         data-label-done="Sent" data-label-error="Try again"><span
         class="btn__label" aria-live="polite">Send invoice</span></button>
-      <button class="btn" id="pay" data-light
-        data-label-idle="Pay AED 1,250.00" data-label-loading="Paying"
-        data-label-done="Paid" data-label-error="Card declined. Retry"><span
-        class="btn__label" aria-live="polite">Pay AED 1,250.00</span>
+      <button class="btn btn--dark" id="pay" data-light
+        style="min-width:176px"
+        data-label-idle="Take payment" data-label-loading="Charging"
+        data-label-done="Paid" data-label-error="Declined. Retry"><span
+        class="btn__label" aria-live="polite">Take payment</span>
       </button>
     </div>
   </section>
+</div>
 
-  <section class="card span-6" data-light>
-    <h2>Field with live validation</h2>
-    <p>Border colour, icon and hint change together.</p>
+<section class="band">
+  <div class="wrap band-grid">
+    <div><p class="eyebrow">Buttons and fields</p>
+      <h2 style="margin-top:12px">Feedback you feel before you read
+      it.</h2>
+      <div class="stack" style="margin-top:28px">
+        <button class="btn" data-light>Create invoice</button>
+        <button class="btn btn--ghost" data-light>Preview</button>
+        <button class="btn" disabled>Locked</button>
+      </div></div>
     <label class="field" id="trn">
       <span class="field__label">Tax registration number</span>
       <span class="field__box"><input inputmode="numeric"
@@ -70,11 +75,13 @@
       <span class="field__hint" id="trn-hint" aria-live="polite">
       15 digits, numbers only.</span>
     </label>
-  </section>
+  </div>
+</section>
 
-  <section class="card span-6" data-light>
-    <h2>Switches and segments</h2>
-    <p>Springs for travel; colour for state.</p>
+<div class="wrap open">
+  <div><p class="eyebrow">Switches and segments</p>
+    <h2 style="margin-top:12px">Springs for travel, colour for state.</h2></div>
+  <div>
     <div class="row"><div><strong>Auto reminders</strong>
       <p>Chase unpaid invoices after 7 days.</p></div>
       <button class="switch" id="remind" role="switch"
@@ -91,19 +98,20 @@
       Week</button><button role="tab" aria-selected="false"
       data-total="AED 74,950">Month</button><button role="tab"
       aria-selected="false" data-total="AED 212,300">Quarter</button>
-      </div><strong id="total" aria-live="polite">AED 18,400</strong></div>
-  </section>
-
-  <a class="card span-4" data-light href="#" style="text-decoration:none;
-    color:inherit"><h2>Starter</h2><p>For one trader. Light follows you
-    across the card edge.</p><span class="link">See plan</span></a>
-  <a class="card span-4" data-light href="#" style="text-decoration:none;
-    color:inherit"><h2>Studio</h2><p>For small teams. Lifts 3 px, never
-    jumps.</p><span class="link">See plan</span></a>
-  <a class="card span-4" data-light href="#" style="text-decoration:none;
-    color:inherit"><h2>Group</h2><p>For several entities. Press settles it
-    back.</p><span class="link">See plan</span></a>
+      </div><strong id="total" aria-live="polite"
+      style="font-size:1.6rem;letter-spacing:-0.03em">AED 18,400</strong>
+    </div>
+  </div>
 </div>
+
+<div class="wrap"><ul class="ledger" aria-label="Plans">
+  <li><a href="#" data-light><b>Starter</b><span>One trader</span>
+    <span>AED 99 a month</span><i class="arrow">&rarr;</i></a></li>
+  <li><a href="#" data-light><b>Studio</b><span>Small teams</span>
+    <span>AED 349 a month</span><i class="arrow">&rarr;</i></a></li>
+  <li><a href="#" data-light><b>Group</b><span>Several entities</span>
+    <span>AED 899 a month</span><i class="arrow">&rarr;</i></a></li>
+</ul></div>
 </main>
 </body>
 </html>
