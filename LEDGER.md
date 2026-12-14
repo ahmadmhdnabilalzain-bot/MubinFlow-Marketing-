@@ -5227,3 +5227,20 @@ The owner's words are in
   the same way as the others: Facilities Management covers
   maintenance, work orders, assets and service contracts; Factories
   covers production planning, stock, quality and purchasing.
+
+### 4is. Coming-soon products: name only, not clickable (owner, 14 Dec)
+
+- **Owner**: "Any service that is coming soon is not clickable with
+  no description still. For the insurance brokers there should be a
+  proper description that is fair and 'book a demo' button that takes
+  to the contact page. And for the marketing its also having a proper
+  fair description and 'start' button that takes to the app."
+- **Decided**: replaces the coming-soon card links of 4il and the
+  coming-soon descriptions of 4ij and 4ir. A coming-soon product
+  shows its name and a "Coming soon" mark only: no description, no
+  button, no link, no hover affordance. Insurance Brokers shows a fair
+  description (only what the product does today, taken from the
+  platform) and "Book a demo" to the contact page with the product
+  chosen. Marketing shows a fair description and "Start" into the
+  app. "Fair" means no superlative, no promise the product does not
+  keep.
