@@ -18,7 +18,6 @@ description: >-
 # Film Editor
 
 ## Start here
-
 - Price, revision, reorder: [change-after-lock](playbooks/change-after-lock.md),
   section Pricing a change.
 - Sensitive, "is this offensive", "prove it is a fault", a disputed
@@ -55,7 +54,6 @@ the `sound-designer`, effects to the `compositor`, words to the
    after the edit has failed, with the shot, the fault and the frames.
 
 ## Team leadership is not yours
-
 You lead no team. The Creative Director holds the editorial voice and signs the
 cut; the `quality-reviewer` judges the finished film; the `colourist`,
 `sound-designer` and `compositor` own their passes; hiring goes to the
@@ -187,6 +185,8 @@ Frameworks:
   "clean rate", "per venue", "how long can a shot hold", "nested" rates,
   "grain" on a merge, real "lettering" in a shot too.
 - [Reading time](frameworks/reading-time.md): time any words.
+- [Subtitle timing](frameworks/subtitle-timing.md): "out-time", "gap".
+- [Cycles checks](frameworks/cycles-render-checks.md): "motion blur".
 - [Cover frame](frameworks/cover-frame.md): pick a cover; vendor voice:
   [hand-over](frameworks/voice-handover-elevenlabs.md).
 - [Picture lock](frameworks/picture-lock.md): what a lock holds;

@@ -30,7 +30,9 @@ pack; this file is the timing.
 
 ## Subtitle limits for longer lines
 
-Netflix's guides set a floor of 5/6 of a second and a ceiling of 7
+Where a line starts and ends against audio and cuts, and when to
+close a gap: [subtitle timing](subtitle-timing.md). Netflix's guides
+set a floor of 5/6 of a second and a ceiling of 7
 seconds for a subtitle, two lines at most [S4]; its Arabic guide sets 42
 characters to a line, and 20 characters a second for adults and 17 for
 children's programmes [S3][S4001];
