@@ -1,8 +1,9 @@
 # Pinterest and Threads
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Pinterest image Pins [S33]
+Re-read 2026-12-14: image and video Pin figures match [S33][S14409].
 - File types BMP, JPEG, PNG, TIFF, WEBP; web upload max 20 MB.
 - Recommended ratio 2:3 (1000 x 1500 px); taller than 2:3 may be
   cut off in feeds [S34].
@@ -34,6 +35,8 @@ Verified: 2026-12-06
 
 ## Threads [S36]
 These are API limits from Meta's developer page; the app may differ.
+Re-read 2026-12-14: 500 characters, UTF-8 byte counting for emojis,
+20 carousel items, 30 second wait all confirmed [S36].
 - Text: 500 characters; emojis count as their UTF-8 bytes, so a
   post with many emojis or Arabic letters can reach the limit
   early [S36][judgment on Arabic].
@@ -49,3 +52,25 @@ These are API limits from Meta's developer page; the app may differ.
 - Publishing cap: 250 posts per rolling 24 hours [S36].
 - Wait about 30 seconds after creating a media container before you
   publish [S36].
+
+## Traps
+- Pinterest tints a white Pin 4 percent black in light mode; a
+  brand-white background looks grey beside the feed [S33].
+- Titles show 40 characters on small screens (30 for Arabic): put the
+  keyword first [S34][judgment].
+- Threads counts emojis as their UTF-8 bytes, so an emoji-heavy post
+  hits 500 early; Arabic letter counting is not stated on the page,
+  so count in the composer [S36].
+- Carousel posts count as a single post against the Threads rate
+  limit, so a carousel saves quota [S36].
+- Threads link previews use the first URL in the text field [S36].
+
+## Choosing
+- Furniture or recipe ideas people save: Pinterest 2:3 at 1000 x 1500
+  with the keyword in the title. Not a 16:9 banner.
+- Short opinions or quick offers in Arabic and English: Threads, text
+  up to 500, one link. Not a long guide; link out.
+- Full-bleed vertical video at 9:16: Pinterest video Pin, 4 seconds
+  to 5 minutes; keep text outside 270 px top, 790 px bottom [S33].
+- Daily scheduling: Threads cap is 250 posts a day, never the
+  binding limit; Pinterest has no cap read here [S36].

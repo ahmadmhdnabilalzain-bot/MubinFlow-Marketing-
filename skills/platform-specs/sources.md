@@ -1258,3 +1258,116 @@
   Limited Access, Advanced Access is now Full Access); the platform-wide
   permission levels standard and advanced access are unrelated; Full access
   threshold 500 calls in 15 days; limited access is for development only
+
+## S14400
+- title: IG User Media (Instagram Graph API reference)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/instagram-platform/instagram-graph-api/reference/ig-user/media
+- published: 2026-09-28
+- retrieved: 2026-12-14
+- tier: P
+- supports: image, Reel and Story specs; 24-hour container life; 400
+  containers per rolling 24 hours; alt_text on images only; Reel ratio
+  0.01:1 to 10:1 in the API; resumable upload host; API version v27.0
+
+## S14401
+- title: Content Posting API, Direct Post reference
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-reference-direct-post
+- published: not shown on the page
+- retrieved: 2026-12-14
+- tier: P
+- supports: caption 2,200 UTF-16 runes; unaudited clients post private
+  only; 6 requests per minute per access token; AI-generated label flag
+
+## S14402
+- title: Content Posting API, photo post reference
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-reference-photo-post
+- published: not shown on the page
+- retrieved: 2026-12-14
+- tier: P
+- supports: photo title 90 and description 4,000 UTF-16 runes; up to 35
+  photos; cover index; auto_add_music; AI-generated flag
+
+## S14403
+- title: Media Transfer Guide (Content Posting API)
+- publisher: TikTok for Developers
+- url: https://developers.tiktok.com/doc/content-posting-api-media-transfer-guide
+- published: 2026-11-26
+- retrieved: 2026-12-14
+- tier: P
+- supports: chunks 5 to 64 MB, last chunk up to 128 MB, 1 to 1,000
+  chunks, sequential upload, Content-Range header, 206 then 201
+
+## S14404
+- title: Reels Publishing (Facebook Pages video API)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/documentation/video-api/guides/reels-publishing
+- published: 2026-07-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3 to 90 seconds; 30 API posts per 24-hour moving period;
+  error 1363040 ratio, 1363127 resolution; Story-share 60 seconds
+
+## S14405
+- title: Chunked Media Upload and size limits (X API)
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/media/quickstart/media-upload-chunked
+- published: not shown on the page
+- retrieved: 2026-12-14
+- tier: P
+- supports: video 20 minutes and 512 MB by default, 6 hours and 16 GB
+  for Premium or verified accounts; images 5 MB; GIF 15 MB chunked;
+  append segment up to 8 MB; X help pages blocked by a bot check today
+
+## S14406
+- title: Create or Edit Post (X API)
+- publisher: X Developer Platform
+- url: https://docs.x.com/x-api/posts/create-post
+- published: not shown on the page
+- retrieved: 2026-12-14
+- tier: P
+- supports: 280 characters unless Premium; quote posts need an
+  Enterprise plan; duration and size checked again at post create
+
+## S14407
+- title: Photo and video guidelines (Business Profile)
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/6103862
+- published: not shown on the page
+- retrieved: 2026-12-14
+- tier: P
+- supports: photo 10 KB to 5 MB, 720 px recommended, 250 px minimum;
+  video 30 seconds, 75 MB, 720p; statuses Pending, Not approved, Live
+
+## S14408
+- title: Business Profile posts
+- publisher: Google Business Profile Help
+- url: https://support.google.com/business/answer/7662907
+- published: not shown on the page
+- retrieved: 2026-12-14
+- tier: P
+- supports: Update, Offer, Event; scheduling and repeat; post statuses;
+  regulated goods rule; multi-profile posting
+
+## S14409
+- title: Pin specs, LinkedIn photo, document and Page image pages
+- publisher: Pinterest Help; LinkedIn Help
+- url: https://help.pinterest.com/en/article/review-pin-specs
+- published: not shown on the page
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pinterest image and video Pin figures; LinkedIn pages
+  a527229, a1311816, a563309 and a518909 re-read the same day with no
+  change from 2026-12-06
+
+## S14410
+- title: Snapchat ad formats and specifications
+- publisher: Snap Inc.
+- url: https://forbusiness.snapchat.com/en-US/resources/advertising-guides/ad-specs
+- published: not shown on the page
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sponsored Snaps 720 x 1280, 180 s, brand 25 chars, headline
+  34 max, chat message 500 chars; single image or video 3 to 180 s

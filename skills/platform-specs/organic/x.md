@@ -1,6 +1,6 @@
 # X: posts, media, profile
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Post text [S32]
 - Standard post: 280 characters.
@@ -18,6 +18,16 @@ Verified: 2026-12-06
 - One GIF per post, never with other images.
 - A single photo with a ratio between 2:1 and 3:4 shows in full.
 - Up to 25 stickers per photo in the apps.
+
+## Conflict found 2026-12-14 [S14405]
+X's help pages returned a bot check today and could not be re-read.
+The developer documentation, read today, states for a Post: video up
+to 20 minutes and 512 MB by default; Premium or verified accounts up
+to 6 hours and 16 GB; images 5 MB; a GIF 15 MB when chunked;
+characters 280 unless Premium [S14405][S14406]. The 140 second figure
+below is from the help page read 2026-12-06 and is now doubtful. Use
+the documentation figure for scheduled posts and check the account's
+status in the composer [unverified until the help page loads].
 
 ## Video [S29][S30]
 - Without a subscription: up to 140 seconds, 512 MB.
@@ -41,3 +51,23 @@ Verified: 2026-12-06
 - A video over 140 seconds from a non-Premium account fails at
   upload; trim, or confirm the subscription before scheduling
   [S29].
+
+## Traps
+- A successful media upload does not mean the Post will accept it;
+  duration and size are checked again at post creation against the
+  posting account's status, not the developer plan [S14405].
+- Quote posts through the API need an Enterprise plan, so a tool
+  cannot promise quote-style posts on a self-serve plan [S14406].
+- A 4,000-character post is possible only for Premium accounts; a
+  tool that tests with a Premium account will fail for a normal one.
+- A GIF cannot be combined with other media in a Post [S28].
+
+## Choosing
+- Event live updates in Arabic: short posts, one image of 16:9 to
+  2:1 so it shows in full [S28]. Not a video unless it is under 140
+  seconds and the account is confirmed.
+- Long announcement: a post with an image of the text, or an
+  Article, rather than 4,000 characters, unless the account is
+  Premium and the audience reads long posts [judgment].
+- Header image for a brand: 1500 x 500 with the mark in the centre
+  band [S31]. Not a wide logo at the edges.

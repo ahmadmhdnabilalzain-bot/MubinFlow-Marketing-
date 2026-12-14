@@ -1,6 +1,6 @@
 # Instagram: feed, carousel, Reels, Stories, profile
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Two kinds of figure appear here. App limits are what a person can
 upload by hand. API limits are what a scheduling tool can publish;
@@ -26,7 +26,7 @@ does the posting.
 
 ## Reels
 - App: any ratio from 1.91:1 to 9:16; at least 30 FPS and 720 px
-  [S7].
+  [S7][S14400]. Re-read 2026-12-14: unchanged since 2026-12-06.
 - API: MP4 or MOV, H.264 or HEVC, 23 to 60 FPS, up to 1920 px wide,
   3 seconds to 15 minutes, 300 MB, video bitrate 25 Mbps maximum,
   AAC audio at 128 kbps [S38].
@@ -35,13 +35,17 @@ does the posting.
   9:16; the grid shows the middle 1:1, so the cover must also read
   as a square [S38].
 - Cover size recommended in the app: 420 x 654 (1:1.55) [S7].
-- Reels over 3 minutes are not recommended to new audiences
-  [unverified]; the long-form rule is stated on a help page this
-  session did not read in full.
+- Reels over 3 minutes: no Instagram page read states a reach rule;
+  the only hard figure is the 15 minute API ceiling [S14400].
+  Treat length as an editing choice, not a platform rule.
 
-## Stories [S38]
+## Stories [S38][S14400]
 - Image: JPEG, 8 MB, 9:16 advised.
 - Video: MOV or MP4, 3 to 60 seconds, 100 MB, 9:16 advised.
+- Container rules for Reels and Story video: no edit lists, moov atom
+  first, closed GOP, 4:2:0, progressive, audio 48 kHz maximum, 1 or 2
+  channels. Aspect ratio the API accepts is wide (0.01:1 to 10:1
+  for Reels); the useful ratio is still 9:16 [S14400].
 - API cannot publish link, poll or location stickers; mentions work
   without a sticker.
 - Stories expire after 24 hours.
@@ -77,3 +81,50 @@ does the posting.
 - Cover text outside the middle 1:1 disappears in the grid [S38].
 - A scheduler that sends PNG fails the feed image API; export JPEG
   [S38].
+
+## API publishing limits [S14400]
+Read 2026-12-14 on the Graph API reference (page updated 2026-09-28,
+version v27.0). Earlier reading 2026-12-06 [S38] gave the same media
+limits; these operational limits are new in this file.
+- A container expires after 24 hours; publish before then.
+- An account can create 400 containers in a rolling 24 hours. Whether
+  carousel child containers count toward it is not stated on the page
+  [unverified]; budget as if each child does.
+- Page Publishing Authorization and two-factor authentication on the
+  linked Page block the request until the person completes them.
+- URLs must be plain US ASCII; a media URL with Arabic letters or
+  spaces fails, so use ASCII file names on the host [S14400].
+- `alt_text` is accepted on image posts only (added 2025-03-24); not
+  on Reels or Stories. `user_tags` works on Stories (2025-07-09).
+- Music tagging works only with original audio.
+- `trial_params` appears on the Reel endpoint; what it does is
+  explained on Instagram's trial reels help page, not read here
+  [unverified].
+
+## Traps
+- A resumable upload returns a `uri` on rupload.facebook.com; the
+  bytes go there, not to the media endpoint. A scheduler that posts
+  to the wrong host sees a container that never finishes.
+- sRGB conversion is silent: a wide-gamut JPEG posts with shifted
+  colour. Convert to sRGB before export and compare [S14400].
+- Cover text outside the middle 1:1 vanishes in the grid; a feed
+  share crops the cover to the middle square [S14400].
+- A hashtag count over 5 in a caption blocks the post in the app
+  [S126]; a scheduler may not enforce it, so check in the preview.
+
+## Choosing
+- Product launch, single hero shot: feed image 4:5 at 1080 x 1350.
+  It takes the most vertical space in the feed and is inside the API
+  range. Not for a wide banner: 1.91:1 shrinks on phones.
+- Story with several points: carousel up to 20 items; the caption is
+  shared, so each slide must carry its own text. Not for video-only
+  stories, where Reels are the reach format.
+- Reach to non-followers: Reel 9:16, 1080 x 1920, 8 to 30 seconds
+  [judgment]. Not for support content people search for; a carousel
+  with alt text lasts longer in saves.
+- Time-bound offer: Story, 24 hours, with link sticker added by hand
+  because the API cannot add stickers. If the plan is a scheduler,
+  say so in the brief and put the link in the bio instead.
+- Arabic and English in one asset: two carousels or two Reels, one
+  per language, rather than one caption mixing both; the caption cap
+  is characters, but readers see two or three lines [judgment].

@@ -1,6 +1,6 @@
 # YouTube: video, Shorts, thumbnails, channel art
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 ## Upload limits [S43]
 - Default length: 15 minutes; a verified Google Account can upload
@@ -20,6 +20,9 @@ Verified: 2026-12-06
   4K 53 to 68 Mbps.
 
 ## Shorts [S45]
+- Re-read 2026-12-14: Shorts up to 3 minutes; since 2025-03-31 a
+  view counts at start or replay, with "Engaged views" kept as the
+  old metric and the basis for Partner Programme eligibility [S45].
 - Vertical videos up to 3 minutes; maximum resolution 1080p when
   uploading a Short.
 - Master at 1080 x 1920 (9:16); the platform recommends 9:16 for
@@ -49,3 +52,33 @@ Verified: 2026-12-06
 - A logo placed outside the 1235 x 338 safe area is cut on phones
   and desktop [S42].
 - A 4K file at 8 Mbps looks soft; use the 4K bitrate [S44].
+
+## Reading note for 2026-12-14 [S14409]
+Google's help pages now fold the size tables behind headings that a
+text render does not open. The figures above for thumbnails, encoding
+bitrates and banner are kept from the 2026-12-06 reading and are not
+confirmed again today; the upload limits (15 minutes, 256 GB or 12
+hours) and the Shorts text were re-read and match.
+
+## Traps
+- A thumbnail upload needs a verified account; the control is missing
+  for new channels, which looks like a bug [S2].
+- A custom Shorts thumbnail is recommended at 9:16; what happens to a
+  16:9 file is not stated, so supply 9:16 [S2].
+- Uploading 4K at 1080p bitrate is the commonest quality loss; set
+  the bitrate from the table above [S44].
+- Reusing a 16:9 ad as a Short loses the sides; re-frame, do not
+  scale [judgment].
+
+## Choosing
+- A 45-second recipe teaser: Short, 1080 x 1920, 9:16. Not a 16:9
+  upload; it will not enter the Shorts shelf.
+- A 12-minute explainer with Arabic subtitles: standard upload,
+  1080p at 8 Mbps, custom 16:9 thumbnail with a face and under six
+  words [judgment]. Add subtitles as a track, not burned in, so
+  captions can be edited.
+- A product film for a showroom screen: 4K at 35 to 45 Mbps, but
+  deliver the file through the client, not YouTube, if it will play
+  offline [judgment].
+- Music or sports clip with licensed content: expect a claim at
+  upload; check in Studio before the launch date [judgment].
