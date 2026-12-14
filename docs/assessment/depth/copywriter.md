@@ -13,8 +13,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,rules
 - 1 frameworks/awareness-stages.md
   lacks Choosing,dated src,rules
-- 0 frameworks/british-house-style.md
-  lacks Choosing,traps,dated src,rules
+- 2 frameworks/british-house-style.md
+  left: Arabic-script style, UAE client guides unread
 - 1 frameworks/claim-research.md
   lacks Choosing,dated src,rules
 - 1 frameworks/copy-patterns-at-scale.md
@@ -210,3 +210,5 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: Arabic headline tests, Meta and Google ad limits unread
 - frameworks/editing-passes.md: 1 to 2
   left: Arabic editing rules, speech-rate source
+- frameworks/british-house-style.md: 0 to 2
+  left: Arabic-script style, UAE client guides unread

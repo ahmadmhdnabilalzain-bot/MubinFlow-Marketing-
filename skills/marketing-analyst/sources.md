@@ -1490,3 +1490,51 @@ Sources behind tagged facts. Retrieved 2026-12-06.
 - tier: P
 - supports: processing 24 to 48 hours, realtime minutes, standard intraday 2
   to 6 hours, daily 12 hours or more
+## S14103
+- title: Email sender guidelines (Gmail)
+- publisher: Google Workspace Admin Help
+- url: https://support.google.com/a/answer/81126
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: SPF or DKIM for all senders, SPF DKIM DMARC above 5,000 a day,
+  spam rate below 0.3 per cent in Postmaster Tools, one-click unsubscribe
+  headers, PTR, TLS, DKIM 1024 bits
+## S14104
+- title: Set up Postmaster Tools
+- publisher: Gmail Help
+- url: https://support.google.com/mail/answer/9981691
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: add the DKIM or SPF domain, verify by TXT or CNAME record, up to
+  10 minutes, dashboards show only for verified domains, add users
+## S14105
+- title: Data API limits and quotas (Google Analytics)
+- publisher: Google for Developers
+- url: https://developers.google.com/analytics/devguides/reporting/data/v1/quotas
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: core, realtime, funnel quota categories, 14,000 tokens per project
+  per property per hour, server error quota, daily refresh midnight PST,
+  returnPropertyQuota
+## S14106
+- title: Set up and use consent mode (Analytics Help)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9976101
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: basic versus advanced consent mode, cookieless pings, behavioural
+  and conversion modelling, tags blocked until consent give no modelled data
+## S14107
+- title: Data protection laws (UAE Government portal)
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree-Law 45 of 2021 in force 2 January 2022, consent as
+  the general basis, rights to correct and restrict, cross-border transfer
+  rules, UAE Data Office

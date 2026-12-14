@@ -89,3 +89,92 @@ Expected: fortnightly or monthly with a rolling four-week view; one
   booking is a 12 per cent swing, so weekly verdicts chase noise.
 
 File: playbooks/weekly-analysis.md Choosing
+
+### Q10
+Gmail's sender page: which senders need DMARC and one-click
+unsubscribe, and what spam-rate ceiling applies?
+
+Expected: senders of more than 5,000 messages a day to Gmail need SPF,
+  DKIM and DMARC (policy may be none) and one-click unsubscribe on
+  marketing mail; spam rate below 0.3 per cent in Postmaster Tools for
+  all senders [S14103].
+
+File: frameworks/list-health-and-deliverability.md Re-read
+
+### Q11 (expert)
+Deliverability fell at Gmail only; engagement elsewhere is flat. What
+do you check first and why?
+
+Expected: authentication and infrastructure (SPF, DKIM, DMARC
+  alignment, PTR) before content; a one-provider drop with flat
+  engagement elsewhere points to a provider-side rule.
+
+File: frameworks/list-health-and-deliverability.md Decision rules 2
+
+### Q12 (selection)
+A client sends 900 emails a week. Use Postmaster Tools or something
+else for health?
+
+Expected: Postmaster may show little at that volume; read bounce and
+  click data from the platform, a seed test only as a hint, and say
+  what the data cannot see.
+
+File: frameworks/list-health-and-deliverability.md Choosing
+
+### Q13
+The GA4 Data API standard limits: which hourly cap does a shared
+agency Cloud project hit first, and what is it?
+
+Expected: 14,000 tokens per project per property per hour (against
+  40,000 per property per hour) [S14105].
+
+File: frameworks/reporting-apis.md GA4 Data API quota
+
+### Q14 (expert)
+Your weekly job runs for twelve clients at 08:00 and some fail with
+429 and 5xx. What do you change?
+
+Expected: stagger runs; split clients across Cloud projects; wait for
+  running requests; stop after three 5xx since server errors have a
+  10 an hour quota; log the quota balance.
+
+File: frameworks/reporting-apis.md Decision rules and Traps
+
+### Q15 (selection)
+A client wants three years of daily data joined to CRM bookings. API,
+sheet connector or BigQuery export? Why not the others?
+
+Expected: BigQuery export for long history and joins; the API is for
+  summary tables and costs tokens by range; a sheet hits cell and
+  fetch limits.
+
+File: frameworks/reporting-apis.md Choosing
+
+### Q16
+What does a site that blocks Google tags until consent lose,
+compared with one that loads tags and sends cookieless pings?
+
+Expected: modelled data for denied users: Analytics uses cookieless
+  pings for behavioural and conversion modelling, which a blocked tag
+  cannot send [S14106].
+
+File: frameworks/consent-and-privacy.md Re-read
+
+### Q17 (expert)
+Sessions fell 20 per cent after a banner change; bookings are flat.
+How do you show it is measurement, and what do you restate?
+
+Expected: sessions per click ratio break on the date, Safari and
+  in-app browsers first, CRM anchor flat; restate in two segments,
+  never splice; base CPA on bookings.
+
+File: frameworks/consent-and-privacy.md Decision rules 3 and 4
+
+### Q18 (selection)
+Adviser says no contact with Google before consent. Basic or
+advanced mode, and what does it cost?
+
+Expected: basic; costs modelled data and observed data; assume no
+  modelling; lean on CRM outcomes.
+
+File: frameworks/consent-and-privacy.md Choosing

@@ -59,3 +59,30 @@ Expected: caption: structure and proof, one read aloud (two passes);
   brochure: all five in order, structure first.
 
 File: frameworks/editing-passes.md Choosing
+
+### Q7
+Give the GOV.UK rule for numbers, and the agency's own rule.
+
+Expected: GOV.UK: numerals for 2 and over, "one" spelt out unless it
+  is a step or a list point; a sentence-opening number spelt out
+  [S14104]. Agency default: spell out one to nine in prose.
+
+File: frameworks/british-house-style.md Where published British style
+
+### Q8 (expert)
+A client's guide is silent on time format. Your copy has "5.30pm" and
+a table has "10-11am". What do you do?
+
+Expected: one form per piece; "10am to 11am" with "to" avoids a hyphen
+  rendering wrong beside Arabic digits; note the choice in the change
+  log.
+
+File: frameworks/british-house-style.md Settled rules and Times
+
+### Q9 (selection)
+Which of numerals-everywhere and spelt-out small numbers for (a) a
+comparison table, (b) a long speech script?
+
+Expected: (a) numerals; (b) spelt-out small numbers read smoother.
+
+File: frameworks/british-house-style.md Choosing

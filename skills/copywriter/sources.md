@@ -1378,3 +1378,12 @@
 - supports: active voice with named actor, passive acceptable when actor
   irrelevant, conversational not colloquial, avoid jargon and cultural
   references
+## S14104
+- title: A to Z of GOV.UK style
+- publisher: Government Digital Service (GOV.UK)
+- url: https://www.gov.uk/guidance/style-guide/a-to-z-of-gov-uk-style
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dates without ordinals, times with to, numerals for 2 and over,
+  per cent with %, bullet rules, active voice, plain English word list

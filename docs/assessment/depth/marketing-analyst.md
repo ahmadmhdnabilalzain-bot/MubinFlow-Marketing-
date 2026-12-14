@@ -21,8 +21,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,traps,dated src,rules,depth
 - 0 frameworks/cohort-ltv-funnel.md
   lacks Choosing,traps,dated src,rules
-- 1 frameworks/consent-and-privacy.md
-  lacks Choosing,traps,rules
+- 2 frameworks/consent-and-privacy.md
+  left: Safari and Apple pages not re-read
 - 0 frameworks/creative-test-reading.md
   lacks Choosing,traps,dated src,rules
 - 2 frameworks/dashboard-tool.md
@@ -35,8 +35,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,traps,dated src,rules,depth
 - 0 frameworks/insight-writing.md
   lacks Choosing,traps,dated src,rules
-- 1 frameworks/list-health-and-deliverability.md
-  lacks Choosing,traps,rules
+- 2 frameworks/list-health-and-deliverability.md
+  left: Yahoo and Apple pages not re-read
 - 0 frameworks/llm-assisted-analysis.md
   lacks Choosing,traps,dated src,rules,depth
 - 2 frameworks/media-mix-incrementality.md
@@ -51,8 +51,8 @@ deepened. Examples, checklists and templates are not scored.
   lacks Choosing,traps
 - 0 frameworks/report-completeness.md
   lacks Choosing,traps,dated src,rules
-- 1 frameworks/reporting-apis.md
-  lacks Choosing,traps,rules
+- 2 frameworks/reporting-apis.md
+  left: other vendors' limits not re-read
 - 0 frameworks/retired-metrics.md
   lacks Choosing,traps,dated src,rules,depth
 - 2 frameworks/signal-vs-noise.md
@@ -171,3 +171,9 @@ Still 0 or 1 after this pass: every other file marked 0 or 1 above.
   left: dimension quotas not re-read
 - playbooks/weekly-analysis.md: 1 to 2
   left: no platform-side lag pages read
+- frameworks/list-health-and-deliverability.md: 1 to 2
+  left: Yahoo and Apple pages not re-read
+- frameworks/reporting-apis.md: 1 to 2
+  left: other vendors' limits not re-read
+- frameworks/consent-and-privacy.md: 1 to 2
+  left: Safari and Apple pages not re-read

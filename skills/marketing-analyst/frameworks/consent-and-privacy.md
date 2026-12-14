@@ -74,3 +74,68 @@ are flat; bookings are flat. Sessions per click fell from 0.82 to 0.64
 with the Safari share of drop at 71%. Verdict: measurement loss, not
 demand loss. Action: annotate, restate the trend from that date, base
 the CPA on CRM bookings.
+
+## Re-read 2026-12-14: consent mode and the UAE portal [S14106][S14107]
+- **Basic versus advanced.** In Google's help page, a site that loads
+  Google tags in all cases sends cookieless pings when consent is
+  denied; Analytics then uses them for behavioural and conversion
+  modelling. A site that blocks Google tags until the user consents
+  gets no modelled data to fill the gap [S14106]. So the choice of
+  implementation is a measurement decision as much as a legal one.
+- Events without device or user identifiers still go; fields the
+  advertiser sets, such as user ID and custom dimensions, are sent
+  normally [S14106]. Check with the client's adviser what that means
+  for their consent text before choosing advanced mode.
+- When tags are blocked, Ads conversion modelling falls back to a
+  general model built from high-level variables such as browser, key
+  event type and time of day [S14106].
+- **UAE portal.** The government portal describes Federal Decree-Law
+  45 of 2021 as the personal data protection law, in force from 2
+  January 2022, which sets consent as the general basis for
+  processing with listed exceptions, gives owners rights to correct
+  and to restrict processing, and sets rules for cross-border
+  transfer; the UAE Data Office is named as the federal regulator
+  [S14107]. The analyst reports the measurement effect and who
+  decides; the client's adviser confirms what the law asks of them.
+
+## Decision rules
+1. **Pick the mode with the adviser, not alone.** Basic fits a client
+   whose adviser wants no Google contact before consent; advanced fits
+   one that accepts cookieless pings and wants modelled gaps.
+2. **Check modelling eligibility before promising it.** Use the
+   threshold in the first section (1,000 events a day denied for 7
+   days and 1,000 daily users granted on 7 of 28 days) and assume no
+   modelling below it.
+3. **Never splice trends** across the banner date; report two
+   segments and the ratio break.
+4. **Anchor on a consent-free outcome** (orders, CRM leads, calls) for
+   any budget decision made in the weeks after a banner change.
+5. **Opt-in rate is a metric.** Report it weekly while the banner is
+   new, split by language and device.
+
+## Traps
+- Calling the fall "traffic loss" before the sessions-per-click ratio
+  is checked.
+- Turning on advanced mode and telling the client it "recovers" all
+  data: modelling fills gaps with estimates, and only above the
+  threshold.
+- A Safari-heavy audience (iOS) read as a general decline; segment by
+  browser first.
+- Putting any personal data from a consent log into the report; counts
+  only ([personal data](personal-data-reports.md)).
+
+## Choosing
+- Basic consent mode: fits a client with a strict reading of consent,
+  a small account that would not reach modelling anyway, or a regulated
+  sector; costs observed data.
+- Advanced consent mode: fits a client with enough volume for modelling
+  and adviser approval; does not fit one whose adviser rejects any
+  pre-consent ping.
+- Server-side or CRM outcomes: fit any client for the primary KPI;
+  they do not replace the site data for path questions.
+- Enhanced conversions: fit paid search and shopping with a lawful
+  basis and consent text; not for a client who cannot show one.
+Choose by consent text, volume and sector, then record the choice and
+its date in the measurement plan.
+
+Sources: [S22], [S24], [S25], [S134], [S14106], [S14107].
