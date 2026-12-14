@@ -455,12 +455,12 @@ export default {
    "group": "scroll",
    "file": "scroll-2",
    "ms": [
-    700,
-    1400
+    0,
+    0
    ],
-   "default": 1000,
-   "ease": "out-expo",
-   "scrollLinked": false
+   "default": 0,
+   "ease": "linear",
+   "scrollLinked": true
   },
   "mask-text-reveal": {
    "name": "Line mask reveal",

@@ -22,8 +22,8 @@ When you need one of these, read from its line:
   21 frames at 30 fps. [judgment][S917]
 - Reduced motion: Show the price at rest on a page; the video needs no
   variant. [S903][S904]
-- Phone cost: spring damping 12, mass 0.6 settles in about 20 frames.
-  [judgment]
+- Phone cost: Damping 12, mass 0.6 peaks at 1.02 on frame 12; within 1 per
+  cent from frame 16. [judgment]
 - RTL: Place the lock-up for the reading direction; Arabic reads right to
   left.
 - Checked: 2026-12-13: remotion stills at frames 4, 10, 40 rendered at 540 by
@@ -83,7 +83,7 @@ const Main = () => {
 - Reduced motion: Use the still as the poster; play the push only on a tap.
   [S903][S904]
 - Phone cost: Upscale 2x before zoompan or the crop snaps to whole pixels.
-  [judgment]
+  [unverified]
 - RTL: Place the lock-up for the reading direction; Arabic reads right to
   left.
 - Checked: 2026-12-13: ffmpeg 6.1.1 wrote 150 frames at 1080x1920; middle

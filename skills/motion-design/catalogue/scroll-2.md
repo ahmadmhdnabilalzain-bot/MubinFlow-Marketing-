@@ -16,8 +16,8 @@ When you need one of these, read from its line:
 - Looks: An image opens from a thin slit to full frame as it enters.
 - Fits: Editorial photo of a dish, room or showroom.
 - Not for: Many images in a row (it tires).
-- Numbers: Duration 700 to 1400 ms (default 1000); easing out-expo
-  cubic-bezier(.16,1,.3,1). [judgment][S917][S900]
+- Numbers: Scroll-linked: no duration; the scroll sets the pace.
+  [judgment][S917][S900]
 - Reduced motion: Show the image whole. [S903][S904]
 - Phone cost: clip-path on one element; add a slight scale 1.1 to 1 inside.
   [judgment]

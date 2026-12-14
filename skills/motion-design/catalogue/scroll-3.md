@@ -7,9 +7,9 @@ Verified: 2026-12-13
 
 When you need one of these, read from its line:
 - lenis smooth scroll, scroll-linked counter: line 15
-- sticky card stack, section colour shift: line 76
-- path draw on scroll, split panels open: line 135
-- scroll velocity skew, snap sections with dot index: line 197
+- sticky card stack, section colour shift: line 78
+- path draw on scroll, split panels open: line 137
+- scroll velocity skew, snap sections with dot index: line 199
 
 ## 43. Lenis smooth scroll
 
@@ -26,17 +26,19 @@ When you need one of these, read from its line:
   mid-state read, reduced state still, RTL overflow 0 px.
 
 ```html
-<div class="sp"></div><div class="sp"></div>
+<b class="ps" id="ps">0</b><div class="sp"></div><div class="sp"></div>
 ```
 ```css
 .sp{height:600px}body{background:#12161b}
 .box{font:700 28px system-ui;padding:24px;border-radius:16px;
-background:#2a333c;width:280px;margin:0 auto}
+background:#2a333c;width:280px;margin:0 auto}.ps{position:fixed;top:12px;
+left:12px;font:700 40px system-ui}
 ```
 ```js
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 const l=new Lenis({lerp:.1});(function r(t){l.raf(t);
-requestAnimationFrame(r)})(0);window.__l=l}
+requestAnimationFrame(r)})(0);window.__l=l;
+l.on('scroll',e=>ps.textContent=Math.round(e.scroll))}
 ```
 
 ## 44. Scroll-linked counter
@@ -118,7 +120,7 @@ color:#12161b}
 
 ```html
 <section class="c" data-bg="#12161b"></section>
-<section class="c" data-bg="#3b2a1e"></section>
+<section class="c" data-bg="#5a3a22"></section>
 ```
 ```css
 body{transition:background 600ms cubic-bezier(.2,0,0,1)}
