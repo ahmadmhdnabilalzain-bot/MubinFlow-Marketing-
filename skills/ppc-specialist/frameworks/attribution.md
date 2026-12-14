@@ -15,7 +15,7 @@ different numbers. Definitions of models live in the
   minimum [S40].
 - Google windows: click-through default 30 days (1 to 90); engaged-view
   default 3 days; view-through default 1 day [S41].
-- Meta: the click and view windows are listed in the attribution file
+- Meta: the windows are in the section below and in the attribution file
   of the [measurement pack](../../measurement/SKILL.md); use that list.
   Results are not comparable across ad sets with different settings
   [S5].
@@ -81,6 +81,18 @@ calls as the optimisation event.
   [S13301]. For Target ROAS use the value columns the same way.
 - Skipping this step bids too low on the lower-funnel brand campaign
   and too high on the upper-funnel campaign (Google's own case).
+
+## Meta's own settings (read 2026-12-14)
+
+- Three models: standard, incremental and custom. Standard windows are
+  1-day or 7-day click, 1-day view and 1-day engage-through (any
+  non-link click, or a video played 5 seconds) [S13304]. Older
+  accounts may still show prior click and engage definitions.
+- Results in the overview table cannot be compared across ad sets with
+  different models; use the compare-attribution-settings feature, or
+  the external tool [S13304]. Set one model per test.
+- iOS 14 and later app campaigns report 1-day or 7-day click, or
+  Apple's SKAdNetwork; not every setting is offered [S13304].
 
 ## Traps
 

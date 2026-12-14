@@ -70,6 +70,17 @@ impressions and lower cost per purchase; check after two weeks.
 - Sponsorships carry fixed limits (8 a day per account; one every 5
   minutes for the same video) you cannot change [S13303].
 
+## Meta fatigue status, read 2026-12-14
+
+- "Creative limited" shows when cost per result is above past ads but
+  under twice; "Creative fatigue" at twice or more. Meta counts recent
+  exposures of the same image or video, including from other campaigns
+  on the Page [S13305].
+- The recommendations are a materially different new ad (keep the old
+  one live), a wider audience, or Advantage+ creative (traffic or sales
+  with a website destination) [S13305]. The feature is for single
+  creative ad sets and not for sales before the ad set is active.
+
 ## Traps
 
 1. A cap lower than the audience can bear starves delivery; size the

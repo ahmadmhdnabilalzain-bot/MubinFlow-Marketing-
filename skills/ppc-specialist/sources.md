@@ -3221,3 +3221,24 @@
 - tier: P
 - supports: insertion order cap binds line items; lifetime caps ended,
   30 days maximum; YouTube auction caps respected, guaranteed best effort
+
+## S13304
+- title: About attribution models and attribution settings
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/460276478298895
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard, incremental and custom models; standard windows
+  1-day or 7-day click, 1-day view, 1-day engage; results not comparable
+  across models
+
+## S13305
+- title: About creative fatigue recommendations in Meta Ads Manager
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/1346816142327858
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Creative limited and Creative fatigue statuses; recommended
+  fixes; not available for sales objective before the ad set is active
