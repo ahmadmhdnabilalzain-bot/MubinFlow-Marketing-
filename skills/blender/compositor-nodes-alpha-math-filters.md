@@ -295,17 +295,5 @@ Inputs: Image (1,1,1,1); UV (1,0,0); Interpolation 'Bilinear' of [Nearest,
 Outputs: Image
 
 ## Choosing
-
-Re-read 2026-12-14: node names checked against `bpy` 5.3.1 (0
-unknown of 19 listed) [S13921].
-
-- Layering a subject over a plate: Alpha Over with straight alpha;
-  not Mix, which does not keep alpha.
-- Softening a mask edge: a small blur on the mask before use; not a
-  blur on the finished picture.
-- A blur that must follow depth: Defocus from the Z pass or the
-  camera's depth of field; not a flat Blur node.
-- A fringe at the edge: Set Alpha or premultiply fixes by the
-  matte's convention; check by viewing on black and white.
-- Near alternative: FFmpeg `overlay`, `blur` and `alphaextract`
-  (the ffmpeg pack's alpha-and-sequences.md) for plain 2D work.
+- Layer: Alpha Over, mask blurred first, not Mix; depth: Defocus from Z.
+- Re-read 2026-12-14: 0 of 19 names unknown on `bpy` 5.3.1 [S13921].

@@ -131,7 +131,10 @@ Traps:
 - Different rest poses (A-pose vs T-pose): arms twist; correct the
   rest pose offset before baking.
 - Wrist and spine twist flip at 180 degrees: use quaternions or
-  filter with Euler Discontinuity Filter [unverified].
+  filter with the Euler Discontinuity Filter, operator
+  `graph.euler_filter` ("Fix large jumps and flips in the selected
+  Euler Rotation F-Curves"), present in 5.3.1; not run, as it needs
+  a Graph Editor context [S13920].
 
 ## Cycles: walk, run, idle
 

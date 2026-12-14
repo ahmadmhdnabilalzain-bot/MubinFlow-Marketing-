@@ -112,8 +112,10 @@ it. Keep the sheet open beside each shot and compare before render.
 - Set the target layer and material in the modifier; fill the colour
   on a separate layer from a flat 3D material [S724][judgment].
 - Bake the lines for a long shot (apply the modifier on a copy) so
-  the machine does not recompute occlusion every frame
-  [unverified]. Line Art runs headless on 5.3.1 and renders in Cycles;
+  the machine does not recompute occlusion every frame; the
+  operator `object.lineart_bake_strokes` ("Bake Line Art for current
+  Grease Pencil object") exists in 5.3.1, read from RNA, and was not
+  run [S13920]. Line Art runs headless on 5.3.1 and renders in Cycles;
   its default radius is too thin for a small render (see
   [character-looks-toon-npr.md](character-looks-toon-npr.md)) [S755].
 

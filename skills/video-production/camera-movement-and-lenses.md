@@ -118,7 +118,9 @@ when the model is known. [judgment]
   motion (sport, action); a wider one gives more smear.
 - Flicker and the shutter, stated once. Mains power at 50 Hz makes
   artificial light pulse 100 times a second; 60 Hz gives 120 [S36].
-  The UAE mains is 50 Hz [unverified], so LED and fluorescent lamps
+  The UAE mains is 230 V at 50 Hz (read 2026-12-14 from a list
+  that cites the IEC and the Abu Dhabi wiring regulations of 2020
+  [S13925]), so LED and fluorescent lamps
   pulse at 100 Hz. To avoid bands, make the exposure time a whole
   multiple of 1/100 second: 1/100, 1/50, 1/25 [S36][judgment]. At 24
   fps, 1/50; at 25 fps, 1/50 (180 degrees); at 50 fps, 1/100 (180

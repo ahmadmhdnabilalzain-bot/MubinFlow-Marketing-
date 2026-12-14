@@ -2119,3 +2119,60 @@
 - retrieved: 2026-12-13
 - tier: P
 - supports: LGPL-3.0; receives live capture from Rokoko Studio
+
+## S13920
+- title: bpy 5.3.1 and Blender 4.0.2 compared on one probe script
+- publisher: Blender Foundation (PyPI bpy; distribution Blender package)
+- url: https://pypi.org/project/bpy/5.3.1/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: API differences between 4.0.2 and 5.3.1 run 2026-12-14; operators
+  read from RNA
+
+## S13921
+- title: bpy 5.3.1 identifiers and Cycles measurements, run 2026-12-14
+- publisher: Blender Foundation
+- url: https://pypi.org/project/bpy/5.3.1/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: names checked against bpy.types; Cycles timings and errors on 4
+  CPU cores
+
+## S13922
+- title: GitHub repository search API, licence and last push
+- publisher: GitHub
+- url: https://docs.github.com/en/rest/search/search
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: licence field and pushed date of 44 repositories read 2026-12-14
+
+## S13923
+- title: Flamenco render management documentation
+- publisher: Blender Foundation
+- url: https://flamenco.blender.org/usage/quickstart/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: GPL-3.0, Manager and Workers, shared storage, job types in
+  JavaScript
+
+## S13924
+- title: ElevenLabs convert with timestamps reference
+- publisher: ElevenLabs
+- url: https://elevenlabs.io/docs/api-reference/text-to-speech/convert-with-timestamps
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: alignment and normalized_alignment field names
+
+## S13926
+- title: RunPod GPU pricing
+- publisher: RunPod
+- url: https://www.runpod.io/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: hourly prices of 4090, L40S, A100 PCIe and 5090 read 2026-12-14
