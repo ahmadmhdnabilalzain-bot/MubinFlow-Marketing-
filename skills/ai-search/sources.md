@@ -959,3 +959,15 @@ S reputable secondary, X practitioner or vendor.
 - tier: P
 - supports: Business Hub: update key business details; retailers can upload
   product feeds with pricing and availability
+
+## S17055
+- title: Microsoft Confirms Ads Are In AI Overviews On Bing Search
+- publisher: Search Engine Roundtable
+- url: https://www.seroundtable.com/microsoft-ads-bing-ai-overviews-42578.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: 19 November 2026: Microsoft Advertising blog quoted: ads next to
+  Bing AI Overviews via Performance Max and AI Max, no separate
+  set-up, available in all markets except China; Microsoft post
+  itself not opened

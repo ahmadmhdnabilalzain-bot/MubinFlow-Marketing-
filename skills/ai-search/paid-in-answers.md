@@ -11,7 +11,9 @@ Paid placement in an AI answer is a test line for a client with a clean
 tracked landing page and a client who can release spend, not a
 substitute for being citable. ChatGPT is open to UAE advertisers today;
 Google's ads inside AI Mode and AI Overviews are not listed for the UAE;
-Bing and Copilot are unconfirmed for the UAE [S43][S49][unverified].
+Bing AI Overviews ads are stated to run in all markets except China,
+which includes the UAE, per Microsoft's blog as quoted by a trade site;
+Copilot placements stay unconfirmed for the UAE [S43][S49][S17055].
 
 ## ChatGPT ads
 
@@ -93,14 +95,16 @@ promise a client a position in AI Mode.
 
 ## Bing and Copilot
 
-Microsoft Advertising sells Performance Max and Search inventory, and
-trade reports describe ads beside AI answers on Bing and in Copilot.
-I could not open a Microsoft page that lists markets for these
-placements, so the UAE status is unconfirmed [unverified]. Bing is
-a small share of UAE search page views (see [media and
-platforms](../uae-market/media-platforms.md)), so it is a footnote:
-ask the Microsoft account contact in writing before any budget is
-planned [judgment].
+Microsoft Advertising announced on 19 November 2026 that ads can show
+next to AI Overviews on Bing through existing Performance Max and AI
+Max campaigns, with no separate set-up, and quoted "all markets except
+China" [S17055]. I read the quote on a trade site; Microsoft's own post
+and its market-availability help page did not open, so treat the market
+scope as relayed, not confirmed, and the Copilot placement as
+unconfirmed for the UAE [S17055]. Bing is a small share of UAE search
+page views (see [media and platforms](../uae-market/media-platforms.md)),
+so it is a footnote: ask the Microsoft account contact in writing
+before any budget is planned [judgment].
 
 ## Decision rules [judgment]
 

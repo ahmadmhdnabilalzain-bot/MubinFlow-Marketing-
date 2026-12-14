@@ -33,15 +33,19 @@ method is in [YouTube and video SEO](youtube-and-video-seo.md).
 
 ## Marketplaces
 
-For products, search on Amazon.ae and Noon is the first stop for many
-shoppers [unverified]. Listing optimisation belongs to the e-commerce
-team; coordinate through the [ecommerce pack](../../ecommerce/SKILL.md)
-and keep product titles consistent with the store site.
+For products, Amazon.ae and Noon are marketplaces many UAE shoppers search first
+[judgment; no published source found 2026-12-14]. Listing optimisation belongs
+to the e-commerce team; coordinate through the [ecommerce
+pack](../../ecommerce/SKILL.md) and keep product titles consistent with the
+store site.
 
 ## Maps and assistants
 
-- Apple Maps place data is claimed through Apple Business Connect
-  [unverified]. Add it to the local checklist for clients with a
+- Apple Maps place data is claimed at businessconnect.apple.com, now
+  presented as Apple Business, which offers a Maps listing, Custom
+  Actions and Apple Ads on Maps; Apple says feature availability varies
+  by country, so confirm the UAE on the page before promising it
+  [S17054]. Add it to the local checklist for clients with a
   physical site.
 - ChatGPT search uses OAI-SearchBot; allowing or blocking it is a
   robots.txt decision separate from training crawlers [S78].

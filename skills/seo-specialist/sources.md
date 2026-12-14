@@ -2876,3 +2876,13 @@
 - tier: P
 - supports: daily limit on index requests per property; submit a sitemap when
   many pages need indexing
+
+## S17054
+- title: Apple Business
+- publisher: Apple
+- url: https://businessconnect.apple.com/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Maps listing, Custom Actions and Apple Ads on Maps; feature and
+  service availability varies by country and region
