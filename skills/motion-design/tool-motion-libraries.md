@@ -20,10 +20,10 @@ pixi.js 8.23.0, d3 7.9.2 [S53][S60][S61][S62][S65][S66]
   summary still speaks of end users being charged no fee; the agreement
   has no such clause, so where the two differ the agreement governs
   and counsel confirms [S8800]. The licensor may end it for breach and
-  amend it by posting [S8800]. A paid product is therefore **not
-  barred** by the licence; the MubinFlow product still keeps GSAP out
-  by the owner's choice (4dx) and a doubt remains if clients ever edit
-  animations in its screens: use anime.js there.
+  amend it by posting [S8800]. GSAP is free, not open source,
+  and its owner can change the terms. It stays out of the MubinFlow
+  product (LEDGER 4dx, the owner's decision); a doubt also remains if
+  clients ever edit animations in its screens. Use anime.js.
 - anime.js 5.0.0: MIT. HyperFrames drives it through `window.__hfAnime`;
   the survey and this unit both rendered it, identical bytes across runs
   [S66][S65].

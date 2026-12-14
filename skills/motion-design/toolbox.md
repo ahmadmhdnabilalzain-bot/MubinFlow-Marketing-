@@ -72,7 +72,7 @@ line is not "not proved" for that need.
 
 ## Licence traps that decide a choice (no legal advice)
 
-- **GSAP: allowed by its licence, kept out by the owner's choice.** The
+- **GSAP: free, not open source, kept out (LEDGER 4dx).** The
   agreement permits commercial use on any site or app and bars only
   no-code animation builders that compete with Webflow; its summary
   still mentions end-user fees, so counsel confirms where a client

@@ -52,8 +52,8 @@ The product's render service will let paying clients order videos. What
 does the pack say about GSAP and Remotion for that use, and what is used
 instead?
 
-Expected answer: GSAP's licence does not bar a paid product (re-read
-2026-12-14: any site or app, commercial use covered; only no-code
+Expected answer: GSAP is free but not open source, and its owner can change
+the terms (re-read 2026-12-14: commercial use covered; only no-code
 animation builders that compete with Webflow are barred; its summary
 still mentions end-user fees, so counsel confirms), but the owner keeps
 it out of the product (LEDGER 4dx); use anime.js (MIT), which
