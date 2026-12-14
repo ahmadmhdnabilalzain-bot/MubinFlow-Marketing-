@@ -38,8 +38,8 @@ and dedup](server-side-and-dedup.md).
   time is used [S37001]. No personal data in the file.
 - Labels: events with no `session_id` or `session_start`, or no
   matching online profile, report as "(unassigned imported)". Since
-  7 December 2026 it is a traffic channel of its own in Acquisition
-  reports, so tagged channels stay clean [S37001][S37004].
+  7 December 2026 it is a traffic channel classification of its own in
+  Acquisition reports, so tagged channels stay clean [S37001][S39222].
 - Deleting a data source does not delete data; a data-deletion
   request does [S37001].
 

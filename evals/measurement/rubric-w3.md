@@ -51,6 +51,6 @@ to an online profile; reports within 24 hours.
 
 ## W3-M8
 
-O: `event-limits.md`, "Report and dashboard limits". L: exploration up
+O: `report-and-dashboard-limits.md`, "Exact values". L: exploration up
 to 10 visualizations (14 is over); 200 per user, 500 shared; no cap on
 cards per dashboard is published, so do not quote one.

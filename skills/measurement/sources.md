@@ -3675,3 +3675,15 @@
   newer than 2013 and not include dates in the future"; "The values you use
   for utm_source, utm_medium, utm_campaign, and date in your imported file
   must exactly match the values your users have logged"
+
+## S39222
+- title: What's new in Google Analytics (release notes)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9164320
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: dated December 7, 2026: "We've introduced a new traffic channel
+  classification called unassigned imported"; dated June 11, 2026: "New
+  Source Group field with update to Source Platform values"; dated
+  December 11, 2026: "Support for multi-source event deduplication"

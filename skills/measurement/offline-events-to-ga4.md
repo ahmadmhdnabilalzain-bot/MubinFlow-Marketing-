@@ -80,7 +80,9 @@ Limits and validation, read 2026-12-14:
 ## What goes wrong
 
 - Events without `session_id` or a matching profile appear as
-  "(unassigned imported)" and carry no channel [S155].
+  "(unassigned imported)" and carry no channel [S155]. Since 7
+  December 2026 this is its own classification in Acquisition
+  reports, apart from tagged channels [S39222].
 - A person with no stored `client_id` (phone call, walk-in) cannot be
   matched; use `user_id` only if the site sends it too, else report
   them offline and apart.

@@ -23,9 +23,8 @@ in the KPI files and unit economics; do not restate them, link to them.
 
 ## Start here: the words a client uses, and the file to open
 
-Open the file, then the section named. A file over 100 lines opens
-with a map of which lines answer which question; read the map first,
-then the lines it points to, not a cut of the first bytes.
+Open the file, then the section named. A file over 100 lines opens with a map
+of which lines answer which question; read the map, then the lines it names.
 
 - "We only have a few results", "our test is small", "can we call it", "can we
   stop early", "switch the other ad off": [small-sample-decisions.md](
@@ -73,11 +72,12 @@ then the lines it points to, not a cut of the first bytes.
 - "The upload failed", "click too old", "how long does the import take",
   "when do I check the job":
   [google-ads-upload-errors.md](google-ads-upload-errors.md), "Exact values".
-- "Refund or cancelled sale in Google Ads", "retract", "undo", "the import
-  was wrong": [google-ads-adjustments.md](google-ads-adjustments.md).
+- "Refund or cancelled sale in Google Ads", "retract", "undo", "import was
+  wrong": [google-ads-adjustments.md](google-ads-adjustments.md).
 - "(unassigned imported)", "match rate", "% imported":
   [ga4-import-and-dedup.md](ga4-import-and-dedup.md), "After an upload".
-  "How many tabs or charts": [event-limits.md](event-limits.md).
+  "Cards or tabs":
+  [report-and-dashboard-limits.md](report-and-dashboard-limits.md).
 
 ## How to use the pack
 

@@ -34,6 +34,8 @@ platform's own rules.
 - A visit that matches no rule is **Unassigned**. That includes
   imported rows reported as "(unassigned imported)": offline or
   server events with no session id or no matching profile [S31400].
+  Since 7 December 2026 these rows are also a classification of
+  their own in Acquisition reports [S39222].
   Rows folded by cardinality limits show as "(other)" [S31400].
 - Data before 15 June 2022 can show inconsistent channels between
   integrations (an Organic Shopping visit read as Organic Search);

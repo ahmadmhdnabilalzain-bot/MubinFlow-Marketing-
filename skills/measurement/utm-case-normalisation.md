@@ -23,8 +23,9 @@ in [UTM convention](utm-convention.md).
 - Campaign data import joins only on exact matches of `utm_source`,
   `utm_medium`, `utm_campaign` and date: "Facebook" does not match
   "facebook", so cost is left unjoined [S37011].
-- Source Group (11 June 2026) maps common source spellings of
-  Facebook, Instagram and TikTok to one value in reports. It does
+- Source Group (release note, 11 June 2026 [S39222]) maps common
+  source spellings of Facebook, Instagram and TikTok to one value in
+  reports. It does
   not repair the raw `utm_source` rows, the BigQuery export or an
   import join [S37004].
 - Rows already collected cannot be merged in GA4. Fix the links;
