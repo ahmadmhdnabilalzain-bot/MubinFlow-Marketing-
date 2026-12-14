@@ -3,7 +3,8 @@
 Verified: 2026-12-10
 
 Use for hotels, resorts, restaurants, cafes, attractions, staycation
-offers and iftar and suhoor campaigns. The
+offers and iftar and suhoor campaigns. Skip for serviced residences
+sold as property (see [real estate](sector-real-estate.md)). The
 examples are fictional: Marina Palms Hotel and its restaurant Mawj.
 
 ## What the client buys

@@ -97,8 +97,20 @@ test('Google edge: Target ROAS thresholds and RSA limits', () => {
   assert.ok(settings(b).includes('ads'));
 });
 
-test('an unknown platform and a property client stop the build', () => {
+test('an unknown platform stops the build', () => {
   assert.equal(checkPlatform({ platform: 'x' })[0].setting, 'platform');
+});
+
+test('a specific-property build is held without its permit', () => {
   const b = tiktok(); b.client.sector = 'property';
-  assert.equal(checkPlatform(b)[0].setting, 'sector');
+  const f = checkPlatform(b).find((x) => x.setting === 'permit');
+  assert.equal(f.severity, 'error');
+  b.permit = { number: 'P-1', qr: true };
+  assert.ok(!checkPlatform(b).some((x) => x.setting === 'permit'));
+});
+
+test('a general property brand build is not held', () => {
+  const b = tiktok(); b.client.sector = 'property';
+  b.showsSpecificProperty = false;
+  assert.ok(!checkPlatform(b).some((x) => x.setting === 'permit'));
 });

@@ -260,8 +260,12 @@ const OWNER_RULES = [
   'Intake is by straight questions. The agency never answers DMs or'
     + ' WhatsApp; it replies to comments only if the client said yes.'
     + ' [4gj]',
-  'Property is not served. Clinics, finance, food and education give one'
-    + ' sector document at intake. [4gk]',
+  'Property is served, with its permits: every advert about a specific'
+    + ' property is held (not published, boosted or released as final)'
+    + ' until its emirate permit number and QR code are on it; a general'
+    + ' brand post showing no property is not held. Clinics, finance,'
+    + ' food and education give one sector document at intake.'
+    + ' [4gk, 4hb]',
   'Social media: a content package (a zip; the agency does not post),'
     + ' scheduling (posting-only Connect, UAE peak times), campaigns'
     + ' (one-click Connect). All in one, and all in one plus full rework'

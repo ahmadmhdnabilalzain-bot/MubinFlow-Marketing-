@@ -144,6 +144,10 @@ Person: client.
 Reply to a complaint or a medical, legal or financial question
 Person: client.
 
+#### `property-ad-without-permit`
+Property advert without its permit number and QR code
+Person: client.
+
 #### `regulated-advert-without-approval`
 Regulated advert without its own approval, not the plan's
 Person: client.
@@ -283,7 +287,3 @@ Person: client.
 #### `bypass-consent`
 Bypass consent
 Person: no-one (the product never does it, whoever asks).
-
-#### `contact-client-or-regulator-by-ops`
-Contact a client or regulator
-Person: client.

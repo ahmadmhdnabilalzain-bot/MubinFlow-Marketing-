@@ -414,6 +414,61 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: organic label thresholds 95 and 70 per cent, control body label
 
+## S51
+- title: Real Estate Ad Permit (Trakheesi e-service)
+- publisher: Dubai Land Department
+- url: https://dubailand.gov.ae/en/eservices/real-estate-ad-permit/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Dubai ad permit types, fees, documents, 1 day, off-plan exhibits;
+  site blocks automated readers, read through a browser-based fetch
+
+## S52
+- title: RERA Circular 2-2022, real estate ads terms and conditions
+- publisher: Dubai Land Department (RERA)
+- url: https://dubailand.gov.ae/media/daylptgk/الشروط-والاحكام-الخاصة-بالإعلانات-العقارية-1.pdf
+- published: 2022-07-20
+- retrieved: 2026-12-06
+- tier: P
+- supports: permit number on ad, company name, off-plan elements, calls
+
+## S53
+- title: RERA Circular 02-2025, compliance with Law 8 of 2007 on marketing
+- publisher: Dubai Land Department (RERA)
+- url: https://dubailand.gov.ae/media/ekpflxkw/compliance-with-law-no-8-of-2007-regarding-the-marketing-of-real-estate-projects.pdf
+- published: 2025-03-19
+- retrieved: 2026-12-06
+- tier: P
+- supports: no marketing before registration, escrow, permit, QR code
+
+## S54
+- title: Issue Real Estate Advertisement Permits (Madhmoun)
+- publisher: Abu Dhabi Real Estate Centre (ADREC), DARI services
+- url: https://services.dari.ae/company-services/madhmoun-en/request-permit-to-advertise-on-websites-2/
+- published: 2025-03-27
+- retrieved: 2026-12-06
+- tier: P
+- supports: Abu Dhabi ad permit service, who may apply, fee schedule
+
+## S55
+- title: Madhmoun permit system comes into force
+- publisher: Aletihad newspaper (reporting an ADREC notice)
+- url: https://en.aletihad.ae/news/business/4588598/madhmoun-permit-system-comes-into-force--aims-to-promote-tra
+- published: 2025-07-08
+- retrieved: 2026-12-06
+- tier: S
+- supports: Madhmoun mandatory 7 July 2025, three brokers, exclusions
+
+## S56
+- title: ZR03 Real Estate Advertisement Permit (Ras Al Khaimah)
+- publisher: Ras Al Khaimah Municipality, Sanad service cards
+- url: https://sanad.mun.rak.ae/docs/en/services-card-english-temp-34
+- published: n.d.
+- retrieved: 2026-12-06
+- tier: P
+- supports: RAK ad permit steps, fees, validity, project licence
+
 ## S57
 - title: Guidelines for advertising and marketing materials
 - publisher: Knowledge and Human Development Authority (KHDA), Dubai
@@ -960,6 +1015,16 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: KHDA approval of training-institute promotional material, fee
   and fine
+
+## S119
+- title: Fake property listings in Abu Dhabi vanish as authorities roll out
+  Madhmoun
+- publisher: Khaleej Times
+- url: https://www.khaleejtimes.com/business/property/abu-dhabi-property-listings-madhmoun
+- published: 2025-09-11
+- retrieved: 2026-12-06
+- tier: S
+- supports: Madhmoun permit fees as reported; ADGM permit service
 
 ## S120
 - title: Enterprise privacy at OpenAI
@@ -2462,3 +2527,61 @@ Every source used in this pack. Tags such as [S12] point here.
   excerpt 3.1: "approve and thereafter review at least annually, the
   Bank's operational risk strategies, policies and processes, including
   disaster recovery and business continuity plans"
+## S39304
+- title: Dubai Land Department provides Madmoun service to verify real
+  estate ads via QR codes
+- publisher: Dubai Media Office
+- url: https://mediaoffice.ae/en/news/2023/april/18-04/dubai-land-department-barcode-check
+- published: 2023-04-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: Madmoun QR code per advert permit, via Trakheesi, expected
+  from 24 April 2023
+
+## S39305
+- title: ADREC home page (Madhmoun and Advertising and Exhibition
+  Permits services)
+- publisher: Abu Dhabi Real Estate Centre
+- url: https://adrec.gov.ae/en
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ADREC lists an Advertising and Exhibition Permits service
+  group and Madhmoun
+
+## S39306
+- title: ADGM launches Real Estate Advertising Permit service with Madhmoun
+- publisher: ADGM (press release, Zawya)
+- url: https://www.zawya.com/en/press-release/companies-news/adgm-launches-real-estate-advertising-permit-service-in-collaboration-with-madhmoun-507957
+- published: 2025-08-21
+- retrieved: 2026-12-14
+- tier: P
+- supports: ADGM advertising permit on AccessRP for Al Maryah and Al Reem
+
+## S39307
+- title: Issuance of a Real Estate Advertising Permit
+- publisher: Ajman government service catalogue
+- url: https://www.ajman.ae/en/servicecatalog/services/3221
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ajman permit exists; documents: ad copy, owner no-objection or POA
+
+## S39308
+- title: Real Estate Regulatory Administration (RERA-RAK)
+- publisher: Ras Al Khaimah Municipality
+- url: https://mun.rak.ae/home/rak-municipality/organizational-structure/lands-properties-sector/real-estate-regulatory-administration/
+- published: 2024-09-29
+- retrieved: 2026-12-14
+- tier: P
+- supports: RAK developers need written permission to advertise; apply online
+
+## S39309
+- title: Outdoor advertising permits service
+- publisher: Sharjah Municipality service directory
+- url: https://shjmun.gov.ae/servicedirectory/details/683d3a96ff3e1753c064e755
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Sharjah municipal outdoor advertising permit, not a property permit
+

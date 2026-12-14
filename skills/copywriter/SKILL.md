@@ -201,6 +201,7 @@ Frameworks:
 - [UX writing](frameworks/ux-writing-and-content-design.md): flows,
   forms and string tables beside designers.
 - Sector craft, load the client's sector:
+  [real estate](frameworks/sector-real-estate.md),
   [government](frameworks/sector-government.md),
   [luxury](frameworks/sector-luxury.md),
   [hospitality](frameworks/sector-hospitality.md),

@@ -751,6 +751,14 @@
 - retrieved: 2026-12-06
 - tier: P
 - supports: Ramadan working hours 2026
+## S96
+- title: Real estate permit application
+- publisher: Dubai Land Department
+- url: https://dubailand.gov.ae/en/eservices/real-estate-ad-permit/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: property advertising permit in Dubai
 ## S97
 - title: Data protection laws
 - publisher: UAE Government portal
@@ -3620,3 +3628,14 @@
   during a 3-day sale, you can create a seasonality adjustment that
   increases the conversion rate by up to 50% for those 3 days"; "ideal
   for short events of 1-7 days"
+
+## S39310
+- title: How to Choose a Special Ad Category
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/298000447747885
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a special ad category must be specified; housing opportunities
+  are in scope; audience limits named for US, Canada, some European
+  countries

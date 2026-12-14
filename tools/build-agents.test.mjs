@@ -637,7 +637,7 @@ test('the digest says work the reviewer asked to change goes back', () => {
 });
 
 const RULE_IDS = ['4ch', '4bh', '4de', '4gr', '4fz', '4gc', '4ga', '4gg',
-  '4ea', '4ft', '4gi', '4gh', '4gj', '4gk', '4gl', '4gm', '4gq', '4er',
+  '4ea', '4ft', '4gi', '4gh', '4gj', '4gk', '4hb', '4gl', '4gm', '4gq', '4er',
   '4cx', '4fq'];
 const realAgents = () => fs.readdirSync(path.join(ROOT, 'agents'))
   .map((d) => path.join(ROOT, 'agents', d, 'agent.md'))

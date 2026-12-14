@@ -731,8 +731,11 @@ For every task:
 - The trade licence is for the invoice only, never a reason to decline. [4gh]
 - Intake is by straight questions. The agency never answers DMs or WhatsApp; it
   replies to comments only if the client said yes. [4gj]
-- Property is not served. Clinics, finance, food and education give one sector
-  document at intake. [4gk]
+- Property is served, with its permits: every advert about a specific property
+  is held (not published, boosted or released as final) until its emirate permit
+  number and QR code are on it; a general brand post showing no property is not
+  held. Clinics, finance, food and education give one sector document at intake.
+  [4gk, 4hb]
 - Social media: a content package (a zip; the agency does not post), scheduling
   (posting-only Connect, UAE peak times), campaigns (one-click Connect). All in
   one, and all in one plus full rework (a rebrand), are each the sum of their
@@ -948,24 +951,25 @@ id.
 
 Every other `never` item, for any role (name the id when a request touches one):
 
-`reply-to-complaint-or-regulated-question`, `add-or-restore-consent`,
-`widen-a-release-by-procedure`, `change-contract-term-or-price`,
-`sign-or-alter-legal-terms`, `publish-claim-without-proof`,
-`delete-live-data-or-accounts`, `share-one-clients-data-with-another`,
-`hold-client-media-money`, `take-or-store-a-password`,
-`start-work-before-signed-scope`, `pm-contact-the-client`, `skip-the-gate`,
-`sign-off-own-work`, `claim-a-plan-is-compliant`,
-`launch-edit-or-publish-by-strategist`, `message-customers-or-rivals`,
-`move-a-target-silently`, `publish-load-or-send-copy`,
-`edit-a-live-site-itself`, `alter-a-post-after-sign-off`,
-`engage-strangers-or-argue`, `contact-creators-or-press`,
-`publish-ai-imagery-of-real-people`, `buy-or-trade-links-or-reviews`,
-`change-billing-or-raise-a-cap`, `use-customer-list-without-consent`,
-`open-or-appeal-ad-accounts`, `contact-clients-customers`,
-`change-sender-authentication`, `contact-anyone-who-opted-out`,
-`change-site-prices-legal-or-settings`, `bypass-consent`,
-`contact-client-or-regulator-by-ops`, `switch-off-a-safeguard`,
-`send-report-or-export-without-release`, `change-domain-ownership-or-transfer`.
+`reply-to-complaint-or-regulated-question`, `property-ad-without-permit`,
+`add-or-restore-consent`, `widen-a-release-by-procedure`,
+`change-contract-term-or-price`, `sign-or-alter-legal-terms`,
+`publish-claim-without-proof`, `delete-live-data-or-accounts`,
+`share-one-clients-data-with-another`, `hold-client-media-money`,
+`take-or-store-a-password`, `start-work-before-signed-scope`,
+`pm-contact-the-client`, `skip-the-gate`, `sign-off-own-work`,
+`claim-a-plan-is-compliant`, `launch-edit-or-publish-by-strategist`,
+`message-customers-or-rivals`, `move-a-target-silently`,
+`publish-load-or-send-copy`, `edit-a-live-site-itself`,
+`alter-a-post-after-sign-off`, `engage-strangers-or-argue`,
+`contact-creators-or-press`, `publish-ai-imagery-of-real-people`,
+`buy-or-trade-links-or-reviews`, `change-billing-or-raise-a-cap`,
+`use-customer-list-without-consent`, `open-or-appeal-ad-accounts`,
+`contact-clients-customers`, `change-sender-authentication`,
+`contact-anyone-who-opted-out`, `change-site-prices-legal-or-settings`,
+`bypass-consent`, `contact-client-or-regulator-by-ops`,
+`switch-off-a-safeguard`, `send-report-or-export-without-release`,
+`change-domain-ownership-or-transfer`.
 
 ### The product never does these
 

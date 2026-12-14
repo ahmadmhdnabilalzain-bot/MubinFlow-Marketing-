@@ -98,10 +98,23 @@ test('special category sector without its category', () => {
   assert.equal(f.severity, 'error');
 });
 
-test('property is not served', () => {
+test('property build without permit and housing category', () => {
   const b = sound();
   b.client.sector = 'property';
-  assert.ok(settings(b).includes('sector'));
+  const s = settings(b);
+  assert.ok(s.includes('permit'));
+  assert.ok(s.includes('special ad category'));
+});
+
+test('property build with permit and housing category', () => {
+  const b = sound();
+  b.client.sector = 'property';
+  b.permit = { number: 'P-1', qr: true };
+  b.specialCategory = 'HOUSING';
+  b.audience.excludesCustomers = true;
+  const s = settings(b);
+  assert.ok(!s.includes('permit'));
+  assert.ok(!s.includes('special ad category'));
 });
 
 test('website without tracking or UTM parameters', () => {

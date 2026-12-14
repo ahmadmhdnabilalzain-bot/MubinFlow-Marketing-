@@ -1842,6 +1842,7 @@ export type MarketingNeverPerson = z.infer<typeof MarketingNeverPerson>;
 export const MarketingNeverId = z.enum([
   "spend-above-a-limit",
   "reply-to-complaint-or-regulated-question",
+  "property-ad-without-permit",
   "regulated-advert-without-approval",
   "add-or-restore-consent",
   "widen-a-release-by-procedure",
@@ -1890,6 +1891,11 @@ export const MARKETING_NEVER = [
   {
     id: "reply-to-complaint-or-regulated-question",
     what: "Reply to a complaint or a medical, legal or financial question",
+    person: "client",
+  },
+  {
+    id: "property-ad-without-permit",
+    what: "Property advert without its permit number and QR code",
     person: "client",
   },
   {

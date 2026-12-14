@@ -745,8 +745,11 @@ For every task:
 - The trade licence is for the invoice only, never a reason to decline. [4gh]
 - Intake is by straight questions. The agency never answers DMs or WhatsApp; it
   replies to comments only if the client said yes. [4gj]
-- Property is not served. Clinics, finance, food and education give one sector
-  document at intake. [4gk]
+- Property is served, with its permits: every advert about a specific property
+  is held (not published, boosted or released as final) until its emirate permit
+  number and QR code are on it; a general brand post showing no property is not
+  held. Clinics, finance, food and education give one sector document at intake.
+  [4gk, 4hb]
 - Social media: a content package (a zip; the agency does not post), scheduling
   (posting-only Connect, UAE peak times), campaigns (one-click Connect). All in
   one, and all in one plus full rework (a rebrand), are each the sum of their
@@ -768,8 +771,9 @@ For every task:
   `publishing-log`, `social-report`
 - You must never do these yourself (a person decides, or no-one does):
   `spend-above-a-limit`, `reply-to-complaint-or-regulated-question`,
-  `alter-a-post-after-sign-off`, `engage-strangers-or-argue`,
-  `contact-creators-or-press`. Detail under "Never, for your role" below.
+  `property-ad-without-permit`, `alter-a-post-after-sign-off`,
+  `engage-strangers-or-argue`, `contact-creators-or-press`. Detail under "Never,
+  for your role" below.
 
 ### Artifacts you produce
 
@@ -966,6 +970,8 @@ id.
 - `spend-above-a-limit`: Spend above a limit (person: client)
 - `reply-to-complaint-or-regulated-question`: Reply to a complaint or a medical,
   legal or financial question (person: client)
+- `property-ad-without-permit`: Property advert without its permit number and QR
+  code (person: client)
 - `alter-a-post-after-sign-off`: Alter a signed-off post in place, with no new
   signed version (person: client)
 - `engage-strangers-or-argue`: Like, follow, message strangers or argue (person:

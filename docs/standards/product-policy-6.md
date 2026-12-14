@@ -2,6 +2,11 @@
 
 Part 6 of 8.
 
+#### `email-carries-designs`
+Row: email-campaign needs design-deliverable (signed-off).
+When: the email carries designed assets.
+Holds when in scope: the producing agent only.
+
 #### `piece-carries-arabic`
 Row: email-campaign needs arabic-brand-sheet (signed-off).
 When: the piece carries Arabic.
@@ -274,12 +279,6 @@ Screen: none.
 Needs: client-brief.
 
 #### `assessment-design`
-Service: always. Cadence: once.
-Client approval: none. Release: no.
-Screen: none.
-Needs: client-brief.
-
-#### `assessment-arabic`
 Service: always. Cadence: once.
 Client approval: none. Release: no.
 Screen: none.

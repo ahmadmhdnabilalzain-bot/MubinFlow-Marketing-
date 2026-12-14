@@ -91,7 +91,7 @@ Run on every line, English and Arabic. Worked case:
 - [ ] No banned absolute wording in healthcare copy [S67].
 - [ ] Tax or finance: no outcome promise; rates and dates checked and
       dated; managing partner approved.
-- [ ] Education, food and other approval-needed sectors:
+- [ ] Real estate, education, food and other approval-needed sectors:
       permit confirmed with the client.
 
 ## Culture and symbols
