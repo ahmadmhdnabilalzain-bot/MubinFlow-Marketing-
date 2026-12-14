@@ -229,20 +229,20 @@ Templates, checklists, examples:
   [review](checklists/review-check.md). Examples:
   [clinic](examples/sahaab-profile-and-sheet.md),
   [stationery](examples/tharwa-card-and-letterhead.md),
-  [signed kit](examples/tharwa-business-kit.md).
+  [signed kit](examples/tharwa-business-kit.md),
+  [instruction in a brief](examples/instruction-in-a-brief.md).
 Role files: [UAE angle](uae.md), [Tools](tools.md), [Sources](sources.md).
 Shared: [uae-market](../uae-market/SKILL.md) (landscape, culture),
 [compliance](../compliance/SKILL.md) (claims, likeness, sector rules),
 [platform-specs](../platform-specs/SKILL.md) (social sizes),
 [media-generation](../media-generation/SKILL.md) (pictures, only where
 the client has none), [design-foundations](../design-foundations/SKILL.md).
-- [Documents and sectors](library/j3/index.md): report, tender, menu.
-- [M7](library/m7/index.md): kit mapping, invoice, preflight, tools.
+- [Documents](library/j3/index.md): report, tender, menu;
+  [M7](library/m7/index.md): kit mapping, invoice, preflight, tools.
 - [Email clients](library/m7/email-client-support-tables.md): dark mode,
-  right-to-left. [All clients](library/m7/email-client-feature-data.md),
+  right-to-left; [all clients](library/m7/email-client-feature-data.md),
   [flex, grid](library/m7/email-client-feature-data-css.md).
-- [Office templates](library/j3/office-templates.md): ".dotm",
-  "macro-enabled template", "content type".
+- [Office templates](library/j3/office-templates.md): ".dotm", "content type".
 - [Office fonts](library/m7/office-cloud-fonts.md): brand font missing;
   [Word direction](library/m7/word-direction-elements.md): bidi, rtl.
 - [PDF/X](library/m7/ghostscript-pdfx-switches.md): Ghostscript, CMYK, TrimBox.
