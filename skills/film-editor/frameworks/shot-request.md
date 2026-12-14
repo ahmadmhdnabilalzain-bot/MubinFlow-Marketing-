@@ -1,6 +1,6 @@
 # Shot request (to the `generation-specialist`, via the Director)
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Used only after the edit has failed: the clean frames cannot cover the
 need. The editor orders nothing and spends nothing. One request per shot.
@@ -31,3 +31,14 @@ need. The editor orders nothing and spends nothing. One request per shot.
 Request R-01, `kb_c0501`: slot frames 540 to 569 (30), needs 54 frames
 with handles; fault in c08 from frame 67 (wheels pass through body);
 make at 1920 x 1080, 24 fps; match c06 and c03 stills; no lettering.
+
+## Choosing
+
+- **Ask for a shot** only after the edit has failed: the clean frames
+  cannot cover the need; a gap under 5 per cent is closed by choice and
+  speed first (see [clean
+  frames](../playbooks/clean-frames-and-shot-request.md)).
+- **One request per shot**, with the fault, the frames and the look; the
+  editor orders nothing and spends nothing.
+- **Group by look** only in the playbook's grouped request, never in one
+  row.

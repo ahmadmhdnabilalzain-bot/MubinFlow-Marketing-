@@ -1,6 +1,6 @@
 # Checklist: rights scope
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Run before the cut starts and again at lock, for every music track,
 footage source, voice, face, photograph, font and mark in the film. The
@@ -48,3 +48,12 @@ client's authorised user releases.
 Result per row: covered, not covered, ask, not applicable. A film
 with a "not covered" use goes only where the row covers. Never say a
 film is cleared; say what each row permits and what is open.
+
+## Choosing
+
+- **Run it before any claim** about the source of a shot or a sound, and
+  before any version outside the licence's media, territory or dates.
+- **A row with no licence** stops the use of the element until the
+  `account-manager` brings the answer.
+- **A holder who cannot be found is never a pass**: the element is
+  replaced or the use waits.

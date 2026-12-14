@@ -66,3 +66,12 @@ T3  f120-f312 0:05-0:13    S3  wide, 24 mm, handheld; S4 hands, 50 mm
 T4  f312-f360 0:13-0:15    S5  medium, 50 mm
     the friend takes the cup. Voice: her name, f322. Last 12 frames hold
 ```
+
+## Choosing
+
+- **Fill every field, or write "Not applicable:" or "Not known:" with how
+  it will be found**; a blank field is rejected.
+- **One page per film**; two films are two pages.
+- **Keep internal costs off the page**: it can go to the client.
+- **A timecode table in frames at the stated rate** fits every brief;
+  seconds fit the client's note only.

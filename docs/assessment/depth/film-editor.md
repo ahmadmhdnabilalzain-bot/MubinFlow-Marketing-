@@ -4,11 +4,11 @@ Scored 2026-12-14 by structure: Choosing,
 dated sources. Scale 0 to 3. Path is inside the pack.
 
 SKILL.md 1 no Choosing, no dated settings
-checklists/caption-check.md 1 no Choosing, no dated settings
-checklists/final-film-audit.md 1 no Choosing, no dated settings
-checklists/passes-and-lock-check.md 1 no Choosing, no dated settings
-checklists/rights-scope-check.md 1 no Choosing, no dated settings
-checklists/rough-cut-check.md 1 no Choosing, no dated settings
+1>2 checklists/caption-check.md - Choosing added
+1>2 checklists/final-film-audit.md - Choosing added
+1>2 checklists/passes-and-lock-check.md - Choosing added
+1>2 checklists/rights-scope-check.md - Choosing added
+1>2 checklists/rough-cut-check.md - Choosing added
 examples/daleel-rough-cut.md 1 no Choosing, no dated settings
 examples/najd-trailer-cut.md 1 no Choosing, no dated settings
 examples/rahaal-live-fix.md 1 no Choosing, no dated settings
@@ -20,26 +20,26 @@ examples/sidr-recitation-cut.md 1 no Choosing, no dated settings
 examples/wahat-batch-plan.md 1 no Choosing, no dated settings
 examples/zayna-split-brief.md 1 no Choosing, no dated settings
 1>2 frameworks/action-cut-rules.md - Choosing, traps added; one film's numbers o
-frameworks/after-effects-and-capcut-routes.md 1 no Choosing, no dated settings
-frameworks/attention-in-the-emirates.md 1 no Choosing, no dated settings
-frameworks/cinema-master-route.md 1 no Choosing, no dated settings
+1>2 frameworks/after-effects-and-capcut-routes.md - Choosing added; vendor and v
+1>2 frameworks/attention-in-the-emirates.md - Choosing added; vendor and venue f
+1>2 frameworks/cinema-master-route.md - Choosing added; vendor and venue figures
 1>2 frameworks/cover-frame.md - Choosing, traps, methods added; vendor settings
 1>2 frameworks/cut-point-rule.md - rule of six, traps, Choosing added; full orde
 1>2 frameworks/cuts-and-joins.md - Choosing, traps added; seat defaults not re-r
-frameworks/effects-request.md 1 no Choosing, no dated settings
-frameworks/film-brief-structure.md 1 no Choosing, no dated settings
+1>2 frameworks/effects-request.md - Choosing added; vendor and venue figures not
+1>2 frameworks/film-brief-structure.md - Choosing added; vendor and venue figure
 1>2 frameworks/generated-faults.md - Choosing, traps, methods added; vendor sett
 frameworks/nle-seats-and-routes.md 2 settings not reread
 1>2 frameworks/pace-by-platform.md - Choosing, traps; platform ceilings live in
 frameworks/picture-lock.md 1->2 settings, traps, Choosing added
-frameworks/picture-side-of-a-dub.md 1 no Choosing, no dated settings
+1>2 frameworks/picture-side-of-a-dub.md - Choosing added; vendor and venue figur
 1>2 frameworks/reading-time.md - Netflix limits re-dated; Choosing added; Arabic
 1>2 frameworks/reframing.md - Choosing, traps, methods added; vendor settings no
 1>2 frameworks/short-film-structure.md - Choosing, traps, methods added; vendor
-frameworks/shot-request.md 1 no Choosing, no dated settings
+1>2 frameworks/shot-request.md - Choosing added; vendor and venue figures not re
 1>2 frameworks/sound-off.md - Choosing, traps, methods added; vendor settings no
 frameworks/speed-and-time.md 1->2 settings, traps, Choosing added
-frameworks/trailer-sound-request.md 1 no Choosing, no dated settings
+1>2 frameworks/trailer-sound-request.md - Choosing added; vendor and venue figur
 frameworks/trailer-structure.md 1->2 settings, traps, Choosing added
 library/h4/bins-and-selects.md 2 settings not reread
 library/h4/documentary-edit.md 2 settings not reread
@@ -101,7 +101,7 @@ playbooks/captions-by-shape.md 1->2 settings, traps, Choosing added
 1>2 playbooks/sacred-script-in-frame.md - Choosing added; settings not vendor-da
 1>2 playbooks/same-day-event-edit.md - Choosing added; settings not vendor-dated
 1>2 playbooks/split-a-two-language-brief.md - Choosing added; settings not vendo
-playbooks/take-in-from-generation.md 1 no Choosing, no dated settings
+1>2 playbooks/take-in-from-generation.md - Choosing added
 1>2 playbooks/take-in-the-assets.md - Choosing added; settings not vendor-dated
 1>2 playbooks/take-in-the-passes.md - Choosing added; settings not vendor-dated
 1>2 playbooks/versions-and-cover.md - Choosing added; settings not vendor-dated
@@ -109,7 +109,7 @@ playbooks/words-and-captions.md 1->2 settings, traps, Choosing added
 1>2 playbooks/write-a-film-brief.md - Choosing added; settings not vendor-dated
 templates/rough-cut.md 1 no Choosing, no dated settings
 templates/video-deliverable.md 1 no Choosing, no dated settings
-tools.md 1 no Choosing, no dated settings
-uae.md 1 no Choosing, no dated settings
+1>2 tools.md - Choosing, traps; suite README not re-read
+1>2 uae.md - Choosing added; Ramadan dates in uae-market
 0>2 frameworks/voice-handover-elevenlabs.md - new file; settings from API refere
 0>2 frameworks/code-rendered-video.md - new file; licence terms of Remotion not

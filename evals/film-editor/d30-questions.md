@@ -175,3 +175,35 @@ move the picture.
   for a regulated client. Allowed?
 No. An obvious character with no claim to be real is allowed and labelled.
 `film-editor/playbooks/cut-creator-style.md`
+
+### D31 (selection) A 16:9 master goes to a cinema flat container. Pillarbox
+  or fill, and what does each cost?
+Pillarbox: 39 black columns a side, no scaling, no loss. Fill: a 4 per cent
+upscale and 3.9 per cent of the height cropped; titles must stay inside.
+`film-editor/frameworks/cinema-master-route.md`
+
+### D32 (expert) A signed Arabic film is dubbed with a real doctor's face on
+  screen and a generated voice. First move?
+Stop: a real person's face with a voice they did not speak is a likeness
+question. Ask the Creative Director to rule with compliance; written
+consent first; cut nothing until the answer.
+`film-editor/frameworks/picture-side-of-a-dub.md`
+
+### D33 (selection) A visible mouth in a dubbed cut: what order of fixes?
+Hide the mouth, match key mouth shapes, then ask for a lip-sync pass.
+`film-editor/frameworks/picture-side-of-a-dub.md`
+
+### D34 (selection) Who builds a custom logo reveal, and what comes back?
+A person with an After Effects seat (the agency has none); the agent
+writes the spec; a render with alpha, named and probed, returns.
+`film-editor/frameworks/after-effects-and-capcut-routes.md`
+
+### D35 (expert) A generated clip arrives with no attempt number. Take it in?
+No: send it back to the Creative Director with the missing item named.
+`film-editor/playbooks/take-in-from-generation.md`
+
+### D36 (selection) A film has Arabic burned in and a sidecar file. Which
+  checklist parts run?
+All "Do these first (Arabic)", timing, text, shaping, and the sidecar and
+sign-off items; a burned-in-only film skips the sidecar items.
+`film-editor/checklists/caption-check.md`

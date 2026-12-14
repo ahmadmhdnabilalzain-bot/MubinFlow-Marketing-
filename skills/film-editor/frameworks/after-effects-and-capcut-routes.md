@@ -1,6 +1,6 @@
 # After Effects and CapCut: routes
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when a film needs motion graphics, a logo reveal, a template or a
 composite that the suite cannot make, or when a client or a creator works
@@ -68,3 +68,18 @@ rely on; its output is judged as a source, never trusted as a master.
 - Captions burned in by the creator and again by the agency: two layers.
 - A trending sound in the template, not licensed for commercial use.
 - A composite returned at the wrong frame rate: a slow drift.
+
+## Choosing
+
+- **A person with an After Effects seat** fits a custom logo reveal, a
+  live-text template or a composite the suite refuses; the agency has no
+  seat (LEDGER 4bv), so the agent writes the spec and a person builds it.
+- **Studio title layers in the suite** fit a title or lower third in an
+  Arabic-capable font.
+- **The `compositor`** fits cut-out, clean-up and composite; **code-
+  rendered video** (see [code-rendered
+  video](code-rendered-video.md)) fits many versions of a fixed graphic.
+- **CapCut output is a source**, judged and probed, never a master; a
+  creator's CapCut cut is rebuilt in the suite or hand-checked.
+- **A render with alpha, named and probed** is the only form in which an
+  After Effects result returns.

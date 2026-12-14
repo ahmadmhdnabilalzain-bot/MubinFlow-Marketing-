@@ -1,6 +1,6 @@
 # Checklist: caption and title files, Arabic and English
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Use before a caption layer or a sidecar file is signed. Each item: pass,
 fail or not checked, with its input. A caption you did not look at in a
@@ -88,3 +88,12 @@ render is `not checked`.
     ([sound off](../frameworks/sound-off.md)).
 24. A caption adds no claim the claims log lacks, no word of compliance,
     certification or approval.
+
+## Choosing
+
+- **Run "Do these first (Arabic)" on every film with Arabic**; run the
+  sidecar items only when a caption file is delivered.
+- **A burned-in caption** passes the timing and shaping items; **a
+  sidecar file** also passes the file items and the platform's own limits.
+- **A fail on shaping** (broken joining, flipped digits) returns to the
+  `arabic-editor`; the editor never decides Arabic correctness alone.
