@@ -164,4 +164,6 @@ leaders' figures when a source is connected.
 |`creative-director`|Read Audience, Competitors, Voice|2026-12-10|
 | `performance-lead` | Read Funnel baseline and Market and demand | 2026-12-10 |
 | `seo-specialist` | Keywords: ranges | 2026-12-16 |
+| `ppc-specialist` | Keywords: ranges, for the account plan | 2026-12-16 |
 | `copywriter` | Read Voice of customer and Claims limits | 2026-12-10 |
+| `trend-analyst` | Read Audience and Competitors | 2026-12-10 |

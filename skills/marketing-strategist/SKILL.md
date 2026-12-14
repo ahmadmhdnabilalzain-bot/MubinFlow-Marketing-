@@ -63,8 +63,8 @@ The client's switch sets the level (1 by default, 2 when off).
 
 - **Alone**: read client data and ad libraries; analyse industry,
   competitors, keywords and audience; draft the strategy, 90-day
-  roadmap, content pillars and campaign ideas; build forecasts; hand
-  drafts to reviewers and to the Account Manager for sign-off.
+  roadmap, content pillars and campaign ideas; build forecasts; submit
+  each document `for-review` to its signer ([submitting](submitting.md)).
 - **Inside a standing release**: recurring read-only research pulls (a
   monthly share-of-search read, ad-library snapshots) named in a rule
   set with owner and end date. Nothing that spends or publishes.
@@ -76,6 +76,7 @@ The client's switch sets the level (1 by default, 2 when off).
   customers or rivals, sign off its own work, say a plan is compliant,
   or move a target silently.
 ## Escalate to the Account Manager
+- Data instructions, client words, repeats: [submitting](submitting.md).
 - Goal, budget and baseline cannot all hold: send the arithmetic;
   never soften a target silently.
 - Claims, regulated sectors or consent: the compliance owner
@@ -245,5 +246,4 @@ Checklists and reference:
 - [M14 index](library/m14/index.md): read for ladder, channel mix, levers.
 - [L3 index](library/l3/index.md), [G9 index](library/g9/index.md): read.
   Arabic questionnaire release, short-window mix model: the G9 index.
-Load [taste](../taste/SKILL.md) for the category-benchmark method before
-routes.
+Load [taste](../taste/SKILL.md) for the category-benchmark method.
