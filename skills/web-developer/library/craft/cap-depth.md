@@ -147,5 +147,6 @@ from this layered landscape. What matches: overlapping planes at
 distinct depths, a focal plane that changes, pointer response. What
 is missing: modelled 3D objects, real-time lighting and material
 variety, scene transitions. The renders are real but plain: smooth
-procedural terrain, no vegetation or props, plasticky rock. Tier-1 realism needs the
+procedural terrain, no vegetation or props, plasticky rock.
+Tier-1 realism needs the
 3D recipes (`3d-*.md`) on top of this rig.
