@@ -132,6 +132,17 @@ Sheets cost each kind on its dearest model.
 - The page shows a first-month USD 1 offer on plans: introductory, never
   used.
 
+## Search visibility data fees, read 2026-12-14
+- OpenAI web search USD 10 per 1,000 calls plus content tokens at the
+  model rate; gpt-6.3-astra USD 8 in, 40 out per million [S35495].
+- Perplexity web search USD 0.0025 a call [S35496].
+- DataForSEO Google SERP from USD 0.0006 a SERP, AI Mode included;
+  the AI Overview add-on not read `[unverified]` [S35497].
+- Gemini grounding USD 14 per 1,000 after 5,000 free a month [S5].
+- Resend Pro USD 20 a month, 50,000 emails [S35498]; Zernio Inbox
+  10,000 outbound messages a month included, then USD 1 per 10,000
+  [S23]; WhatsApp: Meta's per-message UAE rates not read `[unverified]`.
+
 ## Rivals' films read once
 - A read is Gemini 4 Carbon on the film at 100 tokens a second plus
   1,115 tokens of method in, 988 out: USD 0.042 for 45 seconds, plus

@@ -155,34 +155,35 @@ Frameworks:
 - [Two-part costing](frameworks/two-part-costing.md): the method for
   every quote, read first.
 - [Agent work](frameworks/average-agent-work.md): the stored figure.
+- [Service costs](frameworks/service-costs.md): other services, full
+  scope: search, scheduling, logo.
+- [Service costs 2](frameworks/service-costs-2.md): ads, community,
+  website, email.
 - [Method and formula](frameworks/method-and-formula.md): times five,
-  rounding, what is outside the total.
+  rounding, apart lines.
 - [Rate card](frameworks/rate-card.md): every unit price, date, source.
 - [Deliverable to services](frameworks/deliverable-to-service-map.md):
-  map a post type to agents and paid calls.
+  a post type to agents and calls.
 - [Scheduling month, worked](examples/scheduling-four-times-a-week.md):
   read for a scheduling sheet, x 5, VAT and the owner's range check.
 - [Service route lines](frameworks/service-route-lines.md): read for
   the lines of a logo, website, profile or scheduling order.
-- [Token counts](frameworks/token-budgets.md): read to count Claude
-  and Gemini tokens per run, and tool and server-tool overhead.
-- [Pass rate](frameworks/retries-and-rejects.md): the 90% allowance
-  and revision rounds.
+- [Token counts](frameworks/token-budgets.md): Claude and Gemini tokens
+  per run, tool overhead.
+- [Pass rate](frameworks/retries-and-rejects.md): 90% allowance, rounds.
 - [Currency](frameworks/currency-and-rounding.md): dirham rate, rounding.
-- [Shared and fixed costs](frameworks/shared-and-fixed-costs.md):
-  relays, hosting, subscriptions, sharing, month count.
+- [Shared and fixed costs](frameworks/shared-and-fixed-costs.md): relays,
+  hosting, subscriptions.
 - [Lines kept apart](frameworks/pass-through-lines.md): read for ad
   spend, permits, licences and printing.
-- [Price ladder and cuts](frameworks/price-ladder-and-cuts.md): read when
-  tiers are built or a client or rival asks for a lower price.
+- [Price ladder and cuts](frameworks/price-ladder-and-cuts.md): tiers,
+  lower-price asks.
 - [Price rule, no discount](frameworks/price-rule.md):
   read for cost x 5, the refusal of every discount, and margin.
 - [Client price and VAT](frameworks/client-price-and-vat.md): read for
   tiers, the month, 5% VAT and a client's ask for one figure.
-- [Media rates](frameworks/media-rates.md): read to plan reach from a
-  dated rate.
-- [UAE benchmarks](frameworks/uae-benchmarks.md): read to place a
-  package against published UAE agency ranges.
+- [Media rates](frameworks/media-rates.md): reach from a rate;
+  [UAE benchmarks](frameworks/uae-benchmarks.md): agency ranges.
 - [Coverage and film seconds](frameworks/coverage-and-film-seconds.md):
   read for takes, seconds generated and the rival reads.
 - [Resolution, 4K and resizes](frameworks/resolution-and-resizes.md):
@@ -231,8 +232,7 @@ Template, checklist, examples:
 Reference:
 - [UAE](uae.md): what the UAE changes; [Tools](tools.md): figure limits.
 - [Production and licences](library/g5/index.md): shoots, usage, fees.
-- [Ranges, vendor rules, control](library/m5/index.md): read for
-  classes, simulation, price mechanics, forecasts, margin bridge.
+- [Ranges, vendor rules, control](library/m5/index.md): simulation, forecasts.
 - [Sources](sources.md): read when tracing a tagged fact.
 - [G3 index](g3-index.md): read for price research, discounts and cost:
   [price research](frameworks/price-research.md),
