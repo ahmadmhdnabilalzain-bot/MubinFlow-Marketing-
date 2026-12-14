@@ -25,7 +25,10 @@ The store host had added one SPF record and the mail provider another.
 Pasted into the checker:
 
     ERROR SPF: 2 SPF records: merge to one
-    INFO DMARC: pct=25: only that share is enforced
+    WARN DMARC: pct=25 is not in RFC 9989; use t=y to stage;
+      some receivers still read pct
+
+(The checker prints the WARN on one line; wrapped here.)
 
 The fix: one record listing both senders and ending `~all`; DMARC left at
 `p=none` with a report mailbox for three weeks, then quarantine. Rerun

@@ -98,6 +98,12 @@ R 128. The meter reads: programme -23.1 LUFS, maximum short-term
   If the sound designer cannot hold the idea at that level, say so
   to the client; do not ship over the limit.
 
+## Full source
+
+The full source of broadcast levels, documents and tolerances is
+sound-designer's `frameworks/broadcast-loudness-documents.md` (plain
+text; this file keeps only the short-form numbers).
+
 ## Traps
 
 - Reporting only integrated loudness for a 20 second spot.

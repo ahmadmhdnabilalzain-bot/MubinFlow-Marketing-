@@ -21,7 +21,8 @@ input. An item with no input is never `pass`.
 - [ ] Nothing flashes more than three times in any second: read on
   the source or a frame-by-frame export; on a flattened export or a
   stills viewer write `not checked: flash limit` with the owner (film
-  editor), never `pass`.
+  editor), never `pass`. Tests: colourist pack file
+  `frameworks/photosensitivity-flash-tests.md` (plain text).
 
 ## Viewer
 - [ ] Every question is cited with sureness and times, or held.
