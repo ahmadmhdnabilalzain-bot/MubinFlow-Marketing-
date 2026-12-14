@@ -4,6 +4,7 @@ Techniques 56 to 62 of the [catalogue](index.md): split, stagger, scramble,
 variable axes, kinetic type, Arabic-safe.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - kinetic type rows, typewriter by clip: line 15

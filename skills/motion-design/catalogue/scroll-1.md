@@ -4,6 +4,7 @@ Techniques 27 to 34 of the [catalogue](index.md): reveal, pin, scrub,
 parallax, horizontal scroll, sequences, masks.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - reveal on enter (intersectionobserver), reveal with view() timeline: line 15
@@ -50,9 +51,10 @@ document.querySelectorAll('.rv').forEach(n=>io.observe(n));
 ## 28. Reveal with view() timeline
 
 - Looks: An element fades and rises as it crosses the lower third.
-- Fits: The same reveal with no JavaScript; Chrome and Edge.
-- Not for: Where Safari or Firefox must match (guard with @supports).
-- Near alternative: an observer reveal (27), for Safari and Firefox parity.
+- Fits: The same reveal with no JavaScript; Chrome 115, Firefox 159 and
+  Safari 26 or later [S17806][S17807].
+- Not for: Phones older than those versions (guard with @supports).
+- Near alternative: an observer reveal (27), for older Safari and Firefox.
   [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S900][S913]

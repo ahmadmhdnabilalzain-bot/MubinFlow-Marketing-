@@ -119,6 +119,9 @@ Pick the delivery route by the brief. [judgment]
   privacy review. Does not fit a page that must work with no third
   party request, nor one that promises no external calls; and it adds a
   connection on a slow UAE mobile link. Near alternative: self-host.
+  Read 2026-12-14 [S17806][S17807]: its `display` parameter should be
+  set (not left at auto); `text=` returns a file up to 90 percent
+  smaller for a logo or a heading; v2 takes variable axis ranges.
 - Self-hosted WOFF2 (unmodified, or subset and renamed if the family
   reserves a name): fits every production site; first-party, cacheable,
   one connection. Costs a build step and a licence folder.

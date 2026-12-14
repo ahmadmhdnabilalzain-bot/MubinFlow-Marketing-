@@ -4,6 +4,7 @@ Techniques 1 to 8 of the [catalogue](index.md): hover, press, toggles, menus,
 sheets and loaders.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - hover lift, press squish: line 15

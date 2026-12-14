@@ -4,6 +4,7 @@ Techniques 16 to 21 of the [catalogue](index.md): page and route transitions,
 shared-element moves, list and grid moves.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - view transition cross-fade: line 17
