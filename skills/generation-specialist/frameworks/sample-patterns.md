@@ -223,3 +223,23 @@ which way shadows fall and the ground colour that bounces into them.
 5. Generate the sequence; check each shot's first and last frame against
    the design block, then listen once with the picture off.
 6. Redo one shot, not the whole film, when one shot fails.
+
+## Choosing
+
+Pick what to take from the patterns by the piece:
+
+- A film shot or sequence: the anchor and the quality bar set the
+  standard to hold the attempt against; the pattern for the piece type
+  gives the structure.
+- A still: the stills rows and the first-check list.
+- Review of any piece: the first-check list (faults the viewer
+  named) before the first look at taste.
+- Near alternative: imitate the anchor's shots. Wrong; the anchor is
+  a bar for quality and reading, not a shot list (and it is another
+  maker's work).
+
+## Decision rule
+
+Hold every attempt against the bar and the first-check list. If the
+piece fails one named fault, change the layer that caused it
+(`fault-causes.md`), not the whole prompt.

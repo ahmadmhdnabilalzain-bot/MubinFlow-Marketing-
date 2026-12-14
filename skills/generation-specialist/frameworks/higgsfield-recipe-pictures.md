@@ -108,3 +108,21 @@ change the shot (crop or a simpler grip), not the same words again.
 - Shadow and bounce light wrong against a coloured ground: state the
   ground colour bouncing into the shadow.
 - Label text unreadable: composite the real label.
+
+## Choosing
+
+Pick the picture model by the job:
+
+- Words, a layout, a count, a brand colour: GPT Image 2.6 spec.
+- A still set that must match: one style lock, one model for the
+  whole set.
+- A photographic scene with a real product: reference the product
+  and check fidelity; composite if it fails.
+- A 4:5 social still: the method at work section; check the crop at
+  4:5 and 9:16.
+- Near alternative: pick by look. Test one asset on the exact brief.
+
+## Decision rule
+
+Use the structure that held in the best viewed stills; depart from it
+only when the brief demands a field the structure lacks.

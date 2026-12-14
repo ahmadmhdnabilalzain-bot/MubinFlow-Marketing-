@@ -64,3 +64,20 @@ colour grade (Cinema Studio), or keyframes in order or a held character
   as a look cue only [S89].
 - Fault: eye sparkle becoming harsh pixels; a rotating eye warping its
   mesh: say "pure rotation about one axis; the body stays still".
+
+## Choosing
+
+Pick by what the brief controls:
+
+- A named camera, lens, era, light plan or grade: Cinema Studio 4.0;
+  3.5 only when 4.0 reads the plan wrongly.
+- Keyframes in a fixed order, or a held character across shots: Kling
+  3.0; Kling 4.0 when the table shows a field 3.0 lacks.
+- An open look with no camera plan: not this recipe; use Seedance.
+- Near alternative: Cinema Studio for everything cinematic. Wrong
+  when the brief gives keyframes; Kling holds order better.
+
+## Decision rule
+
+Name the control the brief gives (camera, keyframes, character). The
+model that exposes that control wins; if none does, change the brief.

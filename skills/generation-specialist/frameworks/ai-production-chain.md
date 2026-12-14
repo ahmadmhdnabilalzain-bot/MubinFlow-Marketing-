@@ -84,3 +84,23 @@ rows 2 to 5; the rest are named so a reviewer can see the whole.
 - Treating auto-captions or an AI rough cut as final.
 - Upscaling before lip sync, and losing the credential on re-export.
 - Passing the cut to the editor with no still, so nothing can be re-made.
+
+## Choosing
+
+Pick who does a step by what it needs:
+
+- A step with a model call: the Generation Specialist, inside the
+  signed plan.
+- A step with a client asset (a photograph, a mark): supplied by the
+  client, logged.
+- A step that is a finish (cut-out, relight, colour, sound): the
+  named role's pack.
+- A step that needs a person to build or release outside the host:
+  the chain says so; do not assume it.
+- Near alternative: one tool for the whole chain. Wrong; each step has
+  its own check.
+
+## Decision rule
+
+Every row has an owner and a check. A row with neither is a gap in the
+plan, to be closed before the first paid call.

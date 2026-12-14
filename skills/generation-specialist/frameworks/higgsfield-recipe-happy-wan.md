@@ -142,3 +142,21 @@ each tier; keep the cheaper if the shot passes [judgment].
   accepted still and repeat the cast's references; identity falls away
   past about 30 s [judgment]. Whether extend keeps a face is unproven:
   test two shots at delivery settings first (4db).
+
+## Choosing
+
+Pick the route by length and cast:
+
+- 20 to 45 s in one pass, many shots, one cast: Happy Wan, with its
+  settings and the six-shot method.
+- A stitched 45 s from separate clips: the reference route, with the
+  first and last frame of each clip as the joint.
+- Joining clips already made: `video_extend`, one join at a time.
+- Under 15 s, one shot: Seedance; Happy Wan costs more for no gain.
+- Near alternative: several short clips cut together. Right when the
+  cast must be sharp in every shot; one long pass drifts more.
+
+## Decision rule
+
+If one face must stay identical for 30 s or more, test the first
+and last 10 frames of a pass before the rest is paid.

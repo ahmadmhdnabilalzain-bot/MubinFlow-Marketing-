@@ -121,3 +121,22 @@ film changes the spec; the grammar and dialect do not.
 - 2.0 `std` at 4k for a clip of 15 s or less (prove it first).
 - Flash only for a look test; never a client shot.
 - Ad Multiplier Recreate for variants of an ad that is ours and cleared.
+
+## Choosing
+
+Pick the Seedance variant by the shot:
+
+- A default film shot (text, image or reference): Seedance 2.5 with
+  labelled blocks.
+- A shot that 2.5 reads wrongly: 2.0, per the last section.
+- A batch of ad variants: Ad Multiplier, only where the plan names
+  it.
+- A cheap look test: Flash.
+- Edit or extend a clip: the edits section, not a regenerate.
+- Near alternative: another family. Only when the shot's hardest demand
+  is outside Seedance's rows (`higgsfield-cookbook-2.md`).
+
+## Decision rule
+
+Labelled blocks beat one paragraph. If the first attempt fails, change
+one block, not the whole text.

@@ -200,3 +200,23 @@ Taking a look from someone else's film is allowed; copying it is not
   [film prompt anatomy](film-prompt-anatomy.md) is unchanged.
 - Hand faults in stills: the older note says nearly half; the rows
   show 14 of 61 and 3 of 18 (hands and fingers alone, 10 of 61).
+
+## Choosing
+
+Pick the layer to work on by what the model is doing wrong:
+
+- It ignores a field: grammar (layer 4); reorder, label, shorten.
+- It reads a word differently from the next model: dialect (layer 5);
+  write per family, never one prompt for all.
+- You cannot tell if a prompt is ready: layer 6, the lint and the
+  pre-spend checks, before any paid attempt.
+- You want a client's look: the borrowing section; take the structure,
+  never the frames.
+- Two samples disagree: the disagreement section; test one asset.
+- Near alternative: lengthen the prompt. Rarely helps; the model
+  weights the start and the labelled blocks.
+
+## Decision rule
+
+Run the layer 6 check on every prompt before paying. A prompt that
+fails the lint is rewritten, not submitted.

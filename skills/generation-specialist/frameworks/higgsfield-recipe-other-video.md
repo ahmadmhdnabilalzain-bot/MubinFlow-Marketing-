@@ -81,3 +81,21 @@ the plan free (stills, storyboard); no test clip.
   character's proportions and "low-angle action tracking, quick cuts".
 - Gemini Omni Flash: no public sample found; use the facts file; a plan names it
   only with a dated source, never a test clip.
+
+## Choosing
+
+Pick the family by the one thing it does best in the samples:
+
+- MAGI-2 or MiniMax H3: when the spec fits their rows and Seedance
+  has failed on the same shot twice.
+- Kling 3.0 Turbo or Hailuo: drone and tour shots, fast and cheap.
+- Veo 3.1: when native sound in one pass matters.
+- FLUX 3 Video, Grok, Wan 3.0, Gemini Omni: only with a fresh test
+  on one asset; samples are few (some zero).
+- Near alternative: the default film model. Right unless a row above
+  names a specific reason.
+
+## Decision rule
+
+Where the samples are fewer than five, treat the row as a hint and
+test one asset before the plan names the model.

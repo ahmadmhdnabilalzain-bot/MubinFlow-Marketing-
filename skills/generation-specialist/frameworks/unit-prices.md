@@ -49,3 +49,22 @@ Method: made seconds x price = first pass; x attempts = worst case;
 add the 15 per cent hold; compare with the reserve. Say "table,
 2026-12-11" beside any figure taken here, and replace it with the
 host's dated estimate before the plan is signed.
+
+## Choosing
+
+Pick the price source by what you are doing:
+
+- Sizing a reserve before the host answers: this sheet, dated.
+- A quote or a budget sent to a client: the host's estimate per exact
+  request; never this sheet.
+- Comparing two models: unit price times seconds times attempts,
+  with the attempt budget from the ladder (`higgsfield-cookbook-4.md`).
+- A price that looks wrong: re-read the maker's page; do not fix it
+  from memory.
+- Near alternative: use last month's quote. Prices change; the date on
+  the row is the point.
+
+## Decision rule
+
+Every figure carries its date. A figure older than a month is a
+placeholder, not a number a plan may use.
