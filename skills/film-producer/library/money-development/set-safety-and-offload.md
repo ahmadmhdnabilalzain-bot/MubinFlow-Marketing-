@@ -56,6 +56,8 @@ clip at their desk.
    `sha256sum -c ../manifest.sha256` in each copy. On a good copy
    it printed `A001_C001.mp4: OK`; after one byte was changed in a
    copy it printed `FAILED` and "1 computed checksum did NOT match".
+   For a record that travels with the media: ASC MHL, flags in
+   `playbooks/storage-and-disclosure.md`.
 3. **Probe.** `ffprobe -v error -show_entries
    stream=codec_name,width,height,r_frame_rate,duration -of
    default=nw=1 file` gave `h264`, `320`, `180`, `25/1`, `2.000000`

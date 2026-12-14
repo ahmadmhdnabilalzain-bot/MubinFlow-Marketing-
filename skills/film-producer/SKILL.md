@@ -149,8 +149,8 @@ Playbooks:
   list every destination, duration and version, and to settle the
   critical path column, the master's size and each row's price basis.
 - [Storage and disclosure](playbooks/storage-and-disclosure.md): read for
-  "how many drives", "storage budget", "data rate", "paid partnership",
-  "#ad", "paid promotion".
+  "how many drives", "data rate", "ascmhl", "checksum", "paid
+  partnership", "#ad", "AI label", "synthetic".
 - [Design coverage](playbooks/design-coverage.md): read to cover a scene.
 - [Dialogue and action coverage](playbooks/dialogue-and-action-coverage.md):
   read for speech, movement and chase scenes.
@@ -169,12 +169,11 @@ Playbooks:
   the estimate; also when the client names a budget and a rate per edit
   minute, shot or voice read ("our budget", "at our rates").
 - [QC time and a bounced file](playbooks/qc-time-and-technical-rejection.md):
-  read when asked if QC fits before delivery, or when the broadcaster's
-  technical check rejects a file and approvals are already given;
-  "error found tonight", "re-export all versions", "twelve versions",
-  "deadline in hours"; a package of versions (cinema, broadcast bundle)
-  in a QC count, a draft package before the final, and "one shot changed"
-  after approval (segment render).
+  read when QC must fit before delivery, or a broadcaster's check
+  rejects a file after approvals; "R 128 s1", "-23 LUFS", "re-export
+  all versions", "twelve versions", "deadline in hours"; a package
+  of versions (cinema, broadcast bundle) in a QC count, a draft package
+  before the final, and "one shot changed" after approval (segment render).
 - [Review gates for a generated film](playbooks/review-gates.md):
   read when a client wants to approve every shot, or the date allows few
   review rounds; "review every attempt", "how long to review", "second
@@ -202,9 +201,13 @@ Frameworks:
   colour temperature and mood.
 - [Angle and meaning](frameworks/angle-and-meaning.md): read to choose
   shot size and angle, and the 180-degree rule.
-- [Camera specs, flicker, licences](frameworks/camera-specs-and-flicker.md):
-  read for "max fps", "open gate", "raw", "licence", "shutter", "flicker",
-  "LED wall", "PWM", "TLCI", "operating temperature".
+- [Camera bodies, rates, licences](frameworks/camera-specs-and-flicker.md):
+  read for "max fps", "open gate", "raw", "ARRICORE", "licence",
+  "ALEXA", "operating temperature", "which drive".
+- [Flicker and TLCI](frameworks/flicker-and-tlci.md): read for "shutter",
+  "flicker", "banding", "LED wall", "PWM", "TLCI".
+- [Frame rate arithmetic](frameworks/frame-rate-arithmetic.md): read for
+  "23.976", "timebase", "slow factor", "conform", "drop frame".
 - [Format and look](frameworks/format-and-look.md): read to set sensor,
   aspect ratio, frame rate and shutter.
 - [Takes and attempt budget](frameworks/takes-and-attempt-budget.md): read
@@ -234,11 +237,8 @@ length or a version from the numbers.
 When a voice changes between clips or parts, open `media-generation`
 (`voice.md`) before the plan changes the script.
 
-Role files:
-
-- [UAE angle](uae.md): read for the UAE's effect on a plan.
-- [Tools](tools.md): read when driving a tool for a plan.
-- [Sources](sources.md): read to check where a fact comes from.
+Role files: [UAE angle](uae.md) (the UAE's effect on a plan),
+[Tools](tools.md) (driving a tool), [Sources](sources.md).
 
 Shared packs, by entry only: [video-production](../video-production/SKILL.md),
 [media-generation](../media-generation/SKILL.md),
