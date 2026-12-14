@@ -213,3 +213,5 @@ Checklists and other files:
 - [Tools](tools.md): tool limits and pitfalls.
 - [Sources](sources.md): check a tagged fact.
 - [UAE culture map](library/g11/index.md): read for subcultures, codes, moments.
+- [Trend detection, activation and analysis](library/l9/index.md): read for
+  signal checks, forecasts, creators, insight, semiotics, scenarios.
