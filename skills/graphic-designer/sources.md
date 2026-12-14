@@ -1809,3 +1809,79 @@ Every source used in this pack. Tags in the pack are source ids.
 - tier: P
 - supports: 1.91:1 horizontal, 4:5 and 9:16 vertical ratios for
   mobile ads; check the Ads Guide per placement
+
+## S18700
+- title: Colorimetry Part 6: CIEDE2000 colour-difference formula
+- publisher: CIE
+- url: https://cie.co.at/publications/colorimetry-part-6-ciede2000-colour-difference-formula
+- published: 2014
+- retrieved: 2026-12-14
+- tier: P
+- supports: Delta E 2000 is the standard colour-difference formula;
+  ISO/CIE 11664-6:2022 replaces the 2014 edition
+
+## S18701
+- title: Inkscape 1.4.4 release notes
+- publisher: Inkscape
+- url: https://inkscape.org/release/inkscape-1.4.4/
+- published: 2026-05-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: current stable version 1.4.4; session ran 1.2.2 (S5126)
+
+## S18702
+- title: Scribus PDF/X-3 export (wiki and manual)
+- publisher: Scribus project
+- url: https://wiki.scribus.net/canvas/Creating_a_PDF/X-3_file
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: [unverified] page refused the read (bot check); PDF/X-3
+  export steps stay as run in S5126
+
+## S18703
+- title: WhatsApp stickers (Android README), re-read
+- publisher: WhatsApp
+- url: https://raw.githubusercontent.com/WhatsApp/stickers/main/Android/README.md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 512 x 512 px; 100 KB static, 500 KB animated; tray 96 x 96
+  px, 50 KB; 3 to 30 stickers per pack
+
+## S18704
+- title: Adaptive icons, re-read
+- publisher: Android Developers
+- url: https://developer.android.com/develop/ui/views/launch/icon_design_adaptive
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: layers 108 x 108 dp; 66 x 66 dp never clipped
+
+## S18705
+- title: Gmail is clipping my email, re-read
+- publisher: Mailchimp
+- url: https://mailchimp.com/help/gmail-is-clipping-my-email/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gmail clips messages over 102 KB
+
+## S18706
+- title: Sharing best practices: images
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/sharing/webmasters/images/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link-preview image at least 1200 x 630 px, under 8 MB
+
+## S18707
+- title: Image resolution of photos you share on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1631821640426723
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: photos kept up to 1080 px wide; ratio 1.91:1 to 3:4;
+  larger files sized down, others cropped to a supported ratio

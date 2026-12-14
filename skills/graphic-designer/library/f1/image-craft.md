@@ -1,6 +1,8 @@
 # Playbook: image craft, from brief to hand-in
 
-Verified: 2026-12-14
+Verified: 2026-12-14 (settings sit in the linked files; figures here
+are [judgment] unless a source id follows: icon sizes [S5116][S5117],
+sticker and email limits in the example files).
 
 ## Trigger
 
@@ -60,7 +62,7 @@ placements and safe zones from `platform-specs`.
 - A repeated small symbol: an icon set; a repeated surface: a pattern.
 - A client who must see it on a pack, sign or vehicle: a mockup, flat
   first, photographic or 3D only after direction is agreed.
-- A photograph with a defect: retouch if under 5% of the area and the
+- A photograph with a defect: retouch if under 5% of the area [judgment] and the
   defect is not the product; otherwise reshoot.
 - A free tool or a paid one: free first ([free tool route](free-tool-route.md));
   name any paid step as needs the owner.
@@ -107,6 +109,11 @@ mockup: one hour [judgment].
   filter.
 
 ## Traps
+
+- Quoting a platform limit from this file: it lives in the tool or
+  format file with its date; link, never copy.
+- Icons sized from memory: Android adaptive layers are 108 dp with
+  66 dp safe [S18704]; stickers 512 px [S18703].
 
 - Icons that pass at 64 px and fail at 24.
 - A mockup shown as the real product.

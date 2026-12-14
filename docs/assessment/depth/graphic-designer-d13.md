@@ -199,3 +199,21 @@ the sector files, brand-presence, wayfinding follow-ups.
 2>3 library/f1/grids.md, density-and-rhythm.md, photo-direction.md.
 Still 2: photo.md, m7 brand-guidelines-authoring, brief-to-handin,
 choosing-format-medium-finish (process files, no vendor page).
+
+## D68 (read today, 2026-12-14)
+
+Reads: CIE Delta E page, Inkscape 1.4.4 release page, WhatsApp sticker
+README, Android adaptive icons, Mailchimp Gmail clipping, Meta sharing
+images. Unreadable: Scribus wiki and manual (bot check) [unverified].
+1>3 library/j10/marsa-pack-proof-and-lettering.md (Delta E read).
+1>3 library/j10/print-and-site-to-handoff.md (links, floor [judgment]).
+1>2 library/j10/waha-clinic-wayfinding.md (no UAE sign rule read).
+0>3 library/f1/image-craft.md, layout-craft.md.
+1>2 library/f1/free-tool-route.md, daleel-free-tool-brochure.md
+(Scribus unverified), marjan-pattern-and-mockup.md (foil limits
+judgment).
+0>3 library/f1/rimal-share-sticker-email.md.
+0>3 library/f1/sahaab-retouch-and-icons.md (iOS icon page not read).
+D68 later: 1>2 playbooks/paid-ads.md, social-carousel.md (Instagram
+photo size read; Meta Ads Guide 404 today, [unverified]).
+1>2 playbooks/prepare-print-files.md (Verified line, sources linked).

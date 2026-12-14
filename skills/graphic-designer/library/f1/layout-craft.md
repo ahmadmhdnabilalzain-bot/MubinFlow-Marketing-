@@ -1,6 +1,8 @@
 # Playbook: layout craft, from grid to hand-in
 
-Verified: 2026-12-14
+Verified: 2026-12-14 (limits read in the format files: email clipping
+102 KB [S18705], sticker limits [S18703], link preview 1200 x 630
+[S18706]; grid and effort figures are [judgment]).
 
 ## Trigger
 
@@ -100,6 +102,10 @@ hours [judgment].
   piece repeats monthly.
 
 ## Traps
+
+- An email over 102 KB: Gmail clips it [S18705]; keep the HTML lean.
+- A share image under 1200 x 630 px looks soft on high resolution
+  screens [S18706].
 
 - A grid that works in English and breaks on Arabic line length.
 - Styles overridden by hand, then lost on update.

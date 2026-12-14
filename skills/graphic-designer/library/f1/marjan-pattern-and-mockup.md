@@ -1,6 +1,8 @@
 # Worked example: pattern, mockup and illustration for a date boutique
 
-Verified: 2026-12-14
+Verified: 2026-12-14 (the tile run is from [S5126]; Inkscape current
+stable 1.4.4 [S18701]; line widths 0.25 and 0.4 pt are [judgment],
+the foil supplier's minimum wins).
 
 Client: Marjan Dates Boutique (fictional, invented for this example),
 Sharjah. Job: a gift box with a pattern and an illustrated card, shown
@@ -70,6 +72,9 @@ Mockup ([mockups](mockups.md)):
 - A different category: reuse the method, not the star.
 
 ## Traps
+
+- Foil lines thinner than the supplier's minimum fill in; ask for it.
+- A Node-made tile proves the repeat only, not the print result.
 
 - Pattern repeat that shows seams at print size.
 - A mockup with a finish the printer cannot make.

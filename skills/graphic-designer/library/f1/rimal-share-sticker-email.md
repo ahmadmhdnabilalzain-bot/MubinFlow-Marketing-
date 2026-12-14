@@ -1,6 +1,7 @@
 # Worked example: share image, sticker pack and email for Rimal Roastery
 
-Verified: 2026-12-14
+Verified: 2026-12-14 (sticker limits [S18703]; email clipping
+[S18705]; link preview [S18706]; Open Graph [S5120]).
 
 Client: Rimal Roastery (fictional fixture client). Job: a launch of a
 cardamom-and-date seasonal blend, three assets from one look. Playbook:
@@ -39,8 +40,9 @@ Sticker pack ([stickers](stickers.md)):
 Email ([email](email-design.md)):
 - Chosen: one column at 600 px, hero image, three short lines, a
   button, a footer with unsubscribe; HTML kept lean.
-- Not an image-only email: 62% of opens come from Apple Mail, which
-  shows images by default, but a text-first message still reads when
+- Not an image-only email: the example assumes many opens
+  come from clients that show images by default [judgment], but a
+  text-first message still reads when
   images are off or forwarded.
 - Not a magazine layout: one offer, one button.
 - Dark mode: a transparent PNG bag with a thin light edge, no white box
@@ -50,11 +52,13 @@ Email ([email](email-design.md)):
 
 The pack's script (`scripts/asset-spec-check.mjs`, ran 2026-12-13):
 - Share image 1200 x 630 px, 168,000 bytes: passes, no warnings.
-- Static sticker 512 x 512 px, 89,000 bytes: passes.
+- Static sticker 512 x 512 px, 89,000 bytes: passes (limit 100 KB
+  [S18703]).
 - Animated sticker 512 x 512 px, 430,000 bytes, `--animated`: passes
   (limit 500 KB).
-- Tray icon 96 x 96 px, 31,000 bytes: passes.
-- Email HTML 91,000 bytes: passes with a warning, over 80 KB; the team
+- Tray icon 96 x 96 px, 31,000 bytes: passes (limit 50 KB [S18703]).
+- Email HTML 91,000 bytes: passes with a warning, over 80 KB (the pack's
+  margin under Gmail's 102 KB clip [S18705]); the team
   cut a second hero variant to get under it.
 
 ## Open items
@@ -76,6 +80,10 @@ The pack's script (`scripts/asset-spec-check.mjs`, ran 2026-12-13):
 - Email: consent on record first.
 
 ## Traps
+
+- A sticker over 100 KB, or an animated one over 500 KB, is rejected
+  [S18703].
+- An email near 102 KB clips in Gmail [S18705].
 
 - A share image cropped differently by each app.
 - Stickers with text too small at chat size.
