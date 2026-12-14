@@ -3,7 +3,7 @@
 // request rule runs first, before any request is made; every attempt
 // is kept; the viewer looks at the file before it can be called usable.
 import {
-  MARKETING_MAKE_CALLERS, MarketingFileRef,
+  MARKETING_MAKE_CALLERS, MARKETING_MAKE_WEB_ARTIFACTS, MarketingFileRef,
   type MarketingGenerationAsset, type MarketingMediaMakeInput,
 } from "@payroll/contract";
 import {
@@ -37,11 +37,16 @@ function door(env: MarketingToolEnv, i: Input): MarketingToolAnswer | null {
     return marketingToolNo("other-client", "not the task's client");
   }
   const who: readonly string[] = MARKETING_MAKE_CALLERS[i.act];
-  const mine = who.includes(run.agent) && run.task.agent === run.agent
+  const web: readonly string[] = MARKETING_MAKE_WEB_ARTIFACTS;
+  const place = run.agent !== "web-developer"
+    || (i.act === "make" && web.includes(run.task.artifact));
+  const mine = who.includes(run.agent) && place
+    && run.task.agent === run.agent
     && (i.act === "judge" || (run.task.key === i.piece
       && run.step.by === run.agent));
   return mine ? null : marketingToolNo("not-your-task", i.act === "make"
-    ? "only the generation specialist makes, in the task of its piece"
+    ? "only the generation specialist, or the web developer in a landing "
+      + "page build, makes, in the task of its piece"
     : "only the quality reviewer judges an attempt");
 }
 

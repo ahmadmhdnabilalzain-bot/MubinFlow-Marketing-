@@ -25,6 +25,17 @@ def script_path(root, rel):
     return p
 
 
+def _unsafe(v):
+    """Any string in the job that climbs out of its folder."""
+    if isinstance(v, str):
+        return v.startswith("/") or ".." in v.replace("\\", "/").split("/")
+    if isinstance(v, dict):
+        return any(_unsafe(x) for x in v.values())
+    if isinstance(v, list):
+        return any(_unsafe(x) for x in v)
+    return False
+
+
 def _texture_fix(work, files):
     """Point a shot's textureDir at the image's own textures."""
     tex = os.environ.get("STUDIO_TEXTURE_DIR", "")
@@ -36,6 +47,8 @@ def _texture_fix(work, files):
             data = json.loads(p.read_text())
         except ValueError:
             continue
+        if _unsafe({k: v for k, v in data.items() if k != "textureDir"}):
+            raise ValueError("a name in the job climbs out of its folder")
         if isinstance(data, dict) and "textureDir" in data:
             data["textureDir"] = tex
             p.write_text(json.dumps(data))

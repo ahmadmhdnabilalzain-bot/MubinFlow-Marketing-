@@ -6,6 +6,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { coffeeShot } from "@payroll/marketing-studio-three-d";
 import { routeShot } from "../src/route-shot";
+import { runpodShotEngine, runpodShotGuard } from "../src/runpod-shot";
 
 const fake = (log: string[]) => ({ name: "blender" as const,
   available: async () => ({ ok: true }),
@@ -32,4 +33,27 @@ describe("a shot through the RunPod Blender seam", () => {
     await routeShot(input({ runpodBlender: fake(log) }));
     expect(log).toEqual([]);
   }, 120_000);
+});
+
+
+const cfg = (o: object = {}): any => ({ endpointId: "ep_x",
+  openKey: async () => "k-test-0003", secondsPerFrame: 3,
+  microsPerSecond: 372, capMicros: 50_000, ...o });
+
+describe("the host's RunPod shot engine", () => {
+  it("refuses without a measured rate, and over the cap", () => {
+    expect(runpodShotGuard(cfg({ secondsPerFrame: undefined }), 1))
+      .toContain("not estimated");
+    expect(runpodShotGuard(cfg(), 10)).toBeUndefined();
+    expect(runpodShotGuard(cfg(), 100)).toContain("over the cap");
+  });
+  it("says so when the key is not stored, and sends nothing", async () => {
+    const seen: string[] = [];
+    const e = runpodShotEngine(cfg({ openKey: async () => null,
+      fetch: async (u: string) => { seen.push(u); return {} as any; } }));
+    await expect(e.render(coffeeShot({ width: 270, height: 480,
+      seconds: 1 }, 1), { outDir: mkdtempSync(path.join(tmpdir(), "rp-")),
+      from: 1, to: 1 })).rejects.toThrow("key is not stored");
+    expect(seen).toEqual([]);
+  });
 });

@@ -69,6 +69,16 @@ def _script(raw):
     return s
 
 
+def _safe_arg(x):
+    """No absolute path, no .. segment; {work} only as a leading
+    folder, so the script writes and reads inside the work folder."""
+    if "{work}" in x and not (x.startswith("{work}/")
+                              and "{work}" not in x[7:]):
+        return False
+    return not (x.startswith("/") or ".." in x.split("/")
+                or "\\" in x)
+
+
 def _args(raw):
     a = raw.get("args", [])
     if not isinstance(a, list) or len(a) > MAX_ARGS:
@@ -76,6 +86,8 @@ def _args(raw):
     for x in a:
         if not isinstance(x, str) or len(x) > MAX_ARG or "\0" in x:
             raise JobError("each arg must be a short string")
+        if not _safe_arg(x):
+            raise JobError("a path arg must stay inside {work}")
     return list(a)
 
 

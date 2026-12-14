@@ -32,7 +32,11 @@ is a path inside `/app/scripts` (the image copies
 `files` are written into a work folder first; `{work}` in an arg is
 that folder; every `png`, `jpg`, `exr`, `json` and `txt` the script
 leaves in `<work>/<collect>` comes back, as base64 (text as text) or,
-where `put_urls` names it, uploaded by PUT to that https address. A
+where `put_urls` names it, uploaded by PUT to that https address.
+Uploads are off unless the endpoint env `STUDIO_PUT_HOSTS` lists the
+host (comma separated); the host must resolve to public addresses and
+redirects are not followed. Path args must start with `{work}/` and
+climb nowhere; a job that names a path with `..` is refused. A
 `textureDir` in a `.json` file is pointed at `/app/assets`.
 
 A refusal or failure comes back as `{error: "..."}`, which Runpod

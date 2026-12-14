@@ -16,9 +16,12 @@ import { createEmailConnector } from "@payroll/marketing-connect-email";
 import { createWhatsAppConnector }
   from "@payroll/marketing-connect-whatsapp";
 import {
-  createGeneratingMedia, type FirstShotGate, type ProviderId,
+  createGeneratingMedia, priceOf, RUNPOD_STUDIO_PRICES, type FirstShotGate,
+  type ProviderId,
 } from "@payroll/marketing-media-gen";
-import { createStudioMedia } from "@payroll/marketing-media-studio";
+import {
+  createStudioMedia, runpodShotEngine,
+} from "@payroll/marketing-media-studio";
 import type { Source } from "@payroll/marketing-field-library";
 import type { SqlRunner } from "@payroll/marketing-host-pg";
 import { choosePay } from "@payroll/marketing-pay-stripe";
@@ -115,17 +118,31 @@ function media(d: VendorDeps, firstShot: FirstShotGate): MarketingMedia {
     = {};
   for (const [name, id] of [["google", "google"], ["openai", "openai"],
     ["fal", "fal"], ["higgsfield", "higgsfield"],
-    ["elevenlabs", "elevenlabs"]] as const) {
+    ["elevenlabs", "elevenlabs"], ["runpod", "runpod"]] as const) {
     const c = m[name];
     if (gate(d, `vendor:media:${name}`, !!c?.on, c?.keySecret)) {
       slots[id] = slot(d.vault, c?.keySecret);
     }
   }
-  const inner = createStudioMedia({ files: d.ports.files, clock: d.clock });
+  const rp = m.runpod;
+  const shots = rp?.on && rp.blenderShots && rp.endpointId
+    && slots.runpod?.ref ? { shotEngine: "runpod-blender" as const,
+      runpodBlender: runpodShotEngine({ endpointId: rp.endpointId,
+        openKey: () => d.vault.open(rp.keySecret),
+        secondsPerFrame: rp.secondsPerFrame,
+        microsPerSecond: priceOf(RUNPOD_STUDIO_PRICES,
+          "serverless:gpu-24gb-pro-second", 1),
+        capMicros: Math.round(rp.blenderMaxUsd * 1_000_000) }) } : {};
+  const inner = createStudioMedia({ files: d.ports.files, clock: d.clock,
+    ...shots });
   d.parts.on("media:studio", "renders on the studio; buys nothing");
   return Object.keys(slots).length === 0 ? inner : createGeneratingMedia({
     inner, firstShot, files: d.ports.files, clock: d.clock, keys: { secrets:
       d.ports.secrets, cap: d.cap.adapter, holder: d.config.holder, slots },
+    ...(rp?.on && rp.endpointId ? { runpodStudioEndpoint: rp.endpointId }
+      : {}),
+    ...(rp?.secondsPerImage ? { ceilings: { runpodStudioSecondsPerImage:
+      rp.secondsPerImage } } : {}),
     ...(d.http?.media ? { http: d.http.media } : {}) });
 }
 

@@ -107,3 +107,31 @@ class BlenderResult(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class Safety(unittest.TestCase):
+    def test_upload_hosts_are_allowlisted_and_public(self):
+        ok = lambda h, p: [(0, 0, 0, "", ("93.184.216.34", p))]
+        private = lambda h, p: [(0, 0, 0, "", ("10.0.0.5", p))]
+        u = "https://store.example/x"
+        self.assertTrue(handler.put_allowed(u, ["store.example"], ok))
+        self.assertFalse(handler.put_allowed(u, [], ok))
+        self.assertFalse(handler.put_allowed(
+            u, ["store.example"], private))
+        self.assertFalse(handler.put_allowed(
+            "http://store.example/x", ["store.example"], ok))
+        self.assertFalse(handler.put_allowed(
+            "https://other.example/x", ["store.example"], ok))
+
+    def test_job_names_cannot_climb_out(self):
+        import json
+        import os
+        d = Path(tempfile.mkdtemp())
+        (d / "job.json").write_text(json.dumps(
+            {"textureDir": "/x", "tex": "../../etc/passwd"}))
+        os.environ["STUDIO_TEXTURE_DIR"] = "/app/assets"
+        try:
+            with self.assertRaises(ValueError):
+                blender_job._texture_fix(d, {"job.json": ""})
+        finally:
+            del os.environ["STUDIO_TEXTURE_DIR"]

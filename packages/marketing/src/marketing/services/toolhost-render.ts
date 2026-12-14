@@ -2,7 +2,8 @@
 // or a shot to the render service and gets the measures and the
 // frames. Nothing is bought, published or sent to a client.
 import {
-  MARKETING_RENDER_ARTIFACTS, MarketingRenderOutput,
+  MARKETING_RENDER_ARTIFACTS, MARKETING_RENDER_WEB_ROUTE,
+  MarketingRenderOutput,
   type MarketingMediaRenderInput,
 } from "@payroll/contract";
 import { marketingCatalogueEntry } from "@payroll/engine/marketing";
@@ -29,9 +30,14 @@ const RENDER_PURPOSE = "media";
 
 const SIGNED = ["signed-off", "released"];
 
-function mayRender(env: MarketingToolEnv, piece: string):
+function mayRender(env: MarketingToolEnv, piece: string, route: string):
   MarketingToolAnswer | null {
   const { run } = env;
+  if (run.task.artifact === "landing-page-build"
+    && route !== MARKETING_RENDER_WEB_ROUTE) {
+    return marketingToolNo("not-your-task", "a landing page build renders "
+      + "3D shots only (route shot)");
+  }
   const made: readonly string[] = MARKETING_RENDER_ARTIFACTS;
   const row = run.task.artifact === "consult" ? undefined
     : marketingCatalogueEntry(run.task.artifact);
@@ -47,6 +53,9 @@ function mayRender(env: MarketingToolEnv, piece: string):
 async function planSigned(env: MarketingToolEnv, piece: string):
   Promise<MarketingToolAnswer | null> {
   const { run, ports } = env;
+  // A site build has no production plan: its renders are bounded by
+  // the per-task and per-piece limits and by the host's money check.
+  if (run.task.artifact === "landing-page-build") return null;
   const l = await ports.store.list(run.client, "document", (d) =>
     d.envelope.artifact === "production-plan" && d.key === piece
     && d.period === run.task.period);
@@ -76,7 +85,8 @@ type Ctx = { env: MarketingToolEnv; i: MarketingMediaRenderInput;
 /** `media_render`: one render of the caller's own piece. */
 export async function marketingToolRender(env: MarketingToolEnv,
   i: MarketingMediaRenderInput): Promise<MarketingToolAnswer> {
-  const early = mayRender(env, i.piece) ?? await planSigned(env, i.piece);
+  const early = mayRender(env, i.piece, i.route)
+    ?? await planSigned(env, i.piece);
   if (early) return early;
   const { run, ports } = env;
   const now = await ports.clock.now();

@@ -37,6 +37,10 @@ something to fill it.
 
 ## Generated photography with `media_make`
 
+You may call `media_make` (act `make` only) inside a landing page
+build task, for assets of a signed generation plan of your piece. You
+never judge your own attempt: the quality reviewer does.
+
 1. Name every picture in the generation plan before you ask: its
    place on the page, its size, its purpose (`draft` while you test
    composition, `finished` for the build) and its job (product alone,
@@ -83,6 +87,9 @@ and leave out what you do not [S39655].
 
 ## Blender with `media_render`
 
+Inside a landing page build task you may render the `shot` route
+only; scenes and compositions belong to the video and design makers.
+
 Ask for route `shot` with your shot source, mode `stills` first (one
 frame each at the times you name), then `draft`, then `final`. You do
 not choose the engine: the host's setting sends a shot to Three.js or
@@ -95,7 +102,10 @@ of a normal size, never a very large one.
 
 ## Where outputs go in a build
 
-Both tools store files with a provenance record. Use the stored file
+Both tools store files with a provenance record. Put the files in the
+site with `site_workspace`, then check the page with `site_check` and
+look at it at several widths with `widths` on `web_capture` or
+`site_look`; judge the picture in the layout, not alone. Use the file
 as the page's asset: export a WebP at the sizes the layout needs (a
 phone one and a wide one), keep the original, and write the alt text
 by hand. Do not hotlink the stored reference. A render that is a

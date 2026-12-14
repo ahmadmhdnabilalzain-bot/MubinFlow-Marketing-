@@ -96,3 +96,12 @@ class Kinds(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PathArgs(unittest.TestCase):
+    def test_paths_stay_inside_work(self):
+        validate(blend(args=["{work}/job.json", "--frames", "3:3"]))
+        for bad in ("/etc/passwd", "../x", "{work}/../x", "a/{work}/b",
+                    "{work}x/y", "{work}/a/../b"):
+            with self.assertRaises(JobError, msg=bad):
+                validate(blend(args=[bad]))

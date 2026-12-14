@@ -13,8 +13,11 @@ them there once.
 """
 import base64
 import fcntl
+import ipaddress
 import os
+import socket
 import subprocess
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -49,10 +52,35 @@ def _b64(b):
     return base64.b64encode(b).decode("ascii")
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+def put_allowed(url, hosts=None, resolve=socket.getaddrinfo):
+    """True only for https on an allowlisted host that resolves to
+    public addresses. STUDIO_PUT_HOSTS lists the hosts; none means no
+    upload is allowed at all."""
+    hosts = hosts if hosts is not None else [
+        h.strip().lower() for h in
+        os.environ.get("STUDIO_PUT_HOSTS", "").split(",") if h.strip()]
+    u = urllib.parse.urlsplit(url)
+    if u.scheme != "https" or not u.hostname or u.hostname not in hosts:
+        return False
+    try:
+        found = resolve(u.hostname, u.port or 443)
+    except OSError:
+        return False
+    return all(ipaddress.ip_address(f[4][0]).is_global for f in found)
+
+
 def _put(url, data):
+    if not put_allowed(url):
+        raise RuntimeError("put_urls host is not allowed for upload")
     req = urllib.request.Request(url, data=data, method="PUT",
                                  headers={"User-Agent": UA})
-    with urllib.request.urlopen(req, timeout=600) as r:
+    opener = urllib.request.build_opener(_NoRedirect)
+    with opener.open(req, timeout=600) as r:
         return r.status
 
 
