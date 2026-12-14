@@ -8,9 +8,9 @@ One fullscreen triangle, one `ShaderMaterial`, no textures unless the
 effect needs a real image. Starter code for the first pattern is in
 `templates/cap-shaders-starter/`: copy it with `site_workspace` act
 `seed`, then `install`, `build`, `preview`. It uses Vite, three r187
-and Lenis, nothing else. Four patterns below: `01-gradient`, `02-liquid`,
-`03-flow`,
-`04-glass`. Each has a phone tier and a poster for reduced motion.
+and Lenis, nothing else. Four patterns below: hero backdrop, hover
+reveal and transition, cursor fluid, glass over a real screen. Each has
+a phone tier and a poster for reduced motion.
 Finish every shader with the same two lines: film grain, then
 triangular dither (`src/glsl/finish.glsl`).
 
@@ -45,7 +45,7 @@ loop(stage, (t, dt) => { u.uTime.value = t; renderer.render(...); });
   is repeatable.
 - `window.__ready` flips after 3 frames; Playwright waits on it.
 
-## 01 Gradient mesh
+## Hero backdrop: gradient field
 
 Two-pass domain warp (Quilez): `q = fbm(p)`, `r = fbm(p + 1.2 q)`,
 `h = fbm(p + 1.4 r)`. Ramp by `h` through ink, deep, electric, rose,
@@ -67,7 +67,7 @@ worse. Low frequency plus gain 0.42 reads as silk. Keep the copy zone
 calm: mix toward ink by 0.62 behind text (left on desktop, bottom on
 phone). Grain is luminance weighted so shadows stay clean.
 
-## 02 Hover lens and liquid transition
+## Hover reveal and liquid transition
 
 Two screenshots of real pages (grab the real page with `site_look` or
 `web_capture` at 1280x800 and 390x844, 1.5x and 2.5x), mipmapped, anisotropic.
@@ -89,7 +89,7 @@ Pitfall: first values (push 0.075, noise 0.04, split 0.35) shredded
 every label. Distortion must stay under about 0.02 uv or the product
 screen stops being readable. Reveal contrast does the work, not warp.
 
-## 03 Cursor fluid
+## Cursor fluid
 
 Stable fluids (Stam): curl, vorticity confinement, divergence,
 12 to 24 Jacobi pressure iterations, gradient subtract, semi-Lagrangian
@@ -120,7 +120,7 @@ Idle "ghost" pointer drifts on a Lissajous path after 1.5 s without
 input, so a phone with no hover still moves. Pointer events only; keep
 `touch-action: pan-y` so scroll works.
 
-## 04 Raymarched glass over a real screen
+## Glass over a real screen
 
 A bevelled slab (rounded-box SDF, radius 0.15, half size 0.95 x 0.55 x
 0.16) is sphere-traced in front of a real interface screenshot. The
@@ -149,9 +149,9 @@ owner's rule bans blob and primitive-sphere subjects.
 `src/lib/chrome.js`, no GSAP. Lenis (`autoRaf`) feeds a scroll state
 `{p, v}`; `ease()` smooths it once per frame.
 
-- Scroll uniforms: 01 offsets the field and time; 02 adds to the
-  transition progress (button still flips it); 03 turns scroll speed
-  into three fluid jets; 04 tilts the slab and drifts the screen.
+- Scroll uniforms: the backdrop offsets the field and time; the transition adds to the
+  transition progress (button still flips it); the fluid turns scroll speed
+  into three fluid jets; the glass tilts the slab and drifts the screen.
 - Entrance: `.copy > *` start at opacity 0, 26 px down, clip-path
   `inset(0 0 100% 0)`; `body.in` releases them, 110 ms stagger.
 - Beats: two statements per page, revealed by IntersectionObserver.
@@ -165,7 +165,7 @@ owner's rule bans blob and primitive-sphere subjects.
 Palette: ink `#0a0c0d`, deep teal `#0e3b40`, turquoise `#2fb3a8`,
 coral `#ff6b4a`, peach `#ffb08a`, sand `#f6e9d6`. The first navy and
 electric blue palette read as the banned neon blue-purple; fluid dye
-also went lilac. Teal, coral and sand fixed patterns 01 and 02.
+also went lilac. Teal, coral and sand fixed the backdrop and the transition.
 
 ## Reduced motion, no GL, software GL
 
@@ -192,14 +192,14 @@ only for captures.
 
 Compared with the Lusion and Unicorn captures [S39300][S39301]:
 
-- 01 gradient: closest to the Unicorn film look. Teal, coral and sand
+- Hero backdrop: closest to the Unicorn film look. Teal, coral and sand
   with grain holds next to it; theirs has more white and fine
   chromatic detail. Would sit on a studio page as a hero ground.
-- 02 liquid: real screens, readable mid-transition, prismatic rim in
+- Hover reveal and transition: real screens, readable mid-transition, prismatic rim in
   the spirit of Lusion's streak. Strong.
-- 03 fluid: motion quality is good but the capture is pale and
+- Cursor fluid: motion quality is good but the capture is pale and
   pearl-like; colour does not pop. Would not yet sit beside Unicorn.
-- 04 glass: honest, real subject, but flat next to Lusion: no room
+- Glass over a screen: honest, real subject, but flat next to Lusion: no room
   reflections, no depth of field, glass is a single slab.
 
 Never list (LEDGER 4ix): no three-column grid, no centred hero, no
@@ -207,12 +207,12 @@ alternating rows, no default shadows, no neon blue-purple (after the
 palette change), no stock or blob visuals, grain ground, scroll-linked
 uniforms, staged entrances, magnetic hover, transform-only motion.
 Known gaps: the chrome is one headline plus two beats, so the pages
-are technique labs, not finished landing pages; 03 is only partly
-teal. No placeholder art: patterns 02 and 04 show real interface screens.
+are technique labs, not finished landing pages; the fluid is only partly
+teal. No placeholder art: the transition and the glass show real interface screens.
 
 Not measured: frame rate on a real GPU or phone (SwiftShader only),
 dither effect in numbers. WebGPU/TSL: not built, no adapter here. A
-TSL `Fn` port of pattern 01 should map one to one (`mx_noise_float` for
+TSL `Fn` port of the backdrop should map one to one (`mx_noise_float` for
 simplex), but this is unverified. Use WebGPU only when compute is
 needed (particles above 100k, fluid at 512+ grid); for fullscreen
 fragment work WebGL2 is enough and ships everywhere. R3F: wrap the same
