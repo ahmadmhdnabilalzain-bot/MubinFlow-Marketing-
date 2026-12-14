@@ -126,15 +126,23 @@ is not published, say "not confirmed". [judgment]
 
 Each line is the owner of the number, read from its own page today.
 
-- Broadcast programme (EBU R 128, 2023 edition): programme loudness
-  -23.0 LUFS; live programmes may sit within plus or minus 1.0 LU;
-  quality-control tools allow plus or minus 0.2 LU for measurement
-  error; true peak never above -1 dBTP, with plus or minus 0.3 dB of
-  meter tolerance. A lower target on purpose must be flagged. [S12800]
+- Broadcast programme (EBU R 128, 2023 edition, V5, recommends h to
+  j): programme loudness -23.0 LUFS; tolerance for pre-recorded
+  material plus or minus 0.5 LU (since V3, June 2014); plus or minus
+  1.0 LU only where the target is not practical, such as live; a QC
+  tool adds plus or minus 0.2 LU for measurement error, so a
+  pre-recorded file passes QC from -23.7 to -22.3 LUFS; true peak
+  never above -1 dBTP, with plus or minus 0.3 dB of meter tolerance.
+  A lower target on purpose must be flagged. [S12800] [S38702]
+  Worked case: a spot measured -22.6 LUFS passes (0.4 LU off); -22.2
+  is 0.8 LU off and fails QC: apply -0.8 dB to land on -23.0.
 - Short form for broadcast (R 128 s1: commercials, promos): same -23.0
   LUFS and -1 dBTP, and the short-term maximum may not pass -18.0 LUFS
   (+5 LU on the relative scale). No loudness-range limit is set,
   because a short spot has too few short-term values. [S12801]
+- Vendor tolerances below (Spotify, Netflix, YouTube) are as the
+  vendor's page quoted them on 2026-12-14; none is a primary standard
+  and each is [unverified] until the live sheet is opened for the job.
 - Spotify (audio ads and music): normalises to -14 LUFS by ITU 1770 at
   playback, and asks -14 integrated and -1 dBTP at most; a master
   louder than -14 keeps true peak under -2 dBTP. Softer files are

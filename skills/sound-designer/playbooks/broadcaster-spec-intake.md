@@ -53,7 +53,9 @@ the account manager to the venue; the method for the answers is
 - EBU R 128 s1, short-form content (adverts, promos): programme
   loudness -23.0 LUFS, maximum short-term loudness -18.0 LUFS,
   maximum true peak -1 dBTP, loudness range not applicable.
-  Tolerances: 0.2 LU on loudness, 0.3 dB on peak. [S25][S26]
+  Tolerances: pre-recorded plus or minus 0.5 LU on loudness (R 128
+  recommends h, V5), QC adds 0.2 LU for measurement error; 0.3 dB on
+  peak. 0.2 LU alone is not the programme tolerance. [S25][S26][S38702]
   Re-read today on the EBU pages: the same figures stand, and the
   full R 128 (2023) adds the plus or minus 1.0 LU live allowance and
   a lower target "on purpose" flagged. [S12800][S12801]
