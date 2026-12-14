@@ -4695,3 +4695,215 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: compat packages embed the WASM as base64 and need an async
   init; npm licence Apache-2.0 version 0.21.0
+## S12300
+- title: Web Vitals
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/vitals
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: LCP 2.5 s, INP 200 ms, CLS 0.1 at the 75th percentile, segmented
+  by mobile and desktop; a page passes when all three do
+## S12301
+- title: Optimize Largest Contentful Paint
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/optimize-lcp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four LCP subparts (TTFB about 40%, resource load delay under 10%,
+  resource load duration about 40%, element render delay under 10%); never
+  lazy-load the LCP image; fetchpriority high on one or two images only;
+  preload when the resource is not in the HTML
+## S12302
+- title: Optimize Interaction to Next Paint
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/optimize-inp
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: INP splits into input delay, processing duration and presentation
+  delay; yield to the main thread; defer non-critical work to after the next
+  frame; content-visibility cuts presentation delay
+## S12303
+- title: Optimize Cumulative Layout Shift
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/optimize-cls
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: set aspect-ratio or dimensions on images; reserve min-height for
+  late content; animate with transform; font-display optional or size-adjust;
+  keep pages bfcache-eligible
+## S12304
+- title: Lighthouse performance scoring
+- publisher: Chrome for Developers (Google)
+- url: https://developer.chrome.com/docs/lighthouse/performance/performance-scoring
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Lighthouse 10 weights: FCP 10, Speed Index 10, LCP 25, TBT 30, CLS
+  25; the page lists versions 10 and 8 only; scores come from log-normal
+  curves fitted to HTTP Archive data
+## S12305
+- title: Optimize resource loading with the Fetch Priority API
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/fetch-priority
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fetchpriority high, low and auto; images start Low and are boosted
+  when in view; the first five large images start Medium from Chrome 117; use
+  low on off-screen carousel slides
+## S12306
+- title: glTF Transform CLI
+- publisher: glTF Transform (Don McCurdy)
+- url: https://gltf-transform.dev/cli
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: version 4.5.0 lists inspect, validate, optimize, draco, meshopt,
+  weld, reorder, resize, etc1s, uastc, webp; optimize takes --compress draco
+  and --texture-compress webp; inspect shows whether a scene is geometry-
+  heavy, texture-heavy or has too many draw calls
+## S12307
+- title: prefers-reduced-motion
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: values no-preference and reduce; Baseline widely available since
+  January 2020; scaling or panning large objects can trigger vestibular
+  disorders
+## S12308
+- title: CSS scroll-driven animations
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: animation-timeline with scroll() and view(); named timelines;
+  guard with @supports not (scroll-timeline: --name)
+## S12309
+- title: Motion scroll animations
+- publisher: Motion (motion.dev)
+- url: https://motion.dev/docs/react-scroll-animations
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scroll-linked animation runs on the native ScrollTimeline where
+  possible; scroll-triggered animation uses a pooled IntersectionObserver;
+  useScroll in React, scroll() in vanilla
+## S12310
+- title: Rendering performance
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/rendering-performance
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: pixel pipeline JS/CSS, style, layout, paint, composite; layout
+  properties force reflow, paint-only properties skip layout, compositor-only
+  changes skip both
+## S12311
+- title: CSS length units (viewport units)
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/length
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: svh, lvh and dvh are the small, large and dynamic viewport units;
+  vh equals lvh today, so it can be hidden by the browser toolbar
+## S12312
+- title: CSS container queries
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: container-type inline-size or size creates the context; container-
+  name targets it; @container applies the rules
+## S12313
+- title: oklch() CSS function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/oklch
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Baseline widely available since May 2023; absolute and relative
+  syntax, for example oklch(from var(--color) calc(l + 0.1) c h)
+## S12314
+- title: color-mix() CSS function
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/color_value/color-mix
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Baseline widely available since May 2023; mixes colours in a named
+  space such as oklab or srgb by given percentages
+## S12315
+- title: @layer CSS at-rule
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/@layer
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Baseline widely available since March 2022; layer order is
+  declared with a statement such as @layer a, b
+## S12316
+- title: :has() CSS pseudo-class
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/:has
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Baseline widely available since December 2023; takes the
+  specificity of its most specific argument
+## S12317
+- title: text-wrap CSS property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/text-wrap
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: values wrap, nowrap, balance, pretty and stable; widely available
+  since March 2024 with some parts varying
+## S12318
+- title: content-visibility CSS property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/content-visibility
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: auto skips layout and paint of off-screen content yet keeps it
+  findable, focusable and selectable; hidden skips it and removes it from
+  find, tab order and selection
+## S12319
+- title: will-change CSS property
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/will-change
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: a rendering hint that applies to the whole subtree; a last resort
+  for existing performance problems; never on a large section such as body
+## S12320
+- title: Choose the right image format
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/choose-the-right-image-format
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: first ask whether an image is needed; CSS effects and web fonts
+  replace images; text in an image is not selectable, searchable, zoomable or
+  accessible
+## S12321
+- title: Best practices for fonts
+- publisher: web.dev (Google)
+- url: https://web.dev/articles/font-best-practices
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: fonts delay text and cause shifts when the fallback differs in
+  size; an @font-face rule alone downloads nothing; a font loads only when
+  styling on the page uses it

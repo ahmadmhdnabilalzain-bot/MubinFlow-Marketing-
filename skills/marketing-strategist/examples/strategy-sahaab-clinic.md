@@ -159,7 +159,7 @@ replaced by day-60 data.
 - Split: about 70 percent conversion and 30 percent reach and trust (the
   reach lines are 14 percent of media plus reviews and doctor content);
   search demand exists and the geography is tight. The general 60:40
-  finding is UK award data and does not decide this case.
+  finding is award data from outside the UAE and does not decide this case.
 - Evidence grade: assumed.
 
 ## Budget and forecast

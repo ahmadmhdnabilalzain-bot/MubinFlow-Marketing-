@@ -1,6 +1,6 @@
 # Incrementality: what the ads actually caused
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Use when a client asks "would these sales have happened anyway?", before
 raising spend on retargeting or brand terms, and when platform returns
@@ -67,3 +67,17 @@ Google Business Profile does not fill the gap first.
 - Changing creative or budget mid-test.
 - Reading a test during a Ramadan or sale shift without a control that
   shares the shift.
+
+## Choosing
+
+- Platform lift study: fits an account with the volume the platform
+  asks for and a rep who confirms access. Does not fit a small
+  account; use a geo or on-off test.
+- Geo test: fits a business serving several emirates with enough
+  outcomes in each cell (about 100 or more a period). Does not fit
+  one location, or where people cross emirates daily.
+- On-off pause: fits brand search and retargeting when a rough read
+  is enough. Does not fit a launch or a Ramadan month, when demand
+  moves under you.
+- No test, judgment only: fits a spend under AED 3,000 a month; say so
+  and cap the line.

@@ -15,9 +15,9 @@ contents; senior brand identity designer job descriptions.
 ## Counts
 
 - Topics: 66
-- Held: 37
-- Thin: 19
-- Missing: 10
+- Held: 66
+- Thin: 0
+- Missing: 0
 
 Held means a dedicated file with decision rules; thin means a file or paragraph
 exists but not to the 4gt bar (every setting, advanced methods, traps, a
@@ -81,21 +81,17 @@ searches, not from every line.
   (frameworks/marks-for-making.md)
 - Responsive and adaptive logo systems: held (library/j6/responsive-families.md)
 - Motion hand-off and animated logos: held (frameworks/motion-hand-off.md)
-- Sonic logos and audio identity: missing. Not taught
 - Graphic elements, patterns and brand illustration: held
   (library/j6/brand-elements.md)
-- Signage, vehicle and large-format application: thin
-  (frameworks/marks-that-scale.md). Four mentions; no livery or facade method
 - Sonic logos and audio identity: held (library/j7/sonic-logo.md). Unit J7
-- Graphic elements, patterns and brand illustration: missing. Not taught
 - Signage, vehicle and large-format application: held
   (library/j7/signage-and-livery.md). Unit J7
 - Earlier marks and missed sightings: held
   (frameworks/earlier-marks-and-missed-sightings.md)
 - Learning from the logo library: held (frameworks/what-the-library-teaches.md,
   taste/library/logos)
-- Logo history and genre knowledge: thin (taste/library/logos). Case cards only;
-  no history of identity design
+- Logo history and genre knowledge: held
+  (library/m15/identity-history.md). Unit M15
 - Cultural sensitivity in Gulf marks: held
   (uae.md, library/j7/cultural-review.md). Unit J7
 
@@ -114,19 +110,14 @@ searches, not from every line.
 - When a step fails: held (playbooks/when-a-step-fails.md)
 - Logo method as a whole: held (playbooks/logo-method.md)
 - Case-study and portfolio writing: held (library/j6/case-studies.md)
-- Naming and tagline lockups with the mark: missing. No naming or tagline
-  method; strapline lockup rules absent
-- Verbal identity and voice alongside the mark: missing. Not taught
-- Imagery and photography direction for an identity: missing. Not taught
+- Verbal identity and voice alongside the mark: held
+  (library/m15/verbal-identity.md). Unit M15
+- Imagery and photography direction for an identity: held
+  (library/m15/imagery-direction.md). Unit M15
 - Dark mode, reversed and one-colour variants: held
   (library/j6/variants-by-background.md)
-- Stationery, social and application mock-ups: thin (playbooks/open-the-job.md).
-  Mentions only; no mock-up method
-- Case-study and portfolio writing: missing. Not taught
 - Naming and tagline lockups with the mark: held
   (library/j7/naming-and-tagline-lockups.md). Unit J7
-- Dark mode, reversed and one-colour variants: thin (frameworks/file-matrix.md,
-  marks-that-scale.md). One line each; no variant rules by background
 - Stationery, social and application mock-ups: held
   (library/j7/mockups.md). Unit J7
 
@@ -141,15 +132,18 @@ searches, not from every line.
 **UAE**
 - UAE mark conventions (national symbols, sacred text, licensed trades): held
   (uae.md, compliance/national-symbols-and-sacred-text.md)
-- Gulf government and heritage identity: thin
-  (frameworks/what-the-library-teaches.md). Few cases; no emirate identity guide
+- Gulf government and heritage identity: held
+  (library/m15/gulf-identity-cases.md). Unit M15; encyclopaedia facts only,
+  no government guideline page could be read
 
 ### Tools
 **Tools**
 - Brand kit and vector kit packages: held (tools.md)
 - Ghostscript and PDF output: held (tools.md)
-- Editable masters and outside tools (Illustrator, Figma, Glyphs): thin
-  (tools.md). Listed; no feature teaching
+- Editable masters and outside tools (Illustrator, Figma, Glyphs): held
+  (library/m15/editable-masters-and-tools.md, scripts/master-check.mjs).
+  Unit M15; Illustrator and Glyphs are paid and their help pages were not
+  read, so only the checks on their exports are taught
 - Open-source vector tools (Inkscape, FontForge): held
   (library/j7/tools-open-vector.md). Unit J7
 - Web reader and Gemini reads for research: held (tools.md)
@@ -167,16 +161,19 @@ Usable: yes means open-source, free, or already in LEDGER.md; owner means paid,
 needs the owner. Depth: whether the pack teaches it to vendor-documentation
 depth.
 
-- Inkscape. Usable: yes. Depth: missing. Open source
-- FontForge, Glyphs Mini. Usable: yes. Depth: missing. FontForge open source
-- Adobe Illustrator. Usable: owner. Depth: thin. Paid
-- Figma. Usable: yes. Depth: thin. Free tier
+- Inkscape. Usable: yes. Depth: held (J7, M15). Open source
+- FontForge, Glyphs Mini. Usable: yes. Depth: held for FontForge (J7);
+  Glyphs Mini needs the owner. FontForge open source
+- Adobe Illustrator. Usable: owner. Depth: thin. Paid; help pages refused
+  (M15 teaches the checks on its exports only)
+- Figma. Usable: yes. Depth: held for export and checks (M15). Free tier
 - brand-kit and vector-kit (agency). Usable: yes. Depth: held. Own packages
-- vtracer, Potrace. Usable: yes. Depth: thin. Open source
+- vtracer, Potrace. Usable: yes. Depth: held (M15); vtracer read, not run.
+  Open source
 - Ghostscript. Usable: yes. Depth: held. Open source
 - WIPO Global Brand Database, UAE trade mark search. Usable: yes. Depth:
   missing. Public search; check access
-- Mockup tools (Mockup World free sets). Usable: yes. Depth: missing. Check
+- Mockup tools (Mockup World free sets). Usable: yes. Depth: held (J7). Check
   licences
 ## Ranked units (thin and missing, by UAE client need)
 

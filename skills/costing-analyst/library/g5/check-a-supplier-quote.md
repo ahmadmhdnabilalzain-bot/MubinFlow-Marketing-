@@ -26,3 +26,12 @@ use for the agency's own API rates: that is the
 
 A reader can see what is bought, for how long, where, and when
 the quote lapses, without opening the email.
+
+## Choosing
+- A rights holder's own schedule: take it as the fee. A reseller's
+  price: a quote, compared with a second one (a gap over 25% is
+  queried) [judgment].
+- One quote only: record it and tag the gap `[unverified]`; do not
+  average with a rate from another market.
+- Near alternative, a figure from memory or an old file: not a
+  quote; the line stays unpriced until one is obtained.

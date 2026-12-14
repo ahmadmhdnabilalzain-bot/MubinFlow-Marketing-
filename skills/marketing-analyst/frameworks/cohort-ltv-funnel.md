@@ -87,3 +87,77 @@ full price.
 - LTV on revenue, not contribution.
 - Survivor view: averaging only customers still active.
 - Cohorts too small to read; widen to quarters.
+
+## Methods in depth
+### Cohort definitions: pick the trait that explains the difference
+- **Acquisition month** is the default; it fits steady spend. **First
+  channel** fits judging channels by value. **First product** fits a
+  range where one item brings repeaters. **First-order discount** fits
+  checking promotion quality. Cut by one trait at a time; two traits at
+  once leave cells under 30 customers.
+- **Calendar trap.** Ramadan, Eid, White Friday and summer travel move
+  both acquisition and repeat. Compare a cohort with the same period a
+  year earlier, or label it "event cohort" and keep it out of the trend.
+- **Window rule.** A month-6 cell is complete only six months after the
+  last entrant of the cohort. Grey the cells still filling; never
+  average a part-filled cell with a full one (survivor view).
+
+### LTV: three methods, in order of trust
+1. **Observed cohort contribution** to month 12 (or the longest full
+   window). Rule: use this whenever a cohort of 12 months exists.
+2. **Early-repeat projection.** Fit the repeat curve of older cohorts and
+   apply it to a young cohort's month-2 to month-3 repeat. Start:
+   the 60 to 90 day repeat rate as the lead measure. Depart when the
+   product is bought once (furniture, a car): there is no repeat to
+   project, so use the contract or referral rate.
+3. **Probabilistic models** (a count-and-dropout model of purchases per
+   customer) for stores with many customers and long histories. They
+   need dozens of repeat purchases and a data owner who can run the
+   code `[unverified]`; do not offer them to a small account.
+Whichever method, quote a range and the method name, and label any
+figure from method 2 or 3 "provisional".
+
+### Funnels: the choices that change the number
+- **Open or closed.** A closed funnel counts only users who did step 1,
+  then 2; an open funnel counts anyone at each step. Closed fits
+  diagnosis of drop-off; open fits volume per step. State which.
+- **Window.** Use one conversion window for every step (same session,
+  or 7 days). A longer window raises every rate; never compare funnels
+  with different windows.
+- **Session or user.** Sessions fit a landing-page fix; users fit a
+  considered purchase over several visits (a clinic, a property).
+- **Where the funnel ends.** The shop's last event is not the business's;
+  join the order system, the CRM or the call log so the last step is a
+  paid order or an attended visit, not a click.
+- **Sampling and limits.** Exploration reports in the analytics tool may
+  be sampled or thresholded ([data model](analytics-data-model.md)); an
+  export query gives exact counts.
+
+### Moving a segment to ads
+An audience built in the analytics tool fills slowly: expect 24 to 48
+hours to accumulate, a limit of 100 per standard property, 500
+characters per condition, and a 30-day prefill in the linked ads
+account where data exist [S12405]. A cohort for a campaign in two days'
+time must be built before the brief, not after it.
+
+## Traps
+- A cohort chart whose newest row looks "worse" only because it is
+  still filling.
+- Average LTV of customers who bought twice or more (survivor view).
+- A funnel with a sale as the last step but a lead as the first, so the
+  rates multiply different units.
+- A channel judged on first-order CPA with no repeat data.
+- Cutting a small account into six segments.
+
+## Choosing
+- Cohort table: fits retention and channel value; does not fit a
+  one-off purchase or a launch week.
+- RFM: fits stores with repeat purchase; does not fit a contract
+  business (use renewal date) or fewer than a few hundred customers.
+- Observed LTV: fits a business older than a year; the early-repeat
+  projection fits a young one and carries the label "provisional".
+- Closed funnel: fits finding the leak; open funnel fits sizing a step.
+- Session funnel: fits page work; user funnel fits a long decision.
+Choose by the question, the age of the data and the unit that pays.
+
+Sources: [S12405].

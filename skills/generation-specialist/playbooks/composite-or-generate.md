@@ -47,6 +47,20 @@ Designer's renderer; you plan it and generate the plate.
    label legible and equal to the client's photograph" is a row for the
    composite, not for the model.
 
+## Choosing
+
+Pick by the rung the shot needs, not by habit or by price:
+- Rung 1 (plate and composite): the label must read, the colour or
+  print must be exact, or a screen or Arabic print is in frame. Costs
+  the compositor's pass in the schedule.
+- Rung 2 (image to video from the photograph): a short slow move, the
+  label area still. Does not fit a close-up on the label.
+- Rung 3 (reference generation): the product moves or is held and the
+  accept rows can judge drift. Does not fit a printed pack.
+- Rung 4 (from words): never for a real product.
+Near alternative to the ladder: a reshoot; named when no rung passes
+and a shoot day exists.
+
 ## Decision points
 
 - Label that must be legible at the last frame, in a hero or close-up

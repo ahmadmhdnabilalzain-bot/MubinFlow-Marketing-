@@ -1,6 +1,6 @@
 # Trailer structure
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 Read to shape a trailer: an event, a launch or a film cut in the manner
 of a cinema trailer, 30 to 90 seconds. The cutting steps are in
@@ -99,3 +99,21 @@ for a short version the same cut to its own whole bars.
 - A title that arrives with no silence before it.
 - Every hit flashed.
 - One long final shot that ends the trailer with no button.
+
+## Choosing
+
+- **The full nine-part shape** fits a cinema or launch trailer of 60 to
+  90 seconds with a date to sell. It does not fit a 15-second social cut:
+  there is no room for a studio mark and a silence.
+- **Cold open, build, title, short montage, date** (drop the studio mark
+  and act 3 shortened) fits a 30 to 45 second social trailer. Near
+  alternative: a plain montage on one beat; rejected when the brief has a
+  name and a date to land, because a montage has no title drop.
+- **Beat-grid pace falls** fit music with a steady pulse. They do not fit
+  a speech-led trailer: cut to the voice's phrases and use the grid only
+  for the montage.
+- **A held action stretch** fits a brief whose hero is an event or a
+  stunt. It does not fit a product film: nothing there earns the length.
+- **Flash on every other hit** fits a fast montage; the full flash only
+  where the [photosensitivity
+  check](../library/m10/photosensitivity-check.md) has passed.

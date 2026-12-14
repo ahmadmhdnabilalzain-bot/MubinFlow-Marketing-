@@ -46,6 +46,19 @@ is marked for machine check.
 - Hours exceed the brief by 50 per cent: tell the Director before more
   work, with the reason. [judgment]
 
+## Choosing
+
+- Accept: the measures pass on the first, middle, last and worst frames
+  and the truth check holds.
+- Accept with notes: a defect that passes the numbers but shows at
+  phone size; name the frame.
+- Ask for one frame: the numbers fail on one frame only.
+- Hold for the blind viewers: faces, text and hands, which the numbers
+  cannot judge.
+- Stop the line: a third return on one task.
+Near alternative: accept on a visual look; not allowed, since a pass
+on the best frame is the failure the file names.
+
 ## Return note (template)
 
 ```

@@ -79,6 +79,19 @@ character sheet; the accepted still of each scene.
 - Drift inside one episode (first frame to last): shorten the shots;
   that is a clip fault, not a series fault.
 
+## Choosing
+
+- Fits: three or more episodes of one character where the look has
+  moved and nobody knows why; the measure names the cause.
+- Does not fit: one clip that drifts inside itself (shorten the shot);
+  a first-time character with no sheet (build the sheet first, see
+  [AI characters](ai-characters-across-shots.md)).
+- Near alternatives: re-prompt the tail (cheap, does not stop a chain,
+  so not for a series); train an identity (right only for a mascot
+  with many clips, see [mascot across clips](mascot-held-across-clips.md)).
+  Pick by the shape in step 2: chain and step go to anchors and pins,
+  wander goes to a trained identity.
+
 ## Quality gate
 
 A table of measured markers per episode; the shape named; the one

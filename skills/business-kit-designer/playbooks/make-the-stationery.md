@@ -80,3 +80,15 @@ envelope and slip print PDFs with the maker's dielines, source files.
 ## Effort
 
 One day for the set; one more for each extra envelope.
+
+## Choosing
+
+- Print background PDF plus DOCX template: a firm that prints letters
+  at the office and in a shop. Misfit: a firm that only emails, which
+  needs the DOCX alone.
+- Pre-printed letterhead on 100 to 120 gsm: a printed letter. Misfit:
+  an office laser printer with a tight edge; keep 5 mm clear.
+- Window envelope: invoice mailings. Misfit: personal letters, which
+  take a plain envelope and a printed address.
+- Inside tint: a privacy ask from the client. Misfit: a default; it
+  adds cost.

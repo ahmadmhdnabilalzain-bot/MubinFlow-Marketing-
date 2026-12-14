@@ -1,9 +1,9 @@
 # Print basics
 
-Map: set-up and profiles below; for one brand colour on offset,
-digital and screen, read from "One spot colour on three processes";
-for vinyl, "One brand colour for vinyl"; for Ramadan lead times,
-"Capacity in Ramadan and Eid"; for dates, "Critical path".
+Map: set-up below; inks and PDF flavours in [print
+depth](../library/d13/print-inks-and-pdfx.md); one brand colour from
+"One spot colour on three processes" and "One brand colour for vinyl";
+Ramadan from "Capacity in Ramadan and Eid"; dates from "Critical path".
 
 Verified: 2026-12-06
 
@@ -89,7 +89,6 @@ regulator approval line inside the safe area, 8 pt minimum.
   never stretch.
 
 ## If results are bad, check first
-
 Ask what was sent: RGB or CMYK, profile, flatten, fonts embedded, bleed
 present. Most print failures are file prep, not design.
 
@@ -291,3 +290,11 @@ proof, the proof must be approved by day 5 for delivery on day 12.
 If a step slips, cut scope before checks: drop foil to blind deboss
 (shorter), print the cover foil only, or reduce pages by whole
 signatures. Never cut the proof.
+
+## Choosing
+
+- Offset, coated, long run: printer's profile, X-1a or X-4 as named.
+  Misfit: a run of 50, which goes digital.
+- Digital press: the printer's profile, proof on the job stock.
+  Misfit: a spot colour held to a tolerance.
+- Large format: size by viewing distance. Misfit: a poster in the hand.

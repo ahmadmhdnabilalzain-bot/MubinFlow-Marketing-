@@ -96,3 +96,18 @@ shot, released after Dr Reem reads it.
 - Scoring fit on views: a format can be huge and wrong.
 - Forgetting the make test: a lovely idea nobody can shoot.
 - Leaving risk unsized: "some risk" tells nobody what to do.
+
+## Traps
+
+- Scoring fit from the team's taste: write the evidence per test.
+- Counting "Make" as pass because the client could hire someone.
+- Letting a high rise rescue a failed Product test.
+
+## Choosing
+
+- Five passes, full dossier: `ride`. Five passes on public evidence:
+  `adapt`, with "ride once the dossier is signed".
+- A Make fail only: `calendar`, a later slot; not a rushed post.
+- A red gate with high fit: `pass`; the gate wins, say which.
+- Premium or hospitality client: add the code test; most mass
+  formats fail it, and the right answer is often "no fitting thing".

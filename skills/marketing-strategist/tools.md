@@ -39,11 +39,10 @@ the vendor's current documentation before building on them.
 ## Competitor and ad libraries
 
 - **Meta Ad Library**: shows active ads across Meta technologies. For
-  non-political ads outside the EU it shows creative, Page and start
-  date only; no spend, impressions or targeting [S4]. Use the country
-  selector; UAE visibility follows that rule and is an inference, not a
-  stated fact [S4]. Pitfall: absence of ads is not proof a rival does
-  not advertise.
+  non-political ads it shows creative, Page and start date only; no spend,
+  impressions or targeting [S4]. Use the country selector; the page does not
+  name the UAE, so what the UAE shows is an inference to check on the day [S4].
+  Pitfall: absence of ads is not proof a rival does not advertise.
 - **Google Ads Transparency Center**: advertisers and their ads on
   Google surfaces, filterable by date and location; use alongside
   the Meta library [S5].

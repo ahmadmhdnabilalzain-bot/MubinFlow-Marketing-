@@ -186,6 +186,60 @@ the order of a prompt. This file gives the translation.
 3. Focus misses: depth under 10 cm; open the shot or add takes.
 4. A look changes between shots: the family or sensor changed.
 
+## Camera settings, read from the maker today (2026-12-14) [S12710]
+
+ARRI's own pages for the two cameras this file names. A producer
+writes these into the camera brief; the rental house confirms its
+own body and firmware.
+
+- ALEXA 35: Super 35 sensor, 4608 x 3164 photosites, 27.99 x 19.22 mm,
+  6.075 um pitch; 0.75 to 120 fps depending on format; 17 stops of
+  dynamic range; EI 160 to 6400 with an Enhanced Sensitivity option;
+  ARRIRAW, LogC4 and AWG4 in the ACE4 colour chain.
+- ALEXA Mini LF: 4448 x 3096 photosites, 36.70 x 25.54 mm, image
+  circle 44.71 mm, 8.25 um pitch; 0.75 to 90 fps; 14+ stops from EI 160
+  to 3200 in 1/3 stops; base EI 800; electronic shutter 5.0 to 356
+  degrees; ARRIRAW or ProRes 4444 XQ, 4444, 422 HQ. Its S35 modes
+  (3.4K 3:2, 3.2K 16:9, 2.8K) crop the sensor; a lens made for S35 may
+  vignette on the LF open gate.
+- Read-out rule: choose the recording mode for the delivery frame
+  first (16:9, 2.39:1, 1:1), then the lens whose image circle covers
+  it. A 2.39:1 mode on the LF is 4448 x 1856, so the crop is already
+  in the sensor, not in the edit.
+- Base EI 800 is where noise and range are balanced; going to EI 3200
+  buys about two stops of light and costs shadow detail. Rate
+  the shot in the dark by what the client will accept, then test.
+  [judgment]
+- A phone or mirrorless body is a different brief: check its own
+  page for sensor size, rolling shutter and log profile before
+  quoting a look.
+
+## Traps
+
+- Quoting a focal length across sensors without the field of view.
+- Choosing a lens family after the camera is booked: the rental list
+  then decides the look. Fix the family in the look book first.
+- Writing "35 mm" in a prompt and expecting a measurement.
+- Open gate on a vertical film: the frame is thrown away at export;
+  pick the mode that frames 9:16 when held on its side.
+- Anamorphic booked for a social-only job.
+
+## Choosing
+
+- **Super 35 with a character spherical set** fits hospitality, food
+  and people films that need warm skin. Not a product that needs
+  hard edges at every corner: use a modern spherical set.
+- **Large format with a modern spherical set** fits a luxury or
+  landscape hero where depth falls off gently. Not a small room or
+  a tight budget: the lens set and the media cost more, and the depth
+  is too thin for a moving subject.
+- **Anamorphic** fits a cinema or wide-screen brief for 2.39:1. Not a
+  9:16 post, as the squeeze and flare are lost in the crop.
+- **Vintage** fits period and nostalgia. Not a regulated or
+  precision product: the soft corners read as a fault.
+- **Generated look only** fits a brief with no shoot day; it fits no
+  brief that promises a real place.
+
 ## Sources used in this file
 
 - [S-p1-1] ARRI, ALEXA 35, Mini LF and 65 sensor data sheets.

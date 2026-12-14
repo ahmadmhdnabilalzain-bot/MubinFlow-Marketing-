@@ -49,6 +49,48 @@ For each English and Arabic pair the site-audit check reports:
 7. Re-run the check after the fix and compare counts. Done when
    every row either passes or has a named reason.
 
+## The rules as Google states them today
+
+Read on 2026-12-14 [S12200]:
+
+- Three methods give the same signal: `<link>` elements in the head, a
+  `Link:` HTTP header (the only way for a PDF), or the XML sitemap.
+  Pick one per site.
+- Each version lists itself and every other version. If two pages do
+  not point at each other the tags are ignored; that is a security
+  rule so another site cannot claim your page as its alternate.
+- URLs are fully qualified, with `https://`.
+- The code is ISO 639-1 language, then an optional ISO 3166-1 alpha 2
+  region. A region alone is not allowed. Codes outside those lists,
+  such as `es-419`, are not supported. Case does not matter; capital
+  region (`en-AE`) is the convention.
+- `x-default` is the fallback for unmatched languages, selectors and
+  auto-redirecting homes.
+- Sitemap entries each carry the whole set, itself included; a
+  sitemap holds only descendant URLs of its own folder.
+
+For this client: Arabic is `ar`, English `en`; `ar-AE` is valid but
+adds nothing unless a second Arabic version exists for another
+country [judgment].
+
+## Choosing the method
+
+- Brief: CMS with a plugin that writes head tags and under 5,000 URLs.
+  Head tags. Fits: easy to view-source. Does not fit: pages the CMS
+  builds outside the template, which lack tags.
+- Brief: thousands of URLs, an engineering team, a sitemap already
+  generated. Sitemap. Fits: one file to audit and diff in code
+  review. Does not fit: a site with no sitemap process.
+- Brief: PDFs or downloads in two languages. `Link:` header; the only
+  method for non-HTML [S12200].
+- Brief: domain move with language folders. Do the move first
+  ([site-move](site-move-redirects.md)) then retag; changing both at
+  once hides which one broke.
+- Brief: Arabic copy not ready. Do not tag at all; a tag to a thin or
+  missing page is waste. Ship the Arabic first.
+- Never run two methods that disagree; Google merges, and the audit
+  cannot say which one is wrong.
+
 ## Decision points
 
 - Country variants (`en-AE`, `en-GB`): add them only when the copy

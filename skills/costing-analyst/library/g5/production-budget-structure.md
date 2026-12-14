@@ -45,7 +45,9 @@ order:
    Start: ask the UAE production house or talent agency for the
    percentages in writing. Trap: assuming a percentage nobody
    quoted.
-3. **Contingency rule.** Contingency is a line above the fee base,
+3. **Contingency rule.** This budget is kept apart from the agency's
+   cost sheet, which carries no contingency (4ch). In it, contingency
+   is a line above the fee base,
    sized by how open the scope is: 5% known, 10% mixed, 15% open
    [judgment]; the estimating-science unit sets the
    classes. Trap: spending contingency on a client

@@ -41,6 +41,19 @@
 - Left out: TikTok and LinkedIn (no audience fit at this budget);
   Performance Max (no product feed, tracking too thin).
 
+## Options rejected
+- TikTok: why not: audience fit unproved and no tested creative route
+  at AED 25,000 a month [judgment]; source: platform choice above;
+  reverse when Search cost per booking holds under AED 260 for 60 days
+  and a test reserve exists; review 2027-03-31.
+- LinkedIn: why not: the buyers are consumers booking a treatment, not
+  roles at companies [judgment]; reverse when the clinic adds a
+  corporate wellness offer; review 2027-03-31.
+- Performance Max: why not: no product feed and tracking too thin, so
+  the signal is weak; reverse when booked-consultation tracking has
+  run clean for 60 days and bookings pass 30 a month per campaign;
+  source: bidding framework; review 2027-02-28.
+
 ## Structure
 - `sah_dxb_lgn_goog_brand_always`: objective leads; Maximise
   conversions; English and Arabic; Dubai; AED 15 a day; expected

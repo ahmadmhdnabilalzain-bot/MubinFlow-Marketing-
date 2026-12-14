@@ -20,6 +20,25 @@ does not take silence as a figure.
 So no UAE day rate, usage fee or permit time was read from a primary
 source today. None is given. [unverified]
 
+## Second attempt, same day (unit D8)
+
+UAE hosts only, plain page requests, 14 Dec 2026:
+
+- The Dubai civil aviation authority's and Dubai Culture's home pages
+  opened; no drone or film-permit time was on the part read.
+- The federal civil aviation authority's home page opened; its drone
+  address returned "page not found" and no processing time was shown.
+- The Dubai film commission's and Abu Dhabi's film-services addresses
+  gave no connection, or a refusal (HTTP 403) to an automated reader.
+- The government portal's drone address returned "not found".
+- A Dubai production house's site (crew-hire page type) opened and
+  lists "Drones and Permits" and equipment rental as services, with no
+  rate, day price or lead time on the pages read.
+- The research search tool was still out of credits.
+
+Result: still no UAE day rate, usage fee or permit time from a primary
+page. T21 and T39 stay thin; the method files above stand. [unverified]
+
 ## What to do on a live job
 
 1. Ask the licensed production house, or the authority, for the rate or

@@ -69,3 +69,25 @@ the timetable for each emirate where the client has a site.
 Two hours a week for four weeks.
 
 Worked example: [Sidra Gardens](../examples/ramadan-quarter-sidra.md).
+
+## Dates read today, 2026-12-14 [S12905]
+
+The UAE government holiday page (updated 29 Oct 2026) gives Eid Al
+Fitr as 1 to 3 Shawwal, plus day 30 of Ramadan when the month has 30
+days, and says Islamic dates follow moon sighting [S12905]. Write
+D-numbers as estimates until the announcement.
+
+## Traps
+
+- Fixing the Eid date in a plan before the sighting.
+- Last year's series without the moon offset (shifts about ten days
+  earlier each year, so match by D-number, not date).
+- Planning only the evening: the day has dayparts.
+
+## Choosing
+
+- Food and hospitality: plan from D-56, with iftar and suhoor slots.
+- Retail and gifting: plan the pre-Ramadan and pre-Eid peaks.
+- Clinic or finance: fewer rides, claims cleared early, tone first.
+- A client new to Ramadan: calendar-lane content and a short watch
+  list; not a daily ride rhythm.

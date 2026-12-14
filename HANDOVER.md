@@ -56,6 +56,33 @@ step is done (4fo).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 01:00 UTC (overnight, 4gy).** PR #15 merged to
+  `main` at `06e48c078`; PR #16 open (overnight waves, continued).
+  Merged since 00:30: K2, K3, H2, H3, J2, J6-J10, L1-L10, and all of
+  wave six (`docs/briefs/u-fill-6.md`, M1-M11, M13-M19): Arabic
+  editor A2-A4, open-source tools for MD/PM/OM (nothing adopted;
+  hosting needs the owner), costing depth, film producer and editor,
+  colourist, compositor and generation, graphic and kit, CRO,
+  strategist and performance, logo and creative director, PPC
+  rescue, UAE sweeps, one audio-description page. Correction: the
+  00:30 note "H3 pending" is closed; H1 and H3 are merged.
+  Depth waves (score every file 0-3 against 4gt, deepen the 0s and
+  1s; tables in `docs/assessment/depth/`): briefs `u-depth-1.md` to
+  `u-depth-5.md`, units D1-D20; first passes of D1, D3-D10, D12-D14
+  merged. Lead fixes: costing example AED 439.89, vendor prices read
+  as page defaults; contingency rule (none on the sheet, P80 shown
+  as margin at risk, contingency only in an apart shoot budget, 4ch);
+  `tools/render-text.mjs` reads browser-only pages with Playwright.
+  Checks at `0df2cf8ed`: lines, org, validate 57/0, tools 1645/0,
+  pack scripts 592/0, gen up to date, sources ok.
+  Running (Sonnet, 20): D1-D9, D11-D18, D20 depth units; exam 2
+  re-key R1 and R2 in the private exams repo.
+  Remaining, in order: finish the depth waves (D19 gulf-reader and
+  quality-reviewer next); still thin and needing a source: UAE film
+  day rates and drone lead times, two CRO testing-tool topics;
+  merge the exam 2 re-key and run its checks; sit exam 2 for all 31,
+  mark, fix, re-sit; exam 3 the same; the gate.
+
 - **14 December, 00:30 UTC (overnight, 4gy).** PR #14 merged to
   `main` at 00:30 (head `fce730f00`). Merged since 00:00: U-ffmpeg
   (new shared pack `ffmpeg`), B3 Blender characters, W1 3D sites, W3

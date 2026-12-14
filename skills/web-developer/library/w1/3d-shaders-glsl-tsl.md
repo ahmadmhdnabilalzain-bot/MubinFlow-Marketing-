@@ -217,6 +217,21 @@ progress direction, driven by `document.dir`.
 - Screenshots at progress 0, 0.5 and 1 saved in the build log.
 - Frame time measured on the lowest tier with the effect on and off.
 
+## Choosing
+
+- **No shader**: a turntable, a baked animation or a video says it
+  already. Default for most client sites.
+- **Patch a standard material**: a lit reveal or dissolve on a model
+  that needs real lighting. Near alternative ShaderMaterial: loses the
+  lighting and shadows you already pay for.
+- **ShaderMaterial**: unlit glow, background fields, halos. Wrong for
+  anything the light should touch.
+- **TSL**: the renderer is WebGPU-first or the team wants one source for
+  both backends. Wrong for a page that must run on older browsers
+  without a fallback path; keep a GLSL patch there.
+- Decide by whether the effect must be lit and which backend the
+  audience's browsers have. [judgment]
+
 ## Fits and does not fit
 
 Fits: patch for lit reveals, ShaderMaterial for unlit glow, TSL when

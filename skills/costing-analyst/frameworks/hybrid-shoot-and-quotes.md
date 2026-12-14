@@ -43,8 +43,12 @@ a line at its supplier's quote, outside the total, never multiplied
 ## No contingency line
 A hidden or labelled contingency is a margin by another name. An
 overrun on a supplier's quote is a change order against that quote,
-raised before the work, at the supplier's new figure. The sheet and
-the proposal carry no allowance for it.
+raised before the work, at the supplier's new figure. The cost sheet
+and the proposal carry no allowance for it (4ch). The P80 range
+([simulation](../library/m5/cost-simulation.md)) appears only as
+margin at risk and as the priced retry allowance. A contingency line
+exists only in a shoot budget kept apart from the sheet
+([budget structure](../library/g5/production-budget-structure.md)).
 
 ## No handling fee
 For a supplier's quote (the client's production house, a permit, a
@@ -90,3 +94,14 @@ and the proposal shows the two parts.
 - Multiplying a supplier's quote by five.
 - A quiet 5% for "risk" in a service line.
 - A validity omitted, so a lapsed quote reaches the client.
+
+## Choosing
+- Plates generated, hero shot on location: this file (supplier quotes
+  at cost, agency work x 5, no contingency on the sheet). All
+  generated: the [post mix](../playbooks/cost-the-post-mix.md). All
+  shot: the [field-work card](field-work-card.md).
+- A supplier whose quote lapses before the proposal: reconfirm; the
+  line is `[unverified]` until then. Depart when a quote is over 14
+  days old at issue: re-ask, do not carry it.
+- Near alternative, one blended line for the shoot and the plates:
+  hides which part is multiplied; refused.

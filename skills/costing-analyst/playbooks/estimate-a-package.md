@@ -83,3 +83,17 @@ delivered used for seconds generated; stale rate; licence missing.
 
 ## Effort
 About forty minutes for a new package, ten for a mix change.
+
+## Choosing
+- This playbook: a monthly social package with a plan of post types.
+  Does not fit: a standalone service (website, logo, kit), which runs
+  [estimate from an inquiry](estimate-from-an-inquiry.md); a package
+  over several months with changing mix, which runs
+  [multi-month](cost-a-multi-month-package.md).
+- A client who states a ceiling: [fit to a budget](
+  fit-a-package-to-a-budget.md), not a discount here.
+- Near alternative, a rate per post: quick to quote, wrong because a
+  film costs about five times a picture; not chosen
+  ([mix](cost-the-post-mix.md)).
+- Costing the plan the agent chose against the plan the client asked
+  for: the client's clear request wins (LEDGER 4fy).

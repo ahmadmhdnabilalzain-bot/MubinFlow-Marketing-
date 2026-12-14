@@ -974,3 +974,65 @@
 - tier: S
 - supports: ABM treats each account as a market of one; abstract only, the
   e-book was not read
+
+## S11320
+- title: Data protection laws
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/data/data-protection-laws
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Federal Decree Law 45 of 2021 on personal data, in force 2
+  January 2022; consent as the base for processing; Federal Law 15 of
+  2020 on consumer protection bars suppliers using consumer data for
+  marketing
+
+## S11321
+- title: Artificial intelligence
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/digital-uae/digital-technology/artificial-intelligence
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the portal lists the UAE's AI policies and government use;
+  the policy texts themselves were not opened
+
+## S11322
+- title: FAQ about Google Trends data
+- publisher: Google Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Trends shows a sample of searches, anonymised, categorised
+  and aggregated; down to city level
+
+## S11323
+- title: About Search Console
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/9128668
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Search Console shows how often a site appears, which
+  queries show it and click-through for them
+
+## S11324
+- title: The Business Model Canvas
+- publisher: Strategyzer
+- url: https://www.strategyzer.com/library/the-business-model-canvas
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the canvas is a one-page template of building blocks; the
+  library sits behind a paid subscription, the template page is free
+
+## S11325
+- title: IPA publications and reports
+- publisher: Institute of Practitioners in Advertising
+- url: https://ipa.co.uk/knowledge/publications-reports/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: index of the IPA effectiveness publications; the reports
+  themselves were not opened today

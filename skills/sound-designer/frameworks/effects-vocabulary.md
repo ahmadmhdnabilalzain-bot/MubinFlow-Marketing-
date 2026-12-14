@@ -55,6 +55,18 @@ band: sub under 80 Hz, body 80 to 250 Hz, mud 250 to 500 Hz, speech
 or duck them from the voice. [judgment] Details: [levels, ducking and
 bands](levels-ducking-and-bands.md).
 
+## Choosing
+
+- An interface tap, join or reveal: the engine's seven cues, free,
+  frame-exact. A physical event: a generated effect, then foley if
+  the shot is the hero moment.
+- A layered effect: two layers of different bands before four; a
+  third layer is usually a mask for a weak first.
+- A whoosh: on a real motion or a strong join only; a whoosh on every
+  cut fits no brand and is the first cut when the count falls.
+- A long generated effect (over 10 s): cut it to the event; a long
+  take carries room tone and sneaks in music.
+
 ## When an effect is wrong
 
 - A whoosh on every move: a cartoon. One accent per 3 s at most.

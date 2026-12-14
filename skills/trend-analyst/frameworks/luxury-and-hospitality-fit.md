@@ -85,3 +85,15 @@ slot, not a ride. The note says so in `passed` and in `slots`.
 
 No hotel fixture client exists; the hotel rules above are stated for
 the day one is signed.
+
+## Choosing
+
+- Maison or fine jewellery: code test first; most feed formats fail
+  on restraint and company kept. Near alternative: a calendar-lane
+  seasonal idea.
+- Premium clinic: claims and permits gate first; a craft-proof post
+  fits, a before-and-after does not.
+- Hotel or resort: a season or an event fits; a guest-room trend
+  needs property and guest consent first.
+- Fine dining: a kitchen-craft format fits; a discount or giveaway
+  trend does not.

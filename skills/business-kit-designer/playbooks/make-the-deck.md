@@ -69,3 +69,14 @@ PPTX, PDF, the font files with licences, in `design-deliverable`.
 
 One to two days for 15 slides in one language; the second language adds
 about half.
+
+## Choosing
+
+- One deck per language: a pitch for two audiences. Misfit: a
+  bilingual room, which takes one deck with paired slides.
+- Master with named layouts: any deck staff will extend. Misfit: a
+  one-off pitch built once.
+- PPTX with PDF: sending and presenting. Misfit: Google Slides only,
+  where the converted copy needs the Arabic slide checked.
+- Linked video: a large or licensed file. Misfit: a short clip the
+  client owns and needs offline.

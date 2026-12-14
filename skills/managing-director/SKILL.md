@@ -236,6 +236,7 @@ Manager.
   [AI policy](frameworks/client-ai-policy-template.md).
 - [Agency finance and security](g12-index.md): [files](library/g12/index.md).
 - [Strategy, people, culture](library/l5/index.md): rivals, plan, brand, pay.
+- [Open-source tools](library/m4/index.md): licences, ERP, CRM, signature.
 
 Shared: [UAE market](../uae-market/SKILL.md), [compliance](
 ../compliance/SKILL.md), [measurement](../measurement/SKILL.md),

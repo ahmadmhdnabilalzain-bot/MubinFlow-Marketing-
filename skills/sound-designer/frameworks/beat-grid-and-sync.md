@@ -69,6 +69,18 @@ reads a grid from a file in `src/audio.ts`. The research note
   that length rather than trimming a longer track. For the loop of a
   short track, loop at a bar line and crossfade 2 s apart. [judgment]
 
+## Choosing
+
+- A track with a steady tempo: fit cuts to the grid and keep the
+  tempo; do not stretch. A track with a tempo drift: map it by
+  hand or choose another; a rigid grid on a drifting track slips.
+- A cut off the grid by more than 3 frames: ask the editor, never bend
+  the music; a small move (1 to 3 frames) fits a hit with a lead.
+- A loop for an in-store screen: end on a pause, crossfade the loop
+  point; a hard loop clicks.
+- A picture frame rate change: re-derive the grid at the new rate;
+  scaling the old frame numbers fails.
+
 ## Failure modes
 
 - A tempo read as half or double: every cut seems off by a half beat.

@@ -42,6 +42,21 @@ length, right and the fit decisions.
 - Music-led film with no voice: lead the mix with the track; pace it
   for the picture, not the reverse.
 
+## Choosing
+
+- A voice-led spot: a sparse bed, mids kept clear; audition on the
+  hardest six seconds. A dense, bright track fits a montage, not a
+  voice.
+- A music-led film with no voice: the track leads; choose for shape
+  (a build and a clean end), then cut to the grid.
+- A tight fixed length: a generated track with a composition plan, so
+  section lengths hold. A library track fits only with cut-downs or
+  stems, else the edit shows.
+- A client track: licence first, fit second; a track with a theme
+  that lands on the voice's start loses to another or an edited bar.
+- Vocals: only with a reason and a rights check; instrumental is the
+  default under speech.
+
 ## Quality gate
 
 One music item, one rights row, tempo measured, tail set, voice gap

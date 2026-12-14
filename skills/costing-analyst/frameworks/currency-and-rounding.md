@@ -39,3 +39,12 @@ AED 2,200.
 ## When the rate cannot be read
 Use the last read figure, tag `[unverified]`, and tell the Managing
 Director. A peg moving would be a major event; escalate.
+
+## Choosing
+- Rate: the Central Bank page, stated with its date. When the page is
+  unreadable (the request was refused on 2026-12-14, so the 10 December
+  reading holds) use the last reading, tagged `[unverified]`.
+- Round: up, once, on the total; never per line. Near alternative,
+  rounding to AED 5 or 1: finer, but the owner rule is AED 10 (4ch).
+- Monthly check against quote: compare in AED; the sheet shows both
+  USD and AED so neither is re-derived.

@@ -244,7 +244,7 @@ Reference:
   rates, proof of play and the measurement design; the client's own
   authorised user places every order.
 - [UAE angle](uae.md): read for WhatsApp leads, spam, COD, time zone
-- [Tools](tools.md): read for platform reports, sheet, alerting
-- [Sources](sources.md): read to check a cited source
-- [G1 index](library/g1/index.md): read for set-up, windows, BigQuery, alerts
-- [L1 index](library/l1/index.md): read for platform mechanics, billing
+- [Tools](tools.md), [Sources](sources.md): read for reports, cited sources
+- [G1 index](library/g1/index.md), [L1 index](library/l1/index.md): set-up,
+  windows, BigQuery, alerts, platform mechanics, billing
+- [M14 index](library/m14/index.md): read for MMM, experiments, creative, fees

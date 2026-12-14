@@ -162,3 +162,53 @@ with the matrix as the Copy section.
 
 A six-cell matrix with Arabic: one working session for a senior;
 allow a second for the claims log and revisions.
+
+## Responsive search ads: serving behaviour that shapes the copy
+(Vendor's help page, read 2026-12-14 [S12410]. Limits are in the
+platform-specs pack; they are not repeated here.)
+- A headline can be shown at the start of the description, and up to two
+  unused headlines can appear as link-style assets below the ad; a
+  description line can serve there too. So every asset must read alone,
+  with no dependence on its neighbour.
+- Assets from another ad in the same group can borrow your text.
+  Sensitive verticals are not eligible for this [S12410].
+- Pinned text in headline position 1 or 2, or description position 1,
+  always shows; position 3 or description 2 is not guaranteed.
+  A legal line that must show every time goes in one of the guaranteed
+  positions [S12410].
+- Pinning cuts the combinations the system can test, so the vendor
+  does not recommend it for most advertisers; if used, give each position two or
+  three different assets, never near-identical ones [S12410].
+- Editing or removing an asset can change what serves and may hurt
+  results; change one asset family at a time and note the date.
+
+## Methods
+1. **Asset families.** Write 4 families (keyword, benefit, proof, call
+   to action) and 3 to 4 headlines each; check that any three, in any
+   order, read as sense and make no false claim together.
+2. **Cross-read test.** List the 20 most likely trios (one per family)
+   and read each aloud in both languages. A trio that promises
+   something the client cannot do is removed at the asset.
+3. **Pin by duty, not habit.** Pin only a legal line, a brand name where
+   policy requires it, or a price condition (step 4a). Everything else
+   stays free.
+4. **Read the asset report** after 2 to 4 weeks and 30 or more clicks
+   per asset; retire the lowest, keep the idea, change the wording.
+   Trap: judging a headline that had little exposure `[judgment]`.
+
+## Traps
+- Headlines that repeat each other: fewer combinations, no learning.
+- Pinning everything: the system tests nothing.
+- A disclaimer in a headline that may be dropped.
+- Arabic and English assets in one ad: keep a language per ad.
+
+## Choosing
+- Free assets: fit most accounts and any claim that holds in every
+  combination; do not fit legal or price conditions (pin those).
+- Pinning two or three per slot: fits a brand or compliance line; does
+  not fit testing messages (it narrows what the system can try).
+- One RSA per group: fits a small account; two with different final
+  pages fit a group with two intents. Choose by volume and by whether
+  the final pages differ.
+
+Sources: [S12410].

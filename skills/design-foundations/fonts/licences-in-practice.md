@@ -89,3 +89,55 @@ files there are often paid fonts re-uploaded. [judgment]
 
 Guidance for marketers, not legal advice; confirm with the regulator or
 counsel before acting.
+
+## Read again today (2026-12-14)
+
+The OFL-FAQ, version 1.1-update8, was read at its source [S12500]:
+
+- Webpages (2.1): allowed and recommended through `@font-face`, on
+  your own server or from a webfont service.
+- WOFF and WOFF2 (2.2): a change of format normally counts as
+  modification, so a Reserved Font Name cannot stay; WOFF and WOFF2
+  can be made without modification, so no rename is needed. Other
+  webfont formats (2.3) count as modification.
+- Enhanced fonts (3.3): adding glyphs or OpenType code makes a derived
+  font that cannot be sold by itself; it may sit inside a larger
+  product.
+- Bundling (1.4): selling software that includes the fonts is allowed.
+- Embedding in a document or program (embed): the licence text need
+  not travel with a document; keep it with any font file you hand on.
+
+Not read today: each family's own copyright line (read on 2026-12-13
+in S3; re-read it before a delivery, because a family can change
+licence in a later release).
+
+## Choosing
+
+Pick the delivery route by the brief. [judgment]
+
+- Google Fonts CDN link: fits a fast prototype and a client with no
+  privacy review. Does not fit a page that must work with no third
+  party request, nor one that promises no external calls; and it adds a
+  connection on a slow UAE mobile link. Near alternative: self-host.
+- Self-hosted WOFF2 (unmodified, or subset and renamed if the family
+  reserves a name): fits every production site; first-party, cacheable,
+  one connection. Costs a build step and a licence folder.
+- Subset to Arabic plus Latin Basic: fits a site that uses one Arabic
+  and one Latin face; typical saving is large, so measure. Does not
+  fit a CMS where editors may type other scripts; keep the full
+  range for those and use `unicode-range`.
+- Outlined type in a logo: fits any logo. A live font in a logo file
+  does not (the licence allows it, but the file breaks on another
+  machine).
+- A paid font a client already owns: fits only with its EULA read for
+  web, app and seat limits; this pack does not carry paid licences.
+- A free font from an aggregator site: never; no licence file means
+  no licence.
+
+Traps: renaming a subset that has no Reserved Font Name (harmless, but
+breaks your own audit trail); dropping the OFL text from a delivered
+`/licenses` folder; converting with a tool that changes the font data
+and keeping a Reserved Font Name; trusting a "free for commercial use"
+label with no OFL text beside the file.
+
+Guidance for marketers, not legal advice.

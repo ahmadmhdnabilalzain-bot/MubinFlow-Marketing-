@@ -129,3 +129,84 @@ both). First run returns 1,744: 22 duplicates, one transaction id
 fired twice after a refresh; the window function removes them and the
 total matches. Cost per order then joins at the day and campaign grain
 and reconciles to the platform spend within tolerance.
+
+## Vendor performance rules (read 2026-12-14)
+From the vendor's query-computation reference [S12400] and its
+clustered-table page [S12401]. Each rule has its cost to you: the runner
+pastes bytes billed and the plan, and you judge.
+- **Project only the columns you need.** `LIMIT` does not cut the bytes
+  read or billed; `SELECT * EXCEPT (cols)` does.
+- **Prune by the partition column.** Filter the partitioning column (or
+  the ingestion-time pseudocolumn) in `WHERE`; a filter on a derived
+  expression may not prune. Date-sharded tables (`events_*`) carry
+  schema and permission overhead per shard; prefer one partitioned copy.
+- **Cluster what you filter on.** Clustering sorts storage blocks by the
+  columns in the order given; filter on the first clustered column
+  first. A table or partition under 64 MB gains little. Clustered
+  queries cannot show exact bytes in a dry run, so partition as well when
+  the client needs a firm cost before the run.
+- **Aggregate before you join.** `GROUP BY` shuffles data, so reduce each
+  side to the join key first. Join on `INT64` keys, not strings; the
+  vendor says the wider the key the slower the compare.
+- **Never fan out.** A join that returns more rows than it reads is a
+  Cartesian product. Pre-aggregate, or use a window function instead of
+  a cross join or self-join.
+- **Order last.** `ORDER BY` only in the outermost query (or inside a
+  window) and with `LIMIT` when you need the top rows; push regular
+  expressions and heavy maths to the final step.
+- **A CTE is not a cache.** A CTE used twice may run twice. Save a
+  result you reuse in a temporary table or variable.
+- **Materialise repeated transforms.** If every report trims strings or
+  parses with a regular expression, write the result once to a table
+  (a scheduled query) and read that.
+- **Filter on typed columns** (`BOOL`, `INT64`, `FLOAT64`, `DATE`); they
+  compare faster than `STRING` or `BYTES`.
+- **No single-row DML.** BigQuery is built for scans and bulk writes;
+  batch inserts and updates, or keep row-level state elsewhere.
+
+## Advanced methods the best analysts use
+1. **Reproducible report table.** One scheduled query writes a dated,
+   partitioned table with the grain line in its description; the
+   dashboard reads only that table. Rule: no dashboard reads the raw
+   export. Depart when the question is one-off. Trap: the schedule
+   rewrites history after late events; keep three days provisional.
+2. **Assertion queries.** Beside each build, a query that returns rows
+   only when something is wrong: duplicate keys, a day with zero rows,
+   cost above spend, `(not set)` share over 5 per cent. A row means do
+   not publish. Trap: an assertion that has never failed may be
+   checking nothing; seed one known bad row once and see it fire.
+3. **Window functions for first and last touch** (`FIRST_VALUE`,
+   `LAG`) instead of self-joins; one scan, and the order is explicit.
+   Trap: ties on the timestamp; add the event id to the order.
+4. **Dry run, then cap.** Run the dry run, read the bytes, set a
+   maximum bytes billed on the job ([cost rules](
+   ../library/l7/bigquery-cost-and-schema.md)). A failed capped job
+   costs nothing; an uncapped one bills in full.
+5. **Read the plan.** When a query is slow, the stage that writes far
+   more output than the others shows where to filter earlier [S12400].
+
+## Traps
+- A fast query that is wrong: always reconcile the total first, then
+  tune.
+- Tuning a query that runs once a month. Spend the effort where the
+  schedule runs daily.
+- Clustering a small table, or on a column nobody filters on.
+- Reading the dry-run bytes on a clustered table as the final bill.
+- Using `DISTINCT` to cure a fan-out; it hides the bug, not the join.
+
+## Choosing
+- Raw export with a date filter: fits a one-off question and a path or
+  first-touch cut; does not fit a dashboard (cost and drift repeat).
+- Scheduled partitioned report table: fits any report read weekly or
+  more; does not fit a question the table did not anticipate.
+- Materialised view: fits a repeated aggregate that the vendor can
+  refresh from changes; does not fit joins it cannot maintain
+  incrementally `[unverified]`; fall back to a scheduled query.
+- Window function: fits first or last touch and running totals; does
+  not fit when one row per key is needed and a keyed dedupe is clearer.
+- Spreadsheet: fits under a few hundred thousand rows and one source;
+  does not fit three-way joins or user-level paths.
+Choose by the brief: how often it runs, who reads it, how wrong it may
+be. The near alternative loses because it repeats cost or hides drift.
+
+Sources: [S12400], [S12401].

@@ -122,6 +122,52 @@ adds its own. Mix to the target; win attention with the first two
 seconds and a clear voice, not level. Where a platform's playback level
 is not published, say "not confirmed". [judgment]
 
+## Loudness by destination, read 2026-12-14
+
+Each line is the owner of the number, read from its own page today.
+
+- Broadcast programme (EBU R 128, 2023 edition): programme loudness
+  -23.0 LUFS; live programmes may sit within plus or minus 1.0 LU;
+  quality-control tools allow plus or minus 0.2 LU for measurement
+  error; true peak never above -1 dBTP, with plus or minus 0.3 dB of
+  meter tolerance. A lower target on purpose must be flagged. [S12800]
+- Short form for broadcast (R 128 s1: commercials, promos): same -23.0
+  LUFS and -1 dBTP, and the short-term maximum may not pass -18.0 LUFS
+  (+5 LU on the relative scale). No loudness-range limit is set,
+  because a short spot has too few short-term values. [S12801]
+- Spotify (audio ads and music): normalises to -14 LUFS by ITU 1770 at
+  playback, and asks -14 integrated and -1 dBTP at most; a master
+  louder than -14 keeps true peak under -2 dBTP. Softer files are
+  lifted only as far as headroom allows, keeping 1 dB spare. Listener
+  settings Loud -11, Normal -14, Quiet -19. The web player and third-
+  party devices apply no normalisation. [S12802]
+- YouTube: its own help page did not load today; the earlier reading
+  [S16] stands and says playback is balanced and a viewer may turn it
+  off. Not re-read.
+- TikTok, Instagram, Snapchat: no loudness figure was read; take the
+  number from the platform's own specification or call it "not
+  confirmed". Never quote a figure from memory.
+
+A UAE broadcaster or cinema chain writes its own delivery sheet; its
+number overrides every line above (see the broadcaster-spec-intake
+playbook).
+
+## Choosing
+
+- A spot for a UAE broadcaster that gives no sheet: ask for it; if
+  none comes, mix to R 128 s1 (-23 LUFS, -18 short-term, -1 dBTP) and
+  state it as an assumption. Do not use the social target.
+- Paid social or a website film: -14 LUFS, -1 dBTP, 12 dB speech gap.
+  Fits phones in noise; does not fit a lobby TV played at broadcast
+  level, where the same file sounds loud beside -23 programmes.
+- Spotify audio ad: -14 or the ad sheet's -16 plus or minus 1.5, -2
+  dBTP; the stricter of the two for a file used on both.
+- One master for both broadcast and social: do not. A -23 file plays
+  quietly on a phone; a -14 file fails broadcast quality control.
+  Make two masters from the stems; the cost is minutes.
+- Dynamic film with long quiet passages: keep range, mix to -16 and
+  state it. A -9 request is declined whatever the brief.
+
 ## Failure modes
 
 - Ducking so deep that the music vanishes and returns as a pump:

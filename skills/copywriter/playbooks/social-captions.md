@@ -103,3 +103,67 @@ Media Manager for the post-level report and compare hooks.
 ## Effort
 
 A month of 12 posts in two languages: one day.
+
+## What each surface rewards (vendor's own ranking page, 2026-12-14)
+The platform says which actions it predicts, surface by surface
+[S12417]. A caption cannot force them; it can make them likelier.
+- **Feed:** the five interactions weighed most are a few seconds spent
+  on the post, a comment, a like, a share and a tap on the profile
+  photo. Write a first line that earns the pause and a body that
+  rewards it.
+- **Stories:** tapping into a story, replying and moving on. A sticker
+  or a question that asks for a reply fits; a caption wall does not.
+- **Explore:** likes, saves and shares matter most, and popularity
+  signals weigh more than they do in Feed. Write a post worth saving:
+  a list, a price guide, a place, a how-to.
+- **Reels:** reshare, watch to the end, like and a visit to the audio
+  page. The caption supports the hook; the reel itself carries it.
+- **Less visible reels:** low-resolution, watermarked from another app,
+  muted, bordered, mostly text, or already posted [S12417]. A caption
+  cannot repair these; the brief to the editor can.
+- **People can hide suggested posts whose captions hold words they
+  chose** [S12417]. A caption full of trending, off-topic words risks
+  being filtered out for the very audience it tries to reach.
+- **Account Status** shows whether the account's content is eligible
+  to be recommended; check it before blaming the caption for low
+  non-follower reach [S12417].
+The page is Meta's own description of ranking in general; it gives no
+numbers and no UAE detail, so treat it as direction, not a formula.
+
+## Methods
+1. **Choose the target action per post** from the surface: save for
+   Explore, share for Reels, reply for Stories, pause for Feed. One
+   action per caption (step 6 holds one verb).
+2. **Save-worthy structure.** Open with the promise ("Five cafes in
+   Dubai that open before 7"), then the list or the figure, then the
+   reason. Keep the useful part in the post and in a form that survives
+   a screenshot.
+3. **Reshare test.** Ask: would a reader send this to one named person
+   (a colleague, a friend, a parent)? If not, find the person it is for
+   and write to them.
+4. **Comment prompt that is a question of knowledge**, not "comment YES"
+   (see decision points): "Which of these do you order?"
+5. **Read per-post results by action,** not by likes: saves and shares
+   against reach, then profile visits. Change the structure of the
+   weakest, not the whole voice.
+
+## Traps
+- Writing "save this" in every caption; the instruction replaces the
+  value.
+- Chasing a surface the format cannot reach (a text-heavy image into
+  Reels).
+- Using a trend word the audience has muted.
+- Reading one week of reach as a rule.
+
+## Choosing
+- Save-led captions: fit education, guides, price and place content;
+  do not fit announcements or condolences.
+- Share-led captions: fit humour, pride and local identity; do not fit
+  anything the brand must keep sober (health, finance, tax).
+- Reply-led stories: fit service businesses that sell by chat; do not
+  fit brands with no one to answer.
+- Long captions: fit carousels that teach; short fit Reels and single
+  images (see decision points).
+Choose by the action the brief needs and what the client can sustain.
+
+Sources: [S12417].

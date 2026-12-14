@@ -32,3 +32,12 @@ quote.
    [media buying](../../uae-media-buying/SKILL.md) pack for ranges.
 
 Guidance for marketers, not legal advice.
+
+## Choosing
+- Platform estimate for the client's audience: the planning rate when
+  the account can read it. Public modelled medians: only to place a
+  plan, tagged `[unverified]`, never a quote.
+- Low, planning, high: a range of three, never one reach figure.
+- Does not fit: a lapsed quote or a rate with no unit. Near
+  alternative, an agency's own past CPM: better than a public median,
+  used when the run log holds six months for the same segment.

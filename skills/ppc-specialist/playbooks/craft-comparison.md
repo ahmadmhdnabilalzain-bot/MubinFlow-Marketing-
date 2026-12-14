@@ -1,6 +1,6 @@
 # Playbook: compare your plan blind with a leading agency's
 
-Verified: 2026-12-11
+Verified: 2026-12-14
 
 ## Trigger
 
@@ -72,3 +72,11 @@ without the result and its run count.
 
 A score table (plan, six criteria, three runs), the losing criteria and
 the fix log, filed with the plan.
+
+## Choosing
+
+- Blind comparison: fits a plan about to go to the performance lead
+  or a pack change. Does not fit a quick fix; read the six criteria
+  yourself.
+- Three readers: fit a decision that matters. One reader fits a
+  draft check. Never present either as a panel of buyers.

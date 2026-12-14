@@ -48,6 +48,17 @@ Labels and records:
 - Content Credentials: kept or "Not applicable:" and why.
 - Source of truth for the product: ids of the supplied photographs.
 
+## Alternatives rejected
+One block per shot with work, named with the shot id. Fields, in order:
+- Chosen: the route and the one fact that chose it.
+- Rejected 1: the nearest route not taken; Why: a fact (a number, a
+  limit, a licence line, a client rule); Tried: yes (result) or no.
+- Rejected 2: the same.
+- Reopen when: what would change the choice (a price, a date, a file).
+Where the client's file forces one route, write "Not applicable:" and
+say so. Method: [alternatives
+rejected](../library/m9/alternatives-rejected.md).
+
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|

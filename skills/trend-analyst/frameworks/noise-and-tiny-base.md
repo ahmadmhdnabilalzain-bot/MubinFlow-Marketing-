@@ -151,3 +151,13 @@ decides: per day.
 - A 0 read as "no interest".
 - A spike day read as a rise.
 - A tiny-base ratio rounded into a ride.
+
+## Choosing
+
+- Noise test (five steps): fits any search series with zero days or a
+  small anchor ratio; skip it only when the 28-day mean is large.
+- Count spread (2 x root): fits posts and accounts; does not fit
+  search indices, which are scaled, not counted.
+- Sum the variants first when the term is Arabic: a spelling problem
+  looks like noise and is not.
+- Near alternative to all: say "sign, not rising" and wait a week.

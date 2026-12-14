@@ -119,6 +119,21 @@ kind (voice, music, effect), source (client file, library, generated),
 holder, covers (channel, territory, term), proof (a file or a note
 where), disclosure. A blank row blocks the hand-off.
 
+## Choosing
+
+- A voice route: a recorded person with a signed release when the
+  voice is a known face; a library voice for a campaign; a clone
+  only with written consent for language, use and term.
+- A music route: the client's licence, then a library, then a
+  generated track within its plan; a trending sound does not fit a
+  brand's paid work.
+- A late person's voice or a sound-alike: decline and offer a cast
+  voice or an original; imitation is not cleared by changing a few
+  notes.
+- A leaked or uploaded voice: stop; do not use it, however good,
+  and route the question to the Director.
+- A row with no source: hold the use, not the file.
+
 ## Failure modes
 
 - "It came from the tool, so it is cleared": the plan and the use

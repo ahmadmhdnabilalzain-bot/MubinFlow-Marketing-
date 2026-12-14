@@ -106,3 +106,19 @@ Fixture: 22 percent of qualified leads become clients; client AED
   [brand bidding](brand-bidding.md).
 - Compare platform return only with a break-even on the same value
   definition (revenue, margin or net of returns).
+
+## Traps
+
+1. Taking gross margin instead of contribution after refusals and fees.
+2. Setting the bid target at break-even, so average spend loses money.
+3. Mixing first-order and repeat bases in one plan.
+4. Using a lead break-even without the lead-to-job rate.
+
+## Choosing
+
+- First-order basis: fits tight cash, a new client, a service with no
+  repeat history. 90-day basis: fits observed repeat and a funded wait
+  (coffee, care plans). Lifetime basis: fits only a client who has
+  held customers for a year or more.
+- Stage of the funnel: price the stage the client can count and pay
+  for (booked job over lead) when the lead-to-job rate is stable.

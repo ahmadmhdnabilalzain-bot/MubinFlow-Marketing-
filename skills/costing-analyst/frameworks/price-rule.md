@@ -37,3 +37,14 @@ Sheet total AED 439.89; price 2,200. Margin on the sheet: (2,200 -
 (2,200 - 520) / 2,200 = 76.4%. Say so; change nothing alone.
 
 Guidance for the agency's pricing, not legal or tax advice.
+
+## Choosing
+- Price from the sheet: every package, every month. A request for a
+  lower price: a smaller package at its own sheet x 5, never a lower
+  multiplier. Does not fit: reading `proposal-discount.ts` as a floor
+  to discount towards.
+- Margin after the fact: read it at the monthly check on actual cost.
+  Near alternative, a margin floor on the sheet: refused (4cl); a small
+  package prices small.
+- Campaigns are the one named exception (x 20, LEDGER 4gr), costed
+  on its own sheet, never as a discount or a premium on the others.
