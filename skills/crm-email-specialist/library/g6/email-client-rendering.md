@@ -16,8 +16,8 @@ client promise: support moves. Re-run the check below at each build.
 
 Source: the caniemail data file, last_update_date 2026-09-16, read
 2026-12-14 [S6104][S41000], through a short script that takes the newest
-test value per client, letters as caniemail spells them. y = supported, a = partly, n = not,
-u = unknown, - = untested.
+test value per client, letters as caniemail spells them. y = supported,
+a = partly, n = not, u = unknown, - = untested.
 GW Gmail web, Gi Gmail iOS, Ga Gmail Android, Ow Outlook for Windows
 (desktop), Om Windows Mail, Oc Outlook.com, Ox Outlook macOS,
 Ai Apple Mail iOS, Sa Samsung Email.
