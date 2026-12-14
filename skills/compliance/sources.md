@@ -1985,3 +1985,16 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: fbq('consent','revoke') before init and fbq('consent',
   'grant') after consent; revoke is called on every page; page is
   written for the EU, names no UAE rule
+
+## S19920
+- title: United Arab Emirates, laws (tobacco control legislation index)
+- publisher: Campaign for Tobacco-Free Kids, Tobacco Control Laws
+- url: https://www.tobaccocontrollaws.org/legislation/united-arab-emirates/laws
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: S
+- supports: list of UAE instruments: Federal Law 15 of 2009, Cabinet
+  Decision 24 of 2013 (implementation regulation covers advertising,
+  promotion and sponsorship), UAE.S 5030:2018 on e-cigarettes and
+  heated tobacco (ESMA), Cabinet Resolution 2 of 2025 on nicotine
+  pouches; the instruments' texts were not opened
