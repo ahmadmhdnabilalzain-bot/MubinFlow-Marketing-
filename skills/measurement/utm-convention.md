@@ -33,6 +33,8 @@ From the analytics documentation [S38]:
 Values are case sensitive: `google` and `Google` are two sources, and
 lowercase is the advice [S38]. This single fact causes most split
 reports.
+Row-splitting, the import join and the fix: [UTM case rules](
+utm-case-normalisation.md).
 
 ## Agency rules
 

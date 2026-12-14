@@ -2,13 +2,58 @@
 
 Verified: 2026-12-14 on the API reference [S31429], the guide to
 getting performance data [S31430] and the performance report help
-[S31431]. The query call only reads data. The product's adapter list
+[S31431]; limits and property forms in the table below. The query
+call only reads data. The product's adapter list
 ([adapter today](adapter-today.md)) does not name this API, so treat
 it as a manual or analyst-side pull.
 
 Read when a client asks for organic search figures by query, page,
 device or country, a branded against non-branded split, how much of
 search clicks come from AI features, or Google Lens traffic.
+
+## Properties, limits and who sees what, read 2026-12-14
+
+| Item | Value |
+|---|---|
+| URL-prefix `siteUrl` | `https://www.example.com/` (trailing slash) |
+| Domain `siteUrl` | `sc-domain:example.com` |
+| Platform property | `sc-creator-profile:tiktok.com/user/xyz` |
+| List properties | `GET https://www.googleapis.com/webmasters/v3/sites` |
+| Query | `POST .../sites/{siteUrl}/searchAnalytics/query` |
+| `permissionLevel` | `siteOwner`, `siteFullUser` |
+| | `siteRestrictedUser`, `siteUnverifiedUser` |
+| `rowLimit` | 1 to 25,000, default 1,000; page with `startRow` |
+| Rows exposed | at most 50,000 a day per search type, by clicks |
+| Interface tables | at most 1,000 rows |
+| `dataState` | `final` (default), `all` (fresh), `hourly_all` |
+| Quota per site | 1,200 queries a minute; per user 1,200 |
+| Quota per project | 40,000 a minute; 30,000,000 a day |
+| URL inspection | 2,000 a day and 600 a minute per site |
+
+Sources [S37015][S37016][S37017][S37018][S37019][S37020].
+
+- Pass the `siteUrl` exactly as `sites.list` returned it, URL-encoded
+  in the path [S37015][S37017]. A Domain property is the form with
+  `sc-domain:`; a URL-prefix property is one exact address. What each
+  covers is not stated on the pages read [unverified].
+- `sites.list` returns each property the signed-in user can see with
+  its `permissionLevel`; a platform property also carries
+  `platformProperty.platform` (`youtube`, `instagram`, `tiktok`,
+  `x`) and an optional `handle`, and its `siteUrl` starts with
+  `sc-creator-profile:` [S37015][S37016]. This replaces the earlier
+  line that a platform property was not documented.
+- Over quota: the error text is the same for load and rate limits.
+  Wait 15 minutes; if one query still fails it is the daily load
+  quota. Queries grouped or filtered by page and query cost most,
+  and cost rises with the date range [S37018].
+- The 50,000 rows a day cap means a large site's long-tail queries
+  are never returned, whatever `startRow` you use; the interface
+  cannot show them either (1,000 rows a table) [S37019][S37020].
+- Hourly rows exist only for the recent 24-hour window [S31431], and
+  `hourly_all` data includes partial data [S37017].
+- Interface only, not in the query method: the indexing and page
+  experience reports. Retention: no length is stated on the pages
+  read; keep your own daily copy [unverified].
 
 ## The request, field by field
 
@@ -67,8 +112,8 @@ One `searchanalytics.query` call takes [S31429]:
   between views [S31430][S31431]. Never add rows from two groupings.
 - The newest data can be preliminary and change within hours; the
   hourly view exists only for the 24-hour window [S31431].
-- The pages read do not state a retention period or a separate
-  "platform" property setting; do not quote either [unverified].
+- The pages read do not state a retention period; do not quote one
+  [unverified]. A platform property is documented: see the table.
 
 Worked case: a Dubai clinic asks how much of its organic traffic is
 people searching its name. Query `type=web`, `dimensions=[date]`, one
