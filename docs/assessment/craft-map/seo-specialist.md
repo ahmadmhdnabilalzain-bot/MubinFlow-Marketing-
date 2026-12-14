@@ -4,7 +4,7 @@ Unit M2 (4gt, 4gw). Packs read: `seo-specialist`, `ai-search`, `app-marketing`,
 `compliance`, `document-shapes`, `ecommerce`, `google-data`, `measurement`,
 `platform-specs`, `taste`, `uae-market`.
 
-Topics: 84. Held: 62. Thin: 22. Missing: 0.
+Topics: 84. Held: 71. Thin: 13. Missing: 0.
 
 ## Sources the map is built from
 
@@ -106,11 +106,11 @@ missing is stated.
   `seo-specialist/frameworks/clusters-eeat.md`
 - Content gap and competitive gap analysis: **held**.
   `seo-specialist/playbooks/content-gap-brief.md`, `competitive-gap-analysis.md`
-- Search demand forecasting and seasonality: **thin**.
-`seo-specialist/playbooks/keyword-research.md`; no demand-seasonality curve and
-  forecast method
-- People Also Ask, questions and long tail: **thin**.
-  `seo-specialist/frameworks/search-intent-serp.md`; no question mining at scale
+- Search demand forecasting and seasonality: **held**.
+  `seo-specialist/library/s3/demand-forecasting.md`,
+  `library/s3/google-trends-craft.md`
+- People Also Ask, questions and long tail: **held**.
+  `seo-specialist/library/s3/question-mining.md`
 
 **Creation**
 
@@ -126,9 +126,8 @@ missing is stated.
   `seo-specialist/frameworks/pruning-consolidation.md`
 - Programmatic and templated pages: **held**.
   `seo-specialist/frameworks/programmatic-seo-guardrails.md`
-- AI-generated content policy and quality: **thin**.
-  `seo-specialist/frameworks/programmatic-seo-guardrails.md`; no scaled-content
-  policy reading
+- AI-generated content policy and quality: **held**.
+  `seo-specialist/library/s3/scaled-content-policy.md`
 - Product, category and listing page SEO: **thin**.
   `seo-specialist/playbooks/store-seo.md`; no category-page and faceted-listing
   copy craft

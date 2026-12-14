@@ -1591,3 +1591,116 @@
 - tier: P
 - supports: Apple's route for a business to claim and edit its place card; not
   shown in detail for the UAE on the page read
+## S10200
+- title: Spam policies for Google web search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: scaled content abuse: many pages made mainly to manipulate
+  rankings, however created; examples include generative AI pages without
+  added value, scraping, stitching, translating or synonymising; hosted
+  content should be excluded from Search
+## S10201
+- title: Guidance on using generative AI content on your website
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/using-gen-ai-content
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: generative AI is useful for research and structure; many pages
+  without added value may breach the scaled-content policy; fact-check all
+  output including titles, descriptions, structured data and alt text; give
+  readers context on how content was made
+## S10202
+- title: FAQ about Google Trends data
+- publisher: Trends Help
+- url: https://support.google.com/trends/answer/4365533
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Trends is a sample, normalised to time and place and scaled 0 to
+  100; low- volume terms show 0; repeat searches and special characters are
+  filtered; statistical noise is most visible on low-interest queries
+## S10203
+- title: Compare Trends search terms
+- publisher: Trends Help
+- url: https://support.google.com/trends/answer/4359550
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: up to 8 groups of terms and 50 terms per group; no results for
+  misspellings, synonyms or plurals; quotes give exact match; + combines
+  terms; terms versus topics
+## S10204
+- title: Explore Trends results by region
+- publisher: Trends Help
+- url: https://support.google.com/trends/answer/4355212
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: regional interest is relative to total searches in that place and
+  time; an unhighlighted region does not mean no interest; metros only for
+  some countries
+## S10205
+- title: Start a new bulk data export
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/12917675
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Search Console to BigQuery export needs a Cloud project with
+  billing; dataset name starts searchconsole; location cannot easily change;
+  partition expiry advised; storage and query costs apply beyond the free
+  level
+## S10206
+- title: Table guidelines and reference (bulk export)
+- publisher: Search Console Help
+- url: https://support.google.com/webmasters/answer/12917991
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: tables searchdata_site_impression, searchdata_url_impression and
+  ExportLog; daily export; rows repeat keys so aggregate; anonymised queries
+  have a null query; data_date in Pacific time; average position is
+  SUM(sum_position)/SUM(impressions)+1
+## S10207
+- title: Search Analytics: query (Search Console API)
+- publisher: Google for Developers
+- url: https://developers.google.com/webmaster-tools/v1/searchanalytics/query
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rowLimit 1 to 25,000, default 1,000, page with startRow; dates in
+  Pacific time; dataState final or all; filters include includingRegex and
+  excludingRegex in RE2 syntax
+## S10208
+- title: How Google autocomplete predictions work
+- publisher: Google Search Help
+- url: https://support.google.com/websearch/answer/7368877
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: predictions reflect real searches and vary with language,
+  location, trending interest and past searches; may also predict words from
+  patterns across the web
+## S10209
+- title: GoAccess manual
+- publisher: GoAccess
+- url: https://goaccess.io/man
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open-source log analyser; --log-format=COMBINED; --crawlers-only
+  and --ignore-crawlers; --no-query-string; --anonymize-ip; --persist; JSON,
+  HTML and CSV output
+## S10210
+- title: Time series and date functionality
+- publisher: pandas documentation
+- url: https://pandas.pydata.org/docs/user_guide/timeseries.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: resampling, rolling windows, periods and time zones in pandas, an
+  open source Python library
