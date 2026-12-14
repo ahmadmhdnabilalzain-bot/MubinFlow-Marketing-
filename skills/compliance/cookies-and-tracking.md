@@ -113,7 +113,7 @@ person submitted knowingly [judgment].
 - Send the consent state with each event; drop it if consent is
   denied. Read 2026-12-14: Meta's pixel takes `fbq('consent',
   'revoke')` before `init`, on every page, and `'grant'` after
-  agreement [S19919] (2023, written for the EU). TikTok's pixel has
+  agreement [S19919] (2023, not UAE-specific). TikTok's pixel has
   hold (queues, sends none), grant and revoke; revoke stops later
   collection and deletes earlier data tied to that person's consented
   visits [S19918] (November 2026). Neither names a UAE rule.

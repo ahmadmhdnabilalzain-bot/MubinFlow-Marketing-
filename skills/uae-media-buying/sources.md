@@ -399,14 +399,14 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
   accepted-currencies list names no UAE or Gulf market
 
 ## S19906
-- title: Spotify Ads Manager expands to MENA region
+- title: Spotify Ads Manager expands to the Middle East
 - publisher: OTT Watcher (trade press)
 - url: https://ottwatcher.com/business/spotify-ads-manager-expands-to-mena-region
 - published: 2025-08-19
 - retrieved: 2026-12-14
 - tier: S
 - supports: Ads Manager available to advertisers in the UAE and eleven other
-  MENA markets from August 2025, with Aleph as partner
+  other regional markets from August 2025, with Aleph as partner
 
 ## S19907
 - title: Anghami advertise page
@@ -415,7 +415,7 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - published: 2026-12-14
 - retrieved: 2026-12-14
 - tier: P
-- supports: Ads manager with GCC region choice; audio ads, adaptive video,
+- supports: Ads manager with a regional choice; audio ads, adaptive video,
   display, playlist sponsorship on 500M+ monthly streams, Studios
 
 ## S19908

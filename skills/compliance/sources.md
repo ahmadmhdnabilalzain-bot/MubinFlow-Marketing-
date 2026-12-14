@@ -1983,8 +1983,8 @@ Every source used in this pack. Tags such as [S12] point here.
 - retrieved: 2026-12-14
 - tier: P
 - supports: fbq('consent','revoke') before init and fbq('consent',
-  'grant') after consent; revoke is called on every page; page is
-  written for the EU, names no UAE rule
+  'grant') after consent; revoke is called on every page; page names
+  no UAE rule
 
 ## S19920
 - title: United Arab Emirates, laws (tobacco control legislation index)
@@ -2027,7 +2027,7 @@ Every source used in this pack. Tags such as [S12] point here.
 - retrieved: 2026-12-14
 - tier: P
 - supports: unpaid services used to improve products, human reviewers may
-  read input; EEA, Switzerland and UK get the paid-service data terms
+  read input; some regions get the paid-service data terms; the UAE is not named
 
 ## S19924
 - title: Data controls in the OpenAI platform

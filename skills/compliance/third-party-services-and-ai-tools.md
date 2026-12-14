@@ -116,8 +116,8 @@ change; reopen the page and date the check before relying on a line
   reviewers may read it; the terms say not to submit sensitive,
   confidential or personal information (effective 23 March 2026)
   [S19923]. The paid-service data terms apply to unpaid use only in
-  the EEA, Switzerland and the UK, so a UAE user gets the unpaid
-  terms [S19923]. Paid use is not used to improve products, and logs
+  regions the terms name; the UAE is not one, so a UAE user gets the
+  unpaid terms [S19923]. Paid use is not used to improve products, and logs
   are kept for a limited time for abuse checks [S124].
 - Pattern: the free or personal plan is the risky one, and a single
   feedback click can undo a no-training default. [judgment]
