@@ -141,10 +141,15 @@ names that are pure product words ("Flavoured Hookah Lounge")
 
 ## 5. Vaping and e-cigarettes
 
-Status. The legal route for vapes is not settled in what I could open.
-A UAE standard on electronic nicotine products exists in secondary
-reporting, and whether the 2009 law reaches vapes is reported
-inconsistently [unverified]. I could not resolve it on a primary text.
+Status. A tobacco-control index (a compiler, tier S, updated 2026-12-03,
+read 2026-12-14) lists the instruments that bear on vapes: Federal Law
+15 of 2009, Cabinet Decision 24 of 2013, whose scope includes
+advertising, promotion and sponsorship, ESMA standard UAE.S 5030:2018
+on e-cigarettes and heated tobacco, and Cabinet Resolution 2 of 2025
+on tobacco-free nicotine pouches [S19920]. I did not open their texts,
+and the official legislation portal refused every read (403)
+[unverified]. Whether the 2009 law's ad ban reaches vapes by its own
+words is therefore still unread on a primary text.
 
 What is certain for an advertiser. The Media Council (now the NMA)
 told a national

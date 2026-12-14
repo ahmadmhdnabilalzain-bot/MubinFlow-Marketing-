@@ -75,11 +75,17 @@ survey-based, not a count [S68].
 
 ## Calls and messaging
 
-Internet voice calling is restricted: TDRA has said unlicensed VoIP
-should not be used [unverified on a primary page]. The `compliance`
-pack does not cover this, so the note stays here. Do not design a
-"call us on WhatsApp voice" journey; offer WhatsApp chat plus a phone
-number [judgment].
+Internet voice calling is restricted. TDRA's Internet Guidelines page
+(read 2026-12-14) says voice and video calls are VoIP, a regulated
+activity that licensed providers must supply or supply in
+collaboration with a licensee; licensees must block apps that do not
+comply, and TDRA may grant an exemption [S19932]. Its allowed list
+names Microsoft Teams, Zoom, Google Meet (meetings only), Webex,
+Slack and BOTIM among others, and does not name WhatsApp [S19932]. The
+`compliance` pack does not cover this, so the note stays here. Do not
+design a "call us on WhatsApp voice" journey; offer WhatsApp chat plus
+a phone number [judgment]. Re-read the list before naming an app: TDRA
+changes it at its discretion [S19932].
 
 ## Video and TV
 

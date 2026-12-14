@@ -1895,3 +1895,161 @@ Every source used in this pack. Tags such as [S12] point here.
 - tier: P
 - supports: no UAE entry; prescription drug terms and manufacturers
   depend on location; unauthorised pharmacies egregious
+
+## S19912
+- title: Promoting a brand, product, or service (content disclosure)
+- publisher: TikTok Support
+- url: https://support.tiktok.com/en/business-and-creator/creator-and-business-accounts/promoting-a-brand-product-or-service
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: disclosure setting required; labels "Promotional content" (own
+  brand) and "Paid partnership" (third party); label cannot be changed
+  after publishing; available for LIVE; no effect on feed distribution
+
+## S19913
+- title: Add branded content restrictions and disclosure labels
+- publisher: YouTube Help
+- url: https://support.google.com/youtube/answer/154235
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: paid promotion button adds a label at the start of the video;
+  custom age and country restrictions for branded content, set in
+  YouTube Studio on a computer
+
+## S19914
+- title: How to use the paid partnership label to tag organic branded
+  content on Instagram
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/1109894795810258/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: label required by Meta policy in Feed, Stories, Live, Reels,
+  videos, broadcast channels; brand approves first tag; denial removes
+  the label; brand partner needs a professional account
+
+## S19915
+- title: What is considered branded content
+- publisher: Instagram Help Center
+- url: https://help.instagram.com/616901995832907
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: label needed for payment, gifted or loaned product and
+  affiliate links
+
+## S19916
+- title: How to add disclaimers to ads in TikTok Ads Manager
+- publisher: TikTok Ads help
+- url: https://ads.tiktok.com/resources/help/article/add-disclaimers-to-ads?lang=en
+- published: 2025-09-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: toggle "This ad contains AI-generated content" at ad
+  creation; not for Spark Ads; cannot be changed after submit unless
+  media changes; duplication resets it; standard disclaimer 90
+  characters; feature may be absent for an account
+
+## S19917
+- title: About Advantage+ creative
+- publisher: Meta Business Help Center
+- url: https://www.facebook.com/business/help/297506218282224
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: financial services, pharma and health, housing, employment,
+  credit, social issues, elections or politics, and some countries
+  may not have immediate access to all generative AI features
+
+## S19918
+- title: About TikTok Pixel Consent Mode
+- publisher: TikTok for Business help
+- url: https://ads.tiktok.com/resources/help/article/about-tiktok-pixel-consent-mode
+- published: 2026-11-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: hold, grant, revoke commands; hold queues events; revoke
+  stops collection and deletes earlier website data tied to that
+  user's consented visits; advertiser chooses the solution by
+  jurisdiction
+
+## S19919
+- title: General Data Protection Regulation (Meta Pixel cookie consent)
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/meta-pixel/implementation/gdpr
+- published: 2023-07-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: fbq('consent','revoke') before init and fbq('consent',
+  'grant') after consent; revoke is called on every page; page is
+  written for the EU, names no UAE rule
+
+## S19920
+- title: United Arab Emirates, laws (tobacco control legislation index)
+- publisher: Campaign for Tobacco-Free Kids, Tobacco Control Laws
+- url: https://www.tobaccocontrollaws.org/legislation/united-arab-emirates/laws
+- published: 2026-12-03
+- retrieved: 2026-12-14
+- tier: S
+- supports: list of UAE instruments: Federal Law 15 of 2009, Cabinet
+  Decision 24 of 2013 (implementation regulation covers advertising,
+  promotion and sponsorship), UAE.S 5030:2018 on e-cigarettes and
+  heated tobacco (ESMA), Cabinet Resolution 2 of 2025 on nicotine
+  pouches; the instruments' texts were not opened
+
+## S19921
+- title: Is my data used for model training? (commercial products)
+- publisher: Anthropic Privacy Center
+- url: https://privacy.claude.com/en/articles/7996868-is-my-data-used-for-model-training
+- published: 2026-08-18
+- retrieved: 2026-12-14
+- tier: P
+- supports: commercial products and API not used for training by default;
+  feedback (thumbs up or down) can be, stored up to 5 years
+
+## S19922
+- title: Is my data used for model training? (consumer products)
+- publisher: Anthropic Privacy Center
+- url: https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training
+- published: 2026-03-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: consumer chats used if the user allows it, if flagged for
+  safety review, or by opt-in programmes; incognito chats not used
+
+## S19923
+- title: Gemini API Additional Terms of Service
+- publisher: Google AI for Developers
+- url: https://ai.google.dev/gemini-api/terms
+- published: 2026-03-23
+- retrieved: 2026-12-14
+- tier: P
+- supports: unpaid services used to improve products, human reviewers may
+  read input; EEA, Switzerland and UK get the paid-service data terms
+
+## S19924
+- title: Data controls in the OpenAI platform
+- publisher: OpenAI
+- url: https://platform.openai.com/docs/guides/your-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: abuse-monitoring logs up to 30 days; Zero Data Retention and
+  Modified Abuse Monitoring need approval; per-endpoint application
+  state retention; Responses API stores 30 days by default
+
+## S19926
+- title: Internet Guidelines (prohibited content categories)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority (TDRA)
+- url: https://tdra.gov.ae/en/about/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: 19 categories ISPs block, including health advertising against
+  Cabinet resolutions, unlicensed supplements and weight-loss products,
+  unlicensed investment promotion and donations, liquor, tobacco,
+  real estate and educational institutes promoted without
+  authorisation; English text is not an official translation

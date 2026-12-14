@@ -48,13 +48,28 @@ multilingual medium here: language is the first targeting choice.
   budgets, a maximum-bid or cost-per-result strategy, and targeting
   by objective, schedule and audience [S14203]. A help page states a
   minimum campaign budget of 250 in the local currency [S14203].
-- No Spotify page for a UAE locale (en-AE, ar-AE) opened today, so
-  UAE availability, currency and targeting depth are not confirmed;
-  ask a Spotify seller for a written confirmation before planning
-  [unverified].
-- Anghami sells audio ads and sponsored playlists built on mood and
-  activity (running, driving) [S14204]. The sources found are
-  2017 to 2024 and vendor-reported; no current rate was found.
+- UAE availability: trade press reports Ads Manager open to UAE
+  advertisers from August 2025 [S19906]. Spotify's own Accepted
+  currencies page, read 2026-12-14, lists no UAE or Gulf market, and
+  states the currency is fixed when the ad account is created and
+  cannot be changed [S19905]. So confirm in the sign-up screen that
+  AED (or a currency the client can pay in) is offered before
+  building the account; a wrong currency means a new account
+  [S19905] [judgment].
+- Spotify's overview gives the minimum as 250 in local currency
+  (read in the local-currency wording, not an AED figure), daily or
+  lifetime budget, flight dates or always-on, an estimated-results
+  check with a recommended bid cap, and free creative production by
+  Spotify's team [S19905]. Use the estimate to size the budget; do
+  not treat a trade-site CPM as a rate.
+- Anghami: its page, read 2026-12-14, offers a self-serve Ads
+  manager with a GCC region choice, audio ads, adaptive video,
+  display and playlist sponsorship on a claimed 500M+ monthly
+  streams, plus a Studios branded-content arm [S19907]. Rates sit
+  behind the help-centre bot check, which refused every read; a
+  search snippet shows a GCC audio and display rate in dollars
+  [unverified]. Mood and activity playlists appear in older sources
+  [S14204].
 - Both are sound-on, non-skippable audio. Pair with a companion
   banner or a code, and treat reach claims as vendor claims.
 
@@ -83,6 +98,9 @@ multilingual medium here: language is the first targeting choice.
 - Spotify or Anghami: fits a younger, app-first audience and a
   campaign that can pair audio with a tap; not a fit when the client
   needs proof of UAE delivery before a seller confirms the market.
+  Pick Spotify self-serve when the client holds a card in a currency
+  the sign-up offers; pick Anghami when Arabic-language listeners in
+  the GCC matter more than global reach [S19905][S19907] [judgment].
 - Podcast: fits a considered purchase with a long story; not a fit
   for a promotion that ends in a week.
 - Rule: choose the language first, the station second, the length

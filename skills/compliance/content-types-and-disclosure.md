@@ -99,22 +99,35 @@ unpaid: the relationship is what the audience would want to know.
 The law sets one standard everywhere. Platforms add a toggle. Do both;
 the toggle does not replace the words [S18][S102].
 
-- **Instagram and Facebook**: the paid partnership tag on any creator
-  post with a fee, gift or commission; keep the label on when boosting
-  [S96]; plus the word "Ad" or "إعلان" first in the caption. Brand
-  content page not opened here: see the Meta file for what was and was
-  not verified.
-  The authorisation record for partnership ad codes and Spark Ads is in
-  video-production `performance-rights-and-screens.md`.
-- **TikTok**: switch on the Commercial Content Disclosure setting; the
-  label reads "Paid partnership" or "Commercial content". Brand
-  mention plus product recommendation flags a post even with no
-  payment [S102]. Content made outside TikTok One needs the setting on
-  by hand [S102].
-- **YouTube**: tick the paid-promotion box in the video's content
-  declaration; the platform says creators and brands answer for local
-  disclosure law [S126]. Also say it aloud and write it in the
-  description (see the disclosure file above).
+- **Instagram and Facebook**: the paid partnership label on any
+  creator post with a fee, a gifted or loaned product or an affiliate
+  link; Instagram's own page says the label is required in Feed,
+  Stories, Reels, Live, videos and broadcast channels
+  [S19914][S19915] (read 2026-12-14). The brand approves the first
+  tag; until it does, the label shows without the brand's name, and
+  if the brand denies the request the label is removed [S19914]. The
+  brand needs a professional account [S19914]. Keep the label on when
+  boosting [S96]; plus the word "Ad" or "إعلان" first in the caption.
+  The authorisation record for partnership ad codes and Spark Ads is
+  in video-production `performance-rights-and-screens.md`.
+- **TikTok**: turn on "Disclose commercial content" on the post
+  screen (Content disclosure and ads), then choose "Your brand" or
+  "Branded content". Own brand shows "Promotional content"; a third
+  party shows "Paid partnership" [S19912] (read 2026-12-14). The label
+  cannot be changed once published: the fix is to remove the post and
+  repost with the right choice [S19912]. It is available during LIVE
+  [S19912]. TikTok says the setting does not change feed
+  distribution [S19912]. Brand mention plus product recommendation
+  flags a post even with no payment [S102]. Content made outside
+  TikTok One needs the setting on by hand [S102].
+- **YouTube**: tick the paid-promotion box; it adds a label at the
+  start of the video [S19913]. Once Yes is chosen, YouTube Studio on a
+  computer offers custom age and country restrictions, which can hold
+  the video back from audiences where the client's category is
+  restricted [S19913]. The page says creators and brands answer for
+  local law and it is not legal advice [S19913][S126]. Also say it
+  aloud and write it in the description (see the disclosure file
+  above).
 - **LinkedIn, Snapchat, X and others**: no toggle was confirmed on the
   pages opened. Use the written "Ad" label first, in the first
   lines or the first frame, and keep it in reshares. [judgment]

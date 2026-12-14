@@ -19,7 +19,9 @@ type shapes the offer. Licensing law belongs to the `compliance` pack:
 - More than 40 free zones offer tax exemptions and 100% ownership; no
   official exact count [S42]. A free-zone company may operate in Dubai
   outside the zone with Dubai economic department permits [S43].
-- DIFC and ADGM run English common law [unverified for DIFC].
+- DIFC and ADGM run English common law [unverified for DIFC]. A DIFC
+  news item (2024) says its courts may have regard to the common law
+  of England and Wales; the page refused a re-read, so the tag stays.
 - SMEs are 95% of companies [S44].
 
 Marketing consequence: ask the client where its licence sits before
@@ -30,10 +32,14 @@ promising a service in another emirate or on the mainland
 
 - Government and government-linked buyers require registration on
   procurement portals before bidding [S45]. Abu Dhabi suppliers
-  register through ADGPG [unverified on a primary page]; Dubai uses
-  the eSupply portal [unverified].
-- In-Country Value certification is a scoring factor for some
-  government-linked tenders [unverified].
+  register on the Abu Dhabi Government Procurement Gate, which asks
+  for a trade licence, tax certificate, bank letter with IBAN, an
+  authorisation letter and an ICV certificate if one exists [S19930].
+  Dubai's portal was not read: ask the buyer [unverified].
+- In-Country Value (ICV) certification is run under the Ministry of
+  Industry and Advanced Technology; certified companies gain
+  advantages in tender awards by ICV score [S19931]. Which tenders
+  score it is set by each buyer.
 - Relationships matter: expect longer, unhurried meetings and
   bilingual Arabic and English business cards [unverified, practitioner
   source].

@@ -1,6 +1,6 @@
 # Meta ads: a format-level screen for the 21 common ad formats
 
-Verified: 2026-12-10
+Verified: 2026-12-10; Meta health page re-read 2026-12-14
 
 Read before a paid-social ad that uses a recognised format: before and
 after, a screenshot look-alike, a news or billboard mock-up, a letter
@@ -32,9 +32,14 @@ names influencer marketing and AI use as core areas [S170].
 ## 2. The screen, format by format
 
 - **Before and after, timeline, quiz.** Meta lets general cosmetic
-  products and procedures show before-and-after, restricts cosmetic,
-  weight-loss and supplement ads to people 18 or older, and treats
-  clickbait with promised results in a set time as a breach [S175].
+  products and procedures show before-and-after when the audience is
+  18 or older, and the same age floor covers weight-loss, supplement
+  and cosmetic-procedure ads [S175] (re-read 2026-12-14). It treats
+  clickbait as a breach, including "promises of specific outcomes
+  within a set timeframe without disclaimers or qualifiers", so a
+  timeframe is breached only when bare; a weight-loss ad may state the
+  time taken to see results [S175]. Prescription weight-loss goes to
+  the drugs policy, not this page [S175].
   Check: images genuine, same person, same light and typical; regulator
   approval for clinics ([healthcare](healthcare-advertising.md)). An
   image with no proof it is genuine or typical misleads under the

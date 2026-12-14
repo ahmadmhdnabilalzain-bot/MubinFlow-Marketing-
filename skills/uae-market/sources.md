@@ -885,3 +885,107 @@ Retrieved 2026-12-06. Quotes are at most 25 words.
   Almarai, IBM Plex Sans Arabic, Noto Sans Arabic, Readex Pro,
   Amiri, El Messiri, Noto Kufi Arabic, Noto Naskh Arabic; Changa,
   Reem Kufi, Mada, Lalezar OFL
+
+## S19900
+- title: Regulatory Policy, National Numbering Plan, version 5.3
+- publisher: Telecommunications Regulatory Authority (TDRA)
+- url: https://tdra.gov.ae/-/media/About/regulations-and-ruling/EN/National-Number-Plan-pdf.ashx
+- published: 2015-06-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: mobile format 0 5 Z plus 7 digits; fixed 0 Y plus 7 digits;
+  area codes 2, 3, 4, 6, 7, 9; blocks of 10,000 to 100,000 numbers; no
+  prefix-to-operator table
+
+## S19901
+- title: TDRA: 1.7 million mobile numbers ported between service providers
+- publisher: TDRA
+- url: https://tdra.gov.ae/en/media/press-release/2021/tdra-1-7-million-mobile-numbers-ported-between-service-providers
+- published: 2021-10-12
+- retrieved: 2026-12-14
+- tier: P
+- supports: portability covers 050, 052, 054, 055, 056, 058; approvals
+  under an hour for most requests; revert within 3 working days or a
+  month
+
+## S19902
+- title: Talabat Holding plc statement on the voluntary public takeover offer
+  for Delivery Hero SE by Uber
+- publisher: talabat (press release, via ent.news copy)
+- url: https://ent.news/2026/7/853.pdf
+- published: 2026-07-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: Delivery Hero holds 80 per cent of talabat; Uber takeover offer
+  for Delivery Hero expected to complete in second half of 2027; talabat
+  listing unchanged; over 7 million monthly customers, December 2025
+
+## S19903
+- title: e& completes sale of 12.5% stake in Careem Technologies to Uber
+- publisher: Aletihad
+- url: https://en.aletihad.ae/news/business/4683642/e--completes-sale-of-12-5--stake-in-careem-technologies-to-u
+- published: 2026-08-06
+- retrieved: 2026-12-14
+- tier: S
+- supports: sale completed, e& 37.53 per cent from 31 July 2026; Careem
+  Technologies runs food, grocery, wallet; put and call options 2031-2032
+
+## S19904
+- title: noon Food partner page (commissions, onboarding)
+- publisher: noon
+- url: https://food-partners.noon.com/
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: 25 per cent commission shown against a 30 per cent industry
+  average; 0 per cent on self-pickup; go-live within 48 hours; 26,000
+  partners and 4 million shoppers claimed by noon; document checklist
+
+## S19911
+- title: GITEX GLOBAL 2027 announcement (organiser's post on X, 6 Dec 2026)
+- publisher: GITEX GLOBAL (Dubai World Trade Centre)
+- url: https://x.com/GITEX_GLOBAL/status/2129643936092500174
+- published: 2026-12-06
+- retrieved: 2026-12-14
+- tier: P
+- supports: GITEX GLOBAL 2027 on 6 to 9 December 2027 at Dubai Exhibition
+  Centre, Expo City Dubai; text seen in search results only, the post
+  page was not opened; gitex.com/about, opened, still shows 2026
+
+## S19930
+- title: Online Supplier Registration Guideline
+- publisher: Abu Dhabi Government Procurement Gate (ADGPG), Department of
+  Government Support
+- url: https://adgpg.gov.ae/-/media/Project/AlMaqtaa/AlMaqtaa/Publication/Files/Online-Supplier-Registration-Guideline.pdf
+- published: 2023-06-19
+- retrieved: 2026-12-14
+- tier: P
+- supports: Abu Dhabi supplier registration through ADGPG; needs trade
+  licence, tax certificate, bank letter with IBAN, authorisation letter,
+  ICV certificate if applicable
+
+## S19931
+- title: The National In-Country Value (ICV) Program
+- publisher: UAE government portal (u.ae)
+- url: https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/industry-science-and-technology/the-national-in-country-value-icv-program
+- published: 2024-12-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: ICV run under the Ministry of Industry and Advanced Technology;
+  certifying bodies authorised by MoIAT; certified companies gain
+  advantages in tender awards by ICV score
+
+## S19932
+- title: Internet Guidelines (prohibited content categories, VoIP and
+  VPN notes, allowed VoIP list)
+- publisher: Telecommunications and Digital Government Regulatory
+  Authority (TDRA)
+- url: https://tdra.gov.ae/en/about/tdra-sectors/information-and-digital-government/departments/policy-and-programs-department/internet-guidelines
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: voice and video calls are VoIP, a regulated activity, to be
+  provided by licensed providers or in collaboration with them;
+  licensees must block non-compliant VoIP; TDRA may grant exemptions;
+  allowed list names Microsoft Teams, Zoom, Google Meet (meeting only),
+  Webex, Slack, BOTIM and others and does not name WhatsApp

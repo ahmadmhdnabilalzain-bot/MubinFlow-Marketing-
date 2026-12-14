@@ -386,3 +386,77 @@ Retrieved 2026-12-10. Quotes are at most 25 words.
 - supports: the Advertising Content Regulation Guidelines are obtained
   through the Municipality call centre 800900; scope as the Municipality
   states it; no text published online
+
+## S19905
+- title: Spotify Ad Manager overview and Accepted currencies (help centre)
+- publisher: Spotify Advertising
+- url: https://adshelp.spotify.com/s/article/Accepted-currencies-US?language=en_US
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: self-serve; minimum campaign budget 250 in local currency;
+  daily or lifetime budget; currency fixed at account creation; the
+  accepted-currencies list names no UAE or Gulf market
+
+## S19906
+- title: Spotify Ads Manager expands to MENA region
+- publisher: OTT Watcher (trade press)
+- url: https://ottwatcher.com/business/spotify-ads-manager-expands-to-mena-region
+- published: 2025-08-19
+- retrieved: 2026-12-14
+- tier: S
+- supports: Ads Manager available to advertisers in the UAE and eleven other
+  MENA markets from August 2025, with Aleph as partner
+
+## S19907
+- title: Anghami advertise page
+- publisher: Anghami
+- url: https://anghami.com/advertise
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Ads manager with GCC region choice; audio ads, adaptive video,
+  display, playlist sponsorship on 500M+ monthly streams, Studios
+
+## S19908
+- title: Khaleej Times Media Kit 2026
+- publisher: Khaleej Times
+- url: https://fea.assettype.com/khaleejtimes/files/Khaleej-Times-Media-Kit-2026.pdf
+- published: 2026-04-16
+- retrieved: 2026-12-14
+- tier: P
+- supports: 80K+ printed copies; 3.2 readers per issue; 100K+ e-paper
+  subscribers; 11M+ unique web users, 130M+ page views, 85 per cent in
+  the UAE; household income split cites NRS 2024 (publisher figures)
+
+## S19909
+- title: Why Gulf News will stop printing on weekends
+- publisher: Gulf News (editorial)
+- url: https://gulfnews.com/opinion/editorials/why-gulf-news-will-stop-printing-on-weekends-1.1685634754142
+- published: 2023-06-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: Gulf News stopped printing on Saturdays and Sundays from 3 June
+  2023; Khaleej Times made the same move (trade press, Dubai News Week)
+
+## S19910
+- title: DOOH Advertising in Dubai, 2026 guide
+- publisher: AdQuick (programmatic DOOH reseller)
+- url: https://www.adquick.com/dooh-advertising/dubai-ae
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: X
+- supports: reseller CPM ranges by venue type in AED; programmatic test
+  from AED 5,500; page gives two programmatic ranges (AED 20-55 in the
+  body, AED 35-220 in the header)
+
+## S19940
+- title: Fujairah Municipality expands digital licensing platform Rukhsati
+- publisher: LexisNexis (citing Al Bayan, 17 October 2026)
+- url: https://www.lexisnexis.com/blogs/ae-legal/b/insights/posts/fujairah-municipality-expands-digital-licensing-platform-rukhsati
+- published: 2026-10-23
+- retrieved: 2026-12-14
+- tier: S
+- supports: Fujairah Municipality's Rukhsati portal, through UAE PASS,
+  handles advertising approvals and permit processing; no billboard
+  rule text
