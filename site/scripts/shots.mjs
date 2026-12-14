@@ -28,7 +28,8 @@ for (const lang of ["en", "ar"]) for (const w of W) {
     if (p === "" || process.env.ALL) {
       fs.mkdirSync(`${OUT}/${lang}`, { recursive: true });
       await page.screenshot({ path:
-        `${OUT}/${lang}/${name(p)}-${w}.png`, fullPage: true });
+        `${OUT}/${lang}/${name(p)}-${w}.jpg`, fullPage: true,
+        type: "jpeg", quality: 72 });
     }
   }
   await ctx.close();

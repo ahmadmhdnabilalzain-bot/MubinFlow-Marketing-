@@ -17,13 +17,14 @@
   color:var(--ink);border-radius:var(--r-2);padding:12px 16px 16px;
   box-shadow:0 18px 40px rgba(0,0,0,.35);backface-visibility:hidden}
 .card .meta{display:flex;justify-content:space-between;gap:8px;
-  align-items:center;font-size:.8125rem;color:#3b414a;font-weight:600}
+  align-items:center;font-size:.9375rem;color:#3b414a;font-weight:600}
 .card h3{margin:10px 0 4px;font-size:1.0625rem}
 .card p{font-size:.9375rem;color:#3b414a;line-height:1.5}
 [dir=rtl] .card p{line-height:1.8}
 .c3,.c2{padding-block:11px;display:flex}
 .c3 .meta,.c2 .meta{gap:10px;justify-content:flex-start;min-width:0;
   width:100%}
+.c3 .meta,.c2 .meta{font-size:.9375rem}
 .c3 b,.c2 b{font-weight:600;color:var(--ink);white-space:nowrap;
   overflow:hidden;text-overflow:ellipsis}
 .c3 span,.c2 span{white-space:nowrap;color:#3b414a}
@@ -33,13 +34,9 @@
 .c1{top:84px;transform:translateZ(0)}
 .c1::after{content:"";position:absolute;inset:0;border-radius:inherit;
   box-shadow:inset 0 0 0 2.5px #0b6b57;pointer-events:none}
-.chip{position:relative;display:inline-grid;font-size:.8125rem;
-  padding:3px 10px;border-radius:var(--pill);background:#e4e6e9;
-  color:#3b414a}
-.chip span{grid-area:1/1;display:inline-flex;gap:4px;align-items:center;
-  white-space:nowrap}
-.chip .a{opacity:0}
-.chip{background:#d6ebe3;color:#095446}
+.chip{display:inline-flex;font-size:.875rem;padding:3px 10px;
+  border-radius:var(--pill);background:#e4e6e9;color:#3b414a;
+  white-space:nowrap;visibility:hidden}
 .card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .card .ok,.card .ask{min-height:44px;padding:0 18px;
   border-radius:var(--pill);font-weight:600;font-size:.9375rem;
@@ -60,9 +57,7 @@
   .c1 .ok{animation:press 700ms var(--ease) 2300ms both}
   .c1 .ok .a{animation:out 200ms linear 2800ms both reverse}
   .c1 .ok .b{animation:fade 400ms var(--ease) 2800ms both}
-  .chip{animation:chipbg 400ms var(--ease) 2800ms both}
-  .chip .a{animation:out 200ms linear 2800ms both reverse}
-  .chip .b{animation:fade 400ms var(--ease) 2800ms both}
+  .chip{animation:gone 400ms var(--ease) 2800ms both reverse}
   .c1 .ask{animation:dim 400ms var(--ease) 2800ms both}
   @keyframes in{from{opacity:0;transform:translateZ(-80px)
     translateY(48px)}}
@@ -73,7 +68,8 @@
   @keyframes ring{from{opacity:0}}
   @keyframes out{from{opacity:0}to{opacity:1}}
   @keyframes fade{from{opacity:0}}
-  @keyframes chipbg{from{background:#e4e6e9;color:#3b414a}}
+  @keyframes gone{from{opacity:0;visibility:hidden}
+    to{opacity:1}}
   @keyframes dim{from{opacity:1}}}
 @media (min-width:600px){
   .hero .wrap{gap:28px}
@@ -83,16 +79,16 @@
   .c3,.c2{padding-block:14px}
   .c2{top:52px}.c1{top:104px}
   .c1 p{display:block}
-  .desk{justify-self:start;max-width:520px}
-  [dir=rtl] .desk{justify-self:start}}
+  .desk{justify-self:start;max-width:520px;padding-inline:0}
+  .eg{text-align:start}}
 @media (min-width:900px){
   .copy{display:block}
   .copy>*{order:0}
-  .hero .wrap{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);
-    gap:48px}
+  .hero .wrap{grid-template-columns:minmax(0,600px) minmax(0,480px);
+    gap:56px;justify-content:center}
   .hero .lead{margin-top:20px;margin-bottom:24px}
-  .desk{order:0;justify-self:end;max-width:480px}
-  .stack{height:340px}
-  .hero h1{margin-bottom:0}}
+  .desk{order:0;justify-self:start;max-width:480px;padding-inline:12px}
+  .eg{text-align:start;padding-inline-start:12px}
+  .stack{height:340px}}
 @media (max-width:420px){.btn{padding:0 16px}.cta-row{gap:8px}
   .stack{height:244px}}

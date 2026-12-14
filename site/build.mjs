@@ -14,17 +14,21 @@ const write = (rel, text) => {
   fs.writeFileSync(f, text);
 };
 
-// Hero-only stage: only the home page is built (hero-first playbook).
-const BODY = { home: (c) => P.home(c) };
+const BODY = { home: (c) => P.home(c), services: (c) => P.services(c),
+  how: (c) => P.how(c), about: (c) => P.about(c),
+  contact: (c) => P.contact(c), terms: (c) => P.legal(c, "terms"),
+  privacy: (c) => P.legal(c, "privacy") };
 
-function meta(c) {
-  return [c.name, c.hero.lead];
+function meta(c, page) {
+  if (page === "home") return [c.name, c.hero.lead];
+  const t = c[page === "how" ? "how" : page];
+  return [t.title, t.lead ?? t.h1];
 }
 
 function pages(c) {
   const font = c.lang === "ar" ? "arabic" : "latin";
-  for (const page of Object.keys(BODY)) {
-    const [title, desc] = meta(c);
+  for (const page of Object.keys(PATHS)) {
+    const [title, desc] = meta(c, page);
     write(`${c.lang}/${PATHS[page]}index.html`,
       shell(c, page, title, desc, BODY[page](c), font));
   }
@@ -36,7 +40,8 @@ function chooser() {
   write("index.html", `<!doctype html><html lang="en"><head>`
     + `<meta charset="utf-8"><meta name="viewport" `
     + `content="width=device-width,initial-scale=1">`
-    + `<title>${en.name}</title><meta name="robots" `
+    + `<title>${en.name}</title><meta name="description" `
+    + `content="${en.hero.lead}"><meta name="robots" `
     + `content="noindex,nofollow"><link rel="icon" `
     + `href="/assets/brand/favicon.svg"><link rel="stylesheet" `
     + `href="/assets/site.css"></head><body><main class="chooser">`

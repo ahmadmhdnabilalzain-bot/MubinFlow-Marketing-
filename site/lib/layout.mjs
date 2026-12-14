@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import { esc, url, SIGN_UP, SIGN_IN, FAMILY } from "./html.mjs";
+import { companyLine } from "../content/company-line.mjs";
 
 const svg = (f) => fs.readFileSync(new URL(`../public/brand/${f}`,
   import.meta.url), "utf8").replace(/ role="img" aria-label="[^"]*"/, "");
@@ -17,9 +18,15 @@ function wordmark(c) {
 }
 
 function family(c) {
-  return `<div class="family"><div class="wrap"><span>`
-    + `${esc(c.family.label)}</span><a href="${FAMILY}" rel="noopener">`
-    + `${esc(c.family.all)} ↗</a></div></div>`;
+  const f = c.family;
+  const li = (it) => `<li><a href="${FAMILY}" rel="noopener"><span>`
+    + `${esc(it.n)}</span><em class="${it.live ? "live" : "soon"}">`
+    + `${esc(it.live ? f.live : f.soon)}</em></a></li>`;
+  return `<nav class="family" aria-label="${esc(f.label)}">`
+    + `<div class="wrap"><span>`
+    + `${esc(f.label)}</span><details class="fam"><summary>`
+    + `${esc(f.all)}</summary><ul class="fam-list">${f.items.map(li)
+      .join("")}</ul></details></div></nav>`;
 }
 
 function nav(c, page) {
@@ -32,20 +39,21 @@ function nav(c, page) {
     + `<a class="item si" href="${SIGN_IN}">${esc(c.signin)}</a>`
     + `<details class="menu"><summary>${esc(c.menu)}</summary>`
     + `<div class="sheet">${sheet}</div></details></nav>`
-    + `<a class="btn hdr-cta" href="${SIGN_UP}">${esc(c.start)}</a>`;
+    + `<a class="btn hdr-cta" href="${SIGN_UP}" `
+    + `aria-label="${esc(c.hero.start)}">${esc(c.start)}</a>`;
 }
 
 function header(c, page) {
   const other = c.lang === "en" ? "ar" : "en";
   const sw = `<a class="item" lang="${other}" hreflang="${other}" `
     + `href="${url(other, page)}">${esc(c.otherName)}</a>`;
-  return `${family(c)}<header class="top"><div class="wrap">`
+  return `${family(c)}<header class="top band-ink"><div class="wrap">`
     + `${wordmark(c)}${nav(c, page).replace("</nav>", `${sw}</nav>`)}`
     + `</div></header>`;
 }
 
 function footer(c) {
-  const f = c.foot;
+  const f = c.foot, l = companyLine[c.lang];
   const li = (k) => `<li><a href="${url(c.lang, k)}">${esc(c.nav[k]
     ?? f[k])}</a></li>`;
   return `<footer class="foot"><div class="wrap"><div class="foot-grid">`
@@ -55,7 +63,9 @@ function footer(c) {
       .map(li).join("")}</ul></div><div><h3>${esc(f.account)}</h3><ul>`
     + `<li><a href="${SIGN_UP}">${esc(c.start)}</a></li>`
     + `<li><a href="${SIGN_IN}">${esc(c.signin)}</a></li></ul></div>`
-    + `</div><p class="foot-note">${esc(f.note)}</p></div></footer>`;
+    + `</div><p class="foot-note">${esc(f.note)}</p>`
+    + `<p class="foot-co">${esc(l.made)}<br>${esc(l.licence)}<br>`
+    + `${esc(l.copyright)}</p></div></footer>`;
 }
 
 const alt = (l, page, host) => `<link rel="alternate" hreflang="${l}" `
@@ -79,7 +89,6 @@ export function shell(c, page, title, desc, main, preload) {
     + alt("en", page, host) + alt("ar", page, host)
     + `<link rel="alternate" hreflang="x-default" href="${host}/">`
     + `</head><body><a class="skip" href="#main">${esc(c.skip)}</a>`
-    + `${header(c, page)}<main id="main">${main}</main>`
-    + (process.env.WITH_FOOTER ? footer(c) : "")
+    + `${header(c, page)}<main id="main">${main}</main>${footer(c)}`
     + `</body></html>`;
 }

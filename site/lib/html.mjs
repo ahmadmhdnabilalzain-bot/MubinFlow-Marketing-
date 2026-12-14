@@ -9,18 +9,19 @@ export const PATHS = { home: "", services: "services/",
 /** The URL of a page in a language, relative to the site root. */
 export const url = (lang, page) => `/${lang}/${PATHS[page]}`;
 
-export const SIGN_UP = "/sign-up";
-export const SIGN_IN = "/sign-in";
+export const SIGN_UP = process.env.SIGN_UP_URL ?? "/sign-up";
+export const SIGN_IN = process.env.SIGN_IN_URL ?? "/sign-in";
 export const FAMILY = "https://mubinflow.ae";
 
 export const arrow = '<span class="arrow" aria-hidden="true">→</span>';
 
-/** A price with its unit. The figure stays left to right. */
-export function money(pr, per) {
-  const fig = pr.startsWith("+") ? pr
-    : `<bdi class="num">AED ${pr}</bdi>`;
-  const fix = pr.startsWith("+") ? `<bdi class="num">${pr}</bdi>` : fig;
-  return `<div class="price">${fix}<small>${esc(per)}</small></div>`;
+/** A price, its unit and the VAT beside it. Figures stay left to right. */
+export function money(pr, per, vat) {
+  const plus = pr.startsWith("+");
+  const fig = plus ? pr : `AED ${pr}`;
+  const tail = plus ? esc(per) : `${esc(per)} · ${esc(vat)}`;
+  return `<div class="price"><bdi class="num">${fig}</bdi>`
+    + `<small>${tail}</small></div>`;
 }
 
 export const list = (items) => items.length === 0 ? ""

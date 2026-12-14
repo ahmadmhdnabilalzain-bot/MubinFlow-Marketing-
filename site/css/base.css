@@ -75,10 +75,15 @@ h3{font-size:1.1875rem;line-height:1.3;font-weight:600}
   white-space:nowrap}
 section{padding-block:clamp(48px,9vw,96px)}
 .band-ink{background:var(--ink);color:#f4f6f8}
-.band-ink .lead,.band-ink .kicker{color:#a5abb3}
+.band-ink .lead,.band-ink .kicker{color:#c9ccd1}
 .band-ink .btn{background:#4fbfa3;color:#06231d}
 .band-ink .btn.sec{background:transparent;color:#f4f6f8}
 .band-soft{background:var(--surface)}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;
     transition-duration:.01ms!important}}
+h1,h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+@media (min-width:600px){:root{--gut:24px}}
+@media (min-width:900px){:root{--gut:32px}}
+.band-ink .btn.sec{box-shadow:inset 0 0 0 1.5px #c9ccd1}

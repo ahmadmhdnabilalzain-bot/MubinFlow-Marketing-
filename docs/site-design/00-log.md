@@ -48,3 +48,11 @@ approximate. Format: time, step, pack file that told me to, judgement.
   hero; the approval payoff is a status chip, an outline and a small
   lift, all CSS, no script. "See the prices" still points at a page
   that does not exist yet (hero stage).
+- 19:30 Full site restored and built: seven pages per language and a
+  chooser. Polish list done; owner decisions 4ih, 4ii, 4ik applied
+  (footer line copied by script, VAT beside prices, family list,
+  tagline chosen and logged).
+- 20:10 Checks: axe 0, text 13 px and AA, no overflow, Lighthouse
+  home phone run. Sign-up and sign-in now one setting each (4il).
+- 20:20 Captured all pages at eight widths in both languages
+  (JPEG to keep the folder small). Pushed; stopped for review.

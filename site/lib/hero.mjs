@@ -8,8 +8,7 @@ const CHECK = '<svg width="16" height="16" viewBox="0 0 16 16" '
 function front(c, d) {
   const h = c.hero;
   return `<div class="card c1"><div class="meta"><span>${esc(d.k)}</span>`
-    + `<span class="chip"><span class="a">${esc(h.wait)}</span>`
-    + `<span class="b">${CHECK}${esc(h.done)}</span></span></div>`
+    + `<span class="chip">${esc(h.wait)}</span></div>`
     + `<h3>${esc(d.t)}</h3><p>${esc(d.p)}</p><div class="acts">`
     + `<span class="ok"><span class="a">${esc(h.ok)}</span>`
     + `<span class="b">${CHECK}${esc(h.done)}</span></span>`
@@ -25,7 +24,7 @@ export function hero(c) {
   return `<section class="hero band-ink"><div class="wrap"><div class="copy">`
     + `<p class="kicker">${esc(h.kicker)}</p><h1>${esc(h.h1)}</h1>`
     + `<p class="lead">${esc(h.lead)}</p><div class="cta-row">`
-    + `<a class="btn" href="/sign-up">${esc(h.start)} ${arrow}</a>`
+    + `<a class="btn" href="${SIGN_UP}">${esc(h.start)} ${arrow}</a>`
     + `<a class="btn sec" href="${url(c.lang, "services")}">`
     + `${esc(h.prices)}</a></div><p class="hero-note">${esc(h.note)}`
     + `</p></div><div class="desk" role="img" aria-label="${esc(h.eg)}">`
