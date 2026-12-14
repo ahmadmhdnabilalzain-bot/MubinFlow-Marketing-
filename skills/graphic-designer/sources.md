@@ -2043,3 +2043,35 @@ Every source used in this pack. Tags in the pack are source ids.
 - retrieved: 2026-12-14
 - tier: P
 - supports: enhanced level 7:1 for text, 4.5:1 for large text
+
+## S33600
+- title: Neue Druckbedingungen nach ISO 12647-2:2013 (slides, ECI
+  offset profiles)
+- publisher: ECI (European Color Initiative), H. Suessl
+- url: https://eci.org/lib/exe/arbeitsmittel_iso_12647-2_2013_-_suessl_-_2015-10-01.pdf
+- published: 2015-09-30
+- retrieved: 2026-12-14
+- tier: P
+- supports: PSO Uncoated v3 (FOGRA52) profile built with max total
+  area coverage 300% and max black 96%, same as PSO Coated v3
+
+## S33601
+- title: FOGRA52 (CMYK characterization data)
+- publisher: International Color Consortium registry
+- url: https://registry.color.org/cmyk-registry/fogra52
+- published: 2015-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: FOGRA52 is ISO 12647-2:2013, substrate 5, wood-free
+  uncoated, 120 g/m2, fluorescence high; the standard text itself is
+  paid and was not read
+
+## S33602
+- title: FOGRA52.txt (characterisation data file, 1617 patches)
+- publisher: International Color Consortium (data by Fogra)
+- url: https://www.color.org/chardata/FOGRA52.txt
+- published: 2015-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: the test chart runs to 400% (sum of C, M, Y, K), so the
+  data file states no ink limit; it is a chart, not a limit

@@ -181,9 +181,9 @@ Craft reference, read on need:
 - [Type](frameworks/type.md), [Colour](frameworks/colour.md): read to set each.
 - [Small screens](frameworks/small-screen.md): read to stop a thumb.
 - [Text in images](frameworks/text-in-images.md): read for words on a graphic.
-- [Formats](frameworks/formats.md), [Print](frameworks/print.md): read for
-  each; Print also holds matching one brand colour across offset, digital
-  and screen, vinyl colour, and Ramadan print lead times.
+- [Formats](frameworks/formats.md), [Print](frameworks/print.md),
+  [Print review](frameworks/print-review.md): ink limit, uncoated, review
+  list; Print also holds brand colour across offset, digital, vinyl.
 - [Large format](frameworks/large-format-and-objects.md),
   [Photo release](frameworks/photo-release.md): bulletins, real people.
 - [Accessibility](frameworks/accessibility.md),

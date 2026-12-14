@@ -84,7 +84,8 @@ Enough for a renderer to rebuild the asset.
   `#fg on #bg = n:1`.
 - Imagery: source, crop, treatment, edit log.
 - Spacing and motion: key gaps in px; frames, duration, easing, loop.
-- Arabic: face, size ratio to Latin, numerals used, what mirrors.
+- Arabic: how built (live text or outlines, export route), face,
+  size ratio to Latin, numerals used, what mirrors.
 
 ## Rights
 One line for each kind below. Under a kind that was used, one row per

@@ -55,10 +55,14 @@ each for the reading direction and text length.
    Arabic-first, otherwise English first; same width block, aligned to
    each language's edge; the gap between languages at least 1.5 times
    line height [judgment].
-9. Check each language: Arabic by OCR read-back, the shaping check and
+9. Spec how the Arabic is built (live text or outlines, face, size
+   ratio, export route, digit set, what mirrors) in the deliverable:
+   `../frameworks/print-review.md`. Meta sizes: platform-specs ads;
+   UAE formats: uae-market.
+10. Check each language: Arabic by OCR read-back, the shaping check and
    the three-reader panel (`packages/arabic-check`,
    `packages/reader-panel`); Latin by the checklist.
-10. Export separate files with `ar` and `en` tags, or `bi` for stacked.
+11. Export separate files with `ar` and `en` tags, or `bi` for stacked.
 
 ## Decision points
 
