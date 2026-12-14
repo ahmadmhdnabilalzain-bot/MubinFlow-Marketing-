@@ -179,3 +179,17 @@ outside sources were read for them (2 to 2 on depth).
 Still without Choosing: card and brochure libraries, studied-cards,
 studied-profiles, najma-print-spec (library files, not methods).
 
+
+## D53 (read today, 2026-12-14)
+
+2>3 playbooks/make-the-vcard-and-qr.md, make-the-email-signature.md,
+make-the-deck.md, make-signage-artwork.md, plan-the-book-print.md,
+write-the-company-profile.md - sources read today.
+2>3 library/f2/make-exhibition-graphics.md, make-uniform-marks.md,
+make-labels-and-bags.md, library/j3/make-the-document.md.
+Still 2, no page to read: find-the-direction, open-the-kit-job,
+run-the-confirm-gate, take-changes-after-signoff, release-before-
+signature, triage-a-small-budget, handle-a-printed-error,
+build-the-data-sheet, deliver-editable-sources, make-the-stamp-artwork,
+make-social-and-whatsapp-kit, set-the-bilingual-editions,
+make-invoice-and-quotation, f2 diaries, promo, certificates, id.

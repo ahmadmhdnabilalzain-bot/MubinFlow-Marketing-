@@ -1,5 +1,7 @@
 # Playbook: make labels, stickers and shopping bags
 
+Verified: 2026-12-14 (GTIN check rule read today).
+
 ## Trigger
 
 A client wants product labels, stickers, seals, tags, shopping bags
@@ -102,3 +104,11 @@ from the spice blends. Why not flexo: 500 per label.
 ## Effort
 
 Four hours, plus the converter's die and sample time.
+
+## Sourced figures and traps
+
+- GTIN-13 check digit: weights alternate 3 and 1 with the last data
+  digit at weight 3; the check digit is what makes the sum a multiple
+  of ten [S17207]. A wrong digit means the whole code fails.
+- Adhesive, wrap gap, roll bleed and process breakpoints above are
+  [judgment]; the converter's sheet governs each.

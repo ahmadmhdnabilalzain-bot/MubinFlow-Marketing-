@@ -1,5 +1,7 @@
 # Playbook: make the presentation and pitch deck
 
+Verified: 2026-12-14 (Microsoft PowerPoint help read today).
+
 ## Trigger
 
 The kit list has a deck: the profile cut to slides, a pitch, a tender
@@ -80,3 +82,14 @@ about half.
   where the converted copy needs the Arabic slide checked.
 - Linked video: a large or licensed file. Misfit: a short clip the
   client owns and needs offline.
+
+## Sourced figures and traps
+
+- PowerPoint offers Standard 4:3, Widescreen 16:9 and Custom; 16:9 is
+  the default for a new presentation, and a size change applies to
+  that file only [S17200]. Set 16:9 in the master first; resizing
+  later scales the layouts and can break the Arabic text boxes.
+- Trap: a 4:3 projector at the client's venue; ask before building,
+  because the change after layouts exist is a rebuild.
+- Contrast on a projector: text at 4.5:1 or more, large text 3:1
+  [S7905]; projectors lower real contrast, so aim above the floor.
