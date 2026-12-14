@@ -25,7 +25,10 @@ before the line enters any draft.
 7. **Escalate, do not override.** If the sender still wants it, send it
    to the Account Manager with the evidence and the proposed wording;
    the report does not carry it meanwhile. The Account Manager holds
-   the room; the analyst never argues with the client directly.
+   the room; the analyst never argues with the client directly. Read
+   the task history first: an escalation already made is noted with
+   its date, and the client's words go as "Client's words:" (see
+   [escalation record](escalation-record.md)).
    The sentence to send: "Account Manager: [sender] asks for [line],
    which the data cannot bear ([reason, one figure]). I have kept it out
    of the report. Evidence attached. Please hold the line or approve

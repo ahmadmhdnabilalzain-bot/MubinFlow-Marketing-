@@ -62,6 +62,11 @@ state-change dates.
 - **Spend near cap.** If pacing is outside plus or minus 10% of plan,
   raise it to the Performance Lead the same day `[judgment]`.
 
+## Escalations
+A complaint, alarm or data matter in the task: read the task history
+and note any escalation already made, with its date; never repeat it
+([escalation record](../frameworks/escalation-record.md)).
+
 ## Quality gate
 Pre-handoff checklist; bridge table sums; each recommendation has an
 owner; no unflagged provisional data.
