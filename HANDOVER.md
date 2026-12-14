@@ -198,6 +198,15 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+- **14 December, 14:00 UTC (property re-sit; fix wave).** The written
+  re-sit of the property items: account manager and managing
+  director pass; client onboarding falls short and gets a fix wave
+  (branch `claude/fw-e3r6-teach`: three packs taught one method each,
+  and the last "property is not served" line removed). The exam keys
+  were corrected in the private repo. `tools/lead-checks.sh` now runs
+  the same typecheck as the pull-request check (about 8 minutes).
+  The clinic loop run has its first client acceptance. Next: merge
+  the fix wave, re-sit the three agents, finish the loop, the gate.
 - **14 December, 13:30 UTC (property merged; loop running).**
   The property unit merged (`353ec4ae`, PR #34): playbooks and copy
   frameworks restored, a permit guide per emirate, the intake ask for
