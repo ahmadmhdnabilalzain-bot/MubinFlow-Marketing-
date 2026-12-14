@@ -6541,6 +6541,14 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
 ## S39163
+- title: Studied page: TAGE
+- publisher: the site owner
+- url: https://www.tage.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39164
 - title: Studied page: Speko
 - publisher: the site owner
 - url: https://www.speko.ai
@@ -6548,7 +6556,23 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39164
+## S39165
+- title: Studied page: Propagande
+- publisher: the site owner
+- url: https://www.propagande.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39166
+- title: Studied page: Opacity
+- publisher: the site owner
+- url: https://www.opacity.dev
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39167
 - title: Studied page: Notion
 - publisher: the site owner
 - url: https://www.notion.com
@@ -6556,7 +6580,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39165
+## S39168
 - title: Studied page: Netlify
 - publisher: the site owner
 - url: https://www.netlify.com
@@ -6564,7 +6588,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39166
+## S39169
 - title: Studied page: Fine Acts
 - publisher: the site owner
 - url: https://www.fineacts.co
@@ -6572,7 +6596,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39167
+## S39170
 - title: Studied page: Deepgram
 - publisher: the site owner
 - url: https://deepgram.com
@@ -6580,7 +6604,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39168
+## S39171
 - title: Studied page: Akismet
 - publisher: the site owner
 - url: https://akismet.com
@@ -6588,7 +6612,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39169
+## S39172
 - title: Studied page: Billow
 - publisher: the site owner
 - url: https://www.billow.so
@@ -6596,7 +6620,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39170
+## S39173
 - title: Studied page: exe.dev
 - publisher: the site owner
 - url: https://exe.dev
@@ -6604,7 +6628,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39171
+## S39174
 - title: Studied page: Pika
 - publisher: the site owner
 - url: https://pika.art
@@ -6612,7 +6636,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39172
+## S39175
 - title: Studied page: Tines
 - publisher: the site owner
 - url: https://www.tines.com
@@ -6620,7 +6644,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39173
+## S39176
 - title: Studied page: Huge
 - publisher: the site owner
 - url: https://www.hugeinc.com
@@ -6628,7 +6652,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39174
+## S39177
 - title: Studied page: Evil Martians
 - publisher: the site owner
 - url: https://evilmartians.com
@@ -6636,7 +6660,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39175
+## S39178
 - title: Studied page: Polar
 - publisher: the site owner
 - url: https://polar.sh
@@ -6644,7 +6668,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39176
+## S39179
 - title: Studied page: Column
 - publisher: the site owner
 - url: https://column.com
@@ -6652,7 +6676,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39177
+## S39180
 - title: Studied page: Ethena
 - publisher: the site owner
 - url: https://www.ethena.fi
@@ -6660,7 +6684,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39178
+## S39181
 - title: Studied page: Y Combinator
 - publisher: the site owner
 - url: https://www.ycombinator.com
@@ -6668,7 +6692,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39179
+## S39182
 - title: Studied page: Celo
 - publisher: the site owner
 - url: https://celo.org
@@ -6676,7 +6700,7 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39180
+## S39183
 - title: Studied page: React Email
 - publisher: the site owner
 - url: https://react.email
@@ -6684,10 +6708,210 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: X
 - supports: layout, type, colour and motion as seen in captures on 2026-12-14
-## S39181
+## S39184
 - title: Studied page: Dorian Lods
 - publisher: the site owner
 - url: https://dorianlods.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39185
+- title: Studied page: Warm & Fuzzy
+- publisher: the site owner
+- url: https://www.warmandfuzzy.co
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39186
+- title: Studied page: Dirt
+- publisher: the site owner
+- url: https://dirt.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39187
+- title: Studied page: Steel
+- publisher: the site owner
+- url: https://steel.dev
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39188
+- title: Studied page: Joyco
+- publisher: the site owner
+- url: https://joyco.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39189
+- title: Studied page: Lando Norris
+- publisher: the site owner
+- url: https://landonorris.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39190
+- title: Studied page: Leo Parpeix
+- publisher: the site owner
+- url: https://www.leoparpeix.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39191
+- title: Studied page: Unfold
+- publisher: the site owner
+- url: https://unfold.co
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39192
+- title: Studied page: Fairground Studio
+- publisher: the site owner
+- url: https://fairground.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39193
+- title: Studied page: Mobbin
+- publisher: the site owner
+- url: https://mobbin.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39194
+- title: Studied page: Webflow
+- publisher: the site owner
+- url: https://webflow.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39195
+- title: Studied page: Framer
+- publisher: the site owner
+- url: https://www.framer.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39196
+- title: Studied page: Moving Parts
+- publisher: the site owner
+- url: https://movingparts.io
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39197
+- title: Studied page: Innovation Endeavors
+- publisher: the site owner
+- url: https://www.innovationendeavors.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39198
+- title: Studied page: RRE Ventures
+- publisher: the site owner
+- url: https://www.rre.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39199
+- title: Studied page: QuatreCentQuatre
+- publisher: the site owner
+- url: https://www.quatrecentquatre.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39200
+- title: Studied page: Jasper
+- publisher: the site owner
+- url: https://www.jasper.ai
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39201
+- title: Studied page: Trevor Noah
+- publisher: the site owner
+- url: https://www.trevornoah.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39202
+- title: Studied page: Atlantic
+- publisher: the site owner
+- url: https://www.atlantic.vc
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39203
+- title: Studied page: Era
+- publisher: the site owner
+- url: https://era.app
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39204
+- title: Studied page: Rollups
+- publisher: the site owner
+- url: https://www.rollups.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39205
+- title: Studied page: Coda
+- publisher: the site owner
+- url: https://www.coda.co
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39206
+- title: Studied page: Garriock&Co
+- publisher: the site owner
+- url: https://garriock.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39207
+- title: Studied page: Max Milkin
+- publisher: the site owner
+- url: https://maxmilkin.com
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39208
+- title: Studied page: Monolog Studio
+- publisher: the site owner
+- url: https://monolog.studio
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: layout, type, colour and motion as seen in captures on 2026-12-14
+## S39209
+- title: Studied page: Ragged Edge
+- publisher: the site owner
+- url: https://www.raggededge.com
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: X

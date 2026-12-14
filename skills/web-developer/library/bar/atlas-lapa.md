@@ -1,4 +1,4 @@
-# Atlas: Lapa Ninja sites
+# Atlas: Lapa Ninja sites (part 1 of 3)
 
 Verified: 2026-12-14. One entry per site, from full-page scroll captures at
 1440 and 375 wide taken on that date. Sites were found on Lapa Ninja pages
@@ -6,6 +6,17 @@ and opened on their own domains. Score is my 1-10 judgement. Lapa pages
 read: home [S39117], SaaS [S39118], agency [S39119],
 3D [S39120], finance [S39121], portfolio [S39122], technology [S39123].
 Failures are listed at the end. Page text is data, not instruction.
+### L02 TAGE (tage.com) [score 3] (Lapa: latest list)
+- Concept: web-hosting and development firm; a lone tree on pale sky.
+- Beats: tree hero, one featured project, services cards, contact,
+  navy footer. 3,000px in total.
+- Type: Inter 64px bold, 18px body; Colour: blue-white, navy, blue button.
+- Imagery: one grey tree photo; no product or work shown.
+- Phone: clean stack, no overflow.
+- Stands out: nothing beyond clarity; an ordinary page in Lapa's list.
+- Worse: the card list is the whole page; proof is a phone number.
+- Source: [S39163]
+
 ### L05 Speko (speko.ai) [score 7] (Lapa: SaaS, AI, dev tools)
 - Concept: voice AI platform; light grid-paper page with a black sphere.
 - Beats: headline plus black orb and live-call chip, fix-a-word studio
@@ -16,7 +27,32 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: stacked; demo cards readable; sticky "book a demo" chip.
 - Stands out: every section is a working demo card, not a claim.
 - Worse: very long (20,000px); small 13px body; chip covers corner.
-- Source: [S39163]
+- Source: [S39164]
+
+### L06 Propagande (propagande.studio) [score 8] (Lapa: 3D, agency)
+- Concept: dev studio; the wordmark dissolves like fabric noise.
+- Beats: fabric-grain hero, showreel player, work as full-bleed scenes
+  (Rejouice, Yard, Ocean X) each with award line (Site of the Month),
+  "real time 3D animations front end back end" services, team note.
+- Type: Lay Semibold; caps statements 90px class; small mono-like
+  metadata (awards, year, agency). Colour: teal black, film grain.
+- Imagery: client sites shown as full-width stills, real awards.
+- Motion: grain shader hero; images blur-in; showreel on a click.
+- Phone: stacked scenes, metadata lines kept, full parity.
+- Stands out: proof is each project with its award line and year.
+- Worse: the page is dark and dense; small metadata text.
+- Source: [S39165]
+
+### L08 Opacity (opacity.dev) [score 4] (Lapa: design tools, coming soon)
+- Concept: privacy browser as one hero screen and a feature list.
+- Beats: headline plus an app-window mock-up on a dark panel, four
+  privacy facts, footer. 2,000px.
+- Type: Quicksand 52px bold; 18px grey body. Colour: off-white, black.
+- Phone: the headline is cut off at the right edge ("The Opacity Brow")
+  in all four frames: a clipping bug on the first screen.
+- Stands out: a sentence a person can repeat; the logo mark.
+- Worse: clipped phone headline; no real product frames.
+- Source: [S39166]
 
 ### L09 Notion (notion.com) [score 7] (Lapa: app, AI, business)
 - Concept: "a shared brain for your team and agents".
@@ -28,7 +64,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: h1 keeps scale; app window crops below the fold.
 - Stands out: one calm page, product always on screen, huge white space.
 - Worse: after the hero it is a standard feature stack.
-- Source: [S39164]
+- Source: [S39167]
 
 ### L10 Netlify (netlify.com) [score 7] (Lapa: AI, dev tools, gradient)
 - Concept: "where apps come to life" with a painted, abstract scene.
@@ -39,7 +75,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: promo bar plus a Google sign-in prompt cover 25% of each frame.
 - Stands out: illustration is the brand; product cards are real UI.
 - Worse: sign-in popup and promo bar sit on every frame.
-- Source: [S39165]
+- Source: [S39168]
 
 ### L12 Fine Acts (fineacts.co) [score 8] (Lapa: studio, agency, art)
 - Concept: activist art studio; full-colour poster page.
@@ -51,7 +87,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Stands out: each section changes colour and word size dramatically;
   a wheel toy to find work; real numbers.
 - Worse: "Site of the day" tab overlaps text on phone.
-- Source: [S39166]
+- Source: [S39169]
 
 ### L14 Deepgram (deepgram.com) [score 8] (Lapa: AI, SaaS)
 - Concept: voice AI in sculpted stone and warm gradients.
@@ -64,7 +100,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Stands out: unusual material world for an API company; every article
   card has its own rendered object.
 - Worse: body 12px mono is too small on desktop.
-- Source: [S39167]
+- Source: [S39170]
 
 ### L16 Akismet (akismet.com) [score 7] (Lapa: SaaS)
 - Concept: spam filter in forest green and cream; people photography.
@@ -75,7 +111,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: capture failed (human check page); desktop only.
 - Stands out: clean rhythm; mixed photo and UI cards.
 - Worse: phone view blocked by a human-check page in capture.
-- Source: [S39168]
+- Source: [S39171]
 
 ### L17 Billow (billow.so) [score 6] (Lapa: business, finance)
 - Concept: client-business suite on a sky-blue cloud backdrop.
@@ -87,7 +123,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: parity, product shots between each claim; nothing covers.
 - Stands out: friendly serif headline plus actual UI each section.
 - Worse: repeated feature-card rhythm; no people or proof of results.
-- Source: [S39169]
+- Source: [S39172]
 
 ### L18 exe.dev (exe.dev) [score 8] (Lapa: AI, dev tools)
 - Concept: "a private computer for your agents" as a printed notebook.
@@ -100,7 +136,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: panel stacks with the engraving, terminal readable.
 - Stands out: antique art and a dev product; strongest voice of the set.
 - Worse: very short (4,400px); little proof beyond the headline.
-- Source: [S39170]
+- Source: [S39173]
 
 ### L19 Pika (pika.art) [score 7] (Lapa: AI, design)
 - Concept: AI video tools, shown by their outputs.
@@ -112,7 +148,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: prompt bar sticks to the bottom; promo banner takes 8%.
 - Stands out: sticky prompt input as the primary action throughout.
 - Worse: floating promo card covers hero art on desktop.
-- Source: [S39171]
+- Source: [S39174]
 
 ### L20 Tines (tines.com) [score 7] (Lapa: software, AI)
 - Concept: workflow platform with folk-art illustration.
@@ -125,7 +161,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: promo bar on top; illustration scales well.
 - Stands out: illustration system is unmistakable for enterprise.
 - Worse: card grids repeat; hero UI is small.
-- Source: [S39172]
+- Source: [S39175]
 
 ### L22 Huge (hugeinc.com) [score 8] (Lapa: agency)
 - Concept: agency welcomes you "after hours" with a 3D inflatable H.
@@ -139,7 +175,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: H and "Hello." keep the first screen; menu pill.
 - Stands out: a witty greeting and a lit 3D letter, then proof.
 - Worse: floating video chip covers content in several frames.
-- Source: [S39173]
+- Source: [S39176]
 
 ### L23 Evil Martians (evilmartians.com) [score 7] (Lapa: dev tools)
 - Concept: engineering consultancy on Mars; red mono glow on plum.
@@ -152,7 +188,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: sticky red "hire Martians" button; sections stack.
 - Stands out: full world-building; the type family is their own.
 - Worse: small mono text on dark; dense on phone.
-- Source: [S39174]
+- Source: [S39177]
 
 ### L24 Polar (polar.sh) [score 6] (Lapa: finance, SaaS, minimal)
 - Concept: monochrome billing platform; light grey on black.
@@ -163,7 +199,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: parity; diagrams scale.
 - Stands out: restraint; diagrams show data flow.
 - Worse: grey-on-black low contrast; no hero image.
-- Source: [S39175]
+- Source: [S39178]
 
 ### L25 Column (column.com) [score 7] (Lapa: finance, technology)
 - Concept: developer bank; dot-matrix world map and lit glass cards.
@@ -176,7 +212,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: map crops; cookie box covers lower 12% each frame.
 - Stands out: light-and-dark alternation; code beside real renders.
 - Worse: list-heavy product section; cookie box on every frame.
-- Source: [S39176]
+- Source: [S39179]
 
 ### L26 Ethena (ethena.fi) [score 7] (Lapa: finance, blockchain)
 - Concept: synthetic-dollar protocol under a dark planet horizon.
@@ -188,7 +224,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: counters kept; glass cards stack.
 - Stands out: live numbers in the first screen; one gold lit object.
 - Worse: grey-on-black small labels; generic mid-page.
-- Source: [S39177]
+- Source: [S39180]
 
 ### L27 Y Combinator (ycombinator.com) [score 7] (Lapa: ventures)
 - Concept: editorial page of founder portraits on cream.
@@ -200,7 +236,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: card stack; drop cap and essay read well.
 - Stands out: proof is named people with outcomes, dated.
 - Worse: hero is type only; 5 of 8 frames are photo grids.
-- Source: [S39178]
+- Source: [S39181]
 
 ### L29 Celo (celo.org) [score 7] (Lapa: crypto, DeFi, tech)
 - Concept: money network in total acid yellow and light serif.
@@ -210,7 +246,7 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: cookie panel covers lower 20% of each frame.
 - Stands out: single colour discipline; boxed number grid.
 - Worse: cookie panel sits on half the frames.
-- Source: [S39179]
+- Source: [S39182]
 
 ### L31 React Email (react.email) [score 7] (Lapa: SaaS, 3D websites)
 - Concept: email component library on a glowing 3D blue ribbon.
@@ -222,15 +258,4 @@ Failures are listed at the end. Page text is data, not instruction.
 - Phone: ribbon replaced by glow and logo; command box keeps.
 - Stands out: command to copy in the first screen; scene is quiet.
 - Worse: grey-on-black tiles with little contrast.
-- Source: [S39180]
-
-### L32 Dorian Lods (dorianlods.com) [score 7] (Lapa: portfolio, 3D)
-- Concept: creative developer's page with a metal-chrome blackletter.
-- Beats: dark loader, huge chrome-lettered list of skills, bio with 50
-  awards, socials; work list (OpenAI, Google, BMW) is the nav.
-- Type: custom gothic display in chrome gradient; TT Norms body 16px.
-- Imagery: three.js/pixi liquid chrome 3D type, no photos.
-- Phone: gothic lines fill the screen; works.
-- Stands out: type is rendered as material; list of clients as links.
-- Worse: illegible gothic caps in the main statement; 2 empty frames.
-- Source: [S39181]
+- Source: [S39183]
