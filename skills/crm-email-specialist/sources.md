@@ -2562,7 +2562,7 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: cid URL syntax, uniqueness, conversion to a Content-ID header
-- quote: "content-id    = url-addr-spec" and "url-addr-spec = addr-spec"
+  Verbatim: "content-id    = url-addr-spec" and "url-addr-spec = addr-spec"
 ## S40301
 - title: RFC 5322 Internet Message Format
 - publisher: IETF RFC Editor
@@ -2571,7 +2571,7 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: msg-id and addr-spec grammar behind a Content-ID value
-- quote: "msg-id          =   [CFWS] "<" id-left "@" id-right ">" [CFWS]"
+  Verbatim: "msg-id          =   [CFWS] "<" id-left "@" id-right ">" [CFWS]"
 ## S40302
 - title: RFC 2045 MIME Part One
 - publisher: IETF RFC Editor
@@ -2580,4 +2580,4 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: Content-ID header field is a msg-id
-- quote: "id := "Content-ID" ":" msg-id"
+  Verbatim: "id := "Content-ID" ":" msg-id"

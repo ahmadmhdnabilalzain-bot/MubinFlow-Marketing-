@@ -1,7 +1,7 @@
 # Set-up: domain, DNS, email authentication, CMS and store roles
 
-Verified: 2026-12-13 (DMARC 2026-12-14); SPF, DMARC and WordPress rows re-read
-against the standards on 2026-12-14 [S12150 to S12152]. Read when a
+Verified: 2026-12-13; SPF, DMARC and WordPress rows re-read against
+the standards on 2026-12-14 [S12150 to S12152, S40303 to S40305]. Read when a
 client's domain, site login or email must be set up or repaired
 before ads or newsletters go out. The hosting build is in the
 web-developer pack (`host-and-domain-setup`);
@@ -48,8 +48,27 @@ the NS records first; edit where the NS records point.
 
 ## 3. SPF
 
-Rule: one TXT record at the root that lists every system sending as
-this domain, ending `~all`.
+Rule: SPF is checked against the Return-Path (envelope, MAIL FROM)
+domain, not the visible From. The root record lists the systems that
+send with this domain as their Return-Path, ending `~all` [S40303].
+Verbatim, RFC 7208: "authorize hosts to use their domain names in the
+"MAIL FROM" or "HELO" identities" [S40303]. A vendor that uses its own
+domain as Return-Path is checked against the vendor's record, so it
+needs no `include:` here; it passes DMARC through DKIM instead.
+Envelope domain test, for each sender:
+1. Send a test message to a mailbox you can open; open the full
+   headers.
+2. Read `Return-Path:` (or `smtp.mailfrom=` in Authentication-Results).
+3. The domain there is the one whose SPF is checked [S40303][S40304].
+4. If it is `client.ae` or a subdomain, that sender goes in that
+   domain's SPF record. If it is the vendor's domain, add nothing for
+   it, and confirm `dkim=pass` with the client's domain in `d=`.
+Worked case: Zaitoon Bakery's newsletter tool shows `Return-Path:
+<bounce@mg.zaitoon.example>` after the vendor's custom return-path
+CNAME is set: `mg.zaitoon.example` carries the vendor include, not
+the root. Its invoice system shows `Return-Path:
+<b@mail.invoicer.example>`: nothing goes in Zaitoon's SPF, and DMARC
+passes only if the invoice mail is DKIM-signed as `zaitoon.example`.
 - Each sender is an `include:`; Google recommends `~all` [S5618].
 - The limit is in the standard, not in the vendor's advice: RFC 7208
   section 4.6.4 allows at most 10 terms that cause a DNS query during
@@ -123,6 +142,19 @@ specification, RFC 9989 (May 2026) [S31200].
   [S37808]. The report service publishes that record in its own zone;
   the client's administrator adds nothing for it. Ask the service to
   confirm the record exists before relying on its mailbox.
+  - The check, RFC 9990 section 4 [S40305]: the receiver takes the
+    host of the `rua` address, prepends `_report._dmarc`, prepends
+    the client's domain, and asks for a TXT record. A record that
+    starts `v=DMARC1` confirms it. A wildcard `*._report._dmarc.<host>`
+    confirms every domain.
+  - Override address: the report service's confirming record may carry
+    its own `rua=`; it replaces the client's address, but must use the
+    same host. A different host stops reports altogether [S40305].
+  - Test: no report from a third party after a week means the
+    confirming record is missing; the first fix is the service's DNS.
+    A change can take as long as the record's TTL [S40305].
+  - Verbatim: "the overriding URI MUST use the same destination host
+    from the first step" [S40305].
 - Report fields (SPF scope, alignment values) and how to read a
   report: the crm-email-specialist pack's `dmarc-reports` framework.
 - The standard is now RFC 9989, a Standards Track RFC that replaces

@@ -72,6 +72,10 @@ check the minimum before promising a lookalike [unverified].
 
 ## 4. LinkedIn
 
+- Role names and what each can do, as LinkedIn's help page spells
+  them today: the platform-specs pack,
+  [LinkedIn](../../platform-specs/organic/linkedin.md), section "Page
+  admin roles". Where the list below differs, that file governs.
 - Page roles to request, exact [S37809]: super admin (everything,
   including manage admins and edit Page; stays with the client);
   content admin (post, boost, post jobs, events, messages, analytics;

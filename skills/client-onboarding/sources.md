@@ -941,3 +941,34 @@
 - tier: P
 - supports: dynamic admin limit across all roles; pending requests, unverified
   accounts and a daily limit block adding; wait 24 hours
+## S40303
+- title: RFC 7208 Sender Policy Framework (SPF) version 1
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc7208.txt
+- published: 2014-04
+- retrieved: 2026-12-14
+- tier: P
+- supports: SPF checks the MAIL FROM and HELO identities, not the From header
+  Verbatim: "authorize hosts to use their domain names in the "MAIL FROM" or
+  "HELO" identities"
+## S40304
+- title: RFC 9989 DMARC, sections 4.4 and 4.9
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc9989.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: SPF identifier is the RFC5321.MailFrom domain; Return-Path
+  Domain in the flow diagram
+  Verbatim: "the RFC5321.MailFrom domain and the Author Domain are identical"
+## S40305
+- title: RFC 9990 DMARC aggregate reporting, section 4
+- publisher: IETF RFC Editor
+- url: https://www.rfc-editor.org/rfc/rfc9990.txt
+- published: 2026-05
+- retrieved: 2026-12-14
+- tier: P
+- supports: external report destination check at _report._dmarc, override
+  rua with same host, wildcard record, TTL effect
+  Verbatim: "the overriding URI MUST use the same destination host from the
+  first step"
