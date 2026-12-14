@@ -56,7 +56,7 @@ an HDR to lower-range display transform needs [S7012].
 
 ## The run
 
-Environment: FFmpeg 6.1.1 with libzimg, Python 3.13. A test strip of
+Ran here: FFmpeg 6.1.1 with libzimg, Python 3.13. A test strip of
 nine neutral grey patches, 1, 10, 50, 100, 203, 400, 1000, 2000 and
 4000 nits, encoded in PQ on BT.2020 as 16-bit RGB, converted with the
 chain above (`npl=100`; the tonemap peak left at its default gave the

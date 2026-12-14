@@ -40,19 +40,18 @@ bar of LEDGER 4gt.
 
 **Perception**
 
-- T01 Adaptation, surround and simultaneous contrast: THIN.
-  video-editing/colour-theory.md touches; no surround-and-adaptation rules for
-  phone against cinema viewing.
+- T01 Adaptation, surround and simultaneous contrast: HELD (was THIN).
+  colourist/library/h3/phone-screens-and-peaks.md.
 - T02 Colour harmony from a brand palette: HELD.
   colourist/playbooks/build-a-look.md, video-editing/colour-theory.md.
 - T03 Skin tone and the skin line on the vectorscope: HELD.
   colourist/frameworks/skin-tone-range.md, playbooks/skin-and-dress.md.
-- T04 Memory colours (sky, foliage, sand, skin): MISSING. Not taught as a list
-  with target ranges.
+- T04 Memory colours (sky, foliage, sand, skin): HELD (was MISSING).
+  colourist/library/h3/memory-colours.md.
 **Science**
 
-- T05 Colour temperature, CRI and illuminants: THIN. video-production/light.md
-  (mixed light); no illuminant, CRI or tint maths.
+- T05 Colour temperature, CRI and illuminants: HELD (was THIN).
+  colourist/library/h3/chroma-and-illuminants.md.
 - T06 Transfer functions and gamma: HELD.
   colourist/frameworks/colour-pipeline.md, hdr-and-wide-gamut.md.
 - T07 Gamuts and primaries (709, P3, 2020): HELD.
@@ -60,32 +59,27 @@ bar of LEDGER 4gt.
 - T08 Bit depth, banding, dither: HELD.
   video-editing/colour-scopes-and-transforms.md,
   colourist/frameworks/generated-footage-faults.md.
-- T09 Chroma subsampling and codec effects: THIN.
-  video-production/capture-fundamentals.md; no grading consequence rules (keys,
-  text edges).
+- T09 Chroma subsampling and codec effects: HELD (was THIN).
+  colourist/library/h3/chroma-and-illuminants.md.
 ### Pipeline
 
 **Management**
 
 - T10 Scene-referred against display-referred: HELD.
   colourist/frameworks/colour-pipeline.md.
-- T11 ACES: IDT, RRT/ODT, ACEScct, ACEScg: THIN. blender/colour-ocio-aces.md,
-  compositor/frameworks/cinema-delivery-exr-acescg.md; no ACES
-  transform-by-transform reference for grading.
-- T12 Resolve colour-managed and Wide Gamut modes: THIN.
-  colourist/playbooks/resolve-node-finishing.md; no mode-by-mode setting
-  reference.
+- T11 ACES: IDT, RRT/ODT, ACEScct, ACEScg: HELD (was THIN).
+  colourist/library/h3/aces-transforms.md.
+- T12 Resolve colour-managed and Wide Gamut modes: HELD (was THIN).
+  colourist/library/h3/resolve-colour-management.md.
 - T13 OpenColorIO configs, Filmic and AgX: HELD. blender/colour-ocio-aces.md,
   encoding-and-colour-settings.md.
-- T14 Camera log curves and input transforms: THIN. Named in
-  colourist/sources.md; no table of S-Log, LogC, V-Log, C-Log, Apple Log by
-  curve and gamut.
-- T15 Colour-space transforms and tagging: THIN.
-  playbooks/deliver-hdr-or-not.md; no tag-to-flag map per container.
-- T16 Phone HLG, Dolby Vision and Apple Log: THIN.
-  frameworks/hdr-and-wide-gamut.md (HLG phone clips),
-  video-editing/colour-scopes-and-transforms.md; Dolby Vision metadata
-  unexplained.
+- T14 Camera log curves and input transforms: HELD (was THIN).
+  colourist/library/h3/camera-curves.md.
+- T15 Colour-space transforms and tagging: HELD (was THIN).
+  colourist/library/h3/container-tags.md.
+- T16 Phone HLG, Dolby Vision and Apple Log: HELD (was THIN).
+  colourist/library/h3/dolby-vision-and-hdr-trims.md,
+  colourist/library/h3/container-tags.md.
 - T17 LUTs: 1D, 3D, cube, creative against technical: HELD.
   frameworks/cdl-and-lut-discipline.md, tool-fluency.md.
 - T18 ASC CDL and cross-tool grade exchange: HELD.
@@ -98,36 +92,36 @@ bar of LEDGER 4gt.
 
 **Primary**
 
-- T21 Lift, gamma, gain, offset, printer lights: THIN. Taught inside
-  resolve-node-finishing.md and blender strip-reference; no operator-by-operator
-  reference.
-- T22 Contrast shaping, pivot, curves: THIN. blender/compositor-nodes-color.md;
-  no tone-shaping method.
+- T21 Lift, gamma, gain, offset, printer lights: HELD (was THIN).
+  colourist/library/h3/relight-and-primaries.md.
+- T22 Contrast shaping, pivot, curves: HELD (was THIN).
+  colourist/library/h3/relight-and-primaries.md.
 - T23 White balance, tint, mixed light: HELD.
   video-editing/colour-correction.md, playbooks/brief-the-shooter.md.
-- T24 Saturation, vibrance, hue curves: THIN. video-editing/colour-theory.md; no
-  hue-against-hue method by sector.
+- T24 Saturation, vibrance, hue curves: HELD (was THIN).
+  colourist/library/h3/relight-and-primaries.md,
+  colourist/library/h3/memory-colours.md.
 **Secondary**
 
 - T25 Qualifiers, windows, tracking: HELD. playbooks/secondary-grading.md
   (engine limits stated).
 - T26 Skin work without plastic: HELD. frameworks/skin-tone-range.md,
   playbooks/skin-and-dress.md.
-- T27 Sky, foliage, desert sand control: THIN.
-  playbooks/grade-to-the-real-place.md; no sky and sand recipes.
+- T27 Sky, foliage, desert sand control: HELD (was THIN).
+  colourist/library/h3/memory-colours.md.
 - T28 Product colour accuracy, brand colour match: HELD.
   playbooks/keep-the-product-true.md, brand-across-media.md.
-- T29 Vignette, relight, dodge and burn: THIN.
-  blender/lens-and-finish-effects.md; no relight method for grade.
-- T30 Glow, halation, grain, film emulation: THIN.
-  blender/lens-and-finish-effects.md, playbooks/build-a-look.md; no film-stock
-  emulation reference.
+- T29 Vignette, relight, dodge and burn: HELD (was THIN).
+  colourist/library/h3/relight-and-primaries.md.
+- T30 Glow, halation, grain, film emulation: HELD (was THIN).
+  colourist/library/h3/looks-catalogue.md.
 **Matching**
 
 - T31 Shot-to-shot balance: HELD. playbooks/match-shots.md.
 - T32 Matching to a reference frame: HELD. playbooks/build-a-look.md,
   grade-to-the-real-place.md.
-- T33 Day-for-night and time-of-day shifts: MISSING. No file.
+- T33 Day-for-night and time-of-day shifts: HELD (was MISSING).
+  colourist/library/h3/day-for-night.md.
 - T34 Matching live action to CG and generated: HELD.
   playbooks/grade-generated-footage.md, frameworks/generated-footage-faults.md.
 - T35 Consistency proof across a series: HELD. playbooks/prove-consistency.md.
@@ -137,9 +131,10 @@ bar of LEDGER 4gt.
 
 - T36 Building a look from brief and brand: HELD. playbooks/build-a-look.md.
 - T37 Looks by sector: HELD. frameworks/looks-by-sector.md.
-- T38 Film-stock and genre looks (bleach bypass, teal-orange): THIN.
-  build-a-look.md; no catalogue of named looks with numbers.
-- T39 Colour scripts and arcs across a film: MISSING. No file.
+- T38 Film-stock and genre looks (bleach bypass, teal-orange): HELD (was
+  THIN). colourist/library/h3/looks-catalogue.md.
+- T39 Colour scripts and arcs across a film: HELD (was MISSING).
+  colourist/library/h3/colour-scripts.md.
 - T40 Grading to the real place (Gulf light, haze): HELD.
   playbooks/grade-to-the-real-place.md.
 - T41 Arabic and bilingual on-screen colour: HELD.
@@ -150,25 +145,25 @@ bar of LEDGER 4gt.
 
 **HDR**
 
-- T43 HDR10, HLG, Dolby Vision grading and trims: THIN.
-  frameworks/hdr-and-wide-gamut.md, playbooks/deliver-hdr-or-not.md; no
-  trim-pass method.
-- T44 HDR to SDR conversion, tone mapping: THIN. hdr-and-wide-gamut.md, tools.md
-  (tonemap, zscale); no operator comparison.
-- T45 Peak nits and HDR on phones: THIN. hdr-and-wide-gamut.md; no per-device
-  peak table.
+- T43 HDR10, HLG, Dolby Vision grading and trims: HELD (was THIN).
+  colourist/library/h3/dolby-vision-and-hdr-trims.md,
+  colourist/library/h3/hdr-master-and-sdr-trim.md.
+- T44 HDR to SDR conversion, tone mapping: HELD (was THIN).
+  colourist/library/h3/tonemap-operators.md.
+- T45 Peak nits and HDR on phones: HELD (was THIN).
+  colourist/library/h3/phone-screens-and-peaks.md.
 **Masters**
 
 - T46 Master files, spec and naming: HELD. frameworks/masters-and-spec.md.
 - T47 Platform re-encoding and pre-compensation: HELD.
   frameworks/platform-re-encoding.md, playbooks/deliver-for-platforms.md.
 - T48 Cinema: P3, DCP, projection: HELD. frameworks/cinema-and-hdr-finishing.md.
-- T49 Broadcast legal range and gamut: THIN. colour-pipeline.md,
-  blender/compositor-nodes-color.md; no broadcaster-specific limits table.
-- T50 Out-of-home and LED wall colour: THIN. out-of-home/led-wall-test-card.md,
-  film-delivery-playbook.md; no panel-gamut grading rules.
-- T51 Print against screen colour: THIN. out-of-home/static-and-print-files.md;
-  no CMYK proofing for stills.
+- T49 Broadcast legal range and gamut: HELD (was THIN).
+  colourist/library/h3/delivery-limits.md.
+- T50 Out-of-home and LED wall colour: HELD (was THIN).
+  colourist/library/h3/delivery-limits.md.
+- T51 Print against screen colour: HELD (was THIN).
+  colourist/library/h3/delivery-limits.md.
 ### Tools
 
 **Resolve**
@@ -200,8 +195,8 @@ bar of LEDGER 4gt.
   playbooks/calibration-and-viewing.md.
 - T63 Display probes and profiling: THIN. calibration-and-viewing.md; a model
   has no probe, so mostly rules.
-- T64 Judging on phone screens: THIN. playbooks/calibration-and-viewing.md; no
-  brightness-mode rules.
+- T64 Judging on phone screens: HELD (was THIN).
+  colourist/library/h3/phone-screens-and-peaks.md.
 - T65 Blind judgement by numbers and scopes: HELD.
   frameworks/measures-and-tolerances.md, reading-scopes.md.
 ### Process
@@ -219,8 +214,8 @@ bar of LEDGER 4gt.
 
 - T70 Technical QC of the grade: HELD. checklists/pre-handoff.md,
   review-check.md.
-- T71 Contrast of text over colour: THIN. video-editing/colour-theory.md,
-  out-of-home/type-and-contrast.md; no contrast-ratio test for film.
+- T71 Contrast of text over colour: HELD (was THIN).
+  colourist/library/h3/delivery-limits.md.
 - T72 Grading AI footage faults: HELD. frameworks/generated-footage-faults.md,
   playbooks/grade-generated-footage.md.
 - T73 Look sheets and LUT records: HELD. templates/grade-pass.md,

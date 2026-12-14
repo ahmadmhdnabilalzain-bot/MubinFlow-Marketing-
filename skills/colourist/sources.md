@@ -462,9 +462,8 @@ and loudness are in the shared packs and are not repeated here.
 - retrieved: 2026-12-14
 - tier: P
 - supports: the Output Transform is a Rendering Transform plus a Display
-  Encoding Transform, informed by peak luminance and limiting gamut; it
-  replaces the separate RRT and ODT pair of earlier versions as one
-  rendering for each display
+  Encoding Transform, informed by peak luminance and the primaries and
+  white point of the limiting gamut
 
 ## S7006
 - title: ACES input transforms

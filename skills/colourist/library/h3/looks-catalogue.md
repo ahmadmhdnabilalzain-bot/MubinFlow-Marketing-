@@ -67,9 +67,9 @@ All values were run here with FFmpeg 6.1.1 on neutral grey patches
 
 ## Glow and halation
 
-Halation is the red halo around the brightest elements of film, caused
-by light passing through the film base; digital footage has none unless
-it is added in post [S7025]. The recipe:
+Halation is the red halo around the brightest elements of film, where
+light is too strong for the film's backing to absorb fully; digital
+footage has none unless it is added in post [S7025]. The recipe:
 
     [0:v]split[a][b];[b]lutrgb=r='if(gt(val,200),val,0)':g=0:b=0,
     gblur=sigma=14[h];[a][h]blend=all_mode=screen:all_opacity=0.6[o]
