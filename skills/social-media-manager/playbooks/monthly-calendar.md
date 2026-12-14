@@ -2,16 +2,26 @@
 
 ## Trigger
 
-Twenty working days before the month starts, or when a campaign is
-added. Output: `content-calendar`, signed off by the Account Manager.
+Once, before the quote, for the 20-piece package of a new
+social-media client: the calendar is planned for the largest package
+and the 16 and 12-piece packages are lists of its piece ids (a month
+is four weeks; the mix is in the Account Manager's recommendation
+playbook). It runs when the `marketing-strategy`, `content-pillars`
+and `brand-guidelines` are signed, and nothing is generated for it.
+After acceptance it runs again twenty working days before each later
+month, or when a campaign is added. Output: `content-calendar`,
+reviewed by the Creative Director and signed off by the Account
+Manager; no other reviewer.
 
 ## Inputs
 
 signed `brand-guidelines`, `content-pillars`, `creative-direction`
-when a campaign runs, the client's angle log (kept by the Marketing
-Strategist), the `learning-log`,
-platform strategy, last month's `social-report`,
-this month's `competitor-watch`,
+when a campaign runs, the stored top five of the client's category
+(`org/category-rivals.json`) and the client's `competitor-watch`,
+the client's angle log (kept by the Marketing Strategist), the
+`learning-log`,
+platform strategy, last month's `social-report` (none for a new
+client: say so),
 approved offers and events, `copy-deliverable` and
 `design-deliverable` capacity, the UAE calendar.
 
@@ -67,23 +77,30 @@ approved offers and events, `copy-deliverable` and
     video work from the calendar rows: each series is briefed once,
     as a recipe, then per episode.
 
-## The packages: twice a week, four a week, daily
+## The packages: 12, 16 and 20 pieces
 
 A package client buys a count, and the calendar fills it exactly.
-Choose from the account's sizing; never plan more than it gives.
+Choose from the account's sizing; never plan more than it gives. A
+month is four weeks. Plan the 20-piece month once; the others are
+subsets of its rows, never planned again.
 
-| Package | Pieces a month | Reels | Motion graphics | Carousels | Pictures |
+| Package | Each week | Pieces a month | Pictures | Carousels | Reels |
 |---|---|---|---|---|---|
-| Twice a week | 9 | 4 | 2 | 2 | 1 |
-| Four a week | 17 | 7 | 4 | 4 | 2 |
-| Daily | 30 | 12 | 6 | 7 | 5 |
+| 12 | 1 picture, 1 carousel, 1 reel | 12 | 4 | 4 | 4 |
+| 16 | 1 picture, 1 carousel, 2 reels | 16 | 4 | 4 | 8 |
+| 20 | 1 picture, 2 carousels, 2 reels | 20 | 4 | 8 | 8 |
 
+A reel is motion graphics or generated footage; you choose which for
+each reel from the study and the client's photos, and say why in the
+row. Mark each row with the packages that hold it (20 only, 16 and
+20, or all three), keeping the weekly mix of the smaller package.
 Each row of the sum equals the package count. Stories and replies are
 extra and are not counted in the package.
 
-1. Start from the [social study](social-study.md): fill the gaps it
-   found; the bar for each type is the one it set, and a piece that
-   only equals the client's best or a rival's best is reworked.
+1. Start from the [social study](social-study.md) and the stored
+   category list: fill the gaps they found; the bar for each type is
+   the one it set, and a piece that only equals the client's best or a
+   rival's best is reworked.
 2. Give every piece a hook (the first second or the first line) and a
    cover (the frame the grid shows), in each language, written in the
    row, with the gap it fills ([hooks](../frameworks/hooks.md)).

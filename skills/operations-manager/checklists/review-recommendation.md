@@ -1,4 +1,4 @@
-# Checklist: the operations-manager's consult on agency-recommendation
+# Checklist: the operations-manager's review of agency-recommendation
 
 Marks: `[!]` is a line whose failure may block the document, but
 only on a ground the protocol names: a fault of fact, a broken rule, a
@@ -6,14 +6,13 @@ figure with no basis, harm to the client, or your own department
 unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
-You are not a reviewer of `agency-recommendation`: the
-strategist is its only reviewer. The account manager may consult you
-while drafting; you have no veto and your note does not hold it.
-Use this checklist as a consult aid, with your own marks as advice.
-When consulted, state your position in the first line: agree or
-change, then the reasons.
-You judge what the agency can run, hold and keep safe; the managing
-director signs. You do not rewrite another discipline's content.
+You are the only reviewer of `agency-recommendation`, the quote: it
+reaches you after `cost-model` is signed. Your note opens with your
+position: `agree`, `change: <what and why>` or `object: <what and
+why>`. The other departments may be consulted while it is drafted; they
+have no veto. You judge what the agency can run, hold and keep safe;
+the managing director signs; the client then chooses a package and
+accepts. You do not rewrite another discipline's content.
 
 1. [!] Each action in `programme` has an owner who exists in the
        roster, and each owner's load for the period is within what the
@@ -40,7 +39,13 @@ director signs. You do not rewrite another discipline's content.
        version, and each is signed; the recommendation does not
        repeat what an assessment says as if newly found.
 9. [!] No result is guaranteed; no claim of compliance.
-10. [ ] The note names one thing you would change first, if any.
+10. [!] For a social-media client: three packages of 12, 16 and 20
+       pieces, the smaller two listed as piece ids of the largest
+       planned calendar; each price is the signed `cost-model` times
+       five, from the calculator, never an estimate of the writer's.
+11. [!] The strategy, calendar and plans it rests on are signed; the
+       quote promises nothing a plan does not hold.
+12. [ ] The note names one thing you would change first, if any.
 
-Position wording, one of: `agree`; `change: <what and why>`. A change
-names what would remove it. Neither holds the document.
+Position wording, one of: `agree`; `change: <what and why>`;
+`object: <what and why>`. A change names what would remove it.

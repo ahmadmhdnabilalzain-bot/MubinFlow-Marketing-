@@ -1,7 +1,9 @@
 # Playbook: how we win (the win plan)
 
-Trigger: the research dossier and the assessments chosen for a new
-client are signed off. Output: the [win plan](../templates/win-plan.md),
+Trigger: a new client of a service other than social media, whose
+research dossier and chosen assessments are signed off. A social-media
+client has no win plan: the strategy, made before the quote, covers it.
+Output: the [win plan](../templates/win-plan.md),
 an internal paper that the Account Manager turns into the agency's
 recommendation. It is never shown to a client, and no leader is named
 in anything a client sees (LEDGER 4ba).

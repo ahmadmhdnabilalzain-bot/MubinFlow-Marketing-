@@ -1,22 +1,23 @@
 # Checklist: sign off an agency-recommendation
 
 You are the signer, after one reviewer
-(marketing-strategist). After you sign, the client
-reads it and chooses; nothing starts before then. Each item passes or
+(operations-manager), and only after `cost-model` is signed. After you
+sign, the client reads it, chooses a package and accepts; that one
+click is the acceptance, and nothing is generated before it. Each item passes or
 fails on evidence. A fail is a row under Open items with owner and due
 date, and the recommendation is returned to the account manager.
 
 ## Every discipline took part
 - [ ] `Built from` lists the signed `client-brief`, the signed
-      `research-dossier` and all the signed assessments chosen for
-      this client, with
-      versions. A draft or unsigned one fails the item.
+      `research-dossier`, the signed `cost-model` and all the signed
+      assessments chosen for this client, with versions. A draft or
+      unsigned one fails the item.
 - [ ] `whatWeSaw` has one row for each assessment chosen for this client
       (of social, copy, design, Arabic, search, paid, conversion,
       lifecycle, website). Each digest says what was
       found and what could not be judged. The host refuses a gap; you
       refuse one too.
-- [ ] The strategist's review note is on the file, opening with `agree`,
+- [ ] The operations-manager's review note is on the file, opening with `agree`,
       `change` or `object`. An `object` is answered in the document or
       recorded as declined, with your reason.
 
@@ -64,7 +65,9 @@ date, and the recommendation is returned to the account manager.
 ## It can be chosen
 - [ ] The summary and the choice, read alone, let the client decide.
 - [ ] The questions are ones only the client can answer.
-- [ ] The recommendation says the strategy follows the choice.
+- [ ] A social-media client has three packages (12, 16 and 20 pieces),
+      each price the signed `cost-model` times five, and the recommendation
+      says the plans are made and, after the choice, the agency generates.
 
 Sign when all pass; fill the Sign-off line and set the status to
 signed off in one step. Record in the Open items anything you accepted

@@ -1,4 +1,4 @@
-# Checklist: the strategist's review of agency-recommendation
+# Checklist: the strategist's consult on agency-recommendation
 
 Marks: `[!]` is a line whose failure may block the document, but
 only on a ground the protocol names: a fault of fact, a broken rule, a
@@ -6,9 +6,10 @@ figure with no basis, harm to the client, or your own department
 unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
-You are the only reviewer of this document. Your note opens with your
-department's position: `agree`, `change: <what and why>` or
-`object: <what and why>`.
+You are not a reviewer of this document: the operations-manager is its
+only reviewer. The account manager may consult you while drafting;
+you have no veto. Your note opens with your department's position:
+`agree` or `change: <what and why>`.
 You judge whether the recommendation fits the dossier and leaves the
 strategy free to be made well. You do not rewrite another discipline.
 
@@ -36,5 +37,6 @@ strategy free to be made well. You do not rewrite another discipline.
        freshness, regulated claims, confidential client names).
 8. [ ] The open questions include the ones the strategy will need
        answered (decision owner, seasonality, capacity limits).
-9. [ ] The note lists what the strategy will decide once the client
-       has chosen, in at most five lines.
+9. [!] The recommendation matches the signed `marketing-strategy`
+       (positioning, audience, content mix); where it departs, the
+       note says which and why.

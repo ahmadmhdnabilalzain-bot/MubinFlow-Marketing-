@@ -7,7 +7,7 @@ unable to deliver what the document commits it to. A failure of a
 line marked `[ ]` is a note: advice that never holds the document.
 
 For `agency-recommendation`. You are not a reviewer of it: the
-strategist is its only reviewer. The account manager may consult you
+operations-manager is its only reviewer. The account manager may consult you
 while drafting; you have no veto. Your position covers search, paid
 media, conversion, lifecycle, budget and measurement, and is `agree`
 or `change`, with a note (see the end). Items marked (M) must pass

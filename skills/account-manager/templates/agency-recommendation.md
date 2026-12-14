@@ -1,11 +1,13 @@
 # Template: agency-recommendation
 
-Artifact id `agency-recommendation`. Made by the account-manager. Six
-reviewers: marketing-strategist, marketing-analyst, project-manager,
-creative-director, performance-lead, operations-manager. Signed by the
-managing-director; then the client reads it and chooses. Built from the
-signed `client-brief`, the signed `research-dossier` and the signed
-assessments chosen for this client, all listed in `Built from`. Read
+Artifact id `agency-recommendation`. Made by the account-manager, after
+`cost-model` is signed. One reviewer: operations-manager. Signed by
+the managing-director; then the client reads it, chooses a package
+and accepts (the one acceptance). Built from the signed
+`client-brief`, `research-dossier`, `cost-model`, strategy, calendar
+and the signed assessments chosen for this client, all listed in
+`Built from`. A social-media client is offered three packages of 12,
+16 and 20 pieces, taken from the one planned calendar. Read
 by the client: plain words. No result is guaranteed.
 
 ```
@@ -122,5 +124,7 @@ by the client: plain words. No result is guaranteed.
 
 ## Hand-off
 - `client`: read and choose, by <YYYY-MM-DD>.
-- `marketing-strategist`: begin the strategy once the client chooses.
+- `client-onboarding`: ask for access once the client accepts.
+- `marketing-strategist`: the strategy is signed; build the roadmap on
+  the client's choice.
 ```

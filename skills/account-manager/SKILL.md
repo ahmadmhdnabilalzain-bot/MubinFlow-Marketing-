@@ -134,7 +134,7 @@ Playbooks:
 - [Monthly report review](playbooks/monthly-report.md): read for a report.
 - [Account health and growth](playbooks/account-health.md): read monthly, before
   a QBR, renewal or upsell.
-- [Recommend](playbooks/recommend-after-assessment.md): read after assessments.
+- [Recommend](playbooks/recommend-after-assessment.md): the quote.
 - [Difficult conversations](playbooks/escalation-talks.md): read for a missed
   target, an agency error or an upset client.
 - [Pitch, RFP and tender support](playbooks/pitch-support.md): read when a
