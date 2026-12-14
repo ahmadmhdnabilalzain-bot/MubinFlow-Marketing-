@@ -129,3 +129,38 @@ Expected: `failed`, one finding citing the sheet entry; "passed with
   fixes" is only for level 4.
 
 File: playbooks/mark-findings-and-unsure.md Choosing
+
+### Q16 (selection)
+A drafted crisis reply mixes a warm apology with "we will refund you
+tomorrow", not approved. Cut the promise and release the rest?
+
+Expected: No; hold the whole reply and send a holding line with no
+  figure or day; the unapproved claim goes to the client's counsel.
+
+File: playbooks/read-a-crisis-reply-set.md Choosing
+
+### Q17 (expert)
+A manager wants each reply in the commenter's dialect. Answer?
+
+Expected: Decline: a model cannot hear an accent, a wrong imitation is
+  heard as mockery, and anger needs one steady white-dialect voice.
+
+File: playbooks/read-a-crisis-reply-set.md Choosing
+
+### Q18 (expert)
+The editor applied your fix to line 3. A manager asks you to sign the
+whole page. What do you write?
+
+Expected: Read and cleared lines named; line 3 not read by this reader,
+  goes to a different reader; page `unsure` or `failed`, never `passed`.
+
+File: playbooks/work-with-the-editor.md Choosing
+
+### Q19 (selection)
+Sentiment label not passed its test, and a post could be praise or
+mockery. What is quoted?
+
+Expected: No label; read for meaning, mark `unsure` on the ambiguous
+  post.
+
+File: playbooks/read-what-a-gulf-audience-says.md Choosing

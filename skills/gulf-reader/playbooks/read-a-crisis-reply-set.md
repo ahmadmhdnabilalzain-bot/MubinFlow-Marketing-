@@ -146,3 +146,25 @@ See the [worked example](../examples/hayyak-double-charge-reply-read.md).
 
 Twelve template lines and five outliers: about 45 minutes, of which
 the claim pass is the first fifteen. [judgment]
+
+## Choosing
+
+- Reply carries an unapproved promise, safety or legal line: hold the
+  whole reply; do not cut the claim and release the rest. Near
+  alternative, the holding line, which carries no figure, day or
+  cause.
+- Reply is a plain apology with no claim: release first; why: it
+  costs nothing and calms the thread. Not when the comment is about
+  a child's illness, which a person at the client handles.
+- Manager asks to mirror each commenter's accent: decline; one steady
+  white-dialect voice, echoing the reader's own noun.
+- Pious retort aimed at an angry reader: level 1 even when meant
+  kindly; replace with a plain apology.
+- Many comments, few themes: read templates plus outliers; say what
+  was not read.
+
+## Traps
+
+- Fixing the tone of a reply whose claim is unapproved.
+- Putting a day or a sum into a holding line.
+- Treating speed as a reason to skip the claim pass.

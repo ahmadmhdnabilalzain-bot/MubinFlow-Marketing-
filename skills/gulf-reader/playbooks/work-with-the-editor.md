@@ -110,3 +110,24 @@ that says western digits), the sheet is not argued in the read:
 ## Output
 
 The editor's confirmation and a record of what was held.
+
+## Choosing
+
+- Finding level 5 and disputed: concede. Level 4: hold only where
+  reader and reason are plain. Levels 1 to 3: hold and send to the
+  Creative Director.
+- Your own earlier fix is on the line: you do not read it; ask for a
+  different reader; the page verdict is `unsure` or `failed`, never
+  `passed`, until it returns.
+- Third read asked: a fresh run that has seen no earlier round, with
+  the shared-model limit stated; never called an independent person.
+- Request to change a signed-off sheet entry: not argued in the
+  read; message the editor with the entry and the gloss.
+- Time-sensitive word: name a news check, two dated sources from the
+  last 30 days.
+
+## Traps
+
+- Winning an argument by repeating it.
+- "It was only a vowel" as a reason to sign your own fix.
+- Sending the author a note around the editor.
