@@ -84,7 +84,8 @@ reported instead of traffic alone.
   Business Profile and service page first.
 - Brief: client wants to block AI features. Explain the cost
   (links and impressions go too) and use the Search Console setting
-  or `max-snippet` for single pages only [S16].
+  or `max-snippet` for single pages only; both also limit
+  use as direct input to AI Overviews and AI Mode [S16][S12202].
 - Brief: forecast needed. Lower informational forecasts, show the
   range, and measure the UAE effect in the client's own Search
   Console.
