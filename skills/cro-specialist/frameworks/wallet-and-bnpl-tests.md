@@ -86,8 +86,9 @@ lose money.
 ## Provider references, read 2026-12-14
 
 - Tabby describes itself as a buy-now-pay-later provider operating in the
-  UAE, with online, in-store and pay-next-month products [S15724]. Open its docs for the current widget and approval rules on the
-  day of the test; none are claimed here.
+  UAE, with online, in-store and pay-next-month products [S15724]. Open
+  its docs for the current widget and approval rules on the day of the
+  test; none are claimed here.
 - Google Pay: use the official button, the exact name, show it as a
   primary method and offer guest checkout; the integration must pass
   Google's checklist before production [S15723]. Apple's Apple Pay on the
