@@ -1,6 +1,6 @@
 ROLE: WORKER
 
-# Brief: depth review, eighth wave (units D42 to D61; 4gt, 4gw, 4gx)
+# Brief: depth review, eighth wave (units D42 to D64; 4gt, 4gw, 4gx)
 
 Your kickoff message names your unit. Lead:
 `session_01CnH9wt6XhAcUhHV3HNiWX3`. Branch `claude/u-depth-<d..>`
@@ -116,6 +116,17 @@ date and `[unverified]`, and your report lists the page.
   small-sample-decisions and the rest D46 listed). Source methods
   from the method's primary text (NIST handbook, the authors' paper,
   the vendor's methodology page), and run each formula once.
+
+- D62 (S18100+): cro-specialist, continuing D38: every file still at
+  0 or 1 in the D38 lines of its table (library f5, j8, m14; the
+  frameworks and playbooks D38 names; uae.md). The table is
+  script-made and under-reads library files that already have a
+  Choosing part: re-score by reading before editing.
+- D63 (S18200+): performance-lead, continuing D38 the same way
+  (geo-test-power to underperformance-diagnosis, library g1 and m14,
+  uae.md). Meta help pages refused D38; try the render tool.
+- D64 (S18300+): marketing-strategist, continuing D38 the same way
+  (the files its D38 lines leave at 0 or 1, library g9, l3, m14).
 
 ## Owner wording (4gi)
 
