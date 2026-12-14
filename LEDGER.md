@@ -4835,3 +4835,236 @@ The owner's words are in
   records the client's monthly figure at intake. The paid-media
   agent never spends above it, and warns the account manager before
   the month's budget runs out.
+
+### 4ho. Selling prices for the services; WhatsApp left out (owner, 14 Dec)
+
+- **Owner**: monthly prices, AED, before VAT like the packages:
+  - Search and AI-answer visibility (4hm): 1,500 a month.
+  - Scheduling: 800 a month.
+  - Paid ads management: 2,500 a month, ad spend apart (4hn).
+  - Comment and DM replies: 800 a month, sold with ads management,
+    not on its own.
+  - Email marketing: 1,000 a month, sold with ads management.
+- **Owner**: one-off prices, AED: logo and full identity (4hm) 1,500;
+  website 2,000, built properly: every page written well, terms and
+  privacy pages, the rounds with the client, settings, security and
+  protected logins. Hosting is the client's choice; when the agency
+  hosts, on Cloudflare, it adds AED 500.
+- **Owner**: no WhatsApp marketing for now. Meta's message fees are
+  the client's own. WhatsApp auto-replies may come later as a
+  feature.
+- **Decided**: these fixed prices replace times five for these
+  services, as 4hj did for the packages. The costing analyst keeps
+  each service's cost at full scope and flags any service whose cost
+  passes half its price to the Managing Director. The website is
+  costed again at the full scope above.
+- **Open**: the hosting AED 500, per month or per year (lead
+  recommends per year); a set-up fee for search (none named, so
+  none).
+
+### 4hp. Outside talent: their price plus 20% (owner, 14 Dec)
+
+- **Owner**: UGC creators, photographers, videographers and any other
+  outside talent: whatever their price, the agency adds 20%. That is
+  the whole rule.
+- **Decided**: this replaces the UGC margin bands of 4ga; the client
+  price is the talent's price x 1.2 for every talent line, ad-use
+  rights included as their own line at the same 20%. The talent's
+  payout stays a pass-through (4ga, 4gb, 4gc otherwise unchanged).
+
+### 4hq. Paid ads with replies at AED 3,000; no email (owner, 14 Dec)
+
+- **Owner**: paid ads management is one service at AED 3,000 a
+  month, daily comment and DM replies included. Email marketing is
+  not offered for now, like WhatsApp (4ho).
+- **Decided**: replaces 4ho's ads 2,500, replies 800 and email 1,000
+  lines. Ad spend stays apart (4hn). Cost about AED 892 a month at
+  worst case, margin about 70%.
+
+### 4hr. Comment and DM replies, the moment they arrive (owner, 14 Dec)
+
+- **Owner**: email marketing is out: it needs access to many systems
+  and risks the client's domain being blocked. Paid ads management
+  at AED 3,000 a month includes daily comment and DM replies (4hq).
+- **Owner**: replies are automated: the moment someone comments or
+  sends a message, the agent is pinged and answers.
+- **Decided**: this replaces 4gj's "never answers those
+  conversations" for DMs on the client's social accounts (WhatsApp
+  stays out, 4ho). The route: the scheduling service's webhook
+  events (comment and message received) reach the agency's worker;
+  the community manager answers within the details the client
+  confirmed at intake (4gj); complaints, refunds, health, legal,
+  prices or offers not confirmed, and anything angry go to the client
+  and the account manager instead of an answer. The agent never
+  answers its own replies (loop guard). Target: an answer within 15
+  minutes, any hour.
+
+### 4hs. Hosting at AED 500 a year (owner, 14 Dec)
+
+- **Owner**: when the agency hosts a client's website, it charges
+  AED 500 a year, on Cloudflare (closes the open question in 4ho).
+- **Decided**: the price covers the lean plan (about AED 220 a
+  year, margin about 56%). A site that needs the Pro plan costs
+  about AED 1,100 a year, so it is quoted on its own line and never
+  sold at AED 500. The domain name is the client's cost.
+
+### 4ht. Business cards inside the logo package (owner, 14 Dec)
+
+- **Owner**: once the client confirms the logo, the agency gives
+  three draft business card designs, inside the same AED 1,500
+  logo package (4ho).
+- **Decided**: the cards start only after the logo is confirmed;
+  three drafts, one chosen, both faces, English and Arabic, print-
+  ready files. Printing is not included. The costing analyst adds
+  the card work to the logo cost line and flags it if the package
+  passes half its price.
+
+### 4hu. Company stamp inside the logo package (owner, 14 Dec)
+
+- **Owner**: the logo package also gives the company stamp; logo,
+  business cards and stamp are one package at AED 1,500 (4ho, 4ht).
+- **Decided**: the stamp is designed after the logo is confirmed,
+  with the trade name in English and Arabic exactly as on the
+  client's trade licence, and delivered as a vector file ready for a
+  stamp maker. Making the physical stamp is not included. The
+  costing analyst adds it to the logo cost line with the cards.
+
+### 4hv. Card details asked; stamp in blue and black (owner, 14 Dec)
+
+- **Owner**: the card's details are the client's choice, and the
+  agent asks before drafting: one face or two, a QR code or not,
+  the language, and the size. The agent states the standard size
+  and the client approves it or gives their own.
+- **Owner**: the stamp is delivered in two versions, blue and black.
+- **Decided**: replaces the fixed faces and language in 4ht and the
+  single stamp file in 4hu. The standard size the agent quotes comes
+  from a cited UAE printer source, not from memory. A QR code needs
+  the link from the client and is tested before hand-over.
+
+### 4hw. Fill in the obvious details; stamp needs the licence (owner, 14 Dec)
+
+- **Owner**: the stamp needs the client's trade licence, so the
+  agent asks for it. Standing rule: the owner will not list every
+  detail; the lead and the agents work out the usual requirements
+  of a UAE job themselves, cross-check them, and ask the client.
+- **Decided**: before the stamp, the agent asks for a copy of the
+  trade licence and takes the trade name (English and Arabic), the
+  licence number and the emirate from it, then asks the shape. No
+  licence, no stamp. Each deliverable's playbook carries a "what
+  the client must give" list, checked against a cited source.
+
+### 4hx. Three names on the cards (owner, 14 Dec)
+
+- **Owner**: the logo package covers business cards for three
+  names.
+- **Decided**: each extra name is quoted by the account manager
+  before it is drafted; its price is open (lead recommends AED 50
+  a name).
+
+### 4hy. Editable card template for more names (owner, 14 Dec)
+
+- **Owner**: the agency readies cards for three names and shares the
+  editable template, so the client or any print shop can change the
+  names later.
+- **Decided**: replaces 4hx's quote for extra names; no extra name
+  is charged. The template opens in common print-shop software,
+  keeps its styles and Arabic shaping, and names its fonts with
+  their licence so the client may use them.
+
+### 4hz. Extra card name AED 10; data, footage, Arabic (owner, 14 Dec)
+
+- **Owner**: an extra name on the business cards is AED 10. The
+  client may still edit the template themselves (4hy).
+- **Owner**: competitor data is needed; go ahead with the official
+  Meta route for Instagram and Facebook (business account, page,
+  developer app) and find the official way, and a tool, for TikTok.
+- **Owner**: no paid footage test (the USD 120 test is off); the
+  owner will say later how video footage is tested.
+- **Owner**: there is no native Gulf Arabic reviewer. The lead finds
+  a tool or method to verify Gulf Arabic without one.
+- **Decided**: AED 10 a name when the agency prepares names beyond
+  three. The lead researches TikTok data routes and an automated
+  Gulf Arabic check, and brings the result before any spend.
+
+### 4ia. Meta data through the owner's company accounts (owner, 14 Dec)
+
+- **Owner**: no new accounts for this product. All the owner's apps
+  sit under the owner's existing company social accounts (Instagram,
+  Facebook, TikTok, LinkedIn, YouTube). The owner opens a local
+  session on the laptop and the lead drives the browser there to
+  finish the Meta set-up.
+- **Decided**: the lead checks the Instagram account is a business
+  account linked to the company's Facebook page, creates one Meta
+  developer app under the owner's login, and stores its token only
+  through the secure credential form. Nothing is posted and no
+  account setting outside the set-up is changed.
+
+### 4ib. The website is the web-developer agent's test (owner, 14 Dec)
+
+- **Owner**: the lead does not design the website. The agency's own
+  web-developer agent designs it, run through this session rather
+  than the product's API, so the owner can see how it analyses and
+  decides. The lead passes only the product's requirements.
+- **Owner**: the website is a separate project, not built on top of
+  the marketing app.
+- **Decided**: the site lives in its own folder (`site/`) with its
+  own build, outside the npm workspaces, so it can move to its own
+  repository or hosting later. The agent records its intake,
+  research, two or three routes and its choice before any code.
+  Nothing goes live without the owner's yes.
+
+### 4ic. TikTok data and Meta set-up on hold (owner, 14 Dec)
+
+- **Owner**: leave the TikTok scraper question and the Meta set-up
+  for later; the owner will raise them.
+- **Decided**: no purchase, no account step and no reminder on
+  either until the owner brings them back (supersedes the next
+  steps in 4hz and 4ia). Competitor research runs on public pages
+  only meanwhile.
+
+### 4id. The designer's three jobs (owner, 14 Dec)
+
+- **Owner**: the web-developer agent is a website designer, not an
+  app or backend developer; the lead builds the backend later. What
+  matters now is the visuals: how the website looks and how the app
+  looks. The agent also upgrades the owner's own website
+  (mubinflow.ae), not the HR app.
+- **Decided**: three design units, each run as the agent with
+  requirements only: the marketing website (`site/`), the app's
+  screens (after the website's route sets the tokens), and the
+  mubinflow.ae upgrade (`site-mubinflow-ae/`, from the live site,
+  with a place for the marketing product). Visual output only;
+  nothing deployed without the owner's yes.
+
+### 4ie. MubinFlow becomes a brand of sector products (owner, 14 Dec)
+
+- **Owner**: mubinflow.ae started as HR and payroll; an insurance
+  app was then built on it. The brand stays MubinFlow, with one app
+  per sector: MubinFlow - Insurance Broker, MubinFlow - Marketing,
+  MubinFlow - Legal, and more sectors later.
+- **Decided**: the mubinflow.ae redesign presents the brand and its
+  sector products, with the HR, payroll and finance system as their
+  shared base; adding a sector is one more entry, not a redesign.
+  Legal and later sectors show as coming, with no features
+  promised; the insurance client stays unnamed.
+
+### 4if. Logo and colour palette stay the same (owner, 14 Dec)
+
+- **Owner**: the MubinFlow logo and colour palette remain as they
+  are.
+- **Decided**: binding on the mubinflow.ae upgrade, the MubinFlow -
+  Marketing site and the app screens. Designs may change layout,
+  type, imagery, motion and how the palette is used, never the
+  palette or the logo; a missing state colour is a tint or shade of
+  an existing one.
+
+### 4ig. Where mubinflow.ae lives (owner, 14 Dec)
+
+- **Owner**: the mubinflow.ae source is in the platform repository.
+- **Found**: an Astro static site in `site/` on the platform repo's
+  branch `claude/mubinflow-website`, deployed on Cloudflare Pages,
+  with its own spec and design-direction documents.
+- **Decided**: the redesign imports that folder as it is and
+  upgrades it in later commits, so the change can be ported back to
+  the platform repository. Porting back and deploying wait for the
+  owner's yes on the design.

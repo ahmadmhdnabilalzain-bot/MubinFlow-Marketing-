@@ -33,8 +33,8 @@ agency does not post.
 Social media campaigns package: something in mind to promote, else the
 agency picks the post or reel and the aim; booking through Instagram
 or WhatsApp, so the right link goes on each reel; reply to comments
-(yes or no) and, if yes, which details may be confirmed, such as the
-location. The agency never answers DMs or WhatsApp.
+and DMs (yes or no) and, if yes, which details may be confirmed, such
+as the location (the reply sheet, 4hr). WhatsApp stays out.
 Social media scheduling (the agency posts the client's content):
 which platforms; is the content the agency's package or the client's
 own files; who releases each month's grid; reply to comments (yes or

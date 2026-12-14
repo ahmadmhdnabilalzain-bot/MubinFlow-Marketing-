@@ -45,6 +45,15 @@ A webhook receives only the events it lists, so list them [S17]:
 - `account.connected`, `account.disconnected`, `account.restricted`,
   `account.rate_limited`, `account.recovered` [S17][S18][S26].
 - `analytics.synced` after each sync [S34].
+- `comment.received` and `message.received`, subscribed at Connect
+  when the client said yes to replies (LEDGER 4hr): the first is a
+  comment on a tracked post, the second a direct message. No other
+  DM event is needed; `message.sent`, `message.delivered` and
+  `message.failed` report the agency's own answers [S14621][S14625].
+  Rules for both: dedupe on `id`, skip own-account authors
+  (`author.isOwnAccount`, `message.direction: outgoing`), answer
+  within 15 minutes at any hour; a platform with no real-time event
+  is polled every 5 minutes ([comments](comments-api.md)).
 
 `publishNow: true` needs no webhook; the create response holds the
 results [S9].
@@ -144,8 +153,8 @@ over about 125 KB is cut in its longest text; fetch by id [S14604].
 - One endpoint or several: one, with a worker routing on
   `externalId`; several only to split staging from live by
   `profileIds`, because every URL shares one 429 pause.
-- Webhook or polling: webhook for post, account and comment
-  events; poll only where a platform delivers by polling (X
+- Webhook or polling: webhook for post, account, comment and
+  message events; poll only where a platform delivers by polling (X
   comments are not delivered at all) and run it every 5 minutes at
   most [judgment].
 - Not suited: a slow database call before the 2xx; queue first.

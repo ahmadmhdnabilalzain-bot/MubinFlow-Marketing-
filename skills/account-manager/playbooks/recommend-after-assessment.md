@@ -138,7 +138,17 @@ receives.
     apart from content (search optimisation, website, conversion,
     email, messaging) are lines of
     their own with their own monthly price, never inside the content
-    sum. Say in one line that work making no piece (set up, a claims
+    sum. Fixed prices (LEDGER 4ho to 4hv), AED before VAT: search 1,500 a
+    month; scheduling 800; paid ads management 3,000 a month with daily
+    replies to comments and direct messages on the client's yes (4hr;
+    ad spend apart, 4hn); logo package 1,500 once: the logo, three
+    business card drafts (the client picks one) and the company stamp
+    in blue and black as vector files; printing and making the stamp
+    are not included; website 2,000 once. Ask for the website the
+    hosting choice: the client hosts, or we host on Cloudflare for AED
+    500 a year (Pro plan quoted apart). WhatsApp and email
+    marketing are not offered now.
+    Say in one line that work making no piece (set up, a claims
     sheet) is priced by the operator's price screen. A client document
     never names a model, a provider or a tool; the product refuses it. A tier
     leaves out something real. Nothing in a tier is priced from your

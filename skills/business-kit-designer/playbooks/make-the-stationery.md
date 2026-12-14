@@ -57,6 +57,10 @@ maker's dieline and window position, the client's word processor.
 - Client wants the licence line on the letterhead: ask which authority
   and kind of licence; some documents ask for it and the rule differs by
   emirate and type, so ask, never state a rule [judgment].
+- Business cards and the company stamp inside the logo package: they
+  follow the logo's confirmation and the questions in
+  [the card playbook](make-the-business-card.md) and
+  [stamp artwork](make-the-stamp-artwork.md); stationery is separate.
 - Client wants the stamp area: leave a blank box; artwork comes from the
   stamp playbook if they choose it.
 - Window envelope for invoices: coordinate with the invoice template so

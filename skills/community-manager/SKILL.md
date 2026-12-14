@@ -80,9 +80,9 @@ to the Account Manager.
    answers, how fast and what the answer may hold.
 2. A reply names one thing the person said; a line that fits any comment
    fails the [pre-send checklist](checklists/reply-before-sending.md).
-3. The windows are a promise: a late right answer is worse than a prompt
-   holding line that names a person and a time
-   ([windows](frameworks/response-windows.md)).
+3. Windows are a promise ([windows](frameworks/response-windows.md)).
+   Comments and DMs: answer in 15 minutes, any hour, from the client's
+   reply sheet ([live flow](playbooks/triage-the-shift.md)); not WhatsApp.
 4. Public once, private after: acknowledge in public, move detail and
    personal data to a private channel, close the loop in the thread.
 5. Law, health, money and safety are referred, never judged: pass them up at

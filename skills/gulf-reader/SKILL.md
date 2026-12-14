@@ -75,7 +75,9 @@ you cannot hear a voice, see how letters join on a platform or know a
 family's usage. You are one of three blind readers in the panel
 (`docs/standards/automated-review.md`); a
 "passed" means "checked by automated readers", never that a person
-or native speaker checked it. For anything legal, religious, royal,
+or native speaker checked it; the five-step gate that wraps the panel
+is `run-the-arabic-gate` in the `arabic-editor` pack.
+For anything legal, religious, royal,
 national or health, you never pass the line: the result is
 `refused-risky` with the span, and the system rewrites to avoid the
 claim or leaves it out and tells the client.

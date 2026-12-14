@@ -16,6 +16,31 @@ direct line, email, both languages, the person's agreement),
 `brand-guidelines` and the identity files, the printer's sheet, the
 QR choice.
 
+## Ask before drafting (logo package)
+
+In the logo package the cards start after the client confirms the logo,
+and nothing is drafted until these are answered. The client chooses;
+the agent never assumes. The agency makes the cards
+ready for three names (LEDGER 4hx, 4hy) and hands over the editable
+template, so the client or any print shop adds the next names
+([editable sources](deliver-editable-sources.md)). A name the agency
+prepares beyond three is AED 10 (4hz).
+1. One face or two. Done when the answer is on the data sheet.
+2. QR code or not. If yes, ask for the link and who owns it; test the
+   code on two phones before hand-over. Done when the link is on the
+   sheet with status `confirmed by client`.
+3. Language or languages: English, Arabic or both. Done when each face
+   has its language.
+4. Size: state the UAE standard, 90 x 50 mm [S40609], and ask the
+   client to approve it or give their own. Their printer's sheet wins.
+   Done when the size is on the sheet.
+5. Per person: name, title, phone, email, website, address. Fill any
+   detail already on the licence or the sheet, then ask for the rest.
+   Done when each row is `confirmed by client`.
+6. Three drafts, each a different direction; the client picks one and
+   the finished card is built from it on both faces chosen in 1.
+   Done when the pick is on the job note.
+
 ## Steps
 
 1. Say what the card is besides a card, in one line taken from the
@@ -24,7 +49,8 @@ QR choice.
    `oteyza.md` and `doctors-studio.md` do it. Done when the line is
    on the job note, or the note says plainly that this card is a
    quiet standard card and why.
-2. Give each face one job. The strong default for a UAE card is one
+2. Give each face one job, within the faces and languages the client
+   chose above. The strong default for a UAE card is one
    script per face, facts on both, with feeling carried by stock and
    one finish; or one face for feeling and one for facts in both
    scripts when the facts are few. Decide which face is the front by
@@ -36,7 +62,8 @@ QR choice.
    sheet with status `confirmed by client`.
 4. Get the printer's sheet and ask what boards it holds: dyed,
    uncoated, textured, duplexed. Fix size, bleed and safe margin
-   from that sheet. 90 x 50 mm and 85 x 55 mm are common [judgment];
+   from that sheet. 90 x 50 mm is the UAE standard a UAE printer
+   lists, 85 x 55 mm the other [S40609];
    a square or die-cut card is chosen only for the reasons in the
    studied-cards framework. Done when trim, bleed and board are
    written from the sheet.
@@ -162,12 +189,17 @@ person: minutes after the sheet.
 - QR on the card: a person with a contact page. Misfit: a card with no
   space for 20 mm and a quiet zone.
 
+## What the client must give
+
+The confirmed logo, the answers above, each person's six details, the
+QR link if chosen, and the printer's sheet if they have a printer.
+
 ## Sourced figures and traps
 
 - There is no standard business card size; 85 by 55 mm is
   common, close to a payment card at 85.60 by 53.98 mm [S15814].
-  In the UAE, take the printer's sheet; 90 by 50 mm is the
-  other common size [judgment].
+  In the UAE a printer lists 90 by 50 mm as the UAE standard and
+  85 by 55 mm as the EU standard [S40609]; the printer's sheet wins.
 - Bleed: metric bleed is generally 2 to 5 mm, about 3 mm as standard;
   printers differ, so the printer's figure wins [S15815]. A 3 mm bleed
   on 85 by 55 trim makes a 91 by 61 mm file [S15814][S15815].

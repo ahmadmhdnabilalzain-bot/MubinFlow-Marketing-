@@ -29,8 +29,9 @@ prorates by the day [S5].
 - A card is needed before the third account [S5].
 - X calls pass through at X's rate with no markup: a post $0.015, with
   a link $0.200 [S5].
-- Other meters (Inbox messages, ads, automations, phone, WhatsApp) do
-  not apply to a posting-only service and are not connected for it
+- Inbox messages: 10,000 outbound a month per team free, then $1 per
+  10,000; it applies only where the client said yes to replies
+  [S14624]. Ads, automations, phone and WhatsApp stay unconnected
   [S4].
 - Billing: the card is charged as usage accrues, first at a $10
   threshold that doubles [S6]. Items on the prepaid balance (phone,

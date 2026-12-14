@@ -80,7 +80,7 @@ test('the checker is linked from the playbook and works', () => {
 
 test('owner rules are in the pack', () => {
   const all = TOPICS.map(read).join('\n') + read('SKILL.md');
-  for (const w of ['4gq', '4gj', '4gr', 'Asia/Dubai', 'posting only']) {
+  for (const w of ['4gq', '4hr', '4gr', 'Asia/Dubai', 'posting only']) {
     assert.ok(all.toLowerCase().includes(w.toLowerCase()), w);
   }
   assert.match(read('pricing-and-cost.md'), /x 5/);

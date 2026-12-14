@@ -67,10 +67,12 @@ compliance pack's rules on claims and patient images apply, and the
 clinic's own regulator-facing approvals are the client's to confirm
 (no claim of approval is made here).
 
-**Access.** Posting only on all three. The clinic's reception wants
-replies to comments; the answer is no: the agency never answers
-comments or messages (4gj), and the link `scopes` hold no `comments`
-right. Google reviews are not part of this service [S2].
+**Access.** Posting only on all three until the clinic says yes. The
+reception wants replies to comments and messages: on its yes the
+link adds `comments` and `messaging` and the agency answers only
+from the clinic's confirmed reply sheet (4hr). Health questions,
+prices and complaints go to the clinic and the account manager,
+unanswered. Google reviews are not part of this service [S2].
 
 **Links.** The clinic's booking link cannot go in an Instagram
 caption as a link, and a posting-only account cannot post a first
@@ -120,9 +122,9 @@ hours 7 am to 11 pm daily, and the address.
   and dedupes on the event `id` ([comments](comments-api.md)).
 - Rule: a comment that asks hours or location gets a one-line reply
   from the confirmed text, with an `Idempotency-Key` built from the
-  comment id. "Great video" gets nothing (4gj). A price question gets
+  comment id. "Great video" gets nothing. A price question gets
   the client's WhatsApp link, once, and no more.
-- Not done: no private reply (it is a DM, outside 4gj); no hide or
+- Not done: no private reply unless the client named it; no hide or
   delete without the owner's say; no reply to a complaint, which goes
   to the owner's queue the same day.
 - Why not a queue of replies for the agency to approve each day: the

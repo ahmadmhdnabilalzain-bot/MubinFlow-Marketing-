@@ -13,6 +13,16 @@ prices, AED 5,000 and 8,000 a month before VAT. Cost is worked out to
 show the margin and flag a plan over half the price
 ([two-part costing](two-part-costing.md)); it does not set the price.
 
+Exception (owner, LEDGER 4ho, 4hq): these services also sell at fixed
+prices, AED before VAT, replacing x 5: search 1,500 a month; scheduling
+800 a month; paid ads management 3,000 a month with the daily comment and
+DM replies included (ad spend apart, 4hn); logo package (logo, three card
+drafts, company stamp) 1,500 once; website 2,000 once; Cloudflare hosting
+AED 500 a year on the lean plan when the agency hosts (4hs), Pro quoted
+apart. Email and WhatsApp marketing are not offered. Show each
+service's margin (AED and %) and flag cost over half the price to the
+Managing Director ([service costs](service-costs.md)).
+
 ## 2. No discount (owner, LEDGER 4ch, 4bh)
 The engine refuses every discount, so no check can be used as a limit
 to discount up to. No fee review, retention offer or "special price"

@@ -1,12 +1,13 @@
 # Service costs, full scope, dearest model
 
-Use when the owner prices a service other than the two social
-packages (LEDGER 4hm). Each section lists the tasks, the agent and
-model, the runs a month or once, the tokens, the tool and data fees,
-and the total in USD and AED (USD 1 = AED 3.6725, [currency](
-currency-and-rounding.md)). The owner sets the prices from these
-costs; this file sets none. Every run count is an **[estimate]** from
-the named playbooks until the first lean-flow log replaces it.
+Use when a service other than the two social packages is quoted (LEDGER
+4hm). The owner's fixed prices (4ho, 4hq) are in the last section here and
+in section 6a; they replace times five. Each section lists the tasks,
+the agent and model, the runs a month or once, the tokens, the tool and
+data fees, and the total in USD and AED (USD 1 = AED 3.6725, [currency](
+currency-and-rounding.md)). The owner sets the prices; this file only
+shows the margin. Every run count is an **[estimate]** from the named
+playbooks until the first lean-flow log replaces it.
 
 ## Method
 - **Worst case**: every run at Fable 5.2, USD 8 in and 40 out per
@@ -45,10 +46,12 @@ OpenAI web search USD 10 per 1,000 calls plus tokens [S35495];
 Perplexity web search USD 0.0025 a call [S35496]; DataForSEO Google
 SERP from USD 0.0006 a SERP [S35497]; Resend Pro USD 20 a month for
 50,000 emails [S35498]; WhatsApp UAE per message, marketing 0.0576
-[S35499]; Zernio Inbox 10,000 messages included [S23].
+[S35499], reference only (not offered, 4ho); Zernio Inbox 10,000
+messages included [S23].
 See [rate card](rate-card.md).
 
-Sections 4 to 6b are in [service costs, part 2](service-costs-2.md).
+Sections 4 to 6b (6b not offered, 4hq) are in
+[service costs, part 2](service-costs-2.md).
 
 ## 1. Search, monthly and climbing
 Monthly (task: agent, model, runs x Fable unit; * is quality-gated):
@@ -178,7 +181,31 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 - Motion logo render, 150 frames x 5 s x 2 passes, L40S +20%: USD 0.55
 - Clash search, 200 web searches, Perplexity: USD 0.50
 - One-off Claude with rework: Fable 86.94; mix 29.18; fees 54.83.
-- **One-off**: Fable USD 141.78 (AED 521); mix USD 84.01 (AED 309).
+- Logo alone: Fable USD 141.78 (AED 521); mix USD 84.01 (AED 309).
+- **One-off, whole package** (logo, 3 card drafts, stamp): Fable USD
+  157.97 (AED 580); mix USD 88.40 (AED 325).
+- Cards and stamp, inside the logo package (4ht, 4hu, 4hv; * is
+  quality-gated; unit runs from [run counts](service-run-counts.md)):
+- Open the kit job, cards and stamp: kit des. S, 1 x 0.567 = 0.57
+- Card questions, licence, QR link, confirm gate: kit des. S,
+  1 x 0.371 = 0.37
+- Find the direction: kit des. S, 1 x 0.969 = 0.97
+- Card drafts, 3, both faces*: kit des. S, 3 x 1.016 = 3.05
+- Finished card, both faces*: kit des. S, 1 x 1.016 = 1.02
+- Stamp artwork, blue and black*: kit des. S, 2 x 0.368 = 0.74
+- Arabic edit and Gulf read, card and stamp*: AE and reader S,
+  2 x 0.809 = 1.62
+- Print hand-off files: kit des. S, 1 x 0.482 = 0.48
+- Editable sources: kit des. S, 1 x 0.490 = 0.49
+- Card proof, QR scan test, stamp check*: quality rev. S,
+  2 x 0.498 = 1.00
+- Review of cards and stamp*: creative dir. S, 2 x 0.580 = 1.16
+- Cards and stamp base: Fable 11.45; mix 2.86.
+- Cards and stamp rework, x1.5 on the * tasks [estimate]: Fable 4.29;
+  mix 1.07.
+- Pictures, worst case 4 stills (3 drafts, 1 finished) at 0.113: USD
+  0.45. The files are vectors; the print itself is the client's.
+- Cards and stamp: Fable USD 16.19 (AED 59); mix USD 4.39 (AED 16).
 - All one-off: a project, no monthly part. The 5 route builds use the counted
   `build three` run (0.946) each. Templates use the mean of the counted kit
   runs, 0.566 [estimate]. Images are Nano Banana 3 4K at 0.113 [S35494], the
@@ -192,8 +219,42 @@ One-off (task: agent, model, runs x Fable unit; * is quality-gated):
 |---|---|---|---|---|
 | 1 Search | 150.80 (94.42) | 65.60 (46.12) | 53.62 (42.82) | 36.82 (29.33) |
 | 2 Scheduling | 49.86 (46.24) | 34.97 (34.06) | 8.63 (6.03) | 2.16 (1.51) |
-| 3 Logo | - (-) | - (-) | 141.78 (34.25) | 84.01 (14.60) |
+| 3 Logo package | - (-) | - (-) | 157.97 (34.25) | 88.40 (14.60) |
 | 4 Paid ads | 178.88 (74.56) | 72.49 (25.13) | 11.55 (9.20) | 2.89 (2.30) |
-| 5 Community | 63.95 (32.75) | 15.99 (8.19) | 5.71 (3.81) | 1.43 (0.95) |
-| 6a Website | - (-) | - (-) | 39.23 (25.21) | 11.50 (6.73) |
-| 6b Email, WA | 284.73 (18.27) | 264.87 (4.57) | 10.87 (7.25) | 4.05 (2.70) |
+| 5 Community | 64.05 (32.75) | 16.09 (8.19) | 5.71 (3.81) | 1.43 (0.95) |
+| 6a Website | - (-) | - (-) | 141.00 (39.23) | 36.95 (11.50) |
+| 6b Email, ref. | 43.76 (284.73) | 25.95 (264.87) | 10.87 | 4.05 |
+
+6b is reference only: email is not offered (4hq), WhatsApp left out (4ho).
+
+## Prices, margin and flag (LEDGER 4ho, 4hq), AED before VAT
+Cost is the Fable worst case; the mix is shown beside it. Margin is price
+minus cost, and % is margin over price. **Flag** to the Managing Director
+when cost passes half the price, as 4hj does for the packages.
+| Service | Price | Cost, Fable | Margin, % | Cost, mix | Margin, % | Flag |
+|---|---|---|---|---|---|---|
+| Search, a month | 1,500 | 554 | 946, 63.1 | 241 | 1,259, 83.9 | no |
+| Scheduling, a month | 800 | 183 | 617, 77.1 | 128 | 672, 84.0 | no |
+| Ads and replies, month | 3,000 | 892 | 2,108, 70.3 | 325 | 2,675, 89.2 | no |
+| Logo package, once | 1,500 | 580 | 920, 61.3 | 325 | 1,175, 78.3 | no |
+| Website, once | 2,000 | 518 | 1,482, 74.1 | 136 | 1,864, 93.2 | no |
+| Hosting, a year (lean) | 500 | 220 | 280, 56.0 | 220 | 280, 56.0 | no |
+- Logo package (4ho, 4ht, 4hu): the one price covers the logo, three
+  business card drafts with one finished card (both faces) and the
+  company stamp in blue and black. Half the price is AED 750: cost is
+  under it on both bases, **no flag**.
+- Ads with replies (4hq) is sections 4 + 5 as one service: USD 242.93 a
+  month at worst case, the Zernio inbox meter included: 10,000 outbound
+  messages a month free per team, then USD 1 per 10,000 [S14624]. At a
+  worst case of 1,000 replies a month it is USD 0.10 a client; the
+  free 10,000 is the team's, not each client's. Comment and DM replies
+  are included, never sold alone, and have no price line. Email and
+  WhatsApp are not offered.
+  The earlier 4ho split (2,500 + 800 + 1,000, bundle 4,300) is replaced.
+- Search: no set-up fee (4ho). Set-up costs once, uncharged: search AED
+  197, scheduling 32, ads with replies 63.
+- Hosting (4hs): only if the agency hosts, AED 500 a year on the lean
+  plan (Workers Paid, AED 18 a month): cost AED 220 a year, margin AED
+  280 (56%), no flag. A site that needs the Pro plan costs about AED
+  1,102 a year: quoted on its own line, never sold at AED 500. The
+  domain is the client's cost. See section 6a for the sources.

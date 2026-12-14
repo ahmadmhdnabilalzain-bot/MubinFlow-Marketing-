@@ -156,6 +156,6 @@ test("flash-window: edge at exactly one second", () => {
 
 test("creator-price: tiers, not x5; shoot plus 20 per cent", () => {
   assert.equal(creatorPrice(3000).client, 3600);
-  assert.equal(creatorPrice(450).client, 900);
+  assert.equal(creatorPrice(450).client, 540);
   assert.equal(shootPrice([1000, 500]).client, 1800);
 });

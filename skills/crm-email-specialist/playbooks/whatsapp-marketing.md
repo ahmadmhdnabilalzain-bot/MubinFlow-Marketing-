@@ -1,5 +1,9 @@
 # Playbook: WhatsApp marketing
 
+**Not offered for now (LEDGER 4ho).** The agency sells no WhatsApp
+marketing; Meta's fees are the client's own. Kept for reference only; do
+not plan or quote a WhatsApp send until the owner says otherwise.
+
 Verified: 2026-12-10; limits, pacing, pausing, throughput,
 interactive limits and the API sunset re-read 2026-12-14 [S17900] to
 [S17903], [S17928] to [S17932], over the earlier [S43], [S44],

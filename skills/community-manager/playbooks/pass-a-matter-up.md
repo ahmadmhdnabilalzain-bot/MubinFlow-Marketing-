@@ -9,6 +9,12 @@ system leaves the claim or post out, tells the client in plain words what is
 needed (their permit number, written approval or their lawyer's answer) and
 resumes only on it in writing.
 
+A live comment or direct message is passed up without an answer when it
+is a complaint, refund, health or legal matter, a price or offer the
+client did not confirm, or anger or abuse. The hand-up goes to the
+client and the Account Manager inside the 15-minute window; the only
+public line is the one the level allows.
+
 ## Inputs
 
 `community-rules` (names, numbers, out-of-hours rule),

@@ -198,6 +198,28 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 14 December, 17:35 UTC (prices, live replies, logo package)
+
+- Owner decisions 4hn to 4hw are in LEDGER: fixed service prices,
+  talent at price x 1.2, ads with comment and DM replies AED 3,000,
+  no email or WhatsApp, event-driven replies, hosting AED 500 a
+  year, logo package = logo + 3 card drafts + stamp (blue, black),
+  the trade licence before a stamp, and the standing rule that the
+  lead and agents fill in a job's usual details themselves (4hw).
+- Merged into the integration branch: claude/service-prices-4ho
+  (costing, website at full scope, offer text, talent x 1.2) and
+  claude/live-replies-4hr (zernio and community-manager: comment
+  and DM webhooks, loop guard, 24-hour window, escalation list).
+  Lead checks on the first merge: green but the known landed-web-w4
+  test. Second run in progress, then a PR to main.
+- Running: worker on claude/package-4ht (logo package wiring to
+  business-kit-designer, costing of cards and stamp, hosting, inbox
+  meter, intake reply-sheet questions, stale 4gj wording).
+- Open for the owner: card names included in AED 1,500 (lead
+  recommends 5, then AED 50 a name); VAT; footage test; Meta
+  accounts for the rivals study; a paid TikTok data source.
+- Next: the webhook receiver code unit, after the packs settle.
+
 #### 14 December, 16:55 UTC (PR #38 merged to main)
 
 - PR #38 merged: lighter quote review, quote-flow order (A1), rivals

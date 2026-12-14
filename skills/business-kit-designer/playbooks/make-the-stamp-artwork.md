@@ -4,12 +4,25 @@
 
 The client asks for company stamp or seal artwork, for a stamp maker or
 for a document. The output is artwork only. It is not a stamp, not an
-official seal, and not a signature.
+official seal, and not a signature. Making the physical stamp is
+not included; the client orders it from a stamp maker.
 
 ## Inputs
 
-The client's existing stamp (a clean scan or file), the exact names as
-the licence states them, the shape the client wants.
+A copy of the client's trade licence (required; no licence, no stamp),
+the client's existing stamp if any (a clean scan or file), the shape the
+client wants.
+
+In the logo package the stamp starts after the client confirms the
+logo. Before designing, ask for the trade licence copy. Take from it the
+trade name in English and Arabic, the licence number and the emirate;
+then ask the shape (round, oval, rectangular). Done when each value is
+on the data sheet with status `confirmed by client`.
+
+## What the client must give
+
+The trade licence copy, the shape they want, and what the stamp maker
+needs (ask the maker; the client names them).
 
 ## Steps
 
@@ -17,16 +30,18 @@ the licence states them, the shape the client wants.
    the job note. The physical stamp comes from a stamp maker; whether an
    authority accepts a given stamp, and where, is the client's to
    confirm.
-2. Take the wording from the sheet: the name in both languages, exactly
-   as the existing stamp or licence states it. Done when each word is
+2. Take the wording from the sheet: the trade name in both languages,
+   the licence number and the emirate, exactly as the licence states
+   them. Done when each word is
    copied, not retyped from memory.
 3. Draw vector artwork in one colour, round or rectangular, with the
    name in both languages, from the registered fonts, outlined after the
    Arabic is final. Never trace a photo of a stamp. Done when the SVG
    passes the brand kit's checks for clean paths.
-4. Mono output: SVG and PDF in black, plus one named spot colour only
-   if the stamp maker asks. Done when both files open and scale without
-   loss.
+4. Deliver two versions, a blue and a black, each as vector files
+   (SVG and PDF) for a stamp maker. Name the blue as a spot colour only
+   if the stamp maker asks. Done when all four files open and scale
+   without loss.
 5. Keep thin strokes thick enough: an Arabic ring text under 8 pt loses
    dots and joins in rubber or foil [judgment]. Done when a 1:1 proof at
    the smallest size reads.
@@ -69,9 +84,9 @@ Two hours, plus the client's confirmation of wording.
 
 ## Choosing
 
-- Mono vector artwork: a stamp maker's order. Misfit: a request for a
+- Blue and black vector artwork: a stamp maker's order. Misfit: a request for a
   digital seal on a contract; that is a signing act, not artwork.
 - Round or rectangular by the existing stamp: a replacement. Misfit:
   a new shape chosen for looks, which the client confirms first.
-- Spot colour: only on a maker's request. Misfit: a one-colour rubber
-  stamp, which is black or one ink.
+- Spot colour: only on a maker's request. Misfit: a one-ink rubber
+  stamp, which the maker inks from the blue or the black file.

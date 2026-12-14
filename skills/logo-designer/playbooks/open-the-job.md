@@ -45,9 +45,10 @@ card, a sign photograph), the terms the client accepted.
 - The client has an old mark and wants it kept: this is a redraw;
   the old mark is the first look-alike to beat. A bitmap is redrawn
   as shapes, never traced.
-- The brief asks for stationery, a website or a full identity: that
-  is another service; say so and pass it to the Account Manager as
-  the client's words; widening the scope is the client's decision.
+- The brief asks for stationery beyond the cards and stamp in the
+  package, a website or a full identity: that is another service; say
+  so and pass it to the Account Manager as the client's words;
+  widening the scope is the client's decision.
 - The client wants a third route: not in the sale; decline in one
   sentence and offer a change order (revision rules framework). The
   client's words go to the Account Manager ("Client's words:").

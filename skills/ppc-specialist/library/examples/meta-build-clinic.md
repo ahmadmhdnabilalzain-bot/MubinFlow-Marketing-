@@ -54,7 +54,7 @@ follows the account. The expert build is approved once and runs.
 - **Approval assumed.** The clinic's advertising approval is asked for
   at intake and its number recorded; no approval, no build.
 - **The agency answering chats.** Clinical questions belong to the
-  clinic's team; the agency never replies.
+  clinic's team and the account manager; the agency does not answer them.
 - **After-hours chats.** Reception covers 08:00 to 20:00; a form takes
   the rest, or the chat is closed.
 

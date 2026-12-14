@@ -79,10 +79,10 @@
     checkout settings. Measured by: the share of orders paid in
     advance. Product today: after-connection (the store).
 - Days 31 to 60
-  - A gift email before the December gifting peak (lifecycle).
-    Owner: `crm-email-specialist`. From the client: gift box details.
-    Measured by: gift orders from the email. Product today:
-    after-connection (the email platform).
+  - A gift-box post set before the December gifting peak (social).
+    Owner: `social-media-manager`. From the client: gift box details.
+    Measured by: gift orders from the posts. Product today:
+    after-connection (the Instagram account).
   - Boost the posts that already work, to people like those who
     reorder (paid). Owner: `ppc-specialist`. From the client: the
     ad account and a monthly boost sum. Measured by: orders from
@@ -109,7 +109,7 @@
 - Lean: content AED 4,000 a month; boosting AED 3,000 a month. Plan,
   Instagram: 3 posts a week, to show the roast and the gift boxes; 1
   reel a week, to reach people who do not yet follow. Holds: the
-  first-30-day actions and the gift email. Leaves out: boosting
+  first-30-day actions and the gift-box posts. Leaves out: boosting
   beyond the posts that already work, and the lighter home page.
 - Standard: content AED 8,000 a month; boosting AED 8,000 a month.
   Plan, Instagram: 4 posts, 2 reels and 1 story set a week, each
@@ -122,8 +122,19 @@
   programme. Leaves out: nothing in the programme; it leaves out
   influencers and a challenge, which we advise against for now.
 - Search optimisation is its own line in the standard and ambitious
-  tiers, with its own monthly price from the product's cost times five;
-  it is not inside the content sum.
+  tiers, at AED 1,500 a month (LEDGER 4ho); it is not inside the content
+  sum.
+- Services and fixed prices (LEDGER 4ho to 4hv), AED before VAT:
+  search and AI-answer visibility 1,500 a month; scheduling 800 a
+  month; paid ads management 3,000 a month, with daily replies to
+  comments and direct messages once you say yes (ad spend apart);
+  logo package 1,500 once: the logo, three business card drafts (you
+  pick one) and a company stamp in blue and black as vector files for
+  a stamp maker (printing and making the stamp are not included);
+  website 2,000 once. Hosting is your choice: you host, or we host on
+  Cloudflare for AED 500 a year (a site that needs the Pro plan is
+  quoted apart). Ask which. WhatsApp and email marketing are not
+  offered now.
 - Work that makes no piece (set up, a claims sheet) is
   priced by the operator's price screen, in each tier. The sums are
   not forced to equal pieces.
@@ -163,7 +174,7 @@
 - Who should see the Arabic pages before they go live? They go through
   the automated Arabic checks (OCR read-back, shaping, three-reader panel) and
   the attested-usage check before they go live.
-- Is the gift box ready for December? The gift email waits for it.
+- Is the gift box ready for December? The gift-box posts wait for it.
 
 ## The choice
 - Choose lean, standard or ambitious by 2026-12-13. Nothing starts

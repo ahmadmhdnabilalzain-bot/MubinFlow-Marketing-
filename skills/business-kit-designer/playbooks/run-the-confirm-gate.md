@@ -40,6 +40,16 @@ details; staff personal data; bought photographs and fonts; QR
 destination; Hijri dates. Who confirms each is in
 [what we never state](../frameworks/what-we-never-state.md).
 
+## Logo package: card and stamp
+
+- Stamp: no trade licence copy, no stamp. Trade name (English and
+  Arabic), licence number and emirate come from the licence copy and
+  are `to confirm` until the client says yes against it.
+- Card QR link: `to confirm` until the client gives it; the code is
+  tested on two phones before hand-over.
+- Card person details: each person's agreement to print, as on the
+  data sheet.
+
 ## Decision points
 
 - Client says "just use the number from our website": the website is not

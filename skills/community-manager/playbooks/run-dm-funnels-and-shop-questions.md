@@ -10,6 +10,17 @@ the flow; this pack writes the spec, a person builds it in the tool,
 and the connector sends only what the rules release. The CRM and Email
 Specialist owns the flow build and the lead system.
 
+## Live replies come first
+
+A person who writes to the account is answered when the message
+arrives, not through a funnel. Read the thread, answer inside 15
+minutes from the client-confirmed reply sheet in the language used
+(Gulf Arabic or English), and log it ([live flow](triage-the-shift.md)).
+A complaint, refund, health or legal question, a price or offer the
+client did not confirm, anger or abuse is not answered: it goes to the
+client and the Account Manager. WhatsApp is not answered here. The
+funnel below is only for the keyword route.
+
 ## Inputs
 
 `community-rules`, the price list and stock facts (client contact), the
@@ -44,9 +55,10 @@ the compliance pack on electronic marketing and data protection.
    no second message outside the window except on WhatsApp with an
    approved template and recorded opt-in. [S4][S22]
 7. Shop questions: answer from the client's dated stock and price
-   sheet; stock unknown means "we are checking, a person replies by
-   [time]"; never guess size, ingredient or delivery date. Done when
-   each answer cites a field in the sheet.
+   sheet, only for a price the client confirmed; stock unknown means
+   "we are checking, a person replies by [time]"; never guess size,
+   ingredient or delivery date. Done when each answer cites a field in
+   the sheet.
 8. Hand-off: a buying person goes to the booking or checkout route in
    60 minutes in duty hours ([messages to leads](turn-messages-into-leads.md)).
    Fields passed: handle, post, keyword, language, question, time. No
@@ -65,6 +77,7 @@ the compliance pack on electronic marketing and data protection.
   promotions-and-competitions.
 - A health, tax or money question arrives in a shop chat: no answer;
   [matters of law](../frameworks/matters-of-law.md).
+- A price, offer or stock the sheet lacks: no answer; hand up.
 - A comment-to-DM flow reused for "offers" to the same people: refuse.
 - Two comments with the keyword from one person: one funnel only.
 - A comment holds the keyword and a complaint ("BEANS arrived stale,
