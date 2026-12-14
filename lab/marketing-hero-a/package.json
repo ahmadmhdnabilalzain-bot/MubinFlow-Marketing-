@@ -1,0 +1,21 @@
+{
+  "name": "marketing-hero-a",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "gen": "node scripts/gen.mjs",
+    "dev": "npm run gen && vite",
+    "build": "npm run gen && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4571"
+  },
+  "dependencies": {
+    "lenis": "^1.3.4",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.1",
+    "vite": "^7.3.8"
+  }
+}
