@@ -13,7 +13,8 @@ The shows publish their own rules each year. Read the year's entry kit
 before any entry: Cannes Lions issues one kit of category material
 requirements and one of rules, updated every year [S185]; D&AD describes
 its awards as deliberately tough to win and easy to enter [S186]. The
-Effie judging page was read (below) [S15012]. What follows is
+Effie pages [S187] did not give
+the scoring; the judging page was read (below) [S15012]. What follows is
 judgment from how strong cases are built, not a statement of any
 show's current rules.
 
