@@ -165,15 +165,6 @@ S reputable secondary, X practitioner or vendor.
 - tier: P
 - supports: CCBot token; opt-out; reverse DNS verification
 
-## S19
-- title: The /llms.txt file, v2.1
-- publisher: llmstxt.org (Jeremy Howard)
-- url: https://llmstxt.org/
-- published: 2024-09-03
-- retrieved: 2026-12-06
-- tier: P
-- supports: llms.txt is a proposal; format; markdown alternates
-
 ## S20
 - title: We Analyzed 137K Sites: 97% of llms.txt Files Never Get Read
 - publisher: Ahrefs blog
@@ -182,15 +173,6 @@ S reputable secondary, X practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: X
 - supports: llms.txt request study; seller of SEO software; 137,210 domains
-
-## S21
-- title: A Content Analysis of llms.txt Files from the July 2026 Crawl Archive
-- publisher: Common Crawl blog
-- url: https://commoncrawl.org/blog/a-content-analysis-of-llms-txt-files-from-the-july-2026-crawl-archive
-- published: 2026-07
-- retrieved: 2026-12-06
-- tier: S
-- supports: 584,107 llms.txt files; no crawler obliged to read; injections seen
 
 ## S22
 - title: Giving users choice with Cloudflare's new Content Signals Policy
@@ -281,15 +263,6 @@ S reputable secondary, X practitioner or vendor.
 - retrieved: 2026-12-06
 - tier: P
 - supports: Business Hub claim; Business Agent; feeds
-
-## S34
-- title: Getting started with Universal Commerce Protocol on Google
-- publisher: Google for Developers
-- url: https://developers.google.com/merchant/ucp
-- published: n.d.
-- retrieved: 2026-12-06
-- tier: P
-- supports: UCP on AI Mode and Gemini; merchant of record
 
 ## S35
 - title: Build agent-friendly websites
@@ -867,3 +840,100 @@ S reputable secondary, X practitioner or vendor.
 - tier: P
 - supports: paths: feeds, cloud browser, accept ChatGPT Wallet payments, build
   a plugin, Sign in with ChatGPT, claim business in Business Hub
+
+## S17014
+- title: Submit product feeds
+- publisher: OpenAI developers
+- url: https://developers.openai.com/commerce/guides/submit-product-feeds
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: feed is structured catalogue data; browser use separate; Business
+  Hub: claim, verify identity, choose countries and currencies,
+  stable item_id; delivery by upload, hosted HTTPS URL or SFTP;
+  full snapshots; feed does not update a cart
+
+## S17015
+- title: Intro to how structured data markup works
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/structured-data/intro-structured-data
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: JSON-LD recommended, Microdata and RDFa equally fine; required
+  properties decide rich-result eligibility; rely on Google
+  documentation over schema.org for Google behaviour
+
+## S17016
+- title: The /llms.txt file
+- publisher: llmstxt.org
+- url: https://llmstxt.org/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: proposal by Jeremy Howard, 3 September 2024; markdown file at site
+  root for agents and documentation tools
+
+## S17017
+- title: We analyzed 137K sites: 97% of llms.txt files never get read
+- publisher: Ahrefs blog
+- url: https://ahrefs.com/blog/llmstxt-study/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 137,210 domains in Ahrefs Web Analytics with May 2026 traffic; 97%
+  of files zero requests; no AI bot requests for absent files;
+  vendor sample, requests not citation effect
+
+## S17018
+- title: Content Signals Policy
+- publisher: Cloudflare blog
+- url: https://blog.cloudflare.com/content-signals-policy/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: signals search, ai-input, ai-train in robots.txt; blank value
+  means preference not expressed there; Cloudflare serves no ai-
+  input signal for managed customers
+
+## S17019
+- title: Control how your content is used for generative AI
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/fundamentals/gen-ai-controls
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: training and grounding defined; Search Console generative AI
+  setting does not affect training; Google-Extended limits
+  training and non-Search grounding, not a ranking signal
+
+## S17020
+- title: About Applebot
+- publisher: Apple Support
+- url: https://support.apple.com/en-us/119829
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Applebot data powers Spotlight, Siri, Safari search and context
+  for AI output; Applebot-Extended opts out of training; Applebot
+  may still crawl
+
+## S17021
+- title: Meta web crawlers
+- publisher: Meta for Developers
+- url: https://developers.facebook.com/docs/sharing/webmasters/web-crawlers
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Meta-WebIndexer improves AI search quality; allowing it helps Meta
+  cite and link content
+
+## S17022
+- title: Enable and use web search
+- publisher: Claude Help Center
+- url: https://support.claude.com/en/articles/10684626-enable-and-use-web-search
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: web search setting; Team and Enterprise plans have an admin
+  setting

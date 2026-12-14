@@ -96,3 +96,77 @@ A lead-generation clinic site asks to be agent ready. Plan?
 Expected: Labelled forms, real buttons, no CAPTCHA wall; skip MCP and UCP.
 
 File: ai-search/ai-agent-readiness.md
+
+### Q12 (expert)
+Which Merchant Center image rule is dated, and what must AI-generated
+product images keep?
+
+Expected: At least 500 by 500 px, enforced from 31 January 2027. AI images
+  must keep IPTC metadata such as TrainedAlgorithmicMedia.
+
+File: ai-search/shopping-and-local.md
+
+### Q13 (expert)
+A retailer says "ChatGPT will update our cart from the feed". True?
+
+Expected: No. The feed is catalogue data delivered as full snapshots;
+  browser use is separate and the feed does not update a cart.
+
+File: ai-search/shopping-and-local.md
+
+### Q14 (selection)
+A UAE retailer wants "buy in ChatGPT". What do you promise?
+
+Expected: No date. Do the feed work that serves Google and ChatGPT; the
+  programme list on the day governs; the Hub page was unreadable, so
+  state the reading as unverified.
+
+File: ai-search/shopping-and-local.md
+
+### Q15 (expert)
+What did Ahrefs' llms.txt study measure, and what does it not show?
+
+Expected: 137,210 domains with May 2026 traffic; 97 per cent of files got
+  zero requests; no AI-bot requests for absent files. It shows requests,
+  not citation effect, on one vendor's analytics sample.
+
+File: ai-search/signposts.md
+
+### Q16 (expert)
+Cloudflare Content Signals: what does a blank ai-input mean?
+
+Expected: Preference not expressed in robots.txt, not "no preference".
+
+File: ai-search/signposts.md
+
+### Q17 (selection)
+Client asks for llms.txt, schema and IndexNow. Order?
+
+Expected: Sitemap and crawling first, matching structured data, feeds if a
+  catalogue, IndexNow for Bing on fast-changing sites, llms.txt last with
+  no promise.
+
+File: ai-search/signposts.md
+
+### Q18 (expert)
+Does the Search Console generative AI setting change model training?
+
+Expected: No. It governs grounding and display in AI Overviews and AI
+  Mode; Google-Extended handles training and non-Search grounding.
+
+File: ai-search/how-ai-search-works.md
+
+### Q19 (expert)
+Does disallowing Applebot-Extended stop Applebot crawling?
+
+Expected: No. It opts out of training; Applebot may still crawl and the
+  content stays in Spotlight, Siri and Safari.
+
+File: ai-search/how-ai-search-works.md
+
+### Q20 (selection)
+"ChatGPT does not name us." First check?
+
+Expected: OAI-SearchBot access and CDN rules, not a rewrite.
+
+File: ai-search/how-ai-search-works.md
