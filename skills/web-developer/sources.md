@@ -6155,3 +6155,12 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: Default 10 items a page; per_page, page, offset parameters;
   X-WP-Total and X-WP-TotalPages headers; no maximum stated
+## S39114
+- title: awesome-design-md, DESIGN.md files of well-known brands
+- publisher: VoltAgent (GitHub)
+- url: https://github.com/VoltAgent/awesome-design-md
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: What the collection holds and its MIT licence; used as a
+  reference only, never vendored
