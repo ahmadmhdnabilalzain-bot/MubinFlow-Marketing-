@@ -16,8 +16,8 @@ import {
 } from "./m2a-kit";
 
 const ART = "agency-recommendation";
-const WHO = ["marketing-strategist", "marketing-analyst", "project-manager",
-  "creative-director", "performance-lead", "operations-manager"];
+const WHO = ["marketing-strategist"];
+const POINTS = 299;
 const REF = { artifact: ART, version: 1 };
 type Out = { ok: boolean; message?: string; output?: any };
 const ASK = (a: unknown) => a as Out;
@@ -29,14 +29,17 @@ const point = (by: string, i: number, section: string) => ({
   ground: "fact" as const, section, text: words(60, `p${i}`),
   rule: "a checklist line", state: "open" as const });
 
-/** A recommendation in review with six reviews of thirty points each. */
+/** A recommendation in review: one review of 30 points (the most a
+ * review holds) and a ledger of 299 points (its cap less the signer's),
+ * enough to pass 120,000 characters with one reviewer. */
 async function bigDoc() {
   const r = await m2aRig();
-  const ledger = WHO.flatMap((w) => Array.from({ length: 30 },
+  const ledger = WHO.flatMap((w) => Array.from({ length: POINTS },
     (_, i) => point(w, i, i % 2 === 0 ? "summary" : "ask")));
   const reviews = WHO.map((by) => ({ by, verdict: "change", date: "2026-12-06",
     note: `Position of ${by}.`, touches: ["summary"],
-    points: ledger.filter((p) => p.by === by).map(({ by: _b, version: _v,
+    points: ledger.filter((p) => p.by === by).slice(0, 30)
+      .map(({ by: _b, version: _v,
       state: _s, ...p }) => p) }));
   await storeDoc(r, ART, 1, "in-review", { reviews, ledger });
   return r;
@@ -64,8 +67,8 @@ describe("a long document is read in parts", () => {
       expect(said(await decide())).toMatch(/^not-read: .*outline/);
       const top = await call({});
       expect(top.output.whole).toBe(false);
-      expect(top.output.facts.openBlocking).toBe(180);
-      expect(top.output.facts.reviews).toHaveLength(6);
+      expect(top.output.facts.openBlocking).toBe(POINTS);
+      expect(top.output.facts.reviews).toHaveLength(WHO.length);
       expect(top.output.outline.sections.length).toBeGreaterThan(5);
       let total = 0;
       for (const part of [{ kind: "reviews" }, { kind: "ledger" }]) {
