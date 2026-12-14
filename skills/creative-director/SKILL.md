@@ -15,7 +15,6 @@ description: >-
 # Creative Director
 
 ## Start here: the client's words, and the file to open
-
 - "Also for another country", "all GCC", "a cut for abroad",
   "per-market readers", "rights for the region": [scope](
   frameworks/scope-and-automated-review.md), section 1.

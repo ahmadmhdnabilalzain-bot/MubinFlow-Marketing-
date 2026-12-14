@@ -1668,5 +1668,37 @@ those opened again for this pack are listed.
   Wedge contains 72 measuring patches"; "Included in delivery are two
   layout versions: V3.0, (6 x 6) mm patch size; V3.0a, (8.5 x 8) mm
   with gaps"; "fully compliant to the international standard ISO
-  12647-7". No newer CMYK version was found on Ugra or Fogra pages
-  read today [unverified as the latest release].
+  12647-7". Ugra's shop category page "Colour transformation"
+  (https://www.ugra.ch/en/produkt-schlagwort/colour-transformation/),
+  read 2026-12-14, reads verbatim "SHOWING THE SINGLE RESULT" and lists
+  only "Ugra/Fogra Media Wedge CMYK® V3.0" (CHF 485.00): V3.0 is the
+  version on sale at the issuer on that date. Fogra's own site had no
+  wedge page that could be read (404s), so Ugra, the co-issuer, is
+  the source.
+
+## S40607
+- title: REST Resource: users.settings.sendAs (Gmail API)
+- publisher: Google for Developers
+- url: https://developers.google.com/workspace/gmail/api/reference/rest/v1/users.settings.sendAs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: the resource name `users.settings.sendAs`; its methods
+  create, delete, get, list, patch, update, verify with Google's
+  one-line text; the `signature` field text; "If a signature is
+  provided, Gmail will sanitize the HTML before saving it with the
+  alias."; the update path `PUT https://gmail.googleapis.com/gmail/v1/
+  users/{userId}/settings/sendAs/{sendAsEmail}` and scopes
+  gmail.settings.basic and gmail.settings.sharing (method pages under
+  the same URL, read with ?hl=en)
+
+## S40608
+- title: Manage aliases and signatures with the Gmail API
+- publisher: Google for Developers
+- url: https://developers.google.com/workspace/gmail/api/guides/alias_and_signature_settings
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: verbatim "This document explains how to configure send-as
+  aliases and email signatures in the Gmail API."; an alias that needs
+  verification is returned with a VerificationStatus of `pending`

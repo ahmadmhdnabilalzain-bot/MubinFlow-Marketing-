@@ -1,6 +1,6 @@
 # The UAE and the operations role
 
-Verified: 2026-12-06
+Verified: 2026-12-06; dates in S32, S36, S37, S61, S62 re-read 2026-12-14
 
 What changes in operations work for a UAE agency. For calendar,
 culture and buying behaviour see [uae-market](../uae-market/SKILL.md);
@@ -22,9 +22,10 @@ are forecasts until announced. What changes for operations:
   reviewer follow the government week.
 - Private-sector hours are 8 a day or 48 a week by law [S32], so
   overtime for a person or a freelancer is a cost, not free float.
-- Midday outdoor work is banned from 15 June to 15 September for site
-  work [S32]; it can affect Daleel Home Care's technicians and any
-  shoot schedule.
+- Midday outdoor work is banned between 12.30 pm and 3 pm from 15 June
+  to 15 September every year, for work in the sun and open places
+  [S32, re-read 2026-12-14]; it can affect Daleel Home Care's
+  technicians and any shoot schedule.
 
 ## Freelancers and contractors
 
@@ -75,7 +76,7 @@ are forecasts until announced. What changes for operations:
   revenue above AED 50 million, full implementation is due by 1
   January 2027 and the deadline to appoint an accredited provider
   moved from 31 July to 30 October 2026, which has now passed [S37];
-  smaller businesses follow from mid-2027 [S36]. Check the decision
+  smaller businesses follow from 1 July 2027 [S36]. Check the decision
   text for the exact threshold wording. Confirm which tier the agency
   and each client fall in and which tools must connect.
 - Corporate tax: zero per cent on taxable income up to AED 375,000

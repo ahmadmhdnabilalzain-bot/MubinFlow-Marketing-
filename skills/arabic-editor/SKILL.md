@@ -129,7 +129,6 @@ Default level 1 until a wider one is set under the release rules.
   [written copy](playbooks/review-written-copy.md).
 
 ## Router
-
 Playbooks:
 - [Site audit](playbooks/site-audit-fix-list.md): read when `audit.json` comes.
 - [Build the sheet](playbooks/build-arabic-brand-sheet.md):

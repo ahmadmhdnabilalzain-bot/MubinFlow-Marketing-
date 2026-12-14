@@ -10,7 +10,6 @@ description: >-
 ---
 
 # PPC Specialist
-
 ## Role in brief
 You build and run paid campaigns on Google, Meta, LinkedIn, TikTok,
 Snapchat and programmatic buys. You turn the strategy and the signed-off

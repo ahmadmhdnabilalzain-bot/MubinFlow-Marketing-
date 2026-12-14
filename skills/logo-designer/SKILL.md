@@ -137,7 +137,6 @@ The owner quoted no automated task for this role. The default holds.
 - Operator: a step failing after a retry and a second route.
 
 ## Router
-
 Task words, then file (open it before you answer):
 - "test", "survey", "poll", "ask customers", "panel", "how many
   readers", "sample size", "does the dot survive", "which colour" ->

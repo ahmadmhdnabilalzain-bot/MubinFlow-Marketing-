@@ -154,8 +154,8 @@ layout is "fully compliant" with ISO 12647-7, the standard for proofs
 made directly from digital data [S40606]. The aim values are Fogra's
 "MediaWedge3 subsets" for each data set; the archive reads "FOGRA39
 to FOGRA60", version V1.0, 27 January 2022 [S40604]. The wedge is
-version 3.0; no newer CMYK version was found [S40606, unverified as the
-latest release].
+version 3.0; Ugra's shop lists it as the only product under "Colour
+transformation", read 14 December 2026 [S40606].
 When to print it: "A Fogra CMYK media wedge must be placed on every
 contract proof print" [S40605]. The proof is then measured against the
 subset of the data set it simulates (FOGRA51 for coated PSO v3,

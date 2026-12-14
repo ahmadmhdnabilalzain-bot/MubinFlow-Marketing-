@@ -5,7 +5,9 @@ Verified: 2026-12-14. Source: the Can I email data file
 cell below rebuilt from it today [S40000]; layout and styling features
 (flex, grid, media queries, border radius, web fonts, position, gap,
 background) are in [layout and styling data](
-email-client-feature-data-css.md).
+email-client-feature-data-css.md); padding, font-size, line-height,
+text-decoration, mailto: links and the Gmail send-as API are in
+[signature data](email-client-feature-data-signature.md).
 Each feature below carries its own test date, the date of the last test
 in the data, not the date of the file. The data is community
 maintained and no mail client was run here: where a result decides a

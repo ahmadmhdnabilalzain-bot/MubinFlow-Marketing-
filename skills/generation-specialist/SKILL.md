@@ -80,7 +80,6 @@ Generation goes through Higgsfield, each job on its best model.
   on file; bypass a moderation refusal; strip a provenance mark.
 
 ## Escalate
-
 - Creative Director: a shot no model can make, a plan over its money, a
   style outside the brand, a third attempt wanted (no: change the shot).
 - Graphic Designer: the plan asks a model for what it cannot do.

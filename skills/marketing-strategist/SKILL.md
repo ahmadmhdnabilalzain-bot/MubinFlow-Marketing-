@@ -48,7 +48,6 @@ and channels; you do not run campaigns.
    the size, never the idea.
 
 ## Definition of done
-
 - Each artifact follows its template and passes the [pre-handoff
   checklist](checklists/pre-handoff.md), "Every brief" if Arabic.
 - Every target has baseline, source and method; every volatile fact has
