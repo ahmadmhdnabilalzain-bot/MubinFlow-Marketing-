@@ -78,3 +78,18 @@ width. Use the zero-width joiner or redraw the join.
 ragged left?
 Ragged left; justifying leaves rivers. `frameworks/typography-arabic-
 latin.md`.
+
+### D17 Which Meta tool must tag a creator post influenced by a partner
+for an exchange of value?
+The branded content tool. `frameworks/ad-rejections.md` [S13410].
+
+### D18 (expert) Which refusal rows still rest on judgment after the
+platform read?
+Engagement pods by name, before and after in general, AI faces; the
+pages read named none of them. `frameworks/ad-rejections.md`.
+
+### D19 (selection) A client wants a timer that restarts. Cite the
+platform rule, the ICC floor, or the managing director?
+Cite the platform rule: Google lists offers not actually available as
+misrepresentation and Meta bans deceptive offers; the ICC floor is for
+tactics no policy names. `frameworks/ad-rejections.md` [S13411].

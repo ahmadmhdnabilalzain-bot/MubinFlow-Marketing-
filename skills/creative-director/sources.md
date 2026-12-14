@@ -1166,3 +1166,24 @@
 - supports: Arabic lines align right; justify by word space, intra-word space,
   wider glyphs, kashida and ligatures; ZWJ recommended and TATWEEL not
   recommended to force joining; digit sets differ by region
+## S13410
+- title: Advertising Standards, introduction and policies on business assets
+- publisher: Meta Transparency Center
+- url: https://transparency.meta.com/policies/ad-standards/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ads using deceptive or misleading practices are prohibited; branded
+  content must be tagged with the branded content tool; business assets
+  must meet inauthentic behaviour rules; flagged accounts may need
+  verification
+## S13411
+- title: Misrepresentation and enabling dishonest behaviour, Google Ads policies
+- publisher: Google Ads Policy Help
+- url: https://support.google.com/adspolicy/answer/6008942
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: offers that are not actually available, hidden charges, phishing and
+  false identity are misrepresentation; services that artificially
+  inflate traffic are not allowed

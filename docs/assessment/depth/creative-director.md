@@ -5,7 +5,7 @@ Scale 0 to 3 against LEDGER 4gt. Scored 2026-12-14 from structure
 
 - frameworks/ad-format-library-2.md: 0: no src, Choosing, traps
 - frameworks/ad-format-library.md: 0: no src, Choosing, traps
-- frameworks/ad-rejections.md: 1: no src, Choosing
+- frameworks/ad-rejections.md: 1 -> 2: deepened, 14 Dec
 - frameworks/ai-asset-direction.md: 1: no src, Choosing
 - frameworks/brand-architecture-naming.md: 0: no src, Choosing, traps
 - frameworks/campaign-systems.md: 1: no src, Choosing
