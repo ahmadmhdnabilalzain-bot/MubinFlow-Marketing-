@@ -109,3 +109,32 @@ rejected for an email; the layered form rejected, no terms page yet.
   product document find the rest.
 - Three of four pieces had a claim the English did not hold; the fix
   every time was to return to the English and the document.
+
+## How to use these four reviews
+
+Verified: 2026-12-14. Each review shows one move to copy.
+- Safwa: a wrong contract word and an outcome claim in one line; the
+  fix uses the product document's word.
+- Nabd: three claim rungs in one sentence; the fix is a service
+  line, with the medical director confirming.
+- Manarah: the scan missed what reading found; always read after the
+  scan.
+- Raseef: a dated offer; the fix adds the period and the unit.
+
+## Traps shown across the four
+
+- The scan passes a line that a reader would stop.
+- A fix that stays a promise in a gentler word.
+- A fix that drops the claim the English made, which is a different
+  fault.
+- A choice record missing: the next editor reopens the choice.
+
+## Choosing: which review to copy
+
+- Islamic finance product: Safwa. Why not the general finance rule:
+  the contract word decides the claim.
+- Health or clinic piece: Nabd. Why not property: the claim ladder
+  differs.
+- Bilingual notice or property page: Manarah. Why not retail: legal
+  joins decide.
+- Dated offer: Raseef. Why not the others: the date is the claim.

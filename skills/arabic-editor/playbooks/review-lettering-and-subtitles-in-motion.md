@@ -185,3 +185,40 @@ Western digits. Event 3, shown 1.8 seconds: `هيل ٢٠٪ في القهوة ا�
 - Break: one line fits; no break needed.
 - Person to confirm: that the Latin `%` does not jump to the left end in the
   export; the date wording through the attested-usage check.
+
+## Method of a senior, in more detail
+
+Verified: 2026-12-14.
+- **Reading speed is the first test, line breaks the second, words
+  the third.** A correct line that cannot be read in time fails.
+- **Cut for the picture**: remove what the image already says, then
+  check the meaning is intact.
+- **Check the in and out times against shots**: a title that spans a
+  cut is read twice or missed.
+- **Read the file, then the render**: the bytes show the control
+  characters, the render shows the effect; say which one you read.
+
+## More traps
+
+- Digits in a subtitle that change family between events.
+- A hyphenated speaker change copied from a left-to-right file:
+  the dash sits on the wrong side.
+- Stretched letters (tatweel) added to fill a width: it spoils the
+  text for search and for the next editor.
+- An animated title that reveals letters one by one: isolated forms
+  appear; the machine check settles it. [S6]
+- A burned-in track made from a file with no direction marks (rule 8
+  of the mixed-direction framework).
+- A price card shown for under the check time.
+
+## Choosing: cut, split, extend or burn in
+
+- Event over the speed limit by a little: shorten the words. Why
+  not speed the cut: the edit belongs to the video editor.
+- Over by a lot and the clause breaks naturally: split in two
+  events. Why not three lines: the limit is two.
+- Cut allows more time: extend. Why not cut the words: meaning
+  stays.
+- Burned-in against a file: a file where the platform supports it,
+  burned in where it does not. Why not burned in always: it cannot
+  be corrected after the render.

@@ -1027,3 +1027,25 @@ Every volatile fact in this pack cites one of these.
   glossaries with adaptive requests; contextual_translation_enabled;
   10,485,760-byte glossary file limit; Arabic-English custom model
   (read via search summary)
+
+## S13716
+- title: Zero VAT rated supplies (Arabic); VAT for business (Arabic)
+- publisher: Federal Tax Authority, through u.ae; Ministry of Finance
+- url: https://u.ae/-/media/Information-and-services/Finance-and-Investment/VAt-guidelines/Zero-VAT-rated-supplies-Ar.pdf
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: zero-rated supplies stay taxable at 0 per cent; exempt
+  supplies lose input-tax recovery; standard rate five per cent (read
+  via search summary)
+
+## S13717
+- title: Monitoring of Health Advertisements
+- publisher: Ministry of Health and Prevention
+- url: https://mohap.gov.ae/en/services/monitoring-of-health-advertisements
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: MOHAP is the competent authority; listed violations:
+  no approval or licence, no licence number or expiry date (read via
+  search summary; press report on EDE and influencers is secondary)

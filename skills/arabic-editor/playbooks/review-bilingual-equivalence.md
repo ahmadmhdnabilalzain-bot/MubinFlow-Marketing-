@@ -116,3 +116,43 @@ then the findings in the severity shape.
 ## Effort
 
 About 20 minutes per 100 words per language pair.
+
+## Method of a senior, in more detail
+
+Verified: 2026-12-14.
+- **Pair by units of meaning, then by position**: a piece can be
+  right unit by unit and wrong in order (a qualifier moved after the
+  claim it limits).
+- **Check the asterisk's partner**: the footnote in Arabic must
+  attach to the same claim as in English.
+- **Check currency, period and unit as a set** (rate-periods script
+  for rates; the numerals framework for the rest).
+- **Check names across both languages** against the sheet, letter by
+  letter, once.
+- **Gloss blind**: the gloss is written before the English is read
+  again, or it is not blind.
+
+## More traps
+
+- A date format that reads differently in the two languages (day and
+  month swapped by a template).
+- "From" in English, a fixed price in Arabic.
+- A free-of-charge claim in one block and a fee line in the other.
+- A negative turned positive by a dropped "not" or "no".
+- A bilingual footer where the Arabic legal line is shorter than
+  the English one: a dropped clause, not a good summary.
+- English "may", "could", "up to" as an Arabic present-tense fact.
+
+## Choosing: align, label or hold
+
+- Different by accident: align the weaker side to the brief, not to
+  the other language. Why not copy the English: it may be the wrong
+  side.
+- Different on purpose and labelled transcreated: pass with the
+  gloss on record. Why not flag: the label is the agreement.
+- A claim only one side states: hold until the client says which is
+  true. Why not pick the safer one: the safer line may still be
+  untrue.
+- Rate or fee wording that supports two readings: write to the
+  client through the account manager. Why not choose: the client
+  owns the terms.

@@ -92,3 +92,37 @@ claims sent on. Example: [sector copy reviews](sector-copy-reviews.md).
 - Writing a smoother word than the product document's.
 - Dropping a date from a rate or a threshold in the rewrite.
 - Sending a claim to the author instead of the client's approver.
+
+## Method of a senior, in more detail
+
+Verified: 2026-12-14.
+- **Scan, then read.** The scan finds words; read the piece for the
+  claims it cannot see (title status, safety, outcome).
+- **Sector word in the sheet's form first**, then the product
+  document, then the regulator's Arabic page.
+- **Date everything that changes**: rates, thresholds, tax
+  percentages, offer periods.
+- **Send claims with the English**, so the client's approver reads
+  both.
+
+## More traps
+
+- A scan hit passed because the word is "common".
+- A scan with no hit passed as clean: the scan misses word forms.
+- A regulator's name written from memory, or its approval implied.
+- A claim made safer in Arabic and stronger in English.
+- A product name "corrected" against its licence.
+- Two sector files giving different choices for one term: use the
+  one the sheet or product document names.
+
+## Choosing: pass, fix, remove or route
+
+- Fact on file: pass with the source. Why not rewrite: the client's
+  wording is the text.
+- Qualified line available: fix to it. Why not delete: the claim
+  may be true and permitted.
+- Claim with no basis: remove. Why not soften: a softened false
+  claim is still false.
+- Approval needed: route to the client's approver through the
+  account manager, hold the piece. Why: the editor approves language,
+  not claims.
