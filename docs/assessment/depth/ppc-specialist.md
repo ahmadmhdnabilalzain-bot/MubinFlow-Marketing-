@@ -6,36 +6,36 @@ Before this pass every file marked * scored 0 or 1; scores shown are after.
 
 Files at 1 or lower after this pass are worked examples, templates or glossaries
 
-- 0>3 SKILL.md - D40: traps and Choosing added; worked cases stay invented
-- 0>2 library/examples/fanar-tracking-incident.md - D40: traps and Choosing added; worked cases stay invented
-- 0>2 library/examples/khayal-geo-test.md - D40: traps and Choosing added; worked cases stay invented
-- 0>2 library/examples/mirsal-sidra-heights.md - D40: traps and Choosing added; worked cases stay invented
-- 0>2 library/examples/rakan-small-budget.md - D40: traps and Choosing added; worked cases stay invented
-- 0>2 library/examples/rimal-meta-concepts.md - D40: traps and Choosing added; worked cases stay invented
-- 0>2 library/examples/tamkeen-bilingual-institute.md - D40: traps and Choosing added; worked cases stay invented
-- 0>2 templates/assessment-paid.md - D40: traps and Choosing added; worked cases stay invented
-- 0>3 templates/campaign-build.md - D40: traps and Choosing added; worked cases stay invented
-- 0>3 templates/paid-media-plan.md - D40: traps and Choosing added; worked cases stay invented
-- 0>3 templates/paid-report.md - D40: traps and Choosing added; worked cases stay invented
+- 0>3 SKILL.md - D40 traps, Choosing
+- 0>2 library/examples/fanar-tracking-incident.md - D40 traps, Choosing
+- 0>2 library/examples/khayal-geo-test.md - D40 traps, Choosing
+- 0>2 library/examples/mirsal-sidra-heights.md - D40 traps, Choosing
+- 0>2 library/examples/rakan-small-budget.md - D40 traps, Choosing
+- 0>2 library/examples/rimal-meta-concepts.md - D40 traps, Choosing
+- 0>2 library/examples/tamkeen-bilingual-institute.md - D40 traps, Choosing
+- 0>2 templates/assessment-paid.md - D40 traps, Choosing
+- 0>3 templates/campaign-build.md - D40 traps, Choosing
+- 0>3 templates/paid-media-plan.md - D40 traps, Choosing
+- 0>3 templates/paid-report.md - D40 traps, Choosing
 - examples/daleel-assessment-paid.md: 1 (all three absent)
 - examples/rimal-report.md: 1 (all three absent)
-- 1>2 frameworks/ad-ops-glossary.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/daleel-ai-max-test.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/google-build-clinic.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/google-build-home-services.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/google-build-shop.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/meta-build-cafe.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/meta-build-clinic.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/meta-build-gym.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/meta-build-home-services.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/meta-build-salon.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/meta-build-shop.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/snapchat-build-gym.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/tiktok-build-cafe.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/examples/tiktok-build-salon.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/l2/example-fikra-payroll-channels.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/l2/example-tilal-tiles-google.md - D40: traps and Choosing added; worked cases stay invented
-- 1>2 library/m17/example-noor-scorecard.md - D40: traps and Choosing added; worked cases stay invented
+- 1>2 frameworks/ad-ops-glossary.md - D40 traps, Choosing
+- 1>2 library/examples/daleel-ai-max-test.md - D40 traps, Choosing
+- 1>2 library/examples/google-build-clinic.md - D40 traps, Choosing
+- 1>2 library/examples/google-build-home-services.md - D40 traps, Choosing
+- 1>2 library/examples/google-build-shop.md - D40 traps, Choosing
+- 1>2 library/examples/meta-build-cafe.md - D40 traps, Choosing
+- 1>2 library/examples/meta-build-clinic.md - D40 traps, Choosing
+- 1>2 library/examples/meta-build-gym.md - D40 traps, Choosing
+- 1>2 library/examples/meta-build-home-services.md - D40 traps, Choosing
+- 1>2 library/examples/meta-build-salon.md - D40 traps, Choosing
+- 1>2 library/examples/meta-build-shop.md - D40 traps, Choosing
+- 1>2 library/examples/snapchat-build-gym.md - D40 traps, Choosing
+- 1>2 library/examples/tiktok-build-cafe.md - D40 traps, Choosing
+- 1>2 library/examples/tiktok-build-salon.md - D40 traps, Choosing
+- 1>2 library/l2/example-fikra-payroll-channels.md - D40 traps, Choosing
+- 1>2 library/l2/example-tilal-tiles-google.md - D40 traps, Choosing
+- 1>2 library/m17/example-noor-scorecard.md - D40 traps, Choosing
 - playbooks/assess-from-outside.md*: 2 (Choosing, sources absent)
 - examples/daleel-build.md: 2
 - examples/sahaab-plan.md: 2
@@ -152,5 +152,5 @@ Files at 1 or lower after this pass are worked examples, templates or glossaries
 
 
 D40 (2026-12-14), continuation. Still at 1:
-- 1 examples/daleel-assessment-paid.md - artifact example; must match template headings, so no notes added
-- 1 examples/rimal-report.md - same; its traps live in the template
+- 1 examples/daleel-assessment-paid.md - must match template; none added
+- 1 examples/rimal-report.md - same; traps in template
