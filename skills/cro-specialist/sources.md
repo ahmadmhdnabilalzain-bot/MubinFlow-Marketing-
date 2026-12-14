@@ -2094,3 +2094,56 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - supports: experiments, personalisation and AI Optimize with real-time
   allocation and multi-variable tests; help centre and statistics pages were
   behind a bot check
+
+## S13520
+- title: 10 Usability Heuristics for User Interface Design
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/ten-usability-heuristics/
+- published: 1994-04-24
+- retrieved: 2026-12-14
+- tier: P
+- supports: the ten heuristics, unchanged since 1994; last reviewed 30 January
+  2024; broad rules of thumb, not specific guidelines
+
+## S13521
+- title: Severity Ratings for Usability Problems
+- publisher: Nielsen Norman Group (Jakob Nielsen)
+- url: https://www.nngroup.com/articles/how-to-rate-the-severity-of-usability-problems/
+- published: 1994-11-01
+- retrieved: 2026-12-14
+- tier: P
+- supports: severity from frequency, impact and persistence; 0 to 4 scale;
+  rate after the hunt on the merged list; mean of three raters satisfactory,
+  single rater unreliable
+
+## S13522
+- title: How to Conduct a Heuristic Evaluation
+- publisher: Nielsen Norman Group (Moran, Gordon)
+- url: https://www.nngroup.com/articles/how-to-conduct-a-heuristic-evaluation/
+- published: 2023-06-25
+- retrieved: 2026-12-14
+- tier: P
+- supports: three to five independent evaluators; 1 to 2 hour timebox; narrow
+  scope; two passes; hidden evaluations until done; a violation is not always
+  a defect; cannot replace user research
+
+## S13523
+- title: How Many Test Users in a Usability Study?
+- publisher: Nielsen Norman Group (Jakob Nielsen)
+- url: https://www.nngroup.com/articles/how-many-test-users/
+- published: 2012-06-03
+- retrieved: 2026-12-14
+- tier: P
+- supports: five users for qualitative studies; at least 20 for quantitative;
+  15 per group for card sorting; 39 for stable eyetracking heatmaps
+
+## S13524
+- title: [GA4] Funnel exploration
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/9327974
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open and closed funnels, order and first-run counting, up to 10
+  steps and 4 segments, direct or indirect follow, within-time limit,
+  breakdown to first value, elapsed time, next action
