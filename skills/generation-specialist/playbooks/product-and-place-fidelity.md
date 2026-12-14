@@ -101,6 +101,19 @@ real product. Source for the film route: `docs/research/ai-film-1.md`.
   the layout must match from every angle, build it in 3D from the
   references and render the angles.
 
+## Choosing
+
+- Composite the supplied photograph: fits any label, logo, count or
+  colour that must be true; does not fit a turn the photograph does not
+  cover (ask for more views).
+- Image to video from the photograph: fits a short slow move with the
+  label area still; does not fit a hero close-up at the last frame.
+- Generated plate of an invented setting: fits when the brief names no
+  real place; does not fit a named venue or skyline, which come from
+  the client's own pictures or a shoot.
+- Near alternative: a reference-based generation of the product; only
+  for a plain shape with no print, and the proportions are measured.
+
 ## Decision points
 
 - The client says "just have the AI make the box": the box is

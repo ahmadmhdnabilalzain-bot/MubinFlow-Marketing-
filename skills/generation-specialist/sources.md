@@ -1007,3 +1007,24 @@ automated reading and are not sources.
 - retrieved: 2026-12-14
 - tier: P
 - supports: GNU General Public License version 3
+
+## S13100
+- title: Image generation guide (GPT Image models)
+- publisher: OpenAI
+- url: https://platform.openai.com/docs/guides/image-generation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: complexity and quality fields, sizes, transparent background,
+  output formats, limits list, markup edit
+
+## S13101
+- title: Nano Banana image generation (Gemini API)
+- publisher: Google
+- url: https://ai.google.dev/gemini-api/docs/image-generation
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: model family, alpha and hard mask on Nano Banana 3, SynthID,
+  language and count limits
+

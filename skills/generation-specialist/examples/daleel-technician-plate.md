@@ -77,6 +77,23 @@ form c-0087, face and voice) from the client's own photograph, standing at a
 villa door, laid onto a generated plate. Review on the production plan:
 change, 2027-05-05.
 
+## Alternatives rejected
+
+- dl-plate-1: Chosen: GPT Image 2.6 because the plate has no real
+  thing to keep and the zone for the person is held by the layout.
+  - Rejected 1: a stock photograph. Why: no stock frame fits the
+    street and the van together. Tried: no.
+  - Rejected 2: Soul 2.0. Why: its strength is a new person, and the
+    plate holds none. Tried: no.
+  - Reopen when: the client supplies a street photograph.
+- dl-est: Chosen: Seedance 2.5 text to video because no still of the
+  client holds this street.
+  - Rejected 1: a held-frame film from a still. Why: the stills have no
+    street to start from. Tried: no.
+  - Rejected 2: a composite of van footage. Why: no footage supplied.
+    Tried: no.
+  - Reopen when: van footage arrives.
+
 ## Total
 - Total: 1460000, within the reserve of 3000000
 - Over the reserve: Not applicable:

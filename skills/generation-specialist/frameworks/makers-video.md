@@ -40,6 +40,28 @@ judging how a clip will look (no maker page says) and for prompt craft
 8. FLUX 3 Video sizes are hd, fhd, qhd, uhd (multiples of 32), with a
    draft mode this pack does not use (4db).
 
+## Choosing
+
+Pick by what the brief fixes, from the facts above (read 2026-12-11):
+- A ratio the model must hold in the file (21:9 to 9:16): Wan, Happy
+  Wan, MiniMax or Kling, with the ratio in the field. Does not fit a
+  2.39:1 delivery; crop in the edit.
+- Several reference videos or voices in one shot: Kling 4.0 (5 videos,
+  3 voices). Does not fit a non-English prompt that needs more than
+  11,000 characters.
+- An open-weight or self-hosted route: MiniMax H3 (open weight, seven
+  tiers); check the licence line and the hosting cost first.
+- A first still that the clip must grow from: Grok 1.5 draws one, or
+  any image-to-video route given the supplied still; prefer the
+  supplied still when a real product is in frame.
+- A Gemini API key: Omni; Veo 3.1 is closed on that key.
+- Price decides: Happy Wan at the maker's tier and resolution
+  (0.05 to 0.28 USD a second), MiniMax Highspeed (0.06 a second at
+  768P); compare at the same resolution and length, not the headline.
+Near alternative: route through Higgsfield for one bill and one queue;
+right when the pack's host routing row says so, wrong when a maker field
+(a ratio, a voice) exists only on the maker's own API.
+
 ## Rules that hold across makers
 
 - A field beats words. Duration, ratio, resolution and HDR are set in

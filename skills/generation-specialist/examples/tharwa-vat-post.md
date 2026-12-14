@@ -40,6 +40,16 @@
 - th-bg, the left third gains texture that fails contrast: trigger, the
   contrast row refused; fall-back, a flat gradient made in code.
 
+## Alternatives rejected
+
+- th-bg: Chosen: GPT Image 2.6 because the plate is abstract and the
+  layout zones hold across the sizes of the series.
+  - Rejected 1: a flat colour field made by the designer. Why: the
+    brief asks for depth behind the text. Tried: no.
+  - Rejected 2: Soul 2.0. Why: it adds a person-like focus the zones do
+    not leave room for. Tried: no.
+  - Reopen when: the client drops the depth.
+
 ## Total
 - Total: 300000, within the reserve of 600000
 - Over the reserve: Not applicable:
