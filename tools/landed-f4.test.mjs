@@ -99,8 +99,9 @@ test("6 index links every file; one Router item, within 250 lines", () => {
   assert.ok(idx.includes("scripts/webhook-check.mjs"));
   const skill = read(join(PACK, "SKILL.md")).trimEnd().split("\n");
   assert.ok(skill.length <= 250, `SKILL.md has ${skill.length} lines`);
-  const last = skill.filter((l) => l.startsWith("- ")).pop();
-  assert.ok(last.includes("library/f4/index.md"), "not the last item");
+  const items = skill.filter((l) => l.startsWith("- "));
+  const hits = items.filter((l) => l.includes("library/f4/index.md"));
+  assert.equal(hits.length, 1, "one Router item");
 });
 
 test("8 craft map marks the topics held with their files", () => {
