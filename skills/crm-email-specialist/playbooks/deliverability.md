@@ -20,7 +20,9 @@ access).
 1. Authenticate. Read the records with the connect-email check and
    [authentication records](../frameworks/dmarc-reports.md). Publish
    SPF, DKIM (2048-bit where the platform allows; 1024 is the floor)
-   and DMARC, with the From domain aligned to SPF or DKIM [S1].
+   and DMARC, with the From domain aligned to SPF or DKIM [S1]. SPF is checked,
+   and aligned, on the Return-Path domain (client-onboarding
+   `setup-domain-email.md` section 3, S40303).
    Done when a test message shows pass for all three in the
    received headers, and DMARC reports (rua) arrive at a mailbox you read.
 2. Meet bulk-sender rules before you reach them. Gmail treats a sender

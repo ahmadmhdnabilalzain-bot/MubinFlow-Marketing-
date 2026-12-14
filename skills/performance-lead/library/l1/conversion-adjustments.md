@@ -8,8 +8,11 @@ added later. Method rules come after the table.
 
 ## Exact values (Google Ads)
 
-- Adjustment types: `RESTATE` (change the value) and `RETRACT`
-  (remove the conversion) [S39000].
+- Adjustment types: in a file `RESTATE` (change the value) and
+  `RETRACT` (remove the conversion) [S39000]; in the Google Ads API
+  the enum names are `RESTATEMENT` and `RETRACTION` (and
+  `ENHANCEMENT`) (measurement pack, `google-ads-adjustments.md`,
+  S39204, S39205).
 - Age limit for reports: 54 days from the first record in the
   adjustments article [S39000]; 55 days in the offline-import FAQ
   [S39002].
@@ -82,8 +85,13 @@ says 10,000; batch at 2,000 [S39005].
    `transactionId`.
 4. **Retraction.** On the Data Manager route you cannot retract. Use
    the Google Ads route (a sheet or API) for a full retraction, or
-   restate to 0, which Google treats as a retraction [S39001][S39003].
-5. **Before you retract.** A retraction cannot be repeated or edited:
+   restate to 0 there, which Google treats as a retraction
+   [S39001]. A restate to 0 sent through Data Manager changes the
+   value but not the count: do not promise it cancels a sale
+   (measurement S39211).
+5. **Before you retract.** Restate first and retract last; never send
+   a restatement after a retraction (measurement S39205). A
+   retraction cannot be repeated or edited:
    later adjustments vanish without an error [S39001]. Check the
    order ID and the conversion action name before upload.
 6. **Silent failure.** An adjustment sent after a retraction returns
@@ -100,6 +108,9 @@ says 10,000; batch at 2,000 [S39005].
    c. The adjustments article ties the workaround to the "every
       conversion" counting setting [S40100]; with "one" the new event
       may not add a second count [judgment]. Read the setting first.
+   c2. Limits: the new-event workaround is for offline imports.
+      Website conversions cannot be added back (measurement
+      `google-ads-adjustments.md`, step 8, S39205, S39206).
    d. Order when a retraction was wrong: stop all other adjustments to
       that order, re-upload the new event, wait 24 hours, read the
       Conversions column, then record the old ID as retracted in the

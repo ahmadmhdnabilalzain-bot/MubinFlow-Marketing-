@@ -36,8 +36,11 @@ acting.
 
 - Programmes: -23.0 LUFS target. R 128 permits +-1.0 LU where the
   target cannot practically be reached (live) and +-0.2 LU for
-  measurement error in quality control. [S1] The ITU report's table
-  gives +-0.5 LU for R 128 programmes. [S10]
+  measurement error in quality control. [S1] For QC use +-0.2 LU, or
+  +-1.0 LU where the target is not practically achievable. The 0.5 LU
+  in the ITU report's table [S10] is the 2014 revision's figure: use
+  it only if the broadcaster's sheet states it (sound-designer
+  S40203).
 - True peak at most -1 dBTP in production, measurement tolerance +-0.3
   dB; distribution systems may need lower. [S1]
 - Short-form (adverts, promos): -23.0 LUFS, maximum short-term

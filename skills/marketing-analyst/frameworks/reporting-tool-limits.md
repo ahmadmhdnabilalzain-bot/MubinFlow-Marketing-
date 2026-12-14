@@ -22,7 +22,10 @@ you choose how to build or cite a report.
 - GA4 charts are subject to the GA4 Data API quotas; the report's
   token-usage dialog shows use per chart [S37300].
 - Charts per page, data sources per report, pages per report: no
-  number on Google's pages read [S37300].
+  number on Google's pages read [S37300]. Limits for GA4 reports,
+  explorations and dashboards (cards per report: none published):
+  [event limits](../../measurement/event-limits.md), "Read again on
+  2026-12-14".
 
 ## What is not published
 

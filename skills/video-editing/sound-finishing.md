@@ -47,7 +47,8 @@ returns within the release time.
   the music and effects at full length, with the room tone and
   background sounds that sit under dialogue added back so the gaps
   are not silent. Check: sum M&E and voice; the result equals the
-  final mix within 0.5 LU. [judgment]
+  final mix within 0.5 LU. [judgment] This is a level match, not
+  broadcast QC (R 128 QC is +-0.2 LU: loudness-standards.md).
 - Name each stem file with the project, the stem and the version
   (media-management.md). A broadcaster may specify channel layout and
   stems; its spec governs (export-and-delivery.md).

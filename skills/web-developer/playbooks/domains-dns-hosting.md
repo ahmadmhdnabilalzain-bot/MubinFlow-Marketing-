@@ -53,7 +53,10 @@ certificate trouble, or domain renewal.
    and a new entry takes months to reach stable Chrome. A redirect
    from the HTTPS site must carry the header itself. [S18918]
 8. **Email authentication.**
-   - SPF: one TXT record listing every sender; one record only.
+   - SPF: one TXT record listing every sender; one record only. SPF
+     is checked, and aligned, on the Return-Path domain, not the
+     visible From (client-onboarding `frameworks/setup-domain-email.md`
+     section 3, S40303).
    - DKIM: 2048-bit key per sending service (1024 minimum). [S111]
    - DMARC: TXT at `_dmarc.<domain>`; start with `p=none` and an
      `rua` mailbox, read reports for two to four weeks, then

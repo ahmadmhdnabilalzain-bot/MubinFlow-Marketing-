@@ -42,7 +42,9 @@ account's story insights.
   request only media, `media_type` and `user_tags`; it does not say
   what the API does with a Story caption [S39600]. For a Story from
   the app use the sticker; for a scheduled Story burn the words into
-  the frame and test first. Detail and checks:
+  the frame and test first. The API facts are in
+  [Instagram specs, Stories](../../platform-specs/organic/instagram.md).
+  Detail and checks:
   [vertical cutdowns](../frameworks/vertical-cutdowns.md). Story alt
   text is not described on a page read today [unverified].
 
