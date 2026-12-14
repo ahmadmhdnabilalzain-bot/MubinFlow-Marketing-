@@ -1,10 +1,11 @@
 // Stills for every scenario at 1440 and 375: node tools/shoot.mjs [names]
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
-import { LAUNCH, SCENARIOS, SIZES, open, scrollThrough } from './scenarios.mjs';
+import { LAUNCH, SCENARIOS, SIZES, open, scrollThrough }
+  from './scenarios.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 
-const BASE = process.env.BASE || "http://127.0.0.1:4712";
+const BASE = process.env.BASE || 'http://127.0.0.1:4712';
 const only = process.argv.slice(2);
 const names = Object.keys(SCENARIOS).filter(
   (n) => !only.length || only.includes(n));

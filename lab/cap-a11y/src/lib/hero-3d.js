@@ -3,7 +3,8 @@
 // scene itself downloads no model and no HDR file.
 import {
   ACESFilmicToneMapping, AmbientLight, CircleGeometry, Color, DirectionalLight,
-  CylinderGeometry, DoubleSide, Fog, Group, LatheGeometry, Mesh, MeshStandardMaterial, PCFSoftShadowMap,
+  CylinderGeometry, DoubleSide, Fog, Group, LatheGeometry, Mesh,
+  MeshStandardMaterial, PCFSoftShadowMap,
   PMREMGenerator, PerspectiveCamera, PointLight, Scene, ShadowMaterial,
   SphereGeometry, TorusGeometry, Vector2, WebGLRenderer,
 } from 'three';

@@ -107,7 +107,7 @@
     "ring": true,
     "w": 159,
     "h": 53,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "a",
@@ -115,7 +115,7 @@
     "ring": true,
     "w": 174,
     "h": 43,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "a",
@@ -123,7 +123,7 @@
     "ring": true,
     "w": 66,
     "h": 47,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "a",
@@ -131,7 +131,7 @@
     "ring": true,
     "w": 102,
     "h": 47,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "a",
@@ -139,7 +139,7 @@
     "ring": true,
     "w": 105,
     "h": 47,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "a",
@@ -147,7 +147,7 @@
     "ring": true,
     "w": 87,
     "h": 47,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "select",
@@ -155,7 +155,7 @@
     "ring": true,
     "w": 145,
     "h": 45,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "button",
@@ -163,7 +163,7 @@
     "ring": true,
     "w": 152,
     "h": 44,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "a",
@@ -253,7 +253,7 @@
     "ring": true,
     "w": 159,
     "h": 53,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "a",
@@ -261,7 +261,7 @@
     "ring": true,
     "w": 174,
     "h": 43,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "a",
@@ -269,7 +269,7 @@
     "ring": true,
     "w": 66,
     "h": 47,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "a",
@@ -277,7 +277,7 @@
     "ring": true,
     "w": 102,
     "h": 47,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "a",
@@ -285,7 +285,7 @@
     "ring": true,
     "w": 105,
     "h": 47,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "a",
@@ -293,7 +293,7 @@
     "ring": true,
     "w": 87,
     "h": 47,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "select",
@@ -301,7 +301,7 @@
     "ring": true,
     "w": 145,
     "h": 45,
-    "hidden": true
+    "hidden": false
    },
    {
     "tag": "a",
@@ -387,145 +387,177 @@
  },
  "weights": {
   "full/desktop": {
-   "html": 2760,
-   "css": 2136,
-   "js": 113360,
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
    "img": 25962,
    "other": 0,
-   "total": 144218,
+   "total": 144233,
    "live": true,
    "mgCO2e": 21.27
   },
   "full/phone": {
-   "html": 2760,
-   "css": 2136,
-   "js": 113360,
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
    "img": 47043,
    "other": 0,
-   "total": 165299,
+   "total": 165314,
    "live": true,
-   "mgCO2e": 24.37
+   "mgCO2e": 24.38
   },
   "dark/desktop": {
-   "html": 2760,
-   "css": 2136,
-   "js": 113360,
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
    "img": 25962,
    "other": 0,
-   "total": 144218,
+   "total": 144233,
    "live": true,
    "mgCO2e": 21.27
   },
   "dark/phone": {
-   "html": 2760,
-   "css": 2136,
-   "js": 113360,
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
    "img": 47043,
    "other": 0,
-   "total": 165299,
+   "total": 165314,
    "live": true,
-   "mgCO2e": 24.37
+   "mgCO2e": 24.38
   },
   "more/desktop": {
-   "html": 2760,
-   "css": 2136,
-   "js": 113360,
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
    "img": 25962,
    "other": 0,
-   "total": 144218,
+   "total": 144233,
    "live": true,
    "mgCO2e": 21.27
   },
   "more/phone": {
-   "html": 2760,
-   "css": 2136,
-   "js": 113360,
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
    "img": 47043,
    "other": 0,
-   "total": 165299,
+   "total": 165314,
    "live": true,
-   "mgCO2e": 24.37
+   "mgCO2e": 24.38
   },
   "forced/desktop": {
-   "html": 2760,
-   "css": 2136,
-   "js": 113360,
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
    "img": 25962,
    "other": 0,
-   "total": 144218,
+   "total": 144233,
    "live": true,
    "mgCO2e": 21.27
   },
   "forced/phone": {
-   "html": 2760,
-   "css": 2136,
-   "js": 113360,
+   "html": 2769,
+   "css": 2131,
+   "js": 113371,
    "img": 47043,
    "other": 0,
-   "total": 165299,
+   "total": 165314,
    "live": true,
-   "mgCO2e": 24.37
+   "mgCO2e": 24.38
   },
   "reduced/desktop": {
-   "html": 2760,
-   "css": 2136,
-   "js": 2824,
+   "html": 2769,
+   "css": 2131,
+   "js": 2816,
    "img": 25962,
    "other": 0,
-   "total": 33682,
+   "total": 33678,
    "live": false,
    "mgCO2e": 4.97
   },
   "reduced/phone": {
-   "html": 2760,
-   "css": 2136,
-   "js": 2824,
+   "html": 2769,
+   "css": 2131,
+   "js": 2816,
    "img": 47043,
    "other": 0,
-   "total": 54763,
+   "total": 54759,
    "live": false,
-   "mgCO2e": 8.08
+   "mgCO2e": 8.07
   },
   "lite/desktop": {
-   "html": 2760,
-   "css": 2136,
-   "js": 2824,
+   "html": 2769,
+   "css": 2131,
+   "js": 2816,
    "img": 25962,
    "other": 0,
-   "total": 33682,
+   "total": 33678,
    "live": false,
    "mgCO2e": 4.97
   },
   "lite/phone": {
-   "html": 2760,
-   "css": 2136,
-   "js": 2824,
+   "html": 2769,
+   "css": 2131,
+   "js": 2816,
    "img": 25279,
    "other": 0,
-   "total": 32999,
+   "total": 32995,
    "live": false,
    "mgCO2e": 4.87
   },
   "rdata/desktop": {
-   "html": 2760,
-   "css": 2136,
-   "js": 2824,
+   "html": 2769,
+   "css": 2131,
+   "js": 2816,
    "img": 29059,
    "other": 0,
-   "total": 36779,
+   "total": 36775,
    "live": false,
    "mgCO2e": 5.42
   },
   "rdata/phone": {
-   "html": 2760,
-   "css": 2136,
-   "js": 2824,
+   "html": 2769,
+   "css": 2131,
+   "js": 2816,
    "img": 28376,
    "other": 0,
-   "total": 36096,
+   "total": 36092,
    "live": false,
    "mgCO2e": 5.32
   }
  },
- "live": {}
+ "dom": {
+  "desktop": {
+   "lang": "en-GB",
+   "h1": 1,
+   "headings": 8,
+   "header": 1,
+   "nav": 1,
+   "main": 1,
+   "footer": 1,
+   "sections": 5,
+   "ariaAttrs": 17,
+   "imgs": 4,
+   "noAlt": 0,
+   "picture": 4,
+   "canvas": 1
+  },
+  "phone": {
+   "lang": "en-GB",
+   "h1": 1,
+   "headings": 8,
+   "header": 1,
+   "nav": 1,
+   "main": 1,
+   "footer": 1,
+   "sections": 5,
+   "ariaAttrs": 17,
+   "imgs": 4,
+   "noAlt": 0,
+   "picture": 4,
+   "canvas": 1
+  }
+ },
+ "budget": []
 }

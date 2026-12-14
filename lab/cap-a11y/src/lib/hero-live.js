@@ -56,5 +56,7 @@ export function mountLive(canvas, stage) {
     removeEventListener('pointermove', onMove);
     delete stage.dataset.live;
     r.dispose(); r.forceContextLoss();
+    // A lost context cannot be reused: swap in a fresh canvas.
+    canvas.replaceWith(canvas.cloneNode(false));
   } };
 }

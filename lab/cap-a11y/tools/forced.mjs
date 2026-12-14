@@ -15,7 +15,8 @@ const hex = (c) => '#' + c.match(/\d+/g).slice(0, 3)
   .map((n) => Number(n).toString(16).padStart(2, '0')).join('');
 
 const browser = await chromium.launch();
-const rows = ['| Scheme | Item | Colour | Against | Ratio |', '|---|---|---|---|---|'];
+const rows = ['| Scheme | Item | Colour | Against | Ratio |',
+  '|---|---|---|---|---|'];
 let bad = 0;
 for (const scheme of ['light', 'dark']) {
   const ctx = await browser.newContext({ forcedColors: 'active',
