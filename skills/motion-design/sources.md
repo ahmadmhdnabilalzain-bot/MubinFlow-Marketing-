@@ -1197,3 +1197,23 @@ pages refused automated access; every Adobe fact is tagged
 - tier: P
 - supports: format is a JSON schema of composition, layers, shapes and
   assets under a community governance policy
+
+## S12520
+- title: FFmpeg filters documentation, chromakey
+- publisher: FFmpeg project
+- url: https://ffmpeg.org/ffmpeg-filters.html
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: chromakey options color, similarity (0.01 exact to 1.0
+  everything), blend (0.0 hard edge, higher semi-transparent), yuv
+
+## S12521
+- title: Arabic Layout Requirements
+- publisher: W3C
+- url: https://www.w3.org/TR/alreq/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: multi-context joining, kashida elongation, letter-spacing
+  does not carry over to cursive scripts

@@ -1,5 +1,7 @@
 # The product, and the hook frame
 
+Verified: 2026-12-14
+
 Read when planning the first seconds of any piece, and when the piece
 must show a product or a mark that is not available as a file. The
 case behind it: a 15-second advert for a coffee roaster never showed
@@ -127,3 +129,22 @@ has no score for craft.
 - Hook words that fade in over a blank first frame.
 - A product with cheap craft delivered as a finished film, on any
   route ([code-or-generation.md](code-or-generation.md), failure modes).
+
+## Choosing
+
+- Product in the first 2 seconds, large: fits any sales, offer or
+  launch piece. The default.
+- Mark first, product by 40 per cent: fits a teaser, and only when the
+  header says so.
+- Client's photograph or model against a drawn product: photograph or
+  lit model whenever it exists; drawn only when illustration is the
+  brand's documented style.
+- Hook as a question or claim against a pure product shot: a claim
+  fits a person who knows the category; a product shot fits a visual
+  category (food, fashion, property). Never a hook that needs sound
+  to make sense in a muted feed.
+- One hook per piece: split a piece with two hooks into two pieces.
+
+Traps: a hook that starts with the logo; a hook inside the platform's
+interface zone; a product shown at a size that fails the scale rule;
+a hook that the first caption contradicts.

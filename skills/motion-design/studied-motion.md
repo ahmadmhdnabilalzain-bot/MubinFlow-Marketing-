@@ -1,5 +1,7 @@
 # What the studied pieces that move teach
 
+Verified: 2026-12-14
+
 Seen: 2026-12-11. Read before writing motion ideas and whenever
 unsure what good looks like. Seventy-six studies in
 the taste library record how a piece moves: thirty-five campaign and
@@ -194,3 +196,27 @@ colours that fight the brand (`websites/hodl-swiss.md`, the
 promotion strip). Hold a draft against this list before holding
 it against the patterns above: removing a weak habit is faster
 than adding a strong one.
+
+## Choosing
+
+Use the ten lessons as a brief filter, not a style. [judgment]
+
+- Hardly move (lesson 1): fits premium, medical and finance briefs.
+  Does not fit a youth offer in a fast feed.
+- Film carries the feeling, graphics stand aside (2): fits a venue,
+  food or travel brief that has footage. Does not fit a data piece.
+- One number is the whole piece (3): fits a stat, a price or a date
+  with proof. Does not fit a brand with six messages; split the
+  piece.
+- Object acts out the idea (4): fits a product with a clear action
+  (pour, open, turn). Does not fit a service with nothing to hold.
+- Reveal in the order of reading (6) and soft joins (9): fit every
+  piece; they are rules, not style.
+- Short openings (7): fit feeds; long openings fit a film seen by
+  choice (a cinema or a landing page).
+- Viewer keeps the controls (8): fits any web piece; add pause and
+  captions.
+
+Traps: copying a pattern from a brand with a different budget; reading
+one sample as a rule; treating a Gulf-brand example as permission to
+break the pack's guardrails.
