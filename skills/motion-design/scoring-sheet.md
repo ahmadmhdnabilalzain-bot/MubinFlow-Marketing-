@@ -1,5 +1,7 @@
 # Scoring sheet for a motion specification or a render
 
+Verified: 2026-12-14
+
 **This sheet scores motion work only. It is not a score of the piece.**
 A finished piece is judged against reference pieces from the five leading
 companies of the client's field by blind model viewers that did not make it
@@ -189,3 +191,20 @@ Add the scored lines. A line not scored is removed and the total is read
 as a share of the points of the lines scored. The total is a measure of
 the motion work. The piece's score is the quality bar's, made by a
 reviewer agent who did not make it, with the reference comparison.
+
+## Choosing
+
+- The full twelve-area sheet: fits a final delivery and any hero piece
+  that goes to a client. Does not fit a mid-build check, where the
+  hard gates plus the area the work is in are enough.
+- Hard gates first, always: a fail returns the work whatever the
+  total. Near alternative to a total score: none; do not average a
+  gate away.
+- Compare with reference pieces: fits judging a new style. Does not
+  fit a template batch, where one approved reference is the standard.
+- Score feel separately: it is not scored here; write it as a note so
+  a high total cannot hide a flat piece.
+
+Traps: scoring your own piece alone (use two readers, or the
+two-candidate method); rounding half points up; reading the total
+before the gates.

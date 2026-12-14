@@ -6,7 +6,7 @@ border weight, or when a design looks inconsistent.
 Map: icons from "Icons"; radii from "Radii"; shadows from "Shadows";
 borders from "Borders"; consistency from "System".
 
-Verified: 2026-12-13
+Verified: 2026-12-14
 
 ## Icons
 
@@ -76,3 +76,24 @@ Verified: 2026-12-13
    (max 3), stroke weights (max 2), icon sizes (max 4).
 3. The checker `scripts/check-scale.mjs` flags unlisted spacing and type
    values; add radii by eye.
+
+## Choosing
+
+- Outline against filled icons: outline fits navigation and quiet
+  UIs; filled fits an active state or a small size. Use one style in
+  a set, and a filled twin only for "selected".
+- Icon set: draw from one family at one stroke (1.5 or 2 px at 24 px).
+  Open-licence sets fit most work; read the licence file before
+  shipping, and never mix sets.
+- Radii: one radius step per component class (8 for controls, 12 to 16
+  for cards, full for pills). Sharp corners fit a serious or
+  editorial brand; large radii fit friendly consumer brands.
+- Shadow against border: border fits dense data and flat styles;
+  shadow fits floating layers (menus, sheets). Never both on one
+  surface.
+- Direction-bearing icons (arrows, back, send) mirror under right to
+  left; clocks, logos and media controls do not.
+
+Traps: three shadow depths on one card; a border at 1 px #ddd on white
+(under 3:1 when it is the only cue for an input) [S12516]; icons
+without a text label in a first-time flow.

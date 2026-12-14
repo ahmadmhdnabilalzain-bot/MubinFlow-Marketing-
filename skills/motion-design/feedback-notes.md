@@ -1,5 +1,7 @@
 # Feedback notes on a motion piece
 
+Verified: 2026-12-14
+
 Read when reviewing a motion specification or a render and returning
 notes to a designer or another agent. The form follows the
 one used for cuts in video-editing (a note says where, what was
@@ -114,3 +116,23 @@ once; the side margin of the safe zone is 120 px.
 - Ten changes in one note.
 - Marking a fault `pass` because its input was not supplied: write
   `not checked: <input>`.
+
+## Choosing
+
+The picks are judgment. [judgment]
+
+- Timecoded notes with an action: fit a review of a render that has a
+  spec. Do not fit an early idea stage; use a two-candidate choice
+  instead.
+- A single priority note first (P1): fits any review; the rest follow
+  in order of risk. A list sorted by timecode alone buries the one
+  fault that blocks delivery.
+- Notes written as a cause (what to change) against a symptom
+  (what the viewer feels): write both, the symptom to be sure the
+  fault is real and the cause to be actionable.
+- Flash and caption faults: always P1 where a flash breach is
+  possible [S12518].
+
+Traps: a note that says "more dynamic"; a note with no timecode; a
+note that changes the brief; two notes that fight each other
+(faster and more calm).

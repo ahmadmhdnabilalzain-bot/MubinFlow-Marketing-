@@ -1,5 +1,7 @@
 # Type-led pieces and two languages as one system
 
+Verified: 2026-12-14
+
 Read when words are the hero of a motion piece: a short advert whose
 message is a hook, a promise and an action. Kinetic recipes and the
 Arabic rules for moving type are in [kinetic-type.md](kinetic-type.md);
@@ -116,3 +118,21 @@ Support "Roast date on every bag." at 3.2 per cent (61 px).
 - The message in the small text and the ornament in the large.
 - Arabic sized by a copied percentage instead of measured.
 - Both languages stacked in a frame that cannot hold 4 lines.
+
+## Choosing
+
+- One huge line: fits an offer, a date or a figure. Does not fit a
+  claim with proof; use two tiers.
+- Two tiers (line and support): fits most pieces. Keep the support
+  to a clear step below, per the size bands.
+- Type as a shape (huge cropped letters): fits an editorial or event
+  title in Latin. Does not fit Arabic, whose joining and dots make
+  cropping unreadable.
+- Type over picture against type on a plain ground: over picture needs
+  a scrim and the contrast rule; plain ground fits copy that must be
+  read once and exactly (price, legal).
+- Two languages: one system, one set of sizes where the Arabic is
+  larger for equal optical weight, not two designs.
+
+Traps: sizing to the English and clipping the Arabic; a line that fits
+only at the longest word; type that moves while being read.

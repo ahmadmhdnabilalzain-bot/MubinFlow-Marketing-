@@ -1,5 +1,7 @@
 # Callouts and product feature highlights
 
+Verified: 2026-12-14
+
 Read when drawing the viewer's eye to part of a frame: a spotlight, a
 box, an arrow, a magnifier, a numbered step, a feature label on a
 product. Label timing to speech, text size and reading time are at
@@ -106,3 +108,38 @@ frames; out 6 frames from 141. Next beat's lead starts at 144.
 - A callout on a handheld shot with no track: it floats off the
   feature.
 - A pulse that continues across the hold of the end card.
+
+## Read today
+
+A ring, box or arrow is a graphic that carries meaning, so WCAG 1.4.11
+asks 3:1 contrast against the adjacent colours [S12516]. Check the ring
+against both the screen it sits on and the scrim. A pulse ring that
+repeats beside body text is moving content: past five seconds it
+needs a way to stop it [S12510]. Run the contrast formula from
+[S12515] on the ring colour; the pack's rule stays 4.5:1 for text.
+
+## Choosing
+
+Pick the callout by the question the viewer has. [judgment]
+
+- Spotlight (scrim 40 to 60 per cent): fits "look only here" on a busy
+  interface. Does not fit two items at once, or a light screen where
+  a dark scrim reads as an error.
+- Box or ring: fits "this control". Cheapest, and works on any
+  screen. Does not fit a region with many small controls (use the
+  magnifier).
+- Arrow: fits a target far from the text that names it. Does not fit
+  a right-to-left piece unless the arrow is mirrored with the layout.
+- Pulse ring: fits "tap here" on a touch demo, once or twice. Does
+  not fit a long hold: a looping pulse beside text is a
+  pause-stop-hide case.
+- Magnifier or zoom-in: fits small text or a thin setting. Does not
+  fit a screen whose neighbours must stay in view.
+- Leader line with label: fits two or three named parts. Past four
+  labels use numbered steps.
+- Numbered steps: fits a sequence the viewer repeats. One step per
+  beat, never two in view.
+
+Traps: a callout that covers what it points to; a label under the
+platform's interface band; three callout types in one piece; a ring
+colour that is the brand colour and also the screen's own accent.

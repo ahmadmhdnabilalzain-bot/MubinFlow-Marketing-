@@ -17,6 +17,8 @@ When you need one of these, read from its line:
 - Looks: A card grows in place into a detail panel, content fades in.
 - Fits: Product or dish detail without leaving the list.
 - Not for: Detail views that need their own URL for search.
+- Near alternative: a modal scale-in (8), when the origin card does not matter.
+  [judgment]
 - Numbers: Duration 320 to 520 ms (default 420); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: Open the panel with a 100 ms fade. [S903][S904]
@@ -49,6 +51,7 @@ c.onclick=()=>c.classList.toggle('on')
 - Looks: Rows rise 12 px and fade in, 40 ms apart.
 - Fits: Menus, results and notifications that appear together.
 - Not for: Lists over 8 rows (cap the delay at 240 ms in total).
+- Near alternative: one group fade, when the list is over 12 items. [judgment]
 - Numbers: Duration 240 to 420 ms (default 320); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: Show all rows at once with a 100 ms fade. [S903][S904]
@@ -77,6 +80,8 @@ animation-delay:calc(var(--i)*40ms)}
   springs back.
 - Fits: Notifications, sheets, image viewers on touch.
 - Not for: Destructive actions with no undo.
+- Near alternative: a close button, when the gesture is not discoverable.
+  [judgment]
 - Numbers: Duration 200 to 450 ms (default 300); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: Same gesture, but the snap-back and exit are instant.
@@ -112,6 +117,8 @@ fill:'forwards'})}
 - Looks: A figure runs from 0 to its value and settles.
 - Fits: Real figures on a results block: orders, years, rating.
 - Not for: Invented or rounded-up numbers; prices.
+- Near alternative: the final number set at once, when the figure is a claim to
+  read. [judgment]
 - Numbers: Duration 800 to 1800 ms (default 1200); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: Print the final number at once. [S903][S904]
@@ -142,6 +149,8 @@ if(p<1)requestAnimationFrame(f)})(t0)}
 - Looks: A large 0 to 100 counter runs while assets load, then lifts away.
 - Fits: Heavy 3D or video entries where the wait is real.
 - Not for: Light pages; waits over 3 s with no content (use a poster).
+- Near alternative: a plain progress bar; no preloader if the page loads under 1
+  s. [judgment]
 - Numbers: Duration 1200 to 2600 ms (default 1800); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: Show the percentage as text, then remove at once.

@@ -1,5 +1,7 @@
 # The method for kinetic type
 
+Verified: 2026-12-14
+
 Read when words are animated, in a hook, a quote, a figure, a spoken
 line shown word by word, or a title over footage. This file gives the
 reasoning; the recipes, sizes and Arabic rules stay where they are:
@@ -188,3 +190,15 @@ Run in this order; each names its input.
 - A fit measured before the font loaded.
 - Letter-by-letter on a script that joins.
 - An emphasis on every word, so none is.
+
+## Choosing by brief
+
+- A line read once (offer, price, claim): word-level reveal or a single
+  fade, held for its reading time.
+- A line read with music (lyric or beat piece): word on beat; keep
+  Arabic whole-word ([Arabic and Gulf](method-arabic-and-gulf.md)).
+- Captions: follow the caption rules and keep them readable over
+  every frame; the style comes second to timing.
+- A long line (over about 8 words): split into two beats rather than
+  speed the reveal.
+[judgment]

@@ -1,5 +1,7 @@
 # From brief to shown piece: explore widely, build few, show the best
 
+Verified: 2026-12-14
+
 Read when a motion job arrives, before any specification is
 written. Making comes first and checking comes after: no check can
 improve an idea that does not exist yet, and a piece assembled to
@@ -107,3 +109,18 @@ series depends on.
   to make is not the one the viewer acts on.
 - Checking before making: a draft bent to pass the score sheet
   before it has an idea scores well and is never remembered.
+
+## Choosing
+
+- Wide idea stage (eight sentences, three tests): fits a hero piece, a
+  brand film or a new template. Does not fit a repeat of an approved
+  format (a weekly stat card): reuse and vary only the data.
+- Two-second tests: fit a motion idea; static boards fit a layout or
+  colour idea. A test that needs a full render is a build, not a test.
+- Recommend one, show two: fits a client who must decide. Show
+  one only when the brief leaves no room (a template).
+- Skip rule: when time is under a day or the client supplied a
+  reference, run the narrow route in "When to skip the wide part".
+
+Traps: eight ideas that are one idea in eight colours; a test with the
+final music (it hides a weak move); ranking by what is easy to build.

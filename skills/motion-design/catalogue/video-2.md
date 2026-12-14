@@ -18,6 +18,7 @@ When you need one of these, read from its line:
 - Looks: A price scales from 0 with one small overshoot and rests.
 - Fits: Offer frames; one price per frame.
 - Not for: More than one overshoot; a pop on every element.
+- Near alternative: a fade with no overshoot, for finance or health. [judgment]
 - Numbers: Duration 350 to 700 ms (default 500); easing spring. That is 11 to
   21 frames at 30 fps. [judgment][S917]
 - Reduced motion: Show the price at rest on a page; the video needs no
@@ -47,6 +48,7 @@ const Main = () => {
 - Looks: A real figure counts up with a fast start and a soft stop.
 - Fits: A result slide in an ad or recap: orders, years, rating.
 - Not for: A figure the client cannot prove; round numbers made up.
+- Near alternative: the figure set still, with a short fade. [judgment]
 - Numbers: Duration 800 to 1800 ms (default 1200); easing out-expo
   cubic-bezier(.16,1,.3,1). That is 24 to 54 frames at 30 fps.
   [judgment][S917]
@@ -78,6 +80,8 @@ const Main = () => {
 - Looks: A still pushes in 12 per cent over 5 s with no jitter.
 - Fits: Photo posts turned into video; menu and property stills.
 - Not for: Low-resolution stills (it magnifies them); pushes over 20 per cent.
+- Near alternative: a hold on a still, or a 4 per cent scale drift only.
+  [judgment]
 - Numbers: Duration 3000 to 8000 ms (default 5000); easing linear. That is 90
   to 240 frames at 30 fps. [judgment][S917][S911]
 - Reduced motion: Use the still as the poster; play the push only on a tap.
@@ -102,6 +106,7 @@ y='ih/2-(ih/zoom/2)':d=150:s=1080x1920:fps=30" -t 5 -pix_fmt yuv420p kb.mp4
 - Looks: The next clip pushes the last one out in 0.4 s.
 - Fits: Joining two shots of a menu or a car walk-round.
 - Not for: Every cut; use one transition style per piece.
+- Near alternative: a cut, or a 9-frame dissolve at a chapter. [judgment]
 - Numbers: Duration 250 to 600 ms (default 400); easing linear. That is 8 to
   18 frames at 30 fps. [judgment][S917][S911]
 - Reduced motion: Cut between clips; the slide is optional polish.
@@ -126,6 +131,8 @@ xf.mp4
 - Looks: A slow colour field whose last frame leads into its first.
 - Fits: A moving ground under type for a story or a screen loop.
 - Not for: Banding on phones: add dither noise (noise=alls=4).
+- Near alternative: a static gradient, when the loop cannot be seamless.
+  [judgment]
 - Numbers: Duration 4000 to 10000 ms (default 6000); easing linear. That is
   120 to 300 frames at 30 fps. [judgment][S917][S911]
 - Reduced motion: Use the first frame as a still background on a page.
@@ -149,6 +156,8 @@ b='90+50*sin(2*PI*(X/W+Y/H+T/4))',noise=alls=4,format=yuv420p" lp.mp4
 - Looks: A small vector badge scales in once when it reaches the screen.
 - Fits: Icons, badges and success marks under 30 KB.
 - Not for: Hero animations over 250 KB (use video).
+- Near alternative: a CSS fade-in, when the file is over 100 KB or the page is
+  light. [judgment]
 - Numbers: Duration 400 to 800 ms (default 600); easing out-expo
   cubic-bezier(.16,1,.3,1). That is 12 to 24 frames at 30 fps.
   [judgment][S917][S925]

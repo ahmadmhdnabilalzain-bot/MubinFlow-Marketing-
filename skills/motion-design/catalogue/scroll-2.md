@@ -16,6 +16,7 @@ When you need one of these, read from its line:
 - Looks: An image opens from a thin slit to full frame as it enters.
 - Fits: Editorial photo of a dish, room or showroom.
 - Not for: Many images in a row (it tires).
+- Near alternative: a fade on the image, with no mask. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S900]
 - Reduced motion: Show the image whole. [S903][S904]
@@ -48,6 +49,7 @@ background:linear-gradient(135deg,#e8b04a,#c4572e)}
 - Looks: Each headline line slides up from behind its own mask.
 - Fits: Headlines of 2 to 4 lines on any site.
 - Not for: Long paragraphs; Arabic split by letter (split by line only).
+- Near alternative: a plain fade of the whole line. [judgment]
 - Numbers: Duration 600 to 1000 ms (default 800); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: Lines are visible from the start. [S903][S904]
@@ -76,6 +78,7 @@ animation:mk 800ms cubic-bezier(.16,1,.3,1) forwards}
   cent.
 - Fits: Dish, room, car-model or testimonial rows on a phone.
 - Not for: Rows with a single card.
+- Near alternative: a static swipe row with no scale. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S921]
 - Reduced motion: Same snap, no scale change. [S903][S904]
@@ -106,6 +109,7 @@ animation-timeline:view(inline);animation-range:cover 30% cover 70%}
 - Looks: The bar slides away when scrolling down and returns on scroll up.
 - Fits: Long pages on phones where the header costs 56 px.
 - Not for: Checkout and forms (keep the bar visible).
+- Near alternative: an always-visible compact header. [judgment]
 - Numbers: Duration 200 to 320 ms (default 260); easing standard
   cubic-bezier(.2,0,0,1). [judgment][S917]
 - Reduced motion: Keep the header fixed and still. [S903][S904]
@@ -140,6 +144,7 @@ document.querySelector('.hd').classList.toggle('hide',n>y&&n>80);y=n},
   behind.
 - Fits: An opening that hands over to the first section.
 - Not for: Scale over 2.5 (blur and memory cost); heroes with small text.
+- Near alternative: a slow push-in (84) on a still. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S900]
 - Reduced motion: Hero scrolls away normally. [S903][S904]
@@ -167,6 +172,7 @@ animation-timeline:scroll(root);animation-range:0 300px}
 - Looks: A line of logos or words drifts forever at a calm speed.
 - Fits: Partner names, service lists, a ticker of cuisines.
 - Not for: Anything people must read; speeds over 60 px per second.
+- Near alternative: a static logo row, or a slower single row. [judgment]
 - Numbers: Duration 20000 to 45000 ms (default 30000); easing linear.
   [judgment][S917]
 - Reduced motion: Static row, wrapped over two lines. [S903][S904]
@@ -197,6 +203,7 @@ width:auto}}
 - Looks: A section pins while a timeline of 3 moves scrubs with the scroll.
 - Fits: Story scenes needing sequenced steps CSS timelines cannot chain.
 - Not for: Anything CSS animation-timeline already does.
+- Near alternative: CSS view() timelines (28) for one-off reveals. [judgment]
 - Numbers: Scroll-linked: no duration; the scroll sets the pace.
   [judgment][S917][S905][S907]
 - Reduced motion: Skip the ScrollTrigger; show the end state. [S903][S904]
@@ -233,6 +240,8 @@ tl.to('.a',{x:200,duration:1}).to('.b',{opacity:1,duration:.5})
 - Looks: Cards entering together stagger in as one group.
 - Fits: Grids of 12 or more cards where per-card observers cost too much.
 - Not for: Few elements; plain IntersectionObserver is enough.
+- Near alternative: the observer reveal (27), with a CSS stagger delay.
+  [judgment]
 - Numbers: Duration 500 to 900 ms (default 700); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917][S905][S907]
 - Reduced motion: Cards visible, no tween. [S903][S904]

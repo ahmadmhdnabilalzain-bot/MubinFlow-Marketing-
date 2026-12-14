@@ -1,5 +1,7 @@
 # Measuring a render
 
+Verified: 2026-12-14
+
 Read before judging any rendered motion. An agent cannot watch a
 render, so it asks for numbers and frames, computes what they allow,
 and marks the rest. The inputs are those of video-editing
@@ -144,3 +146,17 @@ which kind of piece"; this file adds the motion measures.
 - Comparing bounding boxes of text that includes a drop shadow.
 - Reading `d = 0` as a fault in a planned hold.
 - Trusting a single sampled frame to say a render is deterministic.
+
+## Choosing
+
+- Frame-difference series: fits any hold, loop or freeze question; it is
+  the cheapest test. Does not tell you a move is smooth; use the burst.
+- A burst of consecutive frames: fits a smoothness or a speed question
+  on one move. Costs a render of a short range.
+- Luminance series: fits flash and fade checks, including the
+  three-flash rule [S12518]. Does not tell you about colour.
+- A still: fits layout, contrast and safe-zone checks. Does not show
+  motion; never sign off a move from stills alone.
+- Quarter-size against full-size: quarter size fits legibility checks;
+  full size is needed for sub-pixel motion and edge quality.
+- Order of cost: cheapest check first, and stop at the first fail.

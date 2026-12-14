@@ -38,3 +38,45 @@ test('evals hold 24 questions per pack and scores exist', () => {
     assert.ok(existsSync(`docs/assessment/depth/${p}.md`));
   }
 });
+
+test('second pass: Choosing in more files and new tables', () => {
+  const more = [
+    ...['interface/buttons-and-forms', 'interface/colour-roles-dark-focus',
+      'interface/icons-shadows-radii-borders', 'interface/modals-and-states',
+      'interface/navigation-cards-tables', 'fonts/catalogue-arabic-sans',
+      'fonts/catalogue-latin-sans'].map((f) => DF + f + '.md'),
+    ...['callouts-and-highlights', 'character-and-rigs', 'code-or-generation',
+      'compositing-basics', 'feedback-notes', 'keying-and-roto',
+      'measuring-a-render', 'method-arabic-and-gulf', 'ideas-then-builds',
+      'method-routes-and-faults', 'motion-html-templates',
+      'motion-specification', 'product-and-hook-frame', 'scoring-sheet',
+      'studied-motion', 'three-d-literacy', 'tracking-and-repair',
+      'two-candidates', 'type-led-pieces', 'worked-decisions-2', 'method']
+      .map((f) => MD + f + '.md'),
+  ];
+  for (const f of more) assert.match(rd(f), /^## Choosing/m, f);
+  for (const f of ['space/widths-and-dimensions', 'fonts/phone-sizes-arabic',
+    'fonts/phone-sizes-latin']) assert.ok(existsSync(DF + f + '.md'), f);
+});
+
+test('every catalogue kind names a near alternative', () => {
+  let kinds = 0, alts = 0;
+  for (const n of ['canvas-and-3d-1', 'canvas-and-3d-2',
+    'interface-controls-1', 'interface-controls-2', 'routes-and-lists-1',
+    'routes-and-lists-2', 'scroll-1', 'scroll-2', 'scroll-3', 'type-1',
+    'type-2', 'video-1', 'video-2']) {
+    const t = rd(MD + 'catalogue/' + n + '.md');
+    kinds += (t.match(/^## \d+\. /gm) || []).length;
+    alts += (t.match(/^- Near alternative:/gm) || []).length;
+  }
+  assert.equal(kinds, 87);
+  assert.equal(alts, 87);
+});
+
+test('second pass evals exist', () => {
+  const mq = rd('evals/motion-design/d6b-questions.md') +
+    rd('evals/motion-design/d6c-questions.md');
+  assert.ok((mq.match(/^### Q/gm) || []).length >= 60);
+  assert.ok((rd('evals/design-foundations/d6b-questions.md')
+    .match(/^### Q/gm) || []).length >= 24);
+});

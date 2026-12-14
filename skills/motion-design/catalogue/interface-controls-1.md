@@ -16,6 +16,8 @@ When you need one of these, read from its line:
 - Looks: A card rises 4 px and its shadow widens on pointer hover.
 - Fits: Cards and tiles that open something; any pointer device.
 - Not for: Touch-only flows (no hover); dense tables.
+- Near alternative: a colour or border change on hover, no travel (no hover on
+  touch). [judgment]
 - Numbers: Duration 120 to 240 ms (default 180); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917][S918]
 - Reduced motion: Keep the shadow change, drop the 4 px rise. [S903][S904]
@@ -42,6 +44,8 @@ box-shadow:0 14px 28px #0008}}
 - Looks: A button sinks to 96 per cent scale while pressed, springs back.
 - Fits: Primary buttons on touch and mouse; confirms the tap landed.
 - Not for: Text links; more than 4 per cent shrink (reads as a game).
+- Near alternative: a 10 per cent darker background on press, no scale.
+  [judgment]
 - Numbers: Duration 80 to 200 ms (default 120); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917][S918]
 - Reduced motion: Swap the scale for a 10 per cent darker background.
@@ -69,6 +73,8 @@ filter:brightness(.9)}}
 - Looks: A line draws under a link from the reading start edge.
 - Fits: Navigation and inline links; works in English and Arabic.
 - Not for: Links that already carry an underline for accessibility.
+- Near alternative: a colour change on hover, or a static underline offset.
+  [judgment]
 - Numbers: Duration 180 to 320 ms (default 240); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: Show the underline at full width, no sweep. [S903][S904]
@@ -96,6 +102,8 @@ transform-origin:left;transition:transform 240ms cubic-bezier(.25,1,.5,1)}
 - Looks: A thumb slides across a track and the track changes colour.
 - Fits: Binary settings that apply at once (notifications, language).
 - Not for: Choices that need a Save button; use a checkbox there.
+- Near alternative: a checkbox with a label, when the choice is a form field.
+  [judgment]
 - Numbers: Duration 120 to 200 ms (default 160); easing standard
   cubic-bezier(.2,0,0,1). [judgment][S917]
 - Reduced motion: Move the thumb with no transition; the colour still changes.
@@ -128,6 +136,7 @@ transition:transform 160ms cubic-bezier(.2,0,0,1)}
 - Looks: A tick draws itself inside a box when checked.
 - Fits: Task lists, forms, consent lists, steps completed.
 - Not for: Long lists ticked in bulk (it becomes noise).
+- Near alternative: an instant tick with a 100 ms fade. [judgment]
 - Numbers: Duration 160 to 300 ms (default 220); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: Show the tick at once. [S903][S904]
@@ -157,6 +166,8 @@ transition:stroke-dashoffset 220ms cubic-bezier(.25,1,.5,1)}
 - Looks: A menu grows out of its button with a clip and a 6 px drop.
 - Fits: Account, language and filter menus under a trigger.
 - Not for: Mega menus with many columns (reveal in one fade).
+- Near alternative: a bottom sheet on phones; a plain list reveal with no clip.
+  [judgment]
 - Numbers: Duration 140 to 240 ms (default 180); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: Opacity only, 100 ms. [S903][S904]
@@ -194,6 +205,8 @@ document.querySelector('.dd').classList.toggle('open');
 - Looks: A panel opens to its natural height with no JS measuring.
 - Fits: FAQs, filters, price breakdowns.
 - Not for: Panels with images that load late (height jumps).
+- Near alternative: the details element with no animation, or an instant open.
+  [judgment]
 - Numbers: Duration 180 to 360 ms (default 260); easing standard
   cubic-bezier(.2,0,0,1). [judgment][S917]
 - Reduced motion: Open at once; keep the chevron turn off. [S903][S904]
@@ -227,6 +240,7 @@ document.querySelector('.ac').classList.toggle('open');
 - Looks: A dialog rises from 96 per cent with a dimmed backdrop.
 - Fits: Confirmations and short forms on desktop.
 - Not for: Phones (use a bottom sheet); content-heavy dialogs.
+- Near alternative: a fade only, or a full-page route on phones. [judgment]
 - Numbers: Duration 160 to 300 ms (default 220); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917][S914]
 - Reduced motion: Fade the dialog and backdrop for 100 ms, no scale.

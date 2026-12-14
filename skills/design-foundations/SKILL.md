@@ -119,6 +119,11 @@ properties. Errors exit 1.
   page must earn trust or give clearer feedback.
 - [Senior page review](experience/senior-page-review.md): read before
   handing over any page, screen or deck.
+- [Widths and dimensions](space/widths-and-dimensions.md): read for
+  phone viewports, container widths and image sizes in one table.
+- [Phone sizes, Arabic](fonts/phone-sizes-arabic.md): body size and
+  leading per Arabic family on a phone.
+- [Phone sizes, Latin](fonts/phone-sizes-latin.md): the same for Latin.
 - [Checker script](scripts/check-scale.mjs): run on a CSS file.
 - [Sources](sources.md): read when tracing any tag [S..].
 

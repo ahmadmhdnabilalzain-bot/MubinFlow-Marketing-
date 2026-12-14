@@ -1,5 +1,7 @@
 # The motion templates: when to use one and how to read its result
 
+Verified: 2026-12-14
+
 Read when a piece could be made from the product's own motion
 templates in `packages/motion-html`, before choosing between a
 template and a piece built for the job, and when a template render
@@ -161,3 +163,30 @@ compliance; they take text as given. Anything public waits for
 the client's own approval. Nothing here sends a render anywhere:
 never run the engine's `share` or `publish` commands
 ([tool-hyperframes.md](tool-hyperframes.md)).
+
+## Choosing
+
+Pick template, code or footage by the brief. [judgment]
+
+- A template (the five kinds): fits a repeat format with the client's
+  tokens: a weekly offer card, a captioned clip, a lower third. The
+  same input gives the same file, so it suits batches. Does not fit a
+  hero piece, a story or a product film: a template cannot place a
+  product or time to music.
+- A built piece (code with Remotion or HyperFrames): fits any piece
+  with a layout the templates lack: data, a screen, two scripts in one
+  line. Costs build and check time.
+- Footage with a template overlay: fits a talking head or a venue
+  clip that needs captions and a lower third. Does not fit footage
+  whose own text is the message.
+- Kinetic type template against a built type piece: the template fits
+  one line per beat; build when two lines must overlap or one word
+  must travel.
+- Ratio: render each of 16:9, 9:16 and 1:1 as its own composition
+  (as the file says), never crop one; choose the ratio from the
+  destination first.
+
+Traps: a logo reveal as the first second of a feed film; captions with
+cues that overlap; an Arabic line set in an English template without
+the `dir` and a font that holds Arabic; tokens with a font file that
+fell back.

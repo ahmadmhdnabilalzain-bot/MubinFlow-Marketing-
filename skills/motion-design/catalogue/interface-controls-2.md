@@ -16,6 +16,8 @@ When you need one of these, read from its line:
 - Looks: A sheet slides up from the bottom edge and stops under the thumb.
 - Fits: Phone menus, filters, pickers, cart summaries.
 - Not for: Desktop; sheets taller than 85 per cent of the screen.
+- Near alternative: a full-screen route when the content needs a keyboard and
+  scroll. [judgment]
 - Numbers: Duration 220 to 400 ms (default 300); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: Appear in place with a 100 ms fade. [S903][S904]
@@ -50,6 +52,7 @@ document.body.classList.add('on')));
 - Looks: A short message slides in from the edge, waits, and leaves.
 - Fits: Saved, copied, added to cart; not for errors that need action.
 - Not for: Anything the person must read twice; keep errors inline.
+- Near alternative: an inline status line near the control, no timer. [judgment]
 - Numbers: Duration 160 to 320 ms (default 240); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: Fade only; hold 4 s. [S903][S904]
@@ -76,6 +79,8 @@ color:#12161b;animation:ts 3200ms both}
 - Looks: A bar glides under the active tab and stretches to its width.
 - Fits: Tabs, segmented controls, price-plan switches.
 - Not for: More than 6 tabs on a phone.
+- Near alternative: an underline that jumps with a 120 ms colour fade.
+  [judgment]
 - Numbers: Duration 180 to 320 ms (default 240); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: Jump the bar; no glide. [S903][S904]
@@ -110,6 +115,8 @@ n.querySelectorAll('button')[0].click();
 - Looks: Grey blocks hold the layout while a soft highlight passes over.
 - Fits: Lists and cards that load data; wait longer than 400 ms.
 - Not for: Loads under 300 ms (flash); full-screen skeletons.
+- Near alternative: a static grey block with a slow opacity pulse, or a spinner.
+  [judgment]
 - Numbers: Duration 1200 to 2000 ms (default 1600); easing linear.
   [judgment][S917]
 - Reduced motion: Static grey blocks, no sweep. [S903][S904]
@@ -137,6 +144,8 @@ animation:sh 1600ms linear infinite}
 - Looks: A ring fills to a measured percentage, then ticks over.
 - Fits: Uploads and known-length work; shows real progress.
 - Not for: Unknown waits (use a calm pulse); fake progress.
+- Near alternative: a linear bar, when the wait is long and the measure is
+  known. [judgment]
 - Numbers: Duration 600 to 1600 ms (default 1000); easing linear.
   [judgment][S917]
 - Reduced motion: Show the percentage as text; no animation. [S903][S904]
@@ -164,6 +173,8 @@ stroke-dashoffset:25}}
 - Looks: A circle grows from the touch point and fades inside the button.
 - Fits: Material-style controls; list rows that open.
 - Not for: Premium minimal brands; buttons that already squish.
+- Near alternative: a press squish (2), cheaper and with no overlay layer.
+  [judgment]
 - Numbers: Duration 350 to 600 ms (default 450); easing out-quart
   cubic-bezier(.25,1,.5,1). [judgment][S917]
 - Reduced motion: Flash the background 10 per cent lighter for 100 ms.
@@ -199,6 +210,7 @@ s.onanimationend=()=>s.remove();b.append(s)};
 - Looks: A button leans toward the pointer within 60 px, then settles.
 - Fits: One hero call to action on desktop; agency and studio sites.
 - Not for: Touch; forms; more than one per view.
+- Near alternative: a plain hover lift (1); skip entirely on touch. [judgment]
 - Numbers: Duration 200 to 450 ms (default 300); easing out-expo
   cubic-bezier(.16,1,.3,1). [judgment][S917]
 - Reduced motion: No lean; the plain hover state only. [S903][S904]
