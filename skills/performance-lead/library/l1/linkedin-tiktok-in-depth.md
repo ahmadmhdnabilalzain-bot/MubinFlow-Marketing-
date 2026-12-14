@@ -141,8 +141,7 @@ CRM list, not with look-alike names.
 ## TikTok: special categories
 
 - The Special Ad Category toggle covers housing, employment and credit
-  ads for the United States and Canada. It is for advertisers based
-  there or targeting those places [S39026]. Not a UAE toggle: a UAE
+  ads in markets outside the UAE [S39026]. Not a UAE toggle: a UAE
   client targeting UAE audiences does not use it.
 - When it applies it removes zip code targeting, lookalike audiences,
   hashtag and premium audience exclusions, automatic targeting and

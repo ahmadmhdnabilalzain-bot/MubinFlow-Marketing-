@@ -1989,8 +1989,8 @@ Every volatile fact in this pack carries a tag from this list.
 - published: n.d.
 - retrieved: 2026-12-14
 - tier: P
-- supports: housing, employment, credit toggle for the United States and
-  Canada; options it removes
+- supports: housing, employment, credit toggle (not for UAE
+  audiences); options it removes
 
 ## S39027
 - title: Campaign and ad set budgets
