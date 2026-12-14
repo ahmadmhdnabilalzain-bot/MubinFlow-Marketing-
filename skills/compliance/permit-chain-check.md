@@ -1,6 +1,6 @@
 # Permit chain check
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Run before anything is published or bought, and again when a creator,
 site, market or platform changes. The agent fills it in; the client's
@@ -54,6 +54,18 @@ the sheet with the licence record (see
    - Where it is recorded: the ad account notes, with a screenshot of
      the status page.
 
+## Creator line, re-read 2026-12-14
+
+A news report from January 2026 gives the same points the sheet tests:
+the permit covers paid and unpaid promotion; the number must show on
+the account; an advertisement may run only from the account registered
+to the permit holder, who may not let anyone else advertise through it;
+visitors need a licensed agency and hold a three-month permit,
+renewable to six [S14212]. The sheet's "account that will publish is
+the registered one" line therefore covers a client who wants the agency
+to post from the creator's account: that is a stop. Term and fee are in
+the permits file, which cites the regulator's service page.
+
 ## The sign-off lines
 
 - Every line above has a number or a written "not needed because".
@@ -64,6 +76,19 @@ the sheet with the licence record (see
 - Open questions are listed, each with a named person.
 - Signed by (name, role, date). Release stays with the client (release level,
   LEDGER 4a).
+
+## Choosing the depth of the check
+
+- New client, new creator, new site or new platform: run the full
+  chain, all five links.
+- Repeat piece, same creator, same site, same permits, dates inside
+  every expiry: re-check expiry dates and the posting account only;
+  record "no change since [date]".
+- Rush request with a missing number: do not shorten the chain; offer
+  the safe version (a brand-owned post with no creator, or a creative
+  that needs no permit) and wait for the number.
+- The client says the permit is "in progress": treat as missing; the
+  sheet takes numbers, not promises.
 
 ## When the standard move is wrong
 

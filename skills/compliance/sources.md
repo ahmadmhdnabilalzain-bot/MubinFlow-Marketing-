@@ -1711,3 +1711,15 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: consent mode: basic or advanced implementation; default state
   before other commands; wait_for_update; region scoping; update on
   the page where consent occurs; two parameters added November 2023
+
+## S14212
+- title: UAE influencers have two weeks to sign up to mandatory licensing scheme
+- publisher: The National
+- url: https://www.thenationalnews.com/news/uae/2026/01/13/uae-influencers-have-two-weeks-to-sign-up-to-mandatory-licensing-scheme-what-you-need-to-know
+- published: 2026-01-13
+- retrieved: 2026-12-14
+- tier: S
+- supports: advertiser permit: paid and unpaid content; free for the first
+  three years; number on account; only the registered account may
+  advertise and not for others; visitors three months renewable to
+  six
