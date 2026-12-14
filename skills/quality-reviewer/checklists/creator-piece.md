@@ -55,7 +55,8 @@ Craft and culture
 Price
 - [ ] Client price = the talent's price x 1.2, flat (`LEDGER.md`
   4hp, replacing the 4ga `creator margin tiers`); ad-use rights are
-  their own line at the same 20 per cent. Not x 5. Run `node skills/quality-reviewer/scripts/creator-price.mjs
+  their own line at the same 20 per cent. Not x 5. Run
+  `node skills/quality-reviewer/scripts/creator-price.mjs
   <price>`. Worked (invented): a Sharjah tea-shop creator at AED 1,200
   gives margin 240 and client price 1,440.
 - [ ] A shoot is the shooter's price lines + 20 per cent (4gc);

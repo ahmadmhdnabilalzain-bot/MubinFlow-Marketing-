@@ -714,3 +714,13 @@ Every volatile fact in this pack cites one of these.
   0.0157, authentication-international 0.051, service 0.0157; read
   from the page's USD list-rates file; rates rise from 1 January 2027
 
+## S35500
+- title: Cloudflare plans and Registrar
+- publisher: Cloudflare
+- url: https://www.cloudflare.com/plans/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Free USD 0; Pro USD 20 a month billed annually or USD 25
+  monthly; Business USD 200 or 250; the Registrar page says domains are
+  sold at cost, with no per-name price read here

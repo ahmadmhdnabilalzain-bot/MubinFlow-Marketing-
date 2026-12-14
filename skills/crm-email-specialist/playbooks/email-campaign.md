@@ -1,5 +1,9 @@
 # Playbook: plan, build, check and send an email campaign
 
+**Not offered for now (LEDGER 4hq).** Email marketing is not sold, like
+WhatsApp (4ho). Kept for reference only; do not quote it until the owner
+says otherwise.
+
 Verified: 2026-12-06
 
 Trigger: a one-off send: launch, sale, event, newsletter, seasonal
