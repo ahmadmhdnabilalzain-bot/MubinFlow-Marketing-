@@ -3298,3 +3298,57 @@
 - tier: P
 - supports: marketing site still says four categories, service and reply
   utility free, and 72 hours; it lags the developer page, which governs
+
+## S16910
+- title: About negative keywords
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2453972
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: negatives do not match close variants; negative broad, phrase and exact rules; symbols ignored or invalid; casing and misspellings covered; account-level list; 16-word search caveat
+
+## S16911
+- title: About the search terms report
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2472708
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: low-volume terms omitted for privacy; conversion lag differs between report and insights; match type column; Dynamic Search and Shopping show Exact; Performance Max has its own search terms view
+
+## S16912
+- title: About your Google Ads account limits
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/6372658
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 10,000 negative keywords per campaign; 5,000 per negative list; 20 lists per manager and per child account; 1,000 negatives on Display and Video; 20 shared placement exclusion lists
+
+## S16913
+- title: About keyword matching options
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2497836
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: broader match types include narrower ones; use Smart Bidding with all match types and it works best with broad match; Performance Max versus Search priority: exact, then phrase and broad shared with search themes, then AI relevance, then Ad Rank; ineligibility reasons
+
+## S16914
+- title: About responsive search ads
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/7684791
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3 to 15 headlines of 30 characters, 2 to 4 descriptions of 90, paths of 15; at least 1 headline and 1 description shown; pinning rules; up to 2 unused headlines can serve as link assets; double-width characters count 2
+
+## S16915
+- title: About sitelink assets
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/2375416
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: sitelink text 25 characters (12 in double-width languages); at least 2 sitelinks needed to show; 6 or more with descriptions improve Ad strength; dynamic sitelinks
