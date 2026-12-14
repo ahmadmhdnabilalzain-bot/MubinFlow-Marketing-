@@ -1,0 +1,16 @@
+{
+  "name": "cap-aiux-lab",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Streaming assistant, generative UI and voice recipe",
+  "scripts": {
+    "dev": "vite --port 4731",
+    "build": "vite build",
+    "preview": "vite preview --port 4732",
+    "shots": "node tools/shoot.mjs"
+  },
+  "devDependencies": {
+    "vite": "8.4.3"
+  }
+}
