@@ -4,6 +4,9 @@ Use when the market is crowded and a client cannot win on price or
 features, or sells something people have no word for. Not as a naming
 exercise.
 
+Verified: 2026-12-14 (the authors' own tool pages read that day
+[S18308]).
+
 Decision rule: look for space only where a real group of buyers
 suffers a shared problem no category solves, and test it small first.
 
@@ -11,9 +14,16 @@ suffers a shared problem no category solves, and test it small first.
 
 1. Draw the strategy canvas: the factors the category competes on,
    along the bottom, and how strongly each player offers each factor,
-   up the side [S6408].
+   up the side; the horizontal axis holds what the industry competes
+   on, the vertical axis the level of offer buyers get on each factor
+   [S6408][S18308].
 2. Ask the four actions of each factor: which to eliminate, reduce,
-   raise and create [S6408].
+   raise and create [S6408]. The authors word them: which factors the
+   industry takes for granted should go; which fall well below the
+   industry's standard; which rise well above it; which the industry
+   has never offered [S18308]. Eliminate first: a factor can carry no
+   value, or detract, while rivals keep benchmarking each other
+   [S18308].
 3. Find a non-customer group: those who left the category, those who
    refuse it, those who have never considered it.
 4. Write the new offer as a curve that differs on at least three

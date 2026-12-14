@@ -3,6 +3,9 @@
 Use before any survey, tracker or pilot that reads a share. Not for A/B
 test power (read [geo test power](../../frameworks/geo-test-power.md)).
 
+Verified: 2026-12-14 (Pew Research Center's margin-of-error note read
+that day [S18306]).
+
 Decision rule: fix the margin you can live with, find the sample it
 needs, and if the money cannot buy it, say the margin you will have.
 
@@ -25,7 +28,16 @@ Own run on 2026-12-13: `node scripts/sample-size.mjs 0.05` printed 385;
 2. Never cut a 150-person survey into six segments and read each.
 3. A difference between two groups needs more than either margin; with
    two samples of 150 the gap must pass about 11 points.
-4. A convenience sample (own followers, a customer list) has no margin
+4. Pew's worked case: 1,067 answers give plus or minus 3 for one
+   share, but a subgroup of about 160 gives plus or minus 8, and the
+   gap between two shares in it plus or minus 16 [S18306].
+5. A gap between two shares in one sample, or a shift between two
+   waves, carries about double the single margin; one wave pair
+   rarely proves change, a run of waves can [S18306].
+6. Weighting widens the margin (the design effect); report the margin
+   after it, or say it was not adjusted [S18306]. The margin covers
+   sampling error only, not wording, non-response or candour [S18306].
+7. A convenience sample (own followers, a customer list) has no margin
    of error in the strict sense; report who was reached and who not.
 
 ## Frames and bias
@@ -48,9 +60,12 @@ Trap: reading a sample of 40 as if it were 400.
 
 - Probability sample from a client list: fits existing customers; does
   not fit prospects.
-- Quota panel: fits category-wide views; paid, needs the owner.
+- Quota panel: fits category-wide views; paid; the managing-director
+  agent settles the spend.
 - Convenience sample plus interviews: fits a small client with no
   budget; does not give a trend or a margin.
 - Census: fits a group under 100 (a B2B account list).
+- Wave tracker: fits a brand watched monthly; read the trend over
+  waves, not one pair, and keep sample, wording and mode the same.
 Why not the others: a precise margin on the wrong frame is a precise
 mistake.

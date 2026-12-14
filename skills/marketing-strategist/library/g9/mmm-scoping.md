@@ -5,6 +5,10 @@ to run a model: scope it, say what data it needs, and say whether it is
 worth it. Read
 [media planning](../../frameworks/media-planning.md) for the plan itself.
 
+Verified: 2026-12-14 (Meta's Robyn analyst guide read that day
+[S18303]; Google's Meridian pages could not be read for settings, so
+its line keeps the earlier reading [S6422] [unverified]).
+
 Decision rule: a model is worth scoping only when the client has about
 two years of weekly data on spend and sales across at least four
 channels and spends enough for a 10 percent change to matter.
@@ -17,7 +21,9 @@ built in [S6416]. It uses no user-level data.
 
 ## What the data must hold
 
-1. Outcome: weekly sales, leads or bookings for 104 weeks or more.
+1. Outcome: weekly sales, leads or bookings for 104 weeks or more;
+   Robyn's guide names two years of weekly data as the minimum, and
+   four to five years if only monthly data exist [S18303].
 2. Spend by channel and week, with the same channel names throughout.
 3. Drivers outside marketing: price, promotions, stock-outs, weather,
    holidays and the religious calendar (Ramadan, Eid and the school
@@ -26,6 +32,17 @@ built in [S6416]. It uses no user-level data.
    [calendar shift](../../examples/calendar-shift-nujum-tutoring.md).
 4. Granularity: geo (by emirate) adds power if the client has it.
 5. Tests: any past lift test or geo test, to calibrate priors.
+6. Variables against rows: about one variable per ten observations;
+   104 weeks supports about ten drivers, so group minor channels
+   [S18303].
+7. Use exposure (impressions, GRPs) rather than spend as the media
+   input where it exists; keep spend for the return sums [S18303].
+8. Seasonality: Robyn decomposes trend, season and holidays with
+   Prophet; its holiday file covers 59 countries, so add the UAE
+   moving dates as your own variable [S18303].
+9. Shape: adstock (carry-over; geometric or Weibull) and saturation
+   (each extra unit adds less) are chosen per channel; test both
+   forms, and keep defaults if unsure [S18303].
 
 ## Open-source options and licences
 
@@ -55,8 +72,8 @@ unreliable; say what the model cannot separate.
 
 ## Choosing
 
-- Full MMM: fits large multi-channel clients; paid analyst time needs
-  the owner when beyond the team.
+- Full MMM: fits large multi-channel clients; paid analyst time beyond the
+  team goes to the managing-director agent.
 - Geo or lift tests: fit mid-size clients; do not give a full mix view.
 - Pre-post with a control: fits small ones; weak on cause.
 Why not the others: a model on thin data returns confident noise.

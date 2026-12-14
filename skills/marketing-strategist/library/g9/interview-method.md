@@ -3,6 +3,9 @@
 Use when you need to learn why people buy, switch or stay. Not to
 size a market (read [sampling](sampling.md)).
 
+Verified: 2026-12-14 (Nielsen Norman Group, User Interviews 101, last
+reviewed by NN/g in July 2026, read that day [S18302]).
+
 Decision rule: ask about the last real time, not about opinions or
 the future.
 
@@ -13,15 +16,23 @@ the future.
 2. Recruit: from category buyers, including lapsed and rival buyers,
    not customers only. Contact only people who agreed through the
    client's own consent route.
-3. Guide: a few open questions, "walk me through the last time you..."
+3. Goals first: write two to four research questions before the guide;
+   "learn about users" is too broad to yield anything to act on
+   [S18302]. Pilot the guide with one or two people and fix
+   misread questions; change the guide, never the goals, mid-study
+   [S18302].
+4. Guide: a few open questions, "walk me through the last time you..."
    [S6425]; keep the order flexible.
-4. Do not lead: no "would you like it if..." questions; a leading
+5. Start easy and slow; open with what the interview is for and how
+   the notes will be used; avoid questions that assume something (a
+   "last book you read" shames a non-reader) [S18302].
+6. Do not lead: no "would you like it if..." questions; a leading
    question damages the data [S6425].
-5. Probe: "what happened next", "what else did you try", "why that
-   one".
-6. Language: let the person choose Arabic or English; record the
+7. Probe: "tell me more", "why is that important to you" [S18302];
+   "what happened next", "what else did you try", "why that one".
+8. Language: let the person choose Arabic or English; record the
    choice; take notes in the language spoken.
-7. Record only with permission; store files per the client's access rules.
+9. Record only with permission; store files per the client's access rules.
 
 ## Synthesis
 
@@ -33,12 +44,16 @@ the future.
    chose the clinic after a family call".
 5. Turn themes into jobs, triggers, anxieties and the words buyers use.
 6. Trap: quotes chosen to please the client. Include one against.
+7. Limit: interviews report behaviour; memory fades, details drop out
+   and people shade answers to look good; check a key claim against
+   data or observation [S18302].
 
 ## Tools
 
 A spreadsheet with one row per quote and a theme column works. Open
 source options exist for coding text; check licence and upkeep before
-adoption. Miro and Dovetail style tools are paid; each needs the owner.
+adoption. Miro and Dovetail style tools are paid; the managing-director
+agent settles any spend under the standing rules.
 Not run here: no tool installed for this file.
 
 ## Choosing

@@ -1170,3 +1170,93 @@
 - retrieved: 2026-12-14
 - tier: P
 - supports: impression and position definitions; canonical URL
+
+## S18300
+- title: Set goals with OKRs
+- publisher: Google re:Work
+- url: https://rework.withgoogle.com/intl/en/guides/set-goals-with-okrs
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 3 to 5 objectives; about 3 key results each; 0.0 to 1.0 grade; 60 to
+  70 percent sweet spot; not a checklist; mid-quarter check-in
+
+## S18301
+- title: Writing Survey Questions
+- publisher: Pew Research Center
+- url: https://www.pewresearch.org/writing-survey-questions/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open against closed; option order and randomising; double-barrelled;
+  agree-disagree; two forms; same wording to track
+
+## S18302
+- title: User Interviews 101
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/user-interviews/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: goals first; open guide; pilot; last-time questions; probes; self-
+  report limits
+
+## S18303
+- title: Analyst's guide to MMM
+- publisher: Meta Robyn
+- url: https://facebookexperimental.github.io/Robyn/docs/analysts-guide-to-MMM/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: two years weekly data; 1 variable per 10 observations; adstock;
+  saturation; Prophet; model window
+
+## S18304
+- title: About Conversion Lift
+- publisher: Meta Business Help Centre
+- url: https://www.facebook.com/business/help/221353413010930
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: intent-to-treat; test and control; 5,000 USD and 500 conversions
+  guide; CAPI EMQ above 5
+
+## S18305
+- title: About Conversion Lift (Google Ads)
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/12003020
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: user and geography lift; metrics; account-rep access
+
+## S18306
+- title: 5 key things to know about the margin of error in election polls
+- publisher: Pew Research Center
+- url: https://www.pewresearch.org/short-reads/2016/09/08/understanding-the-margin-of-error/
+- published: 2016-09-08
+- retrieved: 2026-12-14
+- tier: P
+- supports: margin for a difference is about double; subgroup margins; design
+  effect; non-sampling error
+
+## S18307
+- title: Brand valuation: requirements for monetary brand valuation (ISO
+  10668:2010)
+- publisher: ISO
+- url: https://www.iso.org/standard/46032.html
+- published: 2010-09
+- retrieved: 2026-12-14
+- tier: P
+- supports: scope: objectives, bases, approaches, methods, data sourcing,
+  reporting; confirmed 2023; to be revised; ISO/AWI 10668 in development
+
+## S18308
+- title: Four Actions Framework and Strategy Canvas
+- publisher: Blue Ocean Strategy (Kim and Mauborgne)
+- url: https://www.blueoceanstrategy.com/tools/four-actions-framework/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: four questions eliminate, reduce, raise, create; canvas axes:
+  factors and offering level

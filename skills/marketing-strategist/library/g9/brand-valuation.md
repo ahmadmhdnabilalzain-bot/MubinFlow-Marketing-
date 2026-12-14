@@ -4,9 +4,22 @@ Use when an owner asks "what is my brand worth" for a sale, a
 partnership or a licence. The agency gives a reasoned range of brand
 strength; a financial valuation is for the client's accountant.
 
+Verified: 2026-12-14 (ISO's catalogue page for ISO 10668 read that day
+[S18307]; the standard's text is paid and was not read).
+
 Decision rule: report brand strength by measures you can run; give a
 money figure only as a method with inputs and a range, and say the
 client's adviser confirms it.
+
+## The standard
+
+ISO 10668:2010 sets requirements for monetary brand valuation: the
+objectives, bases, approaches and methods of valuation, how to source
+quality data and assumptions, and how to report the result [S18307].
+It was last confirmed in 2023 and is now marked for revision, with a
+new draft (ISO/AWI 10668) in development [S18307]. A valuation sold
+as "to ISO 10668" is for the client's adviser to judge; this agency
+does not claim a valuation meets it. Ask which edition was used.
 
 ## Two views
 
@@ -33,7 +46,8 @@ valuation".
 
 Compare the price buyers pay for the brand with an unnamed equivalent
 in a choice test; the gap is the premium. Needs 200 or more
-respondents; paid panels need the owner.
+respondents; paid panels go to the
+managing-director agent.
 
 ## Trap
 
@@ -46,4 +60,6 @@ brand is hard to separate from the founder.
 - Relief from royalty: fits a sale or licence talk; an adviser
   checks it.
 - Price premium: fits a consumer brand with rivals.
+- Adviser valuation to the standard: fits a sale, a bank or a court;
+  costly, so not for an internal "how strong are we".
 Why not the others: a headline figure invites a dispute.
