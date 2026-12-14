@@ -1,0 +1,4 @@
+node_modules
+dist
+shots/_*
+shots/_v

@@ -1,0 +1,68 @@
+@font-face{font-family:"Plex Sans";font-weight:400;font-display:swap;
+ src:url(/fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Sans";font-weight:600;font-display:swap;
+ src:url(/fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex Arabic";font-weight:400;font-display:swap;
+ src:url(/fonts/ibm-plex-sans-arabic-arabic-400-normal.woff2)
+ format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,
+ U+FE70-FEFF,U+060C,U+061B,U+061F}
+@font-face{font-family:"Plex Arabic";font-weight:600;font-display:swap;
+ src:url(/fonts/ibm-plex-sans-arabic-arabic-600-normal.woff2)
+ format("woff2");unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,
+ U+FE70-FEFF,U+060C,U+061B,U+061F}
+@font-face{font-family:"Plex Arabic Latin";font-weight:400;
+ font-display:swap;src:url(/fonts/ibm-plex-sans-arabic-latin-400-normal.woff2)
+ format("woff2")}
+@font-face{font-family:"Plex Arabic Latin";font-weight:600;
+ font-display:swap;src:url(/fonts/ibm-plex-sans-arabic-latin-600-normal.woff2)
+ format("woff2")}
+@font-face{font-family:"Plex Fallback";src:local("Arial");
+ size-adjust:104%;ascent-override:98.6%;descent-override:26.4%;
+ line-gap-override:0%}
+
+:root{
+ --ink:#10151c;--paper:#f4f6f8;--viridian:#0b6b57;--mint:#4fbfa3;
+ --g100:#e6eaee;--g300:#b9c1ca;--g500:#7b8691;--g700:#3a444f;
+ --g800:#232b35;
+ --pad:clamp(20px,5vw,88px);
+ --font:"Plex Sans","Plex Fallback",system-ui,sans-serif;
+ --ease:cubic-bezier(.2,.7,.1,1);
+}
+:root[lang=ar]{
+ --font:"Plex Arabic","Plex Arabic Latin","Plex Sans","Plex Fallback",
+ system-ui,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--ink);color-scheme:dark;
+ -webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--paper);
+ font-family:var(--font);font-weight:400;line-height:1.55;
+ -webkit-font-smoothing:antialiased}
+h1,h2,p,ul{margin:0}
+ul{padding:0;list-style:none}
+a{color:inherit}
+img{display:block}
+.skip{position:fixed;inset-block-start:8px;inset-inline-start:8px;
+ z-index:50;padding:.6rem 1rem;background:var(--paper);color:var(--ink);
+ border-radius:8px;transform:translateY(-200%)}
+.skip:focus{transform:none}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;
+ gap:.7rem;min-height:52px;padding:.8rem 1.6rem;border-radius:999px;
+ font:600 1rem/1 var(--font);text-decoration:none;cursor:pointer;
+ border:1px solid transparent;position:relative;overflow:hidden;
+ transition:background .3s var(--ease),color .3s var(--ease),
+ border-color .3s var(--ease),transform .3s var(--ease);
+ will-change:transform}
+.btn svg{flex:none;transition:transform .35s var(--ease)}
+[dir=rtl] .btn svg{transform:scaleX(-1)}
+.btn:hover svg{transform:translateX(4px)}
+[dir=rtl] .btn:hover svg{transform:scaleX(-1) translateX(4px)}
+.btn-primary{background:var(--mint);color:var(--ink)}
+.btn-primary:hover{background:var(--paper)}
+.btn-ghost{border-color:rgba(244,246,248,.32);color:var(--paper)}
+.btn-ghost:hover{border-color:var(--paper);background:rgba(244,246,248,.08)}
+.btn-solid{background:var(--viridian);color:var(--paper)}
+.btn-solid:hover{background:var(--ink)}
+.btn:active{transform:scale(.97)}

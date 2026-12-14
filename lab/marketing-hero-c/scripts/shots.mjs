@@ -1,0 +1,75 @@
+// Stills + videos. Usage: node scripts/shots.mjs [stills|video|one]
+import { chromium } from '/opt/node-tools/node_modules/playwright/index.mjs';
+import { mkdirSync } from 'node:fs';
+
+const BASE = process.env.BASE || 'http://127.0.0.1:4373';
+const ARGS = ['--use-gl=angle', '--use-angle=swiftshader',
+  '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist',
+  '--enable-webgl'];
+const WIDTHS = [[320, 640], [375, 812], [414, 896], [768, 1024],
+  [1024, 768], [1280, 800], [1440, 900], [1920, 1080]];
+const mode = process.argv[2] || 'stills';
+mkdirSync('shots', { recursive: true });
+
+async function stills(b) {
+  for (const lang of ['en', 'ar']) {
+    for (const [w, h] of WIDTHS) {
+      const ctx = await b.newContext({ viewport: { width: w, height: h },
+        deviceScaleFactor: 1, isMobile: w < 800, hasTouch: w < 800 });
+      const pg = await ctx.newPage();
+      await pg.goto(`${BASE}/${lang}/?scene=force`);
+      await pg.waitForFunction(() =>
+        document.documentElement.classList.contains('live'),
+      null, { timeout: 30000 }).catch(() => {});
+      await pg.waitForTimeout(5500);
+      await pg.screenshot({ path: `shots/${lang}-${w}.jpg`,
+        type: 'jpeg', quality: 86 });
+      await ctx.close();
+    }
+  }
+}
+
+async function video(b, w, h, lang, name) {
+  const ctx = await b.newContext({ viewport: { width: w, height: h },
+    recordVideo: { dir: 'shots/_v', size: { width: w, height: h } },
+    isMobile: w < 800, hasTouch: w < 800 });
+  const pg = await ctx.newPage();
+  await pg.goto(`${BASE}/${lang}/?scene=force`);
+  await pg.waitForTimeout(2500);
+  await pg.mouse.move(w * 0.6, h * 0.4);
+  const total = await pg.evaluate(() =>
+    document.querySelector('.stage').offsetHeight - innerHeight);
+  for (let i = 0; i <= 40; i++) {
+    await pg.evaluate((y) => window.scrollTo(0, y), (total * i) / 40);
+    await pg.mouse.move(w * (0.45 + 0.2 * Math.sin(i / 5)), h * 0.5);
+    await pg.waitForTimeout(150);
+  }
+  await pg.waitForTimeout(600);
+  const v = pg.video();
+  await ctx.close();
+  await v.saveAs(`shots/${name}.webm`);
+}
+
+const b = await chromium.launch({ args: ARGS });
+if (mode === 'stills') await stills(b);
+if (mode === 'video') {
+  await video(b, 1440, 900, 'en', 'motion-1440');
+  await video(b, 375, 812, 'en', 'motion-375');
+}
+if (mode === 'one') {
+  const ctx = await b.newContext({ viewport: { width: +process.argv[3],
+    height: +process.argv[4] } });
+  const pg = await ctx.newPage();
+  pg.on('console', (m) => console.log('console:', m.text()));
+  pg.on('pageerror', (e) => console.log('pageerror:', e.message));
+  await pg.goto(`${BASE}/${process.argv[5] || 'en'}/?scene=force`);
+  await pg.waitForTimeout(5500);
+  const f = +(process.argv[7] || 0);
+  if (f) {
+    await pg.evaluate((k) => window.scrollTo(0,
+      (document.querySelector('.stage').offsetHeight - innerHeight) * k), f);
+    await pg.waitForTimeout(5500);
+  }
+  await pg.screenshot({ path: process.argv[6] || 'shots/_one.png' });
+}
+await b.close();
