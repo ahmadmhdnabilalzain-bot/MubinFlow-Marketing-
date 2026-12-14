@@ -1,6 +1,6 @@
 # Copy patterns for a modular kit
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 ## When to use it
 
@@ -74,19 +74,40 @@ the right-to-left run and Latin names need the handling in
 
 ## Platform assembly
 
-Platforms assemble text from your modules on their own. Some allow
-several primary texts and headlines in one ad and choose the
-combinations; Meta's text tools can also generate up to five variations
-of a primary text and headline from your own. [S88] Meta's page says
-text variations are offered when the primary text is in English,
-Portuguese or Spanish and are not in all regions or languages, so
-write Arabic variations yourself. [S88] Google search
-ads combine up to 15 headlines and 4 descriptions
-([platform specs](../../platform-specs/SKILL.md) has the current limits).
-So write every module as if it could sit under any other; and where an
-offer, price, date or legal line must stay exact, turn off the platform's
-text enhancement for that ad and say so in the deliverable
-[judgment].
+Platforms assemble text from your modules on their own. Read 14
+December 2026:
+
+- **Google responsive search ads** take up to 15 headlines and 4
+  descriptions, of 30 and 90 characters, plus two path fields of 15
+  [S17500]. Any text may show in any order, so each must read alone.
+  Pinning a line to headline 1, headline 2 or description 1 makes it
+  show in every ad; headline 3 and description 2 are not guaranteed.
+  Google does not recommend pinning for most advertisers and says to
+  pin two or three variants to a slot, not one [S17500]. Use pinning
+  for the lock (legal line, brand) and nothing else.
+- **Meta text generation** makes up to five variations of primary text
+  and headline from your own, only from English, Portuguese or Spanish
+  input, not in all regions, and gives no report per variation
+  [S17501] (first read [S88]). Arabic modules are your own writing.
+  Because there is no
+  per-variation report, a test of one slot cannot be read in the
+  generated ad; test with your own variants.
+- Branding tone and blocked words can be set in Meta's tool [S17501];
+  use blocked words for competitor names and banned claims.
+
+So write every module as if it could sit under any other. Where an
+offer, price, date or legal line must stay exact, pin it (Google), or
+leave generated text off for that ad (Meta) and say so in the
+deliverable [judgment].
+
+## Choosing
+
+- Under 6 assets, or one idea per asset: write by hand; no kit.
+- A search ad with a mandatory disclaimer: pin it to description 1.
+- A price that changes weekly: its own module with an expiry date,
+  pinned nowhere, checked on the date.
+- An Arabic-only campaign on Meta: write all variants yourself;
+  the generator is not offered for Arabic input [S17501].
 
 ## Module library
 

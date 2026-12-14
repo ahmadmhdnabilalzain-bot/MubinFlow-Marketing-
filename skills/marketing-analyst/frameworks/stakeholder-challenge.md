@@ -99,12 +99,28 @@ caveat. The Account Manager sends it, in writing, by a named date.
 Done when the draft is in the hand-off table with a date. Worked:
 [Khazna Dates](../examples/caveat-khazna.md).
 
+## Choosing
+- The line is a count that jumped on a tracking change: decline it
+  and give the counting fact. Google counts a call from an ad only if
+  it lasts at least the minimum call length, 60 seconds by default;
+  lowering it to 15 or 30 seconds counts more calls without one more
+  customer [S17517] (read 14 December 2026). Ask for the setting and
+  its change date before reading any call jump.
+- The line is a cause with no control: offer the test (holdout or
+  on-off), not a refusal alone.
+- The sender is the client's owner on a phone: one safe sentence and
+  the appendix; never a debate in the message.
+- The figure was already quoted: recompute it; keep it if it
+  reproduces.
+
 ## Worked example: Daleel Home Care
 Khalid says the ads "doubled" bookings and wants it on the report.
 Facts: Google Ads conversions 48 last month, 96 this month, after call
 tracking started mid-month; the dispatcher log shows 49 ad-sourced
 jobs then, 52 now.
-- Test: conversions doubled because calls started to be counted; jobs
+- Test: conversions doubled because calls started to be counted (a
+  conversion counts a call only above the minimum call length, 60
+  seconds unless changed [S17517]); jobs
   moved 49 to 52, inside the noise (weekly sd 6 on about 118).
 - Strongest honest claim: "ads now track calls; booked jobs from ads
   are steady at about 50 a month, and every enquiry is now counted."
