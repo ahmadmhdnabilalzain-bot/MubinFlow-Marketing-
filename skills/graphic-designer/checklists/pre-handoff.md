@@ -16,7 +16,7 @@ the look and the choice, and afterwards by the `quality-reviewer`.
 - [ ] The pick and the runner-up are stated with the question that
       separated them, and the studied files opened are listed.
 - [ ] Every frame, side or spread was looked at at the size it is
-      met; anything not looked at is marked UNVERIFIED.
+      met; anything not looked at is written "not checked".
 
 ## Message and layout
 

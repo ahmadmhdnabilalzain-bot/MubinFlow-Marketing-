@@ -71,12 +71,12 @@ call by call:
 4. Run `scripts/change-order.mjs <lines.json>`: it sums the cost,
    multiplies by 5, keeps pass-through lines at cost, and gives the
    latest day the `account-manager` can show a first preview (five days
-   before due; the client has 48 hours; silence is approval, 4ft). If the date cannot be
-   met, say so and give the earliest. Done when the script's output is
-   in the note to the Creative Director.
+   before due; the client has 48 hours; silence is approval, 4ft). If the
+   date cannot be met, say so and give the earliest. Done when the
+   script's output is in the note to the Creative Director.
 5. A labour gap goes to the Creative Director, who takes it to the
-   `managing-director`, not to the client or the owners (4gi). The change order is paid
-   first (4ea, 4gg). Say which of three the request is:
+   `managing-director`, not to the client or the owners (4gi). The change
+   order is paid first (4ea, 4gg). Say which of three the request is:
    - Free revision: clear feedback, inside the brief, first round; no
      line.
    - Reinstating an earlier version: no generation cost if its source

@@ -62,7 +62,7 @@ named.
    asset's 1 or 2 attempts and money already reserved.
 4. A moderated or failed request is not charged; do not plan on it.
 5. When the attempt count is spent, the Director decides: cover with a
-   cut, drop the shot, or ask the managing director to settle more money.
+   cut, drop the shot, or take more money to the managing director.
 6. Log the return under the same shot. The old entry stays.
 
 ## Quality gate

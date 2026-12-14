@@ -141,7 +141,7 @@ The covers carry no outcome claim and no face.
 
 | To | What they do next | By |
 |---|---|---|
-| `social-media-manager` | Hold D1 and D2 until approved | 2027-06-07 |
+| `social-media-manager` | Take D1 and D2 as signed off | 2027-06-07 |
 | `ppc-specialist` | Not used in paid this month | - |
 | `crm-email-specialist` | Not used in email this month | - |
 | `web-developer` | Not used on the site this month | - |

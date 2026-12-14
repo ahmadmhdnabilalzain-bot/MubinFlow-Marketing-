@@ -42,8 +42,9 @@ cut, fine cut, then the signed rough cut, which is the lock
 - A fault is left in because no edit hides it and the shot cannot be
   asked for again in time: write it in `openIssues` with its frames and
   the reviewer's name; do not bury it.
-- A client wants to see it before lock: show a draft with `automated
-  check` labels; client changes are a new version.
+- A client wants to see it before lock: you never show the client; the
+  `account-manager` shows a signed document. Their notes reach you as
+  the client's words (`account-manager`, `other`, "Client's words:").
 - The Director asks a change after you submit: it is before lock, so
   apply it and note the version.
 
@@ -77,8 +78,8 @@ A locked picture: the signed `rough-cut` with its timeline and draft.
 - **Trim by ripple** fits a cut with no passes running; **trim by roll or
   slip** fits a cut whose length must not move (after the grade or mix
   has begun); see [picture lock](../frameworks/picture-lock.md).
-- **Show the client a draft** fits a team that wants their view before
-  lock; it costs a version for every change they make.
+- **The client's view before lock** goes through the `account-manager`;
+  it costs a version for every change they make.
 - **Lock now** fits a film whose passes wait on the picture; **lock
   later** fits a film whose voice or music is still open (never lock
   before they are accepted).

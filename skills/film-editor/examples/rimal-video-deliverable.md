@@ -167,7 +167,7 @@ Content Credentials of the generated assets are kept in the export.
 
 | To | What they do next | By |
 |---|---|---|
-| `social-media-manager` | Hold D1 and D2 until released | 2027-03-15 |
-| `ppc-specialist` | Use D1 if the boost is released | 2027-03-16 |
+| `social-media-manager` | Take D1 and D2 as signed off | 2027-03-15 |
+| `ppc-specialist` | Use D1 in the boost plan | 2027-03-16 |
 | `crm-email-specialist` | Not used in email this month | - |
 | `web-developer` | Place D3 under the hero | 2027-03-16 |

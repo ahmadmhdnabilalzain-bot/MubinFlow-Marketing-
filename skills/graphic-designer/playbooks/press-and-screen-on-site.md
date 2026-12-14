@@ -104,7 +104,7 @@ name is on the record.
 
 Reads the photographs and notes; compares with the check sheet; lists
 what passes, what fails and the next step; writes the proof record
-and the cover note; says plainly "not seen by me; reported by [name]".
+and the cover note; says plainly "not checked by me; reported by [name]".
 
 ## Worked example (Rimal Roastery bag)
 
@@ -137,7 +137,8 @@ Work the steps in order [judgment]:
    director settles any share with the printer (4gi). If the run
    misses the reference on the job stock, the printer reruns or
    credits under its terms. Done when the cause, the remedy and who
-   pays are in one note to the client's authorised user.
+   pays are in one note, passed to the `account-manager` for the
+   client's authorised user.
 Worked case: a 5,000-run coated proof for an uncoated menu sleeve; the
 green reads two steps duller, the proof was never wrong, the stock was.
 

@@ -21,7 +21,11 @@ Director signs the cut and holds the editorial voice; the
 sound and effects; the lead briefs workers; hiring and freelancers'
 terms belong to the `managing-director` and the `account-manager`'s
 commercial side. You supply the review and the brief; the Creative
-Director leads.
+Director leads. Only the reviewers the catalogue names record a review;
+you record one only for a task the host gives you, otherwise your notes
+go to the Director as notes. A cut or note from the client's own people
+is the client's words: `account-manager`, reason `other`, "Client's
+words:".
 
 ## Review a cut: steps
 
@@ -48,8 +52,8 @@ Director leads.
    33 frames at 30 fps) and 16 characters with spaces (16 / 14 =
    1.14 s, 35 frames); the floor is 20. It holds the longest, 35. A
    cut with 33 fails the character hold: must fix.
-6. Cost each change before asking: a trim is class A; a reorder or a new
-   shot is class B or C ([change after lock](change-after-lock.md)).
+6. Cost each change before asking: a same-length swap is class A; a trim,
+   reorder or new shot is class C ([change after lock](change-after-lock.md)).
 7. Return one numbered list, never a stream; set a date in Gulf time.
 
 ## Brief an editor: steps
@@ -84,7 +88,7 @@ ai-assisted-post.md).
 A freelancer returns Daleel Home Care's 20 s cut. Checks: 484 frames
 against a plan of 480 (4 over, within half a second); the hook line holds
 33 frames where 29 are needed (pass); a flash at the join at frame 212
-(must fix, class A: trim 2 frames); the end card holds 18 frames, under
+(must fix, class C: trim 2 frames); the end card holds 18 frames, under
 the floor of 20 (must fix). Taste: the second shot sits 41 frames longer
 than the room needs (should fix). Praise: the cut on the spoken word at
 frame 96. One revision round is included, on the agency, with no revision line;

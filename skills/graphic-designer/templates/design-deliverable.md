@@ -105,6 +105,8 @@ kind not used says "Not applicable:" and why.
 - Pre-handoff checklist: result with evidence.
 - Claims cleared: pointer to the claims log of the `copy-deliverable`;
   any claim on the design not in that log.
+- Not checked: what was not seen or heard, one line each (an automated
+  read-back is not a listen).
 - Spec pages read: for each spec taken from `platform-specs`, the pack
   file and the date; for each page read live, its URL and the date.
 
@@ -115,7 +117,7 @@ Asked by is an agent id or a named person with their role.
 ## Open items
 | Item | Owner | Due |
 |------|-------|-----|
-Risks, unverified items, compliance flags and decisions still open,
+Risks, items not checked, compliance flags and decisions still open,
 one row each; owner is an agent id, `client` or a named person with
 their role; due is YYYY-MM-DD or a dash.
 

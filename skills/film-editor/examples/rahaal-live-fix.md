@@ -12,7 +12,7 @@ Methods: [fix a live film](../playbooks/fix-a-live-film.md) and
 
 One line: "a viewer reports script that may be a holy name on a cushion in
 shot 3". Class: cultural, first class. Told to the Director before any
-change: the fix is a same-length swap (class A, no new version of the cut),
+change: the fix is a same-length swap (class A, a new version v+1 of the cut),
 it needs the grade for one shot and a re-time of one sound hit, and it
 cannot be proved by a person reading it from here.
 

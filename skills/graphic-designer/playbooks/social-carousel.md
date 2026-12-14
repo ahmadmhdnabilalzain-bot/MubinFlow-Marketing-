@@ -58,7 +58,7 @@ filter](../frameworks/make-then-filter.md).
    cue). Verify on a device: open a test post in the Arabic account
    and check which edge slide 1 starts on, which way the swipe
    moves, and where the dots sit. Done when the note states the
-   direction seen, or "direction UNVERIFIED".
+   direction seen, or "direction not checked".
 10. Make the Arabic beside the English, composed and not mirrored
    (bilingual playbook). Done when both exist and were looked at
    together.
@@ -66,7 +66,7 @@ filter](../frameworks/make-then-filter.md).
     piece, cropped or extended, never a new idea per platform. Done
     when each placement has a file.
 12. Look at every frame at the size it is met. Done when nothing
-    is unlooked-at, or it is marked UNVERIFIED.
+    is unlooked-at, or it is written "not checked".
 13. Now run the floor, the design slop file in the taste pack and
     the pre-handoff checklist, write alt text per slide and
     language, and export (export playbook). Done when the note and
@@ -149,7 +149,7 @@ One post with routes and three first frames: 2 to 3 hours. A
 - A bilingual audience: two sibling sets, one per language, or one
   stacked set when both must show. Not mirrored art (see bilingual).
 - Where the platform cannot be checked for swipe direction: design the
-  set to work either way and write "direction UNVERIFIED".
+  set to work either way and write "direction not checked".
 
 ## More traps
 

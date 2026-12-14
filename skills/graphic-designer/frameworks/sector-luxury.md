@@ -38,7 +38,8 @@ Layout
 - Pace: fewer, slower frames. A carousel of four beats a carousel of
   ten; hold text a beat longer in motion (`frameworks/screens-at-distance.md`).
 - No price flags, burst shapes, arrows or "new" stickers. A
-  discount layout belongs to a different brand; escalate.
+  discount layout belongs to a different brand; escalate to the
+  Creative Director.
 
 Type and colour
 - One serif or high-contrast display face and one quiet sans, as the
