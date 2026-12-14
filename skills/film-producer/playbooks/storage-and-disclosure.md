@@ -61,5 +61,5 @@ a setting adds a label.
 
 Worked case: a Reel with a brand partner. Rows: label on (Instagram),
 brand account has accepted the request (check before posting). A
-cut-down for YouTube Shorts adds the paid promotion setting. Done when each row names its platform's
-disclosure.
+cut-down for YouTube Shorts adds the paid promotion setting.
+Done when each row names its platform's disclosure.
