@@ -5286,3 +5286,23 @@ The owner's words are in
   a recipe. A capability counts only when its demo stands next to the
   reference. Exams stay as a periodic check, not the goal. No round
   limit (4iu stands).
+
+### 4iw. Design every shared showcase easily, then beyond (owner, 14 Dec)
+
+- **Owner**: "It should be able to design all those websites i shared
+  easily. And do even more advanced designs. You can use runpod. All
+  these need to be mastered." With an advanced-techniques guide:
+  multi-plane 3D and parallax, sticky storytelling, purposeful
+  microinteractions; asymmetric and bento compositions, visual
+  rhyming, contextual hierarchy and optical alignment; conversational
+  and voice touchpoints; sustainable and accessible foundations.
+- **Decided**: every technique in the guide is a capability unit
+  under 4iv. Proof of mastery is technique parity: for each Eleken
+  and Lapa showcase site, the agent builds an ORIGINAL page that uses
+  the same techniques at the same level, judged side by side. Never a
+  copy of a site's design, code or assets. Then pages beyond them.
+- 4dx (no GSAP) stands: the guide's GSAP uses are met with open tools
+  (CSS scroll-driven animations, Motion, Lenis, Theatre.js).
+- Runpod may be used for GPU work (rendering, open image models, GPU
+  benchmarks). Each paid machine is quoted to the owner with its
+  hourly price before it starts (prepaid balance 9.33 USD at 21:10).
