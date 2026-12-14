@@ -7314,3 +7314,19 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - retrieved: 2026-12-14
 - tier: P
 - supports: Source of the GLSL snoise() in the vertex-displacement helper
+## S39611
+- title: npm registry: three 0.187.0 and @types/three
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/three
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Exact pin, peer ranges and typings checked by compiling the starter
+## S39612
+- title: npm registry: @react-three/fiber 9.8.2
+- publisher: npm, Inc.
+- url: https://www.npmjs.com/package/@react-three/fiber
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Pin; Canvas props dpr, frameloop and gl; React 19 peer range

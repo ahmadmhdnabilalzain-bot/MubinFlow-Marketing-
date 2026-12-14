@@ -35,7 +35,7 @@ not build cards, pills, dashboards or browser mock-ups as the subject
 The project builds with Vite base `./`, so it runs from any folder.
 Versions are pinned and GSAP is banned (LEDGER 4dx): scroll is Lenis
 read through a store, reveals are Motion, and the camera is a
-CatmullRom rail [S39600][S39601][S39604][S39605].
+CatmullRom rail [S39611][S39612][S39604][S39605].
 
 ## Swap the subject
 

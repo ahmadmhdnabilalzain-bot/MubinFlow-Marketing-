@@ -82,3 +82,8 @@ then replace every copy string and image slot before building.
   and route states that give feedback; starter `micro-starter`.
 - [Custom shaders](cap-shaders.md): read for a live shader backdrop,
   hover reveal or cursor fluid; starter `cap-shaders-starter`.
+- [Art-directed imagery](cap-imagery.md): read when site images must
+  share one grade and crop; starter `imagery-starter`.
+- [Spatial hero](spatial-starter.md): read for a 3D spatial hero in
+  React Three Fiber with a scroll camera rail; starter
+  `spatial-starter`.
