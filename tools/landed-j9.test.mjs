@@ -1,5 +1,5 @@
 // Checks that unit J9 landed: library files with the method parts, the
-// index and router line, sources S8500 to S8506, 30 or more questions with
+// index and router line, sources S8501 to S8506, 30 or more questions with
 // a third at expert depth and six selection questions, and the script.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -51,10 +51,10 @@ test('the index links every file and the router has its line', () => {
   assert.ok(skill.trimEnd().split("\n").length <= 250);
 });
 
-test('sources S8500 to S8506 are registered and cited', () => {
+test('sources S8501 to S8506 are registered and cited', () => {
   const src = read(path.join(PACK, 'sources.md'));
   const cited = files.map((f) => read(path.join(DIR, f))).join('\n');
-  for (let n = 8500; n <= 8506; n += 1) {
+  for (let n = 8501; n <= 8506; n += 1) {
     assert.match(src, new RegExp(`^## S${n}$`, 'm'), `S${n}`);
     assert.match(cited, new RegExp(`\\[S${n}\\]`), `S${n} never cited`);
   }

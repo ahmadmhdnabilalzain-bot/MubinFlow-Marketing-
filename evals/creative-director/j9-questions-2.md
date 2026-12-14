@@ -32,9 +32,10 @@ Expected answer: Truthful; clear; no omission; fair comparison; full life
 cycle; substantiated.
 File: green-claims.md
 
-### Q25 [core]: is the Green Claims Code UAE law?
-Expected answer: No; it is UK guidance used as method only; UAE rules are in
-compliance, and the UAE fact is got on the day.
+### Q25 [core]: which UAE rules govern an eco claim?
+Expected answer: The general misleading-advertising rules (federal consumer
+law Art 17, regulation Art 8) and media content standards in the compliance
+pack; no green-specific guidance was read, so get the UAE fact on the day.
 File: green-claims.md
 
 ### Q26 [core]: what goes in a claim ledger?

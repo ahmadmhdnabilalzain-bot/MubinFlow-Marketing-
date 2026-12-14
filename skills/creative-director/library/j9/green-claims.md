@@ -3,27 +3,34 @@
 Verified: 2026-12-14
 
 Read when work says eco, green, sustainable, natural, recycled, carbon
-neutral or net zero. UAE rules and permits sit in
-[compliance](../../../compliance/SKILL.md) (consumer protection,
-media content standards, comparative claims); read them first. The
-method below comes from the UK Competition and Markets Authority's
-Green Claims Code; it is not UAE law, so use it as method only and get
-the UAE fact on the day [S8500].
+neutral or net zero. The rule is UAE consumer protection and advertising
+law, held in [compliance](../../../compliance/SKILL.md): read
+[consumer protection](../../../compliance/consumer-protection.md)
+(misleading advertising, Art 17 of the federal law; Art 8 of the
+regulation lists nature, composition, origin, awards, certifications and
+expected results as subjects of a deceptive claim) and
+[media content standards](../../../compliance/media-content-standards.md)
+(no incorrect or misleading claims). I found no UAE ministry or emirate
+guidance specific to environmental claims that I could read today, so
+the method below is [judgment] built on those general rules; get the UAE
+fact on the day.
 
 ## What a top practitioner holds
 
-A green claim is a factual claim. It needs evidence before copy, and
-it is judged by what a consumer takes from it, not by what you meant.
+A green claim is a factual claim. It needs evidence before copy, and it
+is judged by the impression it leaves, not by what you meant; omission
+alone can make an ad misleading.
 
-## The six tests [S8500]
+## The six tests [judgment]
 
 1. Truthful and accurate: the claim is true.
-2. Clear and unambiguous: "eco-friendly" alone is vague; say what.
-3. No omission of important information: if the product helps in one
-   way and harms in another, do not hide the harm.
-4. Fair and meaningful comparison: against what, and on the same basis.
-5. Full life cycle: a claim about the whole must hold across the whole.
-6. Substantiated: evidence exists before it is published.
+2. Clear: "eco-friendly" alone is vague; say what.
+3. Nothing important left out: if one effect helps and another harms,
+   do not hide the harm.
+4. Fair comparison: against what, on the same basis.
+5. Whole product: a claim about the whole must hold across the whole.
+6. Substantiated: a document the client can produce exists before
+   publishing (test report, certificate, supplier datasheet).
 
 ## Method 1: claim ledger
 

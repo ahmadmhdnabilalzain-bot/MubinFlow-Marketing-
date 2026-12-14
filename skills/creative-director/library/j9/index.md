@@ -35,5 +35,5 @@ Files of unit J9 for the creative director. Start with
 - [Studio capacity](studio-capacity.md): sellable hours, Little's law;
   script `scripts/studio-capacity.mjs`.
 
-Sources S8500 to S8506 are in [sources](../../sources.md).
+Sources S8501 to S8506 are in [sources](../../sources.md).
 Questions: evals/creative-director/j9-questions.md, j9-questions-2.md.

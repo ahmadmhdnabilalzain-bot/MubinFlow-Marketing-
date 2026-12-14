@@ -788,15 +788,6 @@
 - retrieved: 2026-12-13
 - tier: P
 - supports: 1in = 96px = 72pt; absolute CSS length units
-## S8500
-- title: Green Claims Code: making environmental claims
-- publisher: Competition and Markets Authority (UK)
-- url: https://www.gov.uk/government/publications/green-claims-code-making-environmental-claims
-- published: 2021-09-20
-- retrieved: 2026-12-14
-- tier: P
-- supports: six principles for environmental claims; UK guidance,
-  method only, not UAE law
 ## S8501
 - title: Understanding SC 2.2.2: Pause, Stop, Hide
 - publisher: W3C WAI
