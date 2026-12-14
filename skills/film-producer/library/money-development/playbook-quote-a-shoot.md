@@ -66,5 +66,5 @@ dated steps. VAT is shown once at the end.
 
 ## Run here
 
-`scripts/price-lines.mjs` on the example's lines; totals matched
-the top sheet.
+`scripts/price-lines.mjs` was run on a four-line file (see
+`budget-lines.md`); the by-kind totals added to the grand total.

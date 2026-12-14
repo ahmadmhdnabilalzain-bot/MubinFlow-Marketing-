@@ -105,6 +105,6 @@ D first; the usage row has the term and the platforms next to it.
 
 ## Run here
 
-`scripts/price-lines.mjs` was run on a four-line file (one sheet
-line, one generated, one shoot, one pass-through): the by-kind
-totals added up to the grand total. No other tool was needed.
+`scripts/price-lines.mjs` was run on a four-line file (sheet 100,
+generated 90, shoot 1,000 for 2, pass-through 300): by-kind totals
+500, 500, 2,400 and 300 added up to the grand total of 3,700.
