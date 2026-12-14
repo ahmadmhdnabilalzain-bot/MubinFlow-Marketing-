@@ -10,8 +10,12 @@ list of installed plugins.
 
 ## Versions to know
 
-WordPress stable is 7.1.5 (released 2026-11-18); majors came in May and
-August 2026 with point releases every one to five weeks. [S75] The
+WordPress stable is 7.2 on the day of this read (2026-12-14), its
+version-check feed offering PHP 7.4 as the floor; the earlier read was
+7.1.5 (2026-11-18), and majors came in May and August 2026 with point
+releases every one to five weeks. [S14801][S75] PHP 8.3 is supported
+until 2027-12-31, 8.4 until 2028-12-31 and 8.5 until 2029-12-31, so a new
+build starts on 8.4 or 8.5 if the host offers it. [S14802] The
 requirements page recommends PHP 8.3 or newer and MariaDB 10.11 or
 MySQL 8.4 or newer, over HTTPS; the old minimums are end of life. [S22]
 Recheck on the day you work.
@@ -99,3 +103,22 @@ Run `--dry-run` before every search-replace; it handles serialised data.
 
 Lean marketing site of five to ten pages: two to four days. Monthly
 care: two to four hours per site. [judgment]
+
+## Choosing
+
+- **Managed host with staging, or a bare server**: managed for any
+  client without a sysadmin; a bare server only when the client's own
+  team patches it monthly. Does not fit: a host with no staging copy
+  or no daily backup.
+- **Block theme, or a classic child theme**: a block theme for a
+  brochure site edited by staff; a classic parent with a child theme
+  for a site with heavy custom templates already built that way.
+- **Page builder, or blocks**: blocks first (lighter, in core);
+  a builder only when the client's team already knows it, with its
+  weight in the budget.
+- **Auto-updates**: on for minor and security core releases; plugins
+  updated on staging first, one batch a week; majors scheduled.
+- **PHP version**: the newest the plugins support; check each plugin's
+  tested-with before moving up.
+- **Trap**: a security plugin that blocks the form webhook or REST
+  routes; test after hardening.

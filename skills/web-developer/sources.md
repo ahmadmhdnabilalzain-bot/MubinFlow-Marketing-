@@ -4928,3 +4928,22 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - tier: P
 - supports: WooCommerce 11.3.2 current stable; requires WordPress 7.0 and
   PHP 7.4; tested up to WordPress 7.1.5
+## S14801
+- title: WordPress core version-check API (current release, PHP and
+  MySQL floor)
+- publisher: WordPress.org
+- url: https://api.wordpress.org/core/version-check/1.7/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: WordPress 7.2 is the current offer on 2026-12-14; the feed
+  lists PHP 7.4 as its minimum
+## S14802
+- title: PHP release cycles and end-of-life dates
+- publisher: endoflife.date (from php.net release data)
+- url: https://endoflife.date/api/php.json
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: PHP 8.3 supported to 2027-12-31, 8.4 to 2028-12-31,
+  8.5 to 2029-12-31, 8.6 to 2030-12-31
