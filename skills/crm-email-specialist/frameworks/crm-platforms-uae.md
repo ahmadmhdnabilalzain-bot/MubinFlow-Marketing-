@@ -27,7 +27,8 @@ Bitrix24
 - WhatsApp inside the CRM: the plan lists omnichannel communications
   with WhatsApp among its features [S87]; the setup steps were not read,
   so confirm the Meta connection on the day [unverified].
-- Price: flat per organisation by plan, billed in USD; a free plan
+- Price: flat per organisation by plan, in the currency the page shows for the
+  UAE; a free plan
   covers 1 to 2 users [S87].
 
 Zoho CRM
@@ -66,8 +67,8 @@ HubSpot
   Business Manager [S89]. Price the 1,000 cap into any campaign plan.
 - Portal lead import: no native connector found; use a webhook or a
   partner app [unverified].
-- Price: per seat and per hub, in USD or local currency; read the
-  live page.
+- Price: per seat and per hub, in the currencies the vendor lists for the
+  UAE; read the live page.
 
 Salesforce
 - Data model: lead, contact, account, opportunity, with the standard
@@ -94,8 +95,7 @@ Salesforce
    [compliance pack](../../compliance/SKILL.md)). If yes, shortlist
    Salesforce (Hyperforce UAE) and Zoho (UAE data centres), and drop
    HubSpot [S83][S84][S82]. Braze and MoEngage list no UAE data
-   centre either; MoEngage's Singapore centre is closed to new
-   onboarding, so it is not an option for a new account
+   centre either, so neither fits that case
    ([Braze and MoEngage](platform-braze-moengage.md)). Done when the
    answer is written with its source.
 2. Count users who will log in daily. Under about 5: a flat-price

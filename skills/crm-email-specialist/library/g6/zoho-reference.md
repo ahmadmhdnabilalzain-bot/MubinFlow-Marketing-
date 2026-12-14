@@ -52,7 +52,7 @@ prices or feature lists on the day: read Zoho's page then.
 5. **Zoho Campaigns and CRM sync** map consent and unsubscribes
    both ways. Trap: an unsubscribe in Campaigns that CRM overwrites.
 6. **Data centre.** Zoho runs regional data centres; the account's
-   domain (.com, .eu and others) is fixed at sign-up. Whether a UAE
+   domain is fixed at sign-up. Whether a UAE
    centre exists was not read today; check before promising residency.
 
 ## Choosing

@@ -47,8 +47,9 @@ Continues crm-email-specialist.md.
   `measurement/SKILL.md`, `document-shapes/optimisation-plan.json`)
 - Incrementality and holdout testing: **held**.
   `crm-email-specialist/library/g6/flow-holdouts.md`
-- Benchmarks for UAE sectors: **thin**. `measurement/benchmarks.md`; no UAE
-  email, WhatsApp and SMS benchmark table
+- Benchmarks for UAE sectors: **held** as method.
+  `crm-email-specialist/library/e3/uae-benchmarks.md`; no UAE table, as no page
+  read gives definition, sample and date
 - Governance, mentoring and review: **held**.
   `crm-email-specialist/playbooks/mentoring-governance.md`
 - Flow go-live and monitoring: **held**.
@@ -60,29 +61,26 @@ Continues crm-email-specialist.md.
 - PDPL, TDRA and electronic marketing rules: **held**.
   `compliance/electronic-marketing.md`,
   `crm-email-specialist/frameworks/privacy-duties.md`
-- Ramadan, Eid and sale calendars in CRM: **thin**.
-  `uae-market/calendar-moving.md`; no CRM calendar of sends, quiet hours and
-  suppression
+- Ramadan, Eid and sale calendars in CRM: **held**.
+  `crm-email-specialist/library/e3/crm-calendar-uae.md`
 - WhatsApp-first buying behaviour: **held**. `crm-email-specialist/uae.md`
-- Arabic names, salutations and gender in merge fields: **thin**.
-  `crm-email-specialist/checklists/pre-send.md`; no merge-field rules for Arabic
-  names, titles and gender
-- Expatriate languages and segment language preference: **thin**.
-  `uae-market/languages.md`; no language-preference capture and routing rule
+- Arabic names, salutations and gender in merge fields: **held**.
+  `crm-email-specialist/library/e3/arabic-merge-fields.md`
+- Expatriate languages and segment language preference: **held**.
+  `crm-email-specialist/library/e3/language-preference.md`
 ### Choosing the approach
 
 **Choosing the approach**
 
-- Choosing channel (email, WhatsApp, SMS) for a message: **thin**.
-  `crm-email-specialist/frameworks/whatsapp-cost-model.md`; no fit and misfit
-  table by purpose and consent
+- Choosing channel (email, WhatsApp, SMS) for a message: **held**.
+  `crm-email-specialist/library/e3/choosing-channel-and-flows.md`
 - Choosing platform for the client's size: **held**.
   `crm-email-specialist/playbooks/small-business-budget.md`,
   `frameworks/crm-platforms-uae.md`
-- Choosing flow set and sequence length: **thin**.
-  `crm-email-specialist/playbooks/core-flows.md`; no rule by business type
-- Recording why alternatives were not used: **thin**. Build sheet; no why-not
-  field
+- Choosing flow set and sequence length: **held**.
+  `crm-email-specialist/library/e3/choosing-channel-and-flows.md`
+- Recording why alternatives were not used: **held**.
+  `crm-email-specialist/library/e3/choosing-channel-and-flows.md`
 
 ## Tools of a top practitioner
 

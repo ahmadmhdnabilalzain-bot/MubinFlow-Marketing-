@@ -221,6 +221,8 @@ performance lead has the sign-off request with checks attached.
   seeds, spam model, IP choice, send time, transactional, attribution,
   holdouts, HubSpot, Zoho, Salesforce, WhatsApp template fields, CDP,
   pipeline reports, Zapier, n8n, push, RCS
+- [E3 UAE content rules](library/e3/index.md): read for Arabic merge
+  fields, language preference, send calendar, benchmarks, bots, callback
 
 ### Reference
 
