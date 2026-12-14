@@ -121,6 +121,19 @@ Non-expert version for the owner: "Visitors turn four of your dishes in
 3D and see every dish with photos. If their phone is old, they see a
 swipeable photo menu instead. Both versions order through WhatsApp."
 
+## Choosing
+
+- **3D menu**: 3 to 12 dishes whose shape sells them (layered, tall,
+  sharing boards). Beats a photo menu only where turning the dish
+  shows something a photograph hides.
+- **Photo menu with a short loop**: drinks that look alike or a venue
+  with no model budget. Say so plainly.
+- **List with a viewer for hero dishes**: a long menu (about 60 items).
+- **Turntable video**: a dish that needs motion but not choice; cheaper
+  than a live model and runs on every phone.
+- Decide by how many dishes the shape sells and who checks the models
+  against the real dish. [judgment]
+
 ## Fits and does not fit
 
 Fits: restaurants with 3 to 12 dishes whose shape sells them.

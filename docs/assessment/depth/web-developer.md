@@ -108,15 +108,15 @@ Line format: `before>after path - what is missing`.
 - 1>1 library/rich/playbook-scroll-story.md - no Choosing; few sources
 - 2>2 library/rich/search-visibility.md - no Choosing
 - 2>2 library/rich/threads-and-budgets.md - no Choosing
-- 0>0 library/w1/3d-camera-and-picking.md - no Choosing; few sources; no traps
-- 0>0 library/w1/3d-configurator-site.md - no Choosing; few sources; no traps
+- 0>2 library/w1/3d-camera-and-picking.md - read; ran; Choosing added
+- 0>2 library/w1/3d-configurator-site.md - read; ran; Choosing added
 - 1>1 library/w1/3d-engine-choice.md - no Choosing; no traps
 - 2>2 library/w1/3d-gltf-pipeline.md - no Choosing
-- 0>0 library/w1/3d-menu-site.md - no Choosing; few sources; no traps
-- 0>0 library/w1/3d-post-and-budgets.md - no Choosing; few sources; no traps
+- 0>2 library/w1/3d-menu-site.md - read; ran; Choosing added
+- 0>2 library/w1/3d-post-and-budgets.md - read; ran; Choosing added
 - 2>2 library/w1/3d-r3f-patterns.md - no Choosing
-- 0>0 library/w1/3d-shaders-glsl-tsl.md - no Choosing; few sources; no traps
-- 1>1 library/w1/3d-three-core.md - no Choosing; no traps
+- 0>2 library/w1/3d-shaders-glsl-tsl.md - read; ran; Choosing added
+- 1>2 library/w1/3d-three-core.md - read; ran; Choosing added
 - 1>1 library/w1/repos-w1.md - no Choosing; no traps
 - 2>2 library/w2/css-scroll-vt.md - no Choosing
 - 2>2 library/w2/cursor-micro.md - no Choosing
@@ -129,9 +129,9 @@ Line format: `before>after path - what is missing`.
 - 1>1 library/w2/repos-w2.md - no Choosing; no traps
 - 2>2 library/w2/rive-lottie.md - no Choosing
 - 2>2 library/w2/scroll-recipes.md - no Choosing
-- 0>0 library/w2/scroll-sequence.md - no Choosing; few sources; no traps
+- 0>2 library/w2/scroll-sequence.md - read; ran; Choosing added
 - 2>2 library/w2/smooth-scroll.md - no Choosing
-- 1>1 library/w2/timing-easing.md - no Choosing; no traps
+- 1>2 library/w2/timing-easing.md - read; ran; Choosing added
 - 2>2 library/w2/type-and-arabic.md - no Choosing
 - 1>1 library/w3/bilingual-and-crawlable-rich-sites.md - no Choosing; no traps
 - 1>1 library/w3/first-frame-and-gates.md - no Choosing; no traps
@@ -189,4 +189,4 @@ Line format: `before>after path - what is missing`.
 - 1>1 tools.md - no Choosing; no traps
 - 1>1 uae.md - no Choosing; no traps
 
-Still at 0 or 1 after D4: 102 files (lines above ending 0 or 1).
+Still at 0 or 1 after D4: 94 files (lines above ending 0 or 1).

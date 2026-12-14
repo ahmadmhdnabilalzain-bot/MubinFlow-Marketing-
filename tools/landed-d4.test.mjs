@@ -49,7 +49,8 @@ test("2 score table covers the pack and records the deepened files", () => {
 
 test("3 evals: enough questions, half expert, a third selection", () => {
   const s = read("evals/web-developer/d4-questions.md") +
-    read("evals/web-developer/d4-questions-2.md");
+    read("evals/web-developer/d4-questions-2.md") +
+    read("evals/web-developer/d4-questions-3.md");
   const n = (s.match(/^### Q\d+/gm) || []).length;
   const ex = (s.match(/^### Q\d+.*\[Expert\]/gm) || []).length;
   const sel = (s.match(/^### Q\d+.*\[Selection\]/gm) || []).length;
