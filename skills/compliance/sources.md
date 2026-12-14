@@ -1625,3 +1625,24 @@ Every source used in this pack. Tags such as [S12] point here.
 - supports: Law 15 of 2020 as amended by Decree-Law 5 of 2023: scope, supplier
   duties, dated Arabic invoice, up to two years and AED 2 million
   for misleading prices; Cabinet Resolutions 56 and 57 of 2024
+
+## S14202
+- title: End of service benefits for workers in the private sector
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/end-of-service-benefits-for-employees-in-the-private-sector
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: gratuity after one year: 21 days a year to five years, 30 after;
+  basic salary only; payment within 14 days; voluntary Savings
+  Scheme contributions 5.83 and 8.33 per cent
+
+## S14203
+- title: Employment contracts: duration and models in the private sector
+- publisher: UAE Government portal (u.ae)
+- url: https://u.ae/en/information-and-services/jobs/sector-of-employment/employment-in-the-private-sector/employment-contracts-duration-and-models-in-the-private-sector
+- published: 2026-12-14
+- retrieved: 2026-12-14
+- tier: P
+- supports: Decree-Law 33 of 2021: fixed-term contracts, probation up to six
+  months, 14 days notice, non-compete up to two years, work models
