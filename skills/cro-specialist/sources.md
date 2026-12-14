@@ -2801,3 +2801,13 @@ Every source behind a tag in this pack. Retrieved on the date shown.
 - tier: P
 - supports: no traffic limits or sampling; 30-day retention, favourites
   and random sample 9 months; nine automatic smart event types
+
+## S20406
+- title: Statsig pricing
+- publisher: Statsig
+- url: https://www.statsig.com/pricing
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Developer free, 2M events, unlimited seats; Pro 150 USD a
+  month, 5M events; CUPED and sequential testing above Developer

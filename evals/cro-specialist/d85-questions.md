@@ -57,3 +57,18 @@ What does NN/g say about how long B2B buyers research?
 Expected answer: Weeks, months or even years, sharing options with
 colleagues for justification and approval (article dated 2016-05-29).
 File: `library/j8/b2b-pages.md`
+
+### D85-Q8 (expert)
+Which A/B platform lines in `tools.md` are unverified, and why?
+
+Expected answer: VWO, Optimizely (help pages returned 404) and Shopify
+Rollouts (redirected to the themes index); they keep earlier readings.
+File: `tools.md`
+
+### D85-Q9 (selection)
+A client with a developer wants free experiments with unlimited seats.
+Which two tiers did the pages show, with their limits?
+
+Expected answer: Statsig Developer (2M events a month, unlimited seats)
+or GrowthBook Starter (three users, unlimited flags and experiments).
+File: `tools.md`

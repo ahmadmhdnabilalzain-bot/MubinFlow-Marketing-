@@ -66,21 +66,27 @@ Re-read today: 2026-12-14 [S15700]-[S15717].
   2023; Google pointed users to third-party testing tools that
   integrate with GA, naming AB Tasty, Optimizely and VWO [S1].
 - What each needs:
-  - VWO: a snippet on the page; sales-led plans; help pages describe
+  - VWO [unverified: 2026-12-14 help page returned 404]: a snippet on
+    the page; sales-led plans; help pages describe
     minimum detectable effect and sample size [S26].
-  - Optimizely: sales-led; documentation recommends running a test for
+  - Optimizely [unverified: 2026-12-14 help page returned 404]:
+    sales-led; documentation recommends running a test for
     at least one business cycle (seven days) [S24] and has a sample
     size calculator [S40].
   - GrowthBook: open source; its FAQ (2026-12-14) says the free Starter
     cloud plan covers up to three users with unlimited flags and
     experiments, and Pro (up to 30 users) adds sequential testing,
     CUPED, sticky bucketing and URL split tests [S20403] [S29].
-  - Statsig: a free developer tier with experiments is offered [S30];
-    client and server SDKs.
+  - Statsig: its pricing page (2026-12-14) lists a free Developer tier
+    with 2M events a month, A/B tests and unlimited seats, and Pro at
+    $150 a month with 5M events and advanced experimentation (its
+    feature table lists CUPED and sequential tests) [S20406] [S30]; 30+
+    SDKs.
   - PostHog Experiments: built on feature flags, within the
     free allowances [S31].
-  - Shopify: Rollouts can schedule and A/B test whole themes,
-    checkout and customer account configurations; it compares entire
+  - Shopify [unverified: the Rollouts help page redirected to the
+    themes index on 2026-12-14]: Rollouts can schedule and A/B
+    test whole themes, checkout and customer account configurations; it compares entire
     set-ups, not single elements [S32].
 - Choosing: Shopify clients with enough traffic use Rollouts for big
   changes; content sites use a client-side tool with a snippet; a

@@ -157,8 +157,8 @@ Format: path, score, what is missing.
 
 ## D85 (wave 8: vendor reads, 2026-12-14)
 
-- 2>2 tools.md - GA4, Clarity, Hotjar, PostHog, GrowthBook read; Optimizely,
-  VWO, Statsig, Shopify Rollouts unread
+- 2>2 tools.md - GA4, Clarity, Hotjar, PostHog, GrowthBook, Statsig read;
+  Optimizely, VWO, Shopify Rollouts pages 404 or redirected [unverified]
 - 2>2 library/j8/prioritisation-models.md - RICE read; PIE originator not found
 - 2>2 library/j8/b2b-pages.md - NN/g dated; Gartner refused (bot check)
 - 2>2 library/j8/saas-activation.md - NN/g dated; no activation source
