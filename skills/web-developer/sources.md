@@ -7110,3 +7110,55 @@ Pages opened and read on the retrieval date; n.d. = no date shown.
 - supports: Rounded full-width hero panel holding a real-time 3D scene
   that scrolls away with the page; three canvases at 1440x900; the
   phone capture timed out under software GL (not measured)
+## S39400
+- title: Studied page: DIKO type and marquee rows
+- publisher: the site owner (observed, not copied)
+- url: https://www.diko.co/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 504px wordmark filling the first screen edge to edge;
+  full-bleed marquee strip with wide serif caps; later band of rows that
+  alternate solid and outlined caps with small icons between words;
+  a new background colour per band (capture, 1440x900 and 375x812)
+## S39401
+- title: Studied page: Joyco type furniture
+- publisher: the site owner (observed, not copied)
+- url: https://joyco.studio/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: X
+- supports: 156px black wordmark beside a three-line right-aligned
+  statement; a thin blue band of mono labels (phone number, bracketed
+  line, coordinates, year) used as page furniture (capture)
+## S39402
+- title: Using the View Transition API (MDN)
+- publisher: Mozilla (MDN)
+- url: https://developer.mozilla.org/en-US/docs/Web/API/View_Transition_API/Using
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: Cross-document transitions need same origin and an
+  `@view-transition` rule with `navigation: auto` in both pages; the
+  pseudo-element tree exists in the destination document; pageswap and
+  pagereveal events expose the transition for per-link naming
+## S39403
+- title: Window pageswap event (MDN)
+- publisher: Mozilla (MDN)
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Window/pageswap_event
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PageSwapEvent exposes `viewTransition` and `activation`
+  (current and destination history entries), the hook used to name only
+  the clicked card
+## S39404
+- title: Fontsource packages: Roboto Flex, Fraunces, Noto Sans Arabic
+- publisher: Fontsource (packages for the upstream open fonts)
+- url: https://fontsource.org/fonts/roboto-flex
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: S
+- supports: Each package ships the SIL Open Font License 1.1 text; the
+  "full" Latin file of Roboto Flex and Fraunces carries every axis; Noto
+  Sans Arabic ships wght and wdth (read from the installed packages)
