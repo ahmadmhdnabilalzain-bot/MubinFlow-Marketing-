@@ -69,17 +69,27 @@ def _script(raw):
     return s
 
 
-def _safe_arg(x):
-    """No absolute path, no .. segment; {work} only as a leading
-    folder, so the script writes and reads inside the work folder.
-    The value of `--opt=value` is held to the same rule."""
-    if x.startswith("-") and "=" in x:
-        x = x.split("=", 1)[1]
+OPT_RE = re.compile(r"^--?[A-Za-z0-9_-]+$")
+
+
+def _path_ok(x):
+    """No absolute path, no .. segment, no backslash; {work} only as a
+    leading folder, so a script stays inside its work folder."""
     if "{work}" in x and not (x.startswith("{work}/")
                               and "{work}" not in x[7:]):
         return False
     return not (x.startswith("/") or ".." in x.split("/")
                 or "\\" in x)
+
+
+def _safe_arg(x):
+    """The whole arg passes the path rule; in `--opt=value` form the
+    option is a plain token and the value passes the rule too."""
+    if x.startswith("-") and "=" in x:
+        opt, value = x.split("=", 1)
+        return bool(OPT_RE.match(opt)) and _path_ok(value) \
+            and "{work}" not in opt
+    return _path_ok(x)
 
 
 def _args(raw):

@@ -103,6 +103,7 @@ class PathArgs(unittest.TestCase):
         validate(blend(args=["{work}/job.json", "--frames", "3:3"]))
         for bad in ("/etc/passwd", "../x", "{work}/../x", "a/{work}/b",
                     "{work}x/y", "{work}/a/../b", "--out=/etc/x",
-                    "--out={work}/../x"):
+                    "--out={work}/../x", "-a/../b=ok",
+                    "--o{work}=1"):
             with self.assertRaises(JobError, msg=bad):
                 validate(blend(args=[bad]))
