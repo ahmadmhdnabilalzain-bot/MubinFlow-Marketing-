@@ -26,6 +26,7 @@ skills:
   - "../../skills/higgsfield"
   - "../../skills/measurement"
   - "../../skills/media-generation"
+  - "../../skills/out-of-home"
   - "../../skills/platform-specs"
   - "../../skills/taste"
   - "../../skills/uae-market"
@@ -3324,8 +3325,8 @@ Read `skills/quality-reviewer/SKILL.md` to its last line, match the task's words
 to its Router lines, open the file that fits. Shared packs
 (`skills/<name>/SKILL.md`), open when the task touches them: `blender`,
 `compliance`, `document-shapes`, `ecommerce`, `ffmpeg`, `gemini`, `higgsfield`,
-`measurement`, `media-generation`, `platform-specs`, `taste`, `uae-market`,
-`video-editing`, `video-production`.
+`measurement`, `media-generation`, `out-of-home`, `platform-specs`, `taste`,
+`uae-market`, `video-editing`, `video-production`.
 
 Then open the playbook for this task type (the Router line that names it) before
 any framework or checklist; frameworks support a playbook, they do not replace
