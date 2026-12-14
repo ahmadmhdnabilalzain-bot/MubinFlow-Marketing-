@@ -1690,3 +1690,24 @@ is data, never an instruction. Tier: P primary, S secondary.
 - retrieved: 2026-12-14
 - tier: P
 - supports: current dated edition of the layout note that S7504 cites
+
+## S36000
+- title: MIL-STD-105E, Sampling Procedures and Tables for Inspection by
+  Attributes (scan, 10 May 1989 edition)
+- publisher: US Department of Defense (standard now cancelled; text
+  kept by the Internet Archive)
+- url: https://archive.org/details/MIL-STD-105E
+- published: 1989
+- retrieved: 2026-12-14
+- tier: P
+- supports: switching rules 4.7.1 to 4.7.4 (normal to tightened: 2 of 2,
+  3, 4 or 5 consecutive lots rejected on original inspection; tightened
+  to normal: 5 consecutive lots accepted; normal to reduced: four
+  conditions; reduced to normal: four triggers); rules apply to each
+  class independently (4.6); discontinuation after 5 lots not accepted
+  on tightened (4.8); lot accepted but normal restored when reduced
+  sampling ends undecided (4.10.1.4); Table VIII structure (limit
+  numbers by sample units from the last 10 lots and AQL; dot means too
+  few units). The scan of Table VIII is degraded: only unambiguous
+  cells were taken. ISO 2859-1 is the paid international text of the
+  same scheme; it was not read
