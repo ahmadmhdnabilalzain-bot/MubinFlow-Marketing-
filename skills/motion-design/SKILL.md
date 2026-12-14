@@ -240,7 +240,8 @@ After the piece exists:
   [type-2](catalogue/type-2.md),
   [canvas-and-3d-1](catalogue/canvas-and-3d-1.md),
   [canvas-and-3d-2](catalogue/canvas-and-3d-2.md),
-  [video-1](catalogue/video-1.md), [video-2](catalogue/video-2.md).
+  [video-1](catalogue/video-1.md), [video-2](catalogue/video-2.md),
+  [vendor-reads](catalogue/vendor-reads.md): browser support, by kind.
 
 Pointed to, never restated: title timing and Arabic lettering
 ([video-editing](../video-editing/SKILL.md)); flashing and screen

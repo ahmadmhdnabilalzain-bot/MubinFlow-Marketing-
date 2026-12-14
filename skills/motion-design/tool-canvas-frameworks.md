@@ -119,6 +119,9 @@ was 840 px wide); size it to fit.
   17 MB, but two runs of the same input were not identical (PSNR 40.9 dB
   on average, 38.7 dB at worst between the two) and the file was
   181 frames, 6.033 s, with 5.97 s of audio. Fine for a timing draft.
+- Read 2026-12-14 [S17802][S17803]: Revideo 0.11.0 (MIT) and its
+  template still pin typescript 5.5.4 and vite ^4.5; the default
+  exporter makes a silent mp4 in the browser and FFmpeg adds the audio.
 - FFmpeg exporter (above): 49 to 62 s, byte-identical across two runs.
   Use it for anything that ships.
 - `outFile` must match the exporter format. Without an exporter set, a

@@ -4,6 +4,7 @@ Techniques 63 to 69 of the [catalogue](index.md): tilt, orbit, particles,
 shader distortion, image hover warp.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - pointer tilt card, card flip: line 15

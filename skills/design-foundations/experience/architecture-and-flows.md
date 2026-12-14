@@ -11,13 +11,17 @@ Verified: 2026-12-14
 ## Architecture
 
 - Organise by the visitor's task, not by the company's departments.
-  Card-sort the page list by the words customers use.
+  Card-sort the page list by the words customers use: an open sort
+  needs at least 15 people, a counted one 30 to 50; test the result
+  with a tree test, not a closed sort [S17803].
 - Depth: at most 3 levels; a page reachable in 3 taps from the home
   page. Breadth: 5 to 7 top-level items [judgment].
 - One page, one job. A service page answers: what, for whom, how much,
   how to book, why trust you.
 - URLs and labels in both languages: `/ar/` and `/en/` mirrors with
   hreflang links to each other; one concept, one label per language.
+- Navigation stays visible on a desktop; a hamburger is for phones
+  [S17804].
 - Home page: value statement, two or three paths (by task), proof, a
   contact. It is a directory, not a brochure.
 - Search for sites with more than about 30 pages or any catalogue.
@@ -26,7 +30,8 @@ Verified: 2026-12-14
 ## Labels
 
 - Verbs for actions ("Book", "Call", "Get a quote"); nouns for places.
-- Avoid "Learn more" and "Click here": name the target ("See the menu").
+- Avoid "Learn more" and "Click here": name the target ("See the menu");
+  a vague label has low information scent [S17805].
 - Same label everywhere for the same thing. Check the Arabic label is
   natural in the Gulf, not a literal translation.
 - Menu names under 14 characters on phones.

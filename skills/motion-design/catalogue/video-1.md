@@ -4,6 +4,7 @@ Techniques 76 to 81 of the [catalogue](index.md): Remotion, HyperFrames,
 Lottie and FFmpeg pieces.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - logo wipe reveal: line 17

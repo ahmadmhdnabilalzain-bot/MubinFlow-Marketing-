@@ -920,3 +920,85 @@ script and measured with fontTools on the downloaded files.
 - tier: P
 - supports: five registered axes, custom axes upper case,
   font-variation-settings redeclaration
+
+## S17800
+- title: Use window size classes (adaptive layouts)
+- publisher: Android Developers
+- url: https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: width classes compact below 600 dp, medium 600 to 839, expanded
+  840 to 1199, large 1200 to 1599, extra large 1600 and up; compact covers
+  99.96 percent of phones in portrait
+
+## S17801
+- title: Responsive images guide
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Guides/Responsive_images
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: srcset with w descriptors and sizes; the browser reads the first
+  true media condition in sizes then picks the matching file; art direction
+  uses picture and media
+
+## S17802
+- title: CSS length: viewport-percentage units
+- publisher: MDN Web Docs
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/length
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: vh equals lvh today; svh, lvh and dvh are the small, large and
+  dynamic viewport units; aspect-ratio widely available
+
+## S17803
+- title: Card Sorting: Uncover Users' Mental Models
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/card-sorting-definition/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: open sort needs at least 15 participants, quantitative 30 to 50;
+  closed sort is for validation and tree testing is preferred to it
+
+## S17804
+- title: Menu-Design Checklist: 17 UX Guidelines
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/menu-design/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: show navigation on larger screens; a hamburger menu is a necessary
+  evil on small screens only; menus in expected places
+
+## S17805
+- title: Information Scent: How Users Decide Where to Go Next
+- publisher: Nielsen Norman Group
+- url: https://www.nngroup.com/articles/information-scent/
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: vague labels such as More or Learn more have low information
+  scent; label, context and images together set the scent
+
+## S17806
+- title: Get started with the Google Fonts API
+- publisher: Google for Developers
+- url: https://developers.google.com/fonts/docs/getting_started
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: stylesheet link, font-display parameter, subset parameter, text=
+  parameter to load only the characters used
+
+## S17807
+- title: Google Fonts CSS API v2
+- publisher: Google for Developers
+- url: https://developers.google.com/fonts/docs/css2
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: variable axis ranges in the request; display parameter, usually
+  set to a value other than auto; text= can cut a file by up to 90 percent

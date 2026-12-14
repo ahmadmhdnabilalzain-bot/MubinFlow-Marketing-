@@ -6,7 +6,8 @@ SVG, a full-screen shader background or a shader transition in WebGL.
 They need no library and no licence; they need a clock they do not own.
 
 Verified: 2026-12-06, in Chromium with software graphics, seeked by
-HyperFrames 0.10.15 and by a 30-line capture loop of my own [S52][S65]
+HyperFrames 0.10.15 (latest 0.10.42, read 2026-12-14 [S17800]) and
+by a 30-line capture loop of my own [S52][S65]
 
 ## The one rule
 

@@ -4,6 +4,7 @@ Techniques 51 to 55 of the [catalogue](index.md): split, stagger, scramble,
 variable axes, kinetic type, Arabic-safe.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - word stagger (any script): line 16

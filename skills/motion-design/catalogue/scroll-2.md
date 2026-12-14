@@ -4,6 +4,7 @@ Techniques 35 to 42 of the [catalogue](index.md): reveal, pin, scrub,
 parallax, horizontal scroll, sequences, masks.
 
 Verified: 2026-12-13
+Vendor reads, 2026-12-14: [vendor-reads.md](vendor-reads.md).
 
 When you need one of these, read from its line:
 - clip-path image reveal, line mask reveal: line 15
