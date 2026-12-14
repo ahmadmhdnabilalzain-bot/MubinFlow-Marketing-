@@ -103,3 +103,19 @@ pack, advertiser and creator permits file:
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- TikTok and Instagram: fit reach to under-35 residents and visual
+  retail, food, travel; Reels and short video before static.
+- LinkedIn: fits B2B, recruitment and finance; its reach counts
+  registered members, so read it as a ceiling.
+- Snapchat: fits an Emirati youth brief on a small test; not a fit
+  for a mass-reach plan.
+- Google Search: fits intent in any category and the Arabic-versus-
+  English test from the client's own queries.
+- WhatsApp: fits pre-sale questions and order updates; a click-to-chat
+  link, never WhatsApp voice (see calls note).
+- Rule: start from where the client's buyers already are in the
+  client's analytics; use the table here only to choose the test,
+  not the budget split.

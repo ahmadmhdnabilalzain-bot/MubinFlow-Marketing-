@@ -1,6 +1,6 @@
 # Culture and values
 
-Verified: 2026-12-06
+Verified: 2026-12-14
 
 Read when judging whether content, imagery or an offer is appropriate,
 and why. Every rule below carries its reason.
@@ -90,3 +90,18 @@ the law itself sits in `compliance`.
 
 Guidance for marketers, not legal advice; check the primary source and note the
 date read before acting.
+
+## Choosing
+
+- Heritage imagery (dallah, falcon, dunes): fits hospitality, food and
+  National Day content made specifically and locally; not a fit as a
+  stock cliché for a tech or finance brand.
+- Ramadan tone: communal and giving for family, food, retail; for a
+  category with no Ramadan role (a gym, B2B software) stay quiet in
+  daytime and publish useful content after iftar.
+- Charity or giving hook: only through a licensed partner; otherwise
+  use a gift-in-kind the client itself provides and say so.
+- Price promise in Ramadan on essentials: check the Ministry cap first;
+  the 2026 consumer-protection amendment lets the minister fix
+  temporary prices and requires refund of any excess (see the
+  compliance consumer protection file).
