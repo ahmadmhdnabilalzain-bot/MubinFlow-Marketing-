@@ -221,6 +221,17 @@ date and `[unverified]`, and your report lists the page.
   foundry.
 - D89 (S20800+): continue D81: platform-specs, app-marketing and
   ecommerce files still at 2; D81 reached only seven.
+- D90 (S20900+): performance-lead files D63 left at 2 or below
+  (weekly-review, kpis-and-guardrails, budget-allocation; m14
+  funnel-cro-handoff, team-and-commercial, video-ctv-audio,
+  example-wasl; rejected-practices, lead-quality-loop and the others
+  its report lists).
+- D91 (S21000+): quality-reviewer files D67 left at 2 and the
+  review-method files it did not re-read (approach-fit to
+  acceptance-sampling): read each and score it honestly.
+- D92 (S21100+): community-manager j5 whatsapp-business-setup and m11
+  comment-section-tactics, content-formats, posts-pins-and-starters
+  (TikTok and Instagram pin help; try `fetch_content`).
 
 ## One fact, one place
 
