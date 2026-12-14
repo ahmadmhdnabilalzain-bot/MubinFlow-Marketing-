@@ -7,11 +7,11 @@ were read in full and deepened today; the rest were scored from
 their headings, source tags and length, a skim not a full read.
 Format: path, score now (was), gap.
 
-- `adapter-and-gaps.md`: 0 (was 0);
-  unsourced; no Choosing; no traps
+- `adapter-and-gaps.md` (read): 2 (was 0);
+  unsourced; no traps
 - `arabic-and-gulf.md`: 2 (was 2);
   no Choosing
-- `audio-isolation-and-effects.md`: 1 (was 1);
+- `audio-isolation-and-effects.md` (read): 1 (was 1);
   no Choosing; no traps
 - `dialogue.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
@@ -31,8 +31,8 @@ Format: path, score now (was), gap.
   no Choosing
 - `pricing-and-quotas.md`: 2 (was 2);
   no Choosing
-- `prompting-and-audio-tags.md`: 1 (was 1);
-  few sourced settings; no Choosing
+- `prompting-and-audio-tags.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `recipes.md`: 2 (was 2);
   no traps
 - `sound-effects.md` (read): 3 (was 2);
@@ -43,12 +43,12 @@ Format: path, score now (was), gap.
   no traps
 - `terms-and-rights.md`: 1 (was 1);
   no Choosing; no traps
-- `transcription-and-alignment.md`: 1 (was 1);
-  no Choosing; no traps
+- `transcription-and-alignment.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `voice-design.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
-- `voice-job-router.md`: 1 (was 1);
-  no Choosing; no traps; advanced methods thin
+- `voice-job-router.md` (read): 2 (was 1);
+  no traps
 - `voice-settings.md` (read): 3 (was 2);
   none found; settings re-read 2026-12-14
 - `voices.md`: 2 (was 2);

@@ -9,12 +9,12 @@ Format: path, score now (was), gap.
 
 - `ad-libraries.md` (read): 1 (was 2);
   no Choosing
-- `adapter.md`: 1 (was 1);
-  few sourced settings; no Choosing; no traps
+- `adapter.md` (read): 2 (was 1);
+  few sourced settings; no traps
 - `bulk-and-pagination.md`: 1 (was 1);
   no Choosing; no traps
-- `credits-and-costs.md`: 1 (was 1);
-  no Choosing; no traps; advanced methods thin
+- `credits-and-costs.md` (read): 2 (was 1);
+  no traps
 - `errors-and-recovery.md`: 2 (was 2);
   no Choosing
 - `facebook.md`: 1 (was 1);
@@ -25,24 +25,24 @@ Format: path, score now (was), gap.
   no Choosing
 - `integrations.md`: 1 (was 1);
   no Choosing; no traps; advanced methods thin
-- `linkedin.md`: 1 (was 1);
-  few sourced settings; no Choosing; no traps; advanced methods thin
+- `linkedin.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `other-platforms.md` (read): 2 (was 2);
   no traps
 - `reading-the-data.md`: 2 (was 2);
   no Choosing
 - `recipes-community.md`: 1 (was 1);
   no Choosing; no traps
-- `recipes-competitors.md`: 1 (was 1);
-  few sourced settings; no Choosing; no traps
+- `recipes-competitors.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `recipes-trends.md` (read): 3 (was 1);
   none found; settings re-read 2026-12-14
 - `routes.md`: 2 (was 2);
   no traps; advanced methods thin
 - `terms-and-privacy.md`: 2 (was 2);
   no Choosing
-- `tiktok.md`: 1 (was 1);
-  no Choosing; no traps
+- `tiktok.md` (read): 3 (was 1);
+  none found; settings re-read 2026-12-14
 - `uae-use.md` (read): 1 (was 1);
   no Choosing; no traps
 - `x-twitter.md` (read): 1 (was 1);

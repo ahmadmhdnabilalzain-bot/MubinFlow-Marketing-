@@ -11,8 +11,8 @@ Format: path, score now (was), gap.
   no Choosing
 - `advanced-methods.md`: 2 (was 2);
   no Choosing
-- `analytics.md`: 2 (was 2);
-  no Choosing
+- `analytics.md` (read): 3 (was 2);
+  none found; settings re-read 2026-12-14
 - `captions-and-first-comment.md`: 2 (was 2);
   no Choosing
 - `comments-api.md` (read): 3 (was new);
@@ -31,8 +31,8 @@ Format: path, score now (was), gap.
   no Choosing
 - `instagram-posting.md`: 2 (was 2);
   no Choosing
-- `limits-against-native.md`: 1 (was 1);
-  no Choosing; no traps
+- `limits-against-native.md` (read): 2 (was 1);
+  no traps
 - `media-and-uploads.md`: 2 (was 2);
   no Choosing
 - `other-platforms-posting.md`: 2 (was 2);
@@ -43,9 +43,9 @@ Format: path, score now (was), gap.
   no Choosing
 - `pricing-and-cost.md`: 2 (was 2);
   no Choosing
-- `rate-limits-and-caps.md`: 2 (was 2);
-  no Choosing
-- `scheduling-and-queues.md`: 2 (was 2);
+- `rate-limits-and-caps.md` (read): 3 (was 2);
+  none found; settings re-read 2026-12-14
+- `scheduling-and-queues.md` (read): 2 (was 2);
   no Choosing
 - `scopes-and-access.md`: 2 (was 2);
   no Choosing

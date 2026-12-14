@@ -1,6 +1,6 @@
 # Isolation, voice changer and effects
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 The product's code calls isolation and the voice changer, not
 audio effects or dubbing Studio (see
@@ -93,3 +93,33 @@ Rules [judgment]:
 ## Dubbing
 
 See [dubbing.md](dubbing.md).
+
+## Traps
+
+- Isolating a file that is already clean: the process can leave watery
+  consonants for nothing. Listen first; isolate only noisy sources.
+- Isolating twice, or isolating then changing the voice with
+  `remove_background_noise` on: stacked processing; pick one cleaner.
+- A voice changer on a flat read hoping for performance: it keeps the
+  performance, so a flat input stays flat.
+- Uploading a recording with music under it to the changer: the copyright
+  check can refuse it with `copyrighted_material_detected`.
+- Setting `accent_strength` for an Emirati or Gulf accent: no Arabic
+  accent is on the list.
+- A 12-minute recording sent whole: the changer takes 5 minutes a
+  segment; cut at sentence ends first.
+
+## Choosing
+
+- Noisy testimonial, voice is the right one: isolation, then the edit.
+- Right words and timing, wrong voice, both consents held: voice
+  changer at defaults; add `accent_strength` only between close
+  accents (American to British), never to fake Arabic.
+- Singing or a hummed jingle to a brand voice: changer in `singing`
+  mode with clean vocals and several takes, then the music team.
+- Phone call, radio or room sound on a generated line: `audio_effects`
+  for a quick deliverable; the editor's own filters when a person
+  mixes the file.
+- Not suited: isolation to separate music from speech (it keeps
+  speech only), and any use of the changer to imitate a real
+  person without consent.

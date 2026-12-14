@@ -7,8 +7,8 @@ were read in full and deepened today; the rest were scored from
 their headings, source tags and length, a skim not a full read.
 Format: path, score now (was), gap.
 
-- `adapter.md`: 2 (was 2);
-  no Choosing
+- `adapter.md` (read): 3 (was 2);
+  none found; settings re-read 2026-12-14
 - `api-lifecycle.md`: 1 (was 1);
   no Choosing; no traps
 - `apps-genjutsu-and-studios.md`: 0 (was 0);
