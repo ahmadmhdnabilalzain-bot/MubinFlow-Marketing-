@@ -590,3 +590,150 @@ S reputable secondary, X practitioner or vendor.
 - supports: key of 8 to 128 characters hosted as a UTF-8 file; up to
   10,000 URLs per POST; 200 on success; keyLocation limits scope to
   the key file's folder
+
+## S14050
+- title: Overview of OpenAI Crawlers
+- publisher: OpenAI
+- url: https://platform.openai.com/docs/bots
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: OAI-SearchBot, GPTBot, ChatGPT-User and OAI-AdsBot are
+  independent settings; about 24 hours for robots.txt change to reach
+  search; ChatGPT-User robots.txt may not apply; OAI-AdsBot checks ad
+  landing pages and is not used for training; per-bot IP JSON files
+
+## S14051
+- title: How site owners can block Anthropic crawlers
+- publisher: Anthropic Support
+- url: https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: ClaudeBot training, Claude-User user requests,
+  Claude-SearchBot search quality; disabling the last two may reduce
+  visibility; robots.txt and Crawl-delay honoured
+
+## S14052
+- title: Perplexity crawlers
+- publisher: Perplexity
+- url: https://docs.perplexity.ai/guides/bots
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: PerplexityBot for search, not training; Perplexity-User for
+  user actions, generally ignores robots.txt; published IP ranges
+
+## S14053
+- title: Tell Google about localized versions of your page
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/specialty/international/localized-versions
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: HTML, HTTP header and sitemap methods are equivalent; each
+  version lists all versions including itself; x-default for unlisted
+  languages; sitemap form needs xhtml namespace
+
+## S14054
+- title: AI Mode availability and how it works
+- publisher: Google Search Help
+- url: https://support.google.com/websearch/answer/16011537
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AI Mode supported in the United Arab Emirates and in
+  Arabic; query fan-out splits a question into subtopics searched at
+  once
+
+## S14055
+- title: Searching the web with ChatGPT
+- publisher: OpenAI Help Center
+- url: https://help.openai.com/en/articles/9237897-chatgpt-search
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: web search works signed out; approximate IP location, device
+  location optional and off by default; queries may be rewritten and
+  sent to search partners; memory may shape the query; citations can
+  be incomplete or wrong
+
+## S14056
+- title: Optimizing your website for generative AI features on Google Search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/appearance/ai-features
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: AI features rooted in core ranking; RAG and query fan-out;
+  AEO and GEO are SEO; eligibility needs indexed, snippet-eligible and
+  inclusion setting in Search Console; commodity versus non-commodity
+  content; Merchant Center and Business Profiles help; separate pages
+  per fan-out query can breach scaled content abuse policy
+
+## S14057
+- title: Spam policies for Google web search
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/essentials/spam-policies
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: link spam examples (buying or selling links, products for
+  links, advertorials with optimised anchors, low-quality directories,
+  widget and footer links, forum signatures, required links);
+  sponsored and nofollow qualify paid links
+
+## S14058
+- title: Qualify your outbound links to Google
+- publisher: Google Search Central
+- url: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rel sponsored for paid placements, rel ugc for user content,
+  nofollow when others do not apply
+
+## S14059
+- title: Removals and SafeSearch reports tool
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/9689846
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: temporary block lasts about six months; blocking does not
+  stop crawling; owned property only; unreachable URL makes the
+  request expire
+
+## S14060
+- title: Request to have your personal content removed from Google Search
+- publisher: Google Search Help
+- url: https://support.google.com/websearch/answer/3143948
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: separate request route for personal content; site-owner
+  removal is picked up in normal updating; outdated content refresh
+  tool; legal removals have their own route
+
+## S14061
+- title: Generative AI performance report (Search)
+- publisher: Google Search Console Help
+- url: https://support.google.com/webmasters/answer/16984139
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: rolled out to all properties 31 August 2026; clicks,
+  impressions and CTR for AI Overviews and AI Mode; by page, device,
+  country; absent if excluded or too few impressions; Labs experiments
+  and the Gemini app not included
+
+## S14062
+- title: Introducing AI Performance in Bing Webmaster Tools Public Preview
+- publisher: Microsoft Bing Webmaster Blog
+- url: https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview
+- published: 2026-02
+- retrieved: 2026-12-14
+- tier: P
+- supports: total citations, average cited pages per day, grounding
+  queries sample, page-level citation counts, visibility trend; counts
+  citations not ranking; IndexNow keeps content fresh

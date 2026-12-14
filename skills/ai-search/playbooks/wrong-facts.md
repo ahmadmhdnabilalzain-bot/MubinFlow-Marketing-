@@ -1,6 +1,6 @@
 # Playbook: wrong facts about a brand in AI answers
 
-Verified: 2026-12-06. Trigger: an AI answer states something false about
+Verified: 2026-12-14. Trigger: an AI answer states something false about
 the client (wrong hours, price, service, ownership, reputation).
 
 ## Steps
@@ -36,6 +36,62 @@ maintenance mandate.
      incorrect [S40]. No product publishes a guaranteed correction
      time [judgment].
 6. **Re-test** weekly for six weeks. Log results.
+
+
+## Settings read 2026-12-14
+
+- Google Removals tool: only for URLs in a Search Console property
+  you own; a successful request lasts about six months; it hides the
+  result and does not stop crawling, so a page can return after it
+  expires unless it is removed, noindexed or password-protected;
+  a URL that is unreachable (404, 502, 503) makes the request
+  expire [S14059].
+- For personal content (private or sexual content about a person)
+  Google has its own request route, separate from the tool; the
+  owner's removal of the page is picked up on the next normal update
+  and the "Outdated content" refresh tool can speed it [S14060].
+- ChatGPT search: citations can be incomplete, outdated or wrong, and
+  queries may be rewritten and sent to search partners; open the
+  cited source first [S14055].
+- Google's AI features pull from the index, so a corrected indexed
+  page is the lever; no vendor lists a guaranteed correction time
+  [S14056].
+
+## Advanced methods
+
+1. Error taxonomy. Tag each error as stale (old page), conflict (two
+   sources disagree), mix-up (namesake), invented (no source) or
+   inferred (from price or reviews); the fix differs by tag.
+2. Source-of-truth page. One dated page lists the brand's facts
+   (address, hours, licence, services, price basis) and is linked
+   from the profiles; every other source is aligned to it.
+3. Recrawl proof. After a fix, inspect the live URL in Search
+   Console and request indexing for the one page; log the date.
+4. Propagation window. Re-test weekly for six weeks across products,
+   because each refreshes on its own schedule; log the date the
+   answer changed.
+5. Namesake split. For a name clash, add disambiguating text (town,
+   service, licence) to titles, the About page and profiles.
+6. Escalation line. A claim of fraud, a health or safety harm, or a
+   named person goes to the client and counsel before any step.
+
+## More Choosing
+
+- Brief: stale hours from a directory. Fix the directory first, then
+  the page; no product report needed.
+- Brief: invented fact, no cited source. Strengthen the true fact on
+  owned pages and profiles; use in-product feedback once.
+- Brief: harmful page the client owns. Use the Removals tool and
+  remove the page; why not the tool alone: the block lasts about six
+  months [S14059].
+- Brief: defamatory third-party page. Stop and escalate; do not
+  use the Removals tool, which is for owned sites.
+
+## More traps
+
+- Using the Removals tool for a page that should be fixed, not hidden.
+- Re-dating a page to look fresh without changing the fact.
+- Expecting one product's correction to reach the others.
 
 ## Decision points
 

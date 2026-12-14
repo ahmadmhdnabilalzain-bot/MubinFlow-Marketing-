@@ -1,6 +1,6 @@
 # Arabic query variants and dialect prompt sets
 
-Verified: 2026-12-10
+Verified: 2026-12-14
 
 Read when building the fixed prompt set for an Arabic or bilingual
 client, or when an Arabic answer differs from the English one. The
@@ -63,6 +63,61 @@ and dates.
 - Where the product does not answer Arabic at all, report "not
   supported in this product on this date" and stop; do not score
   it as a failure.
+
+
+## Product settings read 2026-12-14
+
+- Google AI Mode lists the United Arab Emirates among supported
+  countries and Arabic among supported languages [S14054].
+- AI Mode splits a question into subtopics and searches each at once
+  (query fan-out) [S14054]; so one Arabic prompt may trigger searches
+  in other forms or languages. Log the cited pages, not only the
+  answer text.
+- ChatGPT search works signed out, uses an approximate location from
+  the IP address, and optional device location is off by default
+  [S14055]. A prompt run from a UAE IP is not the same as one run
+  from a London office; log the location setting.
+- ChatGPT may rewrite the query into targeted queries sent to search
+  partners, and with memory on may add saved facts to the query
+  [S14055]. Run tests logged out, memory off, so one person's
+  history does not shape the answer.
+- Answers and citations can be incomplete or outdated; open each
+  cited page before scoring it [S14055].
+
+## Advanced methods
+
+1. Intent ledger. One row per intent with the five forms, the page
+   expected to answer it, and the fact it must contain; the ledger
+   is frozen for a quarter so scores stay comparable.
+2. Form-gap read. Compute the appearance rate per form; the largest
+   gap between MSA and Gulf colloquial is the finding, not the mean.
+3. Citation language matrix. For each form count cited pages by page
+   language; an Arabic prompt answered by English sources points to
+   a thin Arabic page.
+4. Variance control. Run each prompt three times on separate days and
+   report the range; a single run is an anecdote.
+5. Attested-phrase hygiene. Only use colloquial phrases confirmed by
+   the gulf-reader check; an invented phrase tests the tester.
+6. Search-volume anchor. Rank intents by Search Console impressions
+   in Arabic and English where the client has data, so the set
+   follows real demand, not the writer's taste.
+
+## More Choosing
+
+- Brief: Arabic-speaking audience, shop. Full five forms; Arabizi
+  only if logs or Search Console show Latin-letter Arabic.
+- Brief: expat-heavy audience, English-first. English and mixed forms
+  first, MSA second. Why not Gulf colloquial first: demand is lower.
+- Brief: client wants a "ranking in AI" number. Give appearance rate
+  per form with its range. Why not one score: it hides the failing form.
+
+## More traps
+
+- Running prompts on a signed-in account with memory on.
+- Blending Arabic and English runs into one rate.
+- Using a VPN exit outside the UAE and calling it UAE results.
+- Counting an answer as present when the brand appears only in the
+  prompt text.
 
 Guidance for marketers, not legal advice.
 

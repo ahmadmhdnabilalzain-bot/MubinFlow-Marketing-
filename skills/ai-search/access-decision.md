@@ -1,6 +1,6 @@
 # The access decision
 
-Verified: 2026-12-06. Use with [crawlers and access](crawlers-and-access.md).
+Verified: 2026-12-14. Use with [crawlers and access](crawlers-and-access.md).
 The decision is the client's; you prepare it and they sign it off.
 
 ## The rule of three questions
@@ -75,6 +75,66 @@ The decision is the client's; you prepare it and they sign it off.
   and check that the search bots still reach the site [S23].
 - Brief: Google-only exclusion. Use the Search Console setting, not
   robots.txt [S30]; it removes links and impressions there too.
+
+## Vendor settings read 2026-12-14
+
+- OpenAI: OAI-SearchBot (ChatGPT search), GPTBot (training),
+  ChatGPT-User (user actions) and OAI-AdsBot (checks landing pages
+  of ads submitted on ChatGPT; its data is not used for training).
+  Each setting is independent. A robots.txt change can take about 24
+  hours to reach search. If both bots are allowed, one crawl may
+  serve both uses. ChatGPT-User acts for a user, so robots.txt rules
+  may not apply, and it does not decide Search inclusion [S14050].
+- OpenAI publishes IP lists per bot as JSON files; allow requests
+  from them where a firewall is in place [S14050].
+- Anthropic: three robots. ClaudeBot (training), Claude-User (user
+  requests) and Claude-SearchBot (search quality). Disabling the
+  last two may reduce visibility; the bots honour robots.txt and
+  Crawl-delay [S14051].
+- Perplexity: PerplexityBot surfaces sites in search and is not used
+  for foundation-model training; Perplexity-User acts for a user and
+  generally ignores robots.txt [S14052].
+- Consequence: a robots.txt line does not stop a user-fetch bot. To
+  refuse user fetches, the control is a firewall rule or login, and
+  the price is absence from those answers [S14050][S14052].
+
+## Advanced methods
+
+1. Bot-by-bot table. One row per bot: purpose (search, user,
+   training, ads), robots.txt effect, IP list URL, the client's
+   decision, date and who signed. Re-read each vendor page at every
+   review; new bots appear.
+2. Log proof. After a change, grep 14 days of logs for each bot's
+   name and status code; a 403 or 429 on an allowed bot is a rule
+   fault (the seo-specialist pack has a log file playbook).
+3. Spoof check. A request with a bot name from an IP not on the
+   vendor's list is not the bot; do not count it as traffic and do
+   not allow-list by name alone.
+4. Layer order. Decide at robots.txt, check the CDN or WAF second,
+   the origin last; a rule at a lower layer can undo the first.
+5. Change window. Because search may take about 24 hours to adjust,
+   test on a Monday and read logs on Wednesday [S14050].
+
+## More Choosing
+
+- Brief: brand with ads on ChatGPT. Do not block OAI-AdsBot: the ad
+  landing page check needs it [S14050]. Why not a blanket OpenAI
+  block.
+- Brief: legal or privacy duty to keep a section private. Login,
+  not robots.txt, because user-fetch bots may not obey it [S14050].
+  Why not a Disallow: it is a request.
+- Brief: "block training only". Disallow GPTBot, ClaudeBot,
+  Google-Extended, Applebot-Extended, CCBot; keep search and user
+  bots. Why not blocking by IP: the bot cannot read the opt-out.
+
+## More traps
+
+- Listing Perplexity-User as controlled by robots.txt: it generally
+  is not [S14052].
+- Assuming ChatGPT search inclusion follows ChatGPT-User rules; it
+  follows OAI-SearchBot [S14050].
+- Allow-listing by user-agent string only, which anyone can forge.
+
 ## Failure modes
 
 - A blanket "Block AI bots" firewall rule that also blocks search bots.

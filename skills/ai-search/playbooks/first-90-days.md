@@ -1,6 +1,6 @@
 # Playbook: the first 90 days
 
-Verified: 2026-12-06. Trigger: the audit is signed off and the client has
+Verified: 2026-12-14. Trigger: the audit is signed off and the client has
 approved the plan. Sequence by what blocks,
 what is Firm, then what is Plausible and testable.
 
@@ -42,6 +42,58 @@ what is Firm, then what is Plausible and testable.
 3. Report what moved, what did not, what was not measurable.
 4. Choose the next quarter by evidence tier
    ([evidence table](../evidence-table.md)).
+
+
+## Report settings read 2026-12-14
+
+- Google's generative AI performance report (rolled out to all
+  properties on 31 August 2026) gives clicks, impressions and CTR for
+  AI Overviews and AI Mode by page, device and country. It shows
+  nothing if the property is excluded from the features or has too
+  few impressions, and it leaves out Search Labs experiments and the
+  Gemini app [S29][S14061].
+- Bing Webmaster Tools AI Performance (public preview): total
+  citations, average cited pages per day, a sample of grounding
+  queries, page-level citation counts and a trend line. It counts
+  citations, not rank or placement, and the grounding queries are a
+  sample [S28][S14062].
+- IndexNow tells participating engines when pages are added, updated
+  or removed, so answers can use the current version [S14062].
+- OpenAI search can take about 24 hours to reflect a robots.txt change
+  [S14050].
+
+## Advanced methods
+
+1. Day-0 export. On day 1 export both reports and the prompt-set
+   baseline; keep them dated and unedited.
+2. Experiment cells. Split the top 10 pages into two groups of 5;
+   change one group, keep one as a control for 60 days.
+3. Weekly leading list: indexed share of key pages, bot status codes,
+   AI impressions (Google) and citations (Bing), prompt-set mention
+   rate with its range.
+4. Block-aware schedule. Hold content rewrites until the bot access
+   check passes twice in a row 7 days apart.
+5. Day-90 decision grid. For each action: moved, did not move, not
+   measurable, next. Choose next quarter by evidence tier.
+6. Recording rule. Each action has an owner, a date, a URL list and
+   the metric it should move.
+
+## More Choosing
+
+- Brief: Google-first audience. Lead with the generative AI report
+  and indexing; Bing items after.
+- Brief: B2B with low Google AI exposure. Spend more of days 46 to 75
+  on third-party sources that answers cite.
+- Brief: local business. Days 15 to 45 start with the profile and
+  business listings before page rewrites.
+- Brief: one-person team. Do the leading list weekly and one change
+  per fortnight.
+
+## More traps
+
+- Reading CTR in the AI report as comparable with classic CTR.
+- Treating Bing citations as traffic.
+- Changing ten things at once, then crediting the one you liked.
 
 ## Rules
 
