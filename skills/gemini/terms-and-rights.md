@@ -1,6 +1,7 @@
 # Terms and rights
 
-Verified: 2026-12-14. Pages: [S12][S3][S6][S1][S10].
+Verified: 2026-12-14 (terms page effective 23 March 2026).
+Pages: [S12][S3][S6][S1][S10].
 
 ## Which tier, which rule
 
