@@ -92,6 +92,7 @@ export const MARKETING_ITEM_WORDS: readonly string[] = ["slots",
 /** The stated words that are matched against nothing: limits, times,
  * rules, wording. */
 export const MARKETING_OTHER_WORDS: readonly string[] = ["limits", "owner",
+  "moderation classes",
   "end date", "trigger", "hours", "frequency cap", "stop rules", "wording",
   "send times", "named recipients", "budget limits", "bid limits",
   "test reserve", "step size", "envelope", "documents", "recipients",

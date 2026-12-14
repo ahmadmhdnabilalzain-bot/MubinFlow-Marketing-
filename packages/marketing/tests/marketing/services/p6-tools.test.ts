@@ -201,7 +201,8 @@ const reply = (over = {}) => ({ client: CLIENT, conversation: uid(70),
   replyClass: "praise", ...over });
 const RULES = standing("reply-rules", CLIENT, { level: 1,
   limits: undefined, states: {
-  "reply classes": "praise", platforms: "instagram", limits: "none" } });
+  "reply classes": "praise", "moderation classes": "praise",
+  platforms: "instagram", limits: "none" } });
 
 describe("reply_send and comment_moderate", () => {
   const mk = (agent = "community-manager") => rig("community-rules", agent,
