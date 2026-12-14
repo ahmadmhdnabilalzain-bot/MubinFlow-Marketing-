@@ -198,6 +198,36 @@ the "quick" check passes (about 11 minutes).
 
 ### Progress since hand-over (newest first)
 
+#### 14 December, 21:05 UTC (4it: train the web agent, not the page)
+
+- Owner decision 4it: no more fix rounds on mubinflow.ae or Marketing
+  heroes. All hero labs (A, B, C, ae) are stopped. A miss means the
+  agent lacks knowledge: train the pack, examine it, then build fresh.
+- Merged into the integration branch (draft PR #42):
+  - `library/craft/`: layout, type and motion recipes (tokens, beat
+    sheet, screens, phone, type signature, state matrix, motion,
+    techniques, bidi), proven in `lab/craft-layout/`; and 3D recipes
+    (studio look, materials, object craft, glTF, screens, post,
+    scroll, portrait fit, poster fallback, perf tier, showcase
+    patterns), proven in `lab/craft-3d/`.
+  - `library/bar/`: showcase atlas, about 100 Eleken and Lapa sites
+    opened on their own domains, tiered, with findings.
+  - `evals/web-developer/build-exam*.md`: three fictional UAE briefs,
+    judging (checker gate, then three cold reviewers: median 8.5 or
+    more, none below 8, all 21 items) and the review prompt.
+  - `tools/site-bar-check.mjs`: mechanical checks for the bar.
+  - SKILL.md routes `library/bar/index.md` and `library/craft/index.md`
+    (249 lines).
+- Running: checker calibration (`claude/bar-check-calibrate`); it
+  failed the reference sites, so it is being fixed before the exam
+  uses it. 3D lab polish (`claude/craft-3d-polish`).
+- Next: merge both, merge PR #42, then the trained agent sits the
+  build exam. A fail fixes the pack, not the page. After a pass,
+  fresh builds of mubinflow.ae (reuse `sectors.ts`, real screens and
+  contact form from `claude/mubinflow-ae-redesign`) and Marketing.
+- Note: `tools/landed-web-w4.test.mjs` "nothing under packages or
+  apps" fails locally only when the old base ref is fetched; CI skips.
+
 #### 14 December, 20:05 UTC (no VAT, minimum bar, eight products)
 
 - Owner decisions 4io to 4is: no VAT on agency prices; the search
