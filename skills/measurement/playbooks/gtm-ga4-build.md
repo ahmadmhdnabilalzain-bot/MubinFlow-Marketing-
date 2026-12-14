@@ -1,6 +1,7 @@
 # Playbook: GA4 and GTM build, brief to hand-in
 
-Verified: 2026-12-13
+Verified: 2026-12-14 (settings in the steps read against Google's pages;
+the web interface itself was not driven, so menu labels may have moved)
 
 ## Trigger
 
@@ -27,7 +28,8 @@ services, B2B firm. Event names: [taxonomy](../event-taxonomy.md).
    and a number that would change it ([funnel metrics](
    ../funnel-metrics.md)).
 2. **Name the key events.** One business action, one key event, 3 to 6
-   in all [S4111]. Done when each has an owner, a trigger source and
+   in all [judgment]; the platform limit is 30 [S19516]. Done when each has an
+   owner, a trigger source and
    a value (or "none") ([conversions](../ga4-conversions-audiences.md)).
 3. **Create or take over the accounts.** Client login owns GA4 and GTM;
    two administrators; agency staff Editor or Publish [S4130][S4139].
@@ -95,6 +97,38 @@ Pass only if all are true:
 7. Nothing in the container sends an email, phone or name in clear.
 8. No compliance claim in the hand-in; legal questions went to the
    compliance pack.
+
+## Settings this playbook sets, read 2026-12-14
+
+- Data retention: a standard property offers 2 or 14 months for
+  user-level and key event data; the longer choices are for 360 only
+  [S19515]. Step 4's 14 months is therefore the maximum, not a
+  midpoint. Age, gender and interest data keep 2 months whatever you
+  choose [S19515]. Set "Reset user data on new activity" on the same
+  screen on purpose, not by default [S19515].
+- Limits per property: 30 key events, 50 event-scoped custom
+  dimensions, 100 audiences [S19516]. A build that registers a
+  custom dimension for every parameter hits 50 quickly; register
+  only parameters a report needs.
+- GTM permission levels: Read, Edit, Approve, Publish; Approve can
+  create versions but not publish, Edit cannot create versions
+  [S19517]. Give the second reader Approve and the publisher
+  Publish, so step 12 is enforced by the tool and not by habit
+  [judgment].
+- Time zone, currency, session timeout and the rest of step 4 are in
+  [property setup](../ga4-property-setup.md).
+
+## Choosing
+
+- Client wants history for two years: standard properties keep at
+  most 14 months; export to BigQuery from day one
+  ([BigQuery](../ga4-bigquery-and-api.md)) rather than promise it.
+- One person runs the account: Publish for them, and a written
+  second-read step; do not pretend Approve exists for a team of one.
+- Many parameters wanted in reports: pick the 10 that serve the
+  three decisions of step 1; the rest stay in BigQuery.
+- Interim build (no developer): fewer events, tagged "interim", over
+  more events with guessed triggers.
 
 ## Departure rules
 

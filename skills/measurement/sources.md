@@ -2949,3 +2949,62 @@
 - tier: P
 - supports: data needed per customer (x, tx, T); conditional expectation
   equation 3; worked example giving 1.2 purchases
+
+## S19515
+- title: Data retention (Google Analytics)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/7667196
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: standard property retention choices 2 or 14 months; reset on new
+  activity switch
+
+## S19516
+- title: Configuration limits (re-read)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/12229528
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: 30 key events, 50 event-scoped custom dimensions, 100 audiences
+  per property; retention up to 14 months
+
+## S19517
+- title: User permissions (re-read)
+- publisher: Google Tag Manager Help
+- url: https://support.google.com/tagmanager/answer/6107011
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: container permission levels Read, Edit, Approve, Publish and
+  what each can do
+
+## S19518
+- title: Attribution settings (Google Analytics)
+- publisher: Google Analytics Help
+- url: https://support.google.com/analytics/answer/10597962
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: key event lookback: 90 days default, 30 or 60 allowed;
+  acquisition events 30 days or 7; applies to session attribution
+
+## S19519
+- title: About enhanced conversions
+- publisher: Google Ads Help
+- url: https://support.google.com/google-ads/answer/9888656
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: enhanced conversions send first-party data hashed with SHA256
+
+## S19520
+- title: Consent mode for websites
+- publisher: Google Tag Platform
+- url: https://developers.google.com/tag-platform/security/guides/consent
+- published: n.d.
+- retrieved: 2026-12-14
+- tier: P
+- supports: wait_for_update in milliseconds lets an asynchronous banner
+  update consent before tags fire; 500 in the example

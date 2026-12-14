@@ -1,6 +1,6 @@
 # Example: tracking build, Dental clinic, Dubai, two rooms
 
-Verified: 2026-12-13. An invented business; figures are examples.
+Verified: 2026-12-14. An invented business; figures are examples.
 
 ## The business
 
@@ -30,6 +30,27 @@ first visit worth about AED 400; most come from search and Instagram.
 - No server container: ad spend too small to pay for hosting (decision rule).
 - Parameters never carry symptoms, treatment names tied to a person, or any
   health detail; send `service_category` only (compliance pack for the rule).
+
+## Settings read 2026-12-14
+
+- Lookback: Google's attribution page gives 90 days as the default for
+  key events other than first visit or first open, with 30 and 60
+  days as the other choices; the choice also applies to session
+  attribution [S19518]. This build uses 90 days.
+- `waitForUpdate` 500: Google's consent guide shows 500 milliseconds
+  as the wait that lets a slow banner call update before tags fire
+  [S19520]. `updateOnReturn` is our own test, not a vendor setting
+  [judgment]. Consent mode modes: [consent mode](../../gtm-consent-mode.md).
+
+## Choosing
+
+- Health-adjacent pages: send a service category only and keep
+  Google signals off [judgment]; the legal rule is in the compliance
+  pack.
+- Longer decision (consultation first): 90 days; a hygiene visit
+  booked within a week: 30 days is enough.
+- WhatsApp enquiry: an event, not a key event, until chats are
+  matched to bookings by hand or from the clinic system.
 
 ## Plan and checker
 

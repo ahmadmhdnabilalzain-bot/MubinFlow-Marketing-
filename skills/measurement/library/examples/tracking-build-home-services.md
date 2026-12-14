@@ -1,6 +1,6 @@
 # Example: tracking build, Home cleaning and AC servicing, Dubai
 
-Verified: 2026-12-13. An invented business; figures are examples.
+Verified: 2026-12-14. An invented business; figures are examples.
 
 ## The business
 
@@ -27,6 +27,27 @@ the main lead; most customers are on mobile and on Google Search ads.
 - Consent mode advanced; update on return visit tested.
 - Sector lookback 30 days.
 - Weekly check: calls logged by the office against `phone_call` events.
+
+## Settings read 2026-12-14
+
+- Lookback: Google's attribution page gives 90 days as the default for
+  key events other than first visit or first open, with 30 and 60
+  days as the other choices; the choice also applies to session
+  attribution [S19518]. This build uses 30 days.
+- `waitForUpdate` 500: Google's consent guide shows 500 milliseconds
+  as the wait that lets a slow banner call update before tags fire
+  [S19520]. `updateOnReturn` is our own test, not a vendor setting
+  [judgment]. Consent mode modes: [consent mode](../../gtm-consent-mode.md).
+
+## Choosing
+
+- Calls are the lead: count the tel: click as an event, log the
+  office's calls weekly, and keep call-tracking numbers as their own
+  source ([tracking stack](../../tracking-stack.md)).
+- Calls from a Google Ads call asset are counted in Ads, not GA4:
+  report them from Ads and say so.
+- Spend too low for a server container: decline in writing and
+  revisit at the threshold.
 
 ## Plan and checker
 
